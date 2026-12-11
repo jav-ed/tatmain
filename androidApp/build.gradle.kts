@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.io.File
 import java.net.URI
 
 plugins {
@@ -141,12 +142,18 @@ androidComponents {
 
 val releaseFontBase = providers.gradleProperty("quran.assets.fontBaseUrl")
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    // Local copies of the providers: a task action that reads the build script's own values or calls its file()
+    // cannot be stored in the configuration cache, and the release build fails on that before it starts.
+    val keystore = releaseKeystore
+    val password = releaseKeystorePassword
+    val alias = releaseKeyAlias
+    val fontBase = releaseFontBase
     doFirst {
-        val missing = listOf(releaseKeystore, releaseKeystorePassword, releaseKeyAlias).zip(listOf("TATMAIN_KEYSTORE_FILE", "TATMAIN_KEYSTORE_PASSWORD", "TATMAIN_KEY_ALIAS"))
+        val missing = listOf(keystore, password, alias).zip(listOf("TATMAIN_KEYSTORE_FILE", "TATMAIN_KEYSTORE_PASSWORD", "TATMAIN_KEY_ALIAS"))
             .filter { (value, _) -> value.orNull.isNullOrBlank() }.map { it.second }
         check(missing.isEmpty()) { "A release build is signed with our release key, but $missing is not set. Build it with Code/CI_CD/Steps/release_apk.sh (Project_Manag/Docs/Release/build_A_Release.md)." }
-        check(file(releaseKeystore.get()).isFile) { "TATMAIN_KEYSTORE_FILE names no file: ${releaseKeystore.get()}" }
-        val base = releaseFontBase.orNull
+        check(File(keystore.get()).isFile) { "TATMAIN_KEYSTORE_FILE names no file: ${keystore.get()}" }
+        val base = fontBase.orNull
         check(!base.isNullOrBlank()) { "A production release requires -Pquran.assets.fontBaseUrl with our own HTTPS asset service. Local Caddy defaults are for debug/releaseCheck only." }
         val uri = URI(base)
         check(uri.scheme == "https" && !uri.host.isNullOrBlank() && uri.host !in setOf("localhost", "127.0.0.1", "::1", "[::1]")) {
