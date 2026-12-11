@@ -6,6 +6,8 @@
 
 A Quran app that reads, sounds and feels as good as we can make it, inshallah. The owner named these pillars: an audio player that follows along, a quick jump and search (type `2` then `34` and land on Al-Baqarah ayah 34), favorites, several reading views (Arabic beside translation, Arabic above translation, Arabic only, translation only), font choice, quick switching of translation language and reciter right where you read, clear downloads, a section for duas that opens the Quran at the exact place, tafsir later, word meanings, Meccan or Medinan for every surah, and a natural feeling of following the recitation ayah by ayah. The aim is not "a working Quran app", Alhamdulillah there are many. The aim is the highest quality we can reach in technology, design, UI and UX.
 
+- [Tatmain at a glance](at_A_Glance.md): about one screen of plain lines on what the app does and what it does not do yet, for a store listing, the README, the website or an ad, each line with its IDs. The catalogue stays the source. After a change, `uv run Code/Development/Features/website_drift.py` says where the website's features page and the catalogue disagree.
+
 ## How to read the catalogue
 
 - **ID**: a short stable handle (`R3`, `A2`) so tasks, commits and issues can point at one feature.
