@@ -1,0 +1,2177 @@
+{
+  "source": {
+    "person_id": 268,
+    "id": "mp3quran.268",
+    "name": "Peshawa Qadr Al-Kurdi",
+    "moshaf_id": 268,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/",
+    "timing_id": 268,
+    "folder": "mp3quran-268"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "8d7e17a880de6b148756f922f65a49c5f38c6ed2590b5c8496456efc3927f8d2",
+      "bytes": 648028,
+      "etag": "\"19ee5171ea1727035382eda47e384d6e\"",
+      "seconds": 40.071813,
+      "bitrate": 128000,
+      "timing_sha256": "f04aa4204b6c14322976afb93c5ce4e5e22b78a2ff3b6e1006c9d681e731e720",
+      "timing_bytes": 1593,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.725,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=268",
+      "verified_utc": "2026-10-26T21:37:47.614253+00:00"
+    },
+    "2": {
+      "sha256": "265c2cd64fb94964be22577680d9ae9c1e23d556561952c79291a114efbc3acf",
+      "bytes": 109168620,
+      "etag": "\"902c79ea0a27a50ec379212bc55e8ab8\"",
+      "seconds": 6822.608938,
+      "bitrate": 128000,
+      "timing_sha256": "b4b75c1cb8f57fec5e8b32a1cf296f0661d74217d57060ab9699b35450b82fe8",
+      "timing_bytes": 72053,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9719298245614035,
+        "control": 0.4921052631578947,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=268",
+      "verified_utc": "2026-10-26T21:38:09.197227+00:00"
+    },
+    "3": {
+      "sha256": "a1aee98534cbd67b0336056842610d1b569622e9b58359edd182efd2ec5efce0",
+      "bytes": 64055780,
+      "etag": "\"becaeaa47a4caf02adc42674f514d6e5\"",
+      "seconds": 4003.056313,
+      "bitrate": 128000,
+      "timing_sha256": "390a95be38edf270d545dbf6e541a753261db2c4305fc81e4b2b9d9c05130ba9",
+      "timing_bytes": 50216,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9748743718592965,
+        "control": 0.30904522613065327,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=268",
+      "verified_utc": "2026-10-26T21:38:27.294513+00:00"
+    },
+    "4": {
+      "sha256": "c514c46a0755f9c9186787909060f6510f584165e5419a5cfbf1b56edce5c909",
+      "bytes": 104065236,
+      "etag": "\"05975c442fd15502ea4a39fe97597adf\"",
+      "seconds": 4335.072625,
+      "bitrate": 192000,
+      "timing_sha256": "c992e87f543ff72c0c2b6ebc03dd5992184882eeab0493fd4867897714dacf6c",
+      "timing_bytes": 44345,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.66,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=268",
+      "verified_utc": "2026-10-26T21:38:40.879492+00:00"
+    },
+    "5": {
+      "sha256": "5a7797341c252ac22396752513ac693cb49bceae8c9d1c9a4da50a3ce13ca7f0",
+      "bytes": 122469595,
+      "etag": "\"0a55fedf8ee3ef49c82785f57264fa00\"",
+      "seconds": 3061.152,
+      "bitrate": 320000,
+      "timing_sha256": "786e0131288ff06cc028c7dd29953e865084e4ac4a77bf154a2650fc0b04d335",
+      "timing_bytes": 30273,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.6869747899159664,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=268",
+      "verified_utc": "2026-10-26T21:39:03.124164+00:00"
+    },
+    "6": {
+      "sha256": "261f08ad6361a879b4246cf35749e1602c663e100a6d84223f76ad32ac5e8cc8",
+      "bytes": 131897774,
+      "etag": "\"5c2978fc3743a908bbd5d45b5423865e\"",
+      "seconds": 3296.856,
+      "bitrate": 320000,
+      "timing_sha256": "c3313b21cf90255eb949fc89cdb3d72492c8a1d22a41cff4838649a3083d8951",
+      "timing_bytes": 41486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.7057926829268293,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=268",
+      "verified_utc": "2026-10-26T21:39:19.449959+00:00"
+    },
+    "7": {
+      "sha256": "9c6ba5335fd21907e06caae51866808c71de5a6e3b17755de854ebb010605de7",
+      "bytes": 155073135,
+      "etag": "\"3ad61c8457ac3c1ca4ce06fe3a4d6300\"",
+      "seconds": 3876.24,
+      "bitrate": 320000,
+      "timing_sha256": "e3a9dba8d3578a64ca5e98d4cbd8aeacec205c1b48ba8eb189004b4f838768d7",
+      "timing_bytes": 51393,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9902439024390244,
+        "control": 0.4,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=268",
+      "verified_utc": "2026-10-26T21:39:46.236185+00:00"
+    },
+    "8": {
+      "sha256": "1a6bad4fa71dda60f34522c061305b472780febd229105146b922d38f61d7750",
+      "bytes": 24167843,
+      "etag": "\"4bedfa9ec36a8d5b43a085206694c6d2\"",
+      "seconds": 1510.060378,
+      "bitrate": 128000,
+      "timing_sha256": "443d7adf7efe320af01b7d872517e7f538fa56a40cbae56f3933d03c6e3ccc60",
+      "timing_bytes": 19042,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.8783783783783784,
+        "control": 0.2195945945945946,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=268",
+      "verified_utc": "2026-10-26T21:39:50.592757+00:00"
+    },
+    "9": {
+      "sha256": "f831073fe1ec471e31ab03261934dc2c5854cd0f2c298d162427323809cb77fc",
+      "bytes": 89756621,
+      "etag": "\"395e7b0cdc270da2730349c8e7bb4f7a\"",
+      "seconds": 2804.16,
+      "bitrate": 256000,
+      "timing_sha256": "06c1d697c579f6ae490f6729c83297a4e18c9eedc5e32c5f7d66a46dec08def5",
+      "timing_bytes": 32548,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.626953125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=268",
+      "verified_utc": "2026-10-26T21:40:06.223030+00:00"
+    },
+    "10": {
+      "sha256": "5f58e2e9532f726a71d27c7dee7f1f05b9c4e18be5400289d1fccc4ed915948a",
+      "bytes": 33831886,
+      "etag": "\"2a0a8c9fb095edaf7fdc8bdc3fd839bb\"",
+      "seconds": 2114.063625,
+      "bitrate": 128000,
+      "timing_sha256": "448bc75dbeabd15b4f5545a3b9f358e0f519501c2c897a5c56e6133688c0f0e8",
+      "timing_bytes": 27246,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9444444444444444,
+        "control": 0.21527777777777776,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=268",
+      "verified_utc": "2026-10-26T21:40:12.305725+00:00"
+    },
+    "11": {
+      "sha256": "b9902c9b8d2c38539281f48ef9380524f8ac34d1a999515b62ed8336cca44aab",
+      "bytes": 87545718,
+      "etag": "\"1bfd9b8a625d20be2e064375dbfcc138\"",
+      "seconds": 2188.056,
+      "bitrate": 320000,
+      "timing_sha256": "c852311f851e4f8611c8d8241f27552f637e86f303604610efca657037adb5bf",
+      "timing_bytes": 30690,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.6004098360655737,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=268",
+      "verified_utc": "2026-10-26T21:40:26.689894+00:00"
+    },
+    "12": {
+      "sha256": "49c72d8b1264e77cebba4e829e068a2cac336699fa72cc46adf261527eadd18f",
+      "bytes": 33576095,
+      "etag": "\"680788daaa3a4dfff4157d8fa2aa037a\"",
+      "seconds": 2098.076689,
+      "bitrate": 128000,
+      "timing_sha256": "b6bf63d423061fdddbdc1bd7b3c7b270c62c6cfe308febc8a8370a25a2c05d91",
+      "timing_bytes": 27782,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.509090909090909,
+        "control": 0.18409090909090908,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=268",
+      "verified_utc": "2026-10-26T21:40:33.689700+00:00"
+    },
+    "13": {
+      "sha256": "a3194d4c1752bc8bacd6e474693a6356d58e7272f31789ada0acb3e650c448ce",
+      "bytes": 23466023,
+      "etag": "\"52c682864bee6afe913b008514810239\"",
+      "seconds": 976.770589,
+      "bitrate": 192000,
+      "timing_sha256": "c9d55d7262758b707da0e77688648184bf13c32dad38a58e7010949963f46ecd",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.7083333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=268",
+      "verified_utc": "2026-10-26T21:40:37.644551+00:00"
+    },
+    "14": {
+      "sha256": "63d0fd03bece9d010492455e8156d62269a7bb9cc14fc6afa2eb22b29536d714",
+      "bytes": 16199868,
+      "etag": "\"912cb116c0b08367700d1d0c35c6f0af\"",
+      "seconds": 1012.062,
+      "bitrate": 128000,
+      "timing_sha256": "5ba6e824d128b070160c79646f5b76276b4b29718f23f5365a953475719d2711",
+      "timing_bytes": 13141,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.6862745098039216,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=268",
+      "verified_utc": "2026-10-26T21:40:40.735573+00:00"
+    },
+    "15": {
+      "sha256": "2ed10c66a6ef79645c1aaa6bb7bf085b2c502964b503b4efa62d5d7e017fb410",
+      "bytes": 12887956,
+      "etag": "\"499b77d25b0b7696998e4fc99a60a2f7\"",
+      "seconds": 805.067756,
+      "bitrate": 128000,
+      "timing_sha256": "554f07b9709cb1a8ee2d0ce2d1ccb5583f1789a1fd95bdc2a8ff669ea86e0e73",
+      "timing_bytes": 23993,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9591836734693877,
+        "control": 0.6071428571428572,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=268",
+      "verified_utc": "2026-10-26T21:40:43.362579+00:00"
+    },
+    "16": {
+      "sha256": "c6953c1c5e33f799abf6f51170de435992d1aad67bfa1758ce0d2166f8538178",
+      "bytes": 48967973,
+      "etag": "\"e8cffc430feba194b8827d5ccd7b70d2\"",
+      "seconds": 2039.353458,
+      "bitrate": 192000,
+      "timing_sha256": "e946f1d53e3c49e5cc4064d4c6913adf0cff873cc66a2c28a48a431b0ab388a5",
+      "timing_bytes": 31829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.6259842519685039,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=268",
+      "verified_utc": "2026-10-26T21:40:50.696425+00:00"
+    },
+    "17": {
+      "sha256": "4cb8308a97f3e176e1ea7fa44d60d30be35d18023ce0ce4406151cf85d0770d5",
+      "bytes": 27784026,
+      "etag": "\"d6005091d56fb5365949c72d8e9d6d0e\"",
+      "seconds": 1736.071813,
+      "bitrate": 128000,
+      "timing_sha256": "afb4c5bd4245cf28011eb84d48361947bff3817ad291b608927b70f0679fe1b5",
+      "timing_bytes": 27958,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.21818181818181817,
+        "control": 0.10909090909090909,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=268",
+      "verified_utc": "2026-10-26T21:40:55.392339+00:00"
+    },
+    "18": {
+      "sha256": "ccfa62e72e374fb7d46af2a888b8fbb77a271b4765985c0df603cf06ec4223f1",
+      "bytes": 27384034,
+      "etag": "\"ab07836ce6d3d8b9f8b93e5b87569513\"",
+      "seconds": 1711.072625,
+      "bitrate": 128000,
+      "timing_sha256": "2af3e9f05662d8ceb3896f7a049bcfd50d82eaa49a7ec3993598dad5990062df",
+      "timing_bytes": 27526,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.3394495412844037,
+        "control": 0.1926605504587156,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=268",
+      "verified_utc": "2026-10-26T21:41:00.119463+00:00"
+    },
+    "19": {
+      "sha256": "1ceaa10944839ca37a7d2ddf6c8d6ebd1f2ce438658c4169e3626311ce555ae0",
+      "bytes": 17511835,
+      "etag": "\"ccb857ebb54c8240f415eddd32fc499b\"",
+      "seconds": 1094.060378,
+      "bitrate": 128000,
+      "timing_sha256": "6ee50be66ef55303e84c047f156bd9ba0047d0830ddb20a4f86a0bd9116dcaa0",
+      "timing_bytes": 24426,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.7603092783505154,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=268",
+      "verified_utc": "2026-10-26T21:41:03.437193+00:00"
+    },
+    "20": {
+      "sha256": "ac6daddae612c5f35149c26dca60679fc6b62cf8f64d4bbdf70c03df6096cefd",
+      "bytes": 22647713,
+      "etag": "\"1eef51f61c8ab5165d788254319446c0\"",
+      "seconds": 1415.053067,
+      "bitrate": 128000,
+      "timing_sha256": "5fa7d537a163ada02268ff4792216a3b54b3cb83840cd2a99910989a99439cda",
+      "timing_bytes": 33276,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.2835820895522388,
+        "control": 0.16077039613960273,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=268",
+      "verified_utc": "2026-10-26T21:41:07.831804+00:00"
+    },
+    "21": {
+      "sha256": "c8f9de9098a8f0afaeb1ff72398aaef9f8e715751679f07d954986caa50b6dc3",
+      "bytes": 22359756,
+      "etag": "\"d3af0ee352bd79ee5adb1d3364d26c50\"",
+      "seconds": 1397.054689,
+      "bitrate": 128000,
+      "timing_sha256": "c6b8cec015d4dd25e6c75932fe669c5fd08dc279b0ec7122451ad70e5951e671",
+      "timing_bytes": 27800,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.8558558558558559,
+        "control": 0.17117117117117117,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=268",
+      "verified_utc": "2026-10-26T21:41:13.558551+00:00"
+    },
+    "22": {
+      "sha256": "d0a2f46691f95198bd7a6fb0c84a700de0518bab83486b439fd091bc51526747",
+      "bytes": 58184188,
+      "etag": "\"0697ad1509c2e14dc3ce3a6851bea7cb\"",
+      "seconds": 1454.016,
+      "bitrate": 320000,
+      "timing_sha256": "733295b98fb660fb0df58ded6458cdd8171532b57d5b2ae0b09be7c8b4b8669d",
+      "timing_bytes": 19464,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.6298701298701299,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=268",
+      "verified_utc": "2026-10-26T21:41:21.935824+00:00"
+    },
+    "23": {
+      "sha256": "bc0e531dc24e9aa7c20f695faccce4552de99fd0e1e9134eeaf2a30b237881c8",
+      "bytes": 21447770,
+      "etag": "\"c1d20b5c669ba4c28d1dbbfa30b0cf4d\"",
+      "seconds": 1340.0555,
+      "bitrate": 128000,
+      "timing_sha256": "65d57aa30beae09780ba1a8fe3cd0b0efb93a444c58a1cae7e886fd443b0aae5",
+      "timing_bytes": 28812,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.5641025641025641,
+        "control": 0.20085470085470086,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=268",
+      "verified_utc": "2026-10-26T21:41:26.616508+00:00"
+    },
+    "24": {
+      "sha256": "ddbcb41e3e00d494e816b120319500cb70602483cd03dedb13a7a8619c610cdf",
+      "bytes": 62632062,
+      "etag": "\"7ff73702356e4c0602a26dd853d4faab\"",
+      "seconds": 1565.208,
+      "bitrate": 320000,
+      "timing_sha256": "525c9b22d701d22587b0fbe886ea7c58ba4205bb5965ee834957d6a55f761c7e",
+      "timing_bytes": 15991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.5753968253968254,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=268",
+      "verified_utc": "2026-10-26T21:41:36.284537+00:00"
+    },
+    "25": {
+      "sha256": "c00d932378cece606627c160cb1314c49e28389f88743e48626d0babbbc49d27",
+      "bytes": 43355022,
+      "etag": "\"6ebe154eac45c51b4ae83b37f8c5233e\"",
+      "seconds": 1083.288,
+      "bitrate": 320000,
+      "timing_sha256": "47b6727809236e0e56dc6b2d0381b6d0eca5605e9b14ec0a3e3a174986205c6d",
+      "timing_bytes": 19236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.6414473684210527,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=268",
+      "verified_utc": "2026-10-26T21:41:42.405928+00:00"
+    },
+    "26": {
+      "sha256": "83c4f2adb497a0891382a31d4e4a7c354907b18cb144d235405d4287d14b9a09",
+      "bytes": 24760095,
+      "etag": "\"3a5ebf2cd640634a23e4efbd5452535d\"",
+      "seconds": 1547.075878,
+      "bitrate": 128000,
+      "timing_sha256": "ec7ab81c4607f998c171a65819b927446564aff08873fc307214644df4d2d798",
+      "timing_bytes": 54478,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9070796460176991,
+        "control": 0.29646017699115046,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=268",
+      "verified_utc": "2026-10-26T21:41:46.921827+00:00"
+    },
+    "27": {
+      "sha256": "9aaf3ffdbb0492176deb10de8d92c4cb968965c5cfcc2ab14852a4874eb6d53b",
+      "bytes": 22327982,
+      "etag": "\"c998649e655e4b12b1dcba8174e6b183\"",
+      "seconds": 1395.069378,
+      "bitrate": 128000,
+      "timing_sha256": "0a5d36f0fe2d64799253a00483243c888d7173f3f7458a79f3673c652fc3ae7a",
+      "timing_bytes": 23287,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.8586956521739131,
+        "control": 0.1358695652173913,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=268",
+      "verified_utc": "2026-10-26T21:41:51.343387+00:00"
+    },
+    "28": {
+      "sha256": "1a0d97302eaca18f434beeda1ed6d46fd3d88b0c35b042e66ac7ed5548125287",
+      "bytes": 26967748,
+      "etag": "\"5609de5efeff1c996fc539e4409db684\"",
+      "seconds": 1685.054689,
+      "bitrate": 128000,
+      "timing_sha256": "01120b2bcb9f2ff359011ced7208aa7cb0bda5e5fa6887a20d7966d07991cdde",
+      "timing_bytes": 21993,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.45689655172413796,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=268",
+      "verified_utc": "2026-10-26T21:41:57.023003+00:00"
+    },
+    "29": {
+      "sha256": "d7f6a30502fb212d01c0f4f296b284e3aefe207fc4e3742b71f4a9b7fcb6b7ae",
+      "bytes": 18440135,
+      "etag": "\"d8b0a3e76be3d1d9f2d55f0cebcabed2\"",
+      "seconds": 1152.078313,
+      "bitrate": 128000,
+      "timing_sha256": "791e0e91361b6f88bbcf65996f216c8a8916ed12e767f33bb807f62fffead9f3",
+      "timing_bytes": 17101,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.6176470588235294,
+        "control": 0.20588235294117646,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=268",
+      "verified_utc": "2026-10-26T21:42:00.828962+00:00"
+    },
+    "30": {
+      "sha256": "3b1da1128c6450f94475175b92730bd24f9befe2ed9c8e8120518f90f3b119a9",
+      "bytes": 14151863,
+      "etag": "\"8a522e09d014e660db3bc330ac218d0a\"",
+      "seconds": 884.062,
+      "bitrate": 128000,
+      "timing_sha256": "3902b808bd29db9e296e1cf3572d3664a9ea30a90105fc1764d5c17cfdc83716",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.5932203389830508,
+        "control": 0.3389830508474576,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=268",
+      "verified_utc": "2026-10-26T21:42:03.822841+00:00"
+    },
+    "31": {
+      "sha256": "731e8668f24c72198ae5123de57525d350573d5eac789bb60f76ed2977dccaed",
+      "bytes": 9831837,
+      "etag": "\"298bf32f1209c5a2c241d2aeca388a5d\"",
+      "seconds": 614.060378,
+      "bitrate": 128000,
+      "timing_sha256": "fe261a850e93973d8c879b9551a6f8ed51a30a507e815497beb83e216240024d",
+      "timing_bytes": 8477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.6666666666666666,
+        "control": 0.19696969696969696,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=268",
+      "verified_utc": "2026-10-26T21:42:06.133265+00:00"
+    },
+    "32": {
+      "sha256": "098b0365b2a8045cc9eb4cf759dfdc9cc86caeda28be0246213693b10a30c3bd",
+      "bytes": 7319907,
+      "etag": "\"8be896300b756856e0b5fc86c938cb77\"",
+      "seconds": 457.064438,
+      "bitrate": 128000,
+      "timing_sha256": "afe515bcb9ec6dc17570d76ce0dfc82f51358880a41df3b588f1f5dd2b023a37",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.7586206896551724,
+        "control": 0.19827586206896552,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=268",
+      "verified_utc": "2026-10-26T21:42:07.999734+00:00"
+    },
+    "33": {
+      "sha256": "761e84d9e69655a1f241e225a642549d99ac6873f8aafb6d919195a5d3d9b082",
+      "bytes": 61199504,
+      "etag": "\"a5a6e25c30d71046d7a04b67c9e0c8c7\"",
+      "seconds": 1529.4,
+      "bitrate": 320000,
+      "timing_sha256": "2ce6d098958149213ac7b4b6aedd175b6999a4a610eeebab5864701a9344ea3b",
+      "timing_bytes": 18264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9722222222222222,
+        "control": 0.6145833333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=268",
+      "verified_utc": "2026-10-26T21:42:16.598352+00:00"
+    },
+    "34": {
+      "sha256": "91b5e6521a4fc8485ca81c47084bab068e3ace6f53474f626a9bcae2b2c45621",
+      "bytes": 37716957,
+      "etag": "\"7480a052288611d2b11331b7b8ecdc9d\"",
+      "seconds": 942.336,
+      "bitrate": 320000,
+      "timing_sha256": "0e16f3585bd0705c6f3d547e297b9df746dd86e93ef021cdb9cc562249a07b98",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6415094339622641,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=268",
+      "verified_utc": "2026-10-26T21:42:21.546451+00:00"
+    },
+    "35": {
+      "sha256": "84703d7df5cf60b6fd6afd8217f89f90eb8f1c2a1186c1846211b0eebb1dad65",
+      "bytes": 33753092,
+      "etag": "\"91e6681ecab3783d056e1695f50f31ec\"",
+      "seconds": 843.24,
+      "bitrate": 320000,
+      "timing_sha256": "89eeda8d7d167c97e5e228be823d2dde618737ca1e59c85281ebb2c5ee0a7ec8",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.5909090909090908,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=268",
+      "verified_utc": "2026-10-26T21:42:27.315138+00:00"
+    },
+    "36": {
+      "sha256": "2eda1c3d754336c8deae4b9502d07475a5fd229f17bd01c3ec2e428a2c29ef3a",
+      "bytes": 15320053,
+      "etag": "\"4fd0823b416c4768c437beec85118ce1\"",
+      "seconds": 957.074256,
+      "bitrate": 128000,
+      "timing_sha256": "5fac605a6a9418e2948a540fbb77cc374e131abad0508032343699b2b53f27e2",
+      "timing_bytes": 20588,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9512195121951219,
+        "control": 0.5320686540198736,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=268",
+      "verified_utc": "2026-10-26T21:42:31.052041+00:00"
+    },
+    "37": {
+      "sha256": "37a546aecac897383f6d100ff3ad4edbd90b903c10e1e0bf7ec40fe17522b3fc",
+      "bytes": 17383949,
+      "etag": "\"6dc92a7e2ca85be76d4926602b146e59\"",
+      "seconds": 1086.066938,
+      "bitrate": 128000,
+      "timing_sha256": "b5abba85acf100ee503f64c41d5d6627e121e0c6c06336111664f80096a671bd",
+      "timing_bytes": 42990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.861878453038674,
+        "control": 0.3666052793124616,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=268",
+      "verified_utc": "2026-10-26T21:42:35.121707+00:00"
+    },
+    "38": {
+      "sha256": "4db9cb9be55ffa2d5d6e94a784150d9953252d6916ff29449604b86e2ea16e16",
+      "bytes": 14871996,
+      "etag": "\"9b5786e38cf12502707223e43de3708c\"",
+      "seconds": 929.071,
+      "bitrate": 128000,
+      "timing_sha256": "6627fe96a0f2244203dab537b0a1e575e130084b98659374b21c18a119d9dc54",
+      "timing_bytes": 21352,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9080459770114943,
+        "control": 0.3879310344827586,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=268",
+      "verified_utc": "2026-10-26T21:42:38.533759+00:00"
+    },
+    "39": {
+      "sha256": "4ad496a5d34d08842b5621f4acf282a43509cb7e72c7a38c904f72270b6487a9",
+      "bytes": 48822250,
+      "etag": "\"aa3c734cc230cde3904adf17462f4969\"",
+      "seconds": 1219.968,
+      "bitrate": 320000,
+      "timing_sha256": "6435d71d7b2684124c27c6284904e80d21ec214c139846b7123df383693d2fef",
+      "timing_bytes": 18561,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.5844594594594594,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=268",
+      "verified_utc": "2026-10-26T21:42:45.204570+00:00"
+    },
+    "40": {
+      "sha256": "4f14cff8ef0c75e533981147ce2be097f16444ac93f0ec33da9fc1414d82b908",
+      "bytes": 50236328,
+      "etag": "\"7a40fe591546f8335db18bd50f54f9a5\"",
+      "seconds": 1255.32,
+      "bitrate": 320000,
+      "timing_sha256": "96ce5f8f67a3cc22f3ca89f257a4c1b51b7acd15cfa261178c8d07f648b34a3c",
+      "timing_bytes": 21476,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9761904761904762,
+        "control": 0.6688539873780838,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=268",
+      "verified_utc": "2026-10-26T21:42:51.644640+00:00"
+    },
+    "41": {
+      "sha256": "018f96ae87c74d898e30b1b2cee4c426536693157a5925ada02df3258dc268ce",
+      "bytes": 15351824,
+      "etag": "\"aa4f9400401cf0e0a544b01c223b146b\"",
+      "seconds": 959.059567,
+      "bitrate": 128000,
+      "timing_sha256": "f3cf74237c33c87108820978dd3832bbc868621a4389905ca235bf2dbc5acc81",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.6735304789550072,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=268",
+      "verified_utc": "2026-10-26T21:42:54.531249+00:00"
+    },
+    "42": {
+      "sha256": "c79137689338cecc253e0714fec0902433ae699a1fe5cbd9d2b2df3a5be091e9",
+      "bytes": 38844975,
+      "etag": "\"5de6018bdf319c8ed1492f55af7bf17f\"",
+      "seconds": 970.536,
+      "bitrate": 320000,
+      "timing_sha256": "f7716598976c402810ae9e4e6480e4065a08badfe7ec4d57073a0d4a2a10618a",
+      "timing_bytes": 13223,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9423076923076923,
+        "control": 0.5075414781297134,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=268",
+      "verified_utc": "2026-10-26T21:42:59.687926+00:00"
+    },
+    "43": {
+      "sha256": "3475586253ce377ddf744231fe2506cd53d4d5a3c2db53cad41327b9b5a44767",
+      "bytes": 39820306,
+      "etag": "\"def078097826afca145416ed4250394f\"",
+      "seconds": 994.92,
+      "bitrate": 320000,
+      "timing_sha256": "b28bdbc7de1a1d10e7c77f775b4e1825c2bb7a71943eceb82ec2b13d1622256a",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.6351227795193313,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=268",
+      "verified_utc": "2026-10-26T21:43:04.960198+00:00"
+    },
+    "44": {
+      "sha256": "2a32624131e5d177a7f7fd55d682cd13a14a17307491d1679ee8a32c3a6ba777",
+      "bytes": 6840090,
+      "etag": "\"ca5d16fdd0fdd9a86ceac32e53e4f804\"",
+      "seconds": 427.075878,
+      "bitrate": 128000,
+      "timing_sha256": "7b1432d8bb9bfe8315aecee061702b3fad64aa3709c9deeda8960a7702d338e1",
+      "timing_bytes": 14239,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.29310344827586204,
+        "control": 0.125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=268",
+      "verified_utc": "2026-10-26T21:43:06.688577+00:00"
+    },
+    "45": {
+      "sha256": "ec5a813effff593ccd38996d6ffce84fc6a2a994b916189b01c8e1e3a4a7cb8f",
+      "bytes": 9159768,
+      "etag": "\"37245a2154a57fedd71b4a2782cf6323\"",
+      "seconds": 572.0555,
+      "bitrate": 128000,
+      "timing_sha256": "a34fce030b3e77a613a696f24238c0801ef5b47626a9667868b387e8187fdf9b",
+      "timing_bytes": 9134,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.4166666666666667,
+        "control": 0.1388888888888889,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=268",
+      "verified_utc": "2026-10-26T21:43:09.039177+00:00"
+    },
+    "46": {
+      "sha256": "2d3048e116a5dc00bcedee4c1dd0b42626a6890c12f83c42970464bd4aadb8f8",
+      "bytes": 12007739,
+      "etag": "\"346a780905a8f943c58ee9a7ad613c23\"",
+      "seconds": 750.053878,
+      "bitrate": 128000,
+      "timing_sha256": "5139c40a237faa09987e4a909a713735520fe93aec5581fc1052091aa70b6839",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9411764705882353,
+        "control": 0.2375222816399287,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=268",
+      "verified_utc": "2026-10-26T21:43:11.608728+00:00"
+    },
+    "47": {
+      "sha256": "88943591d34169cffdfdb516814b3a948c6284ec2e87c3687a39a62d983041d4",
+      "bytes": 10264007,
+      "etag": "\"090f2ff386a654318664f41cbfdbe358\"",
+      "seconds": 641.071,
+      "bitrate": 128000,
+      "timing_sha256": "6e9ab341683859a51d757f4bcb604da816b21219f690ab6a53dc496e75fa254e",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.972972972972973,
+        "control": 0.5067567567567568,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=268",
+      "verified_utc": "2026-10-26T21:43:13.866038+00:00"
+    },
+    "48": {
+      "sha256": "931492b9e6363dffeea1a6a15410dba4c457cd9cf1d5485ad0b3f88e407a9873",
+      "bytes": 10200060,
+      "etag": "\"adfa115abd65ef80b6b436b400f005bd\"",
+      "seconds": 637.074256,
+      "bitrate": 128000,
+      "timing_sha256": "e13d39be8334eba8c19df80ea99c66d1995afbdf2ef353aba745ece518c30b14",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.7857142857142857,
+        "control": 0.2589285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=268",
+      "verified_utc": "2026-10-26T21:43:16.105769+00:00"
+    },
+    "49": {
+      "sha256": "0a9c40ab4ab538ea696b0c0aec6d4db762f7d2c47dc2ff3897bedb2393587d2b",
+      "bytes": 6455989,
+      "etag": "\"b0d1a1c5cd260d0658a9320b17f995a4\"",
+      "seconds": 403.069378,
+      "bitrate": 128000,
+      "timing_sha256": "023445f5cc43b0f1ca14f73105e09f0a72a0cf2714a6a46b77fe5f0a2d8db5e4",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6323529411764706,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=268",
+      "verified_utc": "2026-10-26T21:43:17.831276+00:00"
+    },
+    "50": {
+      "sha256": "017a2eab020e07a3559e31fe7a796fe9987986bb10d6d6ded738b643e4642c7a",
+      "bytes": 8488087,
+      "etag": "\"8500ae611e91b4949cd874015f2b419a\"",
+      "seconds": 530.076689,
+      "bitrate": 128000,
+      "timing_sha256": "9edf885fabf8990da3aca8a33cf385f86be3f9a31d28da9cc78666f27b99ad88",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.5227272727272727,
+        "control": 0.17613636363636365,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=268",
+      "verified_utc": "2026-10-26T21:43:19.906714+00:00"
+    },
+    "51": {
+      "sha256": "82a6908b08513f7b40c35320c8b45e6c4eecd169b3c61280bc795e83407cc00e",
+      "bytes": 7240084,
+      "etag": "\"077fd9c80a21ccda7abe65292ea1ccb2\"",
+      "seconds": 452.075067,
+      "bitrate": 128000,
+      "timing_sha256": "404a48d5e5054442778ec01048a20fa2ad74c55767bbc66f2967cffac3e14209",
+      "timing_bytes": 14172,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.4044418468731736,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=268",
+      "verified_utc": "2026-10-26T21:43:21.703511+00:00"
+    },
+    "52": {
+      "sha256": "f99e48410581d039a8cee0b66107a9cb39248d9b4c31497584e8d51cd9214c36",
+      "bytes": 5880033,
+      "etag": "\"35d528cb28886dd3ece950819300e4fe\"",
+      "seconds": 367.072625,
+      "bitrate": 128000,
+      "timing_sha256": "a4f33f9211843610d9523ee1dbf2b5b4c6c0cf71c55bcdcafca1fcbbe21af483",
+      "timing_bytes": 11769,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9375,
+        "control": 0.4431515957446809,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=268",
+      "verified_utc": "2026-10-26T21:43:23.429268+00:00"
+    },
+    "53": {
+      "sha256": "b3f6b0b0efea62152ccbbac9c25939ffb03bebe0fd4fb6c3d24f2a04fe606d0a",
+      "bytes": 5959864,
+      "etag": "\"5b9d1e6e5ebb569a0ee5a61049176eee\"",
+      "seconds": 372.062,
+      "bitrate": 128000,
+      "timing_sha256": "69d90beb0a4cb90043763898b7f86d03ccaf4c11207a2beb459b8044c8e1052e",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.47540983606557374,
+        "control": 0.21065573770491802,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=268",
+      "verified_utc": "2026-10-26T21:43:25.044657+00:00"
+    },
+    "54": {
+      "sha256": "66960d2866152b9e1ece6f6f2d24cb035b7d271520af1a890760eaeea50b7ed8",
+      "bytes": 6392035,
+      "etag": "\"0c573d9c4031eaffc1bc11a0c39128bd\"",
+      "seconds": 399.072625,
+      "bitrate": 128000,
+      "timing_sha256": "3d585f531e803643fc3c52cf35e7cb18cb154729087249e8052c470d4ce20243",
+      "timing_bytes": 13131,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.5370370370370371,
+        "control": 0.08333333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=268",
+      "verified_utc": "2026-10-26T21:43:26.770569+00:00"
+    },
+    "55": {
+      "sha256": "0f7e63eaabe149a0bbd8e4c197b8a2847c22c23a4a330f2ab915a6f2b555528d",
+      "bytes": 8855907,
+      "etag": "\"bc609036d1959610c69ee53eec32ef3f\"",
+      "seconds": 553.064438,
+      "bitrate": 128000,
+      "timing_sha256": "55b6ac79ba420b9434e8bca418899071a4e4627bb701b8fec045ffe862b0cc9e",
+      "timing_bytes": 18283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.4675324675324675,
+        "control": 0.13636363636363635,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=268",
+      "verified_utc": "2026-10-26T21:43:28.779663+00:00"
+    },
+    "56": {
+      "sha256": "d4c4b2c209fe0b2b557623a1451803e8221942d4d862962f21b828894d114cb5",
+      "bytes": 8583819,
+      "etag": "\"9330f54a91f403dae3d4246d47262f58\"",
+      "seconds": 536.058756,
+      "bitrate": 128000,
+      "timing_sha256": "74d8740befb6fdd9516b271e462af3c351012362f423279cb940aceddac99c59",
+      "timing_bytes": 22467,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8631578947368421,
+        "control": 0.5026315789473684,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=268",
+      "verified_utc": "2026-10-26T21:43:30.736700+00:00"
+    },
+    "57": {
+      "sha256": "1cff835c240bbc33c4d9fd6587d7f4e7ba23b38eb23f5c9ad23cafbfb11be18c",
+      "bytes": 10327959,
+      "etag": "\"e5934190b21d8d7174855a1533555767\"",
+      "seconds": 645.067756,
+      "bitrate": 128000,
+      "timing_sha256": "f8fcac6c6e5f4edfb1bcc982bde00a7a91125238d5f7bc6709badd94060d3c33",
+      "timing_bytes": 7261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.75,
+        "control": 0.2857142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=268",
+      "verified_utc": "2026-10-26T21:43:33.047464+00:00"
+    },
+    "58": {
+      "sha256": "2e048afad6a94740190ccae3f9180ed837608a1d9fe180c519454aa0c6e12a55",
+      "bytes": 9064058,
+      "etag": "\"f45d0ca9d02e81723c70c0fcee70675f\"",
+      "seconds": 566.073438,
+      "bitrate": 128000,
+      "timing_sha256": "20f67c708008f6b0ad9985f24d903cac19425bfef2369e1e185d6f770b39eb2b",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.7619047619047619,
+        "control": 0.22619047619047616,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=268",
+      "verified_utc": "2026-10-26T21:43:35.204923+00:00"
+    },
+    "59": {
+      "sha256": "366ffd083f9a454cdf6d825749e13112ee0044bae0b1cfddeaacde8cde45e55d",
+      "bytes": 9015983,
+      "etag": "\"dd92345bd4834c48fee6b7ef44f17935\"",
+      "seconds": 563.069378,
+      "bitrate": 128000,
+      "timing_sha256": "21672b8e649c870eca79f3c44416b81f0bc5e4b6ef711f522219fd0e6c22fb7c",
+      "timing_bytes": 6008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 0.6086956521739131,
+        "control": 0.25,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=268",
+      "verified_utc": "2026-10-26T21:43:37.234249+00:00"
+    },
+    "60": {
+      "sha256": "6034fb0a423d78403795e48deb63e8bd7bd4446212ac216a2e0299b501d847a3",
+      "bytes": 6887746,
+      "etag": "\"b7a6658101a07d8a9174f6f956d14b5a\"",
+      "seconds": 430.053878,
+      "bitrate": 128000,
+      "timing_sha256": "47559d7b52b80b34c8411aeb74e7aa8dbf4bc3bbb389ed6142ed6b0ed01f0019",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 0.5,
+        "control": 0.14583333333333331,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=268",
+      "verified_utc": "2026-10-26T21:43:39.052520+00:00"
+    },
+    "61": {
+      "sha256": "829ee1aec8c1ae6b416e44e55917c5f2af1bcd8c318adbbfb9f176ad6c616f4f",
+      "bytes": 4392097,
+      "etag": "\"b5f3611ff29bcd9759a57e2a9d42a813\"",
+      "seconds": 274.076689,
+      "bitrate": 128000,
+      "timing_sha256": "6e7f88005ee3b755a6f83b9c9224034138e571d2b1bd900d37141090253bceec",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.5961538461538461,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=268",
+      "verified_utc": "2026-10-26T21:43:40.593665+00:00"
+    },
+    "62": {
+      "sha256": "9c65259f8c8ce3a3253a6ed67b867eaa334b0e8bbdf09b28f22d10e17822374d",
+      "bytes": 3383987,
+      "etag": "\"916113a82d21acec3efddcac12363ec7\"",
+      "seconds": 211.069378,
+      "bitrate": 128000,
+      "timing_sha256": "e6d9e48776fc0e9e634e32fc2783d5b95625825678ad89a7853e5be8c95767bc",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=268",
+      "verified_utc": "2026-10-26T21:43:41.977797+00:00"
+    },
+    "63": {
+      "sha256": "d0ef5fe4a4baa4a9b410fd83792bf2c3f8e03b2864722d23a75d64cc94b315e5",
+      "bytes": 3661166,
+      "etag": "\"c04e2b5f796cbdcd98fc2ca98918d363\"",
+      "seconds": 228.075102,
+      "bitrate": 128000,
+      "timing_sha256": "9dd4f8518b80c8c3dc7ba71eb7fdef0bee9dbce2d251ec72aa7ee67da4a0df49",
+      "timing_bytes": 2726,
+      "timing_rejected": "Last timing does not fit recording length: gap=46.035s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=268",
+      "verified_utc": "2026-10-26T21:43:43.341367+00:00"
+    },
+    "64": {
+      "sha256": "4ff62e3cd64315c2907175703a552dfd822face51b5202ce4eecf1ef5ec98c52",
+      "bytes": 4727729,
+      "etag": "\"3714ca92100f2ed577300ecceb727815\"",
+      "seconds": 295.053067,
+      "bitrate": 128000,
+      "timing_sha256": "7f14afb1f9a2a61bb41b5e2ea575477ed70c5a547a2389134aebe0092f93bb17",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.9411764705882353,
+        "control": 0.6176470588235294,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=268",
+      "verified_utc": "2026-10-26T21:43:44.800948+00:00"
+    },
+    "65": {
+      "sha256": "e81c376d989017a7626cb3eb70dbb1ea978d2ca9d96cbae4d3876e81f531d688",
+      "bytes": 5319972,
+      "etag": "\"cf9c30657d2d45e9c1260dee7346245c\"",
+      "seconds": 332.068567,
+      "bitrate": 128000,
+      "timing_sha256": "9bbd4a175ac0507797d0e2975768074254a937a3b1cbe352f0039aa09be5b360",
+      "timing_bytes": 2990,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.18181818181818182,
+        "control": 0.13636363636363635,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=268",
+      "verified_utc": "2026-10-26T21:43:46.344171+00:00"
+    },
+    "66": {
+      "sha256": "780dece79cfe2c87447ad9a419e49a189435f6889e7d46168312a87a06653f43",
+      "bytes": 5223844,
+      "etag": "\"12e5a5b05a2473d75fe66308963f370d\"",
+      "seconds": 326.060378,
+      "bitrate": 128000,
+      "timing_sha256": "7fb8ff49e9cb4308c4d0ca74af22207ccd6ba1cfc8e6fd53a2a53960fe2ad99b",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.9090909090909091,
+        "control": 0.6363636363636364,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=268",
+      "verified_utc": "2026-10-26T21:43:47.879591+00:00"
+    },
+    "67": {
+      "sha256": "63c4c17472eb283e244f71dad60b0e59aa6ee375945362aff7573a7efd2f064f",
+      "bytes": 6295903,
+      "etag": "\"670b4d7b00b767f90d860ee3265c700c\"",
+      "seconds": 393.064438,
+      "bitrate": 128000,
+      "timing_sha256": "978f4bc78809a8f886e0955a51215c9d834d1f1ee376131449261ad34fd25d06",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5689655172413793,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=268",
+      "verified_utc": "2026-10-26T21:43:49.811707+00:00"
+    },
+    "68": {
+      "sha256": "defe8d85ea97f4be15a7337a5a0d8b675f71d2c9394926335fb2b788a4bee60c",
+      "bytes": 6119944,
+      "etag": "\"db8cb14a3eb5d231fbe3725299ac10e4\"",
+      "seconds": 382.066938,
+      "bitrate": 128000,
+      "timing_sha256": "2452fc78179a69520cfd7d6dddd663ca42188f67adf5c12d5472752c55b48c3f",
+      "timing_bytes": 12269,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.2549019607843137,
+        "control": 0.1323529411764706,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=268",
+      "verified_utc": "2026-10-26T21:43:51.594852+00:00"
+    },
+    "69": {
+      "sha256": "8849350d15e626c6c50f5036ae56c1dde4f6b062db53ef22d2541ed88bf17cbc",
+      "bytes": 5223842,
+      "etag": "\"02c31ed3b22965b22c8521b236577d62\"",
+      "seconds": 326.060378,
+      "bitrate": 128000,
+      "timing_sha256": "5826dda9ee1701943bfe4a81baea51d566af832dbceda82e9a4d772c2a653f70",
+      "timing_bytes": 12074,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.21568627450980393,
+        "control": 0.09803921568627451,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=268",
+      "verified_utc": "2026-10-26T21:43:53.142674+00:00"
+    },
+    "70": {
+      "sha256": "2b2ee329ed88b364d8f969ae62fb617f15407daf16badee2500e17eba3e5f0aa",
+      "bytes": 4232028,
+      "etag": "\"8b38ee9d28af7b6fa2eeff0e7b5891d0\"",
+      "seconds": 264.071813,
+      "bitrate": 128000,
+      "timing_sha256": "e94bb72d4ae3620f71b3d2feb7e627aa2d725ef32330afa2e2feaf0e6547485a",
+      "timing_bytes": 10303,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.32558139534883723,
+        "control": 0.22674418604651164,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=268",
+      "verified_utc": "2026-10-26T21:43:54.596450+00:00"
+    },
+    "71": {
+      "sha256": "093bb02aebf34b4454128f6ba02c9c1d3f12e89556eb3fe3fef85a399516307f",
+      "bytes": 3927739,
+      "etag": "\"1f3c02c9eeb7c5e3643802246ba0c23d\"",
+      "seconds": 245.054689,
+      "bitrate": 128000,
+      "timing_sha256": "9fc16e18a0e7bc4c21bcb5e6f638e2f94b9399ff110f5e65eabc9bd91fe85f61",
+      "timing_bytes": 6821,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.25925925925925924,
+        "control": 0.1388888888888889,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=268",
+      "verified_utc": "2026-10-26T21:43:55.923940+00:00"
+    },
+    "72": {
+      "sha256": "6f5deab317f74020811eb69e275874a7dbb9e07523996abb5136343af598d120",
+      "bytes": 5271901,
+      "etag": "\"0bb9a4e0cbba193910a3f0c75f2e4459\"",
+      "seconds": 329.064438,
+      "bitrate": 128000,
+      "timing_sha256": "7b6f387ac1ce971265e48dadc122f3a0bbff75c2aeba809b5f0763605e0f6b93",
+      "timing_bytes": 7093,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.2222222222222222,
+        "control": 0.14814814814814814,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=268",
+      "verified_utc": "2026-10-26T21:43:57.473192+00:00"
+    },
+    "73": {
+      "sha256": "9822133f2f66d15154e6c4ddd9bc26ddb2f5ade6a880b63ce98d5ba3de7b3fdf",
+      "bytes": 3368106,
+      "etag": "\"7090a4a9d42427e14a5b24536077d985\"",
+      "seconds": 210.076689,
+      "bitrate": 128000,
+      "timing_sha256": "3cf44b8e66ce0faa729d0355872c6353afeb644082f91dd7649f0469ceb3aed2",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=268",
+      "verified_utc": "2026-10-26T21:43:58.796886+00:00"
+    },
+    "74": {
+      "sha256": "c1a2a7d1179b20b4188cea944376d2d08dc650bbf8057a136df237098950d14b",
+      "bytes": 4471939,
+      "etag": "\"8561124f3f0426552da4a7ec09522096\"",
+      "seconds": 279.066067,
+      "bitrate": 128000,
+      "timing_sha256": "7104244713d3807d50ed91e9131e148bbcad11c27b740293b2174961a2491442",
+      "timing_bytes": 12725,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9818181818181818,
+        "control": 0.7954545454545454,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=268",
+      "verified_utc": "2026-10-26T21:44:00.317389+00:00"
+    },
+    "75": {
+      "sha256": "7c0cd25af196233a049aafb74fe635a66a43930fd53f7716840d366ae5fbb1fb",
+      "bytes": 3527767,
+      "etag": "\"6d099c798ca73973de0981ad6f8070e7\"",
+      "seconds": 220.0555,
+      "bitrate": 128000,
+      "timing_sha256": "4f84d71111e1e41469607e75010e754500f210af597237bc94b838b5e0c5a476",
+      "timing_bytes": 9274,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.6923076923076923,
+        "control": 0.3269230769230769,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=268",
+      "verified_utc": "2026-10-26T21:44:01.681717+00:00"
+    },
+    "76": {
+      "sha256": "f37a1d7570dee1f52263697d3e36bce51a6f938655d164875d759f3b898c6ddb",
+      "bytes": 4487817,
+      "etag": "\"3d572468a38aa255a6d7a41196e7e4b7\"",
+      "seconds": 280.058756,
+      "bitrate": 128000,
+      "timing_sha256": "b9d78ded555ed4ac934f80a3c074471cfab15081639463debfa06b9e3a785284",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.6,
+        "control": 0.175,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=268",
+      "verified_utc": "2026-10-26T21:44:03.360309+00:00"
+    },
+    "77": {
+      "sha256": "089ca027e4a52ef28b9687ec6933ec60bbf7e1033bb997bf2b65cc8b70232b30",
+      "bytes": 3832044,
+      "etag": "\"5cf58a042a40fcbb15a72e2754f35d69\"",
+      "seconds": 239.072625,
+      "bitrate": 128000,
+      "timing_sha256": "ea51c9407762af82e92f07f0247d3de16c7f5bf56c6eba3bd6507885eabee397",
+      "timing_bytes": 11562,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.5306122448979592,
+        "control": 0.47438350340136054,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=268",
+      "verified_utc": "2026-10-26T21:44:04.812863+00:00"
+    },
+    "78": {
+      "sha256": "1582b5772d007e89ea5e4d46e67baa3c05843b49ad5712abd06b8420e516f274",
+      "bytes": 4056061,
+      "etag": "\"0707def5a1744de43b517067cc78990e\"",
+      "seconds": 253.074256,
+      "bitrate": 128000,
+      "timing_sha256": "67d747c892e6f48201753c83463eaeec4d47c6401a352a59fa6fb7ebd29834b6",
+      "timing_bytes": 9368,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9487179487179487,
+        "control": 0.8141025641025641,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=268",
+      "verified_utc": "2026-10-26T21:44:06.178229+00:00"
+    },
+    "79": {
+      "sha256": "04ca17a172c78643f8d0cf8dadb54efc686ef17681ab7d12acbac0773f6ce614",
+      "bytes": 3399873,
+      "etag": "\"66d9a1630538c4e6881037ba6c8e3e17\"",
+      "seconds": 212.062,
+      "bitrate": 128000,
+      "timing_sha256": "a9d44d908a24713d69bddb5a2cc1aea4793b8e77c814f2fdbbc8a7c31dda347a",
+      "timing_bytes": 10575,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.26666666666666666,
+        "control": 0.2743686868686869,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=268",
+      "verified_utc": "2026-10-26T21:44:07.496508+00:00"
+    },
+    "80": {
+      "sha256": "f6863cf85d098b7f970eeb57460a6255f70f5cd3fe8f14730b88b0c56c704768",
+      "bytes": 2584003,
+      "etag": "\"3851445b8ee1fe26395c0a548d34ab29\"",
+      "seconds": 161.071,
+      "bitrate": 128000,
+      "timing_sha256": "85bac6e2c353d29546cbb19f6a124b64948b8a2849db766cb1811a56b7146dad",
+      "timing_bytes": 9568,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.43902439024390244,
+        "control": 0.32682926829268294,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=268",
+      "verified_utc": "2026-10-26T21:44:08.729532+00:00"
+    },
+    "81": {
+      "sha256": "ec1232596bc4150f36cf4b973830d9276e74d154a92b89ff4a05e2f57613d0b1",
+      "bytes": 2120079,
+      "etag": "\"4f24ab238f4af870e57cbe45b0b4b41c\"",
+      "seconds": 132.075067,
+      "bitrate": 128000,
+      "timing_sha256": "696d494f5ea239dcd47d6d1bfa3b9f0ea4eff982b812735cf755cf6a72f79c77",
+      "timing_bytes": 6659,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8571428571428571,
+        "control": 0.4861111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=268",
+      "verified_utc": "2026-10-26T21:44:09.841504+00:00"
+    },
+    "82": {
+      "sha256": "af8656da461839cb6dbef7b3de42ae8cf354c4a3a6a938370d247be092fc2483",
+      "bytes": 3287860,
+      "etag": "\"7e2ec3eb4628eb9f88a7658b82ab2b51\"",
+      "seconds": 205.061189,
+      "bitrate": 128000,
+      "timing_sha256": "665a8a0c318a7ebace09c1f7d9fcc4684cc373987f10745220f5797870f0b366",
+      "timing_bytes": 4476,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.5138888888888888,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=268",
+      "verified_utc": "2026-10-26T21:44:11.173858+00:00"
+    },
+    "83": {
+      "sha256": "9da8b71831e1b26edcfb16e8f88828bec3a7b7fe1b6d9f2b31d03c4447e4bef4",
+      "bytes": 3623902,
+      "etag": "\"232eb833ad647f91e9a966fd2e6845f2\"",
+      "seconds": 226.063625,
+      "bitrate": 128000,
+      "timing_sha256": "dac679897841d01251afa1053b5f6dee121c628d169e42080c10f7ac42f98b89",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9714285714285714,
+        "control": 0.2642857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=268",
+      "verified_utc": "2026-10-26T21:44:12.544081+00:00"
+    },
+    "84": {
+      "sha256": "e28907cd3e1b8e68694415a0b922e90c896bd8746add854bf5547583f1b6d401",
+      "bytes": 1975887,
+      "etag": "\"010a25948e0a9c172101003580fb522f\"",
+      "seconds": 123.062813,
+      "bitrate": 128000,
+      "timing_sha256": "baddfe64e8142d640b9be7ae8e1b0b50c863d307c5911b04637d15bd2570794f",
+      "timing_bytes": 5749,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.8333333333333334,
+        "control": 0.4583333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=268",
+      "verified_utc": "2026-10-26T21:44:13.680883+00:00"
+    },
+    "85": {
+      "sha256": "e8b97e3e38a57f90f752304c5cbee7d46d5cf8e070f34ee1ca90764e593fafe2",
+      "bytes": 2023946,
+      "etag": "\"2f1787a3915c45b05404b24ff11bfa94\"",
+      "seconds": 126.066938,
+      "bitrate": 128000,
+      "timing_sha256": "09d3a98ea0bbd1391f32a39f487bdcf3b6b8922d208d37bab6db1d10b9537d71",
+      "timing_bytes": 5161,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.14285714285714285,
+        "control": 0.11011904761904762,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=268",
+      "verified_utc": "2026-10-26T21:44:14.814484+00:00"
+    },
+    "86": {
+      "sha256": "f43600add08ed301482c9e03fa6424e25f25299d658d007c049849255bb8b874",
+      "bytes": 1143724,
+      "etag": "\"c6b72458e69f230f723234138ead396a\"",
+      "seconds": 71.053067,
+      "bitrate": 128000,
+      "timing_sha256": "36b1b7e67f3dde868b5cd806a7dffa8182102b466bc36879e89926955d1c1e09",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.75,
+        "control": 0.471875,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=268",
+      "verified_utc": "2026-10-26T21:44:15.805619+00:00"
+    },
+    "87": {
+      "sha256": "b97e8f8bfef3283c5895fdfcb0c13dbd4645ff4e691707efb4e4c29ae9a4a3f1",
+      "bytes": 1255736,
+      "etag": "\"b251a84cb8968a2c21a1cb7e7746b510\"",
+      "seconds": 78.053878,
+      "bitrate": 128000,
+      "timing_sha256": "e0e9c252d0e36e644a9f0722f2d41717ed2406272c3e260aeff9161353af484c",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.7549019607843137,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=268",
+      "verified_utc": "2026-10-26T21:44:16.863462+00:00"
+    },
+    "88": {
+      "sha256": "6de8ccb9d195f887e3d3de08cae2bded9b1b776739b20abdb48388ad60e1bb6b",
+      "bytes": 1735978,
+      "etag": "\"f9245c5a309bbca1f2b0f429ffcc7781\"",
+      "seconds": 108.068567,
+      "bitrate": 128000,
+      "timing_sha256": "72c23a2839964bf78f6d096a65737b7b02af7185ac32eb0a1ada485cbacd553f",
+      "timing_bytes": 5944,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.8,
+        "control": 0.45416666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=268",
+      "verified_utc": "2026-10-26T21:44:17.933641+00:00"
+    },
+    "89": {
+      "sha256": "4906d0d598c4e33f6f7b95cd79abb7d31daa02607b3c619e360c305a9bb854e2",
+      "bytes": 2551825,
+      "etag": "\"d2f2f8b756773f7b4763c5d62c7f8c1c\"",
+      "seconds": 159.059567,
+      "bitrate": 128000,
+      "timing_sha256": "821504147276ffaf8c0722ad00b023f0ee0db2ea718f3a525cf0813f2eb5c270",
+      "timing_bytes": 7033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.6896551724137931,
+        "control": 0.4738756613756614,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=268",
+      "verified_utc": "2026-10-26T21:44:19.274958+00:00"
+    },
+    "90": {
+      "sha256": "4e8f9ea18975ea6bd24202b8b3941fdbd58e923c160dc7b4ae13a334c61f21ac",
+      "bytes": 1959996,
+      "etag": "\"4015a7f1bf0e968cb26f981383183527\"",
+      "seconds": 122.070189,
+      "bitrate": 128000,
+      "timing_sha256": "f99add4c85a75ecbde80023324bf897b67bc109d2f6895f730e94daf2db44b4e",
+      "timing_bytes": 4547,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.7368421052631579,
+        "control": 0.2894736842105263,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=268",
+      "verified_utc": "2026-10-26T21:44:20.474392+00:00"
+    },
+    "91": {
+      "sha256": "29da21339187d885e49460a12a1bb1c8b00b6fcb1e965de31b185475547038a6",
+      "bytes": 1575892,
+      "etag": "\"c54dcdf6f02231b6d14fb168105fcab5\"",
+      "seconds": 98.063625,
+      "bitrate": 128000,
+      "timing_sha256": "4432700090fa2372e9273513118942b2071a710c82018d59b3c501b0e05f412c",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.9285714285714286,
+        "control": 0.5260989010989011,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=268",
+      "verified_utc": "2026-10-26T21:44:21.719148+00:00"
+    },
+    "92": {
+      "sha256": "039b8175d104a30363aaf8c08e21261f522b6a09761a0adb28a97546da1c3baf",
+      "bytes": 1432112,
+      "etag": "\"9c459406652dba3552d30b2857aaa316\"",
+      "seconds": 89.0775,
+      "bitrate": 128000,
+      "timing_sha256": "c1f6e8b9f0163328d11119dfa5ce002223a8fde0f37c41d1d1b83dbaaa8cf55a",
+      "timing_bytes": 4702,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.5,
+        "control": 0.4296052631578947,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=268",
+      "verified_utc": "2026-10-26T21:44:22.787186+00:00"
+    },
+    "93": {
+      "sha256": "f8bace24108b5345e1728583e3bdc9f3ccbae180a54ea88b9b32845038dddb2a",
+      "bytes": 967760,
+      "etag": "\"457806ab28d793290cc66a154a67a645\"",
+      "seconds": 60.0555,
+      "bitrate": 128000,
+      "timing_sha256": "9f17f6bd39c1d270475d902766ea17ac8f5a668c69ece67d89cfd931e6c288c5",
+      "timing_bytes": 2497,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.3,
+        "control": 0.3,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=268",
+      "verified_utc": "2026-10-26T21:44:23.800563+00:00"
+    },
+    "94": {
+      "sha256": "b7393e4825b8da8281abb689f19fecc74769a6f7ef548301e04a31b03a03f80a",
+      "bytes": 631723,
+      "etag": "\"30999a5c53f2c52fc6087faf7255c69c\"",
+      "seconds": 39.053067,
+      "bitrate": 128000,
+      "timing_sha256": "1311269466356fe015b4afb73c3f067bb595e09effa5a0da7a7378be6195e1ab",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.40476190476190477,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=268",
+      "verified_utc": "2026-10-26T21:44:24.755461+00:00"
+    },
+    "95": {
+      "sha256": "4702e048b52fdf7dfaa3ad50beb6c26a312cec889ca06d2c939e03f291bc5b4e",
+      "bytes": 951876,
+      "etag": "\"62106aa1242f994d7bccaf61af97e2f5\"",
+      "seconds": 59.062813,
+      "bitrate": 128000,
+      "timing_sha256": "8ce0c12329170e4555481aebe792d88a095840ece3e1483903d1a74ff8131e01",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.5297619047619048,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=268",
+      "verified_utc": "2026-10-26T21:44:25.745444+00:00"
+    },
+    "96": {
+      "sha256": "419183ab5794376f6d526ddae746b17c24b920150ac95fa9ead14d95cfc884a2",
+      "bytes": 1255735,
+      "etag": "\"21c7de91f2a1177b565b9bcfa678c942\"",
+      "seconds": 78.053878,
+      "bitrate": 128000,
+      "timing_sha256": "b237673ed5b149ab654e0d27f4e161f186a95f6334af3aa794863a30732b5477",
+      "timing_bytes": 4256,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.2222222222222222,
+        "control": 0.35273692810457513,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=268",
+      "verified_utc": "2026-10-26T21:44:26.761627+00:00"
+    },
+    "97": {
+      "sha256": "afe8a0e11ac2ee2b78971a9e82561eed7f03cd794452eae29f17255873548dcd",
+      "bytes": 760034,
+      "etag": "\"7f94561042fbe09e3e7aaf07cf9dea56\"",
+      "seconds": 47.072625,
+      "bitrate": 128000,
+      "timing_sha256": "3f447c51dd2aa290e8a2ba5701614fef73b5bcd95446c769c0a787d8edadca38",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=268",
+      "verified_utc": "2026-10-26T21:44:27.724248+00:00"
+    },
+    "98": {
+      "sha256": "83763caa94edf4d2aca3fe15b07502974954136767fcefe44461d4445c556b2b",
+      "bytes": 1896053,
+      "etag": "\"090f7207526d253af229321790f15b9f\"",
+      "seconds": 118.073438,
+      "bitrate": 128000,
+      "timing_sha256": "8a5ab4a72788e62ed1433b1cee3bc44355d7bc9658cfe2eb1e6f565790788128",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.17857142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=268",
+      "verified_utc": "2026-10-26T21:44:28.806170+00:00"
+    },
+    "99": {
+      "sha256": "30bd20e0846e4da5072e363d12222227184ea93bd90e186c0d0246be9f214ca1",
+      "bytes": 791807,
+      "etag": "\"c5dd07aced15284d30a5c43116b5e1f8\"",
+      "seconds": 49.057938,
+      "bitrate": 128000,
+      "timing_sha256": "94eea10dfb74f89c32aa1af9924a4f027e2ef858745d1d30ce90fdc5a0a8b326",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.14285714285714285,
+        "control": 0.22023809523809523,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=268",
+      "verified_utc": "2026-10-26T21:44:29.798306+00:00"
+    },
+    "100": {
+      "sha256": "061c1b661b1221df7d0c4f13fb644cd64ac5c44d041b8bb994c29b873c0c77fa",
+      "bytes": 984069,
+      "etag": "\"28809f9f0f45f11b99fdf577c52350a3\"",
+      "seconds": 61.074256,
+      "bitrate": 128000,
+      "timing_sha256": "4f785403e52a887f7db2df3977ffb805262eed75b62514a7ba1f790c3ec8dfc7",
+      "timing_bytes": 2413,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.3,
+        "control": 0.17777777777777778,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=268",
+      "verified_utc": "2026-10-26T21:44:30.780004+00:00"
+    },
+    "101": {
+      "sha256": "8e5a55fac0e55e588a16a8083288e5b09f367a2dda691ee77eb27d6e1c66daed",
+      "bytes": 936002,
+      "etag": "\"526fdb8814e411461ebfa8cfd48d30c9\"",
+      "seconds": 58.070189,
+      "bitrate": 128000,
+      "timing_sha256": "35ba551c890dbb74f2fe9fabcdeb9efa659fb06e43344ffa1bda7067c5aa8328",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6402777777777777,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=268",
+      "verified_utc": "2026-10-26T21:44:31.797010+00:00"
+    },
+    "102": {
+      "sha256": "efa5b3fe459b99893e1ee320b5f089da3092984df2580cefc997633fe6da8491",
+      "bytes": 855755,
+      "etag": "\"e480d16f12b709a7b46f93174e9d8d2f\"",
+      "seconds": 53.054689,
+      "bitrate": 128000,
+      "timing_sha256": "dc6cb763768b7eb14494af72be93636d600b8e1c1973bd289ed7cac1ab82df0d",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=268",
+      "verified_utc": "2026-10-26T21:44:32.819763+00:00"
+    },
+    "103": {
+      "sha256": "1af933eff1fadc07488359b25001a0a75316636b5882fc1c3797d6b7b0e72d4f",
+      "bytes": 327864,
+      "etag": "\"eeffeca10bdb540299f6bddfcc4acacc\"",
+      "seconds": 20.062,
+      "bitrate": 128000,
+      "timing_sha256": "0d5be0d4febfc8b95d5d5b3935b16b3478869f8f0da033ffed04a5b57a14d1c8",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=268",
+      "verified_utc": "2026-10-26T21:44:33.723597+00:00"
+    },
+    "104": {
+      "sha256": "d13b29448a76206bcfc420f686df5658b9f7faa84336da542c3dee8dd63c90df",
+      "bytes": 696091,
+      "etag": "\"96881f2b2bdb2b444b45c594df4f72d3\"",
+      "seconds": 43.075878,
+      "bitrate": 128000,
+      "timing_sha256": "b342b291a5d391a54bf4455ec7b3388d8caca4e3415703fe4b1f548deb0461c6",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.4642857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=268",
+      "verified_utc": "2026-10-26T21:44:34.652452+00:00"
+    },
+    "105": {
+      "sha256": "fe475580538a66fb9f83029299cf0106edce964fa6dfb2cade208711f2e20ccd",
+      "bytes": 584072,
+      "etag": "\"ccd3701cb43d06e65b7d8563d5fed783\"",
+      "seconds": 36.075067,
+      "bitrate": 128000,
+      "timing_sha256": "d66370f08e2efd0421c0dd088d592fc958a8f03eb7c072ca4b4da53b838d8c24",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6041666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=268",
+      "verified_utc": "2026-10-26T21:44:35.671856+00:00"
+    },
+    "106": {
+      "sha256": "ab4eca1ad86ef77229b9a8bb82501a46fe8dabb9bf4230ef0a167d664685198b",
+      "bytes": 487941,
+      "etag": "\"28df364210569b9877d18ad1201b7aeb\"",
+      "seconds": 30.066938,
+      "bitrate": 128000,
+      "timing_sha256": "e35d79f7d20c6782c762b731a030956c3d3cd87aabecc5226432f8b474f0804a",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=268",
+      "verified_utc": "2026-10-26T21:44:36.598582+00:00"
+    },
+    "107": {
+      "sha256": "ee72c9843140bf049555e4fd8d29e6064bd488aa92cf97b14b96a894e6779082",
+      "bytes": 711974,
+      "etag": "\"87ce514997b0dd23591a859f99e4de22\"",
+      "seconds": 44.068567,
+      "bitrate": 128000,
+      "timing_sha256": "b18ad8a63f02f3a7e89d541b2c2541bdbc0106c0512a52d96e6af04e70829b64",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.7416666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=268",
+      "verified_utc": "2026-10-26T21:44:37.567012+00:00"
+    },
+    "108": {
+      "sha256": "18c0761a5e800dcc0ae27aec37b9c02dab4f85e39eda5c65746167ab0afaa130",
+      "bytes": 311987,
+      "etag": "\"3bc86394fd86ec17ea8e3470c38f9f46\"",
+      "seconds": 19.069378,
+      "bitrate": 128000,
+      "timing_sha256": "38f7f2faad13bfaddcd4d51be6e8fe11d7ee32a00e80dc5fe7b9deaf7373a5dd",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=268",
+      "verified_utc": "2026-10-26T21:44:38.507267+00:00"
+    },
+    "109": {
+      "sha256": "d3e540578d84021704af5fab0af347aac7e5a5da4c58683a1db58b867cf85127",
+      "bytes": 760043,
+      "etag": "\"be0c25fc28ba7eeb204900d639a25cbb\"",
+      "seconds": 47.072625,
+      "bitrate": 128000,
+      "timing_sha256": "2932e52695264b9d8b9a4d6e743fde21aed2f580aa4c95d51d146683b8a7c89e",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.3625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=268",
+      "verified_utc": "2026-10-26T21:44:39.485038+00:00"
+    },
+    "110": {
+      "sha256": "64c32966dd550c50926a3c088648579b5b15be295e644b587b4b2992abe451e8",
+      "bytes": 455760,
+      "etag": "\"f24c90f5c6fa3816a83361baf66ef609\"",
+      "seconds": 28.0555,
+      "bitrate": 128000,
+      "timing_sha256": "9751e25ae20b55cbd086cb59173bdde95aae6ceaea7c7dd528e0641906cb902f",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=268",
+      "verified_utc": "2026-10-26T21:44:40.448519+00:00"
+    },
+    "111": {
+      "sha256": "d94e09d6800963bd504099dfd9bdb3e7e5ba295a7f25af4ef876a01b54b1033e",
+      "bytes": 487944,
+      "etag": "\"9c6d758dc0765617a8d1f8239c7cf7a8\"",
+      "seconds": 30.066938,
+      "bitrate": 128000,
+      "timing_sha256": "80e02cea468d09dfea9459b18924bb78973faebddb2d650e30be784d9535a6fb",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=268",
+      "verified_utc": "2026-10-26T21:44:41.404120+00:00"
+    },
+    "112": {
+      "sha256": "584a6de5623ae6a117a09b99ef7c3256c651479c83ea7cc31dd21264d06fa211",
+      "bytes": 296105,
+      "etag": "\"62e20f5180145c69d51a9e817839a896\"",
+      "seconds": 18.076689,
+      "bitrate": 128000,
+      "timing_sha256": "36a1bf7bf276f739d0b41f7f99e7c5761a752b54f3b87a66e2d0349fe5f1b013",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.7916666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=268",
+      "verified_utc": "2026-10-26T21:44:42.301348+00:00"
+    },
+    "113": {
+      "sha256": "09be00b7c895f7fac4c37725dd5dab1f7a9841666bb28e51da0ebe50f8190b2e",
+      "bytes": 455761,
+      "etag": "\"9e54a3e49fdd6d5045f215db60e56cce\"",
+      "seconds": 28.0555,
+      "bitrate": 128000,
+      "timing_sha256": "fd5ddc8f4efa55ebf2ba5f6485c540faae34d53b6e4bff548f26fcdf2463d2cc",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.5625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=268",
+      "verified_utc": "2026-10-26T21:44:43.215512+00:00"
+    },
+    "114": {
+      "sha256": "f4c0b28bf776bbe2b092a2e8a26a9759ad787d68445ee1f646fd5947e29a05fd",
+      "bytes": 663902,
+      "etag": "\"d6e60e815d2fde131fcf0ce40078c8ab\"",
+      "seconds": 41.064438,
+      "bitrate": 128000,
+      "timing_sha256": "19e27fa3145f6bcdab20046a2e1ebf34a07490e58cee879568c96356a06b3e72",
+      "timing_bytes": 1418,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=268",
+      "verified_utc": "2026-10-26T21:44:44.157421+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

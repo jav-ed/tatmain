@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What the system's own backup (Android 11 and older, and Android 12 and newer for a cable transfer) leaves out: the app's folder on shared
+  storage, where the recitations live (hundreds of MB, reinstalled with install_audio.py or later by the downloads) and the downloads themselves
+  (Downloads/, files that the reader can fetch again from where they are published). Everything else, the settings
+  file and the database of the reader's own data (databases/personal.db), is backed up as the system does by default. See the privacy page.
+  Scheduled calendar metadata (calendar_notices.xml) is also rebuilt from choices and excluded.
+  The calls to prayer that are set (call_notices.xml) are left out too: alarms set on one phone mean nothing on another, and the app sets them again when it is opened.
+-->
+<full-backup-content>
+    <exclude domain="external" path="." />
+    <exclude domain="sharedpref" path="call_notices.xml" />
+    <exclude domain="sharedpref" path="calendar_notices.xml" />
+</full-backup-content>

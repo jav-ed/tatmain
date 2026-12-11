@@ -1,0 +1,36 @@
+{
+  "model": "@cf/openai/whisper-large-v3-turbo",
+  "source": {
+    "sha256": "ab636c59ca4202c43f6dea09324684c769d5f2687b5f68c71397ec649301da27",
+    "bytes": 1920330,
+    "frames": 960000,
+    "sample_rate": 16000,
+    "duration_seconds": 60.0
+  },
+  "rights_reference": "https://www.mp3quran.net/eng/privacy",
+  "created_utc": "2026-10-27T21:32:25.883685+00:00",
+  "hosted_weight_version": "not exposed/pinned by this probe",
+  "maximum_audio_seconds": 180,
+  "comparison_mode": "anchors",
+  "estimated_model_cost_usd": 0.000513,
+  "rate_checked": "2026-10-27",
+  "network_requested": true,
+  "settings": {
+    "task": "transcribe",
+    "language": "ar",
+    "vad_filter": false,
+    "condition_on_previous_text": false,
+    "beam_size": 5
+  },
+  "scope": "unreviewed observations and optional exact reference matching; no app import",
+  "prepared_recording": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1/005.mp3",
+    "sha256": "52f106b9090db0e3aaadcb0275e2ef25b1b66f2bb4c2b9c881823ac1c924a086",
+    "bytes": 67164895
+  },
+  "reference_source": {
+    "path": "Text/Tanzil/quran-simple-clean.txt",
+    "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+    "bytes": 781176
+  }
+}

@@ -1,0 +1,880 @@
+{
+ "schema": 2,
+ "purpose": "qud-times-of-our-voices",
+ "voices": {
+  "mp3quran.112": {
+   "recitation": "mohammed_siddiq_al_minshawi_mp3quran",
+   "addresses": "ff3694242898c9d4099638e791a953fc4d147cafceff4d6a2ba5fedb14ed2af7",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.30": {
+   "recitation": "saad_al_ghamdi_mp3quran",
+   "addresses": "1cc2d5288c531ebf08784024abd5870b5c9cb24bb93bdfe2fd178df63e7f5c53",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.62": {
+   "recitation": "abdullah_al_juhani_mp3quran",
+   "addresses": "6b2fe1697aefa9ddfbb017925af1588de3465e8e60a9632d093b98db96acefed",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.92": {
+   "recitation": "yasser_al_dosari_tarteel",
+   "addresses": "068db7e75c8ed1415fffd617162a528efca3ba6b4afc8eb5c74a4b20b1d85167",
+   "not_taken": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78
+   ],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.245": {
+   "recitation": "mansour_al_salemi_mp3quran",
+   "addresses": "5d41b9abcc3756cafa2c964f7b53278115cbcdb8e9922420e63f83d6e91c6395",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.250": {
+   "recitation": "mohammed_al_bukheet_mp3quran",
+   "addresses": "5c68ba760ec6cbe98245e47f4a6d613f2144a82adb090d7465a32d434ebf86db",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.49": {
+   "recitation": "abdulbari_ath_thubaity_mp3quran",
+   "addresses": "5c49d0fc01cdb5516323df864d0283e3d4ee09604f8be4181776d6b7898051e5",
+   "not_taken": [
+    16
+   ],
+   "faulty": [
+    16
+   ],
+   "heard": []
+  },
+  "mp3quran.55": {
+   "recitation": "abdulaziz_al_ahmed_mp3quran",
+   "addresses": "1de5bef194d63bcd5e13de39ed1f442eb4d7a8177124fbafa0025895cf67e798",
+   "not_taken": [
+    55
+   ],
+   "faulty": [
+    55
+   ],
+   "heard": []
+  },
+  "mp3quran.282": {
+   "recitation": "abdulaziz_al_turki_mp3quran",
+   "addresses": "06aa70fa5d70216c45287b33d150cf190ae2738d98b3b27f4d22f8cb5e12b60e",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.56": {
+   "recitation": "abdulaziz_az_zahrani_mp3quran",
+   "addresses": "16ac8e9c026e07d7c59680e76e74fc2b99eb1bf0beff6e6d0d0a5a805a739e26",
+   "not_taken": [
+    69
+   ],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.50": {
+   "recitation": "abdulbari_mohammed_mp3quran",
+   "addresses": "e9530895ed1d5520b9326dc23a41e0240f037db8e516aee47ebb66a263c3f853",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.70": {
+   "recitation": "abdulhadi_kanakeri_mp3quran",
+   "addresses": "da54ffb763239a92632250d902210c6ba11dfad38a8ded8fdbdcff2c93b50e5a",
+   "not_taken": [
+    45
+   ],
+   "faulty": [
+    45
+   ],
+   "heard": []
+  },
+  "mp3quran.244": {
+   "recitation": "abdullah_al_khalaf_mp3quran",
+   "addresses": "b803d4a645ff3d4da79ae75fcbe46fe50c66e23eafe422eb4918b07c61c400d3",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.243": {
+   "recitation": "abdullah_al_mousa_mp3quran",
+   "addresses": "feabb70aaebdfad3a057117d068a15e540fe0751571232f1ce0625882d39a621",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.60": {
+   "recitation": "abdullah_basfar_qdc",
+   "addresses": "79abba3dcbce4837161003bedd965857ea1ec92e0a2925c8849cd61a1c24b265",
+   "not_taken": [
+    14
+   ],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.66": {
+   "recitation": "abdulmohsin_al_harthy_mp3quran",
+   "addresses": "76edc86106dfeefd7ac09b4258410a06884cf6e65b96f3cd215577b1643485d8",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.236": {
+   "recitation": "abdulrahman_al_majed_mp3quran",
+   "addresses": "566a66922b15aa76f08e920cb45882fdabf7178092e98609867ea17ef2ed317f",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.225": {
+   "recitation": "abdulrahman_al_oosi_mp3quran",
+   "addresses": "fabc6ba31d58e25f4b556b0f1c5f3bebe120e61ca2e5149fd5ad39d663c66906",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.71": {
+   "recitation": "abdulwadood_haneef_mp3quran",
+   "addresses": "f95e127e80394d9e3f5a7f8d6c5744f733c82662f944ca6d3d92eb0c7a429a01",
+   "not_taken": [
+    29,
+    75
+   ],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.72": {
+   "recitation": "abdulwali_al_arkani_mp3quran",
+   "addresses": "148391fd0d0b5c605fe596e96a7d54af0fb03607a43758dea356222e940a8d84",
+   "not_taken": [
+    1
+   ],
+   "faulty": [
+    1
+   ],
+   "heard": []
+  },
+  "mp3quran.48": {
+   "recitation": "adel_rayan_mp3quran",
+   "addresses": "e649ad9fba3b78fb8efde361c5ea2fdc5f1393f0a038b6d350ef48b1aa0e5530",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.259": {
+   "recitation": "ahmed_al_nufais_mp3quran",
+   "addresses": "000ee224bb4a99d347d6bfb8803577cb531773d47e654142794bb43037006ef0",
+   "not_taken": [
+    1,
+    30
+   ],
+   "faulty": [
+    1,
+    30
+   ],
+   "heard": []
+  },
+  "mp3quran.6": {
+   "recitation": "ahmed_al_hawashi_mp3quran",
+   "addresses": "749a7b396030c332e8f9232764755852d945bd105a6cb26c2ebd9c5ddc3064d3",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.289": {
+   "recitation": "ahmed_issa_al_maasaraawi_mp3quran",
+   "addresses": "a79977d43c7dda66f973411d49a680516100c1e3d8bca513eae97aba2404dd87",
+   "not_taken": [
+    7,
+    41
+   ],
+   "faulty": [
+    7,
+    41
+   ],
+   "heard": []
+  },
+  "mp3quran.9": {
+   "recitation": "ahmed_nuayna_qdc",
+   "addresses": "8fd71d3f7307463e89058def1485fd8e508ae1ae63b74c715e85c5b67ba39a4a",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.8": {
+   "recitation": "ahmed_saber_mp3quran",
+   "addresses": "05b44140e09600edb0ec589ddae7468f5b5e3a2412cc81d151c7ba499c06ad5e",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.256": {
+   "recitation": "ahmed_shaheen_mp3quran",
+   "addresses": "30df2614421ebd30e201f550cbdc73680305d5b5b1c5101649941d21349090f0",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.201": {
+   "recitation": "ahmed_khader_al_trabulsi_mp3quran",
+   "addresses": "1766aaf10ae665ca4e994ae1476a79add84d7709904d87ca8983b116db559066",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.10": {
+   "recitation": "akram_al_alaqmi_qdc",
+   "addresses": "b511e7625d55b364ab01fe39b475ae13b71f2d7d585a2ee647b7ecf53222103c",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.77": {
+   "recitation": "ali_hajjaj_al_souasi_qdc",
+   "addresses": "574d87cc314845c5010a05a94ba353546b14b68cde44929c080d805773710974",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.76": {
+   "recitation": "abdullah_ali_jabir_mp3quran",
+   "addresses": "11c512d7c84478b0e536664397398a9253eafd4d1cd4878a8e6b0eb0a7f00c47",
+   "not_taken": [
+    69
+   ],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.13": {
+   "recitation": "alzain_mohammed_ahmed_mp3quran",
+   "addresses": "5aed2f9888c1de9cc22adc3cd0d2b294acae07dd72038f68449da96ad260f8fa",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.314": {
+   "recitation": "anas_al_emadi_mp3quran",
+   "addresses": "3567bd5b4d5d7fd7596e321994da70a1523b162ade2a1ca51574c308518db440",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.25": {
+   "recitation": "dawood_hamza_mp3quran",
+   "addresses": "2de149d0fbc60ed3d216e6ae8e8822608fafa0b8b276b194b9f053d70b8892a0",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.78": {
+   "recitation": "imad_zuhair_hafez_mp3quran",
+   "addresses": "30fcc1888cdd1eb0f75f0995cd7797333183603a17e295cded70f8bdb9af8035",
+   "not_taken": [
+    2,
+    36
+   ],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.81": {
+   "recitation": "fares_abbad_mp3quran",
+   "addresses": "fff7c3e0e48cbddd513229020a1e72c8beb637e8e84652c000a4600eb59ac8f9",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.89": {
+   "recitation": "hani_al_rifai_mp3quran",
+   "addresses": "f167a054c4cdaf984ac200fa5db3f3353362772c3cd13a9358a91a4443bfa566",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.10905": {
+   "recitation": "hassan_al_daghriri_mp3quran",
+   "addresses": "b7b224848eaf81d4403adbe56e7530e32e51a4afd93af4f54bbf8503edb90f68",
+   "not_taken": [
+    5
+   ],
+   "faulty": [
+    5
+   ],
+   "heard": []
+  },
+  "mp3quran.3": {
+   "recitation": "ibrahim_al_asiri_mp3quran",
+   "addresses": "90c3fb6482c26db146a300cdf8156d2cae0273acafc95bd15bbadf49ab810159",
+   "not_taken": [
+    2,
+    7,
+    46
+   ],
+   "faulty": [
+    2,
+    7,
+    46
+   ],
+   "heard": []
+  },
+  "mp3quran.232": {
+   "recitation": "ibrahim_aldosari_mp3quran",
+   "addresses": "d1688ab7734e20350b903b6d409655b8a7df267dcc51668744b9a6e0c2ec213d",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.12": {
+   "recitation": "idrees_abkar_mp3quran",
+   "addresses": "cbaa430e7e92967883382704854ede233ec5f5cca029bba8e1cf76d0239cce8d",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.303": {
+   "recitation": "issa_omar_sanankoua_mp3quran",
+   "addresses": "719e27d1127147aa26ad020b332f5e87d6a55eebb130d548e6933d967fccec20",
+   "not_taken": [
+    1
+   ],
+   "faulty": [
+    1
+   ],
+   "heard": []
+  },
+  "mp3quran.181": {
+   "recitation": "jamaan_al_osaimi_mp3quran",
+   "addresses": "11a5e1a24e05b86157c68f8862d4d0e228a46cebc5d53983c424741565865fb9",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.21": {
+   "recitation": "khalid_al_qahtani_mp3quran",
+   "addresses": "01c57bdacec7d156002f65468f0bae9307ab5ed62388119cb4a82cb229c7366c",
+   "not_taken": [
+    1,
+    28
+   ],
+   "faulty": [
+    1,
+    28
+   ],
+   "heard": []
+  },
+  "mp3quran.22": {
+   "recitation": "khalid_abdulkafi_mp3quran",
+   "addresses": "30f445e3ae569ca96acbb8fca90bb4fff9e9db5ab350326340aab1024aea9036",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.20": {
+   "recitation": "khalid_al_jaleel_mp3quran",
+   "addresses": "1dbf644ae7bd8bf832807dd52a17bbaacba9a99aff665cfa199d37d134cb8f46",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.295": {
+   "recitation": "khalid_mohammadi_mp3quran",
+   "addresses": "1380f77ca487aa1ca854b1aaa1fde2d2a5a0fd400717990338984ef5dcf80a30",
+   "not_taken": [
+    26
+   ],
+   "faulty": [
+    26
+   ],
+   "heard": []
+  },
+  "mp3quran.229": {
+   "recitation": "mohammed_khalil_al_qari_mp3quran",
+   "addresses": "b1f6aa7ef2891a6a23351b035fabc5ba09f2338713f4082526f7d79a76e64cdc",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.198": {
+   "recitation": "mohammed_rashad_al_sharif_mp3quran",
+   "addresses": "9db0881fa84901e68b993d6e11b47374a7df4435580aaa9009342383bd1253dd",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.110": {
+   "recitation": "mohammed_saleh_alim_shah_mp3quran",
+   "addresses": "96f939bbc336b44b823c6fe9b001fc8905c97574b86f424736e12178215f36a2",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.340": {
+   "recitation": "mohammed_burhaji_mp3quran",
+   "addresses": "baf317f87268eb2c8c322537f727c9f139990f223977339647576d516906ac77",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.87": {
+   "recitation": "nabil_al_rifai_mp3quran",
+   "addresses": "1e70f9234265766540307a88308d7cfc39c8cde25d044adac73afd156936fbf6",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.88": {
+   "recitation": "neamah_al_hassan_mp3quran",
+   "addresses": "636f57e39fb5fd0b610a8fc83355978e7131c3227e2ba70caa61122f756c148b",
+   "not_taken": [
+    4,
+    5,
+    6,
+    7,
+    9
+   ],
+   "faulty": [
+    4,
+    5,
+    6,
+    7,
+    9
+   ],
+   "heard": []
+  },
+  "mp3quran.268": {
+   "recitation": "peshawa_qadir_al_kurdi_mp3quran",
+   "addresses": "b757f6eb5aec52d771ba7f482cc1d60f107e2ac92d3517c6b4eb5a5baaf09449",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.39": {
+   "recitation": "saber_abdulhakam_mp3quran",
+   "addresses": "0b331de7f6319b9cab004ad099528f107f48b9c32899144aaa29b63226003faf",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.43": {
+   "recitation": "salah_al_budair_mp3quran",
+   "addresses": "6155eefa75022466b6f3c1c765b3a55326e698d80bff73694e7379849f7e0cef",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.44": {
+   "recitation": "salah_alhashim_mp3quran",
+   "addresses": "bda7e5f487cce691605f589d188cd5fd3a062f9cd7cd854a015b0df1d4744549",
+   "not_taken": [
+    98
+   ],
+   "faulty": [
+    98
+   ],
+   "heard": []
+  },
+  "mp3quran.42": {
+   "recitation": "saleh_al_habdan_mp3quran",
+   "addresses": "c47e874120e42405e04393f139a56d560243b06a5c29c2c46c8e0e0c17afac49",
+   "not_taken": [
+    10
+   ],
+   "faulty": [
+    10
+   ],
+   "heard": []
+  },
+  "mp3quran.40": {
+   "recitation": "saleh_al_sahood_mp3quran",
+   "addresses": "87427f52f7faed77c63fee4abae4f9844c7a21f7cbd993ca8a79344587a514ae",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.300": {
+   "recitation": "saleh_al_shamrani_mp3quran",
+   "addresses": "dbf2cf47fa5070404c65ae3207a8b0004e1e79e513430e00d85b531dd289b01b",
+   "not_taken": [
+    6,
+    8,
+    9,
+    13,
+    20,
+    43,
+    79
+   ],
+   "faulty": [
+    6,
+    8,
+    9,
+    13,
+    20,
+    43,
+    79
+   ],
+   "heard": []
+  },
+  "mp3quran.294": {
+   "recitation": "sayed_ahmed_hashemi_mp3quran",
+   "addresses": "c968ef762b2a96220395f1cab48eae8717db1c258079ee57834aeb7a9bbfe487",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.38": {
+   "recitation": "shirazad_taher_mp3quran",
+   "addresses": "c84c537ed11712b5d8e009a7bf3a2bc91337cbddf9d3b43e3beda1cdd97db0a1",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.46": {
+   "recitation": "salah_bukhatir_mp3quran",
+   "addresses": "9208314f1830c5797d6d6725382bc4d3ecb8ae23c67dd1f854aaf6e2b25af8c5",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.17": {
+   "recitation": "tawfiq_as_sayegh_mp3quran",
+   "addresses": "e98894f2481a1ad6f848bbedba475b063a56f912fca2e3518f72f3d5a4000258",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.219": {
+   "recitation": "wadie_al_yamani_tvquran",
+   "addresses": "b2f55436ab2c74606f3c1d53dac2087f7f0de966911de3dc78a24b3e1a88ff6f",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.193": {
+   "recitation": "yusuf_bin_noah_ahmed_tvquran",
+   "addresses": "bbbc6dd35c6f2c5a42cf4e9d975305797f9909c4651dbf48273982a171b07769",
+   "not_taken": [
+    1,
+    3,
+    4,
+    38,
+    44,
+    114
+   ],
+   "faulty": [
+    38,
+    44
+   ],
+   "heard": []
+  },
+  "mp3quran.10913": {
+   "recitation": "abdulrahman_al_badr_mp3quran",
+   "addresses": "2cf9a08dd392b9d06ecdfbe417cef8215685b2da50cae7901f0c562128b49e39",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.33": {
+   "recitation": "zaki_daghistani_mp3quran",
+   "addresses": "11bbf04677a70502405f7419968822f309a18858cd1f0a159c62526d3fae64d9",
+   "not_taken": [
+    1,
+    3
+   ],
+   "faulty": [
+    1,
+    3
+   ],
+   "heard": []
+  },
+  "mp3quran.10915": {
+   "recitation": "abdulbadi_ghailan_mp3quran",
+   "addresses": "7319f2926fe0a6ad1785af1a8cb7c11d41db3a99cbf4cbae07f782818aee5507",
+   "not_taken": [
+    2,
+    3,
+    5,
+    16,
+    22,
+    23,
+    26,
+    37,
+    39
+   ],
+   "faulty": [
+    5
+   ],
+   "heard": []
+  },
+  "mp3quran.136": {
+   "recitation": "abdulelah_bin_aoun_mp3quran",
+   "addresses": "203a63fb2084161cbd8dd37a134014db52bfc35201f241980aa6cd69e7795b47",
+   "not_taken": [
+    5,
+    22,
+    24
+   ],
+   "faulty": [
+    5,
+    22,
+    24
+   ],
+   "heard": []
+  },
+  "mp3quran.316": {
+   "recitation": "abdulkareem_al_hazmi_mp3quran",
+   "addresses": "f86ec53b471f67964dc5b4c8d912d3d0b2ea7eb3b337990295b6a06c31d59e34",
+   "not_taken": [
+    2,
+    4,
+    6
+   ],
+   "faulty": [
+    2,
+    4,
+    6
+   ],
+   "heard": []
+  },
+  "mp3quran.284": {
+   "recitation": "abdullah_abdal_mp3quran",
+   "addresses": "8e9727495deaa9264a1a2c76a4f87425b1a1789e9398a1863fe15a06b1ad3746",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.202": {
+   "recitation": "abdullah_al_kandari_mp3quran",
+   "addresses": "0cb858cb5b9844d89de4f6126a84f09d802c58cf87e35f0e26e4abc219da2fc8",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.10914": {
+   "recitation": "abdullah_al_qarafi_mp3quran",
+   "addresses": "59b870e5adb0dc1c92baff4018bf927f25a41c12bf3cb517fab5b4528492a068",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.267": {
+   "recitation": "abdullah_kamel_way2quran",
+   "addresses": "9e87a92f6ecf5aed0671764072dd343f3ea55cc60fd1204655818ed4f12141b6",
+   "not_taken": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    25,
+    28,
+    29,
+    30,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    51,
+    52,
+    53,
+    54,
+    55,
+    57,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    73,
+    77,
+    78,
+    79,
+    80,
+    81,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.302": {
+   "recitation": "abdulrahman_al_shahat_mp3quran",
+   "addresses": "279cba0731234816df5b6147dcbe96366f4f5a9211d337af8c4427d27d81c654",
+   "not_taken": [
+    9,
+    30
+   ],
+   "faulty": [
+    9,
+    30
+   ],
+   "heard": []
+  },
+  "mp3quran.252": {
+   "recitation": "ahmed_al_swailem_mp3quran",
+   "addresses": "d5a111d00ae74ab20fe88017cb11c1c0a1d68ba9b5251a7ccf18f1af0dc1e238",
+   "not_taken": [],
+   "faulty": [],
+   "heard": []
+  },
+  "mp3quran.102": {
+   "recitation": "maher_al_muaiqly_mp3quran",
+   "addresses": "3c59c6e648d2f48c8a73f5e93a4a6c841911b1c097adad48d1cf658cf5dba692",
+   "not_taken": [],
+   "faulty": [],
+   "heard": [
+    "4:92"
+   ]
+  }
+ }
+}

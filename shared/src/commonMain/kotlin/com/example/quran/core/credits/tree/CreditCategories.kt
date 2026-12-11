@@ -1,0 +1,63 @@
+package com.example.quran.core.credits.tree
+
+import com.example.quran.core.credits.AYAH_TIMES_CREDIT
+import com.example.quran.core.credits.CreditInventory
+import com.example.quran.core.credits.CreditSection
+import com.example.quran.core.download.model.joinedWithAnd
+import com.example.quran.core.model.plural
+
+/**
+ * The seven kinds of the hub, in the order the reader sees them. Every section of the inventory has to get a place here: a section that is not placed stops the tree, so a new source
+ * can never be left off the page by forgetting it. The words of the hub are ours and typed here once; the counts are counted.
+ */
+internal fun creditCategories(inventory: CreditInventory, reciters: List<ReciterCredit>): List<CreditCategory> {
+    val sections = Sections(inventory)
+    val withPhotographs = reciters.filter { it.photographs.isNotEmpty() }
+    val photographSection = sections.take("reciter-pictures")
+    val adhan = sections.take("adhan")
+    // The recitations are credited on the page of each reciter (their voice comes from the same AudioSource facts the inventory reads), so this section is placed without being shown.
+    // Only the source of the ayah times has a block of its own above the list, because it gave the times and no recording.
+    val times = sections.take("recitations").entries.filter { it.id == AYAH_TIMES_CREDIT }.map { CreditBlock(it, inventory.thanks(it)) }
+    val categories = listOf(
+        CreditCategory("text", "Quran text", "The Arabic text and the translations", null, listOf(sections.blocks("text"))),
+        CreditCategory(
+            "recitations", "Recitations", "${plural(reciters.size, "reciter", "reciters")}, and where the recordings come from",
+            "Thank you to the reciters, and to the sources that share the recordings: ${reciters.flatMap { it.sources }.distinct().map { it.displayName }.joinedWithAnd()}.",
+            (if (times.isEmpty()) emptyList() else listOf(CreditPart.Blocks("Ayah times", times))) + CreditPart.ReciterList(if (times.isEmpty()) null else "Reciters", reciters),
+        ),
+        CreditCategory(
+            "photographs", "Photographs", plural(withPhotographs.size, "reciter", "reciters"), photographSection.intro,
+            listOf(CreditPart.ReciterList(null, withPhotographs, ReciterCaption.Photographs, note = markWords(reciters.size - withPhotographs.size), address = photographSection.address)),
+        ),
+        CreditCategory("adhan", "Adhan voices", plural(adhan.entries.size, "voice", "voices"), null, listOf(sections.blocks(adhan))),
+        CreditCategory("fonts", "Fonts", "The fonts of the Quran text and the Urdu translation", null, listOf(sections.blocks("fonts"))),
+        CreditCategory("prayer", "Prayer times", "How they are worked out, and the places", null, listOf(sections.blocks("prayer"))),
+        CreditCategory("software", "Software and icons", "The libraries, and the Lucide icons", null, listOf(sections.blocks("software"))),
+    )
+    sections.requireAllPlaced()
+    return categories
+}
+
+/** The line under the list of photographs: honest about the reciters that show their mark instead. Nothing to say when every reciter has one. */
+private fun markWords(marked: Int): String? = when (marked) {
+    0 -> null
+    1 -> "1 more reciter shows a mark instead of a photograph."
+    else -> "$marked more reciters show a mark instead of a photograph."
+}
+
+/** Reads the sections of the inventory by id and remembers which were placed. */
+private class Sections(private val inventory: CreditInventory) {
+    private val byId = inventory.sections.associateBy { it.id }
+    private val placed = mutableSetOf<String>()
+
+    fun take(id: String): CreditSection {
+        placed += id
+        return checkNotNull(byId[id]) { "The credit inventory has no section '$id'. The photographs and the adhan voices must be loaded before the credits tree is built." }
+    }
+
+    fun blocks(id: String, label: String? = null) = blocks(take(id), label)
+
+    fun blocks(section: CreditSection, label: String? = null) = CreditPart.Blocks(label, section.entries.map { CreditBlock(it, inventory.thanks(it)) })
+
+    fun requireAllPlaced() = require(placed == byId.keys) { "Credit sections without a place in the credits tree: ${byId.keys - placed}. Give each one a kind in CreditCategories.kt." }
+}

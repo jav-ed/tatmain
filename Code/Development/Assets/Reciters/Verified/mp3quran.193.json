@@ -1,0 +1,2167 @@
+{
+  "source": {
+    "person_id": 193,
+    "id": "mp3quran.193",
+    "name": "Yousef Bin Noah Ahmad",
+    "moshaf_id": 193,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/",
+    "timing_id": 193,
+    "folder": "mp3quran-193"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "6558ecbe6955140ca353d31040c9ddd4e49a0e7b28d982f934d3baa6fcdb9d6b",
+      "bytes": 657039,
+      "etag": "\"0b4f53024cfcb077c6867aec1a7c6abf\"",
+      "seconds": 40.6465,
+      "bitrate": 128000,
+      "timing_sha256": "4505ffc15f271576127173247b7a7278ecc132d88b0158dd666852a6bd81e0bb",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=193",
+      "verified_utc": "2026-10-26T23:17:11.331002+00:00"
+    },
+    "2": {
+      "sha256": "67063dccbd8534615a72cc88ab0e418581d55232e52de104dbe8014356d9f697",
+      "bytes": 98156050,
+      "etag": "\"fea22d3cad49f5787a97d7b82371b1c4\"",
+      "seconds": 6134.334689,
+      "bitrate": 128000,
+      "timing_sha256": "cc01d5f210d98d85922835de4e4714e403e14b8b8b7968c4bd5dd79e4ab5c80b",
+      "timing_bytes": 72051,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.8631578947368421,
+        "control": 0.2649122807017544,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=193",
+      "verified_utc": "2026-10-26T23:17:24.701295+00:00"
+    },
+    "3": {
+      "sha256": "3209d5a6b7daa66b8676ffd8b4da63eb3f8a35d49406fdda0a17fa8f0299126e",
+      "bytes": 51389023,
+      "etag": "\"a46c713af7c318350829bae98e09d5dc\"",
+      "seconds": 3207.941224,
+      "bitrate": 128000,
+      "timing_sha256": "3c191d2fde22fa575b621e4e3dfffa4139dd346cdfb200c763358667f8f62d94",
+      "timing_bytes": 50213,
+      "timing_rejected": "Last timing does not fit recording length: gap=688.521s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=193",
+      "verified_utc": "2026-10-26T23:17:32.140674+00:00"
+    },
+    "4": {
+      "sha256": "d8dc1baffc529248ef94647fbe26df0dfecb0412c0543cf7f841454e4bab3dfa",
+      "bytes": 57087735,
+      "etag": "\"0bdda5f5b1ce6a292ce7d7ae32c49512\"",
+      "seconds": 3563.755102,
+      "bitrate": 128000,
+      "timing_sha256": "72affaea8daaff0e74e26695ebbdfe7e37f0246a8d082595602c96f0aa9f7eb8",
+      "timing_bytes": 44335,
+      "timing_rejected": "Last timing does not fit recording length: gap=740.995s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=193",
+      "verified_utc": "2026-10-26T23:17:40.486766+00:00"
+    },
+    "5": {
+      "sha256": "fac80e21544bd52c878c632b052c948a8efb4cf5973234c7f8be84f536efc981",
+      "bytes": 33094647,
+      "etag": "\"7eac5594295cea1dbad6aeb20959c61c\"",
+      "seconds": 2757.12,
+      "bitrate": 96000,
+      "timing_sha256": "276bd09afb81fa14759bbfdb5686c48eabc4481f0b55368059be4e65843e090f",
+      "timing_bytes": 30266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9915966386554622,
+        "control": 0.2773109243697479,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=193",
+      "verified_utc": "2026-10-26T23:17:45.383824+00:00"
+    },
+    "6": {
+      "sha256": "8ce134b6e36fd26bbdf0a80edab2887ce4eb4523849eb6fd12d6a5cdc142f195",
+      "bytes": 35215575,
+      "etag": "\"48c2b99d1ebc4055a4b806c47325a740\"",
+      "seconds": 2934.0735,
+      "bitrate": 96000,
+      "timing_sha256": "38e37a231d64741ced511b050a9fb48ab75734fe118a5273a659b2a1cdd03002",
+      "timing_bytes": 41478,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9146341463414634,
+        "control": 0.2530487804878049,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=193",
+      "verified_utc": "2026-10-26T23:17:50.604611+00:00"
+    },
+    "7": {
+      "sha256": "fce2df680da60135aa5de1b568d596b699790bf3b538835e57e34b8624f4bcad",
+      "bytes": 38880345,
+      "etag": "\"9504ec4c8f80456d0a2bf0ed0f23da42\"",
+      "seconds": 3239.471,
+      "bitrate": 96000,
+      "timing_sha256": "8a773be470768bd1e139b50af1d6f492ddc04fd9caa53f76a65c02a64e76d857",
+      "timing_bytes": 51371,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9463414634146341,
+        "control": 0.30853658536585366,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=193",
+      "verified_utc": "2026-10-26T23:17:56.264021+00:00"
+    },
+    "8": {
+      "sha256": "16f0649ae2bdc8e0156fb8649cc95c0aa3e7c91a43a52ff651c71b53f473b67b",
+      "bytes": 16806458,
+      "etag": "\"077a61b3fb9388bec03a81c3ab3e9b81\"",
+      "seconds": 1399.980422,
+      "bitrate": 96000,
+      "timing_sha256": "a0c6cbfa45737d5a855c69ffd347535df87aca4a1d583ef05a724ff1ce21bd4a",
+      "timing_bytes": 19036,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.2939189189189189,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=193",
+      "verified_utc": "2026-10-26T23:17:59.151054+00:00"
+    },
+    "9": {
+      "sha256": "00bfbcaacdc85f707ac3b48018373eee29ca017987732e2d1412d19e7485b101",
+      "bytes": 28730834,
+      "etag": "\"466d312adb7a6bef4222b93933af4f15\"",
+      "seconds": 2393.678333,
+      "bitrate": 96000,
+      "timing_sha256": "c1f96e74838e2368b4ce9c3e99912648773007034e5a826a138df52e277dcc11",
+      "timing_bytes": 32534,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.9921875,
+        "control": 0.28515625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=193",
+      "verified_utc": "2026-10-26T23:18:03.557795+00:00"
+    },
+    "10": {
+      "sha256": "8e96297bc9e36cedee9ab28a73f28b30af22836bdff53eac248571a6bc26c7f2",
+      "bytes": 19966853,
+      "etag": "\"318c128b2688e38aad667e9b233ae1c9\"",
+      "seconds": 1663.346922,
+      "bitrate": 96000,
+      "timing_sha256": "9337b77845fbfc8fb4210366406be602f95ce3fcf144705c731a285230782ec6",
+      "timing_bytes": 27212,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9814814814814815,
+        "control": 0.3541666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=193",
+      "verified_utc": "2026-10-26T23:18:06.862400+00:00"
+    },
+    "11": {
+      "sha256": "6d6831f2731e4017895bc4b00ed5e4ca66e8900cbbfcd5e9d3f509c58495b5d4",
+      "bytes": 24152296,
+      "etag": "\"260f1c9ae661a01502539fbc9a9d3370\"",
+      "seconds": 2012.133922,
+      "bitrate": 96000,
+      "timing_sha256": "92949c8d0d956075a76febf8295f900f05997309b337d47cd7c0a6b69b21f6f5",
+      "timing_bytes": 30684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9836065573770492,
+        "control": 0.32581967213114754,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=193",
+      "verified_utc": "2026-10-26T23:18:10.992165+00:00"
+    },
+    "12": {
+      "sha256": "05cc81387412412d114f160cb6f5a3f27928d3c3c254f4cbc8fa88067b84153e",
+      "bytes": 23775193,
+      "etag": "\"bccdf649c913b8fb344685cbf799f5e9\"",
+      "seconds": 1980.708589,
+      "bitrate": 96000,
+      "timing_sha256": "473b212a972d11c551af4fcdeb934113773ad07279a8e3a5515802fefe624086",
+      "timing_bytes": 27782,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.2636363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=193",
+      "verified_utc": "2026-10-26T23:18:14.821208+00:00"
+    },
+    "13": {
+      "sha256": "9e5f6b84c01fa9bb4c7e7bfeac5c607f2d613058da6728bad5e70ec09aa6aca4",
+      "bytes": 11657409,
+      "etag": "\"f72b828584bf220b9c7f8ca13fae14ab\"",
+      "seconds": 970.893089,
+      "bitrate": 96000,
+      "timing_sha256": "4c1adfc3ef8e5184bf2fc57e66c4b02132ee19e24c081bb6d592e3d403725aed",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.35119047619047616,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=193",
+      "verified_utc": "2026-10-26T23:18:17.144855+00:00"
+    },
+    "14": {
+      "sha256": "f9d9e3743b1abda7ce8d43ca2213e254a4ffd0e5b9b24565ae77c1a6674ce4ac",
+      "bytes": 11423874,
+      "etag": "\"bfd48d65566e8b6e66c00c0e9aac3fec\"",
+      "seconds": 951.431833,
+      "bitrate": 96000,
+      "timing_sha256": "e3da485d9c9a8cb08947cef3fe2200c3ba63d7b49ebecf7d9c1b7cc853058c51",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.3284313725490196,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=193",
+      "verified_utc": "2026-10-26T23:18:19.370784+00:00"
+    },
+    "15": {
+      "sha256": "544c8ba8b80883747580a086b80d43ef9bcbb2e9ef54488cc7fabf77f301e55c",
+      "bytes": 8666911,
+      "etag": "\"a618cec70a094b4f2aca17c718911223\"",
+      "seconds": 721.684922,
+      "bitrate": 96000,
+      "timing_sha256": "e8bd678c4b45373328b5ed4ac9a40821ab0ec096f1de1c017d3d2f0c02c65764",
+      "timing_bytes": 23993,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9795918367346939,
+        "control": 0.3837839259415106,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=193",
+      "verified_utc": "2026-10-26T23:18:21.279335+00:00"
+    },
+    "16": {
+      "sha256": "23afa05dbf0f5de0e280e2c3162b1c80a65e19f324e212f7e1a7f3a1565495ac",
+      "bytes": 19869366,
+      "etag": "\"57bb40d8b656a36fa485abd7c3a465fc\"",
+      "seconds": 1655.222833,
+      "bitrate": 96000,
+      "timing_sha256": "fe537271592d5a917881f01358cd49a1890d48f01ca179b29cec8a36dbb2b34a",
+      "timing_bytes": 31807,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9921259842519685,
+        "control": 0.33070866141732286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=193",
+      "verified_utc": "2026-10-26T23:18:24.692675+00:00"
+    },
+    "17": {
+      "sha256": "b5cf4e353de00a91f372f44478fa11df49071553933c2730ca356590e78ecfe7",
+      "bytes": 19503861,
+      "etag": "\"13ced684b3ba9195723b1eefd0dee003\"",
+      "seconds": 1624.764089,
+      "bitrate": 96000,
+      "timing_sha256": "779bafb0a59c7e1b15c523b2eb7341f6ca9675a8b53053d201b0b4083467a402",
+      "timing_bytes": 27948,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.8090909090909091,
+        "control": 0.2636363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=193",
+      "verified_utc": "2026-10-26T23:18:27.987105+00:00"
+    },
+    "18": {
+      "sha256": "fb16fd19134d6d22850bb5554a9879e3a7fbb5ccfb3cb7720b917fa959e2c4e8",
+      "bytes": 18081023,
+      "etag": "\"2752c56fabe9464b9b6dd7a012c3b523\"",
+      "seconds": 1506.194256,
+      "bitrate": 96000,
+      "timing_sha256": "f2c325238ec4e823c2f0dd203741c59ce8049f60fe286ce75c82103dedb2a23f",
+      "timing_bytes": 27508,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.6238532110091743,
+        "control": 0.27064220183486243,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=193",
+      "verified_utc": "2026-10-26T23:18:31.206900+00:00"
+    },
+    "19": {
+      "sha256": "e6269349d1eff5cb385540f934f8df5eb7582f089cfbe87369746db66c94161b",
+      "bytes": 12659569,
+      "etag": "\"00ebcf163c0aed73c9abc68e02a7f251\"",
+      "seconds": 1054.4065,
+      "bitrate": 96000,
+      "timing_sha256": "bb35268a4d5abbf55375449b65d48a11e36c5a36e168602b05014b2651f7cbbe",
+      "timing_bytes": 24410,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.8865979381443299,
+        "control": 0.2706185567010309,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=193",
+      "verified_utc": "2026-10-26T23:18:33.710474+00:00"
+    },
+    "20": {
+      "sha256": "6d6ab0ddb351d1e559f20aef09a7337a6e3d56e48b42198c2593bc496df0f866",
+      "bytes": 16085161,
+      "etag": "\"13bc73bc63fa908fc8dc66695c3b37bf\"",
+      "seconds": 1339.872667,
+      "bitrate": 96000,
+      "timing_sha256": "7a4da3cf1c43c65b61e4f4c905a82aca9d2cbf76516c82a6c97e2b49399cb18c",
+      "timing_bytes": 33274,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.7910447761194029,
+        "control": 0.30657333632588935,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=193",
+      "verified_utc": "2026-10-26T23:18:36.664187+00:00"
+    },
+    "21": {
+      "sha256": "5029e33c7c2930a9171c419e7a743c62eb8d4b7fe372b424b080445abc137b5f",
+      "bytes": 14151061,
+      "etag": "\"0be1dbd140af8bdca4dd9fd1f6d7e9a2\"",
+      "seconds": 1178.697167,
+      "bitrate": 96000,
+      "timing_sha256": "54aae0e5f5648a0e001104ee75982aed292567868c225abeb57188a3dc548670",
+      "timing_bytes": 27768,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.972972972972973,
+        "control": 0.3288288288288288,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=193",
+      "verified_utc": "2026-10-26T23:18:39.269507+00:00"
+    },
+    "22": {
+      "sha256": "9f5c0b255498ee31204925afca4bfb5e5fc48f0c20ba73ee0d421f7ecce904ca",
+      "bytes": 15345690,
+      "etag": "\"b9692f47f22c53bd65b97df92c4b9111\"",
+      "seconds": 1278.249833,
+      "bitrate": 96000,
+      "timing_sha256": "2ab0a9103a3815f1cdfcd6d9afbab82d10820241975fe34356af73698e00fd61",
+      "timing_bytes": 19448,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.961038961038961,
+        "control": 0.21103896103896103,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=193",
+      "verified_utc": "2026-10-26T23:18:42.011506+00:00"
+    },
+    "23": {
+      "sha256": "dd86188bfa514039ef159aed178a8a6a41146903c93710072f3cde7306cfea14",
+      "bytes": 13522869,
+      "etag": "\"4506bbdca8231b3d28dc17d65b77848e\"",
+      "seconds": 1126.347756,
+      "bitrate": 96000,
+      "timing_sha256": "c191aeeb209cf87ee1b610237b893909e50262331cfd5a04fb2a4e5cdfc183ab",
+      "timing_bytes": 28780,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.905982905982906,
+        "control": 0.28923519009725907,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=193",
+      "verified_utc": "2026-10-26T23:18:44.559513+00:00"
+    },
+    "24": {
+      "sha256": "edd7c64274a2da0338b3b02d1428cc4112c9333a09eeaf78601bf2c7272e530b",
+      "bytes": 15490198,
+      "etag": "\"fbfea68217ea2700525a0259d9655d1c\"",
+      "seconds": 1290.292256,
+      "bitrate": 96000,
+      "timing_sha256": "f5e56819d58eaab8cbfd5676935f91031b0ee7339f4365eceab1ebd38322ca53",
+      "timing_bytes": 15965,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.2579365079365079,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=193",
+      "verified_utc": "2026-10-26T23:18:47.349966+00:00"
+    },
+    "25": {
+      "sha256": "b4c7e2e15e91c8e36c97a3f541810cf6ad26cdb151e390ae2d662e8bc9d45408",
+      "bytes": 9989754,
+      "etag": "\"be9c072a8cd809f31060fe00fd4c043b\"",
+      "seconds": 831.921667,
+      "bitrate": 96000,
+      "timing_sha256": "3458611a47011c0fb3aee86bd1b342184be0e5fb8007e7a9d8d156ed96fdb690",
+      "timing_bytes": 19219,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.8157894736842105,
+        "control": 0.33223684210526316,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=193",
+      "verified_utc": "2026-10-26T23:18:49.384618+00:00"
+    },
+    "26": {
+      "sha256": "e94aaf93b31ea9bf68ffa1e7f8775db49c9a77986ecd52464f2dd96620a1ab5e",
+      "bytes": 15717156,
+      "etag": "\"a1edea706cbcf8a6d5f4741f2cc4d761\"",
+      "seconds": 1309.204922,
+      "bitrate": 96000,
+      "timing_sha256": "a3b5e95241d28d8ca1ee99b93e06d9913d45e3aa5c3e4e01a04800b06dab0d54",
+      "timing_bytes": 54414,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.8362831858407079,
+        "control": 0.31526548672566373,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=193",
+      "verified_utc": "2026-10-26T23:18:52.184003+00:00"
+    },
+    "27": {
+      "sha256": "a74277b70aea58219f646da05cbe29e9f9e3dbc25075e0a04a54dcba88c7e3f4",
+      "bytes": 12983698,
+      "etag": "\"a5a26b075305c99981f643ac4fd0d7bb\"",
+      "seconds": 1081.417167,
+      "bitrate": 96000,
+      "timing_sha256": "ce09979545c6d3f908964cc2a94823588e691f572ae70c2f623db298afd4456c",
+      "timing_bytes": 23243,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.967391304347826,
+        "control": 0.34510869565217395,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=193",
+      "verified_utc": "2026-10-26T23:18:54.634374+00:00"
+    },
+    "28": {
+      "sha256": "e5b45afabe499b1fb4ee45ed9e0b02bf0cc51c47a59ce60713385596f4140c1a",
+      "bytes": 16624646,
+      "etag": "\"ca12650b5e84bec2587f5955ecaeb9ed\"",
+      "seconds": 1384.829422,
+      "bitrate": 96000,
+      "timing_sha256": "45a4f79dc7e508a4852ec499e06a895e827ef49f6aff6d56b736b9debbd9407d",
+      "timing_bytes": 21965,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9655172413793104,
+        "control": 0.27873563218390807,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=193",
+      "verified_utc": "2026-10-26T23:18:57.553374+00:00"
+    },
+    "29": {
+      "sha256": "bc481ae6b22c2360e3e8f2f815c91c9b7ffa3d48e3ab1aef7413159f76c8a4a4",
+      "bytes": 12666784,
+      "etag": "\"a61768a66e3e8ce03ed38022ceba5f06\"",
+      "seconds": 1055.007333,
+      "bitrate": 96000,
+      "timing_sha256": "341f72c848aa36c2e69a0c57fab809820a149debc8ef06adcad8935f083c8c25",
+      "timing_bytes": 17091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9852941176470589,
+        "control": 0.33088235294117646,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=193",
+      "verified_utc": "2026-10-26T23:19:00.034398+00:00"
+    },
+    "30": {
+      "sha256": "e98b51fdda1668b4967172e31db5faf8fdaf91bc789d5685141bc931de2645af",
+      "bytes": 10172503,
+      "etag": "\"80eb99e54268989266015f8483137b1c\"",
+      "seconds": 847.151,
+      "bitrate": 96000,
+      "timing_sha256": "4551dd3a7cf81f6bbc98a3b4846762be97b7ffa2bb2e01e106f5b5eda56da236",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.3220338983050848,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=193",
+      "verified_utc": "2026-10-26T23:19:02.235145+00:00"
+    },
+    "31": {
+      "sha256": "602927d46b06b5c786259d6489e49478e77a7df75172b5001047e4c64e3e00a7",
+      "bytes": 6833427,
+      "etag": "\"20fac1f717e5814fa3c2c408ddd176cb\"",
+      "seconds": 568.894667,
+      "bitrate": 96000,
+      "timing_sha256": "85130d73f8604156b5505a4aab193681d3d1dc81e37cf4f9b29c73279c76366f",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.9696969696969697,
+        "control": 0.22727272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=193",
+      "verified_utc": "2026-10-26T23:19:03.987944+00:00"
+    },
+    "32": {
+      "sha256": "1bb85ce8d9d90c3b2562dc1c0ea5a508b3ede69727122ac42aa708e383a519f3",
+      "bytes": 4459212,
+      "etag": "\"4402e90068300794545789e2aefee5a1\"",
+      "seconds": 371.043256,
+      "bitrate": 96000,
+      "timing_sha256": "e0c8c875ca3b3e343f59e76abb03f773e7331a0443971fca21df2e70b5aa1460",
+      "timing_bytes": 7315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.3620689655172414,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=193",
+      "verified_utc": "2026-10-26T23:19:05.543653+00:00"
+    },
+    "33": {
+      "sha256": "5d732d7fbd1f00c01599934058522642f2ff2e09b25ec66fca685cbf3bf63798",
+      "bytes": 17136227,
+      "etag": "\"0627b61af8cbd5a5e3a14347d17c4c19\"",
+      "seconds": 1427.461256,
+      "bitrate": 96000,
+      "timing_sha256": "9a689fbc29f0bcae6a4bcaf8b002a984f38b36655e2eb7a05dabf8cd4e8ed4a2",
+      "timing_bytes": 18262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.75,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=193",
+      "verified_utc": "2026-10-26T23:19:08.562680+00:00"
+    },
+    "34": {
+      "sha256": "e3e63c9b12533700349efdb1cbd48dc42ebcee5a74cb5e656953bfd415c29fe2",
+      "bytes": 10610419,
+      "etag": "\"48e2ee6e62c127f5e6fd5c3dc0f693b6\"",
+      "seconds": 883.644089,
+      "bitrate": 96000,
+      "timing_sha256": "1a1032fa16f89dd28ee37c1f9eab2d98d61108e1916bb4bd3193c6a95a8b3cbe",
+      "timing_bytes": 13389,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.2783018867924528,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=193",
+      "verified_utc": "2026-10-26T23:19:10.811396+00:00"
+    },
+    "35": {
+      "sha256": "70a9653cfc906532c177e7472aa0622ea640e347dd72ff2ba1af90d70138a28b",
+      "bytes": 9304192,
+      "etag": "\"5810b1bfb272b3b437c912dec7976298\"",
+      "seconds": 774.791833,
+      "bitrate": 96000,
+      "timing_sha256": "e967da087fa4ec8150554b92e8e91101bd1ff6d6205a210b713a439aa45022b9",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.8863636363636364,
+        "control": 0.32386363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=193",
+      "verified_utc": "2026-10-26T23:19:13.008489+00:00"
+    },
+    "36": {
+      "sha256": "58bcd8e3c6819f566f7043963aa685c2bfa0be6c3ef481864bec32c3eeaa967b",
+      "bytes": 8390429,
+      "etag": "\"1c5670aee9c286c605bdce53e2e31e97\"",
+      "seconds": 698.644922,
+      "bitrate": 96000,
+      "timing_sha256": "c912e25caab2f458d557297565f33b1c246755ec286d1370c514b484dd3bc66a",
+      "timing_bytes": 20580,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.975609756097561,
+        "control": 0.3770701595904848,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=193",
+      "verified_utc": "2026-10-26T23:19:14.845081+00:00"
+    },
+    "37": {
+      "sha256": "d390d1d8465627c976317056a6e926682d920fa636437792f171d15baabd7913",
+      "bytes": 11956461,
+      "etag": "\"6e5633e97b10174007774e5972d39f61\"",
+      "seconds": 995.813922,
+      "bitrate": 96000,
+      "timing_sha256": "3570c2c82eb146ef5cbe566d540e4c0ed3ddcdc420bdb49d56ebacd5d3ddc78c",
+      "timing_bytes": 42959,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9116022099447514,
+        "control": 0.39838090853284225,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=193",
+      "verified_utc": "2026-10-26T23:19:17.161950+00:00"
+    },
+    "38": {
+      "sha256": "0e543b6e6e4313cad3e198cb7e36a15da1ac82f76683f578d8fddf1ffef53921",
+      "bytes": 9438668,
+      "etag": "\"e5fe6f74527bda514a8220f50360f1dc\"",
+      "seconds": 785.998333,
+      "bitrate": 96000,
+      "timing_sha256": "dcc75cb9ffeeb6e9e89f5e547705654ade5d178585b15ab80417ce164fbabd6b",
+      "timing_bytes": 21350,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.8505747126436781,
+        "control": 0.39792167869553596,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=193",
+      "verified_utc": "2026-10-26T23:19:19.147740+00:00"
+    },
+    "39": {
+      "sha256": "365363a67236c4deb5f0eeabe2ba481ca1c9b78147df6fa7a4126183f42b6271",
+      "bytes": 15476094,
+      "etag": "\"2091236687c5ad3ae271c9603290149b\"",
+      "seconds": 1289.116756,
+      "bitrate": 96000,
+      "timing_sha256": "793e5a4fff4e3524f20225876e3e080010d3d06a07984b220165c9045436a8bf",
+      "timing_bytes": 18575,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.30405405405405406,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=193",
+      "verified_utc": "2026-10-26T23:19:21.858619+00:00"
+    },
+    "40": {
+      "sha256": "057279f15cce9cb3042cfee685d9558da30d5d8751530e87060c3aeedcd159d9",
+      "bytes": 15177669,
+      "etag": "\"83c4e9be43e3748bf6b52fa0d65141eb\"",
+      "seconds": 1264.248167,
+      "bitrate": 96000,
+      "timing_sha256": "e57ffdeb637fac80e603c3506528967760d81b52edf935e70343ef0a453cf35b",
+      "timing_bytes": 21476,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9642857142857143,
+        "control": 0.34656483075157773,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=193",
+      "verified_utc": "2026-10-26T23:19:25.064648+00:00"
+    },
+    "41": {
+      "sha256": "7b8e15b16a367cb9e1b7d487ce10d00172acd0799871aca00da17a9df72c337b",
+      "bytes": 12032633,
+      "etag": "\"4a3a0a7db7019d0744c5504b64296c8a\"",
+      "seconds": 1002.161667,
+      "bitrate": 96000,
+      "timing_sha256": "7f85c9f8b49e976d4cf6ad3e3bbe95cbfbfe0a5f74e723cc56e10cbf72229e2b",
+      "timing_bytes": 13558,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.27358490566037735,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=193",
+      "verified_utc": "2026-10-26T23:19:28.362746+00:00"
+    },
+    "42": {
+      "sha256": "b4b6ce946f893ccd81d6a90e7f498c6a96c7acfe43eee168b2714e06586e397c",
+      "bytes": 10888784,
+      "etag": "\"cd61d08bfbc66b1ea612949825142ac4\"",
+      "seconds": 906.840833,
+      "bitrate": 96000,
+      "timing_sha256": "35e3d7c1c7847a474d9dd6cd8f373e35ec820636f6dd0b88a24817e729f5c35a",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9615384615384616,
+        "control": 0.21842006033182504,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=193",
+      "verified_utc": "2026-10-26T23:19:31.482639+00:00"
+    },
+    "43": {
+      "sha256": "4814a2577aec7f3811dccfd1b72a54710007a02097f3251bbe04d836ce110f58",
+      "bytes": 10607603,
+      "etag": "\"43a7fff7e1d95702ff60ad455c16275f\"",
+      "seconds": 883.409,
+      "bitrate": 96000,
+      "timing_sha256": "d623906548e054ef14315a29d081dcdaf8ed8183be168001d5a3c59b6fd08485",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9204545454545454,
+        "control": 0.2773641588296761,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=193",
+      "verified_utc": "2026-10-26T23:19:34.389386+00:00"
+    },
+    "44": {
+      "sha256": "6d2aef071eef8399ddc07094858cc56df33dd7b4a0a79328670f82c8094812ce",
+      "bytes": 4448242,
+      "etag": "\"cb14d1fa8f70d96ddfbcc8d32dbcb932\"",
+      "seconds": 370.129,
+      "bitrate": 96000,
+      "timing_sha256": "640eea23b9efbe84c3f6beb5d10dba848b48c20a9fa8849bf2cd8ce6be40263e",
+      "timing_bytes": 14235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9137931034482759,
+        "control": 0.40199637023593465,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=193",
+      "verified_utc": "2026-10-26T23:19:35.957475+00:00"
+    },
+    "45": {
+      "sha256": "e70a4a57585ed89808f257e2ac64e746995b0f1e9767a02237d06bacc4a9fd0c",
+      "bytes": 6109317,
+      "etag": "\"aa63d4cd5456c215e7f2c91845c1801c\"",
+      "seconds": 508.551833,
+      "bitrate": 96000,
+      "timing_sha256": "168c54978266ab5cc1b60cb21fca89cc8e1f720b606c2ce21ae2bfd2cf8cd779",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9722222222222222,
+        "control": 0.3380952380952381,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=193",
+      "verified_utc": "2026-10-26T23:19:37.718468+00:00"
+    },
+    "46": {
+      "sha256": "99ff361fd141aae98336f71d5b0d9d5df2308f15cdb4ef2db5326c40309aee62",
+      "bytes": 9902295,
+      "etag": "\"ed383743e6d1617652ff24a498ce6f99\"",
+      "seconds": 824.6335,
+      "bitrate": 96000,
+      "timing_sha256": "09ff16cb7224f00d38ff989a1d149acd190b4d97fef6c75bdf62b871ea20d51c",
+      "timing_bytes": 8690,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.6323529411764706,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=193",
+      "verified_utc": "2026-10-26T23:19:40.047783+00:00"
+    },
+    "47": {
+      "sha256": "48784f48445341a88edcc48fe3331085434240613d832ad5a4e9d564ed613a4e",
+      "bytes": 8254073,
+      "etag": "\"af84cedef7bae7b2550a98fd4b8c7895\"",
+      "seconds": 687.281667,
+      "bitrate": 96000,
+      "timing_sha256": "98ce11e0176785663b8317303fb28529e87c81838393b53155c9aa1d647b63bd",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.6689189189189189,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=193",
+      "verified_utc": "2026-10-26T23:19:43.330093+00:00"
+    },
+    "48": {
+      "sha256": "4fd2063353040ce8566b90cb7d5771c728cc7dbf6f2a660b64597697d3a5a5e5",
+      "bytes": 8197020,
+      "etag": "\"05e22c2e951dde5bed0f8cdb7654af9f\"",
+      "seconds": 682.527333,
+      "bitrate": 96000,
+      "timing_sha256": "ae3ea0d4835659494c28b413d881d61ce96f2f36cd1e2ac3eaa58dc4038656eb",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7053571428571428,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=193",
+      "verified_utc": "2026-10-26T23:19:46.059971+00:00"
+    },
+    "49": {
+      "sha256": "38438d7dfa241ce09ffd5eb665cb2ef35ac7f0d0892dd38d349d7beda5f0b30d",
+      "bytes": 5138502,
+      "etag": "\"920acec3b7be00479c46ceae7f411116\"",
+      "seconds": 427.650589,
+      "bitrate": 96000,
+      "timing_sha256": "13a99e6f132de694253594914297224857a1bd7bd59a7feb399c6e990dc3debf",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7647058823529411,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=193",
+      "verified_utc": "2026-10-26T23:19:47.774755+00:00"
+    },
+    "50": {
+      "sha256": "b6dbef0e22ed3506d5919dba3f5d722dad517b064aca01a6088c4652312d0a42",
+      "bytes": 5818724,
+      "etag": "\"5535ebad67695fdbd102cb08ec2413ad\"",
+      "seconds": 484.336333,
+      "bitrate": 96000,
+      "timing_sha256": "9d3815ab06a1582687c38eeb7c6c516f04dbcf5f18fd9de4a3dbb136aac07281",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.7727272727272727,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=193",
+      "verified_utc": "2026-10-26T23:19:49.573310+00:00"
+    },
+    "51": {
+      "sha256": "bf555cb9536491517d7d8f271dcfed52e14a2b9bf4d3eb585b9cba77dfb0425d",
+      "bytes": 5563567,
+      "etag": "\"d2fd283f567fdc408b0f69736663c0ae\"",
+      "seconds": 463.072667,
+      "bitrate": 96000,
+      "timing_sha256": "686aac65b38d677562261f7e195b7e5e8f705ea71d4495472cc108f9e466a522",
+      "timing_bytes": 14176,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.6638661601402689,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=193",
+      "verified_utc": "2026-10-26T23:19:51.243270+00:00"
+    },
+    "52": {
+      "sha256": "a6c9e2e476d5aea65863d11541fa950eb5c2031a204f6fa961e332d792bc29e0",
+      "bytes": 4583031,
+      "etag": "\"22cd22e81f3b2cc3e52dda75c28e0429\"",
+      "seconds": 381.361667,
+      "bitrate": 96000,
+      "timing_sha256": "1d5e157b6fde02f4f390095c1bf289b78a4883ea87eb0d80a645a5d2673c9e83",
+      "timing_bytes": 11769,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9583333333333334,
+        "control": 0.5501994680851063,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=193",
+      "verified_utc": "2026-10-26T23:19:53.478892+00:00"
+    },
+    "53": {
+      "sha256": "d840e40302544d8c9a03af3a208704b596fabd31871a75ed8e48ce6a0a9caf47",
+      "bytes": 5116243,
+      "etag": "\"eb0b1a3726ed7dce18359b7f56341904\"",
+      "seconds": 425.795922,
+      "bitrate": 96000,
+      "timing_sha256": "d9bce27f1aceaabbfe977addc3f9f3235dce69c26c4343cc36eea4284185abaf",
+      "timing_bytes": 14473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.8032786885245902,
+        "control": 0.44829234972677595,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=193",
+      "verified_utc": "2026-10-26T23:19:56.063765+00:00"
+    },
+    "54": {
+      "sha256": "8c05ce2f6b061eabb7dfc0392241dd76a014684b59e6307d282cbdfaaa9da55b",
+      "bytes": 5226272,
+      "etag": "\"ec01c8fc675c24833a74df46eebd355d\"",
+      "seconds": 434.964922,
+      "bitrate": 96000,
+      "timing_sha256": "5e6161a2e4dfb2520a8d12fb7baa1e1e59a431219d6e4122187fc9380cc88635",
+      "timing_bytes": 13133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.5120545073375262,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=193",
+      "verified_utc": "2026-10-26T23:19:57.805795+00:00"
+    },
+    "55": {
+      "sha256": "93c9f0ad467f1c1d8df792f5f6ee99455efdd6fc976bcaa279eb1bf97a0cd7b3",
+      "bytes": 5984869,
+      "etag": "\"99a1bd0b32f612f3d1745227b1375e1e\"",
+      "seconds": 498.181256,
+      "bitrate": 96000,
+      "timing_sha256": "77c5804128a57290b43bee56c205fbff67d2eeac13c29ddcc5dc7d3491a7a904",
+      "timing_bytes": 18277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.948051948051948,
+        "control": 0.7193073593073593,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=193",
+      "verified_utc": "2026-10-26T23:19:59.639368+00:00"
+    },
+    "56": {
+      "sha256": "1032a935c0dc54b5d268c96cb3d9434f3f6b84bfddb2d43256cad553b7695572",
+      "bytes": 6175773,
+      "etag": "\"a3e990ef5295aeb2794d17878b16a5a3\"",
+      "seconds": 514.089833,
+      "bitrate": 96000,
+      "timing_sha256": "e97399ae8ebc6f2050cf0403e8f9aa3a72c75aa0f8af2b44bfd8c792539ce41a",
+      "timing_bytes": 22471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9157894736842105,
+        "control": 0.5584826427771556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=193",
+      "verified_utc": "2026-10-26T23:20:01.469980+00:00"
+    },
+    "57": {
+      "sha256": "df51abdbefca38d2ed3b96b947c4f65b9f3dae305a27c17d6cf421a7bca95bba",
+      "bytes": 8236223,
+      "etag": "\"5fd2fe03e2520559d473c2a34a7d7fe9\"",
+      "seconds": 685.557589,
+      "bitrate": 96000,
+      "timing_sha256": "6b3f0545ff350f0e580c7cadc07dfcfed9696f1023fe2da35527055ac757b133",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.39285714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=193",
+      "verified_utc": "2026-10-26T23:20:04.167995+00:00"
+    },
+    "58": {
+      "sha256": "25fcca647b3675cde548724556c6b09fd0c8b6252256f71c6c2d3a12f45b73e7",
+      "bytes": 7328088,
+      "etag": "\"1c0f190053a67326f8cf0ce168bb209d\"",
+      "seconds": 610.115922,
+      "bitrate": 96000,
+      "timing_sha256": "fcbaa3d70452e073822ee3a4931c737299bddc179ee185d262e14411692f26d7",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.40476190476190477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=193",
+      "verified_utc": "2026-10-26T23:20:06.322431+00:00"
+    },
+    "59": {
+      "sha256": "702105080eba63fdda3b9098c2956ea3f4e0fa3a5c7fcc4a12c59fdb1f782123",
+      "bytes": 6483284,
+      "etag": "\"e260e0a8c6d942bc9a2a4f166ca9897a\"",
+      "seconds": 539.715922,
+      "bitrate": 96000,
+      "timing_sha256": "db78f0d581d8210d5c8c525deb5ae6ca5b6295327fba203f060664e684ac9221",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.33695652173913043,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=193",
+      "verified_utc": "2026-10-26T23:20:08.231117+00:00"
+    },
+    "60": {
+      "sha256": "deb1d818aaab191da5df605a17e7c19b14297c12ccadd74c902627fbce1dc1c2",
+      "bytes": 5101829,
+      "etag": "\"c8ec91e9f05b9c646a2ed73638f887ec\"",
+      "seconds": 424.594256,
+      "bitrate": 96000,
+      "timing_sha256": "b41add8f682bf3571b01938047b877c62531ae030e3a88003777510ca9058513",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.3958333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=193",
+      "verified_utc": "2026-10-26T23:20:10.652742+00:00"
+    },
+    "61": {
+      "sha256": "75f611640f2525aa52dd7985e3501b4c87075b6f011c6ef30bc2b4a57a72ff49",
+      "bytes": 3045778,
+      "etag": "\"40637297ef8eda31dcd46692ee8070fb\"",
+      "seconds": 253.257167,
+      "bitrate": 96000,
+      "timing_sha256": "e3aec859d587d8d802b00979eb48ffe7eec176a37ee69582fb7645df40919a07",
+      "timing_bytes": 3450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.40384615384615385,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=193",
+      "verified_utc": "2026-10-26T23:20:12.419650+00:00"
+    },
+    "62": {
+      "sha256": "4f1fa8005cee88200fead63d87be07742cc3114b6c1a6cd2e92b9ac9463c20c4",
+      "bytes": 2301604,
+      "etag": "\"a344a2d5e2975ade66ebc5fe0185ea63\"",
+      "seconds": 191.242422,
+      "bitrate": 96000,
+      "timing_sha256": "61191ef5449a644e44e1c92c11fcd60c6e2311c61b60b39538a872c84afde4df",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.45,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=193",
+      "verified_utc": "2026-10-26T23:20:13.749803+00:00"
+    },
+    "63": {
+      "sha256": "6d79636b68ed3b490e5b138136d2af53502586120fa3382a76cb3b7559244a25",
+      "bytes": 2520722,
+      "etag": "\"581a41cf3c92b4639dd9389761539b6e\"",
+      "seconds": 209.502089,
+      "bitrate": 96000,
+      "timing_sha256": "00121155eba3cb55730a583cb046abb31abc1bf0fe8caa37a4e0310900a84fc5",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=193",
+      "verified_utc": "2026-10-26T23:20:14.991540+00:00"
+    },
+    "64": {
+      "sha256": "3ee8bef0a320f20c398b30b1f1b4f924a8372262e8022b6524ea4e80afb2a249",
+      "bytes": 3168348,
+      "etag": "\"d28c5450ec237043d0510dfb14d0f839\"",
+      "seconds": 263.471,
+      "bitrate": 96000,
+      "timing_sha256": "73cdae5b10d4daf9c89acc6778982274c3bda4f58a3e506e91e52dbfcc946ab3",
+      "timing_bytes": 4487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.8823529411764706,
+        "control": 0.40349264705882354,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=193",
+      "verified_utc": "2026-10-26T23:20:16.488209+00:00"
+    },
+    "65": {
+      "sha256": "c923588c9dce668ba097a32d42e5a52e4d4d72a5e421ffe15dfbeee884b6a324",
+      "bytes": 3931643,
+      "etag": "\"22d7f4656bd30cf5127101b25226d8f0\"",
+      "seconds": 327.079167,
+      "bitrate": 96000,
+      "timing_sha256": "d12b203fd5ea3a9148c2462171499d8e102d02ec894df65b8884e036c0900eac",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.7272727272727273,
+        "control": 0.47727272727272724,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=193",
+      "verified_utc": "2026-10-26T23:20:18.488900+00:00"
+    },
+    "66": {
+      "sha256": "57dba667f704d2f9e2d4308288805808f2c67f19ada42a4a6cd3ce621d56c71f",
+      "bytes": 3664255,
+      "etag": "\"9d493c91bb99d387973d7277e9d417a1\"",
+      "seconds": 304.796756,
+      "bitrate": 96000,
+      "timing_sha256": "2d9cef21bbb6c2237b1bcdff9fefd34c3f36313fd594f5632bd1ba3be3c9ecc4",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.9090909090909091,
+        "control": 0.38636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=193",
+      "verified_utc": "2026-10-26T23:20:20.268411+00:00"
+    },
+    "67": {
+      "sha256": "334dd522c70940e814c5d9b4d2effc03c87d3e7eb4eb4efb9a02ab9727c078b7",
+      "bytes": 4717510,
+      "etag": "\"b18d0395f973661bd8f162b4d60a5dc5\"",
+      "seconds": 392.568167,
+      "bitrate": 96000,
+      "timing_sha256": "15d9cc7ade3b3011ec50fba914b02c9a74511f13025856c8d2d82e600979057b",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.47413793103448276,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=193",
+      "verified_utc": "2026-10-26T23:20:22.194271+00:00"
+    },
+    "68": {
+      "sha256": "c7ef9e8aec3bd448b7ff29994d51c0eca4ffb462c0025baf6a490f181d5a1a45",
+      "bytes": 4425984,
+      "etag": "\"ab21bdd94c1f1942441627dd024d4b3c\"",
+      "seconds": 368.274256,
+      "bitrate": 96000,
+      "timing_sha256": "b7f4ef98d45dd8d478fda4841dc81c136bc8787e13f2ca0a660df2a8488cb580",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9215686274509803,
+        "control": 0.5882352941176471,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=193",
+      "verified_utc": "2026-10-26T23:20:23.903454+00:00"
+    },
+    "69": {
+      "sha256": "8163783ace7a6daa6d7a9b7fe464d43a890ecd202285c8a031031441a39dc899",
+      "bytes": 3953587,
+      "etag": "\"afda7f4e7c9f9880f48c0200e8f1f78e\"",
+      "seconds": 328.907756,
+      "bitrate": 96000,
+      "timing_sha256": "67eda7194a2f1cb8c36d8382af4b0e862689b68ddcbb1f660babc08c88a7fc4d",
+      "timing_bytes": 12078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6111764705882353,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=193",
+      "verified_utc": "2026-10-26T23:20:25.468341+00:00"
+    },
+    "70": {
+      "sha256": "a3fb876c9389d8718211411e1ef33c85e715a84451ee3601e7bdeddc981909a1",
+      "bytes": 3097503,
+      "etag": "\"2ac08d0f816e7aee9539c67ee93921b5\"",
+      "seconds": 257.567333,
+      "bitrate": 96000,
+      "timing_sha256": "13c5ae5daae1e891f27c46231227c3f5e91c609f117e13c327a36fc67fb78f8c",
+      "timing_bytes": 10301,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.813953488372093,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=193",
+      "verified_utc": "2026-10-26T23:20:27.218162+00:00"
+    },
+    "71": {
+      "sha256": "14462574258d0dd2419a18cf08b7c229c9e07e577c7c25cebc6c1adf13f1f4b3",
+      "bytes": 3110663,
+      "etag": "\"4790e38bb96104ba4658860c8573c937\"",
+      "seconds": 258.6645,
+      "bitrate": 96000,
+      "timing_sha256": "865fe59c02e2b31412ca069e9542c711729aa42f86fc39e03b213ae316299d8b",
+      "timing_bytes": 6823,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.5462962962962963,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=193",
+      "verified_utc": "2026-10-26T23:20:28.619043+00:00"
+    },
+    "72": {
+      "sha256": "dab844dae9a67a98f29159af2e84fa13e32cbec17e8379322c44f408b26f1551",
+      "bytes": 3577422,
+      "etag": "\"15888a5211c7468b83d3610f15502180\"",
+      "seconds": 297.560833,
+      "bitrate": 96000,
+      "timing_sha256": "86d03bd652c2c5f9e85e6e86e88e4dec6d12a9deb6697d7ec157a457aa7efa6c",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9629629629629629,
+        "control": 0.41666666666666663,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=193",
+      "verified_utc": "2026-10-26T23:20:30.056859+00:00"
+    },
+    "73": {
+      "sha256": "b8a0b1bee483658fb01042a1369d62f4c6a7c7431e03091f370ed0f0b2c62de4",
+      "bytes": 2765541,
+      "etag": "\"3a67871a94a91e26a3be9d9a426a5fc6\"",
+      "seconds": 229.903667,
+      "bitrate": 96000,
+      "timing_sha256": "9a4da45083edc02a05b2b9aa6be620b3eb802d2446cb3b93e62e80cd9482c73a",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.9473684210526315,
+        "control": 0.5657894736842105,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=193",
+      "verified_utc": "2026-10-26T23:20:32.034992+00:00"
+    },
+    "74": {
+      "sha256": "31341bdd571410dbb343a7f312e9cb3f3646f0c2d7b5de3d6248bf60697f1c9f",
+      "bytes": 3543574,
+      "etag": "\"aa34a0918cf7c7678e4f2578ecb261e5\"",
+      "seconds": 294.739589,
+      "bitrate": 96000,
+      "timing_sha256": "63f6492b3e66b72d14ed83310edeb72220c5ba3ead78bcafe9b9f5dd97819692",
+      "timing_bytes": 12723,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.7636363636363637,
+        "control": 0.6028619528619529,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=193",
+      "verified_utc": "2026-10-26T23:20:33.735281+00:00"
+    },
+    "75": {
+      "sha256": "0d172508959a5a868df9e4dc4e7534cf0d96984416e5796e65b1d73ae4c6688f",
+      "bytes": 2216654,
+      "etag": "\"97c7b51aebc230b0a14d5fcd88efd22f\"",
+      "seconds": 184.163256,
+      "bitrate": 96000,
+      "timing_sha256": "7439a05ddc1742d34827a0b72e25707fc610bd2a12e7827ad0b01eec300005e9",
+      "timing_bytes": 9268,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8205128205128205,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=193",
+      "verified_utc": "2026-10-26T23:20:35.091065+00:00"
+    },
+    "76": {
+      "sha256": "5e60dac4788cca65bfb913f9b6439797a379babcf99c0efb2589b28853f19642",
+      "bytes": 3442944,
+      "etag": "\"2381037b5f67c45c04c734f55fee1138\"",
+      "seconds": 286.354256,
+      "bitrate": 96000,
+      "timing_sha256": "ed8937332c7a3e2622bf953d67f83cf49f6a80f8c49c22bd3948637a4cdafd83",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9333333333333333,
+        "control": 0.5083333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=193",
+      "verified_utc": "2026-10-26T23:20:36.498277+00:00"
+    },
+    "77": {
+      "sha256": "84ad07f2a3601e1785784759c846d607b7ebf49ba3a660f20a2e332a4a567e5a",
+      "bytes": 2857073,
+      "etag": "\"bbab93fc74e6819119154a9fd7c0d475\"",
+      "seconds": 237.531422,
+      "bitrate": 96000,
+      "timing_sha256": "2b9a11032ec5a7a8320a37a1612aea033f4b831272ce7ec5eed99d5a79897dbc",
+      "timing_bytes": 11562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9387755102040817,
+        "control": 0.5626062925170068,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=193",
+      "verified_utc": "2026-10-26T23:20:38.261721+00:00"
+    },
+    "78": {
+      "sha256": "fee8b12b1fd03e9749151afd47930462240c07dcd3a59b39bf4ebdb50e59cad8",
+      "bytes": 3060825,
+      "etag": "\"44a332c8055314fef14ae54b4c96aa00\"",
+      "seconds": 254.511,
+      "bitrate": 96000,
+      "timing_sha256": "887e94939566e0705b044b901d442cd4a81110623c2b749744cba66013266073",
+      "timing_bytes": 9370,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9743589743589743,
+        "control": 0.5769230769230769,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=193",
+      "verified_utc": "2026-10-26T23:20:39.922334+00:00"
+    },
+    "79": {
+      "sha256": "e59573fc0013e7d9b972e9bbd80fb2acf143b89e122a8259c26767b84025aa24",
+      "bytes": 2749866,
+      "etag": "\"b146477f169d238b3bb2f79b7bf68323\"",
+      "seconds": 228.597589,
+      "bitrate": 96000,
+      "timing_sha256": "87d794cba3b3978a43c37953439d842bd43b259993845c28c51c598afcc454e6",
+      "timing_bytes": 10579,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.8666666666666667,
+        "control": 0.5207070707070707,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=193",
+      "verified_utc": "2026-10-26T23:20:41.342242+00:00"
+    },
+    "80": {
+      "sha256": "aa7c3636e1bf4670521d3daa2a81221e366e9d5e42ebe416485bf0d455124a6b",
+      "bytes": 2174332,
+      "etag": "\"8b7ad83177a3800f8d042cbdee9d5ce3\"",
+      "seconds": 180.636756,
+      "bitrate": 96000,
+      "timing_sha256": "1aa7a4552bc359a85074d4a16f443bafc549fda0067cccc47cec7e176e2b0216",
+      "timing_bytes": 9574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.7317073170731707,
+        "control": 0.5373475609756098,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=193",
+      "verified_utc": "2026-10-26T23:20:43.109511+00:00"
+    },
+    "81": {
+      "sha256": "90f031865d4ce5d7d1e711daf0e67716ccfb9f1ac5b92033f85db44c059de232",
+      "bytes": 1564010,
+      "etag": "\"a9b5c99ff4f00aaf395540ea024cb56c\"",
+      "seconds": 129.776333,
+      "bitrate": 96000,
+      "timing_sha256": "cd15ef6d2d9a6782910148231664c8deb6ae3b261e4ca646023d159d6417ac26",
+      "timing_bytes": 6657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8571428571428571,
+        "control": 0.5324074074074074,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=193",
+      "verified_utc": "2026-10-26T23:20:44.570150+00:00"
+    },
+    "82": {
+      "sha256": "f58439de66cad5684975030e1ca30d62a78475e41f4ec9cd01638c8c884797a9",
+      "bytes": 1256184,
+      "etag": "\"05dcc76ceba4b47a1831b10c9ed03c6e\"",
+      "seconds": 104.124089,
+      "bitrate": 96000,
+      "timing_sha256": "c36240acfd05f7d5c26b92dd5ca6e120bf6dddd857714ec951f5f371e16d5dab",
+      "timing_bytes": 4457,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8333333333333334,
+        "control": 0.5277777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=193",
+      "verified_utc": "2026-10-26T23:20:45.977183+00:00"
+    },
+    "83": {
+      "sha256": "6f6f0b67dd6950049f895db80e4f1e55cbd0be0771f9f3ec49760a7dc6e9a39e",
+      "bytes": 2648931,
+      "etag": "\"ec2d3774f5ce6c6f2ec24b570b847f11\"",
+      "seconds": 220.186089,
+      "bitrate": 96000,
+      "timing_sha256": "5914a0231452c868978b982157e8dddd02b893cf4a662d47b0089e475625401a",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9142857142857143,
+        "control": 0.5010504201680672,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=193",
+      "verified_utc": "2026-10-26T23:20:47.640672+00:00"
+    },
+    "84": {
+      "sha256": "28b9a3f2dba3ab41c6b9531dfba8a17427de39542f0a1312165355be49f6391c",
+      "bytes": 1563072,
+      "etag": "\"3b0d2a2012dd0a902467529c8a535a31\"",
+      "seconds": 129.698,
+      "bitrate": 96000,
+      "timing_sha256": "f8bd2dcfb75deffc7fd9f01a575a050f7622ba9d212494679ae06ad81cc662af",
+      "timing_bytes": 5755,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9583333333333334,
+        "control": 0.4895833333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=193",
+      "verified_utc": "2026-10-26T23:20:49.082192+00:00"
+    },
+    "85": {
+      "sha256": "8fae7ee4e7c7f0f043ca6b66245d16241b128412a3ccac0cea309bf0c93f88ce",
+      "bytes": 1550530,
+      "etag": "\"d238342e0c6b9d60b0558b2dca5d33ce\"",
+      "seconds": 128.653089,
+      "bitrate": 96000,
+      "timing_sha256": "ac256f9b6d2fa673652dba22eda6abb7e1cf8a4134e12dc6cd0838b5edac3af3",
+      "timing_bytes": 5163,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.7142857142857143,
+        "control": 0.43154761904761907,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=193",
+      "verified_utc": "2026-10-26T23:20:50.084460+00:00"
+    },
+    "86": {
+      "sha256": "dc4133a322d9744bf3bc15517f88d1c69483317884870f9308c47c7f0bc1922c",
+      "bytes": 965909,
+      "etag": "\"ac5414dd137f45e30f58ba98632f15ad\"",
+      "seconds": 79.934667,
+      "bitrate": 96000,
+      "timing_sha256": "b4e763e76db091146f9610aac39a2394187776dc269baa843c6c06013aa2a699",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.6875,
+        "control": 0.478125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=193",
+      "verified_utc": "2026-10-26T23:20:51.252026+00:00"
+    },
+    "87": {
+      "sha256": "26381a8a0394aa23d5f3a91e6471e0fd40443ee5c45411ffef73fb138f2a1626",
+      "bytes": 1015123,
+      "etag": "\"d31b4508be433383568985f2843da60e\"",
+      "seconds": 84.035922,
+      "bitrate": 96000,
+      "timing_sha256": "ce598ee32e1fda0b2239caa276da6d26914db0906f4924f6646096a300190488",
+      "timing_bytes": 4226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.6111111111111112,
+        "control": 0.41503267973856206,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=193",
+      "verified_utc": "2026-10-26T23:20:52.306691+00:00"
+    },
+    "88": {
+      "sha256": "003711d5b7388627f0188ce14e21fcb39041704b97ca51dd480011d8210efdc8",
+      "bytes": 1329851,
+      "etag": "\"8ab8a6ac0b263e3d1795593a90ce91cb\"",
+      "seconds": 110.262833,
+      "bitrate": 96000,
+      "timing_sha256": "ba7a82f353835fe9f2199805b48b10c78a6f8db00fa6a9d5035cc2a5c159647a",
+      "timing_bytes": 5944,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.88,
+        "control": 0.5816666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=193",
+      "verified_utc": "2026-10-26T23:20:53.704159+00:00"
+    },
+    "89": {
+      "sha256": "29e0c0a868cb5f28ba7c0bf4447763be85a6d44cd0ce662ff5ee8237e2eb2842",
+      "bytes": 2014777,
+      "etag": "\"237ad039ae6d64f3ce06238c93fcb476\"",
+      "seconds": 167.340422,
+      "bitrate": 96000,
+      "timing_sha256": "5fc2a935c8c3f2265e25139a96ac4047e6f7896410e223be040e17e44d1ffa66",
+      "timing_bytes": 7033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.8620689655172413,
+        "control": 0.5945767195767195,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=193",
+      "verified_utc": "2026-10-26T23:20:55.626513+00:00"
+    },
+    "90": {
+      "sha256": "8ef16924eaff04bb88fac57c34c76e6fdd8695e35f6dd97195c55f2af65b8c88",
+      "bytes": 1085028,
+      "etag": "\"bc6d8f289e9198426c9d4256c65eb91f\"",
+      "seconds": 89.861256,
+      "bitrate": 96000,
+      "timing_sha256": "4bc8ff603ba5fa8ff908538faa8df99705cde9108b21764d0a650655ee1bf88c",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8947368421052632,
+        "control": 0.48757309941520466,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=193",
+      "verified_utc": "2026-10-26T23:20:56.870856+00:00"
+    },
+    "91": {
+      "sha256": "0331f0b0cd96c891222a98d37227d87804d83c0aca3d01e99c2a991ae0f6e312",
+      "bytes": 850554,
+      "etag": "\"2e53ac755bec7eb411e2f7674ea20a0e\"",
+      "seconds": 70.321667,
+      "bitrate": 96000,
+      "timing_sha256": "bec603641a94db3b365e746893c3962abe793f7b05bb301832e5b865973f30f0",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.7142857142857143,
+        "control": 0.5467032967032968,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=193",
+      "verified_utc": "2026-10-26T23:20:58.161771+00:00"
+    },
+    "92": {
+      "sha256": "3b81a92f77d0858304eefa87e5aa75a04d224be80a793c0d7eb6eabd0aaa2934",
+      "bytes": 1075936,
+      "etag": "\"b7250e0652756b8cc44ea602b94855df\"",
+      "seconds": 89.103667,
+      "bitrate": 96000,
+      "timing_sha256": "9801a0c586d7cf2f83af02a4c28b0ea700f40633c361071d14a93eff5a1829d6",
+      "timing_bytes": 4702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.8,
+        "control": 0.45460526315789473,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=193",
+      "verified_utc": "2026-10-26T23:20:59.236163+00:00"
+    },
+    "93": {
+      "sha256": "29524da399a50e9b91c2022034f3ab060b95cdaa4563757ebc4a5684c31b9373",
+      "bytes": 634258,
+      "etag": "\"092068a13d3bc59cfbe6ff2bca9c2cb2\"",
+      "seconds": 52.297167,
+      "bitrate": 96000,
+      "timing_sha256": "47182e2dbfe5e8b2c4ff25d38507191f7a36a7fac1a9c2c8dbe6b27991d0c9b8",
+      "timing_bytes": 2492,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.6,
+        "control": 0.4861111111111111,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=193",
+      "verified_utc": "2026-10-26T23:21:00.235561+00:00"
+    },
+    "94": {
+      "sha256": "2e2290377856f449805c09c7acd28ea0dffe03635e4bafd54dae74dd48c37fdc",
+      "bytes": 406681,
+      "etag": "\"ea9c50fb763ee97b059992282eb45720\"",
+      "seconds": 33.332256,
+      "bitrate": 96000,
+      "timing_sha256": "a5b3f606f1cd428c69c8e37e06aba63e010b0fcaab101521878e4d74c0b44fe6",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.5821428571428572,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=193",
+      "verified_utc": "2026-10-26T23:21:01.176062+00:00"
+    },
+    "95": {
+      "sha256": "f3851251ccd235bb5204f90297f2379f8f3961a09dce5ec8e56c8753dbbbe96e",
+      "bytes": 527050,
+      "etag": "\"5685b1a116a880b65fad67e6b99df262\"",
+      "seconds": 43.363256,
+      "bitrate": 96000,
+      "timing_sha256": "dec2931f37b743dd74f1be2d0b534b507259a1fbe4f78d8cba9bf1c6e2a9cdc5",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.7083333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=193",
+      "verified_utc": "2026-10-26T23:21:02.420905+00:00"
+    },
+    "96": {
+      "sha256": "914a8b8d3273303ee36126ebc28311ad2d0fbb315960158a808777adf39c6555",
+      "bytes": 960267,
+      "etag": "\"2aa2e45a1ae531e9b43b3c05555dbb14\"",
+      "seconds": 79.4645,
+      "bitrate": 96000,
+      "timing_sha256": "ac7bf3cd2c09c2d93c842407c9fd572231295dbb106b82eda44d8ba04d6925e2",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.5276756535947713,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=193",
+      "verified_utc": "2026-10-26T23:21:03.648007+00:00"
+    },
+    "97": {
+      "sha256": "c8b581bce0b360c643eff4dffddfdd2e2c499c982b003b9a12bf1c884f0dc70b",
+      "bytes": 432070,
+      "etag": "\"cd1478b7c7cebe2681ec371a58a6fedd\"",
+      "seconds": 35.448167,
+      "bitrate": 96000,
+      "timing_sha256": "f2cc82a6801cedd5caaa19612c59ea7f49f7bcebdb2136dcbe212c8431202008",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=193",
+      "verified_utc": "2026-10-26T23:21:04.809115+00:00"
+    },
+    "98": {
+      "sha256": "81ab409ef017f3569b9afd353004808c7146b4dfed5ec499950d4cd455faaf92",
+      "bytes": 1333298,
+      "etag": "\"38c47a30465c99b6e4fcbaee94f43c73\"",
+      "seconds": 110.550167,
+      "bitrate": 96000,
+      "timing_sha256": "368d666bf581f36283049f50abb852f7a1677abce6b7aca051eebb275a80fe9c",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.42857142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=193",
+      "verified_utc": "2026-10-26T23:21:05.885857+00:00"
+    },
+    "99": {
+      "sha256": "7c026b7c3d5e7a3dada08a4556fa130cd7d17a57da5b8831a8d9064a90822879",
+      "bytes": 545236,
+      "etag": "\"8fbdb964eceacaeedcd582acc16a51d4\"",
+      "seconds": 44.878333,
+      "bitrate": 96000,
+      "timing_sha256": "fc429c370606130aa5df7680d9382f895a698573b82127a138c4b1f572eed39a",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.42857142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=193",
+      "verified_utc": "2026-10-26T23:21:07.080635+00:00"
+    },
+    "100": {
+      "sha256": "e515f94f3194564ab25399105ca18422dddb4fe7bc4e10e4b73bcbabcb513d77",
+      "bytes": 619841,
+      "etag": "\"dd42ea0a53ac3fc831ae00aef193e4b0\"",
+      "seconds": 51.0955,
+      "bitrate": 96000,
+      "timing_sha256": "e28562db61a68dc010032d016b5944e5260381541afde0f088580f6fc63f2cb1",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.6916666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=193",
+      "verified_utc": "2026-10-26T23:21:08.255716+00:00"
+    },
+    "101": {
+      "sha256": "24ac0779fc5c5510d424e19302e6b937f044b94810844e2bdf4fd440fe018902",
+      "bytes": 561849,
+      "etag": "\"6c933d4f0ea93c14fdcfbb6889d2a904\"",
+      "seconds": 46.262833,
+      "bitrate": 96000,
+      "timing_sha256": "a048cbe15fb52f3a4cdd5f70233277715c11ff7b77cbb35415b5b9fb224d15df",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.4756944444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=193",
+      "verified_utc": "2026-10-26T23:21:09.403417+00:00"
+    },
+    "102": {
+      "sha256": "1f87966f5df5fe966b268a19e522641890519e0b60f2b023f2388c57b2ae4ead",
+      "bytes": 478467,
+      "etag": "\"39db369b39987fcf13cbb83068edd377\"",
+      "seconds": 39.314256,
+      "bitrate": 96000,
+      "timing_sha256": "bebc3fea9de836cad161cc0ac4ae94e5c8cbb05f294272dda2182aad2b96fc3d",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.5773809523809523,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=193",
+      "verified_utc": "2026-10-26T23:21:10.498902+00:00"
+    },
+    "103": {
+      "sha256": "a59bb07219740a733649886bab08c64f0a54d6eb814557dd038b46db82b42747",
+      "bytes": 254333,
+      "etag": "\"658853c36699f84d31e548159cfa5c06\"",
+      "seconds": 20.636756,
+      "bitrate": 96000,
+      "timing_sha256": "310eac7a9a1dbd4a1f498e9a07657ce920317af18689ee22df017207f3dce03f",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=193",
+      "verified_utc": "2026-10-26T23:21:11.434312+00:00"
+    },
+    "104": {
+      "sha256": "b0e386b14be21d47fe0ddbe0ab7c9b91a7ce51f8eb83ba8d0398b2515eb7fd14",
+      "bytes": 529562,
+      "etag": "\"8c600c44f19ad372e77da8b881c1bbc5\"",
+      "seconds": 43.572256,
+      "bitrate": 96000,
+      "timing_sha256": "40753b306b7dbd727dcfd33cacfc80a66976480f3cebea65862dd16716f1ab6a",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.4196428571428571,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=193",
+      "verified_utc": "2026-10-26T23:21:12.704870+00:00"
+    },
+    "105": {
+      "sha256": "c7217870f4ec93af9948934778c4d444166cc9d76102022a6640594dc97e4931",
+      "bytes": 391318,
+      "etag": "\"1994e6a2edd11b8a8b4c6dbc7b150102\"",
+      "seconds": 32.052256,
+      "bitrate": 96000,
+      "timing_sha256": "f08afd6d960abf42c18708f9d076f50faffeaee19e0bca186f9619f17f9260f5",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.47916666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=193",
+      "verified_utc": "2026-10-26T23:21:13.804875+00:00"
+    },
+    "106": {
+      "sha256": "e956cda676ab00d3bff6bac585a097c37c964fd2d16529cb89e225e212e86464",
+      "bytes": 365928,
+      "etag": "\"977881a93e47085b14b75fa3746258cb\"",
+      "seconds": 29.936333,
+      "bitrate": 96000,
+      "timing_sha256": "e68bd10ba35f5a6f5add79d2bbe22e41b6f205dd4bc14467f87bedb2a070eace",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.4583333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=193",
+      "verified_utc": "2026-10-26T23:21:14.840422+00:00"
+    },
+    "107": {
+      "sha256": "85eef6bb020f50aacefb64a4e367544874061e7a702ed1cfeff1b64cc47471cb",
+      "bytes": 433952,
+      "etag": "\"109477d94a44b2a19cbeb53d5c8731ca\"",
+      "seconds": 35.604922,
+      "bitrate": 96000,
+      "timing_sha256": "1cfe7cd53ebae652aa5bd2c008de833748a595bf3be42d38cd6ae462a819bf7d",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.5333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=193",
+      "verified_utc": "2026-10-26T23:21:16.114242+00:00"
+    },
+    "108": {
+      "sha256": "b1b3a4eb09a900abe959ea31dd39156f423cb9e90786b1bccc3f001beed016df",
+      "bytes": 228004,
+      "etag": "\"5c1b1bbbdcedef8c44d7c18e97cee3dd\"",
+      "seconds": 18.442422,
+      "bitrate": 96000,
+      "timing_sha256": "449cdbe0907d477d23f5f5aa72139d4489eb2bda95bbabb56f41956ae316a525",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=193",
+      "verified_utc": "2026-10-26T23:21:17.232145+00:00"
+    },
+    "109": {
+      "sha256": "a4981d6e572f8dfa1c51179066082cc5ab42fe84e3d7e5aebec26c600eac2a2c",
+      "bytes": 467808,
+      "etag": "\"e5152c1d9a08c59d543037b736c773c1\"",
+      "seconds": 38.426089,
+      "bitrate": 96000,
+      "timing_sha256": "5b328bcf6beea893137fec707b178ca381a5edfb7d08ebdf3d407a755cd09f5e",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.4125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=193",
+      "verified_utc": "2026-10-26T23:21:18.418124+00:00"
+    },
+    "110": {
+      "sha256": "47db0f711656efc4e9a540d8e66a218d3bc1673a6c8b97ae32de6210491b7c11",
+      "bytes": 322983,
+      "etag": "\"9515839f2a18a7f05253c75404ad924a\"",
+      "seconds": 26.357589,
+      "bitrate": 96000,
+      "timing_sha256": "6a544f70d9a304c4bc8a3953445e52e338b1feaca111a34317cb8a8dd60ed403",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=193",
+      "verified_utc": "2026-10-26T23:21:19.617417+00:00"
+    },
+    "111": {
+      "sha256": "666877cfb579a87c46abc48ef1244d8edb78413bdb6545b3ba87686a31da568d",
+      "bytes": 386931,
+      "etag": "\"188a392b4dea1546fa3e00925e36a8fd\"",
+      "seconds": 31.6865,
+      "bitrate": 96000,
+      "timing_sha256": "59ee438556abfbe497a7048dc2577131d3a7ea46d71145b2793df69814e8ae46",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.1875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=193",
+      "verified_utc": "2026-10-26T23:21:20.776477+00:00"
+    },
+    "112": {
+      "sha256": "61c96f29c87c94961ca0624af914ef911b5d78d322e4d4d257188543c9212b45",
+      "bytes": 221734,
+      "etag": "\"4e703141e82c97a057e763faf9775a7e\"",
+      "seconds": 17.92,
+      "bitrate": 96000,
+      "timing_sha256": "3c3168c933435c565d49c9421ac9338ce47693924fb14fb4ae891f9d282d66d4",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.7916666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=193",
+      "verified_utc": "2026-10-26T23:21:21.867281+00:00"
+    },
+    "113": {
+      "sha256": "9cb255b4fb15930ff7bd3e94b655bbf681461447b28c34bc4499b92dce4bd80e",
+      "bytes": 326745,
+      "etag": "\"5b59a3cc2721de30225cedf73e24f61f\"",
+      "seconds": 26.671,
+      "bitrate": 96000,
+      "timing_sha256": "d79879d88177aa17fe36707aef84311553672f19ad74637eaac52d3395da083b",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.5416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=193",
+      "verified_utc": "2026-10-26T23:21:22.932217+00:00"
+    },
+    "114": {
+      "sha256": "8b4f4a75ad40c899d39306b882ab56248745b94ec0eb37f1ec4da45cc8fbfca9",
+      "bytes": 1217285,
+      "etag": "\"6687556c494a3a778f82e31e1c6b9010\"",
+      "seconds": 100.675922,
+      "bitrate": 96000,
+      "timing_sha256": "7de3ab6b5d45d59e77ae0e347908b83e59bcc3eb004063cdc42154e0690d88c9",
+      "timing_bytes": 1416,
+      "timing_rejected": "Last timing does not fit recording length: gap=65.796s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=193",
+      "verified_utc": "2026-10-26T23:21:24.077989+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

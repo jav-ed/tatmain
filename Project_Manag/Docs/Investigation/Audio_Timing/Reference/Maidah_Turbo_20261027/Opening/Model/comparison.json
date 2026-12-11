@@ -1,0 +1,1465 @@
+{
+  "format": "speech-reference-comparison/v1",
+  "review_required": true,
+  "reference_source": {
+    "path": "Text/Tanzil/quran-simple-clean.txt",
+    "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+    "bytes": 781176
+  },
+  "recording": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1/005.mp3",
+    "sha256": "52f106b9090db0e3aaadcb0275e2ef25b1b66f2bb4c2b9c881823ac1c924a086",
+    "bytes": 67164895
+  },
+  "canonical_word_count": 81,
+  "observed_word_units": 52,
+  "exact_sequence_matches": 51,
+  "unambiguous_exact_anchors": 51,
+  "comparison": "exact Unicode words; no punctuation/diacritic/letter repair or interpolated boundaries",
+  "model_unit_whitespace_extracted": 52,
+  "verbatim_unit_exact_sequence_matches": 0,
+  "source_combining_marks": 0,
+  "model_combining_marks": 0,
+  "model_punctuation_characters": 0,
+  "source_word_codepoints": [
+    3,
+    4,
+    6,
+    6,
+    2,
+    4,
+    5,
+    5,
+    5,
+    7,
+    4,
+    3,
+    5,
+    7,
+    3,
+    2,
+    4,
+    5,
+    3,
+    4,
+    5,
+    5,
+    3,
+    2,
+    4,
+    4,
+    2,
+    4,
+    2,
+    4,
+    5,
+    5,
+    2,
+    5,
+    5,
+    4,
+    3,
+    5,
+    6,
+    3,
+    5,
+    3,
+    7,
+    3,
+    4,
+    5,
+    6,
+    6,
+    4,
+    2,
+    4,
+    7,
+    4,
+    5,
+    8,
+    3,
+    7,
+    4,
+    3,
+    2,
+    5,
+    2,
+    6,
+    6,
+    2,
+    6,
+    8,
+    3,
+    4,
+    7,
+    3,
+    7,
+    3,
+    5,
+    8,
+    6,
+    4,
+    2,
+    4,
+    4,
+    6
+  ],
+  "model_token_codepoints": [
+    3,
+    4,
+    6,
+    6,
+    2,
+    4,
+    5,
+    5,
+    5,
+    7,
+    4,
+    3,
+    5,
+    7,
+    3,
+    2,
+    4,
+    5,
+    3,
+    3,
+    5,
+    5,
+    3,
+    2,
+    4,
+    4,
+    2,
+    4,
+    2,
+    4,
+    5,
+    5,
+    2,
+    5,
+    5,
+    4,
+    3,
+    5,
+    6,
+    3,
+    5,
+    3,
+    7,
+    3,
+    4,
+    5,
+    6,
+    6,
+    4,
+    2,
+    4,
+    7
+  ],
+  "limitation": "text agreement and provider ayah intervals do not certify acoustic word boundaries",
+  "words": [
+    {
+      "reference_index": 0,
+      "surah": 5,
+      "ayah": 1,
+      "word": 1,
+      "byte_start": 132658,
+      "byte_end": 132664,
+      "possible_observation_indices": [
+        0
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 0,
+        "start_seconds": 0,
+        "end_seconds": 0.92,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 1,
+      "surah": 5,
+      "ayah": 1,
+      "word": 2,
+      "byte_start": 132665,
+      "byte_end": 132673,
+      "possible_observation_indices": [
+        1
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 1,
+        "start_seconds": 0.92,
+        "end_seconds": 1.52,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 2,
+      "surah": 5,
+      "ayah": 1,
+      "word": 3,
+      "byte_start": 132674,
+      "byte_end": 132686,
+      "possible_observation_indices": [
+        2
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 2,
+        "start_seconds": 1.52,
+        "end_seconds": 2.7,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 3,
+      "surah": 5,
+      "ayah": 1,
+      "word": 4,
+      "byte_start": 132687,
+      "byte_end": 132699,
+      "possible_observation_indices": [
+        3
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 3,
+        "start_seconds": 2.7,
+        "end_seconds": 4.94,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 4,
+      "surah": 5,
+      "ayah": 1,
+      "word": 5,
+      "byte_start": 132700,
+      "byte_end": 132704,
+      "possible_observation_indices": [
+        4
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 4,
+        "start_seconds": 7.059999999999999,
+        "end_seconds": 8.459999999999999,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 5,
+      "surah": 5,
+      "ayah": 1,
+      "word": 6,
+      "byte_start": 132705,
+      "byte_end": 132713,
+      "possible_observation_indices": [
+        5
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 5,
+        "start_seconds": 8.459999999999999,
+        "end_seconds": 9.86,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 6,
+      "surah": 5,
+      "ayah": 1,
+      "word": 7,
+      "byte_start": 132714,
+      "byte_end": 132724,
+      "possible_observation_indices": [
+        6
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 6,
+        "start_seconds": 9.86,
+        "end_seconds": 10.74,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 7,
+      "surah": 5,
+      "ayah": 1,
+      "word": 8,
+      "byte_start": 132725,
+      "byte_end": 132735,
+      "possible_observation_indices": [
+        7
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 7,
+        "start_seconds": 10.74,
+        "end_seconds": 12,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 8,
+      "surah": 5,
+      "ayah": 1,
+      "word": 9,
+      "byte_start": 132736,
+      "byte_end": 132746,
+      "possible_observation_indices": [
+        8
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 8,
+        "start_seconds": 12,
+        "end_seconds": 12.84,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 9,
+      "surah": 5,
+      "ayah": 1,
+      "word": 10,
+      "byte_start": 132747,
+      "byte_end": 132761,
+      "possible_observation_indices": [
+        9
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 9,
+        "start_seconds": 12.84,
+        "end_seconds": 14.86,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 10,
+      "surah": 5,
+      "ayah": 1,
+      "word": 11,
+      "byte_start": 132762,
+      "byte_end": 132770,
+      "possible_observation_indices": [
+        10
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 10,
+        "start_seconds": 14.86,
+        "end_seconds": 16.24,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 11,
+      "surah": 5,
+      "ayah": 1,
+      "word": 12,
+      "byte_start": 132771,
+      "byte_end": 132777,
+      "possible_observation_indices": [
+        11
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 11,
+        "start_seconds": 16.24,
+        "end_seconds": 16.92,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 12,
+      "surah": 5,
+      "ayah": 1,
+      "word": 13,
+      "byte_start": 132778,
+      "byte_end": 132788,
+      "possible_observation_indices": [
+        12
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 12,
+        "start_seconds": 16.92,
+        "end_seconds": 18.08,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 13,
+      "surah": 5,
+      "ayah": 1,
+      "word": 14,
+      "byte_start": 132789,
+      "byte_end": 132803,
+      "possible_observation_indices": [
+        13
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 13,
+        "start_seconds": 18.08,
+        "end_seconds": 19.1,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 14,
+      "surah": 5,
+      "ayah": 1,
+      "word": 15,
+      "byte_start": 132804,
+      "byte_end": 132810,
+      "possible_observation_indices": [
+        14
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 14,
+        "start_seconds": 19.1,
+        "end_seconds": 19.68,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 15,
+      "surah": 5,
+      "ayah": 1,
+      "word": 16,
+      "byte_start": 132811,
+      "byte_end": 132815,
+      "possible_observation_indices": [
+        15
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 15,
+        "start_seconds": 19.68,
+        "end_seconds": 20.08,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 16,
+      "surah": 5,
+      "ayah": 1,
+      "word": 17,
+      "byte_start": 132816,
+      "byte_end": 132824,
+      "possible_observation_indices": [
+        16
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 16,
+        "start_seconds": 20.08,
+        "end_seconds": 20.78,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 17,
+      "surah": 5,
+      "ayah": 1,
+      "word": 18,
+      "byte_start": 132825,
+      "byte_end": 132835,
+      "possible_observation_indices": [
+        17
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 17,
+        "start_seconds": 20.78,
+        "end_seconds": 21.58,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 18,
+      "surah": 5,
+      "ayah": 1,
+      "word": 19,
+      "byte_start": 132836,
+      "byte_end": 132842,
+      "possible_observation_indices": [
+        18
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 18,
+        "start_seconds": 21.58,
+        "end_seconds": 22.26,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 19,
+      "surah": 5,
+      "ayah": 1,
+      "word": 20,
+      "byte_start": 132843,
+      "byte_end": 132851,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 20,
+      "surah": 5,
+      "ayah": 1,
+      "word": 21,
+      "byte_start": 132852,
+      "byte_end": 132862,
+      "possible_observation_indices": [
+        20
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 20,
+        "start_seconds": 23,
+        "end_seconds": 23.7,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 21,
+      "surah": 5,
+      "ayah": 1,
+      "word": 22,
+      "byte_start": 132863,
+      "byte_end": 132873,
+      "possible_observation_indices": [
+        21
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 21,
+        "start_seconds": 23.7,
+        "end_seconds": 25.02,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 22,
+      "surah": 5,
+      "ayah": 1,
+      "word": 23,
+      "byte_start": 132874,
+      "byte_end": 132880,
+      "possible_observation_indices": [
+        22
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 22,
+        "start_seconds": 25.02,
+        "end_seconds": 25.64,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 23,
+      "surah": 5,
+      "ayah": 1,
+      "word": 24,
+      "byte_start": 132881,
+      "byte_end": 132885,
+      "possible_observation_indices": [
+        23
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 23,
+        "start_seconds": 25.64,
+        "end_seconds": 26.64,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 24,
+      "surah": 5,
+      "ayah": 1,
+      "word": 25,
+      "byte_start": 132886,
+      "byte_end": 132894,
+      "possible_observation_indices": [
+        24
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 24,
+        "start_seconds": 26.64,
+        "end_seconds": 27.48,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 25,
+      "surah": 5,
+      "ayah": 1,
+      "word": 26,
+      "byte_start": 132895,
+      "byte_end": 132903,
+      "possible_observation_indices": [
+        25
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 25,
+        "start_seconds": 27.48,
+        "end_seconds": 28.44,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 26,
+      "surah": 5,
+      "ayah": 1,
+      "word": 27,
+      "byte_start": 132904,
+      "byte_end": 132908,
+      "possible_observation_indices": [
+        26
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 26,
+        "start_seconds": 28.44,
+        "end_seconds": 28.78,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 27,
+      "surah": 5,
+      "ayah": 1,
+      "word": 28,
+      "byte_start": 132909,
+      "byte_end": 132917,
+      "possible_observation_indices": [
+        27
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 27,
+        "start_seconds": 28.78,
+        "end_seconds": 30.98,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 28,
+      "surah": 5,
+      "ayah": 2,
+      "word": 1,
+      "byte_start": 132922,
+      "byte_end": 132926,
+      "possible_observation_indices": [
+        28
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 28,
+        "start_seconds": 30.98,
+        "end_seconds": 31.8,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 29,
+      "surah": 5,
+      "ayah": 2,
+      "word": 2,
+      "byte_start": 132927,
+      "byte_end": 132935,
+      "possible_observation_indices": [
+        29
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 29,
+        "start_seconds": 31.8,
+        "end_seconds": 33.26,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 30,
+      "surah": 5,
+      "ayah": 2,
+      "word": 3,
+      "byte_start": 132936,
+      "byte_end": 132946,
+      "possible_observation_indices": [
+        30
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 30,
+        "start_seconds": 33.26,
+        "end_seconds": 34.12,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 31,
+      "surah": 5,
+      "ayah": 2,
+      "word": 4,
+      "byte_start": 132947,
+      "byte_end": 132957,
+      "possible_observation_indices": [
+        31
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 31,
+        "start_seconds": 34.12,
+        "end_seconds": 35.06,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 32,
+      "surah": 5,
+      "ayah": 2,
+      "word": 5,
+      "byte_start": 132958,
+      "byte_end": 132962,
+      "possible_observation_indices": [
+        32
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 32,
+        "start_seconds": 35.06,
+        "end_seconds": 35.32,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 33,
+      "surah": 5,
+      "ayah": 2,
+      "word": 6,
+      "byte_start": 132963,
+      "byte_end": 132973,
+      "possible_observation_indices": [
+        33
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 33,
+        "start_seconds": 35.32,
+        "end_seconds": 36.34,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 34,
+      "surah": 5,
+      "ayah": 2,
+      "word": 7,
+      "byte_start": 132974,
+      "byte_end": 132984,
+      "possible_observation_indices": [
+        34
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 34,
+        "start_seconds": 36.34,
+        "end_seconds": 37.96,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 35,
+      "surah": 5,
+      "ayah": 2,
+      "word": 8,
+      "byte_start": 132985,
+      "byte_end": 132993,
+      "possible_observation_indices": [
+        35
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 35,
+        "start_seconds": 37.96,
+        "end_seconds": 38.54,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 36,
+      "surah": 5,
+      "ayah": 2,
+      "word": 9,
+      "byte_start": 132994,
+      "byte_end": 133000,
+      "possible_observation_indices": [
+        36
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 36,
+        "start_seconds": 38.54,
+        "end_seconds": 43.46,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 37,
+      "surah": 5,
+      "ayah": 2,
+      "word": 10,
+      "byte_start": 133001,
+      "byte_end": 133011,
+      "possible_observation_indices": [
+        37
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 37,
+        "start_seconds": 43.46,
+        "end_seconds": 44.16,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 38,
+      "surah": 5,
+      "ayah": 2,
+      "word": 11,
+      "byte_start": 133012,
+      "byte_end": 133024,
+      "possible_observation_indices": [
+        38
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 38,
+        "start_seconds": 44.16,
+        "end_seconds": 45.02,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 39,
+      "surah": 5,
+      "ayah": 2,
+      "word": 12,
+      "byte_start": 133025,
+      "byte_end": 133031,
+      "possible_observation_indices": [
+        39
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 39,
+        "start_seconds": 45.02,
+        "end_seconds": 45.4,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 40,
+      "surah": 5,
+      "ayah": 2,
+      "word": 13,
+      "byte_start": 133032,
+      "byte_end": 133042,
+      "possible_observation_indices": [
+        40
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 40,
+        "start_seconds": 45.4,
+        "end_seconds": 46.04,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 41,
+      "surah": 5,
+      "ayah": 2,
+      "word": 14,
+      "byte_start": 133043,
+      "byte_end": 133049,
+      "possible_observation_indices": [
+        41
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 41,
+        "start_seconds": 46.04,
+        "end_seconds": 46.4,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 42,
+      "surah": 5,
+      "ayah": 2,
+      "word": 15,
+      "byte_start": 133050,
+      "byte_end": 133064,
+      "possible_observation_indices": [
+        42
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 42,
+        "start_seconds": 46.4,
+        "end_seconds": 48.46,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 43,
+      "surah": 5,
+      "ayah": 2,
+      "word": 16,
+      "byte_start": 133065,
+      "byte_end": 133071,
+      "possible_observation_indices": [
+        43
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 43,
+        "start_seconds": 48.46,
+        "end_seconds": 49.64,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 44,
+      "surah": 5,
+      "ayah": 2,
+      "word": 17,
+      "byte_start": 133072,
+      "byte_end": 133080,
+      "possible_observation_indices": [
+        44
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 44,
+        "start_seconds": 49.64,
+        "end_seconds": 52.88,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 45,
+      "surah": 5,
+      "ayah": 2,
+      "word": 18,
+      "byte_start": 133081,
+      "byte_end": 133091,
+      "possible_observation_indices": [
+        45
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 45,
+        "start_seconds": 52.88,
+        "end_seconds": 53.6,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 46,
+      "surah": 5,
+      "ayah": 2,
+      "word": 19,
+      "byte_start": 133092,
+      "byte_end": 133104,
+      "possible_observation_indices": [
+        46
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 46,
+        "start_seconds": 53.6,
+        "end_seconds": 54.46,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 47,
+      "surah": 5,
+      "ayah": 2,
+      "word": 20,
+      "byte_start": 133105,
+      "byte_end": 133117,
+      "possible_observation_indices": [
+        47
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 47,
+        "start_seconds": 54.46,
+        "end_seconds": 55.56,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 48,
+      "surah": 5,
+      "ayah": 2,
+      "word": 21,
+      "byte_start": 133118,
+      "byte_end": 133126,
+      "possible_observation_indices": [
+        48
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 48,
+        "start_seconds": 55.56,
+        "end_seconds": 56.32,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 49,
+      "surah": 5,
+      "ayah": 2,
+      "word": 22,
+      "byte_start": 133127,
+      "byte_end": 133131,
+      "possible_observation_indices": [
+        49
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 49,
+        "start_seconds": 56.32,
+        "end_seconds": 56.86,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 50,
+      "surah": 5,
+      "ayah": 2,
+      "word": 23,
+      "byte_start": 133132,
+      "byte_end": 133140,
+      "possible_observation_indices": [
+        50
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 50,
+        "start_seconds": 56.86,
+        "end_seconds": 57.8,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 51,
+      "surah": 5,
+      "ayah": 2,
+      "word": 24,
+      "byte_start": 133141,
+      "byte_end": 133155,
+      "possible_observation_indices": [
+        51
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false,
+      "timing": {
+        "observation_index": 51,
+        "start_seconds": 57.8,
+        "end_seconds": 59.38,
+        "overlaps_previous": false
+      }
+    },
+    {
+      "reference_index": 52,
+      "surah": 5,
+      "ayah": 2,
+      "word": 25,
+      "byte_start": 133156,
+      "byte_end": 133164,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 53,
+      "surah": 5,
+      "ayah": 2,
+      "word": 26,
+      "byte_start": 133165,
+      "byte_end": 133175,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 54,
+      "surah": 5,
+      "ayah": 2,
+      "word": 27,
+      "byte_start": 133176,
+      "byte_end": 133192,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 55,
+      "surah": 5,
+      "ayah": 2,
+      "word": 28,
+      "byte_start": 133193,
+      "byte_end": 133199,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 56,
+      "surah": 5,
+      "ayah": 2,
+      "word": 29,
+      "byte_start": 133200,
+      "byte_end": 133214,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 57,
+      "surah": 5,
+      "ayah": 2,
+      "word": 30,
+      "byte_start": 133215,
+      "byte_end": 133223,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 58,
+      "surah": 5,
+      "ayah": 2,
+      "word": 31,
+      "byte_start": 133224,
+      "byte_end": 133230,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 59,
+      "surah": 5,
+      "ayah": 2,
+      "word": 32,
+      "byte_start": 133231,
+      "byte_end": 133235,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 60,
+      "surah": 5,
+      "ayah": 2,
+      "word": 33,
+      "byte_start": 133236,
+      "byte_end": 133246,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 61,
+      "surah": 5,
+      "ayah": 2,
+      "word": 34,
+      "byte_start": 133247,
+      "byte_end": 133251,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 62,
+      "surah": 5,
+      "ayah": 2,
+      "word": 35,
+      "byte_start": 133252,
+      "byte_end": 133264,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 63,
+      "surah": 5,
+      "ayah": 2,
+      "word": 36,
+      "byte_start": 133265,
+      "byte_end": 133277,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 64,
+      "surah": 5,
+      "ayah": 2,
+      "word": 37,
+      "byte_start": 133278,
+      "byte_end": 133282,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 65,
+      "surah": 5,
+      "ayah": 2,
+      "word": 38,
+      "byte_start": 133283,
+      "byte_end": 133295,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 66,
+      "surah": 5,
+      "ayah": 2,
+      "word": 39,
+      "byte_start": 133296,
+      "byte_end": 133312,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 67,
+      "surah": 5,
+      "ayah": 2,
+      "word": 40,
+      "byte_start": 133313,
+      "byte_end": 133319,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 68,
+      "surah": 5,
+      "ayah": 2,
+      "word": 41,
+      "byte_start": 133320,
+      "byte_end": 133328,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 69,
+      "surah": 5,
+      "ayah": 2,
+      "word": 42,
+      "byte_start": 133329,
+      "byte_end": 133343,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 70,
+      "surah": 5,
+      "ayah": 2,
+      "word": 43,
+      "byte_start": 133344,
+      "byte_end": 133350,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 71,
+      "surah": 5,
+      "ayah": 2,
+      "word": 44,
+      "byte_start": 133351,
+      "byte_end": 133365,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 72,
+      "surah": 5,
+      "ayah": 2,
+      "word": 45,
+      "byte_start": 133366,
+      "byte_end": 133372,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 73,
+      "surah": 5,
+      "ayah": 2,
+      "word": 46,
+      "byte_start": 133373,
+      "byte_end": 133383,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 74,
+      "surah": 5,
+      "ayah": 2,
+      "word": 47,
+      "byte_start": 133384,
+      "byte_end": 133400,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 75,
+      "surah": 5,
+      "ayah": 2,
+      "word": 48,
+      "byte_start": 133401,
+      "byte_end": 133413,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 76,
+      "surah": 5,
+      "ayah": 2,
+      "word": 49,
+      "byte_start": 133414,
+      "byte_end": 133422,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 77,
+      "surah": 5,
+      "ayah": 2,
+      "word": 50,
+      "byte_start": 133423,
+      "byte_end": 133427,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 78,
+      "surah": 5,
+      "ayah": 2,
+      "word": 51,
+      "byte_start": 133428,
+      "byte_end": 133436,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 79,
+      "surah": 5,
+      "ayah": 2,
+      "word": 52,
+      "byte_start": 133437,
+      "byte_end": 133445,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 80,
+      "surah": 5,
+      "ayah": 2,
+      "word": 53,
+      "byte_start": 133446,
+      "byte_end": 133458,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    }
+  ],
+  "distance_diagnostics": "disabled explicitly for longer windows",
+  "timing_validation_passed": true
+}

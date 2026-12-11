@@ -1,0 +1,111 @@
+package com.example.quran.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
+import androidx.savedstate.serialization.SavedStateConfiguration
+import com.example.quran.core.design.motion.LocalSystemReducesMotion
+import com.example.quran.core.model.AyahRef
+import com.example.quran.entries.ScreenWiring
+import com.example.quran.entries.dua.duaCatalogOrNull
+import com.example.quran.entries.dua.duaEntries
+import com.example.quran.entries.home.MainMenuEntry
+import com.example.quran.entries.home.homeEntries
+import com.example.quran.entries.personalEntries
+import com.example.quran.entries.prayerAndCalendarEntries
+import com.example.quran.entries.quranEntries
+import com.example.quran.entries.settingsEntries
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
+import kotlinx.serialization.modules.subclassesOfSealed
+
+// Tells the saved-state machinery how to store and restore the routes on every platform.
+// subclassesOfSealed is still marked experimental in kotlinx.serialization, and is the documented way to register a sealed route type.
+@OptIn(ExperimentalSerializationApi::class)
+private val navigationConfig = SavedStateConfiguration {
+    serializersModule = SerializersModule {
+        polymorphic(NavKey::class) { subclassesOfSealed<Route>() }
+    }
+}
+
+/** The back stack of the app, started with [startRoutes] and kept through a turn of the phone and the end of the process. Made by whoever shows the screens, so it can hand it on. */
+@Composable
+internal fun rememberAppBackStack(startRoutes: List<Route>): MutableList<NavKey> = rememberNavBackStack(navigationConfig, *startRoutes.toTypedArray())
+
+/**
+ * Shows the page of all surahs. It is where Back from the reader leads: when it lies below, what is above it is left, as if Back had been pressed to it, so a surah chosen there does not stack a
+ * second list and a stale reader. From a place with no list below (the reader opened from the main menu) it opens over that place, and Back returns there.
+ */
+internal fun MutableList<NavKey>.showAllSurahs() {
+    val list = lastIndexOf(SurahList)
+    if (list < 0) add(SurahList) else repeat(size - list - 1) { removeAt(lastIndex) }
+}
+
+/**
+ * The screens of the app on one navigation back stack, with the wiring between features: the features never import each
+ * other, so what one needs from another (the reader's audio, the quick sheet, the menu's topics) is handed in here.
+ * The others ask the back stack for a place through [requests] (the player going on to another surah, the player sheet asking for the reciters, a link from outside).
+ */
+@Composable
+internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>, requests: NavigationRequests) {
+    LaunchedEffect(requests) {
+        requests.incoming.collect { request ->
+            when (request) {
+                // The reader that shows the old surah gives way to the one that shows the new surah, so Back does not walk back through every surah skipped to.
+                is NavigationRequest.ReaderAt -> {
+                    if (backStack.lastOrNull() is Reader) backStack.removeLastOrNull()
+                    backStack.add(Reader(request.surah, 1))
+                }
+                // The reader on top gives way to the one at the playing ayah, so Back returns to the screen the reader was opened over; from any other screen the reader opens over it.
+                is NavigationRequest.ReaderAtAyah -> {
+                    if (backStack.lastOrNull() is Reader) backStack.removeLastOrNull()
+                    backStack.add(Reader(request.ref.surah, request.ref.ayah))
+                }
+                NavigationRequest.Reciters -> backStack.add(RecitersPage)
+                NavigationRequest.AllSurahs -> backStack.showAllSurahs()
+                is NavigationRequest.Notice -> {
+                    val route = when (request.destination) {
+                        com.example.quran.core.notifications.NoticeDestination.PrayerTimes -> PrayerTimesPage
+                        com.example.quran.core.notifications.NoticeDestination.Calendar -> CalendarPage
+                    }
+                    if (backStack.lastOrNull() != route) backStack.add(route)
+                }
+                // A link from outside the app (N9) opens the reader at the place it names, on top of where the reader was, so Back returns there. A link that names nothing the Quran has is ignored.
+                is NavigationRequest.Link -> parseReaderLink(request.text, wiring.value.state.metadata)?.let { backStack.add(Reader(it.surah, it.ayah, it.lastAyah)) }
+            }
+        }
+    }
+    // How the screens give way to each other, see ScreenTransitions.kt.
+    val reducedMotion = LocalSystemReducesMotion.current
+    NavDisplay(
+        backStack = backStack,
+        onBack = { backStack.removeLastOrNull() },
+        transitionSpec = { screenArrives(reducedMotion) },
+        popTransitionSpec = { screenReturns(reducedMotion) },
+        predictivePopTransitionSpec = { screenReturns(reducedMotion) },
+        entryProvider = entryProvider {
+            entry<MainMenu> {
+                with(wiring.value) { MainMenuEntry(state, position, personal, prayer, calendar, platform.today, open = { open(it) }, back = { back() }, duas = duaCatalogOrNull(this)) }
+            }
+            homeEntries(wiring)
+            quranEntries(wiring)
+            settingsEntries(wiring)
+            prayerAndCalendarEntries(wiring)
+            personalEntries(wiring)
+            duaEntries(wiring)
+        },
+    )
+}
+
+// The home is under everything, so Back always ends there: under the first-run page on the very first launch, and under the reader when the app opens where the reader stopped
+// (R12), which it still does. A reader who has not read yet opens on the home itself.
+internal fun routesAfterLaunch(lastPosition: AyahRef?, firstRun: Boolean = false): List<Route> = when {
+    firstRun -> listOf(HomePage, Welcome)
+    lastPosition == null -> listOf(HomePage)
+    else -> listOf(HomePage, Reader(lastPosition.surah, lastPosition.ayah))
+}

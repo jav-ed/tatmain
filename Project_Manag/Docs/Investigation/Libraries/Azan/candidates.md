@@ -1,0 +1,35 @@
+# Prayer time libraries: every candidate
+
+*Searched on 2026-10-11 with `gh search repos` (short keywords: adhan, prayer-times, praytimes, salah, qibla, namaz, sholat, in Kotlin, Java, Swift, Rust, Go, C++), the klibs.io pages the `kotlin-multiplatform-libraries-expert` skill points to (read as web pages, no MCP), Maven Central's metadata and the Awesome-Muslims list. The ones that looked usable were cloned shallow into `Repos/` ([list](../../../Setup/repos_List.md)) and read, not just their README. Stars, dates and licences are from the GitHub API on that day.*
+
+## The shortlist, with what we found
+
+| Candidate | Licence | State | What it is | Verdict |
+| --- | --- | --- | --- | --- |
+| **Adhan for Kotlin Multiplatform** ([batoulapps/adhan-kotlin](https://github.com/batoulapps/adhan-kotlin), artifact `com.batoulapps.adhan2:adhan2`) | MIT | 223 stars, 9 open issues, version 0.0.7 (2026-06-13), last push 2026-08-21, Kotlin 2.4.0, by Batoul Apps (the maker of the Adhan family in Swift, JavaScript, Java and more) | 1,508 lines of calculation after Jean Meeus's *Astronomical Algorithms*, 12 methods (11 named and `OTHER` with your own angles), Shafi and Hanafi, three high latitude rules, per prayer adjustments, rounding, Moonsighting Committee with seasonal formula, Qibla, sunnah times. Targets JVM, JS, Wasm, iOS, macOS, watchOS, Linux and Windows, **no Android target of its own** (Android uses the JVM variant). One dependency: **kotlinx-datetime**, which on Android needs API 26 or core library desugaring (we have minSdk 24). Tested against seven official timetables. | **The choice, as code we take over**, see below |
+| Adhan, siblings (Swift 1.5.0, JavaScript 4.4.6, Java branch) | MIT | active, 235 and 536 stars | the same algorithm in other languages | reference and a way to cross-check, see [Other languages](../other_Languages.md) |
+| Prayer-Times-KMM ([Alims-Repo](https://github.com/Alims-Repo/Prayer-Times-KMM), `io.github.alims-repo:prayer-times-kmm`) | **contradicts itself**: the LICENSE file is MIT, the README says "Proprietary Software, may not be used, copied, modified or distributed without explicit permission" | 5 stars, 1.0.4-beta, last release on Maven Central 2025-03-26 | a copy of the Adhan code (the same files and names) with a new package | **Drop.** We cannot know which licence holds, and it adds nothing the original does not have |
+| Adhan-Kotlin-Multiplatform ([Qiblah](https://github.com/Qiblah/Adhan-Kotlin-Multiplatform)) | none | 24 stars, last push 2023-11-12, README says "In Progress" | a Compose app project with the Adhan files inside | **Drop** (no licence, abandoned) |
+| prayer-times ([io.github.rsktash](https://klibs.io/package/io.github.rsktash/prayer-times)) | MIT in the POM | 0.2.1 (2026-07-29), 3 versions in two months | 49 KB of sources, three presets only (default, ISNA, UMD) after the PrayTimes.org style, plus a Hijri converter from the JDK table. **The GitHub address in its POM (`rsktash/prayer-times-mpp`) does not exist**, so there are no tests, no issues and no history to read | **Drop** (no source repository, three methods) |
+| PrayTimes, Kotlin port ([persian-calendar/praytimes](https://github.com/persian-calendar/praytimes)) | **LGPL-3.0** | 11 stars, pushed 2026-10-02, JVM only | a port of PrayTimes.js (Hamid Zarrabi-Zadeh) | **Drop.** LGPL on an app that ships as one APK and one iOS binary brings conditions we do not want, and Adhan does the same under MIT |
+| Namaz Vakti ([metinkale38/prayer-times-android](https://github.com/metinkale38/prayer-times-android)) | Apache-2.0 | 266 stars, pushed 2026-09-03, an Android app, 220 MB | the app of a Turkish developer with Diyanet data, widgets, alarms, compass | **Not a library.** A reference for how a mature app does exact alarms, widgets and the sources of official timetables. Not cloned (size), read through `gh api` when we get to notifications |
+| Al-Azan ([meypod/al-azan](https://github.com/meypod/al-azan), `al-azan-compose`) | **AGPL-3.0** | 279 and 60 stars, the first archived | privacy focused adhan app | **Never copy** (AGPL). A reference for what such an app offers, read-only |
+| ITL Java ([fikr4n/itl-java](https://github.com/fikr4n/itl-java)) | "other" | 73 stars, last push 2017 | Java library from the Islamic Tools and Libraries | **Drop** (old, Java only) |
+| Prayer times apps in Kotlin ([ahmedre/prayertimes-kmp](https://github.com/ahmedre/prayertimes-kmp), dzikirqu, alif-muslim-app) | none or GPL | apps, not libraries | | **Not libraries** |
+| Aladhan API ([api.aladhan.com](https://aladhan.com/prayer-times-api)) | free, open source server | online | the service we use to check our work | **Never in the app**: it would send the reader's place to a server, and prayer times must work offline. Fine as a **test reference** |
+
+## Ways to use the best one
+
+| Way | Pros | Cons |
+| --- | --- | --- |
+| **A. Depend on `adhan2`** | no code of ours to keep, updates by a version number | pre-1.0 (0.0.x), one maintainer, a second time model (kotlinx-datetime) next to our own `CalendarDay`, Android needs desugaring (minSdk 24), **no Maghrib angle** (Tehran and Jafari impossible), the error at the poles has **no message** (our rule: descriptive errors), nothing to hook the Ramadan rule of Makkah into, a bug we find waits for the maintainer |
+| **B. Take the code over into `core/prayer` (MIT notice kept, credit given)** | one time model, no new dependency and no desugaring, we add the Maghrib angle, the Ramadan rule and **descriptive errors**, we keep upstream file names so a fix there can be compared with `diff`, 1,508 lines are small enough to read completely, upstream tests come with it | we carry the maintenance, a fix upstream is applied by hand |
+| C. Write it again from the PrayTimes.org formulas | no third party code | the PrayTimes.org code is LGPL (the formulas are public, the code is not ours to copy), we would repeat what Adhan already proved against seven official timetables, and Adhan's treatment of Moonsighting and the polar cases would be missing |
+| D. Platform APIs | none | **none exist** for prayer times on Android, iOS or the JVM |
+| E. Online API | no code | breaks the privacy and offline rules (see above) |
+
+## The verdict
+
+**B.** Take Adhan's calculation over as our own `core/prayer`, with its MIT notice and a credit on the credits page (plain thank you, Batoul Apps is a software maker and not an Islamic institution, see [Thanks and du'a](../../../Brand/thanks_And_Dua.md)). The evidence is in the [accuracy test](accuracy_Test.md). What changes when we take it over, and what is checked, is in the tasks of the [linker](linker_Azan_Libraries.md). The decision is written as a standing rule in [Prayer and calendar code](../../../Decisions/prayer_And_Calendar_Code.md).
+
+**What would change this:** if upstream reaches 1.0 with a Maghrib angle, a message on its errors and a way to use our own date type, then A becomes the cheaper way and we would replace our copy with the dependency, keeping our tests.

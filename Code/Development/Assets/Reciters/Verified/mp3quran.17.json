@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 17,
+    "id": "mp3quran.17",
+    "name": "Tawfeeq As-Sayegh",
+    "moshaf_id": 17,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/",
+    "timing_id": 17,
+    "folder": "mp3quran-17"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "7ba3bc95b630498ad197742dd7380b82ea299ef62596a340d912e8b82baec821",
+      "bytes": 658852,
+      "etag": "\"c9906367375cfd7a6195457632540435\"",
+      "seconds": 40.751,
+      "bitrate": 128000,
+      "timing_sha256": "64b651c1e83b387b96a983e3cd366612876d8f67c00d456f3d28d3a6f9d7d062",
+      "timing_bytes": 1594,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=17",
+      "verified_utc": "2026-10-26T23:06:57.135454+00:00"
+    },
+    "2": {
+      "sha256": "60a9e0d4920d0bac5372544944000d42d65f87412a9d90c879cd66491e36744a",
+      "bytes": 110510228,
+      "etag": "\"6835f9ed2b79687e978efab7e5f645dd\"",
+      "seconds": 6906.462,
+      "bitrate": 128000,
+      "timing_sha256": "b89b31db8a2e94e1a760b51d2fd8b3d1a86d627c1328a09cd314ed3d17a8b57f",
+      "timing_bytes": 72057,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9754385964912281,
+        "control": 0.5798245614035088,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=17",
+      "verified_utc": "2026-10-26T23:07:13.548901+00:00"
+    },
+    "3": {
+      "sha256": "35fdfa09b99455b9d6262b2d6f8917cbaa77c3a1aba03064fdc3e4b5eb31a7e6",
+      "bytes": 69731620,
+      "etag": "\"7e2915ce9a4c7c9c5e7b118b6da90a01\"",
+      "seconds": 4357.799125,
+      "bitrate": 128000,
+      "timing_sha256": "ac5f10f307f220ac56a58d8f591b54c601eee2c4ed07ded3df399a95375fd902",
+      "timing_bytes": 50222,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9899497487437185,
+        "control": 0.6105527638190955,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=17",
+      "verified_utc": "2026-10-26T23:07:23.577978+00:00"
+    },
+    "4": {
+      "sha256": "4998ad81bfae38585af815e8b7a7117a5050f4052c8cc4cd8c4a1c661cb0b7ae",
+      "bytes": 74710350,
+      "etag": "\"b5277278361642ffdef2cbed7f4fc621\"",
+      "seconds": 4668.969756,
+      "bitrate": 128000,
+      "timing_sha256": "a2ba2cdc355045a65a0985c82ff56474d4b315628e15aa64b20daaf84ceb73da",
+      "timing_bytes": 44351,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9885714285714285,
+        "control": 0.64,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=17",
+      "verified_utc": "2026-10-26T23:07:34.300944+00:00"
+    },
+    "5": {
+      "sha256": "60e7143407f49ecdf53e2d4f802b25b3832335b1fa1d4b29b9f32c93c65a1f7b",
+      "bytes": 56534561,
+      "etag": "\"1235d78fd0b237a1a364136a17e97bed\"",
+      "seconds": 3532.982813,
+      "bitrate": 128000,
+      "timing_sha256": "cbc854b3113b16d02c278cce825bba93e0532b6b635c2a32ec3db913cb6596d2",
+      "timing_bytes": 30281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.4810924369747899,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=17",
+      "verified_utc": "2026-10-26T23:07:42.620561+00:00"
+    },
+    "6": {
+      "sha256": "365743de115a7bee9d983fada0243d24fe2a61c13d0e3984953e76900316e285",
+      "bytes": 59642922,
+      "etag": "\"dc33112a57aaf7af7230c731f0b2145b\"",
+      "seconds": 3727.2555,
+      "bitrate": 128000,
+      "timing_sha256": "558e544c9437525dbe7580683fd9c6bef05be6670ee3b54c971bae99265144aa",
+      "timing_bytes": 41496,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.6844512195121951,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=17",
+      "verified_utc": "2026-10-26T23:07:51.954536+00:00"
+    },
+    "7": {
+      "sha256": "7e15c30fd155848c716b4e9a11b7b6044fa66f14f94dd2f8d113a9f6e9f4f0d3",
+      "bytes": 67233578,
+      "etag": "\"6d2ea3ea403b7d99653ba3c371a568bb\"",
+      "seconds": 4201.665256,
+      "bitrate": 128000,
+      "timing_sha256": "a9f326ef2f60304c337b12868a162c781467f5bd5c5cdfe4d3bdd15d2c96d475",
+      "timing_bytes": 51407,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9414634146341463,
+        "control": 0.37682926829268293,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=17",
+      "verified_utc": "2026-10-26T23:08:01.904474+00:00"
+    },
+    "8": {
+      "sha256": "f26dfb13c0ac030105fb6f0c4355d0db8108097e4bd7aac399de1be48cc6aa72",
+      "bytes": 17605005,
+      "etag": "\"67950fbd334bd2edefd4bdcfe5fef25c\"",
+      "seconds": 1466.514256,
+      "bitrate": 96000,
+      "timing_sha256": "7104fa962529b8752e09d5245516f7dd534c3da21e1157115cc5af8e42b01e0f",
+      "timing_bytes": 19040,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.6925675675675675,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=17",
+      "verified_utc": "2026-10-26T23:08:05.315039+00:00"
+    },
+    "9": {
+      "sha256": "b629b7a0a898e89a2d153e4546dfeffa0d9afb9e1f53dcb0afa368ceceadc5b5",
+      "bytes": 34031116,
+      "etag": "\"8ef6c5424930b1beb15eee59d76501fd\"",
+      "seconds": 2835.356756,
+      "bitrate": 96000,
+      "timing_sha256": "6d43a4fb8d0e2bf80ab949e44bdc72ceedc8115ceba8b3d6054ce2009b71e4ea",
+      "timing_bytes": 32549,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.611328125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=17",
+      "verified_utc": "2026-10-26T23:08:11.121773+00:00"
+    },
+    "10": {
+      "sha256": "018fd29e6108dbd6868f6992547d53ff0ed12e8cc56d44e3682b44dc351a702b",
+      "bytes": 33820564,
+      "etag": "\"3bc793c07dea86a02929484d2e28ea3e\"",
+      "seconds": 2113.358313,
+      "bitrate": 128000,
+      "timing_sha256": "6c34fbfa4b8dca9d4f0a2cf28113d567be6be054d11a363d877ac37e8cb68c7c",
+      "timing_bytes": 27248,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9444444444444444,
+        "control": 0.4212962962962963,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=17",
+      "verified_utc": "2026-10-26T23:08:16.666180+00:00"
+    },
+    "11": {
+      "sha256": "b49554fe8c6ee7005c9658b24cbc20991dd65be852e49b67d33ea920a612afc3",
+      "bytes": 34650630,
+      "etag": "\"a0512d393140b629cfe9daf347c94000\"",
+      "seconds": 2165.2375,
+      "bitrate": 128000,
+      "timing_sha256": "b632ffa2152211a6fbbe25abdf696349c4ee81d7cd960f8cb16025908c809ec8",
+      "timing_bytes": 30688,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9508196721311475,
+        "control": 0.4180327868852459,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=17",
+      "verified_utc": "2026-10-26T23:08:22.110209+00:00"
+    },
+    "12": {
+      "sha256": "3df0bed2f31d3ceddbc52876e10234268cf6634e6d027210fdee7ce4723ffd82",
+      "bytes": 32033789,
+      "etag": "\"d68aad6219cfda4913272ea01f9e8bc3\"",
+      "seconds": 2001.684878,
+      "bitrate": 128000,
+      "timing_sha256": "da1ae19e8d570ab47444ac2d20ac9dbfa7436106cc46f95b61386a44f4842348",
+      "timing_bytes": 27778,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9727272727272728,
+        "control": 0.44545454545454544,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=17",
+      "verified_utc": "2026-10-26T23:08:27.277121+00:00"
+    },
+    "13": {
+      "sha256": "733a21a874dca8017f428e31dd4b9caa28e756c9a13af165fdaf13347a0d229a",
+      "bytes": 15624295,
+      "etag": "\"83b563c9b5679c9223916b7bbc3fe898\"",
+      "seconds": 976.091378,
+      "bitrate": 128000,
+      "timing_sha256": "dacdcd538a4d38ef4631024eac15cc4bb3eebc2b02e243f364de86c104006e5d",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.48214285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=17",
+      "verified_utc": "2026-10-26T23:08:30.167439+00:00"
+    },
+    "14": {
+      "sha256": "865f744966a8498f17b55e912d1e617c508854b5d361f3862563c2ee062df3a6",
+      "bytes": 16025118,
+      "etag": "\"f6d0f253bb66abfeac9e851d2471ce52\"",
+      "seconds": 1001.142813,
+      "bitrate": 128000,
+      "timing_sha256": "14060ea5d1f6694163ea56031095fb61a6bb889c8b7da9d3d1ad7a4d73f19026",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.47058823529411764,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=17",
+      "verified_utc": "2026-10-26T23:08:33.108084+00:00"
+    },
+    "15": {
+      "sha256": "cfcfa68ed49b8b48ca5254344beb43a3ee84e4590f191414ba6ef37a60b16c9c",
+      "bytes": 12926369,
+      "etag": "\"c46cdac97e4b087182ea6f418e5953bb\"",
+      "seconds": 807.471,
+      "bitrate": 128000,
+      "timing_sha256": "863d5cc4a8f1740e74b03729036219c42f10da00b383c273ebd8951f5dac36f3",
+      "timing_bytes": 23997,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9081632653061225,
+        "control": 0.5832106038291605,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=17",
+      "verified_utc": "2026-10-26T23:08:35.642562+00:00"
+    },
+    "16": {
+      "sha256": "64ef07fa72e10492c5f8103126d72304a65cf272cf06f059f6cc3e8cb4a64ee1",
+      "bytes": 34338836,
+      "etag": "\"c2f65447125ae312fb391e27617d9eac\"",
+      "seconds": 2145.750189,
+      "bitrate": 128000,
+      "timing_sha256": "311cf64028127ce960a0216b621633707617c096a047b7a8959e7987cab4196e",
+      "timing_bytes": 31837,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9921259842519685,
+        "control": 0.5275590551181102,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=17",
+      "verified_utc": "2026-10-26T23:08:41.120906+00:00"
+    },
+    "17": {
+      "sha256": "baabec82cef9381bc8a69c2fcaf2b2e3f844f89d2ea4b46a0a65c6091d785be7",
+      "bytes": 29336700,
+      "etag": "\"0265bd107314b722a68b4ab1f722feea\"",
+      "seconds": 1833.116689,
+      "bitrate": 128000,
+      "timing_sha256": "a0958016fc96432ec7d62b4b954bdd70da86d33b8ba731ad41291d1c9574240a",
+      "timing_bytes": 27954,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.990909090909091,
+        "control": 0.5272727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=17",
+      "verified_utc": "2026-10-26T23:08:45.830585+00:00"
+    },
+    "18": {
+      "sha256": "34a5f239282935d493c43a5a6981e36f297549a59cbd5156ffa9b0c72d0373fb",
+      "bytes": 27945314,
+      "etag": "\"1fa3a9566b477476676620dd9829836c\"",
+      "seconds": 1746.155067,
+      "bitrate": 128000,
+      "timing_sha256": "98b8dde30317103e257494d59e77217b13fdf234166a8992f30f04cf2472b279",
+      "timing_bytes": 27528,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9724770642201835,
+        "control": 0.6353211009174312,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=17",
+      "verified_utc": "2026-10-26T23:08:50.313638+00:00"
+    },
+    "19": {
+      "sha256": "84823e92afeab8549e39d18b665eeff16ed8091160984664ed51524cda97f766",
+      "bytes": 18334760,
+      "etag": "\"7bc43aad05511c92709e97f784a9706e\"",
+      "seconds": 1145.4955,
+      "bitrate": 128000,
+      "timing_sha256": "fef97eb99dcb1ad48ac4bf9b333b2f485624d6a997232af088427475fc6019c8",
+      "timing_bytes": 24436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9484536082474226,
+        "control": 0.6494845360824741,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=17",
+      "verified_utc": "2026-10-26T23:08:53.541695+00:00"
+    },
+    "20": {
+      "sha256": "b03f5be21f3e94ba6677978662175528d482f0310990512fe1af4ad4d3165808",
+      "bytes": 23940010,
+      "etag": "\"a3e6d7f8609ac602069cafeb7dc06ec8\"",
+      "seconds": 1495.823625,
+      "bitrate": 128000,
+      "timing_sha256": "204e2fac1308de34e07f0427ecdd936bba650848eea00b1d5f022dacdc4ab2be",
+      "timing_bytes": 33288,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9701492537313433,
+        "control": 0.7700454494445068,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=17",
+      "verified_utc": "2026-10-26T23:08:57.807305+00:00"
+    },
+    "21": {
+      "sha256": "b636d6b5c8caf9cb691540f67bbd7b280d7b31ae955f7e68b621898e29aa47cc",
+      "bytes": 22811942,
+      "etag": "\"d1d1c950eb7aba8980297f473c769743\"",
+      "seconds": 1425.319125,
+      "bitrate": 128000,
+      "timing_sha256": "0a59b1e62d371b42dbc9de1c3da61cfb2477b18b6ce0eacc8e1fce0f424b6d97",
+      "timing_bytes": 27802,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.990990990990991,
+        "control": 0.6554054054054055,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=17",
+      "verified_utc": "2026-10-26T23:09:01.650844+00:00"
+    },
+    "22": {
+      "sha256": "eaac7d106b76e8a3d2c861babff88883319fa89cca40a05b660d6eef1109b347",
+      "bytes": 23901141,
+      "etag": "\"e85df6e6e39cd85f5ec1ba9142b82c29\"",
+      "seconds": 1493.394256,
+      "bitrate": 128000,
+      "timing_sha256": "2a481b837596369c65bb31319a1c2fad05d950a6a73b476e86f068648c56265c",
+      "timing_bytes": 19466,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.6915584415584416,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=17",
+      "verified_utc": "2026-10-26T23:09:05.675090+00:00"
+    },
+    "23": {
+      "sha256": "054010a8666de1c3811f42f7ef4e18fe827a96bbdabcee21ffa7cc781c7b22a1",
+      "bytes": 20342223,
+      "etag": "\"eb1fd002c7d6cd006273a6b6732d1927\"",
+      "seconds": 1270.961625,
+      "bitrate": 128000,
+      "timing_sha256": "b687e2a5b7e21dbab65a229f1d6142de35c262965ea49cc8ccc29bcf626c04c5",
+      "timing_bytes": 28806,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9487179487179487,
+        "control": 0.732905982905983,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=17",
+      "verified_utc": "2026-10-26T23:09:09.614092+00:00"
+    },
+    "24": {
+      "sha256": "e592603adf1cc6f667a01e74fdeb71586da427c2e3043c9d733657f4f3e8d7ac",
+      "bytes": 25416660,
+      "etag": "\"4124c13019085134cdff8c90a98af787\"",
+      "seconds": 1588.114256,
+      "bitrate": 128000,
+      "timing_sha256": "6ae0d944ae229bb6a4fde38a21db4941c37c8ab7b9df1ad1fec17dea5fbcf563",
+      "timing_bytes": 15991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.9682539682539683,
+        "control": 0.5079365079365079,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=17",
+      "verified_utc": "2026-10-26T23:09:13.823725+00:00"
+    },
+    "25": {
+      "sha256": "54891867aac6f324c3268d7a23d40bc1bcc0ea0fb41f85efc233ad06e35fe82e",
+      "bytes": 17728722,
+      "etag": "\"5a00ea7eb079ec65b5b069333d339e77\"",
+      "seconds": 1107.617938,
+      "bitrate": 128000,
+      "timing_sha256": "b8004a7c674505c15a66dcaeb3362802bb10949cf5659b4feb363712407c8208",
+      "timing_bytes": 19236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9078947368421053,
+        "control": 0.5625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=17",
+      "verified_utc": "2026-10-26T23:09:16.981524+00:00"
+    },
+    "26": {
+      "sha256": "3dcc13f2b62460ab17e0c11745cc359e07d217158f262b258081499ae1b0de22",
+      "bytes": 25233182,
+      "etag": "\"481f838945e2f4f99d06a2967bca5a68\"",
+      "seconds": 1576.6465,
+      "bitrate": 128000,
+      "timing_sha256": "de9fc6d4e1946ba1e3ce16ccd49200e0c764081ea5ff667afccb37ab9260aabd",
+      "timing_bytes": 54474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.8982300884955752,
+        "control": 0.46792035398230086,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=17",
+      "verified_utc": "2026-10-26T23:09:21.158264+00:00"
+    },
+    "27": {
+      "sha256": "f59e1f348821eee9be5a346243aee151fb3a7bae60b8b78e6f9196df7ec9e0f8",
+      "bytes": 22432850,
+      "etag": "\"614c79bd5d4e55d14d0f9958af71ce4d\"",
+      "seconds": 1401.626067,
+      "bitrate": 128000,
+      "timing_sha256": "68edc523428b420b6f2bd7162f56d8a38cec54b73c16212ed81598448dcf1740",
+      "timing_bytes": 23291,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9891304347826086,
+        "control": 0.5788043478260869,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=17",
+      "verified_utc": "2026-10-26T23:09:24.959007+00:00"
+    },
+    "28": {
+      "sha256": "926533df49b7899a00066d28f78b98a38ba897927ac7bd9090596497d5f67855",
+      "bytes": 26455291,
+      "etag": "\"7eab95439dda248b43c6c23fe1cd928a\"",
+      "seconds": 1653.028567,
+      "bitrate": 128000,
+      "timing_sha256": "9fb131c12e7138f263c097512d02ccf077653978d4c4cf2a9b35f0da5290f3dc",
+      "timing_bytes": 21979,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6408045977011494,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=17",
+      "verified_utc": "2026-10-26T23:09:29.303243+00:00"
+    },
+    "29": {
+      "sha256": "c4d119dd46037ccd7f20dcdbb9a54d24a340afde8698bcbfc5a5c362feb739ca",
+      "bytes": 19019800,
+      "etag": "\"9b997def23ace7d0f9f00b11059e75f7\"",
+      "seconds": 1188.310189,
+      "bitrate": 128000,
+      "timing_sha256": "0476666c1030e093e81743bb81b4d191f6e1ac85bb19a23de9acf17a38daffb4",
+      "timing_bytes": 17105,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9705882352941176,
+        "control": 0.4963235294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=17",
+      "verified_utc": "2026-10-26T23:09:32.673703+00:00"
+    },
+    "30": {
+      "sha256": "fed8faea7f0fd5a67c224826508703ec96666976f13ca0db569a1d9c5acdd2dd",
+      "bytes": 15136956,
+      "etag": "\"6da4daebed27d915631b16aa926a96b5\"",
+      "seconds": 945.632625,
+      "bitrate": 128000,
+      "timing_sha256": "94bf5f48176678e409df8c5a5c5bc5b32b46baa73f71bd4ed3d11884862c099e",
+      "timing_bytes": 14813,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.6101694915254238,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=17",
+      "verified_utc": "2026-10-26T23:09:35.523564+00:00"
+    },
+    "31": {
+      "sha256": "5bb55565bbee98aa87a530c8f0a4f53ca4a50c6ec89a2dddd9577de9236bbb34",
+      "bytes": 10318721,
+      "etag": "\"bcf0c864963168931712f0ddb00941e5\"",
+      "seconds": 644.493067,
+      "bitrate": 128000,
+      "timing_sha256": "604d001395293d97213236c240857545f326afc7d4e8aec97a1a25b7bcbd4474",
+      "timing_bytes": 8477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.5075757575757576,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=17",
+      "verified_utc": "2026-10-26T23:09:37.708714+00:00"
+    },
+    "32": {
+      "sha256": "e4727083b27e15d9729fb9c9351f941f0acb3e827e4c3d5c8dea864ca4717a79",
+      "bytes": 7316524,
+      "etag": "\"da47014a54bbd7ac685fcdba186d9038\"",
+      "seconds": 456.8555,
+      "bitrate": 128000,
+      "timing_sha256": "7e397f4ec5a704cdba2b93ef11f0951eb984d3c02873f7dcb7968b469281bf2b",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5431034482758621,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=17",
+      "verified_utc": "2026-10-26T23:09:39.484053+00:00"
+    },
+    "33": {
+      "sha256": "7c5f7f8ea9bb9b2c5bad2f7f024cf56dff6a22c3211b9d18be61a4b7f835726b",
+      "bytes": 26265120,
+      "etag": "\"d0d4c38f6c50e903634e3757c92a6922\"",
+      "seconds": 1641.142813,
+      "bitrate": 128000,
+      "timing_sha256": "611a8ea229d6f06da94b5466c792a06d94d982bb511335ba8bb853db9f9b5d68",
+      "timing_bytes": 18272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9583333333333334,
+        "control": 0.4305555555555555,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=17",
+      "verified_utc": "2026-10-26T23:09:43.740580+00:00"
+    },
+    "34": {
+      "sha256": "e89a6aa36b6ca86d9fb5991552576eb82c13553b7315d55e09535f4319525776",
+      "bytes": 15768907,
+      "etag": "\"3142347d15602ee8d965dc8c57d246ab\"",
+      "seconds": 985.129756,
+      "bitrate": 128000,
+      "timing_sha256": "b79d6b690a0711a2d6ead153914ea74374da2952e7ffb7913352fbc6ad010e4e",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.7122641509433962,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=17",
+      "verified_utc": "2026-10-26T23:09:46.690468+00:00"
+    },
+    "35": {
+      "sha256": "0a494f82b192ee4d5003583e7a6c732c96994f45f146683baef5418992438a79",
+      "bytes": 14632476,
+      "etag": "\"500ef2dfc3b8a9f40d6ae03d7b2a2796\"",
+      "seconds": 914.102813,
+      "bitrate": 128000,
+      "timing_sha256": "69945370612792dbe7e4d2b6803eecf84c7901e568a1e52012d1e9b476d506dd",
+      "timing_bytes": 11080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6079545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=17",
+      "verified_utc": "2026-10-26T23:09:49.592460+00:00"
+    },
+    "36": {
+      "sha256": "759301a9a118414b4ca80a78290542c7da6d64baa40a16dac13580df1c4422f3",
+      "bytes": 13646930,
+      "etag": "\"c4bb21c0deeed860f04ec30fefc63760\"",
+      "seconds": 852.506067,
+      "bitrate": 128000,
+      "timing_sha256": "1fa5084c649f20ea4251a7801e88a449ff3d33ba422f3c0bc7c3bcb682839a6f",
+      "timing_bytes": 20584,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.8536585365853658,
+        "control": 0.5151309846431797,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=17",
+      "verified_utc": "2026-10-26T23:09:52.234814+00:00"
+    },
+    "37": {
+      "sha256": "387c28cf11e0dfcb8dd23b836929cb1508425ec312380731c83ab18c2427405b",
+      "bytes": 17958599,
+      "etag": "\"bcfd0733ee220b5a6e8f16e5fbaf7d20\"",
+      "seconds": 1121.985256,
+      "bitrate": 128000,
+      "timing_sha256": "dddaa35ce81cefbc991f26ebb85328401bd5927a1284cef6f6996f288d182ca5",
+      "timing_bytes": 43004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9723756906077348,
+        "control": 0.628061694290976,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=17",
+      "verified_utc": "2026-10-26T23:09:55.532617+00:00"
+    },
+    "38": {
+      "sha256": "737e44caf8bd7460106615a458e02289bb6c95c87054873af4b7b25000753249",
+      "bytes": 14475740,
+      "etag": "\"40461132cec6bd0bb3743ccd42ce61e7\"",
+      "seconds": 904.306938,
+      "bitrate": 128000,
+      "timing_sha256": "07ef5323963d3bffc5a9986452a62b0efc245f80a8e5a24c2509783a30f13ae2",
+      "timing_bytes": 21350,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6485231221598503,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=17",
+      "verified_utc": "2026-10-26T23:09:58.284520+00:00"
+    },
+    "39": {
+      "sha256": "383b7e9964ce64850789f593855b6dd47f852ba23f06ff492d658e246fc0a6dd",
+      "bytes": 21105413,
+      "etag": "\"e76bdd10581ab732b72e9d2687e3bde0\"",
+      "seconds": 1318.661189,
+      "bitrate": 128000,
+      "timing_sha256": "d0d3d52644722009b143894c2a11baa06a67dc3229669c988378b161fbaa6b80",
+      "timing_bytes": 18575,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.972972972972973,
+        "control": 0.5506756756756757,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=17",
+      "verified_utc": "2026-10-26T23:10:01.946187+00:00"
+    },
+    "40": {
+      "sha256": "47b5add85dda2f8effd41f498ebe6ed87a539463509e91042c0e2278b91d8f38",
+      "bytes": 20932376,
+      "etag": "\"f7e9e5e739c63abac19f3331ae42a67b\"",
+      "seconds": 1307.8465,
+      "bitrate": 128000,
+      "timing_sha256": "810438f433f86caf33d9676ea7a64545ed4bd7f196bd6080bc85dc6b0a9723ee",
+      "timing_bytes": 21478,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9761904761904762,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=17",
+      "verified_utc": "2026-10-26T23:10:05.551617+00:00"
+    },
+    "41": {
+      "sha256": "4154181dd88c9e9da691302004070ab075fb61c7e86ca3e35a481297affea12e",
+      "bytes": 14594863,
+      "etag": "\"03dc809e65a148d32597ec5153c963a0\"",
+      "seconds": 911.751813,
+      "bitrate": 128000,
+      "timing_sha256": "ad6924b01f22145f7fc2b10279f101cd537dbddb968c80e2fe414924a969cc9d",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9622641509433962,
+        "control": 0.6686320754716981,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=17",
+      "verified_utc": "2026-10-26T23:10:08.313640+00:00"
+    },
+    "42": {
+      "sha256": "8e0514a0c2b8e687890bfd9716460f5bb4176bedf532ff6bd61c50c96a332524",
+      "bytes": 14550560,
+      "etag": "\"6f971e1df1a36de9caa32d0a6ff06028\"",
+      "seconds": 908.982813,
+      "bitrate": 128000,
+      "timing_sha256": "323f78e8d7a6407c8f616274608b3f3b6db485aa58de229ffc9f13d0053478a5",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.46587481146304677,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=17",
+      "verified_utc": "2026-10-26T23:10:11.047964+00:00"
+    },
+    "43": {
+      "sha256": "99ddae299338092c1ef68619bda146003b5388a281e3bfdff9d1602721a20468",
+      "bytes": 15383972,
+      "etag": "\"0dc664acadaa7a30f200509f94cb416f\"",
+      "seconds": 961.071,
+      "bitrate": 128000,
+      "timing_sha256": "44097165a2dec9f91a6c855b50ab78c6e2d9cb0ae22d976385427b250dbf4e3f",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.638224921630094,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=17",
+      "verified_utc": "2026-10-26T23:10:13.878219+00:00"
+    },
+    "44": {
+      "sha256": "bc35717ecd92099f7fdeeddd160adb4eb1d9fa4d088c545af873d9e4a64eca95",
+      "bytes": 6590946,
+      "etag": "\"6e302c4453613c08b790a607fabe9281\"",
+      "seconds": 411.506938,
+      "bitrate": 128000,
+      "timing_sha256": "fc9b07cb22c3ab0f544607f77c380b540def5ef7f679af891882d5aeb2a14c0f",
+      "timing_bytes": 14237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9137931034482759,
+        "control": 0.5975499092558983,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=17",
+      "verified_utc": "2026-10-26T23:10:15.572167+00:00"
+    },
+    "45": {
+      "sha256": "55b6e945bf0446aad6aa0e5cd9c63c2982d2282a4eb5682d5e3de85da16f5d75",
+      "bytes": 8868824,
+      "etag": "\"eb33fb1b5b8cc19e53e1a53c77374227\"",
+      "seconds": 553.874256,
+      "bitrate": 128000,
+      "timing_sha256": "42d105dbb53db6b25f53f98e2ece36ae610005625499f92e9889bf53bdce2ad4",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.6619047619047619,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=17",
+      "verified_utc": "2026-10-26T23:10:17.570254+00:00"
+    },
+    "46": {
+      "sha256": "3ef116d88c96dcdab7bc7fc16f0884fbff210bd247253c86c640135336225456",
+      "bytes": 11683359,
+      "etag": "\"b5cd9dc05e41af391065765ccd3f7a3e\"",
+      "seconds": 729.782813,
+      "bitrate": 128000,
+      "timing_sha256": "e8fe713424f551fc1a10be434731e36f16804554c0cf845fe1e9c44812874282",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.6564171122994652,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=17",
+      "verified_utc": "2026-10-26T23:10:19.947331+00:00"
+    },
+    "47": {
+      "sha256": "f1ec3572515d49babf99509b105b8878ffc22fe28b8d6d7559ba8a37fb19b9e3",
+      "bytes": 10395627,
+      "etag": "\"3eccb9973b0e41b2868876acee68aee1\"",
+      "seconds": 649.299567,
+      "bitrate": 128000,
+      "timing_sha256": "e23da6c4c94fbebe2ffce918679e563c221ed87798d50dbfc0740b562471df82",
+      "timing_bytes": 9532,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.6621621621621622,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=17",
+      "verified_utc": "2026-10-26T23:10:22.396889+00:00"
+    },
+    "48": {
+      "sha256": "9dc4d45975a0f1067e44c2987d0e2cc93fad1e44a2063f3c20e83980bf96cf8a",
+      "bytes": 10344635,
+      "etag": "\"a3bfc038c10352a6fab3df518bb6f5a0\"",
+      "seconds": 646.112625,
+      "bitrate": 128000,
+      "timing_sha256": "acfefa3018853d9985b2d48550a8a49406d346d92f641e7e8afbc329688377f7",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8928571428571429,
+        "control": 0.6316137566137566,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=17",
+      "verified_utc": "2026-10-26T23:10:24.600687+00:00"
+    },
+    "49": {
+      "sha256": "52844d7cf87bc1b652aa1106a8c3a20d1c5642bc9584e5d5f109c064bb9b757b",
+      "bytes": 6720514,
+      "etag": "\"4ecc216e49d4610af2c5c48f1260db3a\"",
+      "seconds": 419.604878,
+      "bitrate": 128000,
+      "timing_sha256": "d0dec3a696634a03f1b7845f0581b87f7b1d28f7a63e07facac7930c8be4f68f",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6764705882352942,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=17",
+      "verified_utc": "2026-10-26T23:10:26.321290+00:00"
+    },
+    "50": {
+      "sha256": "5d3d9171b71bb2c2630f52c6dcf5cac488fbec5746eb280124373e01b377705e",
+      "bytes": 7115896,
+      "etag": "\"b8080963e99fdb2b72b55ed35ec6fe43\"",
+      "seconds": 444.316689,
+      "bitrate": 128000,
+      "timing_sha256": "152aff953ebdf632aafd5564e52f59d7d242bebd08041b7d1371dcbacd39c1a9",
+      "timing_bytes": 11006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9545454545454546,
+        "control": 0.45454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=17",
+      "verified_utc": "2026-10-26T23:10:28.088342+00:00"
+    },
+    "51": {
+      "sha256": "7f55fe12be8c816c2fb9e0fa0710e60e3841158cb9ddc0949aa2c14e5d229589",
+      "bytes": 5964426,
+      "etag": "\"1aa913d02b756e24568f071776ee1301\"",
+      "seconds": 372.349378,
+      "bitrate": 128000,
+      "timing_sha256": "e6eddbb39fc55f495195d8e733015656d8bc344e63d777f9e6a0abdcdaab4f50",
+      "timing_bytes": 14168,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.8813559322033898,
+        "control": 0.597457627118644,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=17",
+      "verified_utc": "2026-10-26T23:10:29.727939+00:00"
+    },
+    "52": {
+      "sha256": "d1a82043f7f0962f8ab8adbdf1d0866f183b459bb741fdc9c52d7adf92aef0df",
+      "bytes": 5398087,
+      "etag": "\"8a4cd7f59b5380c97364e0c42847f271\"",
+      "seconds": 336.953438,
+      "bitrate": 128000,
+      "timing_sha256": "e61a9a42e7a1e482785220db2fb6a9759fcb0a10c64531816642cf8007c55329",
+      "timing_bytes": 11765,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.7916666666666666,
+        "control": 0.5268173758865249,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=17",
+      "verified_utc": "2026-10-26T23:10:31.306353+00:00"
+    },
+    "53": {
+      "sha256": "0e2f5d819a7549d05a336bf833000f87628c74499e4fbb48077c979431fcb959",
+      "bytes": 5897549,
+      "etag": "\"48f3cd46f53a79ebfb2bf6ead81452b8\"",
+      "seconds": 368.169756,
+      "bitrate": 128000,
+      "timing_sha256": "9e46e881fc6a377e72aeb6de7c9df246df0607f056c633b72bcc95e81cdcc30c",
+      "timing_bytes": 14469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.819672131147541,
+        "control": 0.5834166898212467,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=17",
+      "verified_utc": "2026-10-26T23:10:32.909481+00:00"
+    },
+    "54": {
+      "sha256": "ea9d6e43be014e5a6793d7d732497f0a59b20e7b316944afd10e5b55b983c93d",
+      "bytes": 5791807,
+      "etag": "\"3e2ee68c02d652bdf0a109092c85cbd8\"",
+      "seconds": 361.560813,
+      "bitrate": 128000,
+      "timing_sha256": "0bfa648556b706659ec977cbe694ae707bdeeec2950aee07ff65ab423ab826e8",
+      "timing_bytes": 13129,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.5938155136268344,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=17",
+      "verified_utc": "2026-10-26T23:10:34.505582+00:00"
+    },
+    "55": {
+      "sha256": "f85f36ebf933dcf4f9bfa6a3078909a81394ad5bba67d80dd561256822ca1322",
+      "bytes": 8187968,
+      "etag": "\"040db0daebee795d0de8d9988cf73cff\"",
+      "seconds": 511.320813,
+      "bitrate": 128000,
+      "timing_sha256": "59447e5aa0587db02a4d604a6b9ccfeecaa9b2b9718c75659c1df14d7c550031",
+      "timing_bytes": 18279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.922077922077922,
+        "control": 0.669771018455229,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=17",
+      "verified_utc": "2026-10-26T23:10:36.445256+00:00"
+    },
+    "56": {
+      "sha256": "1392e7bc2d8bed0f75409ab759d1afcdd7898f32c6bf5b0e2fa7cb606cf05eb6",
+      "bytes": 7744932,
+      "etag": "\"59ebec1a9222e69aeb307573cf69d622\"",
+      "seconds": 483.631,
+      "bitrate": 128000,
+      "timing_sha256": "f6add67c028365bb565c3eefef54c48d76427be2ac4a4139d4c7cbcba89340a2",
+      "timing_bytes": 22461,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8315789473684211,
+        "control": 0.5968365061590146,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=17",
+      "verified_utc": "2026-10-26T23:10:38.285440+00:00"
+    },
+    "57": {
+      "sha256": "8f10ed5c77a8ac1f6e7713c4459700842e886882d70e4a7c99c2b7b9830a09b0",
+      "bytes": 9425544,
+      "etag": "\"59e2b7c0147125d7d2514aff6088c2c3\"",
+      "seconds": 588.669378,
+      "bitrate": 128000,
+      "timing_sha256": "948fcdbf15578a4b42dc37f3c5fce4dbb7eb6fb1f567a6591b1846ccb6675360",
+      "timing_bytes": 7261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9285714285714286,
+        "control": 0.5803571428571428,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=17",
+      "verified_utc": "2026-10-26T23:10:40.380660+00:00"
+    },
+    "58": {
+      "sha256": "cd3d0679e28ebe2b1d2f6cccc1e161fc6f8e4906b8579ab665abe13e3d61dc65",
+      "bytes": 9133812,
+      "etag": "\"e39c6d1653df79f1891c0a51fa7a4bb7\"",
+      "seconds": 570.435878,
+      "bitrate": 128000,
+      "timing_sha256": "84129390281636b1e2e7dc48ef545cc1cd0aa93ca66eccd32da0cf9fb422f2dd",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.7380952380952381,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=17",
+      "verified_utc": "2026-10-26T23:10:42.390916+00:00"
+    },
+    "59": {
+      "sha256": "111aae892766854caa4f98d541acdacd0000feb7a825eb5debff2517d20146b9",
+      "bytes": 8841237,
+      "etag": "\"905d99918ca7a5252649e2b497801d29\"",
+      "seconds": 552.150189,
+      "bitrate": 128000,
+      "timing_sha256": "f272d8ccd0ad4fb6570a632062f1448bd58a877685d492368e9e00c1164684ba",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.6413043478260869,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=17",
+      "verified_utc": "2026-10-26T23:10:44.386436+00:00"
+    },
+    "60": {
+      "sha256": "7fb653a6f63f0a92d716f6213ea0e50b03c445573ae019149f4d7c19c00f8919",
+      "bytes": 7395521,
+      "etag": "\"f6355994f10777b2fbd94e749fda20d6\"",
+      "seconds": 461.792625,
+      "bitrate": 128000,
+      "timing_sha256": "72b6fe1c899f76972544e2bdf8300a807961a37c3316dc12ff03224e9595d8c6",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=17",
+      "verified_utc": "2026-10-26T23:10:46.221607+00:00"
+    },
+    "61": {
+      "sha256": "f1f160eb8b28460083d9556b4c6215b6f7effd9a548e7872c61b1d88b4fec904",
+      "bytes": 4621520,
+      "etag": "\"a7f1c864e138366c16eb1661e1724d1d\"",
+      "seconds": 288.417938,
+      "bitrate": 128000,
+      "timing_sha256": "a6b310d3efc57062e91ad99af9c24b304b8ed30b5c08998bd7bc09af73b7fa26",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.6923076923076923,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=17",
+      "verified_utc": "2026-10-26T23:10:47.685907+00:00"
+    },
+    "62": {
+      "sha256": "000aaaf0159fe1e7ef30baba8400eea5798d8756c3b64bc5cc1d818067827b43",
+      "bytes": 3101405,
+      "etag": "\"9c6605f9426ecbdb379742eab0ab7695\"",
+      "seconds": 193.410567,
+      "bitrate": 128000,
+      "timing_sha256": "762dbba532aaf28c2f880489b2688e2f9780559eadcdf0bb2df1d9f9f874f3fa",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.275,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=17",
+      "verified_utc": "2026-10-26T23:10:48.965696+00:00"
+    },
+    "63": {
+      "sha256": "cf300a204f5f6bd0a06ccd307d315febe53ef5ae12b7b9f7ade1bad8bd963c87",
+      "bytes": 3327105,
+      "etag": "\"968ec847533c1d110fe2c680be50b785\"",
+      "seconds": 207.516689,
+      "bitrate": 128000,
+      "timing_sha256": "1ce0075fd92ae3abfc34cb1b4f60ccd0556b8285629313bdc588efdb59934b8a",
+      "timing_bytes": 2726,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.5,
+        "control": 0.425,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=17",
+      "verified_utc": "2026-10-26T23:10:50.268955+00:00"
+    },
+    "64": {
+      "sha256": "a96b0be54d51564660d3ce8d87d0cf199291937d057f4f7715a151ec1a61e7d1",
+      "bytes": 4284649,
+      "etag": "\"b57b71ba006551415039e119b0bbd609\"",
+      "seconds": 267.363256,
+      "bitrate": 128000,
+      "timing_sha256": "cb9fd8b73d32ad50b469554932a0723cfd1cfcd6a3865ff7454daa9f0771486c",
+      "timing_bytes": 4487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.6470588235294118,
+        "control": 0.37316176470588236,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=17",
+      "verified_utc": "2026-10-26T23:10:51.703497+00:00"
+    },
+    "65": {
+      "sha256": "e2e49c1b641a7e82ae35d8d993a34965b9157af5f998c830409baaa0041c4344",
+      "bytes": 5208336,
+      "etag": "\"058cef1d36524c881308ede4df42c1d0\"",
+      "seconds": 325.093878,
+      "bitrate": 128000,
+      "timing_sha256": "e9a1a8a3944a1093380dfcfc4f880b18143df410f5919c79a7fd9d0a5f052416",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.9090909090909091,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=17",
+      "verified_utc": "2026-10-26T23:10:53.280336+00:00"
+    },
+    "66": {
+      "sha256": "a7beb73d26d7a71a531b01d732d7d60e5f052cfd155a31f85e8804784651c297",
+      "bytes": 4724758,
+      "etag": "\"07ac811b4be6b4e2ac6a5c6a5098f5b6\"",
+      "seconds": 294.870189,
+      "bitrate": 128000,
+      "timing_sha256": "a9ad01cfae229a9ae268b28f75fd5996707fb0f9993b561b10f223a3f9e410bd",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.8181818181818182,
+        "control": 0.36363636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=17",
+      "verified_utc": "2026-10-26T23:10:54.789867+00:00"
+    },
+    "67": {
+      "sha256": "af5c42c8a06b00b36807af4244754e29059e959a5dee80bb574b387fda8930f8",
+      "bytes": 5970274,
+      "etag": "\"4ae957a8a26ee9f89fed3b0fad2f373a\"",
+      "seconds": 372.715067,
+      "bitrate": 128000,
+      "timing_sha256": "0496a670da9cc754a1aaa831eeb38766dc46b19dfa4cf0b7fb1201893f8aa767",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.4827586206896552,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=17",
+      "verified_utc": "2026-10-26T23:10:56.416303+00:00"
+    },
+    "68": {
+      "sha256": "15d4a72b82b48043d314f7e75603600e8c6b4eadeb412a2182bd91aecd2aef7f",
+      "bytes": 5418987,
+      "etag": "\"25d94d6c948aa17ef551905443b0a732\"",
+      "seconds": 338.259567,
+      "bitrate": 128000,
+      "timing_sha256": "36afb4c7f165ea87c2538373fea3b0d51376291661373a9a990d6defa5044442",
+      "timing_bytes": 12263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.803921568627451,
+        "control": 0.4236274509803921,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=17",
+      "verified_utc": "2026-10-26T23:10:57.931927+00:00"
+    },
+    "69": {
+      "sha256": "3a7175d27b3ac0b5d0f70ebbe3d89404d91c4a328204775188932b66a7eb2b93",
+      "bytes": 5280644,
+      "etag": "\"943c9f3319c81ec6e03b038691873187\"",
+      "seconds": 329.613067,
+      "bitrate": 128000,
+      "timing_sha256": "d0e8132cef3e6b12ce7c96b9e6d8ceb514ffe835f94a11b7d3cd1eef9a2cb666",
+      "timing_bytes": 12074,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9019607843137255,
+        "control": 0.5248039215686274,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=17",
+      "verified_utc": "2026-10-26T23:10:59.473386+00:00"
+    },
+    "70": {
+      "sha256": "51935855a52f3ca52d8958c012212c450c43c6d0421c78c7b1f1fa31a29fba76",
+      "bytes": 4084027,
+      "etag": "\"4c652c868288e8867e1a37c48994405a\"",
+      "seconds": 254.824438,
+      "bitrate": 128000,
+      "timing_sha256": "528f7d2d964d9328a0bf297b93847742188e0e3766e22d3282964568a85a8def",
+      "timing_bytes": 10299,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.7906976744186046,
+        "control": 0.45930232558139533,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=17",
+      "verified_utc": "2026-10-26T23:11:00.884739+00:00"
+    },
+    "71": {
+      "sha256": "59f48d1063d9ead2e91f3875512e847dba6b9c253a415d2a4946ba5954b0f9ee",
+      "bytes": 4011714,
+      "etag": "\"841d2ac70d093bfdd39b6a3cfe474cc8\"",
+      "seconds": 250.305256,
+      "bitrate": 128000,
+      "timing_sha256": "bfd0eef17e4aac39bb2be6c660ba03075f722bc1317acc9a16978f99b3a6c6bd",
+      "timing_bytes": 6819,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.5185185185185185,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=17",
+      "verified_utc": "2026-10-26T23:11:02.261500+00:00"
+    },
+    "72": {
+      "sha256": "940d7c3ba947f03e6666d2518132446cf675aee8ebefbd8c43dd58a7dff07668",
+      "bytes": 4866444,
+      "etag": "\"502e144155f9649901ac068b592b05a8\"",
+      "seconds": 303.725689,
+      "bitrate": 128000,
+      "timing_sha256": "3482b6aec305432b1786d88f61585c9dd027e74cd1790d987ab5ced8816304bf",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=17",
+      "verified_utc": "2026-10-26T23:11:03.741760+00:00"
+    },
+    "73": {
+      "sha256": "e7e9c57ffd0498dd70f6c18724c1c68e039b0d62e80415eea8ba81bbe541a638",
+      "bytes": 3921861,
+      "etag": "\"ad9210091fc1fc424f80f8b85680d3e2\"",
+      "seconds": 244.688938,
+      "bitrate": 128000,
+      "timing_sha256": "c3ad7b6dbae6df2c0d05816567f5469ce595168dcb1967456ac6122fe69fa956",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.7894736842105263,
+        "control": 0.6052631578947368,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=17",
+      "verified_utc": "2026-10-26T23:11:05.118364+00:00"
+    },
+    "74": {
+      "sha256": "124d0cfa570dd644eabddb0e92b037f2e4b60632d9883fcd5aba7312b32475b6",
+      "bytes": 4700103,
+      "etag": "\"476d021838290c06cc0f9fea327e015c\"",
+      "seconds": 293.328938,
+      "bitrate": 128000,
+      "timing_sha256": "00008c4a99c1eba600f2207a2c31b089760d09da4975196962c7104be0c6cf2e",
+      "timing_bytes": 12719,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.8181818181818182,
+        "control": 0.6211279461279461,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=17",
+      "verified_utc": "2026-10-26T23:11:06.625303+00:00"
+    },
+    "75": {
+      "sha256": "6b45a23bf4dccf6755db2ff015e8f1f1f82c1c7a803245cf89b674ec7de65295",
+      "bytes": 3078836,
+      "etag": "\"95d695946f77e76ef4198f4b2f394542\"",
+      "seconds": 192.0,
+      "bitrate": 128000,
+      "timing_sha256": "1bd1fb9d9e823a4635ba388e25780a7adcf74e06b49b7be6e0b961404480cbfe",
+      "timing_bytes": 9268,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9487179487179487,
+        "control": 0.5423414304993253,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=17",
+      "verified_utc": "2026-10-26T23:11:07.917312+00:00"
+    },
+    "76": {
+      "sha256": "b6a07d88d81485440338a9670ceed3f7cb634465c38a20d69ce72edb8aa9b3f1",
+      "bytes": 4254553,
+      "etag": "\"aa37bf7f3e18c87b4dae9b1233a2fee0\"",
+      "seconds": 265.482438,
+      "bitrate": 128000,
+      "timing_sha256": "06c177b0a0463dffbe84350629d77dadc72c45d07d51b962741f1ee00991f3f5",
+      "timing_bytes": 7432,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9333333333333333,
+        "control": 0.575,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=17",
+      "verified_utc": "2026-10-26T23:11:09.345120+00:00"
+    },
+    "77": {
+      "sha256": "469c00e6eddba8f8f67b18958a545b7aa47bf66fc4be2f50510f78c33995cbee",
+      "bytes": 3837850,
+      "etag": "\"ffff5df8537f8c58a0cdccba44fc3252\"",
+      "seconds": 239.438313,
+      "bitrate": 128000,
+      "timing_sha256": "2956441cd9515c4cff4c1a4c46b738df5f23099e9e5730bbec89aa42c2fb4fc2",
+      "timing_bytes": 11560,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.7346938775510204,
+        "control": 0.5622874149659864,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=17",
+      "verified_utc": "2026-10-26T23:11:10.710939+00:00"
+    },
+    "78": {
+      "sha256": "55c44ee66c1f2c9882fd1e883119e7e76f48ce756bceeb9ecfcc1322dec7ed36",
+      "bytes": 3703683,
+      "etag": "\"0cecd21023fce7473974aba1f9d7a1fe\"",
+      "seconds": 231.053067,
+      "bitrate": 128000,
+      "timing_sha256": "ea8bad4ea31117742bc7854bf0f07c2e8afba9732125361aa6f16915210f0d82",
+      "timing_bytes": 9362,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8205128205128205,
+        "control": 0.35256410256410253,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=17",
+      "verified_utc": "2026-10-26T23:11:12.032850+00:00"
+    },
+    "79": {
+      "sha256": "0563cf11c042edbceb87366f6e239fc97db2cd9a75176c85990f591ef6034f8d",
+      "bytes": 3448729,
+      "etag": "\"50edbe277c58f575d810d6b0cb55170f\"",
+      "seconds": 215.118313,
+      "bitrate": 128000,
+      "timing_sha256": "dcf4b81e59bf0758502e1faad2bb845059b0a58c9d9f4a8911bc8c2c0f5a353e",
+      "timing_bytes": 10575,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.8444444444444444,
+        "control": 0.49242424242424243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=17",
+      "verified_utc": "2026-10-26T23:11:13.307935+00:00"
+    },
+    "80": {
+      "sha256": "f35d9119fdaa80498dd6f1701ee6598d2400f21af86ad4cca91696c044d25cf0",
+      "bytes": 2756585,
+      "etag": "\"84e94c82c9d72febf6a0d3fe695d9eb8\"",
+      "seconds": 171.859567,
+      "bitrate": 128000,
+      "timing_sha256": "81466911a3ca4bd2f5d8ef2c647281ddf45d4a70d9431a7b93462156caa518af",
+      "timing_bytes": 9572,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.926829268292683,
+        "control": 0.49344512195121953,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=17",
+      "verified_utc": "2026-10-26T23:11:14.534410+00:00"
+    },
+    "81": {
+      "sha256": "25813f6f60a6ef1aec1af6fd133e897740e18c7c5734bae1a0fb4fe75b34e5d4",
+      "bytes": 1849617,
+      "etag": "\"b4c21e73184407822b8589546375667e\"",
+      "seconds": 115.173878,
+      "bitrate": 128000,
+      "timing_sha256": "7fc8b4bd64f6d700242aaffa22d0390b2888df1fa50c97b7e8927a90acf5908f",
+      "timing_bytes": 6649,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8571428571428571,
+        "control": 0.544973544973545,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=17",
+      "verified_utc": "2026-10-26T23:11:15.602900+00:00"
+    },
+    "82": {
+      "sha256": "fa0424df4ed0ba54d17ee0cdb1346b48fc49736f33ddae70a74e49043273cf72",
+      "bytes": 1704168,
+      "etag": "\"d0b7fcff3a9cd213d106414d12d7c1ce\"",
+      "seconds": 106.083256,
+      "bitrate": 128000,
+      "timing_sha256": "ea8f17819231b7b8c158d961cb1d4ee2f2f8bf9aae84856dd05d4f634f24314c",
+      "timing_bytes": 4457,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.4084967320261438,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=17",
+      "verified_utc": "2026-10-26T23:11:16.759010+00:00"
+    },
+    "83": {
+      "sha256": "bfb80cf6b229d99acb8ca487e9eff81025e10a7fbef6aeecaee9fada2554e017",
+      "bytes": 3544027,
+      "etag": "\"5156859b6d02b2a8494390f0c638ceeb\"",
+      "seconds": 221.074256,
+      "bitrate": 128000,
+      "timing_sha256": "fde1ed6499a819623bb46e7104e22f38971ab02c67fec9970f6cdf0f6df18482",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9428571428571428,
+        "control": 0.3634453781512605,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=17",
+      "verified_utc": "2026-10-26T23:11:18.038749+00:00"
+    },
+    "84": {
+      "sha256": "8b98880222b25d9f3ffea2dc24d47d066228298591435e458135bda6690ae6bc",
+      "bytes": 2037282,
+      "etag": "\"3694151af4cda204b8508bf1ffbb3d52\"",
+      "seconds": 126.902813,
+      "bitrate": 128000,
+      "timing_sha256": "8b169457141affcadc644e950a76b86d9a6bd315b10ecbbb29a0b3f54e283e95",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.8333333333333334,
+        "control": 0.49682971014492755,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=17",
+      "verified_utc": "2026-10-26T23:11:19.173146+00:00"
+    },
+    "85": {
+      "sha256": "e6bc1f308108a0d78fd569a317f873cce522b579b0b33353adf29c72be04a562",
+      "bytes": 1902278,
+      "etag": "\"0c19b320293c737153554d8b3893cf2d\"",
+      "seconds": 118.465256,
+      "bitrate": 128000,
+      "timing_sha256": "3dbdcce556d27c92954f5fe3cacfc6d1d992be13147adc298c7803300efc821e",
+      "timing_bytes": 5155,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.7619047619047619,
+        "control": 0.30952380952380953,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=17",
+      "verified_utc": "2026-10-26T23:11:20.293806+00:00"
+    },
+    "86": {
+      "sha256": "52051277f59cc0d6885531ae37fafdf7e3a4849c1f8a727604711aef9d355eed",
+      "bytes": 1190912,
+      "etag": "\"1e610b2cc38ce6075ff3529977f3c3f8\"",
+      "seconds": 74.004878,
+      "bitrate": 128000,
+      "timing_sha256": "67757091204c0ac666979baab646a7d5df3476fdeaeb382c239295acaaa151de",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.9375,
+        "control": 0.5197916666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=17",
+      "verified_utc": "2026-10-26T23:11:21.344813+00:00"
+    },
+    "87": {
+      "sha256": "079171a64956f730d1451a56de5259ddf7a3d3c9be0d517f562b8400aac66e7c",
+      "bytes": 1324658,
+      "etag": "\"6df753ce351376550e45bf1cae76ad93\"",
+      "seconds": 82.364067,
+      "bitrate": 128000,
+      "timing_sha256": "a893ea6a1128eb8facd0f0c0d7b708b61bd2a8e683731e99bc16e9b57a875d55",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.6070261437908497,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=17",
+      "verified_utc": "2026-10-26T23:11:22.446072+00:00"
+    },
+    "88": {
+      "sha256": "99c499fcffbc186b2811d990571ad6f9cc01a6c18028b2aac2dcbe326b11b518",
+      "bytes": 1590903,
+      "etag": "\"a894e784b1c0b0cc892cd444259e1d04\"",
+      "seconds": 99.004067,
+      "bitrate": 128000,
+      "timing_sha256": "5857f7623f1692d50b5e10d4cab0e6d63e9c9d2e00aae00688217a1294168461",
+      "timing_bytes": 5941,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.96,
+        "control": 0.5979166666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=17",
+      "verified_utc": "2026-10-26T23:11:23.500588+00:00"
+    },
+    "89": {
+      "sha256": "a4753e56e176864a469794fd797643c6c53c990b6cb75727db2fd64e58641921",
+      "bytes": 2846447,
+      "etag": "\"f9957ed784025ba420027bb3d6f0e6a4\"",
+      "seconds": 177.475878,
+      "bitrate": 128000,
+      "timing_sha256": "defab7c53a89ced44f98fb735880e0f0ddf2e1545167c15ef5c89de57e1141c5",
+      "timing_bytes": 7031,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.7586206896551724,
+        "control": 0.4470101258894362,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=17",
+      "verified_utc": "2026-10-26T23:11:24.708477+00:00"
+    },
+    "90": {
+      "sha256": "f50a4693fea5021c37050991c5c7c1e5c4d1fcdda1b507e760ee0f1840d677a9",
+      "bytes": 1464675,
+      "etag": "\"f79eec3021d256f9e9a1e842dc594b01\"",
+      "seconds": 91.115067,
+      "bitrate": 128000,
+      "timing_sha256": "2e9cfb0294f8d02a48c8d0f176bcc093a9db06111bf2a70e7c04f013e7e670f9",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.9473684210526315,
+        "control": 0.4371345029239766,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=17",
+      "verified_utc": "2026-10-26T23:11:25.733183+00:00"
+    },
+    "91": {
+      "sha256": "f52420cef5fe2f0b6892ffb784c0f8fe0f0948d7b9e2f9bbde7239712302af51",
+      "bytes": 1140340,
+      "etag": "\"4ef959d78b7f234e4cf64243df159826\"",
+      "seconds": 70.844067,
+      "bitrate": 128000,
+      "timing_sha256": "0402d890682961063a9643874bc8961cf3801e246aa0ee8098e66e484fcc980f",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.7857142857142857,
+        "control": 0.44230769230769235,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=17",
+      "verified_utc": "2026-10-26T23:11:26.754102+00:00"
+    },
+    "92": {
+      "sha256": "b903dd5713a031746cf770b7ba09d5576089c4b24fe7bd5903ffe5368294585d",
+      "bytes": 1528204,
+      "etag": "\"27b9ba22b8a3b21a69114238d6f041b2\"",
+      "seconds": 95.085689,
+      "bitrate": 128000,
+      "timing_sha256": "1d83405da2cf1f746c39cb0375369443b72527c973a5e5ccdce806eace402131",
+      "timing_bytes": 4702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.75,
+        "control": 0.49473684210526314,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=17",
+      "verified_utc": "2026-10-26T23:11:27.816165+00:00"
+    },
+    "93": {
+      "sha256": "a708a5f40afe15b8cdff809d1f8330c34e3d8ac3fd5ce8043fce347aa5cd9d9b",
+      "bytes": 749546,
+      "etag": "\"fd525edd6c44ce9c16f47bf52e4d08e6\"",
+      "seconds": 46.419567,
+      "bitrate": 128000,
+      "timing_sha256": "a2ee6aaef9defebeabaa73ee8782a78034c88dd9284dc2eecc70958289cc8f30",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.6006944444444444,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=17",
+      "verified_utc": "2026-10-26T23:11:28.777627+00:00"
+    },
+    "94": {
+      "sha256": "a9764631ae6edb6704b1054a699410e28b03cb0df03ef9f4ac08d8aa08da7ef4",
+      "bytes": 441930,
+      "etag": "\"0389c404c77d6c7510f4743419e1f304\"",
+      "seconds": 27.193438,
+      "bitrate": 128000,
+      "timing_sha256": "d0736ac56e4f66287490acac5e75be21a52463570f66d16eebd9d154f57697ae",
+      "timing_bytes": 1691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.3333333333333333,
+        "control": 0.4511904761904762,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=17",
+      "verified_utc": "2026-10-26T23:11:29.729456+00:00"
+    },
+    "95": {
+      "sha256": "ce230583ecd723bc96a2f253db9b2dd07bc55d2535829e0de567e7d09afc4153",
+      "bytes": 641294,
+      "etag": "\"7cce667221c8f0a2e950ce858bd5d903\"",
+      "seconds": 39.653878,
+      "bitrate": 128000,
+      "timing_sha256": "7a73548e4894aaef07d69e2bf1fb9b9191775d0f9699dcff03872b1e220404e9",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.33214285714285713,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=17",
+      "verified_utc": "2026-10-26T23:11:30.710706+00:00"
+    },
+    "96": {
+      "sha256": "6b809b91e431cbbdc0c9a0b377a24a8fa58e94d7433696237590a75d43386b52",
+      "bytes": 1250262,
+      "etag": "\"7a4be361991c19232e9aeeaa27dcfd64\"",
+      "seconds": 77.714256,
+      "bitrate": 128000,
+      "timing_sha256": "3b7ab8f04a1f6cdf4b2a412d0b747c0d682b05a8d5b11aac5e0f8ddce15a1fa8",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.6281658496732027,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=17",
+      "verified_utc": "2026-10-26T23:11:31.737567+00:00"
+    },
+    "97": {
+      "sha256": "67a73f9d8e7842075edfb1f0e778de957a2e370920d24aab171d5940602dde2f",
+      "bytes": 584870,
+      "etag": "\"1f4a1a123cec2b4fd2d8aff0b4ccb478\"",
+      "seconds": 36.127313,
+      "bitrate": 128000,
+      "timing_sha256": "ddc45d628537b514d10cf5a410422ecc1ebca099c128d0b99d853e6c3ea2f9be",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=17",
+      "verified_utc": "2026-10-26T23:11:32.695559+00:00"
+    },
+    "98": {
+      "sha256": "d6162255614497358ea040d747e1f239bd3f6e20fe9bc719b41d9fc5fd0c93b4",
+      "bytes": 1815346,
+      "etag": "\"2d2dfd5aec2aea926f1be45de42b0810\"",
+      "seconds": 113.031813,
+      "bitrate": 128000,
+      "timing_sha256": "78b06c985e2ded607435685eb0206f7399e23cebe51ba12c1474dc6b121490b9",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5357142857142857,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=17",
+      "verified_utc": "2026-10-26T23:11:33.811366+00:00"
+    },
+    "99": {
+      "sha256": "b73b0ba77767cdb0e3c1cb472f62dcb753ac4b10a1eec286e6b315a2fe94765c",
+      "bytes": 742863,
+      "etag": "\"73fad16976282453fb1ce9a7adeeb382\"",
+      "seconds": 46.001625,
+      "bitrate": 128000,
+      "timing_sha256": "e463b2ef685576ec536663c81a9fc5f19585f7539b5d4924b569b4cfaea8a95e",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.5892857142857143,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=17",
+      "verified_utc": "2026-10-26T23:11:34.758807+00:00"
+    },
+    "100": {
+      "sha256": "2079b629c7e6dd88fbead66b1aaa1e3adbb0779983cbcfdd65c7b50fdc68aa43",
+      "bytes": 754565,
+      "etag": "\"d96bc35da364000a1f4fb2c4d76ebdb6\"",
+      "seconds": 46.733067,
+      "bitrate": 128000,
+      "timing_sha256": "e33df2dd1fdad42dd5579f147108cc41f2bd8fe63a57985a2236c2d087ce8b91",
+      "timing_bytes": 2411,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.7,
+        "control": 0.6027777777777777,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=17",
+      "verified_utc": "2026-10-26T23:11:35.749085+00:00"
+    },
+    "101": {
+      "sha256": "3506b9987e0abae7cefc15ad4f96f4163d5af29675efbda65303322312e25adf",
+      "bytes": 823946,
+      "etag": "\"60fd2ce4a8ff55170f25d3339ba9e691\"",
+      "seconds": 51.069378,
+      "bitrate": 128000,
+      "timing_sha256": "d0eef55505fcb0556da6255cf5ead7aca4d23ac5e8c06e195f02284fa7b2f6ba",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.4756944444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=17",
+      "verified_utc": "2026-10-26T23:11:36.735298+00:00"
+    },
+    "102": {
+      "sha256": "89cedf55900e5865ec36eea67c8dea7e2a318d4e49680f2f46765df5ddbb0221",
+      "bytes": 664286,
+      "etag": "\"1d562d2f8782def66dcc76ea170b08d8\"",
+      "seconds": 41.090567,
+      "bitrate": 128000,
+      "timing_sha256": "a75341b9e232fb99e59fefafaa5214f0815e111b85753b34f685528fabc33741",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.44047619047619047,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=17",
+      "verified_utc": "2026-10-26T23:11:37.701257+00:00"
+    },
+    "103": {
+      "sha256": "99121e133f5077e3d8b384a7c2a9ba9ddab12e3f7179d6711859676b67246c2b",
+      "bytes": 297314,
+      "etag": "\"a6be22ea5de783f407710480fcafba60\"",
+      "seconds": 18.155067,
+      "bitrate": 128000,
+      "timing_sha256": "bd4434b5e52a579e23321f73bfc687860c145d1f88571acebb2bf9d5d8a5f6eb",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.16666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=17",
+      "verified_utc": "2026-10-26T23:11:38.609688+00:00"
+    },
+    "104": {
+      "sha256": "f6af62dbefed2b42ff4110946273ba84ca2b1c224c5239c1da4e992915fd4a22",
+      "bytes": 708171,
+      "etag": "\"98ec2055210e54172216ff0edbc0feff\"",
+      "seconds": 43.833438,
+      "bitrate": 128000,
+      "timing_sha256": "1542ff3fdadee3b799a784ced7812719840cda7c0fe112aba10dd92881dbf3d2",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.5223214285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=17",
+      "verified_utc": "2026-10-26T23:11:39.583268+00:00"
+    },
+    "105": {
+      "sha256": "049f81842d13d51e95ffb25a7b320741c111ee499ae06e53badbc6c5df60dffe",
+      "bytes": 530116,
+      "etag": "\"3501c9c13fef54bc0dbb758efe66b07c\"",
+      "seconds": 32.705256,
+      "bitrate": 128000,
+      "timing_sha256": "18395315cf01f8709ba2c7b43ee76abf8402b2a65d311b6edfb847d5dac19a87",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=17",
+      "verified_utc": "2026-10-26T23:11:40.535729+00:00"
+    },
+    "106": {
+      "sha256": "e628abf72ebf3ac09bc4ef03207f336e55fc8e00031c610e425bcd9f76b18538",
+      "bytes": 421866,
+      "etag": "\"b0286e0b7c8f7ca03bebeac0d9dfabb3\"",
+      "seconds": 25.939567,
+      "bitrate": 128000,
+      "timing_sha256": "34140a1a115af3b3bf37201d18b9952ce1834ff3627e9db802f283320552e75b",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=17",
+      "verified_utc": "2026-10-26T23:11:41.464996+00:00"
+    },
+    "107": {
+      "sha256": "f4c297851094c720d4b69a600feb630a27be64b6a54705ae5b4dcb70c6fd1bff",
+      "bytes": 546837,
+      "etag": "\"1e3758c73e093d7ae835cdae80afc90c\"",
+      "seconds": 33.750189,
+      "bitrate": 128000,
+      "timing_sha256": "5202e4f1f9d5646b73d8adf4d0ffb7c9b235b42f4c8b50eecaa05d8373f2d6da",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.5666666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=17",
+      "verified_utc": "2026-10-26T23:11:42.409121+00:00"
+    },
+    "108": {
+      "sha256": "4916cc251fe1f7f3378be31fcd45e9a874b21f4869779002362723efe2dd6774",
+      "bytes": 268060,
+      "etag": "\"dff804e6ce5bfc60e98d5c83c77fbecf\"",
+      "seconds": 16.3265,
+      "bitrate": 128000,
+      "timing_sha256": "27efd7f46d2afb4c267691ff873d365d86d98ed66dad93e6c68f1a15c3f70637",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=17",
+      "verified_utc": "2026-10-26T23:11:43.310366+00:00"
+    },
+    "109": {
+      "sha256": "1149c0f4babda2eb3c7c6e2bce76edeb4e72393a55b7d1af7fb028f0bb689540",
+      "bytes": 581111,
+      "etag": "\"de4bf0151c7be791368f1239fcd840cd\"",
+      "seconds": 35.892189,
+      "bitrate": 128000,
+      "timing_sha256": "a5bda5a055aaac039d164f2f72f1e454814b5c53f663ef8e9fa059ae18b89cbf",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=17",
+      "verified_utc": "2026-10-26T23:11:44.297035+00:00"
+    },
+    "110": {
+      "sha256": "90c59660ecb239b31b7fe5878a5c04f26a5ebea236fa69d3d2b16216b2c4368b",
+      "bytes": 420612,
+      "etag": "\"8daef11581ec253751b0e7524bdcbe1f\"",
+      "seconds": 25.861189,
+      "bitrate": 128000,
+      "timing_sha256": "67bd1365b2c5495465b4d56a515252d0f52ef8ee3d7f625e6ef89aa658c8c979",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=17",
+      "verified_utc": "2026-10-26T23:11:45.230422+00:00"
+    },
+    "111": {
+      "sha256": "45915997b90ccb22b6f5ff3217adc583524669f6cc00536544227f9b40bb5e63",
+      "bytes": 477456,
+      "etag": "\"7c9881d54830893a0d1bdaf2f02155eb\"",
+      "seconds": 29.413878,
+      "bitrate": 128000,
+      "timing_sha256": "4781bc776a0c6e1a345a04a30c2ef79e81ed7855c655a480f3be053196fdc277",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=17",
+      "verified_utc": "2026-10-26T23:11:46.189159+00:00"
+    },
+    "112": {
+      "sha256": "2107caf01439bdfd68f1c61e34b30f58b300d853b12694fe8e88b33ddedc96b0",
+      "bytes": 253012,
+      "etag": "\"74431217b2b89efedd48f993a32ab104\"",
+      "seconds": 15.386067,
+      "bitrate": 128000,
+      "timing_sha256": "df2ff9b5d50121de1e93bfd51c79e35ce0d95418a8ab93e4136b8d0aaa37c185",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=17",
+      "verified_utc": "2026-10-26T23:11:47.132490+00:00"
+    },
+    "113": {
+      "sha256": "f91eeece7b5bd8ea6c2af4fc54babd5f4844e927cea72bd817c33429d1574bdb",
+      "bytes": 398461,
+      "etag": "\"83b535fb22f5faa6502f5ad12ff6c05a\"",
+      "seconds": 24.476689,
+      "bitrate": 128000,
+      "timing_sha256": "e71f3330890517514cbac8a175d1154f7819047265875cf891745903fca80bc5",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.3958333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=17",
+      "verified_utc": "2026-10-26T23:11:48.083520+00:00"
+    },
+    "114": {
+      "sha256": "4c3d0c0e6877d2328a2386f4b4bb11b8520250f7263ad9276319867334ba49dd",
+      "bytes": 502113,
+      "etag": "\"699e259ba4b156bd89170b324b376d9e\"",
+      "seconds": 30.955067,
+      "bitrate": 128000,
+      "timing_sha256": "79e673d1f77c34ac4d659219db3db7f0876654854e5e04cf6444ef6dc17837d5",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.4125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=17",
+      "verified_utc": "2026-10-26T23:11:49.028395+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

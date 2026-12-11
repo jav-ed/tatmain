@@ -1,0 +1,23 @@
+-- The soft colour of an ayah (feature P5). One colour per ayah, so the ayah is the key. The colour is the name of a HighlightColor.
+CREATE TABLE highlight (
+    surah INTEGER NOT NULL,
+    ayah INTEGER NOT NULL,
+    color TEXT NOT NULL,
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+    PRIMARY KEY (surah, ayah),
+    CHECK (surah BETWEEN 1 AND 114),
+    CHECK (ayah >= 1)
+);
+
+selectAll:
+SELECT * FROM highlight ORDER BY surah, ayah;
+
+selectLive:
+SELECT surah, ayah, color FROM highlight WHERE deleted = 0 ORDER BY surah, ayah;
+
+selectOne:
+SELECT * FROM highlight WHERE surah = ? AND ayah = ?;
+
+write:
+INSERT OR REPLACE INTO highlight (surah, ayah, color, updated_at, deleted) VALUES (?, ?, ?, ?, ?);

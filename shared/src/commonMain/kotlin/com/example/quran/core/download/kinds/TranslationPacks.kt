@@ -1,0 +1,39 @@
+package com.example.quran.core.download.kinds
+
+import com.example.quran.core.download.model.AssetKind
+import com.example.quran.core.download.model.DataProvider
+import com.example.quran.core.download.model.DownloadPack
+import com.example.quran.core.download.model.License
+import com.example.quran.core.download.model.PackFile
+
+/**
+ * The translations a reader can download: Tanzil's, one pack each. The list is `download_catalog.txt`, written by `download_catalog.py` from our manifest
+ * and shipped by the build after it was held against that manifest, one line per translation:
+ * `translation|id|Language|Name|Translator|Last Update|bytes|url`. A line in another shape is broken data and stops the app.
+ * There is no hash: the translation is Tanzil's and may change without telling us, so the file is held by its size.
+ */
+object TranslationPacks {
+    const val ID_PREFIX = "translation:"
+
+    fun parse(catalog: String): List<DownloadPack> = catalog.lines().filter { it.isNotEmpty() }.map { line ->
+        val fields = line.split('|')
+        require(fields.size == FIELD_COUNT && fields[0] == "translation") { "A catalog line is not a translation entry: $line" }
+        val id = fields[1]
+        DownloadPack(
+            id = ID_PREFIX + id,
+            kind = AssetKind.Translation,
+            title = fields[3],
+            detail = fields[2],
+            provider = DataProvider.Tanzil,
+            license = License.TanzilTranslation,
+            files = listOf(PackFile(url = fields[7], path = "${PATH_DIR}/$id.txt", sha256 = null, bytes = fields[6].toLong())),
+            by = fields[4],
+        )
+    }
+
+    /** The translation id inside a pack id: `translation:en.sahih` gives `en.sahih`. */
+    fun translationId(packId: String): String = packId.removePrefix(ID_PREFIX).also { require(packId.startsWith(ID_PREFIX)) { "$packId is not a translation pack" } }
+
+    private const val FIELD_COUNT = 8
+    private const val PATH_DIR = "Downloads/translations"
+}

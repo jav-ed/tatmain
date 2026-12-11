@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 278,
+    "id": "mp3quran.289",
+    "name": "Ahmad Issa Al Maasaraawi",
+    "moshaf_id": 289,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/",
+    "timing_id": 289,
+    "folder": "mp3quran-289"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "49dd9ea27f61f595768bfebe569f61d88c9c5643d4450f63cc73c29780a1406f",
+      "bytes": 500452,
+      "etag": "\"e01ed1318792f25507c6946abb440745\"",
+      "seconds": 39.732256,
+      "bitrate": 96000,
+      "timing_sha256": "01e30cfa6e4d9146f6c7f8c810d1efcf58c2b5d54fe748d52005bc20070a9882",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.775,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=289",
+      "verified_utc": "2026-10-26T17:55:49.589963+00:00"
+    },
+    "2": {
+      "sha256": "64965fc3f927f1abe4ab3a31fd478281a831884628c08f147a733f52edefe180",
+      "bytes": 89253264,
+      "etag": "\"8ba1a3106f4e456aca10e724b6a9264c\"",
+      "seconds": 7437.740417,
+      "bitrate": 96000,
+      "timing_sha256": "810f6013af34c5923d3331004f8074d32954005856a5a929c778b09296593ffb",
+      "timing_bytes": 72065,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.6447368421052632,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=289",
+      "verified_utc": "2026-10-26T17:56:01.006763+00:00"
+    },
+    "3": {
+      "sha256": "000d3393ef2266412e04e9ae04cfd5786233e71f0ec74e2c9bd21ecbdeba5509",
+      "bytes": 46954275,
+      "etag": "\"c9e271887c2b84781d09672c7673ae31\"",
+      "seconds": 3910.896333,
+      "bitrate": 96000,
+      "timing_sha256": "e1e18c0913fd1d2f3f13b11e9e67628421fb31a0884ef04189a227a8a02de644",
+      "timing_bytes": 50210,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.6319095477386935,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=289",
+      "verified_utc": "2026-10-26T17:56:07.554852+00:00"
+    },
+    "4": {
+      "sha256": "2c9d517fbb75121c133793daf78a3a77f038b5101566f11d950373773647cf93",
+      "bytes": 56133898,
+      "etag": "\"80d46d698286589e7b2448cc4cabbb1e\"",
+      "seconds": 4675.866089,
+      "bitrate": 96000,
+      "timing_sha256": "ed1b36b62006af5b08e1fd103bdaf5a52e3d1164f0718170bfe4b3ad5e327545",
+      "timing_bytes": 44349,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.6071428571428572,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=289",
+      "verified_utc": "2026-10-26T17:56:15.056262+00:00"
+    },
+    "5": {
+      "sha256": "a3ab29fa36744181872e49560246a2dfbb823784a579a7111712c4e27512c894",
+      "bytes": 39696212,
+      "etag": "\"33e7ae098106c9e9157b8e80cfeded49\"",
+      "seconds": 3306.057167,
+      "bitrate": 96000,
+      "timing_sha256": "4608512b7952bc15fd55147179882240c8bd206b2d78de7dc842e0c9b950e415",
+      "timing_bytes": 30277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.6302521008403361,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=289",
+      "verified_utc": "2026-10-26T17:56:20.359112+00:00"
+    },
+    "6": {
+      "sha256": "4aaae2ffe6f3f4249c0613a68f13e97dbaac7dda22f3513480d21f7853e01e71",
+      "bytes": 43393916,
+      "etag": "\"01ea79194e0a89727a0813eb01b5a1a2\"",
+      "seconds": 3614.197589,
+      "bitrate": 96000,
+      "timing_sha256": "7f0c498e082817da345b9d818b106dd476df6a95c022d3e909c3365e6ade6da0",
+      "timing_bytes": 41488,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.6371951219512195,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=289",
+      "verified_utc": "2026-10-26T17:56:26.248771+00:00"
+    },
+    "7": {
+      "sha256": "a12714b7540cf2cc20cabe73cd3733f218e6aae4d17532a0b993d3be17f4f1da",
+      "bytes": 48777753,
+      "etag": "\"824a43307cff8f626362842bf7d4bf24\"",
+      "seconds": 4062.850589,
+      "bitrate": 96000,
+      "timing_sha256": "4d9a336eca23bfdcb0eb31e8d9caa297fcea8de7f6bf4316aa54c99d24c5148e",
+      "timing_bytes": 51399,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.6695121951219511,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=289",
+      "verified_utc": "2026-10-26T17:56:32.900675+00:00"
+    },
+    "8": {
+      "sha256": "fdab07a3eedc8a1b56827ce08513968611f651c040b4e04fc8ddd2eab34251cb",
+      "bytes": 20295268,
+      "etag": "\"209c0d5aa696fa0d0d720cd9da52f0fc\"",
+      "seconds": 1689.312667,
+      "bitrate": 96000,
+      "timing_sha256": "5d9c100017e0534d7b427fd90fd51fa03e7f1bb89257d3eebbc4bf6477bd90e6",
+      "timing_bytes": 19048,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5777027027027027,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=289",
+      "verified_utc": "2026-10-26T17:56:36.192923+00:00"
+    },
+    "9": {
+      "sha256": "a9224b9d99dbfb35847f80402dbafc30c652aa16ff86e57bfab3bc10edbe146f",
+      "bytes": 36054937,
+      "etag": "\"b6461ca3131a4875a1a4bb770305398f\"",
+      "seconds": 3002.618756,
+      "bitrate": 96000,
+      "timing_sha256": "0fe92120dc2a09d0c0f2781914f3d2e9fd2c725c915068248e213510d0d8c650",
+      "timing_bytes": 32551,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.556640625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=289",
+      "verified_utc": "2026-10-26T17:56:41.327207+00:00"
+    },
+    "10": {
+      "sha256": "d11d3c17aba046670505b2e92a3a8554cbcf75145eba1880707627ef6b2c3c79",
+      "bytes": 40676843,
+      "etag": "\"9aa04d419ea10f819a9836649779d3e4\"",
+      "seconds": 2540.832,
+      "bitrate": 128000,
+      "timing_sha256": "73e40bb915abfeb17001701f27b54372303edbb6b68e473d5016568fa60ae2a0",
+      "timing_bytes": 27266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.39583333333333337,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=289",
+      "verified_utc": "2026-10-26T17:56:47.757700+00:00"
+    },
+    "11": {
+      "sha256": "d7f4da1fbfbe47f3777867cfddf738bb552e29ef4505ca3179af5eb4455289d0",
+      "bytes": 29887718,
+      "etag": "\"b974c259bba5cf1c4eec2af81ae96f5a\"",
+      "seconds": 2488.685756,
+      "bitrate": 96000,
+      "timing_sha256": "d8ed9299b41e1fdf8cda8764f788a1c75864d1838e7ca6aa76de1f1fc5bceee9",
+      "timing_bytes": 30694,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.6495901639344263,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=289",
+      "verified_utc": "2026-10-26T17:56:52.174479+00:00"
+    },
+    "12": {
+      "sha256": "f080ec6c7e4fb56dc8104db702328f2b8a19630e13dd316e5bb31bf8189ac951",
+      "bytes": 25784410,
+      "etag": "\"3776b382951c45742e1deef5f3c7e0b8\"",
+      "seconds": 2146.742833,
+      "bitrate": 96000,
+      "timing_sha256": "2a84c8d70e33d16536b129b2f78c746b4e487133517915a3491a987e74819d15",
+      "timing_bytes": 27786,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.5659090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=289",
+      "verified_utc": "2026-10-26T17:56:56.086550+00:00"
+    },
+    "13": {
+      "sha256": "ec8355e7335168430d6cd6bace8270034a8ba8d528c4c8420d716d6a16d60038",
+      "bytes": 13425611,
+      "etag": "\"3c45c0d46e202a896daf89414af52003\"",
+      "seconds": 1116.839167,
+      "bitrate": 96000,
+      "timing_sha256": "7d19175a0620283500e841b786e3029481fbe628d24dcced4a0e83a88bd52f76",
+      "timing_bytes": 10744,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.6071428571428572,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=289",
+      "verified_utc": "2026-10-26T17:56:58.627931+00:00"
+    },
+    "14": {
+      "sha256": "22379355b2421d20c0c5e971ef699e7c00d48007b40fccadb15d76b2762de346",
+      "bytes": 12732808,
+      "etag": "\"3318512e91de723f2f5c911a3e1b0e9a\"",
+      "seconds": 1059.108589,
+      "bitrate": 96000,
+      "timing_sha256": "1bfb75a8b62bb3e2edc6a215bfddcce4b8dad04bb951ea70637b27fa752be91a",
+      "timing_bytes": 13148,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.642156862745098,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=289",
+      "verified_utc": "2026-10-26T17:57:00.998705+00:00"
+    },
+    "15": {
+      "sha256": "011e65844a2204861d0129eb95f73e7e4019de50cbb7c54b0976b8c165cf41ee",
+      "bytes": 10028861,
+      "etag": "\"b0459144aa018cb1ac48081b688c76a8\"",
+      "seconds": 833.776333,
+      "bitrate": 96000,
+      "timing_sha256": "2751417dfba2009644b4c5481cf14d376a33fa09f69cf0d40917b062e541f5c9",
+      "timing_bytes": 23997,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.665106248685041,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=289",
+      "verified_utc": "2026-10-26T17:57:02.941236+00:00"
+    },
+    "16": {
+      "sha256": "db557e92cb26a0d822bdcc1461517ff9de568b24e45038854d22719732d8606e",
+      "bytes": 25884100,
+      "etag": "\"aa3fbc8262f4429392bac2329e5e8e72\"",
+      "seconds": 2155.049833,
+      "bitrate": 96000,
+      "timing_sha256": "852b5d3a238e57f501ad24da72eff0bfc2dcedfd9547390341ad109e3af73665",
+      "timing_bytes": 31835,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.5708661417322834,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=289",
+      "verified_utc": "2026-10-26T17:57:06.864401+00:00"
+    },
+    "17": {
+      "sha256": "f0f43d5538782c4b0dac8c0ef40417f29b4844c1bebdec3ed1a09a0899db3b04",
+      "bytes": 22480775,
+      "etag": "\"e9df4d10f80f4d3c35cec4f98c609618\"",
+      "seconds": 1871.438333,
+      "bitrate": 96000,
+      "timing_sha256": "ce6da1f916acdf9a7249065a3a2719d2c19a4401b228730fc192e5891c04c9bd",
+      "timing_bytes": 27964,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6068181818181818,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=289",
+      "verified_utc": "2026-10-26T17:57:10.601202+00:00"
+    },
+    "18": {
+      "sha256": "500f9843ea5b4fa6497c52c132709bee821607eacc20c785f2a49595bbabbfc3",
+      "bytes": 21483339,
+      "etag": "\"ce2101709d640e208c7ebc27f2af1820\"",
+      "seconds": 1788.316756,
+      "bitrate": 96000,
+      "timing_sha256": "f4e4b3e436327262af3bf0a5b0c239fb5773dd894199d188b7b687fe2792131b",
+      "timing_bytes": 27528,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.6238532110091743,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=289",
+      "verified_utc": "2026-10-26T17:57:14.121353+00:00"
+    },
+    "19": {
+      "sha256": "68bc21c174d3af0e8397a473ec580800ce869e6b5f92f8cf1110bed822831cd7",
+      "bytes": 15388860,
+      "etag": "\"461db4f57b2f6dd59fa33572634b19c7\"",
+      "seconds": 1280.444089,
+      "bitrate": 96000,
+      "timing_sha256": "cc89453e82ae1ea2eb47d71fc410de91e0d520d6b49c72f107e3b2a10adbfa64",
+      "timing_bytes": 24452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.615979381443299,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=289",
+      "verified_utc": "2026-10-26T17:57:16.870878+00:00"
+    },
+    "20": {
+      "sha256": "38c497ef322720cc91c0fb3e977217c22e50617d4e24115e82cc1ffff0e09c79",
+      "bytes": 20829706,
+      "etag": "\"f73ae77561baa8541c7cb8473202971c\"",
+      "seconds": 1733.851422,
+      "bitrate": 96000,
+      "timing_sha256": "adb542b4637909ae4a8c966cc10f57884e481847afa04f27e3399535a5557c97",
+      "timing_bytes": 33314,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 1.0,
+        "control": 0.6535040960610481,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=289",
+      "verified_utc": "2026-10-26T17:57:20.342412+00:00"
+    },
+    "21": {
+      "sha256": "46fa641f5a75a8736e06d54839795fdd76bc62ea1cec51029703e398751b98e2",
+      "bytes": 17669996,
+      "etag": "\"b163e1bd446a2d46d34c2bcc477da8d5\"",
+      "seconds": 1470.537167,
+      "bitrate": 96000,
+      "timing_sha256": "c82fbd677eee3db0d5984618f68a2da3d48a739083223b96b53f5195cf2a2879",
+      "timing_bytes": 27804,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.5495495495495495,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=289",
+      "verified_utc": "2026-10-26T17:57:23.317032+00:00"
+    },
+    "22": {
+      "sha256": "76cdc0ff7e7ecf051a2b421f337d6cdf5209c393caf550e7bad28033d02f8fbd",
+      "bytes": 18444274,
+      "etag": "\"b93c3329989971da5b1f381c83571500\"",
+      "seconds": 1535.059589,
+      "bitrate": 96000,
+      "timing_sha256": "76ac9938deae7fccee6e5bdc35c535e9b67cd28a6fe8cde638bb9deca134a6b3",
+      "timing_bytes": 19472,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.5746753246753247,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=289",
+      "verified_utc": "2026-10-26T17:57:26.409311+00:00"
+    },
+    "23": {
+      "sha256": "cb1f7020f0055334d3a7ae36167266f55af8ad85738fa844b6aeeb4fabce0c3d",
+      "bytes": 15005644,
+      "etag": "\"a11cf7b844789bdd317522b180efd7f4\"",
+      "seconds": 1248.496333,
+      "bitrate": 96000,
+      "timing_sha256": "7a8c1e60bb01388fc85bee3d4a0df7d2e1474d34a3f6009086d1c5d77c433412",
+      "timing_bytes": 28802,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.6659298555850279,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=289",
+      "verified_utc": "2026-10-26T17:57:29.187197+00:00"
+    },
+    "24": {
+      "sha256": "bb081e92b523f19ad3d911bdaa2969b90bdded5062476547985350a7608edb34",
+      "bytes": 18909970,
+      "etag": "\"ee93b1880fd7bd0348cafaa8be0bf9f9\"",
+      "seconds": 1573.851422,
+      "bitrate": 96000,
+      "timing_sha256": "b9de7b5835e99fa819128f0752b2cb016601d6c6633996f4fbda6e2eca498c7c",
+      "timing_bytes": 15991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.6825396825396826,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=289",
+      "verified_utc": "2026-10-26T17:57:32.347187+00:00"
+    },
+    "25": {
+      "sha256": "9fea8521544cfdacd5e70e0db7f3baa10dd5db42e0601c35d442d8183287d4b9",
+      "bytes": 12195529,
+      "etag": "\"e63f4ba2041508089a12ce332c000bd4\"",
+      "seconds": 1014.334667,
+      "bitrate": 96000,
+      "timing_sha256": "e940c54ddbe2771a2ae3eb212be6cc33383e57c2abf2814b738091d10240baa0",
+      "timing_bytes": 19222,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.6710526315789473,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=289",
+      "verified_utc": "2026-10-26T17:57:34.746745+00:00"
+    },
+    "26": {
+      "sha256": "cbe4e187c0e95d14f2e73c807739f01cb7c3331ba2b00b61e8f565a7e0399498",
+      "bytes": 18549900,
+      "etag": "\"45fbec94452ca107cfd412358c270a3a\"",
+      "seconds": 1543.862833,
+      "bitrate": 96000,
+      "timing_sha256": "54fe84d6d086dafe4e42820540c88f24f7fcd0df5ed29100d9765e6ea70592e6",
+      "timing_bytes": 54468,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.7179203539823009,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=289",
+      "verified_utc": "2026-10-26T17:57:37.906107+00:00"
+    },
+    "27": {
+      "sha256": "cfb30c781b697f9ec29db05ea8135b0239a94bf9a4a643d075006218c70552d9",
+      "bytes": 51773536,
+      "etag": "\"a5b15d1403a48edaa7623e6152c8a47f\"",
+      "seconds": 1617.188567,
+      "bitrate": 256000,
+      "timing_sha256": "14e2ee190ccfe4f5ba5da0a843b0aad1b9d83b384adecd69fa6c1a0efacc11ae",
+      "timing_bytes": 23309,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.18478260869565216,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=289",
+      "verified_utc": "2026-10-26T17:57:44.285687+00:00"
+    },
+    "28": {
+      "sha256": "1be5b9bf2742df6149a7449903abd281a78285ee3faf5b6ab8cd06d5867de920",
+      "bytes": 20268335,
+      "etag": "\"de5a02a33baf3680dfddda72dfed7eb6\"",
+      "seconds": 1687.066089,
+      "bitrate": 96000,
+      "timing_sha256": "71747c6958607a0166a8cb572011a528bc4111a395674ade8d3d0415111dde71",
+      "timing_bytes": 21991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.632183908045977,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=289",
+      "verified_utc": "2026-10-26T17:57:47.837066+00:00"
+    },
+    "29": {
+      "sha256": "8832d45d520ce77ecfa730ac3abf9827272dc420b8f9cfccad38f47ea67039e3",
+      "bytes": 15039361,
+      "etag": "\"5d86e99af2f94f3fde048add429d500b\"",
+      "seconds": 1251.317589,
+      "bitrate": 96000,
+      "timing_sha256": "1123403a29f1d8093ec5bbe825de2571ce4f9bf948fda4a7ef52cf32ea115088",
+      "timing_bytes": 17113,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.6323529411764706,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=289",
+      "verified_utc": "2026-10-26T17:57:50.443166+00:00"
+    },
+    "30": {
+      "sha256": "cb6de3b64eee3f2a3a97f30386af16622ad40704b1188f26692a3b7de0eddaab",
+      "bytes": 12717133,
+      "etag": "\"b4b45bd843667bb1b79769edcdf73c90\"",
+      "seconds": 1057.802422,
+      "bitrate": 96000,
+      "timing_sha256": "9782b76a96acdbd67de9e8840c259f2e237d950cbdd6da469d19826ef5b555b5",
+      "timing_bytes": 14822,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6652542372881356,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=289",
+      "verified_utc": "2026-10-26T17:57:52.821876+00:00"
+    },
+    "31": {
+      "sha256": "ce746560b64954d465665d51fa28bf34f77620601159c4b8749a9ed6a4181b3e",
+      "bytes": 8236120,
+      "etag": "\"e352dc14597654b308e9e4f4b712b136\"",
+      "seconds": 684.382089,
+      "bitrate": 96000,
+      "timing_sha256": "06ff84fb7ac28523b3c18c25b82f2a6da4db054a50b166aae6c9080ed24e4cac",
+      "timing_bytes": 8479,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.6439393939393939,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=289",
+      "verified_utc": "2026-10-26T17:57:54.682295+00:00"
+    },
+    "32": {
+      "sha256": "3a433504fc7908c54ee37851dd134a95ac69008ebfbdcf44c7331c7206fdab5c",
+      "bytes": 5997649,
+      "etag": "\"b696695764e0f8622247bf7f37bf32c5\"",
+      "seconds": 497.841667,
+      "bitrate": 96000,
+      "timing_sha256": "5411620ac6da1152c73e2e70bdadcc392689520754e6d7b079433ee2dc989c05",
+      "timing_bytes": 7319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.6293103448275862,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=289",
+      "verified_utc": "2026-10-26T17:57:56.389375+00:00"
+    },
+    "33": {
+      "sha256": "9c24463444c1cbda9b0cf3464d30b90eb53f654c09ea6310f605f27a98e4e054",
+      "bytes": 20290565,
+      "etag": "\"bb8e21bbc738e1a88e4e14b7175afd61\"",
+      "seconds": 1688.920833,
+      "bitrate": 96000,
+      "timing_sha256": "fd3f28095f0c57463a43e773480db25668e3049dd5d866fa2b18d7043d1dcc6a",
+      "timing_bytes": 18276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.6493055555555556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=289",
+      "verified_utc": "2026-10-26T17:57:59.598676+00:00"
+    },
+    "34": {
+      "sha256": "e8603dde341939ed091e3b2b377058900ffc99f58077677d5187f1b13a55d653",
+      "bytes": 12756341,
+      "etag": "\"007d20d5dff457f5e5518f47e079e2e3\"",
+      "seconds": 1061.067756,
+      "bitrate": 96000,
+      "timing_sha256": "100996dcbcbb5171985cd28a1b5fa76c1f0227b063bf0ee03fed9e3dbc0b4d55",
+      "timing_bytes": 13400,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.5990566037735849,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=289",
+      "verified_utc": "2026-10-26T17:58:01.901659+00:00"
+    },
+    "35": {
+      "sha256": "6276d6e0b51b1e58dd469d32f1cf0f75c17665f8cb265e823a131cc0264f9214",
+      "bytes": 12301159,
+      "etag": "\"a1f6bf6a7c0861e8ae1e80fc1713aba5\"",
+      "seconds": 1023.138,
+      "bitrate": 96000,
+      "timing_sha256": "af03e8e326d2cc5317afa241c591dde838fe59bbf9612e605fddd53cba206a19",
+      "timing_bytes": 11081,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6590909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=289",
+      "verified_utc": "2026-10-26T17:58:04.157350+00:00"
+    },
+    "36": {
+      "sha256": "056d03d2facda40aafcde38f178d5ad75e8583fc3db60b4cfcd051ea2a1639a0",
+      "bytes": 11953862,
+      "etag": "\"b4c7b5068848f2b92f57068a5a7d74cc\"",
+      "seconds": 994.194256,
+      "bitrate": 96000,
+      "timing_sha256": "171e8acfdf8b960be2fa005bf1bd6f36d5116cbed06769b23ba91b49ee29d92a",
+      "timing_bytes": 20588,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9878048780487805,
+        "control": 0.6055404998494429,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=289",
+      "verified_utc": "2026-10-26T17:58:06.343643+00:00"
+    },
+    "37": {
+      "sha256": "c9e076dd09914590fa36231bed5b5ef3913c90698dbb98ec1f3127bd7fba91a1",
+      "bytes": 12740384,
+      "etag": "\"cf252e1c9f6c297c3820ebecb92835f3\"",
+      "seconds": 1059.7355,
+      "bitrate": 96000,
+      "timing_sha256": "63ba527ae526a2a387d73de9f96a762ccbf7e8cbc07e53997994c39f0c5747ca",
+      "timing_bytes": 42978,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9834254143646409,
+        "control": 0.6417817679558011,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=289",
+      "verified_utc": "2026-10-26T17:58:08.850318+00:00"
+    },
+    "38": {
+      "sha256": "73733de0618e3a26969625924de1de263f8d0ebfd9622f02dc1e39d4d9f197d2",
+      "bytes": 16950859,
+      "etag": "\"b2d647032d189c24ad154a95ec9a4f83\"",
+      "seconds": 1057.959125,
+      "bitrate": 128000,
+      "timing_sha256": "5a2b07dd3715832ffaffe5372b78f8468085a3b7dce352c47849bcf424ba6287",
+      "timing_bytes": 21367,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.2134121892542101,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=289",
+      "verified_utc": "2026-10-26T17:58:11.881448+00:00"
+    },
+    "39": {
+      "sha256": "a475c37f3460bc84631bf8908999eaa46baba0f19fd4eb1f1fd919cd5fba4cfc",
+      "bytes": 18372472,
+      "etag": "\"87198ab3a80f9a849100e097d70606cb\"",
+      "seconds": 1529.077589,
+      "bitrate": 96000,
+      "timing_sha256": "dc1c3355adcf4814c5ee2dd43c6f4ac084e726cfaa0741cec82c703d8992dc87",
+      "timing_bytes": 18593,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=289",
+      "verified_utc": "2026-10-26T17:58:15.007811+00:00"
+    },
+    "40": {
+      "sha256": "30c9a8bd11fd7137c04c0636a1e5d0be09438a99b225370748bf94272aaeeaa0",
+      "bytes": 19250184,
+      "etag": "\"3cc87387a473b40bddcf59cef6a1601e\"",
+      "seconds": 1602.220422,
+      "bitrate": 96000,
+      "timing_sha256": "c0086b3e57532c95e2e4bb718fe35777d929940e8f78fd2ea0d21cc72607bc09",
+      "timing_bytes": 21508,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.6687105565117614,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=289",
+      "verified_utc": "2026-10-26T17:58:18.186760+00:00"
+    },
+    "41": {
+      "sha256": "b6c0196a2cae4d4d290643e7f669b7956bb08db544bc612919d4d1d88f091d9c",
+      "bytes": 12904910,
+      "etag": "\"f533d64a78c998849d294372f9cb1ea4\"",
+      "seconds": 1073.449833,
+      "bitrate": 96000,
+      "timing_sha256": "7f0acca248d761dc25724b10154b635087d22f3b553b0427ee939372f05831eb",
+      "timing_bytes": 13562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.6516690856313498,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=289",
+      "verified_utc": "2026-10-26T17:58:20.608079+00:00"
+    },
+    "42": {
+      "sha256": "d09be6b8fb05adf0d137a7bab95f1571941c39f50fc86b59c04bb0d847df2b74",
+      "bytes": 13672630,
+      "etag": "\"cddd7fc0e84d9ec08459c7b387f988ee\"",
+      "seconds": 1137.423667,
+      "bitrate": 96000,
+      "timing_sha256": "32ba474278ead4a9c39fe85d9e64ca1dd069124db5fd58aece7322df27d0e37f",
+      "timing_bytes": 13234,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9615384615384616,
+        "control": 0.5749434389140271,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=289",
+      "verified_utc": "2026-10-26T17:58:23.101577+00:00"
+    },
+    "43": {
+      "sha256": "7e24742a41a1eeffed470818fae3164659209482171d473ad291c5147b8cda4f",
+      "bytes": 14969737,
+      "etag": "\"c3478a352cf93109cf869e4739512d42\"",
+      "seconds": 1245.518333,
+      "bitrate": 96000,
+      "timing_sha256": "986666d3eb6cbceecada2dbbf7748393abc1d4880c3c8924b48a107c0765ebb0",
+      "timing_bytes": 22278,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.5726227795193313,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=289",
+      "verified_utc": "2026-10-26T17:58:25.726237+00:00"
+    },
+    "44": {
+      "sha256": "82747c6098335ea7c5ec24aa17f4b9917f2f325c42bcb468b0bc26febfafbf6e",
+      "bytes": 5994158,
+      "etag": "\"7ac77ee2a282c46ba1aa6abb0a193fdf\"",
+      "seconds": 497.554256,
+      "bitrate": 96000,
+      "timing_sha256": "d0115fa09ac2d2caaf5b33fd14a147c9ef7a1ff844bcc9c398be57976274a59b",
+      "timing_bytes": 14239,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9827586206896551,
+        "control": 0.632335148215366,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=289",
+      "verified_utc": "2026-10-26T17:58:27.497560+00:00"
+    },
+    "45": {
+      "sha256": "7ce306dd6a9e8b542bc54b73be9226f2389bc661bd78e3f1ef803099aceebf75",
+      "bytes": 7718561,
+      "etag": "\"b6b0a8d2cadb83f1367fc70b4bb6274e\"",
+      "seconds": 641.253922,
+      "bitrate": 96000,
+      "timing_sha256": "cc3586eb65248f4a51e9998d45cbc1128e5386286401fa620839547fbe73fa45",
+      "timing_bytes": 9132,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.6573412698412698,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=289",
+      "verified_utc": "2026-10-26T17:58:29.410575+00:00"
+    },
+    "46": {
+      "sha256": "e088903a95959bd93119ac70325886bd1a46e26bbb76032c0e676f72bc97481c",
+      "bytes": 9278077,
+      "etag": "\"3ddc2583d19f2e381910197faf9003b9\"",
+      "seconds": 771.213089,
+      "bitrate": 96000,
+      "timing_sha256": "0b51a443eec2400dc7d473a887ac864d1b9224f3727e054d939b0035e85c14a8",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.5294117647058824,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=289",
+      "verified_utc": "2026-10-26T17:58:31.588266+00:00"
+    },
+    "47": {
+      "sha256": "d6d487651c11c180d252d8bb4c05f3d0df21666d9b3e743dba33e12f86fa2b70",
+      "bytes": 8633878,
+      "etag": "\"755adb60eedfbf1bb4327a14b046f361\"",
+      "seconds": 717.531422,
+      "bitrate": 96000,
+      "timing_sha256": "53df9e9e0909027e51678d3d93adb5efcad5f4d94c205b7da0627e5f4ceab5ef",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.7364864864864865,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=289",
+      "verified_utc": "2026-10-26T17:58:33.521679+00:00"
+    },
+    "48": {
+      "sha256": "45e5b3b78a65a6e2557bf0fe68fc32eb47a1bc47035f2f5edf1a68e9f687bb2a",
+      "bytes": 9135783,
+      "etag": "\"ce1121444d0b342f05652449b7fda799\"",
+      "seconds": 759.3535,
+      "bitrate": 96000,
+      "timing_sha256": "269f8f4e78b0d42d587d1df7622007a7e4f41078842bba10b82547030bc5fef9",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7410714285714286,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=289",
+      "verified_utc": "2026-10-26T17:58:35.376104+00:00"
+    },
+    "49": {
+      "sha256": "e10fec3f93f955f79ae59c4269c0a0cf016678b0a0466100f5cfeac2c48b3518",
+      "bytes": 6022064,
+      "etag": "\"79f7658867e4b6252dfab545c2d0af16\"",
+      "seconds": 499.879167,
+      "bitrate": 96000,
+      "timing_sha256": "cf1df9bea4cdcb1ed4bcb16d5676fa76af42d54be0ca0bb3bb40bac5a40179f1",
+      "timing_bytes": 4486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.5735294117647058,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=289",
+      "verified_utc": "2026-10-26T17:58:36.981922+00:00"
+    },
+    "50": {
+      "sha256": "c82f190e8f0b1ff28c6950890abbacc90102cceb1cdd5fe00f18b9eb602671f1",
+      "bytes": 6402598,
+      "etag": "\"6ed331d646ebb38b1e7e7d909837a09c\"",
+      "seconds": 531.591833,
+      "bitrate": 96000,
+      "timing_sha256": "f40ca193d1c30aa1bb7c809f6dbec0bfcfa5cdab294885c28a76238c6def03b2",
+      "timing_bytes": 11010,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.5965909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=289",
+      "verified_utc": "2026-10-26T17:58:38.691337+00:00"
+    },
+    "51": {
+      "sha256": "abf9549d9de2c244b7c55cb71c7114694382cb30f5ff1935d4400bf5bd4322bc",
+      "bytes": 8174983,
+      "etag": "\"3b45cd7b0d6b38ccbabb336c9fab1be2\"",
+      "seconds": 509.466067,
+      "bitrate": 128000,
+      "timing_sha256": "cbd13163b18ed9a57658ce66486916197d07b5812d79f52e52f93de8da3885ce",
+      "timing_bytes": 14178,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6636469900642898,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=289",
+      "verified_utc": "2026-10-26T17:58:40.740037+00:00"
+    },
+    "52": {
+      "sha256": "e608ae1ba3bceb651e51d59f2561d7eba8e731649857fda28a44c89b88eddb31",
+      "bytes": 6751391,
+      "etag": "\"236a8b78171ab47eb17e5f572b6e02e6\"",
+      "seconds": 420.493067,
+      "bitrate": 128000,
+      "timing_sha256": "31a0ffc41e47f58dcf73e57ce6bfaa2d76de974d1895bbfbe697c16bcd37546d",
+      "timing_bytes": 11771,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.5976285460992907,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=289",
+      "verified_utc": "2026-10-26T17:58:42.602409+00:00"
+    },
+    "53": {
+      "sha256": "6665b50e231e7caa5c7b1a8b4df31095fb3285d1e346707ee5d27e706c5b9a8d",
+      "bytes": 7616984,
+      "etag": "\"b64cdb1421fcb89fd832f81fc85d0e3c\"",
+      "seconds": 474.592625,
+      "bitrate": 128000,
+      "timing_sha256": "2117905082e0ee1cbf59697988b911d0ba83506d753168c7c19677c2a3a741f6",
+      "timing_bytes": 14475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.7264344262295082,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=289",
+      "verified_utc": "2026-10-26T17:58:44.521374+00:00"
+    },
+    "54": {
+      "sha256": "f3ab0052fc77eb2a868b8ab774955219fb54bf89743d6054994649836e764b97",
+      "bytes": 7752440,
+      "etag": "\"d162b344a13f0a73f4fefc2eca823605\"",
+      "seconds": 483.056313,
+      "bitrate": 128000,
+      "timing_sha256": "c7702236942a6299d343d8a371d06ec5c82b9dd18b7a342c7c089ce3fcd52688",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.6464884696016772,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=289",
+      "verified_utc": "2026-10-26T17:58:46.505215+00:00"
+    },
+    "55": {
+      "sha256": "e9079ae47c64cdd209948327a7a2f1ab68383094e8333af6177e2a3721e59e54",
+      "bytes": 8890138,
+      "etag": "\"dd65b3f023679a995acfa0a8db5c2a01\"",
+      "seconds": 554.161625,
+      "bitrate": 128000,
+      "timing_sha256": "fad79a89d65ce44069937cf8fb36ed75995c1862cd465165cef14562deae02a4",
+      "timing_bytes": 18285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.676649008885851,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=289",
+      "verified_utc": "2026-10-26T17:58:48.573576+00:00"
+    },
+    "56": {
+      "sha256": "9a3599ca8e8047c1f649bd620ac4abd0a9a63d6d85bb817491589bc97e54ab93",
+      "bytes": 10763843,
+      "etag": "\"e2440a4536cd6f386dc4ec8991c749ab\"",
+      "seconds": 671.268567,
+      "bitrate": 128000,
+      "timing_sha256": "8b6ab2b01eb8e9061e5d379a2400f4237fb34cff0b73099037ce6aff95457c7b",
+      "timing_bytes": 22477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 1.0,
+        "control": 0.614053751399776,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=289",
+      "verified_utc": "2026-10-26T17:58:50.918008+00:00"
+    },
+    "57": {
+      "sha256": "e7bc6463ef6140c722197d7d46356823b5944937c09b55756de2b3c72d03c77d",
+      "bytes": 12455318,
+      "etag": "\"9ba79c51e7d89b0b2bcf95c41b9efab0\"",
+      "seconds": 776.986067,
+      "bitrate": 128000,
+      "timing_sha256": "1ef49bee7bc47d31bb77ca7b9f063fd35c91ab0b5ce8207a88c93c7435ab6b8e",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5892857142857142,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=289",
+      "verified_utc": "2026-10-26T17:58:53.622112+00:00"
+    },
+    "58": {
+      "sha256": "33b0bf4a815a0780eb24dc81323c8765b42bb03ef84d2be196e2eb4be8d07fc8",
+      "bytes": 10770961,
+      "etag": "\"c4da5e924160de316c1bf5086294efa3\"",
+      "seconds": 671.712625,
+      "bitrate": 128000,
+      "timing_sha256": "c91971bdf6a21d935f0af33e99bbff66aed8a37a116c5aca65059a446d79f636",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.5952380952380952,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=289",
+      "verified_utc": "2026-10-26T17:58:55.839276+00:00"
+    },
+    "59": {
+      "sha256": "43097941bd4c0689e2e80572c9cba9d05eacf74fc5249f91df9714588070377a",
+      "bytes": 11029245,
+      "etag": "\"9ebf11ba6e631b0e676f9e4fae0f7520\"",
+      "seconds": 687.856313,
+      "bitrate": 128000,
+      "timing_sha256": "b81d49194a16e839457aac8c9a12936c54f76c72a7bee67793fa0f3c88707219",
+      "timing_bytes": 6008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.5978260869565217,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=289",
+      "verified_utc": "2026-10-26T17:58:58.113336+00:00"
+    },
+    "60": {
+      "sha256": "5787b6871dc7bf054b0447ef47a5b105702fd6a2d7ef5dd233b2fb64fe25e7e2",
+      "bytes": 8005750,
+      "etag": "\"f02a6cc2bb061c2de510c0490cde5a1d\"",
+      "seconds": 498.8865,
+      "bitrate": 128000,
+      "timing_sha256": "80f240e2191cd1fbb1d39d833c222862fd5149fcaf1ee83948c3518ba7d464d1",
+      "timing_bytes": 3185,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.6666666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=289",
+      "verified_utc": "2026-10-26T17:59:00.097537+00:00"
+    },
+    "61": {
+      "sha256": "080f00af5ae87399bd4e3a19a49029044ce9539ad4ce9cbdbf91c964d075e720",
+      "bytes": 4440527,
+      "etag": "\"f2d8a3951a2c07a3eb1156b9353d61e8\"",
+      "seconds": 276.062,
+      "bitrate": 128000,
+      "timing_sha256": "b71df197d9c157ae3aac5f297832feb943fa23a28a2438d7b2b3f281653ab98e",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.6923076923076923,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=289",
+      "verified_utc": "2026-10-26T17:59:01.599620+00:00"
+    },
+    "62": {
+      "sha256": "099b39e49db1c664cdd2c3c8327bdf4294ea4a92ffca4d6640ad617f543cde85",
+      "bytes": 3284876,
+      "etag": "\"97ece926650ba22c8fec573e4b5a5ff9\"",
+      "seconds": 203.833438,
+      "bitrate": 128000,
+      "timing_sha256": "2d40faffcd663386643d4376727179db34ae6f1c50946b84ac23239f5a435cfa",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.725,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=289",
+      "verified_utc": "2026-10-26T17:59:02.904689+00:00"
+    },
+    "63": {
+      "sha256": "07bb8d3908944c5031aed2e5bced6b347ff9649f178a4578b11c171fc4a5330b",
+      "bytes": 3732527,
+      "etag": "\"59bff62363d21595311ecae2d1b1acf3\"",
+      "seconds": 231.810567,
+      "bitrate": 128000,
+      "timing_sha256": "0fd1f8ea7ce839eb64ddb5e095e43157b865b078e40cb72028520bb8d0a5ac2c",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.675,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=289",
+      "verified_utc": "2026-10-26T17:59:04.490476+00:00"
+    },
+    "64": {
+      "sha256": "3c703d0f77398a0bbe1311d7bc8dd943a06111e04824495bbb20314c85244579",
+      "bytes": 5123493,
+      "etag": "\"4adadbabbad72b14101050de177f2a13\"",
+      "seconds": 318.746067,
+      "bitrate": 128000,
+      "timing_sha256": "1d1f781604ee20f68bab2a6fb22a0903ab6e612cfec76c6769d47de70e900e7a",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7794117647058824,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=289",
+      "verified_utc": "2026-10-26T17:59:06.195527+00:00"
+    },
+    "65": {
+      "sha256": "56cd9bfcd12a2f4bb9aa7dfbfd7397d005607b6a6bd7452e14ec253a5e2cabc3",
+      "bytes": 5739971,
+      "etag": "\"9dd23175ffd2742529c54819f82ca9dd\"",
+      "seconds": 357.276689,
+      "bitrate": 128000,
+      "timing_sha256": "8817c4f2fa0238d961e49ff16b9b2ac000a55888a10ce15f5dca6fd6ecb11f57",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.7272727272727273,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=289",
+      "verified_utc": "2026-10-26T17:59:07.895085+00:00"
+    },
+    "66": {
+      "sha256": "5299a343f3790816a94b5c31c4ddd920a5824b00a6f66efd57869498a5a6fa27",
+      "bytes": 5301957,
+      "etag": "\"82b5d219330ee72c09287d72617c1aa3\"",
+      "seconds": 329.900378,
+      "bitrate": 128000,
+      "timing_sha256": "10dee2fdc8ed09d13dd28288bfa7f05c361c38d0cea164fc5c90fc271b056a3a",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.6818181818181818,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=289",
+      "verified_utc": "2026-10-26T17:59:09.512067+00:00"
+    },
+    "67": {
+      "sha256": "20cfd21394eb60b4bfc06d059db5303a8740af919fe81e266e8b10bc7dd00abf",
+      "bytes": 7397591,
+      "etag": "\"52f656e75ab6beae4091c2f0162e253e\"",
+      "seconds": 460.878313,
+      "bitrate": 128000,
+      "timing_sha256": "1737aefaa4d7d267e0b97a3de8f566e31a6c2ddf1c3a36cdd405af0b6e256270",
+      "timing_bytes": 7294,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5862068965517242,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=289",
+      "verified_utc": "2026-10-26T17:59:11.419129+00:00"
+    },
+    "68": {
+      "sha256": "adee4115fb78307eb56ce3f781d49a907aebec18119e18bbaaa879bdca532cca",
+      "bytes": 6724259,
+      "etag": "\"79ddaa276dde92e65968d1967cccec89\"",
+      "seconds": 418.795067,
+      "bitrate": 128000,
+      "timing_sha256": "2384f953bd185978e05130c9aadae8ff9b2734ba72727cbece302fc01084efd5",
+      "timing_bytes": 12273,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6558823529411765,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=289",
+      "verified_utc": "2026-10-26T17:59:13.178543+00:00"
+    },
+    "69": {
+      "sha256": "5086e5e9803c7fdff6d38c5696b95e73dc156fb2ec603b01f9a6732f0f34f531",
+      "bytes": 6185939,
+      "etag": "\"2128749894d6946c511f7d1dcd54898f\"",
+      "seconds": 385.149378,
+      "bitrate": 128000,
+      "timing_sha256": "88cd7bc8768ebfe2cbb95eda80d707c316b19d7a0d6c4d9be66868b166e2ed26",
+      "timing_bytes": 12080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6605882352941177,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=289",
+      "verified_utc": "2026-10-26T17:59:15.004627+00:00"
+    },
+    "70": {
+      "sha256": "c93b324eaacaba4792bd9d4dc9c11712983eae8d70043c4c8cd2506efae919cc",
+      "bytes": 4743150,
+      "etag": "\"414c44e237d298d40926df7e6c6a6046\"",
+      "seconds": 294.974689,
+      "bitrate": 128000,
+      "timing_sha256": "77711a10c05c6b5d97cb9a7e9f826cd3e48033a74cb783e02b16bccfa5abee96",
+      "timing_bytes": 10307,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.6511627906976745,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=289",
+      "verified_utc": "2026-10-26T17:59:16.699131+00:00"
+    },
+    "71": {
+      "sha256": "4e900142e257b3292072b26b192f16f2ea4c12724569cb5a6d45c9c0d06781c3",
+      "bytes": 4785753,
+      "etag": "\"c4b57820c087971561ebe9b6fc315309\"",
+      "seconds": 297.639125,
+      "bitrate": 128000,
+      "timing_sha256": "0160835e373d8dc3d8a7d5d290928da8f0bbc3a902ca2c1f1bbce0b31d261adf",
+      "timing_bytes": 6825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6388888888888888,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=289",
+      "verified_utc": "2026-10-26T17:59:18.311446+00:00"
+    },
+    "72": {
+      "sha256": "4748d005dde7851e3b7dc2c7a6ec24bca76afc23ad5db11fdba0a1253cd92663",
+      "bytes": 5961064,
+      "etag": "\"af7c096cba624afef66f1d3847988227\"",
+      "seconds": 371.0955,
+      "bitrate": 128000,
+      "timing_sha256": "9c3cf3349f273d1ab44220bfd5ad17125168df8738a2d3d916e23d66a764aa8b",
+      "timing_bytes": 7095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.4907407407407407,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=289",
+      "verified_utc": "2026-10-26T17:59:20.057100+00:00"
+    },
+    "73": {
+      "sha256": "38060fcd29076f0ea3ee4380591a9756e0d433fc248d62d7ade7414c171f03c2",
+      "bytes": 4356964,
+      "etag": "\"6699e8ddc8023e56fcbb0caf2e7211e9\"",
+      "seconds": 270.8375,
+      "bitrate": 128000,
+      "timing_sha256": "f25f06df6da63bfe7320ab5c753e6345e67df08104276f53e3bf7ae21c553fd6",
+      "timing_bytes": 4764,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.631578947368421,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=289",
+      "verified_utc": "2026-10-26T17:59:21.698500+00:00"
+    },
+    "74": {
+      "sha256": "72fb44c336fcd36b0e1601cc890b209ce373264bd391eed88dd72537382e1961",
+      "bytes": 5510942,
+      "etag": "\"f5a0aca8797f7b14d31e74925c5f29e6\"",
+      "seconds": 342.961625,
+      "bitrate": 128000,
+      "timing_sha256": "cd4bc35e33baadc31df2bb88d8699b68c6f381b6d4eb34a935212ae31608b21e",
+      "timing_bytes": 12731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.7454545454545455,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=289",
+      "verified_utc": "2026-10-26T17:59:23.423449+00:00"
+    },
+    "75": {
+      "sha256": "cec13ed505c1a694984fee52d3b64b95c06f08a884b4c5ef48fbc2e35412e0a9",
+      "bytes": 4212993,
+      "etag": "\"6af2a39d80c4227d108f2eb3414a91e6\"",
+      "seconds": 209.472,
+      "bitrate": 160000,
+      "timing_sha256": "c13e4c827c17f0a0e87d131f6d1d8830610069d93a4c8ba5c263e6f249a632c0",
+      "timing_bytes": 9278,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9743589743589743,
+        "control": 0.4426450742240216,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=289",
+      "verified_utc": "2026-10-26T17:59:25.045556+00:00"
+    },
+    "76": {
+      "sha256": "c2ba5357a1a7ff1607ffae8ce5e06c6b774d5b758fd3f373066b7efeb410c83c",
+      "bytes": 5452409,
+      "etag": "\"431b5dac618fcb4b32a143cb222f8d45\"",
+      "seconds": 339.304438,
+      "bitrate": 128000,
+      "timing_sha256": "aee9fa6a2ce7f9e192281ffe35811a9015e486c9ffe47d425bd0d1b68794c084",
+      "timing_bytes": 7440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.6166666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=289",
+      "verified_utc": "2026-10-26T17:59:26.760021+00:00"
+    },
+    "77": {
+      "sha256": "c3a6f2fc423adf7803869d3a6e89d31ea294bb5a828285e97b5db6fe38ff7186",
+      "bytes": 4075252,
+      "etag": "\"48c3376dcc670ed9ddfe9e38b53b5f35\"",
+      "seconds": 253.231,
+      "bitrate": 128000,
+      "timing_sha256": "611bab239bf93726708f47c42de89add4890c2e988d48393225a29e1b9f90339",
+      "timing_bytes": 11566,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.6415816326530612,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=289",
+      "verified_utc": "2026-10-26T17:59:28.580916+00:00"
+    },
+    "78": {
+      "sha256": "71b1c14af507784a695b6720b10240ce8fceb88a7813973df141ba7f7affd094",
+      "bytes": 4026340,
+      "etag": "\"eeea3583e0bd4945250aaf7ce3365623\"",
+      "seconds": 250.174689,
+      "bitrate": 128000,
+      "timing_sha256": "32e2851529a9857121386fb610c7d50820d450ade31e95a7095caf02bb0e8e0c",
+      "timing_bytes": 9364,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7628205128205128,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=289",
+      "verified_utc": "2026-10-26T17:59:30.075979+00:00"
+    },
+    "79": {
+      "sha256": "eddb014f6ea0637830682002cb573966304c48b04d765c58f4167820df3e5834",
+      "bytes": 3663145,
+      "etag": "\"f3022547e6771dfd9ac3967afb79083e\"",
+      "seconds": 227.474256,
+      "bitrate": 128000,
+      "timing_sha256": "b67fb3489bc98066a607dbd2ca0b5d18d7c571a7fa8732344cb2a9216caaaacc",
+      "timing_bytes": 10579,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.7156565656565657,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=289",
+      "verified_utc": "2026-10-26T17:59:31.488424+00:00"
+    },
+    "80": {
+      "sha256": "533428627b66e67d5e9e3444f5773696a9b933aef09cbdd9d81d7a19ecedaa3e",
+      "bytes": 2895749,
+      "etag": "\"c813131dc149e36467b822f3b2342b46\"",
+      "seconds": 179.513438,
+      "bitrate": 128000,
+      "timing_sha256": "6b3afd3f4a58284577d7d2b9bf6ec637343cbca630b88dfda5800ec9a24d7336",
+      "timing_bytes": 9570,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.7698170731707317,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=289",
+      "verified_utc": "2026-10-26T17:59:32.813443+00:00"
+    },
+    "81": {
+      "sha256": "66a119039130847bd229e7336f105bf6862914de8abe555a1bdd586fcf295c14",
+      "bytes": 2008870,
+      "etag": "\"8476d0323fdc19c89e5ad297fbd69fd4\"",
+      "seconds": 124.081625,
+      "bitrate": 128000,
+      "timing_sha256": "5583be096df160ae3c82ca76cae20e0a4cb1a8e12e1ddc85a49df6d17019a177",
+      "timing_bytes": 6655,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7199074074074074,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=289",
+      "verified_utc": "2026-10-26T17:59:34.018851+00:00"
+    },
+    "82": {
+      "sha256": "26e4f63b41371263646ecc05c83a655ee5e0659a107296dd77c16de9289e3bd9",
+      "bytes": 1564566,
+      "etag": "\"08ae6881e570c38045b23f255c74bee2\"",
+      "seconds": 96.313438,
+      "bitrate": 128000,
+      "timing_sha256": "15e013ab584cb9214308beb272266c438a6bf2f916480c00d434819dd8361043",
+      "timing_bytes": 4456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.7197712418300654,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=289",
+      "verified_utc": "2026-10-26T17:59:35.150206+00:00"
+    },
+    "83": {
+      "sha256": "24329f747cfe654de7101506dacc6fd47646391a713fda80b5d6a12b32e717bb",
+      "bytes": 3358043,
+      "etag": "\"740aa28def2e20065fee2befbf71c11f\"",
+      "seconds": 208.404878,
+      "bitrate": 128000,
+      "timing_sha256": "8b905da021bae2c394d0a3c10df32cfb5928348c03148657a58fe99c7034a0b4",
+      "timing_bytes": 8275,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.7544117647058823,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=289",
+      "verified_utc": "2026-10-26T17:59:36.613186+00:00"
+    },
+    "84": {
+      "sha256": "e6f6ef302df336f955ad48ce65659f82a2139aac6cf47220713d747276144ca4",
+      "bytes": 2068217,
+      "etag": "\"c4d38ba4a5b914bd0d6587c37ce57964\"",
+      "seconds": 127.791,
+      "bitrate": 128000,
+      "timing_sha256": "1a5e1e722abc757cef7baa71018020e25ad182040d01830019881a178e40d4af",
+      "timing_bytes": 5755,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.8007246376811594,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=289",
+      "verified_utc": "2026-10-26T17:59:37.848382+00:00"
+    },
+    "85": {
+      "sha256": "3ad1b208d7cea367c9819494ff91b5ef84a6b1c78069cf2277d7e235b362b2c3",
+      "bytes": 2031004,
+      "etag": "\"ebb0c3de1131c4300cd226a76ede2769\"",
+      "seconds": 125.466067,
+      "bitrate": 128000,
+      "timing_sha256": "303a0e203e291b92e36c79ae2f406f5d6098be39b8d3bbb8fcb42cc35a90f9ee",
+      "timing_bytes": 5161,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.7043859649122808,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=289",
+      "verified_utc": "2026-10-26T17:59:39.152353+00:00"
+    },
+    "86": {
+      "sha256": "daa8c7497269e943c45a0441eafb44eae6ade4956c7178aeb8438628db85ce83",
+      "bytes": 1545755,
+      "etag": "\"166ad8e052dcc0b2793501c66e51eabf\"",
+      "seconds": 95.137938,
+      "bitrate": 128000,
+      "timing_sha256": "5799f3a54e2dda0aec850afc3b3b80db82d99bb53d6c4f419c7a539e24590611",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.6697916666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=289",
+      "verified_utc": "2026-10-26T17:59:40.324654+00:00"
+    },
+    "87": {
+      "sha256": "078a300b4f6b3cbd7233297b2557d34d19bc6a195f532dfe3523fb11cbeac333",
+      "bytes": 1505628,
+      "etag": "\"872037f1d663bcf6a2d2356c366b0fc4\"",
+      "seconds": 92.630189,
+      "bitrate": 128000,
+      "timing_sha256": "fd6cff770f24f48c5ba8de448af7f2f2418467dd479aa9efaa23b7701cd0c19b",
+      "timing_bytes": 4226,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8537581699346405,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=289",
+      "verified_utc": "2026-10-26T17:59:41.561819+00:00"
+    },
+    "88": {
+      "sha256": "81ecc2a313d3976ead916429abda7a4c74f992f938717a1480db755316500434",
+      "bytes": 2048148,
+      "etag": "\"4508f0392fe27e5336d0689bfe60ddf8\"",
+      "seconds": 126.537125,
+      "bitrate": 128000,
+      "timing_sha256": "e66dface756a25c75824ccc7e60b38d4b5f2c6ab44583f989b768c6c381bb888",
+      "timing_bytes": 5950,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.7054166666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=289",
+      "verified_utc": "2026-10-26T17:59:42.876471+00:00"
+    },
+    "89": {
+      "sha256": "49670e92a22d33612e02d149c2f406a74cb0a65a2655672f233267c1dc2c5241",
+      "bytes": 2761588,
+      "etag": "\"dec8b89a3da90946db2278de23d0da8f\"",
+      "seconds": 171.128125,
+      "bitrate": 128000,
+      "timing_sha256": "2af7e3e49bc4a6c542db4185a5a8f9039f224aae9dd606fa83cd0f89686ee532",
+      "timing_bytes": 7031,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8273809523809523,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=289",
+      "verified_utc": "2026-10-26T17:59:44.082114+00:00"
+    },
+    "90": {
+      "sha256": "913be13a02fd3410121eddd0e9f546a353f5b407e0e5eca6f1204f8be0bb0b70",
+      "bytes": 1644384,
+      "etag": "\"9c1bc2da0517037c398761ac614e7c2b\"",
+      "seconds": 101.302813,
+      "bitrate": 128000,
+      "timing_sha256": "5fd9e9ccd33fdb5dff11c11dd32fdadb5b9721b606a4cb3a76ee1c3c4157b02b",
+      "timing_bytes": 4543,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.7280701754385965,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=289",
+      "verified_utc": "2026-10-26T17:59:45.273420+00:00"
+    },
+    "91": {
+      "sha256": "e98ddddfd3dd4143710a89e396592313f22e1d6fb3d9e57eb90d344cd4e9cc0b",
+      "bytes": 1261952,
+      "etag": "\"492cceb634fae9d53ab61e7bae991a2d\"",
+      "seconds": 77.400813,
+      "bitrate": 128000,
+      "timing_sha256": "3e424512e04bfc93f86161900ce2a502f00279607ba0048dfe9ee9ba3f44d24c",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.7005494505494505,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=289",
+      "verified_utc": "2026-10-26T17:59:46.394796+00:00"
+    },
+    "92": {
+      "sha256": "c07f1173a5e16a30c879c58c1f278fea1c5fc1f320f8a6ad90176d1ca8332c1f",
+      "bytes": 1609694,
+      "etag": "\"76041898fd7ff24e5749718004d8ddbc\"",
+      "seconds": 99.134689,
+      "bitrate": 128000,
+      "timing_sha256": "bb97fde1d1e668eedbd4a7558469c1ec61d3c81b67bb78d327ac420657921cac",
+      "timing_bytes": 4702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.7144736842105263,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=289",
+      "verified_utc": "2026-10-26T17:59:47.596974+00:00"
+    },
+    "93": {
+      "sha256": "4ae143fcae0bbb95e08d8f278aa9fb9918332b416c438179dd2afe34e759006a",
+      "bytes": 938455,
+      "etag": "\"ea871291cf5ab6ef37a5708a4d61a1bd\"",
+      "seconds": 57.182,
+      "bitrate": 128000,
+      "timing_sha256": "9a2dff52c95e42f3612862393b41e154734cdb83e2edcb1a5cb5866045984be4",
+      "timing_bytes": 2492,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8944444444444445,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=289",
+      "verified_utc": "2026-10-26T17:59:48.723335+00:00"
+    },
+    "94": {
+      "sha256": "6fb6d7e3e673c8f86211928da4a9b2803ae91c35ed1c86bd55736f8c5dcdf92a",
+      "bytes": 582777,
+      "etag": "\"6f3cc80e5316f909f82c5a2a9f4a07b5\"",
+      "seconds": 34.951813,
+      "bitrate": 128000,
+      "timing_sha256": "28b97255fc0592ae33403cd2dbe793e1202f971a34286fc9fbe0931beb47c01a",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7214285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=289",
+      "verified_utc": "2026-10-26T17:59:49.773951+00:00"
+    },
+    "95": {
+      "sha256": "ad30b2ee029b3efce775b77cbe0db8f941ac670efedfd28d87262c88414e097a",
+      "bytes": 775444,
+      "etag": "\"6d059bfc9ab304579eee8bdf9a814979\"",
+      "seconds": 46.994256,
+      "bitrate": 128000,
+      "timing_sha256": "ee38ddd19f7a9ca4d9b3e8c6e75cb23641e4001624014c18059e18480cc50ef7",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8809523809523809,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=289",
+      "verified_utc": "2026-10-26T17:59:50.944634+00:00"
+    },
+    "96": {
+      "sha256": "d06bdc72e20eb72a82cb247d65a6af3899a853d6516b9e114e6556090ca5714f",
+      "bytes": 1394027,
+      "etag": "\"1f8b1c86a4a15b7560f010b64c7f74d1\"",
+      "seconds": 85.6555,
+      "bitrate": 128000,
+      "timing_sha256": "2444d3731d256dc13d485a200c79d8baf9897aa35cfe83e358c5dc582469dafb",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8050449346405228,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=289",
+      "verified_utc": "2026-10-26T17:59:52.209293+00:00"
+    },
+    "97": {
+      "sha256": "95e94f01197979408df8fe521fb22118f443b96df9f24524c06557884eb4efff",
+      "bytes": 618304,
+      "etag": "\"ae1e572b599b1fd65ae15ed7a362aaa5\"",
+      "seconds": 37.172189,
+      "bitrate": 128000,
+      "timing_sha256": "519b7dae97913cd893fd88cf0b50c71c14faf4be2f537e545db5443bf6a573cc",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.8125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=289",
+      "verified_utc": "2026-10-26T17:59:53.300053+00:00"
+    },
+    "98": {
+      "sha256": "5e061a54b21af518f2dff6c177d62c4eba54eff8b6be33d08cb0a207c5009757",
+      "bytes": 1701660,
+      "etag": "\"f97f1ec3baf26c6989f4410ab08efc22\"",
+      "seconds": 104.881625,
+      "bitrate": 128000,
+      "timing_sha256": "6667a5438ffeef1e69feffcc9a27b61334cc8ae08a18a0135214a2eb3d9bbf6e",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7142857142857143,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=289",
+      "verified_utc": "2026-10-26T17:59:54.396638+00:00"
+    },
+    "99": {
+      "sha256": "836b851dba7b26bae98a7b67486f8bf133443459fa98a69086c53a27b57c337b",
+      "bytes": 774624,
+      "etag": "\"13e339887e322fe8452c7c3da9cb1f83\"",
+      "seconds": 46.942,
+      "bitrate": 128000,
+      "timing_sha256": "815ab05325c9520bfc305f01930a391a4f6748222ef84c1f3e5bf1793737a8e6",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8035714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=289",
+      "verified_utc": "2026-10-26T17:59:55.478163+00:00"
+    },
+    "100": {
+      "sha256": "1fcd8e82eb2ff6fff54253e803f12369f30471e92988d13b7fce42fe02dabd52",
+      "bytes": 882459,
+      "etag": "\"e4ac650ba404a8d0fd8e81478b22abdf\"",
+      "seconds": 53.681625,
+      "bitrate": 128000,
+      "timing_sha256": "fe2454800b9bcc1ffb38bad8c05f72320c345bd85d01cdbf5a371099c06dced6",
+      "timing_bytes": 2411,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.9,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=289",
+      "verified_utc": "2026-10-26T17:59:56.638127+00:00"
+    },
+    "101": {
+      "sha256": "025a3d0dd10fc684ee6dcc2467acfc9fc322779f88bf418a8f345c900d5ee6ac",
+      "bytes": 782567,
+      "etag": "\"7abb4c71c9225a80fdb10b6b7392498e\"",
+      "seconds": 47.438313,
+      "bitrate": 128000,
+      "timing_sha256": "e59e13f56788db793e5bdf91247ecf8395d8ccafb55d48e4dccbe69955a33426",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7986111111111112,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=289",
+      "verified_utc": "2026-10-26T17:59:57.761198+00:00"
+    },
+    "102": {
+      "sha256": "66ab6f98e1bfba85137dc0a213007995cacdc14e96a5496da9a0aef82a89e59b",
+      "bytes": 660938,
+      "etag": "\"879530b409cdf6b4dad60317e5476d29\"",
+      "seconds": 39.836689,
+      "bitrate": 128000,
+      "timing_sha256": "aa7a0838d525f883a4129a98c40e23d341edb899b87f8448aeca3a96d7865b57",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8511904761904762,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=289",
+      "verified_utc": "2026-10-26T17:59:58.842702+00:00"
+    },
+    "103": {
+      "sha256": "ede48d9776bcf3a52c6e8a5348014e0afe4dd7cdb4b7a4a7e2dd52cdd749a568",
+      "bytes": 362919,
+      "etag": "\"4e0ddf04d5ce2ab7b2b339a8e778f1a7\"",
+      "seconds": 21.211378,
+      "bitrate": 128000,
+      "timing_sha256": "7d67771c8e02745a713ac890faf15364f30fbcb6151727a36f5c144a57f82b65",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=289",
+      "verified_utc": "2026-10-26T17:59:59.849272+00:00"
+    },
+    "104": {
+      "sha256": "669b83cda47f17ec4e34e41e94b64d007296625a0fb2bd64ebc28d75443ccc79",
+      "bytes": 707747,
+      "etag": "\"d9d8fdd2153a70d24997064fa22b2fd1\"",
+      "seconds": 42.762438,
+      "bitrate": 128000,
+      "timing_sha256": "d1ce6d0518ba50c5e29cd4cb2d3a2fd1830306cab251028a8b167a3a32d3d35e",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.7008928571428571,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=289",
+      "verified_utc": "2026-10-26T18:00:01.095557+00:00"
+    },
+    "105": {
+      "sha256": "8c8ca4b146616b99ba1e057d68bd73c46e308c5d1f62a7b61a316964a12e9deb",
+      "bytes": 498760,
+      "etag": "\"aac17335a8cf6e7c03f4aaade8e1c453\"",
+      "seconds": 29.701189,
+      "bitrate": 128000,
+      "timing_sha256": "71faddc035bb5382f7e718162808f5e04054831b6be4d8327ecc5f9ee6c875c4",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.7708333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=289",
+      "verified_utc": "2026-10-26T18:00:02.593510+00:00"
+    },
+    "106": {
+      "sha256": "b2ee6d14516bf88578c2e0250a189731897ccc7283a75e23e953e4f8acc5776d",
+      "bytes": 461138,
+      "etag": "\"9b3f2897f605715e85ef3434a04a87fd\"",
+      "seconds": 27.350189,
+      "bitrate": 128000,
+      "timing_sha256": "cac9f8caaf061c937056cbc591e478064680265150fbb015d705b4d20732bfd9",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=289",
+      "verified_utc": "2026-10-26T18:00:03.714115+00:00"
+    },
+    "107": {
+      "sha256": "fe7d34fe18bb90f6cd77046b6d16813e9d04417e5dfeee181a3a67581f9581e2",
+      "bytes": 610365,
+      "etag": "\"709a94b94cdd3ab25b44584282e37b65\"",
+      "seconds": 36.675878,
+      "bitrate": 128000,
+      "timing_sha256": "20f9af9a51d4ac1cc5bb7857867272f1561440a68af566f856537959f6713a1b",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8333333333333334,
+        "control": 0.7583333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=289",
+      "verified_utc": "2026-10-26T18:00:05.043819+00:00"
+    },
+    "108": {
+      "sha256": "d906a8f5cc85831081d3077d62cfc96ef702bf83ceb09c35a68356d1c492f553",
+      "bytes": 316125,
+      "etag": "\"792802c325c50fa287440b540c08c7fd\"",
+      "seconds": 18.285689,
+      "bitrate": 128000,
+      "timing_sha256": "c3b94356e87881d679ec25deed2a8c969e4277b8c4cd771ff552a6e7769d9112",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=289",
+      "verified_utc": "2026-10-26T18:00:06.212658+00:00"
+    },
+    "109": {
+      "sha256": "2c02cd8b284b875132e096dd3248b02827e17bd00a6c8a41c20d642deb7cc83f",
+      "bytes": 584457,
+      "etag": "\"f1074d053701f0f37204f96b52ffb1d0\"",
+      "seconds": 35.056313,
+      "bitrate": 128000,
+      "timing_sha256": "6375693712d64105c3398a6784394e2eed8c62841aa0c128c6166487943beadc",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.5375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=289",
+      "verified_utc": "2026-10-26T18:00:07.354511+00:00"
+    },
+    "110": {
+      "sha256": "80a22e40d02057e289110e7275a60b5d409076b32fe61ae15a2a76db4f181849",
+      "bytes": 434809,
+      "etag": "\"101e8a080eca590c42e34328540528bb\"",
+      "seconds": 25.704438,
+      "bitrate": 128000,
+      "timing_sha256": "e4053d8c896ff2f57a3265f7eb032d6c91964a039f71a63de70b136e58034e99",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=289",
+      "verified_utc": "2026-10-26T18:00:08.629635+00:00"
+    },
+    "111": {
+      "sha256": "213eecc5296883c0df8e485078e5c2bcece68161802c218d056fa58c6ef24da8",
+      "bytes": 484554,
+      "etag": "\"c957851efe3de35a76e77c95134609ba\"",
+      "seconds": 28.813067,
+      "bitrate": 128000,
+      "timing_sha256": "dd2996c9fa43ce618ca08581b92017f91da1047b80a27d4f9105d979921216aa",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.6458333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=289",
+      "verified_utc": "2026-10-26T18:00:09.769777+00:00"
+    },
+    "112": {
+      "sha256": "5052741cf0f0dd09cd338421cf257c628c40938e17d87830fc97f45dac6d83ed",
+      "bytes": 290206,
+      "etag": "\"eda49b158465f2b961735f6bb77d5273\"",
+      "seconds": 16.666067,
+      "bitrate": 128000,
+      "timing_sha256": "513070c3027acb525f54fa30e861261bb332165f5291f9daabf784c9e2e9d10d",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=289",
+      "verified_utc": "2026-10-26T18:00:10.881960+00:00"
+    },
+    "113": {
+      "sha256": "6a4b42a7f1ee50eb8d24ce5ed1f5d005bb78425f3422a03a7d522ee3497f462b",
+      "bytes": 426037,
+      "etag": "\"750d0facc7efb296b1691a6b5317bd43\"",
+      "seconds": 25.155878,
+      "bitrate": 128000,
+      "timing_sha256": "90fef0361c1c96c7f5155d58a2a7fa0be0339dcaf5635beaacb2197a99318f03",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=289",
+      "verified_utc": "2026-10-26T18:00:11.991404+00:00"
+    },
+    "114": {
+      "sha256": "eeeaa8aac098ef638b547094d3acdd3c564fbcd5e9851283c456d9c96cf1ad1b",
+      "bytes": 558105,
+      "etag": "\"822e0ecf32ec833a9ca4d32206027ed4\"",
+      "seconds": 33.410567,
+      "bitrate": 128000,
+      "timing_sha256": "783a18e6fae21c5d0d5164073d4f3c1b30f122cb1cac7c2145057c9fc1c6d96e",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.7875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=289",
+      "verified_utc": "2026-10-26T18:00:13.056289+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

@@ -1,0 +1,482 @@
+{
+  "format": "lfm3-local-comparison-report/v1",
+  "app_adoption": false,
+  "manual_review_required": true,
+  "analysis_code_sha256": {
+    "report": "a12dbc0bd6d8434c93e7e00dd18fe298754afe3d26cfd71888fcfbbb28f8cd95",
+    "shared_comparison": "27cbec0f52d66c9626ad7cf08d63806e115d4b7994f9d0dec212130869a4ae81"
+  },
+  "raw_output_identity": {
+    "full_sequence_decoded.txt": {
+      "bytes": 2386,
+      "sha256": "2044bdd53338f4949bf4bf57dbdb48f3979b7f42afb6addc93e58753d9ccf66e"
+    },
+    "generation_output.json": {
+      "bytes": 650,
+      "sha256": "cd4dd37c78313d86351f17079f300832cb4882b0833ec2229ab28d8f29625962"
+    },
+    "generation_output.safetensors": {
+      "bytes": 2568,
+      "sha256": "2ef799d900ab2af9737067186695bba86a9dabe0481eec27c5b8a273749abaef"
+    },
+    "generation_summary.json": {
+      "bytes": 176,
+      "sha256": "56fae13006c074ce33336f73f30ad61ee188ded97279ac26a1e51dea1b4beb26"
+    },
+    "gpu.csv": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stages.jsonl": {
+      "bytes": 951,
+      "sha256": "0f3b924b484adea3c154de856dce44f179e246252371b6772737e1a59ee33d5a"
+    },
+    "stderr.raw": {
+      "bytes": 2024,
+      "sha256": "e039f30394fc23a5a21e4fff5342127c4b5a46fb3505a45e4f3afa7eaf0679d6"
+    },
+    "stdout.raw": {
+      "bytes": 144,
+      "sha256": "61b59131f42d38ba41e3e0bbffab95afeb7b44e66da2a7e7280af365078fb222"
+    },
+    "transcript.txt": {
+      "bytes": 144,
+      "sha256": "61b59131f42d38ba41e3e0bbffab95afeb7b44e66da2a7e7280af365078fb222"
+    }
+  },
+  "model": "LiquidAI/LFM3-Audio-2B",
+  "revision": "9d49701c372d6011d900f6abb40c6b296fb706dd",
+  "backend": "cpu-reference",
+  "template_mode": "upstream AutoProcessor full Jinja",
+  "reference_runtime": {
+    "precision": "torch.float32",
+    "loaded_model": {
+      "parameter_count": 1977548032,
+      "parameter_dtypes": [
+        "torch.float32"
+      ],
+      "parameter_devices": [
+        "cpu"
+      ],
+      "attention_implementation": "eager",
+      "packages": {
+        "torch": "2.15.0+cpu",
+        "transformers": "5.20.2",
+        "accelerate": "1.15.0",
+        "librosa": "1.0.0",
+        "soundfile": "0.14.0",
+        "safetensors": "0.8.0"
+      }
+    },
+    "prompt_tokens": 255,
+    "returned_generated_tokens": 29,
+    "stopped_on_configured_eos": true,
+    "generation_seconds": 13.43557152500216,
+    "retained_returned_fields": {
+      "sequences": {
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          284
+        ]
+      },
+      "audio_codes": {
+        "dtype": "torch.int64",
+        "shape": [
+          1,
+          12,
+          0
+        ]
+      },
+      "sequence_lengths": {
+        "dtype": "torch.int64",
+        "shape": [
+          1
+        ]
+      },
+      "audio_lengths": {
+        "dtype": "torch.int64",
+        "shape": [
+          1
+        ]
+      }
+    }
+  },
+  "gpu_evidence": null,
+  "source": {
+    "path": "Text/Tanzil/quran-simple-clean.txt",
+    "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+    "bytes": 781176
+  },
+  "clip": {
+    "sha256": "98d06e302126905393a77dcdb5a47f6df9362d95e0aa9193189f72d3d81d2c9c",
+    "bytes": 602172,
+    "frames": 300931,
+    "sample_rate": 16000,
+    "duration_seconds": 18.8081875
+  },
+  "elapsed_seconds": 27.031891815000563,
+  "peak_child_rss_bytes": 12317679616,
+  "canonical_word_count": 19,
+  "observed_word_units": 18,
+  "exact_sequence_matches": 10,
+  "unambiguous_exact_anchors": 9,
+  "source_combining_marks": 0,
+  "model_combining_marks": 0,
+  "model_punctuation": 1,
+  "per_ayah": [
+    {
+      "ayah": 1,
+      "reference_words": 8,
+      "unambiguous_exact_anchors": 3
+    },
+    {
+      "ayah": 2,
+      "reference_words": 2,
+      "unambiguous_exact_anchors": 0
+    },
+    {
+      "ayah": 3,
+      "reference_words": 4,
+      "unambiguous_exact_anchors": 4
+    },
+    {
+      "ayah": 4,
+      "reference_words": 5,
+      "unambiguous_exact_anchors": 2
+    }
+  ],
+  "matches": [
+    {
+      "reference_index": 0,
+      "surah": 112,
+      "ayah": 1,
+      "word": 1,
+      "byte_start": 779395,
+      "byte_end": 779401,
+      "possible_observation_indices": [
+        0
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 1,
+      "surah": 112,
+      "ayah": 1,
+      "word": 2,
+      "byte_start": 779402,
+      "byte_end": 779410,
+      "possible_observation_indices": [
+        1
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 2,
+      "surah": 112,
+      "ayah": 1,
+      "word": 3,
+      "byte_start": 779411,
+      "byte_end": 779423,
+      "possible_observation_indices": [
+        2
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 3,
+      "surah": 112,
+      "ayah": 1,
+      "word": 4,
+      "byte_start": 779424,
+      "byte_end": 779436,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 4,
+      "surah": 112,
+      "ayah": 1,
+      "word": 5,
+      "byte_start": 779437,
+      "byte_end": 779441,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 5,
+      "surah": 112,
+      "ayah": 1,
+      "word": 6,
+      "byte_start": 779442,
+      "byte_end": 779446,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 6,
+      "surah": 112,
+      "ayah": 1,
+      "word": 7,
+      "byte_start": 779447,
+      "byte_end": 779455,
+      "possible_observation_indices": [
+        7
+      ],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 7,
+      "surah": 112,
+      "ayah": 1,
+      "word": 8,
+      "byte_start": 779456,
+      "byte_end": 779462,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 8,
+      "surah": 112,
+      "ayah": 2,
+      "word": 1,
+      "byte_start": 779469,
+      "byte_end": 779477,
+      "possible_observation_indices": [
+        7
+      ],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 9,
+      "surah": 112,
+      "ayah": 2,
+      "word": 2,
+      "byte_start": 779478,
+      "byte_end": 779488,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 10,
+      "surah": 112,
+      "ayah": 3,
+      "word": 1,
+      "byte_start": 779495,
+      "byte_end": 779499,
+      "possible_observation_indices": [
+        9
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 11,
+      "surah": 112,
+      "ayah": 3,
+      "word": 2,
+      "byte_start": 779500,
+      "byte_end": 779506,
+      "possible_observation_indices": [
+        10
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 12,
+      "surah": 112,
+      "ayah": 3,
+      "word": 3,
+      "byte_start": 779507,
+      "byte_end": 779513,
+      "possible_observation_indices": [
+        11
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 13,
+      "surah": 112,
+      "ayah": 3,
+      "word": 4,
+      "byte_start": 779514,
+      "byte_end": 779522,
+      "possible_observation_indices": [
+        12
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 14,
+      "surah": 112,
+      "ayah": 4,
+      "word": 1,
+      "byte_start": 779529,
+      "byte_end": 779535,
+      "possible_observation_indices": [
+        13
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 15,
+      "surah": 112,
+      "ayah": 4,
+      "word": 2,
+      "byte_start": 779536,
+      "byte_end": 779542,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 16,
+      "surah": 112,
+      "ayah": 4,
+      "word": 3,
+      "byte_start": 779543,
+      "byte_end": 779547,
+      "possible_observation_indices": [
+        15
+      ],
+      "unambiguous_exact_anchor": true,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 17,
+      "surah": 112,
+      "ayah": 4,
+      "word": 4,
+      "byte_start": 779548,
+      "byte_end": 779556,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    },
+    {
+      "reference_index": 18,
+      "surah": 112,
+      "ayah": 4,
+      "word": 5,
+      "byte_start": 779557,
+      "byte_end": 779563,
+      "possible_observation_indices": [],
+      "unambiguous_exact_anchor": false,
+      "acoustically_reviewed": false
+    }
+  ],
+  "observed_stdout_byte_spans": [
+    {
+      "observation_index": 0,
+      "byte_start": 0,
+      "byte_end": 6
+    },
+    {
+      "observation_index": 1,
+      "byte_start": 7,
+      "byte_end": 15
+    },
+    {
+      "observation_index": 2,
+      "byte_start": 16,
+      "byte_end": 28
+    },
+    {
+      "observation_index": 3,
+      "byte_start": 29,
+      "byte_end": 42
+    },
+    {
+      "observation_index": 4,
+      "byte_start": 43,
+      "byte_end": 45
+    },
+    {
+      "observation_index": 5,
+      "byte_start": 46,
+      "byte_end": 52
+    },
+    {
+      "observation_index": 6,
+      "byte_start": 53,
+      "byte_end": 61
+    },
+    {
+      "observation_index": 7,
+      "byte_start": 62,
+      "byte_end": 70
+    },
+    {
+      "observation_index": 8,
+      "byte_start": 71,
+      "byte_end": 79
+    },
+    {
+      "observation_index": 9,
+      "byte_start": 80,
+      "byte_end": 84
+    },
+    {
+      "observation_index": 10,
+      "byte_start": 85,
+      "byte_end": 91
+    },
+    {
+      "observation_index": 11,
+      "byte_start": 92,
+      "byte_end": 98
+    },
+    {
+      "observation_index": 12,
+      "byte_start": 99,
+      "byte_end": 107
+    },
+    {
+      "observation_index": 13,
+      "byte_start": 108,
+      "byte_end": 114
+    },
+    {
+      "observation_index": 14,
+      "byte_start": 115,
+      "byte_end": 121
+    },
+    {
+      "observation_index": 15,
+      "byte_start": 122,
+      "byte_end": 126
+    },
+    {
+      "observation_index": 16,
+      "byte_start": 127,
+      "byte_end": 135
+    },
+    {
+      "observation_index": 17,
+      "byte_start": 136,
+      "byte_end": 144
+    }
+  ],
+  "baseline_whisper": {
+    "observed_word_units": 20,
+    "exact_sequence_matches": 18,
+    "unambiguous_exact_anchors": 18,
+    "raw_transcript_available": false
+  },
+  "timing_capability": "text-only ASR output; no model word or ayah timestamps exposed by this run",
+  "limitation": "strict lexical agreement is not WER or acoustic approval; punctuation/diacritics remain significant"
+}

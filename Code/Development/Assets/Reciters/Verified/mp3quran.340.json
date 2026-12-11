@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 21181,
+    "id": "mp3quran.340",
+    "name": "Muhammad Burhaji",
+    "moshaf_id": 340,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/",
+    "timing_id": 340,
+    "folder": "mp3quran-340"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "560ac733308a03f5b3189d745c7c608a2cb9963b48d6aec59248b9cd98e62876",
+      "bytes": 1889897,
+      "etag": "\"f62767c5408420eabadd2be3dccefe12\"",
+      "seconds": 46.656,
+      "bitrate": 320000,
+      "timing_sha256": "97a19620e162567bd021bc0f992dbff6cd52f5756865ffbc7daa5b6b8780462d",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8333333333333334,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=340",
+      "verified_utc": "2026-10-26T21:17:04.619559+00:00"
+    },
+    "2": {
+      "sha256": "9eeade840f9fcdc64ad2a093122fe7fdde5f3661ba79e305526489f0fbccecd0",
+      "bytes": 285343286,
+      "etag": "\"cc0a7498c25802065d03e9b5a5ed4273-55\"",
+      "seconds": 7132.992,
+      "bitrate": 320000,
+      "timing_sha256": "aa7168879546420445171c5d8d0ec484f4ace64667e6fb791aff35b68efd5082",
+      "timing_bytes": 72053,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.5350877192982456,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=340",
+      "verified_utc": "2026-10-26T21:17:42.012317+00:00"
+    },
+    "3": {
+      "sha256": "a58f22a045f6ff968b327a8935c5e531fec1852e15bd8e138cb469fa5537fe42",
+      "bytes": 166418462,
+      "etag": "\"49aa696e49e11643bb4fd4624a4ccdd0\"",
+      "seconds": 4159.872,
+      "bitrate": 320000,
+      "timing_sha256": "dfd00f51d2171a94b7ada92b23c6a0507fc862d1f8e76fac17ea1c7b5aa8f0f0",
+      "timing_bytes": 50218,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.5653266331658291,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=340",
+      "verified_utc": "2026-10-26T21:18:01.033827+00:00"
+    },
+    "4": {
+      "sha256": "b59d249bb913c856eb1b878e39d88f4ceb521ca0870f4285a590125f9c576f6c",
+      "bytes": 171208848,
+      "etag": "\"1522aef44bb7785478c3a777ed2ed542\"",
+      "seconds": 4279.632,
+      "bitrate": 320000,
+      "timing_sha256": "4b7d7dd44fbefb1ea8397cac7040e95200f6ca95e67289c205ba3e0c55f25012",
+      "timing_bytes": 44341,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.5914285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=340",
+      "verified_utc": "2026-10-26T21:18:21.206334+00:00"
+    },
+    "5": {
+      "sha256": "7de35ccefbaa63a15b6e157fd2db43cbdb923e3ca99a10246cd1b678b7bdc8a0",
+      "bytes": 128218149,
+      "etag": "\"f3559828a2d00ceab4bb19669e3b10e4\"",
+      "seconds": 3204.864,
+      "bitrate": 320000,
+      "timing_sha256": "ffeb37a2ed166e66c09299518428566f0db69da04212ae488d7418415147a343",
+      "timing_bytes": 30269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.5399159663865547,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=340",
+      "verified_utc": "2026-10-26T21:18:37.085981+00:00"
+    },
+    "6": {
+      "sha256": "c92543cb093a549d61c20db20143a57fa0f3f3ef6acd49c132b9a3baa94fe213",
+      "bytes": 136606648,
+      "etag": "\"db27204207a7ab794166c30745763eab\"",
+      "seconds": 3414.576,
+      "bitrate": 320000,
+      "timing_sha256": "6a3c3f4caef5c4b6cbffc3c6f04d01f3738badb46d6d9e8b07169f1172a3ef86",
+      "timing_bytes": 41488,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.5411585365853658,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=340",
+      "verified_utc": "2026-10-26T21:18:52.828826+00:00"
+    },
+    "7": {
+      "sha256": "80a0a9df6d1cf40a8c7e81c11d1816228702bbf24064e46a5063ee745dd47ffd",
+      "bytes": 152845049,
+      "etag": "\"623c4c9a58fc96c981a53d2b8f50ef39\"",
+      "seconds": 3820.536,
+      "bitrate": 320000,
+      "timing_sha256": "22aa041070270f5bfe3e0a16a2ec119cfa8efed96c45ea5c95d32cf5d4110277",
+      "timing_bytes": 51399,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 1.0,
+        "control": 0.5390243902439025,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=340",
+      "verified_utc": "2026-10-26T21:19:11.263091+00:00"
+    },
+    "8": {
+      "sha256": "d4216714e84fe7e8e85355be9a40c225d40e3df07a4437dbf58718a315c660d6",
+      "bytes": 60498779,
+      "etag": "\"d318767d64b0c4869fd963d332dd0d0d\"",
+      "seconds": 1511.88,
+      "bitrate": 320000,
+      "timing_sha256": "1627e7412019db0e941c693102e5eab09a7d63344eb9699a4a7ddd134029bf90",
+      "timing_bytes": 19038,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5743243243243243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=340",
+      "verified_utc": "2026-10-26T21:19:18.867107+00:00"
+    },
+    "9": {
+      "sha256": "2049a81289dbdce2b4ede61f0d8d58a5554a3267b75b774ce59459ddd07f38e8",
+      "bytes": 112630615,
+      "etag": "\"c7cd41033197514cadcdd1951ca1b30b\"",
+      "seconds": 2815.176,
+      "bitrate": 320000,
+      "timing_sha256": "91a4e60fd936937185e9b9e2bed75395a7e0f1a62543ed534b44d1ddd10f1798",
+      "timing_bytes": 32554,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.509765625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=340",
+      "verified_utc": "2026-10-26T21:19:32.508297+00:00"
+    },
+    "10": {
+      "sha256": "4682d8c7cb8663e4785776a3cc0624baef584e591ea2343f9a1f2a23ec5b7695",
+      "bytes": 81561194,
+      "etag": "\"de29ac237c0a49158a7efe26ef81e9cb\"",
+      "seconds": 2038.44,
+      "bitrate": 320000,
+      "timing_sha256": "cd66fb429e7c9a3ac09fc39b6b89d311a27a00207dd3667bfdafde36b4918127",
+      "timing_bytes": 27248,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.5763888888888888,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=340",
+      "verified_utc": "2026-10-26T21:19:42.565902+00:00"
+    },
+    "11": {
+      "sha256": "32342fb5b7d233d749513fb34c8688082602b4187f3e3e0456e67362530287a4",
+      "bytes": 84138752,
+      "etag": "\"1b88fceb5f06918ccdca0e8be65e9d37\"",
+      "seconds": 2102.88,
+      "bitrate": 320000,
+      "timing_sha256": "ffc0e758f28997f12447e275d0d663bc94e0332285b5434650c2bf69508fc7ce",
+      "timing_bytes": 30678,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.5225409836065574,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=340",
+      "verified_utc": "2026-10-26T21:19:52.643372+00:00"
+    },
+    "12": {
+      "sha256": "6849193bb064a9a7eb7a7fe6b27e3f74a993581af2c1f77d3a157e083c47ae16",
+      "bytes": 85068999,
+      "etag": "\"21edf24b7aa63ea86420389f49b183ff\"",
+      "seconds": 2126.136,
+      "bitrate": 320000,
+      "timing_sha256": "ef8c13b54bb3956858b18dc1db0770e80c9aee182c508347b8e582b3a1c43bba",
+      "timing_bytes": 27786,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.5340909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=340",
+      "verified_utc": "2026-10-26T21:20:03.132902+00:00"
+    },
+    "13": {
+      "sha256": "607509558ff6514f5fbf0d16ce69aa04f5bd347089063075ed8028f57be1b17b",
+      "bytes": 37196724,
+      "etag": "\"b6d18d98b76161e13fcf7ff6acd15dee\"",
+      "seconds": 929.328,
+      "bitrate": 320000,
+      "timing_sha256": "5b0367f19f28782aaaaee1f5618daa7eb34e3506b35365a11fe78b3c96bfd6ca",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.5833333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=340",
+      "verified_utc": "2026-10-26T21:20:07.983453+00:00"
+    },
+    "14": {
+      "sha256": "749c1a8929dd3ead2684f26eb61abae825782e4ea7bcb85d81c76398fb231502",
+      "bytes": 40478928,
+      "etag": "\"fb1e9feaef8feffedbb61bba4fe9ee40\"",
+      "seconds": 1011.384,
+      "bitrate": 320000,
+      "timing_sha256": "0e6ed0d1845075077f6e3b4566bb1766b3c0d7cf28010d74e52e6232e9701c7d",
+      "timing_bytes": 13138,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.5588235294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=340",
+      "verified_utc": "2026-10-26T21:20:13.095522+00:00"
+    },
+    "15": {
+      "sha256": "ddfac803324338ce2213de52b197a66f3fc7b449105cccdbacc72a3e9f18f39a",
+      "bytes": 29847928,
+      "etag": "\"1d7b73f6dbec02fb96ad222f5cc84bf4\"",
+      "seconds": 745.608,
+      "bitrate": 320000,
+      "timing_sha256": "4c5d8df75438213b8504949b9aa7ea71706794cd7386538e5a723f59acbfc984",
+      "timing_bytes": 23995,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9897959183673469,
+        "control": 0.6574794866400169,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=340",
+      "verified_utc": "2026-10-26T21:20:17.540650+00:00"
+    },
+    "16": {
+      "sha256": "66a9c5aa0d4080363d1847836068334b70cab4375d3ca3e82b92970a13608ee0",
+      "bytes": 79775565,
+      "etag": "\"41a980ed85c3fb4de1d34d7333a91321\"",
+      "seconds": 1993.8,
+      "bitrate": 320000,
+      "timing_sha256": "9ef0571f8b8e1798531b57a8a12e1d1fad889c5e4063f373531d6c2b25e56077",
+      "timing_bytes": 31827,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.5433070866141733,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=340",
+      "verified_utc": "2026-10-26T21:20:26.844727+00:00"
+    },
+    "17": {
+      "sha256": "749cab67af1e81eecfd758cf3986eda6e630acbfa0aa3d34c106d09bffd0224d",
+      "bytes": 72296218,
+      "etag": "\"cb24777dedd75971f8bf7efac19e0e15\"",
+      "seconds": 1806.816,
+      "bitrate": 320000,
+      "timing_sha256": "d9800b22c2a3fa93a690610da14da3da8e6b410faee9fef370d296cd53bb7543",
+      "timing_bytes": 27960,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6363636363636364,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=340",
+      "verified_utc": "2026-10-26T21:20:35.726922+00:00"
+    },
+    "18": {
+      "sha256": "17c29527619b9b5e9e6ad7656f7d935b95d0539641a537ae1179e19368785263",
+      "bytes": 68398641,
+      "etag": "\"9e7f9ba9555154cc12e26d9a207aa5c8\"",
+      "seconds": 1709.376,
+      "bitrate": 320000,
+      "timing_sha256": "11e32d6ae41e4e0946c3ddaaa0fbf8d47a0a5a95074bd34e9a134ceacd1c1ac4",
+      "timing_bytes": 27528,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.5894495412844036,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=340",
+      "verified_utc": "2026-10-26T21:20:43.713052+00:00"
+    },
+    "19": {
+      "sha256": "93c71880044a2edd5809c1bee344bd57e33e61a111d0ac5d4170c47822899f52",
+      "bytes": 45933674,
+      "etag": "\"45a11e73d94e8f754707636cbc11a146\"",
+      "seconds": 1147.752,
+      "bitrate": 320000,
+      "timing_sha256": "0f02b322da9579d61f808d15dc7a99bc871ab0764a380f1d3f8d26172aa411b3",
+      "timing_bytes": 24436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.6288659793814433,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=340",
+      "verified_utc": "2026-10-26T21:20:49.672369+00:00"
+    },
+    "20": {
+      "sha256": "f40feb0bfe0f4413b24727b3bc13f68fad6cfd360b2330f9a56d8b2f3c346fb4",
+      "bytes": 55077632,
+      "etag": "\"ef47ddccc7dc9392d8e88b90f1f49a86\"",
+      "seconds": 1376.352,
+      "bitrate": 320000,
+      "timing_sha256": "bff9aeb7ea7aefae960f1323a768d04cdea2a95d4723d499577fd86bbc83cb18",
+      "timing_bytes": 33274,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 1.0,
+        "control": 0.7495230613848053,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=340",
+      "verified_utc": "2026-10-26T21:20:56.318346+00:00"
+    },
+    "21": {
+      "sha256": "74ea7946642bea8e278c07310cc10e508a033b5739f886ea25821e90c37cae82",
+      "bytes": 51747453,
+      "etag": "\"b8feb8352ff118bf1ea7cb85ff8ee438\"",
+      "seconds": 1293.096,
+      "bitrate": 320000,
+      "timing_sha256": "5832f0c9510e67516d88b34969691ca8d26b31287cbfe6790658b86d81a2ba49",
+      "timing_bytes": 27782,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.6463963963963963,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=340",
+      "verified_utc": "2026-10-26T21:21:03.125500+00:00"
+    },
+    "22": {
+      "sha256": "69eb269c102fa6abfe53109ce8402f5bdad1ccb07d5c61db2ee7c6ecd8759868",
+      "bytes": 62656885,
+      "etag": "\"f429eca0899ffc46a71e5002dd5e1bc5\"",
+      "seconds": 1565.832,
+      "bitrate": 320000,
+      "timing_sha256": "c86caeb16d25e159a9847abcaf9768c889058843ae5b6a275a891bb3c4d0eec0",
+      "timing_bytes": 19474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.5876623376623377,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=340",
+      "verified_utc": "2026-10-26T21:21:10.787349+00:00"
+    },
+    "23": {
+      "sha256": "bfce6270cdf70e26e035acb767afff67216d38ea2e688e0fdbad946e093030db",
+      "bytes": 49925494,
+      "etag": "\"333a808a4dffce45e52cd08d88543493\"",
+      "seconds": 1247.544,
+      "bitrate": 320000,
+      "timing_sha256": "04a010d0809906fc046a471f1b6cdb0b0798fda9540157680756cbf220f7f538",
+      "timing_bytes": 28806,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.6789898320070734,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=340",
+      "verified_utc": "2026-10-26T21:21:16.849938+00:00"
+    },
+    "24": {
+      "sha256": "c24d7d22d9ee99b725218346fac25e706e1efd9e1944d2fe603a143c258e3d98",
+      "bytes": 57167816,
+      "etag": "\"f1eb4c2ac83bf94e3c23eeaeec47c601\"",
+      "seconds": 1428.6,
+      "bitrate": 320000,
+      "timing_sha256": "a6148b7ac62d272161a3e2429efe64ad0fbedc939e730e4a1c30876ffef3dfed",
+      "timing_bytes": 15975,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.6626984126984127,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=340",
+      "verified_utc": "2026-10-26T21:21:24.908392+00:00"
+    },
+    "25": {
+      "sha256": "c10e5b953d6a6db5f8499bd4ab29aaa518e3660bf82c6a36cde9a37c4c8bb681",
+      "bytes": 40555736,
+      "etag": "\"879ec522a52007695f4c314dc6b5c6b0\"",
+      "seconds": 1013.304,
+      "bitrate": 320000,
+      "timing_sha256": "afcb7de64d991b3617fb89cbbfee35b4aac4875a4b0d681f156f5c2955bf3770",
+      "timing_bytes": 19220,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9868421052631579,
+        "control": 0.6217105263157895,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=340",
+      "verified_utc": "2026-10-26T21:21:31.042516+00:00"
+    },
+    "26": {
+      "sha256": "8c952e38a5151b2574192f29b24aec81fe3cffb3ec163ba15810f5211197cc03",
+      "bytes": 56145209,
+      "etag": "\"ba4864fbfa48b9ae0b04b18713abe0ca\"",
+      "seconds": 1403.04,
+      "bitrate": 320000,
+      "timing_sha256": "c4d907eb8c652ff10d2bc74549c8025627c106a1c7abb612eb017abe195b53fb",
+      "timing_bytes": 54438,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.543141592920354,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=340",
+      "verified_utc": "2026-10-26T21:21:41.737940+00:00"
+    },
+    "27": {
+      "sha256": "027f1e9272f9baf7d3bef05e0c4e397f2c19caa1f0ef1df8713a7f68d715aeeb",
+      "bytes": 51712845,
+      "etag": "\"5a027ec2c8d58ada42ad848a53fc6703\"",
+      "seconds": 1292.232,
+      "bitrate": 320000,
+      "timing_sha256": "d007a05b913d0b098238ddf194e09b4e49f65adffaadd3534ee7ab5e460484dc",
+      "timing_bytes": 23275,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.7554347826086957,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=340",
+      "verified_utc": "2026-10-26T21:21:51.538499+00:00"
+    },
+    "28": {
+      "sha256": "6ebfc395fa769b7833264ecc66dfef8c21db2433975f0ae6f247446e1873d1c6",
+      "bytes": 60075445,
+      "etag": "\"79b92f7434660f55e7b550e527a3aaf0\"",
+      "seconds": 1501.296,
+      "bitrate": 320000,
+      "timing_sha256": "a0a5b6da73136601ff2b98406f6a0e8b788be6837540eb15d2638f72cd10a58e",
+      "timing_bytes": 21979,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.5545977011494253,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=340",
+      "verified_utc": "2026-10-26T21:22:03.129298+00:00"
+    },
+    "29": {
+      "sha256": "d10a7023f8508ac8b35d347bfa74dead545ee6c619e179ecce27f3dd57174285",
+      "bytes": 45278973,
+      "etag": "\"1024212be2890f208198ea89157ea1f9\"",
+      "seconds": 1131.384,
+      "bitrate": 320000,
+      "timing_sha256": "21038d388c96e709c509b7a4a6ca80ebd2a29a3ab72b9a7871b0c9c2b0fb394e",
+      "timing_bytes": 17099,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.6213235294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=340",
+      "verified_utc": "2026-10-26T21:22:10.626510+00:00"
+    },
+    "30": {
+      "sha256": "e87da6f9e8473d58a9f6575b2fccaf5aad6195ece4a2a16073fadbbb2f4a58cc",
+      "bytes": 37846607,
+      "etag": "\"6ba76435104c279c624020788bd91fb8\"",
+      "seconds": 945.576,
+      "bitrate": 320000,
+      "timing_sha256": "59666297e0351d79631f5bcfe1b04fa9c28c34ffafb84afa80e7c9b7ea63e73d",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6779661016949152,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=340",
+      "verified_utc": "2026-10-26T21:22:18.531391+00:00"
+    },
+    "31": {
+      "sha256": "97dae96aa9e8c557aa631a3f7c246db6517d8dce6f5fa95acf60558e671b9f99",
+      "bytes": 23931438,
+      "etag": "\"39d4419f622382bee281e530e9bc3654\"",
+      "seconds": 597.696,
+      "bitrate": 320000,
+      "timing_sha256": "6579bbaeb20afcb29387f2eef52d246585f74c26476bfa5c86d12cf6d586c8d6",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.6136363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=340",
+      "verified_utc": "2026-10-26T21:22:23.561771+00:00"
+    },
+    "32": {
+      "sha256": "dfaf17355b4397b9bf4281786bb149b8c13d4c460e8da3786e4540b8aa21e533",
+      "bytes": 16678652,
+      "etag": "\"29a0566891777f0d7d13164bb87fff81\"",
+      "seconds": 416.376,
+      "bitrate": 320000,
+      "timing_sha256": "638782e0df701a8e970fc2ccf5e0e5e66556e814425e02ca8200ff9ad3121025",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6206896551724138,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=340",
+      "verified_utc": "2026-10-26T21:22:27.328929+00:00"
+    },
+    "33": {
+      "sha256": "56cf5844de88ddd81ac7290bfffbccfd1c09b39dc1a0151da8618785f62211a2",
+      "bytes": 60729178,
+      "etag": "\"6ec91b40f2de37eb6230cab4fbf61b12\"",
+      "seconds": 1517.64,
+      "bitrate": 320000,
+      "timing_sha256": "e8d5aa07bf1f0e746f819915c2b793343055fd0b5aa17480351b64aed43425b3",
+      "timing_bytes": 18266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.6770833333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=340",
+      "verified_utc": "2026-10-26T21:22:38.535548+00:00"
+    },
+    "34": {
+      "sha256": "f50b48c823d09725fa6a4e66991e9aad7da820851a58f769e765bda71287ef9c",
+      "bytes": 35811431,
+      "etag": "\"ecedf4df4f8415b69d3f3571705bbdad\"",
+      "seconds": 894.696,
+      "bitrate": 320000,
+      "timing_sha256": "1db5db49c4f99366b09d4bdc01e60e55d12091ca1d8eafc53eade1dbd3589484",
+      "timing_bytes": 13389,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6037735849056604,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=340",
+      "verified_utc": "2026-10-26T21:22:45.552215+00:00"
+    },
+    "35": {
+      "sha256": "48e2788cf44f42a3bc932025a150513bc9f7d202f33cf54ef35eb08eea10d451",
+      "bytes": 31350286,
+      "etag": "\"2bfc3a74bb87e2148bd44ba44fa829b2\"",
+      "seconds": 783.168,
+      "bitrate": 320000,
+      "timing_sha256": "4554db0e76975b2005621e9e8434ce08e1636071020d5fa8dbabc30e7b4a8ec0",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.5340909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=340",
+      "verified_utc": "2026-10-26T21:22:51.304940+00:00"
+    },
+    "36": {
+      "sha256": "ad2b24ea1ff40870cb26b80c340f3f17c904a0ef7645fe697a22cb4db4f4072d",
+      "bytes": 29352554,
+      "etag": "\"fbed6f1102ee394dff178f7cf90a8641\"",
+      "seconds": 733.224,
+      "bitrate": 320000,
+      "timing_sha256": "ab42b3f5d41bcdc84b568a9e15ee5ca9f7a7a5381510ba63e77014cabe02cc70",
+      "timing_bytes": 20582,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9878048780487805,
+        "control": 0.5904095152062632,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=340",
+      "verified_utc": "2026-10-26T21:22:57.910605+00:00"
+    },
+    "37": {
+      "sha256": "d056e5955201d688b6b60d2ac254928a367a75751af26a0ccc11388a42d73317",
+      "bytes": 35288261,
+      "etag": "\"5583acbf13a755585bf6a3abfc833dfe\"",
+      "seconds": 881.616,
+      "bitrate": 320000,
+      "timing_sha256": "7e896ab5e3aec6c63ac0bb0b29f349e6903823239ff8e443f8b99bb9d0992665",
+      "timing_bytes": 42951,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.994475138121547,
+        "control": 0.608609576427256,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=340",
+      "verified_utc": "2026-10-26T21:23:05.652934+00:00"
+    },
+    "38": {
+      "sha256": "3850146f3f6e931872b693eea8509a642e9746039e6dad3ab27dd8d79641b7d4",
+      "bytes": 32295879,
+      "etag": "\"61832325b1c949e0651089f9b1b2992a\"",
+      "seconds": 806.808,
+      "bitrate": 320000,
+      "timing_sha256": "cc786080b41a5783df46ab50d301d6269b554822adc42ee3d279d3b9e2a32841",
+      "timing_bytes": 21350,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6025795241913927,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=340",
+      "verified_utc": "2026-10-26T21:23:12.339801+00:00"
+    },
+    "39": {
+      "sha256": "e9c1cec9547a1f555946220d2c8038ad58b1368691375fb658ad6d09e442d813",
+      "bytes": 48059124,
+      "etag": "\"7ecb1e3a49e93de210da746c4f2c6e74\"",
+      "seconds": 1200.888,
+      "bitrate": 320000,
+      "timing_sha256": "fed833154359cc2ab5b369cc317bd8364ff9b4de389539e54257553000010a8e",
+      "timing_bytes": 18559,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5168918918918919,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=340",
+      "verified_utc": "2026-10-26T21:23:22.771842+00:00"
+    },
+    "40": {
+      "sha256": "0cc674fa8b64793eb78be75b54c73ba6a69daf433f09c0ccd4d453ad2f3d1e94",
+      "bytes": 55094962,
+      "etag": "\"dd502bc079bbcc680edbdd3aa16fbdb7\"",
+      "seconds": 1376.784,
+      "bitrate": 320000,
+      "timing_sha256": "6eeb28e5aac159aae9b32f17ed3b5d2c5df03fd714d89500889467727cbe126e",
+      "timing_bytes": 21488,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.6547619047619048,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=340",
+      "verified_utc": "2026-10-26T21:23:33.169535+00:00"
+    },
+    "41": {
+      "sha256": "026437d9161069397d4b797a475a4d5521e61deba2634b417311ed691fb728a4",
+      "bytes": 37933975,
+      "etag": "\"6a5d1eacd4cc1beaa86bec6cbc780132\"",
+      "seconds": 947.76,
+      "bitrate": 320000,
+      "timing_sha256": "9d1dfe4740656c6690dcc9be3565adfb47f0d8475852c4f55f2f598b392141e5",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.6734397677793904,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=340",
+      "verified_utc": "2026-10-26T21:23:41.910244+00:00"
+    },
+    "42": {
+      "sha256": "0c2426dc7ffcd2f81480231db880fa81685cd1a240f8095ab6f765f00ccf56ad",
+      "bytes": 38690489,
+      "etag": "\"a4efc26421ccc9f40948c13f9c302769\"",
+      "seconds": 966.672,
+      "bitrate": 320000,
+      "timing_sha256": "d6e6dfd851c19b9ce5502718b502eac1693d75968b87bd8408a947b172fca16f",
+      "timing_bytes": 13223,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.5460030165912519,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=340",
+      "verified_utc": "2026-10-26T21:23:50.100071+00:00"
+    },
+    "43": {
+      "sha256": "28862ad1a73579553b7bd97605d7d622121cb054aeddee87a3047a4aaf9d2e2d",
+      "bytes": 38654940,
+      "etag": "\"5b28bfea9ccb75ab0ee461efeed6106d\"",
+      "seconds": 965.784,
+      "bitrate": 320000,
+      "timing_sha256": "af6929b7840be172410cd308d5aacd181990c62f235aaa42784f3d052b949633",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.6267633228840126,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=340",
+      "verified_utc": "2026-10-26T21:23:57.752620+00:00"
+    },
+    "44": {
+      "sha256": "19c45699c1202800003710e470697d176d9be953ff6204a39d9f2ba1675f3f5b",
+      "bytes": 17016530,
+      "etag": "\"85ee758685c4757a36f0d2c05b2ea1a0\"",
+      "seconds": 424.824,
+      "bitrate": 320000,
+      "timing_sha256": "6af2b9e439e2c88c59a05afe957845faca69a2d0a8613687ca45ab822f394162",
+      "timing_bytes": 14237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.6797489413188142,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=340",
+      "verified_utc": "2026-10-26T21:24:01.727958+00:00"
+    },
+    "45": {
+      "sha256": "59da027fb3259783c5589a20a9b97768593e888efbb5e4195496f364de313f2d",
+      "bytes": 22541337,
+      "etag": "\"1116407adad952031c42dbbe330cc40d\"",
+      "seconds": 562.944,
+      "bitrate": 320000,
+      "timing_sha256": "b85ed40819f05a792a950f8d3f902b9c84b0c9b68fc7d1714856ef747ffe4082",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9722222222222222,
+        "control": 0.39186507936507936,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=340",
+      "verified_utc": "2026-10-26T21:24:06.286251+00:00"
+    },
+    "46": {
+      "sha256": "b74a63c0042b329ea80b098da38a70df976871ad217354a8d4a998f9b504f779",
+      "bytes": 26914143,
+      "etag": "\"b07880813ce62a038ab77cb19aec81c8\"",
+      "seconds": 672.264,
+      "bitrate": 320000,
+      "timing_sha256": "0775e95c7970aeb131b94614bb21dc96b4e73852a8a6042923058bddfcd9c760",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.49732620320855614,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=340",
+      "verified_utc": "2026-10-26T21:24:11.308365+00:00"
+    },
+    "47": {
+      "sha256": "3e0c69e34559416185305f00a3ac0566277537ea04f49181e3fdfece285095c8",
+      "bytes": 22342604,
+      "etag": "\"9749ffd0bd1ad14e8204c17c54d9d838\"",
+      "seconds": 557.976,
+      "bitrate": 320000,
+      "timing_sha256": "55563224efa3deefcf0448bf7333cc2afd07779455a65920dae0a806f1761ca2",
+      "timing_bytes": 9530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.5608108108108107,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=340",
+      "verified_utc": "2026-10-26T21:24:15.638491+00:00"
+    },
+    "48": {
+      "sha256": "cb48063ba10d60b35b451735b9f4c367ab53664ab0f66be1dd666637155fc432",
+      "bytes": 24289524,
+      "etag": "\"fbc112ebe76805bee8ff8ca28f2d4407\"",
+      "seconds": 606.648,
+      "bitrate": 320000,
+      "timing_sha256": "e1d46609e9e9f336c672cd17578bdb7cfe50c67a181b400d82b7b264e56ea82f",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=340",
+      "verified_utc": "2026-10-26T21:24:20.140575+00:00"
+    },
+    "49": {
+      "sha256": "b28848b326db79a4ecc1c4e6fb6336134f562403bd07dcc21ccbc3e9de3a334e",
+      "bytes": 15431577,
+      "etag": "\"a9f5a3f2f4981e7ef4526e57d92b205f\"",
+      "seconds": 385.2,
+      "bitrate": 320000,
+      "timing_sha256": "a49ec61c5ab9a00719835fdd12d1381657bcce19e9dce2bc8f44f2b926a66837",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6764705882352942,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=340",
+      "verified_utc": "2026-10-26T21:24:23.605347+00:00"
+    },
+    "50": {
+      "sha256": "386a1d32713c49df5bf24f6d3cce837197e8bc164ccac97d828e219d19e2a008",
+      "bytes": 17282439,
+      "etag": "\"f356749bd8e0a3f7289e864996aff881\"",
+      "seconds": 431.472,
+      "bitrate": 320000,
+      "timing_sha256": "50b355d867fe86a5c15be3a32bb954f13ff894bc0538f82fb5db31b52e4d89b7",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.5852272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=340",
+      "verified_utc": "2026-10-26T21:24:27.930100+00:00"
+    },
+    "51": {
+      "sha256": "8e23d8d39ed967fbc77bb815331c4e9454fab95ef6f3f7dd07ca40b1554bfaa9",
+      "bytes": 15692709,
+      "etag": "\"195c208a6640b254de4eca7bc70aaeb1\"",
+      "seconds": 391.728,
+      "bitrate": 320000,
+      "timing_sha256": "2c6cd08316543736683c3ce7d302239dc3fba7112d0eaae144447b6aef052276",
+      "timing_bytes": 14170,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.684395090590298,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=340",
+      "verified_utc": "2026-10-26T21:24:30.568571+00:00"
+    },
+    "52": {
+      "sha256": "5afdc5fed9889c581fb1a7e66c8fe52af4408699c305ec989290eb6ce9f2e859",
+      "bytes": 12858765,
+      "etag": "\"3475e815812b52a1ffeae750957f237d\"",
+      "seconds": 320.88,
+      "bitrate": 320000,
+      "timing_sha256": "6e4c5864075fd8aeed06ea745fce71e54ce3f9325117a004218fd446577997dc",
+      "timing_bytes": 11763,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9791666666666666,
+        "control": 0.6742021276595744,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=340",
+      "verified_utc": "2026-10-26T21:24:32.895119+00:00"
+    },
+    "53": {
+      "sha256": "222f567fa07b770bf86d45325a61b611b660968050545216e035c341d982f302",
+      "bytes": 14749965,
+      "etag": "\"a03f8d7f83be8872ee2547d23fd97a37\"",
+      "seconds": 368.16,
+      "bitrate": 320000,
+      "timing_sha256": "960f5609b21f873b110149c98d6844584a9ac8c31f08737a028b298237e30a4f",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9672131147540983,
+        "control": 0.71662498842271,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=340",
+      "verified_utc": "2026-10-26T21:24:35.370771+00:00"
+    },
+    "54": {
+      "sha256": "2d40622e19b59ac22d46110af257f9f83481422499a381bf084921ccb5534ed0",
+      "bytes": 15217522,
+      "etag": "\"1ea86a5f43be6c1f9bac45cc2c31e5ea\"",
+      "seconds": 379.848,
+      "bitrate": 320000,
+      "timing_sha256": "954f204b34815444e9371997b7c966508774aaa181acd0b4651674edc4005f30",
+      "timing_bytes": 13133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.6602900069881201,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=340",
+      "verified_utc": "2026-10-26T21:24:38.005402+00:00"
+    },
+    "55": {
+      "sha256": "83a2ed781b6b5660b9c7fcea2e0f8d4a27247677d815e6a81535df5a24bd0319",
+      "bytes": 19076735,
+      "etag": "\"ee90c19386ba7cf803012ecb6bb536ac\"",
+      "seconds": 476.328,
+      "bitrate": 320000,
+      "timing_sha256": "5f794a75268c5c6193d7219d73d7418c75ab909217fd59a3dee9b0679bd022f9",
+      "timing_bytes": 18275,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.8039559125085441,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=340",
+      "verified_utc": "2026-10-26T21:24:41.240821+00:00"
+    },
+    "56": {
+      "sha256": "72d8526a35de8e4e9f9f03016cd93e87ca8337db9ae77812b39a783e975ca40a",
+      "bytes": 19450169,
+      "etag": "\"b2015992315cca044c97af2b9cd8bb81\"",
+      "seconds": 485.664,
+      "bitrate": 320000,
+      "timing_sha256": "d91d699af4512f6413b4aeddcfaf8bcb8a866845c3902f45e3a17a5c94ef0fe7",
+      "timing_bytes": 22469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 1.0,
+        "control": 0.7243840985442329,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=340",
+      "verified_utc": "2026-10-26T21:24:44.463568+00:00"
+    },
+    "57": {
+      "sha256": "22da2027dfae41df1adf9001190059d221c9e910ac44be6ff1c437ee932b4435",
+      "bytes": 24998004,
+      "etag": "\"903a66c82d03b5302574c5e8440f8dee\"",
+      "seconds": 624.36,
+      "bitrate": 320000,
+      "timing_sha256": "45ce4906a8531234a7b7c0a71fef5de561a1f9da7897a67d4b3d240ba4355778",
+      "timing_bytes": 7261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5446428571428571,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=340",
+      "verified_utc": "2026-10-26T21:24:47.967969+00:00"
+    },
+    "58": {
+      "sha256": "1be64da17fc8faa4f0debe0b5ea63461a97aec7ddc40a6cea40969a24257a1b3",
+      "bytes": 21453702,
+      "etag": "\"5e54449eed3375cc18d48f5b1e4bc292\"",
+      "seconds": 535.752,
+      "bitrate": 320000,
+      "timing_sha256": "1a8bb03ec64d03b762ead13fde49f863ee870f903c4f5511ea128744bca5ec22",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.5952380952380952,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=340",
+      "verified_utc": "2026-10-26T21:24:51.213166+00:00"
+    },
+    "59": {
+      "sha256": "2a985ccedffee17986b71779eb95687914de3383a9643cb2c51bc15c547a8478",
+      "bytes": 20775927,
+      "etag": "\"8e2bdda198da16851e648e7902869164\"",
+      "seconds": 518.808,
+      "bitrate": 320000,
+      "timing_sha256": "a1ad1eaaee2c304067600838f312aaf87b6cb65ec3ef6a28386ad4dfae9b4d71",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.5978260869565217,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=340",
+      "verified_utc": "2026-10-26T21:24:54.217822+00:00"
+    },
+    "60": {
+      "sha256": "30e100113783c0cb995338b9ba24cbebffa25349b77934abc5239c4ac4c47640",
+      "bytes": 16299469,
+      "etag": "\"90f0b2fc68fd7e87bcd2a8421356e90f\"",
+      "seconds": 406.896,
+      "bitrate": 320000,
+      "timing_sha256": "07c88e769a9a2219a755b4bb1c263a98ce0a33acef6544820e629abe9987f84b",
+      "timing_bytes": 3181,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.6666666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=340",
+      "verified_utc": "2026-10-26T21:24:56.760597+00:00"
+    },
+    "61": {
+      "sha256": "e5613878b25e5d6752e3df2f33a0114569e61ad52cd357e8057cfee52863f2eb",
+      "bytes": 9928878,
+      "etag": "\"f8479a7e750038f9ba8e06022cf9181d\"",
+      "seconds": 247.632,
+      "bitrate": 320000,
+      "timing_sha256": "2a8f9c472fb30daf7fe481aae2c15d1e6e1cccaaeb690326ed08ebcdfc701d9c",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.6346153846153846,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=340",
+      "verified_utc": "2026-10-26T21:24:58.614659+00:00"
+    },
+    "62": {
+      "sha256": "c1ca99426bc10c725ab69cd46ada7a26b3330c3cb76e7236b09430593ea4cf00",
+      "bytes": 7403124,
+      "etag": "\"91cd25cb6a0a378db8cf688c16a82c69\"",
+      "seconds": 184.488,
+      "bitrate": 320000,
+      "timing_sha256": "504f199f852b8addad5275472085dda715866ec7784e17a9d37a02e073f959e7",
+      "timing_bytes": 2725,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=340",
+      "verified_utc": "2026-10-26T21:25:00.475792+00:00"
+    },
+    "63": {
+      "sha256": "a23b8b19ad878f57ec71530bdf0e27611c257832581f68b3e1e9ef8aee62bdc7",
+      "bytes": 8199941,
+      "etag": "\"c81fce28123f82ca805d2835b87c19ff\"",
+      "seconds": 204.408,
+      "bitrate": 320000,
+      "timing_sha256": "7736197014886a93fd3463563c75647eee6f12df76f520fe0bf4a8229b38f599",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.675,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=340",
+      "verified_utc": "2026-10-26T21:25:02.449898+00:00"
+    },
+    "64": {
+      "sha256": "4684fcb45c5540846bd7f4be9e92f31d60cb22dfb79cc099c2dd9b70b632acde",
+      "bytes": 10252419,
+      "etag": "\"ecd4333df47653f8801e6d421bf9fc90\"",
+      "seconds": 255.72,
+      "bitrate": 320000,
+      "timing_sha256": "2ad6ed548c7ee2dcdfbb516f6865725eb30ab10ce4843d56efecdf21aee24f6e",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.5229779411764706,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=340",
+      "verified_utc": "2026-10-26T21:25:04.659497+00:00"
+    },
+    "65": {
+      "sha256": "44fb5437d02746018ae57cc48da17b32ae22fa8af7213922cac4f91e4cdc0a97",
+      "bytes": 12761847,
+      "etag": "\"d9d91f90feeff03e1d77f93f6e68548c\"",
+      "seconds": 318.456,
+      "bitrate": 320000,
+      "timing_sha256": "1eb2386c126bfe584ba2cf115422e7ea173d342817c762ca223654a866c020fa",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.7045454545454546,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=340",
+      "verified_utc": "2026-10-26T21:25:07.331668+00:00"
+    },
+    "66": {
+      "sha256": "753f665e5b1e55031bda4a705b7a208ba1318dd3ec9103bce3fa73f66a792e9f",
+      "bytes": 11431294,
+      "etag": "\"7177324e9fb7c8511a0b3b81d553c46f\"",
+      "seconds": 285.192,
+      "bitrate": 320000,
+      "timing_sha256": "de2bdcf23f3869baeb76cdc376b36e6c98e642b3684c9c0529c9d1bd9b137620",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.6363636363636364,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=340",
+      "verified_utc": "2026-10-26T21:25:10.132607+00:00"
+    },
+    "67": {
+      "sha256": "1a62eed03cca724d346a0607ea4a742e8a87de0ffbc5e50a4abcc466d2bd8370",
+      "bytes": 13344561,
+      "etag": "\"bd816135036a4dc6c61f2d1dbd0d398e\"",
+      "seconds": 333.024,
+      "bitrate": 320000,
+      "timing_sha256": "98ae65ea17cb1cdf4c38ef79feb1edbb78170021147407bcd807f6cc5f5c78f0",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5689655172413793,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=340",
+      "verified_utc": "2026-10-26T21:25:12.984457+00:00"
+    },
+    "68": {
+      "sha256": "769341f8a856b0eacc8cc6fa1b2b539115cce1eea0e4310a1a7a830a307316ba",
+      "bytes": 13109361,
+      "etag": "\"f32aeb5840177bbb7fd9dab2202d6d96\"",
+      "seconds": 327.144,
+      "bitrate": 320000,
+      "timing_sha256": "19df09ade51031934ab3ca04fbddfdb12bcd318d9bab56a2e0f05f1c31c04290",
+      "timing_bytes": 12263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.616078431372549,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=340",
+      "verified_utc": "2026-10-26T21:25:15.841168+00:00"
+    },
+    "69": {
+      "sha256": "a2fad55027dd75ebd1f961983ed64e6cb56586ada4938825bb6a86031bf0af62",
+      "bytes": 12711932,
+      "etag": "\"b27bc291ae5ef9dc0c2617fae04966e6\"",
+      "seconds": 317.208,
+      "bitrate": 320000,
+      "timing_sha256": "4ca0317b67a795857a3674638cc55991e0db17a22a0336aa81bd47fbc644c971",
+      "timing_bytes": 12076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.6886274509803922,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=340",
+      "verified_utc": "2026-10-26T21:25:18.543341+00:00"
+    },
+    "70": {
+      "sha256": "88b1829f0c0b52fb2571cc74e7d4a993e6403b9e2f281d5aefc96b463535b32d",
+      "bytes": 10167938,
+      "etag": "\"73137313cc55a38f50e6ec923d68ff3e\"",
+      "seconds": 253.608,
+      "bitrate": 320000,
+      "timing_sha256": "ce9a67e26638903971f018a3010a955b576a5e7edda64509780ccb9e4bcc3a04",
+      "timing_bytes": 10303,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.5697674418604651,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=340",
+      "verified_utc": "2026-10-26T21:25:22.263616+00:00"
+    },
+    "71": {
+      "sha256": "d0a9b26a910d09853a0269075c291650d573284b9fd54a5f7e58a976bc4a8e58",
+      "bytes": 10071910,
+      "etag": "\"c658fb1ad21bdcc94c2241e99ddb4bdc\"",
+      "seconds": 251.208,
+      "bitrate": 320000,
+      "timing_sha256": "1201a9fe1f2e77a84ecc833098a329281c73aabccb133a6e3780c3d4a98b8f00",
+      "timing_bytes": 6821,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=340",
+      "verified_utc": "2026-10-26T21:25:25.545632+00:00"
+    },
+    "72": {
+      "sha256": "cab840d13abdd51d6aa4b6a1bf5d467919c827a8e51d20f9bd39586cfecc6091",
+      "bytes": 12096559,
+      "etag": "\"b64df562b483bc9c9659a9436b6c93c9\"",
+      "seconds": 301.824,
+      "bitrate": 320000,
+      "timing_sha256": "07c94815a36396bce9b1ab614cd83fc6ae9e48535411f2432e745699d4c67391",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5925925925925926,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=340",
+      "verified_utc": "2026-10-26T21:25:29.064827+00:00"
+    },
+    "73": {
+      "sha256": "bc4ff75c72f8ba467ec5c87d2d4f93dfe6b47c5a73de7031dda58f021facd91a",
+      "bytes": 8991947,
+      "etag": "\"9509c32198b05a40fa2f7a691e945533\"",
+      "seconds": 224.208,
+      "bitrate": 320000,
+      "timing_sha256": "1e48208da1828460dd2e5a0d7ba3a1b1544be52558138e0b78de2dff1e893288",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=340",
+      "verified_utc": "2026-10-26T21:25:31.468557+00:00"
+    },
+    "74": {
+      "sha256": "d96c083cd743ee35be87885d1e5204416dbc064951850a82b55b995eb3995264",
+      "bytes": 11168259,
+      "etag": "\"5bf730b0792ab8ec712c43a2e7d3f77b\"",
+      "seconds": 278.616,
+      "bitrate": 320000,
+      "timing_sha256": "20a4e67b16202d4b0609316ae2a05e2933e5631a025486b6629e8348b1ad4218",
+      "timing_bytes": 12721,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.748905723905724,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=340",
+      "verified_utc": "2026-10-26T21:25:33.880956+00:00"
+    },
+    "75": {
+      "sha256": "9f0f1bcb38413aaa7e613f71822c7448e58cbffa8b522d2ba8b162f0e0064017",
+      "bytes": 7583616,
+      "etag": "\"f1fd3d5f5d5bbb542ce7f5c6b13f1ac9\"",
+      "seconds": 189.0,
+      "bitrate": 320000,
+      "timing_sha256": "2f1a44606f8383bc031a135313f27a2122b9210b1e2e49e25d29755b2c1158d3",
+      "timing_bytes": 9270,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9487179487179487,
+        "control": 0.6774628879892037,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=340",
+      "verified_utc": "2026-10-26T21:25:35.580948+00:00"
+    },
+    "76": {
+      "sha256": "f372a441ea85dcd9ae1f5be3f58c5813438d0058cfe01d526a77004863f1962e",
+      "bytes": 11400561,
+      "etag": "\"50588ba2e539a09f5c51bf43d61ab46a\"",
+      "seconds": 284.424,
+      "bitrate": 320000,
+      "timing_sha256": "d6143b4a33961a4a10ae21ac21f31dc9253c577f392dcecc8ae23b4634356899",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9333333333333333,
+        "control": 0.6166666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=340",
+      "verified_utc": "2026-10-26T21:25:37.791399+00:00"
+    },
+    "77": {
+      "sha256": "ea35064a16b3641583d56ba2809a37b65bc5e4aca8d60272e1ecc1d837d97a6a",
+      "bytes": 9230019,
+      "etag": "\"e457ce1bb18eb031ff1059e66bf21ce8\"",
+      "seconds": 230.16,
+      "bitrate": 320000,
+      "timing_sha256": "08ff761c6ca8a8b824b271ffc49db81aa2563fbc9b330c799f6c5cbfc3870c87",
+      "timing_bytes": 11560,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9795918367346939,
+        "control": 0.6963222789115646,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=340",
+      "verified_utc": "2026-10-26T21:25:40.576880+00:00"
+    },
+    "78": {
+      "sha256": "aa7fad074f287cb3e68fb9fdb3edeaa812b966fc1cb1c04497b272c96ccb1785",
+      "bytes": 8929528,
+      "etag": "\"554ba6b9f07999401c96b3e839c1054e\"",
+      "seconds": 222.648,
+      "bitrate": 320000,
+      "timing_sha256": "0147af91ad5dcf6eaea43f184b10583835b64b07b655d5d3a5050cabf8b653cd",
+      "timing_bytes": 9364,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9743589743589743,
+        "control": 0.6923076923076923,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=340",
+      "verified_utc": "2026-10-26T21:25:43.681635+00:00"
+    },
+    "79": {
+      "sha256": "bdb636a50da69660ff55c94cc90e2b7601b620cf95f65084a294b7e67d0e03fd",
+      "bytes": 8560900,
+      "etag": "\"a3e53d341e84d684e43d039eeeffd215\"",
+      "seconds": 213.432,
+      "bitrate": 320000,
+      "timing_sha256": "7df067d12b481763789596fbaebac20cf958706086ef911d7071b9c266d2a68d",
+      "timing_bytes": 10575,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9777777777777777,
+        "control": 0.7767676767676768,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=340",
+      "verified_utc": "2026-10-26T21:25:46.028015+00:00"
+    },
+    "80": {
+      "sha256": "1dd3bfefef4e562e439a1b83dd3b2198b78657be78aac44eb3308b25ebbbbd8e",
+      "bytes": 7389677,
+      "etag": "\"5e7796b6da8010ef9083c47cb03f6777\"",
+      "seconds": 184.152,
+      "bitrate": 320000,
+      "timing_sha256": "aa89d399205755b4219c6f9c902942cb714efe18996ff9044fc517bdbe40d576",
+      "timing_bytes": 9574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.7583841463414634,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=340",
+      "verified_utc": "2026-10-26T21:25:48.331522+00:00"
+    },
+    "81": {
+      "sha256": "ee0ca38ead63a779f51c798b56325e0ccd09f75a5b69c1bdde72f3c70625da91",
+      "bytes": 4832267,
+      "etag": "\"5abf201dd2c84b1e1aa58c5991a36d73\"",
+      "seconds": 120.216,
+      "bitrate": 320000,
+      "timing_sha256": "da13e63fd61fd48845edafd48d827196c2a60d2bc3e7c66bb17bc1dd699f4363",
+      "timing_bytes": 6653,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7827380952380952,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=340",
+      "verified_utc": "2026-10-26T21:25:50.039421+00:00"
+    },
+    "82": {
+      "sha256": "d06218e6b5152b9f48d154af2c310be18f864631500b887854f0fe3920b2328d",
+      "bytes": 4024894,
+      "etag": "\"c4777620d3324c5bc922ca57099a7024\"",
+      "seconds": 100.032,
+      "bitrate": 320000,
+      "timing_sha256": "122aa02af6212a7213917dbde44aec2d73f1bd02a78065dd46cdb2cd0f72b2cd",
+      "timing_bytes": 4456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=340",
+      "verified_utc": "2026-10-26T21:25:51.454948+00:00"
+    },
+    "83": {
+      "sha256": "e41261f3897e5cc2c34dc0539c3e1453cbec0c58f9254299d7e2866998f477a5",
+      "bytes": 7942668,
+      "etag": "\"684dd5c563035145b3ad846a3cbb6230\"",
+      "seconds": 197.976,
+      "bitrate": 320000,
+      "timing_sha256": "b6b59d38f9a00accc9b257fd88181f92891e18cba6d59e397bcd802a01b709a3",
+      "timing_bytes": 8275,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.5884453781512605,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=340",
+      "verified_utc": "2026-10-26T21:25:53.334318+00:00"
+    },
+    "84": {
+      "sha256": "9351969a7b6c222f4d9c69cb650ac68acbb6b60359106d60067cb5b950dda134",
+      "bytes": 5004104,
+      "etag": "\"0456571da4fd524316dd1349c2387945\"",
+      "seconds": 124.512,
+      "bitrate": 320000,
+      "timing_sha256": "b569ecd8ed92691900ba4a4e95f2249ed14abfd89ba3d5bf66a9db41f5dd6b9f",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=340",
+      "verified_utc": "2026-10-26T21:25:54.758476+00:00"
+    },
+    "85": {
+      "sha256": "927430b2c814d01507949dafd484378e7453dee4922e6cb7ddf3c46a87d2b934",
+      "bytes": 4884090,
+      "etag": "\"d8e54c4980d3c072a29a0816e52f7476\"",
+      "seconds": 121.512,
+      "bitrate": 320000,
+      "timing_sha256": "60284b9cfcfd5ec4ff18558f486ffd556e67531bd32f2944bab97285fc0454d0",
+      "timing_bytes": 5159,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.6339285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=340",
+      "verified_utc": "2026-10-26T21:25:56.173861+00:00"
+    },
+    "86": {
+      "sha256": "da3cc14b3a5de1f962f8e1428447f5aa862cbce267078196cb5491d809f2bcda",
+      "bytes": 3260731,
+      "etag": "\"1f780af52514204dae2f447879734145\"",
+      "seconds": 80.928,
+      "bitrate": 320000,
+      "timing_sha256": "cde91652c1072c5e6a185766e27bce6662fcfd3c032d14b39b706801ecedc287",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.9375,
+        "control": 0.7166666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=340",
+      "verified_utc": "2026-10-26T21:25:57.382400+00:00"
+    },
+    "87": {
+      "sha256": "e1ee5669568e70716021cfca66661db3e454ee6f15b29f0535208457e5e72fdc",
+      "bytes": 3078328,
+      "etag": "\"8420df62e96a2df9fe488346196a6976\"",
+      "seconds": 76.368,
+      "bitrate": 320000,
+      "timing_sha256": "234a957d2b5072dc7287c714d75c94a8339c27238663d842e51ec3d7a1813188",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.7663398692810457,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=340",
+      "verified_utc": "2026-10-26T21:25:58.620228+00:00"
+    },
+    "88": {
+      "sha256": "2dd96c53f83eb0b08fe6b93ab040f0820353d2e32a2a9b94e371437ae4fe740d",
+      "bytes": 4238977,
+      "etag": "\"239da2a4e4511de5cae352dcdf3fa28d\"",
+      "seconds": 105.384,
+      "bitrate": 320000,
+      "timing_sha256": "1a1a301c6fd213b430ea70105069678a184fdd108ecacff14c1f1480bc287ac2",
+      "timing_bytes": 5942,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.6799999999999999,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=340",
+      "verified_utc": "2026-10-26T21:26:00.017786+00:00"
+    },
+    "89": {
+      "sha256": "c9e3a5a86017f01da06e531110d9d72ec6fb27d707eaac6d24595b41e8ad2892",
+      "bytes": 6504561,
+      "etag": "\"3f69fa430bd7895d1edc21f8d396f8a2\"",
+      "seconds": 162.024,
+      "bitrate": 320000,
+      "timing_sha256": "e22a9129e5718ec74306f6463678c46aef3ebe357992ab1040db3bdf1b93775f",
+      "timing_bytes": 7031,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6919927932858967,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=340",
+      "verified_utc": "2026-10-26T21:26:01.626262+00:00"
+    },
+    "90": {
+      "sha256": "1014655169f9286194655a4aba3783e54a7b1b3e8079dcee8384f079e71198c6",
+      "bytes": 3574642,
+      "etag": "\"200a8afd055b962471282a8bb18cbb9d\"",
+      "seconds": 88.776,
+      "bitrate": 320000,
+      "timing_sha256": "719e3f04f645f09c93d0109e83eb27969bce4b822617cd3af31f2467bbb094ab",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.6279239766081871,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=340",
+      "verified_utc": "2026-10-26T21:26:02.973212+00:00"
+    },
+    "91": {
+      "sha256": "61f737910b3cf48d95084f78ecef8e0d360c23aaca2bc16d5ca8a10296cab168",
+      "bytes": 2800882,
+      "etag": "\"96653e7fca5c8bcbb9273d7878df438d\"",
+      "seconds": 69.432,
+      "bitrate": 320000,
+      "timing_sha256": "e0706fc2c71f1dff0b7b552a1311f229ac51b9051e8b6581d5c179f33fefb762",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.6043956043956044,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=340",
+      "verified_utc": "2026-10-26T21:26:04.170796+00:00"
+    },
+    "92": {
+      "sha256": "50ebd4091e0af4a6e94bcc4213a54788a0fd22e5fa208204af811db78ff709a0",
+      "bytes": 3560242,
+      "etag": "\"9765c9e22473ca6b4ff5cd90143af830\"",
+      "seconds": 88.416,
+      "bitrate": 320000,
+      "timing_sha256": "e04c8622a28ef6773e058ce9c055aea891bc9def27b786f43bd4923e0a80a06e",
+      "timing_bytes": 4702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.95,
+        "control": 0.6361842105263158,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=340",
+      "verified_utc": "2026-10-26T21:26:05.440130+00:00"
+    },
+    "93": {
+      "sha256": "b06c7ba065593cfcf74bf19c920281863169ef3cc77c90eb399ee0353bb3127b",
+      "bytes": 2090486,
+      "etag": "\"3e89d06adace5fce601ce7e0262ce9f3\"",
+      "seconds": 51.672,
+      "bitrate": 320000,
+      "timing_sha256": "240009c3226286c6ab6c1d84a7d4915760ca1ab8ec29b9c2666c255c2a0ad10d",
+      "timing_bytes": 2492,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.7861111111111111,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=340",
+      "verified_utc": "2026-10-26T21:26:06.536557+00:00"
+    },
+    "94": {
+      "sha256": "65ee0c9c2ac9510468f289281ee850bc2071d0a109d5efce9126382889169e9c",
+      "bytes": 1275451,
+      "etag": "\"d76f1494b44f7b56493942273e037e29\"",
+      "seconds": 31.296,
+      "bitrate": 320000,
+      "timing_sha256": "cf06596f437b10801cb59118b3ec6bb170137fe88ee41446ec3c54ef11ab77d3",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7892857142857143,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=340",
+      "verified_utc": "2026-10-26T21:26:07.581128+00:00"
+    },
+    "95": {
+      "sha256": "8033c9fd21a96a552bc921b9d4d757630df52a946d17ac489c72f61f3bc9545d",
+      "bytes": 1627759,
+      "etag": "\"1f4e2db765c940086e3a9ac361049ed5\"",
+      "seconds": 40.104,
+      "bitrate": 320000,
+      "timing_sha256": "0e78f451a66661eca23470a5232ee95795e31e07c09d24545a9a555e88fa67d4",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6785714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=340",
+      "verified_utc": "2026-10-26T21:26:08.704905+00:00"
+    },
+    "96": {
+      "sha256": "f188f90a87b40f3170cb378d446ea2b1fd1b6996bddf1ba9bc0e9414aa398462",
+      "bytes": 2985202,
+      "etag": "\"9570310dfcb3cf73defd7ba2527fb5f6\"",
+      "seconds": 74.04,
+      "bitrate": 320000,
+      "timing_sha256": "2ae443b31642644f2f10fe607f6aafccd1df6a8e348d6e5c04d3be937fc6497a",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.5876225490196079,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=340",
+      "verified_utc": "2026-10-26T21:26:09.997905+00:00"
+    },
+    "97": {
+      "sha256": "8d840b66c53e71ea327374b38c27bc956b0335d9fcaaa57256abe88dad0aa367",
+      "bytes": 1452092,
+      "etag": "\"3ad3643587acfba263d59a887e2768b6\"",
+      "seconds": 35.712,
+      "bitrate": 320000,
+      "timing_sha256": "b4e15fa75b79cc9c25d87b216058e2de87a82918b1107d81df96cd556fcf79b2",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=340",
+      "verified_utc": "2026-10-26T21:26:11.060335+00:00"
+    },
+    "98": {
+      "sha256": "898b8b667460dcb1e377cc35b378fc15cf66d494adee604dbf1de66f33444860",
+      "bytes": 4144897,
+      "etag": "\"40eb02c1b47a150256d557650c35af67\"",
+      "seconds": 103.032,
+      "bitrate": 320000,
+      "timing_sha256": "eb42c882abb836deca4a8ede6a2e6826a93dd738bfa30442212eb009378513c1",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8214285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=340",
+      "verified_utc": "2026-10-26T21:26:12.501171+00:00"
+    },
+    "99": {
+      "sha256": "02d20e48927624aab2772254dcb4c41f66d3fb9d34daaa731189a14ecb0661d8",
+      "bytes": 1889855,
+      "etag": "\"63f4f0bf15055902a98ad8296e456000\"",
+      "seconds": 46.656,
+      "bitrate": 320000,
+      "timing_sha256": "a93978c583da4100a605c3ec74568425826098a2d455167a794b9e78ffe36f63",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.47619047619047616,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=340",
+      "verified_utc": "2026-10-26T21:26:13.639423+00:00"
+    },
+    "100": {
+      "sha256": "96765e94ce708c8dad369f44affd7a12b5f82b0455b087d5c081f5c88146b701",
+      "bytes": 2047296,
+      "etag": "\"ef5bf26b24f9cb34ecdeb8e93c2aceaa\"",
+      "seconds": 50.592,
+      "bitrate": 320000,
+      "timing_sha256": "4d52e33174d83ba2407e1313198099b1512081bccfe4966ee74eb9468f5f67b4",
+      "timing_bytes": 2413,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.9194444444444445,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=340",
+      "verified_utc": "2026-10-26T21:26:14.727127+00:00"
+    },
+    "101": {
+      "sha256": "f3fa3f034eb0c4fcf0c0f46f741613c8ba9316123789312e2cbd13d4465089ff",
+      "bytes": 1830337,
+      "etag": "\"a678c7842f81d20339fd0c4b570e104c\"",
+      "seconds": 45.168,
+      "bitrate": 320000,
+      "timing_sha256": "534d5e4d74a29800709c62c55a588a16045f61875b6d642dff9f5182686a414e",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6611111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=340",
+      "verified_utc": "2026-10-26T21:26:15.789028+00:00"
+    },
+    "102": {
+      "sha256": "01fd7abf31453f9a5083f4c4c6d421ca6d374641a4a9134533030c3c0f9c1b31",
+      "bytes": 1593214,
+      "etag": "\"b5379bb0354435e4881ebb5efe2d298d\"",
+      "seconds": 39.24,
+      "bitrate": 320000,
+      "timing_sha256": "73b862a14987405b59d5c7c93b4d3f59fff76e6a51f7ddbd5f8829c05cf6bd79",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6369047619047619,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=340",
+      "verified_utc": "2026-10-26T21:26:16.833576+00:00"
+    },
+    "103": {
+      "sha256": "c3be1f7599dd7e43fb8913722414c22d7d344c5593085929f2cfe44d27e5aa94",
+      "bytes": 815600,
+      "etag": "\"4261332f812c51298cd1d0c83a6d6c28\"",
+      "seconds": 19.8,
+      "bitrate": 320000,
+      "timing_sha256": "025876d16e2cc5aff6e5a619fc6ca2163cff37b68c1c6206b205fdc3a74878f8",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=340",
+      "verified_utc": "2026-10-26T21:26:17.765269+00:00"
+    },
+    "104": {
+      "sha256": "21246e64dd32f247602cb4e2cca97bce654c3bd0b6191fae3f51d4c66c2efe47",
+      "bytes": 1713211,
+      "etag": "\"9a8d1dc1ee9f8cfa858df3b05dab5a1b\"",
+      "seconds": 42.24,
+      "bitrate": 320000,
+      "timing_sha256": "85874ae77b15daca714bfdae91c9b1ffe13e29e141129b40f3f46e14cf9aedd4",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.6607142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=340",
+      "verified_utc": "2026-10-26T21:26:18.783656+00:00"
+    },
+    "105": {
+      "sha256": "6d4062e144dda097f99ad6b00c7cd721a5973639194dba129daa8fe8dd00c5cc",
+      "bytes": 1302324,
+      "etag": "\"032f479f9aac53cc8260b794704ae498\"",
+      "seconds": 31.968,
+      "bitrate": 320000,
+      "timing_sha256": "b3506537a8c2b7490fa5fab4f6787b4d59d06e8f3a937d327c3077213a3ae620",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=340",
+      "verified_utc": "2026-10-26T21:26:19.794832+00:00"
+    },
+    "106": {
+      "sha256": "280f673fc8900c7c4b66404a2861687ddbbef3fa8776515ee410f544d557bf0f",
+      "bytes": 1162158,
+      "etag": "\"7ac5f9c10a84e1e04fbe72789251ff16\"",
+      "seconds": 28.464,
+      "bitrate": 320000,
+      "timing_sha256": "b435c5db0ffed8e007355482b95399306d8e434e1404029529f9e6d905ece614",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=340",
+      "verified_utc": "2026-10-26T21:26:20.799934+00:00"
+    },
+    "107": {
+      "sha256": "a77efa588ae20524be8455ac9a3347e72562d262a9cd0d5eac67fcb8c610273d",
+      "bytes": 1287934,
+      "etag": "\"8cb869b30b4eac0b96de78c43d3ecb9b\"",
+      "seconds": 31.608,
+      "bitrate": 320000,
+      "timing_sha256": "8ad55b37bd21c798f3eb127f166751683f3aeca8c52d6b1b34be8490b4cbeea5",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8333333333333334,
+        "control": 0.5875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=340",
+      "verified_utc": "2026-10-26T21:26:21.806548+00:00"
+    },
+    "108": {
+      "sha256": "c4aeb71f0aa6fb24f65120599f26bf645ea93e9d51e19dbf8a4d18a21855eb30",
+      "bytes": 705217,
+      "etag": "\"f5720cee386214884b4ef041720a0a90\"",
+      "seconds": 17.04,
+      "bitrate": 320000,
+      "timing_sha256": "d99104901be6437a8a281291cfcbc487e9f1f7355ca976a44bbd90b81690fbfd",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=340",
+      "verified_utc": "2026-10-26T21:26:22.791954+00:00"
+    },
+    "109": {
+      "sha256": "16607d0d37f68ddf1f0604a23669293a17710b31f84bc4550c14dcc30abb2303",
+      "bytes": 1213059,
+      "etag": "\"65b4d673c9fd287de99934e181de14ff\"",
+      "seconds": 29.736,
+      "bitrate": 320000,
+      "timing_sha256": "4b9391ba7141eefdfef28a1c6880b1c3707198ce72f7fa3f8d2da4e3d66aca34",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.4,
+        "control": 0.45,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=340",
+      "verified_utc": "2026-10-26T21:26:23.822410+00:00"
+    },
+    "110": {
+      "sha256": "69952ab1b5898118fde826c9b4b8d0dcef65227875caf5c7d3ac938add534663",
+      "bytes": 1144881,
+      "etag": "\"7de7d1e2d3c541d396fbc76a6408e50c\"",
+      "seconds": 28.032,
+      "bitrate": 320000,
+      "timing_sha256": "8122d1055b0c8efdd194398991a0626186dab3a470466488df7fe926ae33873b",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=340",
+      "verified_utc": "2026-10-26T21:26:24.822559+00:00"
+    },
+    "111": {
+      "sha256": "14f336109a7eba6cf90761e18798dea72874e6b58d7c5cb1d7ef3c7bc6995d0f",
+      "bytes": 1214968,
+      "etag": "\"85eba61804d5f8db4964e411cb7e6eb7\"",
+      "seconds": 29.784,
+      "bitrate": 320000,
+      "timing_sha256": "46edfbf9655860a6997903dbe4f749b278101eb20d4442219dd4ecb20aaa4de7",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=340",
+      "verified_utc": "2026-10-26T21:26:25.850890+00:00"
+    },
+    "112": {
+      "sha256": "8817bc715cd3844457877b80e077ccfcab96f599d3eb9619f91e8c95fa450dcb",
+      "bytes": 688892,
+      "etag": "\"828fffcbc9ab74d77b413286e14d6e40\"",
+      "seconds": 16.632,
+      "bitrate": 320000,
+      "timing_sha256": "9299eaa73e8939d64e8a590b2da4d5d37a5798046fa3c87eac4adc3c64b8e75f",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=340",
+      "verified_utc": "2026-10-26T21:26:26.851079+00:00"
+    },
+    "113": {
+      "sha256": "e9e52b2be6eed4c1d1aa5106a0647fbd8d13ec0d7d795cc65902ca46535a7a8c",
+      "bytes": 1109366,
+      "etag": "\"458656f8b74a69ab6fca5f127f7f70fa\"",
+      "seconds": 27.144,
+      "bitrate": 320000,
+      "timing_sha256": "5fc2a5c148ca58ce9e539da6cb01dcb9fe762bd75c3898683b350d9c639c7265",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.6875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=340",
+      "verified_utc": "2026-10-26T21:26:27.826865+00:00"
+    },
+    "114": {
+      "sha256": "b6e536fa3a04c67c9005bb2108e603765018107b3b8234d11b0d23e7e390134b",
+      "bytes": 1210159,
+      "etag": "\"9cd4840f9fb0c51ab8efc868ca4b9508\"",
+      "seconds": 29.664,
+      "bitrate": 320000,
+      "timing_sha256": "1e5d0faec1f9c8b575d6e50dc7a88831730f2264bb0888429e190985af570a79",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.4,
+        "control": 0.6125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=340",
+      "verified_utc": "2026-10-26T21:26:28.794322+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

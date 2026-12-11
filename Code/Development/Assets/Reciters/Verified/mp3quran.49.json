@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 49,
+    "id": "mp3quran.49",
+    "name": "Abdelbari Al-Toubayti",
+    "moshaf_id": 49,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/",
+    "timing_id": 49,
+    "folder": "mp3quran-49"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "07755a7309f7ceaf34dfe3023fd6b2fa2157708a5c6b637392e615edd46ab5cf",
+      "bytes": 705309,
+      "etag": "\"5757fc66302d1adaeb5a1a1a291560b1\"",
+      "seconds": 44.068563,
+      "bitrate": 128000,
+      "timing_sha256": "38030fc74f74f9fb2000c14375b6ce3c99f74fcdce2fcb6b37a7d0a5afb9169c",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.775,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=49",
+      "verified_utc": "2026-10-26T15:52:16.557515+00:00"
+    },
+    "2": {
+      "sha256": "42d2632a13c590fa86ed399d816ae42ce371c365a6debf2ade1cb4ee7b8d314a",
+      "bytes": 86417452,
+      "etag": "\"5e4bf5a03da2a1b57bcc13420e0189df\"",
+      "seconds": 5401.0775,
+      "bitrate": 128000,
+      "timing_sha256": "221a4693d28e0ff5d4c73f5257a3436d6f4384149b643df6f8b75fc5add2ad14",
+      "timing_bytes": 72027,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9789473684210527,
+        "control": 0.5912280701754385,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=49",
+      "verified_utc": "2026-10-26T15:52:29.230463+00:00"
+    },
+    "3": {
+      "sha256": "547d86aa253480ad6aae6e1c7720508ddc613ceee7cac43dbc3dfbe155c8ae1a",
+      "bytes": 49985202,
+      "etag": "\"4d7781cce6cc3ed98fe3aec401370163\"",
+      "seconds": 3124.062,
+      "bitrate": 128000,
+      "timing_sha256": "f485df9e2745e5248036b0340e849f2eb008377ae04531f8733cec2a90132216",
+      "timing_bytes": 50200,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9748743718592965,
+        "control": 0.6042713567839195,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=49",
+      "verified_utc": "2026-10-26T15:52:38.642113+00:00"
+    },
+    "4": {
+      "sha256": "a9b309a2b00ab340facb02b250f00d0c15208edbae60928ea201cc8c17010d3e",
+      "bytes": 52913424,
+      "etag": "\"c8d500b49b2ccd7250939b27d59a5f8e\"",
+      "seconds": 3307.075875,
+      "bitrate": 128000,
+      "timing_sha256": "4b7dbb89220dfb270f766e527d3a74d7cc4851bbf438227cc69aabbbfc87c13d",
+      "timing_bytes": 44311,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9942857142857143,
+        "control": 0.35,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=49",
+      "verified_utc": "2026-10-26T15:52:50.275128+00:00"
+    },
+    "5": {
+      "sha256": "ced2b0c95a4ffc4f634d953e377ad0298c877926230e09ae981777048a654ba4",
+      "bytes": 37265452,
+      "etag": "\"7a5a52c04d149a54d6e6c247cb97a0e0\"",
+      "seconds": 2329.0775,
+      "bitrate": 128000,
+      "timing_sha256": "ff1b2bd8f96ba53e5c1c27c6d65bf06cbaf1055196d1e01767564e941c9c422e",
+      "timing_bytes": 30243,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.7899159663865546,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=49",
+      "verified_utc": "2026-10-26T15:52:59.024348+00:00"
+    },
+    "6": {
+      "sha256": "26b703f4bafc29623edda19c29b841d1832d5e278c8277bfe6ea208a188339ec",
+      "bytes": 44817137,
+      "etag": "\"91bdf0004c0dcff52f185f2b7aad0860\"",
+      "seconds": 2801.057938,
+      "bitrate": 128000,
+      "timing_sha256": "8cfeeaf02c182809f551d830995fe98b8ca746674e726d88b6090c0561f55703",
+      "timing_bytes": 41448,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.926829268292683,
+        "control": 0.2027439024390244,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=49",
+      "verified_utc": "2026-10-26T15:53:09.518975+00:00"
+    },
+    "7": {
+      "sha256": "3373a875f68560b4e8cc0e17dec5ed2c142c790ebc72bb97622ce343752019a4",
+      "bytes": 47185294,
+      "etag": "\"30a97eb8edad51cb079dbb1de7d7ae1c\"",
+      "seconds": 2949.06775,
+      "bitrate": 128000,
+      "timing_sha256": "e79329ce200a23fa03f179545f394b2abb35424d46679a59777d64da3e7289f2",
+      "timing_bytes": 51355,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 1.0,
+        "control": 0.6292682926829268,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=49",
+      "verified_utc": "2026-10-26T15:53:20.495877+00:00"
+    },
+    "8": {
+      "sha256": "148293c7f83616b67b3d89feb6bdfac4b80c8c671a2f06b7b3808fbe98815cc4",
+      "bytes": 18177254,
+      "etag": "\"20c5d51ce3330b17f8c276afc6579b78\"",
+      "seconds": 1136.06525,
+      "bitrate": 128000,
+      "timing_sha256": "41c20eac9646b88db48922420bcec86c1a68a910aac24ca6538ab068a6584f17",
+      "timing_bytes": 19006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.48986486486486486,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=49",
+      "verified_utc": "2026-10-26T15:53:25.308107+00:00"
+    },
+    "9": {
+      "sha256": "4ca3de5bd8433bf42266b6b54f85c9388597dc47f2eaecdccd0e6c6570595dad",
+      "bytes": 38961112,
+      "etag": "\"482949b6c0bc73f2b1a478f443f3707a\"",
+      "seconds": 2435.056313,
+      "bitrate": 128000,
+      "timing_sha256": "5018138efb7133d12d08bf06e98c6c224206fac78b20133067a1d5d111394a1a",
+      "timing_bytes": 32520,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.9921875,
+        "control": 0.677734375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=49",
+      "verified_utc": "2026-10-26T15:53:33.988155+00:00"
+    },
+    "10": {
+      "sha256": "7424743aacf34657aeb396aa5f2bd3b5d76437e584ca096eb1e55b12164d8003",
+      "bytes": 25153408,
+      "etag": "\"0329900b93408c009254283a0beadc59\"",
+      "seconds": 1572.075063,
+      "bitrate": 128000,
+      "timing_sha256": "531e1a6aa51ca104fc31b451d44f34c0ded34a476558b519ea37588208cd59e1",
+      "timing_bytes": 27196,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=49",
+      "verified_utc": "2026-10-26T15:53:40.490271+00:00"
+    },
+    "11": {
+      "sha256": "94ec4815f8f6378ea2a9553214af6d7367bd4bd815f4382317407b632eb365e9",
+      "bytes": 29073446,
+      "etag": "\"23916227907014d6b77a7806091c2c76\"",
+      "seconds": 1817.0775,
+      "bitrate": 128000,
+      "timing_sha256": "e38cce6db17ec0776e79035888233458892bc9d9a6f9c7cef97f981f5e6fb124",
+      "timing_bytes": 30673,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.7295081967213115,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=49",
+      "verified_utc": "2026-10-26T15:53:47.989081+00:00"
+    },
+    "12": {
+      "sha256": "4e93373f7e4a10ff1ac0b9acaf7de72891ebfc2b8a6d9ae5a828e1e6d5a3ff37",
+      "bytes": 24817369,
+      "etag": "\"804a93e7d569e2d66d544ee8da4b39ce\"",
+      "seconds": 1551.072625,
+      "bitrate": 128000,
+      "timing_sha256": "19737355b8cc71ec586eba952739dc71a047efbd5f300f66757dd5486f16ee11",
+      "timing_bytes": 27730,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9636363636363636,
+        "control": 0.42727272727272725,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=49",
+      "verified_utc": "2026-10-26T15:53:54.251626+00:00"
+    },
+    "13": {
+      "sha256": "2fd6168e0fb9d297a9527da454df692ffbe52fa21c2de160447da845cdef556d",
+      "bytes": 12417358,
+      "etag": "\"ba794ee021a5947c2fba69839d399911\"",
+      "seconds": 776.071813,
+      "bitrate": 128000,
+      "timing_sha256": "021df25692794fbb3c105a3ebe701b8fd1180748d3f412f7fd857a36df70ed09",
+      "timing_bytes": 10729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.48809523809523814,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=49",
+      "verified_utc": "2026-10-26T15:53:57.650191+00:00"
+    },
+    "14": {
+      "sha256": "f2b3ea78017a2b1294e975448277cb25b63b3c085ceded5f6226dd923e3a4bf8",
+      "bytes": 11889058,
+      "etag": "\"25c2b3026ef020f56495d23dff6178c1\"",
+      "seconds": 743.053063,
+      "bitrate": 128000,
+      "timing_sha256": "45df00f680a396e773b08a0c14365b3bfbf6ca12ae64d982aa13dc009c8cca37",
+      "timing_bytes": 13135,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9019607843137255,
+        "control": 0.35784313725490197,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=49",
+      "verified_utc": "2026-10-26T15:54:01.141067+00:00"
+    },
+    "15": {
+      "sha256": "838d4df24df18505bd9ceb2c95da76e52c43d03eb611d4cbb7d3ce5218f25f11",
+      "bytes": 10401123,
+      "etag": "\"0617edc0af39a2a40297025c2b8f4701\"",
+      "seconds": 650.057125,
+      "bitrate": 128000,
+      "timing_sha256": "3e0b95081b2526b1ce1775b63fbef51dd4d4bf09ba0a5b0d021c12db7b268881",
+      "timing_bytes": 23991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.6428571428571429,
+        "control": 0.13520408163265304,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=49",
+      "verified_utc": "2026-10-26T15:54:04.315310+00:00"
+    },
+    "16": {
+      "sha256": "df4fbc7d594fbf8f0dc355f806764474429292efb24c7d44ce914f83aca6a9d5",
+      "bytes": 28225410,
+      "etag": "\"b234bf697536c54c7317e0f9d88fe49f\"",
+      "seconds": 1764.075063,
+      "bitrate": 128000,
+      "timing_sha256": "e5ccaa94451bcf4ed83bab70eb1fa671b47ecd50b55d4c03fd815fca4d07516a",
+      "timing_bytes": 31807,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.905511811023622,
+        "control": 0.13976377952755906,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=49",
+      "verified_utc": "2026-10-26T15:54:10.939688+00:00"
+    },
+    "17": {
+      "sha256": "d0cd1b2e8f5f659a7c6609aeba71e7775c692294f588c5686eb38b5a1c884ae5",
+      "bytes": 21041110,
+      "etag": "\"05ac1463b6cea3265418eb479f885399\"",
+      "seconds": 1315.056313,
+      "bitrate": 128000,
+      "timing_sha256": "21ca1b3dd359615ae1c68d51a86e4f95cac0c23510dcfda9aec31016f2bbbe67",
+      "timing_bytes": 27908,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9363636363636364,
+        "control": 0.6090909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=49",
+      "verified_utc": "2026-10-26T15:54:16.121697+00:00"
+    },
+    "18": {
+      "sha256": "71a55d21f6ae21f192470525c61e0ae8ec6128d2091315997ad29ba3fb26894c",
+      "bytes": 23409266,
+      "etag": "\"f94913ab9767854407cb3851595ecd04\"",
+      "seconds": 1463.066063,
+      "bitrate": 128000,
+      "timing_sha256": "2295c553137987b9e01b11eb955136f60a117158dd94cb53393ae3620ca777d7",
+      "timing_bytes": 27490,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.7637614678899083,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=49",
+      "verified_utc": "2026-10-26T15:54:21.737977+00:00"
+    },
+    "19": {
+      "sha256": "bf99fbbec540ced95c40509549557f9e20d8862d246732d97720397ed4f48e1b",
+      "bytes": 12001070,
+      "etag": "\"67b4d5247a7875b9f693698e4e97815a\"",
+      "seconds": 750.053875,
+      "bitrate": 128000,
+      "timing_sha256": "905cbb082e1c52b17f2b483239c21a66bcbced7b8c02fc3b4083f6df536a5da3",
+      "timing_bytes": 24391,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 1.0,
+        "control": 0.8556701030927836,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=49",
+      "verified_utc": "2026-10-26T15:54:24.807093+00:00"
+    },
+    "20": {
+      "sha256": "372082b8bfc99a39114814c70a1b908290297aec609a72baaa4cd4fba257b79e",
+      "bytes": 18465225,
+      "etag": "\"9a1fd06489709820625349568f3ef4ec\"",
+      "seconds": 1154.063625,
+      "bitrate": 128000,
+      "timing_sha256": "e4f10b3f774ab707abf8ddc8962682a4f974498ad7a508ee044622e6aab4ee38",
+      "timing_bytes": 33224,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9925373134328358,
+        "control": 0.8239675681741667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=49",
+      "verified_utc": "2026-10-26T15:54:29.801595+00:00"
+    },
+    "21": {
+      "sha256": "0bc7384fd3a294ceb78638c9f18b3b903424cd92d4fb14b62828bec7eb41af4c",
+      "bytes": 16545126,
+      "etag": "\"3309793cee3b77ed1ea443b22c990aae\"",
+      "seconds": 1034.057125,
+      "bitrate": 128000,
+      "timing_sha256": "8422d887684ffcabebc4d776af26ad80529cc787dd44bf9dea7cdb6773f50a9f",
+      "timing_bytes": 27742,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.8468468468468469,
+        "control": 0.3490990990990991,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=49",
+      "verified_utc": "2026-10-26T15:54:34.018632+00:00"
+    },
+    "22": {
+      "sha256": "289c717950fd8ce07e2ad16f7c91b677d1c0d9b1ac0d4bb34bf3032068faaa3e",
+      "bytes": 18225319,
+      "etag": "\"5f5c70bf35eb2dbeb11b10d92f25bc4a\"",
+      "seconds": 1139.069375,
+      "bitrate": 128000,
+      "timing_sha256": "17470568e5b23b0b323c4eb8d33eaf0043fa29470fff9eaaaf154ae5379db2a9",
+      "timing_bytes": 19428,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.961038961038961,
+        "control": 0.2792207792207792,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=49",
+      "verified_utc": "2026-10-26T15:54:38.683516+00:00"
+    },
+    "23": {
+      "sha256": "b04f499e4e4a7286a6a4f10d25261786806770127e59f4107aa59721bead4a83",
+      "bytes": 15505244,
+      "etag": "\"142aeb39f73c789dc2163b55dd8ccba1\"",
+      "seconds": 969.064438,
+      "bitrate": 128000,
+      "timing_sha256": "34215aeeccb0fb02751038b4a3049e07d49594db3b9f8a719b5a6dda54743a24",
+      "timing_bytes": 28749,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.5299145299145299,
+        "control": 0.13730474506336576,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=49",
+      "verified_utc": "2026-10-26T15:54:42.858285+00:00"
+    },
+    "24": {
+      "sha256": "4aa0fca374143fc4b4279228a789638e2b5a34f18ffd1eac69decba15329d6a8",
+      "bytes": 20334340,
+      "etag": "\"08af0f2e5d29a81e12267f0ad40b66d9\"",
+      "seconds": 1270.88325,
+      "bitrate": 128000,
+      "timing_sha256": "3e1b9c9a23398567e8683fb47a6e37e57087a8498380649f5c4e6f71be273fce",
+      "timing_bytes": 15961,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.9523809523809523,
+        "control": 0.19047619047619047,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=49",
+      "verified_utc": "2026-10-26T15:54:48.252869+00:00"
+    },
+    "25": {
+      "sha256": "0f23c1ff63daba8cd7eb693005c0f82f0969d7c6a74c66b80581dd9d6a661426",
+      "bytes": 13185151,
+      "etag": "\"7eb5b89e2430bcaca9bfa756905ec810\"",
+      "seconds": 824.05875,
+      "bitrate": 128000,
+      "timing_sha256": "0a951cf69be455f677b9d12a22e4bb0f061e0c0de72258b49d98abb22a388acb",
+      "timing_bytes": 19219,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.28289473684210525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=49",
+      "verified_utc": "2026-10-26T15:54:52.002416+00:00"
+    },
+    "26": {
+      "sha256": "8cdc902862f939a72b15bcac350359af2ec6a790c3d87be384a0886e6f521497",
+      "bytes": 19633428,
+      "etag": "\"62c60c7db1bdfdc3cd390c2fd0398276\"",
+      "seconds": 1227.075875,
+      "bitrate": 128000,
+      "timing_sha256": "6558e9b8f97b1ea032a2cff7c20fee4b911faaaea81364744dcdd46640311d7e",
+      "timing_bytes": 54382,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.8938053097345132,
+        "control": 0.5276548672566371,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=49",
+      "verified_utc": "2026-10-26T15:54:56.632421+00:00"
+    },
+    "27": {
+      "sha256": "b928e94d071085ad5482541db94cb61c15d3631cca7a0a27653d9c90bc10fb4f",
+      "bytes": 16865280,
+      "etag": "\"103b190c0098182aa4650ec88986a2b4\"",
+      "seconds": 1054.066938,
+      "bitrate": 128000,
+      "timing_sha256": "8bcb41cfe0149a18fbb2fc541005bde65e4a8007cc76f5f16d0ac03f6a5003ac",
+      "timing_bytes": 23235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9891304347826086,
+        "control": 0.7690217391304348,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=49",
+      "verified_utc": "2026-10-26T15:55:00.826981+00:00"
+    },
+    "28": {
+      "sha256": "3482b510833b7cac04d126bfdbca132e3797add2981eac49cd36d38ad740e12d",
+      "bytes": 21537228,
+      "etag": "\"c3b3031af04faf3ad66679e4f6a99953\"",
+      "seconds": 1346.063625,
+      "bitrate": 128000,
+      "timing_sha256": "b6b21a686bc8a3274560811e0e621d3de399bfd77d1f3134f1cdb50ffcb5465d",
+      "timing_bytes": 21965,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.7126436781609196,
+        "control": 0.31896551724137934,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=49",
+      "verified_utc": "2026-10-26T15:55:05.786169+00:00"
+    },
+    "29": {
+      "sha256": "5c7e244e46f467f0bc1780c696904f1438497459b4e8bc5ceacccbaa67c8f36c",
+      "bytes": 13537075,
+      "etag": "\"8a9f1a2fddc64a287be5f81f7198f4ff\"",
+      "seconds": 846.053875,
+      "bitrate": 128000,
+      "timing_sha256": "7cc97f2aa28fde64a9a891c5ba1e942975f3c09c8a92d2e21313212b882f2a17",
+      "timing_bytes": 17076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.5588235294117647,
+        "control": 0.07352941176470588,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=49",
+      "verified_utc": "2026-10-26T15:55:09.073039+00:00"
+    },
+    "30": {
+      "sha256": "ecb8397e31582ae9c409dd86a402dde2c96752d51db5e9443b19b353c7584255",
+      "bytes": 12417358,
+      "etag": "\"a137735c5f42e0001095cfab0112c27a\"",
+      "seconds": 776.071813,
+      "bitrate": 128000,
+      "timing_sha256": "3f5d5b70a8472955b9e142524da0a616b281ad559c0d644006f536a2454a3a11",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.8983050847457628,
+        "control": 0.17796610169491525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=49",
+      "verified_utc": "2026-10-26T15:55:12.351041+00:00"
+    },
+    "31": {
+      "sha256": "3552c0a83330e164feb0eadec7d1c32f188471b51419d64da81227aa6c0b6315",
+      "bytes": 7553148,
+      "etag": "\"7a1e4cf5812ad7f536994bef3fcfdb35\"",
+      "seconds": 472.05875,
+      "bitrate": 128000,
+      "timing_sha256": "ebdda5a1a3d228e3e1688e062e475d0a03548915f78918bcc06b9dc19494e964",
+      "timing_bytes": 8473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.9696969696969697,
+        "control": 0.12121212121212122,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=49",
+      "verified_utc": "2026-10-26T15:55:14.633458+00:00"
+    },
+    "32": {
+      "sha256": "ec8169cc8a01f1e2006128952b2d5c768bb0fc9eb94cd1aacdda911ad4bb8be8",
+      "bytes": 5377255,
+      "etag": "\"dd8506fa45bfc90c69109d83c973f75f\"",
+      "seconds": 336.06525,
+      "bitrate": 128000,
+      "timing_sha256": "1e5962b9b80ba59c32f304a1b2fabdc717a264db318aac2439c51a1176d6fe3f",
+      "timing_bytes": 7311,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.5132389162561577,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=49",
+      "verified_utc": "2026-10-26T15:55:16.521127+00:00"
+    },
+    "33": {
+      "sha256": "077b882b8a5a7b4d173fe4a9290fe0cec392db3483d085c74abab4e4aae32e65",
+      "bytes": 19697372,
+      "etag": "\"6f9bdf8b5b5389233184f763e2784767\"",
+      "seconds": 1231.072625,
+      "bitrate": 128000,
+      "timing_sha256": "5f6f94b7581e09025bc6933d7221e69ec9035762dd7c4fcbe54793eaaed952ca",
+      "timing_bytes": 18254,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.7777777777777778,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=49",
+      "verified_utc": "2026-10-26T15:55:20.745562+00:00"
+    },
+    "34": {
+      "sha256": "e863ca51b8febf3ba65dd90bf3a2688fb46f045ab5d093d285bea2bc877fea57",
+      "bytes": 12049134,
+      "etag": "\"948f87652ba1e20fb549ca2b9b58bc8c\"",
+      "seconds": 753.057938,
+      "bitrate": 128000,
+      "timing_sha256": "b19c95feccc0fba91d4f4657c87ae49b1f77c631a89913a1a55db3473a59cddf",
+      "timing_bytes": 13387,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6273584905660377,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=49",
+      "verified_utc": "2026-10-26T15:55:23.608110+00:00"
+    },
+    "35": {
+      "sha256": "605fd66bc0d3f513a7bcecad16391804e275d64a4114a5b28163014230139220",
+      "bytes": 11089082,
+      "etag": "\"f77bd3c7b819fdef207789bf83187a95\"",
+      "seconds": 693.054688,
+      "bitrate": 128000,
+      "timing_sha256": "7ced29d601abc9e629bea9e3bd7d257d923faed8083d73a22eed14156b38afca",
+      "timing_bytes": 11076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.5568181818181818,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=49",
+      "verified_utc": "2026-10-26T15:55:26.365116+00:00"
+    },
+    "36": {
+      "sha256": "c9c05e064550fe5651ad5add3f886dcc891e6c6170c980bda6da82b48be0c526",
+      "bytes": 10497252,
+      "etag": "\"009679341048a8ad55b782542b6d587b\"",
+      "seconds": 656.06525,
+      "bitrate": 128000,
+      "timing_sha256": "5235d4e6f75881c54e4121d26f122e604443a2596839c9d26bd70d51d5edeb36",
+      "timing_bytes": 20584,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.975609756097561,
+        "control": 0.5945121951219512,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=49",
+      "verified_utc": "2026-10-26T15:55:29.013509+00:00"
+    },
+    "37": {
+      "sha256": "a7fffcc38be4346f614df53762fc473fbcbd7684a63babab59ebf52a7569843d",
+      "bytes": 14513425,
+      "etag": "\"79185e6b73791a7e531364be7716a2ef\"",
+      "seconds": 907.075875,
+      "bitrate": 128000,
+      "timing_sha256": "aa40279d420a6d4980e1c0a4f86a447315c21e2f32d365d01ce7f7f42755f855",
+      "timing_bytes": 42957,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.8453038674033149,
+        "control": 0.4841313689379988,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=49",
+      "verified_utc": "2026-10-26T15:55:32.518304+00:00"
+    },
+    "38": {
+      "sha256": "89321fd9f27d7b8a2fc5ae42132ffff9011bb247215287aba2013e430f533e81",
+      "bytes": 11105380,
+      "etag": "\"14aa6388c8704848e342458bc5e352f1\"",
+      "seconds": 694.073438,
+      "bitrate": 128000,
+      "timing_sha256": "e1eebd45347f4f99a7a48f108ec4a514a08d3722760596fa8891ba24d18cf5dc",
+      "timing_bytes": 21342,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.6946337877572841,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=49",
+      "verified_utc": "2026-10-26T15:55:35.423518+00:00"
+    },
+    "39": {
+      "sha256": "2a03e58b808a4cbe013e554823a4f9d22f49357ca1b76ca82017e7dc72c75597",
+      "bytes": 17329215,
+      "etag": "\"5dd3eec15d16bde958e50b0cb9bd57fa\"",
+      "seconds": 1083.062813,
+      "bitrate": 128000,
+      "timing_sha256": "dc3f1944d5dc3384faf2ffaba1366c74d7210420ce9d84d9ded2292770b37a4a",
+      "timing_bytes": 18545,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.7837837837837838,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=49",
+      "verified_utc": "2026-10-26T15:55:40.189621+00:00"
+    },
+    "40": {
+      "sha256": "9ea71053101b02d5df860edefa1243757307dc6785da54838383cf5af807f23b",
+      "bytes": 18545057,
+      "etag": "\"48765d5c60e2869ab634837bade64f38\"",
+      "seconds": 1159.053063,
+      "bitrate": 128000,
+      "timing_sha256": "cb5b092881704cdf9f06701f062d2c74452f327e06156e4579560575f4a3eea6",
+      "timing_bytes": 21462,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9761904761904762,
+        "control": 0.7811962134251291,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=49",
+      "verified_utc": "2026-10-26T15:55:44.618575+00:00"
+    },
+    "41": {
+      "sha256": "38ceedfcf0eee24943ce39b057c4a9a4509b2cd40731962f59958db976bbb69d",
+      "bytes": 12305346,
+      "etag": "\"2d50637c91adef52d14de028f158a1e0\"",
+      "seconds": 769.071,
+      "bitrate": 128000,
+      "timing_sha256": "81a4482550e3aa353bddc63d1d040e42999eeb3a66d0b4c13d6e223dac53edd7",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.5471698113207547,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=49",
+      "verified_utc": "2026-10-26T15:55:47.821383+00:00"
+    },
+    "42": {
+      "sha256": "929e84127124d2afba850a5e99d666eb6acdd9e5b3fd986f7c0d84ae90724978",
+      "bytes": 11425125,
+      "etag": "\"95cc1b7a00cfed7e29bfdc729fc8ea46\"",
+      "seconds": 714.057125,
+      "bitrate": 128000,
+      "timing_sha256": "0a0cff7ea83a3fabfce547323b442cb4b709c1edc4f5651fca4b371e9134b2e7",
+      "timing_bytes": 13219,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9615384615384616,
+        "control": 0.30948340874811464,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=49",
+      "verified_utc": "2026-10-26T15:55:50.920779+00:00"
+    },
+    "43": {
+      "sha256": "3d7b988f967ffc1a761b12780483ba0c304a110b0186d9ce7badb6c7a3cb80d6",
+      "bytes": 13121204,
+      "etag": "\"c9b7e75e72f54be7e7fa942b70b66753\"",
+      "seconds": 820.062,
+      "bitrate": 128000,
+      "timing_sha256": "e51bbb86b07812b9d5bf73cc77ddb4b9fcb89da486aba1bd7ddf20d3a9a324d2",
+      "timing_bytes": 22233,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9772727272727273,
+        "control": 0.5628591954022988,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=49",
+      "verified_utc": "2026-10-26T15:55:54.401476+00:00"
+    },
+    "44": {
+      "sha256": "da415bebfa698edc27fb88bb847b991deb573421e3e3d9e07556fe16d84bcbea",
+      "bytes": 5489268,
+      "etag": "\"b27b6d94b29927186f34a9ce820d1405\"",
+      "seconds": 343.066063,
+      "bitrate": 128000,
+      "timing_sha256": "d9ccdc6c5c09747e149746f9bf9db52e70a8ed2d666773c561777653173c6b04",
+      "timing_bytes": 14233,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.7351028433151845,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=49",
+      "verified_utc": "2026-10-26T15:55:56.415421+00:00"
+    },
+    "45": {
+      "sha256": "5f8c08d83f3ade5a8e398cb5306e59e2ce54169cdc96ed9e01b355598ad8ae62",
+      "bytes": 6913256,
+      "etag": "\"6812d0a7f367358f125aa80aa52c319d\"",
+      "seconds": 432.06525,
+      "bitrate": 128000,
+      "timing_sha256": "adbe7cae278adc717894c5a8eb816d72aac8a261000c0419d2c7d447c2fbb54a",
+      "timing_bytes": 9128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9722222222222222,
+        "control": 0.7615079365079365,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=49",
+      "verified_utc": "2026-10-26T15:55:58.727645+00:00"
+    },
+    "46": {
+      "sha256": "5b2e4ddca6614fc7c493c7f8bf9c1ca5ff9fc861309deaf201914889c9032236",
+      "bytes": 9249228,
+      "etag": "\"e7840e200b9dd08c848e1dd46a6e3a7d\"",
+      "seconds": 578.063625,
+      "bitrate": 128000,
+      "timing_sha256": "b2ed18141c82afcbad191129d31afe2402a94e919e262367e9706f852ff623a8",
+      "timing_bytes": 8682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.8003565062388591,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=49",
+      "verified_utc": "2026-10-26T15:56:00.917199+00:00"
+    },
+    "47": {
+      "sha256": "82ee078a47028ff1e5166f9a7a9edc3177492d2071d4d022b70f81d68a748021",
+      "bytes": 8385307,
+      "etag": "\"80713f405e116a3d90c01b532740d830\"",
+      "seconds": 524.068563,
+      "bitrate": 128000,
+      "timing_sha256": "5054e403e98b88eea782546cf16499ba18d684cb8c2138a095441feca5d22097",
+      "timing_bytes": 9526,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.8648648648648649,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=49",
+      "verified_utc": "2026-10-26T15:56:03.401628+00:00"
+    },
+    "48": {
+      "sha256": "60da720051c90e6325410266e8451302ae7e2b539741ea0750dcc363d1defcdb",
+      "bytes": 8705462,
+      "etag": "\"ca86c173ddeb97aa0967783b60c0ce27\"",
+      "seconds": 544.078313,
+      "bitrate": 128000,
+      "timing_sha256": "12513c955f34386a1d08e14dfcb898fc0a16278177e3deabe43ad35ff315849c",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7946428571428572,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=49",
+      "verified_utc": "2026-10-26T15:56:05.391275+00:00"
+    },
+    "49": {
+      "sha256": "cd42d3941395e0864f589866a03f621a1729be319f2b1105b5750aea1003a4f9",
+      "bytes": 5393139,
+      "etag": "\"2ac084b2d5c521de8c0dba6fbae3b014\"",
+      "seconds": 337.057938,
+      "bitrate": 128000,
+      "timing_sha256": "3ede00f059c6ddb90cb825a26f80512706fb78c21a0cdfa5b2d163fc5ba0649c",
+      "timing_bytes": 4482,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.8529411764705882,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=49",
+      "verified_utc": "2026-10-26T15:56:07.192857+00:00"
+    },
+    "50": {
+      "sha256": "f69b98428e24055fb0b24da5748b1a044265ecfe8abff60198d60f487671d23c",
+      "bytes": 5665223,
+      "etag": "\"a86d30e9e6ad919c2189c1ce4cda43a4\"",
+      "seconds": 354.063625,
+      "bitrate": 128000,
+      "timing_sha256": "56fd50c3f0d94be65523a20cd901c63829cfdc6981154d924112fce2b91912a7",
+      "timing_bytes": 11004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.8352272727272727,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=49",
+      "verified_utc": "2026-10-26T15:56:08.941497+00:00"
+    },
+    "51": {
+      "sha256": "1c3dceb8d58922bef26038cb20b5b2882ed3a052e85337deb6038ba0b32d050d",
+      "bytes": 5873374,
+      "etag": "\"e7411afd231272eaddadc3088e48dd5c\"",
+      "seconds": 367.072625,
+      "bitrate": 128000,
+      "timing_sha256": "8a0c882a9b2d3fce2d86d4eec2518d27a7ae7accc962bc9c09b66b94b1d8abf4",
+      "timing_bytes": 14166,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.4812244301578025,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=49",
+      "verified_utc": "2026-10-26T15:56:10.683124+00:00"
+    },
+    "52": {
+      "sha256": "b21a65beebcb353a9b2018d9dc98d0257fa5c78d10b20ce3b9dd00048ce9bdcc",
+      "bytes": 4769122,
+      "etag": "\"39b22e3cb8c32e1067278ad4cb0f55bf\"",
+      "seconds": 298.057125,
+      "bitrate": 128000,
+      "timing_sha256": "5cd75430a92b2442b62e88aaa65d59df9a20cabcf94df5368e410c24d93ee97a",
+      "timing_bytes": 11761,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.7083333333333334,
+        "control": 0.2540519966080789,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=49",
+      "verified_utc": "2026-10-26T15:56:12.404308+00:00"
+    },
+    "53": {
+      "sha256": "288cca1de9e46cc1d6f3298706c85e49bd2c10f20542b6929211fce501165169",
+      "bytes": 5185410,
+      "etag": "\"66da8e30f6b191be92b226dc88431fe4\"",
+      "seconds": 324.075063,
+      "bitrate": 128000,
+      "timing_sha256": "da02dc5aee3b935cbd102870a566c02e2027a97c9bea784776186d8afc3d1499",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9508196721311475,
+        "control": 0.39364754098360655,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=49",
+      "verified_utc": "2026-10-26T15:56:14.032265+00:00"
+    },
+    "54": {
+      "sha256": "10f503caea224ce7089aa9b90c35ba519ce5e6bd4630808b7562a2dda040795b",
+      "bytes": 5233059,
+      "etag": "\"42efa920de40367c305235adc4dc1f13\"",
+      "seconds": 327.053063,
+      "bitrate": 128000,
+      "timing_sha256": "2700c5aecce43a1fcd40b7600d083932271bf7733c89b10ae7aae36c78a0c36c",
+      "timing_bytes": 13127,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.9259259259259259,
+        "control": 0.26249126484975543,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=49",
+      "verified_utc": "2026-10-26T15:56:15.695520+00:00"
+    },
+    "55": {
+      "sha256": "e832d8d1380254608ee9b54b7ccfddc344647b6d77bb235a5ee0f6f9f004c7cd",
+      "bytes": 8257412,
+      "etag": "\"0d55a5bb8a7946d425b42c15ec730d72\"",
+      "seconds": 516.075063,
+      "bitrate": 128000,
+      "timing_sha256": "fc433acb50126070478e5ab26aa591550f1dec702fdaba159d5f8c58e34b4529",
+      "timing_bytes": 18281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.961038961038961,
+        "control": 0.565404989747095,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=49",
+      "verified_utc": "2026-10-26T15:56:17.633469+00:00"
+    },
+    "56": {
+      "sha256": "54e84a444b1e77369542af54111e3becf8f7a966c55b87b8c16bf19ed7930e0d",
+      "bytes": 6753178,
+      "etag": "\"c6185c176e1cc45a8d4c374e79a8c7ed\"",
+      "seconds": 422.060375,
+      "bitrate": 128000,
+      "timing_sha256": "b4078bf7c7d43564679ac0b7915d3e9ebc40b45a2ac8bc59d229af71cbc189ba",
+      "timing_bytes": 22459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9157894736842105,
+        "control": 0.7136338185890257,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=49",
+      "verified_utc": "2026-10-26T15:56:19.448219+00:00"
+    },
+    "57": {
+      "sha256": "d31bb1c69fe65929fab8a15daac5fcdb8117ce952257b97b8093d1394e80dd8c",
+      "bytes": 8721346,
+      "etag": "\"495d69aa8f842565db17a09c95fa60c6\"",
+      "seconds": 545.071,
+      "bitrate": 128000,
+      "timing_sha256": "b87763d480f88d69d351399aff5c55e0a3ae7ad8f4011873b9871212cd202452",
+      "timing_bytes": 7259,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6339285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=49",
+      "verified_utc": "2026-10-26T15:56:21.413410+00:00"
+    },
+    "58": {
+      "sha256": "46cb22ed77eb73e926c12947efdb3ffcfb0450b852a495f898fd549a57658f5c",
+      "bytes": 7345428,
+      "etag": "\"408decd4f59c1064fc5f5889c2d609be\"",
+      "seconds": 459.075875,
+      "bitrate": 128000,
+      "timing_sha256": "c097c1ec2e2b8c1ddff9cef88fe36ffa07ce72c744a056bafe202beafe425fd8",
+      "timing_bytes": 5587,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.7738095238095238,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=49",
+      "verified_utc": "2026-10-26T15:56:23.239511+00:00"
+    },
+    "59": {
+      "sha256": "882f4744f82a976ecb1293fdd334beacb1045efb056a771a279e1044040e3197",
+      "bytes": 7073333,
+      "etag": "\"4f0c9e2a00e5114f31804db65a869cf9\"",
+      "seconds": 442.070188,
+      "bitrate": 128000,
+      "timing_sha256": "15e54dd3de5f370759019e008ebe5e72bedf0c7f9792d539c349f014e08eabab",
+      "timing_bytes": 6004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.8260869565217391,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=49",
+      "verified_utc": "2026-10-26T15:56:25.295010+00:00"
+    },
+    "60": {
+      "sha256": "08d3f5c1fd87a4536b9c18f8dacbb455d206d99df4a6c4d3699b5d3193b1a81f",
+      "bytes": 5169116,
+      "etag": "\"59a178eeb7f2a3d9e70459b943f58218\"",
+      "seconds": 323.056313,
+      "bitrate": 128000,
+      "timing_sha256": "f2626c2ddb97e4fef9615a5fac58d6cd0fc410ba7d11db5de759777c5588c43b",
+      "timing_bytes": 3181,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=49",
+      "verified_utc": "2026-10-26T15:56:26.973853+00:00"
+    },
+    "61": {
+      "sha256": "66e66ec46fed66f6de982a784411606f588787dfc971f017b633cbbfc4399e46",
+      "bytes": 3489332,
+      "etag": "\"9e1b4d761e5ec12c50fee2d73761437c\"",
+      "seconds": 218.070188,
+      "bitrate": 128000,
+      "timing_sha256": "b71df212ba25fc368a82c94cc6c4f46ef942aebd348c83a42fd91000fbf03b08",
+      "timing_bytes": 3448,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.9038461538461539,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=49",
+      "verified_utc": "2026-10-26T15:56:28.488013+00:00"
+    },
+    "62": {
+      "sha256": "db8e54d2f479e0ed3471446a292400757fb115b563fcd77fd59c750ba5cb2af6",
+      "bytes": 2449452,
+      "etag": "\"5d589241532b341199d5ac9f0b0f177e\"",
+      "seconds": 153.0775,
+      "bitrate": 128000,
+      "timing_sha256": "0cd3850c12db64959d54331571e04500cf3f72a693321cbc01106c6f7154ae97",
+      "timing_bytes": 2723,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=49",
+      "verified_utc": "2026-10-26T15:56:29.690911+00:00"
+    },
+    "63": {
+      "sha256": "ed1e4a42a2cffef030c8e79b8ed7c5b6afffa11225931f4af06d04205a33e24d",
+      "bytes": 2913389,
+      "etag": "\"4eaa48b5e6bc5d05b66d6ad59661fc0e\"",
+      "seconds": 182.073438,
+      "bitrate": 128000,
+      "timing_sha256": "b1bfae1a1dfcd7a01c9f0b4bb68c2742a9358d7487dd443a06796d7d9998a65f",
+      "timing_bytes": 2724,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=49",
+      "verified_utc": "2026-10-26T15:56:30.984633+00:00"
+    },
+    "64": {
+      "sha256": "b0d45d229047d8c006c7bb17604b11de537f9769991ec0fec0d5b6b32daa9c3b",
+      "bytes": 3537401,
+      "etag": "\"453d45fff3a134717f20a439beb9b1ac\"",
+      "seconds": 221.07425,
+      "bitrate": 128000,
+      "timing_sha256": "9b1e635dc9cf3d3c407f1649988725c24ebc6bfa5cf7cf0f8254cf8a786e0fce",
+      "timing_bytes": 4485,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6470588235294118,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=49",
+      "verified_utc": "2026-10-26T15:56:32.313328+00:00"
+    },
+    "65": {
+      "sha256": "dfcd0d63cb15d7a54d93f6b9b58184e94ace3a3294ac010d4c8bc0cd4739bc3f",
+      "bytes": 4289307,
+      "etag": "\"82613655b5026c1fb3850efc77bf722a\"",
+      "seconds": 268.068563,
+      "bitrate": 128000,
+      "timing_sha256": "3e60866bfe517008eb9c8f06dfed22a77ee038831c4175f502b75a84bc11a42f",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.45454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=49",
+      "verified_utc": "2026-10-26T15:56:33.744135+00:00"
+    },
+    "66": {
+      "sha256": "310d4f3fe03ecad91ea05400a3feea2361875a38a412f4450109d684ded435fb",
+      "bytes": 4097464,
+      "etag": "\"dd0390174088ca0a67468e38c360ca29\"",
+      "seconds": 256.078313,
+      "bitrate": 128000,
+      "timing_sha256": "a30039dbba0086c12aeefe88946536d60de70d5f0d4493c789767edd653b1bab",
+      "timing_bytes": 2982,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=49",
+      "verified_utc": "2026-10-26T15:56:35.386246+00:00"
+    },
+    "67": {
+      "sha256": "76179a621c80340ebe1c1942fa5134fa4f64ea91f14d1ca659369822876b0163",
+      "bytes": 4753240,
+      "etag": "\"56494706be2d85548860b9816c0b4eeb\"",
+      "seconds": 297.064438,
+      "bitrate": 128000,
+      "timing_sha256": "a8c5c7700897ce7e6ea081a90a544912d7352f06d673278fc156d843aa9eacfe",
+      "timing_bytes": 7288,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8620689655172413,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=49",
+      "verified_utc": "2026-10-26T15:56:36.886674+00:00"
+    },
+    "68": {
+      "sha256": "c12f82b88f7b2f47c9eba9364efe4fc5730c751fa4e82318afe9fc82876f4c8c",
+      "bytes": 4881137,
+      "etag": "\"5d60859fd55c28b697017bbad21cd758\"",
+      "seconds": 305.057938,
+      "bitrate": 128000,
+      "timing_sha256": "f029ec8149ccbdb06efdc0be0f0cf4b939bf3f0b24727a659b7e74676ba0b754",
+      "timing_bytes": 12263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8431372549019608,
+        "control": 0.2265686274509804,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=49",
+      "verified_utc": "2026-10-26T15:56:38.394628+00:00"
+    },
+    "69": {
+      "sha256": "9e8ca0e6be84a310a9872dcdfd1118cfbf07c19dd3d39d66363bf4221c627a49",
+      "bytes": 4129229,
+      "etag": "\"f3ebd2126355a816d08de5d84b819686\"",
+      "seconds": 258.063625,
+      "bitrate": 128000,
+      "timing_sha256": "20eb86a8730bd7ee6a238b82de6a1c76d25a2b609f9e4eaf6f8ced85202a3f90",
+      "timing_bytes": 12070,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8823529411764706,
+        "control": 0.3170588235294118,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=49",
+      "verified_utc": "2026-10-26T15:56:40.211707+00:00"
+    },
+    "70": {
+      "sha256": "5c541f9d5b3ac2cff35611548768224221c95d996eff3b627219b894b2c83ed7",
+      "bytes": 3585465,
+      "etag": "\"9df7c1be0e91bee149d3353f5ed074c9\"",
+      "seconds": 224.078313,
+      "bitrate": 128000,
+      "timing_sha256": "657ec20775daa6cc4140740f786be1ce0314dc1af83d3f5c612966b8ffcf77f2",
+      "timing_bytes": 10291,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.6976744186046512,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=49",
+      "verified_utc": "2026-10-26T15:56:41.639904+00:00"
+    },
+    "71": {
+      "sha256": "c824b99acde5301abd37c019b517eb76ac63942cc5445b0ba7e1658342621d69",
+      "bytes": 3457146,
+      "etag": "\"04d53afd68d922f1676ed3e009e40abe\"",
+      "seconds": 216.05875,
+      "bitrate": 128000,
+      "timing_sha256": "1fcbcf55bd9a8c4bb95b1a6dfac049b07388381bf74abe19c6c9932b91efae99",
+      "timing_bytes": 6819,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.7777777777777778,
+        "control": 0.18518518518518517,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=49",
+      "verified_utc": "2026-10-26T15:56:43.123611+00:00"
+    },
+    "72": {
+      "sha256": "722ea0abdefb0e367661175d3085fbfb3fe1746ee1d05ce169992e80484e4cdb",
+      "bytes": 4081162,
+      "etag": "\"72482d152467116a802d7a2dd81aeb66\"",
+      "seconds": 255.059563,
+      "bitrate": 128000,
+      "timing_sha256": "57f0d35c3adc48878ada6930189bda9610d3ee1fa715eaf7926efff504865a1f",
+      "timing_bytes": 7089,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.39814814814814814,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=49",
+      "verified_utc": "2026-10-26T15:56:44.587110+00:00"
+    },
+    "73": {
+      "sha256": "04af1fe624d7c9c25b1670e2f9515e4055e8f41356e2f5d3f31f237bd249b9b2",
+      "bytes": 3121115,
+      "etag": "\"9ed7aeb88d1cffa98cb09be8d1ce33e0\"",
+      "seconds": 195.056313,
+      "bitrate": 128000,
+      "timing_sha256": "86b9196f1bceebc81922a0ac02f3211fb21f392aad0aed5c2eac59c71bed3e99",
+      "timing_bytes": 4752,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.5087719298245614,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=49",
+      "verified_utc": "2026-10-26T15:56:46.041277+00:00"
+    },
+    "74": {
+      "sha256": "3a256c795aecce98fdb178095bb8c4752e8c518947e92abb85c5973ea3ee34e0",
+      "bytes": 4001339,
+      "etag": "\"1d3aa41625c29970dec2b10d49961b37\"",
+      "seconds": 250.070188,
+      "bitrate": 128000,
+      "timing_sha256": "43720044f5fb7f14ab4714e55ff2a37eba1fcdff36966fdf4aaf103379b7ef1e",
+      "timing_bytes": 12715,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9818181818181818,
+        "control": 0.6357823518200877,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=49",
+      "verified_utc": "2026-10-26T15:56:47.414208+00:00"
+    },
+    "75": {
+      "sha256": "584e42469cd751d1ce830d39553a04cb5c3a47ad5f5d0d01ecb5aa92da570c27",
+      "bytes": 2513400,
+      "etag": "\"2fce7953a6e53e935530538ff302f213\"",
+      "seconds": 157.07425,
+      "bitrate": 128000,
+      "timing_sha256": "2699a0f10cbf18c9a0cdf2090bb2433e888038291b7c7b766a3576c9e80ba1f7",
+      "timing_bytes": 9262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9743589743589743,
+        "control": 0.6040823211875843,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=49",
+      "verified_utc": "2026-10-26T15:56:48.697531+00:00"
+    },
+    "76": {
+      "sha256": "17f7e9b0bd0466495811350eae067859b89b5e30e1cdceba67ac2689e670e06b",
+      "bytes": 4001333,
+      "etag": "\"5e21d48cb8af5c164b0a7f8431d6b290\"",
+      "seconds": 250.070188,
+      "bitrate": 128000,
+      "timing_sha256": "88b721cad4a6097a9d32b34330c0efb10adc77cffcfeb30f0de485d61691d78f",
+      "timing_bytes": 7432,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.6,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=49",
+      "verified_utc": "2026-10-26T15:56:50.316392+00:00"
+    },
+    "77": {
+      "sha256": "ad2c5d11eb420bfa636ce585deb2a03a49f6b8742bd5023b57bb960affab8966",
+      "bytes": 3505218,
+      "etag": "\"f03b080c459821b73ebfadb2958778d6\"",
+      "seconds": 219.062813,
+      "bitrate": 128000,
+      "timing_sha256": "018eae7055f65089a9cab0319db39758bc84c4248aa4088433b20893db538a23",
+      "timing_bytes": 11560,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.6372575625995078,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=49",
+      "verified_utc": "2026-10-26T15:56:51.763798+00:00"
+    },
+    "78": {
+      "sha256": "db384699d548182ffefc1cfae91d43240d2b21432a86c976f1c7a881e413c6a0",
+      "bytes": 3185059,
+      "etag": "\"c7d9b09b5989ebd89c0a0ca8f3d1ca91\"",
+      "seconds": 199.053063,
+      "bitrate": 128000,
+      "timing_sha256": "d4b2bdfde5dcaba4b0f4af794e4c26b5aa7bd1d82a29f203261a01955b41856d",
+      "timing_bytes": 9358,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7628205128205128,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=49",
+      "verified_utc": "2026-10-26T15:56:53.119928+00:00"
+    },
+    "79": {
+      "sha256": "ba2457102cf41566fc5c723a1b0bc7ba542e33d3330fea112e0e39f3bf7ff301",
+      "bytes": 2817256,
+      "etag": "\"eeb40346ab215bf0216b95154f08b307\"",
+      "seconds": 176.06525,
+      "bitrate": 128000,
+      "timing_sha256": "b0d936c9b79dc395c9187248015b6edd69e2b1b5c2f1cb2f1049d149b4603d55",
+      "timing_bytes": 10567,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9777777777777777,
+        "control": 0.8546717171717172,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=49",
+      "verified_utc": "2026-10-26T15:56:54.386667+00:00"
+    },
+    "80": {
+      "sha256": "dfe7a1f4e7504a49d32827883e4fd5f1ab9ee17d28b290042780814f9953fbb5",
+      "bytes": 2305252,
+      "etag": "\"1e5cd389757f6515ffdc5c074de9ede6\"",
+      "seconds": 144.06525,
+      "bitrate": 128000,
+      "timing_sha256": "3bd17e329239f1936abaf5e8bb97551124f2745c1b6f8de26bc1e3be09e1cd81",
+      "timing_bytes": 9556,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.7923076923076924,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=49",
+      "verified_utc": "2026-10-26T15:56:55.744177+00:00"
+    },
+    "81": {
+      "sha256": "72982f5fb744c0f6c575ee4bb1c8cb3febce5a387f223ec4bd7ae33d8903f3b2",
+      "bytes": 1569229,
+      "etag": "\"efe68331c8c70386bfbe0c81247fb7c2\"",
+      "seconds": 98.063625,
+      "bitrate": 128000,
+      "timing_sha256": "77902ef868ad3b85aab73325890fd77b44ad97b4fd0f232c9bd52b7090c14b06",
+      "timing_bytes": 6646,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.9183201058201058,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=49",
+      "verified_utc": "2026-10-26T15:56:56.978585+00:00"
+    },
+    "82": {
+      "sha256": "27020170f7fd54363be5fcaeaf979f851a261d5bcc2ef93758e536467a1da901",
+      "bytes": 1281256,
+      "etag": "\"aaeac1521cf16dac73021c03e490da35\"",
+      "seconds": 80.06525,
+      "bitrate": 128000,
+      "timing_sha256": "1ef628b4ada3d59f063c6b8a20092365ed052d648eb3d23430e311e5af33b9e9",
+      "timing_bytes": 4456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8292483660130718,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=49",
+      "verified_utc": "2026-10-26T15:56:58.022646+00:00"
+    },
+    "83": {
+      "sha256": "f77b017e45b6cd5ebb2863c5ad25747383d79f50d3363b59222685b6657b1e16",
+      "bytes": 2641299,
+      "etag": "\"90cb1fc570c8d620eb586c490ec1a061\"",
+      "seconds": 165.06775,
+      "bitrate": 128000,
+      "timing_sha256": "a7ecd7de8bf8bb438927ee8cade1ff0a3a9adb0decb5aa1c275091a05cdf9fd8",
+      "timing_bytes": 8265,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9714285714285714,
+        "control": 0.7754201680672269,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=49",
+      "verified_utc": "2026-10-26T15:56:59.222414+00:00"
+    },
+    "84": {
+      "sha256": "e561b6b7e18e140de93c5b903afa649fb98a866d979934a1a93b93caab64b87e",
+      "bytes": 1729310,
+      "etag": "\"90e14f0a7301e938a769282ae0203bda\"",
+      "seconds": 108.068563,
+      "bitrate": 128000,
+      "timing_sha256": "009b8876ec90e157c153cb75b438c4302d9b1277fca435462afc49b0f0be7c25",
+      "timing_bytes": 5745,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.7794384057971014,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=49",
+      "verified_utc": "2026-10-26T15:57:00.319499+00:00"
+    },
+    "85": {
+      "sha256": "54ec64b908a9156a5b6605b5d9154cc0adfcd0aafa698883fc10e258c2045b9f",
+      "bytes": 1809137,
+      "etag": "\"f0ea581c4a314e49ef1a621ff583df59\"",
+      "seconds": 113.057938,
+      "bitrate": 128000,
+      "timing_sha256": "b5b9682f86dc1264ebf2477e49fc56427c8f690b64ec05c796594ae3c2ac798b",
+      "timing_bytes": 5155,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.9523809523809523,
+        "control": 0.7672619047619048,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=49",
+      "verified_utc": "2026-10-26T15:57:01.455373+00:00"
+    },
+    "86": {
+      "sha256": "6fe71dbb4cb5230d50bc430c2d22d38f50837d09143c6e208eee9076cc74c96a",
+      "bytes": 1089411,
+      "etag": "\"66a0472a9a90d6306b3903d7f7937099\"",
+      "seconds": 68.075063,
+      "bitrate": 128000,
+      "timing_sha256": "66793f86adf3c9da66f53874d08256e9babf35047a3197427135f37b321ef05d",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.759375,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=49",
+      "verified_utc": "2026-10-26T15:57:02.549376+00:00"
+    },
+    "87": {
+      "sha256": "8667c40dedbcb7ca90af0f532bcf8303d702d51134b236059d6122753ad619ab",
+      "bytes": 1089410,
+      "etag": "\"3053a7e921b5b90bb0f2853086597ba8\"",
+      "seconds": 68.075063,
+      "bitrate": 128000,
+      "timing_sha256": "8f06d19558d29998dd1b70f7b656d06cfceb537e7d0776ff7a8dd6fa9970115d",
+      "timing_bytes": 4226,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8700980392156863,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=49",
+      "verified_utc": "2026-10-26T15:57:03.667225+00:00"
+    },
+    "88": {
+      "sha256": "851378123aeb4bfb3d5d72e0f488bd3d20ce946dc3f44b744f8c562905fb390e",
+      "bytes": 1377389,
+      "etag": "\"0c12884f1d56c46436dd5fb2db6a9581\"",
+      "seconds": 86.073438,
+      "bitrate": 128000,
+      "timing_sha256": "53bc34bbe4b2c9c5ed4ca1be0cb28eeb2a61d80140a0be4bb3005aa81f57b855",
+      "timing_bytes": 5939,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.8566666666666667,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=49",
+      "verified_utc": "2026-10-26T15:57:04.705858+00:00"
+    },
+    "89": {
+      "sha256": "074332cbe047afe8ad15657c40f266de887a8169db19f0b86613091be2fece74",
+      "bytes": 2081227,
+      "etag": "\"5c3a763228517eac6fee94570b9c41d7\"",
+      "seconds": 130.063625,
+      "bitrate": 128000,
+      "timing_sha256": "af06898f8a0774ebf732eaabc5e45c97d518daa61cf71f0050e8e3dfa686c963",
+      "timing_bytes": 7021,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.9546703296703297,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=49",
+      "verified_utc": "2026-10-26T15:57:05.856351+00:00"
+    },
+    "90": {
+      "sha256": "17b7395684586c3feb7206fa894fe0fcbe3c63b637b5d4730ca4a06231f8fb24",
+      "bytes": 1169241,
+      "etag": "\"9cb13ce09c0323d227b6bfbd9f94369c\"",
+      "seconds": 73.064438,
+      "bitrate": 128000,
+      "timing_sha256": "a72950f347f6184887ecb94b65a7a66e7088bb424bbd946d99dd8a685d73b69f",
+      "timing_bytes": 4540,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.9444444444444444,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=49",
+      "verified_utc": "2026-10-26T15:57:06.905624+00:00"
+    },
+    "91": {
+      "sha256": "99f53f02dfc3317cf9c36bd79cb55e2c3347f6850738a71c7d2fb5b5d23c071a",
+      "bytes": 897151,
+      "etag": "\"975fddc99f345eec533dc911842ee8b5\"",
+      "seconds": 56.05875,
+      "bitrate": 128000,
+      "timing_sha256": "b1641f55911bd286daba9af2bc4c3ad29cee4ad0fc66b74cb9313a18fa0ed528",
+      "timing_bytes": 3454,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.921474358974359,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=49",
+      "verified_utc": "2026-10-26T15:57:08.031177+00:00"
+    },
+    "92": {
+      "sha256": "996fd55204641f3f78b000b792c3f0693976edc3a95ea29882c164c755c6360d",
+      "bytes": 1169240,
+      "etag": "\"23038bde133b8ed563441bf5f123d97c\"",
+      "seconds": 73.064438,
+      "bitrate": 128000,
+      "timing_sha256": "77e2a13c194295db45fe0246b8382857690489c63e5fe6bdcca1c9b7d120b39a",
+      "timing_bytes": 4700,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.881578947368421,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=49",
+      "verified_utc": "2026-10-26T15:57:09.228449+00:00"
+    },
+    "93": {
+      "sha256": "69e305cc572592af63a71ee54ac7dd5f3add1d23c0d9caee3e88805a2c2cbb3d",
+      "bytes": 689423,
+      "etag": "\"d17dc01b6b37ffe809744c72305ef0bf\"",
+      "seconds": 43.075875,
+      "bitrate": 128000,
+      "timing_sha256": "261c19971860fe8eb3be0f99fc176a024867771735e8fcee5b71045244e820e1",
+      "timing_bytes": 2492,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8576388888888888,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=49",
+      "verified_utc": "2026-10-26T15:57:10.298553+00:00"
+    },
+    "94": {
+      "sha256": "ba467f6fbb39808e0b825fd20d8dca7fb2b7ae4e45a91a21774bee97e3ecca93",
+      "bytes": 401451,
+      "etag": "\"d5e490b1ded481952a0adf27156d5530\"",
+      "seconds": 25.0775,
+      "bitrate": 128000,
+      "timing_sha256": "ba1413b93de3e1458e0e0d49836531c8c7b4a73be82d67f2feaaf4273cb71c93",
+      "timing_bytes": 1691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8333333333333334,
+        "control": 0.8809523809523809,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=49",
+      "verified_utc": "2026-10-26T15:57:11.288954+00:00"
+    },
+    "95": {
+      "sha256": "fee20f8ca6c44472a70fe88d47ed4b6db9182f964258d676cf8d0f1d0a1977ee",
+      "bytes": 577409,
+      "etag": "\"7feb5ebada81655fe7f39378ecb2e864\"",
+      "seconds": 36.075063,
+      "bitrate": 128000,
+      "timing_sha256": "ee1656f49be4f8b5945aadf02fea2147df5960117c19012ab0a4404b1b806d3c",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8666666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=49",
+      "verified_utc": "2026-10-26T15:57:12.432045+00:00"
+    },
+    "96": {
+      "sha256": "ada23d0659ad671c90c5fb695507f5b34ff3dc2f4fcd4bc1b60a031613e46df9",
+      "bytes": 1041346,
+      "etag": "\"9574fe2d8a5a51bf84a52d1f554cd0f0\"",
+      "seconds": 65.071,
+      "bitrate": 128000,
+      "timing_sha256": "0412ec2c043678f67bd119b25a5a4fe85fcab7e92d9307322f95eef939ce51d2",
+      "timing_bytes": 4254,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.9124795751633987,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=49",
+      "verified_utc": "2026-10-26T15:57:13.512426+00:00"
+    },
+    "97": {
+      "sha256": "2bc1667481dad3d8d36dae4b0c7ad2b451ae59920ffd71df354db246ec4071ab",
+      "bytes": 465397,
+      "etag": "\"5fb1bddf4a840d117514bbcf87f22317\"",
+      "seconds": 29.07425,
+      "bitrate": 128000,
+      "timing_sha256": "8b12f76f5d747552a0d563e405c750c472889160f3c5517e49c6fdc46ef617fe",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.8541666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=49",
+      "verified_utc": "2026-10-26T15:57:14.668436+00:00"
+    },
+    "98": {
+      "sha256": "d5e5d18625598c7dc4c16f33adc1f9cc0df93b1afa6bb2f887e9edc78c7f13b8",
+      "bytes": 1249075,
+      "etag": "\"c98c82b0bf033cf094d7c3d0f2c62c7c\"",
+      "seconds": 78.053875,
+      "bitrate": 128000,
+      "timing_sha256": "42c65471098bab8dae3ea8ae44d4dbab6c79cccac0859dd8d8490d92ec0f453a",
+      "timing_bytes": 1969,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8928571428571428,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=49",
+      "verified_utc": "2026-10-26T15:57:15.995006+00:00"
+    },
+    "99": {
+      "sha256": "4c8b0843150baa4114e41e60eab29610f7a247e97dcafd6e657affc509e4db67",
+      "bytes": 609179,
+      "etag": "\"11cfece5822e9534b74c4f22673975ed\"",
+      "seconds": 38.060375,
+      "bitrate": 128000,
+      "timing_sha256": "b5afb235012d8f8ee5d542e5df3209ddcfa4422a61523b8f6ec82925f282f421",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8095238095238095,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=49",
+      "verified_utc": "2026-10-26T15:57:16.969809+00:00"
+    },
+    "100": {
+      "sha256": "46db7afbab1ee605c835d6c54609260c9166bb9c5811baa6fd8b4a4d3407bd04",
+      "bytes": 657243,
+      "etag": "\"935852d632a876dc01c0a61fcbddb946\"",
+      "seconds": 41.064438,
+      "bitrate": 128000,
+      "timing_sha256": "5d445a3c3e2ec0bc3ee34b641a1fbcd14d0d2f84a9e31ee633937735bade753b",
+      "timing_bytes": 2411,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.9194444444444444,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=49",
+      "verified_utc": "2026-10-26T15:57:17.935525+00:00"
+    },
+    "101": {
+      "sha256": "82efa175d1c09cf9ad80e74234a0b82a37746e4f2d066ad178cc0443a454fd3d",
+      "bytes": 577413,
+      "etag": "\"4b64b4261efc07000561390d50d733db\"",
+      "seconds": 36.075063,
+      "bitrate": 128000,
+      "timing_sha256": "9460168afe3a769037cc6733799a94af409a8a2c25a49a3993fd37d650bbf262",
+      "timing_bytes": 2520,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.8705357142857143,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=49",
+      "verified_utc": "2026-10-26T15:57:19.050883+00:00"
+    },
+    "102": {
+      "sha256": "37eb3e202b0f6c2996bbbe843dcfad3e98255e22fea9f9374cc09cd0125d09aa",
+      "bytes": 529349,
+      "etag": "\"3b471c009f99419e754bb10d93bd013e\"",
+      "seconds": 33.071,
+      "bitrate": 128000,
+      "timing_sha256": "bfc30cbcf8f4029a906ba9615f36022425b4db34178cb6e3e29985b2c59a4a8c",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.9226190476190477,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=49",
+      "verified_utc": "2026-10-26T15:57:20.043661+00:00"
+    },
+    "103": {
+      "sha256": "1294acde2e5846d0b1478a3f6e0ad4381d026ac338e76b6195f2f511aec2f4c9",
+      "bytes": 273136,
+      "etag": "\"57d99acdfdc7fd7653b9ee84752ac953\"",
+      "seconds": 17.057938,
+      "bitrate": 128000,
+      "timing_sha256": "1462c1d91bbeafa87231e1bf9c2fdc137b8d9fafd5886a4047660450bf41c622",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=49",
+      "verified_utc": "2026-10-26T15:57:21.070987+00:00"
+    },
+    "104": {
+      "sha256": "c7c285bfcf752e27d4ff66d8992c90b83e32d904b5c42d454c9a151ca7572f4c",
+      "bytes": 529348,
+      "etag": "\"2239af9fa35c7bcd206fb0b886378d61\"",
+      "seconds": 33.071,
+      "bitrate": 128000,
+      "timing_sha256": "1d39537d2324d701dd87cce0933db61defb38f2e6b98a4a796892b66ac4583a7",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.7574404761904762,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=49",
+      "verified_utc": "2026-10-26T15:57:22.020601+00:00"
+    },
+    "105": {
+      "sha256": "d0707cc1387e9dc385f90b4de1840de8f7a9b59a69c1673ff77198b0d90a1d2d",
+      "bytes": 385148,
+      "etag": "\"56a7520f96cc7a09a456e6fb53c1f1f1\"",
+      "seconds": 24.05875,
+      "bitrate": 128000,
+      "timing_sha256": "27b296508076f587ef3a242fc176ace9a885fffd87917a766fd62170155d1388",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=49",
+      "verified_utc": "2026-10-26T15:57:23.104297+00:00"
+    },
+    "106": {
+      "sha256": "3badf7c594bad524d99a71efb54445724dbffba7a012a9578d32a5eb8b73193d",
+      "bytes": 401449,
+      "etag": "\"b9215990b61979b4f024984ef4250f97\"",
+      "seconds": 25.0775,
+      "bitrate": 128000,
+      "timing_sha256": "cf2e456cd70d0f5040345ec21952dccdfabc3972ef5887cfebf2ed59f0446eca",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=49",
+      "verified_utc": "2026-10-26T15:57:24.069485+00:00"
+    },
+    "107": {
+      "sha256": "e18b8fa900c9e457ba4fdaac776650bfafb6c10e4a9831e9dbeb3250024c3cb3",
+      "bytes": 465398,
+      "etag": "\"ca5b85e39dfc47cf142a58935ced54f8\"",
+      "seconds": 29.07425,
+      "bitrate": 128000,
+      "timing_sha256": "dd64433ade65717866e818b60cf40b9b28355d5e9bfe3d4ca195422bed061c59",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6,
+        "control": 0.6833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=49",
+      "verified_utc": "2026-10-26T15:57:25.046241+00:00"
+    },
+    "108": {
+      "sha256": "1eb6a341c9587c0f007322f94d8ea30dd2309ae6a54931ac7a97f9e587877f1d",
+      "bytes": 241374,
+      "etag": "\"0d6fc27c3c5b58b450836d43603fb55e\"",
+      "seconds": 15.072625,
+      "bitrate": 128000,
+      "timing_sha256": "4211643301fda5e21c783754fd549a511bde20b56747e729669ceae92db35237",
+      "timing_bytes": 652,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=49",
+      "verified_utc": "2026-10-26T15:57:25.986452+00:00"
+    },
+    "109": {
+      "sha256": "438f8dd6ab503653d33116ac3dea2cecbadeab1b4ba594dfe83da3fdc2e05a97",
+      "bytes": 417335,
+      "etag": "\"fb1b3dabb187550ff1098a8b486a8e27\"",
+      "seconds": 26.070188,
+      "bitrate": 128000,
+      "timing_sha256": "8d41f67d71d33a71e901b9a93f51e7702195601ee3f4828bdf05a0133e2e35ca",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.75,
+        "control": 0.8166666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=49",
+      "verified_utc": "2026-10-26T15:57:26.938260+00:00"
+    },
+    "110": {
+      "sha256": "a061c41fef1442f408bec8747a9442c1f877dcb89a3bc0d8df1d15535d013b08",
+      "bytes": 385149,
+      "etag": "\"5f7eba57f94a459f7384a3ee4b33a74c\"",
+      "seconds": 24.05875,
+      "bitrate": 128000,
+      "timing_sha256": "488843173649b0b67fc826541e667e38e986606e45be9b1defb8fd233c56d501",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=49",
+      "verified_utc": "2026-10-26T15:57:27.881816+00:00"
+    },
+    "111": {
+      "sha256": "6001a6999801c6f5652cc8107f579143a1a40fd56cca346566f58be2dbd01ac2",
+      "bytes": 369267,
+      "etag": "\"85200fa4aab4ba95df64f2741eae3c58\"",
+      "seconds": 23.066063,
+      "bitrate": 128000,
+      "timing_sha256": "ddebfd912c28dbdd29e615f55a0fc79a065cc8716423af8e668b60a064debed7",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.8125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=49",
+      "verified_utc": "2026-10-26T15:57:28.868136+00:00"
+    },
+    "112": {
+      "sha256": "7ff22cb45e22e4254519d72ed0849ff9a6fd17eedb699f65b35837850ff04842",
+      "bytes": 241373,
+      "etag": "\"8f6c9462846986d2ef0e5ed35114249c\"",
+      "seconds": 15.072625,
+      "bitrate": 128000,
+      "timing_sha256": "25d0171d60e260753892dea1dddc3a94479b7b1026bb5592b7df819398afe38b",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=49",
+      "verified_utc": "2026-10-26T15:57:29.790578+00:00"
+    },
+    "113": {
+      "sha256": "0e665340c5c1ce2a8b2bf774ee4325aa756f9d76c2bfd66a293b0dd8de4591b8",
+      "bytes": 353385,
+      "etag": "\"6e8b3c062d38be92b9a2619c36e11c29\"",
+      "seconds": 22.073438,
+      "bitrate": 128000,
+      "timing_sha256": "2a512d542ebbda2f4446b253defc45756bf30a8156a8770ade1d28f42dc9e361",
+      "timing_bytes": 1138,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=49",
+      "verified_utc": "2026-10-26T15:57:30.719765+00:00"
+    },
+    "114": {
+      "sha256": "4a08bb30c9e0770bbbb60b9fff919bf8b5544bda0384a64143ba389a7166a516",
+      "bytes": 465396,
+      "etag": "\"bbc422a9eb9dc3351c545fc9ed2d333f\"",
+      "seconds": 29.07425,
+      "bitrate": 128000,
+      "timing_sha256": "119aed17ff2fec7b049ba2ff5e1e812f355d7b462591a711473eae672bf38ff5",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.825,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=49",
+      "verified_utc": "2026-10-26T15:57:31.826927+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

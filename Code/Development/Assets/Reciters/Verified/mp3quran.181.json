@@ -1,0 +1,2172 @@
+{
+  "source": {
+    "person_id": 181,
+    "id": "mp3quran.181",
+    "name": "Jamaan Alosaimi",
+    "moshaf_id": 181,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/",
+    "timing_id": 181,
+    "folder": "mp3quran-181"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "bb48c70599cefac100b9f7cc1c41f559cbc7a2661cd4288746f2c06fea2739dc",
+      "bytes": 545409,
+      "etag": "\"1dede157c3b0fbdb2d5f63fc14030a59\"",
+      "seconds": 44.878333,
+      "bitrate": 96000,
+      "timing_sha256": "1f9cd0cb5554f6a353a99d56729f1e2bca349280167f07134731271e8e52ca54",
+      "timing_bytes": 1598,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.16666666666666666,
+        "control": 0.041666666666666664,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=181",
+      "verified_utc": "2026-10-26T20:12:06.848168+00:00"
+    },
+    "2": {
+      "sha256": "f6ed569a29595bb06753e2ea856b5b18d38aa483b481c7e95b2474f50efb6293",
+      "bytes": 77246040,
+      "etag": "\"f9f6f63bf2e7aec06271b142c62799f2\"",
+      "seconds": 6436.597589,
+      "bitrate": 96000,
+      "timing_sha256": "ecb3cfb595e65db204a93f9abf2ebed496caa35599b1f1782c31a015cd75e46b",
+      "timing_bytes": 72050,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9333333333333333,
+        "control": 0.3078947368421053,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=181",
+      "verified_utc": "2026-10-26T20:12:22.505674+00:00"
+    },
+    "3": {
+      "sha256": "1b07d78e20ee050e708f6b8fb5cc4a450ad264f33224636f0218a9a2a16a0849",
+      "bytes": 45244261,
+      "etag": "\"b96857d614cef2786fa1213d44564377\"",
+      "seconds": 3769.782833,
+      "bitrate": 96000,
+      "timing_sha256": "77350a6fabdfaac6668660c87f6fbb00c5804aec145c0020ce72eb1d35dd7d3f",
+      "timing_bytes": 50205,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9899497487437185,
+        "control": 0.39321608040201006,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=181",
+      "verified_utc": "2026-10-26T20:12:34.108761+00:00"
+    },
+    "4": {
+      "sha256": "eee7c334072ba312747754e440640397b5b212bcdff643a570e44b7157015c5b",
+      "bytes": 48546348,
+      "etag": "\"cf30608644b921ac7e9fa50655662e6b\"",
+      "seconds": 4044.956756,
+      "bitrate": 96000,
+      "timing_sha256": "e525caf08ec0576b0a5dc1f48a3f5c7af450d1d26682caec2566a0f0bd22abbd",
+      "timing_bytes": 44330,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.7485714285714286,
+        "control": 0.2785714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=181",
+      "verified_utc": "2026-10-26T20:12:47.030771+00:00"
+    },
+    "5": {
+      "sha256": "21aab2ab0cde2a71a777a7ffb36eff5e1c38c2398a1fe0b09bbe47f407fd926d",
+      "bytes": 35144907,
+      "etag": "\"45f482278c634cab81dd202ea6d1e17f\"",
+      "seconds": 2928.169833,
+      "bitrate": 96000,
+      "timing_sha256": "71aa408465a22785b4c5c4b54a0043a60df611e1bbab3535c4048af506e69ab1",
+      "timing_bytes": 30262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9663865546218487,
+        "control": 0.2184873949579832,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=181",
+      "verified_utc": "2026-10-26T20:12:56.672590+00:00"
+    },
+    "6": {
+      "sha256": "34e855ff3cbf1f5e02cc2974bcbc17ba7a8ea06c2136cf0d1cc1b8c57b5589ba",
+      "bytes": 40247873,
+      "etag": "\"f6b9da7fb119d5333a0c051acd070242\"",
+      "seconds": 3353.417167,
+      "bitrate": 96000,
+      "timing_sha256": "e45ea5944339bd80288a84b8695ab19bdd2cd6b19a97026f1a4cc38509618a5c",
+      "timing_bytes": 41497,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9024390243902439,
+        "control": 0.24390243902439024,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=181",
+      "verified_utc": "2026-10-26T20:13:08.317939+00:00"
+    },
+    "7": {
+      "sha256": "58a385feb2c46432457aefdaf1e339254ebd86ea125474f2e1a8a0db00380f06",
+      "bytes": 48547602,
+      "etag": "\"da2af95392d30086de53b8f402cc3cb6\"",
+      "seconds": 4045.061256,
+      "bitrate": 96000,
+      "timing_sha256": "d9e504120fb7e3090c0a3da8c4bc08690d1d88514eaf30722124a6b6680cd576",
+      "timing_bytes": 51400,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9170731707317074,
+        "control": 0.2597560975609756,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=181",
+      "verified_utc": "2026-10-26T20:13:20.546546+00:00"
+    },
+    "8": {
+      "sha256": "8a1773af204081b08cde580799ad10138038e96a0ee89a4f2dea2f901b5d4231",
+      "bytes": 16537048,
+      "etag": "\"7990e2761e4071b290ea05d3c6223d68\"",
+      "seconds": 1377.515089,
+      "bitrate": 96000,
+      "timing_sha256": "b429e19b76909e1c05c8218718ae740e52df457ed25d98ea68fdb0147d794077",
+      "timing_bytes": 19035,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.34121621621621623,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=181",
+      "verified_utc": "2026-10-26T20:13:25.479468+00:00"
+    },
+    "9": {
+      "sha256": "ecd19d1f35381f7756ed216e7de3e574e3f7ce1b4eb8ba6227a4678f398b04a9",
+      "bytes": 31976044,
+      "etag": "\"6f18e34ef7c52db7220c178702565046\"",
+      "seconds": 2664.098,
+      "bitrate": 96000,
+      "timing_sha256": "938bb040aef8e1fcf77db72faedc2537ee0d09f6d39f0c7775d3ef3b438bc7a4",
+      "timing_bytes": 32552,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.90625,
+        "control": 0.259765625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=181",
+      "verified_utc": "2026-10-26T20:13:34.164029+00:00"
+    },
+    "10": {
+      "sha256": "a3fb92ccddb26f7cfffe61ffb7b012f4b57cf195dbcdcf52908aa3f006b9ee30",
+      "bytes": 24455282,
+      "etag": "\"36bb103152dddb93fa61a5051144d28d\"",
+      "seconds": 2037.368167,
+      "bitrate": 96000,
+      "timing_sha256": "15cf83ff74c9603fc02d17f65eceb49edf232ac4db4eb95d45c250657e21afd1",
+      "timing_bytes": 27233,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9444444444444444,
+        "control": 0.3888888888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=181",
+      "verified_utc": "2026-10-26T20:13:41.518280+00:00"
+    },
+    "11": {
+      "sha256": "01b6cdd270432749bc6158dd0ea07c72cd6147ae684370883686f1ecde164662",
+      "bytes": 26349890,
+      "etag": "\"68202b72657d1d83198d6d39745dd010\"",
+      "seconds": 2195.252256,
+      "bitrate": 96000,
+      "timing_sha256": "8332cc4a22ecc937d93183282c768301ed2077f8fb17185592cbfa611d78afb2",
+      "timing_bytes": 30681,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9262295081967213,
+        "control": 0.32172131147540983,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=181",
+      "verified_utc": "2026-10-26T20:13:48.423717+00:00"
+    },
+    "12": {
+      "sha256": "3f0e03e5e95217a76fafb6545b26d379073191b6d1d3dfba5ad5fe568d3fa200",
+      "bytes": 26810064,
+      "etag": "\"f59b5e35f4dbbb0637d99aad9dcf1bd5\"",
+      "seconds": 2233.6,
+      "bitrate": 96000,
+      "timing_sha256": "481fdd5f45e19068781dd78c05d446a7fd953e13a202de4be11692a96e9a23c9",
+      "timing_bytes": 27773,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.8909090909090909,
+        "control": 0.2863636363636364,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=181",
+      "verified_utc": "2026-10-26T20:13:54.679271+00:00"
+    },
+    "13": {
+      "sha256": "73ae051beb0bf658b8724e108502a0995ae0603f53872fba79129ef1f7bb3d95",
+      "bytes": 10946007,
+      "etag": "\"ac691c1067889526699028f12cc1fb4b\"",
+      "seconds": 911.595089,
+      "bitrate": 96000,
+      "timing_sha256": "7d763b75f69b1493f07b2e232f3794fa41c21ff5cd47a7af88729fbf8ed005bb",
+      "timing_bytes": 10732,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9285714285714286,
+        "control": 0.3273809523809524,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=181",
+      "verified_utc": "2026-10-26T20:13:57.906921+00:00"
+    },
+    "14": {
+      "sha256": "23054792308da64cca30098c2a5cb8b525a18e3e168e78edf7e40a6b30f4347f",
+      "bytes": 12918670,
+      "etag": "\"7f4e3c420ab28901bec080653489f793\"",
+      "seconds": 1075.983667,
+      "bitrate": 96000,
+      "timing_sha256": "73607fcc598b24d4356ef8c446b3cce8342fa693750c57ef45f1f6bba6a192cf",
+      "timing_bytes": 13147,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8627450980392157,
+        "control": 0.39215686274509803,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=181",
+      "verified_utc": "2026-10-26T20:14:01.823443+00:00"
+    },
+    "15": {
+      "sha256": "a66bda35b7e93b94fb28e4aa30bdb9be54c4d21285a515ef8f25acfcb6032f7a",
+      "bytes": 9276783,
+      "etag": "\"c64b8ab2712db02e30f4d49e833b9794\"",
+      "seconds": 772.493089,
+      "bitrate": 96000,
+      "timing_sha256": "3e8c75491ebf7c98605cfb081c59d89c1e0266d03e4e920669c0ee1289af5d01",
+      "timing_bytes": 23992,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.7959183673469388,
+        "control": 0.35459183673469385,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=181",
+      "verified_utc": "2026-10-26T20:14:04.890508+00:00"
+    },
+    "16": {
+      "sha256": "4ce8747d4a711be792c5a21033edc03b22e44ed4af864c58106e41db34a39469",
+      "bytes": 24616094,
+      "etag": "\"b7e024d9f1d4c50a324331f1819abf92\"",
+      "seconds": 2050.769,
+      "bitrate": 96000,
+      "timing_sha256": "b1f90371147830df5dfc084ced5841985f79907b760598b2fb3753232f8192e4",
+      "timing_bytes": 31822,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.952755905511811,
+        "control": 0.5118110236220472,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=181",
+      "verified_utc": "2026-10-26T20:14:10.895827+00:00"
+    },
+    "17": {
+      "sha256": "b27cd97f24075cc43f4776090c9ffb527ed762c1e18f7b54b4010a8dbca8245d",
+      "bytes": 20235986,
+      "etag": "\"41791beeef19ed034730a150cf78620d\"",
+      "seconds": 1685.76,
+      "bitrate": 96000,
+      "timing_sha256": "a7c3d80c301a5335a05f3d241cc5bbad9a46a499633bbf99312552ed0c347aa4",
+      "timing_bytes": 27951,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.8636363636363636,
+        "control": 0.41363636363636364,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=181",
+      "verified_utc": "2026-10-26T20:14:16.631902+00:00"
+    },
+    "18": {
+      "sha256": "cb21ba5dbb10d50c42d8bd89306368887b0c52cb210d46a2000944f3298a8637",
+      "bytes": 19510931,
+      "etag": "\"6eeeece4c5cf3f97edaabc38c66bfa32\"",
+      "seconds": 1625.338756,
+      "bitrate": 96000,
+      "timing_sha256": "9cf68ac70f89989dca56258345791c6b6c1a9cbe7c24576ca7c1d6267eb72365",
+      "timing_bytes": 27525,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.908256880733945,
+        "control": 0.35550458715596334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=181",
+      "verified_utc": "2026-10-26T20:14:21.995348+00:00"
+    },
+    "19": {
+      "sha256": "deece9016df99aa7acc2d23e965bb77d4a966e52f3a92be987807d3d6b48e000",
+      "bytes": 13820834,
+      "etag": "\"901dd8ef2f2dfe3eb8886933bd51beb6\"",
+      "seconds": 1151.164089,
+      "bitrate": 96000,
+      "timing_sha256": "6a1e388303939ee2e13d5bcc9952fa93b1385d874ced4c88fdb0a04c475e32ad",
+      "timing_bytes": 24405,
+      "timing_rejected": "Last timing does not fit recording length: gap=99.284s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=181",
+      "verified_utc": "2026-10-26T20:14:25.981512+00:00"
+    },
+    "20": {
+      "sha256": "d56ccd1921d12eb4c263447e2e58cd0eaec60107d0fedb59cb49626e66609a98",
+      "bytes": 15972488,
+      "etag": "\"8bba401e576c67b3b83955a7ea8a32a7\"",
+      "seconds": 1330.468589,
+      "bitrate": 96000,
+      "timing_sha256": "6cdb0a2366d3d5996386fd08cd854fab6c716d8cb04f3e52db0c046aadb3a854",
+      "timing_bytes": 33261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.7313432835820896,
+        "control": 0.3675373134328358,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=181",
+      "verified_utc": "2026-10-26T20:14:30.713956+00:00"
+    },
+    "21": {
+      "sha256": "22525b5e48ec1d5af1a435e495e36f6281c8e30ca49e4139f8dd17758fbf0a50",
+      "bytes": 15693191,
+      "etag": "\"96bbf1eef78fe22755bcbaff6e91be0e\"",
+      "seconds": 1307.1935,
+      "bitrate": 96000,
+      "timing_sha256": "e1188199498c5e15b7804f642fa6f613aa2a3c619cffd4b2582355b360bab82c",
+      "timing_bytes": 27781,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.8468468468468469,
+        "control": 0.33333333333333337,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=181",
+      "verified_utc": "2026-10-26T20:14:37.729696+00:00"
+    },
+    "22": {
+      "sha256": "e0e57ef82faf2bde5f82423c3c2a67c15a28486af1130c6c1e2a42a0bb43003c",
+      "bytes": 15959950,
+      "etag": "\"9903db6ce4f942ca2398cc6a30f6c3ea\"",
+      "seconds": 1329.423667,
+      "bitrate": 96000,
+      "timing_sha256": "a84e4f445183ec78a7e91819cac781aad27445b81e6f6fd9fc62df50ea759b2e",
+      "timing_bytes": 19451,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.8701298701298701,
+        "control": 0.2012987012987013,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=181",
+      "verified_utc": "2026-10-26T20:14:42.222544+00:00"
+    },
+    "23": {
+      "sha256": "474f01e2c13b02979eced9a380541d99e68923b81957f31b2899496ab35f6146",
+      "bytes": 14836166,
+      "etag": "\"5d84a0573f555e9a7f31fbd9cbe0a011\"",
+      "seconds": 1235.774667,
+      "bitrate": 96000,
+      "timing_sha256": "6fc05d1ce2642266495664123081bbe80454dcf3eb7f55618b009ca82fda0fa3",
+      "timing_bytes": 28791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.8632478632478633,
+        "control": 0.3247863247863248,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=181",
+      "verified_utc": "2026-10-26T20:14:46.673996+00:00"
+    },
+    "24": {
+      "sha256": "e86843e71653fc79cb22c9804f2b5d051e81c58f79d63216472f6dd40164b1b5",
+      "bytes": 15572501,
+      "etag": "\"67d9b276a0bea6efe87e6428d87b6a99\"",
+      "seconds": 1297.136333,
+      "bitrate": 96000,
+      "timing_sha256": "e999d45727573185374173b5a82ff1adfaa5763442aeb94114df1185ec927cad",
+      "timing_bytes": 15966,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.8571428571428571,
+        "control": 0.2976190476190476,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=181",
+      "verified_utc": "2026-10-26T20:14:50.832383+00:00"
+    },
+    "25": {
+      "sha256": "bffa5c55feed65b8cba61d1fc349356f0aab30006a19bbac4ee976331d47ae39",
+      "bytes": 12422137,
+      "etag": "\"452366e53b1d62a81ec1430bea1e7d74\"",
+      "seconds": 1034.605756,
+      "bitrate": 96000,
+      "timing_sha256": "184b5fbaa18b55f6c0167a91276cf5111c681304609f806fbeb1a80f354ad74d",
+      "timing_bytes": 19225,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.6447368421052632,
+        "control": 0.3355263157894737,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=181",
+      "verified_utc": "2026-10-26T20:14:55.147583+00:00"
+    },
+    "26": {
+      "sha256": "9b68163a76ff088a2d2ae45d9509fb75c4131e285d0a74ff766f4dbe355aa9bb",
+      "bytes": 16738300,
+      "etag": "\"5f05c6152f5b1cc6b359a2c781a559e3\"",
+      "seconds": 1394.285756,
+      "bitrate": 96000,
+      "timing_sha256": "a243d072f1a8211340e2414e3d85f3df300fc1df9f05269130f0bd92648518a6",
+      "timing_bytes": 54437,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.7920353982300885,
+        "control": 0.39601769911504425,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=181",
+      "verified_utc": "2026-10-26T20:15:04.607359+00:00"
+    },
+    "27": {
+      "sha256": "7737d49f4481e30119eb21b7d8455b88ec64f92b6ecde208f319f8a9d8132cf7",
+      "bytes": 14670337,
+      "etag": "\"043e62b66b4577264854fd8a3d40ab35\"",
+      "seconds": 1221.955922,
+      "bitrate": 96000,
+      "timing_sha256": "5fe9b8dc52cec551e0c0d7605b49f6c412b4ca07957a5e17cba2b94e35247e1a",
+      "timing_bytes": 23258,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.7717391304347826,
+        "control": 0.32065217391304346,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=181",
+      "verified_utc": "2026-10-26T20:15:09.420884+00:00"
+    },
+    "28": {
+      "sha256": "015d9d1b663788019ffa4377d6ef7058f92fef778f82e7a9b79c83f78ae68bfd",
+      "bytes": 16257434,
+      "etag": "\"7aa993b38b2d2c3c973828b70b9493d2\"",
+      "seconds": 1354.213922,
+      "bitrate": 96000,
+      "timing_sha256": "cdcbd946d22fe82b2dc822bde541db2a69e7ede56ed1a81629a77e958fc61018",
+      "timing_bytes": 21958,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9195402298850575,
+        "control": 0.3045977011494253,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=181",
+      "verified_utc": "2026-10-26T20:15:14.750280+00:00"
+    },
+    "29": {
+      "sha256": "185318cdbb51d8e2a4f401f7a0dbe49d4ebf5ee88d5eca187b081197dc4f81ac",
+      "bytes": 12767582,
+      "etag": "\"90193354ee8dc3c552e76d9bda959469\"",
+      "seconds": 1063.392667,
+      "bitrate": 96000,
+      "timing_sha256": "26ed70250d6529836850270b010c8ce4ecd89d42a0395172a34193690a03086d",
+      "timing_bytes": 17088,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.8529411764705882,
+        "control": 0.35294117647058826,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=181",
+      "verified_utc": "2026-10-26T20:15:20.283086+00:00"
+    },
+    "30": {
+      "sha256": "18f3369824e2afecf3b6d127f6f73afafa938cb66ce3925f58217fda7fcaddcb",
+      "bytes": 10488970,
+      "etag": "\"bfda23c1b3191670056850145b25d9a0\"",
+      "seconds": 873.508589,
+      "bitrate": 96000,
+      "timing_sha256": "7d5f1e4c84671c090e788eeda34261d7d3e8a216cb89b0a4c01ac6820c0d578c",
+      "timing_bytes": 14816,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9491525423728814,
+        "control": 0.3898305084745763,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=181",
+      "verified_utc": "2026-10-26T20:15:24.950315+00:00"
+    },
+    "31": {
+      "sha256": "f694320782e7b90d954ebcbc0174b47743ec02de7bac8c421163ff8cfafb3dbb",
+      "bytes": 6832661,
+      "etag": "\"2f345f2746cc810d3c196efc78496736\"",
+      "seconds": 568.816333,
+      "bitrate": 96000,
+      "timing_sha256": "a98ad1dcefd20b680da675fdb0d9b52f0956a4cd6d4672d63ee12f2b1678d479",
+      "timing_bytes": 8476,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.3712121212121212,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=181",
+      "verified_utc": "2026-10-26T20:15:28.359176+00:00"
+    },
+    "32": {
+      "sha256": "072a5ba11f2dd79f3f6efce762d59e425a003253ce6609b2d7ef9d18ee90b315",
+      "bytes": 6146794,
+      "etag": "\"2ac0e8dd94a06c71818767d2af0e6f93\"",
+      "seconds": 511.660422,
+      "bitrate": 96000,
+      "timing_sha256": "f74a3d3a3a24a35098a5c8f9628f14e2cc15726900914ca4d7d0655cadd6bff1",
+      "timing_bytes": 7316,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.896551724137931,
+        "control": 0.3017241379310345,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=181",
+      "verified_utc": "2026-10-26T20:15:31.799344+00:00"
+    },
+    "33": {
+      "sha256": "198c89328f85bfb1b26bd14a5d0b7477c3b17854277f571d1d5c174911160a91",
+      "bytes": 17176527,
+      "etag": "\"24b6ab41b9998f658985c51bce9c3ce7\"",
+      "seconds": 1430.804922,
+      "bitrate": 96000,
+      "timing_sha256": "182de0193aa249bd5b71283da5f466b800b49a698ff9c2d081aaeddb37fe7048",
+      "timing_bytes": 18263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.8333333333333334,
+        "control": 0.2951388888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=181",
+      "verified_utc": "2026-10-26T20:15:39.219317+00:00"
+    },
+    "34": {
+      "sha256": "1e2b75d67b3013a229d5994fcd9b1a5350b8f8646d43d0d38c3e4014b68e56f8",
+      "bytes": 10203710,
+      "etag": "\"4a4572f4c4333e1d123a347b6a7cbdd6\"",
+      "seconds": 849.737167,
+      "bitrate": 96000,
+      "timing_sha256": "4f6abe5c06cb53852e22940746dc169ea4b67ca53eaa26f046ad2a7a76b80699",
+      "timing_bytes": 13390,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9056603773584906,
+        "control": 0.36792452830188677,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=181",
+      "verified_utc": "2026-10-26T20:15:44.981305+00:00"
+    },
+    "35": {
+      "sha256": "6266bab27145484b2a3695a6f9883996c0361e042110ae5655abe8e455b579bc",
+      "bytes": 9552947,
+      "etag": "\"8e1c9606957dcde66c166c09e83fabc9\"",
+      "seconds": 795.506922,
+      "bitrate": 96000,
+      "timing_sha256": "c719c5ada025fa490eaa8e61d004b39f593f9583ac4f12d18b26f82ceb700460",
+      "timing_bytes": 11079,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.8181818181818182,
+        "control": 0.32954545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=181",
+      "verified_utc": "2026-10-26T20:15:49.856713+00:00"
+    },
+    "36": {
+      "sha256": "a2a0e03c5e122d39d8087a9864eb67fa28f7a212a04d6802971cb93555a3f02e",
+      "bytes": 9178667,
+      "etag": "\"136fa25e672505c38c468e293cd2f6fe\"",
+      "seconds": 764.316756,
+      "bitrate": 96000,
+      "timing_sha256": "165e2a014aa3310e89c2878ec4947aaf56f654d0410eb8b5eac11227756cd01a",
+      "timing_bytes": 20587,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9390243902439024,
+        "control": 0.3201219512195122,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=181",
+      "verified_utc": "2026-10-26T20:15:54.630366+00:00"
+    },
+    "37": {
+      "sha256": "230ce9d29c58e85592ffa3bc5cd93a8b49db1fb41f4eb03a0755733024fc424e",
+      "bytes": 12798300,
+      "etag": "\"88bbb09d22511e9efbe8c62bc5b07798\"",
+      "seconds": 1065.952667,
+      "bitrate": 96000,
+      "timing_sha256": "f9ec283048d22054906a5aa5ad01a41b92a41003c998e75ff10ba8addf3d2550",
+      "timing_bytes": 42985,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.7734806629834254,
+        "control": 0.3756906077348066,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=181",
+      "verified_utc": "2026-10-26T20:16:00.104869+00:00"
+    },
+    "38": {
+      "sha256": "b400c8195da02fcfa6d2234155437c656b65738937ce98434c169ad1c5947540",
+      "bytes": 9660465,
+      "etag": "\"e53e41b11eae1ef7c2381fc4613d7b05\"",
+      "seconds": 804.466922,
+      "bitrate": 96000,
+      "timing_sha256": "13db89996a3ff66fdbe8f43166fbc98eb01506345f68093089bf0bdfdc6e422c",
+      "timing_bytes": 21351,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9655172413793104,
+        "control": 0.37931034482758624,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=181",
+      "verified_utc": "2026-10-26T20:16:04.319229+00:00"
+    },
+    "39": {
+      "sha256": "840b5cead9597391003fcc77f562c4b3041ef7ead62fab78c45838d34aed53b9",
+      "bytes": 23184480,
+      "etag": "\"047caccea4823438a26b6a55b30fd715\"",
+      "seconds": 1931.467756,
+      "bitrate": 96000,
+      "timing_sha256": "026f6f88357957389912816845625d82c9320a0bd6545577d041c27221a01d85",
+      "timing_bytes": 18586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9054054054054054,
+        "control": 0.3783783783783784,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=181",
+      "verified_utc": "2026-10-26T20:16:11.904876+00:00"
+    },
+    "40": {
+      "sha256": "214d41297084467dbaca2b3e1e1dfed8329b8bfa9f769343c160ecc0444af21e",
+      "bytes": 15815126,
+      "etag": "\"59f835f45d3f71e92d6c061c9cc46a96\"",
+      "seconds": 1317.355089,
+      "bitrate": 96000,
+      "timing_sha256": "c13ce6fbcea6d49f19c42a5c6ff93fe6827c1aa0e6829db8508af4d1b70ef4d0",
+      "timing_bytes": 21483,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9285714285714286,
+        "control": 0.3273809523809524,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=181",
+      "verified_utc": "2026-10-26T20:16:17.877807+00:00"
+    },
+    "41": {
+      "sha256": "02efef9cbe69783e7e9214dfb9fa5fb8bf48147e3400bfdf6eb94b7e80bff962",
+      "bytes": 11304304,
+      "etag": "\"b6b10112fe815c7bb0ea71d0d5e6feeb\"",
+      "seconds": 941.453089,
+      "bitrate": 96000,
+      "timing_sha256": "4a98ba5006c38dc3482ad93aba3acb139dc6f72161e14671c543e58bcc098fa4",
+      "timing_bytes": 13558,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9056603773584906,
+        "control": 0.35377358490566035,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=181",
+      "verified_utc": "2026-10-26T20:16:23.973717+00:00"
+    },
+    "42": {
+      "sha256": "30474fd30914d53e6d0b0d618c292fe1ee855d04445e3736739be2c9c9ddbc46",
+      "bytes": 9967671,
+      "etag": "\"3219aeb0a6b5d70e19c2dc6965d6435b\"",
+      "seconds": 830.066922,
+      "bitrate": 96000,
+      "timing_sha256": "b1bd0e202588d4cd9086f6d8370d0e96489a99a3ea33720e19f5e5fe096a51c5",
+      "timing_bytes": 13224,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9038461538461539,
+        "control": 0.21634615384615385,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=181",
+      "verified_utc": "2026-10-26T20:16:28.106055+00:00"
+    },
+    "43": {
+      "sha256": "dca660c4ddf309a2823e17184a9f628732592ec605e0c3664bfe6168806940e5",
+      "bytes": 10218448,
+      "etag": "\"0ccd37875f53dcf5842a56e8703f1039\"",
+      "seconds": 850.964922,
+      "bitrate": 96000,
+      "timing_sha256": "897c3dbd6088f15d3a30b0ccfe995d849889a16eac518ed5bf01943146938421",
+      "timing_bytes": 22236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.75,
+        "control": 0.18181818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=181",
+      "verified_utc": "2026-10-26T20:16:32.184718+00:00"
+    },
+    "44": {
+      "sha256": "323897c900d0ad081f53c87b7bc8ef38b5d37e472415d54c945842e6911b0bcc",
+      "bytes": 5511704,
+      "etag": "\"79a41d0490e85dd57b46673ddeb50852\"",
+      "seconds": 458.736333,
+      "bitrate": 96000,
+      "timing_sha256": "77acdae88715e8a02a841d1c1c7e99b32b91a7bae76be10ccc0d9608ae9664ad",
+      "timing_bytes": 14238,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.6551724137931034,
+        "control": 0.24137931034482757,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=181",
+      "verified_utc": "2026-10-26T20:16:35.329000+00:00"
+    },
+    "45": {
+      "sha256": "04fdf7ed187fa04cd7b3d5b013f0886c9e3472f9dcb590adda3fd6071cb8668a",
+      "bytes": 5496658,
+      "etag": "\"c789332ce8bbe46a252a51e8002dfce7\"",
+      "seconds": 457.482422,
+      "bitrate": 96000,
+      "timing_sha256": "9dfa4bc796dd6fdf5ceff41568d328cee653a65d0fa5d3edea6b177e88354425",
+      "timing_bytes": 9133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.8333333333333334,
+        "control": 0.2777777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=181",
+      "verified_utc": "2026-10-26T20:16:38.253722+00:00"
+    },
+    "46": {
+      "sha256": "c8eed7d19f1bd830c1745916e5fa2d21e23e0244b16896057dc5497534facc38",
+      "bytes": 7487500,
+      "etag": "\"21bad193b4648f1619ff7b064d887ae3\"",
+      "seconds": 623.386089,
+      "bitrate": 96000,
+      "timing_sha256": "2f3df41bef9ec26f635d8dea97f50852aa1773413ad1fe1886af8ba4898c6bb5",
+      "timing_bytes": 8685,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9117647058823529,
+        "control": 0.21323529411764708,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=181",
+      "verified_utc": "2026-10-26T20:16:41.626359+00:00"
+    },
+    "47": {
+      "sha256": "1fc7370f938981a70d46ea46684ca5e38e8c7b5b5bcbf94822c543aba27eb1b8",
+      "bytes": 6596934,
+      "etag": "\"e48521d235435c9b12485240f52dc4e4\"",
+      "seconds": 549.172256,
+      "bitrate": 96000,
+      "timing_sha256": "88ea54a3d45d81537aa37afd6eeee78fc47209b16f6ad2ac7f7cc94037aab6f5",
+      "timing_bytes": 9531,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.8648648648648649,
+        "control": 0.19594594594594594,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=181",
+      "verified_utc": "2026-10-26T20:16:43.699439+00:00"
+    },
+    "48": {
+      "sha256": "4e2c5e7eaa70a53f1589c47606f981c0044a85b6f5a3389739b4383e3553bfd5",
+      "bytes": 6275627,
+      "etag": "\"f7d6cf8d321d58354f4a2618a44c4a83\"",
+      "seconds": 522.396756,
+      "bitrate": 96000,
+      "timing_sha256": "e08abe6e895fb9dcb4704e7ab08c3a41520f368d33b133ea1d37aa9593ffa16f",
+      "timing_bytes": 7250,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.5714285714285714,
+        "control": 0.15178571428571427,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=181",
+      "verified_utc": "2026-10-26T20:16:45.417881+00:00"
+    },
+    "49": {
+      "sha256": "e6938cd9d01f9f6d467a85c05a7072749683328872da6398f76af5d6eaa55144",
+      "bytes": 3928998,
+      "etag": "\"84769c1e7b3e63291e56725814c8aaa9\"",
+      "seconds": 326.844089,
+      "bitrate": 96000,
+      "timing_sha256": "2681e44f877fd5e3769a08ed9d245c7270518a573a84dcc2d86171592d5808b0",
+      "timing_bytes": 4483,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.35294117647058826,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=181",
+      "verified_utc": "2026-10-26T20:16:46.875150+00:00"
+    },
+    "50": {
+      "sha256": "d5d4ab4d622e86fef3eb661038222925ebb16f4ea5b9206ac49d2deaca42bf36",
+      "bytes": 4697304,
+      "etag": "\"593424c1f3b897755dcb2fba08d79195\"",
+      "seconds": 390.870167,
+      "bitrate": 96000,
+      "timing_sha256": "abc5883d19fbe6caabb03f21337310d82e830e6d20d8acec2c324c644b79bf7f",
+      "timing_bytes": 11005,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9318181818181818,
+        "control": 0.3409090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=181",
+      "verified_utc": "2026-10-26T20:16:48.484045+00:00"
+    },
+    "51": {
+      "sha256": "f4e814ab079f514f90a47087e3802654e178fe03c8008d9656d827db5968aa64",
+      "bytes": 4331493,
+      "etag": "\"eb10ec8c2fbea3d5e7d5bea0a7adc181\"",
+      "seconds": 360.385333,
+      "bitrate": 96000,
+      "timing_sha256": "edcfc9436969378afc6fcf1c275b55207f1a02c4dc2851edb42e3f2eb08fb99c",
+      "timing_bytes": 14171,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.6949152542372882,
+        "control": 0.326271186440678,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=181",
+      "verified_utc": "2026-10-26T20:16:50.049197+00:00"
+    },
+    "52": {
+      "sha256": "3aea6919beb4184b2ba7775dfa035faa6e08d2994116491a5c9b2f6cf59034bc",
+      "bytes": 4040589,
+      "etag": "\"5bf1f03f476d2ef476f26d19ae87c0db\"",
+      "seconds": 336.143667,
+      "bitrate": 96000,
+      "timing_sha256": "e9b5fbc60d6d6cbc084e0ce768681e67186bfe7701749cffb320041e13570e5d",
+      "timing_bytes": 11770,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.6666666666666666,
+        "control": 0.2864583333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=181",
+      "verified_utc": "2026-10-26T20:16:51.716641+00:00"
+    },
+    "53": {
+      "sha256": "a29f79fb0b56231d8227975b2a931b1489cc3b0d3057bf0242940cdc9611c078",
+      "bytes": 4167232,
+      "etag": "\"c08eb6ce134bb429737ead2c93639a0b\"",
+      "seconds": 346.697167,
+      "bitrate": 96000,
+      "timing_sha256": "ea75c757d10b7c02d0ba952b2694d8038ff903dc1f9febb4e1c6e47ff18c3e1a",
+      "timing_bytes": 14474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.6721311475409836,
+        "control": 0.3483606557377049,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=181",
+      "verified_utc": "2026-10-26T20:16:53.479607+00:00"
+    },
+    "54": {
+      "sha256": "b580c81b8e89ce6f143fb9e7f77e517b79668309727791614fb0f0cedb87bf49",
+      "bytes": 4339014,
+      "etag": "\"e4e834adda478b37a4ccc9722d309871\"",
+      "seconds": 361.012256,
+      "bitrate": 96000,
+      "timing_sha256": "ce62d4bf89ef45747f66e5e0be2a95d8469433c4fba41f3e00fcae0b91d3cb41",
+      "timing_bytes": 13129,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.9814814814814815,
+        "control": 0.3842592592592593,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=181",
+      "verified_utc": "2026-10-26T20:16:55.707033+00:00"
+    },
+    "55": {
+      "sha256": "a66c827a60d3a68824bf9e2519725edfecd45ba43218c6f0669461480bc4b7c3",
+      "bytes": 6270927,
+      "etag": "\"ac6c6f01a3ad5a33a8abf1b581dd5671\"",
+      "seconds": 522.004922,
+      "bitrate": 96000,
+      "timing_sha256": "b2aa08ba686d1d635515ae62f9224a73dae22facf372911edd712efc72925e95",
+      "timing_bytes": 18282,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.8181818181818182,
+        "control": 0.39285714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=181",
+      "verified_utc": "2026-10-26T20:16:57.393086+00:00"
+    },
+    "56": {
+      "sha256": "ed53c3da260342710a609baaca0ba4dfebf3c27e80056352d9e049c65aa5f757",
+      "bytes": 6142719,
+      "etag": "\"0fa81e4cfcbff49521b76ed4eb0eaeae\"",
+      "seconds": 511.320833,
+      "bitrate": 96000,
+      "timing_sha256": "db615ead37e8b4eb20d39c61e0221331fd8e12c2fb21c973013b57b115f987ba",
+      "timing_bytes": 22472,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8105263157894737,
+        "control": 0.37105263157894736,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=181",
+      "verified_utc": "2026-10-26T20:16:59.124199+00:00"
+    },
+    "57": {
+      "sha256": "b8139858f532615b77c32010f70bf9076baacfa32517978c5d5e815a5e1b174b",
+      "bytes": 7132340,
+      "etag": "\"1c7f8042b70d447b7143f0f5a7f88245\"",
+      "seconds": 593.789422,
+      "bitrate": 96000,
+      "timing_sha256": "c6967216bdbcd8e8bd32dd192ab31592423fcfafbf98d99aea07694ceebb86d3",
+      "timing_bytes": 7262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=181",
+      "verified_utc": "2026-10-26T20:17:01.432744+00:00"
+    },
+    "58": {
+      "sha256": "c193f4bf0d40b55f6f456a717f9bc97dcc0d5165269ee8dead9e4bc0b32a185c",
+      "bytes": 5454342,
+      "etag": "\"1792f517a4f536eafa8e9cce9ca99f72\"",
+      "seconds": 453.955922,
+      "bitrate": 96000,
+      "timing_sha256": "6058d0e45c7979e7ddcb68cde01d61a68033a0ae15c2d4e8e7292c3811f8ed3a",
+      "timing_bytes": 5588,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=181",
+      "verified_utc": "2026-10-26T20:17:03.064185+00:00"
+    },
+    "59": {
+      "sha256": "915030e66b7ab298bf79bb4630425ba8f786aa822d0b75ad4b786a7b8c2b16a2",
+      "bytes": 5760911,
+      "etag": "\"768e19bb27f7117b5647f8c0684bb2e2\"",
+      "seconds": 479.503667,
+      "bitrate": 96000,
+      "timing_sha256": "acdf2361a564e1cf28a3af9783bc79911a906bf3f7a72ca3a0790edd83b1444f",
+      "timing_bytes": 6005,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 0.8260869565217391,
+        "control": 0.2608695652173913,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=181",
+      "verified_utc": "2026-10-26T20:17:04.819145+00:00"
+    },
+    "60": {
+      "sha256": "c5ba8af52a66b0ccf90325811fae715343104a7787975704c719b4d7d604cc35",
+      "bytes": 4380397,
+      "etag": "\"52c6f517f1e7d1bbbb7f162f18aae793\"",
+      "seconds": 364.460422,
+      "bitrate": 96000,
+      "timing_sha256": "56bbd64ff9b33e035b226cdbc8a06e5dcf296fbbc00817f035001b01b53eb193",
+      "timing_bytes": 3182,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.2708333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=181",
+      "verified_utc": "2026-10-26T20:17:06.725204+00:00"
+    },
+    "61": {
+      "sha256": "b1a732084d503ebb991a9c501eecb8dfe27a0bbf3420ee3fdf8835b10fe3e6c6",
+      "bytes": 3208642,
+      "etag": "\"f05b723ebb01a7adf4b6a072c27d2e5e\"",
+      "seconds": 266.814667,
+      "bitrate": 96000,
+      "timing_sha256": "4bb0019d1c6c0a7b1d122676f8db23ef20d242c7ba67d4cc0b17c1e5d3dda5e3",
+      "timing_bytes": 3451,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 0.7692307692307693,
+        "control": 0.17307692307692307,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=181",
+      "verified_utc": "2026-10-26T20:17:08.081533+00:00"
+    },
+    "62": {
+      "sha256": "38d9c5a36f31e577d66b72182d48544b925968c9d657892ec303281c857c70c4",
+      "bytes": 2565093,
+      "etag": "\"26e8d7a9afdd446965c340ae169839bc\"",
+      "seconds": 213.185333,
+      "bitrate": 96000,
+      "timing_sha256": "13ba96f397de9c8138566e90b14a05f5957fc95905c9ea2d76a05177641b6296",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=181",
+      "verified_utc": "2026-10-26T20:17:09.459960+00:00"
+    },
+    "63": {
+      "sha256": "81852df913b27ce907ee75339d127d34ddd82558a0b8dfcc8a45ff1c7eeeddc2",
+      "bytes": 3798910,
+      "etag": "\"1b92ff140c0c74913c199d2c0c2b6c4b\"",
+      "seconds": 316.003256,
+      "bitrate": 96000,
+      "timing_sha256": "5681c1ed2b3c2e04a0703834497fb1a4bda1752d8bf24639f034bd2b23ead676",
+      "timing_bytes": 2727,
+      "timing_rejected": "Last timing does not fit recording length: gap=84.183s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=181",
+      "verified_utc": "2026-10-26T20:17:10.967842+00:00"
+    },
+    "64": {
+      "sha256": "7732fe16162a3c08934a607783f978f0ae7bf45256d896a8c9bad4f55ab77f5e",
+      "bytes": 3011474,
+      "etag": "\"56dab5b4abbd9b5f2013cb988467fb80\"",
+      "seconds": 250.383667,
+      "bitrate": 96000,
+      "timing_sha256": "4102d35ac1b8c2af80a5e99595d33a87860365204ae6f363172dd6f44e2b5281",
+      "timing_bytes": 4488,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.3235294117647059,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=181",
+      "verified_utc": "2026-10-26T20:17:12.417437+00:00"
+    },
+    "65": {
+      "sha256": "854d977e6034780a238ce208eda04413688554a7bf593ed59df9f0582719e8c3",
+      "bytes": 3673205,
+      "etag": "\"cb0ea264d5909108f93fa76738c8a666\"",
+      "seconds": 305.528167,
+      "bitrate": 96000,
+      "timing_sha256": "d30cb62eb06402c3d771aa33dcfe0cd04a6c3877c68519f8df2bd80413611568",
+      "timing_bytes": 2989,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.8181818181818182,
+        "control": 0.38636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=181",
+      "verified_utc": "2026-10-26T20:17:13.915779+00:00"
+    },
+    "66": {
+      "sha256": "4fc03631750db2f97354ea12bc734f77d3133b935dd678f0ed296b87bc266477",
+      "bytes": 3497350,
+      "etag": "\"05c48481762f4c06e6be745345a7984a\"",
+      "seconds": 290.8735,
+      "bitrate": 96000,
+      "timing_sha256": "bca45e3a3a5a7defb262979b95ffbce4f96ab90cfcc10df3f1d8f8700efd237c",
+      "timing_bytes": 2985,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.18181818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=181",
+      "verified_utc": "2026-10-26T20:17:15.291225+00:00"
+    },
+    "67": {
+      "sha256": "f23e53718923d2476c4f2e1fb7e740a151b8d62c6e1dcbf67caa5fadb0a3dee3",
+      "bytes": 4394811,
+      "etag": "\"f5eb15ea2378f4c1a5cb94e226f7cacd\"",
+      "seconds": 365.662089,
+      "bitrate": 96000,
+      "timing_sha256": "9d87dfb7a24861bd6d7f2571b2b10526f34f93e8d6da02dbb705ecda1c6541eb",
+      "timing_bytes": 7291,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.25862068965517243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=181",
+      "verified_utc": "2026-10-26T20:17:16.708438+00:00"
+    },
+    "68": {
+      "sha256": "878d6c470b1ad04a7807a5236932407177320798985be2d94cd4500dda5537b4",
+      "bytes": 3731824,
+      "etag": "\"445df74fcaaa683c811eac61cffdbf81\"",
+      "seconds": 310.413089,
+      "bitrate": 96000,
+      "timing_sha256": "38f43e8e9e9f12a25dfb10f546f5f2460e565ad0eeed7e8da548a3b9e18ec8a5",
+      "timing_bytes": 12266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.6862745098039216,
+        "control": 0.3529411764705882,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=181",
+      "verified_utc": "2026-10-26T20:17:18.266307+00:00"
+    },
+    "69": {
+      "sha256": "6eeeac850c15805db8d06d98b18657e3c8a1428a67d48626ee76b6d210352edf",
+      "bytes": 5210146,
+      "etag": "\"133e5ae166455b3465b43bf206f80163\"",
+      "seconds": 433.6065,
+      "bitrate": 96000,
+      "timing_sha256": "36da322efbb27aeb9e39c5c62184594b4aa1ac09089933c4f48cb3a133b9c2e7",
+      "timing_bytes": 12079,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.7450980392156863,
+        "control": 0.3284313725490196,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=181",
+      "verified_utc": "2026-10-26T20:17:19.903979+00:00"
+    },
+    "70": {
+      "sha256": "f26b7f66f4436c390ce583d57d2a03b626be9a9bd4b142d9cf917e3f152aa5a1",
+      "bytes": 3747186,
+      "etag": "\"c8896382253d2892af2cc8388354d676\"",
+      "seconds": 311.693089,
+      "bitrate": 96000,
+      "timing_sha256": "e2dffe992cdc49e7815b6acbdc9708dc2cb0a97afd5cb9314115821a43d03cf4",
+      "timing_bytes": 10312,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.6976744186046512,
+        "control": 0.27325581395348836,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=181",
+      "verified_utc": "2026-10-26T20:17:21.261685+00:00"
+    },
+    "71": {
+      "sha256": "7cc8e355ef96df5c37cd1180d0547f7a688dc56c9af83a990a3e8ada04691fee",
+      "bytes": 3401423,
+      "etag": "\"5208988bc7d1c5d544af096478c340c6\"",
+      "seconds": 282.88,
+      "bitrate": 96000,
+      "timing_sha256": "3bfe943602d53f10f660182fde8edb4d0c5f9e2da981559c34e66fc1738ed2c7",
+      "timing_bytes": 6824,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.6296296296296297,
+        "control": 0.28703703703703703,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=181",
+      "verified_utc": "2026-10-26T20:17:22.584881+00:00"
+    },
+    "72": {
+      "sha256": "e27f415d83f62d0306b5de81eabc58a3cad80b4af3bc2aa284e1ebb197dfcf5c",
+      "bytes": 3717717,
+      "etag": "\"debe8a802b5fa705927341bb0e1e1ce1\"",
+      "seconds": 309.237589,
+      "bitrate": 96000,
+      "timing_sha256": "ec2298f147c692b16bf55e0d3aea46ebba0dcff78cd06c449ac3a98eb313d72b",
+      "timing_bytes": 7094,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.2222222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=181",
+      "verified_utc": "2026-10-26T20:17:24.081537+00:00"
+    },
+    "73": {
+      "sha256": "5119338c0a121c410790fa461a29c24258c4eb3251b33b7541308903365e6e7e",
+      "bytes": 2796122,
+      "etag": "\"2d80ecf0667f8253cd411252a3f3146a\"",
+      "seconds": 232.437589,
+      "bitrate": 96000,
+      "timing_sha256": "55b2ebbd294f377ed1f835b044d616d2a1dcd33931373725e6de86f1f60290ab",
+      "timing_bytes": 4761,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.7368421052631579,
+        "control": 0.35526315789473684,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=181",
+      "verified_utc": "2026-10-26T20:17:25.533613+00:00"
+    },
+    "74": {
+      "sha256": "06b06521640de720259726184a118766090f1c3885ee63b07fc1670df156428d",
+      "bytes": 3539046,
+      "etag": "\"e589071afdc209bb9e0531ab8848503c\"",
+      "seconds": 294.347756,
+      "bitrate": 96000,
+      "timing_sha256": "a0ba2ef823d4a712a9ecc540e0056617aa830c8a4569832534b443d0f18a65a6",
+      "timing_bytes": 12730,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.8181818181818182,
+        "control": 0.44999999999999996,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=181",
+      "verified_utc": "2026-10-26T20:17:27.555085+00:00"
+    },
+    "75": {
+      "sha256": "65d13a338fb2171f7753603950bd2ebbccba04e4a12e06d614f6905846422b59",
+      "bytes": 2453498,
+      "etag": "\"bfc7b239fac8fcc079c45248b6ea1f9d\"",
+      "seconds": 203.885756,
+      "bitrate": 96000,
+      "timing_sha256": "45574a0f65da38530f9f2418263bdf968adca835cc7d505a9c99732f35e94b47",
+      "timing_bytes": 9277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.7948717948717948,
+        "control": 0.48717948717948717,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=181",
+      "verified_utc": "2026-10-26T20:17:29.090189+00:00"
+    },
+    "76": {
+      "sha256": "c041a5e1fd4555a75b7f0b7b4c92c772dc559c6a7986a509ec753d02e8a0cf31",
+      "bytes": 3960656,
+      "etag": "\"16558dbf0c7f7a6fcf6cd589ca949f77\"",
+      "seconds": 329.482422,
+      "bitrate": 96000,
+      "timing_sha256": "d6e7780b5c171cba0641bce9dc81ba83b8612f1109a1f293863f99812d2a53ca",
+      "timing_bytes": 7437,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.5666666666666667,
+        "control": 0.31666666666666665,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=181",
+      "verified_utc": "2026-10-26T20:17:30.759496+00:00"
+    },
+    "77": {
+      "sha256": "a0bb00a9728a1bc5a6cb4f118e708547fa376715c3d2e5153457c478eab0ebaa",
+      "bytes": 3016490,
+      "etag": "\"707cb402530560a77cf522dbeb8bfcce\"",
+      "seconds": 250.801667,
+      "bitrate": 96000,
+      "timing_sha256": "38b1e2fec370d4546ccf7ef9eb63a207cc62ec048f966d497f6a2933f3df55e8",
+      "timing_bytes": 11567,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.8367346938775511,
+        "control": 0.4897959183673469,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=181",
+      "verified_utc": "2026-10-26T20:17:32.378784+00:00"
+    },
+    "78": {
+      "sha256": "c05ad637424ea5e1b9e3cc193d23f1ed0ae20d9e38376f4a68221c63da1c7341",
+      "bytes": 3223690,
+      "etag": "\"678ffac8831bcef4188f4a179b9efb2a\"",
+      "seconds": 268.068589,
+      "bitrate": 96000,
+      "timing_sha256": "e9fb41eb4e5b4b21c6092b644c3000d7a6de1295dd3b209cd647d762d2ef7c9c",
+      "timing_bytes": 9367,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.6410256410256411,
+        "control": 0.391025641025641,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=181",
+      "verified_utc": "2026-10-26T20:17:34.060932+00:00"
+    },
+    "79": {
+      "sha256": "23f33b7133a72974aef7591c14cb967c8242ec403d8dd3f0bcb2605bb16e4abe",
+      "bytes": 2751607,
+      "etag": "\"532f78304377ee46ab8c29eaa7108221\"",
+      "seconds": 228.728167,
+      "bitrate": 96000,
+      "timing_sha256": "7bd0e515e332860c2493d947441eb7602262937384ad9ce2b4fb77cefeb4a42d",
+      "timing_bytes": 10580,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.6888888888888889,
+        "control": 0.44999999999999996,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=181",
+      "verified_utc": "2026-10-26T20:17:36.364052+00:00"
+    },
+    "80": {
+      "sha256": "56e1d98b019c1e6ca1b0e83c653989897cd7e62882fccb1a5d54662425d0502a",
+      "bytes": 2385471,
+      "etag": "\"c73c2bfc50d14c329b4fcb8fb529213f\"",
+      "seconds": 198.217167,
+      "bitrate": 96000,
+      "timing_sha256": "cfac2bd0f98f9efdc2018316d2011f9edc7b6ca3e7ecfa5ea37c4ad886192640",
+      "timing_bytes": 9577,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.6829268292682927,
+        "control": 0.33536585365853655,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=181",
+      "verified_utc": "2026-10-26T20:17:38.428208+00:00"
+    },
+    "81": {
+      "sha256": "8103416c6c29e7bfedf053c9f9d3cb3a19b2d52cb90f3e3413ffc1ab0bd5241c",
+      "bytes": 1629072,
+      "etag": "\"b858177c35c9fe4a41741cd7cfbae2df\"",
+      "seconds": 135.183667,
+      "bitrate": 96000,
+      "timing_sha256": "dbb8e796ec671ebb22a1339a032f5db9818663f5bc2d94b1d24e4a5bc5c42c1f",
+      "timing_bytes": 6659,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8571428571428571,
+        "control": 0.42857142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=181",
+      "verified_utc": "2026-10-26T20:17:40.520979+00:00"
+    },
+    "82": {
+      "sha256": "eb1fa7a07c69e0319b6aeebd6131aee572808f3d8098aa3180908153e5e657c0",
+      "bytes": 1413406,
+      "etag": "\"32e1a9cb43f3d3fdd61ae9786142cfc4\"",
+      "seconds": 117.211422,
+      "bitrate": 96000,
+      "timing_sha256": "27edaf8ffd5da02c45e6bf2274235eca0ac4141b590a2a845c6a26376c926abb",
+      "timing_bytes": 4460,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.3333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=181",
+      "verified_utc": "2026-10-26T20:17:42.483668+00:00"
+    },
+    "83": {
+      "sha256": "777a5273d022a5391ff41e6dadf5cb4cdcbdad823a6e0a20aabe6097624c9c47",
+      "bytes": 2510552,
+      "etag": "\"86b8a31909e158f06ea50b8c16b47882\"",
+      "seconds": 208.64,
+      "bitrate": 96000,
+      "timing_sha256": "977a0393b7a203e8962d3ecc16c9c6d62c5b77719a4c5effc14ec464168f5eb6",
+      "timing_bytes": 8278,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9142857142857143,
+        "control": 0.36428571428571427,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=181",
+      "verified_utc": "2026-10-26T20:17:46.167781+00:00"
+    },
+    "84": {
+      "sha256": "760fb93e0a2e3f25730a4e9053eb6b0c5e038b8e72ae1544d7f3ba2e0211d03a",
+      "bytes": 1609326,
+      "etag": "\"62571bf686b0dfa32b77fe1c294c8c69\"",
+      "seconds": 133.538,
+      "bitrate": 96000,
+      "timing_sha256": "998d1f0d073d46b39fee5af91a4df118fdeeb8efbfa0d1a645b407d09640f182",
+      "timing_bytes": 5756,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9166666666666666,
+        "control": 0.5104166666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=181",
+      "verified_utc": "2026-10-26T20:17:48.136967+00:00"
+    },
+    "85": {
+      "sha256": "bf55c9ac345c0c24b9a3afd8af6b66c870c15bf5ad485cecaf1665fb71adf369",
+      "bytes": 1675778,
+      "etag": "\"b0456c1f50288853c46bfe9c00d6505c\"",
+      "seconds": 139.075922,
+      "bitrate": 96000,
+      "timing_sha256": "1004baf95289b5483b42e5bf3f6efc7b166945b9fbde24bff0cd1ef335a2691d",
+      "timing_bytes": 5170,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.7142857142857143,
+        "control": 0.2738095238095238,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=181",
+      "verified_utc": "2026-10-26T20:17:50.258584+00:00"
+    },
+    "86": {
+      "sha256": "86bce9951161e75ed9a542d94a274c0617dd773f573e11f3df1bfce6fc8816ba",
+      "bytes": 1163569,
+      "etag": "\"d4d436bb3def02e771c2e427e5748b7d\"",
+      "seconds": 96.391833,
+      "bitrate": 96000,
+      "timing_sha256": "a5a2e741cf17a31880eee0be4fd17034667c445e01618df3690078bfb1d11a7a",
+      "timing_bytes": 3852,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.6875,
+        "control": 0.40625,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=181",
+      "verified_utc": "2026-10-26T20:17:51.715389+00:00"
+    },
+    "87": {
+      "sha256": "add4af71f19c8ca664d1ecc0d09a6ca330ae16bcf3d03e78fddc8bc1e4e51929",
+      "bytes": 1094605,
+      "etag": "\"57be2b0aca8a8523ccbc9b675d054ec0\"",
+      "seconds": 90.644922,
+      "bitrate": 96000,
+      "timing_sha256": "eed475e0b9e222e8a35ad6200da857faab9d2bfa66343a0e955af762c22062ee",
+      "timing_bytes": 4231,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.6111111111111112,
+        "control": 0.3888888888888889,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=181",
+      "verified_utc": "2026-10-26T20:17:53.083299+00:00"
+    },
+    "88": {
+      "sha256": "de9a7e45c1afdcbf8cd5fe24624c941456163d46ba49673fec0009bc168a4136",
+      "bytes": 1543184,
+      "etag": "\"5eafd970f44d9936cec60943b52e238d\"",
+      "seconds": 128.026089,
+      "bitrate": 96000,
+      "timing_sha256": "26df991f3bdab9aa7228c8113843117ccdd5446ed61d8bf7eed914b792f43470",
+      "timing_bytes": 5953,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.88,
+        "control": 0.39,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=181",
+      "verified_utc": "2026-10-26T20:17:54.738380+00:00"
+    },
+    "89": {
+      "sha256": "0d5599a406177a8ce9313e7c613b3149433c5a8bd2d0815ae5d3fb77203dd2fe",
+      "bytes": 2355692,
+      "etag": "\"86db8943815c5eccaf293936b52b4ea6\"",
+      "seconds": 195.7355,
+      "bitrate": 96000,
+      "timing_sha256": "28c96e5f65efdb27f9d087ec5183f7365b7ea16ca381fd4b9054b1bc6ecc4fc6",
+      "timing_bytes": 7040,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.7241379310344828,
+        "control": 0.45689655172413796,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=181",
+      "verified_utc": "2026-10-26T20:17:56.784482+00:00"
+    },
+    "90": {
+      "sha256": "d01f45cd0bb3970c1853f8fa092c01b5c01cdd134161555cdaa3cc188974c411",
+      "bytes": 1309646,
+      "etag": "\"a0e840b39cedc27bce7e7e49dedfe396\"",
+      "seconds": 108.564922,
+      "bitrate": 96000,
+      "timing_sha256": "823a013c721eb6445baf5b27be14d40af29ebcc3c92fb3c4dd5fb478c4f0cac5",
+      "timing_bytes": 4546,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8421052631578947,
+        "control": 0.48684210526315785,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=181",
+      "verified_utc": "2026-10-26T20:17:59.496196+00:00"
+    },
+    "91": {
+      "sha256": "fc0a3323fbd4140ba7d21995caaf7637f42c3c5c096b37471266b07d1bf72395",
+      "bytes": 1096488,
+      "etag": "\"613feba9f18520c6db30964e0064e95b\"",
+      "seconds": 90.801667,
+      "bitrate": 96000,
+      "timing_sha256": "e99f29c99e2c30939ba486b7a87fb4aac03c6a49271d580fb6da976027cbf62b",
+      "timing_bytes": 3459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.9285714285714286,
+        "control": 0.5178571428571429,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=181",
+      "verified_utc": "2026-10-26T20:18:01.925143+00:00"
+    },
+    "92": {
+      "sha256": "805f07b9ec80aa0262de071f58e035d7d78d4ab5a9db4eb3853e130288659a8c",
+      "bytes": 1282059,
+      "etag": "\"7c44f7ac37c5a674963f2dc77f80d3f8\"",
+      "seconds": 106.266089,
+      "bitrate": 96000,
+      "timing_sha256": "d9a3c3e2fc8def221950153dd3ef6a535278244dd782e829ecffbda0096ef1a6",
+      "timing_bytes": 4705,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.85,
+        "control": 0.5625,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=181",
+      "verified_utc": "2026-10-26T20:18:04.589408+00:00"
+    },
+    "93": {
+      "sha256": "a88641a43da41ec62582af85026fa87bd278bb097ea58f8e4e79566b0e31f5e8",
+      "bytes": 804332,
+      "etag": "\"68a5e24f178acd23f21c864a0b438a17\"",
+      "seconds": 66.4555,
+      "bitrate": 96000,
+      "timing_sha256": "02421224a7dc76a279ea8be2c1c9cbdd98f87b4939b03cba6676512b2a8bdce8",
+      "timing_bytes": 2497,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=181",
+      "verified_utc": "2026-10-26T20:18:06.743382+00:00"
+    },
+    "94": {
+      "sha256": "8ec3dff0c289f7ed6af928dcc8ca1f845e5c134e9aa8e404d6b4d3707b247abe",
+      "bytes": 690858,
+      "etag": "\"b8d84dc0e4b6eb77e76a8b38ddbf8edc\"",
+      "seconds": 56.999167,
+      "bitrate": 96000,
+      "timing_sha256": "67de26c699b0e1687f106d488ddb809fc1264f0026c7c5d458f8538334a1aed2",
+      "timing_bytes": 1696,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.42857142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=181",
+      "verified_utc": "2026-10-26T20:18:09.095273+00:00"
+    },
+    "95": {
+      "sha256": "d45282d2a2a3b261eb98930d92639925507b2a49ef77889d93e916b8f5e14401",
+      "bytes": 720948,
+      "etag": "\"838b141134c1cfa9f58ff8017aec4267\"",
+      "seconds": 59.506922,
+      "bitrate": 96000,
+      "timing_sha256": "269115c5f5f0b16e28d06c5c7b4ffb71abb8d69ba1f2e6507a6dd281cfc02c18",
+      "timing_bytes": 1794,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7142857142857142,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=181",
+      "verified_utc": "2026-10-26T20:18:11.580203+00:00"
+    },
+    "96": {
+      "sha256": "4f57effd19345d4a84c79ad2b172759dcdd0654a9ea39012a0bc14cb11108c44",
+      "bytes": 1115922,
+      "etag": "\"369e6b98ff9d3db032158d0b42cb79d0\"",
+      "seconds": 92.421256,
+      "bitrate": 96000,
+      "timing_sha256": "ff5a0aaaa6ad056a506c215bdab80e2cb212599bf932ff99ff4a40b03938697b",
+      "timing_bytes": 4259,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8333333333333334,
+        "control": 0.4166666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=181",
+      "verified_utc": "2026-10-26T20:18:13.269835+00:00"
+    },
+    "97": {
+      "sha256": "9da9974e235d7ebeaa257c5834cc6d8a709a7c93fcbf5aa1561978d1d4618b01",
+      "bytes": 559199,
+      "etag": "\"455f7bb80e1ed4dbe0db535a1de7f3e6\"",
+      "seconds": 46.027756,
+      "bitrate": 96000,
+      "timing_sha256": "691affb029d1b715fda8e2b40b959f182ac5be66a6d4b58ff7bcab481385208c",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=181",
+      "verified_utc": "2026-10-26T20:18:15.013834+00:00"
+    },
+    "98": {
+      "sha256": "d23130703c18c0662a86aab91b7176dbdafc3aed476c52c027fa0274a9d44bf5",
+      "bytes": 1451337,
+      "etag": "\"f4f07a9478a6643fde81be443f6335f7\"",
+      "seconds": 120.372256,
+      "bitrate": 96000,
+      "timing_sha256": "0842068f7e84a22326592b47c9ac03a74cb790fc95fa11e053a52f1956f7b80e",
+      "timing_bytes": 1971,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.42857142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=181",
+      "verified_utc": "2026-10-26T20:18:17.179312+00:00"
+    },
+    "99": {
+      "sha256": "1e5f2098501bda10bb8b80fedf7f7acf9d70d0f831017a71c068dc2fcff86274",
+      "bytes": 791797,
+      "etag": "\"04ddd9419151b9a9e1273bf1cde2a2f9\"",
+      "seconds": 65.410589,
+      "bitrate": 96000,
+      "timing_sha256": "1f2af45a42e4efa57b3b1b1e92a00c7ceddd4179f03ceb0f39b6d9c89c2e7254",
+      "timing_bytes": 1834,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.39285714285714285,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=181",
+      "verified_utc": "2026-10-26T20:18:19.133779+00:00"
+    },
+    "100": {
+      "sha256": "598ea561ca465c4c614e5ed860fb98e111388f49dbdd8dd82158f2f7982fa1b3",
+      "bytes": 1014046,
+      "etag": "\"db17410e1b320d8c422b136074e82fb2\"",
+      "seconds": 83.931422,
+      "bitrate": 96000,
+      "timing_sha256": "39d5e1ca2eb49b04478b256cddc400459ad471ed2f5ed0f73ed7b333ce8c8444",
+      "timing_bytes": 2416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.425,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=181",
+      "verified_utc": "2026-10-26T20:18:20.875458+00:00"
+    },
+    "101": {
+      "sha256": "44eddf78086ac002ff53be9587f0feb354fd9ab31838afdf0497e796fee5376e",
+      "bytes": 2010565,
+      "etag": "\"3b76c704fa2109b23d6e5ea1d9374d09\"",
+      "seconds": 166.974667,
+      "bitrate": 96000,
+      "timing_sha256": "f0e5b1fb04cf6d1e0180ae005ee78b54e36b097984bd0ea64be218100436cf31",
+      "timing_bytes": 2542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.6,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=181",
+      "verified_utc": "2026-10-26T20:18:24.267756+00:00"
+    },
+    "102": {
+      "sha256": "3163f574bb8ed75f0f00cc51ef2e29c4b139674651e8edd3378c64ce22222edd",
+      "bytes": 753241,
+      "etag": "\"c661b049d472dc50a8da80323b77beb4\"",
+      "seconds": 62.197589,
+      "bitrate": 96000,
+      "timing_sha256": "bb54d8c90bf745a72d919cbff8dab448d6df3d11b2b43a94e60f639222cc290b",
+      "timing_bytes": 1800,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.3571428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=181",
+      "verified_utc": "2026-10-26T20:18:25.944020+00:00"
+    },
+    "103": {
+      "sha256": "5feb43b2e239721620298cb4e31f6ced03678dca62fcea314031cd8409253ec0",
+      "bytes": 390553,
+      "etag": "\"3e0e289bd2a8d6b3455c7e4f521ba681\"",
+      "seconds": 31.973922,
+      "bitrate": 96000,
+      "timing_sha256": "fe2269e082959dcd0a03db0db382cad5e04213d5e79016b9614f357e443c7b05",
+      "timing_bytes": 668,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=181",
+      "verified_utc": "2026-10-26T20:18:27.321810+00:00"
+    },
+    "104": {
+      "sha256": "0f8cd74edcb53847d54a031e933a2497875b71a724efe9135432c8a07089444e",
+      "bytes": 666722,
+      "etag": "\"48e3e7fa9ba0e9493212c38be23f268a\"",
+      "seconds": 54.987756,
+      "bitrate": 96000,
+      "timing_sha256": "b20cff3946b268a9c04465b61cbe2385ead691899b110221a1061845bc386455",
+      "timing_bytes": 2036,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.46875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=181",
+      "verified_utc": "2026-10-26T20:18:29.324589+00:00"
+    },
+    "105": {
+      "sha256": "1a7b36e11283b4cc4841a2511e4972e48f2adadceee78c768e75c34c08ea9cfd",
+      "bytes": 585216,
+      "etag": "\"ddab8e646cdefa5b265c3a0487bb77b4\"",
+      "seconds": 48.195922,
+      "bitrate": 96000,
+      "timing_sha256": "09365dda33578f99ea77165fe121fac2060dfc54d14d7e414a7606f12c579d70",
+      "timing_bytes": 1129,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=181",
+      "verified_utc": "2026-10-26T20:18:30.762014+00:00"
+    },
+    "106": {
+      "sha256": "014d48764b205105468774f266bcaac4914f89e4923357b85bce1e515070dfea",
+      "bytes": 511238,
+      "etag": "\"ea3c1a327e95a1234a7062a775b4c2b9\"",
+      "seconds": 42.031,
+      "bitrate": 96000,
+      "timing_sha256": "b0d230e2fcba090e645c41a1cd966b02a2f44e1834ca5bc93296f1757b7b3a82",
+      "timing_bytes": 922,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=181",
+      "verified_utc": "2026-10-26T20:18:32.235045+00:00"
+    },
+    "107": {
+      "sha256": "d4adda5bbb30f48903b6e56ef09e63883bc88e010784b9eea45f2b550464b8c0",
+      "bytes": 612490,
+      "etag": "\"8c859c86e2e46e594ef72d74b7cf168f\"",
+      "seconds": 50.468589,
+      "bitrate": 96000,
+      "timing_sha256": "dc1384f299b026f8fdc51df84e08e3ca2aaa295e48b9a2c408023dbe341f287c",
+      "timing_bytes": 1631,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.5,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=181",
+      "verified_utc": "2026-10-26T20:18:33.669811+00:00"
+    },
+    "108": {
+      "sha256": "b77f7fcc23ef217cef76cbd4d5858a01d6c3f8c1ec188e6a93dc7937b77fcca7",
+      "bytes": 357014,
+      "etag": "\"cad29d4f7c9d673e5f519d3c56214c35\"",
+      "seconds": 29.178756,
+      "bitrate": 96000,
+      "timing_sha256": "fa2072f35ce0f1f6da7e53e30055f528c54d0497369ee78327a5288fa76e9351",
+      "timing_bytes": 657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=181",
+      "verified_utc": "2026-10-26T20:18:35.037542+00:00"
+    },
+    "109": {
+      "sha256": "aeb2f98ab50fd6724247894204f71e21126a79073e926bd0cea2893fa80f5099",
+      "bytes": 522526,
+      "etag": "\"eba093aacebcf993b2efd5eb07c02d8f\"",
+      "seconds": 42.971422,
+      "bitrate": 96000,
+      "timing_sha256": "d0e9fe8eed5c2ad9a70b5adc6abd3ca87ba6ce37e8daa533feccc179e8f1b9f0",
+      "timing_bytes": 1318,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=181",
+      "verified_utc": "2026-10-26T20:18:36.301869+00:00"
+    },
+    "110": {
+      "sha256": "f95cdaa192cb63ced4709e324bedd779ad4948607acded76d1f65206717d7d51",
+      "bytes": 590546,
+      "etag": "\"5523ecee8c82f2e0c9abb658c6cd53ce\"",
+      "seconds": 48.64,
+      "bitrate": 96000,
+      "timing_sha256": "45a0ae06ea35d411c8b3cfb987013236c86b827175a60f690a75b4ee445d8d03",
+      "timing_bytes": 715,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=181",
+      "verified_utc": "2026-10-26T20:18:37.586832+00:00"
+    },
+    "111": {
+      "sha256": "d10a59e0e3e79d3befb1cc6baecea5b56abcffeddaaddad7544509641aae3d44",
+      "bytes": 520016,
+      "etag": "\"b1f14d4f03d039d93fd573e908162467\"",
+      "seconds": 42.762422,
+      "bitrate": 96000,
+      "timing_sha256": "6cc83b166ab959b393451f7e88a77af89f75a0cddaeea9e4e8d1e999d6766e80",
+      "timing_bytes": 1127,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=181",
+      "verified_utc": "2026-10-26T20:18:38.975881+00:00"
+    },
+    "112": {
+      "sha256": "be4599f673cf81496bb8f7f987b9f49c5eac6dcbaa5f106109a48c113aba44bf",
+      "bytes": 337578,
+      "etag": "\"81c7fee65061fa6b5cb7a635c741425a\"",
+      "seconds": 27.559167,
+      "bitrate": 96000,
+      "timing_sha256": "c804567ff344c482ba83234e6985e09159e357428cb7a38e5b02a94a68ca11cf",
+      "timing_bytes": 875,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=181",
+      "verified_utc": "2026-10-26T20:18:40.182640+00:00"
+    },
+    "113": {
+      "sha256": "15a63bf223590f26c440cf1b291f326c3fc7e6d50635ecf483c9e9303a4ebbb2",
+      "bytes": 468921,
+      "etag": "\"e1a5051c9f3f4c2d39ee0931f609f5c9\"",
+      "seconds": 38.5045,
+      "bitrate": 96000,
+      "timing_sha256": "ba2543e77d0db267f01a6501723861beedd7ae3b5e95f9c08777ec38343c09a2",
+      "timing_bytes": 1143,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=181",
+      "verified_utc": "2026-10-26T20:18:41.681602+00:00"
+    },
+    "114": {
+      "sha256": "0cdeb999a4bf4048e566d91b46b775283210c202bd061e2755ed3e85dfff1a53",
+      "bytes": 1121249,
+      "etag": "\"46c1830bd0d750fe7e72744f60f0c199\"",
+      "seconds": 92.865333,
+      "bitrate": 96000,
+      "timing_sha256": "4160583645403963bd693c05f12a7d2b1c66d6d81719158854fe3d12881664e9",
+      "timing_bytes": 1419,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.8,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=181",
+      "verified_utc": "2026-10-26T20:18:43.033723+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

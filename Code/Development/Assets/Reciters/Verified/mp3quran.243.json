@@ -1,0 +1,2172 @@
+{
+  "source": {
+    "person_id": 243,
+    "id": "mp3quran.243",
+    "name": "Abdullah Al-Mousa",
+    "moshaf_id": 243,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/",
+    "timing_id": 243,
+    "folder": "mp3quran-243"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "054275968b6d24ff3cb9f6b19c99d1b4530d12677429b47205d06dc2e63163a4",
+      "bytes": 631483,
+      "etag": "\"609bd7912fd1c631b3424111d08e27c4\"",
+      "seconds": 39.444875,
+      "bitrate": 128000,
+      "timing_sha256": "34685cc6324c0e7214d66bb39973440861690f57647a623db70af31e83f812b9",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=243",
+      "verified_utc": "2026-10-26T16:38:01.744359+00:00"
+    },
+    "2": {
+      "sha256": "d4a71f9c76bff211ec48d0dc4b954a4ece1d2dce4203d539c8521c7dc5065607",
+      "bytes": 179981595,
+      "etag": "\"328f9bbcc20ff0648688aad2e0e06c3e\"",
+      "seconds": 7498.945292,
+      "bitrate": 192000,
+      "timing_sha256": "3d0172201ac717656fc0fedb789fabd4e69666212f6874cabd99c7b7194d21d3",
+      "timing_bytes": 72071,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.8947368421052632,
+        "control": 0.31491228070175437,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=243",
+      "verified_utc": "2026-10-26T16:38:24.904830+00:00"
+    },
+    "3": {
+      "sha256": "eed929c4e28c2e6ef980f01088b19c2960cae6db16303b160d30be1ddc6428bd",
+      "bytes": 46664321,
+      "etag": "\"93a866af8d972b82410cbd88a8b2afbd\"",
+      "seconds": 3888.117589,
+      "bitrate": 96000,
+      "timing_sha256": "870ad5d3613fbc8d14fffbe57c19a897f70d9cc6a65f4fdaea68ad184a9fcd4d",
+      "timing_bytes": 50216,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.3065326633165829,
+        "control": 0.02135678391959799,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=243",
+      "verified_utc": "2026-10-26T16:38:32.819703+00:00"
+    },
+    "4": {
+      "sha256": "734d03f88bc02b9223cddb1aded4e6a19360fa965cfa7601211adf4e788cfee2",
+      "bytes": 77978789,
+      "etag": "\"8863ba08662fe2eaeb7bf0f35bcc4e99\"",
+      "seconds": 4873.247313,
+      "bitrate": 128000,
+      "timing_sha256": "d01e4726af6916b611a73c0cbb73adfdb0228aea61327d70332c874542accf9e",
+      "timing_bytes": 44350,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.6228571428571429,
+        "control": 0.24857142857142858,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=243",
+      "verified_utc": "2026-10-26T16:38:45.602064+00:00"
+    },
+    "5": {
+      "sha256": "859e7d7fc662eda68efa82f7312ef02364cb8230690bb6345d4118a335a4ca78",
+      "bytes": 53733328,
+      "etag": "\"0d91025f16d61d8bff3e66e03bb077d6\"",
+      "seconds": 3354.462041,
+      "bitrate": 128000,
+      "timing_sha256": "544798045d3f61d1502824e9dd6d211e5bad1bd8f38b5b1091f0a5dceb84b713",
+      "timing_bytes": 30260,
+      "timing_rejected": "Last timing does not fit recording length: gap=83.322s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=243",
+      "verified_utc": "2026-10-26T16:38:53.779716+00:00"
+    },
+    "6": {
+      "sha256": "6f8f38fe3987aaa6248d8612a5856230a07704d7fdc1962f30eae8b20934b731",
+      "bytes": 62848325,
+      "etag": "\"d5cbdabdd4d3ff60e86567ef6ddcc550\"",
+      "seconds": 3927.588567,
+      "bitrate": 128000,
+      "timing_sha256": "470f45dfb175a3e32137bb789c87ee56f03c2246aa8a105ac441b1056004f6c4",
+      "timing_bytes": 41504,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9817073170731707,
+        "control": 0.29573170731707316,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=243",
+      "verified_utc": "2026-10-26T16:39:02.773318+00:00"
+    },
+    "7": {
+      "sha256": "007a7f6d934a937e6930d82adc3af02884044e7fe2a7ad8d756089316acc5cf5",
+      "bytes": 65134561,
+      "etag": "\"928865dab5ab1dd1c7437813a11b361a\"",
+      "seconds": 4070.478313,
+      "bitrate": 128000,
+      "timing_sha256": "4ded16b0b9fb6698468f0e5ac22159d069fe62a0d89e6e766cf16d49ac440eb4",
+      "timing_bytes": 51398,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.8390243902439024,
+        "control": 0.16829268292682928,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=243",
+      "verified_utc": "2026-10-26T16:39:12.460783+00:00"
+    },
+    "8": {
+      "sha256": "fd0798699d1a4c674f4a0afa20ed9ba0225f0ef1936935b5fce61876d161ac93",
+      "bytes": 28728572,
+      "etag": "\"02ca930f83d8995a6cd312a16692e6a8\"",
+      "seconds": 1795.104,
+      "bitrate": 128000,
+      "timing_sha256": "ae8ef8fc116527f009ab03030cf94c881bcf32af384d51c76440795666c9cb4e",
+      "timing_bytes": 19054,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.5540540540540541,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=243",
+      "verified_utc": "2026-10-26T16:39:17.766860+00:00"
+    },
+    "9": {
+      "sha256": "8367c42155aa948d0dfbdfffca168e5998fa8cc7f8646c0ba737ea1f9f96b1e2",
+      "bytes": 39192461,
+      "etag": "\"873b54212908f05b1c1f675bffa03119\"",
+      "seconds": 3265.462833,
+      "bitrate": 96000,
+      "timing_sha256": "015202af4637f6ad092da8334ef5f5468dc9eda6d5ad31812a6e59e41c6707c6",
+      "timing_bytes": 32551,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.875,
+        "control": 0.1484375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=243",
+      "verified_utc": "2026-10-26T16:39:23.947409+00:00"
+    },
+    "10": {
+      "sha256": "03e3d59d647c7c618dd153ba07c1c6394214af19b5a9f8382c1d4712819683d9",
+      "bytes": 52345628,
+      "etag": "\"434d155b60934f4be3447ede5ddc0ff8\"",
+      "seconds": 2180.780378,
+      "bitrate": 192000,
+      "timing_sha256": "a1bac1378a78160ef71bf348e8ba194297035c385e38574eb83a0cdeafb146fd",
+      "timing_bytes": 27250,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.75,
+        "control": 0.08796296296296297,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=243",
+      "verified_utc": "2026-10-26T16:39:30.856598+00:00"
+    },
+    "11": {
+      "sha256": "12423ce63da2afc15c19dfec08e682008be237e95ac6e596d98b6c46e5fe4ea2",
+      "bytes": 25570324,
+      "etag": "\"0387cc88743b4ea3a1e5e854b32f5468\"",
+      "seconds": 2130.285756,
+      "bitrate": 96000,
+      "timing_sha256": "7ddab437ffb732498ae89d04d610ad99d69bd1d6c4d3fe7d1ffc51941e17353f",
+      "timing_bytes": 30688,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.4672131147540984,
+        "control": 0.06557377049180328,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=243",
+      "verified_utc": "2026-10-26T16:39:35.923826+00:00"
+    },
+    "12": {
+      "sha256": "cc7f92c1f316e62dc1416f67a601daf8f0a532c7ca72eb07aafe12543425474f",
+      "bytes": 68130035,
+      "etag": "\"d4e7b75d2baecfa1568e9c5ec6cc616b\"",
+      "seconds": 2128.848,
+      "bitrate": 256000,
+      "timing_sha256": "dd52cc900db4fb0094fd590f37a50271280cb8ee91b8e3b8385b0e67b54b3d67",
+      "timing_bytes": 27780,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9363636363636364,
+        "control": 0.24318181818181817,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=243",
+      "verified_utc": "2026-10-26T16:39:44.183580+00:00"
+    },
+    "13": {
+      "sha256": "567e16b2bfd8dfa7e40522d8345a524a3a10760ea96b5515e0b5c6f86d5ce09d",
+      "bytes": 31290615,
+      "etag": "\"9e481af360e5ac68a99a519cebfb4336\"",
+      "seconds": 977.616,
+      "bitrate": 256000,
+      "timing_sha256": "f1e13c4f79da764f4e8f6f8bb1bd560e9134bc0f084947cb566f0e872c7debea",
+      "timing_bytes": 10730,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.40476190476190477,
+        "control": 0.03571428571428571,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=243",
+      "verified_utc": "2026-10-26T16:39:48.339463+00:00"
+    },
+    "14": {
+      "sha256": "5be2e1b87915a360acf54c0a598535121a04e1a9b88a30846053fce8d3b0c85b",
+      "bytes": 32357371,
+      "etag": "\"7ce7a7b5ea1b2f749e61c63170f163b5\"",
+      "seconds": 1010.952,
+      "bitrate": 256000,
+      "timing_sha256": "f47d5ec8560b50b7328cd0e0cd758c8c6ad45e9b9529c7db160bebbc7ada048c",
+      "timing_bytes": 13140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.2549019607843137,
+        "control": 0.0196078431372549,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=243",
+      "verified_utc": "2026-10-26T16:39:52.582373+00:00"
+    },
+    "15": {
+      "sha256": "98e07d31ce87696d1d2c0843106126e56d08bdf149d45bb86d5634b2ce864337",
+      "bytes": 14258893,
+      "etag": "\"5be10c064e9b243b935baac155bc7881\"",
+      "seconds": 890.749378,
+      "bitrate": 128000,
+      "timing_sha256": "955d129b2bedd4d0ac1c6fdbf9f9e70937c250071183fbcb94c4a273462bd298",
+      "timing_bytes": 23995,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.7755102040816326,
+        "control": 0.25255102040816324,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=243",
+      "verified_utc": "2026-10-26T16:39:55.294123+00:00"
+    },
+    "16": {
+      "sha256": "e7cd633b984bc17cb7c62e2574632672e639465c3aa1739fcd193e147982aa36",
+      "bytes": 23720235,
+      "etag": "\"8a2e61c6dfffb67c226cfadf8723c536\"",
+      "seconds": 1976.111,
+      "bitrate": 96000,
+      "timing_sha256": "d9966bc62abd7fe5028cbb1b8dbeea9c929179130da8cc06785b3396725d40a5",
+      "timing_bytes": 31826,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.23622047244094488,
+        "control": 0.017716535433070866,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=243",
+      "verified_utc": "2026-10-26T16:39:59.794773+00:00"
+    },
+    "17": {
+      "sha256": "d2a0580b6f193bf6003bc0a4e1f9e56b3a0932159d5dd752fcff3e8ca33dc9f7",
+      "bytes": 32116073,
+      "etag": "\"719fcae2e0c21d8155c6922b555d75cb\"",
+      "seconds": 2005.786067,
+      "bitrate": 128000,
+      "timing_sha256": "c940802e696bea3d462191eee267d37acc8384ddeb935a7ff20626650deb1caa",
+      "timing_bytes": 27943,
+      "timing_rejected": "Last timing does not fit recording length: gap=338.426s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=243",
+      "verified_utc": "2026-10-26T16:40:04.931170+00:00"
+    },
+    "18": {
+      "sha256": "e61967561713b0374909682beb9f22cfa769f2952e7c460aa00bdb4adb81e018",
+      "bytes": 53212271,
+      "etag": "\"eb5687baca804b048ad8b3c11af168e4\"",
+      "seconds": 1662.667756,
+      "bitrate": 256000,
+      "timing_sha256": "c78164accda1b2054fb4e8e4e57f50eea4c73c7bd2d5973daea7602948b7ef69",
+      "timing_bytes": 27523,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.6788990825688074,
+        "control": 0.09174311926605505,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=243",
+      "verified_utc": "2026-10-26T16:40:11.620772+00:00"
+    },
+    "19": {
+      "sha256": "97ceeb061ede3e61ec7e0dbc7349c62993c387a9f5b80aa1d132ea4390862008",
+      "bytes": 13424330,
+      "etag": "\"826c6298942c063598de34010e3d3c9d\"",
+      "seconds": 1118.119167,
+      "bitrate": 96000,
+      "timing_sha256": "2e15e32f7e5cac9543ea530110265799e7184e2366d735c3cfc99fe16d4bc712",
+      "timing_bytes": 24419,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.20618556701030927,
+        "control": 0.03350515463917526,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=243",
+      "verified_utc": "2026-10-26T16:40:14.424317+00:00"
+    },
+    "20": {
+      "sha256": "87690437672c3897d11a1994c02601c963fbc8e389f5532791735877a6662b43",
+      "bytes": 34176939,
+      "etag": "\"43343e2df8cd361da97f4d7b23fe5536\"",
+      "seconds": 1423.751833,
+      "bitrate": 192000,
+      "timing_sha256": "6738aa6cb4b2ccd19b084719a722a89ca8f2a046b435f309de6806c0f948a860",
+      "timing_bytes": 33272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9626865671641791,
+        "control": 0.5290371451015599,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=243",
+      "verified_utc": "2026-10-26T16:40:19.300616+00:00"
+    },
+    "21": {
+      "sha256": "88b886f42c1a8f7e1d96d6fd0f703b52f9dea3d2a1499c20020c008c48abd417",
+      "bytes": 16196979,
+      "etag": "\"41cb8e1e00ecb654db99daf918324879\"",
+      "seconds": 1349.172256,
+      "bitrate": 96000,
+      "timing_sha256": "c1f31fc5d6cba935676117be4ea33d8d7fb466d3092ebbb8cdabd2716af98370",
+      "timing_bytes": 27779,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.5045045045045045,
+        "control": 0.045188370188370186,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=243",
+      "verified_utc": "2026-10-26T16:40:22.553748+00:00"
+    },
+    "22": {
+      "sha256": "2b5b9d946105fb34b4d7bd3352534359ef80c6ac4b343af9e9edf559806017ea",
+      "bytes": 14908922,
+      "etag": "\"793e417fec87d5e6358dec2884852ade\"",
+      "seconds": 1241.835089,
+      "bitrate": 96000,
+      "timing_sha256": "dd61262f53412c3c0b290527fb9ff4b0375ef04fbec30f53c29835093bfc68be",
+      "timing_bytes": 19439,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.45454545454545453,
+        "control": 0.04220779220779221,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=243",
+      "verified_utc": "2026-10-26T16:40:25.537869+00:00"
+    },
+    "23": {
+      "sha256": "5f4d3049df9b9eb2942bec22ba4ab55947b235c7c96b57bdcd13c825b2bad31b",
+      "bytes": 44848897,
+      "etag": "\"e99294b031f842a511c5921f5c9889c8\"",
+      "seconds": 1401.312,
+      "bitrate": 256000,
+      "timing_sha256": "37fd4963648f1483bde3f7fdbb0f0ca87c7c07ac72c60deb86a013ba500601d6",
+      "timing_bytes": 28815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.6923076923076923,
+        "control": 0.09219348659003831,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=243",
+      "verified_utc": "2026-10-26T16:40:31.071904+00:00"
+    },
+    "24": {
+      "sha256": "a5cc3f8c88751be3ba28f0e3652dd37a92ff6d5487de2d02aa543c178f3b8139",
+      "bytes": 26505442,
+      "etag": "\"282f6ebe5fb06fe4574facb555fa585a\"",
+      "seconds": 1656.163256,
+      "bitrate": 128000,
+      "timing_sha256": "c812bc4491059c4a0681d8dae002ba29e370d60aab72f5d945e7836cf513b0fe",
+      "timing_bytes": 15992,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.9523809523809523,
+        "control": 0.6111111111111112,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=243",
+      "verified_utc": "2026-10-26T16:40:35.477737+00:00"
+    },
+    "25": {
+      "sha256": "665c907b83f8d489c7639f8892b166794f01691fb457a7d843f4ba32d68881ff",
+      "bytes": 12255098,
+      "etag": "\"0500489a920494b285db7e0b203dcb1a\"",
+      "seconds": 1020.682422,
+      "bitrate": 96000,
+      "timing_sha256": "f629d8b5d4cf502eae14627da19ac0119309ec3de92ca240f8574eddc4c012d4",
+      "timing_bytes": 19219,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.14473684210526316,
+        "control": 0.029605263157894735,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=243",
+      "verified_utc": "2026-10-26T16:40:38.314614+00:00"
+    },
+    "26": {
+      "sha256": "ac86d654bfa31d41871f0c559767a09a449d88e7e2c67eb5ac9293531bc89459",
+      "bytes": 34850280,
+      "etag": "\"14654f62073d3b1f0295fb76a4060112\"",
+      "seconds": 1451.807333,
+      "bitrate": 192000,
+      "timing_sha256": "81cc789ee786e3aab1c658f30e34ce50a8a3ffbe72d83517911f91de6c92f27c",
+      "timing_bytes": 54447,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.4557522123893805,
+        "control": 0.10197148475909538,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=243",
+      "verified_utc": "2026-10-26T16:40:43.183863+00:00"
+    },
+    "27": {
+      "sha256": "27563c5f6c2dfe32cb29d581af5fe8d5b30c7a6195a84db201adc0f975cab671",
+      "bytes": 14529940,
+      "etag": "\"869b266952dcc9ed5d35d4fa11eda4a3\"",
+      "seconds": 1210.253089,
+      "bitrate": 96000,
+      "timing_sha256": "515c9710be2dfbc85ea575a4c7abc3c0a37e7a64932a8a92962bf6ccb329ad17",
+      "timing_bytes": 23252,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.42391304347826086,
+        "control": 0.03260869565217391,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=243",
+      "verified_utc": "2026-10-26T16:40:46.197946+00:00"
+    },
+    "28": {
+      "sha256": "683675e46064287b6d6f99f5fd3bcce31314254248db94f766a0878b03838f4d",
+      "bytes": 28408412,
+      "etag": "\"f8760f943a48ff1444508126820213c3\"",
+      "seconds": 1775.098756,
+      "bitrate": 128000,
+      "timing_sha256": "40111ed56d62b8e09099aa1868b4c8facf6695b6c540b022102dd018636d3c3b",
+      "timing_bytes": 21986,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9655172413793104,
+        "control": 0.6023790430366213,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=243",
+      "verified_utc": "2026-10-26T16:40:50.784839+00:00"
+    },
+    "29": {
+      "sha256": "a80068d05b6846ecc0329c5b9eaeee796424e05909ab2854654e8ad365940ca4",
+      "bytes": 24329002,
+      "etag": "\"1bf2c12e1e637c1e2b4128eb928165ff\"",
+      "seconds": 1013.420378,
+      "bitrate": 192000,
+      "timing_sha256": "d081298f271ccd676274bc64ba386d689077c7a6555c0cb29517369c2238883c",
+      "timing_bytes": 17078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.36764705882352944,
+        "control": 0.022168568920105356,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=243",
+      "verified_utc": "2026-10-26T16:40:54.492584+00:00"
+    },
+    "30": {
+      "sha256": "6210f1b6e0f3e4cf37628f757102a87e838496fc06131a18f70159e543b98ff4",
+      "bytes": 16645787,
+      "etag": "\"a1fe15c4e58a20b01d2565116ce7b89e\"",
+      "seconds": 1039.934689,
+      "bitrate": 128000,
+      "timing_sha256": "4f193f51acd65effc3716006b2c0db4fbb95b9f1cfe7a000b513567b6c8c6d1a",
+      "timing_bytes": 14817,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.8813559322033898,
+        "control": 0.2711864406779661,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=243",
+      "verified_utc": "2026-10-26T16:40:57.552296+00:00"
+    },
+    "31": {
+      "sha256": "4593769474cb6537516d0a4c242d15779dea450aedefa83459d2b78da8095fbb",
+      "bytes": 6413276,
+      "etag": "\"22fa8c8e4c05007126ab0bd2b1a3dcb8\"",
+      "seconds": 533.8645,
+      "bitrate": 96000,
+      "timing_sha256": "da36ffca7ae4ea38f9a3f18424bc144fe8cae3b565344725a11fff9c863ab70d",
+      "timing_bytes": 8472,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.2727272727272727,
+        "control": 0.0,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=243",
+      "verified_utc": "2026-10-26T16:40:59.295857+00:00"
+    },
+    "32": {
+      "sha256": "617736d99aad80643392b9d5bc347dd2f4ce0d2a2ba01ee7584f2d1c90034b1a",
+      "bytes": 5117085,
+      "etag": "\"e48883c1856ec65e748903c32f1e76fa\"",
+      "seconds": 425.848167,
+      "bitrate": 96000,
+      "timing_sha256": "682c0a03fd914f19c8db8325cd9a21fea3a55e54168a69baa33e83b4a8d5e96b",
+      "timing_bytes": 7310,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.3448275862068966,
+        "control": 0.008928571428571428,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=243",
+      "verified_utc": "2026-10-26T16:41:00.869669+00:00"
+    },
+    "33": {
+      "sha256": "c993fe04bc32ee2f707dbe1e88f872c109d8c5cc6e2aeb48a15334898f502e59",
+      "bytes": 16704482,
+      "etag": "\"ec33ef92dccf6c718cbd6ed2e2de500c\"",
+      "seconds": 1391.4645,
+      "bitrate": 96000,
+      "timing_sha256": "919548a0aefb8ca8e8b8a1c0ecc5d69675b7ea9b807bde71fa71bfa775f581b6",
+      "timing_bytes": 18257,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.1388888888888889,
+        "control": 0.003472222222222222,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=243",
+      "verified_utc": "2026-10-26T16:41:04.100542+00:00"
+    },
+    "34": {
+      "sha256": "3ab9f3e91a41c8ad77997f9ddc57e9fbdf7abe648259fc0e781f5f5b549290d3",
+      "bytes": 17322878,
+      "etag": "\"32ca30d1529decfda1e81ff17de254b9\"",
+      "seconds": 1082.253067,
+      "bitrate": 128000,
+      "timing_sha256": "114ab4b22cb75c1ecc4767097ec124e386006f33162db7e5259006dfa7073051",
+      "timing_bytes": 13401,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.4716981132075472,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=243",
+      "verified_utc": "2026-10-26T16:41:07.260605+00:00"
+    },
+    "35": {
+      "sha256": "6fd226d9059a05ad726f709569ae78bac3e00c17b757bc62c592c39ec2485751",
+      "bytes": 29105642,
+      "etag": "\"6ea0ecb05e8f0cdba64c9cf73a406edd\"",
+      "seconds": 909.336,
+      "bitrate": 256000,
+      "timing_sha256": "ad5d0dc068b87fd95dbfcf0ea763c9a8b4a49e09192a98be9364e42d6218967f",
+      "timing_bytes": 11080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.5056818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=243",
+      "verified_utc": "2026-10-26T16:41:11.365121+00:00"
+    },
+    "36": {
+      "sha256": "dc76bc579b795acfb451e79584826b41056b1b722e5af31323b7998ddc20add0",
+      "bytes": 10840712,
+      "etag": "\"c188d83fb2e3939c7c5c481876190706\"",
+      "seconds": 902.818,
+      "bitrate": 96000,
+      "timing_sha256": "fb66aa92e2c4c42720c6518341ff444c73a60301b2b065a41b0c2aa44d48a322",
+      "timing_bytes": 20584,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.5,
+        "control": 0.0918774465522433,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=243",
+      "verified_utc": "2026-10-26T16:41:13.826503+00:00"
+    },
+    "37": {
+      "sha256": "570ec1ec8991616fb28042bd7605df3005898657d46795642425d476784181cc",
+      "bytes": 14321802,
+      "etag": "\"e45cec95b8741b1045a68c41e27a729b\"",
+      "seconds": 1192.907756,
+      "bitrate": 96000,
+      "timing_sha256": "3e85211a3ac557b3968b055e9fbd33b6706ceb519813ac81341ca2fb43e22e71",
+      "timing_bytes": 43013,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.27071823204419887,
+        "control": 0.05137354205033763,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=243",
+      "verified_utc": "2026-10-26T16:41:16.494131+00:00"
+    },
+    "38": {
+      "sha256": "64f5ec408ca7b6c4123de5ae15d1de6750fba2cc68325aa27633afc414a9bc73",
+      "bytes": 14261742,
+      "etag": "\"0b1564cf15e32235c8db85fc6ddced70\"",
+      "seconds": 890.932189,
+      "bitrate": 128000,
+      "timing_sha256": "9fb1a799d93a667e3a9f3f199daad3e87d6fa185de00e4a0840306ae706f4104",
+      "timing_bytes": 21345,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.5696672012830795,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=243",
+      "verified_utc": "2026-10-26T16:41:19.314499+00:00"
+    },
+    "39": {
+      "sha256": "da290c3119adde4bf9a82e7dc2b17215f43967d1ab2af69cb69dce14b39e257f",
+      "bytes": 23542949,
+      "etag": "\"cacb448fd0707719634fee2d3bb291a5\"",
+      "seconds": 1471.007313,
+      "bitrate": 128000,
+      "timing_sha256": "4c2e24e3bebadc3ad70aa5de6da5d3d4aebe0e69d33a2c6175298a6a7167e2ad",
+      "timing_bytes": 18582,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.7162162162162162,
+        "control": 0.2779988893002592,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=243",
+      "verified_utc": "2026-10-26T16:41:23.281326+00:00"
+    },
+    "40": {
+      "sha256": "18df19630bfd9d6263ee47dfab1e51e3e59c59eb968c87cc0c2d2a65927c0b4b",
+      "bytes": 24835277,
+      "etag": "\"3d636a8fbde677f22a9a32c18a3d0410\"",
+      "seconds": 1551.777938,
+      "bitrate": 128000,
+      "timing_sha256": "2328f6feeb512df982572eff761c372379ee90eb0bd93af18c7b908e7505b5fe",
+      "timing_bytes": 21503,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.6071428571428571,
+        "control": 0.26043459552495696,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=243",
+      "verified_utc": "2026-10-26T16:41:27.411362+00:00"
+    },
+    "41": {
+      "sha256": "29db258795e662d641f13681240f0578f6eebddfb132d9489378fea6a5fb1f4a",
+      "bytes": 14235834,
+      "etag": "\"364b4809fcb17308dc4177b4d48c34c1\"",
+      "seconds": 889.312625,
+      "bitrate": 128000,
+      "timing_sha256": "dc311a52124a39d6511ec2d0641875242cc28f932b2e5c80c2f3730136c2e177",
+      "timing_bytes": 13550,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9038461538461539,
+        "control": 0.49546444121915817,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=243",
+      "verified_utc": "2026-10-26T16:41:30.301805+00:00"
+    },
+    "42": {
+      "sha256": "7a2719269fe996dfa439e18baf0953d3727ff25552bc4d6c0b8ed11c320f0a89",
+      "bytes": 22497739,
+      "etag": "\"5248584550b3e37f0149d05cf1d10b2b\"",
+      "seconds": 1124.5453,
+      "bitrate": 160000,
+      "timing_sha256": "afa45c4da77be7f831cbdd0c1567a3a31ea8431249878c20cc7a9c476d7f0fce",
+      "timing_bytes": 13231,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.5675904977375565,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=243",
+      "verified_utc": "2026-10-26T16:41:33.934805+00:00"
+    },
+    "43": {
+      "sha256": "f1a7e15712b20a7523a27dbe744280a7b6c4d0b1713b04016b2d6b98e49645e1",
+      "bytes": 14911258,
+      "etag": "\"a0296d50a26be1cf3c9c68a64a536592\"",
+      "seconds": 931.5265,
+      "bitrate": 128000,
+      "timing_sha256": "7a9986a9e6ef945bf38684704de6acb39a17f53e8a9aa65e24e24ecf8da74c05",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.6647727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=243",
+      "verified_utc": "2026-10-26T16:41:36.825260+00:00"
+    },
+    "44": {
+      "sha256": "1ed2369fcc45e87beb6f62f3a526fa0c05cc83bc1bf373af8f14a866ec753ae9",
+      "bytes": 4619296,
+      "etag": "\"8684740b9c2e55b02030a04512226d6b\"",
+      "seconds": 384.365756,
+      "bitrate": 96000,
+      "timing_sha256": "2464fa700ecdbdd89bd5c27eaf46905481a72ce2aa484821ccb7c185e61563c6",
+      "timing_bytes": 14232,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.24561403508771928,
+        "control": 0.026245570823610752,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=243",
+      "verified_utc": "2026-10-26T16:41:38.347860+00:00"
+    },
+    "45": {
+      "sha256": "95d6bd479510b7f6ca15f415facc381365e36c90f41bccd5cd6642be16d34a4b",
+      "bytes": 20478719,
+      "etag": "\"c2dd10a809dea25c5888a8f096ce1f52\"",
+      "seconds": 639.744,
+      "bitrate": 256000,
+      "timing_sha256": "157038f702d6cf599bc502f3a1552ba334d504ad42036f8fe344acab89a87df8",
+      "timing_bytes": 9131,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.8055555555555556,
+        "control": 0.13353174603174603,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=243",
+      "verified_utc": "2026-10-26T16:41:41.320538+00:00"
+    },
+    "46": {
+      "sha256": "1d13224fa72ae85170675ecf05579f4d22439d09888f0feb27cf6c12d7d7acd9",
+      "bytes": 8368077,
+      "etag": "\"9b8eed470ce20178791b38448b009e3f\"",
+      "seconds": 696.764089,
+      "bitrate": 96000,
+      "timing_sha256": "91aa978e0dc967dba30e259d6c19da651f043ca130c4876cf16cad6e6a25789f",
+      "timing_bytes": 8681,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.4117647058823529,
+        "control": 0.022504456327985742,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=243",
+      "verified_utc": "2026-10-26T16:41:43.409354+00:00"
+    },
+    "47": {
+      "sha256": "f6e9b781eb7f6040e127e0d8f547fb3d252f12360a47c049592a983d0b2ba534",
+      "bytes": 8609442,
+      "etag": "\"ad102ada341e43870b1ea7ec31edc267\"",
+      "seconds": 716.878333,
+      "bitrate": 96000,
+      "timing_sha256": "2369278dbf041e1eb8717b76aab3792bfa2cdfa01a3200373b3ac7bbc68419e5",
+      "timing_bytes": 9527,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.21621621621621623,
+        "control": 0.02702702702702703,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=243",
+      "verified_utc": "2026-10-26T16:41:45.685752+00:00"
+    },
+    "48": {
+      "sha256": "c04d1b1e50d3dfe25a3f093ad489bfa3554ceeadc8f568d39f8450bcbf6cd004",
+      "bytes": 6853074,
+      "etag": "\"4df4287a1c81ae2adcfd4c4bc3e242e8\"",
+      "seconds": 570.514256,
+      "bitrate": 96000,
+      "timing_sha256": "2824f3f6ebb69501eaa0af944a108dd2e1201ffeeb2a1d4143596ff06c7e0f37",
+      "timing_bytes": 7248,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.10714285714285714,
+        "control": 0.009259259259259259,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=243",
+      "verified_utc": "2026-10-26T16:41:47.510176+00:00"
+    },
+    "49": {
+      "sha256": "daa167c73aeaa7ee0991a209256cf24757ba5b38b93389b471a2600caf557832",
+      "bytes": 4905183,
+      "etag": "\"d4edf438d67d2da5e3da26e2eaa0ea4b\"",
+      "seconds": 408.189422,
+      "bitrate": 96000,
+      "timing_sha256": "b06e46098c9f878158a7efac2880b20f10a03e86ab9f820c39f8714aaa43c7cb",
+      "timing_bytes": 4483,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.11764705882352941,
+        "control": 0.0,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=243",
+      "verified_utc": "2026-10-26T16:41:50.996026+00:00"
+    },
+    "50": {
+      "sha256": "d24db87382fed5a463311bf9aef5d32cb0c7ae1ea8c51c419f18815b7a67eaf5",
+      "bytes": 8147900,
+      "etag": "\"94dbda674f8487f8d467d0d78408bfef\"",
+      "seconds": 508.813067,
+      "bitrate": 128000,
+      "timing_sha256": "f715f969ad7cc0ad4487ecefb5f217049b8a7a158e6f7995ac4f714e95bc9b11",
+      "timing_bytes": 11010,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.3806818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=243",
+      "verified_utc": "2026-10-26T16:41:52.906117+00:00"
+    },
+    "51": {
+      "sha256": "c0024269beda686f9bb6fddd3e1f28ce90daddf4322d3b370a3e057ed964ce2f",
+      "bytes": 5322728,
+      "etag": "\"0a61a70b57e3de17e07d338bd48c604e\"",
+      "seconds": 442.9845,
+      "bitrate": 96000,
+      "timing_sha256": "0e753269875dea9386d9e0ed0cb9605d54bdef01a91618df826d36ffcc49ac61",
+      "timing_bytes": 14171,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.25862068965517243,
+        "control": 0.038965262733103946,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=243",
+      "verified_utc": "2026-10-26T16:41:54.515286+00:00"
+    },
+    "52": {
+      "sha256": "554e971ce0c9cdb6787810100e526c811e0790d81190dae11b37ec0ea238ae54",
+      "bytes": 5185103,
+      "etag": "\"a9a1a6932ddfd8eadea946b1128f9c93\"",
+      "seconds": 431.516756,
+      "bitrate": 96000,
+      "timing_sha256": "ec55c6d5b32a07a9d2bfdd74862d516b7222329661537c5cbbd03fe68811211e",
+      "timing_bytes": 11768,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.2708333333333333,
+        "control": 0.015962264878199198,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=243",
+      "verified_utc": "2026-10-26T16:41:56.141041+00:00"
+    },
+    "53": {
+      "sha256": "f130405964a4d00dc1bd2f14227e3991f4942fae404f7192e662fc4cf6bf3419",
+      "bytes": 5223347,
+      "etag": "\"8a241c82d058d90f4a4aa836dd3aca35\"",
+      "seconds": 434.703667,
+      "bitrate": 96000,
+      "timing_sha256": "75d7e254a203df0671a3cd8b33d4524a50e5121bbbc7ecd670cdb5ca9e8583ed",
+      "timing_bytes": 14468,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.06557377049180328,
+        "control": 0.016532370102806337,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=243",
+      "verified_utc": "2026-10-26T16:41:57.732215+00:00"
+    },
+    "54": {
+      "sha256": "491ae4f8e3c217c7c5b5514bf1448aaf6fe00b4375f9932f20a0d0f99de89e1b",
+      "bytes": 4379175,
+      "etag": "\"2c0d061b2edaf063cef81777d9b68d38\"",
+      "seconds": 364.355922,
+      "bitrate": 96000,
+      "timing_sha256": "cb1aec78e4aa18df515bc5eaf030fef93469bd353a833fe17bf0d02fbae4c1ab",
+      "timing_bytes": 13126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.2777777777777778,
+        "control": 0.02332285115303983,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=243",
+      "verified_utc": "2026-10-26T16:41:59.202435+00:00"
+    },
+    "55": {
+      "sha256": "276d0023c397476fb393182929b48669781de1ce5ae101e466a1a58014c16d68",
+      "bytes": 6464690,
+      "etag": "\"d7a8573a0001112aae0c9fe32c69ec00\"",
+      "seconds": 538.148589,
+      "bitrate": 96000,
+      "timing_sha256": "a1c43e1ba41ec1692d0d599858d38aa135c40cc6b2e8ef5edbb7c172793e4640",
+      "timing_bytes": 18276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.23376623376623376,
+        "control": 0.04268341307814992,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=243",
+      "verified_utc": "2026-10-26T16:42:00.958615+00:00"
+    },
+    "56": {
+      "sha256": "a2d65722b9e843c758b700f47e4cd02e243c35cb74042717658d49cebe8a8352",
+      "bytes": 7457764,
+      "etag": "\"39f9c433312fd2fd0aa8de21177a71ef\"",
+      "seconds": 620.9045,
+      "bitrate": 96000,
+      "timing_sha256": "d344e17a1be2e08a2303d887c5c23fb4e337df700074b8ab6b6af797bbb83a15",
+      "timing_bytes": 22460,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.22105263157894736,
+        "control": 0.02651296222711893,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=243",
+      "verified_utc": "2026-10-26T16:42:02.982256+00:00"
+    },
+    "57": {
+      "sha256": "b2ec567501fa12cb05df761e11c7de841b9f6d5829eaa62774b1f7b437b6cc79",
+      "bytes": 7654305,
+      "etag": "\"9846254cb5316b32326a3781fbc67ce2\"",
+      "seconds": 637.283256,
+      "bitrate": 96000,
+      "timing_sha256": "9ffa0cee38c347d55b8ba1b107f2b47f3a3cda6badd602e23d9f185278d37984",
+      "timing_bytes": 7258,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.5357142857142857,
+        "control": 0.0,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=243",
+      "verified_utc": "2026-10-26T16:42:05.216749+00:00"
+    },
+    "58": {
+      "sha256": "b423d8ba3aece99399158feb2c8df6cc2d04e63c28b4b09d65e89142ab568174",
+      "bytes": 6379747,
+      "etag": "\"86bd29729e3e52c057952a78e69dc19c\"",
+      "seconds": 531.069422,
+      "bitrate": 96000,
+      "timing_sha256": "23c9bb73ffc49e7d74d08dba6e33d429f2848bea988d8de34fbf34881bad744d",
+      "timing_bytes": 5586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.23809523809523808,
+        "control": 0.023809523809523808,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=243",
+      "verified_utc": "2026-10-26T16:42:07.003398+00:00"
+    },
+    "59": {
+      "sha256": "a2e1ebba455c2dd5564442671ebbaf82ee9a521f8d7c87461da76e7f097f4bb8",
+      "bytes": 6459985,
+      "etag": "\"fd81d651dfab4b414e7c67b38c41fa81\"",
+      "seconds": 537.756756,
+      "bitrate": 96000,
+      "timing_sha256": "6155d9aac6d28ad041203993d969edcc176cd5cc42ef6e853b8cec6c895d1996",
+      "timing_bytes": 6003,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 0.6086956521739131,
+        "control": 0.055830039525691696,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=243",
+      "verified_utc": "2026-10-26T16:42:09.006009+00:00"
+    },
+    "60": {
+      "sha256": "fb6bf53e3908d7609acc02a1d2a9bedbf58414d5a9503179526d6b7ab118890a",
+      "bytes": 5260975,
+      "etag": "\"32b7d0a3bc5cff1a35d4ecfb5bc03c82\"",
+      "seconds": 437.838333,
+      "bitrate": 96000,
+      "timing_sha256": "2560566960a1405855f7fe15b5e76cca38b74fca85ec267761cc3b420f1d5201",
+      "timing_bytes": 3182,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 0.5,
+        "control": 0.020833333333333332,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=243",
+      "verified_utc": "2026-10-26T16:42:10.623514+00:00"
+    },
+    "61": {
+      "sha256": "eb7cde713eea839f84f94c79007084ed6c70363dc9b134e862e1751a2610b0c8",
+      "bytes": 2895835,
+      "etag": "\"b05fa7d49f97aac14db6ddfb8e999f73\"",
+      "seconds": 240.7445,
+      "bitrate": 96000,
+      "timing_sha256": "9d614cc4f0fe5b034848c1c461e6cc03e911e74902aaef8b0704e8554dcc1e59",
+      "timing_bytes": 3447,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 0.38461538461538464,
+        "control": 0.0,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=243",
+      "verified_utc": "2026-10-26T16:42:11.895858+00:00"
+    },
+    "62": {
+      "sha256": "b0ab520256382c88b072dd8eee664439ae5db23cf5dc4a18d2eabcac032d7009",
+      "bytes": 6870089,
+      "etag": "\"aeaca9100fc7bf687712984ac1dc4948\"",
+      "seconds": 214.68,
+      "bitrate": 256000,
+      "timing_sha256": "d4fbc293ff6dbd9595cce929562d36e482e6ae02878f0264b643666712dec1d1",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=243",
+      "verified_utc": "2026-10-26T16:42:13.542684+00:00"
+    },
+    "63": {
+      "sha256": "0d5c179afa54d0971e3fbdbe1dd2de268e7c5612fef483bdcb424f5c7d59230a",
+      "bytes": 3776071,
+      "etag": "\"f52eb3247b9849106d7acbe189695fa7\"",
+      "seconds": 235.572189,
+      "bitrate": 128000,
+      "timing_sha256": "28fa9c28069eb1bb6d959b51b75c64a97fc29721e485c9191b1f0754209a506c",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=243",
+      "verified_utc": "2026-10-26T16:42:14.962835+00:00"
+    },
+    "64": {
+      "sha256": "e694e26102e94b51c2afb48425c9f89fc371441dc530fb18312a4af891b670a9",
+      "bytes": 4641660,
+      "etag": "\"b96c0d37ac721bdea8ac86b7788ce0a2\"",
+      "seconds": 289.671813,
+      "bitrate": 128000,
+      "timing_sha256": "825fdccf05a5e4f90bd262583f4208df91038ce84a43f3c0ac8db01f976567b9",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.29411764705882354,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=243",
+      "verified_utc": "2026-10-26T16:42:16.468043+00:00"
+    },
+    "65": {
+      "sha256": "adbf5d19c6396e1ea73853faadeb5d734bfa6011d6bd9c0160b270f0acf964b4",
+      "bytes": 5031611,
+      "etag": "\"befba3c98f830b2e3b1f8761f4de127c\"",
+      "seconds": 314.044067,
+      "bitrate": 128000,
+      "timing_sha256": "9c09a5786b6082f7757f031acb7951759b34e67013d304b25e08200bf73aef93",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.8181818181818182,
+        "control": 0.6363636363636364,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=243",
+      "verified_utc": "2026-10-26T16:42:17.993962+00:00"
+    },
+    "66": {
+      "sha256": "31369409e8cc5cb3823668c7d72818209fb527cd11c0ca3ec70f8ae7b1b1b33c",
+      "bytes": 5005700,
+      "etag": "\"c9d4ab3d9c4c91650ae35b82507fa659\"",
+      "seconds": 312.424438,
+      "bitrate": 128000,
+      "timing_sha256": "d908790f8a70813e7817dc6b1cee0b6d526ea7ef89630da102bf038f789474d6",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5909090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=243",
+      "verified_utc": "2026-10-26T16:42:19.475748+00:00"
+    },
+    "67": {
+      "sha256": "4eac170e7cb0a86d59a9b262c351db088cd46755037e9b1f603da27e9435a33b",
+      "bytes": 5694491,
+      "etag": "\"f2f903028318ce5f02a06ff5ec7e2230\"",
+      "seconds": 355.474256,
+      "bitrate": 128000,
+      "timing_sha256": "27faa3d2a006634aa2fd0b710ef84ab5da4ee4b5c144417bfe5952c59ec14c94",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.43103448275862066,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=243",
+      "verified_utc": "2026-10-26T16:42:21.066058+00:00"
+    },
+    "68": {
+      "sha256": "533e60aa389ee10c98de93d32ddc4d73190bad388e55c9c72538b435557167a6",
+      "bytes": 6236585,
+      "etag": "\"cf70d3b1099d01010eec52e0550a1487\"",
+      "seconds": 389.355067,
+      "bitrate": 128000,
+      "timing_sha256": "3ece3b0455fd35e5fc06a4ba7eb2d461ac97e69720a6e7e84bdc7c2b04723c59",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9215686274509803,
+        "control": 0.5294117647058824,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=243",
+      "verified_utc": "2026-10-26T16:42:22.707979+00:00"
+    },
+    "69": {
+      "sha256": "6b78cc5bb4447a43ff0c4825bdbc134b8f2976344f6417acfd9f4155a8d6ce99",
+      "bytes": 11003899,
+      "etag": "\"b389fca4f222f55b2d56f3fcd97e00ec\"",
+      "seconds": 343.656,
+      "bitrate": 256000,
+      "timing_sha256": "526ab087f7f9a429f47e7d301ac9bc843f930c9ffda75fb444d536ae5786665e",
+      "timing_bytes": 12071,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.6470588235294118,
+        "control": 0.1909423769507803,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=243",
+      "verified_utc": "2026-10-26T16:42:24.786515+00:00"
+    },
+    "70": {
+      "sha256": "3838bdcd59a1a97900a5001f7da48457037d2da1108afc852b3621989752ca4e",
+      "bytes": 3517342,
+      "etag": "\"ac62994e85c56c27ada6c363fe5e131f\"",
+      "seconds": 292.536,
+      "bitrate": 96000,
+      "timing_sha256": "c809df2bcc13141bc03b61c9a41653f46af7bce56b40c34e5e681b2fed1ae275",
+      "timing_bytes": 10302,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.16279069767441862,
+        "control": 0.03502214839424142,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=243",
+      "verified_utc": "2026-10-26T16:42:26.224621+00:00"
+    },
+    "71": {
+      "sha256": "ee45e4f0cc5e0c02a9ab030fcf8fad0060399f47cacd8c701f9d44e7d7d9966d",
+      "bytes": 8455663,
+      "etag": "\"995153942d755a06beb574f197baf919\"",
+      "seconds": 264.024,
+      "bitrate": 256000,
+      "timing_sha256": "fcdb05b3047ba11d1676f85eae7e5dd5c0f348f24dd0599df26b347d271ad43e",
+      "timing_bytes": 6822,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.5925925925925926,
+        "control": 0.1111111111111111,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=243",
+      "verified_utc": "2026-10-26T16:42:28.009844+00:00"
+    },
+    "72": {
+      "sha256": "474f3f29b3a1f28dd4b7ad10f4249317f68282fa3b27f54a16e66311a44d3b85",
+      "bytes": 4739870,
+      "etag": "\"07008de1d9e98ba76bd4e9f2141672ed\"",
+      "seconds": 295.810567,
+      "bitrate": 128000,
+      "timing_sha256": "261772ff562d0f8c83731bb2cf37f1179ec4438245f0dc0939913e9fa45308f1",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.7777777777777778,
+        "control": 0.3796296296296296,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=243",
+      "verified_utc": "2026-10-26T16:42:29.474851+00:00"
+    },
+    "73": {
+      "sha256": "d4649050c31ab87e9e4f716581e84028b0ca7f688041d6b85667bea9f06af809",
+      "bytes": 6902782,
+      "etag": "\"e840743ed2893309c8a216e774fc9f05\"",
+      "seconds": 215.496,
+      "bitrate": 256000,
+      "timing_sha256": "fca5064310fe96771efa4434a28834320b97206c0b4d8496e33731b1d31acfee",
+      "timing_bytes": 4756,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.7368421052631579,
+        "control": 0.4473684210526315,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=243",
+      "verified_utc": "2026-10-26T16:42:31.096826+00:00"
+    },
+    "74": {
+      "sha256": "f7e398bba5b03da0f24b8433d7c0c49735e697fafb3aa697cf7314941896125e",
+      "bytes": 4815951,
+      "etag": "\"1e9e4eff98a0b09ccca94c83577e797a\"",
+      "seconds": 300.564878,
+      "bitrate": 128000,
+      "timing_sha256": "d53c5ca4107873835aaac024d1f89e602cd4f86057ebaf29d8cbfbbb581fe941",
+      "timing_bytes": 12725,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.38181818181818183,
+        "control": 0.15454545454545454,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=243",
+      "verified_utc": "2026-10-26T16:42:32.614341+00:00"
+    },
+    "75": {
+      "sha256": "bd1f21d51aa713566d00e0a406b08a0cf6bf68529f28e8b6cb633a3c3cb92955",
+      "bytes": 3722149,
+      "etag": "\"8520dd97d95137435eda02ba567e0015\"",
+      "seconds": 232.202438,
+      "bitrate": 128000,
+      "timing_sha256": "89b2294ffe6e85ef5fe7017becade93713f20c61ec41c3262abc6a58f5f7b4eb",
+      "timing_bytes": 9276,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.28205128205128205,
+        "control": 0.14743589743589744,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=243",
+      "verified_utc": "2026-10-26T16:42:34.017849+00:00"
+    },
+    "76": {
+      "sha256": "f088f2fa4a6ed8dcea7bb86fbd17bf51f8a018c863789181fd54303c727d8596",
+      "bytes": 5119384,
+      "etag": "\"051e02cbb01b867193620b56f97b7649\"",
+      "seconds": 319.529756,
+      "bitrate": 128000,
+      "timing_sha256": "889d187a679f41cbf4f78b1abe10141c04847847e87365b66f808828146b9fbc",
+      "timing_bytes": 7436,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.06666666666666667,
+        "control": 0.058333333333333334,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=243",
+      "verified_utc": "2026-10-26T16:42:35.541551+00:00"
+    },
+    "77": {
+      "sha256": "e7883fd0131ffbb7e90575e241bf99a3027bb8383f244427cb5b2fbab5ecfc60",
+      "bytes": 4201133,
+      "etag": "\"66179dc0355f263d7194ec6e5bfb344b\"",
+      "seconds": 262.138756,
+      "bitrate": 128000,
+      "timing_sha256": "ec30e667302b52b1416aa70828a8a8008cfd9c6aead105d2f9c9af41df88fa21",
+      "timing_bytes": 11562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.3469387755102041,
+        "control": 0.1285076530612245,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=243",
+      "verified_utc": "2026-10-26T16:42:36.978343+00:00"
+    },
+    "78": {
+      "sha256": "500fcc803caef92d0f12ceb9dbab7c6e6f8374900af787b49e1e736a67e94690",
+      "bytes": 7838968,
+      "etag": "\"5718df1d1a4e56235818f0ae6aca52b1\"",
+      "seconds": 244.752,
+      "bitrate": 256000,
+      "timing_sha256": "46c7a67d494bf7f61f1d514bd02d075c947b9e6a510aaa42fa7cf57a6d646e3b",
+      "timing_bytes": 9364,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.20512820512820512,
+        "control": 0.05769230769230769,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=243",
+      "verified_utc": "2026-10-26T16:42:38.725488+00:00"
+    },
+    "79": {
+      "sha256": "12f8f8ece97eb90fdc72503452be01260d4141d93d6fb94fde3161cd60a83718",
+      "bytes": 7295232,
+      "etag": "\"58febc28184188f21300a8b9443be152\"",
+      "seconds": 227.76,
+      "bitrate": 256000,
+      "timing_sha256": "47cb5a4c431b1d26d06b7ba201dae4a057034d382238ffb3109c2c58524926e1",
+      "timing_bytes": 10577,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.13333333333333333,
+        "control": 0.033712121212121214,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=243",
+      "verified_utc": "2026-10-26T16:42:40.515137+00:00"
+    },
+    "80": {
+      "sha256": "32552b6894de142cc1a3b5638b0b12af04e4541569cf01ccab1c6c604e9dea1c",
+      "bytes": 6011122,
+      "etag": "\"1377e35d7ac2c0f55a5586a222adb90f\"",
+      "seconds": 187.632,
+      "bitrate": 256000,
+      "timing_sha256": "1b4effdcca9a14c44813b5620ac2b1ba89bc46a16dc9944736e746330195ec2b",
+      "timing_bytes": 9574,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.12195121951219512,
+        "control": 0.043445121951219516,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=243",
+      "verified_utc": "2026-10-26T16:42:42.063274+00:00"
+    },
+    "81": {
+      "sha256": "c549caf9e653e1eee182f600ce7bac693087d4dfdda81b0d211831c2db61df7c",
+      "bytes": 4443645,
+      "etag": "\"5670e4e1c241ae8bf4f941f735a7d29a\"",
+      "seconds": 138.648,
+      "bitrate": 256000,
+      "timing_sha256": "d3c7eb1aa6a37d5ea81aa875c702ed570d744fe01cbb827283690bf6390e9ac5",
+      "timing_bytes": 6657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.32142857142857145,
+        "control": 0.12698412698412698,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=243",
+      "verified_utc": "2026-10-26T16:42:43.418503+00:00"
+    },
+    "82": {
+      "sha256": "c11f05500dedeb0f11e9659235efe557b25f5829019dc5dde71f748a38931f18",
+      "bytes": 3480576,
+      "etag": "\"2934f6a8f85b0421db72516e91b25839\"",
+      "seconds": 108.552,
+      "bitrate": 256000,
+      "timing_sha256": "cbd4508f325de75bb250434b873659646f590bbe2f57540fd217b59ad7a2a542",
+      "timing_bytes": 4457,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.3888888888888889,
+        "control": 0.1111111111111111,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=243",
+      "verified_utc": "2026-10-26T16:42:44.711871+00:00"
+    },
+    "83": {
+      "sha256": "89283019c7efa773e18eaf1472f39c825a78cb375aaa3640d1b033c284abdcc9",
+      "bytes": 7418883,
+      "etag": "\"1d5f4c49a5cb109f4c28db6b23321697\"",
+      "seconds": 231.624,
+      "bitrate": 256000,
+      "timing_sha256": "42032417473d5392e729ac0205ebc20b4c31674a878a3d9c05173006b9ee3dc2",
+      "timing_bytes": 8279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.5428571428571428,
+        "control": 0.12436974789915967,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=243",
+      "verified_utc": "2026-10-26T16:42:46.429142+00:00"
+    },
+    "84": {
+      "sha256": "24c515363d37ae028a9413c7f223d52a99551f8c0bce3afa70daea1fca68bcd7",
+      "bytes": 4793089,
+      "etag": "\"83a123c0294fed10ee36b2b66d969e47\"",
+      "seconds": 149.568,
+      "bitrate": 256000,
+      "timing_sha256": "2b3e80d72f5ed980c106f7ea9d83c56691fa7d3f3ccb61bd2558fdafefa90fc5",
+      "timing_bytes": 5755,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.25,
+        "control": 0.125,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=243",
+      "verified_utc": "2026-10-26T16:42:47.912597+00:00"
+    },
+    "85": {
+      "sha256": "df3cb78927d72f75a0e5b0d1910b19fb2d65cbf9d47f1dc4b03e93825c35596e",
+      "bytes": 4899066,
+      "etag": "\"38da9e7215e8027d39e5934bb6c9d3b3\"",
+      "seconds": 152.88,
+      "bitrate": 256000,
+      "timing_sha256": "2a9b69481bb96781a8d1e295149f0ad6bf9ac84b49fb2eb764a18341562201ee",
+      "timing_bytes": 5171,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.19047619047619047,
+        "control": 0.036904761904761905,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=243",
+      "verified_utc": "2026-10-26T16:42:49.387290+00:00"
+    },
+    "86": {
+      "sha256": "c8e798625fcf52f226c8157831fbde4a9c5f89a467163a211b8bcc04c41dba4b",
+      "bytes": 2731770,
+      "etag": "\"6617f84d5d764fad1792af60dcc40afd\"",
+      "seconds": 85.152,
+      "bitrate": 256000,
+      "timing_sha256": "9a19c93f6ef56aed0460f7e8a7873a1760b0b066aa60c1205c05d6ef49921828",
+      "timing_bytes": 3849,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.125,
+        "control": 0.04895833333333333,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=243",
+      "verified_utc": "2026-10-26T16:42:50.548477+00:00"
+    },
+    "87": {
+      "sha256": "51d6e5dd71fb341a271bb50762fe40e3d1a6453231fa2bb1d23ddd8839155aa1",
+      "bytes": 2873081,
+      "etag": "\"1465a4acfb4c6b3b2e521f533b64e2b6\"",
+      "seconds": 89.568,
+      "bitrate": 256000,
+      "timing_sha256": "4fed925bc217011dbea474c620e3f41eea609e135757422b7fb131cc5bf83989",
+      "timing_bytes": 4228,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.05555555555555555,
+        "control": 0.042483660130718956,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=243",
+      "verified_utc": "2026-10-26T16:42:51.751670+00:00"
+    },
+    "88": {
+      "sha256": "8210a2df8287fa78ceefb7385f9d49387e3dc3e99d61b01395f4a7a4cfe9de3e",
+      "bytes": 3608832,
+      "etag": "\"d262d1e8f58faaf1691d6642925c1bfb\"",
+      "seconds": 112.56,
+      "bitrate": 256000,
+      "timing_sha256": "f6f8b26e4d9e60d8704a1d97608fde9c0ccf38559d31588af82a9b8bb50c770f",
+      "timing_bytes": 5944,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.08,
+        "control": 0.07166666666666667,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=243",
+      "verified_utc": "2026-10-26T16:42:53.190424+00:00"
+    },
+    "89": {
+      "sha256": "3ac89628432116332441810e99ba466be5d559353a6da604cfc9904ef0ed59b8",
+      "bytes": 5670903,
+      "etag": "\"66e460753fa614ef7edece3648aa4eec\"",
+      "seconds": 177.0,
+      "bitrate": 256000,
+      "timing_sha256": "2f0e69df7a513574d23a252766260fa5fde880c589919ebb436bbe023b301e0e",
+      "timing_bytes": 7033,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.1724137931034483,
+        "control": 0.09698275862068965,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=243",
+      "verified_utc": "2026-10-26T16:42:54.819835+00:00"
+    },
+    "90": {
+      "sha256": "89c6e307eef1c4088053130a1f9a10f1c3d1a566f609ea3498872ae2caf18203",
+      "bytes": 3058168,
+      "etag": "\"804cca7813d1743efbaad8f3b1aa904e\"",
+      "seconds": 95.352,
+      "bitrate": 256000,
+      "timing_sha256": "15ddd9fd5be5762425a634c16033e72ad0cabd7145604d2197d29c2d6f97e416",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.42105263157894735,
+        "control": 0.027046783625730993,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=243",
+      "verified_utc": "2026-10-26T16:42:56.099578+00:00"
+    },
+    "91": {
+      "sha256": "b040bb46173e0705c2ccf4842a31438c835e76ae79bdbb37c42302f8c9d60a46",
+      "bytes": 2429177,
+      "etag": "\"988993b96a1ee4e6394ab25060578e56\"",
+      "seconds": 75.696,
+      "bitrate": 256000,
+      "timing_sha256": "6c2eb9139588e2fed273610b76544dadc12ae453a99a8b1f60d0b6fa16528561",
+      "timing_bytes": 3456,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.14285714285714285,
+        "control": 0.054945054945054944,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=243",
+      "verified_utc": "2026-10-26T16:42:57.241568+00:00"
+    },
+    "92": {
+      "sha256": "af3da21f885bd6533901aaacc49f2d8a0a608c6454eeead325ca3e0c089a9966",
+      "bytes": 2959863,
+      "etag": "\"2cf7a9d239446170f8af13abba1c2bab\"",
+      "seconds": 92.28,
+      "bitrate": 256000,
+      "timing_sha256": "5b126e0a9c453b3ed177d12d02ce4727ed397343a98bb6fedaf18c595eeb9288",
+      "timing_bytes": 4702,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.0,
+        "control": 0.025657894736842105,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=243",
+      "verified_utc": "2026-10-26T16:42:58.562577+00:00"
+    },
+    "93": {
+      "sha256": "be9e5cd4d1f1855c40c6437d6cb6e35e7fb3114a1c0706c975a9527ad6ca1354",
+      "bytes": 1701879,
+      "etag": "\"af8b363d2dd8fbb46d55cfecfc1af45e\"",
+      "seconds": 52.968,
+      "bitrate": 256000,
+      "timing_sha256": "602f4f8a8897c940fb478bdcebc340405a90a3a75c477e84872d158115baa5ac",
+      "timing_bytes": 2492,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.0,
+        "control": 0.1388888888888889,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=243",
+      "verified_utc": "2026-10-26T16:42:59.671908+00:00"
+    },
+    "94": {
+      "sha256": "37ff621612663475136f5dc3442b42bd231e26fe828c187b95ecbca73eb3e727",
+      "bytes": 1093625,
+      "etag": "\"cd83c3ad4cbc1be9e2469dcc60778de4\"",
+      "seconds": 33.96,
+      "bitrate": 256000,
+      "timing_sha256": "81a4bbf3e5cdbfb3522433f6aba32f73157d03273ab87b57b3084ea7384bb0f3",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.0,
+        "control": 0.03571428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=243",
+      "verified_utc": "2026-10-26T16:43:00.751986+00:00"
+    },
+    "95": {
+      "sha256": "da3c51ec25a67c40534e8cf44acab96a722b09c6aa8413ea9b57a60c9ca4716e",
+      "bytes": 1512950,
+      "etag": "\"3e1a69b8795ce917030df0f77e6a94cb\"",
+      "seconds": 47.064,
+      "bitrate": 256000,
+      "timing_sha256": "df485b731466c18f140e30f5d5746d85e66c84a1c9660215ba0e933cd80f14aa",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.19047619047619047,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=243",
+      "verified_utc": "2026-10-26T16:43:01.840311+00:00"
+    },
+    "96": {
+      "sha256": "41bacdc0d077bcbed76a0debfd5b82b65f6227100a8aa511a30ffe9e903d6b1f",
+      "bytes": 2609656,
+      "etag": "\"defa70247972de88a8ac3c984bc61458\"",
+      "seconds": 81.336,
+      "bitrate": 256000,
+      "timing_sha256": "636efeb5a59a855c79f8569b46e9350f414a657005eea133d7e1c69c214699bd",
+      "timing_bytes": 4256,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.05555555555555555,
+        "control": 0.029513888888888888,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=243",
+      "verified_utc": "2026-10-26T16:43:03.075812+00:00"
+    },
+    "97": {
+      "sha256": "53a2a55b2db1d19873cf602fcc72ebe9359d4fc60564953584ce7c508506d861",
+      "bytes": 1573623,
+      "etag": "\"cae126b0b3d4e5ac9167551a13816d84\"",
+      "seconds": 48.96,
+      "bitrate": 256000,
+      "timing_sha256": "90a3b6daecb0d93ee5ce160ebb6f86d694265b9925a95b3b5f745e829ba3892d",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.20833333333333331,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=243",
+      "verified_utc": "2026-10-26T16:43:04.165825+00:00"
+    },
+    "98": {
+      "sha256": "2de7053ee378ff3b015765a48908fc595ce6b77bc88299239940d6e0d69853eb",
+      "bytes": 3513597,
+      "etag": "\"be7c4eaefb2a1ad7e4f788e711627d44\"",
+      "seconds": 109.584,
+      "bitrate": 256000,
+      "timing_sha256": "e2021ef8c6da0546735d8f81381e3c8810f4afd9073fbe995470e43ef96dcd0d",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.07142857142857142,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=243",
+      "verified_utc": "2026-10-26T16:43:05.400108+00:00"
+    },
+    "99": {
+      "sha256": "4586a92eb554570a253877cfe23ef20a01f0874f72cd99635b255b959531b8f8",
+      "bytes": 1593599,
+      "etag": "\"c6b86df6092aa63c23dc04bb8b32be26\"",
+      "seconds": 49.584,
+      "bitrate": 256000,
+      "timing_sha256": "706d71c618a66a32c1f8b6cb90627b43f8e933a96edc725089dbfe9ae3ca22e3",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.0,
+        "control": 0.11309523809523808,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=243",
+      "verified_utc": "2026-10-26T16:43:06.528245+00:00"
+    },
+    "100": {
+      "sha256": "ebdf0ea6103747b740b2c2c29c72e01475c572ce9e677b528f03bb8deecfbe41",
+      "bytes": 1912320,
+      "etag": "\"2efe3994eda5014f90dadab7902e9484\"",
+      "seconds": 59.544,
+      "bitrate": 256000,
+      "timing_sha256": "2d0c2a8f8917fb0d161d5624b3b510cbcb9037e7bfcb343e04572de2e9061806",
+      "timing_bytes": 2413,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.1,
+        "control": 0.10555555555555556,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=243",
+      "verified_utc": "2026-10-26T16:43:07.675689+00:00"
+    },
+    "101": {
+      "sha256": "09da8bacddc2c8eed4b0dddff7e1b2855d388156789cafa8b1d761bd08a8b46e",
+      "bytes": 1666558,
+      "etag": "\"f4f3ddbc83703adf5b588890c4a160de\"",
+      "seconds": 51.864,
+      "bitrate": 256000,
+      "timing_sha256": "4c506d83f6fb18a941050a6546df5ac48a3bfadaa9b1c694a75d6cc04e2d817c",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.5,
+        "control": 0.12152777777777778,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=243",
+      "verified_utc": "2026-10-26T16:43:08.806752+00:00"
+    },
+    "102": {
+      "sha256": "4cfbc684ee6ce8e45be8e573777e651058a8823b1d6e7455d6603ba641502fd1",
+      "bytes": 1523711,
+      "etag": "\"5a74f2dd6ca5dcc6567ead24b98c26c6\"",
+      "seconds": 47.4,
+      "bitrate": 256000,
+      "timing_sha256": "0ae9876df99b596a28ee6fdf85f80790f2ee548935192f3487a766752ebd7e12",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.26190476190476186,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=243",
+      "verified_utc": "2026-10-26T16:43:09.926102+00:00"
+    },
+    "103": {
+      "sha256": "be975a0832b1b15abfff3b9ac404f4b393e64298d410af1918f862e1522af468",
+      "bytes": 669687,
+      "etag": "\"3b5039eb742fad0f4f19a44015176fb1\"",
+      "seconds": 20.712,
+      "bitrate": 256000,
+      "timing_sha256": "aa699dfaa01fc8737751807db5aed744eddca8cca17ecfa6fc245d69c32249ff",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=243",
+      "verified_utc": "2026-10-26T16:43:10.930407+00:00"
+    },
+    "104": {
+      "sha256": "13137b196b5e8057aadcd778db6c7c7c0be0bb7837aab59ca1323073e3b59f68",
+      "bytes": 1422332,
+      "etag": "\"16cf7ffe29b5f6b29cc1e1fbe9e84063\"",
+      "seconds": 44.232,
+      "bitrate": 256000,
+      "timing_sha256": "46cf8ef52ea714a0543daa1221c5f5e9b2f3c4bb706615c7f3b83b8ece8767bd",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 0.5,
+        "control": 0.03125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=243",
+      "verified_utc": "2026-10-26T16:43:12.010474+00:00"
+    },
+    "105": {
+      "sha256": "f3c4ebdc46745509eaf471aae72130cb74542de3243b648253d266d88f890e24",
+      "bytes": 1098998,
+      "etag": "\"de75f789a392a7ee2d8bac12ef22317b\"",
+      "seconds": 34.128,
+      "bitrate": 256000,
+      "timing_sha256": "317013a3690b28a75d058b532afa43413ba8725c4bccee6798c76fc748bdac10",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.14583333333333331,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=243",
+      "verified_utc": "2026-10-26T16:43:13.029825+00:00"
+    },
+    "106": {
+      "sha256": "ffdc9997ca6a13a467ce44a6c26e31c644dea0f001fd332e9b2e3afa9c9ff22d",
+      "bytes": 945397,
+      "etag": "\"4a74ef875c7385a05a57c621232a7fe3\"",
+      "seconds": 29.328,
+      "bitrate": 256000,
+      "timing_sha256": "f03aadc23a844afeb8b3bebb1cb2b90f558d69ddc085c9efef2eb931a6f6e4a7",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.08333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=243",
+      "verified_utc": "2026-10-26T16:43:14.117984+00:00"
+    },
+    "107": {
+      "sha256": "b7d8ae36e445767ccf5da8d8eaef1f40f8661e44954337d150f14fc1caa7f200",
+      "bytes": 1298684,
+      "etag": "\"83e9305b37d6926b226445bb9527aace\"",
+      "seconds": 40.368,
+      "bitrate": 256000,
+      "timing_sha256": "61c53e8c38ca9f463a903fff2fd42cf61139455a04aabfe8c72a1ac2f5d251f6",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8333333333333334,
+        "control": 0.26666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=243",
+      "verified_utc": "2026-10-26T16:43:15.187548+00:00"
+    },
+    "108": {
+      "sha256": "e56389e3c95f7d045eaf73674713954b48bdaf046f80e2c4c583d55603740f32",
+      "bytes": 551420,
+      "etag": "\"8ab4b2d2d1412e01b39eba854ade3057\"",
+      "seconds": 17.016,
+      "bitrate": 256000,
+      "timing_sha256": "5fa5cb714b55a029a27b3a83f8772927106b17443c3a2a4e881ee6a73e5dd291",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.16666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=243",
+      "verified_utc": "2026-10-26T16:43:16.159255+00:00"
+    },
+    "109": {
+      "sha256": "b30c5668399a351fa083d6d0796b5fcba4079b63877e3e49010cdfce285a6d21",
+      "bytes": 1245696,
+      "etag": "\"4ee58110401756f65d5fa4cc38365480\"",
+      "seconds": 38.712,
+      "bitrate": 256000,
+      "timing_sha256": "071fa3085024e24192681c911963b619c33899db3095575daee134b4ec9a1779",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.275,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=243",
+      "verified_utc": "2026-10-26T16:43:17.259656+00:00"
+    },
+    "110": {
+      "sha256": "59e9907b89935fba6bbb795e244f91a12105b2d9d012e6115eede65c66b53daa",
+      "bytes": 861687,
+      "etag": "\"0a739bb1d6e0d3d4924a1285b892c5c0\"",
+      "seconds": 26.712,
+      "bitrate": 256000,
+      "timing_sha256": "bd845da70ca694650a22e15274eeee0a893b0f9849f8d1670c40e8eb04d2a8e4",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=243",
+      "verified_utc": "2026-10-26T16:43:18.258303+00:00"
+    },
+    "111": {
+      "sha256": "248dea9eafb8787334bf784b2a771f0f41d84c73b7396b55890950a9c9ce99a7",
+      "bytes": 1046008,
+      "etag": "\"bede9377370eaf784aef1b9f6e39869a\"",
+      "seconds": 32.472,
+      "bitrate": 256000,
+      "timing_sha256": "03a659e6220509900c9f79011a3363f785d7f50c4db319a197125bf68c2e1da7",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.20833333333333331,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=243",
+      "verified_utc": "2026-10-26T16:43:19.300685+00:00"
+    },
+    "112": {
+      "sha256": "9ee158dd2252b5e4b46120c1a706385b77662ad50a51f02feb040a2a03ee3871",
+      "bytes": 552189,
+      "etag": "\"c8466f123f8385df457ac5584573e3b1\"",
+      "seconds": 17.04,
+      "bitrate": 256000,
+      "timing_sha256": "f5f09a782d365744911d9b5c9e75f4a35248546a7c4910cf9dd22b3178b538fe",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.0,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=243",
+      "verified_utc": "2026-10-26T16:43:20.270369+00:00"
+    },
+    "113": {
+      "sha256": "00f49c6342094365b1724d0c52cfeeedfde0876bebcfa164367d40ca5266bddd",
+      "bytes": 935416,
+      "etag": "\"ba49565e28c1ea31e7f8150446940801\"",
+      "seconds": 29.016,
+      "bitrate": 256000,
+      "timing_sha256": "15400197b43006583117291936bffdd42ff85f3c34dc8350a89e10ef5aa22553",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.0,
+        "control": 0.0625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=243",
+      "verified_utc": "2026-10-26T16:43:21.322706+00:00"
+    },
+    "114": {
+      "sha256": "dab0e7e9983ddbe2666cbb609d6fedc6def3fd64575ff703c156ffe0e7940e3a",
+      "bytes": 1145846,
+      "etag": "\"b0a4ba0e018559773317e4118a60829e\"",
+      "seconds": 35.592,
+      "bitrate": 256000,
+      "timing_sha256": "d56e31e1ece2592a747963664f83aec78ca8a8a019e8606705764056ad9a9fea",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.0,
+        "control": 0.05,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=243",
+      "verified_utc": "2026-10-26T16:43:22.321322+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

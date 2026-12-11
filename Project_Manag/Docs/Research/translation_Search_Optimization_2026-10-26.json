@@ -1,0 +1,4628 @@
+{
+  "runs": {
+    "Translation_Before_Bundled": {
+      "provenance": {
+        "kotlin": "2.4.21",
+        "source_sha256": {
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/model/AyahRef.kt": "4ef569e98b7e1b446c5b7b23b8f8b634196c21e72bd1d1cb01170c4ace618b0a",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/model/Passages.kt": "b56e2b5f169e5b3591d1ea481c2ee4066d862ddf165b08e380fd084e6f40ad38",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/model/Translation.kt": "9b35f163a6e693c3217827e5431e44f96d4d90170110b7db4d07d0dcadd2bc66",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/model/MarkedText.kt": "8fd0bde781f3c97ac52652de4624492df9043ddf9c5d7fa8e6d546d411aaaf79",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/model/ArabicFold.kt": "629c52a0a81cc64bdf29e95a8c5078af31f86122a6671fe990ee2281163090f5",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/data/TanzilTextParser.kt": "6ba5ca43fc5d856af519e631d53c4cddd1fadad014e945df134850911cf8b2d7",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/data/TranslationParser.kt": "72909391e3d4ce1f3e6c1aae23f0f3ed048f97f39322b31cd731b4ce3acd56fc",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/feature/surahlist/search/ArabicSearch.kt": "2db8516f2a8aaf6c1d6a5582cb3459b0e2b975d31c5e3da266c8e8113c46fac7",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/feature/surahlist/search/ArabicHighlight.kt": "d020c9b309d65dc0e5f1e2d688218ffe6034e09e1389f26b7650b735e0ad733e",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/search/translation/SearchFold.kt": "39af254cdd31e0676bd1ffcb053f41bb5acf85122dca800a80e092fd414ce317",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/search/translation/SearchText.kt": "a0a4ce453b9d50fb93ac2f9d06970df8021548bd566122e01c1f738c89b6c0ba",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationIndex.kt": "36daefb5dd08ee9c4f81d533a8688552a77485c33cacaa36c26ed09f1cc2a101",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationResults.kt": "23bdc1a469a00346de84ea56e354b6aa5caf72c2cdf63dfe8e569789ba91fce6",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationSearch.kt": "7097331df93794e5937ced3674b60e5aff35d8ecdadac3c59f92800265f0ec53",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/androidMain/kotlin/com/example/quran/core/search/translation/SearchFold.android.kt": "6450882827f698388aef27adb52715d919ecd834b1593e51697c16fa0a388c60",
+          "Code/Development/Search_Profiling/ArabicProfile.kt": "2aad057ec3dbbbac3eb8f1729375a0937b61c09bed47d388db079f1b3b09e06d",
+          "Code/Development/Search_Profiling/Equivalence.kt": "15c31da1ec35acb850b91bb4318f477d02abd94392052c293ea5381c4d4b3fed",
+          "Code/Development/Search_Profiling/Measurements.kt": "9b71df1bf4dea928558efa5db06fac8fda3677c6b3402c4d997410c46e822a52",
+          "Code/Development/Search_Profiling/TranslationProfile.kt": "2447ad2d8abae2c6a2c405c5d8f70c7bd478bc09c8a2f5ce040384c37d692df4"
+        },
+        "baseline_ref": null,
+        "input_ids": [
+          "de.aburida",
+          "en.sahih",
+          "en.transliteration",
+          "ur.jalandhry"
+        ],
+        "input_sha256": {
+          "de.aburida": "7ef976741154e7c09ed824e1a52d29409bbefb9eb66ccb12108f3dedbd56ea25",
+          "en.sahih": "a1778a1a56695d9b59ae910809ec46d9f4a55f05961de51cd56e6ebcf9040883",
+          "en.transliteration": "8c20d95e484534e921cd2e0d2546aab7f5300090c0bd76697095b3ca1db1e01d",
+          "ur.jalandhry": "c7e982b49b5e6f275559985caaf24f5e0136950f73f50f1a6c6f6a5281617c6a",
+          "arabic-shown": "6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f",
+          "arabic-search": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610"
+        }
+      },
+      "jvm": [
+        {
+          "kind": "environment",
+          "vm": "OpenJDK 64-Bit Server VM",
+          "version": "24.0.2",
+          "processors": 12
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.process_first_source",
+          "samples": 1,
+          "median_ms": 392.394176,
+          "p95_ms": 392.394176,
+          "max_ms": 392.394176,
+          "median_allocated_bytes": 57158064.0
+        },
+        {
+          "kind": "corpus",
+          "name": "de.aburida",
+          "bytes": 966128,
+          "ayahs": 6236
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.verified_read.one",
+          "samples": 20,
+          "median_ms": 8.007932,
+          "p95_ms": 10.331727,
+          "max_ms": 22.513976,
+          "median_allocated_bytes": 3870272.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.parse.one",
+          "samples": 20,
+          "median_ms": 7.137194,
+          "p95_ms": 15.607848,
+          "max_ms": 16.63492,
+          "median_allocated_bytes": 3232040.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.index.one",
+          "samples": 20,
+          "median_ms": 66.033073,
+          "p95_ms": 80.847093,
+          "max_ms": 90.316264,
+          "median_allocated_bytes": 45545656.0
+        },
+        {
+          "kind": "index",
+          "source": "de.aburida",
+          "retained_characters": 1795264
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case0",
+          "samples": 20,
+          "median_ms": 2.577925,
+          "p95_ms": 4.755323,
+          "max_ms": 14.318847,
+          "median_allocated_bytes": 155984.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case1",
+          "samples": 20,
+          "median_ms": 1.433316,
+          "p95_ms": 2.513427,
+          "max_ms": 2.542363,
+          "median_allocated_bytes": 155984.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case2",
+          "samples": 20,
+          "median_ms": 1.161737,
+          "p95_ms": 2.112841,
+          "max_ms": 2.11874,
+          "median_allocated_bytes": 2672.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case3",
+          "samples": 20,
+          "median_ms": 1.518391,
+          "p95_ms": 4.755427,
+          "max_ms": 4.802496,
+          "median_allocated_bytes": 202224.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.first_engine",
+          "samples": 1,
+          "median_ms": 70.381822,
+          "p95_ms": 70.381822,
+          "max_ms": 70.381822,
+          "median_allocated_bytes": 52801520.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.first_engine",
+          "loads": 1,
+          "loader_ms": 10.622092
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.repeat",
+          "samples": 20,
+          "median_ms": 1.090269,
+          "p95_ms": 1.243973,
+          "max_ms": 1.38496,
+          "median_allocated_bytes": 154200.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.repeat",
+          "queries": 20,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "1.repeat",
+          "sources": 1,
+          "characters": 1795264
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case0",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case1",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case3",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.first_engine",
+          "samples": 1,
+          "median_ms": 268.542116,
+          "p95_ms": 268.542116,
+          "max_ms": 268.542116,
+          "median_allocated_bytes": 147380776.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.first_engine",
+          "loads": 3,
+          "loader_ms": 117.13764
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.repeat",
+          "samples": 20,
+          "median_ms": 182.607643,
+          "p95_ms": 213.625294,
+          "max_ms": 214.673664,
+          "median_allocated_bytes": 146677704.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.repeat",
+          "queries": 20,
+          "loads": 60,
+          "loader_ms": 845.199989
+        },
+        {
+          "kind": "cache",
+          "name": "3.repeat",
+          "sources": 1,
+          "characters": 1681336
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.first_engine",
+          "samples": 1,
+          "median_ms": 548.004489,
+          "p95_ms": 548.004489,
+          "max_ms": 548.004489,
+          "median_allocated_bytes": 201621704.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.first_engine",
+          "loads": 4,
+          "loader_ms": 134.533258
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.repeat",
+          "samples": 20,
+          "median_ms": 242.102502,
+          "p95_ms": 354.140276,
+          "max_ms": 367.064789,
+          "median_allocated_bytes": 201438784.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.repeat",
+          "queries": 20,
+          "loads": 80,
+          "loader_ms": 1138.725017
+        },
+        {
+          "kind": "cache",
+          "name": "4.repeat",
+          "sources": 1,
+          "characters": 1586304
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "index_size",
+          "source": "de.aburida",
+          "characters": 1795264
+        },
+        {
+          "kind": "index_size",
+          "source": "en.sahih",
+          "characters": 1681336
+        },
+        {
+          "kind": "index_size",
+          "source": "en.transliteration",
+          "characters": 2230139
+        },
+        {
+          "kind": "index_size",
+          "source": "ur.jalandhry",
+          "characters": 1586304
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.preloaded_text",
+          "samples": 20,
+          "median_ms": 185.30979,
+          "p95_ms": 268.57669,
+          "max_ms": 298.373271,
+          "median_allocated_bytes": 151307968.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.preloaded_text",
+          "queries": 20,
+          "loads": 80
+        },
+        {
+          "kind": "cache",
+          "name": "4.preloaded_text",
+          "sources": 1,
+          "characters": 1586304
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "de.aburida",
+          "sha256": "9db828efd80f87da8a3fc3845b4f0a822feffe78056a6879b4995885639f2257"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case0",
+          "total": 149,
+          "sha256": "f9ccf0083b8de2214088112a0c6b6fecc1855db7467177b37591dcf8ba7676bb"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case1",
+          "total": 1863,
+          "sha256": "276e8a0a6bfc6ec69d08031add1c38d26b594116d8441fe00080aaf6db4a862d"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case2",
+          "total": 194,
+          "sha256": "2250a512ca2d69757ee6b873152d31a158f9a156703018363f031767c58fe809"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.sahih",
+          "sha256": "98edbced7d0475aef408db953a24f86fe87d75ad06bc018ad7bb4c09504549c1"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case0",
+          "total": 2377,
+          "sha256": "cf51a1f5000ca0b619e4cd2a15cc9864eae5d0ce4f5be61534e148ee8bc31791"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case1",
+          "total": 2021,
+          "sha256": "969894ddfa67d358993134acd08efb2a74aaeb39d1dd22c0435c1561c30ce34c"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case2",
+          "total": 66,
+          "sha256": "abee832a905ee0f3a1baa39d4e182630c4227e02666395652a55fba90c6c157a"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.transliteration",
+          "sha256": "59087a7f226bcf3fc7bb9de3e6eb3eb9d203ecd51eef9d65429c1baf0853221c"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case0",
+          "total": 27,
+          "sha256": "2047ff29f73bb8b9e1cefe9934ce1915c4ae81b213df75f0b93a562bbd04ff94"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case1",
+          "total": 865,
+          "sha256": "6ce5a3d4a8512211b0d8d7fb75d529c2c31444c406e359f30e79cda34d069dc9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case2",
+          "total": 6,
+          "sha256": "ba303a8f335d65770531931f41becd2bf89eaaf8da00b5264d70659bc3571fde"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "ur.jalandhry",
+          "sha256": "8f44919f42195674780f3a7c0d9f83972d1391248b15803ad2b394d588108fc6"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case0",
+          "total": 367,
+          "sha256": "45277471126e7003f0ce940336507f55d7fdc166aa2d6f06c4ec183a6fcd9afd"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case1",
+          "total": 2103,
+          "sha256": "689c3410b8be51f814716920c049072fbdd053258697096e43e4c320ee141c39"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case2",
+          "total": 80,
+          "sha256": "ed01a7749dc8bc61fd417616ad045b0f5212748e1e50ce3cc4cd927ee3981e11"
+        },
+        {
+          "kind": "arabic_corpus",
+          "cases": 6236,
+          "ordinary": 5873,
+          "alignment": 363,
+          "max_matrix_cells": 302496
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "ordinary",
+          "samples": 5873,
+          "median_ms": 0.004166,
+          "p95_ms": 0.011578,
+          "max_ms": 0.081831
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "alignment",
+          "samples": 363,
+          "median_ms": 0.105411,
+          "p95_ms": 0.585224,
+          "max_ms": 2.918462
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "2:282",
+          "cells": 302496
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.2:282",
+          "samples": 20,
+          "median_ms": 1.920851,
+          "p95_ms": 2.085472,
+          "max_ms": 2.356331,
+          "median_allocated_bytes": 356688.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "33:53",
+          "cells": 84665
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.33:53",
+          "samples": 20,
+          "median_ms": 0.696307,
+          "p95_ms": 0.820152,
+          "max_ms": 0.830027,
+          "median_allocated_bytes": 116016.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:6",
+          "cells": 79242
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:6",
+          "samples": 20,
+          "median_ms": 0.637995,
+          "p95_ms": 0.709205,
+          "max_ms": 0.80641,
+          "median_allocated_bytes": 108680.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:41",
+          "cells": 78396
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:41",
+          "samples": 20,
+          "median_ms": 0.642165,
+          "p95_ms": 0.747872,
+          "max_ms": 0.849593,
+          "median_allocated_bytes": 109520.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:110",
+          "cells": 77275
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:110",
+          "samples": 20,
+          "median_ms": 0.708969,
+          "p95_ms": 0.910354,
+          "max_ms": 5.279346,
+          "median_allocated_bytes": 107920.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 0,
+          "total": 3053,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case0",
+          "samples": 20,
+          "median_ms": 0.99313,
+          "p95_ms": 2.820693,
+          "max_ms": 3.648186,
+          "median_allocated_bytes": 209256.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case0",
+          "samples": 20,
+          "median_ms": 1.067921,
+          "p95_ms": 1.22788,
+          "max_ms": 1.319555,
+          "median_allocated_bytes": 295824.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 1,
+          "total": 1842,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case1",
+          "samples": 20,
+          "median_ms": 1.128358,
+          "p95_ms": 1.234349,
+          "max_ms": 1.237088,
+          "median_allocated_bytes": 209288.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case1",
+          "samples": 20,
+          "median_ms": 0.822466,
+          "p95_ms": 0.903655,
+          "max_ms": 1.058458,
+          "median_allocated_bytes": 297528.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 2,
+          "total": 3548,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case2",
+          "samples": 20,
+          "median_ms": 1.019991,
+          "p95_ms": 1.149456,
+          "max_ms": 1.225122,
+          "median_allocated_bytes": 209256.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case2",
+          "samples": 20,
+          "median_ms": 1.341436,
+          "p95_ms": 1.505909,
+          "max_ms": 1.611396,
+          "median_allocated_bytes": 334112.0
+        },
+        {
+          "kind": "complete",
+          "blackhole": 63593972
+        }
+      ],
+      "android": [
+        {
+          "kind": "environment",
+          "vm": "Dalvik",
+          "version": "0",
+          "processors": 4
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.process_first_source",
+          "samples": 1,
+          "median_ms": 2371.756725,
+          "p95_ms": 2371.756725,
+          "max_ms": 2371.756725,
+          "median_allocated_bytes": 52674656.0
+        },
+        {
+          "kind": "corpus",
+          "name": "de.aburida",
+          "bytes": 966128,
+          "ayahs": 6236
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.verified_read.one",
+          "samples": 8,
+          "median_ms": 65.180492,
+          "p95_ms": 126.560964,
+          "max_ms": 126.560964,
+          "median_allocated_bytes": 7421952.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.parse.one",
+          "samples": 8,
+          "median_ms": 71.220672,
+          "p95_ms": 173.226956,
+          "max_ms": 173.226956,
+          "median_allocated_bytes": 4243456.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.index.one",
+          "samples": 8,
+          "median_ms": 1674.680128,
+          "p95_ms": 3042.86067,
+          "max_ms": 3042.86067,
+          "median_allocated_bytes": 40206336.0
+        },
+        {
+          "kind": "index",
+          "source": "de.aburida",
+          "retained_characters": 1795264
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case0",
+          "samples": 8,
+          "median_ms": 16.14475,
+          "p95_ms": 24.760773,
+          "max_ms": 24.760773,
+          "median_allocated_bytes": 98304.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case1",
+          "samples": 8,
+          "median_ms": 8.32899,
+          "p95_ms": 31.977658,
+          "max_ms": 31.977658,
+          "median_allocated_bytes": 114688.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case2",
+          "samples": 8,
+          "median_ms": 7.538022,
+          "p95_ms": 11.834231,
+          "max_ms": 11.834231,
+          "median_allocated_bytes": 114688.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case3",
+          "samples": 8,
+          "median_ms": 17.121585,
+          "p95_ms": 40.657845,
+          "max_ms": 40.657845,
+          "median_allocated_bytes": 212992.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.first_engine",
+          "samples": 1,
+          "median_ms": 2381.548247,
+          "p95_ms": 2381.548247,
+          "max_ms": 2381.548247,
+          "median_allocated_bytes": 51937280.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.first_engine",
+          "loads": 1,
+          "loader_ms": 234.724983
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.repeat",
+          "samples": 8,
+          "median_ms": 12.076246,
+          "p95_ms": 54.054583,
+          "max_ms": 54.054583,
+          "median_allocated_bytes": 114688.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.repeat",
+          "queries": 8,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "1.repeat",
+          "sources": 1,
+          "characters": 1795264
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case0",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case1",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case3",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.first_engine",
+          "samples": 1,
+          "median_ms": 6554.581776,
+          "p95_ms": 6554.581776,
+          "max_ms": 6554.581776,
+          "median_allocated_bytes": 136028448.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.first_engine",
+          "loads": 3,
+          "loader_ms": 1194.677332
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.repeat",
+          "samples": 8,
+          "median_ms": 3852.870299,
+          "p95_ms": 6400.724814,
+          "max_ms": 6400.724814,
+          "median_allocated_bytes": 135602176.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.repeat",
+          "queries": 8,
+          "loads": 24,
+          "loader_ms": 6705.37261
+        },
+        {
+          "kind": "cache",
+          "name": "3.repeat",
+          "sources": 1,
+          "characters": 1681336
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.first_engine",
+          "samples": 1,
+          "median_ms": 4495.567787,
+          "p95_ms": 4495.567787,
+          "max_ms": 4495.567787,
+          "median_allocated_bytes": 181993472.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.first_engine",
+          "loads": 4,
+          "loader_ms": 831.688427
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.repeat",
+          "samples": 8,
+          "median_ms": 1511.874685,
+          "p95_ms": 2846.337125,
+          "max_ms": 2846.337125,
+          "median_allocated_bytes": 181617784.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.repeat",
+          "queries": 8,
+          "loads": 32,
+          "loader_ms": 2443.018641
+        },
+        {
+          "kind": "cache",
+          "name": "4.repeat",
+          "sources": 1,
+          "characters": 1586304
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "index_size",
+          "source": "de.aburida",
+          "characters": 1795264
+        },
+        {
+          "kind": "index_size",
+          "source": "en.sahih",
+          "characters": 1681336
+        },
+        {
+          "kind": "index_size",
+          "source": "en.transliteration",
+          "characters": 2230139
+        },
+        {
+          "kind": "index_size",
+          "source": "ur.jalandhry",
+          "characters": 1586304
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.preloaded_text",
+          "samples": 8,
+          "median_ms": 1172.014061,
+          "p95_ms": 1309.255336,
+          "max_ms": 1309.255336,
+          "median_allocated_bytes": 130203648.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.preloaded_text",
+          "queries": 8,
+          "loads": 32
+        },
+        {
+          "kind": "cache",
+          "name": "4.preloaded_text",
+          "sources": 1,
+          "characters": 1586304
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "de.aburida",
+          "sha256": "9db828efd80f87da8a3fc3845b4f0a822feffe78056a6879b4995885639f2257"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case0",
+          "total": 149,
+          "sha256": "f9ccf0083b8de2214088112a0c6b6fecc1855db7467177b37591dcf8ba7676bb"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case1",
+          "total": 1863,
+          "sha256": "276e8a0a6bfc6ec69d08031add1c38d26b594116d8441fe00080aaf6db4a862d"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case2",
+          "total": 194,
+          "sha256": "2250a512ca2d69757ee6b873152d31a158f9a156703018363f031767c58fe809"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.sahih",
+          "sha256": "98edbced7d0475aef408db953a24f86fe87d75ad06bc018ad7bb4c09504549c1"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case0",
+          "total": 2377,
+          "sha256": "cf51a1f5000ca0b619e4cd2a15cc9864eae5d0ce4f5be61534e148ee8bc31791"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case1",
+          "total": 2021,
+          "sha256": "969894ddfa67d358993134acd08efb2a74aaeb39d1dd22c0435c1561c30ce34c"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case2",
+          "total": 66,
+          "sha256": "abee832a905ee0f3a1baa39d4e182630c4227e02666395652a55fba90c6c157a"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.transliteration",
+          "sha256": "59087a7f226bcf3fc7bb9de3e6eb3eb9d203ecd51eef9d65429c1baf0853221c"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case0",
+          "total": 27,
+          "sha256": "2047ff29f73bb8b9e1cefe9934ce1915c4ae81b213df75f0b93a562bbd04ff94"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case1",
+          "total": 865,
+          "sha256": "6ce5a3d4a8512211b0d8d7fb75d529c2c31444c406e359f30e79cda34d069dc9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case2",
+          "total": 6,
+          "sha256": "ba303a8f335d65770531931f41becd2bf89eaaf8da00b5264d70659bc3571fde"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "ur.jalandhry",
+          "sha256": "8f44919f42195674780f3a7c0d9f83972d1391248b15803ad2b394d588108fc6"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case0",
+          "total": 367,
+          "sha256": "45277471126e7003f0ce940336507f55d7fdc166aa2d6f06c4ec183a6fcd9afd"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case1",
+          "total": 2103,
+          "sha256": "689c3410b8be51f814716920c049072fbdd053258697096e43e4c320ee141c39"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case2",
+          "total": 80,
+          "sha256": "ed01a7749dc8bc61fd417616ad045b0f5212748e1e50ce3cc4cd927ee3981e11"
+        },
+        {
+          "kind": "arabic_corpus",
+          "cases": 6236,
+          "ordinary": 5873,
+          "alignment": 363,
+          "max_matrix_cells": 302496
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "ordinary",
+          "samples": 5873,
+          "median_ms": 0.006027,
+          "p95_ms": 0.017696,
+          "max_ms": 0.129742
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "alignment",
+          "samples": 363,
+          "median_ms": 0.047561,
+          "p95_ms": 0.251612,
+          "max_ms": 4.298311
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "2:282",
+          "cells": 302496
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.2:282",
+          "samples": 20,
+          "median_ms": 1.640607,
+          "p95_ms": 2.114146,
+          "max_ms": 3.319964,
+          "median_allocated_bytes": 352256.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "33:53",
+          "cells": 84665
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.33:53",
+          "samples": 20,
+          "median_ms": 0.484877,
+          "p95_ms": 0.503865,
+          "max_ms": 0.517125,
+          "median_allocated_bytes": 118784.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:6",
+          "cells": 79242
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:6",
+          "samples": 20,
+          "median_ms": 0.459889,
+          "p95_ms": 0.477022,
+          "max_ms": 0.478701,
+          "median_allocated_bytes": 114688.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:41",
+          "cells": 78396
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:41",
+          "samples": 20,
+          "median_ms": 0.45784,
+          "p95_ms": 0.48183,
+          "max_ms": 0.494469,
+          "median_allocated_bytes": 98304.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:110",
+          "cells": 77275
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:110",
+          "samples": 20,
+          "median_ms": 0.448827,
+          "p95_ms": 0.474794,
+          "max_ms": 0.477215,
+          "median_allocated_bytes": 110592.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 0,
+          "total": 3053,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case0",
+          "samples": 20,
+          "median_ms": 0.970755,
+          "p95_ms": 1.234481,
+          "max_ms": 1.262218,
+          "median_allocated_bytes": 212992.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case0",
+          "samples": 20,
+          "median_ms": 0.899935,
+          "p95_ms": 0.968928,
+          "max_ms": 0.976535,
+          "median_allocated_bytes": 245760.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 1,
+          "total": 1842,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case1",
+          "samples": 20,
+          "median_ms": 1.738985,
+          "p95_ms": 2.049043,
+          "max_ms": 2.053184,
+          "median_allocated_bytes": 212992.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case1",
+          "samples": 20,
+          "median_ms": 0.826472,
+          "p95_ms": 0.877411,
+          "max_ms": 0.883999,
+          "median_allocated_bytes": 229376.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 2,
+          "total": 3548,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case2",
+          "samples": 20,
+          "median_ms": 1.269912,
+          "p95_ms": 1.295746,
+          "max_ms": 1.313267,
+          "median_allocated_bytes": 212992.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case2",
+          "samples": 20,
+          "median_ms": 1.560004,
+          "p95_ms": 1.810212,
+          "max_ms": 4.966642,
+          "median_allocated_bytes": 278528.0
+        },
+        {
+          "kind": "complete",
+          "blackhole": 30532184
+        }
+      ]
+    },
+    "Translation_After_Bundled": {
+      "provenance": {
+        "kotlin": "2.4.21",
+        "source_sha256": {
+          "shared/src/commonMain/kotlin/com/example/quran/core/model/AyahRef.kt": "4ef569e98b7e1b446c5b7b23b8f8b634196c21e72bd1d1cb01170c4ace618b0a",
+          "shared/src/commonMain/kotlin/com/example/quran/core/model/Passages.kt": "b56e2b5f169e5b3591d1ea481c2ee4066d862ddf165b08e380fd084e6f40ad38",
+          "shared/src/commonMain/kotlin/com/example/quran/core/model/Translation.kt": "9b35f163a6e693c3217827e5431e44f96d4d90170110b7db4d07d0dcadd2bc66",
+          "shared/src/commonMain/kotlin/com/example/quran/core/model/MarkedText.kt": "8fd0bde781f3c97ac52652de4624492df9043ddf9c5d7fa8e6d546d411aaaf79",
+          "shared/src/commonMain/kotlin/com/example/quran/core/model/ArabicFold.kt": "629c52a0a81cc64bdf29e95a8c5078af31f86122a6671fe990ee2281163090f5",
+          "shared/src/commonMain/kotlin/com/example/quran/core/data/TanzilTextParser.kt": "6ba5ca43fc5d856af519e631d53c4cddd1fadad014e945df134850911cf8b2d7",
+          "shared/src/commonMain/kotlin/com/example/quran/core/data/TranslationParser.kt": "72909391e3d4ce1f3e6c1aae23f0f3ed048f97f39322b31cd731b4ce3acd56fc",
+          "shared/src/commonMain/kotlin/com/example/quran/feature/surahlist/search/ArabicSearch.kt": "2db8516f2a8aaf6c1d6a5582cb3459b0e2b975d31c5e3da266c8e8113c46fac7",
+          "shared/src/commonMain/kotlin/com/example/quran/feature/surahlist/search/ArabicHighlight.kt": "d020c9b309d65dc0e5f1e2d688218ffe6034e09e1389f26b7650b735e0ad733e",
+          "shared/src/commonMain/kotlin/com/example/quran/core/search/translation/SearchFold.kt": "67e747720ba4829ce5e2b98e212edb8a893280c4182d45c2a24e1db123451cc2",
+          "shared/src/commonMain/kotlin/com/example/quran/core/search/translation/SearchText.kt": "990f8862e0e39fed4d01913c471b64fb282867722e135b3ebac76d7be1fb7eb9",
+          "shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationIndex.kt": "aa3ed77271f7717dda004fc774b2310a86c5108df9a0112ae0d5f20eddaafb66",
+          "shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationResults.kt": "23bdc1a469a00346de84ea56e354b6aa5caf72c2cdf63dfe8e569789ba91fce6",
+          "shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationSearch.kt": "f4c07d77f3faa9f107a2625f64bc384e789bff339e1e555fd5deec33e1884ac1",
+          "shared/src/androidMain/kotlin/com/example/quran/core/search/translation/SearchFold.android.kt": "6450882827f698388aef27adb52715d919ecd834b1593e51697c16fa0a388c60",
+          "Code/Development/Search_Profiling/ArabicProfile.kt": "2aad057ec3dbbbac3eb8f1729375a0937b61c09bed47d388db079f1b3b09e06d",
+          "Code/Development/Search_Profiling/Equivalence.kt": "15c31da1ec35acb850b91bb4318f477d02abd94392052c293ea5381c4d4b3fed",
+          "Code/Development/Search_Profiling/Measurements.kt": "9b71df1bf4dea928558efa5db06fac8fda3677c6b3402c4d997410c46e822a52",
+          "Code/Development/Search_Profiling/TranslationProfile.kt": "2447ad2d8abae2c6a2c405c5d8f70c7bd478bc09c8a2f5ce040384c37d692df4"
+        },
+        "baseline_ref": null,
+        "input_ids": [
+          "de.aburida",
+          "en.sahih",
+          "en.transliteration",
+          "ur.jalandhry"
+        ],
+        "input_sha256": {
+          "de.aburida": "7ef976741154e7c09ed824e1a52d29409bbefb9eb66ccb12108f3dedbd56ea25",
+          "en.sahih": "a1778a1a56695d9b59ae910809ec46d9f4a55f05961de51cd56e6ebcf9040883",
+          "en.transliteration": "8c20d95e484534e921cd2e0d2546aab7f5300090c0bd76697095b3ca1db1e01d",
+          "ur.jalandhry": "c7e982b49b5e6f275559985caaf24f5e0136950f73f50f1a6c6f6a5281617c6a",
+          "arabic-shown": "6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f",
+          "arabic-search": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610"
+        }
+      },
+      "jvm": [
+        {
+          "kind": "environment",
+          "vm": "OpenJDK 64-Bit Server VM",
+          "version": "24.0.2",
+          "processors": 12
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.process_first_source",
+          "samples": 1,
+          "median_ms": 202.513298,
+          "p95_ms": 202.513298,
+          "max_ms": 202.513298,
+          "median_allocated_bytes": 21993136.0
+        },
+        {
+          "kind": "corpus",
+          "name": "de.aburida",
+          "bytes": 966128,
+          "ayahs": 6236
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.verified_read.one",
+          "samples": 20,
+          "median_ms": 3.773994,
+          "p95_ms": 5.405191,
+          "max_ms": 7.636475,
+          "median_allocated_bytes": 3870272.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.parse.one",
+          "samples": 20,
+          "median_ms": 3.105771,
+          "p95_ms": 7.448751,
+          "max_ms": 7.611732,
+          "median_allocated_bytes": 3232040.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.index.one",
+          "samples": 20,
+          "median_ms": 10.77618,
+          "p95_ms": 11.638389,
+          "max_ms": 14.200487,
+          "median_allocated_bytes": 10576792.0
+        },
+        {
+          "kind": "index",
+          "source": "de.aburida",
+          "retained_characters": 1795264
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case0",
+          "samples": 20,
+          "median_ms": 1.052653,
+          "p95_ms": 2.556841,
+          "max_ms": 2.661806,
+          "median_allocated_bytes": 6320.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case1",
+          "samples": 20,
+          "median_ms": 1.19502,
+          "p95_ms": 1.529821,
+          "max_ms": 1.745241,
+          "median_allocated_bytes": 6320.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case2",
+          "samples": 20,
+          "median_ms": 0.409391,
+          "p95_ms": 0.857616,
+          "max_ms": 0.948673,
+          "median_allocated_bytes": 2672.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case3",
+          "samples": 20,
+          "median_ms": 0.562004,
+          "p95_ms": 1.907823,
+          "max_ms": 2.107398,
+          "median_allocated_bytes": 2672.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.first_engine",
+          "samples": 1,
+          "median_ms": 20.49647,
+          "p95_ms": 20.49647,
+          "max_ms": 20.49647,
+          "median_allocated_bytes": 17682896.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.first_engine",
+          "loads": 1,
+          "loader_ms": 5.234955
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.repeat",
+          "samples": 20,
+          "median_ms": 0.701993,
+          "p95_ms": 0.966612,
+          "max_ms": 1.026954,
+          "median_allocated_bytes": 4112.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.repeat",
+          "queries": 20,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "1.repeat",
+          "sources": 1,
+          "characters": 1795264
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case0",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case1",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case3",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.first_engine",
+          "samples": 1,
+          "median_ms": 133.347249,
+          "p95_ms": 133.347249,
+          "max_ms": 133.347249,
+          "median_allocated_bytes": 51984888.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.first_engine",
+          "loads": 3,
+          "loader_ms": 90.23205
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.repeat",
+          "samples": 20,
+          "median_ms": 4.864906,
+          "p95_ms": 10.432468,
+          "max_ms": 11.27826,
+          "median_allocated_bytes": 148080.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.repeat",
+          "queries": 20,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "3.repeat",
+          "sources": 3,
+          "characters": 5706739
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.first_engine",
+          "samples": 1,
+          "median_ms": 226.706836,
+          "p95_ms": 226.706836,
+          "max_ms": 226.706836,
+          "median_allocated_bytes": 77838752.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.first_engine",
+          "loads": 4,
+          "loader_ms": 108.70394
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.repeat",
+          "samples": 20,
+          "median_ms": 4.864775,
+          "p95_ms": 9.995302,
+          "max_ms": 13.004924,
+          "median_allocated_bytes": 147432.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.repeat",
+          "queries": 20,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "4.repeat",
+          "sources": 4,
+          "characters": 7293043
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "index_size",
+          "source": "de.aburida",
+          "characters": 1795264
+        },
+        {
+          "kind": "index_size",
+          "source": "en.sahih",
+          "characters": 1681336
+        },
+        {
+          "kind": "index_size",
+          "source": "en.transliteration",
+          "characters": 2230139
+        },
+        {
+          "kind": "index_size",
+          "source": "ur.jalandhry",
+          "characters": 1586304
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.preloaded_text",
+          "samples": 20,
+          "median_ms": 2.419272,
+          "p95_ms": 3.272755,
+          "max_ms": 3.990878,
+          "median_allocated_bytes": 136488.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.preloaded_text",
+          "queries": 20,
+          "loads": 0
+        },
+        {
+          "kind": "cache",
+          "name": "4.preloaded_text",
+          "sources": 4,
+          "characters": 7293043
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "de.aburida",
+          "sha256": "9db828efd80f87da8a3fc3845b4f0a822feffe78056a6879b4995885639f2257"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case0",
+          "total": 149,
+          "sha256": "f9ccf0083b8de2214088112a0c6b6fecc1855db7467177b37591dcf8ba7676bb"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case1",
+          "total": 1863,
+          "sha256": "276e8a0a6bfc6ec69d08031add1c38d26b594116d8441fe00080aaf6db4a862d"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case2",
+          "total": 194,
+          "sha256": "2250a512ca2d69757ee6b873152d31a158f9a156703018363f031767c58fe809"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.sahih",
+          "sha256": "98edbced7d0475aef408db953a24f86fe87d75ad06bc018ad7bb4c09504549c1"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case0",
+          "total": 2377,
+          "sha256": "cf51a1f5000ca0b619e4cd2a15cc9864eae5d0ce4f5be61534e148ee8bc31791"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case1",
+          "total": 2021,
+          "sha256": "969894ddfa67d358993134acd08efb2a74aaeb39d1dd22c0435c1561c30ce34c"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case2",
+          "total": 66,
+          "sha256": "abee832a905ee0f3a1baa39d4e182630c4227e02666395652a55fba90c6c157a"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.transliteration",
+          "sha256": "59087a7f226bcf3fc7bb9de3e6eb3eb9d203ecd51eef9d65429c1baf0853221c"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case0",
+          "total": 27,
+          "sha256": "2047ff29f73bb8b9e1cefe9934ce1915c4ae81b213df75f0b93a562bbd04ff94"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case1",
+          "total": 865,
+          "sha256": "6ce5a3d4a8512211b0d8d7fb75d529c2c31444c406e359f30e79cda34d069dc9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case2",
+          "total": 6,
+          "sha256": "ba303a8f335d65770531931f41becd2bf89eaaf8da00b5264d70659bc3571fde"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "ur.jalandhry",
+          "sha256": "8f44919f42195674780f3a7c0d9f83972d1391248b15803ad2b394d588108fc6"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case0",
+          "total": 367,
+          "sha256": "45277471126e7003f0ce940336507f55d7fdc166aa2d6f06c4ec183a6fcd9afd"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case1",
+          "total": 2103,
+          "sha256": "689c3410b8be51f814716920c049072fbdd053258697096e43e4c320ee141c39"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case2",
+          "total": 80,
+          "sha256": "ed01a7749dc8bc61fd417616ad045b0f5212748e1e50ce3cc4cd927ee3981e11"
+        },
+        {
+          "kind": "arabic_corpus",
+          "cases": 6236,
+          "ordinary": 5873,
+          "alignment": 363,
+          "max_matrix_cells": 302496
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "ordinary",
+          "samples": 5873,
+          "median_ms": 0.003,
+          "p95_ms": 0.008354,
+          "max_ms": 0.057482
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "alignment",
+          "samples": 363,
+          "median_ms": 0.069108,
+          "p95_ms": 0.247945,
+          "max_ms": 1.453519
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "2:282",
+          "cells": 302496
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.2:282",
+          "samples": 20,
+          "median_ms": 1.453072,
+          "p95_ms": 1.593351,
+          "max_ms": 1.605856,
+          "median_allocated_bytes": 357800.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "33:53",
+          "cells": 84665
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.33:53",
+          "samples": 20,
+          "median_ms": 0.476528,
+          "p95_ms": 0.528417,
+          "max_ms": 0.645809,
+          "median_allocated_bytes": 116280.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:6",
+          "cells": 79242
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:6",
+          "samples": 20,
+          "median_ms": 0.434366,
+          "p95_ms": 0.47035,
+          "max_ms": 0.473903,
+          "median_allocated_bytes": 108896.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:41",
+          "cells": 78396
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:41",
+          "samples": 20,
+          "median_ms": 0.437229,
+          "p95_ms": 0.448985,
+          "max_ms": 0.484037,
+          "median_allocated_bytes": 109768.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:110",
+          "cells": 77275
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:110",
+          "samples": 20,
+          "median_ms": 0.420352,
+          "p95_ms": 0.479821,
+          "max_ms": 0.481776,
+          "median_allocated_bytes": 108216.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 0,
+          "total": 3053,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case0",
+          "samples": 20,
+          "median_ms": 0.617126,
+          "p95_ms": 1.914046,
+          "max_ms": 2.475622,
+          "median_allocated_bytes": 209208.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case0",
+          "samples": 20,
+          "median_ms": 0.460841,
+          "p95_ms": 0.48634,
+          "max_ms": 0.51123,
+          "median_allocated_bytes": 294320.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 1,
+          "total": 1842,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case1",
+          "samples": 20,
+          "median_ms": 0.715437,
+          "p95_ms": 0.770721,
+          "max_ms": 0.789486,
+          "median_allocated_bytes": 209240.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case1",
+          "samples": 20,
+          "median_ms": 0.414873,
+          "p95_ms": 0.436166,
+          "max_ms": 0.49826,
+          "median_allocated_bytes": 296976.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 2,
+          "total": 3548,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case2",
+          "samples": 20,
+          "median_ms": 0.724019,
+          "p95_ms": 0.964014,
+          "max_ms": 1.048838,
+          "median_allocated_bytes": 209208.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case2",
+          "samples": 20,
+          "median_ms": 0.597809,
+          "p95_ms": 0.628495,
+          "max_ms": 0.655978,
+          "median_allocated_bytes": 332600.0
+        },
+        {
+          "kind": "complete",
+          "blackhole": 63593972
+        }
+      ],
+      "comparison_jvm": {
+        "runtime": "jvm",
+        "matching_fingerprints": 28,
+        "measurements": [
+          {
+            "name": "translation.process_first_source",
+            "before_median_ms": 392.394176,
+            "after_median_ms": 202.513298,
+            "median_speedup": 1.9376217753364524,
+            "before_allocated_bytes": 57158064.0,
+            "after_allocated_bytes": 21993136.0
+          },
+          {
+            "name": "translation.verified_read.one",
+            "before_median_ms": 8.007932,
+            "after_median_ms": 3.773994,
+            "median_speedup": 2.1218719478621324,
+            "before_allocated_bytes": 3870272.0,
+            "after_allocated_bytes": 3870272.0
+          },
+          {
+            "name": "translation.parse.one",
+            "before_median_ms": 7.137194,
+            "after_median_ms": 3.105771,
+            "median_speedup": 2.2980425794432366,
+            "before_allocated_bytes": 3232040.0,
+            "after_allocated_bytes": 3232040.0
+          },
+          {
+            "name": "translation.index.one",
+            "before_median_ms": 66.033073,
+            "after_median_ms": 10.77618,
+            "median_speedup": 6.127688383081946,
+            "before_allocated_bytes": 45545656.0,
+            "after_allocated_bytes": 10576792.0
+          },
+          {
+            "name": "translation.scan.one.case0",
+            "before_median_ms": 2.577925,
+            "after_median_ms": 1.052653,
+            "median_speedup": 2.4489789132791144,
+            "before_allocated_bytes": 155984.0,
+            "after_allocated_bytes": 6320.0
+          },
+          {
+            "name": "translation.scan.one.case1",
+            "before_median_ms": 1.433316,
+            "after_median_ms": 1.19502,
+            "median_speedup": 1.19940754129638,
+            "before_allocated_bytes": 155984.0,
+            "after_allocated_bytes": 6320.0
+          },
+          {
+            "name": "translation.scan.one.case2",
+            "before_median_ms": 1.161737,
+            "after_median_ms": 0.409391,
+            "median_speedup": 2.837719930335547,
+            "before_allocated_bytes": 2672.0,
+            "after_allocated_bytes": 2672.0
+          },
+          {
+            "name": "translation.scan.one.case3",
+            "before_median_ms": 1.518391,
+            "after_median_ms": 0.562004,
+            "median_speedup": 2.7017441157002446,
+            "before_allocated_bytes": 202224.0,
+            "after_allocated_bytes": 2672.0
+          },
+          {
+            "name": "translation.end_to_end.1.first_engine",
+            "before_median_ms": 70.381822,
+            "after_median_ms": 20.49647,
+            "median_speedup": 3.4338509021309527,
+            "before_allocated_bytes": 52801520.0,
+            "after_allocated_bytes": 17682896.0
+          },
+          {
+            "name": "translation.end_to_end.1.repeat",
+            "before_median_ms": 1.090269,
+            "after_median_ms": 0.701993,
+            "median_speedup": 1.5531052303940351,
+            "before_allocated_bytes": 154200.0,
+            "after_allocated_bytes": 4112.0
+          },
+          {
+            "name": "translation.end_to_end.3.first_engine",
+            "before_median_ms": 268.542116,
+            "after_median_ms": 133.347249,
+            "median_speedup": 2.013855688916387,
+            "before_allocated_bytes": 147380776.0,
+            "after_allocated_bytes": 51984888.0
+          },
+          {
+            "name": "translation.end_to_end.3.repeat",
+            "before_median_ms": 182.607643,
+            "after_median_ms": 4.864906,
+            "median_speedup": 37.535698120374775,
+            "before_allocated_bytes": 146677704.0,
+            "after_allocated_bytes": 148080.0
+          },
+          {
+            "name": "translation.end_to_end.4.first_engine",
+            "before_median_ms": 548.004489,
+            "after_median_ms": 226.706836,
+            "median_speedup": 2.4172384859184395,
+            "before_allocated_bytes": 201621704.0,
+            "after_allocated_bytes": 77838752.0
+          },
+          {
+            "name": "translation.end_to_end.4.repeat",
+            "before_median_ms": 242.102502,
+            "after_median_ms": 4.864775,
+            "median_speedup": 49.7664335966206,
+            "before_allocated_bytes": 201438784.0,
+            "after_allocated_bytes": 147432.0
+          },
+          {
+            "name": "translation.end_to_end.4.preloaded_text",
+            "before_median_ms": 185.30979,
+            "after_median_ms": 2.419272,
+            "median_speedup": 76.59733589278098,
+            "before_allocated_bytes": 151307968.0,
+            "after_allocated_bytes": 136488.0
+          }
+        ],
+        "before_loaders": [
+          {
+            "kind": "loader",
+            "name": "1.first_engine",
+            "loads": 1,
+            "loader_ms": 10.622092
+          },
+          {
+            "kind": "loader",
+            "name": "1.repeat",
+            "queries": 20,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "3.first_engine",
+            "loads": 3,
+            "loader_ms": 117.13764
+          },
+          {
+            "kind": "loader",
+            "name": "3.repeat",
+            "queries": 20,
+            "loads": 60,
+            "loader_ms": 845.199989
+          },
+          {
+            "kind": "loader",
+            "name": "4.first_engine",
+            "loads": 4,
+            "loader_ms": 134.533258
+          },
+          {
+            "kind": "loader",
+            "name": "4.repeat",
+            "queries": 20,
+            "loads": 80,
+            "loader_ms": 1138.725017
+          },
+          {
+            "kind": "loader",
+            "name": "4.preloaded_text",
+            "queries": 20,
+            "loads": 80
+          }
+        ],
+        "after_loaders": [
+          {
+            "kind": "loader",
+            "name": "1.first_engine",
+            "loads": 1,
+            "loader_ms": 5.234955
+          },
+          {
+            "kind": "loader",
+            "name": "1.repeat",
+            "queries": 20,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "3.first_engine",
+            "loads": 3,
+            "loader_ms": 90.23205
+          },
+          {
+            "kind": "loader",
+            "name": "3.repeat",
+            "queries": 20,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "4.first_engine",
+            "loads": 4,
+            "loader_ms": 108.70394
+          },
+          {
+            "kind": "loader",
+            "name": "4.repeat",
+            "queries": 20,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "4.preloaded_text",
+            "queries": 20,
+            "loads": 0
+          }
+        ]
+      },
+      "android": [
+        {
+          "kind": "environment",
+          "vm": "Dalvik",
+          "version": "0",
+          "processors": 4
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.process_first_source",
+          "samples": 1,
+          "median_ms": 231.404061,
+          "p95_ms": 231.404061,
+          "max_ms": 231.404061,
+          "median_allocated_bytes": 23282536.0
+        },
+        {
+          "kind": "corpus",
+          "name": "de.aburida",
+          "bytes": 966128,
+          "ayahs": 6236
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.verified_read.one",
+          "samples": 8,
+          "median_ms": 11.190711,
+          "p95_ms": 17.927527,
+          "max_ms": 17.927527,
+          "median_allocated_bytes": 7421952.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.parse.one",
+          "samples": 8,
+          "median_ms": 15.580116,
+          "p95_ms": 18.789382,
+          "max_ms": 18.789382,
+          "median_allocated_bytes": 4243456.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.index.one",
+          "samples": 8,
+          "median_ms": 81.250962,
+          "p95_ms": 90.897694,
+          "max_ms": 90.897694,
+          "median_allocated_bytes": 10698752.0
+        },
+        {
+          "kind": "index",
+          "source": "de.aburida",
+          "retained_characters": 1795264
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case0",
+          "samples": 8,
+          "median_ms": 2.704498,
+          "p95_ms": 3.277602,
+          "max_ms": 3.277602,
+          "median_allocated_bytes": 0.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case1",
+          "samples": 8,
+          "median_ms": 1.902066,
+          "p95_ms": 2.529555,
+          "max_ms": 2.529555,
+          "median_allocated_bytes": 0.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case2",
+          "samples": 8,
+          "median_ms": 1.686468,
+          "p95_ms": 2.081883,
+          "max_ms": 2.081883,
+          "median_allocated_bytes": 0.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case3",
+          "samples": 8,
+          "median_ms": 1.884971,
+          "p95_ms": 1.933883,
+          "max_ms": 1.933883,
+          "median_allocated_bytes": 0.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.first_engine",
+          "samples": 1,
+          "median_ms": 61.664125,
+          "p95_ms": 61.664125,
+          "max_ms": 61.664125,
+          "median_allocated_bytes": 22380544.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.first_engine",
+          "loads": 1,
+          "loader_ms": 20.694851
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.repeat",
+          "samples": 8,
+          "median_ms": 2.283192,
+          "p95_ms": 2.715454,
+          "max_ms": 2.715454,
+          "median_allocated_bytes": 0.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.repeat",
+          "queries": 8,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "1.repeat",
+          "sources": 1,
+          "characters": 1795264
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case0",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case1",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case3",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.first_engine",
+          "samples": 1,
+          "median_ms": 193.028554,
+          "p95_ms": 193.028554,
+          "max_ms": 193.028554,
+          "median_allocated_bytes": 55630320.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.first_engine",
+          "loads": 3,
+          "loader_ms": 115.573947
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.repeat",
+          "samples": 8,
+          "median_ms": 6.13149,
+          "p95_ms": 10.073426,
+          "max_ms": 10.073426,
+          "median_allocated_bytes": 131072.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.repeat",
+          "queries": 8,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "3.repeat",
+          "sources": 3,
+          "characters": 5706739
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.first_engine",
+          "samples": 1,
+          "median_ms": 264.767722,
+          "p95_ms": 264.767722,
+          "max_ms": 264.767722,
+          "median_allocated_bytes": 77517584.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.first_engine",
+          "loads": 4,
+          "loader_ms": 106.445315
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.repeat",
+          "samples": 8,
+          "median_ms": 8.384362,
+          "p95_ms": 10.52708,
+          "max_ms": 10.52708,
+          "median_allocated_bytes": 131072.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.repeat",
+          "queries": 8,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "4.repeat",
+          "sources": 4,
+          "characters": 7293043
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "4.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "index_size",
+          "source": "de.aburida",
+          "characters": 1795264
+        },
+        {
+          "kind": "index_size",
+          "source": "en.sahih",
+          "characters": 1681336
+        },
+        {
+          "kind": "index_size",
+          "source": "en.transliteration",
+          "characters": 2230139
+        },
+        {
+          "kind": "index_size",
+          "source": "ur.jalandhry",
+          "characters": 1586304
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.4.preloaded_text",
+          "samples": 8,
+          "median_ms": 7.308832,
+          "p95_ms": 8.484528,
+          "max_ms": 8.484528,
+          "median_allocated_bytes": 131072.0
+        },
+        {
+          "kind": "loader",
+          "name": "4.preloaded_text",
+          "queries": 8,
+          "loads": 0
+        },
+        {
+          "kind": "cache",
+          "name": "4.preloaded_text",
+          "sources": 4,
+          "characters": 7293043
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "de.aburida",
+          "sha256": "9db828efd80f87da8a3fc3845b4f0a822feffe78056a6879b4995885639f2257"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case0",
+          "total": 149,
+          "sha256": "f9ccf0083b8de2214088112a0c6b6fecc1855db7467177b37591dcf8ba7676bb"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case1",
+          "total": 1863,
+          "sha256": "276e8a0a6bfc6ec69d08031add1c38d26b594116d8441fe00080aaf6db4a862d"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.aburida.source_case2",
+          "total": 194,
+          "sha256": "2250a512ca2d69757ee6b873152d31a158f9a156703018363f031767c58fe809"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.sahih",
+          "sha256": "98edbced7d0475aef408db953a24f86fe87d75ad06bc018ad7bb4c09504549c1"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case0",
+          "total": 2377,
+          "sha256": "cf51a1f5000ca0b619e4cd2a15cc9864eae5d0ce4f5be61534e148ee8bc31791"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case1",
+          "total": 2021,
+          "sha256": "969894ddfa67d358993134acd08efb2a74aaeb39d1dd22c0435c1561c30ce34c"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case2",
+          "total": 66,
+          "sha256": "abee832a905ee0f3a1baa39d4e182630c4227e02666395652a55fba90c6c157a"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.transliteration",
+          "sha256": "59087a7f226bcf3fc7bb9de3e6eb3eb9d203ecd51eef9d65429c1baf0853221c"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case0",
+          "total": 27,
+          "sha256": "2047ff29f73bb8b9e1cefe9934ce1915c4ae81b213df75f0b93a562bbd04ff94"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case1",
+          "total": 865,
+          "sha256": "6ce5a3d4a8512211b0d8d7fb75d529c2c31444c406e359f30e79cda34d069dc9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.transliteration.source_case2",
+          "total": 6,
+          "sha256": "ba303a8f335d65770531931f41becd2bf89eaaf8da00b5264d70659bc3571fde"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "ur.jalandhry",
+          "sha256": "8f44919f42195674780f3a7c0d9f83972d1391248b15803ad2b394d588108fc6"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case0",
+          "total": 367,
+          "sha256": "45277471126e7003f0ce940336507f55d7fdc166aa2d6f06c4ec183a6fcd9afd"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case1",
+          "total": 2103,
+          "sha256": "689c3410b8be51f814716920c049072fbdd053258697096e43e4c320ee141c39"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case2",
+          "total": 80,
+          "sha256": "ed01a7749dc8bc61fd417616ad045b0f5212748e1e50ce3cc4cd927ee3981e11"
+        },
+        {
+          "kind": "arabic_corpus",
+          "cases": 6236,
+          "ordinary": 5873,
+          "alignment": 363,
+          "max_matrix_cells": 302496
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "ordinary",
+          "samples": 5873,
+          "median_ms": 0.011096,
+          "p95_ms": 0.033617,
+          "max_ms": 0.179226
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "alignment",
+          "samples": 363,
+          "median_ms": 0.073668,
+          "p95_ms": 0.359538,
+          "max_ms": 3.055066
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "2:282",
+          "cells": 302496
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.2:282",
+          "samples": 20,
+          "median_ms": 2.13594,
+          "p95_ms": 2.257124,
+          "max_ms": 2.35496,
+          "median_allocated_bytes": 352256.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "33:53",
+          "cells": 84665
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.33:53",
+          "samples": 20,
+          "median_ms": 0.666629,
+          "p95_ms": 0.700237,
+          "max_ms": 0.711769,
+          "median_allocated_bytes": 118784.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:6",
+          "cells": 79242
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:6",
+          "samples": 20,
+          "median_ms": 0.647654,
+          "p95_ms": 0.781354,
+          "max_ms": 0.839734,
+          "median_allocated_bytes": 98304.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:41",
+          "cells": 78396
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:41",
+          "samples": 20,
+          "median_ms": 0.637121,
+          "p95_ms": 0.815968,
+          "max_ms": 5.275954,
+          "median_allocated_bytes": 114688.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:110",
+          "cells": 77275
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:110",
+          "samples": 20,
+          "median_ms": 0.612786,
+          "p95_ms": 0.661143,
+          "max_ms": 0.681791,
+          "median_allocated_bytes": 110592.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 0,
+          "total": 3053,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case0",
+          "samples": 20,
+          "median_ms": 1.455351,
+          "p95_ms": 1.93127,
+          "max_ms": 2.268633,
+          "median_allocated_bytes": 212992.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case0",
+          "samples": 20,
+          "median_ms": 1.719813,
+          "p95_ms": 1.792372,
+          "max_ms": 1.804177,
+          "median_allocated_bytes": 245760.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 1,
+          "total": 1842,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case1",
+          "samples": 20,
+          "median_ms": 2.334111,
+          "p95_ms": 2.370914,
+          "max_ms": 2.374966,
+          "median_allocated_bytes": 212992.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case1",
+          "samples": 20,
+          "median_ms": 1.668102,
+          "p95_ms": 2.016411,
+          "max_ms": 2.527999,
+          "median_allocated_bytes": 229376.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 2,
+          "total": 3548,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case2",
+          "samples": 20,
+          "median_ms": 1.828649,
+          "p95_ms": 1.895172,
+          "max_ms": 1.936274,
+          "median_allocated_bytes": 212992.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case2",
+          "samples": 20,
+          "median_ms": 1.824934,
+          "p95_ms": 1.872435,
+          "max_ms": 1.893489,
+          "median_allocated_bytes": 278528.0
+        },
+        {
+          "kind": "complete",
+          "blackhole": 30532184
+        }
+      ],
+      "comparison_android": {
+        "runtime": "android",
+        "matching_fingerprints": 28,
+        "measurements": [
+          {
+            "name": "translation.process_first_source",
+            "before_median_ms": 2371.756725,
+            "after_median_ms": 231.404061,
+            "median_speedup": 10.249417035943894,
+            "before_allocated_bytes": 52674656.0,
+            "after_allocated_bytes": 23282536.0
+          },
+          {
+            "name": "translation.verified_read.one",
+            "before_median_ms": 65.180492,
+            "after_median_ms": 11.190711,
+            "median_speedup": 5.824517494911628,
+            "before_allocated_bytes": 7421952.0,
+            "after_allocated_bytes": 7421952.0
+          },
+          {
+            "name": "translation.parse.one",
+            "before_median_ms": 71.220672,
+            "after_median_ms": 15.580116,
+            "median_speedup": 4.571254283344231,
+            "before_allocated_bytes": 4243456.0,
+            "after_allocated_bytes": 4243456.0
+          },
+          {
+            "name": "translation.index.one",
+            "before_median_ms": 1674.680128,
+            "after_median_ms": 81.250962,
+            "median_speedup": 20.61120369257905,
+            "before_allocated_bytes": 40206336.0,
+            "after_allocated_bytes": 10698752.0
+          },
+          {
+            "name": "translation.scan.one.case0",
+            "before_median_ms": 16.14475,
+            "after_median_ms": 2.704498,
+            "median_speedup": 5.969592138725929,
+            "before_allocated_bytes": 98304.0,
+            "after_allocated_bytes": 0.0
+          },
+          {
+            "name": "translation.scan.one.case1",
+            "before_median_ms": 8.32899,
+            "after_median_ms": 1.902066,
+            "median_speedup": 4.378917450814009,
+            "before_allocated_bytes": 114688.0,
+            "after_allocated_bytes": 0.0
+          },
+          {
+            "name": "translation.scan.one.case2",
+            "before_median_ms": 7.538022,
+            "after_median_ms": 1.686468,
+            "median_speedup": 4.46970947566156,
+            "before_allocated_bytes": 114688.0,
+            "after_allocated_bytes": 0.0
+          },
+          {
+            "name": "translation.scan.one.case3",
+            "before_median_ms": 17.121585,
+            "after_median_ms": 1.884971,
+            "median_speedup": 9.08320870718966,
+            "before_allocated_bytes": 212992.0,
+            "after_allocated_bytes": 0.0
+          },
+          {
+            "name": "translation.end_to_end.1.first_engine",
+            "before_median_ms": 2381.548247,
+            "after_median_ms": 61.664125,
+            "median_speedup": 38.62129312627075,
+            "before_allocated_bytes": 51937280.0,
+            "after_allocated_bytes": 22380544.0
+          },
+          {
+            "name": "translation.end_to_end.1.repeat",
+            "before_median_ms": 12.076246,
+            "after_median_ms": 2.283192,
+            "median_speedup": 5.289194250855819,
+            "before_allocated_bytes": 114688.0,
+            "after_allocated_bytes": 0.0
+          },
+          {
+            "name": "translation.end_to_end.3.first_engine",
+            "before_median_ms": 6554.581776,
+            "after_median_ms": 193.028554,
+            "median_speedup": 33.956539797733754,
+            "before_allocated_bytes": 136028448.0,
+            "after_allocated_bytes": 55630320.0
+          },
+          {
+            "name": "translation.end_to_end.3.repeat",
+            "before_median_ms": 3852.870299,
+            "after_median_ms": 6.13149,
+            "median_speedup": 628.3742286132734,
+            "before_allocated_bytes": 135602176.0,
+            "after_allocated_bytes": 131072.0
+          },
+          {
+            "name": "translation.end_to_end.4.first_engine",
+            "before_median_ms": 4495.567787,
+            "after_median_ms": 264.767722,
+            "median_speedup": 16.97928944299336,
+            "before_allocated_bytes": 181993472.0,
+            "after_allocated_bytes": 77517584.0
+          },
+          {
+            "name": "translation.end_to_end.4.repeat",
+            "before_median_ms": 1511.874685,
+            "after_median_ms": 8.384362,
+            "median_speedup": 180.32077873068937,
+            "before_allocated_bytes": 181617784.0,
+            "after_allocated_bytes": 131072.0
+          },
+          {
+            "name": "translation.end_to_end.4.preloaded_text",
+            "before_median_ms": 1172.014061,
+            "after_median_ms": 7.308832,
+            "median_speedup": 160.35586274250113,
+            "before_allocated_bytes": 130203648.0,
+            "after_allocated_bytes": 131072.0
+          }
+        ],
+        "before_loaders": [
+          {
+            "kind": "loader",
+            "name": "1.first_engine",
+            "loads": 1,
+            "loader_ms": 234.724983
+          },
+          {
+            "kind": "loader",
+            "name": "1.repeat",
+            "queries": 8,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "3.first_engine",
+            "loads": 3,
+            "loader_ms": 1194.677332
+          },
+          {
+            "kind": "loader",
+            "name": "3.repeat",
+            "queries": 8,
+            "loads": 24,
+            "loader_ms": 6705.37261
+          },
+          {
+            "kind": "loader",
+            "name": "4.first_engine",
+            "loads": 4,
+            "loader_ms": 831.688427
+          },
+          {
+            "kind": "loader",
+            "name": "4.repeat",
+            "queries": 8,
+            "loads": 32,
+            "loader_ms": 2443.018641
+          },
+          {
+            "kind": "loader",
+            "name": "4.preloaded_text",
+            "queries": 8,
+            "loads": 32
+          }
+        ],
+        "after_loaders": [
+          {
+            "kind": "loader",
+            "name": "1.first_engine",
+            "loads": 1,
+            "loader_ms": 20.694851
+          },
+          {
+            "kind": "loader",
+            "name": "1.repeat",
+            "queries": 8,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "3.first_engine",
+            "loads": 3,
+            "loader_ms": 115.573947
+          },
+          {
+            "kind": "loader",
+            "name": "3.repeat",
+            "queries": 8,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "4.first_engine",
+            "loads": 4,
+            "loader_ms": 106.445315
+          },
+          {
+            "kind": "loader",
+            "name": "4.repeat",
+            "queries": 8,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "4.preloaded_text",
+            "queries": 8,
+            "loads": 0
+          }
+        ],
+        "before_caches": [
+          {
+            "kind": "cache",
+            "name": "1.repeat",
+            "sources": 1,
+            "characters": 1795264
+          },
+          {
+            "kind": "cache",
+            "name": "3.repeat",
+            "sources": 1,
+            "characters": 1681336
+          },
+          {
+            "kind": "cache",
+            "name": "4.repeat",
+            "sources": 1,
+            "characters": 1586304
+          },
+          {
+            "kind": "cache",
+            "name": "4.preloaded_text",
+            "sources": 1,
+            "characters": 1586304
+          }
+        ],
+        "after_caches": [
+          {
+            "kind": "cache",
+            "name": "1.repeat",
+            "sources": 1,
+            "characters": 1795264
+          },
+          {
+            "kind": "cache",
+            "name": "3.repeat",
+            "sources": 3,
+            "characters": 5706739
+          },
+          {
+            "kind": "cache",
+            "name": "4.repeat",
+            "sources": 4,
+            "characters": 7293043
+          },
+          {
+            "kind": "cache",
+            "name": "4.preloaded_text",
+            "sources": 4,
+            "characters": 7293043
+          }
+        ]
+      }
+    },
+    "Translation_Before_Eight": {
+      "provenance": {
+        "kotlin": "2.4.21",
+        "source_sha256": {
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/model/AyahRef.kt": "4ef569e98b7e1b446c5b7b23b8f8b634196c21e72bd1d1cb01170c4ace618b0a",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/model/Passages.kt": "b56e2b5f169e5b3591d1ea481c2ee4066d862ddf165b08e380fd084e6f40ad38",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/model/Translation.kt": "9b35f163a6e693c3217827e5431e44f96d4d90170110b7db4d07d0dcadd2bc66",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/model/MarkedText.kt": "8fd0bde781f3c97ac52652de4624492df9043ddf9c5d7fa8e6d546d411aaaf79",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/model/ArabicFold.kt": "629c52a0a81cc64bdf29e95a8c5078af31f86122a6671fe990ee2281163090f5",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/data/TanzilTextParser.kt": "6ba5ca43fc5d856af519e631d53c4cddd1fadad014e945df134850911cf8b2d7",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/data/TranslationParser.kt": "72909391e3d4ce1f3e6c1aae23f0f3ed048f97f39322b31cd731b4ce3acd56fc",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/feature/surahlist/search/ArabicSearch.kt": "2db8516f2a8aaf6c1d6a5582cb3459b0e2b975d31c5e3da266c8e8113c46fac7",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/feature/surahlist/search/ArabicHighlight.kt": "d020c9b309d65dc0e5f1e2d688218ffe6034e09e1389f26b7650b735e0ad733e",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/search/translation/SearchFold.kt": "39af254cdd31e0676bd1ffcb053f41bb5acf85122dca800a80e092fd414ce317",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/search/translation/SearchText.kt": "a0a4ce453b9d50fb93ac2f9d06970df8021548bd566122e01c1f738c89b6c0ba",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationIndex.kt": "36daefb5dd08ee9c4f81d533a8688552a77485c33cacaa36c26ed09f1cc2a101",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationResults.kt": "23bdc1a469a00346de84ea56e354b6aa5caf72c2cdf63dfe8e569789ba91fce6",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationSearch.kt": "7097331df93794e5937ced3674b60e5aff35d8ecdadac3c59f92800265f0ec53",
+          "Scratch/Profiling/Translation_Before_Bundled/baseline_sources/shared/src/androidMain/kotlin/com/example/quran/core/search/translation/SearchFold.android.kt": "6450882827f698388aef27adb52715d919ecd834b1593e51697c16fa0a388c60",
+          "Code/Development/Search_Profiling/ArabicProfile.kt": "2aad057ec3dbbbac3eb8f1729375a0937b61c09bed47d388db079f1b3b09e06d",
+          "Code/Development/Search_Profiling/Equivalence.kt": "15c31da1ec35acb850b91bb4318f477d02abd94392052c293ea5381c4d4b3fed",
+          "Code/Development/Search_Profiling/Measurements.kt": "9b71df1bf4dea928558efa5db06fac8fda3677c6b3402c4d997410c46e822a52",
+          "Code/Development/Search_Profiling/TranslationProfile.kt": "2447ad2d8abae2c6a2c405c5d8f70c7bd478bc09c8a2f5ce040384c37d692df4"
+        },
+        "baseline_ref": null,
+        "input_ids": [
+          "en.sahih",
+          "de.bubenheim",
+          "ur.jalandhry",
+          "en.pickthall",
+          "en.yusufali",
+          "fr.hamidullah",
+          "tr.diyanet",
+          "ru.kuliev"
+        ],
+        "input_sha256": {
+          "en.sahih": "a1778a1a56695d9b59ae910809ec46d9f4a55f05961de51cd56e6ebcf9040883",
+          "de.bubenheim": "3c3c12c0189280e83eb52a2bbfd9d685bef16ffa9f4a307037367fe6dd00b958",
+          "ur.jalandhry": "c7e982b49b5e6f275559985caaf24f5e0136950f73f50f1a6c6f6a5281617c6a",
+          "en.pickthall": "4aabbfa9d96796f5a6b0217d2c39dce1a3084f772bf6f2650e37082a774e3cc7",
+          "en.yusufali": "2a8198755e8ae9be39e9bb2d81824d347edcaf23b36d50ce380f6f128c486759",
+          "fr.hamidullah": "9834cfcd14b506a6c0223d86ac259e896f2bfb44c0823d83d827c27ffea57f03",
+          "tr.diyanet": "a9be7b4f291d8cf6f72dbd22dbc4b58f4716c137e56dbdc562aee3fc8c4bc4af",
+          "ru.kuliev": "f2d328a28559e219733fb9287df060a643964b6ae9a59256431b786beca76449",
+          "arabic-shown": "6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f",
+          "arabic-search": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610"
+        }
+      },
+      "jvm": [
+        {
+          "kind": "environment",
+          "vm": "OpenJDK 64-Bit Server VM",
+          "version": "24.0.2",
+          "processors": 12
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.process_first_source",
+          "samples": 1,
+          "median_ms": 513.16729,
+          "p95_ms": 513.16729,
+          "max_ms": 513.16729,
+          "median_allocated_bytes": 47608136.0
+        },
+        {
+          "kind": "corpus",
+          "name": "en.sahih",
+          "bytes": 898049,
+          "ayahs": 6236
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.verified_read.one",
+          "samples": 20,
+          "median_ms": 9.970149,
+          "p95_ms": 15.752697,
+          "max_ms": 21.548392,
+          "median_allocated_bytes": 3610624.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.parse.one",
+          "samples": 20,
+          "median_ms": 8.994531,
+          "p95_ms": 21.786629,
+          "max_ms": 26.879557,
+          "median_allocated_bytes": 3121488.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.index.one",
+          "samples": 20,
+          "median_ms": 38.722273,
+          "p95_ms": 73.935585,
+          "max_ms": 76.150564,
+          "median_allocated_bytes": 34444096.0
+        },
+        {
+          "kind": "index",
+          "source": "en.sahih",
+          "retained_characters": 1681336
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case0",
+          "samples": 20,
+          "median_ms": 4.855089,
+          "p95_ms": 8.6288,
+          "max_ms": 9.564012,
+          "median_allocated_bytes": 1992296.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case1",
+          "samples": 20,
+          "median_ms": 2.682369,
+          "p95_ms": 4.370168,
+          "max_ms": 4.447481,
+          "median_allocated_bytes": 1936840.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case2",
+          "samples": 20,
+          "median_ms": 1.414109,
+          "p95_ms": 1.526522,
+          "max_ms": 1.593733,
+          "median_allocated_bytes": 50272.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case3",
+          "samples": 20,
+          "median_ms": 3.928476,
+          "p95_ms": 4.193907,
+          "max_ms": 5.628227,
+          "median_allocated_bytes": 228800.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.first_engine",
+          "samples": 1,
+          "median_ms": 50.317529,
+          "p95_ms": 50.317529,
+          "max_ms": 50.317529,
+          "median_allocated_bytes": 43170728.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.first_engine",
+          "loads": 1,
+          "loader_ms": 9.491888
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.repeat",
+          "samples": 20,
+          "median_ms": 1.513827,
+          "p95_ms": 3.047601,
+          "max_ms": 3.055413,
+          "median_allocated_bytes": 1935608.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.repeat",
+          "queries": 20,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "1.repeat",
+          "sources": 1,
+          "characters": 1681336
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.first_engine",
+          "samples": 1,
+          "median_ms": 456.224461,
+          "p95_ms": 456.224461,
+          "max_ms": 456.224461,
+          "median_allocated_bytes": 151942664.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.first_engine",
+          "loads": 3,
+          "loader_ms": 95.500776
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.repeat",
+          "samples": 20,
+          "median_ms": 209.921588,
+          "p95_ms": 278.116393,
+          "max_ms": 336.201496,
+          "median_allocated_bytes": 151839744.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.repeat",
+          "queries": 20,
+          "loads": 60,
+          "loader_ms": 669.759738
+        },
+        {
+          "kind": "cache",
+          "name": "3.repeat",
+          "sources": 1,
+          "characters": 1586304
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.8.first_engine",
+          "samples": 1,
+          "median_ms": 482.370639,
+          "p95_ms": 482.370639,
+          "max_ms": 482.370639,
+          "median_allocated_bytes": 412445624.0
+        },
+        {
+          "kind": "loader",
+          "name": "8.first_engine",
+          "loads": 8,
+          "loader_ms": 67.320022
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.8.repeat",
+          "samples": 20,
+          "median_ms": 536.906564,
+          "p95_ms": 702.689724,
+          "max_ms": 763.603411,
+          "median_allocated_bytes": 410744336.0
+        },
+        {
+          "kind": "loader",
+          "name": "8.repeat",
+          "queries": 20,
+          "loads": 160,
+          "loader_ms": 1630.820216
+        },
+        {
+          "kind": "cache",
+          "name": "8.repeat",
+          "sources": 1,
+          "characters": 1586304
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "8.case0",
+          "total": 454,
+          "sha256": "3c1498519680ecd083060b5ec7336b5316b44aae8a403319a82c74387d9e5555"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "8.case1",
+          "total": 152,
+          "sha256": "ef550e303eb14ac10899a783b710bfa5562d5fc2a4644379d6d015facba2e1e2"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "8.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "8.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "index_size",
+          "source": "en.sahih",
+          "characters": 1681336
+        },
+        {
+          "kind": "index_size",
+          "source": "de.bubenheim",
+          "characters": 1822371
+        },
+        {
+          "kind": "index_size",
+          "source": "ur.jalandhry",
+          "characters": 1586304
+        },
+        {
+          "kind": "index_size",
+          "source": "en.pickthall",
+          "characters": 1621487
+        },
+        {
+          "kind": "index_size",
+          "source": "en.yusufali",
+          "characters": 1759279
+        },
+        {
+          "kind": "index_size",
+          "source": "fr.hamidullah",
+          "characters": 1726023
+        },
+        {
+          "kind": "index_size",
+          "source": "tr.diyanet",
+          "characters": 1757740
+        },
+        {
+          "kind": "index_size",
+          "source": "ru.kuliev",
+          "characters": 1533674
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.8.preloaded_text",
+          "samples": 20,
+          "median_ms": 485.641894,
+          "p95_ms": 629.115704,
+          "max_ms": 632.751532,
+          "median_allocated_bytes": 334684040.0
+        },
+        {
+          "kind": "loader",
+          "name": "8.preloaded_text",
+          "queries": 20,
+          "loads": 160
+        },
+        {
+          "kind": "cache",
+          "name": "8.preloaded_text",
+          "sources": 1,
+          "characters": 1586304
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.sahih",
+          "sha256": "98edbced7d0475aef408db953a24f86fe87d75ad06bc018ad7bb4c09504549c1"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case0",
+          "total": 2377,
+          "sha256": "cf51a1f5000ca0b619e4cd2a15cc9864eae5d0ce4f5be61534e148ee8bc31791"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case1",
+          "total": 2021,
+          "sha256": "969894ddfa67d358993134acd08efb2a74aaeb39d1dd22c0435c1561c30ce34c"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case2",
+          "total": 66,
+          "sha256": "abee832a905ee0f3a1baa39d4e182630c4227e02666395652a55fba90c6c157a"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "de.bubenheim",
+          "sha256": "7c5a9f12c38880f41d6ffc55849cc24cd60cf281c944fb4c54e577cb51928865"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.bubenheim.source_case0",
+          "total": 186,
+          "sha256": "4c08d723ccbad2896bc64fa8c6e246f123a5512aa77fb3ad1339337003f2d076"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.bubenheim.source_case1",
+          "total": 1887,
+          "sha256": "fcdef2cc81ff520c48b0119bd3aa6318974cc2e337fd8caa9a0fb4589c700019"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.bubenheim.source_case2",
+          "total": 142,
+          "sha256": "8ff1c488b99c24c471d7bf516e8a53c23e1fe471a5711b46f996492616b6b55a"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "ur.jalandhry",
+          "sha256": "8f44919f42195674780f3a7c0d9f83972d1391248b15803ad2b394d588108fc6"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case0",
+          "total": 367,
+          "sha256": "45277471126e7003f0ce940336507f55d7fdc166aa2d6f06c4ec183a6fcd9afd"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case1",
+          "total": 2103,
+          "sha256": "689c3410b8be51f814716920c049072fbdd053258697096e43e4c320ee141c39"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case2",
+          "total": 80,
+          "sha256": "ed01a7749dc8bc61fd417616ad045b0f5212748e1e50ce3cc4cd927ee3981e11"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.pickthall",
+          "sha256": "809b96594bac5663c3ee05cee3f3f68aa69c81a61cc81a9c2f654df183a03c92"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.pickthall.source_case0",
+          "total": 78,
+          "sha256": "2e7ec52d5b7c792503d78ade72c7475e3ed71fcdef182c6374e207fb6cd31667"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.pickthall.source_case1",
+          "total": 1938,
+          "sha256": "865d84f9c00e7120c2d892b5a48075ecd4d7a862633eaa0a1cf3127706e78337"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.pickthall.source_case2",
+          "total": 138,
+          "sha256": "06a29770ed290dabc750a1d6f50b4a70ac4973ae39e476e42e59b8ef0ff63fc2"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.yusufali",
+          "sha256": "b802ae4380ee9227ec22bcdf57ab1fc5331e2aa9bc36186431cb7ff496a7676d"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.yusufali.source_case0",
+          "total": 103,
+          "sha256": "b0aeff5ba086aa7cb46bff239a7c4030b00309fc449b1f564ac17caa559739c1"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.yusufali.source_case1",
+          "total": 2068,
+          "sha256": "2da6d2abf99a4e2a2c4a225522f253870fd57e80faf2a176eb7743e775743d55"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.yusufali.source_case2",
+          "total": 27,
+          "sha256": "425843476753f6c805e8478a992212b32cdf0048dd5c4d45cb56e4a0375a5693"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "fr.hamidullah",
+          "sha256": "06515e608a379a9172037533d5ffa52da109f9cf3e3af7ea89e0ed7b16de98eb"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "fr.hamidullah.source_case0",
+          "total": 58,
+          "sha256": "1303864b547a4e2ff423b20157087658458f0c5e8c3267081b30dddf29164bb3"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "fr.hamidullah.source_case1",
+          "total": 1959,
+          "sha256": "415a44e459726dcaf603d6d4e9d6a427dae6f5b9476762be16e08762dc3a1ecc"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "fr.hamidullah.source_case2",
+          "total": 205,
+          "sha256": "6c60c8f808d29e177a032f4fa0600f5031509e26a7f159623f8f17d5f5bbd76e"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "tr.diyanet",
+          "sha256": "80279c4ef94af674cb3b82fb1bb34987a05e43d281b8f79961fb341eb2ee936f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "tr.diyanet.source_case0",
+          "total": 33,
+          "sha256": "32101a2c9d1ac81ee5489b969ec4b78f4ada39e010e3fce8924e83346843e6d5"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "tr.diyanet.source_case1",
+          "total": 2342,
+          "sha256": "57ebea5b0829b347071058f4d6e5681bb94f494a70c9964edaeb59e07c2ec4db"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "tr.diyanet.source_case2",
+          "total": 111,
+          "sha256": "c5087d4ec6fbb310b87ac96e0e46c753a96d2bf3e5775b850f2eb709cb58d7f0"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "ru.kuliev",
+          "sha256": "99ab8fb67c8af28ecd6002c8f461d1f9341373f7ffef148664c0b38e98dedc65"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ru.kuliev.source_case0",
+          "total": 28,
+          "sha256": "3218beb1c6786ba1f9c5aa12b9ec05e07455b6e0c6528f43fa9fb70d5a3b8f44"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ru.kuliev.source_case1",
+          "total": 1899,
+          "sha256": "5f0dbc5ea1c0a15f3e7de578dd61cbb341208c489ac7dbcb0c3c64ddef3e362b"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ru.kuliev.source_case2",
+          "total": 15,
+          "sha256": "b7d698c1d38dad038022168d1d58ba8bb7df62915b18f79d4629d2f072c8cfaf"
+        },
+        {
+          "kind": "arabic_corpus",
+          "cases": 6236,
+          "ordinary": 5873,
+          "alignment": 363,
+          "max_matrix_cells": 302496
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "ordinary",
+          "samples": 5873,
+          "median_ms": 0.003492,
+          "p95_ms": 0.00957,
+          "max_ms": 0.051287
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "alignment",
+          "samples": 363,
+          "median_ms": 0.075754,
+          "p95_ms": 0.261424,
+          "max_ms": 1.597718
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "2:282",
+          "cells": 302496
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.2:282",
+          "samples": 20,
+          "median_ms": 1.678367,
+          "p95_ms": 1.764626,
+          "max_ms": 1.857453,
+          "median_allocated_bytes": 357296.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "33:53",
+          "cells": 84665
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.33:53",
+          "samples": 20,
+          "median_ms": 0.668969,
+          "p95_ms": 0.808603,
+          "max_ms": 0.817027,
+          "median_allocated_bytes": 116032.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:6",
+          "cells": 79242
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:6",
+          "samples": 20,
+          "median_ms": 0.53062,
+          "p95_ms": 0.56635,
+          "max_ms": 0.64833,
+          "median_allocated_bytes": 108696.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:41",
+          "cells": 78396
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:41",
+          "samples": 20,
+          "median_ms": 0.516343,
+          "p95_ms": 0.56005,
+          "max_ms": 0.645186,
+          "median_allocated_bytes": 109296.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:110",
+          "cells": 77275
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:110",
+          "samples": 20,
+          "median_ms": 0.578351,
+          "p95_ms": 0.700877,
+          "max_ms": 0.705401,
+          "median_allocated_bytes": 107632.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 0,
+          "total": 3053,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case0",
+          "samples": 20,
+          "median_ms": 1.457191,
+          "p95_ms": 2.709643,
+          "max_ms": 4.103199,
+          "median_allocated_bytes": 209304.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case0",
+          "samples": 20,
+          "median_ms": 0.977212,
+          "p95_ms": 1.172121,
+          "max_ms": 1.257851,
+          "median_allocated_bytes": 295560.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 1,
+          "total": 1842,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case1",
+          "samples": 20,
+          "median_ms": 1.206515,
+          "p95_ms": 1.411643,
+          "max_ms": 1.467214,
+          "median_allocated_bytes": 209336.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case1",
+          "samples": 20,
+          "median_ms": 0.833563,
+          "p95_ms": 0.998809,
+          "max_ms": 1.116389,
+          "median_allocated_bytes": 297464.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 2,
+          "total": 3548,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case2",
+          "samples": 20,
+          "median_ms": 1.32996,
+          "p95_ms": 1.519646,
+          "max_ms": 1.552745,
+          "median_allocated_bytes": 170424.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case2",
+          "samples": 20,
+          "median_ms": 1.417557,
+          "p95_ms": 1.628589,
+          "max_ms": 1.657988,
+          "median_allocated_bytes": 334696.0
+        },
+        {
+          "kind": "complete",
+          "blackhole": 59709673
+        }
+      ]
+    },
+    "Translation_After_Eight": {
+      "provenance": {
+        "kotlin": "2.4.21",
+        "source_sha256": {
+          "shared/src/commonMain/kotlin/com/example/quran/core/model/AyahRef.kt": "4ef569e98b7e1b446c5b7b23b8f8b634196c21e72bd1d1cb01170c4ace618b0a",
+          "shared/src/commonMain/kotlin/com/example/quran/core/model/Passages.kt": "b56e2b5f169e5b3591d1ea481c2ee4066d862ddf165b08e380fd084e6f40ad38",
+          "shared/src/commonMain/kotlin/com/example/quran/core/model/Translation.kt": "9b35f163a6e693c3217827e5431e44f96d4d90170110b7db4d07d0dcadd2bc66",
+          "shared/src/commonMain/kotlin/com/example/quran/core/model/MarkedText.kt": "8fd0bde781f3c97ac52652de4624492df9043ddf9c5d7fa8e6d546d411aaaf79",
+          "shared/src/commonMain/kotlin/com/example/quran/core/model/ArabicFold.kt": "629c52a0a81cc64bdf29e95a8c5078af31f86122a6671fe990ee2281163090f5",
+          "shared/src/commonMain/kotlin/com/example/quran/core/data/TanzilTextParser.kt": "6ba5ca43fc5d856af519e631d53c4cddd1fadad014e945df134850911cf8b2d7",
+          "shared/src/commonMain/kotlin/com/example/quran/core/data/TranslationParser.kt": "72909391e3d4ce1f3e6c1aae23f0f3ed048f97f39322b31cd731b4ce3acd56fc",
+          "shared/src/commonMain/kotlin/com/example/quran/feature/surahlist/search/ArabicSearch.kt": "2db8516f2a8aaf6c1d6a5582cb3459b0e2b975d31c5e3da266c8e8113c46fac7",
+          "shared/src/commonMain/kotlin/com/example/quran/feature/surahlist/search/ArabicHighlight.kt": "d020c9b309d65dc0e5f1e2d688218ffe6034e09e1389f26b7650b735e0ad733e",
+          "shared/src/commonMain/kotlin/com/example/quran/core/search/translation/SearchFold.kt": "67e747720ba4829ce5e2b98e212edb8a893280c4182d45c2a24e1db123451cc2",
+          "shared/src/commonMain/kotlin/com/example/quran/core/search/translation/SearchText.kt": "990f8862e0e39fed4d01913c471b64fb282867722e135b3ebac76d7be1fb7eb9",
+          "shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationIndex.kt": "aa3ed77271f7717dda004fc774b2310a86c5108df9a0112ae0d5f20eddaafb66",
+          "shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationResults.kt": "23bdc1a469a00346de84ea56e354b6aa5caf72c2cdf63dfe8e569789ba91fce6",
+          "shared/src/commonMain/kotlin/com/example/quran/core/search/translation/TranslationSearch.kt": "f4c07d77f3faa9f107a2625f64bc384e789bff339e1e555fd5deec33e1884ac1",
+          "shared/src/androidMain/kotlin/com/example/quran/core/search/translation/SearchFold.android.kt": "6450882827f698388aef27adb52715d919ecd834b1593e51697c16fa0a388c60",
+          "Code/Development/Search_Profiling/ArabicProfile.kt": "2aad057ec3dbbbac3eb8f1729375a0937b61c09bed47d388db079f1b3b09e06d",
+          "Code/Development/Search_Profiling/Equivalence.kt": "15c31da1ec35acb850b91bb4318f477d02abd94392052c293ea5381c4d4b3fed",
+          "Code/Development/Search_Profiling/Measurements.kt": "9b71df1bf4dea928558efa5db06fac8fda3677c6b3402c4d997410c46e822a52",
+          "Code/Development/Search_Profiling/TranslationProfile.kt": "2447ad2d8abae2c6a2c405c5d8f70c7bd478bc09c8a2f5ce040384c37d692df4"
+        },
+        "baseline_ref": null,
+        "input_ids": [
+          "en.sahih",
+          "de.bubenheim",
+          "ur.jalandhry",
+          "en.pickthall",
+          "en.yusufali",
+          "fr.hamidullah",
+          "tr.diyanet",
+          "ru.kuliev"
+        ],
+        "input_sha256": {
+          "en.sahih": "a1778a1a56695d9b59ae910809ec46d9f4a55f05961de51cd56e6ebcf9040883",
+          "de.bubenheim": "3c3c12c0189280e83eb52a2bbfd9d685bef16ffa9f4a307037367fe6dd00b958",
+          "ur.jalandhry": "c7e982b49b5e6f275559985caaf24f5e0136950f73f50f1a6c6f6a5281617c6a",
+          "en.pickthall": "4aabbfa9d96796f5a6b0217d2c39dce1a3084f772bf6f2650e37082a774e3cc7",
+          "en.yusufali": "2a8198755e8ae9be39e9bb2d81824d347edcaf23b36d50ce380f6f128c486759",
+          "fr.hamidullah": "9834cfcd14b506a6c0223d86ac259e896f2bfb44c0823d83d827c27ffea57f03",
+          "tr.diyanet": "a9be7b4f291d8cf6f72dbd22dbc4b58f4716c137e56dbdc562aee3fc8c4bc4af",
+          "ru.kuliev": "f2d328a28559e219733fb9287df060a643964b6ae9a59256431b786beca76449",
+          "arabic-shown": "6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f",
+          "arabic-search": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610"
+        }
+      },
+      "jvm": [
+        {
+          "kind": "environment",
+          "vm": "OpenJDK 64-Bit Server VM",
+          "version": "24.0.2",
+          "processors": 12
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.process_first_source",
+          "samples": 1,
+          "median_ms": 263.287939,
+          "p95_ms": 263.287939,
+          "max_ms": 263.287939,
+          "median_allocated_bytes": 13206320.0
+        },
+        {
+          "kind": "corpus",
+          "name": "en.sahih",
+          "bytes": 898049,
+          "ayahs": 6236
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.verified_read.one",
+          "samples": 20,
+          "median_ms": 2.865669,
+          "p95_ms": 3.491686,
+          "max_ms": 7.690778,
+          "median_allocated_bytes": 3610624.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.parse.one",
+          "samples": 20,
+          "median_ms": 2.879118,
+          "p95_ms": 8.875581,
+          "max_ms": 8.932922,
+          "median_allocated_bytes": 3121488.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.index.one",
+          "samples": 20,
+          "median_ms": 9.778591,
+          "p95_ms": 11.366939,
+          "max_ms": 11.451981,
+          "median_allocated_bytes": 2266616.0
+        },
+        {
+          "kind": "index",
+          "source": "en.sahih",
+          "retained_characters": 1681336
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case0",
+          "samples": 20,
+          "median_ms": 3.242384,
+          "p95_ms": 6.188222,
+          "max_ms": 8.547813,
+          "median_allocated_bytes": 139744.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case1",
+          "samples": 20,
+          "median_ms": 2.912201,
+          "p95_ms": 4.326961,
+          "max_ms": 6.609981,
+          "median_allocated_bytes": 136840.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case2",
+          "samples": 20,
+          "median_ms": 0.779266,
+          "p95_ms": 1.353387,
+          "max_ms": 1.547395,
+          "median_allocated_bytes": 2696.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.scan.one.case3",
+          "samples": 20,
+          "median_ms": 3.375342,
+          "p95_ms": 3.678002,
+          "max_ms": 4.774042,
+          "median_allocated_bytes": 8384.0
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.first_engine",
+          "samples": 1,
+          "median_ms": 23.618918,
+          "p95_ms": 23.618918,
+          "max_ms": 23.618918,
+          "median_allocated_bytes": 9134952.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.first_engine",
+          "loads": 1,
+          "loader_ms": 8.894886
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.1.repeat",
+          "samples": 20,
+          "median_ms": 1.26181,
+          "p95_ms": 1.728394,
+          "max_ms": 3.965538,
+          "median_allocated_bytes": 133904.0
+        },
+        {
+          "kind": "loader",
+          "name": "1.repeat",
+          "queries": 20,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "1.repeat",
+          "sources": 1,
+          "characters": 1681336
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "1.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.first_engine",
+          "samples": 1,
+          "median_ms": 403.866145,
+          "p95_ms": 403.866145,
+          "max_ms": 403.866145,
+          "median_allocated_bytes": 53619880.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.first_engine",
+          "loads": 3,
+          "loader_ms": 94.992745
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.3.repeat",
+          "samples": 20,
+          "median_ms": 5.828231,
+          "p95_ms": 12.499932,
+          "max_ms": 12.886167,
+          "median_allocated_bytes": 140840.0
+        },
+        {
+          "kind": "loader",
+          "name": "3.repeat",
+          "queries": 20,
+          "loads": 0,
+          "loader_ms": 0.0
+        },
+        {
+          "kind": "cache",
+          "name": "3.repeat",
+          "sources": 3,
+          "characters": 5090011
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case0",
+          "total": 143,
+          "sha256": "b7b7c284d1a9c6917a7d66e0f2205173b411433a8802b82fe2fad0a074f10fd9"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case1",
+          "total": 88,
+          "sha256": "44592d41771c02934fab04dce252c6178107558aec221186e3f4bf9074e1e31f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "3.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.8.first_engine",
+          "samples": 1,
+          "median_ms": 641.810757,
+          "p95_ms": 641.810757,
+          "max_ms": 641.810757,
+          "median_allocated_bytes": 145876336.0
+        },
+        {
+          "kind": "loader",
+          "name": "8.first_engine",
+          "loads": 8,
+          "loader_ms": 109.557522
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.8.repeat",
+          "samples": 20,
+          "median_ms": 120.969455,
+          "p95_ms": 130.070562,
+          "max_ms": 132.345216,
+          "median_allocated_bytes": 45464952.0
+        },
+        {
+          "kind": "loader",
+          "name": "8.repeat",
+          "queries": 20,
+          "loads": 80,
+          "loader_ms": 722.791053
+        },
+        {
+          "kind": "cache",
+          "name": "8.repeat",
+          "sources": 4,
+          "characters": 6603741
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "8.case0",
+          "total": 454,
+          "sha256": "3c1498519680ecd083060b5ec7336b5316b44aae8a403319a82c74387d9e5555"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "8.case1",
+          "total": 152,
+          "sha256": "ef550e303eb14ac10899a783b710bfa5562d5fc2a4644379d6d015facba2e1e2"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "8.case2",
+          "total": 0,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "8.case3",
+          "total": 1,
+          "sha256": "d21083233abf6a26365ecb1afeab4157c420ffcf61234e3e6ade96f5ce22f5db"
+        },
+        {
+          "kind": "index_size",
+          "source": "en.sahih",
+          "characters": 1681336
+        },
+        {
+          "kind": "index_size",
+          "source": "de.bubenheim",
+          "characters": 1822371
+        },
+        {
+          "kind": "index_size",
+          "source": "ur.jalandhry",
+          "characters": 1586304
+        },
+        {
+          "kind": "index_size",
+          "source": "en.pickthall",
+          "characters": 1621487
+        },
+        {
+          "kind": "index_size",
+          "source": "en.yusufali",
+          "characters": 1759279
+        },
+        {
+          "kind": "index_size",
+          "source": "fr.hamidullah",
+          "characters": 1726023
+        },
+        {
+          "kind": "index_size",
+          "source": "tr.diyanet",
+          "characters": 1757740
+        },
+        {
+          "kind": "index_size",
+          "source": "ru.kuliev",
+          "characters": 1533674
+        },
+        {
+          "kind": "measurement",
+          "name": "translation.end_to_end.8.preloaded_text",
+          "samples": 20,
+          "median_ms": 66.041852,
+          "p95_ms": 79.240384,
+          "max_ms": 89.325541,
+          "median_allocated_bytes": 18070248.0
+        },
+        {
+          "kind": "loader",
+          "name": "8.preloaded_text",
+          "queries": 20,
+          "loads": 80
+        },
+        {
+          "kind": "cache",
+          "name": "8.preloaded_text",
+          "sources": 4,
+          "characters": 6603741
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.sahih",
+          "sha256": "98edbced7d0475aef408db953a24f86fe87d75ad06bc018ad7bb4c09504549c1"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case0",
+          "total": 2377,
+          "sha256": "cf51a1f5000ca0b619e4cd2a15cc9864eae5d0ce4f5be61534e148ee8bc31791"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case1",
+          "total": 2021,
+          "sha256": "969894ddfa67d358993134acd08efb2a74aaeb39d1dd22c0435c1561c30ce34c"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.sahih.source_case2",
+          "total": 66,
+          "sha256": "abee832a905ee0f3a1baa39d4e182630c4227e02666395652a55fba90c6c157a"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "de.bubenheim",
+          "sha256": "7c5a9f12c38880f41d6ffc55849cc24cd60cf281c944fb4c54e577cb51928865"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.bubenheim.source_case0",
+          "total": 186,
+          "sha256": "4c08d723ccbad2896bc64fa8c6e246f123a5512aa77fb3ad1339337003f2d076"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.bubenheim.source_case1",
+          "total": 1887,
+          "sha256": "fcdef2cc81ff520c48b0119bd3aa6318974cc2e337fd8caa9a0fb4589c700019"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "de.bubenheim.source_case2",
+          "total": 142,
+          "sha256": "8ff1c488b99c24c471d7bf516e8a53c23e1fe471a5711b46f996492616b6b55a"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "ur.jalandhry",
+          "sha256": "8f44919f42195674780f3a7c0d9f83972d1391248b15803ad2b394d588108fc6"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case0",
+          "total": 367,
+          "sha256": "45277471126e7003f0ce940336507f55d7fdc166aa2d6f06c4ec183a6fcd9afd"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case1",
+          "total": 2103,
+          "sha256": "689c3410b8be51f814716920c049072fbdd053258697096e43e4c320ee141c39"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ur.jalandhry.source_case2",
+          "total": 80,
+          "sha256": "ed01a7749dc8bc61fd417616ad045b0f5212748e1e50ce3cc4cd927ee3981e11"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.pickthall",
+          "sha256": "809b96594bac5663c3ee05cee3f3f68aa69c81a61cc81a9c2f654df183a03c92"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.pickthall.source_case0",
+          "total": 78,
+          "sha256": "2e7ec52d5b7c792503d78ade72c7475e3ed71fcdef182c6374e207fb6cd31667"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.pickthall.source_case1",
+          "total": 1938,
+          "sha256": "865d84f9c00e7120c2d892b5a48075ecd4d7a862633eaa0a1cf3127706e78337"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.pickthall.source_case2",
+          "total": 138,
+          "sha256": "06a29770ed290dabc750a1d6f50b4a70ac4973ae39e476e42e59b8ef0ff63fc2"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "en.yusufali",
+          "sha256": "b802ae4380ee9227ec22bcdf57ab1fc5331e2aa9bc36186431cb7ff496a7676d"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.yusufali.source_case0",
+          "total": 103,
+          "sha256": "b0aeff5ba086aa7cb46bff239a7c4030b00309fc449b1f564ac17caa559739c1"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.yusufali.source_case1",
+          "total": 2068,
+          "sha256": "2da6d2abf99a4e2a2c4a225522f253870fd57e80faf2a176eb7743e775743d55"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "en.yusufali.source_case2",
+          "total": 27,
+          "sha256": "425843476753f6c805e8478a992212b32cdf0048dd5c4d45cb56e4a0375a5693"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "fr.hamidullah",
+          "sha256": "06515e608a379a9172037533d5ffa52da109f9cf3e3af7ea89e0ed7b16de98eb"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "fr.hamidullah.source_case0",
+          "total": 58,
+          "sha256": "1303864b547a4e2ff423b20157087658458f0c5e8c3267081b30dddf29164bb3"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "fr.hamidullah.source_case1",
+          "total": 1959,
+          "sha256": "415a44e459726dcaf603d6d4e9d6a427dae6f5b9476762be16e08762dc3a1ecc"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "fr.hamidullah.source_case2",
+          "total": 205,
+          "sha256": "6c60c8f808d29e177a032f4fa0600f5031509e26a7f159623f8f17d5f5bbd76e"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "tr.diyanet",
+          "sha256": "80279c4ef94af674cb3b82fb1bb34987a05e43d281b8f79961fb341eb2ee936f"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "tr.diyanet.source_case0",
+          "total": 33,
+          "sha256": "32101a2c9d1ac81ee5489b969ec4b78f4ada39e010e3fce8924e83346843e6d5"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "tr.diyanet.source_case1",
+          "total": 2342,
+          "sha256": "57ebea5b0829b347071058f4d6e5681bb94f494a70c9964edaeb59e07c2ec4db"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "tr.diyanet.source_case2",
+          "total": 111,
+          "sha256": "c5087d4ec6fbb310b87ac96e0e46c753a96d2bf3e5775b850f2eb709cb58d7f0"
+        },
+        {
+          "kind": "key_fingerprint",
+          "source": "ru.kuliev",
+          "sha256": "99ab8fb67c8af28ecd6002c8f461d1f9341373f7ffef148664c0b38e98dedc65"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ru.kuliev.source_case0",
+          "total": 28,
+          "sha256": "3218beb1c6786ba1f9c5aa12b9ec05e07455b6e0c6528f43fa9fb70d5a3b8f44"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ru.kuliev.source_case1",
+          "total": 1899,
+          "sha256": "5f0dbc5ea1c0a15f3e7de578dd61cbb341208c489ac7dbcb0c3c64ddef3e362b"
+        },
+        {
+          "kind": "result_fingerprint",
+          "name": "ru.kuliev.source_case2",
+          "total": 15,
+          "sha256": "b7d698c1d38dad038022168d1d58ba8bb7df62915b18f79d4629d2f072c8cfaf"
+        },
+        {
+          "kind": "arabic_corpus",
+          "cases": 6236,
+          "ordinary": 5873,
+          "alignment": 363,
+          "max_matrix_cells": 302496
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "ordinary",
+          "samples": 5873,
+          "median_ms": 0.006292,
+          "p95_ms": 0.018692,
+          "max_ms": 8.202618
+        },
+        {
+          "kind": "arabic_rows",
+          "path": "alignment",
+          "samples": 363,
+          "median_ms": 0.136645,
+          "p95_ms": 0.470119,
+          "max_ms": 2.526571
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "2:282",
+          "cells": 302496
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.2:282",
+          "samples": 20,
+          "median_ms": 2.65199,
+          "p95_ms": 3.081255,
+          "max_ms": 3.162766,
+          "median_allocated_bytes": 357248.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "33:53",
+          "cells": 84665
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.33:53",
+          "samples": 20,
+          "median_ms": 0.914584,
+          "p95_ms": 0.95941,
+          "max_ms": 0.965496,
+          "median_allocated_bytes": 115984.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:6",
+          "cells": 79242
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:6",
+          "samples": 20,
+          "median_ms": 0.810771,
+          "p95_ms": 0.869142,
+          "max_ms": 0.89986,
+          "median_allocated_bytes": 108648.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:41",
+          "cells": 78396
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:41",
+          "samples": 20,
+          "median_ms": 0.851381,
+          "p95_ms": 0.925183,
+          "max_ms": 0.966783,
+          "median_allocated_bytes": 109504.0
+        },
+        {
+          "kind": "arabic_matrix",
+          "ref": "5:110",
+          "cells": 77275
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.worst.5:110",
+          "samples": 20,
+          "median_ms": 0.845671,
+          "p95_ms": 0.913995,
+          "max_ms": 0.936872,
+          "median_allocated_bytes": 107904.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 0,
+          "total": 3053,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case0",
+          "samples": 20,
+          "median_ms": 2.158832,
+          "p95_ms": 3.448586,
+          "max_ms": 5.122394,
+          "median_allocated_bytes": 209256.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case0",
+          "samples": 20,
+          "median_ms": 0.871907,
+          "p95_ms": 1.06438,
+          "max_ms": 1.15147,
+          "median_allocated_bytes": 292744.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 1,
+          "total": 1842,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case1",
+          "samples": 20,
+          "median_ms": 1.228903,
+          "p95_ms": 1.723838,
+          "max_ms": 1.727718,
+          "median_allocated_bytes": 209288.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case1",
+          "samples": 20,
+          "median_ms": 0.665855,
+          "p95_ms": 0.794098,
+          "max_ms": 0.822567,
+          "median_allocated_bytes": 295400.0
+        },
+        {
+          "kind": "arabic_query",
+          "case": 2,
+          "total": 3548,
+          "retained": 50
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.scan.case2",
+          "samples": 20,
+          "median_ms": 1.540154,
+          "p95_ms": 1.834308,
+          "max_ms": 2.165584,
+          "median_allocated_bytes": 170376.0
+        },
+        {
+          "kind": "measurement",
+          "name": "arabic.highlight.first50.case2",
+          "samples": 20,
+          "median_ms": 1.243828,
+          "p95_ms": 1.433237,
+          "max_ms": 9.955601,
+          "median_allocated_bytes": 331024.0
+        },
+        {
+          "kind": "complete",
+          "blackhole": 59709673
+        }
+      ],
+      "comparison_jvm": {
+        "runtime": "jvm",
+        "matching_fingerprints": 44,
+        "measurements": [
+          {
+            "name": "translation.process_first_source",
+            "before_median_ms": 513.16729,
+            "after_median_ms": 263.287939,
+            "median_speedup": 1.9490725323350264,
+            "before_allocated_bytes": 47608136.0,
+            "after_allocated_bytes": 13206320.0
+          },
+          {
+            "name": "translation.verified_read.one",
+            "before_median_ms": 9.970149,
+            "after_median_ms": 2.865669,
+            "median_speedup": 3.4791697854846455,
+            "before_allocated_bytes": 3610624.0,
+            "after_allocated_bytes": 3610624.0
+          },
+          {
+            "name": "translation.parse.one",
+            "before_median_ms": 8.994531,
+            "after_median_ms": 2.879118,
+            "median_speedup": 3.124057784363128,
+            "before_allocated_bytes": 3121488.0,
+            "after_allocated_bytes": 3121488.0
+          },
+          {
+            "name": "translation.index.one",
+            "before_median_ms": 38.722273,
+            "after_median_ms": 9.778591,
+            "median_speedup": 3.9599031189667304,
+            "before_allocated_bytes": 34444096.0,
+            "after_allocated_bytes": 2266616.0
+          },
+          {
+            "name": "translation.scan.one.case0",
+            "before_median_ms": 4.855089,
+            "after_median_ms": 3.242384,
+            "median_speedup": 1.4973824815321075,
+            "before_allocated_bytes": 1992296.0,
+            "after_allocated_bytes": 139744.0
+          },
+          {
+            "name": "translation.scan.one.case1",
+            "before_median_ms": 2.682369,
+            "after_median_ms": 2.912201,
+            "median_speedup": 0.9210796232814974,
+            "before_allocated_bytes": 1936840.0,
+            "after_allocated_bytes": 136840.0
+          },
+          {
+            "name": "translation.scan.one.case2",
+            "before_median_ms": 1.414109,
+            "after_median_ms": 0.779266,
+            "median_speedup": 1.814667905439221,
+            "before_allocated_bytes": 50272.0,
+            "after_allocated_bytes": 2696.0
+          },
+          {
+            "name": "translation.scan.one.case3",
+            "before_median_ms": 3.928476,
+            "after_median_ms": 3.375342,
+            "median_speedup": 1.1638749495606668,
+            "before_allocated_bytes": 228800.0,
+            "after_allocated_bytes": 8384.0
+          },
+          {
+            "name": "translation.end_to_end.1.first_engine",
+            "before_median_ms": 50.317529,
+            "after_median_ms": 23.618918,
+            "median_speedup": 2.1303909433954593,
+            "before_allocated_bytes": 43170728.0,
+            "after_allocated_bytes": 9134952.0
+          },
+          {
+            "name": "translation.end_to_end.1.repeat",
+            "before_median_ms": 1.513827,
+            "after_median_ms": 1.26181,
+            "median_speedup": 1.199726583241534,
+            "before_allocated_bytes": 1935608.0,
+            "after_allocated_bytes": 133904.0
+          },
+          {
+            "name": "translation.end_to_end.3.first_engine",
+            "before_median_ms": 456.224461,
+            "after_median_ms": 403.866145,
+            "median_speedup": 1.1296427458657126,
+            "before_allocated_bytes": 151942664.0,
+            "after_allocated_bytes": 53619880.0
+          },
+          {
+            "name": "translation.end_to_end.3.repeat",
+            "before_median_ms": 209.921588,
+            "after_median_ms": 5.828231,
+            "median_speedup": 36.01806242751875,
+            "before_allocated_bytes": 151839744.0,
+            "after_allocated_bytes": 140840.0
+          },
+          {
+            "name": "translation.end_to_end.8.first_engine",
+            "before_median_ms": 482.370639,
+            "after_median_ms": 641.810757,
+            "median_speedup": 0.75157767883906,
+            "before_allocated_bytes": 412445624.0,
+            "after_allocated_bytes": 145876336.0
+          },
+          {
+            "name": "translation.end_to_end.8.repeat",
+            "before_median_ms": 536.906564,
+            "after_median_ms": 120.969455,
+            "median_speedup": 4.438364742570759,
+            "before_allocated_bytes": 410744336.0,
+            "after_allocated_bytes": 45464952.0
+          },
+          {
+            "name": "translation.end_to_end.8.preloaded_text",
+            "before_median_ms": 485.641894,
+            "after_median_ms": 66.041852,
+            "median_speedup": 7.353547474713458,
+            "before_allocated_bytes": 334684040.0,
+            "after_allocated_bytes": 18070248.0
+          }
+        ],
+        "before_loaders": [
+          {
+            "kind": "loader",
+            "name": "1.first_engine",
+            "loads": 1,
+            "loader_ms": 9.491888
+          },
+          {
+            "kind": "loader",
+            "name": "1.repeat",
+            "queries": 20,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "3.first_engine",
+            "loads": 3,
+            "loader_ms": 95.500776
+          },
+          {
+            "kind": "loader",
+            "name": "3.repeat",
+            "queries": 20,
+            "loads": 60,
+            "loader_ms": 669.759738
+          },
+          {
+            "kind": "loader",
+            "name": "8.first_engine",
+            "loads": 8,
+            "loader_ms": 67.320022
+          },
+          {
+            "kind": "loader",
+            "name": "8.repeat",
+            "queries": 20,
+            "loads": 160,
+            "loader_ms": 1630.820216
+          },
+          {
+            "kind": "loader",
+            "name": "8.preloaded_text",
+            "queries": 20,
+            "loads": 160
+          }
+        ],
+        "after_loaders": [
+          {
+            "kind": "loader",
+            "name": "1.first_engine",
+            "loads": 1,
+            "loader_ms": 8.894886
+          },
+          {
+            "kind": "loader",
+            "name": "1.repeat",
+            "queries": 20,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "3.first_engine",
+            "loads": 3,
+            "loader_ms": 94.992745
+          },
+          {
+            "kind": "loader",
+            "name": "3.repeat",
+            "queries": 20,
+            "loads": 0,
+            "loader_ms": 0.0
+          },
+          {
+            "kind": "loader",
+            "name": "8.first_engine",
+            "loads": 8,
+            "loader_ms": 109.557522
+          },
+          {
+            "kind": "loader",
+            "name": "8.repeat",
+            "queries": 20,
+            "loads": 80,
+            "loader_ms": 722.791053
+          },
+          {
+            "kind": "loader",
+            "name": "8.preloaded_text",
+            "queries": 20,
+            "loads": 80
+          }
+        ],
+        "before_caches": [
+          {
+            "kind": "cache",
+            "name": "1.repeat",
+            "sources": 1,
+            "characters": 1681336
+          },
+          {
+            "kind": "cache",
+            "name": "3.repeat",
+            "sources": 1,
+            "characters": 1586304
+          },
+          {
+            "kind": "cache",
+            "name": "8.repeat",
+            "sources": 1,
+            "characters": 1586304
+          },
+          {
+            "kind": "cache",
+            "name": "8.preloaded_text",
+            "sources": 1,
+            "characters": 1586304
+          }
+        ],
+        "after_caches": [
+          {
+            "kind": "cache",
+            "name": "1.repeat",
+            "sources": 1,
+            "characters": 1681336
+          },
+          {
+            "kind": "cache",
+            "name": "3.repeat",
+            "sources": 3,
+            "characters": 5090011
+          },
+          {
+            "kind": "cache",
+            "name": "8.repeat",
+            "sources": 4,
+            "characters": 6603741
+          },
+          {
+            "kind": "cache",
+            "name": "8.preloaded_text",
+            "sources": 4,
+            "characters": 6603741
+          }
+        ]
+      }
+    }
+  }
+}

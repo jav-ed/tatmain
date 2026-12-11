@@ -1,0 +1,28 @@
+{
+  "format": "chunk-inspection-proof/v1",
+  "date": "2026-10-29",
+  "cache_id": "38b11b5aa045130b01a68a800558e970fe48d2625f9e91b1d4b42411d2740bd8",
+  "reciter": "Raad Al-Kurdi",
+  "surah": 36,
+  "recording_sha256": "ce58349ec3ba523e4740ecfd5c245ce092ec06b552c694844a13b1b267eab2c2",
+  "reference_sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+  "raw_response_index_sha256": "0f564f4a6042bcd9e2817c2e35c36da43be4723ecd221686fca7567f45d6d129",
+  "agent_text_review_sha256": "d5c432cd09f2986daaa75604ebab248b627f5f5a5042fefe8f7bd2361c569d9c",
+  "raw_responses": 3,
+  "raw_bytes": 94477,
+  "merged_word_observations": 740,
+  "phrase_evidence_ayahs": 81,
+  "strict_phrase_both_bounds": 53,
+  "agent_inspected_ayahs": 83,
+  "strict_exact_source_matches": 688,
+  "diagnostic_exact_source_matches": 688,
+  "source_words": 734,
+  "agent_drafts_with_both_bounds": 83,
+  "unresolved_start_ayahs": [],
+  "manual_listening_approvals": 0,
+  "join_review_seconds": [
+    298.0,
+    596.0
+  ],
+  "app_adoption": false
+}

@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 217,
+    "id": "mp3quran.217",
+    "name": "Bandar Balilah",
+    "moshaf_id": 217,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/",
+    "timing_id": 217,
+    "folder": "mp3quran-217"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "7a1ef2ee0cd8c89dd008b15722de246c4866a867a51b2efaebb31c5a2fc35c5c",
+      "bytes": 1315689,
+      "etag": "\"1517ba52e5d6141a81ce0768842abfef\"",
+      "seconds": 40.385281,
+      "bitrate": 256000,
+      "timing_sha256": "cad03f3c1b091486804c6c822a8e283630d585e0593b05a045d37b6af46e5996",
+      "timing_bytes": 1593,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.2875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=217",
+      "verified_utc": "2026-10-26T19:02:51.599796+00:00"
+    },
+    "2": {
+      "sha256": "1677e8025c4f29510338e3db42f5a8d120cb3cecb365b220b4f0202332194fc8",
+      "bytes": 202544646,
+      "etag": "\"c84c3be9789666695e90353562353988\"",
+      "seconds": 6328.790189,
+      "bitrate": 256000,
+      "timing_sha256": "91b81f8d5ca86bb3ccb66c89173f8a9bbd6e601d0bbfc7e20d373d5b47633339",
+      "timing_bytes": 72047,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.968421052631579,
+        "control": 0.1692982456140351,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=217",
+      "verified_utc": "2026-10-26T19:03:15.300104+00:00"
+    },
+    "3": {
+      "sha256": "b591ab949c8378bf7d239d3e8f3cc2cdce94fae49a65d7039cbf33fae0c30eb1",
+      "bytes": 58977981,
+      "etag": "\"29460b9ea179cbb50bba359755eddffc\"",
+      "seconds": 3685.694689,
+      "bitrate": 128000,
+      "timing_sha256": "2c314fa1f79af3b8f07a27204f62ca3275700eb599ac12b57d321b94ad834740",
+      "timing_bytes": 50206,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9798994974874372,
+        "control": 0.6105527638190955,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=217",
+      "verified_utc": "2026-10-26T19:03:24.109981+00:00"
+    },
+    "4": {
+      "sha256": "b038e8b1389835efd1bd34dc0713ba4dc6f5a4b7e39a20753c2cce7c171e9db3",
+      "bytes": 66510019,
+      "etag": "\"ad7449932f17ec79081171de22fde47f\"",
+      "seconds": 4156.447313,
+      "bitrate": 128000,
+      "timing_sha256": "77003a19ff0a2b7f6fed120ed37702638a32dcbf0e93963cfdc19720f489a7fd",
+      "timing_bytes": 44337,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9942857142857143,
+        "control": 0.6485714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=217",
+      "verified_utc": "2026-10-26T19:03:33.878111+00:00"
+    },
+    "5": {
+      "sha256": "5eddc397ca60b653c8d99882fa3b353b0619b9df92f3333ff514048cf92b5b9c",
+      "bytes": 46608479,
+      "etag": "\"2f4eb87ea5245f89d263f82aea583820\"",
+      "seconds": 2912.600813,
+      "bitrate": 128000,
+      "timing_sha256": "16bcd7f8de07a42a162d574a0058d0c5b58ce38483d37c03d7776fb0f9a1f0c3",
+      "timing_bytes": 30261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9831932773109243,
+        "control": 0.7121848739495799,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=217",
+      "verified_utc": "2026-10-26T19:03:41.465116+00:00"
+    },
+    "6": {
+      "sha256": "11a67b47081bb8010e3e5b93e6c47274f57435a84fc32ed4f3b6ac91bdf13e50",
+      "bytes": 53172944,
+      "etag": "\"a1b0822f6aa471049225a7c10c338075\"",
+      "seconds": 3322.88,
+      "bitrate": 128000,
+      "timing_sha256": "993fbf8a01a11ec84595cb1c761f9fbc1d4cef544788e5fb85f2b3af13c889dd",
+      "timing_bytes": 41486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.6737804878048781,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=217",
+      "verified_utc": "2026-10-26T19:03:50.516310+00:00"
+    },
+    "7": {
+      "sha256": "b153733d4ae2ccb4edf5e0e34746d7964fc1c2809172afe2f724731dec7ac654",
+      "bytes": 57419409,
+      "etag": "\"0328b5c9fcc272a049fe3bcb2aede064\"",
+      "seconds": 3588.284067,
+      "bitrate": 128000,
+      "timing_sha256": "bc88d3474c02bffd6024e1bac5f98cc86ad3ee23a74aa669dcc7f80afc72fe28",
+      "timing_bytes": 51391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.975609756097561,
+        "control": 0.6353658536585366,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=217",
+      "verified_utc": "2026-10-26T19:04:00.938539+00:00"
+    },
+    "8": {
+      "sha256": "c1b6c1eb7c6150bfc9e0d3a6bba898780919cee35929b1a7271df82b26033607",
+      "bytes": 27238576,
+      "etag": "\"1de6f0ea281a2bb574167ebf99aee36f\"",
+      "seconds": 1701.982,
+      "bitrate": 128000,
+      "timing_sha256": "53e4fd1578fbe43fe2614f921143698a25e0767a81e4f4f72593dc2e4188bf9a",
+      "timing_bytes": 19052,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9324324324324325,
+        "control": 0.14864864864864866,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=217",
+      "verified_utc": "2026-10-26T19:04:08.230364+00:00"
+    },
+    "9": {
+      "sha256": "e049755b8075128e5b53174d844919fcb545e53877114ceb5dec0bde7bdbb166",
+      "bytes": 52683930,
+      "etag": "\"a25d6bd5857a0eebda4505e1facd6ade\"",
+      "seconds": 3292.316689,
+      "bitrate": 128000,
+      "timing_sha256": "71c143499d23aa182dbf1553ccbbc300de3c9cc7b2dcd92a0d79b87f0f25633e",
+      "timing_bytes": 32558,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.984375,
+        "control": 0.408203125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=217",
+      "verified_utc": "2026-10-26T19:04:25.614280+00:00"
+    },
+    "10": {
+      "sha256": "4c25dc7f7f8578b355b48f16c7029c7a8d2e54ad1fc2ad2375d44a4ce85564bc",
+      "bytes": 31216703,
+      "etag": "\"8ea32b537551eb03f9645bd041a67d84\"",
+      "seconds": 1950.6155,
+      "bitrate": 128000,
+      "timing_sha256": "10baba01d736fd12ebfa6ecde51e3ecb34b9aebc70c77003d0d6066870c602c0",
+      "timing_bytes": 27238,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.7337962962962963,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=217",
+      "verified_utc": "2026-10-26T19:04:33.698510+00:00"
+    },
+    "11": {
+      "sha256": "eaaee06b759915bee81dea3913a3e4eeb9ce8f0f38ed7896087da95c9040b725",
+      "bytes": 31623373,
+      "etag": "\"e0bc0026d420af796791e921a70eb7ce\"",
+      "seconds": 1976.032625,
+      "bitrate": 128000,
+      "timing_sha256": "7f167d8e665fa29fca7a51a7710f5070e3fe3328fe6517be1764a7168838ac0e",
+      "timing_bytes": 30674,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9836065573770492,
+        "control": 0.6823770491803278,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=217",
+      "verified_utc": "2026-10-26T19:04:38.771034+00:00"
+    },
+    "12": {
+      "sha256": "5b2872722390a533b5f4f9fa3fb44878553f8eaa51b45ed613b48ad3ea6af099",
+      "bytes": 36201702,
+      "etag": "\"f1d059ed20d3d2e322484699fddb7a1b\"",
+      "seconds": 2262.177938,
+      "bitrate": 128000,
+      "timing_sha256": "6b254fd2f88cce1946bfb5818adaed0a0c44f7b11c77a85fbd54980b4b27f7c2",
+      "timing_bytes": 27786,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.35,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=217",
+      "verified_utc": "2026-10-26T19:04:44.607854+00:00"
+    },
+    "13": {
+      "sha256": "1324410fbf1b5559914556876c296d6d226c69a50cf235c6c0823777fd5b7587",
+      "bytes": 19920942,
+      "etag": "\"7673450a493b2e1f6af354d60cc1f81d\"",
+      "seconds": 1244.630189,
+      "bitrate": 128000,
+      "timing_sha256": "6d46571ac39eb65b425223cda731e34472fece8315cbb86606171d530a6d3456",
+      "timing_bytes": 10754,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9761904761904762,
+        "control": 0.5178571428571429,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=217",
+      "verified_utc": "2026-10-26T19:04:48.123269+00:00"
+    },
+    "14": {
+      "sha256": "efd2f610802e6146e83d862b387b9171ccb5b2d2afd154f176b17ced7c969474",
+      "bytes": 19042814,
+      "etag": "\"310a3fc2fc707902ef22999f267d19d6\"",
+      "seconds": 1189.746938,
+      "bitrate": 128000,
+      "timing_sha256": "e080c910138ee0fc174943fa4ac10947d5062b9c8dfd30e8edbf63f5353d41ee",
+      "timing_bytes": 13158,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.47549019607843135,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=217",
+      "verified_utc": "2026-10-26T19:04:51.437593+00:00"
+    },
+    "15": {
+      "sha256": "9d2cc81a4ef0c53c2b0c363c580e072c9c937406e2d5c7ac332a401f3ab44259",
+      "bytes": 13744341,
+      "etag": "\"a0aea361299b4ffdad81c248c37d0d74\"",
+      "seconds": 858.592625,
+      "bitrate": 128000,
+      "timing_sha256": "13868eac5ab1d282f6f46bb13977ffaec41e1f4599f2197fa11941c2fb6f0a35",
+      "timing_bytes": 23999,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.451530612244898,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=217",
+      "verified_utc": "2026-10-26T19:04:54.038962+00:00"
+    },
+    "16": {
+      "sha256": "d697397205e84a5c5eafa4a1201a75483bf677695331fb8172d52f70ecf4464c",
+      "bytes": 42340690,
+      "etag": "\"117b86de4b8f1a8f4790727f480b2f1d\"",
+      "seconds": 2645.864438,
+      "bitrate": 128000,
+      "timing_sha256": "64f6ae57bed6cd4d9cea96e0e4eb8f636c5971319a5abe692eaa669c803e6b00",
+      "timing_bytes": 31863,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9763779527559056,
+        "control": 0.5511811023622046,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=217",
+      "verified_utc": "2026-10-26T19:05:01.759028+00:00"
+    },
+    "17": {
+      "sha256": "1b49de001496c0ff6ba66135c153285297b2554c887df7a06f3d5d9b3ac054bb",
+      "bytes": 36062113,
+      "etag": "\"ea60bf9b55d970c252650521878aef88\"",
+      "seconds": 2253.453067,
+      "bitrate": 128000,
+      "timing_sha256": "ca30cd9c605e9259afacb7272b43c59a2a29fc767aa3c3ee30d66e55740beffc",
+      "timing_bytes": 27982,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.5681818181818181,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=217",
+      "verified_utc": "2026-10-26T19:05:15.168930+00:00"
+    },
+    "18": {
+      "sha256": "91712635244c88724f832f82a13f4b7d09712af9dc6af4d186ef633e66e86cc0",
+      "bytes": 23234940,
+      "etag": "\"2778ffd81cb52fdf28327b6eb3870fe7\"",
+      "seconds": 1451.755067,
+      "bitrate": 128000,
+      "timing_sha256": "3109ecdef118ad31fc484acf6344bed66488c2a17c9cf8d1fe746c0c3dec00b5",
+      "timing_bytes": 27482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9908256880733946,
+        "control": 0.8073394495412844,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=217",
+      "verified_utc": "2026-10-26T19:05:22.649368+00:00"
+    },
+    "19": {
+      "sha256": "facfdea17a2e58af8acfa6cd023f2cda0ec00f6b1e5cbd6cb84488e0f5c0cfbe",
+      "bytes": 16996261,
+      "etag": "\"9af70b5dceca9ff5edf29c05b6c6b069\"",
+      "seconds": 1060.8065,
+      "bitrate": 128000,
+      "timing_sha256": "ca477240a217d41a9b6f9147d3598c8db99837e78e18040437170bf9f86acbe9",
+      "timing_bytes": 24408,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.6211340206185567,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=217",
+      "verified_utc": "2026-10-26T19:05:28.500657+00:00"
+    },
+    "20": {
+      "sha256": "a313ffac817484d0d15d5608da88140425dfe26ee6450ad3d65eed1f9a0116a4",
+      "bytes": 25721158,
+      "etag": "\"625682db9c421980516bb08dc6400286\"",
+      "seconds": 1606.112625,
+      "bitrate": 128000,
+      "timing_sha256": "7a867dc266a523d69b868b1024f43468694eb60fad7e072d69472fe44d2799a8",
+      "timing_bytes": 33306,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9626865671641791,
+        "control": 0.43097014925373134,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=217",
+      "verified_utc": "2026-10-26T19:05:34.278802+00:00"
+    },
+    "21": {
+      "sha256": "c8cbfef9385e03386e3a0308d5fbe9cb61a2563309cf703fc78cfed759421008",
+      "bytes": 48743190,
+      "etag": "\"8011535e1fecc5b16f490e626a6c9f41\"",
+      "seconds": 1522.494689,
+      "bitrate": 256000,
+      "timing_sha256": "f8d25d190d0ee4c2e39343cffd73dc06bc63bafeba1653ef1b005ca0a62dca9d",
+      "timing_bytes": 27818,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.9819819819819819,
+        "control": 0.2972972972972973,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=217",
+      "verified_utc": "2026-10-26T19:05:42.182381+00:00"
+    },
+    "22": {
+      "sha256": "fc243f2caea92941738d64b603bc684071d83b9a2e176f5d75583e4ce043bc00",
+      "bytes": 52187171,
+      "etag": "\"fac95feefffab4d2dd9bf3e6ab3d2046\"",
+      "seconds": 1630.119156,
+      "bitrate": 256000,
+      "timing_sha256": "b00759ceb740ffafb97b67eb144e1c7a3bfddf9b0f5fefa132e46b4365180890",
+      "timing_bytes": 19474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.948051948051948,
+        "control": 0.2694805194805195,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=217",
+      "verified_utc": "2026-10-26T19:05:51.515621+00:00"
+    },
+    "23": {
+      "sha256": "fe93e668ab77dab3adfc65b15e154c5bcf8a46acea0e6d5eb9a6d56668b2b005",
+      "bytes": 22042705,
+      "etag": "\"ae96198b8a7ccd78ae40de648e69adc3\"",
+      "seconds": 1376.208938,
+      "bitrate": 128000,
+      "timing_sha256": "281d8b676ac17c2499f1af58c4e25b8fa314305cdce07b1102dbdc5beab314c9",
+      "timing_bytes": 28826,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9914529914529915,
+        "control": 0.3952991452991453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=217",
+      "verified_utc": "2026-10-26T19:05:56.483805+00:00"
+    },
+    "24": {
+      "sha256": "101755b84515e1b9caf81e93d4a62a5bfecca60cc5077ad0cc764d94e28c9a93",
+      "bytes": 26302123,
+      "etag": "\"364593af5a36177349bf17283204c414\"",
+      "seconds": 1642.422813,
+      "bitrate": 128000,
+      "timing_sha256": "5a82145c32f17b13124471b13977c824c323e24593c281627abb2cbc18ab6061",
+      "timing_bytes": 15999,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.9841269841269841,
+        "control": 0.47619047619047616,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=217",
+      "verified_utc": "2026-10-26T19:06:03.295778+00:00"
+    },
+    "25": {
+      "sha256": "a9aa0aeebbd940449dcfcd69e9c878087db8d38ff6dae8a3cf2507beee0b9639",
+      "bytes": 18236990,
+      "etag": "\"c6fa3f960c4eabf66d33535b7124595d\"",
+      "seconds": 1139.382813,
+      "bitrate": 128000,
+      "timing_sha256": "6dabc60a57d9d117e6b06280ee5d87d9a9a5b85a02ab1878f3194a1b3a05fc7d",
+      "timing_bytes": 19246,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9473684210526315,
+        "control": 0.28618421052631576,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=217",
+      "verified_utc": "2026-10-26T19:06:16.687499+00:00"
+    },
+    "26": {
+      "sha256": "20e13513d9a89ccdc090c6c01eb36df0b6406819e4b8511b13d9c88021cac0b1",
+      "bytes": 23379145,
+      "etag": "\"68a68fe7f54079df4d83358755310512\"",
+      "seconds": 1460.767313,
+      "bitrate": 128000,
+      "timing_sha256": "35a0b0dc681fdb4e5a0abb2815f6783c64ec3c14f982039868ab2d8986b95c99",
+      "timing_bytes": 54440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9867256637168141,
+        "control": 0.7190265486725664,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=217",
+      "verified_utc": "2026-10-26T19:06:27.476115+00:00"
+    },
+    "27": {
+      "sha256": "af3209159e5e97eb97909f532728f3e5d2d8ea56c9513bc6fa95edc047a4e1ad",
+      "bytes": 26395548,
+      "etag": "\"30c0fa5f90ea285042d6d6abfa1f901f\"",
+      "seconds": 1649.293067,
+      "bitrate": 128000,
+      "timing_sha256": "0e223bebcd7b4065979241f279663b10b2855b62b575508afe31ebe539617aea",
+      "timing_bytes": 23303,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9456521739130435,
+        "control": 0.10597826086956522,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=217",
+      "verified_utc": "2026-10-26T19:06:34.751923+00:00"
+    },
+    "28": {
+      "sha256": "671f3b9fcd0bf4ee93ee1e10a083c1a6bcb16f47318d39693d019d47f637b8a7",
+      "bytes": 23001720,
+      "etag": "\"9ecd9083dd0a5c3e5de90fe5d2b5b5c3\"",
+      "seconds": 1437.178756,
+      "bitrate": 128000,
+      "timing_sha256": "b331067d7f528947d11d94beb131aeb009471d038449e06ed3bca1eaee004de5",
+      "timing_bytes": 21965,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6486901897888265,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=217",
+      "verified_utc": "2026-10-26T19:06:39.907249+00:00"
+    },
+    "29": {
+      "sha256": "1eab90eea08bfcdc4c5b2a3d1bf9a6f3154b0ae03300df5f740def55658b29a8",
+      "bytes": 20930516,
+      "etag": "\"2c9fee42db452368bcd89d5d634283c1\"",
+      "seconds": 1306.697125,
+      "bitrate": 128000,
+      "timing_sha256": "302b7b85eddcab2e454efc1d179279261d60b32963a591cfb3a653c93d54f10f",
+      "timing_bytes": 17117,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9852941176470589,
+        "control": 0.3786764705882353,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=217",
+      "verified_utc": "2026-10-26T19:06:44.961051+00:00"
+    },
+    "30": {
+      "sha256": "e5a78c9c0b8b547341314a7c085fabb7b1c0c4dbfc845c6e4a1de0e9430a00eb",
+      "bytes": 17712226,
+      "etag": "\"65ed30645277c9eca8fe5d03a91aa839\"",
+      "seconds": 1105.554256,
+      "bitrate": 128000,
+      "timing_sha256": "6e3e15825365541bbbf4e9ee91f248ed5fa2821c1cca02571294a7c336e8a976",
+      "timing_bytes": 14830,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.3432203389830509,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=217",
+      "verified_utc": "2026-10-26T19:06:51.865623+00:00"
+    },
+    "31": {
+      "sha256": "6c16d6dca0504ab7de944785b29ffa584bd958ba237f317c6c5796852824bebb",
+      "bytes": 11477110,
+      "etag": "\"8ae4592ee80e7be6a475da887270253e\"",
+      "seconds": 715.859567,
+      "bitrate": 128000,
+      "timing_sha256": "62a106fa17aa2635cc7c38dcbe5cc0fd7981a1e756e9079b08d8ffc42fd6aff0",
+      "timing_bytes": 8481,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.9696969696969697,
+        "control": 0.3333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=217",
+      "verified_utc": "2026-10-26T19:06:55.671566+00:00"
+    },
+    "32": {
+      "sha256": "5d7bbac286198ba6f5a8e826ca297fefd6d900190c30d2c52fdfd581e511f89a",
+      "bytes": 7355199,
+      "etag": "\"6f731d6491394bcbdd280b93510a4113\"",
+      "seconds": 458.24,
+      "bitrate": 128000,
+      "timing_sha256": "4892efae9f4ab12eb8784d644f7210d7ca40ca35d3d1ae97945efebd8f7c115a",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.2327586206896552,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=217",
+      "verified_utc": "2026-10-26T19:06:58.363563+00:00"
+    },
+    "33": {
+      "sha256": "7c765b67945aa5f2f1dcde86130c2e160c27fc3955d5468b948f3717eb210cb7",
+      "bytes": 54918954,
+      "etag": "\"ca80853a1ab68de5f8a902666945afeb\"",
+      "seconds": 1715.487344,
+      "bitrate": 256000,
+      "timing_sha256": "b2a1a01449dc8f9e184bcea1d92cb708cfc2d95246720a22fd9f572343127d2c",
+      "timing_bytes": 18288,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9583333333333334,
+        "control": 0.20833333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=217",
+      "verified_utc": "2026-10-26T19:07:17.422866+00:00"
+    },
+    "34": {
+      "sha256": "fb98a3a99fb60d395c55b11a7e516b870792a8c1dbea5a38a3c3daad0125847f",
+      "bytes": 37192465,
+      "etag": "\"db0b17d1e816c99e86ad800ee8dbffd9\"",
+      "seconds": 1161.534689,
+      "bitrate": 256000,
+      "timing_sha256": "e46aa46b59c980a581e31cc548782370cd6656e83a10c206bbb56fdcfdbdcd20",
+      "timing_bytes": 13412,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9433962264150944,
+        "control": 0.17452830188679244,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=217",
+      "verified_utc": "2026-10-26T19:07:32.386106+00:00"
+    },
+    "35": {
+      "sha256": "513c48972dd4792f18d824507ad331622412881e0f8d2fadfcba5908b6ca09cd",
+      "bytes": 35130255,
+      "etag": "\"96215dc3c773857ce7caa91232bc43b6\"",
+      "seconds": 1097.090594,
+      "bitrate": 256000,
+      "timing_sha256": "da1eed1f8f33eb2ca68ab585b97cbec6f58c2316bf6abebcea6206503b86f458",
+      "timing_bytes": 11087,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9090909090909091,
+        "control": 0.23863636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=217",
+      "verified_utc": "2026-10-26T19:07:42.594805+00:00"
+    },
+    "36": {
+      "sha256": "a98a8b5c60416b1a8b7e6565b66c79479c22bb27850ce536614772abac346706",
+      "bytes": 17576184,
+      "etag": "\"4160393746c20dce90bc68111f22aa5a\"",
+      "seconds": 1098.083256,
+      "bitrate": 128000,
+      "timing_sha256": "dc10e18e71d67265f14dea977099c4c0d2fa0c9a7e29418488b71d6e32b3f6ff",
+      "timing_bytes": 20599,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9512195121951219,
+        "control": 0.2212059620596206,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=217",
+      "verified_utc": "2026-10-26T19:07:46.699191+00:00"
+    },
+    "37": {
+      "sha256": "dbae70691b26273c6423ce58e60a7f04404f5536f3342a1b67717a22a1e4bded",
+      "bytes": 19398081,
+      "etag": "\"bc1ef8b6b8c4a990c943f438afd03a21\"",
+      "seconds": 1211.951,
+      "bitrate": 128000,
+      "timing_sha256": "9eee5e1b5a5049e81d77a91cde723bb7a1d821eec05ba5f1ca7c919b3f520e3d",
+      "timing_bytes": 43022,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.994475138121547,
+        "control": 0.6408839779005525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=217",
+      "verified_utc": "2026-10-26T19:07:51.960890+00:00"
+    },
+    "38": {
+      "sha256": "f21da54c88b2c545b47ecf6b4bf1d40ef110d8222dafe4a789349404a7aeeee5",
+      "bytes": 13793437,
+      "etag": "\"0645c7d84b9358d00f9553a9218ee9fc\"",
+      "seconds": 860.630189,
+      "bitrate": 128000,
+      "timing_sha256": "fdc587a61d0eb8b9bca5de4d1c366942b0339be5e4f6ed5c206ce15a271d70f2",
+      "timing_bytes": 21352,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.4367816091954023,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=217",
+      "verified_utc": "2026-10-26T19:07:56.098440+00:00"
+    },
+    "39": {
+      "sha256": "dbda4a94b4fbc7ff610ca6884f05c0a6e6d1ae79f7c3a6f6a03f1dc7ee8f95a5",
+      "bytes": 27129265,
+      "etag": "\"1fa0bfce16407726dfe105c1b88ccb96\"",
+      "seconds": 1694.119125,
+      "bitrate": 128000,
+      "timing_sha256": "2fcea2cd01061adaea33972874e50a6456e42646bc3001bc238f0c3df68b51b3",
+      "timing_bytes": 18603,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9594594594594594,
+        "control": 0.41554054054054057,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=217",
+      "verified_utc": "2026-10-26T19:08:03.193350+00:00"
+    },
+    "40": {
+      "sha256": "babc1e79af9f12023f2adde37068af4028c87d719db99dc283c056a8564434ef",
+      "bytes": 28953321,
+      "etag": "\"f250b8a53471e333690ec2a6629c6e85\"",
+      "seconds": 1808.112,
+      "bitrate": 128000,
+      "timing_sha256": "615f16a8f1b4aecea41300f962ed86e11e561e2e7a0d69e4898067d015bb9a7c",
+      "timing_bytes": 21513,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9761904761904762,
+        "control": 0.634609868043603,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=217",
+      "verified_utc": "2026-10-26T19:08:15.368143+00:00"
+    },
+    "41": {
+      "sha256": "6c4a04a603015f2508444982c02345db87b791cac650856f635b51b0ea14097b",
+      "bytes": 18971956,
+      "etag": "\"12333e7c71444a0083d0d425277e284a\"",
+      "seconds": 1184.287313,
+      "bitrate": 128000,
+      "timing_sha256": "185aa8acab921228c98aff2a084b363fe068e92a4d505ccdea7897e4802a983e",
+      "timing_bytes": 13578,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.5424528301886793,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=217",
+      "verified_utc": "2026-10-26T19:08:24.597832+00:00"
+    },
+    "42": {
+      "sha256": "0ce3ae95a52f8499c25377ddeb8de758a6e227f2495d75333addc94408208794",
+      "bytes": 17483604,
+      "etag": "\"1e912f70fd1745c00ae6428da477f754\"",
+      "seconds": 1091.265256,
+      "bitrate": 128000,
+      "timing_sha256": "ea376d876e2d5a45f785f5db3ccf1836a49785633e327a1a53ec61adaa91a462",
+      "timing_bytes": 13232,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9615384615384616,
+        "control": 0.45899321266968324,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=217",
+      "verified_utc": "2026-10-26T19:08:32.015397+00:00"
+    },
+    "43": {
+      "sha256": "9d165608f5b83fc9b1b50b4747257ab240426a72bfecde6540cb5c4f4af4f11d",
+      "bytes": 13511547,
+      "etag": "\"082fe10cf9d3f77f4760926ec3fccd3a\"",
+      "seconds": 844.042438,
+      "bitrate": 128000,
+      "timing_sha256": "6b1d4b74849f1a5a31212b30e1dcc2efcc50e6705834d4f4a744814c7cdb7bf5",
+      "timing_bytes": 22231,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.7829480146290491,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=217",
+      "verified_utc": "2026-10-26T19:08:42.248143+00:00"
+    },
+    "44": {
+      "sha256": "6049122b98248b8200c731aabf1ab9fd90f07afaec95efc528786a887482a379",
+      "bytes": 6742889,
+      "etag": "\"871f94e08f4e24bfa862812b209ac5c1\"",
+      "seconds": 419.970567,
+      "bitrate": 128000,
+      "timing_sha256": "58571071f66e47682d7a458fd7d25d1f184e2ba17f97d818d42204b8aa7c1104",
+      "timing_bytes": 14237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9137931034482759,
+        "control": 0.3397610405323654,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=217",
+      "verified_utc": "2026-10-26T19:08:47.292700+00:00"
+    },
+    "45": {
+      "sha256": "b19eacd48e7026f0fa1a6896fcd7e56ec261329e03899fed569150407d46d6cd",
+      "bytes": 9475925,
+      "etag": "\"9f89055490083cdb94e5c59f7b012909\"",
+      "seconds": 590.785256,
+      "bitrate": 128000,
+      "timing_sha256": "6dcafab9cf32161fbe1035558e6800a70c9668cc56c4ab49e9af2b26ff88242d",
+      "timing_bytes": 9132,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9444444444444444,
+        "control": 0.3224206349206349,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=217",
+      "verified_utc": "2026-10-26T19:08:51.632111+00:00"
+    },
+    "46": {
+      "sha256": "eb793f0b107e1ee1a530607dcdf6e78f8d3b4d2c98967a4e3981f0050d95ceb7",
+      "bytes": 12494007,
+      "etag": "\"6fa2e370954406e087c6886ec592d0e5\"",
+      "seconds": 779.4155,
+      "bitrate": 128000,
+      "timing_sha256": "ddd7f6a2c54f381a42330115df5b16110bad588ce69caef85f935ed4e71f20c1",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9411764705882353,
+        "control": 0.4068627450980392,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=217",
+      "verified_utc": "2026-10-26T19:08:56.978325+00:00"
+    },
+    "47": {
+      "sha256": "33f5a10ecaa017edcab7cca7867527aa2f900c89edb35b99c963737e09d5da2d",
+      "bytes": 12032162,
+      "etag": "\"ed3644786d642b3cf2c0169d356d8982\"",
+      "seconds": 750.550189,
+      "bitrate": 128000,
+      "timing_sha256": "22cbd14b6e5f5b42990fb6b1efd015fcbce67e554ed8fde0a1be246ca16262f2",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.43243243243243246,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=217",
+      "verified_utc": "2026-10-26T19:09:00.665084+00:00"
+    },
+    "48": {
+      "sha256": "a37500f172d35417bff4833e4d062bd7e0afdde4bff7ec8374c4a18c7259c54a",
+      "bytes": 10722277,
+      "etag": "\"f292c8cca4b6b19e07aac864b82716a8\"",
+      "seconds": 668.682438,
+      "bitrate": 128000,
+      "timing_sha256": "824c9a99d86c59306455695a57813082f5e17821ad46c629144a61f5c4d3e13c",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.4464285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=217",
+      "verified_utc": "2026-10-26T19:09:03.498830+00:00"
+    },
+    "49": {
+      "sha256": "e3e2a9a35701e1e350fadb1c1ad4f3d9b68b4b17949e9cbc7336ed88e7805323",
+      "bytes": 7186568,
+      "etag": "\"f0f4768b4f497f18cb43a6bfb1cfcbb2\"",
+      "seconds": 448.731378,
+      "bitrate": 128000,
+      "timing_sha256": "a3c9ce8d603be32a59689f2bf52db4c46074965000b116f5e9c89c64a91fab43",
+      "timing_bytes": 4486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=217",
+      "verified_utc": "2026-10-26T19:09:06.128874+00:00"
+    },
+    "50": {
+      "sha256": "8a247ebd3de20d0554bae524834252d5937ef50e4ea3d70e48b88059c22d6afd",
+      "bytes": 8128000,
+      "etag": "\"5ba0ddcbffb438590dbeeb227fde9695\"",
+      "seconds": 506.540378,
+      "bitrate": 128000,
+      "timing_sha256": "0d87e51b9a30a072e8f2b3b71b0b545648147a5c8fb7f057536b891bdfe4de4d",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9545454545454546,
+        "control": 0.4431818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=217",
+      "verified_utc": "2026-10-26T19:09:08.556254+00:00"
+    },
+    "51": {
+      "sha256": "f0101bca4b2e999e947d19daa8b5894ce4b056fae5e8d0c54cf0e5fadd4773ce",
+      "bytes": 7614145,
+      "etag": "\"fc1fb7784954363c1b632407aa6770cb\"",
+      "seconds": 475.454689,
+      "bitrate": 128000,
+      "timing_sha256": "18aecadea915bbed52addd9a9ceb5e0d0e390a5427da7722d8a352acf5b7c3ea",
+      "timing_bytes": 14178,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6767971946230275,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=217",
+      "verified_utc": "2026-10-26T19:09:11.216907+00:00"
+    },
+    "52": {
+      "sha256": "71e8a1d3bb6eb12e3b4a8ac28fb975d0df7de47cf4eb7b52b1de0e5f14bb8672",
+      "bytes": 6619588,
+      "etag": "\"ca354d802bd1b463f3f64f95a67453e6\"",
+      "seconds": 412.264438,
+      "bitrate": 128000,
+      "timing_sha256": "d1a3c7bd8a0fc216d55ec7f16a79eeb643f6b7c9e738ba1630afdfd090a2f777",
+      "timing_bytes": 11771,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.4189937943262411,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=217",
+      "verified_utc": "2026-10-26T19:09:13.482088+00:00"
+    },
+    "53": {
+      "sha256": "9cced2ea069b0c7cae37ad2082695e2d013bf0936c81cf3bff205854605321fe",
+      "bytes": 6449898,
+      "etag": "\"84d81ce630a6ff8f39f45b8471cdbbbf\"",
+      "seconds": 401.658756,
+      "bitrate": 128000,
+      "timing_sha256": "b27a46a2cdf02977b37d1bb4176c27b2a15cd08306c8ca6072c5f7aa9eda1a1e",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9672131147540983,
+        "control": 0.43155737704918035,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=217",
+      "verified_utc": "2026-10-26T19:09:15.690646+00:00"
+    },
+    "54": {
+      "sha256": "7139c21458a02af9c1f9b343ce08ca45bc670bb6dc66825fff05c26da566cf55",
+      "bytes": 6587408,
+      "etag": "\"394fd4bafa47f3d5967290642103230e\"",
+      "seconds": 410.253067,
+      "bitrate": 128000,
+      "timing_sha256": "12e47e3a1c5d5de6bb3d87b4d43f6f10c36a852dff2ea0901cf350b1c8ad5d4e",
+      "timing_bytes": 13133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.49074074074074076,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=217",
+      "verified_utc": "2026-10-26T19:09:17.994425+00:00"
+    },
+    "55": {
+      "sha256": "567a419cba7671a2fa5eb597e65bb1a4a9e59858b428c57f081a8f88fb9aebd5",
+      "bytes": 6382830,
+      "etag": "\"853ff39e5d9adaae55d28a8da59070cc\"",
+      "seconds": 398.497938,
+      "bitrate": 128000,
+      "timing_sha256": "2d0e946fb784d27ed9e1b1412b2413ced29c3fd095ac2ca3aaa28abc49a86d13",
+      "timing_bytes": 18267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.8300524037366143,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=217",
+      "verified_utc": "2026-10-26T19:09:20.213015+00:00"
+    },
+    "56": {
+      "sha256": "4f67adcab4178045205cd44e4d7eda790690f8bfcdf2675eac57b6ad7d37ab12",
+      "bytes": 7870542,
+      "etag": "\"7fda3182d1910729027c71e20c227c4f\"",
+      "seconds": 490.448938,
+      "bitrate": 128000,
+      "timing_sha256": "8276521cdd3c2e48ac3aff57ed15cab4691f85f7ce4bd20ce866ff7b1cf1d881",
+      "timing_bytes": 22471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8210526315789474,
+        "control": 0.5158734602463606,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=217",
+      "verified_utc": "2026-10-26T19:09:22.816402+00:00"
+    },
+    "57": {
+      "sha256": "a6c8877b05a97f830baa1de37fc411ad26ce5aa81ae11ff4245c3b728e06777f",
+      "bytes": 13062431,
+      "etag": "\"6346c6cfe7675f1a6351122d68fe6dbf\"",
+      "seconds": 814.942,
+      "bitrate": 128000,
+      "timing_sha256": "30035772b9ee5942888ee1134b5bdb05424526edfec0edaf39fc2c5999569f48",
+      "timing_bytes": 7265,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5357142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=217",
+      "verified_utc": "2026-10-26T19:09:26.174968+00:00"
+    },
+    "58": {
+      "sha256": "7129e09bb17d273350dacfdf4dc5efaf655617349875081e9b55bb82f747df90",
+      "bytes": 10081968,
+      "etag": "\"4115d6b6030fac1a00887f770dac531c\"",
+      "seconds": 628.662813,
+      "bitrate": 128000,
+      "timing_sha256": "068a08007efa967a9b25d4fe9fe2fc1790e2249a852ee7612191a968eed76923",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.9523809523809523,
+        "control": 0.5357142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=217",
+      "verified_utc": "2026-10-26T19:09:29.599885+00:00"
+    },
+    "59": {
+      "sha256": "a8e9885b31462172988c872c4a54cecde7dc6eda457a7a7ee274751288b7b2b6",
+      "bytes": 8568534,
+      "etag": "\"e6a536b90bc25744e8305e911ff21359\"",
+      "seconds": 534.073438,
+      "bitrate": 128000,
+      "timing_sha256": "a6ce7b0ec40dea49a36d072fd0d70e9edc7ebf3acd3d60a9e31416eee31637bb",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.46739130434782605,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=217",
+      "verified_utc": "2026-10-26T19:09:32.425544+00:00"
+    },
+    "60": {
+      "sha256": "66aea6295ad9ddd2f36bccf8781007c64960a1de41010465c13d0ebee1013707",
+      "bytes": 6538928,
+      "etag": "\"01c941d6d9a875d5c8aaccd97bcfd60e\"",
+      "seconds": 407.222813,
+      "bitrate": 128000,
+      "timing_sha256": "7f819d5296535dde23240d7337bca01912990a33c0d79af11220b8c02cc4a173",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 0.9166666666666666,
+        "control": 0.4583333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=217",
+      "verified_utc": "2026-10-26T19:09:34.411684+00:00"
+    },
+    "61": {
+      "sha256": "50c2ca0404d62ea9b7eb9244bda23830790b8854c1365c50a3bf65c23c2e6345",
+      "bytes": 4270241,
+      "etag": "\"8f52f235e3e14e736338870b82e2f2d2\"",
+      "seconds": 265.430189,
+      "bitrate": 128000,
+      "timing_sha256": "a14eb639be497636865a89e9ca2ba675fcdc2881e61415f67786c4a7b963c008",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.4807692307692308,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=217",
+      "verified_utc": "2026-10-26T19:09:36.431952+00:00"
+    },
+    "62": {
+      "sha256": "ff36aa8e3f29014a851b0422a5855cf752bfe6435e95dd73e6f603c41c8f7238",
+      "bytes": 3415097,
+      "etag": "\"b3d134391c27470292240f2f5af577c6\"",
+      "seconds": 211.983625,
+      "bitrate": 128000,
+      "timing_sha256": "cf2e67c848274690ab75ba45c0847ef3a54d13ad8e3d0435855cd45685520a5e",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=217",
+      "verified_utc": "2026-10-26T19:09:38.510897+00:00"
+    },
+    "63": {
+      "sha256": "6f82600e062098e5fa46da07bdab646946a9b31bfa2967e3f8f63df53c1a15c6",
+      "bytes": 4454567,
+      "etag": "\"94f106579e02a45ed392ebf8a40102d3\"",
+      "seconds": 276.950189,
+      "bitrate": 128000,
+      "timing_sha256": "cc776fae72542592dd5d77d8fd757c62b615a759280c30e40fb73e5c00bbd5ae",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=217",
+      "verified_utc": "2026-10-26T19:09:40.533057+00:00"
+    },
+    "64": {
+      "sha256": "c1ad3bd7577699a4003ab5863223e77f91891ba9676888b4349e4f0245757caf",
+      "bytes": 5318486,
+      "etag": "\"eb2b12e9950752a16c22c617a6e60b8b\"",
+      "seconds": 330.945256,
+      "bitrate": 128000,
+      "timing_sha256": "a902b0b3a6cf6ab82b1a11b9220f54923ee45aa50e40a864e2778d21f16f51ef",
+      "timing_bytes": 4491,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.4852941176470588,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=217",
+      "verified_utc": "2026-10-26T19:09:42.690405+00:00"
+    },
+    "65": {
+      "sha256": "c72f0eaec848b8f3f99699ce45f657278e9a5d9ed19ee84d89b977fe4835acaf",
+      "bytes": 6271430,
+      "etag": "\"f27ff8be29b39f19479ac1aced796afd\"",
+      "seconds": 390.504438,
+      "bitrate": 128000,
+      "timing_sha256": "e3b6236427a85938e2723cfb236691715077a8b0b64fd1f4ebeca718d3a24485",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.36363636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=217",
+      "verified_utc": "2026-10-26T19:09:45.095748+00:00"
+    },
+    "66": {
+      "sha256": "cc7b6ac3e04d63f7eaee6d73d994d635dd0262b3d29a9ee188821768b1ff7666",
+      "bytes": 6133923,
+      "etag": "\"872abf93c2abcde0f36c9683da31ed9c\"",
+      "seconds": 381.910189,
+      "bitrate": 128000,
+      "timing_sha256": "b0d5142eb7f8001fb5ae2520bf5d7577a41cbe95b9f8231b9a5a9e0fe5d2c12c",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.38636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=217",
+      "verified_utc": "2026-10-26T19:09:47.501992+00:00"
+    },
+    "67": {
+      "sha256": "0883be0a29abba96ac99b62d870cedb8c72a7cab45ffc3cb888ac881154d7552",
+      "bytes": 12998482,
+      "etag": "\"a8b6af0669c0b6ee9241bf2364f03320\"",
+      "seconds": 405.472625,
+      "bitrate": 256000,
+      "timing_sha256": "9badc82a23310aabdd66edb7d116ff7e149d08633f41bb6fa8f67ae64c175d47",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.2931034482758621,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=217",
+      "verified_utc": "2026-10-26T19:09:51.233291+00:00"
+    },
+    "68": {
+      "sha256": "e68d7090f9328558226e4e522ce346b7cfaceed8b921d38999bb2a67a0053e25",
+      "bytes": 12983437,
+      "etag": "\"25b75e24b58c32c38d5066f419718c2e\"",
+      "seconds": 405.002438,
+      "bitrate": 256000,
+      "timing_sha256": "2e42dfedb2d6d4402ebe27564d747a4ef9a8d8ccf695a8add99a27b225955b11",
+      "timing_bytes": 12271,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.34078431372549023,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=217",
+      "verified_utc": "2026-10-26T19:09:54.447957+00:00"
+    },
+    "69": {
+      "sha256": "9fa2851995b76495854440c097a1e3f1834ea40d58b3bb09e982b13fa09ea6f5",
+      "bytes": 15187755,
+      "etag": "\"d28d86bb2679264006a4badb7a7d18c0\"",
+      "seconds": 473.887344,
+      "bitrate": 256000,
+      "timing_sha256": "de522c9d4c3e9877f7659fc169b42b63157cf9ad3c64027492cd3cbc7848e770",
+      "timing_bytes": 12082,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.36764705882352944,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=217",
+      "verified_utc": "2026-10-26T19:09:58.665449+00:00"
+    },
+    "70": {
+      "sha256": "01bb3389551ec7c157e903ba4985942b7153f4a705b02e6705603e865a9d36a0",
+      "bytes": 9078863,
+      "etag": "\"d87504da091bef771570e1e9da55b6c8\"",
+      "seconds": 282.984469,
+      "bitrate": 256000,
+      "timing_sha256": "4d7baad5813993ce07a232aa1b55bbf91398a20a0f43b65021707d6aa74eb015",
+      "timing_bytes": 10305,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9069767441860465,
+        "control": 0.3488372093023256,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=217",
+      "verified_utc": "2026-10-26T19:10:01.506066+00:00"
+    },
+    "71": {
+      "sha256": "b902818f6ac0f237eedd4c795e1619444f16d05e18b4649af859d4d5115d6047",
+      "bytes": 8323188,
+      "etag": "\"e06da259590df76d0d1ed38c312413ec\"",
+      "seconds": 259.369781,
+      "bitrate": 256000,
+      "timing_sha256": "4a0899fee2100e62d175a2092478f543b6359cce268a73ec041a079b0b45ad2c",
+      "timing_bytes": 6821,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.7777777777777778,
+        "control": 0.28703703703703703,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=217",
+      "verified_utc": "2026-10-26T19:10:04.206799+00:00"
+    },
+    "72": {
+      "sha256": "4dc1fe91524070178715ddea9d739403b22b390c60b09b483f3edf3c34bcbd18",
+      "bytes": 9495149,
+      "etag": "\"71c9e9ebb2720e4936295db083a97e3e\"",
+      "seconds": 295.993469,
+      "bitrate": 256000,
+      "timing_sha256": "b350e47052211b0114741ba467814d6eff1c5682588f74c12d5297d2f4aafb15",
+      "timing_bytes": 7089,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.8518518518518519,
+        "control": 0.1388888888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=217",
+      "verified_utc": "2026-10-26T19:10:06.759643+00:00"
+    },
+    "73": {
+      "sha256": "b233fc329f6fedf5b22553fea9d3e5f21b381f38acc94502bf98c862bd4d52b0",
+      "bytes": 9271963,
+      "etag": "\"e087e9e8887f1346b8dac08a4cec7dcd\"",
+      "seconds": 289.018756,
+      "bitrate": 256000,
+      "timing_sha256": "4f9287184ab15dbcceab43de4ebc6370a739a698927bc7e61455c88fc76034fc",
+      "timing_bytes": 4764,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.21052631578947367,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=217",
+      "verified_utc": "2026-10-26T19:10:09.375400+00:00"
+    },
+    "74": {
+      "sha256": "6f458608691ed3a310558f920301d48c8fb97bd87bf4f7f753f8eed1e71b1ba4",
+      "bytes": 11182875,
+      "etag": "\"b0a154daf9ae8e92eaad6b838c91851c\"",
+      "seconds": 348.734689,
+      "bitrate": 256000,
+      "timing_sha256": "414bdef47b098cf696f82a3e3609327f29c5800e123baaa5440260e7c8efeccd",
+      "timing_bytes": 12733,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9818181818181818,
+        "control": 0.48636363636363633,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=217",
+      "verified_utc": "2026-10-26T19:10:12.218454+00:00"
+    },
+    "75": {
+      "sha256": "8125155f7fae34f4b11d3e42520f83ad4b47aae93abf8e608b436a94699e8dd3",
+      "bytes": 7425417,
+      "etag": "\"95820e2bbbe269e3af1dfbb73d4490f1\"",
+      "seconds": 231.314281,
+      "bitrate": 256000,
+      "timing_sha256": "9aee2f5e75bc1fc9b117958c2d948271b8a8fb0a2be0934f5ff20ae78d2a7dd4",
+      "timing_bytes": 9282,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.4423076923076923,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=217",
+      "verified_utc": "2026-10-26T19:10:14.257629+00:00"
+    },
+    "76": {
+      "sha256": "f0004d2161089dbc93de557f2b61e4540d034f9331d139950634741a62ad711c",
+      "bytes": 10308498,
+      "etag": "\"6b1481d089254294ec32108164b923d2\"",
+      "seconds": 321.410594,
+      "bitrate": 256000,
+      "timing_sha256": "be6dac568837a10b911d5a428092207b7a6b7b71886381756defe40f357d0062",
+      "timing_bytes": 7438,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9,
+        "control": 0.30833333333333335,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=217",
+      "verified_utc": "2026-10-26T19:10:16.572660+00:00"
+    },
+    "77": {
+      "sha256": "f992ff831e6c2551db4513dbe25a8c333d31353eac778f4802df10aac96985ac",
+      "bytes": 8351616,
+      "etag": "\"45ec9fbabf84a4a12c15389383164cac\"",
+      "seconds": 260.257938,
+      "bitrate": 256000,
+      "timing_sha256": "3c82ff690beec8ac7f0781342291350480e84a7fe28a688ede1ecba0767ef383",
+      "timing_bytes": 11570,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9183673469387755,
+        "control": 0.3773384353741497,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=217",
+      "verified_utc": "2026-10-26T19:10:18.842231+00:00"
+    },
+    "78": {
+      "sha256": "8464ce77edadd3b4841fa3ea62ed8f73045d402dcd5e153fb82857eb8cec44d9",
+      "bytes": 3751135,
+      "etag": "\"7b75585497f5f8257cb39cfcef47c0ef\"",
+      "seconds": 232.986067,
+      "bitrate": 128000,
+      "timing_sha256": "b6fd53d32fd7a21eae76d5371f3e2e8018558fdf18f26a10fc3bad7cd56c64e0",
+      "timing_bytes": 9360,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8974358974358975,
+        "control": 0.4935897435897436,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=217",
+      "verified_utc": "2026-10-26T19:10:20.364557+00:00"
+    },
+    "79": {
+      "sha256": "d5331b58980d4b55ac3bccd576952ccdebf5e12f8b395fe829bbb205c888f5d2",
+      "bytes": 3703908,
+      "etag": "\"e4ad428a9bf1570d25cc27c9c23f3763\"",
+      "seconds": 230.034256,
+      "bitrate": 128000,
+      "timing_sha256": "be87b48b210ae086fbe8d4f3b2c6da44a97a3ac35efc61df44e6e975fe930e56",
+      "timing_bytes": 10579,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9555555555555556,
+        "control": 0.47525252525252526,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=217",
+      "verified_utc": "2026-10-26T19:10:22.293840+00:00"
+    },
+    "80": {
+      "sha256": "893022beeff7e7e00cb4ffc62b92dabfa4aa906ca9c4be6372ada1af54e5a579",
+      "bytes": 3102043,
+      "etag": "\"cca415db6532ae1833c2e76045100981\"",
+      "seconds": 192.417938,
+      "bitrate": 128000,
+      "timing_sha256": "f1febdafbf275d8f07de3c3204e563c3252edfd66f506f71f36f7208431e7c03",
+      "timing_bytes": 9574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.9024390243902439,
+        "control": 0.47484756097560976,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=217",
+      "verified_utc": "2026-10-26T19:10:23.871013+00:00"
+    },
+    "81": {
+      "sha256": "fdae86ec36cdbda95d06f888faeb01a21988e1047666fccce84314270c2c47dd",
+      "bytes": 2729033,
+      "etag": "\"cc35585f4f72f514ddd8867eb90738a4\"",
+      "seconds": 170.1355,
+      "bitrate": 128000,
+      "timing_sha256": "c243a46d0d37ba97324814ee0267c0f1ee515af2a9c18f2849d19c878a41e4c4",
+      "timing_bytes": 6663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.47784391534391535,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=217",
+      "verified_utc": "2026-10-26T19:10:25.169045+00:00"
+    },
+    "82": {
+      "sha256": "4dce218f1d13eae2fa8139ade942eb8f7cea0630d5d6970699d60526746e1096",
+      "bytes": 2240023,
+      "etag": "\"25182d49f51173a66651d54fb61d0c40\"",
+      "seconds": 139.572189,
+      "bitrate": 128000,
+      "timing_sha256": "a14fe6c65ad8884ff6662f726dd2c8445223aca1c986d19f44a16037e5f2a8de",
+      "timing_bytes": 4461,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.5351307189542484,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=217",
+      "verified_utc": "2026-10-26T19:10:26.434742+00:00"
+    },
+    "83": {
+      "sha256": "6949057bcd29661e65c83bf7f9c030b4c7dfdf100f67b98f6cc97701e84d632c",
+      "bytes": 4591465,
+      "etag": "\"6c9bb9c1d9efad6f740dcc791b93cdea\"",
+      "seconds": 286.537125,
+      "bitrate": 128000,
+      "timing_sha256": "01b2b64812e2cb6529d497b62d40f335304dbad65401e24202c6b51bb6ea13bf",
+      "timing_bytes": 8283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.5825630252100841,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=217",
+      "verified_utc": "2026-10-26T19:10:28.118126+00:00"
+    },
+    "84": {
+      "sha256": "5d6e101ff4d399d2ba1b3803addd80e76751c5cf203e37210dde5bf8cfbf12bf",
+      "bytes": 2094993,
+      "etag": "\"637d7268fa731cc97710ef633b2fa1e8\"",
+      "seconds": 130.507756,
+      "bitrate": 128000,
+      "timing_sha256": "b5da5f37151e9592a6279b26759c4fb185c0417c20f17ca1a069bf056fdc5802",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.7264492753623188,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=217",
+      "verified_utc": "2026-10-26T19:10:29.394373+00:00"
+    },
+    "85": {
+      "sha256": "9d5990ca9a0fd635ed4a73b81bb000d3035dc442a41aaafd5ce3512789ea6442",
+      "bytes": 3022019,
+      "etag": "\"5a0109a01173e6282c93cdfea66134fc\"",
+      "seconds": 188.447313,
+      "bitrate": 128000,
+      "timing_sha256": "2d768ac53adac03871e402a12bfd1443c1a06cc7111ec78bdb78f6831be1d23d",
+      "timing_bytes": 5175,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.38095238095238093,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=217",
+      "verified_utc": "2026-10-26T19:10:30.865450+00:00"
+    },
+    "86": {
+      "sha256": "2b97a0117981d45973f58e1bb559c8f01ca146887f244a3fe0d0a8533eb9dce4",
+      "bytes": 1639410,
+      "etag": "\"19de9aa9137c714b3656c6ea5ec67b13\"",
+      "seconds": 102.034256,
+      "bitrate": 128000,
+      "timing_sha256": "dfc20d535c3c3ebaa6fb1c896ac155684364c150d198e72498114e6bfe38ca9d",
+      "timing_bytes": 3850,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.28541666666666665,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=217",
+      "verified_utc": "2026-10-26T19:10:32.093770+00:00"
+    },
+    "87": {
+      "sha256": "c90fefbb634dbf4ccd68123a00cfcf7120d8d7f70146085eaa08c66971024434",
+      "bytes": 1745153,
+      "etag": "\"0bdaaeea6e9957991e8053ad015e959c\"",
+      "seconds": 108.643256,
+      "bitrate": 128000,
+      "timing_sha256": "03d6481f13b04a36a415cb56b55cf74cba1a330b4ed0a80e95688fb6f04894a5",
+      "timing_bytes": 4231,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.3202614379084967,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=217",
+      "verified_utc": "2026-10-26T19:10:33.304270+00:00"
+    },
+    "88": {
+      "sha256": "8aae3e6a42a87cbb56db579a9ce8f356b20940ec22abd292fde7a93c87ddc35d",
+      "bytes": 2212438,
+      "etag": "\"cfe2ed0f305e27200fac574b6dd2cc0e\"",
+      "seconds": 137.848125,
+      "bitrate": 128000,
+      "timing_sha256": "c6f51030dd252628c01ec0a4271f6bfd88bd6cc238e36d676b85a45f916184ae",
+      "timing_bytes": 5952,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.31416666666666665,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=217",
+      "verified_utc": "2026-10-26T19:10:34.593823+00:00"
+    },
+    "89": {
+      "sha256": "26b1035d108b1f0dd9161708a1f4dbcb8d326c0cb9da2664a8d1e64ed3733650",
+      "bytes": 3373102,
+      "etag": "\"9773597ba647a588d19015b874a404e7\"",
+      "seconds": 210.390189,
+      "bitrate": 128000,
+      "timing_sha256": "95b8a38f7a59c83b768117881b279d18ac1066b04084de7753ab692f103a3ee9",
+      "timing_bytes": 7039,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9310344827586207,
+        "control": 0.35218253968253965,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=217",
+      "verified_utc": "2026-10-26T19:10:36.121219+00:00"
+    },
+    "90": {
+      "sha256": "a4d4b152363b0715773551542a741cf6c1fb11dc4a67db69a53e9c5f66901e26",
+      "bytes": 1881406,
+      "etag": "\"90595cbf835e06bf6fa313cbe882535f\"",
+      "seconds": 117.159125,
+      "bitrate": 128000,
+      "timing_sha256": "b42abc4fd452016d38e8317364d0006a0e279d84ee5a091f1ce0efa17b22da8f",
+      "timing_bytes": 4547,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.43640350877192985,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=217",
+      "verified_utc": "2026-10-26T19:10:37.313843+00:00"
+    },
+    "91": {
+      "sha256": "cc13bcc52d04d7197812e52f4b706bb02713bc349298d72231b6d510b594ac9c",
+      "bytes": 1425832,
+      "etag": "\"7605be2cc581aa0fd401b02d100969f0\"",
+      "seconds": 88.685689,
+      "bitrate": 128000,
+      "timing_sha256": "dfb5e700db36f7a962350feb20589da9eca3cff3264d4eb3263b770442487b37",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.4107142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=217",
+      "verified_utc": "2026-10-26T19:10:38.498145+00:00"
+    },
+    "92": {
+      "sha256": "84a7d87acedc2f202f0a8e5c15330c0613911a214566766512283d0bd012bff0",
+      "bytes": 1905647,
+      "etag": "\"9fba02707ec5ec24348e344cb887ea46\"",
+      "seconds": 118.674256,
+      "bitrate": 128000,
+      "timing_sha256": "ab4f0e9e19856cb00d496b62d44c42751726a6358ebaaf05e6638f889c13560d",
+      "timing_bytes": 4707,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.4052631578947368,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=217",
+      "verified_utc": "2026-10-26T19:10:39.920098+00:00"
+    },
+    "93": {
+      "sha256": "04c0a4fbeda415259841d7276fbaad21fbdc91934177388b1ffe751ae757bbf7",
+      "bytes": 1269513,
+      "etag": "\"30516c165fd7b5ad1c304d9237321a27\"",
+      "seconds": 78.915878,
+      "bitrate": 128000,
+      "timing_sha256": "db09797b3ebc4a29cf9a63affce0b92d34d33860480e21b4fca0fc74ef1fd314",
+      "timing_bytes": 2494,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6916666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=217",
+      "verified_utc": "2026-10-26T19:10:41.003197+00:00"
+    },
+    "94": {
+      "sha256": "ad49b3dd5dc5a6fb205c15f575fecd80f6a1ccd8cbf89c121a56da5611f3272a",
+      "bytes": 695657,
+      "etag": "\"1fc9d04e1b4a21a2363658f03641616a\"",
+      "seconds": 43.049756,
+      "bitrate": 128000,
+      "timing_sha256": "6c9d4e717b1b75b5872cfec1918141e925aaf60c6f77d4eb21bbb080e186afd8",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6964285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=217",
+      "verified_utc": "2026-10-26T19:10:42.138108+00:00"
+    },
+    "95": {
+      "sha256": "b1ad8dbe9bfc7cdaf7fafc33ac084915673ea57a447f55c448f4711b4daf5e6f",
+      "bytes": 921352,
+      "etag": "\"260fc417234073b41c8ca387f355db8a\"",
+      "seconds": 57.155878,
+      "bitrate": 128000,
+      "timing_sha256": "6938d099d9a336868cb411c742aab2f57954ad7031ddfc85c9d8c89828eaa8fb",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.30357142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=217",
+      "verified_utc": "2026-10-26T19:10:43.159802+00:00"
+    },
+    "96": {
+      "sha256": "ba36c8c64e80b896bbeb445ffc6b658001bcd541b812448d9a6afac6d17ef787",
+      "bytes": 1243601,
+      "etag": "\"a6bdc0244510e86ce48c64eb2c953755\"",
+      "seconds": 77.296313,
+      "bitrate": 128000,
+      "timing_sha256": "57231825901f4e39839848886f39f740b53feff2c4a1e25023fe1522f73134e9",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.7822712418300654,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=217",
+      "verified_utc": "2026-10-26T19:10:44.235313+00:00"
+    },
+    "97": {
+      "sha256": "878fe300c61243d2fd9dd030a8c4117c23c81d409d353eedaad927fe55263f31",
+      "bytes": 760857,
+      "etag": "\"1c94159e16f9371a0bdb613f9ae5bf31\"",
+      "seconds": 47.124878,
+      "bitrate": 128000,
+      "timing_sha256": "53416b9425c45bb1a666f9b0b278603b9ff3fb01795af6ec59b541a74972ff75",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=217",
+      "verified_utc": "2026-10-26T19:10:45.359151+00:00"
+    },
+    "98": {
+      "sha256": "853773df37c35e358824673db7198c2f6192435264517b700fdafb5cfd78442d",
+      "bytes": 2145562,
+      "etag": "\"57ebb9dc0544abaf7d01a4d8997915f7\"",
+      "seconds": 133.668567,
+      "bitrate": 128000,
+      "timing_sha256": "c5847945c56cb57750e83fc1187937d8489853cb63c45f8cb6e1db3cc920a58b",
+      "timing_bytes": 1972,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5714285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=217",
+      "verified_utc": "2026-10-26T19:10:46.617552+00:00"
+    },
+    "99": {
+      "sha256": "d269a36e5501d7da973d9b6389edf6247ec72636d331bbefa98892ed05272764",
+      "bytes": 1009133,
+      "etag": "\"8e1afa79a41a46a2beabbc4f9307ea49\"",
+      "seconds": 62.641625,
+      "bitrate": 128000,
+      "timing_sha256": "001351d90472ba8b322df74397d63dd7d3876c28e45e16b67f4f720df30f5129",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.2857142857142857,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=217",
+      "verified_utc": "2026-10-26T19:10:47.709122+00:00"
+    },
+    "100": {
+      "sha256": "f76ba0bf91588665f5d54afd0849236895b319f46664a27d7ed1085564b8a075",
+      "bytes": 1089800,
+      "etag": "\"5c34a80792f4fa74696e6b506bea0ead\"",
+      "seconds": 67.683256,
+      "bitrate": 128000,
+      "timing_sha256": "65f90b689aa7bd3e2853c65ceb5865fbfac761ed1d42a1b803cbcc473ffd9fc0",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.2777777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=217",
+      "verified_utc": "2026-10-26T19:10:48.877689+00:00"
+    },
+    "101": {
+      "sha256": "92a118c50f4f181c04b5b68273c44b3c8df73ba4873bfc5a81977c11d949c765",
+      "bytes": 1015401,
+      "etag": "\"13afb835971dbe19fa1958f55ae3d9ab\"",
+      "seconds": 63.033438,
+      "bitrate": 128000,
+      "timing_sha256": "e5e208fd847e56bc6b5f18c282aa2106ceaee7f53f21c8bb50902854febf9890",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.19444444444444442,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=217",
+      "verified_utc": "2026-10-26T19:10:49.955072+00:00"
+    },
+    "102": {
+      "sha256": "1bb69388564642cac82139b4f82f008b4e50619a80a42e7bf8558a3312526ec9",
+      "bytes": 888760,
+      "etag": "\"984681dbb1b2d0b7ac8ac76bb773abe7\"",
+      "seconds": 55.118313,
+      "bitrate": 128000,
+      "timing_sha256": "546c97ae9a398c3f73571d41a575eebda4747762ec7072828c06110063e07201",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.3392857142857143,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=217",
+      "verified_utc": "2026-10-26T19:10:50.994901+00:00"
+    },
+    "103": {
+      "sha256": "b050a0624a630a9620a288add39bd6f5ec9e21fb17f88cedac5f7ae0568cd3c4",
+      "bytes": 425654,
+      "etag": "\"69fd163e33d5c8466ab38d588f01403c\"",
+      "seconds": 26.174689,
+      "bitrate": 128000,
+      "timing_sha256": "c399afc6c637ddb5db83d92b28c4d78a3a0985654bf05610e5aa3a1d4e33cd51",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=217",
+      "verified_utc": "2026-10-26T19:10:52.068318+00:00"
+    },
+    "104": {
+      "sha256": "6fbdbc3c08909b2e213ccb1686cc3e0299e685ecf678157d1d67f95ffe14f8a3",
+      "bytes": 933061,
+      "etag": "\"f85301107e68c6db9e38c5d5365fb93b\"",
+      "seconds": 57.887313,
+      "bitrate": 128000,
+      "timing_sha256": "d93e54fd55412da86a63197dc917dbaa19d945448c2ccdd3d05f949c67eb9bcb",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.4464285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=217",
+      "verified_utc": "2026-10-26T19:10:53.349596+00:00"
+    },
+    "105": {
+      "sha256": "009057d5f65cb3ecf9327e1762df485978a4d2a6d924e4e3e0dd1d41a57ff648",
+      "bytes": 691893,
+      "etag": "\"65a737845a0332ecad84e8fcc58566b5\"",
+      "seconds": 42.814689,
+      "bitrate": 128000,
+      "timing_sha256": "5ac5fd4cdcd22ff8868432bddbabaafa111b3dadc06de874940617d030ce294e",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=217",
+      "verified_utc": "2026-10-26T19:10:54.588359+00:00"
+    },
+    "106": {
+      "sha256": "694bde5ab7d6e77d1975ad6e987c80fc381a1bbe83d451f35a9bea1c6b4c910a",
+      "bytes": 587402,
+      "etag": "\"9a92bfd222552e83822e318bf455194e\"",
+      "seconds": 36.284067,
+      "bitrate": 128000,
+      "timing_sha256": "5d274c9718b74ad6add71a3924c12953aa7862cb235acd9912c3370adcca742c",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.20833333333333331,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=217",
+      "verified_utc": "2026-10-26T19:10:55.727056+00:00"
+    },
+    "107": {
+      "sha256": "6b80e0f20f010e69b987d72e279a6c9a688a7d8edbe6271a9aa3d27e0795a4e6",
+      "bytes": 808927,
+      "etag": "\"9f1aa2df5e9f4a40585af7772d6ad16b\"",
+      "seconds": 50.128938,
+      "bitrate": 128000,
+      "timing_sha256": "268a69aef461481744e8229766b1146b548080c806812decbb059694b955b7bf",
+      "timing_bytes": 1630,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=217",
+      "verified_utc": "2026-10-26T19:10:56.782882+00:00"
+    },
+    "108": {
+      "sha256": "07a2650a7340533115ddb4f1cc9a9c4b2e7d226618d11925f32011257f170fef",
+      "bytes": 390132,
+      "etag": "\"68ae0ce972ebb4479c1dbfc28a85b881\"",
+      "seconds": 23.954256,
+      "bitrate": 128000,
+      "timing_sha256": "54bd7b23a734499fb9e26f132d7ed82f2592146d400f5575e6ca8f03640fdb20",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=217",
+      "verified_utc": "2026-10-26T19:10:57.798696+00:00"
+    },
+    "109": {
+      "sha256": "e0e26a0cc72f7f0d998d4edf774086026892d04ebf8b0789e8dacf5f932cbb87",
+      "bytes": 744565,
+      "etag": "\"9216928759f16b230a54cce6d3098133\"",
+      "seconds": 46.106067,
+      "bitrate": 128000,
+      "timing_sha256": "c842bd3b5c7c6a29c597214da371c95ca76ea9888f0650fa1502c4660e610968",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.175,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=217",
+      "verified_utc": "2026-10-26T19:10:58.877421+00:00"
+    },
+    "110": {
+      "sha256": "67965636fa7a03b82d5cd8a8a3d2771e33ddd32784d4a26c11caa55d7e2ef61a",
+      "bytes": 520112,
+      "etag": "\"9c33cfc2bb3fc17a3f088ac7fa3a8eee\"",
+      "seconds": 32.078313,
+      "bitrate": 128000,
+      "timing_sha256": "cb43814347fc38460324ae9a4c89cea60d951ed83e4697aa1be0a02a7bf346b2",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=217",
+      "verified_utc": "2026-10-26T19:10:59.883583+00:00"
+    },
+    "111": {
+      "sha256": "2cb73379046ac0fbd6429aacd945d5c9fc4ed1dda686bf866c7ad0c1017d450d",
+      "bytes": 619588,
+      "etag": "\"7001e8d69fe2c8be0129e09e80d9b21c\"",
+      "seconds": 38.2955,
+      "bitrate": 128000,
+      "timing_sha256": "d916560049627ff8aaf2d672aee7f366a985e916f390b5447acd1be6e7751209",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=217",
+      "verified_utc": "2026-10-26T19:11:00.903306+00:00"
+    },
+    "112": {
+      "sha256": "e48fc4bec0fce8fbf81aa3ed4dace633feabc474fd4a368db8d803f2d5aca77b",
+      "bytes": 326603,
+      "etag": "\"8e15b50157ad77bfefd994cea46ed56e\"",
+      "seconds": 19.983625,
+      "bitrate": 128000,
+      "timing_sha256": "985c5fd6ae812afc3a88cf75a142b3e14ee262ad50e55f151bf48f0e87b72a75",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.7083333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=217",
+      "verified_utc": "2026-10-26T19:11:01.922513+00:00"
+    },
+    "113": {
+      "sha256": "a0edc40082e3481c2d61e6c60216105384966ddec169c4147837d0c89534f092",
+      "bytes": 513008,
+      "etag": "\"ba369ce85f3cfff0c87caf2f1dbda536\"",
+      "seconds": 31.634256,
+      "bitrate": 128000,
+      "timing_sha256": "779e4febe914ee76f155d069ccb2bff7bb2c5bf4b56bba027da9ec6df5d867b9",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5208333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=217",
+      "verified_utc": "2026-10-26T19:11:03.051139+00:00"
+    },
+    "114": {
+      "sha256": "27ef742648d68dc7063754d7e94d63d963fa6a7f41225088bfae8585e88dadc2",
+      "bytes": 619168,
+      "etag": "\"da2cda3bf97ddfa4b7e055567d44d13e\"",
+      "seconds": 38.269378,
+      "bitrate": 128000,
+      "timing_sha256": "5d2b2ca40cc2d337f5c61535705f15abe81c30476b9a4d24b64e0dd2cde24948",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.4625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=217",
+      "verified_utc": "2026-10-26T19:11:04.071104+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

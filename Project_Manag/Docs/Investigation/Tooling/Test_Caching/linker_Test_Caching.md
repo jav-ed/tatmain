@@ -1,0 +1,8 @@
+# Running and caching the tests
+
+Investigation requested by the owner on 2026-10-21: find a reliable, faster way to run the Quran app's tests, compare native Gradle with Moon and Nx, and keep experimental code in Scratch. **Recommendation: keep Gradle, fix the external-data input contract, and give the non-UI checks an independent entry point. Shelve Moon and Nx for this app.** The frozen suite passed 1,053 tests in 547.222 seconds; unchanged full repeats took about 2 seconds, deleted reports restored in 1.477 seconds, and 738 non-UI tests executed in 14.954 seconds. UI classes account for about 98% of XML execution time. No test is removed and no runner configuration is adopted by this investigation.
+
+- [Current test workflow](../../../Setup/testing.md): the authorized implementation following this investigation, with separate fast/UI commands and corrected external inputs. Use it for everyday operation and implementation verification; the measurements below describe the earlier frozen baseline.
+- [Gradle evidence](gradle.md): the project's existing caches, actual test input/output model, repeated runs, output restoration and invalidation experiments. Read it to judge whether cached passes are trustworthy.
+- [Moon and Nx](wrappers.md): version-pinned upstream sources and experiments with the two wrappers; what they add, what must be declared, and compatibility limits.
+- [Method and resources](method.md): the frozen snapshot, exact tool versions, experiment entry points, memory limits, excluded runs and limits of the comparison. Scratch is disposable; this page preserves the method without depending on the raw logs surviving.

@@ -1,0 +1,68 @@
+{
+  "format": "speech-ayah-review/v1",
+  "target": "ayah-level follow-along; word highlighting is optional",
+  "recording": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1/005.mp3",
+    "sha256": "52f106b9090db0e3aaadcb0275e2ef25b1b66f2bb4c2b9c881823ac1c924a086",
+    "bytes": 67164895
+  },
+  "source": {
+    "sha256": "ab636c59ca4202c43f6dea09324684c769d5f2687b5f68c71397ec649301da27",
+    "bytes": 1920330,
+    "frames": 960000,
+    "sample_rate": 16000,
+    "duration_seconds": 60.0
+  },
+  "reference_source": {
+    "path": "Text/Tanzil/quran-simple-clean.txt",
+    "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+    "bytes": 781176
+  },
+  "review_required": true,
+  "app_adoption": false,
+  "complete_ayahs": 1,
+  "complete_ayah_identities_supported": 1,
+  "start_anchors_available": 2,
+  "maximum_absolute_start_delta_seconds": 0.68,
+  "median_absolute_start_delta_seconds": 0.49,
+  "unresolved_starts": [],
+  "ayahs": [
+    {
+      "surah": 5,
+      "ayah": 1,
+      "complete_in_window": true,
+      "source_words": 28,
+      "exact_anchor_count": 27,
+      "identity_supported_for_review": true,
+      "published_start_seconds": 23.74,
+      "published_end_seconds": 47.28,
+      "review_required": true,
+      "app_adoption": false,
+      "first_available_anchor_word": 1,
+      "first_available_anchor_seconds": 16,
+      "candidate_start_seconds": 23.06,
+      "start_delta_seconds": -0.68,
+      "candidate_end_seconds": 46.980000000000004,
+      "end_delta_seconds": -0.3
+    },
+    {
+      "surah": 5,
+      "ayah": 2,
+      "complete_in_window": false,
+      "source_words": 53,
+      "exact_anchor_count": 24,
+      "identity_supported_for_review": false,
+      "published_start_seconds": 47.28,
+      "published_end_seconds": 113.96,
+      "review_required": true,
+      "app_adoption": false,
+      "first_available_anchor_word": 1,
+      "first_available_anchor_seconds": 46.980000000000004,
+      "candidate_start_seconds": 46.980000000000004,
+      "start_delta_seconds": -0.3,
+      "end_state": "unresolved or partial edge ayah; no interpolated endpoint"
+    }
+  ],
+  "manual_listening_approvals": 0,
+  "limitation": "Published ayah intervals have their own boundary convention; agreement is not independent listening proof."
+}

@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 219,
+    "id": "mp3quran.219",
+    "name": "Wadeea Al-Yamani",
+    "moshaf_id": 219,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/",
+    "timing_id": 219,
+    "folder": "mp3quran-219"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "01ede83cdb2eb9ffcaa94f502b13bc621d7da29522a3ae0095f765b1223ecdd9",
+      "bytes": 689479,
+      "etag": "\"162df320cd9298946cb71d61a4f2b649\"",
+      "seconds": 42.657938,
+      "bitrate": 128000,
+      "timing_sha256": "43245cd1ca76649ffe4596013e46adc61626674c1e779b9622720ee14de6f486",
+      "timing_bytes": 1593,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8,
+        "control": 0.5125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=219",
+      "verified_utc": "2026-10-26T23:11:50.002841+00:00"
+    },
+    "2": {
+      "sha256": "05b3786c1ce38a5b844ba01a33f9de851f3c196f091438df29564622e6f4ef10",
+      "bytes": 133320883,
+      "etag": "\"ca2141f3c8121d43596c63a01f07d2d3\"",
+      "seconds": 8332.120813,
+      "bitrate": 128000,
+      "timing_sha256": "a2bbc1d9db0304e78922dffa94678301e6db39f227e12511ad8b9ea7352e1a8a",
+      "timing_bytes": 72077,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.42894736842105263,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=219",
+      "verified_utc": "2026-10-26T23:12:08.871697+00:00"
+    },
+    "3": {
+      "sha256": "f6ea6f9fb09fe0d27875515a4a28bbbf574b037a5be91a8fdc466c04b96af5b9",
+      "bytes": 73372163,
+      "etag": "\"4a0a05b89e81b333138c99be2b265aad\"",
+      "seconds": 4585.325689,
+      "bitrate": 128000,
+      "timing_sha256": "aacce974d6f4f45218772ed88be04d0f207ce521c068812c8e6007b9441bc2eb",
+      "timing_bytes": 50222,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9949748743718593,
+        "control": 0.2613065326633166,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=219",
+      "verified_utc": "2026-10-26T23:12:19.109550+00:00"
+    },
+    "4": {
+      "sha256": "85dbdadd17ba28c94060b8dc12150d8bfe90e2bcd70b0debe44387df21c5aad7",
+      "bytes": 74824985,
+      "etag": "\"4125f037f27f35dc31777091e72411f1\"",
+      "seconds": 4676.127313,
+      "bitrate": 128000,
+      "timing_sha256": "563e6abe723618cdde9936a9b13595e3dea2fd518db7f3bae39efbd223d1c043",
+      "timing_bytes": 44345,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.4357142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=219",
+      "verified_utc": "2026-10-26T23:12:29.859935+00:00"
+    },
+    "5": {
+      "sha256": "d0f630c0bd5d5f828c63f1d12c57e70cbc578fef8ed12d167d203a8101f46fcf",
+      "bytes": 57909663,
+      "etag": "\"cf0812938f2555f096786cfe62e861d8\"",
+      "seconds": 3618.925689,
+      "bitrate": 128000,
+      "timing_sha256": "9e0cf78a019ca54067b5d618dcd26a7805f67c7a7561fab168f4647db18e5823",
+      "timing_bytes": 30281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.3403361344537815,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=219",
+      "verified_utc": "2026-10-26T23:12:38.623970+00:00"
+    },
+    "6": {
+      "sha256": "c77e3368f5e698eae579eb8fd35b44e163fafca6605b261890437b2f03c4b264",
+      "bytes": 63869859,
+      "etag": "\"2bdb98200a9593d31d3a67a759481111\"",
+      "seconds": 3991.431813,
+      "bitrate": 128000,
+      "timing_sha256": "4608d439aae5ac80f133870503044198809d03c7f01107def738c816525ae41e",
+      "timing_bytes": 41500,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.3155487804878049,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=219",
+      "verified_utc": "2026-10-26T23:12:48.331971+00:00"
+    },
+    "7": {
+      "sha256": "4d3387a9c8cabc7f89f272cc7909cbb530d7ed38ddcb6988e4c706f2f9a96439",
+      "bytes": 68899898,
+      "etag": "\"64ceab60739ee56000e345b28deff223\"",
+      "seconds": 4305.8155,
+      "bitrate": 128000,
+      "timing_sha256": "46ef9c71ce3b12c21d4b3626ad313c6b44bda845f06020b60231299514612bb7",
+      "timing_bytes": 51409,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.3621951219512195,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=219",
+      "verified_utc": "2026-10-26T23:12:58.397138+00:00"
+    },
+    "8": {
+      "sha256": "7e9007a1c4e0856fb34d8ecb3f74f98cd1b6f2c21ac89407a5b9881acbf14cf5",
+      "bytes": 26635129,
+      "etag": "\"106ef6aae18281267f71323096fc44eb\"",
+      "seconds": 1664.261189,
+      "bitrate": 128000,
+      "timing_sha256": "06981e58026a2ba6d44e861383c8a650b3563bf027aa696029231e4dcf1342de",
+      "timing_bytes": 19050,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.38175675675675674,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=219",
+      "verified_utc": "2026-10-26T23:13:02.793971+00:00"
+    },
+    "9": {
+      "sha256": "af9056604fc4c14c1c8bcdefc9ba341a6e193a64a91215d061cf6ddf201e7407",
+      "bytes": 53542822,
+      "etag": "\"0249fba2febe043c299be4a126078a8f\"",
+      "seconds": 3345.998313,
+      "bitrate": 128000,
+      "timing_sha256": "4dfb50b154d116f186e3671219a6171bb843c6727c3178f51fedfccd0dd0232d",
+      "timing_bytes": 32561,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=219",
+      "verified_utc": "2026-10-26T23:13:10.707298+00:00"
+    },
+    "10": {
+      "sha256": "b5e8de9ef9bfeb02c9c45e891452e1ceafaf9b4d234812ec2c18aa3f2a5c442d",
+      "bytes": 39869698,
+      "etag": "\"5575ad1909b9118256774d07fa10561b\"",
+      "seconds": 2491.428567,
+      "bitrate": 128000,
+      "timing_sha256": "ada477ab96eff9cddb62ed3596d8e178c808558e7f4965b87f0a59d33fe6021a",
+      "timing_bytes": 27264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.4398148148148148,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=219",
+      "verified_utc": "2026-10-26T23:13:16.900236+00:00"
+    },
+    "11": {
+      "sha256": "4467aa29d901f09057de8a6d6044ed6e780073bf8b638d9d3bbdbd2c5d1f482a",
+      "bytes": 40864854,
+      "etag": "\"f2cc8dedd2f3200fc329350210ec62ee\"",
+      "seconds": 2553.626067,
+      "bitrate": 128000,
+      "timing_sha256": "829b1031c3d96db47c7b88bedf59973a9f1164aec6e2535e345d984b6f89fa08",
+      "timing_bytes": 30704,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9836065573770492,
+        "control": 0.23565573770491804,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=219",
+      "verified_utc": "2026-10-26T23:13:23.208650+00:00"
+    },
+    "12": {
+      "sha256": "f84a76636dd89c39a0a4c9615a8b5ba806139c6e0a6ee8805cb6b993abb157f9",
+      "bytes": 37249512,
+      "etag": "\"5edf322f76208483fa27fc898ba9fafb\"",
+      "seconds": 2327.666938,
+      "bitrate": 128000,
+      "timing_sha256": "6c63b22f222028240e65d255c6012e325575d9b639523325ddf72d32fc6a355d",
+      "timing_bytes": 27792,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.45227272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=219",
+      "verified_utc": "2026-10-26T23:13:29.186801+00:00"
+    },
+    "13": {
+      "sha256": "7a8ec5343a00d7e854fa02e27914ee0ded6f8aca1dc5442a2ccc5b8228481d2f",
+      "bytes": 17744196,
+      "etag": "\"a5d262dddefdc92b5949c9bbcfcc3983\"",
+      "seconds": 1108.584438,
+      "bitrate": 128000,
+      "timing_sha256": "3e4cef0c05efce14432170df29663e1af3a228153be28eaa9d98e15bcfda18ae",
+      "timing_bytes": 10742,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.4523809523809524,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=219",
+      "verified_utc": "2026-10-26T23:13:32.278941+00:00"
+    },
+    "14": {
+      "sha256": "b61788f02576ab1067a70ebffbadd21588d509c15b1225569b2ce290de37004e",
+      "bytes": 17612125,
+      "etag": "\"c506df10f441fc2bf00ae8f6a479e67a\"",
+      "seconds": 1100.329756,
+      "bitrate": 128000,
+      "timing_sha256": "5ec826d692574d2e10a511dfbcfe4cc764423ae0562348b68d0d8bb8d9670411",
+      "timing_bytes": 13152,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.3970588235294118,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=219",
+      "verified_utc": "2026-10-26T23:13:35.413043+00:00"
+    },
+    "15": {
+      "sha256": "c2aa1522f34a179d5be448cc78e4c6ee25ea8bbfc2d0df4345a7621c18c6bfb5",
+      "bytes": 14587351,
+      "etag": "\"8da1331d6de2c3a7a1a133acf32a8631\"",
+      "seconds": 911.281625,
+      "bitrate": 128000,
+      "timing_sha256": "11932b0b10742d38b62579662c283607f2587161d39f8e704a4a994c800e64c3",
+      "timing_bytes": 23999,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9693877551020408,
+        "control": 0.4336734693877551,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=219",
+      "verified_utc": "2026-10-26T23:13:38.132579+00:00"
+    },
+    "16": {
+      "sha256": "90fb4d05e3d1d38358c9e1fb6c06c21d08772f9859bb6043e56b5c69a7881acf",
+      "bytes": 37198175,
+      "etag": "\"04f263466ba404b9723f365dd24fa29e\"",
+      "seconds": 2324.453878,
+      "bitrate": 128000,
+      "timing_sha256": "ac975ae4189f16e2ddbd53fc15ea57455ecf8210443ed60e3fdc7594b40c5327",
+      "timing_bytes": 31841,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.42125984251968507,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=219",
+      "verified_utc": "2026-10-26T23:13:43.791423+00:00"
+    },
+    "17": {
+      "sha256": "8c6651aed2f6a9893fdf02ee934a221ec29b53d8f3bea3af0b9cf687c432115b",
+      "bytes": 29849135,
+      "etag": "\"7ab97f125f73e15cf46ba1493fc39ba4\"",
+      "seconds": 1865.142813,
+      "bitrate": 128000,
+      "timing_sha256": "2b4d6fb297e2a7d198de4582390428847f2fa68853483fab8cc9c90ea5400dcc",
+      "timing_bytes": 27962,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.990909090909091,
+        "control": 0.4181818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=219",
+      "verified_utc": "2026-10-26T23:13:50.118922+00:00"
+    },
+    "18": {
+      "sha256": "23b5741969869b2de66ddfc022ad6bae940cff442e0c5e93d618cbca7ff53f31",
+      "bytes": 32134949,
+      "etag": "\"e52b027bd3153603a4a2877e8d5849df\"",
+      "seconds": 2008.0065,
+      "bitrate": 128000,
+      "timing_sha256": "1d3c1944c3ad79b8cb184a96b3e48d6784d4116c3338476523829269dffe5e90",
+      "timing_bytes": 27546,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9908256880733946,
+        "control": 0.481651376146789,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=219",
+      "verified_utc": "2026-10-26T23:13:55.140197+00:00"
+    },
+    "19": {
+      "sha256": "fac4785e3cbbf7398427f414c62812539f2afe504826f35f69a4721c33618344",
+      "bytes": 19611635,
+      "etag": "\"bc6e8b82206558a586fd203c8d71e8d0\"",
+      "seconds": 1225.299567,
+      "bitrate": 128000,
+      "timing_sha256": "49218b30427e352a1b2c5aec69ec81a6257d64a02b1a78d5288645e1625a32e9",
+      "timing_bytes": 24446,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.8247422680412371,
+        "control": 0.14948453608247422,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=219",
+      "verified_utc": "2026-10-26T23:13:58.557097+00:00"
+    },
+    "20": {
+      "sha256": "fd275a1e5a831c9c805e125811adb935747364b91f8a381adaf2542a415a9c9a",
+      "bytes": 26617880,
+      "etag": "\"945297f3279863b36efa916ef5df11c7\"",
+      "seconds": 1663.190189,
+      "bitrate": 128000,
+      "timing_sha256": "7d1821a1f8c3dbabe39b6f9d9bb4f9637fac1575c0b6c1dc8aad0c877288990a",
+      "timing_bytes": 33308,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9626865671641791,
+        "control": 0.4251206374144316,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=219",
+      "verified_utc": "2026-10-26T23:14:03.674877+00:00"
+    },
+    "21": {
+      "sha256": "681f36d00427d9668ee0b158701cef962dfebd23a1cfc28a7c33adc076b7f99c",
+      "bytes": 25392440,
+      "etag": "\"486388a5503876029f2cc33cc75c032a\"",
+      "seconds": 1586.599125,
+      "bitrate": 128000,
+      "timing_sha256": "9ef1647262e80f5e4173e1ac137d44e8c2cfe3a7503205e289f4482c0e83d287",
+      "timing_bytes": 27818,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.42567567567567566,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=219",
+      "verified_utc": "2026-10-26T23:14:07.879601+00:00"
+    },
+    "22": {
+      "sha256": "5ba8517539fb1afbb4cc52b1265d0cf669a75511e2ec5e0482588bd4447042a8",
+      "bytes": 26374634,
+      "etag": "\"910d8b4b0b382d12aa942205d4217619\"",
+      "seconds": 1647.986938,
+      "bitrate": 128000,
+      "timing_sha256": "eb357d72854d57bc3c7f397d8e1ccd992f4be02f398e72943fe2959c844e1364",
+      "timing_bytes": 19480,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.4025974025974026,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=219",
+      "verified_utc": "2026-10-26T23:14:12.143821+00:00"
+    },
+    "23": {
+      "sha256": "676318ff73de74e47bd05f2df730ff4d1c4ed8561bb1b60a838848c5c511b176",
+      "bytes": 23216964,
+      "etag": "\"6aea9573acff219ba00e080dd7ff4fd3\"",
+      "seconds": 1450.631813,
+      "bitrate": 128000,
+      "timing_sha256": "5f2cc0d634a1f70a5c19c12d9580180b909b6de3afa839f0cf52fb5e19eba827",
+      "timing_bytes": 28834,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.48167182434423816,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=219",
+      "verified_utc": "2026-10-26T23:14:15.985111+00:00"
+    },
+    "24": {
+      "sha256": "56eda8c958cf15c0ed0239bcfccf4521968b4e27bee3805d27cb991ade4732ce",
+      "bytes": 27838746,
+      "etag": "\"ef8b477211ab565c5257591cdb6e294b\"",
+      "seconds": 1739.493878,
+      "bitrate": 128000,
+      "timing_sha256": "f0737a2066d5095c57d530cf40666c57d6479fb2260a9d047d0a97ccb5530268",
+      "timing_bytes": 15997,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.32539682539682535,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=219",
+      "verified_utc": "2026-10-26T23:14:20.522788+00:00"
+    },
+    "25": {
+      "sha256": "07ea8e582993ca58ed129d105751b59af8fe1df720cefa510a33a39af6dd87c6",
+      "bytes": 18605616,
+      "etag": "\"943801af5ac3bed5d4665175c31cdd70\"",
+      "seconds": 1162.422813,
+      "bitrate": 128000,
+      "timing_sha256": "42b067777c85f7b7dd10b7f8979fb761a650e47fc16dce9ff813f76b742e8132",
+      "timing_bytes": 19244,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.8157894736842105,
+        "control": 0.34210526315789475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=219",
+      "verified_utc": "2026-10-26T23:14:23.814660+00:00"
+    },
+    "26": {
+      "sha256": "769207c14c5874734fa3a97e4a2941e699c8e03b9607649ba09b46934c9d91f7",
+      "bytes": 29761368,
+      "etag": "\"6e5d12d75b39766efb69264df54fa6cc\"",
+      "seconds": 1859.657125,
+      "bitrate": 128000,
+      "timing_sha256": "748e7d9faa91ffd35cfb3eb70d78cb159bbfe93a259bcd5d373ded9cf0f959ce",
+      "timing_bytes": 54532,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9513274336283186,
+        "control": 0.39712389380530977,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=219",
+      "verified_utc": "2026-10-26T23:14:28.492327+00:00"
+    },
+    "27": {
+      "sha256": "9b72c4f386538753e8d86793a06c57e55a90cf1e5361c6b3bef87e97c54ad114",
+      "bytes": 25411240,
+      "etag": "\"bccc0e813829f940a5e52011ebb56363\"",
+      "seconds": 1587.774689,
+      "bitrate": 128000,
+      "timing_sha256": "b66d6aca5b980f937c80ccc38182510184a5955d2967e7765f13ff4012aa3457",
+      "timing_bytes": 23301,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.4565217391304348,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=219",
+      "verified_utc": "2026-10-26T23:14:32.735857+00:00"
+    },
+    "28": {
+      "sha256": "5b47414e876f5834d911ec1f090bc80875acb0ba99554f74eba0f2ef9f3c4b60",
+      "bytes": 31235084,
+      "etag": "\"acf418ae3ed9df5707171d49ef9ad5f4\"",
+      "seconds": 1951.764878,
+      "bitrate": 128000,
+      "timing_sha256": "5230b8e06ade168b5d0f0192bf983f598e715f0d9005ea9a644d19b27c8b2a6d",
+      "timing_bytes": 22003,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.45114942528735635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=219",
+      "verified_utc": "2026-10-26T23:14:37.648782+00:00"
+    },
+    "29": {
+      "sha256": "2c47a05162b9ea29f10aab5b9af1e05e6383bb3f8ec8b999996d0297c3b36d7f",
+      "bytes": 20908157,
+      "etag": "\"9e8522565fdc11b26e14af77647b503d\"",
+      "seconds": 1306.331378,
+      "bitrate": 128000,
+      "timing_sha256": "3299087c40e9385b29e2fd7647c04eb0a53a5a6726bbb040792f8d858fad0b6a",
+      "timing_bytes": 17119,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.41911764705882354,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=219",
+      "verified_utc": "2026-10-26T23:14:41.180644+00:00"
+    },
+    "30": {
+      "sha256": "dd522304328f7d385297f0fdbe1b684cea7b39319c22a85456bc8101c0c298db",
+      "bytes": 16145501,
+      "etag": "\"792fcd8c1cfbfec53b0feaaa4a1f2aca\"",
+      "seconds": 1008.666067,
+      "bitrate": 128000,
+      "timing_sha256": "68d2bd74d4531c1847681e897eb319b0309bbcff14fcb4aa05c49575717360b4",
+      "timing_bytes": 14816,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.4067796610169492,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=219",
+      "verified_utc": "2026-10-26T23:14:44.182608+00:00"
+    },
+    "31": {
+      "sha256": "b4010d05369e2820332431bfddb5f6e976a0815fd174a56aecb8346f4a0e2d9f",
+      "bytes": 11538755,
+      "etag": "\"52d1f0c1c9392f9e9e6bd17b1694b02d\"",
+      "seconds": 720.744438,
+      "bitrate": 128000,
+      "timing_sha256": "61504f31f7052f9527ece01d2070f875e921250b0e1c363fef6308fe6cd5a0ea",
+      "timing_bytes": 8477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.5075757575757576,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=219",
+      "verified_utc": "2026-10-26T23:14:46.467595+00:00"
+    },
+    "32": {
+      "sha256": "0868f3132172feb96e2af4a525df203bca41eef99ec6e58917cf140e81efb29d",
+      "bytes": 8552860,
+      "etag": "\"f202c5b23319b03b279b7a16a4a7d42b\"",
+      "seconds": 534.125689,
+      "bitrate": 128000,
+      "timing_sha256": "b52440df049eccfe539df64c975d9f9e1a64275bfe31daf1b9a2c6eb7e084fad",
+      "timing_bytes": 7319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5775862068965517,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=219",
+      "verified_utc": "2026-10-26T23:14:48.473486+00:00"
+    },
+    "33": {
+      "sha256": "325ca211f184cae534bcef5f167a46bddc64e8438c2e914089bd5cd68581badf",
+      "bytes": 30049756,
+      "etag": "\"311c35f5d750b586b34ed0644e4ba8ac\"",
+      "seconds": 1877.681625,
+      "bitrate": 128000,
+      "timing_sha256": "f4cee21b580c65dc20aa0a8979be884da8f595c7d9ba3f44e89b6c6865af4bd7",
+      "timing_bytes": 18288,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.5034722222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=219",
+      "verified_utc": "2026-10-26T23:14:53.227090+00:00"
+    },
+    "34": {
+      "sha256": "2788b5b826f39735394e60d32246df7a84809ee07018bf5851142c8789517de9",
+      "bytes": 18755234,
+      "etag": "\"dafd09297d83abe5b0dd7caab3086533\"",
+      "seconds": 1171.774689,
+      "bitrate": 128000,
+      "timing_sha256": "58df144defea8f436192d04aaae4fa3f260bec9a2e46bb4d4c00f41ae8466c47",
+      "timing_bytes": 13412,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.4716981132075472,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=219",
+      "verified_utc": "2026-10-26T23:14:56.648126+00:00"
+    },
+    "35": {
+      "sha256": "ed6d6685770733d76d4096390ec5fd6e9451d74457abf49bb86a418d1fb2bf82",
+      "bytes": 17901345,
+      "etag": "\"90662032eb15f4fcef78e7142eedb396\"",
+      "seconds": 1118.4065,
+      "bitrate": 128000,
+      "timing_sha256": "ef1b2f323d865f85302576a8f42f11ec57acaf0b6edfc593fa1e62fd7f7d943c",
+      "timing_bytes": 11087,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.4318181818181818,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=219",
+      "verified_utc": "2026-10-26T23:14:59.817996+00:00"
+    },
+    "36": {
+      "sha256": "c4ff12f45605d864a4e4e67adcd81b30f66b4661b114e39d3362f635c8445075",
+      "bytes": 15910602,
+      "etag": "\"953eb538ce25857387cf021f1064fdc4\"",
+      "seconds": 993.985256,
+      "bitrate": 128000,
+      "timing_sha256": "34842468c85946fa3b37d0b13c9223a022c073a6adf128bf0acac690d3570267",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.975609756097561,
+        "control": 0.4295769346582355,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=219",
+      "verified_utc": "2026-10-26T23:15:02.739190+00:00"
+    },
+    "37": {
+      "sha256": "ce7f8dc8c82bb79c4d7fd5819f7302e30bc97f393a370a2af070cbe7b5a7489b",
+      "bytes": 21488699,
+      "etag": "\"ee1802c02a85ef55bcb5b0ca2bffb0aa\"",
+      "seconds": 1342.6155,
+      "bitrate": 128000,
+      "timing_sha256": "36a2679f400c820573fa4e9e739f7b9178c90742f63d019b1c18235797ba688f",
+      "timing_bytes": 43064,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9171270718232044,
+        "control": 0.4930939226519337,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=219",
+      "verified_utc": "2026-10-26T23:15:06.374403+00:00"
+    },
+    "38": {
+      "sha256": "92a7cc704830fbcedaa16fb3d2f39dcd17c81ea2760d505a260cec6c14ccd8df",
+      "bytes": 16731051,
+      "etag": "\"4cce82ca9d2d38509537f51ee7deda48\"",
+      "seconds": 1045.263625,
+      "bitrate": 128000,
+      "timing_sha256": "78ee82d2d0a79c4b8de3f697d92092a18d5a91d4b8655a5df72733c6a59ad17e",
+      "timing_bytes": 21361,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.5086206896551724,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=219",
+      "verified_utc": "2026-10-26T23:15:09.667985+00:00"
+    },
+    "39": {
+      "sha256": "f5b835d06addb88c6ed0606312bb673ce8a2be81d6de7435694b171b9db1f5e9",
+      "bytes": 26090842,
+      "etag": "\"184e34772f71ad9dce7d8b93c25080dc\"",
+      "seconds": 1630.249756,
+      "bitrate": 128000,
+      "timing_sha256": "24cbe75cfbb77ffde6ee8066ec550cfdfc5dfb51c44a3755a145e4a59d160774",
+      "timing_bytes": 18601,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.6081081081081081,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=219",
+      "verified_utc": "2026-10-26T23:15:13.924595+00:00"
+    },
+    "40": {
+      "sha256": "352c5211841a847769675b17377e77ec6db3c857b8dbd32afb60017546ee222e",
+      "bytes": 26621646,
+      "etag": "\"efb63847896af0d31d13bcf2a7b5fcbc\"",
+      "seconds": 1663.425256,
+      "bitrate": 128000,
+      "timing_sha256": "f7fc9e429c42b409d405e1aaa8ef3126bc2a32d1b14bf61ce5351f7528e38d96",
+      "timing_bytes": 21510,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.5373278829604131,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=219",
+      "verified_utc": "2026-10-26T23:15:18.277755+00:00"
+    },
+    "41": {
+      "sha256": "2f507f87e082409af1a98dc42245d12eedbef57701d49c0fb3e21e0906099e6d",
+      "bytes": 18583457,
+      "etag": "\"fbecf41e19c8d16afd69e91d93d876f7\"",
+      "seconds": 1161.038313,
+      "bitrate": 128000,
+      "timing_sha256": "4acd4db306fd6853d286f8ee636688cae3ca52db59bec0b79ae62594e58f9f50",
+      "timing_bytes": 13572,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.5451741654571843,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=219",
+      "verified_utc": "2026-10-26T23:15:21.646115+00:00"
+    },
+    "42": {
+      "sha256": "73856b8efc9d78f7a43fd551d620605dc0c0b33ab0eb4904c22115fb1e895dab",
+      "bytes": 18902365,
+      "etag": "\"1a19a8be1874f76e09c3b3c29f6f899e\"",
+      "seconds": 1180.969756,
+      "bitrate": 128000,
+      "timing_sha256": "237cdedb42b6cf73ec7bcf1d14d2d320c0c3dc3bde4d50ce8b7a83e285c3f480",
+      "timing_bytes": 13236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.46408371040723984,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=219",
+      "verified_utc": "2026-10-26T23:15:24.983158+00:00"
+    },
+    "43": {
+      "sha256": "0b2ac9b8265c073758a74d1ec1688988e91a870ef3af4b4ad61a4d76e36f2125",
+      "bytes": 19075823,
+      "etag": "\"f1820474f6b28242d98ec2079ddda15e\"",
+      "seconds": 1191.810567,
+      "bitrate": 128000,
+      "timing_sha256": "1e8bf3e436b3ac11cd086d93e52ebeb18b9a556f74d84c33e2e7c6bcaf758af5",
+      "timing_bytes": 22272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.4471329676071055,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=219",
+      "verified_utc": "2026-10-26T23:15:28.324640+00:00"
+    },
+    "44": {
+      "sha256": "93f92810fb237bdae7020019ab99c1b62fd2383fbe30d97bd990822b984ff9aa",
+      "bytes": 8585461,
+      "etag": "\"69f0a117b2ce37e3c3ddccf8be85bbed\"",
+      "seconds": 536.163256,
+      "bitrate": 128000,
+      "timing_sha256": "2f3ffc49fe122ffd9fa966eb957ab1d4362750660fa19ce8d472772abb4acaa7",
+      "timing_bytes": 14238,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.4062932114769683,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=219",
+      "verified_utc": "2026-10-26T23:15:30.358767+00:00"
+    },
+    "45": {
+      "sha256": "3c7077e8d62523b3392785a2041e12e6383f016ef16e034e65599edcbb8e78ed",
+      "bytes": 10719982,
+      "etag": "\"4cd196fc5aaeb77ffe27c1fbb37372ac\"",
+      "seconds": 669.570567,
+      "bitrate": 128000,
+      "timing_sha256": "3643081578c05eb91256645746e3aaedd13e3354d785f1eb0ae34116d190017e",
+      "timing_bytes": 9134,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.5839285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=219",
+      "verified_utc": "2026-10-26T23:15:32.629074+00:00"
+    },
+    "46": {
+      "sha256": "a6f41abe8b979075d3c4139b2110cd65f06048e1dd0d4582a1cc929cf1643847",
+      "bytes": 12737050,
+      "etag": "\"4447df20b1821e7d967fa43e5aa46e29\"",
+      "seconds": 795.6375,
+      "bitrate": 128000,
+      "timing_sha256": "0fa3bfaf8fca6ecd2c91abddc0699545b96938b57fe5d820fec1a9da6c3df752",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.5033422459893048,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=219",
+      "verified_utc": "2026-10-26T23:15:35.101574+00:00"
+    },
+    "47": {
+      "sha256": "8d1fdba87174cc3375db4eceef33db99e25a8023da585b7fc3dac23b293badd4",
+      "bytes": 12178651,
+      "etag": "\"6567f7a21b2b73698bd033f445106f4e\"",
+      "seconds": 760.737938,
+      "bitrate": 128000,
+      "timing_sha256": "b48e198cf60f355c8e03a5bee60c4eca99dc91f3c1066c43c938edbdb3874707",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.5405405405405406,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=219",
+      "verified_utc": "2026-10-26T23:15:37.521449+00:00"
+    },
+    "48": {
+      "sha256": "049bc8a1182c2e5a314aa89466d4fd04294a5bf6271516c68a5976d04f9645e2",
+      "bytes": 12073744,
+      "etag": "\"a8f25d708a93cb5e027c2ed82b88239f\"",
+      "seconds": 754.181189,
+      "bitrate": 128000,
+      "timing_sha256": "2d623377ae5bd49ecb9e6ef3092064a13a1d15209f1b7aa5020d5070dfbae6d0",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.48214285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=219",
+      "verified_utc": "2026-10-26T23:15:39.965308+00:00"
+    },
+    "49": {
+      "sha256": "943f4a1ae56a1fd249132b6b8a9b178253be4e15e9a1a7999358b77fa8167dd4",
+      "bytes": 8157056,
+      "etag": "\"c043dcff0b63a2160e4d15994732c44a\"",
+      "seconds": 509.387756,
+      "bitrate": 128000,
+      "timing_sha256": "a8dba2bd69d5e635756c2797354b97dc2c489afabdf4989a8b9cda1e789ba2ca",
+      "timing_bytes": 4486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.27941176470588236,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=219",
+      "verified_utc": "2026-10-26T23:15:41.913577+00:00"
+    },
+    "50": {
+      "sha256": "e772b200961afb036851e7648efb2338aebe90e39353e96e392095755631be9c",
+      "bytes": 8923156,
+      "etag": "\"977808bd40a2086c0145f35bedf8b701\"",
+      "seconds": 557.270189,
+      "bitrate": 128000,
+      "timing_sha256": "667c7c41fedb422ab0f6099624fd46adcf67b5f49c2775071e0271c6cc1f9dfd",
+      "timing_bytes": 11012,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.32386363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=219",
+      "verified_utc": "2026-10-26T23:15:43.948141+00:00"
+    },
+    "51": {
+      "sha256": "257ee70b1b54516a74efe7e1314382cdff776a854933ee424649babdc47d3fc9",
+      "bytes": 8702496,
+      "etag": "\"179ecbf391cb700aa8309761daf55963\"",
+      "seconds": 543.4775,
+      "bitrate": 128000,
+      "timing_sha256": "0cc4a4e84c001e2a3e37b1f8a408e91ce1976c689dd9751f08bf6ff4afbb7505",
+      "timing_bytes": 14182,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6398305084745763,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=219",
+      "verified_utc": "2026-10-26T23:15:45.892175+00:00"
+    },
+    "52": {
+      "sha256": "885ecd13c024166544ddd4384415b1cab3e4308da2fc70e65e213e2422afa337",
+      "bytes": 7736999,
+      "etag": "\"7fd9f3152711d2cdd29a118062444ba5\"",
+      "seconds": 483.134689,
+      "bitrate": 128000,
+      "timing_sha256": "b373f66f8658ddbb723aeaab18befa8c006a31b657aaab0d8b618721019eb7f6",
+      "timing_bytes": 11775,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.59375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=219",
+      "verified_utc": "2026-10-26T23:15:47.742239+00:00"
+    },
+    "53": {
+      "sha256": "2f08f9cf3b360d27ab67ab4d102247861624cfb8cb355c7aa375dcb9ced2cc99",
+      "bytes": 7324892,
+      "etag": "\"fa4b293d0886abcc89da58fae79c339c\"",
+      "seconds": 457.377938,
+      "bitrate": 128000,
+      "timing_sha256": "922a0d67245490bc84140de3af6d39ba7158f8d4a665d305f2b32b571cf65f19",
+      "timing_bytes": 14478,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.8852459016393442,
+        "control": 0.621516393442623,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=219",
+      "verified_utc": "2026-10-26T23:15:49.528671+00:00"
+    },
+    "54": {
+      "sha256": "230a8373d401b9c32deacec8c2963a6036949cc4516f1f4bafdcf8fc16cffb9b",
+      "bytes": 7981507,
+      "etag": "\"2004f4032a3c473f61b90cffbdcc9a55\"",
+      "seconds": 498.416313,
+      "bitrate": 128000,
+      "timing_sha256": "6c5f473c83c41eeb63ff53db66a87cea76bdd935c98768cb67ac132df70a2c97",
+      "timing_bytes": 13139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.5694444444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=219",
+      "verified_utc": "2026-10-26T23:15:51.429433+00:00"
+    },
+    "55": {
+      "sha256": "afb0a86d42fff52c41cab79e633cee53a4e92ae41dc2bc3b611848594fd3afe7",
+      "bytes": 11232814,
+      "etag": "\"657771532c431b6e2ef9082d346568ae\"",
+      "seconds": 701.622813,
+      "bitrate": 128000,
+      "timing_sha256": "3229709265164318114834901601dc96cc0d99d04ed5d0343dbc2f1fafc36e0c",
+      "timing_bytes": 18293,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.5746753246753247,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=219",
+      "verified_utc": "2026-10-26T23:15:53.777047+00:00"
+    },
+    "56": {
+      "sha256": "51d83772aca16e21aa43523f7016791a7f11e31ef82cde342c010ef0aab0825e",
+      "bytes": 10857072,
+      "etag": "\"bb9ca7d9cb132c8ee2173d724f4fa02b\"",
+      "seconds": 678.138756,
+      "bitrate": 128000,
+      "timing_sha256": "f824e4125d3a51f218a6f194fb6a8462bb753659fa4330a743b066b64d05d552",
+      "timing_bytes": 22479,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8421052631578947,
+        "control": 0.19210526315789475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=219",
+      "verified_utc": "2026-10-26T23:15:56.013656+00:00"
+    },
+    "57": {
+      "sha256": "46ff345870a51dae900f339d16160e6b808386dcef0e5eee0b8a8f3904a7d094",
+      "bytes": 12528905,
+      "etag": "\"c1a7395dc9565fb9057566199f14375f\"",
+      "seconds": 782.628567,
+      "bitrate": 128000,
+      "timing_sha256": "d4741713b7bd5b173cbce3545960da41d0d55a6686486515eb36c6873fe35024",
+      "timing_bytes": 7260,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6160714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=219",
+      "verified_utc": "2026-10-26T23:15:58.451220+00:00"
+    },
+    "58": {
+      "sha256": "d5f8e261c87940567c7cf2312410ba4c24cf0b9e76dd74c5a5f892416c82f347",
+      "bytes": 10956550,
+      "etag": "\"f2e7c3eeae5804bad5fd64b80d4b0f89\"",
+      "seconds": 684.355878,
+      "bitrate": 128000,
+      "timing_sha256": "ec716a926621610fb4c211e696c06c450b14fc0bb5a70cf01dd12e94ee3dffbf",
+      "timing_bytes": 5591,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.34523809523809523,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=219",
+      "verified_utc": "2026-10-26T23:16:00.670397+00:00"
+    },
+    "59": {
+      "sha256": "85d098068fa00deb93bc6c3a296f92dcab65c14d2e7685ab553634c7c4650858",
+      "bytes": 10431583,
+      "etag": "\"ed9a4f31115321e1c4b20e8997336da9\"",
+      "seconds": 651.546067,
+      "bitrate": 128000,
+      "timing_sha256": "9a02278bdf1b7f2cb544b063f12cd455685cdaf682a369a3f94f785b26f90cb6",
+      "timing_bytes": 6008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.5652173913043478,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=219",
+      "verified_utc": "2026-10-26T23:16:02.871602+00:00"
+    },
+    "60": {
+      "sha256": "dfdc35c8c6c67364b8ce75c18f3917703146bd1ddb3cedde1cffa9dc5e71d158",
+      "bytes": 7860728,
+      "etag": "\"9373ad6bad2ec7a2a64e0e3444a8a0e9\"",
+      "seconds": 490.866938,
+      "bitrate": 128000,
+      "timing_sha256": "53f8a535e07fa4c6aa877eb97bb59a42283151bef53d58314c9a44289b7d98a6",
+      "timing_bytes": 3185,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.5416666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=219",
+      "verified_utc": "2026-10-26T23:16:04.761220+00:00"
+    },
+    "61": {
+      "sha256": "62cc42dca550ecbd708b4dd54f22757b3dfacb82c9e2b406ed8916c0efa8adde",
+      "bytes": 4598124,
+      "etag": "\"2aa5926bf5ee1c56d3d78b352b0c4632\"",
+      "seconds": 286.955067,
+      "bitrate": 128000,
+      "timing_sha256": "fb10ccd6fcdf91261d3b1d57408630152ca14473028f92706c1a3ef6072f1728",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.4807692307692308,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=219",
+      "verified_utc": "2026-10-26T23:16:06.178151+00:00"
+    },
+    "62": {
+      "sha256": "97ce24bd5ec0710c59aca784f4ace2304c31606deaa81345d6d1ec96af3aa32c",
+      "bytes": 3671516,
+      "etag": "\"7171610fc15b56d30de372bc685c8db2\"",
+      "seconds": 229.041625,
+      "bitrate": 128000,
+      "timing_sha256": "80e81c2b5fa89d8a73f7b04afc65d997d0e861a01aa465c141008b10ebcfa7b6",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=219",
+      "verified_utc": "2026-10-26T23:16:07.512487+00:00"
+    },
+    "63": {
+      "sha256": "070aba7db674f6ec45ce93b4482db8351bab3010a65fa6e8ea1da38d42a3e46e",
+      "bytes": 4383308,
+      "etag": "\"c883044ba9f1d53b9d210c9d609334a5\"",
+      "seconds": 273.528125,
+      "bitrate": 128000,
+      "timing_sha256": "c0dfafca5f9df166ed53f85e7207a6d9b578cb2eb12c8a51df40c1fb37cfd516",
+      "timing_bytes": 2730,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=219",
+      "verified_utc": "2026-10-26T23:16:08.931499+00:00"
+    },
+    "64": {
+      "sha256": "dd1b2e18bb2089f8509fba11f05ee13377f152af391be92a02513666b82ab8d3",
+      "bytes": 5742924,
+      "etag": "\"4834a0b843929026d0b8e8d19f968d8c\"",
+      "seconds": 358.504438,
+      "bitrate": 128000,
+      "timing_sha256": "74ce8597a3f7738d64d51694f8bd66234ad82e0a944b44ad7c29db313282b232",
+      "timing_bytes": 4491,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=219",
+      "verified_utc": "2026-10-26T23:16:10.493845+00:00"
+    },
+    "65": {
+      "sha256": "e15d1c3c8df9b7deb4d742b99e41f04450c9a7f33d90975694a583e93867b7fd",
+      "bytes": 6440911,
+      "etag": "\"74530724095a295b2e98969ee1049943\"",
+      "seconds": 402.128938,
+      "bitrate": 128000,
+      "timing_sha256": "ddf118fc9ac3d0d6652608fa1044bacff1bbf230f6ef1bf7a1b71a8ca1de4ef8",
+      "timing_bytes": 2992,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5227272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=219",
+      "verified_utc": "2026-10-26T23:16:12.121204+00:00"
+    },
+    "66": {
+      "sha256": "38845c3000fa945324d53f7fdc31274fe75f215122b090b5948402fdd572ddc5",
+      "bytes": 6305913,
+      "etag": "\"013270cce200585407bfe1c5e1277362\"",
+      "seconds": 393.691378,
+      "bitrate": 128000,
+      "timing_sha256": "e3d6c7797f9ed7f5c0b1014492cdc7883ab9ac0f319b5ef47d27596a4e5181ff",
+      "timing_bytes": 2986,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=219",
+      "verified_utc": "2026-10-26T23:16:13.802401+00:00"
+    },
+    "67": {
+      "sha256": "eee102d28849e6191f075c60211ccbb601b3922ff7fb877c42497830d27b4fd8",
+      "bytes": 7230433,
+      "etag": "\"57486012d59e757ed8ab5721566af1e8\"",
+      "seconds": 451.474256,
+      "bitrate": 128000,
+      "timing_sha256": "6faad68118ee3e0877e04d2aadad74b10cd36e3bb1bd9057f0fa5cb1a71291c8",
+      "timing_bytes": 7294,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.2327586206896552,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=219",
+      "verified_utc": "2026-10-26T23:16:15.543291+00:00"
+    },
+    "68": {
+      "sha256": "c8c62e4822e853e75cbaff28101cc4b29e9abc25226a1657e8188cb075537385",
+      "bytes": 7450281,
+      "etag": "\"33935f9dfdb1984d7eb52dc06ed65e00\"",
+      "seconds": 465.214689,
+      "bitrate": 128000,
+      "timing_sha256": "34e8e38bf7a4e0626a54f016e28209941c75f5f4c07fad6189b2d42e6391d624",
+      "timing_bytes": 12275,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.35784313725490197,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=219",
+      "verified_utc": "2026-10-26T23:16:17.365327+00:00"
+    },
+    "69": {
+      "sha256": "fb95e76e79e33846839d1c0310b768397c71c428158f14ceeca429ace8cddfe0",
+      "bytes": 6496919,
+      "etag": "\"401b910bd4690ae5813e75a3e95b2a85\"",
+      "seconds": 405.629378,
+      "bitrate": 128000,
+      "timing_sha256": "3811bff79ceda818462e0e9b578c183910e078faa51ae43edb0b3020bb763ff2",
+      "timing_bytes": 12080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.44872549019607844,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=219",
+      "verified_utc": "2026-10-26T23:16:19.016261+00:00"
+    },
+    "70": {
+      "sha256": "788ca34fe24fbc62dd3ecfeb1072cd517e10ef67e378b01ebdf1ee153ae64328",
+      "bytes": 5372612,
+      "etag": "\"b5700f26bc44cc5f4fec7ab6cee15170\"",
+      "seconds": 335.36,
+      "bitrate": 128000,
+      "timing_sha256": "38e9033a21bd5342cba5e8c9b67de1557c69badc4b14c8844908bde41dd0fffa",
+      "timing_bytes": 10313,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.8837209302325582,
+        "control": 0.22093023255813954,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=219",
+      "verified_utc": "2026-10-26T23:16:20.511171+00:00"
+    },
+    "71": {
+      "sha256": "2374b4880d4f0615ff3cef378bcbd09a43f235845ceeb1ae5aae20ed477c55bd",
+      "bytes": 5393077,
+      "etag": "\"eebb9520860e6754116dba8a7fb6b551\"",
+      "seconds": 336.64,
+      "bitrate": 128000,
+      "timing_sha256": "a8cafa75d90286e59aa7278a0bd9e5899694ca364352eeda62762141d07014d1",
+      "timing_bytes": 6829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.2685185185185185,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=219",
+      "verified_utc": "2026-10-26T23:16:22.066023+00:00"
+    },
+    "72": {
+      "sha256": "31c1f4eb435cbff60e7cb5289c1a29eced84cf58b27140f0a5b918be25132494",
+      "bytes": 5930160,
+      "etag": "\"33768a9bb4c7b413caca6e0ad1dcc0c6\"",
+      "seconds": 370.207313,
+      "bitrate": 128000,
+      "timing_sha256": "ce795be2a6eded9e1070f382d836db2cf1d6664cfbb8fae2642553df212aa8d2",
+      "timing_bytes": 7095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.14814814814814814,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=219",
+      "verified_utc": "2026-10-26T23:16:23.657479+00:00"
+    },
+    "73": {
+      "sha256": "381fd342dd436254fd88dfbe316229d42c36c5e59f1861a97e5d033a71ecd558",
+      "bytes": 4558845,
+      "etag": "\"8c02b88ae2d45299cf56cdc6a503cbdd\"",
+      "seconds": 284.499567,
+      "bitrate": 128000,
+      "timing_sha256": "8ce70c4bede02d179a85e098a8dd5ec06979668c23094875f84edbedf302ef54",
+      "timing_bytes": 4766,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.3157894736842105,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=219",
+      "verified_utc": "2026-10-26T23:16:25.092963+00:00"
+    },
+    "74": {
+      "sha256": "429f25bb4ee423fc632ed6569a96ece7e442a2b4a45ba474f36a9b36e1cb05e7",
+      "bytes": 6591801,
+      "etag": "\"a2da5cf9b73661658599a7aa69759517\"",
+      "seconds": 411.559125,
+      "bitrate": 128000,
+      "timing_sha256": "537e689899f77848ca1686de409f2bc88b3d026a9dd655742c86ede04276a2d2",
+      "timing_bytes": 12739,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9818181818181818,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=219",
+      "verified_utc": "2026-10-26T23:16:26.806251+00:00"
+    },
+    "75": {
+      "sha256": "494dc3363a35a53f0a2fff4e4a751dbf7a17caf29d0f09881b3abcadbd5fdc4d",
+      "bytes": 3981643,
+      "etag": "\"dcc94ad05ef9f07cfa4a613a7293d827\"",
+      "seconds": 248.424438,
+      "bitrate": 128000,
+      "timing_sha256": "3a9d27fc0f9999167c4748cf89a4699827621f63ae5f5aeaa817e0a3f6b06dc3",
+      "timing_bytes": 9284,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.5256410256410257,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=219",
+      "verified_utc": "2026-10-26T23:16:28.140771+00:00"
+    },
+    "76": {
+      "sha256": "620f52d63d821d9e600dd1984260c958fac362531219ad5f57c3e6fc0607d84d",
+      "bytes": 6191810,
+      "etag": "\"a8e1d7b42d5b5d177c185834e893efe2\"",
+      "seconds": 386.56,
+      "bitrate": 128000,
+      "timing_sha256": "11901f4f11881cc31be66eba9fa68666d0e769968808c4507126bae5e2aea5e3",
+      "timing_bytes": 7442,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9666666666666667,
+        "control": 0.2583333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=219",
+      "verified_utc": "2026-10-26T23:16:29.767214+00:00"
+    },
+    "77": {
+      "sha256": "839badb17db26800b237700272c6f2d375c97c14fab3e62811be77558407d075",
+      "bytes": 5129362,
+      "etag": "\"89455fb931b043fbc0d3c626317c28d7\"",
+      "seconds": 320.156689,
+      "bitrate": 128000,
+      "timing_sha256": "e6b08021bffe9c1414d4c01761953f79a07058a0e037ce64eaf52cd13f02a07d",
+      "timing_bytes": 11574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.8571428571428571,
+        "control": 0.42857142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=219",
+      "verified_utc": "2026-10-26T23:16:31.601328+00:00"
+    },
+    "78": {
+      "sha256": "f1e075ea5dac7f528fd3c3f1dbec1d642da7303290f7fb0ccddff5221bb16379",
+      "bytes": 4615998,
+      "etag": "\"6bfd3d5f0ed323f35b49c442aca4df99\"",
+      "seconds": 288.072,
+      "bitrate": 128000,
+      "timing_sha256": "b3e33767aa9a168f380d5d0a54447d72ae43970cd808c7876b7c7c0ed6516ff9",
+      "timing_bytes": 9372,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.7948717948717948,
+        "control": 0.358974358974359,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=219",
+      "verified_utc": "2026-10-26T23:16:33.027669+00:00"
+    },
+    "79": {
+      "sha256": "b269784e84834b40c2c92ce7e50ecf82dc849d94248348138d18c28bb11edd93",
+      "bytes": 4236998,
+      "etag": "\"eccf1c441a00e7ab3a2ce25505915493\"",
+      "seconds": 264.384,
+      "bitrate": 128000,
+      "timing_sha256": "63dd1df7538b2996df5713ae6028bffd829678f34dc76578a89ba54acbb64a9e",
+      "timing_bytes": 10587,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.8444444444444444,
+        "control": 0.3414141414141414,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=219",
+      "verified_utc": "2026-10-26T23:16:34.357523+00:00"
+    },
+    "80": {
+      "sha256": "92c13efb193e6e782cc1126cc0d40bbda26d259e56352494bd321cd0ea351cef",
+      "bytes": 3722616,
+      "etag": "\"1165b5b5c261963d609932bc6b272b31\"",
+      "seconds": 232.236,
+      "bitrate": 128000,
+      "timing_sha256": "00aa465835916a12134a9624e04612bd305a0754da28e842989f17c772667103",
+      "timing_bytes": 9580,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.6097560975609756,
+        "control": 0.33475609756097563,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=219",
+      "verified_utc": "2026-10-26T23:16:35.704829+00:00"
+    },
+    "81": {
+      "sha256": "d6439ded470ee8c90bf218b761a21d48fc3058292c16fc8b3af78f5f381d837f",
+      "bytes": 2331011,
+      "etag": "\"1ff2cdca972df05b8e6cc86756cab48e\"",
+      "seconds": 145.26,
+      "bitrate": 128000,
+      "timing_sha256": "7903e14eaea45596585ac97c6009951ec294216766514b625c17c9e77d19791a",
+      "timing_bytes": 6661,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8928571428571429,
+        "control": 0.4861111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=219",
+      "verified_utc": "2026-10-26T23:16:36.892019+00:00"
+    },
+    "82": {
+      "sha256": "d2ce9c5e08237e856fd9512e592aaf06da3a88c7521964770ac800754ed70894",
+      "bytes": 2011386,
+      "etag": "\"679dafdcc040075f9d24af273798e7e8\"",
+      "seconds": 125.283256,
+      "bitrate": 128000,
+      "timing_sha256": "51da7215a3ce98d8766268566b8ea2caad96b4073232f02e6674a3488e6baa5c",
+      "timing_bytes": 4459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=219",
+      "verified_utc": "2026-10-26T23:16:38.006730+00:00"
+    },
+    "83": {
+      "sha256": "6d3f9ebcc98dc48bc5c8bf41a0e0902222d1418263aeb921067e6d9e2f082362",
+      "bytes": 4130441,
+      "etag": "\"474f000bc3611cc2e7b301aeac5d5279\"",
+      "seconds": 257.724,
+      "bitrate": 128000,
+      "timing_sha256": "95c4b8ed978d95d214b050d33b24ec8bd319eaa0a0dea32e50f4e409feea5d75",
+      "timing_bytes": 8283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9428571428571428,
+        "control": 0.2552521008403361,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=219",
+      "verified_utc": "2026-10-26T23:16:39.337390+00:00"
+    },
+    "84": {
+      "sha256": "10d0a9810d44c8a113bc607d3cee70b0d8655b815f965851c1e31100998edf9d",
+      "bytes": 2359815,
+      "etag": "\"d0803c326f727bb7d5f1b916ae0546ad\"",
+      "seconds": 147.06,
+      "bitrate": 128000,
+      "timing_sha256": "fcf15625cba6e6359670b2dfc3cb9ff770f4798e8b8f758735219a06655f0fe2",
+      "timing_bytes": 5759,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.7916666666666666,
+        "control": 0.3854166666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=219",
+      "verified_utc": "2026-10-26T23:16:40.498214+00:00"
+    },
+    "85": {
+      "sha256": "11e18e2a5472503fed016536a095a9b13c963ca16a26291ec9592febcbecc4d2",
+      "bytes": 2419136,
+      "etag": "\"a15b83478cbd8849ca3dbdb1235ca950\"",
+      "seconds": 150.768,
+      "bitrate": 128000,
+      "timing_sha256": "6892f91193d8f36e3f233617060f7c81c66ad5d7531ca9b2911e4c08fe433c72",
+      "timing_bytes": 5173,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.2654761904761905,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=219",
+      "verified_utc": "2026-10-26T23:16:41.620292+00:00"
+    },
+    "86": {
+      "sha256": "c0ab17b835e539394a981bc7a15c58f576c510ef287ef69ab75f9f4dd602ea11",
+      "bytes": 1459520,
+      "etag": "\"1ed3104480bef35e83898782c48b700a\"",
+      "seconds": 90.792,
+      "bitrate": 128000,
+      "timing_sha256": "46dbc2ad51504ba36cdc81d81e0d0279ce967ad389d0abe9590c35e9a64ef1c0",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.9375,
+        "control": 0.4770833333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=219",
+      "verified_utc": "2026-10-26T23:16:42.682892+00:00"
+    },
+    "87": {
+      "sha256": "fa8e2aced44e31a7c4ec999d35fc15b9ecebb4c5ae8a08ab9f31fdc1fb392f09",
+      "bytes": 1519423,
+      "etag": "\"4bf35dd016d2d666a59571ec9b9863a0\"",
+      "seconds": 94.536,
+      "bitrate": 128000,
+      "timing_sha256": "b1cbcdb85f4a41720ddf11a0a25c8955f58cc8fdfb2d7d4a75a218b6a0103347",
+      "timing_bytes": 4228,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.5,
+        "control": 0.4199346405228758,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=219",
+      "verified_utc": "2026-10-26T23:16:43.767296+00:00"
+    },
+    "88": {
+      "sha256": "3c9c3d6ffc7b2a7031549df0b42e105595d44c6d772518e8d79527fcd3032264",
+      "bytes": 1844870,
+      "etag": "\"98a280abb514507cd59973127665e95c\"",
+      "seconds": 114.876,
+      "bitrate": 128000,
+      "timing_sha256": "8cd4bebdb4207cfcd0b5308941ab15127823d69be660c422d74d614754a41194",
+      "timing_bytes": 5946,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.92,
+        "control": 0.5608333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=219",
+      "verified_utc": "2026-10-26T23:16:44.837304+00:00"
+    },
+    "89": {
+      "sha256": "e8fdd517137ebae920f3d43652b988e8cfabe47fe1e1325ff6e498bdf2f28381",
+      "bytes": 3094781,
+      "etag": "\"d97ef46578df7e5920f9ecdef0e953e4\"",
+      "seconds": 192.996,
+      "bitrate": 128000,
+      "timing_sha256": "00e3f867ffe30a546c29224af67b1c0338302c2afee544e16b5f2816e93a1a1a",
+      "timing_bytes": 7037,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.896551724137931,
+        "control": 0.40244708994708994,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=219",
+      "verified_utc": "2026-10-26T23:16:46.114207+00:00"
+    },
+    "90": {
+      "sha256": "3096fb5aed8a8256a1985db158a5302484ce7af0342b75d1bc4d61c4c94d3691",
+      "bytes": 1658238,
+      "etag": "\"97241ba235894bb7d78670dd3f2a3817\"",
+      "seconds": 103.212,
+      "bitrate": 128000,
+      "timing_sha256": "78aa44a50a8417efff44bf966a1a31594eb99358e7367fe78b6ec8f5653fbf49",
+      "timing_bytes": 4543,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.4064327485380117,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=219",
+      "verified_utc": "2026-10-26T23:16:47.199535+00:00"
+    },
+    "91": {
+      "sha256": "27cd4dbe065da93d30ebbfaf1f69fa6cf93246b82041456d63e3a9d2f23eab2b",
+      "bytes": 1275775,
+      "etag": "\"f6f6ea241d4e6b3f3e926e566bf9373d\"",
+      "seconds": 79.308,
+      "bitrate": 128000,
+      "timing_sha256": "d32fbb4adcb6564fe9fa8265bf90fa64ff2bfa1c5909382501c98928ea7ed2ca",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.7142857142857143,
+        "control": 0.3585164835164835,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=219",
+      "verified_utc": "2026-10-26T23:16:48.216564+00:00"
+    },
+    "92": {
+      "sha256": "db5b5f5c7ded9bf763facadfaba00533267cc725fe871da633dc5dbad7d7c217",
+      "bytes": 1666301,
+      "etag": "\"ad7663c073e6275fea02d4ac4b4f3ded\"",
+      "seconds": 103.716,
+      "bitrate": 128000,
+      "timing_sha256": "f0b48df6fa88d4a6fe07613ea10322e43ce3e5203305e00111b0436fbaec71ce",
+      "timing_bytes": 4705,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.25,
+        "control": 0.29934210526315785,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=219",
+      "verified_utc": "2026-10-26T23:16:49.282753+00:00"
+    },
+    "93": {
+      "sha256": "517333270247746d44a1eba0108436e1ad071bf3315c8432f9e57e75ea310e24",
+      "bytes": 976829,
+      "etag": "\"a6f109d4aaf6fe40921617459742b878\"",
+      "seconds": 60.624,
+      "bitrate": 128000,
+      "timing_sha256": "8a68970518a5a0b8cf1308a4df0419f08391847df3b18f90d66af7c9a56c6759",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.7,
+        "control": 0.3138888888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=219",
+      "verified_utc": "2026-10-26T23:16:50.245754+00:00"
+    },
+    "94": {
+      "sha256": "cbe845957805b34561d8950d50721d7aa0940a7aaaf8dc6866302bfcfe8532de",
+      "bytes": 590911,
+      "etag": "\"2d212d2a3f307f1468734dbe16440a34\"",
+      "seconds": 36.504,
+      "bitrate": 128000,
+      "timing_sha256": "0a8a0c407769f7db856789d65a976e42831e18bb467f397645eb6f0227c81e9b",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.49642857142857144,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=219",
+      "verified_utc": "2026-10-26T23:16:51.182938+00:00"
+    },
+    "95": {
+      "sha256": "7e80e463b88d4bf708e784263dd5d7dece0af1bb8973b8a7b20817403c4abda7",
+      "bytes": 1040188,
+      "etag": "\"cfa628264c5fe8d3b9c64bb9f6745076\"",
+      "seconds": 64.584,
+      "bitrate": 128000,
+      "timing_sha256": "9da664860f550145b7921e4f6138f97a02919c32c883a642b9596f08355f9cb1",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.3392857142857143,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=219",
+      "verified_utc": "2026-10-26T23:16:52.174567+00:00"
+    },
+    "96": {
+      "sha256": "61c7c8743d691f3a368e8507a7cc4f509dbebc500c4197b5a4c987fd0173856d",
+      "bytes": 1553406,
+      "etag": "\"ccc3d1912a2af1c4b58da9421acb9cca\"",
+      "seconds": 96.66,
+      "bitrate": 128000,
+      "timing_sha256": "04609a9105bb1e9f6ab8c692dc1a67fa217c88987a16b7e1e023fd4ad1541db5",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.43709150326797386,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=219",
+      "verified_utc": "2026-10-26T23:16:53.239921+00:00"
+    },
+    "97": {
+      "sha256": "d737dc1a4286445a31f9e078df482c6fabe490e20bcdcb59ecea73b9950dd096",
+      "bytes": 654269,
+      "etag": "\"de493d9c492ab701a2a655cf09b82948\"",
+      "seconds": 40.464,
+      "bitrate": 128000,
+      "timing_sha256": "ca5567673f83153489d34cbad53689f2501a79c8e103f5d160f6207ca8bb67f0",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.22916666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=219",
+      "verified_utc": "2026-10-26T23:16:54.188566+00:00"
+    },
+    "98": {
+      "sha256": "2d4ed2c8860d269d8418b1b769f2cd40ee02cb6cb97b7e5eaf87b591730f9d0a",
+      "bytes": 1960067,
+      "etag": "\"a0c0c67a43fd33dd52fe11ce85fb7225\"",
+      "seconds": 122.076,
+      "bitrate": 128000,
+      "timing_sha256": "e61bb2389fed4e4f5630fad468651135610315eedb8bb9f3c00b09f41c75286a",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=219",
+      "verified_utc": "2026-10-26T23:16:55.271422+00:00"
+    },
+    "99": {
+      "sha256": "eaa7cb25b968c6ed2085f91d6f3d83961f3a5faf899099d67b3762716968c755",
+      "bytes": 897925,
+      "etag": "\"962e14643d652f3633e40e0877073d23\"",
+      "seconds": 55.692,
+      "bitrate": 128000,
+      "timing_sha256": "576b67a01f27ae695802431891bc958c6d21bf5a36175cf5b001eeeff3bccb7c",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6071428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=219",
+      "verified_utc": "2026-10-26T23:16:56.249309+00:00"
+    },
+    "100": {
+      "sha256": "da37983735edf4e6f65a54bab804cc507303bb2d8731b3ac347631b2c65e7556",
+      "bytes": 977414,
+      "etag": "\"b6ac1ae3eb85c69e971121495d5c4475\"",
+      "seconds": 60.66,
+      "bitrate": 128000,
+      "timing_sha256": "d077c53c45ad1d6f70029cd802e81ee78a72131e559bfb87e97c091b05b69a41",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.3111111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=219",
+      "verified_utc": "2026-10-26T23:16:57.228733+00:00"
+    },
+    "101": {
+      "sha256": "9faa6b9491b2b6f7d7e5e9ec4677c70181c3f12ae0517be86c4a8a968982b418",
+      "bytes": 784452,
+      "etag": "\"d416c69916af4799c72304851f4adf7e\"",
+      "seconds": 48.6,
+      "bitrate": 128000,
+      "timing_sha256": "29d9a2f5505e18233c4c272f4e5d00e08726dec6d4f89f6fa7661e154ad727c4",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.3923611111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=219",
+      "verified_utc": "2026-10-26T23:16:58.182902+00:00"
+    },
+    "102": {
+      "sha256": "42f913f8f4af807fa052f4cbb822e6ea26494f3d68ffbbcd2310e5faa20b9eb2",
+      "bytes": 681925,
+      "etag": "\"e09ccc73138343f7b4ab75159cbf005c\"",
+      "seconds": 42.192,
+      "bitrate": 128000,
+      "timing_sha256": "2dea8adfc7d1db26f0ed64a181a62eaa30449750901807e1286fe137a70d36c4",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.47619047619047616,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=219",
+      "verified_utc": "2026-10-26T23:16:59.119554+00:00"
+    },
+    "103": {
+      "sha256": "7eba31fc4b0929ffc97b188d57090f5b362b97659b41e811acebb49e05b90402",
+      "bytes": 359933,
+      "etag": "\"03eb4c61ebbdefaaa36d8318786405fa\"",
+      "seconds": 22.068,
+      "bitrate": 128000,
+      "timing_sha256": "55746579aa43787ff29ad2800bb32eeb4929e028203273988ebeb45ff6139e9b",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=219",
+      "verified_utc": "2026-10-26T23:17:00.022641+00:00"
+    },
+    "104": {
+      "sha256": "fa5d166500fa7cd3fbd6342529e8cdce31b8e2b192760819653012be8d62469f",
+      "bytes": 759106,
+      "etag": "\"5fbadcd4c6ee21a84050ddc339b62180\"",
+      "seconds": 47.016,
+      "bitrate": 128000,
+      "timing_sha256": "47948b2b2bd54604b0a2f137b66a64b6b7c7c2bb742e7ccd9cc9b59f776e5c41",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.5625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=219",
+      "verified_utc": "2026-10-26T23:17:00.978867+00:00"
+    },
+    "105": {
+      "sha256": "f307dfaf2b70a86ba6aa6b5024c10be84d2e2b47ce2fe8eccb83c3b04f33761c",
+      "bytes": 590908,
+      "etag": "\"f4aabe8d9ebb935382806e63b47a2771\"",
+      "seconds": 36.504,
+      "bitrate": 128000,
+      "timing_sha256": "e19105e191e620d44450ffca2b21474aae9444b63ca9b45e1386c44864e5054f",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=219",
+      "verified_utc": "2026-10-26T23:17:01.921528+00:00"
+    },
+    "106": {
+      "sha256": "d5dc63864206457a2c0bad05a70397047f963188f98184684013ceecf5fd39f8",
+      "bytes": 523515,
+      "etag": "\"c88591057d6109f9e739cc8a0eb23763\"",
+      "seconds": 32.292,
+      "bitrate": 128000,
+      "timing_sha256": "9e215ae3473a3fdcca51e38a587bc8303d9422546b8c68937e7444b8de67da1e",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=219",
+      "verified_utc": "2026-10-26T23:17:02.962685+00:00"
+    },
+    "107": {
+      "sha256": "4a31903e40459dae78c8215175a07e9bfd21bdafa867fc81824b982223326271",
+      "bytes": 635266,
+      "etag": "\"9f569cc92cf78fee5b1a837dcd4a3541\"",
+      "seconds": 39.276,
+      "bitrate": 128000,
+      "timing_sha256": "ebacde5183ef7d41ede49ef1094d43ac0c8a8dd741d927d4920f23111967b201",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.4916666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=219",
+      "verified_utc": "2026-10-26T23:17:03.895865+00:00"
+    },
+    "108": {
+      "sha256": "250a7902c42ea104dc374f97fe66dbaf3a9f74df53980b0601f359009bf20b43",
+      "bytes": 290818,
+      "etag": "\"ec698f12cba7984837881fbbb4e962d5\"",
+      "seconds": 17.748,
+      "bitrate": 128000,
+      "timing_sha256": "2f39de6460bfa6b4d475e7b962d72f8d1a2dc38e9d6df865443dad2649ba74dc",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=219",
+      "verified_utc": "2026-10-26T23:17:04.829894+00:00"
+    },
+    "109": {
+      "sha256": "28a432aadba5ee56213e2a8b4af179975e90f119d94de2513e259eabf90e512b",
+      "bytes": 696902,
+      "etag": "\"db11a9370edebc73255d20868aa80bf1\"",
+      "seconds": 43.128,
+      "bitrate": 128000,
+      "timing_sha256": "792cbfdfee34c18d15034eb20835db107d992f671617714d6b8d1985eab59709",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.3375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=219",
+      "verified_utc": "2026-10-26T23:17:05.777446+00:00"
+    },
+    "110": {
+      "sha256": "73e1f39dfdb65041d0b5ba54987d27069b73b934b5ce876d32304ab375b6afdd",
+      "bytes": 457853,
+      "etag": "\"bd105046cfca4dbcb02a50ec7cdbbe8f\"",
+      "seconds": 28.188,
+      "bitrate": 128000,
+      "timing_sha256": "18c085fa3854d853a688e4225f59cf040c77678e020296237ef67141469d4b54",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=219",
+      "verified_utc": "2026-10-26T23:17:06.673427+00:00"
+    },
+    "111": {
+      "sha256": "b35ca80158abebbdd4428d136d43c6f2a15a8d64f3d0006d33d9b71ceb7371c1",
+      "bytes": 530430,
+      "etag": "\"09ae7c51eccc8497887217f485d6b17c\"",
+      "seconds": 32.724,
+      "bitrate": 128000,
+      "timing_sha256": "a4bcf6b45946a8a8ac1debda7ae2d318fc96040b9a4d2460a157a53aa1b5412e",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=219",
+      "verified_utc": "2026-10-26T23:17:07.606068+00:00"
+    },
+    "112": {
+      "sha256": "018cc6d77a59fddc85c42cd4cc30edf12b6af5cb75af52414e64b94505659077",
+      "bytes": 304067,
+      "etag": "\"35bcfb338f76e72fe10a1f1d6a494743\"",
+      "seconds": 18.576,
+      "bitrate": 128000,
+      "timing_sha256": "663fcc4bde7218e73469a9649c5f6f88ed2723b137f633163f69fc18e9a3757f",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=219",
+      "verified_utc": "2026-10-26T23:17:08.511589+00:00"
+    },
+    "113": {
+      "sha256": "f241789be40eb90d66289e2ee4cabad4a10a25aebd9e8a46eea18d858ed785bf",
+      "bytes": 446910,
+      "etag": "\"a81fa93cd64bca662d139a520fb045dc\"",
+      "seconds": 27.504,
+      "bitrate": 128000,
+      "timing_sha256": "e9f3bffba0e2e86d11db7d63f7f5262586036eca3b298c43b2ca1e530dca08ee",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=219",
+      "verified_utc": "2026-10-26T23:17:09.416188+00:00"
+    },
+    "114": {
+      "sha256": "2f1ee0485e4b07b9c5d501a3106230e0060e6330e8129ddd81ef4b7b4eced937",
+      "bytes": 631228,
+      "etag": "\"36985f72ac033c10ea69376a9d7fc1bd\"",
+      "seconds": 39.024,
+      "bitrate": 128000,
+      "timing_sha256": "984c22334f9fbed383f73d47bf4965aaa2f474eabae989ad0a5f84dcfe60b2cc",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=219",
+      "verified_utc": "2026-10-26T23:17:10.374439+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

@@ -1,0 +1,177 @@
+# Quran app: Kotlin Multiplatform + Compose Multiplatform (Android + iOS), developed on Linux and macOS.
+#
+# Rules this file follows:
+#  * Git uses the LAST matching rule. The re-includes (!) in sections 1, 3 and 8 must stay below
+#    the rules they override.
+#  * No blanket rules for *.jar, *.zip, *.json, *.xml, *.txt, *.db, *.sqlite, lib/ or generated/.
+#    They would hide gradle-wrapper.jar or, far worse, the Quran text and translation assets.
+#    THE QURAN ASSETS ARE ALWAYS TRACKED: never add a rule that can match them, see
+#    Project_Manag/Docs/Decisions/quran_Text_Boundary.md.
+
+
+# -----------------------------------------------------------------------------
+# 1. doc-start convention and agent tooling
+# -----------------------------------------------------------------------------
+# The exact lines Repos/, Scratch/, .impeccable/, .playwright* and **/skills/impeccable/scripts/bin/ are what the
+# doc-start bootstrap script looks for, so it adds no duplicates (skill page: doc-start, References/gitignore.md).
+Repos/
+Scratch/
+# Paid timing experiments and byte-identical review inputs persist independently of Scratch cleanup.
+# Untrusted model output is never part of the app's verified Quran assets or public source.
+/Local_Data/Audio_Timing/
+# Ordinary-text speech experiments retain private model outputs independently of Scratch.
+/Local_Data/Speech/
+# Isolated worktrees can reuse these root folders through symlinks instead of duplicate copies.
+/Repos
+/Scratch
+# doc-start also installs a TRACKED helper at Code/Development/Scratch/clean.sh. The unanchored
+# "Scratch/" above would hide it, so that one directory is re-included. Only the root Scratch/ stays ignored.
+!/Code/Development/Scratch/
+
+# Pictures are never committed (owner, 2026-10-30): screenshots and design pictures live in Scratch, assets in ../02_Quran_Assets. The logo, icons and pictures of the app itself sit outside Project_Manag/Docs and stay tracked. This also stops a script that draws a picture next to its page from committing it.
+Project_Manag/Docs/**/*.png
+Project_Manag/Docs/**/*.webp
+Project_Manag/Docs/**/*.jpg
+Project_Manag/Docs/**/*.jpeg
+
+# Per-machine agent state. .agents/, .claude/skills (a symlink to ../.agents/skills), AGENTS.md
+# and skills-lock.json stay tracked.
+**/.claude/settings.local.json
+.claude/worktrees/
+AGENTS.local.md
+
+# Per-machine working folders of the agent tools: impeccable (surface briefs, mock-ups, notes, local config) and playwright-cli (console logs, snapshots).
+.impeccable/
+.playwright*
+# The impeccable skill downloads its own program (about 20 MB) into scripts/bin of its skill folder on first run. It is a download and never part of our history (owner, 2026-10-21: we do not track huge files).
+**/skills/impeccable/scripts/bin/
+
+# Local secrets used by repo tooling (dotenv, fnox, age). Encrypted *.age files and examples stay tracked.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.secrets.toml
+fnox.local.toml
+# The repository is public (owner, 2026-12-11): encrypted logins stay on this machine, outside git.
+/Code/Secrets/
+# The ci-cd skill copy carries the CI platform's encrypted secrets; the platform keeps its own copy.
+.agents/skills/ci-cd/Platform/Secrets/fnox.toml
+
+
+# -----------------------------------------------------------------------------
+# 2. Secrets and signing material (never commit)
+# -----------------------------------------------------------------------------
+# Android signing
+*.jks
+*.keystore
+keystore.properties
+key.properties
+# Firebase / Google services
+google-services.json
+GoogleService-Info.plist
+secrets.properties
+# Store and CI service-account keys
+*service-account*.json
+# Apple signing and API keys
+*.p8
+*.p12
+*.mobileprovision
+*.provisionprofile
+
+
+# -----------------------------------------------------------------------------
+# 3. Gradle and Kotlin build output
+# -----------------------------------------------------------------------------
+.gradle/
+build/
+# A Kotlin package named "build" under src/ is source, not output
+!**/src/**/build/
+# Kotlin Gradle plugin data. The Kotlin docs say: do not commit the .kotlin directory.
+.kotlin/
+# Machine-specific SDK path written by Android Studio and by us
+local.properties
+# Generated Compose resource accessors live under <module>/build/ and are covered by build/.
+# The source folders <module>/src/*/composeResources/ stay tracked.
+
+
+# -----------------------------------------------------------------------------
+# 4. Android
+# -----------------------------------------------------------------------------
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+output-metadata.json
+# Profiling dumps and JVM crash logs
+*.hprof
+hs_err_pid*
+replay_pid*
+*.log
+
+
+# -----------------------------------------------------------------------------
+# 5. iOS and Xcode (edited on a Mac, but the files appear on every host)
+# -----------------------------------------------------------------------------
+# Per-user Xcode state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+**/xcshareddata/WorkspaceSettings.xcsettings
+# Archives and debug symbols
+*.ipa
+*.xcarchive
+*.dSYM
+*.dSYM.zip
+.build/
+Pods/
+# iosApp/Configuration/Config.xcconfig stays TRACKED with an empty TEAM_ID. A developer who needs a
+# personal override can use this untracked file.
+Config.local.xcconfig
+
+
+# -----------------------------------------------------------------------------
+# 6. IDEs and editors
+# -----------------------------------------------------------------------------
+# Everything Android Studio and IntelliJ write to .idea/ is per-user or regenerated by the Gradle import.
+# Share run configurations through a tracked top-level .run/ folder and code style through .editorconfig.
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.fleet/
+.vscode/
+*.swp
+*.swo
+
+
+# -----------------------------------------------------------------------------
+# 7. Operating-system junk
+# -----------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+__MACOSX/
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+nohup.out
+
+
+# Python bytecode of the helper scripts in .agents/skills/app-skills/Code (they import machine.py and adb_tools.py)
+__pycache__/
+
+# -----------------------------------------------------------------------------
+# 8. Safety net: these stay tracked (KEEP LAST)
+# -----------------------------------------------------------------------------
+# A pasted "*.jar" rule would hide the Gradle wrapper and the build could not start on a fresh clone.
+!gradle-wrapper.jar
+!gradle-wrapper.properties

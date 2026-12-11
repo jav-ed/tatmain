@@ -1,0 +1,2177 @@
+{
+  "source": {
+    "person_id": 87,
+    "id": "mp3quran.87",
+    "name": "Nabil Al Rifay",
+    "moshaf_id": 87,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/",
+    "timing_id": 87,
+    "folder": "mp3quran-87"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "e264298404b59622c77d8bd4985a6fa5d3939c1f15655e91cd1335f86fa6cf06",
+      "bytes": 782146,
+      "etag": "\"e70ea32d6027cb9113994df0690c8449\"",
+      "seconds": 38.7657,
+      "bitrate": 160000,
+      "timing_sha256": "6a2eaa41e6c9e56e4b317e5758efa78f05e8504ed41cb65c1c25ec41f36a7e69",
+      "timing_bytes": 1591,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.6375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=87",
+      "verified_utc": "2026-10-26T21:26:29.780207+00:00"
+    },
+    "2": {
+      "sha256": "bf4d513ab8836d40bdc5aebb330f36f1d96e3d1470be0dc71dc478f6d6617a2b",
+      "bytes": 167045891,
+      "etag": "\"90e8965d1c91de8258e46b810a50ff65\"",
+      "seconds": 6959.960792,
+      "bitrate": 192000,
+      "timing_sha256": "a9320400320c6f31f499a7f4c9df473fd82ca9586127eb2816fd95957108a4b7",
+      "timing_bytes": 72051,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.8736842105263158,
+        "control": 0.0729058561897702,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=87",
+      "verified_utc": "2026-10-26T21:26:52.277632+00:00"
+    },
+    "3": {
+      "sha256": "83e15f299b877764d1129ae53f291681bd71751fd49fcfaade8a52ffb90c923f",
+      "bytes": 83402226,
+      "etag": "\"562fcde28fa93f8b1e701a1978694e77\"",
+      "seconds": 4169.7698,
+      "bitrate": 160000,
+      "timing_sha256": "3bf6d830d483876dbb6207a0735bcb3239e062263441d73754f412b1d6128770",
+      "timing_bytes": 50216,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.3894472361809045,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=87",
+      "verified_utc": "2026-10-26T21:27:04.575045+00:00"
+    },
+    "4": {
+      "sha256": "efdf2136a384bc56a1803d8270cf49428e23d987e4727610511bfdb048c524c2",
+      "bytes": 87223418,
+      "etag": "\"54ea4a0b1a54bdd6846ac705d816a5f7\"",
+      "seconds": 4360.8294,
+      "bitrate": 160000,
+      "timing_sha256": "38149ecfc9720c2361f942173c7abc1ce0b384138e0b1238d8c480f32dccd2ed",
+      "timing_bytes": 44343,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9885714285714285,
+        "control": 0.28,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=87",
+      "verified_utc": "2026-10-26T21:27:16.311102+00:00"
+    },
+    "5": {
+      "sha256": "6ee315c56a4b8e0d57e7f0d954820bf9fb30be46a27ffdeeed888b443fccd453",
+      "bytes": 67536497,
+      "etag": "\"c94a8f5bf941b05f51cce7fc14568404\"",
+      "seconds": 3376.483256,
+      "bitrate": 160000,
+      "timing_sha256": "42c76192878fb0d7fd0cf75c50ae3a6c947ca4dfbce839319a8ecaf092992fe7",
+      "timing_bytes": 30277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9915966386554622,
+        "control": 0.3088235294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=87",
+      "verified_utc": "2026-10-26T21:27:27.009970+00:00"
+    },
+    "6": {
+      "sha256": "52e7746d5073c4e985e9a099280118dce181427c2878afaead1f25ebbf6c82e4",
+      "bytes": 73618324,
+      "etag": "\"d3b2a2763eda11a53a3b8b287ee470ae\"",
+      "seconds": 3680.5747,
+      "bitrate": 160000,
+      "timing_sha256": "6d722d1d9de9ad3762093c4b410ade3eb1d10dacf9cb7e46c42a11985575aab2",
+      "timing_bytes": 41498,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9939024390243902,
+        "control": 0.3414634146341463,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=87",
+      "verified_utc": "2026-10-26T21:27:37.308194+00:00"
+    },
+    "7": {
+      "sha256": "b44a00cd8f2cad2dbda1357d51228ceef88eda3d5cd421c84dd8da4af9174821",
+      "bytes": 75285981,
+      "etag": "\"316f2c2d566482310ee6ef3164ca584b\"",
+      "seconds": 3763.957556,
+      "bitrate": 160000,
+      "timing_sha256": "9831d49e7d0828e622204e8122ced3059df9fad4ce0bcc2fcd4ca3861494f316",
+      "timing_bytes": 51391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 1.0,
+        "control": 0.3365853658536585,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=87",
+      "verified_utc": "2026-10-26T21:27:47.719036+00:00"
+    },
+    "8": {
+      "sha256": "8801b345b449e798ac199663dfc125d7df96019080ccdfa387e369d6eb54af12",
+      "bytes": 26728006,
+      "etag": "\"489cfadc4bf589431cfe3dd5200a3b1f\"",
+      "seconds": 1336.0588,
+      "bitrate": 160000,
+      "timing_sha256": "e6732a12a789b41476584e2be3335bf674ebc7294a5c1539a0b769eb8799ce73",
+      "timing_bytes": 19022,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.35135135135135137,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=87",
+      "verified_utc": "2026-10-26T21:27:51.889872+00:00"
+    },
+    "9": {
+      "sha256": "6aa8d0bde4bfba9ef05bb20cfbeffea8b8eb8d667be0cf53358d4aa076c540c2",
+      "bytes": 53630472,
+      "etag": "\"2e604880148461ae9d662498e0a32d41\"",
+      "seconds": 2681.182056,
+      "bitrate": 160000,
+      "timing_sha256": "c367746faa0ffd6a1501b3c13bf1e5c7ecdefaba245d7a60cc976a26d0a8760a",
+      "timing_bytes": 32542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.9921875,
+        "control": 0.28515625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=87",
+      "verified_utc": "2026-10-26T21:28:00.520667+00:00"
+    },
+    "10": {
+      "sha256": "581dfc9ab755ac72422ba76666b21253d049f98799e73e5219a4741d207c3c12",
+      "bytes": 38338386,
+      "etag": "\"9f0468fb0271cbee58dac075147dd43f\"",
+      "seconds": 1916.577956,
+      "bitrate": 160000,
+      "timing_sha256": "931fb81e88a3c8157ff4e278c2e5f25f00988a96d762ec607cf414430a3fcd4c",
+      "timing_bytes": 27232,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.4189814814814815,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=87",
+      "verified_utc": "2026-10-26T21:28:06.254451+00:00"
+    },
+    "11": {
+      "sha256": "dc45ba5927fb090f2597d698b1fc180b5d10b319046eeb6f793174358e0e2189",
+      "bytes": 38126793,
+      "etag": "\"e9a69dfee5e40d0e667bf39f4c81006e\"",
+      "seconds": 1905.998356,
+      "bitrate": 160000,
+      "timing_sha256": "57e37f96c59247ae1533e50d4e2aa283577d8bb0de37d239ec847e734614b517",
+      "timing_bytes": 30672,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.31557377049180324,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=87",
+      "verified_utc": "2026-10-26T21:28:12.094105+00:00"
+    },
+    "12": {
+      "sha256": "6b00b9a373798703af0b728d1ab44c2f23b9385d883672fd35df351e403c50ad",
+      "bytes": 38097015,
+      "etag": "\"9a8ba3564fc0e80929f227a9db570429\"",
+      "seconds": 1904.5094,
+      "bitrate": 160000,
+      "timing_sha256": "366b7650edfee49768e7c7ecf54445aa794b06863116d43876ce3df74c3d29fb",
+      "timing_bytes": 27770,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.3159090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=87",
+      "verified_utc": "2026-10-26T21:29:03.634927+00:00"
+    },
+    "13": {
+      "sha256": "b24d7619d5279c31c63f81841db03aadd5ab8a84cce75d29a5c7c6b5ac65224e",
+      "bytes": 18124315,
+      "etag": "\"5067eecd59018ea129cd612e3a28b214\"",
+      "seconds": 905.8743,
+      "bitrate": 160000,
+      "timing_sha256": "1c2fc3bb5edd6a38cf779aa5ad183aa53b78bb1cfc8e5a4da916596c6404fd86",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.5238095238095238,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=87",
+      "verified_utc": "2026-10-26T21:29:09.743181+00:00"
+    },
+    "14": {
+      "sha256": "f51d8b645986e6afb5a1596c738311987158477f7419446c008ae4d51f3a1214",
+      "bytes": 18065800,
+      "etag": "\"19f93671efbee338a0da72154adbe370\"",
+      "seconds": 902.948556,
+      "bitrate": 160000,
+      "timing_sha256": "9530020c5104d1917b0af3d887dec9bd96f91fa6f7d5c6cc3414dc6561c2b70a",
+      "timing_bytes": 13139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.47058823529411764,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=87",
+      "verified_utc": "2026-10-26T21:29:15.157054+00:00"
+    },
+    "15": {
+      "sha256": "b0eabc3eebf783311877bd70d4e29b27cedbb71c4d0fe141c5b26e095d3d4839",
+      "bytes": 14741980,
+      "etag": "\"206949284f6190c150a91d416f1ebe46\"",
+      "seconds": 736.757556,
+      "bitrate": 160000,
+      "timing_sha256": "cbb3a783d6f2f81bc7a9db501e90deb142fc4bee136c304accac9f4c0690ee1d",
+      "timing_bytes": 23993,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9693877551020408,
+        "control": 0.40705869976856723,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=87",
+      "verified_utc": "2026-10-26T21:29:19.174983+00:00"
+    },
+    "16": {
+      "sha256": "b1de37c9ac5a8f6bb8e73fd0e8e3cfd53c0801a74ac7a2ebef70ca93528c4b75",
+      "bytes": 39611074,
+      "etag": "\"90f4e7ee64b55cea92833b9a0f079f79\"",
+      "seconds": 1980.212256,
+      "bitrate": 160000,
+      "timing_sha256": "bea96cdab002b696dd672676fb883c7ce0cf14fb0a22846643fcde5e80245993",
+      "timing_bytes": 31827,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.27755905511811024,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=87",
+      "verified_utc": "2026-10-26T21:29:25.206819+00:00"
+    },
+    "17": {
+      "sha256": "9363061884ad69138f08b109e393ebdf43254ba6884dc8b3b327fc8f45bf4787",
+      "bytes": 32600854,
+      "etag": "\"e9a2c4791e717f399130161674c81ed3\"",
+      "seconds": 1629.701256,
+      "bitrate": 160000,
+      "timing_sha256": "ddcb6a08d2c55a706a041e92c97c4b0cecca060fe22176da639b46a6b52588f6",
+      "timing_bytes": 27944,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.3386363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=87",
+      "verified_utc": "2026-10-26T21:29:30.554650+00:00"
+    },
+    "18": {
+      "sha256": "d3c405665413e8c7b1c16e26351a6deb70805811d1331a3c856a76e1c9faf589",
+      "bytes": 33540217,
+      "etag": "\"d57d3291fd3d4efa34aef9fb9dd882c7\"",
+      "seconds": 1676.6694,
+      "bitrate": 160000,
+      "timing_sha256": "5a2fdcaccd0f23dd38e30b7fcf77a3af7bd2274dec499c60b0d79c04ad4d3db0",
+      "timing_bytes": 27526,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.981651376146789,
+        "control": 0.34403669724770647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=87",
+      "verified_utc": "2026-10-26T21:29:36.330958+00:00"
+    },
+    "19": {
+      "sha256": "69079c23e1ca21c087a267f9fe2b308379a75fd3c0a6a0664ed27bd6141de233",
+      "bytes": 20846273,
+      "etag": "\"825a9006dbb65177e4da94a21126ff38\"",
+      "seconds": 1041.972256,
+      "bitrate": 160000,
+      "timing_sha256": "2b0e03ff8e46a0a3c4aa2fbbb2ea18655aabcffb7175bb2e40347d7f4547ecf8",
+      "timing_bytes": 24404,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 1.0,
+        "control": 0.36082474226804123,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=87",
+      "verified_utc": "2026-10-26T21:29:39.840612+00:00"
+    },
+    "20": {
+      "sha256": "f428b0b88b483415022b916a22cdaa8af8149a26bba9291c6a5552dd0bfbf6a6",
+      "bytes": 28260346,
+      "etag": "\"189e534621feb142f273c9e659d32c78\"",
+      "seconds": 1412.6759,
+      "bitrate": 160000,
+      "timing_sha256": "5691696f1ab7b016c5f693d112beabb96ac4457e1db3ab5cc38beb6e04a106ad",
+      "timing_bytes": 33280,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9776119402985075,
+        "control": 0.5093704410279429,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=87",
+      "verified_utc": "2026-10-26T21:29:44.315284+00:00"
+    },
+    "21": {
+      "sha256": "fcf25d3ce83753eb2f2db8e8ccd630790706ef2d61be81aa16399e74e3522640",
+      "bytes": 27937477,
+      "etag": "\"e4fba311adb0c2044cdeb9954aefd6c6\"",
+      "seconds": 1396.532256,
+      "bitrate": 160000,
+      "timing_sha256": "9dfe324c79c2f5ebc8eefefb33fb0230ce59fd1bf2dec324e3cd6f9cf6bbb354",
+      "timing_bytes": 27800,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.4954954954954955,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=87",
+      "verified_utc": "2026-10-26T21:29:48.967866+00:00"
+    },
+    "22": {
+      "sha256": "a866451f6aec138f3a588fb4c821416016487f5e5e3d11a403b89e937e8c4419",
+      "bytes": 27670503,
+      "etag": "\"c3b78a2571567ceac9599160ec7de1ff\"",
+      "seconds": 1383.1837,
+      "bitrate": 160000,
+      "timing_sha256": "586211be81981dad4be68664914d346524b3ab4090589d5a66d72ac9ec4c5b1e",
+      "timing_bytes": 19458,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.5324675324675324,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=87",
+      "verified_utc": "2026-10-26T21:29:53.433414+00:00"
+    },
+    "23": {
+      "sha256": "3ac0568b933b1ae1e3f33c55b65a92b3f16e573cf42bfa6d4ee79bee3ab39736",
+      "bytes": 24208760,
+      "etag": "\"150ce3f41db12f63ed81fff45157ddab\"",
+      "seconds": 1210.096356,
+      "bitrate": 160000,
+      "timing_sha256": "0aa14807b4fb80336e3af2c97ea6c10af7c3579e2362b0b9c119f86c30c3110b",
+      "timing_bytes": 28792,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9829059829059829,
+        "control": 0.3940281461833186,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=87",
+      "verified_utc": "2026-10-26T21:29:58.057298+00:00"
+    },
+    "24": {
+      "sha256": "c051ae5577b26b8167b67a4f2a374f3592a17705ff5139c29520ae8b2a78a380",
+      "bytes": 28478208,
+      "etag": "\"573f16e959681d87090254ab388d1f76\"",
+      "seconds": 1423.569,
+      "bitrate": 160000,
+      "timing_sha256": "cc79becb96b0dedf8e0d99e1f7b747413e4396228fc4b1880ac7af610e66b442",
+      "timing_bytes": 15979,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.35317460317460314,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=87",
+      "verified_utc": "2026-10-26T21:30:02.487557+00:00"
+    },
+    "25": {
+      "sha256": "51c0187aee6710c048a5aa0f8b48fb4c09c985311bce9317444156e5eedac313",
+      "bytes": 20059990,
+      "etag": "\"ee8de69a4bbfe2c9c4a7c66cfa59808e\"",
+      "seconds": 1002.657956,
+      "bitrate": 160000,
+      "timing_sha256": "6b8261a1304ca24b47759e470e746f90eb683abebe78c9878931b12101dbfb7c",
+      "timing_bytes": 19220,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.21052631578947367,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=87",
+      "verified_utc": "2026-10-26T21:30:05.929159+00:00"
+    },
+    "26": {
+      "sha256": "b42b4b80a7c4555c1129cbde528cceb3f4c8861d8fff3f32c796e3928ea6a265",
+      "bytes": 29090524,
+      "etag": "\"d25979cb6b04a3c5d8812b9d6800ba3a\"",
+      "seconds": 1454.1845,
+      "bitrate": 160000,
+      "timing_sha256": "fb9b94d2c7962da3b3ff2c487bed1b76d284b7073af7356c8084a60b43e4ae53",
+      "timing_bytes": 54452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9203539823008849,
+        "control": 0.36283185840707965,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=87",
+      "verified_utc": "2026-10-26T21:30:10.363926+00:00"
+    },
+    "27": {
+      "sha256": "7c5bff69ab4b4346118094ce1e69f6e532f6ab98fbd752f4285a3ea3a1c2e2e6",
+      "bytes": 25452707,
+      "etag": "\"f9014ae6eb5b38b9189b59fa3a5dab24\"",
+      "seconds": 1272.2939,
+      "bitrate": 160000,
+      "timing_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "timing_bytes": 2,
+      "timing_rejected": "lists 0 ayahs, the surah has 93, or they are not 1 to 93 in order",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=87",
+      "verified_utc": "2026-10-26T21:30:14.302749+00:00"
+    },
+    "28": {
+      "sha256": "cc658c52ffc0f6d0158e6703e02a26cd84ff55ebde68482cb2928c8c51584ef8",
+      "bytes": 31203304,
+      "etag": "\"c26fd385d929152c02e655686dcdb1c0\"",
+      "seconds": 1559.8237,
+      "bitrate": 160000,
+      "timing_sha256": "0a788750543831c8a00ceb00d757f22fb6ee9ab5f10f27f19d5bde8ca9198212",
+      "timing_bytes": 21975,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.3735632183908046,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=87",
+      "verified_utc": "2026-10-26T21:30:19.092641+00:00"
+    },
+    "29": {
+      "sha256": "64dcfae2e8a89bcd14f49821e0943bed865ea5ece2373b15894b79a88563cd4e",
+      "bytes": 22253755,
+      "etag": "\"f6ee1538813aff93af0e0151eaad17e7\"",
+      "seconds": 1112.3461,
+      "bitrate": 160000,
+      "timing_sha256": "25fa8f8e35dd2ca6b49cf8d14972a1d661584555c4365b3cbbaccebd8bc43665",
+      "timing_bytes": 17093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.3897058823529412,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=87",
+      "verified_utc": "2026-10-26T21:30:22.840777+00:00"
+    },
+    "30": {
+      "sha256": "5e0bcd4eb4a61b16d13f2351910c09565ca067698962fa4939968812eee5f763",
+      "bytes": 17624855,
+      "etag": "\"a2ede6d35cbfa126d55cb7571368bc7e\"",
+      "seconds": 880.901256,
+      "bitrate": 160000,
+      "timing_sha256": "2a64609d9f047e176d50ea0f9cbd4d45e7bb6cee2558dd09cf5dbb1cc4558656",
+      "timing_bytes": 14813,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.4703389830508475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=87",
+      "verified_utc": "2026-10-26T21:30:25.981059+00:00"
+    },
+    "31": {
+      "sha256": "f2c4077bd3a147324e604f7e4c33887172fada2943bd44251c5a7d823b843d0c",
+      "bytes": 11357032,
+      "etag": "\"b705f22d84c8921a6208f652412db62d\"",
+      "seconds": 567.5102,
+      "bitrate": 160000,
+      "timing_sha256": "465396c7d7e4a0b479f06c4915bd5f96704951deace57e4597095552acc60e5f",
+      "timing_bytes": 8473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.44696969696969696,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=87",
+      "verified_utc": "2026-10-26T21:30:28.339007+00:00"
+    },
+    "32": {
+      "sha256": "dd2bd0196a56357150a5eb58333676edd5d08e278dbdc92b853dd907db3ddca0",
+      "bytes": 8527975,
+      "etag": "\"aec19a8ca5278fb66a80962aad26b812\"",
+      "seconds": 426.057156,
+      "bitrate": 160000,
+      "timing_sha256": "753fec1926b43cd553c2face0791fd12e2dd5d75dbcf56f695a62790bd13d22b",
+      "timing_bytes": 7313,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.4051724137931034,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=87",
+      "verified_utc": "2026-10-26T21:30:30.394086+00:00"
+    },
+    "33": {
+      "sha256": "e6820dc83d60828fbd29bcefd34c4bf9b3ee04a7cf9ce5973f22b2fd16cd4056",
+      "bytes": 30365819,
+      "etag": "\"d53cd566ba6000ba15f77d2b80bb52c3\"",
+      "seconds": 1517.9494,
+      "bitrate": 160000,
+      "timing_sha256": "4498c724639dfd77809428b3c496b4e822c67776966c4c81b69472fba4d40742",
+      "timing_bytes": 18264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9444444444444444,
+        "control": 0.2986111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=87",
+      "verified_utc": "2026-10-26T21:30:34.971660+00:00"
+    },
+    "34": {
+      "sha256": "c06849cd66faaf16007907399798ae2c87337fa4f6a4661dca9d19e338878906",
+      "bytes": 18807154,
+      "etag": "\"b289fbcc74504d5ac78ef8abad2cb9dd\"",
+      "seconds": 940.016356,
+      "bitrate": 160000,
+      "timing_sha256": "0a9b30b610cb43dd177f11d75764e81c88ec703eb0d801ad5742ac0c7a8ef219",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=87",
+      "verified_utc": "2026-10-26T21:30:38.367626+00:00"
+    },
+    "35": {
+      "sha256": "6acadd9c85d94b2cce4f3cf050f1a83b938d807bc90309c0b842b6dc23181c67",
+      "bytes": 17009929,
+      "etag": "\"b055a4c2738472a942965c6a9e510063\"",
+      "seconds": 850.1551,
+      "bitrate": 160000,
+      "timing_sha256": "c590a4c8b343281efa3e586ca445e04b4da9051d607820d64383a7113f99c1d4",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.3181818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=87",
+      "verified_utc": "2026-10-26T21:30:41.470140+00:00"
+    },
+    "36": {
+      "sha256": "5dd3a3a895144435befcc65f1d3d3c922a0c7de929ad105f84c40f0a2a44a4cf",
+      "bytes": 16667727,
+      "etag": "\"085e3c63786f6787c0f6b83b76744e18\"",
+      "seconds": 833.0449,
+      "bitrate": 160000,
+      "timing_sha256": "7ea559cab137f234a05caa0e396ed6dc6dbb9955540c4f68d63c9bab88477e7a",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.975609756097561,
+        "control": 0.5030111412225233,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=87",
+      "verified_utc": "2026-10-26T21:30:44.342863+00:00"
+    },
+    "37": {
+      "sha256": "fcc4933f861187de46f5f45ecc588fdc4f2e21f3aa34014801fa3301ca0c6a8f",
+      "bytes": 20311811,
+      "etag": "\"fa9d61751116afc6cbfc2b16f6bd2e5d\"",
+      "seconds": 1015.249,
+      "bitrate": 160000,
+      "timing_sha256": "50069a552e3d282559c3b04fe087ae5ebc228108c623d0af6bc9bdb1b24f6ecd",
+      "timing_bytes": 42952,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.8895027624309392,
+        "control": 0.4886449255978408,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=87",
+      "verified_utc": "2026-10-26T21:30:47.752689+00:00"
+    },
+    "38": {
+      "sha256": "fe009b1dc651ba6e0d68c28b080f2ffa1333fa1bf7bd4fb4fd8e01ca30e53832",
+      "bytes": 15134335,
+      "etag": "\"51f367c1070a289c0752edb2acf8b09c\"",
+      "seconds": 756.3755,
+      "bitrate": 160000,
+      "timing_sha256": "662c1b841b07b5a3eced6e452c72751a763cb7c153011584ab334ced7be50360",
+      "timing_bytes": 21346,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9655172413793104,
+        "control": 0.42525394279604384,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=87",
+      "verified_utc": "2026-10-26T21:30:50.443400+00:00"
+    },
+    "39": {
+      "sha256": "119b82539bbc2c25223a0cc0095b97a289cfa66aaac62d785aa3cb67204f54fe",
+      "bytes": 25892087,
+      "etag": "\"a6134fa2f029c79ff88c50ebfd834d3f\"",
+      "seconds": 1294.262856,
+      "bitrate": 160000,
+      "timing_sha256": "589b82acbf750ad76b03a3bf75b6f019cc7c98a60cfc74741714f79a5a0fdf3e",
+      "timing_bytes": 18569,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.46621621621621623,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=87",
+      "verified_utc": "2026-10-26T21:30:54.871054+00:00"
+    },
+    "40": {
+      "sha256": "2735784e03fe8d8719abdf9e26cb6164e4723a6705cbec8d29b7b99034f22020",
+      "bytes": 25466289,
+      "etag": "\"9c842ca565d4220850673d0e53d3f699\"",
+      "seconds": 1272.973056,
+      "bitrate": 160000,
+      "timing_sha256": "8f0ca15a192c6bbf9a4649319478f6a2aee6e5bcdb75bdff6341bf5377c3e3ac",
+      "timing_bytes": 21476,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.4837564543889845,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=87",
+      "verified_utc": "2026-10-26T21:30:59.351654+00:00"
+    },
+    "41": {
+      "sha256": "7da556979454db89ea3a4433ab52a77e87c7d0de532c3b4770e39d296f2ed117",
+      "bytes": 19555826,
+      "etag": "\"8908d935cd6c2c4c8b93900e9d129d1d\"",
+      "seconds": 977.4498,
+      "bitrate": 160000,
+      "timing_sha256": "973e3febdb99004a631ab1087b5109ff7d22dab11dd7b0a8ae5c681def002f4a",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.22360304789550073,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=87",
+      "verified_utc": "2026-10-26T21:31:03.049756+00:00"
+    },
+    "42": {
+      "sha256": "ec2b62240a8f95cce9c1f4b20e4c3f8fdaece1d765860fbe5d6d2ed3cd8cfca9",
+      "bytes": 18589819,
+      "etag": "\"e8f11d7a88764180bc6f015ed8070dd5\"",
+      "seconds": 929.1494,
+      "bitrate": 160000,
+      "timing_sha256": "a42f7407940b2cb8d4738ea52d379338c14c08db3034c8c539f4d06253187943",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.28525641025641024,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=87",
+      "verified_utc": "2026-10-26T21:31:06.335076+00:00"
+    },
+    "43": {
+      "sha256": "30ccebd0ab49446109c76b2d920a97dc9c4be889037a531ed1170ce8ad40c0a6",
+      "bytes": 20109101,
+      "etag": "\"8d43b570a4d936e1ded9a544b93b96dc\"",
+      "seconds": 1005.113456,
+      "bitrate": 160000,
+      "timing_sha256": "11237ec4283853a94c16ffaf0bb6249f39a49fd968c2f45e9cbf5b8f6ed93777",
+      "timing_bytes": 22236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.2821316614420063,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=87",
+      "verified_utc": "2026-10-26T21:31:09.693275+00:00"
+    },
+    "44": {
+      "sha256": "208c26cc116dc13c50aff8e6356eb099fdf7a7096820a14060fd986228108b86",
+      "bytes": 8823680,
+      "etag": "\"0bdc8955a32e2aa121a0b8c0dbe66896\"",
+      "seconds": 440.842456,
+      "bitrate": 160000,
+      "timing_sha256": "17c880026e0e707fdba49d7fdb6a111dbf89790a1ce447bd456c27a107f0eec2",
+      "timing_bytes": 14239,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9310344827586207,
+        "control": 0.38898971566848156,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=87",
+      "verified_utc": "2026-10-26T21:31:11.770997+00:00"
+    },
+    "45": {
+      "sha256": "508e237ff30e4411b5d2a7e8525ec2f94a6fe60e114a491d4877bd6c71a9c88c",
+      "bytes": 11062897,
+      "etag": "\"588209a2cc719f6e3facd57f6a679401\"",
+      "seconds": 552.803256,
+      "bitrate": 160000,
+      "timing_sha256": "f39e732b58701821dbd4668cb67ea125175dad9f126c0a546d51e0010fb83696",
+      "timing_bytes": 9132,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.3005952380952381,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=87",
+      "verified_utc": "2026-10-26T21:31:14.118941+00:00"
+    },
+    "46": {
+      "sha256": "60bb6e4c6953e1c23f54f4d271acce6fa8f920f84ce1abe791d6b9b02c0d3440",
+      "bytes": 14365818,
+      "etag": "\"980df9fc6211688cd5fe356a978ad784\"",
+      "seconds": 717.9494,
+      "bitrate": 160000,
+      "timing_sha256": "bbafb87170cb83682f6f30c2ca90d5d598d53bf4903615d41c4fcf1d14aa156d",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.2963458110516934,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=87",
+      "verified_utc": "2026-10-26T21:31:16.689593+00:00"
+    },
+    "47": {
+      "sha256": "f9fa8f015abfc69a64708e5eade6de0fa6b479c148901c34402e43800fbba784",
+      "bytes": 12922291,
+      "etag": "\"d4429aeea0d3cc844286e3438527f1a8\"",
+      "seconds": 645.773056,
+      "bitrate": 160000,
+      "timing_sha256": "62602e01449b5a0b485ce382a7852f98391db27af946f42190604f1a226fb902",
+      "timing_bytes": 9534,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.4864864864864865,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=87",
+      "verified_utc": "2026-10-26T21:31:19.214975+00:00"
+    },
+    "48": {
+      "sha256": "debf0fdfe26a1e2c505b187b628669601b870e8fdf7dfc3bda35b74a2b30ba8d",
+      "bytes": 12043009,
+      "etag": "\"1bc254a689608d5ea1cfb4808d4e4a1b\"",
+      "seconds": 601.809,
+      "bitrate": 160000,
+      "timing_sha256": "2d91d013ecc3a9c6f07b853e098a1d7293268422b1c797872a9dd6792fbe068d",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.4642857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=87",
+      "verified_utc": "2026-10-26T21:31:21.857670+00:00"
+    },
+    "49": {
+      "sha256": "364802fec724e4982db0ad4e1f5bcaf860f68c73893aaf7ed0331a5e952e5838",
+      "bytes": 8141363,
+      "etag": "\"edbcf48f71b0ade101002472d04be503\"",
+      "seconds": 406.726556,
+      "bitrate": 160000,
+      "timing_sha256": "21d29fe563ae92cfd949317f31245dfcd1d6bc150e28641e505193675b25c125",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.3970588235294118,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=87",
+      "verified_utc": "2026-10-26T21:31:23.853890+00:00"
+    },
+    "50": {
+      "sha256": "7f7adb074b90e9cdffb36f48fc65695c1f01d25c52379aa62db25739057c7018",
+      "bytes": 10312131,
+      "etag": "\"46351c0dfaac16939bb0a6d30db339bd\"",
+      "seconds": 515.2653,
+      "bitrate": 160000,
+      "timing_sha256": "c907b614faa3507570d85780ced4430261664d7896ef788f7430dfe4caaafb79",
+      "timing_bytes": 11010,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.4772727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=87",
+      "verified_utc": "2026-10-26T21:31:26.031282+00:00"
+    },
+    "51": {
+      "sha256": "30c6990041e4eba7f60ba18ec83e5083cadfb517694e53ba8c1ebaf5f8d9d5b2",
+      "bytes": 8828906,
+      "etag": "\"ac6d1244c37ac844e0d48431640ee6d6\"",
+      "seconds": 441.1037,
+      "bitrate": 160000,
+      "timing_sha256": "06f933bfb1c3855ebafad420b45932408b0c0989ed8634df9f311ca7cdb04bfe",
+      "timing_bytes": 14172,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.5789742840444185,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=87",
+      "verified_utc": "2026-10-26T21:31:28.276850+00:00"
+    },
+    "52": {
+      "sha256": "9d35f4ba8fd85c2046277aba26c18d24c83cb221c7c3085c467bb89987f02530",
+      "bytes": 7165946,
+      "etag": "\"6ce61f719a4ffcb1dad8d7cac2fb27ce\"",
+      "seconds": 357.9559,
+      "bitrate": 160000,
+      "timing_sha256": "f40fe27bd92273bc306048995b2231e9df8ae20edcf56a162250f51a866a886c",
+      "timing_bytes": 11765,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9583333333333334,
+        "control": 0.5640803268578477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=87",
+      "verified_utc": "2026-10-26T21:31:30.149460+00:00"
+    },
+    "53": {
+      "sha256": "6e1ad8a895896ed7ffdd3cea2d8baa5364d5cf691b95a92df007d181ef5cf83a",
+      "bytes": 7978878,
+      "etag": "\"b16e587359d234e7d3764a014892b7e4\"",
+      "seconds": 398.602456,
+      "bitrate": 160000,
+      "timing_sha256": "68b4387e54f49927559b4ee1f0c66e5d425b141bebfcfa196eeca2b81d50c848",
+      "timing_bytes": 14473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9508196721311475,
+        "control": 0.5358606557377049,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=87",
+      "verified_utc": "2026-10-26T21:31:32.253081+00:00"
+    },
+    "54": {
+      "sha256": "5f143b041cab2a0be939267c16b2d4b289c0ec1f6ced7b5d4cd38fd5a1b5000b",
+      "bytes": 7396348,
+      "etag": "\"6f1ffef805366bd6e92c1d1f3aed1b8a\"",
+      "seconds": 369.4759,
+      "bitrate": 160000,
+      "timing_sha256": "9b036784e74a2d2d955c544b746cdbca334ec78eba4924c57eb59c9213604f86",
+      "timing_bytes": 13129,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.5333682739343116,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=87",
+      "verified_utc": "2026-10-26T21:31:34.116054+00:00"
+    },
+    "55": {
+      "sha256": "ae0fd3fc64b53b7eb2436afdb3dffbf2a3a32b1544998d64746e2814e8e681e2",
+      "bytes": 11219109,
+      "etag": "\"1ab535c39160ab9c5d51528375d81505\"",
+      "seconds": 560.6139,
+      "bitrate": 160000,
+      "timing_sha256": "1d992224b123218e93745cc57f8f4303cfca2e6ad136cb3470fe17ef82770b63",
+      "timing_bytes": 18279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.47170938710412397,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=87",
+      "verified_utc": "2026-10-26T21:31:36.733286+00:00"
+    },
+    "56": {
+      "sha256": "20497122234446f9a3a2169dbd47cbb32aa15984225d38ff754f0dbda5b9c627",
+      "bytes": 10329379,
+      "etag": "\"7b8e3296b95d7afb42ddf1f8e68352be\"",
+      "seconds": 516.127356,
+      "bitrate": 160000,
+      "timing_sha256": "e8d633636f99e23e719d2be960820ef8f8bfb3bdce5c98a5c5d3841e4730afd2",
+      "timing_bytes": 22467,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8736842105263158,
+        "control": 0.5291713325867862,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=87",
+      "verified_utc": "2026-10-26T21:31:39.090839+00:00"
+    },
+    "57": {
+      "sha256": "24129850f838a6023e40c66407ac44dc36a1d9fa9f0c0a88f1e678a99934f6b4",
+      "bytes": 12993867,
+      "etag": "\"108326ab5f3d717220b6b62ee34ecf23\"",
+      "seconds": 649.351856,
+      "bitrate": 160000,
+      "timing_sha256": "1e784e367374246ea2a92eeeceed8fab7eb4fdc71cab42ce2baba9a94e8211f9",
+      "timing_bytes": 7261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=87",
+      "verified_utc": "2026-10-26T21:31:41.652576+00:00"
+    },
+    "58": {
+      "sha256": "618c4cd67c522f6bfc53095cdf1ca47c7ede1357a029d2f1d82c8fa25b92991e",
+      "bytes": 10565528,
+      "etag": "\"481f74282da1f5985c3592488c28c8aa\"",
+      "seconds": 527.9347,
+      "bitrate": 160000,
+      "timing_sha256": "1fd07c7e6394ebbbea575aa098665e08e069e1e40af6657d3a025e3ed55036e2",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.40476190476190477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=87",
+      "verified_utc": "2026-10-26T21:31:44.027801+00:00"
+    },
+    "59": {
+      "sha256": "f5961cd7732dad5844b3a2e2f40595c4cf955cddd94d1a1b3bd4128ceba21a31",
+      "bytes": 10591646,
+      "etag": "\"d97ba9758b51f94fd7017945b965323b\"",
+      "seconds": 529.2408,
+      "bitrate": 160000,
+      "timing_sha256": "7fa9b0859abe2a77ce47f7179b88275ab26aeeb27ff9cfb33d4c864543a22b59",
+      "timing_bytes": 6004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.41304347826086957,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=87",
+      "verified_utc": "2026-10-26T21:31:46.475195+00:00"
+    },
+    "60": {
+      "sha256": "66f47b5679268dcb37a42ce84b388e149278e8c4e05b068f1a0e48ef5cca538d",
+      "bytes": 8385349,
+      "etag": "\"a639452c3afdfdd9f171bdf4afa41cf8\"",
+      "seconds": 418.9257,
+      "bitrate": 160000,
+      "timing_sha256": "70c4f9af4c6a76a25a89e6e3a3451748c5e05593aa974d327d40b50fa5ab1e66",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.3958333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=87",
+      "verified_utc": "2026-10-26T21:31:48.484242+00:00"
+    },
+    "61": {
+      "sha256": "51eed97751555318630af55e357884e5bf600fc9cb6d408d77da81820202e064",
+      "bytes": 5303939,
+      "etag": "\"931dc1d0fdd3908653139ef17287045b\"",
+      "seconds": 264.8555,
+      "bitrate": 160000,
+      "timing_sha256": "3e9a7193961275890167ca552edce67fb695ca0a0acda0269a6366f2c6650b8c",
+      "timing_bytes": 3450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.4423076923076923,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=87",
+      "verified_utc": "2026-10-26T21:31:50.133436+00:00"
+    },
+    "62": {
+      "sha256": "45ce26ecb6e1a5c20642275df7d4e6bcf154fe719f1db71e9b9044fd165cf2bb",
+      "bytes": 4026032,
+      "etag": "\"8e7774d5077d5be0cc3f7e91a32daf86\"",
+      "seconds": 200.96,
+      "bitrate": 160000,
+      "timing_sha256": "79b4515d6414733b8dc1850f09a3a7228c4f997c17a59cae973ef0d80dca72be",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.425,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=87",
+      "verified_utc": "2026-10-26T21:31:51.590402+00:00"
+    },
+    "63": {
+      "sha256": "5668681002bb36d6af0760bbd543a966d4d2b40fa9c46af36f58ed9778133c10",
+      "bytes": 4448695,
+      "etag": "\"f6c9a60e13750e580581da39e181b372\"",
+      "seconds": 222.093056,
+      "bitrate": 160000,
+      "timing_sha256": "848170ed5483cae61c7c65ce5ab9af98a26a7fd48ac549265ed56f769182888f",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.575,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=87",
+      "verified_utc": "2026-10-26T21:31:53.272083+00:00"
+    },
+    "64": {
+      "sha256": "bae664b35c6d5b61348dca4190991a0c8d64f7d577d68b879c7ad9ef568b6752",
+      "bytes": 5999323,
+      "etag": "\"fe7c7aaa6c117fbb0057cec9d6804ff8\"",
+      "seconds": 299.6245,
+      "bitrate": 160000,
+      "timing_sha256": "d74283f54450a6c1fd87a734dff202fbe3d9f83344f97d89afad27bd8afa07d1",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.49356617647058826,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=87",
+      "verified_utc": "2026-10-26T21:31:55.185029+00:00"
+    },
+    "65": {
+      "sha256": "d1a470f663fa93a12e45eb477c3f13e88aa29a79f2826330a46a3251640f0d6d",
+      "bytes": 6717165,
+      "etag": "\"32b81f0eb9a9e4b2dabb96a462b1fcab\"",
+      "seconds": 335.516756,
+      "bitrate": 160000,
+      "timing_sha256": "332136e0b2736a952af3d7c0c335343a1d2ccc59d71ff7ad9741d4728e0bea89",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.45454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=87",
+      "verified_utc": "2026-10-26T21:31:57.036562+00:00"
+    },
+    "66": {
+      "sha256": "8affc4b2b0bef9d85c80d8e7b63ebba4bfc9f881844759becf9520ace2326a63",
+      "bytes": 6152398,
+      "etag": "\"5d60c31a9ff87b0cdc05f72d2705b3b2\"",
+      "seconds": 307.278356,
+      "bitrate": 160000,
+      "timing_sha256": "b0f36851d49ccdea955110e7e089416798e7730454d70d141aac31633aeb8130",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.45454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=87",
+      "verified_utc": "2026-10-26T21:31:58.671850+00:00"
+    },
+    "67": {
+      "sha256": "10f92e850e7d89590bdbd4a05c3de51581597c7b5c009597ca4eba22f9af0251",
+      "bytes": 7931858,
+      "etag": "\"5358301edbc683bfac30aaa7b7303f98\"",
+      "seconds": 396.251456,
+      "bitrate": 160000,
+      "timing_sha256": "f6293ebfc042bdda43684f06cf31a34053ceb6d8e07258c9c9ab60e920d6bc3d",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.4568965517241379,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=87",
+      "verified_utc": "2026-10-26T21:32:00.586995+00:00"
+    },
+    "68": {
+      "sha256": "5d8bdb4d1c8eda09cdfd0a07520f0fb8d1db94218e6b35a1de8cd73b07928e27",
+      "bytes": 7879614,
+      "etag": "\"37c5acd0fe8fa31332aad99700e49d96\"",
+      "seconds": 393.6392,
+      "bitrate": 160000,
+      "timing_sha256": "ba7005809bc814becac3d31b86a338466235b77059ec655e12acf9c69a28ea47",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.49019607843137253,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=87",
+      "verified_utc": "2026-10-26T21:32:02.480055+00:00"
+    },
+    "69": {
+      "sha256": "4f21cce4e74e627c4208350feb6acb272a1c944c48791ab5104701e7cd64e425",
+      "bytes": 6882782,
+      "etag": "\"598eb10d6e34c93269537a2d896b35b3\"",
+      "seconds": 343.797556,
+      "bitrate": 160000,
+      "timing_sha256": "5741212d70fcc94095a1c9d9cfdb5eb234028e50bb8dd82cb838c204416fc494",
+      "timing_bytes": 12072,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.47255102040816327,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=87",
+      "verified_utc": "2026-10-26T21:32:04.495020+00:00"
+    },
+    "70": {
+      "sha256": "53e7e3231182f5bc799157b44aec8a61ff612386f8a04c3ee0a00ec68063e301",
+      "bytes": 5739142,
+      "etag": "\"db35bd9bea11330b9352e6e50014314e\"",
+      "seconds": 286.6155,
+      "bitrate": 160000,
+      "timing_sha256": "a39116bb22056fed68ba2c26280844c00e3be3689ec5b2efcbade66c9cb85953",
+      "timing_bytes": 10301,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.8837209302325582,
+        "control": 0.4011627906976744,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=87",
+      "verified_utc": "2026-10-26T21:32:06.148373+00:00"
+    },
+    "71": {
+      "sha256": "8f44a0921ed2d3773512920a73957a9c9313bb29b62a3af7be3c766044ebd2ed",
+      "bytes": 5524932,
+      "etag": "\"cb9714f8efe6a2f6dce73c276fe62292\"",
+      "seconds": 275.9053,
+      "bitrate": 160000,
+      "timing_sha256": "7b642690c3ab61a933054ab6d54990ab6159453795beccdc82288d255aa37dc3",
+      "timing_bytes": 6823,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9629629629629629,
+        "control": 0.4722222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=87",
+      "verified_utc": "2026-10-26T21:32:07.841409+00:00"
+    },
+    "72": {
+      "sha256": "500c8ce2786b93043326dec6753d504bfd3b434ea99075f073ab8ac02eb05867",
+      "bytes": 6390633,
+      "etag": "\"ab1b8cd28c2e4cfc9a85e488f878186f\"",
+      "seconds": 319.1902,
+      "bitrate": 160000,
+      "timing_sha256": "492d3e01ddbfad110619023f5bd9d9095a53eae5e4f5ac9801a39c9b2df40606",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.35185185185185186,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=87",
+      "verified_utc": "2026-10-26T21:32:09.496476+00:00"
+    },
+    "73": {
+      "sha256": "8b79646c4d6b4be8e2599382d183ec10464c11fd55e10bee78f4e63e9ebb7d78",
+      "bytes": 5309691,
+      "etag": "\"35f90afe2a472ebe9c7244ddaf6e62f8\"",
+      "seconds": 265.142856,
+      "bitrate": 160000,
+      "timing_sha256": "b90e8f04870306b53fb282fdc2d13dcffa00548af8688519dfd92e8d83460c66",
+      "timing_bytes": 4760,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=87",
+      "verified_utc": "2026-10-26T21:32:10.997864+00:00"
+    },
+    "74": {
+      "sha256": "063efe80bc641c7d811b4d080aa626e5ac0f7766bb0b182433d6f871fd62f488",
+      "bytes": 6152926,
+      "etag": "\"b8be929515bd08c4f76507ee358ded31\"",
+      "seconds": 307.3045,
+      "bitrate": 160000,
+      "timing_sha256": "2b648c5635301ba540e519b24a21352ffdd5c415ea1f98bd625c9f7f6a1d68f8",
+      "timing_bytes": 12723,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9090909090909091,
+        "control": 0.600943396226415,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=87",
+      "verified_utc": "2026-10-26T21:32:12.600990+00:00"
+    },
+    "75": {
+      "sha256": "e150e68a7a122e906fc9217024abf4c6ea52127b6ede404eeb53c08ba5773b29",
+      "bytes": 4030734,
+      "etag": "\"d8651a5564f524a5a2e1f3bca99f1b09\"",
+      "seconds": 201.1951,
+      "bitrate": 160000,
+      "timing_sha256": "6f39ae2bfce748d83d5ea1fe56161dc9ee6d773877f9b2da2289d6b85736910a",
+      "timing_bytes": 9276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8974358974358975,
+        "control": 0.5428475033738192,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=87",
+      "verified_utc": "2026-10-26T21:32:14.123911+00:00"
+    },
+    "76": {
+      "sha256": "e7a3a163eb3d01bcca7a6e374ddd3fd8f60ca0f155854766ec6b2e4c5eca97ff",
+      "bytes": 6432952,
+      "etag": "\"d4ee14a56938888debbe22fd5e5a24b2\"",
+      "seconds": 321.3061,
+      "bitrate": 160000,
+      "timing_sha256": "d6462c84842b737e97814ad69c96f5e92a899f794bba82e1cfa47c8c6c112f9e",
+      "timing_bytes": 7438,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.43333333333333335,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=87",
+      "verified_utc": "2026-10-26T21:32:15.801426+00:00"
+    },
+    "77": {
+      "sha256": "ed9e794b3f925c7aa96ab8be8caf0da8e1b020ac9dd82c1c0b07848e8cfc64fc",
+      "bytes": 5207290,
+      "etag": "\"7fe058e059f288bfc6fe344a515995d5\"",
+      "seconds": 260.022856,
+      "bitrate": 160000,
+      "timing_sha256": "4d0cff612b352892cef348b83a2280befc49d0905c2f93ac0a34890d896adcd6",
+      "timing_bytes": 11564,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.8571428571428571,
+        "control": 0.5446428571428572,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=87",
+      "verified_utc": "2026-10-26T21:32:17.269175+00:00"
+    },
+    "78": {
+      "sha256": "8d9d049bb1053ec6d7e6a1957fc26d13f957775778a0cb945522ef308b29c87b",
+      "bytes": 4325916,
+      "etag": "\"db32f3236c705fe316ecc0076f5a6f30\"",
+      "seconds": 215.9543,
+      "bitrate": 160000,
+      "timing_sha256": "27ff0d08f08ac7c989b0137d02e88408523d7b91b6ed9bdb7a832520f73d4c78",
+      "timing_bytes": 9358,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8461538461538461,
+        "control": 0.49358974358974356,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=87",
+      "verified_utc": "2026-10-26T21:32:18.811826+00:00"
+    },
+    "79": {
+      "sha256": "8ecab32205e0ba594c11453c917c56d7fa79d0bc0b6cc42bb82febba3fdd2a40",
+      "bytes": 4058424,
+      "etag": "\"2400d4eefe87024201a5498f46350e50\"",
+      "seconds": 202.5796,
+      "bitrate": 160000,
+      "timing_sha256": "e246411f91e388e57ddaab5467b6e14e80436f172372336ee7924c25fe741977",
+      "timing_bytes": 10573,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9111111111111111,
+        "control": 0.5501262626262626,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=87",
+      "verified_utc": "2026-10-26T21:32:20.225696+00:00"
+    },
+    "80": {
+      "sha256": "e6f069bbfdf5910556e05f036bf36788b9e47ae2ada7cb3c73bdb9b5a0a11c45",
+      "bytes": 3061065,
+      "etag": "\"49b80966698dcc724014782805d2ea5c\"",
+      "seconds": 152.711856,
+      "bitrate": 160000,
+      "timing_sha256": "165875873e799559eabcb23fe7a14d476e0d021a05d4c4368de6a9f1fa6ed7bb",
+      "timing_bytes": 9562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.8292682926829268,
+        "control": 0.5657051282051282,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=87",
+      "verified_utc": "2026-10-26T21:32:21.564918+00:00"
+    },
+    "81": {
+      "sha256": "6c56f7818b1f7179a0a978a34def19c4092c838205e12263f17c166514589f11",
+      "bytes": 2237166,
+      "etag": "\"17579ace7d58be72080d894a840d4b81\"",
+      "seconds": 111.516756,
+      "bitrate": 160000,
+      "timing_sha256": "ad3972cdc99dc0e2f77e235308e96b02441ee07a155d5b7d45259f6bcb540557",
+      "timing_bytes": 6649,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8214285714285714,
+        "control": 0.5634920634920635,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=87",
+      "verified_utc": "2026-10-26T21:32:22.818152+00:00"
+    },
+    "82": {
+      "sha256": "abec5dc1d0bc0bb109e1710844a39813a5414b92c04329da09aa88784e750d2e",
+      "bytes": 1852644,
+      "etag": "\"865dc9d9bd130e427ae4e78d107e5246\"",
+      "seconds": 92.2906,
+      "bitrate": 160000,
+      "timing_sha256": "44fe33526f3c5ef8783a2e5a0b57dc5a13829317859f4a9e8bcc40edcfc97454",
+      "timing_bytes": 4456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7777777777777778,
+        "control": 0.5915032679738562,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=87",
+      "verified_utc": "2026-10-26T21:32:23.907488+00:00"
+    },
+    "83": {
+      "sha256": "c2fdc3387bb2d7a0d5d1f4344a5aea65315259cf715a1e1b3475117b5eff4b80",
+      "bytes": 3870345,
+      "etag": "\"864e4386ea400eb08deb2289e7fa794c\"",
+      "seconds": 193.1755,
+      "bitrate": 160000,
+      "timing_sha256": "d00d708889dbdcf6fd8da8d6bf9f7df466515c3af666e8c7f8cfafb6d8052e8f",
+      "timing_bytes": 8275,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9428571428571428,
+        "control": 0.4647058823529412,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=87",
+      "verified_utc": "2026-10-26T21:32:25.429073+00:00"
+    },
+    "84": {
+      "sha256": "974fff3dfdf23e241b7e6f4bf7cf175a0c2cd73489cfa269a269758ab1dab493",
+      "bytes": 2328074,
+      "etag": "\"300d86d652d5f1ca123f4807c0aa3e2c\"",
+      "seconds": 116.062056,
+      "bitrate": 160000,
+      "timing_sha256": "4e538a41c2b219e72f069b5654621d9dc05d33b5b505f5437ca10ade354eb1ad",
+      "timing_bytes": 5749,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9583333333333334,
+        "control": 0.5366847826086957,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=87",
+      "verified_utc": "2026-10-26T21:32:26.644602+00:00"
+    },
+    "85": {
+      "sha256": "20aff4006bd7faa59d7c52612ebfa89ab382f582dd51b0bd521fff8dd568ce35",
+      "bytes": 2563173,
+      "etag": "\"065d768db6d74139485fb738585b524c\"",
+      "seconds": 127.817156,
+      "bitrate": 160000,
+      "timing_sha256": "f0cbeffeacd4e3640ce57202146901b96c603d8a42b7d2f381ee37964976feec",
+      "timing_bytes": 5161,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.8571428571428571,
+        "control": 0.5012218045112782,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=87",
+      "verified_utc": "2026-10-26T21:32:27.877391+00:00"
+    },
+    "86": {
+      "sha256": "f28f3b8be088c532c056f56e2478f86455b9567033e265fa2c7b5d12fd0e7a8d",
+      "bytes": 1519320,
+      "etag": "\"79982a34f7a112c4b3013eba5e818d9b\"",
+      "seconds": 75.6245,
+      "bitrate": 160000,
+      "timing_sha256": "635223f50e7755f7fe0c47e2af66cc8b03ad5a2ff5620079c6dd05157aa2e1e2",
+      "timing_bytes": 3847,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.75,
+        "control": 0.309375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=87",
+      "verified_utc": "2026-10-26T21:32:29.066706+00:00"
+    },
+    "87": {
+      "sha256": "16eae48159395a01a2c3b0cdd96c228a085e82d7f08dc2f000efe30af5cc2e76",
+      "bytes": 1661947,
+      "etag": "\"be995d5c05cd856db2b0f3053917de48\"",
+      "seconds": 82.7559,
+      "bitrate": 160000,
+      "timing_sha256": "408a60a783afb8b8875bcff7d587f9697a681302cac269e92818c0da345b55e3",
+      "timing_bytes": 4226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.5555555555555556,
+        "control": 0.23223039215686275,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=87",
+      "verified_utc": "2026-10-26T21:32:30.138385+00:00"
+    },
+    "88": {
+      "sha256": "0f6c8b776333121c79e423a11ec87cd3911dc4a338a9ebdcd779d99ee4d5aa37",
+      "bytes": 2031324,
+      "etag": "\"61a9098ecac399a043d1c0318dc21bb6\"",
+      "seconds": 101.2245,
+      "bitrate": 160000,
+      "timing_sha256": "334b8855af84c71da04deaaaf26f50173b4e870061c2291b6128d3b6a0167808",
+      "timing_bytes": 5940,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.92,
+        "control": 0.6295833333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=87",
+      "verified_utc": "2026-10-26T21:32:31.320920+00:00"
+    },
+    "89": {
+      "sha256": "74f9ee383499b88f45a57a80829a023f71bd28e2f84e929d6ec99359460ad063",
+      "bytes": 3148315,
+      "etag": "\"86af196d1a2356fd7625f8635cdb5d0d\"",
+      "seconds": 157.0743,
+      "bitrate": 160000,
+      "timing_sha256": "610f51470fc90aab3f6ee36cf643caad61b76b83e7e4b40d1203ed31a309776c",
+      "timing_bytes": 7029,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9310344827586207,
+        "control": 0.718915343915344,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=87",
+      "verified_utc": "2026-10-26T21:32:32.581038+00:00"
+    },
+    "90": {
+      "sha256": "7eb89f15793ab068d43d9e8c4da8bd9bdf805ec32fe5f1ad77577bca7cb785bf",
+      "bytes": 1883467,
+      "etag": "\"05cc693169f2489949273da2c1c25e83\"",
+      "seconds": 93.831856,
+      "bitrate": 160000,
+      "timing_sha256": "47c27524d3555a71775f8ed0a69f4437b663388a361a7c9b3721d40cf8259ed7",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8947368421052632,
+        "control": 0.23318713450292397,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=87",
+      "verified_utc": "2026-10-26T21:32:33.682877+00:00"
+    },
+    "91": {
+      "sha256": "8b282084050df2ab7691b969d38cf925e9c031888e816e363e407193db1f6b65",
+      "bytes": 1412741,
+      "etag": "\"67df969caedcf66fb9654eaa0546ea18\"",
+      "seconds": 70.2955,
+      "bitrate": 160000,
+      "timing_sha256": "7364f7bf3fe54de3b7ff6d15f7caee3c0ed7e5bf2416f9e9282ed2c65f20bbd3",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.6428571428571429,
+        "control": 0.21314102564102566,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=87",
+      "verified_utc": "2026-10-26T21:32:34.958989+00:00"
+    },
+    "92": {
+      "sha256": "30dce2d975803c191472a80a8b60d6063b2ac3a89e508ac0f1e3ed98036c9b1d",
+      "bytes": 1685980,
+      "etag": "\"9154b7100614042afa16e46dd9a9613b\"",
+      "seconds": 83.957556,
+      "bitrate": 160000,
+      "timing_sha256": "4010d4650d22064a5c3f95462c2b20e4f3ee448c51955482270b241783c46cc7",
+      "timing_bytes": 4700,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.55,
+        "control": 0.33187134502923976,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=87",
+      "verified_utc": "2026-10-26T21:32:36.116320+00:00"
+    },
+    "93": {
+      "sha256": "6b817244134004bddece1ece11e33231def7af0c97332b5111de177b55773157",
+      "bytes": 1015678,
+      "etag": "\"22e2a00b9b78a6a269e6d63147a4bdec\"",
+      "seconds": 50.442456,
+      "bitrate": 160000,
+      "timing_sha256": "40ea8e796e6a5f1e39a3657257490d3d67016ed66ee85d710ab00664d02a1724",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.2638888888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=87",
+      "verified_utc": "2026-10-26T21:32:37.117746+00:00"
+    },
+    "94": {
+      "sha256": "b49357e94a9f2e1c9bb8c638aacdf680db32789e4718f5fc7dc3dcc08d106ab7",
+      "bytes": 621753,
+      "etag": "\"808d8cdaabc0b3d3bdb71433e8870b70\"",
+      "seconds": 30.7461,
+      "bitrate": 160000,
+      "timing_sha256": "862792d513bae0eba5086378e419ace194daecb2a3255cad7ce8a0a13cba43fe",
+      "timing_bytes": 1691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.5785714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=87",
+      "verified_utc": "2026-10-26T21:32:38.176831+00:00"
+    },
+    "95": {
+      "sha256": "114b3f66a96206366343b3707c31fe13b61a99564cd636dc094dfdf0b650087b",
+      "bytes": 929473,
+      "etag": "\"937b6607dab10c24679d0dd49e6f08a8\"",
+      "seconds": 46.132256,
+      "bitrate": 160000,
+      "timing_sha256": "9371fe4dbd89b82008b6debdc9c01b1869afd1a9a8dcb17df7c671402ff5b65b",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.3821428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=87",
+      "verified_utc": "2026-10-26T21:32:39.253531+00:00"
+    },
+    "96": {
+      "sha256": "38b1400019af4a9451b01903b421620b56d62d952d77681436a74d7fc03f689f",
+      "bytes": 1568952,
+      "etag": "\"c033cb40be5325129db06385718f9a99\"",
+      "seconds": 78.1061,
+      "bitrate": 160000,
+      "timing_sha256": "37cd22130f6a45b8059524c2917c63c5636c7cfcfdc98b8995eb86860fbdf35a",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.5285947712418301,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=87",
+      "verified_utc": "2026-10-26T21:32:40.366824+00:00"
+    },
+    "97": {
+      "sha256": "72c3f8409f9b9de163a328ca6b76f203349425c766f403152e7ec139e6312546",
+      "bytes": 757588,
+      "etag": "\"5a0e9685f317ee69514c720f0e79cde5\"",
+      "seconds": 37.537956,
+      "bitrate": 160000,
+      "timing_sha256": "aeaaf41b70367d256ad723525a255f54a741ec35d91b4ee0244e137bcf6eabbd",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.47916666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=87",
+      "verified_utc": "2026-10-26T21:32:41.497437+00:00"
+    },
+    "98": {
+      "sha256": "f56557bd8df2db917d72b725bbab1df3b1d6c9b026dd3d28dcf0cf52c43267e4",
+      "bytes": 2028711,
+      "etag": "\"0afaa721b50af666f2fc5579492d31ec\"",
+      "seconds": 101.0939,
+      "bitrate": 160000,
+      "timing_sha256": "d34f75c0535405cb592eabf869ec72566747a2bd0ac3d0251448324eac7bca41",
+      "timing_bytes": 1969,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.3571428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=87",
+      "verified_utc": "2026-10-26T21:32:42.735805+00:00"
+    },
+    "99": {
+      "sha256": "5245f52e01ea38ff6b99ef8c653c2a8e3587fa215bea106de43afec2c735f95c",
+      "bytes": 770131,
+      "etag": "\"90f7698864e8bb3fa8ff5042d52516c5\"",
+      "seconds": 38.1649,
+      "bitrate": 160000,
+      "timing_sha256": "ee9f61401de5746bd53d1989f656abcdb2bd488b99513ee65176e1e4d353b51f",
+      "timing_bytes": 1829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.5119047619047619,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=87",
+      "verified_utc": "2026-10-26T21:32:43.855986+00:00"
+    },
+    "100": {
+      "sha256": "bc9099265b43df1baaa5dc9b3a8ddc13cf86526035cdf461b331827ce5fed62b",
+      "bytes": 965526,
+      "etag": "\"d0145f300689d4dc611d13d48d15ccba\"",
+      "seconds": 47.9347,
+      "bitrate": 160000,
+      "timing_sha256": "35a1f610b0bb2a432a309e7ccdca438e65732ea5b481b597ac0c13532c4050ed",
+      "timing_bytes": 2411,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6618055555555555,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=87",
+      "verified_utc": "2026-10-26T21:32:44.880157+00:00"
+    },
+    "101": {
+      "sha256": "acfe42a441860304012cf26bb02264fd82ee44b943eaf0124669be4309e1f9f4",
+      "bytes": 926342,
+      "etag": "\"6cc3b3e368546a7f88d1188b589004dc\"",
+      "seconds": 45.9755,
+      "bitrate": 160000,
+      "timing_sha256": "275c3596ae761139bfbadfa3646f4bbbec6c90ff24df0052c7ae6eb96c99c8ae",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.5902777777777778,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=87",
+      "verified_utc": "2026-10-26T21:32:45.942696+00:00"
+    },
+    "102": {
+      "sha256": "096858e7dfe6561b8f0e55aab19cf6dde90e5c24c89ab68a04ee1214ee73c81b",
+      "bytes": 802000,
+      "etag": "\"2f14c818ba319b21fc3407cd6725c277\"",
+      "seconds": 39.758356,
+      "bitrate": 160000,
+      "timing_sha256": "3facf83c82948405b4584e89ee59e7178ed24380a1e29e97e511a9cb0387f0ee",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.47023809523809523,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=87",
+      "verified_utc": "2026-10-26T21:32:47.005081+00:00"
+    },
+    "103": {
+      "sha256": "e89ab9bfd04357ce70fe670eb204bd773252983ca3d3d3942db8607cd3385621",
+      "bytes": 371498,
+      "etag": "\"4788bb70ceef530c91ab4a4e62ef5551\"",
+      "seconds": 18.233456,
+      "bitrate": 160000,
+      "timing_sha256": "4553b7927c622623443c18052b6870465c03d30cfa15a87b931e25ab3338e579",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=87",
+      "verified_utc": "2026-10-26T21:32:48.070856+00:00"
+    },
+    "104": {
+      "sha256": "51fc233b03add05620439f49b8e8cd2d93a24e95677cbc979c424b302995fe15",
+      "bytes": 830734,
+      "etag": "\"40d1e1add7309f4e26ef72e7ec51577c\"",
+      "seconds": 41.1951,
+      "bitrate": 160000,
+      "timing_sha256": "32556fc3cec4e5bfd37c1c526e10b9c3271b709fb05fe50b542921b81c886a10",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.5267857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=87",
+      "verified_utc": "2026-10-26T21:32:49.170906+00:00"
+    },
+    "105": {
+      "sha256": "d230534a77b45e0c123a50124b2b1c717b3e7f0547710b7ec8916857a8dd63ab",
+      "bytes": 640036,
+      "etag": "\"2063d0f0ae10aecf77888df6f0415ecc\"",
+      "seconds": 31.6604,
+      "bitrate": 160000,
+      "timing_sha256": "fa29fe2e2d67596cb0010901b66eaf15620979c64323fbec03d9eb261bbb1612",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=87",
+      "verified_utc": "2026-10-26T21:32:50.143536+00:00"
+    },
+    "106": {
+      "sha256": "6f8a79e1dc2879f03518c83da4a09b13629194fe3e4cf5ec2cda23a5fcca2e69",
+      "bytes": 562192,
+      "etag": "\"65576a029f8a56e0b4ed0cd2ab3bbde1\"",
+      "seconds": 27.768156,
+      "bitrate": 160000,
+      "timing_sha256": "de64ca4aa958678c5a1244bca0ef7839401d2428060dd4e964ef9f9e7eb07251",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=87",
+      "verified_utc": "2026-10-26T21:32:51.105103+00:00"
+    },
+    "107": {
+      "sha256": "78fac7faed876be23b2bef8c954026843ce533db7bd77f22468463e51a3f65f3",
+      "bytes": 684446,
+      "etag": "\"099a338230635fedb452168a6cada3b1\"",
+      "seconds": 33.8808,
+      "bitrate": 160000,
+      "timing_sha256": "718267c991426d5cd62813e9d7907fe4600c8e81b3a0295db1be57d6b9d59146",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.48333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=87",
+      "verified_utc": "2026-10-26T21:32:52.195658+00:00"
+    },
+    "108": {
+      "sha256": "2ed4ea7386e84c9e374a3ab19f86d1c7c6edb1ae03e86fb740323d0c50383e5b",
+      "bytes": 320824,
+      "etag": "\"fcc04d6f011cd322b64adbf40ee5e765\"",
+      "seconds": 15.6996,
+      "bitrate": 160000,
+      "timing_sha256": "f8ea6d75e09467801f916a70c3d6b28073f7eb153e12faec12929a533905a07b",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=87",
+      "verified_utc": "2026-10-26T21:32:53.203997+00:00"
+    },
+    "109": {
+      "sha256": "e3cba0c73c2288212c84496a52094665593aea1e7ad401742caa5061f9c0d8c9",
+      "bytes": 663550,
+      "etag": "\"b002c06ba19df0fe49f3b5725d5387b9\"",
+      "seconds": 32.8359,
+      "bitrate": 160000,
+      "timing_sha256": "798f1678f189d7a788ffdefa7a62cf31d6a059f85a722d43c39fa67ea42b60b7",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.425,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=87",
+      "verified_utc": "2026-10-26T21:32:54.242216+00:00"
+    },
+    "110": {
+      "sha256": "2b4be45cf607590989f8ec2d897bed85c13a798825a65a13057be4cef92759ac",
+      "bytes": 491662,
+      "etag": "\"436701d4837e14985b7f0756fbafa203\"",
+      "seconds": 24.241656,
+      "bitrate": 160000,
+      "timing_sha256": "36ade7dc68e17a41718fba6a86035e118c13605c2d0c89655f4b6ba5cd0b553e",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=87",
+      "verified_utc": "2026-10-26T21:32:55.312457+00:00"
+    },
+    "111": {
+      "sha256": "b75c30d18cd0a596fbb6c224310b54c5c70c16795994cd159474d6cd388cbf18",
+      "bytes": 529801,
+      "etag": "\"914e0a14c51e1294b6fccec66b82b71c\"",
+      "seconds": 26.148556,
+      "bitrate": 160000,
+      "timing_sha256": "007555325d55e256cf1ec108071cdab2cb0d1f403750280a0ed88f57251d3153",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=87",
+      "verified_utc": "2026-10-26T21:32:56.278677+00:00"
+    },
+    "112": {
+      "sha256": "fa179c4146fe4f6dae5859e2b99723ecfd54d9df42c5ba0a6b186cc8712db5fa",
+      "bytes": 307239,
+      "etag": "\"a713928304d30f237b85f3487e30ae54\"",
+      "seconds": 15.0204,
+      "bitrate": 160000,
+      "timing_sha256": "c2b41abc2a3134c7acfab86dd89c3ac573273115ff8e9dcacd3f4ccc87a81fad",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=87",
+      "verified_utc": "2026-10-26T21:32:57.204257+00:00"
+    },
+    "113": {
+      "sha256": "051e706305e14ab1aebd4513ea03f23724d912552851b7203d700d81d93810f8",
+      "bytes": 503679,
+      "etag": "\"00ea13098004cd4b5700a29145155a0e\"",
+      "seconds": 24.842456,
+      "bitrate": 160000,
+      "timing_sha256": "a8dc73d5b22bc9fd9d05e7c94407377b7c217894b40c10c2510ea12761ed10fc",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.5416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=87",
+      "verified_utc": "2026-10-26T21:32:58.255801+00:00"
+    },
+    "114": {
+      "sha256": "ef9adb4f25284bbf6689d97007f5372398b95b199ca5996f85099b5170f9a685",
+      "bytes": 604510,
+      "etag": "\"3c09ff073d2381e28f0cf8e97f74498b\"",
+      "seconds": 29.8841,
+      "bitrate": 160000,
+      "timing_sha256": "7c3ffb81a697e3e792f73037dbc369b02ba54c7a0161832b9a0655fc4a4a47d5",
+      "timing_bytes": 1414,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.4,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=87",
+      "verified_utc": "2026-10-26T21:32:59.320916+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

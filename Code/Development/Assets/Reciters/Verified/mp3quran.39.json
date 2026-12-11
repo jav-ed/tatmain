@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 39,
+    "id": "mp3quran.39",
+    "name": "Saber Abdulhakm",
+    "moshaf_id": 39,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/",
+    "timing_id": 39,
+    "folder": "mp3quran-39"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "03ffe067e0fd7b8a26341f10adce56ae7ee25e7e4dfd94039f3965404027a847",
+      "bytes": 535801,
+      "etag": "\"5879b2cbdbb6c99d23e51e07b0ffb70c\"",
+      "seconds": 44.136,
+      "bitrate": 96000,
+      "timing_sha256": "140bf5f9e03ecfed0ff005a5b58e025373046ab0c31c499646c531d5e30074c7",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=39",
+      "verified_utc": "2026-10-26T21:44:45.105706+00:00"
+    },
+    "2": {
+      "sha256": "86e99364e5f3e53394f342b404d911677c45c9ce6970de3aac861682ed6825ed",
+      "bytes": 78150937,
+      "etag": "\"968d1b2e230964921592b808b2cc0932\"",
+      "seconds": 6512.064,
+      "bitrate": 96000,
+      "timing_sha256": "102f714d3c9a3203ada411daad9c4669d7e3fdbc1c8996172dda8c0063c94493",
+      "timing_bytes": 72049,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.2947368421052632,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=39",
+      "verified_utc": "2026-10-26T21:44:57.001462+00:00"
+    },
+    "3": {
+      "sha256": "dd9c36bf5cf1f87ac7e5449da74e3f946b2f52ae7003a761bb3bdf64cc187e9b",
+      "bytes": 43763447,
+      "etag": "\"ff6206ee0f69ad20a0a9e05482c2933f\"",
+      "seconds": 3646.44,
+      "bitrate": 96000,
+      "timing_sha256": "84928a42f5c52441380a8b78560a2709e9274302be6fc4ca9355e231f42c1366",
+      "timing_bytes": 50206,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9447236180904522,
+        "control": 0.18216080402010051,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=39",
+      "verified_utc": "2026-10-26T21:45:03.789636+00:00"
+    },
+    "4": {
+      "sha256": "142912e485377ad969b43485ed49453923e6f34f391c0cf1810ac6de7ee9d321",
+      "bytes": 43538519,
+      "etag": "\"eb10d15e1e9bd911716c475a7d635b96\"",
+      "seconds": 3627.696,
+      "bitrate": 96000,
+      "timing_sha256": "b29e1066872c98c08079fdd3d86a0c99277bc5d7663815adb69e8289a4d8a3af",
+      "timing_bytes": 44325,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9657142857142857,
+        "control": 0.26,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=39",
+      "verified_utc": "2026-10-26T21:45:10.634999+00:00"
+    },
+    "5": {
+      "sha256": "80edb8bcb0fdc27843f6b53b212127ab5bb4ed436df55a28f75c96235418ce3b",
+      "bytes": 34277593,
+      "etag": "\"6032c9244a8c9bdec87a29490f2a214f\"",
+      "seconds": 2855.952,
+      "bitrate": 96000,
+      "timing_sha256": "db19171e340afbbd389fa8d0632f6c21fcaa36c714fbc011978be2223735ae23",
+      "timing_bytes": 30263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9915966386554622,
+        "control": 0.1134453781512605,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=39",
+      "verified_utc": "2026-10-26T21:45:16.722299+00:00"
+    },
+    "6": {
+      "sha256": "8614483a67d35ddd2f6e935feb446fa475485846bf9a8144a4a279a3d14e5cc2",
+      "bytes": 38182295,
+      "etag": "\"bc5f79b7556834d6a0074d9b987a4f4c\"",
+      "seconds": 3181.344,
+      "bitrate": 96000,
+      "timing_sha256": "024642e4f407570b9f97f61b4bea0b2d58fa95b246a637f74e0689d67591034d",
+      "timing_bytes": 41480,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9573170731707317,
+        "control": 0.10670731707317074,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=39",
+      "verified_utc": "2026-10-26T21:45:23.344915+00:00"
+    },
+    "7": {
+      "sha256": "41bb091123c5e87b7a5ec4bccfd32a1a486f5158b5f7a92be47b5d838e043270",
+      "bytes": 62654586,
+      "etag": "\"c62f097257da2aaccf90dafef326a50b\"",
+      "seconds": 3915.493878,
+      "bitrate": 128000,
+      "timing_sha256": "7dfa9834f438e2193f83924730555851acc47e941eb88b3ec1f8ac791ddddbb3",
+      "timing_bytes": 51403,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9707317073170731,
+        "control": 0.17317073170731706,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=39",
+      "verified_utc": "2026-10-26T21:45:32.524692+00:00"
+    },
+    "8": {
+      "sha256": "6f84f8534a45b32da12d47270710caf2633b4df6464fd032dcd692121ba8f108",
+      "bytes": 17167223,
+      "etag": "\"a9f9dd6ba3ea63c9568bd639e1a9bea9\"",
+      "seconds": 1430.088,
+      "bitrate": 96000,
+      "timing_sha256": "88b0432ef75f3bcaf95f0d1a6eb1c80eac203c028771f69508501230b5a461fa",
+      "timing_bytes": 19034,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.972972972972973,
+        "control": 0.125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=39",
+      "verified_utc": "2026-10-26T21:45:36.035192+00:00"
+    },
+    "9": {
+      "sha256": "8954b8663daafdf669d470e8d4bf2e171de7c4db41956abe59d6067bf2f8f4be",
+      "bytes": 33750264,
+      "etag": "\"f12e9757ee81e26b3ef71cadd4e1781f\"",
+      "seconds": 2812.008,
+      "bitrate": 96000,
+      "timing_sha256": "fde4536257c0e44b5e1db249b02c707aafdbc45106186551b3d1309b469c63f8",
+      "timing_bytes": 32546,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.9921875,
+        "control": 0.12890625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=39",
+      "verified_utc": "2026-10-26T21:45:41.630001+00:00"
+    },
+    "10": {
+      "sha256": "fc265235edc07ecd5d821c90cdc3b7463bf4b4d246eb38a6a97e30a95b9791c7",
+      "bytes": 26003636,
+      "etag": "\"855db06f90a33810c6492cb2da6bb7ff\"",
+      "seconds": 2166.456,
+      "bitrate": 96000,
+      "timing_sha256": "29469ebc4c0d7b5628aafae1daf227f459508aec10c14349092b0e4911a723f1",
+      "timing_bytes": 27246,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9629629629629629,
+        "control": 0.1597222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=39",
+      "verified_utc": "2026-10-26T21:45:46.245836+00:00"
+    },
+    "11": {
+      "sha256": "e89a84c2806a68122995ba25812f178149a13a0a93520800c72bd28fc8dd4854",
+      "bytes": 26816659,
+      "etag": "\"82970ce2f72bd080d0bd7fe41645899e\"",
+      "seconds": 2234.208,
+      "bitrate": 96000,
+      "timing_sha256": "0435b6a9fef5ca040ae457adce402809260fad97e84f8add5a675f0bee3f6fa6",
+      "timing_bytes": 30689,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9262295081967213,
+        "control": 0.17008196721311475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=39",
+      "verified_utc": "2026-10-26T21:45:52.240387+00:00"
+    },
+    "12": {
+      "sha256": "34a36ecdc83de00157807ff80b992db7aba5999992f5e138f504b7e95e661b4f",
+      "bytes": 23913044,
+      "etag": "\"b937fbe05b2ebf1316946815cceca23c\"",
+      "seconds": 1992.24,
+      "bitrate": 96000,
+      "timing_sha256": "cf6fd6306577b985cd51a15d7bc29b63462614f2f05b7d46bc010530bd97664f",
+      "timing_bytes": 27776,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9272727272727272,
+        "control": 0.13636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=39",
+      "verified_utc": "2026-10-26T21:46:01.168355+00:00"
+    },
+    "13": {
+      "sha256": "4618b072cfd4efc841a7119b5cb42c0e3f737a0b55e67859a37f11ee513238f5",
+      "bytes": 11375542,
+      "etag": "\"663d54e362d246dfabde870a12ef5297\"",
+      "seconds": 947.448,
+      "bitrate": 96000,
+      "timing_sha256": "8d94dd76bb91e92add31e57818e989e205747be891ca5f0ca0176af115c5fe6b",
+      "timing_bytes": 10732,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9523809523809523,
+        "control": 0.1845238095238095,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=39",
+      "verified_utc": "2026-10-26T21:46:05.761646+00:00"
+    },
+    "14": {
+      "sha256": "c6216e18b72c71b06d4b2760725738e97fb9940d7aaf96a7afde6c4f917e2fda",
+      "bytes": 12175894,
+      "etag": "\"02842eb5cb93f852c06c9145b3f7f902\"",
+      "seconds": 1014.144,
+      "bitrate": 96000,
+      "timing_sha256": "e183e97f06c0f913436ceb91ace248471e08a4f00ef364478b7ae2ca83f2663f",
+      "timing_bytes": 13140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9411764705882353,
+        "control": 0.1715686274509804,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=39",
+      "verified_utc": "2026-10-26T21:46:08.573603+00:00"
+    },
+    "15": {
+      "sha256": "7ae2540d8d069d0cef9444f48fc827c95b2a3d7c96e9543681d03783b324c830",
+      "bytes": 8702326,
+      "etag": "\"66e24e491a84720bc01274c969d85a69\"",
+      "seconds": 724.68,
+      "bitrate": 96000,
+      "timing_sha256": "4af8e78bb9c0f1f1fe36801393358544cbcece930b2d79a91aeed7ed45c909af",
+      "timing_bytes": 23993,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9795918367346939,
+        "control": 0.20487060803702925,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=39",
+      "verified_utc": "2026-10-26T21:46:10.702774+00:00"
+    },
+    "16": {
+      "sha256": "e195746be01187cf82a9d97b871f345bab835ac634234c8e2f9733a4e6935924",
+      "bytes": 24941494,
+      "etag": "\"35d331b0dfef584cafbcbf9a1e856aad\"",
+      "seconds": 2077.944,
+      "bitrate": 96000,
+      "timing_sha256": "3314cf3ae83b46b342d80d30710efed9fcb91152f56b0af6b71f0a2f0432fbfd",
+      "timing_bytes": 31829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9212598425196851,
+        "control": 0.09251968503937008,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=39",
+      "verified_utc": "2026-10-26T21:46:15.353934+00:00"
+    },
+    "17": {
+      "sha256": "a6cf6e274ed08bc4504aacf415ac7fc9c6bfba45a82eee2405e905d4b7db329a",
+      "bytes": 19101718,
+      "etag": "\"39fd18ed9203c30150bf834711d23b1d\"",
+      "seconds": 1591.296,
+      "bitrate": 96000,
+      "timing_sha256": "621f4c0529e5da16c7f64ff7c533f318782e799fca3e3430a32085bbe283e325",
+      "timing_bytes": 27944,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.7545454545454545,
+        "control": 0.08863636363636362,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=39",
+      "verified_utc": "2026-10-26T21:46:18.941220+00:00"
+    },
+    "18": {
+      "sha256": "ec0186aed1b104d62f2959d61ab1022b0af88ac3e761d458232d1390aadc8fdf",
+      "bytes": 18185878,
+      "etag": "\"7960c8b04fd6dc06cfe3131a7d3ee0e8\"",
+      "seconds": 1514.976,
+      "bitrate": 96000,
+      "timing_sha256": "10fba5bf56eaac6bd3407bc7f15b6d64280f10208fd477c6c818de8712eaf4db",
+      "timing_bytes": 27508,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.5596330275229358,
+        "control": 0.0871559633027523,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=39",
+      "verified_utc": "2026-10-26T21:46:22.435597+00:00"
+    },
+    "19": {
+      "sha256": "996ea0cd05b2d60e374a625573a877675432a22a119397e130d9a0f9e710acb3",
+      "bytes": 11764917,
+      "etag": "\"5af27f647c9d87afec3c85786e810dad\"",
+      "seconds": 979.896,
+      "bitrate": 96000,
+      "timing_sha256": "7113a6e733e2abd6f1b886e16f557de2a657c368555162a9480fa504f3f3d89c",
+      "timing_bytes": 24397,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.845360824742268,
+        "control": 0.12886597938144329,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=39",
+      "verified_utc": "2026-10-26T21:46:25.013172+00:00"
+    },
+    "20": {
+      "sha256": "73143d9ed04e123bd53bd615529bf357b7f3c62418ec3da191769cd9e434b4ff",
+      "bytes": 15875827,
+      "etag": "\"09310343b4c5bc19bb1223e02570c2fb\"",
+      "seconds": 1322.472,
+      "bitrate": 96000,
+      "timing_sha256": "6eb5cd0a9e86e81be86c2251a689079498d51ed0db4a0daebb979aab64a74fec",
+      "timing_bytes": 33264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.7238805970149254,
+        "control": 0.1884328358208955,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=39",
+      "verified_utc": "2026-10-26T21:46:28.856206+00:00"
+    },
+    "21": {
+      "sha256": "18b773ff136ae57f8d20f3a859fcf566039374b08bf58456726d079bae24bc44",
+      "bytes": 16817305,
+      "etag": "\"b3790beb6154ee35d42c17dc42655af3\"",
+      "seconds": 1400.928,
+      "bitrate": 96000,
+      "timing_sha256": "dd0465e9e9371501c2ce079154de1827e5224e4d44046af54b21061cedc29e49",
+      "timing_bytes": 27796,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.954954954954955,
+        "control": 0.12162162162162163,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=39",
+      "verified_utc": "2026-10-26T21:46:32.147594+00:00"
+    },
+    "22": {
+      "sha256": "2b45e249d5165439bd898f6a84831d7edc057405df6f2b2989c7f9d8544f9a58",
+      "bytes": 17111062,
+      "etag": "\"8bc004e215e681770279da97f0c24459\"",
+      "seconds": 1425.408,
+      "bitrate": 96000,
+      "timing_sha256": "e2d1736f2b48709ea78d3fafaed737b48c2a2eb80f6f7869c4178293c68dfa6d",
+      "timing_bytes": 19464,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.935064935064935,
+        "control": 0.12662337662337664,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=39",
+      "verified_utc": "2026-10-26T21:46:35.455889+00:00"
+    },
+    "23": {
+      "sha256": "f2854805b3a85f86a19d6a8237e7a57ee40491fdecce95f29dec9abb0d6011c5",
+      "bytes": 14007290,
+      "etag": "\"bd36ed9dbf4bce44ea018bb75339ac78\"",
+      "seconds": 1166.76,
+      "bitrate": 96000,
+      "timing_sha256": "06f3ad63dd60a219cd9878c91f9ab3d016d7fd30ea584941d189d8be6825f3b9",
+      "timing_bytes": 28788,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9316239316239316,
+        "control": 0.15434350132625996,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=39",
+      "verified_utc": "2026-10-26T21:46:38.724647+00:00"
+    },
+    "24": {
+      "sha256": "ac5a05accd5bff99baf54aa9077ef2611e3503547f5a58331d7e48fa364ab282",
+      "bytes": 17026101,
+      "etag": "\"cd25e456b3ec0e810983f1e8131c53ae\"",
+      "seconds": 1418.328,
+      "bitrate": 96000,
+      "timing_sha256": "677c13045c4528bc4104482b3b463cc1342a74f58c4ce5affd9c8cfaed456888",
+      "timing_bytes": 15983,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.1746031746031746,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=39",
+      "verified_utc": "2026-10-26T21:46:42.273908+00:00"
+    },
+    "25": {
+      "sha256": "cd29bd6c502ef59067e8c27b548ba285c603c463ef7416232a91f8aeb45e22de",
+      "bytes": 12006840,
+      "etag": "\"440f0ad9ea1ecacc0be0cbcdda2c24e0\"",
+      "seconds": 1000.056,
+      "bitrate": 96000,
+      "timing_sha256": "41f45272387588f5af98ec2b3c0dc38a5abdb8cc33bdc20ee76408761c456099",
+      "timing_bytes": 19219,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.7763157894736842,
+        "control": 0.1282894736842105,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=39",
+      "verified_utc": "2026-10-26T21:46:44.745054+00:00"
+    },
+    "26": {
+      "sha256": "29920f374548a98855e41e154aa21bc4f1c3e88ea4e90a618b3b106f7f481d7e",
+      "bytes": 17515131,
+      "etag": "\"1c0d6079f30340e8c5299bd4d2fa39d2\"",
+      "seconds": 1459.08,
+      "bitrate": 96000,
+      "timing_sha256": "689173526add697f269a4b6a0dcae3b2dc7c05f92db0ef3e0125080ad6ec1b17",
+      "timing_bytes": 54452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9469026548672567,
+        "control": 0.27101769911504425,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=39",
+      "verified_utc": "2026-10-26T21:46:48.137230+00:00"
+    },
+    "27": {
+      "sha256": "0d9a114992be9a2631e6362151e92fc0924afdb8424d75b45dccb589c296cfb1",
+      "bytes": 16681654,
+      "etag": "\"1a6a50fc82a6dede06e8b9f64fa7205f\"",
+      "seconds": 1389.624,
+      "bitrate": 96000,
+      "timing_sha256": "f718e62a6312b12d6dc73b8fffe95c997172f778e6c6327f8fe10c6e8fdaf45c",
+      "timing_bytes": 23291,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9021739130434783,
+        "control": 0.125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=39",
+      "verified_utc": "2026-10-26T21:46:51.774176+00:00"
+    },
+    "28": {
+      "sha256": "636800d7682375216a3c7da945bd47a258a486d65e853607b82ef961931e2350",
+      "bytes": 20194103,
+      "etag": "\"ecb529a4ed6ff46cc3be0f50c1adb014\"",
+      "seconds": 1682.328,
+      "bitrate": 96000,
+      "timing_sha256": "dc0c4a57109776904d20a0cd0f20c27edeffd763ca3e0e258171b6a63bf4ccb8",
+      "timing_bytes": 21995,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9310344827586207,
+        "control": 0.13505747126436782,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=39",
+      "verified_utc": "2026-10-26T21:46:55.530362+00:00"
+    },
+    "29": {
+      "sha256": "cdcf448410b33fbdea101a7df4bfb8904873c662dce93b8ffaa82f9fb3a9f6e3",
+      "bytes": 13175258,
+      "etag": "\"8a83ef8061a68ef7f81cd9646ec15988\"",
+      "seconds": 1097.424,
+      "bitrate": 96000,
+      "timing_sha256": "605d62f9562d46d9e77c4cf326724b7b45d5db9aa817e62c0c4f4bbaf456a509",
+      "timing_bytes": 17095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9852941176470589,
+        "control": 0.16544117647058823,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=39",
+      "verified_utc": "2026-10-26T21:46:58.068577+00:00"
+    },
+    "30": {
+      "sha256": "a13906d7de100c0f3bba464b76d308baf0e7d5217d6d2cee7688cfeb8b346cdf",
+      "bytes": 10843029,
+      "etag": "\"de2b2208a5bfcb65291cf30f6313c97e\"",
+      "seconds": 903.072,
+      "bitrate": 96000,
+      "timing_sha256": "269bf5855b1d8a621474f4344c51abbc0411e97a68a3c25802518abbbbfbe383",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9152542372881356,
+        "control": 0.1652542372881356,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=39",
+      "verified_utc": "2026-10-26T21:47:00.461553+00:00"
+    },
+    "31": {
+      "sha256": "cfec27756ae911efaf14b37b174d20f05b96787a681fa10dff963f9d4423f819",
+      "bytes": 6931413,
+      "etag": "\"5aa4db61816944155d1300f946295532\"",
+      "seconds": 577.104,
+      "bitrate": 96000,
+      "timing_sha256": "500bb7e409df8879cd5fa495b8ee209db93eedf942658325e9a2738e05d65efd",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.16666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=39",
+      "verified_utc": "2026-10-26T21:47:02.485076+00:00"
+    },
+    "32": {
+      "sha256": "d2163490c4e07e4b895e7bb190b01a6112bcc29aef49474f5ea7485b6925e7ee",
+      "bytes": 5415383,
+      "etag": "\"75bc60fc9c473ce905f9a3c738f5a9c5\"",
+      "seconds": 450.768,
+      "bitrate": 96000,
+      "timing_sha256": "6c39cea8d6ab8c1daeacdccb3638b6cc6ffdf3322e2445b3bafff13a229c81e6",
+      "timing_bytes": 7319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.896551724137931,
+        "control": 0.1724137931034483,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=39",
+      "verified_utc": "2026-10-26T21:47:04.143935+00:00"
+    },
+    "33": {
+      "sha256": "1000c23f7f7ff6183c9949d1be768f2d07ea1b3299f2a58c4741a8a5cdac61dd",
+      "bytes": 16721688,
+      "etag": "\"71d407b01a9f76139999cbc1bbe57b33\"",
+      "seconds": 1392.96,
+      "bitrate": 96000,
+      "timing_sha256": "9ff3b587069cf98a06d50d0377e6b58be6077358cb44cd108c0dbc97f9e36073",
+      "timing_bytes": 18260,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.8333333333333334,
+        "control": 0.13541666666666669,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=39",
+      "verified_utc": "2026-10-26T21:47:07.370985+00:00"
+    },
+    "34": {
+      "sha256": "28090a2ce95e2566890857fadb54fcd6811cc59ab91fe68c6ffcc9f9e7e83281",
+      "bytes": 10973204,
+      "etag": "\"d5e6c2ef122d2cd92875df9f5b91c94f\"",
+      "seconds": 913.92,
+      "bitrate": 96000,
+      "timing_sha256": "8a867ea08ebf6fa39d2c12b563f413b9e73df383d219067c718b51ee3c1b6a8f",
+      "timing_bytes": 13389,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9433962264150944,
+        "control": 0.12735849056603774,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=39",
+      "verified_utc": "2026-10-26T21:47:09.888819+00:00"
+    },
+    "35": {
+      "sha256": "e176a347df925ffe70cca3829a18ff4168cbfc10d7c002d8a999298746c0bb2d",
+      "bytes": 10214324,
+      "etag": "\"737b6cbc5fc6f1cde9795e1479f507d4\"",
+      "seconds": 850.68,
+      "bitrate": 96000,
+      "timing_sha256": "69b5e40be53bcc8886112e8956dbc8b71a0a61e5c57034f354ade76fe59c4ad6",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9318181818181818,
+        "control": 0.13636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=39",
+      "verified_utc": "2026-10-26T21:47:12.278926+00:00"
+    },
+    "36": {
+      "sha256": "789387cdcc219eb557fa0d561139f97c285cc63699e8c271844290804f01c089",
+      "bytes": 9999188,
+      "etag": "\"c971e5fab74ea017975a1dd162b056e9\"",
+      "seconds": 832.752,
+      "bitrate": 96000,
+      "timing_sha256": "7965378f9ccd97097d4b3cc849509af1630e9e742e4c834d0e46ff9daf9b6709",
+      "timing_bytes": 20588,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9390243902439024,
+        "control": 0.15853658536585366,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=39",
+      "verified_utc": "2026-10-26T21:47:14.724646+00:00"
+    },
+    "37": {
+      "sha256": "5d541e10bb19a91b7cea67157c769a1c319a420b7fe2a58e57f0c4c89dd5d5b3",
+      "bytes": 12098712,
+      "etag": "\"8d87c764555ed1e7305027002900ed89\"",
+      "seconds": 1007.712,
+      "bitrate": 96000,
+      "timing_sha256": "aaaca52241460231bd9050c372640a79cc3ff7b6a9624b093e8985bdc1f2bbdb",
+      "timing_bytes": 42958,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9392265193370166,
+        "control": 0.2673496009821977,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=39",
+      "verified_utc": "2026-10-26T21:47:17.522802+00:00"
+    },
+    "38": {
+      "sha256": "2aec18ed376ba286d0ee9b8c6a528a7b341690c5a2243be9dd481fafa76b73b0",
+      "bytes": 9851730,
+      "etag": "\"8df6abf8a3be6a5818110da41f862ced\"",
+      "seconds": 820.464,
+      "bitrate": 96000,
+      "timing_sha256": "47a0de619d8f4f86b63bf37d735f610f6c787d09d91202cdc032de0288f3e81f",
+      "timing_bytes": 21348,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9655172413793104,
+        "control": 0.22483961507618283,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=39",
+      "verified_utc": "2026-10-26T21:47:19.762784+00:00"
+    },
+    "39": {
+      "sha256": "b49d4b78746743958a863282617ba2556ec441192b175a946622b1974336d7eb",
+      "bytes": 14623319,
+      "etag": "\"a455dd600d9ed932035ad82b3b8073d0\"",
+      "seconds": 1218.096,
+      "bitrate": 96000,
+      "timing_sha256": "2cc76e84f531d4c8cc4a646a49401ceff4930c8d52e227d7ebb7c701bc49914c",
+      "timing_bytes": 18565,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.972972972972973,
+        "control": 0.17567567567567569,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=39",
+      "verified_utc": "2026-10-26T21:47:23.313401+00:00"
+    },
+    "40": {
+      "sha256": "4cd3046f2467c61343b2a83c84ec0e6a527eacdb86ac8de29eee6f49f3155c0f",
+      "bytes": 15173973,
+      "etag": "\"37d6e25f28a16511cc778a051ab799e0\"",
+      "seconds": 1263.984,
+      "bitrate": 96000,
+      "timing_sha256": "8732c1c1145baef2749bf66e68d06d7a6df2d38b71b0198b51ff1da01dfa5d24",
+      "timing_bytes": 21476,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9285714285714286,
+        "control": 0.13755020080321284,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=39",
+      "verified_utc": "2026-10-26T21:47:26.416744+00:00"
+    },
+    "41": {
+      "sha256": "9081b1c47d7ca3030b28409c914bfd91762d56b64953d70111470a7780eb88cb",
+      "bytes": 10083287,
+      "etag": "\"ec2dceed46c29b14daea297536b16a0c\"",
+      "seconds": 839.76,
+      "bitrate": 96000,
+      "timing_sha256": "394a155d68bb39506d07ffcbf8086bd8e1b6e692f709329169b0d6be62a475f8",
+      "timing_bytes": 13557,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.21698113207547168,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=39",
+      "verified_utc": "2026-10-26T21:47:29.976684+00:00"
+    },
+    "42": {
+      "sha256": "0258b6ac70b6160204ad9bb0f71d9eb0a2e8435bf2ba49b86d560f81da9d71fb",
+      "bytes": 10096824,
+      "etag": "\"d8e574f553bb01df9f05f5f70e8bc3ca\"",
+      "seconds": 840.888,
+      "bitrate": 96000,
+      "timing_sha256": "41c55c812d8466db338da32fdd9e43a6533ef16349b8a93ca962d3d891837faf",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9423076923076923,
+        "control": 0.15007541478129716,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=39",
+      "verified_utc": "2026-10-26T21:47:32.638297+00:00"
+    },
+    "43": {
+      "sha256": "ccea6c5eab6a5477000435b41692d0ff008e1a8a50ac2ab2fbed791105a3b244",
+      "bytes": 10201657,
+      "etag": "\"da830f5da2d02999e3bc169d6f54ad80\"",
+      "seconds": 849.624,
+      "bitrate": 96000,
+      "timing_sha256": "15f68afa28383b3e634cb4c2c083fde32332b4d566a28954f33d12a7b584999d",
+      "timing_bytes": 22233,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9772727272727273,
+        "control": 0.1426658829676071,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=39",
+      "verified_utc": "2026-10-26T21:47:35.584793+00:00"
+    },
+    "44": {
+      "sha256": "b21e5cdede8dd6c60e6701e2d28465ac0104915a7e138230aeff42ade05ff75c",
+      "bytes": 4523736,
+      "etag": "\"e15ba15517a3e703c0ab1492566d9917\"",
+      "seconds": 376.464,
+      "bitrate": 96000,
+      "timing_sha256": "2303a8915c81002c2f70059d66a561edf936b4e464b85eb55fe159ca0f261423",
+      "timing_bytes": 14235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.8103448275862069,
+        "control": 0.24863883847549909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=39",
+      "verified_utc": "2026-10-26T21:47:37.169958+00:00"
+    },
+    "45": {
+      "sha256": "7c2500389d3129897bfb9d92cce4691f5d51f0264a4a57408c137a2ba2b32d8c",
+      "bytes": 5929753,
+      "etag": "\"305a188f8d11f6a3961fa8e5666190ad\"",
+      "seconds": 493.632,
+      "bitrate": 96000,
+      "timing_sha256": "05548ba15a3aef19b929b2a1563875c8874f30a715299b91d52bb24693152822",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.8888888888888888,
+        "control": 0.20833333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=39",
+      "verified_utc": "2026-10-26T21:47:39.152517+00:00"
+    },
+    "46": {
+      "sha256": "8a7c8d799a45bf75db16e323d5492543edc38b09e028823e139e9b97a2a57f2f",
+      "bytes": 7586327,
+      "etag": "\"852801797f0f6d98e0b365b25ca92a11\"",
+      "seconds": 631.68,
+      "bitrate": 96000,
+      "timing_sha256": "d841a81c98c60f63e3acbed7a6d32d6a6e6d67aa4207d35c9e24bee8c64d99b5",
+      "timing_bytes": 8682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=39",
+      "verified_utc": "2026-10-26T21:47:41.208128+00:00"
+    },
+    "47": {
+      "sha256": "266221d3cef229f2388d8a1420ca41011c75f8f97ac4527c4c2604fb758900d4",
+      "bytes": 7069943,
+      "etag": "\"2257052ece8521502eb19ee645f450c6\"",
+      "seconds": 588.648,
+      "bitrate": 96000,
+      "timing_sha256": "30fddfafbef09fc720f45d88e35e5163dc0fd086f2fda664dcac9f60503881cb",
+      "timing_bytes": 9530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.918918918918919,
+        "control": 0.14189189189189189,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=39",
+      "verified_utc": "2026-10-26T21:47:43.120945+00:00"
+    },
+    "48": {
+      "sha256": "9b223b6a9a87e5d0208240ff67eec4c96b3000c3db8df47af6a60a6bdc9d0d02",
+      "bytes": 6947830,
+      "etag": "\"8872fb4a73565eba9ca4ff5241c0a542\"",
+      "seconds": 578.472,
+      "bitrate": 96000,
+      "timing_sha256": "a3cb17b490f903d45a358ec7391271a82e66fd42c60ad504b97f5de90f4ec59a",
+      "timing_bytes": 7249,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.7857142857142857,
+        "control": 0.09821428571428571,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=39",
+      "verified_utc": "2026-10-26T21:47:44.971245+00:00"
+    },
+    "49": {
+      "sha256": "dc96b26e73d9258ee0b2c9d523a930108ee72702a17bd3b0e3a45fb105a2e627",
+      "bytes": 4978489,
+      "etag": "\"6200b47f3298da227b6cdc1e84a05a1d\"",
+      "seconds": 414.36,
+      "bitrate": 96000,
+      "timing_sha256": "b9ad0dc59d3f8348ca070c8baf9deb3d4d46ef9ccb8f0932c977f7c0e7c2b8ea",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.11764705882352941,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=39",
+      "verified_utc": "2026-10-26T21:47:46.597860+00:00"
+    },
+    "50": {
+      "sha256": "f2cdb36f008f093a69fe980bf3ad6a1c522bb6db87a766aaaffbf6459a84f3b9",
+      "bytes": 5247762,
+      "etag": "\"b84ff074c62fdf5c3afa50a2f42b4324\"",
+      "seconds": 436.8,
+      "bitrate": 96000,
+      "timing_sha256": "6af277c87d1434cc6c76a552ecb53dec2e81e4caf2eb39333dbc75e26828a87c",
+      "timing_bytes": 11009,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9545454545454546,
+        "control": 0.14204545454545456,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=39",
+      "verified_utc": "2026-10-26T21:47:48.208884+00:00"
+    },
+    "51": {
+      "sha256": "e2f00ea57330816d6773546fba85e8e3ce35c3e4d10ff341321c1dab44584d15",
+      "bytes": 4716409,
+      "etag": "\"286feaa9ab140a5486ece4ffcf997427\"",
+      "seconds": 392.52,
+      "bitrate": 96000,
+      "timing_sha256": "8d3e257fc0f309025ff768dac78191b0347e82f6ec75405a1e54adc85a9449b5",
+      "timing_bytes": 14168,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9152542372881356,
+        "control": 0.28302162478082993,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=39",
+      "verified_utc": "2026-10-26T21:47:49.779454+00:00"
+    },
+    "52": {
+      "sha256": "c690d9fa94f187031bbfdc65756ec75db0e6da396f2a0b4b70328ce59968d1a6",
+      "bytes": 4327317,
+      "etag": "\"24e8082f678178ddcd9538db8fae7dc8\"",
+      "seconds": 360.096,
+      "bitrate": 96000,
+      "timing_sha256": "5486ccf19fb45734f819232d4b484fde3d9827964c67a3ae4b455fa2a9757f62",
+      "timing_bytes": 11769,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.8333333333333334,
+        "control": 0.15813386524822695,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=39",
+      "verified_utc": "2026-10-26T21:47:51.407660+00:00"
+    },
+    "53": {
+      "sha256": "456a2ec5319bf9fb95c537c72ba295e2ce2edd65e71572587b11f95c56ff7fc1",
+      "bytes": 4498390,
+      "etag": "\"91d28c5104dc45777d3b641744b4ed07\"",
+      "seconds": 374.352,
+      "bitrate": 96000,
+      "timing_sha256": "fc67afee09408ea0ec80240aa1e9484301c81d82d8362b695701de80e4909621",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.4426229508196721,
+        "control": 0.1747452996202649,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=39",
+      "verified_utc": "2026-10-26T21:47:52.965307+00:00"
+    },
+    "54": {
+      "sha256": "65687a7641ff4da989e4625fd5722246fabfa2642c6ad1c495ee0e1e6b4c70a3",
+      "bytes": 4655927,
+      "etag": "\"fd68b73040cad9d4d782578b1574d97d\"",
+      "seconds": 387.48,
+      "bitrate": 96000,
+      "timing_sha256": "9eaf44bd9a08819adf860fc90d56f8f77c590fd123df321e5a152c92d4e65939",
+      "timing_bytes": 13131,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.9074074074074074,
+        "control": 0.2562893081761006,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=39",
+      "verified_utc": "2026-10-26T21:47:54.744228+00:00"
+    },
+    "55": {
+      "sha256": "4c0cef9d69f22adae0093fd8706696679380293cd85367db3bbd03302831f2fa",
+      "bytes": 6238488,
+      "etag": "\"1abb38b3427fceef882ab579fd7fd006\"",
+      "seconds": 519.36,
+      "bitrate": 96000,
+      "timing_sha256": "db2e3c65bc1c66f8cf64819a0a51202957a102bb9393f73a87c42454c8f28945",
+      "timing_bytes": 18283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.8571428571428571,
+        "control": 0.2063397129186603,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=39",
+      "verified_utc": "2026-10-26T21:47:56.772226+00:00"
+    },
+    "56": {
+      "sha256": "d8e5f647d2ee15cfadb17590bcd786f09a8a487f38c83bf875077e71983ef3d6",
+      "bytes": 5765881,
+      "etag": "\"080da7df783699994e51a2eb9a1dc2ae\"",
+      "seconds": 479.976,
+      "bitrate": 96000,
+      "timing_sha256": "8a3dfbba79db401a0ecd7732c66cea3299c51dd71449b5e2fdfe9df393609ad0",
+      "timing_bytes": 22463,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8947368421052632,
+        "control": 0.30739081746920494,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=39",
+      "verified_utc": "2026-10-26T21:47:58.486500+00:00"
+    },
+    "57": {
+      "sha256": "0c6d561d7f0b52267b085fa4380f59ec7046b33dfd7356d2112af4696ec7eae7",
+      "bytes": 7821623,
+      "etag": "\"05b707802c646096a7d40f8ec823412f\"",
+      "seconds": 651.288,
+      "bitrate": 96000,
+      "timing_sha256": "26c873eb8c3039eacc8563dc14c7299ed2aa04aa325fea12612aa22433a61e2e",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.10714285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=39",
+      "verified_utc": "2026-10-26T21:48:00.542391+00:00"
+    },
+    "58": {
+      "sha256": "38248163b7c6068ddbfee3091206602540b845fa6dbadeda26bc32ab4033370d",
+      "bytes": 6587835,
+      "etag": "\"b62c8bd4ea0951aff9165186e9f2d829\"",
+      "seconds": 548.472,
+      "bitrate": 96000,
+      "timing_sha256": "b2ca65222ef57a84b7a3fa0daf994ec17886af9157447a1475b4b36db5056735",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.22619047619047616,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=39",
+      "verified_utc": "2026-10-26T21:48:02.496539+00:00"
+    },
+    "59": {
+      "sha256": "0c7b10989c6ef929b813633424eb5a199fceddbd05d3faedb7ddbe16fce522a9",
+      "bytes": 6516119,
+      "etag": "\"f9ba72da86a3ac4aeb1bd004fc093513\"",
+      "seconds": 542.496,
+      "bitrate": 96000,
+      "timing_sha256": "fd053a03391b3b0a949e9a35e0c0be09b7a34472f3a59ad103c16b5e826e16ee",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.17391304347826086,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=39",
+      "verified_utc": "2026-10-26T21:48:04.461364+00:00"
+    },
+    "60": {
+      "sha256": "51db7e7b16a229f62c8e1d3220190dbe0fd8494b3f64dc652b18df1f747d2a1d",
+      "bytes": 5300476,
+      "etag": "\"ee790c4a00454c820f11cd6a9c3c6a33\"",
+      "seconds": 441.192,
+      "bitrate": 96000,
+      "timing_sha256": "c65b4506baff8b80ce68532078312ca9146ad744d67b33409c795af87b808ee1",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.16666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=39",
+      "verified_utc": "2026-10-26T21:48:06.091199+00:00"
+    },
+    "61": {
+      "sha256": "d517a3b9b3e255853c6a5214387e15dc1b3531c2e51d2ed7eb2e9252c9e32b33",
+      "bytes": 3029302,
+      "etag": "\"1bf0f92e19f92ecfb39d2306e48a8cd9\"",
+      "seconds": 251.928,
+      "bitrate": 96000,
+      "timing_sha256": "e86ea38b96af64863a294fb93d3c7ff1896c9bc8af49622b9ad0f6b0228c4222",
+      "timing_bytes": 3450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.019230769230769232,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=39",
+      "verified_utc": "2026-10-26T21:48:07.495549+00:00"
+    },
+    "62": {
+      "sha256": "9a1614ecb2f92833514d2fb4d8da4ad1c23602be56dd8951832109749737483f",
+      "bytes": 2424217,
+      "etag": "\"f6009d873477627e51332456d4e47e26\"",
+      "seconds": 201.504,
+      "bitrate": 96000,
+      "timing_sha256": "83a533f052cc5fc95954fa672a14b37c2765785d39b4bbace3761921e099e96e",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.175,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=39",
+      "verified_utc": "2026-10-26T21:48:10.005932+00:00"
+    },
+    "63": {
+      "sha256": "c5b3d774e4583d16ba57eeef5474474b00b6aa062ea7e31a7ca067243b552e1f",
+      "bytes": 2461659,
+      "etag": "\"2b9bb3efe877aeaa936d13f75818528d\"",
+      "seconds": 204.624,
+      "bitrate": 96000,
+      "timing_sha256": "8f127c73dd7b3a7f6d805a4f86a3029b2d1f2312eaacdeafdd59c5a93fcc88f9",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.15,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=39",
+      "verified_utc": "2026-10-26T21:48:11.266291+00:00"
+    },
+    "64": {
+      "sha256": "e0d09762e3ee412d190bb6994a6d26b5fd3dc267c4647a20410ad428a0f2a85a",
+      "bytes": 3293114,
+      "etag": "\"9e044b4dbae862cc3ab1b76452c72a78\"",
+      "seconds": 273.912,
+      "bitrate": 96000,
+      "timing_sha256": "65e77a6b9427897d0fa491740813c8057b96d05c3b2407a633b3bcdbca4a9458",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.9411764705882353,
+        "control": 0.15165441176470587,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=39",
+      "verified_utc": "2026-10-26T21:48:12.630849+00:00"
+    },
+    "65": {
+      "sha256": "541b5da1e1902f0b4f91ca064980807c75970b0adb05b98a7a1977fc5b9b388c",
+      "bytes": 3990647,
+      "etag": "\"8a085b4540268c2476de495a2dd55ef2\"",
+      "seconds": 332.04,
+      "bitrate": 96000,
+      "timing_sha256": "bcba9f8b93d33c28717fa8e17160011bd08abaf758a22720882c12f33829d7d6",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.6363636363636364,
+        "control": 0.2727272727272727,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=39",
+      "verified_utc": "2026-10-26T21:48:14.199507+00:00"
+    },
+    "66": {
+      "sha256": "8507bbecc497e5839baf0fe3c28692462bccaafee5a76ff9b204fafc69cf3072",
+      "bytes": 3865944,
+      "etag": "\"910d4d6bed8b768f2816e233e7347221\"",
+      "seconds": 321.648,
+      "bitrate": 96000,
+      "timing_sha256": "251db7e54a948020774d2b0ae032231a8ae7c0e6c251b52bef53f9219d12c464",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.1590909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=39",
+      "verified_utc": "2026-10-26T21:48:15.556511+00:00"
+    },
+    "67": {
+      "sha256": "76dbc7886c9e5f93ef885eb311800b7ad6854b0855f0151b7dd19d749adb3678",
+      "bytes": 4494934,
+      "etag": "\"0301d4069819523f0c694993fb7f8162\"",
+      "seconds": 374.064,
+      "bitrate": 96000,
+      "timing_sha256": "36348b50b05b990691a8e9303d5af46226edc3b21872c9cf44da8edf97cdaad3",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.13793103448275862,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=39",
+      "verified_utc": "2026-10-26T21:48:17.202647+00:00"
+    },
+    "68": {
+      "sha256": "60ff4e12383867bdbbd9d0da0e7601f94ddd59cee4e53e53e2122c37a4056e2e",
+      "bytes": 4437047,
+      "etag": "\"aadb3faeebd982e18d79d1fe5fe9d0d1\"",
+      "seconds": 369.24,
+      "bitrate": 96000,
+      "timing_sha256": "f77fe66de4ab2fde085cb9edc9ef155414e52f20f4d4d346dafb7dd41fcb8f9e",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9019607843137255,
+        "control": 0.2365686274509804,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=39",
+      "verified_utc": "2026-10-26T21:48:20.651236+00:00"
+    },
+    "69": {
+      "sha256": "bfcc43b9a4db8510dca39018817fcaaf4aa229851f155d2e69db924a19eff876",
+      "bytes": 4054296,
+      "etag": "\"6d9d7ebc1b361feed50ef5493a835d70\"",
+      "seconds": 337.344,
+      "bitrate": 96000,
+      "timing_sha256": "ddf536a8595f3184560f105e322b72114240594a21630392b5e1a3b0cf407bc4",
+      "timing_bytes": 12078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.31098039215686274,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=39",
+      "verified_utc": "2026-10-26T21:48:22.122212+00:00"
+    },
+    "70": {
+      "sha256": "b691b0bc51f57f5a536697d92688df3843b521ab85f271957b5610829b927d86",
+      "bytes": 3315001,
+      "etag": "\"6296eca6fad802513640ff9459c97859\"",
+      "seconds": 275.736,
+      "bitrate": 96000,
+      "timing_sha256": "1293bf961d4522b8a3be23bf4ec4d8bfbcb414bef578929db6305809820f2e42",
+      "timing_bytes": 10303,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.8837209302325582,
+        "control": 0.20348837209302326,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=39",
+      "verified_utc": "2026-10-26T21:48:23.845537+00:00"
+    },
+    "71": {
+      "sha256": "f932a47e06d9fcf58ee9b7e2bca12e8eaeb82242831b677229954d9ca818a3b8",
+      "bytes": 3181651,
+      "etag": "\"38dc6af8e09c1db1b28bbba6e23d7685\"",
+      "seconds": 264.624,
+      "bitrate": 96000,
+      "timing_sha256": "bb25d18b7f0d9ed1b995873bd31a839de30873425337f2418976f65e087aa6ac",
+      "timing_bytes": 6823,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.5185185185185185,
+        "control": 0.05555555555555555,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=39",
+      "verified_utc": "2026-10-26T21:48:25.303015+00:00"
+    },
+    "72": {
+      "sha256": "040dd65bb7aa1b1552ba511ad2164cad21b1e38dcc292cac327d6a0ea3e84d04",
+      "bytes": 3473686,
+      "etag": "\"35eb5826f2b432cb457a93b99f789329\"",
+      "seconds": 288.96,
+      "bitrate": 96000,
+      "timing_sha256": "2800ed98b62bc22d9055226384a8d07cd9d001621d67a2daa626f944a788d9e6",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.7777777777777778,
+        "control": 0.1388888888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=39",
+      "verified_utc": "2026-10-26T21:48:26.932380+00:00"
+    },
+    "73": {
+      "sha256": "821d0b4a0b6aa22bf598473a5c88500c6368032a1efaa41781deea9a6167ed5d",
+      "bytes": 2733531,
+      "etag": "\"f8f0c8305f045928da4995a1fa197ff0\"",
+      "seconds": 227.28,
+      "bitrate": 96000,
+      "timing_sha256": "bc190f46790b4c5c900ac06e3e08abab2e555834b97d87dbcb83326162ff9a08",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.7368421052631579,
+        "control": 0.21052631578947367,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=39",
+      "verified_utc": "2026-10-26T21:48:28.294848+00:00"
+    },
+    "74": {
+      "sha256": "bd0b2c40e6f64d0f8a0078c1035977cd9c31e3bd7ab1a4650cac678e5258cd4a",
+      "bytes": 3395933,
+      "etag": "\"8f86e2775d216817b4ba73598f378a17\"",
+      "seconds": 282.48,
+      "bitrate": 96000,
+      "timing_sha256": "eac86a0dcbb667728c3697db95f972ba0470e1c7647c29c158a74265571ce597",
+      "timing_bytes": 12719,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.6181818181818182,
+        "control": 0.2562289562289562,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=39",
+      "verified_utc": "2026-10-26T21:48:29.748138+00:00"
+    },
+    "75": {
+      "sha256": "5f2f32a1cd9133ab57c2e49cd20fcbd7e4fe0fe04c69bb55083d3f8e57df245e",
+      "bytes": 2289721,
+      "etag": "\"3b96430e91e6b2ac23266613115952f4\"",
+      "seconds": 190.296,
+      "bitrate": 96000,
+      "timing_sha256": "0b853b20ebbb66e3932f417c031128850c70ade73783d09dffdabeec7b2581d9",
+      "timing_bytes": 9272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8205128205128205,
+        "control": 0.3333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=39",
+      "verified_utc": "2026-10-26T21:48:30.926852+00:00"
+    },
+    "76": {
+      "sha256": "6c5b6f2b720a9250d97798fd8f55648f754d9e41daa2c96ef819449e19436576",
+      "bytes": 3533015,
+      "etag": "\"84c79a9ae42910dce68ef4600ce8fb8b\"",
+      "seconds": 293.904,
+      "bitrate": 96000,
+      "timing_sha256": "7bc304f03c298ff996b1f458b3eebf2ed34c15aa2acefde14a7801a58f27328d",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.6333333333333333,
+        "control": 0.1,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=39",
+      "verified_utc": "2026-10-26T21:48:32.382317+00:00"
+    },
+    "77": {
+      "sha256": "46c15d7514a2a4c31953d0ad59141e299e1d8cc1263c05f313a4e544bd82af5a",
+      "bytes": 2825690,
+      "etag": "\"38fdb6d5562997a052fe58936d21f16d\"",
+      "seconds": 234.96,
+      "bitrate": 96000,
+      "timing_sha256": "87d66e023b4748d0c4a779d6d040c2e7fad2efe579af6c99c3480d84feb3ea9e",
+      "timing_bytes": 11560,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.8775510204081632,
+        "control": 0.304953231292517,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=39",
+      "verified_utc": "2026-10-26T21:48:33.912379+00:00"
+    },
+    "78": {
+      "sha256": "27d222eeac4c77ff0fc0a016d341e39a6113a748e594666a347186bb8da26224",
+      "bytes": 2694935,
+      "etag": "\"5b672c395aed8411a0ac7eeb955201e2\"",
+      "seconds": 224.064,
+      "bitrate": 96000,
+      "timing_sha256": "6f2dfcffeeadf773ad1c343f8f9c035728fada2a8b3911668f3cefaa7adddc68",
+      "timing_bytes": 9364,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.7435897435897436,
+        "control": 0.3076923076923077,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=39",
+      "verified_utc": "2026-10-26T21:48:35.241210+00:00"
+    },
+    "79": {
+      "sha256": "a49128aaeab9d21a03c152b52c87b276e92e1614a4aae7263317fb2bdf1c6bf7",
+      "bytes": 2369209,
+      "etag": "\"1185ef3f80ad09811e4e4e4351602c95\"",
+      "seconds": 196.92,
+      "bitrate": 96000,
+      "timing_sha256": "3885709d24bf5005c1f7919854d54aab56d7e88767bfde04a3405598f1e61843",
+      "timing_bytes": 10573,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.5555555555555556,
+        "control": 0.18434343434343434,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=39",
+      "verified_utc": "2026-10-26T21:48:36.460443+00:00"
+    },
+    "80": {
+      "sha256": "347d1e086f8f83863cc5f9d0a34584369067b59887899782779ec23bc85544c3",
+      "bytes": 1895445,
+      "etag": "\"9e844986a4219ded81016b4f3a69a06e\"",
+      "seconds": 157.44,
+      "bitrate": 96000,
+      "timing_sha256": "715f841bff085690b2277e3244d74d8cb3ad4cd78763206250b1a94b112583cb",
+      "timing_bytes": 9562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.5365853658536586,
+        "control": 0.24321060037523454,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=39",
+      "verified_utc": "2026-10-26T21:48:37.595185+00:00"
+    },
+    "81": {
+      "sha256": "4dd7f77b78e7273f28a725ea398eb3974127c7f15993cd3419a89004ea850f0a",
+      "bytes": 1515864,
+      "etag": "\"92b99af36dba91321ea79f7db5338f49\"",
+      "seconds": 125.808,
+      "bitrate": 96000,
+      "timing_sha256": "902a460d14defe11a356056900d24e46113bca43d5cd00758d15fb466dee9ba1",
+      "timing_bytes": 6655,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.4775132275132275,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=39",
+      "verified_utc": "2026-10-26T21:48:38.719618+00:00"
+    },
+    "82": {
+      "sha256": "942de7ffbfb4d5bde298d369c8e5dee8169cc6e7f47aabc453d588252d5d82c1",
+      "bytes": 1263001,
+      "etag": "\"c830203a3ddefd63c557753e045b0b33\"",
+      "seconds": 104.736,
+      "bitrate": 96000,
+      "timing_sha256": "49d31fe987947aeed4c3d046d71bc6ea139e3d0694be4a58fa2711ce898d30fa",
+      "timing_bytes": 4457,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.31209150326797386,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=39",
+      "verified_utc": "2026-10-26T21:48:39.763148+00:00"
+    },
+    "83": {
+      "sha256": "de71c62d0169fa9f292670a33db2279be60d2665b979456263b72417ff283ae0",
+      "bytes": 2757436,
+      "etag": "\"600b587a0a9ef035f8ee16cd151157c2\"",
+      "seconds": 229.272,
+      "bitrate": 96000,
+      "timing_sha256": "70700166de5291219ce9d1b8ab4336f7d11e28acd9376babaaa9504c8fa683f9",
+      "timing_bytes": 8279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9428571428571428,
+        "control": 0.2415966386554622,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=39",
+      "verified_utc": "2026-10-26T21:48:41.011063+00:00"
+    },
+    "84": {
+      "sha256": "b74a847fa4c5ab489894ad867b227aedba68f11c898c9ed982eb2bb32ed05125",
+      "bytes": 1641146,
+      "etag": "\"b22e4cc287288dfcf74a26fe22844544\"",
+      "seconds": 136.248,
+      "bitrate": 96000,
+      "timing_sha256": "5be08f9f6be9621a0084eb4020b5a53ee983dc5f0e9a07fcb367878de56bcf3e",
+      "timing_bytes": 5755,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.7916666666666666,
+        "control": 0.2957427536231884,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=39",
+      "verified_utc": "2026-10-26T21:48:42.175221+00:00"
+    },
+    "85": {
+      "sha256": "0d62a0ccd666b1c8dcebf71edf180a0b13f8438a52d88becbf5f7a715720862d",
+      "bytes": 1763831,
+      "etag": "\"cc393fd82120fb89ca7f76596a05802f\"",
+      "seconds": 146.472,
+      "bitrate": 96000,
+      "timing_sha256": "848e9761dcf3064b87e04755ab5e3fead69a6a8a9f9d773839f5fae1ff19cc53",
+      "timing_bytes": 5168,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.9047619047619048,
+        "control": 0.23333333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=39",
+      "verified_utc": "2026-10-26T21:48:43.464688+00:00"
+    },
+    "86": {
+      "sha256": "87ff6aae2c7d3be49dd1fc37ce00ade37a339af03dd6913c4e148a3ccc5a3c4a",
+      "bytes": 931223,
+      "etag": "\"876eb94a37e8f9ccc8beb2b06a74ae1a\"",
+      "seconds": 77.088,
+      "bitrate": 96000,
+      "timing_sha256": "82b2c29a732793bf22fb77e0f5684029e9f6a2d3a5358c7113b87dd2797d59ed",
+      "timing_bytes": 3846,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.8125,
+        "control": 0.21830357142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=39",
+      "verified_utc": "2026-10-26T21:48:44.567624+00:00"
+    },
+    "87": {
+      "sha256": "c14452dd5d30b6dd18ca671008773777e6e33d95caa085b139314144d9e71798",
+      "bytes": 974998,
+      "etag": "\"06d0fbb2b438ea7e50aefdf5a3e593ba\"",
+      "seconds": 80.736,
+      "bitrate": 96000,
+      "timing_sha256": "c4b34cc6fae41c84afeb13b26da4a190e567ef5394b64ca1bb24a48f1fa7e07f",
+      "timing_bytes": 4223,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.2919730392156863,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=39",
+      "verified_utc": "2026-10-26T21:48:45.708854+00:00"
+    },
+    "88": {
+      "sha256": "473d4e868f72b978fa3471f729e2d27dcab5a139fc538e0506fdbf02db90491a",
+      "bytes": 1266747,
+      "etag": "\"9dcfb4f086408415aeb08ad8efd4458a\"",
+      "seconds": 105.048,
+      "bitrate": 96000,
+      "timing_sha256": "6e82520fd084ae3ba0b36be4cbd46d7388983711535e618f9eb97c71f200c5ee",
+      "timing_bytes": 5939,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.96,
+        "control": 0.4320652173913044,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=39",
+      "verified_utc": "2026-10-26T21:48:46.806339+00:00"
+    },
+    "89": {
+      "sha256": "7dcb49f953309e4810c0c79067a33521f13816c34d6486882c64e367fbd65693",
+      "bytes": 2171638,
+      "etag": "\"25097b77b3daf270fc9832538c23b1d1\"",
+      "seconds": 180.456,
+      "bitrate": 96000,
+      "timing_sha256": "ce7c987e7a332e09be71c7e59642e94bc72debb890fb69fd64849e77debb9535",
+      "timing_bytes": 7037,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9310344827586207,
+        "control": 0.3075396825396825,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=39",
+      "verified_utc": "2026-10-26T21:48:47.960819+00:00"
+    },
+    "90": {
+      "sha256": "4d7f7f3bfa1a601f018c8abf3ef95e4f97a826c481a3725dbb5b051f4b1c7934",
+      "bytes": 1081271,
+      "etag": "\"0047b92bb9c2ff212424d63e5d6bd0e2\"",
+      "seconds": 89.592,
+      "bitrate": 96000,
+      "timing_sha256": "21a94ae511061d9e1609d840f2114edc41a16f60d262fda89f11697d638d8301",
+      "timing_bytes": 4541,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8947368421052632,
+        "control": 0.20833333333333331,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=39",
+      "verified_utc": "2026-10-26T21:48:49.175313+00:00"
+    },
+    "91": {
+      "sha256": "43d757cadf660ac2c7f34ec65e30899141c1964193a3eb122d56257e897ee752",
+      "bytes": 803640,
+      "etag": "\"a5681f89e0f85453ac2591ae0f682548\"",
+      "seconds": 66.456,
+      "bitrate": 96000,
+      "timing_sha256": "7dcfd7ef37cc98e8fc64e455c9de7c12922cd0e808a07d3dbd783a43d418c05b",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.6428571428571429,
+        "control": 0.11698717948717949,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=39",
+      "verified_utc": "2026-10-26T21:48:50.563966+00:00"
+    },
+    "92": {
+      "sha256": "9dfb58a60ad2667059acdbfe0ad2bc94436f5d4507fc4854f8c8005d20b784b5",
+      "bytes": 1122166,
+      "etag": "\"5b52ff09dec89c04a4a7a2107693e3eb\"",
+      "seconds": 93.0,
+      "bitrate": 96000,
+      "timing_sha256": "539ac84f5b2362dbccb123708a6cc69f63fc7f3b8b597dfde45891bc58f6c43c",
+      "timing_bytes": 4699,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.35,
+        "control": 0.1732456140350877,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=39",
+      "verified_utc": "2026-10-26T21:48:51.719112+00:00"
+    },
+    "93": {
+      "sha256": "98002dbcf54a38f1d709809e0409cc6b7508f49b6207c55f2d2487869ea5dff9",
+      "bytes": 622486,
+      "etag": "\"29f65c01aa4e092d5314a15078eedc84\"",
+      "seconds": 51.36,
+      "bitrate": 96000,
+      "timing_sha256": "900edc4a9bdd84054322f4000b6cd20bee656371a562d72b12b9e955c2adb2b8",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.2888888888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=39",
+      "verified_utc": "2026-10-26T21:48:52.792498+00:00"
+    },
+    "94": {
+      "sha256": "1aa082e52d663cf46435fe6cda080fbee48dfebb38ace4e2c5cd34b2e34e1beb",
+      "bytes": 350328,
+      "etag": "\"a369af17e10e26111bac3483b47c0eb1\"",
+      "seconds": 28.68,
+      "bitrate": 96000,
+      "timing_sha256": "88fd4a0f397a7689a5dac1a0646837751a6918d38dc633b185f6d4ffff3bb00b",
+      "timing_bytes": 1690,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.4,
+        "control": 0.5916666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=39",
+      "verified_utc": "2026-10-26T21:48:53.836552+00:00"
+    },
+    "95": {
+      "sha256": "6822b12b8a67b76622d253848d54b13802ff437189d570e0e1fda35f81a5e5bd",
+      "bytes": 485109,
+      "etag": "\"ad3aa91e368985bd2d9a32c94e7540cf\"",
+      "seconds": 39.912,
+      "bitrate": 96000,
+      "timing_sha256": "73e33ca286a1486b4eda71fc1517fe163e0a3f509e17f9734f4ab2db9314a864",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.39166666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=39",
+      "verified_utc": "2026-10-26T21:48:54.858384+00:00"
+    },
+    "96": {
+      "sha256": "ae92fa8a2e25e868043cbc8bf377d193cbcb5682cefa6abeee3cad7169286d32",
+      "bytes": 988247,
+      "etag": "\"841e52ef99114d5feee76cb5d4534cf9\"",
+      "seconds": 81.84,
+      "bitrate": 96000,
+      "timing_sha256": "f253852e338578086f13274fb5673eb0a4790bf84c734269bd61824284e50d26",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8333333333333334,
+        "control": 0.3700980392156863,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=39",
+      "verified_utc": "2026-10-26T21:48:55.979546+00:00"
+    },
+    "97": {
+      "sha256": "7e70f5e87b3664f6da768291b5ba4b17e960a5b7548329a8db17abf30a57853e",
+      "bytes": 418870,
+      "etag": "\"25ffa987ea7509cee738567217ad8acf\"",
+      "seconds": 34.392,
+      "bitrate": 96000,
+      "timing_sha256": "dc8e5e4a65e7332b73802558c25357f5c3ddc48e5b2c0fcf7603098a26a6febc",
+      "timing_bytes": 1136,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=39",
+      "verified_utc": "2026-10-26T21:48:56.951427+00:00"
+    },
+    "98": {
+      "sha256": "fcab06ae41a61c4e137b9007ec172d4cfcf26dcf0191415d12cd18e387308517",
+      "bytes": 1198202,
+      "etag": "\"28d6185089271ed22df50308774e5e71\"",
+      "seconds": 99.336,
+      "bitrate": 96000,
+      "timing_sha256": "5ad7ee667807dbd3c7f75b6e624532cd26dbcc7e47cf0f5f57cb19d1233298a2",
+      "timing_bytes": 1968,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.14285714285714285,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=39",
+      "verified_utc": "2026-10-26T21:48:57.982042+00:00"
+    },
+    "99": {
+      "sha256": "663696f0a8db058e8fe6581541f03638725cffcf87a0980768dd42c181e0d322",
+      "bytes": 513050,
+      "etag": "\"2e880bc0a9a4b2bd5dde6efe325735e3\"",
+      "seconds": 42.24,
+      "bitrate": 96000,
+      "timing_sha256": "c82b7e75ea44a9c42491d1dcc4c3d95d15eec25166dbe48a130da75c81c0db03",
+      "timing_bytes": 1828,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.13333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=39",
+      "verified_utc": "2026-10-26T21:48:58.951134+00:00"
+    },
+    "100": {
+      "sha256": "a2c96dc360647577145fa7b9cc793bb14bd995ba27496ad3487b488c6ba521d1",
+      "bytes": 586201,
+      "etag": "\"dc7e4e66c66cfc80f7273352aab4461e\"",
+      "seconds": 48.336,
+      "bitrate": 96000,
+      "timing_sha256": "f73b7eefcfa12af11973614f97ac3559c6ceeb5c7aeb1735c1cb1496de189b00",
+      "timing_bytes": 2408,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.566765873015873,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=39",
+      "verified_utc": "2026-10-26T21:48:59.922789+00:00"
+    },
+    "101": {
+      "sha256": "b02ef6f04a0f7dd8d794188a0d99e806caa67164ced3e77180ec5017abe88dbf",
+      "bytes": 553081,
+      "etag": "\"675bb2c82ee16315619deb621f9bbaed\"",
+      "seconds": 45.576,
+      "bitrate": 96000,
+      "timing_sha256": "c61441fa246f0b100138ce45dbede8fc8da1b876265a28660b39b44bf44ceee7",
+      "timing_bytes": 2519,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.37351190476190477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=39",
+      "verified_utc": "2026-10-26T21:49:01.067858+00:00"
+    },
+    "102": {
+      "sha256": "be03c37bba9d7b32ee6c104aa0712fbc0a6adaeaef58d4480a336eb5f2ee277a",
+      "bytes": 496058,
+      "etag": "\"ec1ef0ca7270b719497361d9f4de52ec\"",
+      "seconds": 40.824,
+      "bitrate": 96000,
+      "timing_sha256": "ea573dd928f9924887d746cd12b52635a579970910d2fd1c7b77fc496b1ba615",
+      "timing_bytes": 1794,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.2845238095238095,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=39",
+      "verified_utc": "2026-10-26T21:49:02.047221+00:00"
+    },
+    "103": {
+      "sha256": "1ae217c6bea74aa9736560d538f166b57af140a97e8f076824dd38b02e86a274",
+      "bytes": 232246,
+      "etag": "\"32da330a08e4f25b90787a849468136b\"",
+      "seconds": 18.84,
+      "bitrate": 96000,
+      "timing_sha256": "3df55dc216e10856225e15053c891bf0cf206657d0b032dbf38f80b41b3b005a",
+      "timing_bytes": 662,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.16666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=39",
+      "verified_utc": "2026-10-26T21:49:02.994042+00:00"
+    },
+    "104": {
+      "sha256": "7b45b4ba48cf47c8e2d7c2d89469966f12e3ee8b571bdb92bd8dcbe8b87f40d2",
+      "bytes": 506137,
+      "etag": "\"3b3267b752768b11d7fd9d3aa649e67b\"",
+      "seconds": 41.664,
+      "bitrate": 96000,
+      "timing_sha256": "e0b670a52e113909e135530dd8d96b666991e0707fab81406d31e2619f13473e",
+      "timing_bytes": 2030,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 0.875,
+        "control": 0.2857142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=39",
+      "verified_utc": "2026-10-26T21:49:03.922803+00:00"
+    },
+    "105": {
+      "sha256": "de6ce7a28be42b5d7d4b68d3dde7fe514aae61e0f3a417a9525f33430709ea4c",
+      "bytes": 346293,
+      "etag": "\"168163622eb5249ab93a676f61f512fd\"",
+      "seconds": 28.344,
+      "bitrate": 96000,
+      "timing_sha256": "f6a22b4db6bc1cf69451b008c1b4f5207795118eba8409088f8266ee3679fed6",
+      "timing_bytes": 1125,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.22916666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=39",
+      "verified_utc": "2026-10-26T21:49:04.906420+00:00"
+    },
+    "106": {
+      "sha256": "4326dda145c712687867dcbcdbef0988f1e7f27e1184dc978e41cc563fd2528e",
+      "bytes": 298486,
+      "etag": "\"c47635a73b02554e09f63674cb86c343\"",
+      "seconds": 24.36,
+      "bitrate": 96000,
+      "timing_sha256": "c0c4c47bda66e4cfab4b77b81bab40388eea7c8c078092dee6afeb2bd9a52b83",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=39",
+      "verified_utc": "2026-10-26T21:49:05.818342+00:00"
+    },
+    "107": {
+      "sha256": "d8441de90b70b096e69b899669474e1ab2964e824c5699e34ccd27ecf727bbc2",
+      "bytes": 389495,
+      "etag": "\"793e9010b98b06756d0436cf33616a69\"",
+      "seconds": 31.944,
+      "bitrate": 96000,
+      "timing_sha256": "7feac5c731bc9e34e6ee3895608186fe49dd597f2182b002066f4c755a5b156c",
+      "timing_bytes": 1625,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.35,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=39",
+      "verified_utc": "2026-10-26T21:49:06.829231+00:00"
+    },
+    "108": {
+      "sha256": "d1ef0a3498a7f2ee64778d16a13a08109181228440781e307a7d8ed6fe8e3cb5",
+      "bytes": 166297,
+      "etag": "\"4c4b586c9b45758d17d6fde6360c4b33\"",
+      "seconds": 13.344,
+      "bitrate": 96000,
+      "timing_sha256": "ba78d7fcbe9e830bb2a70771010efd825bcdd86eef69c03acbe35a86c8edbd72",
+      "timing_bytes": 651,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=39",
+      "verified_utc": "2026-10-26T21:49:07.825322+00:00"
+    },
+    "109": {
+      "sha256": "307f3a8779c51f7eb8cf0a69a25dcaab66b1ff9612206eb9fd8d631d78e9a50e",
+      "bytes": 393241,
+      "etag": "\"173e8bbb5c73709e439c79e5906416be\"",
+      "seconds": 32.256,
+      "bitrate": 96000,
+      "timing_sha256": "0d62d79cf42f5dd38d98b85b4d7f016a5ded461a9a08a1332bfa3debabde5513",
+      "timing_bytes": 1312,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=39",
+      "verified_utc": "2026-10-26T21:49:08.761244+00:00"
+    },
+    "110": {
+      "sha256": "242561c76125c73a0dfddfea95debff4b142362090e8d1386cf76221af4247f1",
+      "bytes": 257302,
+      "etag": "\"9b9924dbfa174941a6ae72f5e1e508da\"",
+      "seconds": 20.928,
+      "bitrate": 96000,
+      "timing_sha256": "f317669dec44c3483eb0ab82a57789f0950ac80e0d162053509e88e224a53cc9",
+      "timing_bytes": 711,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=39",
+      "verified_utc": "2026-10-26T21:49:09.698011+00:00"
+    },
+    "111": {
+      "sha256": "4bb5bbae3669a30e7d71cb510a9ec71adbf54509e23b41ab60c9aefaa3a4eaff",
+      "bytes": 334775,
+      "etag": "\"1469af7c0e02a613d3701136b56af227\"",
+      "seconds": 27.384,
+      "bitrate": 96000,
+      "timing_sha256": "9a5427677d4a8b5da08ec3fdf8d911aabeab27126be7d2190f6eb3c33a612d44",
+      "timing_bytes": 1123,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=39",
+      "verified_utc": "2026-10-26T21:49:10.665078+00:00"
+    },
+    "112": {
+      "sha256": "d177c38f945fd798aad4016f5e3e4475748f7b7bb8891047fd408112ed86fbfb",
+      "bytes": 162264,
+      "etag": "\"217507b1d6fc7a3049a3c522bb61334d\"",
+      "seconds": 13.008,
+      "bitrate": 96000,
+      "timing_sha256": "cd46254ce3176e84708d65018b3b5aaed85dd4ee3b5631879c4567ad264bbca0",
+      "timing_bytes": 867,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.16666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=39",
+      "verified_utc": "2026-10-26T21:49:11.817348+00:00"
+    },
+    "113": {
+      "sha256": "52ea3f41ccd61128b5c4c48431fbf22a2b3a1f04f606e878e6b62ce697610eb6",
+      "bytes": 257879,
+      "etag": "\"d5360198557190f473d5ed688da7c385\"",
+      "seconds": 20.976,
+      "bitrate": 96000,
+      "timing_sha256": "b324ec5fa3f31e7ba0c2a587d0bdd3e7db0ba34468d27f541b2426d0fe80b8c0",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=39",
+      "verified_utc": "2026-10-26T21:49:12.799425+00:00"
+    },
+    "114": {
+      "sha256": "0ece8a8c7c765bccdd157b69842e69771a0e56480b34063c4ceec9cc496709d8",
+      "bytes": 382581,
+      "etag": "\"3c54ba03dfa2af57895c0c4f0cc8fed0\"",
+      "seconds": 31.368,
+      "bitrate": 96000,
+      "timing_sha256": "9b78afc07fdd460cfc824f6ce799ff0f7e296a64dc9877576dcf51327ce6d8d5",
+      "timing_bytes": 1413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.2375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=39",
+      "verified_utc": "2026-10-26T21:49:13.853920+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

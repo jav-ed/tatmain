@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 21183,
+    "id": "mp3quran.10905",
+    "name": "Hassan Aldaghriri",
+    "moshaf_id": 10905,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/",
+    "timing_id": 10905,
+    "folder": "mp3quran-10905"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "513613c97f318e0836e1229b43e9f5fa580f981a121355dd58b89705c3ebcab2",
+      "bytes": 840430,
+      "etag": "\"3c8f4dede8d27081f5f476cd38c7bcd7\"",
+      "seconds": 51.048,
+      "bitrate": 128000,
+      "timing_sha256": "ee418497322de00008b7b292f59587ee11df1a9dc15cacb1afe92a61b5f560a8",
+      "timing_bytes": 1598,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.5833333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=10905",
+      "verified_utc": "2026-10-26T19:37:21.926179+00:00"
+    },
+    "2": {
+      "sha256": "185768f2b1ef2298f6714da4d92d4d0fe07c193b85456d4c08b2c5f15015cfb3",
+      "bytes": 120040519,
+      "etag": "\"f5ec8aebee79962aa0f53c8c03f08de0\"",
+      "seconds": 7501.061189,
+      "bitrate": 128000,
+      "timing_sha256": "b446cb1e9a485a76781204ab92e1490ea66738954702f384dc90f029f6496256",
+      "timing_bytes": 72072,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.5859649122807018,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=10905",
+      "verified_utc": "2026-10-26T19:37:38.488875+00:00"
+    },
+    "3": {
+      "sha256": "19e8b4eba42da4bc66b211118deec61c66fc822a1e06fd7e3c77d397d3410a34",
+      "bytes": 69912560,
+      "etag": "\"f0da3163990aecaf3165c92885170094\"",
+      "seconds": 4368.065256,
+      "bitrate": 128000,
+      "timing_sha256": "bcba24f564bb03f1128969371d0335526ca4358c8e53ed64f5deb8e7dc3cbfd6",
+      "timing_bytes": 50227,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.5866834170854272,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=10905",
+      "verified_utc": "2026-10-26T19:37:48.677940+00:00"
+    },
+    "4": {
+      "sha256": "b5ad7d368fa1a436d5835951ca485a743e58c7c23091af9c762553d665e87cd3",
+      "bytes": 71864416,
+      "etag": "\"ef9c99b0686cba80aa6192fc9df7bf5b\"",
+      "seconds": 4490.057125,
+      "bitrate": 128000,
+      "timing_sha256": "7baec597daa253671be0ea07896b47d3da42ab9bfda6bf72ee35f69e54db1335",
+      "timing_bytes": 44348,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.6042857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=10905",
+      "verified_utc": "2026-10-26T19:37:58.925530+00:00"
+    },
+    "5": {
+      "sha256": "8b8fd78a0dfc0943a5459bd96d6024c8b6233b71269a8ffc3a6f46e7fdaf5915",
+      "bytes": 54936672,
+      "etag": "\"996c30de077d649051e1e58fa41089d4\"",
+      "seconds": 3432.071813,
+      "bitrate": 128000,
+      "timing_sha256": "05e72631d071a841a97786faa3cd6b27a52b80f85b8e7d08e87ef8a118365f74",
+      "timing_bytes": 30282,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.5273109243697479,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=10905",
+      "verified_utc": "2026-10-26T19:38:06.978435+00:00"
+    },
+    "6": {
+      "sha256": "b0c19e0167ee795733029080bffb177018bb30ca380fe704ca2092173599c546",
+      "bytes": 59112521,
+      "etag": "\"4c666b61e65949c9c457d2976d12858c\"",
+      "seconds": 3693.061189,
+      "bitrate": 128000,
+      "timing_sha256": "4024f2886cdfaa9e17566ca16bf181925c3c2feadcd6aa082f5ff2a1ba8f3dd5",
+      "timing_bytes": 41493,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.5746951219512195,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=10905",
+      "verified_utc": "2026-10-26T19:38:15.711762+00:00"
+    },
+    "7": {
+      "sha256": "3122f1d01ac6198565be2932576dd2c9ac219db82acca957a2d305f5de998675",
+      "bytes": 64840653,
+      "etag": "\"e7f277120d1403c729bad7d3c0250a4a\"",
+      "seconds": 4051.069378,
+      "bitrate": 128000,
+      "timing_sha256": "9bbd5517d7384cbd02739cf3e1394c2e1a0dc174b40b752e713d2027ca1d249c",
+      "timing_bytes": 51404,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.5939024390243902,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=10905",
+      "verified_utc": "2026-10-26T19:38:25.124799+00:00"
+    },
+    "8": {
+      "sha256": "89355de026c0292d06d32b87a386191ce245fcbadc91e9b5bae7d267c21dbef8",
+      "bytes": 24264281,
+      "etag": "\"8fe55f17bd111a606fdfb24d9ab78ba5\"",
+      "seconds": 1515.048,
+      "bitrate": 128000,
+      "timing_sha256": "22feaae63df7e26a787b207840911fd571fabfaa1426fdde83e7456fed00afe9",
+      "timing_bytes": 19039,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5912162162162162,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=10905",
+      "verified_utc": "2026-10-26T19:38:29.236274+00:00"
+    },
+    "9": {
+      "sha256": "d74e95ff0cec183a86680defb1f5f2fc3c05adf653c34474664f717fee4dad08",
+      "bytes": 46616344,
+      "etag": "\"7068f8de165ec055f35ca65aa846e20d\"",
+      "seconds": 2912.052189,
+      "bitrate": 128000,
+      "timing_sha256": "4b50ac078c1ff09ea65685976b7c17120d133857c7d2a4a60f8c8c139639d207",
+      "timing_bytes": 32550,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.544921875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=10905",
+      "verified_utc": "2026-10-26T19:38:37.422669+00:00"
+    },
+    "10": {
+      "sha256": "84b26bd580fd4c557596c5003611e689089e4e347919562e3e5f4104f1562ae9",
+      "bytes": 34040390,
+      "etag": "\"6e89fa10c84404cfe7e9a39f6eac114f\"",
+      "seconds": 2126.053878,
+      "bitrate": 128000,
+      "timing_sha256": "52be25969d81ca33a61f6b0aec3f19ab67ae0ad613f1aa5b248105fbab812054",
+      "timing_bytes": 27247,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.6064814814814815,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=10905",
+      "verified_utc": "2026-10-26T19:38:42.788349+00:00"
+    },
+    "11": {
+      "sha256": "ff1e7f9f7a0db9879a09608c2bb37599341aaebb70daaa965790f66728093b8a",
+      "bytes": 35704661,
+      "etag": "\"29192d050df5be2f61a75ad6a50dccec\"",
+      "seconds": 2230.073438,
+      "bitrate": 128000,
+      "timing_sha256": "5d3ed746ee6bfd66f9349bc17068591cd3fd7d4e27c14fe3321b578b0ab6d1ee",
+      "timing_bytes": 30695,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.569672131147541,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=10905",
+      "verified_utc": "2026-10-26T19:38:48.605841+00:00"
+    },
+    "12": {
+      "sha256": "7f03373a086bc6fc1644b4c9e21c929a5140bd3f9163884d074f3a1619481e6c",
+      "bytes": 31944707,
+      "etag": "\"51d8130d2b1693fe3f122d2e1d4c3242\"",
+      "seconds": 1995.075878,
+      "bitrate": 128000,
+      "timing_sha256": "12368671529fa988a24b3cb8031190c2b0e78404d85eb45cb6c75330ce9ab873",
+      "timing_bytes": 27777,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.5477272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=10905",
+      "verified_utc": "2026-10-26T19:38:53.760643+00:00"
+    },
+    "13": {
+      "sha256": "5effa4ef6d65f9ef9c246a0fd7bd42de6502a50e02e7dc911998836aef6e10f9",
+      "bytes": 16568562,
+      "etag": "\"b2e91182a9558924b9712bf8775bb5d5\"",
+      "seconds": 1034.064,
+      "bitrate": 128000,
+      "timing_sha256": "ebd6fb802fafc7c0bb5c7987bf026c568dd5190d4eb8fa7a679130b80e9ba0cb",
+      "timing_bytes": 10735,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.5714285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=10905",
+      "verified_utc": "2026-10-26T19:38:56.962362+00:00"
+    },
+    "14": {
+      "sha256": "1d1abf8cbfbcc8b0a5506c8a269ca1376e1eacc186c6045c56711151790613cb",
+      "bytes": 16712526,
+      "etag": "\"51bebcb9f666053811990c0cac36c263\"",
+      "seconds": 1043.064,
+      "bitrate": 128000,
+      "timing_sha256": "e468d34ebcb1709d425a87f9c0e597352d1476e1bd0b1191b2700e334f149331",
+      "timing_bytes": 13147,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.5294117647058824,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=10905",
+      "verified_utc": "2026-10-26T19:39:00.052105+00:00"
+    },
+    "15": {
+      "sha256": "13ebb9c92553af6e8385bf4028fdad7274317cc54f10b7d64d36aeef643e9e5a",
+      "bytes": 13192438,
+      "etag": "\"c43100361fd10899d4ec156193294a6b\"",
+      "seconds": 823.056,
+      "bitrate": 128000,
+      "timing_sha256": "b1ccc386b23875215e01fd3f8623c58d8be93397bbdc5c25435f155b9a13e673",
+      "timing_bytes": 24000,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.5943877551020409,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=10905",
+      "verified_utc": "2026-10-26T19:39:02.903606+00:00"
+    },
+    "16": {
+      "sha256": "5b86de3b8cb8636bf239f0ea47e15e59f47fd27ac89cde43243b7bc307e54976",
+      "bytes": 35480648,
+      "etag": "\"a119c5a0a45c9ef6f26524a0c4100bbd\"",
+      "seconds": 2216.071813,
+      "bitrate": 128000,
+      "timing_sha256": "4c0987ccba5633adff15d5ac3d2431c686d170e58196283eee20412191382047",
+      "timing_bytes": 31836,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.5748031496062992,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=10905",
+      "verified_utc": "2026-10-26T19:39:08.673529+00:00"
+    },
+    "17": {
+      "sha256": "fbf58908647f40a3a60bf10806eedb52dc9f4e3087e3ee2fc3e5207a8eafb74b",
+      "bytes": 29624635,
+      "etag": "\"f8e31ea1f70dc1530274e5fbd47cdc7c\"",
+      "seconds": 1850.070189,
+      "bitrate": 128000,
+      "timing_sha256": "ff0f494fb9f6a4d908eebbe1cfe94a8004812accd051a6525e68cab5348ef9d3",
+      "timing_bytes": 27965,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6227272727272728,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=10905",
+      "verified_utc": "2026-10-26T19:39:13.557607+00:00"
+    },
+    "18": {
+      "sha256": "3d33801ebb1f3d6b9d1730f9fad28260e6ccdd75f8200bc7c700ca0aa994be25",
+      "bytes": 28568559,
+      "etag": "\"e16c9f0044726b4efdd2dde44c8dbc6c\"",
+      "seconds": 1784.064,
+      "bitrate": 128000,
+      "timing_sha256": "f6ffbac9c3c7a6c115b01410dba6790d520f2e2eb345758d028670f657d6a124",
+      "timing_bytes": 27533,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.5848623853211009,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=10905",
+      "verified_utc": "2026-10-26T19:39:18.276877+00:00"
+    },
+    "19": {
+      "sha256": "61917fe2e7e474552585b6d84470c4b6c57a93d040ae2de0cabda16559214191",
+      "bytes": 18056552,
+      "etag": "\"f744c2d559b0896bea5d33cc98de4711\"",
+      "seconds": 1127.064,
+      "bitrate": 128000,
+      "timing_sha256": "a7347ac6c3a06fee34c97e4c8b3c25b2eb1eabb52d6b05906b4849afffaa57e0",
+      "timing_bytes": 24431,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 1.0,
+        "control": 0.6443298969072164,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=10905",
+      "verified_utc": "2026-10-26T19:39:21.747705+00:00"
+    },
+    "20": {
+      "sha256": "b04a1ef6faed8ba9c96461ea7390822c6b98e70dc0eba1bab5c7c9273ad018a0",
+      "bytes": 25848254,
+      "etag": "\"966861f0a45d342af3ade16572cb1b28\"",
+      "seconds": 1614.048,
+      "bitrate": 128000,
+      "timing_sha256": "7078a14512a6805b7d1bc3dcdb1f5ba7f122d5a7eb934b0035ebc895bcfbf92c",
+      "timing_bytes": 33305,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9925373134328358,
+        "control": 0.6511194029850746,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=10905",
+      "verified_utc": "2026-10-26T19:39:26.122340+00:00"
+    },
+    "21": {
+      "sha256": "b95dd7112490d04d215cc5c2076a31dc4360c27b4d5025ca36668782b30d4387",
+      "bytes": 22632315,
+      "etag": "\"c893c7ab709ef96a88b7f101faf2962a\"",
+      "seconds": 1413.048,
+      "bitrate": 128000,
+      "timing_sha256": "0951651ad8b33a428c719beda50ccf9a0efae6831fbc610bf450c9d2320fd34a",
+      "timing_bytes": 27803,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.5135135135135135,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=10905",
+      "verified_utc": "2026-10-26T19:39:30.741859+00:00"
+    },
+    "22": {
+      "sha256": "d50772f2fe3f0b556f4163e13b69362879b20eb9f120a98ceb16e8d230f80ebf",
+      "bytes": 23448307,
+      "etag": "\"df00f17915118942375bba6aebc0cb65\"",
+      "seconds": 1464.048,
+      "bitrate": 128000,
+      "timing_sha256": "2cd14fe76ac9607d833a74b7fc00b559ded9e471a8daf0015590dc1baadf1568",
+      "timing_bytes": 19465,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.5844155844155844,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=10905",
+      "verified_utc": "2026-10-26T19:39:34.892036+00:00"
+    },
+    "23": {
+      "sha256": "cc326f6baf53293f46b97cb55a857808df2cedab4fc67d5f2f9d3f56c2b8108c",
+      "bytes": 21256564,
+      "etag": "\"8f37c80aaac7ed224c621b33a83c7c2d\"",
+      "seconds": 1327.056,
+      "bitrate": 128000,
+      "timing_sha256": "76a00b85dbbdc141473a00c45b2e7047f4a584bfdb267788e4e980330b46171e",
+      "timing_bytes": 28817,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.6260683760683761,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=10905",
+      "verified_utc": "2026-10-26T19:39:38.794471+00:00"
+    },
+    "24": {
+      "sha256": "ec52a77c8761e299eece82dea4e8bcfc82f2807c9e2886319af86854bbf4449d",
+      "bytes": 25832774,
+      "etag": "\"5c14944f087f98e77eb3c37d0368a212\"",
+      "seconds": 1613.064,
+      "bitrate": 128000,
+      "timing_sha256": "1bd4339e18326cb5b4a392d3dfe4591a3be7b4af9bc4b92e0e81384ad9112d56",
+      "timing_bytes": 15994,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.5317460317460317,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=10905",
+      "verified_utc": "2026-10-26T19:39:43.201538+00:00"
+    },
+    "25": {
+      "sha256": "4c2619c5041fb8b76abf26cee7c500eeea44ef79c9191427a43c2ce40995b4d4",
+      "bytes": 16888406,
+      "etag": "\"3234f15de70dd964f8904a584b6ebdb2\"",
+      "seconds": 1054.056,
+      "bitrate": 128000,
+      "timing_sha256": "9c7f488ee38453e2479ed18d2a5fba6b1a08d01d6f879e4ab6e27624d81da1eb",
+      "timing_bytes": 19233,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.5460526315789473,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=10905",
+      "verified_utc": "2026-10-26T19:39:46.615319+00:00"
+    },
+    "26": {
+      "sha256": "d3147ea852f8a2caef32a0a8bcbf482ac74b394190d083c9e00bf2fc161e0a45",
+      "bytes": 25416311,
+      "etag": "\"afcddb7fce40df25b8a793d52dadf52b\"",
+      "seconds": 1587.048,
+      "bitrate": 128000,
+      "timing_sha256": "545614d30e9a850a5a068a6d07d462f7279d8324392acf71232d41ff49c0c534",
+      "timing_bytes": 54487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.995575221238938,
+        "control": 0.620575221238938,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=10905",
+      "verified_utc": "2026-10-26T19:39:50.999926+00:00"
+    },
+    "27": {
+      "sha256": "29370eb117c4a31e430d98d65e16e54e527e0e6184dd65be370b1087b0d4170e",
+      "bytes": 22120395,
+      "etag": "\"d136a2d6aff42529b659833c06193a12\"",
+      "seconds": 1381.056,
+      "bitrate": 128000,
+      "timing_sha256": "1f36050d63bce150431442b58edbadc0e6f9c01e2afa78465a6b0933d5c9ed58",
+      "timing_bytes": 23294,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9782608695652174,
+        "control": 0.5978260869565217,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=10905",
+      "verified_utc": "2026-10-26T19:39:55.085087+00:00"
+    },
+    "28": {
+      "sha256": "ad3b166fa5a4618669451dc43a04ff9bbd70121ada6fc5f161e26739761de39f",
+      "bytes": 25864435,
+      "etag": "\"a78c70e737543f869cf6c37749761b45\"",
+      "seconds": 1615.056,
+      "bitrate": 128000,
+      "timing_sha256": "c111c79ba2d3889827ceaa26937168a5c62ce562ff400507e7aa965f9624f716",
+      "timing_bytes": 21990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.5632183908045977,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=10905",
+      "verified_utc": "2026-10-26T19:39:59.576868+00:00"
+    },
+    "29": {
+      "sha256": "2b6cd6d1bc47aaef9cd0906134f1ab656eebceb99c526759e7689c6a8e36494b",
+      "bytes": 18024315,
+      "etag": "\"6e9be7cfca1b9ef9d002a37aa55ba280\"",
+      "seconds": 1125.048,
+      "bitrate": 128000,
+      "timing_sha256": "fd53344fbd322db4eb11caa7396ac94e9ec4a63a26c1093532a26e7211abfb0f",
+      "timing_bytes": 17098,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.5772058823529411,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=10905",
+      "verified_utc": "2026-10-26T19:40:03.225425+00:00"
+    },
+    "30": {
+      "sha256": "f19ca2e5413ccbf13123fa12b1e5417b1c1c21819ac5c922002e03f75e2015f1",
+      "bytes": 15800525,
+      "etag": "\"53dd1906b68fd1c93c1ced4c1001074e\"",
+      "seconds": 986.064,
+      "bitrate": 128000,
+      "timing_sha256": "88c9e04644eb11cb44ed636e91256c7150819ccb7be87d6552927cf81c70ea24",
+      "timing_bytes": 14816,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.5593220338983051,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=10905",
+      "verified_utc": "2026-10-26T19:40:06.394512+00:00"
+    },
+    "31": {
+      "sha256": "84ac2fbc937e752ddcd4ad78aac8063e3c2520548c4d754b213bd3c9d66b441a",
+      "bytes": 9448428,
+      "etag": "\"245dc078a2de42dd62ef965f4897fed0\"",
+      "seconds": 589.056,
+      "bitrate": 128000,
+      "timing_sha256": "4135db9f5affbaebb26dfbeacf36d8f3e7cc2d0b66bb53a260bab3c1de0347fb",
+      "timing_bytes": 8478,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.5606060606060606,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=10905",
+      "verified_utc": "2026-10-26T19:40:10.276196+00:00"
+    },
+    "32": {
+      "sha256": "bff7e6f5cc2de728028bc4abe77cd69afc3d37872d24342d7e192c6e503aec63",
+      "bytes": 6792314,
+      "etag": "\"a4422d49b488311642dd3038ea89bb76\"",
+      "seconds": 423.048,
+      "bitrate": 128000,
+      "timing_sha256": "d3ae0038317f1c5ecbb990d9eba0fc026f0321f763a4238c59d33b86ade0ae19",
+      "timing_bytes": 7318,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6379310344827586,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=10905",
+      "verified_utc": "2026-10-26T19:40:12.486552+00:00"
+    },
+    "33": {
+      "sha256": "f226b84d8f7d10ae9019291df76e0e6fbd547f2af9c70678193f884d7e058dd6",
+      "bytes": 24040408,
+      "etag": "\"84014542a1ddd9badc90a27115f634dc\"",
+      "seconds": 1501.056,
+      "bitrate": 128000,
+      "timing_sha256": "b74430cf2a2d0eb2ae33b583f14d5e9387dd85ab5772d94b7b3995b55708ccf5",
+      "timing_bytes": 18267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.6145833333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=10905",
+      "verified_utc": "2026-10-26T19:40:16.725036+00:00"
+    },
+    "34": {
+      "sha256": "0fadc31573c2c63aa3100cc4d246a303af3a85c63b05c21e6bf3ddd7f9c44cd1",
+      "bytes": 15640421,
+      "etag": "\"8eeedf90aee1807bec8e95ec085de9ba\"",
+      "seconds": 976.056,
+      "bitrate": 128000,
+      "timing_sha256": "53b221ed43e280e1a94b43e9250ed37d245d26cbb2b588987ac97b6d2867ced3",
+      "timing_bytes": 13392,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.570754716981132,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=10905",
+      "verified_utc": "2026-10-26T19:40:19.677571+00:00"
+    },
+    "35": {
+      "sha256": "356d4ef421a1dd495b2125baef829a82a4ee3c3b142f3e099e2fb48fa6139c1c",
+      "bytes": 15256396,
+      "etag": "\"a1f70d269c5264bc12c4324c6d2f97cf\"",
+      "seconds": 952.056,
+      "bitrate": 128000,
+      "timing_sha256": "f26966d0c266f688d21f789c469c4b025a1aaf3c07adadcd7d7c36a808032a86",
+      "timing_bytes": 11081,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.5511363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=10905",
+      "verified_utc": "2026-10-26T19:40:22.603547+00:00"
+    },
+    "36": {
+      "sha256": "b2c713c40e9e11cf86877772b9aa4558105a44e56a090e8ac4f4812219fb6f9e",
+      "bytes": 14120552,
+      "etag": "\"8e01b0959549f89a401c19e73369d7d7\"",
+      "seconds": 881.064,
+      "bitrate": 128000,
+      "timing_sha256": "648628d0598bd1132a79e9132ec2b976b986a33d972fd1c005edcc522bd4a63c",
+      "timing_bytes": 20591,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 1.0,
+        "control": 0.5579268292682926,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=10905",
+      "verified_utc": "2026-10-26T19:40:25.416930+00:00"
+    },
+    "37": {
+      "sha256": "b0e349defa2e2fde32154bd24b01d10bdab55828de33209866769aa2c5a7be93",
+      "bytes": 18104579,
+      "etag": "\"ceb0825d0388774783f52a1ab91a75cd\"",
+      "seconds": 1130.064,
+      "bitrate": 128000,
+      "timing_sha256": "644d1481c40f3a06fc385a23cd172e5111cec81cab032a4904d6f402f00e96b7",
+      "timing_bytes": 43007,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 1.0,
+        "control": 0.6653545119705341,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=10905",
+      "verified_utc": "2026-10-26T19:40:28.843420+00:00"
+    },
+    "38": {
+      "sha256": "cb6902a4f673236cf253bfd3ae55ff4a857202fcf715f175f8435ed4a1098c55",
+      "bytes": 14600517,
+      "etag": "\"02b68fad6244aba09fe47d9e47ad6459\"",
+      "seconds": 911.064,
+      "bitrate": 128000,
+      "timing_sha256": "923bf93ef5d9bc3d341fc70a13703f98c33b65ca0850ec0620060d35e8be2f53",
+      "timing_bytes": 21353,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.5707030205827319,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=10905",
+      "verified_utc": "2026-10-26T19:40:31.799014+00:00"
+    },
+    "39": {
+      "sha256": "f5319f4ecaeee0b0546aabc166015863045aba8f0fa898a1660f351032cef124",
+      "bytes": 22824306,
+      "etag": "\"a146791436636aa44a22d275b1fb1b45\"",
+      "seconds": 1425.048,
+      "bitrate": 128000,
+      "timing_sha256": "ec523e0c6e47e6d63602b0e93f6f3532564383f5e8bd28fa32f932f676684ecf",
+      "timing_bytes": 18588,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5574324324324325,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=10905",
+      "verified_utc": "2026-10-26T19:40:35.808287+00:00"
+    },
+    "40": {
+      "sha256": "638049b09ff3b9be2954483a317060624560237618f0a3f8ff4562dbb7b3c075",
+      "bytes": 23112304,
+      "etag": "\"960d82cb62498981c01c73b7627a4ecc\"",
+      "seconds": 1443.048,
+      "bitrate": 128000,
+      "timing_sha256": "90a0efebb567f32f1be8ffb073b7147cddd95594db699ca36caaf5ebb56d5d6d",
+      "timing_bytes": 21497,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.6369047619047619,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=10905",
+      "verified_utc": "2026-10-26T19:40:39.893722+00:00"
+    },
+    "41": {
+      "sha256": "ca2f0afad43f7efba5f754b463efd6bc7b64072f62395ebbbf92ed664b4c4fa0",
+      "bytes": 16136533,
+      "etag": "\"bb14f0448d53dbc1359a02942ec6fe9c\"",
+      "seconds": 1007.064,
+      "bitrate": 128000,
+      "timing_sha256": "6df550b81d51f08e6d821e9bb8729fcc2fbeed9a6b203a3def60fe8f72e6cfa1",
+      "timing_bytes": 13563,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6084905660377358,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=10905",
+      "verified_utc": "2026-10-26T19:40:43.007586+00:00"
+    },
+    "42": {
+      "sha256": "e390cb289f11252f8bf25235bbc1b66d92d3dd61ac46dc466c5e88fdc549ddb2",
+      "bytes": 16312439,
+      "etag": "\"df0aaa4980ac438a9230ce1f13bb04c1\"",
+      "seconds": 1018.056,
+      "bitrate": 128000,
+      "timing_sha256": "60d688788755a80c2aa81272fa7ab19eba2ce7cc3831ece17531413798755837",
+      "timing_bytes": 13229,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.4471153846153846,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=10905",
+      "verified_utc": "2026-10-26T19:40:46.227227+00:00"
+    },
+    "43": {
+      "sha256": "0f726d1010ae888c55ed2e9c33dc9acadcd09ecfdd3fcd00dd54853f5004aa5a",
+      "bytes": 17352282,
+      "etag": "\"9ff6077d28832989ae7cb055d96a6805\"",
+      "seconds": 1083.048,
+      "bitrate": 128000,
+      "timing_sha256": "31bd1f9e786c54c87a720f41de2b0851a986aaaf1a068fea7b533e5b27457b6a",
+      "timing_bytes": 22253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.5625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=10905",
+      "verified_utc": "2026-10-26T19:40:49.426552+00:00"
+    },
+    "44": {
+      "sha256": "d05b3fb254688ff55d65956963d58ec9594fe1d01e5def15bb117a2ba0daeb19",
+      "bytes": 7592528,
+      "etag": "\"a34468a5c5d9eca9e05e6a57ad6155cb\"",
+      "seconds": 473.064,
+      "bitrate": 128000,
+      "timing_sha256": "ebcdb8a979a2da8529c842c5457f304fc82698c2b05645e48849cf07b787bccc",
+      "timing_bytes": 14244,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.6336206896551724,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=10905",
+      "verified_utc": "2026-10-26T19:40:51.401279+00:00"
+    },
+    "45": {
+      "sha256": "c050fab76491ff5189818a900901b6fe4c6bdbe94d488d5940d167ae580b16d2",
+      "bytes": 9816279,
+      "etag": "\"7727ab36948a34461dd21c2086c41a00\"",
+      "seconds": 612.048,
+      "bitrate": 128000,
+      "timing_sha256": "893e85fe3cc58eee7208932b57740853464f02e4829dc3108416d6243964ae35",
+      "timing_bytes": 9137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9722222222222222,
+        "control": 0.5972222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=10905",
+      "verified_utc": "2026-10-26T19:40:53.698966+00:00"
+    },
+    "46": {
+      "sha256": "20f9d1d49989b0acf3f0caf639d2dcbdb693370ebe24ab9cfec59074e76219a2",
+      "bytes": 12024285,
+      "etag": "\"c0de6c711a46483185003742ae7e6b5b\"",
+      "seconds": 750.048,
+      "bitrate": 128000,
+      "timing_sha256": "80bf317e794484dd1cafef4254c307823997983ad2460ee5cc60a8e23277bebe",
+      "timing_bytes": 8687,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.5367647058823529,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=10905",
+      "verified_utc": "2026-10-26T19:40:56.292520+00:00"
+    },
+    "47": {
+      "sha256": "fb4bf94ac8b2434ca19ea0ae3becf3f798b9d5df0a5699b32ee7711b18635d35",
+      "bytes": 11064266,
+      "etag": "\"bce5c832463d4050d05a1f45088280de\"",
+      "seconds": 690.048,
+      "bitrate": 128000,
+      "timing_sha256": "164de6887809f82d29819031432d9b658e9d207cee989fd294716a36118caa98",
+      "timing_bytes": 9537,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.6081081081081081,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=10905",
+      "verified_utc": "2026-10-26T19:40:58.875395+00:00"
+    },
+    "48": {
+      "sha256": "1845c26a30063bdd6f847b20e5c3e0ff411d4376e0ad1fa6ddb0fb4a9c89e64c",
+      "bytes": 10712562,
+      "etag": "\"3f45c1282235f58afde3e2d22bb5d90c\"",
+      "seconds": 668.064,
+      "bitrate": 128000,
+      "timing_sha256": "80569b3607c506b45d5afe9cf1b07fde2f3a1c41233d499ad2128590e82e82d6",
+      "timing_bytes": 7254,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6964285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=10905",
+      "verified_utc": "2026-10-26T19:41:01.401852+00:00"
+    },
+    "49": {
+      "sha256": "101a925d81f59916ee09a976393af616f5219d88333cf4608d61f5689fdfa927",
+      "bytes": 7560279,
+      "etag": "\"999931942811471216f3ccfc103af16e\"",
+      "seconds": 471.048,
+      "bitrate": 128000,
+      "timing_sha256": "41d360ba6024b0df51eb1f492977744b5a9573e82dbcf25591f19bc2d3ba23b5",
+      "timing_bytes": 4487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.5882352941176471,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=10905",
+      "verified_utc": "2026-10-26T19:41:03.633948+00:00"
+    },
+    "50": {
+      "sha256": "5d2c51f4c8ac41cad7430a8fc67261f080d8232a22d248bcc3460699e1225a38",
+      "bytes": 7320261,
+      "etag": "\"432b92d151651edcfa1803ad9aa661d0\"",
+      "seconds": 456.048,
+      "bitrate": 128000,
+      "timing_sha256": "97de0ffd85306250b4a456ec416fee8d3dab2795ea0155d42706d71c9083d942",
+      "timing_bytes": 11009,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6818181818181819,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=10905",
+      "verified_utc": "2026-10-26T19:41:05.646443+00:00"
+    },
+    "51": {
+      "sha256": "7b823ad59515e17d0689a69e54f6a85bac943c9725f290562fd7beff05084dc5",
+      "bytes": 7256547,
+      "etag": "\"517d8205cc30df64c5c18b6a3001c802\"",
+      "seconds": 452.064,
+      "bitrate": 128000,
+      "timing_sha256": "0ccae9a554c2c115d547c517bdfd12936f2c38d53caa6ab946b9805fa8881c9e",
+      "timing_bytes": 14177,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6610169491525424,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=10905",
+      "verified_utc": "2026-10-26T19:41:07.608466+00:00"
+    },
+    "52": {
+      "sha256": "f13a47df0d9b2e9f8571efec004815d42cd28e21c6535eb6ca0d857697bcace6",
+      "bytes": 6584523,
+      "etag": "\"102a182506bd0aa34f7fb7d32bfdc8f1\"",
+      "seconds": 410.064,
+      "bitrate": 128000,
+      "timing_sha256": "c08aed46b1322be152f53c29192c20fc1e0640a44eb8afede42189911d2e2002",
+      "timing_bytes": 11774,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=10905",
+      "verified_utc": "2026-10-26T19:41:10.133332+00:00"
+    },
+    "53": {
+      "sha256": "418d2efa6cc56ea8190d4d54ff3641a4b6ffed3af29847607b733ccace88ef75",
+      "bytes": 6728523,
+      "etag": "\"24ddb68c141993d2e2da495363e5d750\"",
+      "seconds": 419.064,
+      "bitrate": 128000,
+      "timing_sha256": "5cbe7ac91fe31cd4c0d7b6b83fe289025c9c1adc9af2e2767c460d6944c68586",
+      "timing_bytes": 14474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.6830601092896175,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=10905",
+      "verified_utc": "2026-10-26T19:41:12.040640+00:00"
+    },
+    "54": {
+      "sha256": "9df86d4aeeb5a90b3ed4df69d19744b91ba93028badab837c45ad09140d1c1f5",
+      "bytes": 6840304,
+      "etag": "\"dea8ebf305a126eed1f47078e4440343\"",
+      "seconds": 426.048,
+      "bitrate": 128000,
+      "timing_sha256": "eaf3acf7e8871a52a648841b6e0d60905228812705241f7d0fa89346f425fc0f",
+      "timing_bytes": 13136,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.6527777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=10905",
+      "verified_utc": "2026-10-26T19:41:14.015919+00:00"
+    },
+    "55": {
+      "sha256": "50e4fe6629ee46a8727b60e61e9b6cfbb16f568fc9457da4503504c304c281db",
+      "bytes": 8760317,
+      "etag": "\"0992f08eb02e7b9a8a82f04ee5070db7\"",
+      "seconds": 546.048,
+      "bitrate": 128000,
+      "timing_sha256": "bc9469fbfda36845fd9f56373b33f6d44ad9f14fd37ba8c85a133e80cc8e20da",
+      "timing_bytes": 18288,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.5454545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=10905",
+      "verified_utc": "2026-10-26T19:41:16.324863+00:00"
+    },
+    "56": {
+      "sha256": "5cf54d9570332f66418f764f2ee19ed15953a718cfc4965e011575ec1a974ba6",
+      "bytes": 9032567,
+      "etag": "\"fcabb583afca88ff9e717ba8e328b2af\"",
+      "seconds": 563.064,
+      "bitrate": 128000,
+      "timing_sha256": "793ffb12c68844ac43cce59570494ede886a20ddc99b05e2e37ff540e3f20991",
+      "timing_bytes": 22478,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9894736842105263,
+        "control": 0.6201567749160134,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=10905",
+      "verified_utc": "2026-10-26T19:41:18.713734+00:00"
+    },
+    "57": {
+      "sha256": "e45ec442c2a7ccc2c815a31aa21f04b07a856f4ba34028a4916681a541c5e511",
+      "bytes": 11528562,
+      "etag": "\"7c6979e567229f17dac60bb3bb2ddc97\"",
+      "seconds": 719.064,
+      "bitrate": 128000,
+      "timing_sha256": "ff4a7d359baf27d0fecde3a9a4a28967eef6da2bb8def5ed2f1eb4f2f8afbb7b",
+      "timing_bytes": 7264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=10905",
+      "verified_utc": "2026-10-26T19:41:21.292295+00:00"
+    },
+    "58": {
+      "sha256": "b656ef768befd5578942e015ba65c8d951838b449ff754aa70de6cbbb49f995b",
+      "bytes": 9560580,
+      "etag": "\"f3007d482b56c91a62d1936cc318f9c9\"",
+      "seconds": 596.064,
+      "bitrate": 128000,
+      "timing_sha256": "172533130ea5ed9845965c60ad3223f0cf6513d75c740706ecb5897801efadf8",
+      "timing_bytes": 5590,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.5238095238095238,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=10905",
+      "verified_utc": "2026-10-26T19:41:23.394969+00:00"
+    },
+    "59": {
+      "sha256": "d8b96aea19658058cb2a905808e4fde9aef548404883a885994e4d83ef4b8456",
+      "bytes": 9672309,
+      "etag": "\"10bf35308e69537d6be7b915f5a57e73\"",
+      "seconds": 603.048,
+      "bitrate": 128000,
+      "timing_sha256": "77f35cde7aa898c1b2577667bca3510126e9dc53668fdff71a0d2659f258842a",
+      "timing_bytes": 6009,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.4891304347826087,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=10905",
+      "verified_utc": "2026-10-26T19:41:25.695256+00:00"
+    },
+    "60": {
+      "sha256": "496de9157026fe8305990b4e15aa3042ac31df8f661eb5c7982fad18823b2a42",
+      "bytes": 7880587,
+      "etag": "\"c2657ef526447fb8be7b320e657f56c0\"",
+      "seconds": 491.064,
+      "bitrate": 128000,
+      "timing_sha256": "eb702a6bb2864a7513604bc9608f38d253becb270c42fbb84bdda1c3124a6b9f",
+      "timing_bytes": 3184,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.5208333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=10905",
+      "verified_utc": "2026-10-26T19:41:28.324776+00:00"
+    },
+    "61": {
+      "sha256": "da77ba8c70287c43dbfecc9cbd9c27acf1cdeb8b173ece1f5a99a91ff7abd2d6",
+      "bytes": 4504428,
+      "etag": "\"de540433b39bf338b4db0a2cc64a1bbb\"",
+      "seconds": 280.056,
+      "bitrate": 128000,
+      "timing_sha256": "84a0dde2016650cf422951daf6956f088cef28f7ce10625431c7740103adce01",
+      "timing_bytes": 3453,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.576923076923077,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=10905",
+      "verified_utc": "2026-10-26T19:41:30.057507+00:00"
+    },
+    "62": {
+      "sha256": "ed16739d3169d49aa4ebae00e780387c6fe79b8f794edacacf704374bec90b6e",
+      "bytes": 3656562,
+      "etag": "\"eb0c8452763980408290fb1151618bdc\"",
+      "seconds": 227.064,
+      "bitrate": 128000,
+      "timing_sha256": "073c02a2b2c87ce76a2dade98e501cdf39ed370eb0121f8e61e4838587ca1360",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=10905",
+      "verified_utc": "2026-10-26T19:41:31.593766+00:00"
+    },
+    "63": {
+      "sha256": "1c7635fa21c4613b421f68435a65451400534b94f22de8c753cd936b97404c4e",
+      "bytes": 3928451,
+      "etag": "\"118c32a385566d3ae17190f77d286096\"",
+      "seconds": 244.056,
+      "bitrate": 128000,
+      "timing_sha256": "3ce6d88db411460e85fbb856820609c07529cd8dd7db1a7018a2e4d6788375f2",
+      "timing_bytes": 2729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.45,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=10905",
+      "verified_utc": "2026-10-26T19:41:33.361548+00:00"
+    },
+    "64": {
+      "sha256": "288c432cad4ca4047f1853cd9f1e90d7b888a6a8fb3655862ae811c0a30f2528",
+      "bytes": 5144577,
+      "etag": "\"62a72994519b6d277cc2d78dc0918087\"",
+      "seconds": 320.064,
+      "bitrate": 128000,
+      "timing_sha256": "d9fab98486e260561bfab345cf62f1dad0cfc1367a85fe8f791d9d5ca9ef3ef9",
+      "timing_bytes": 4492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.5588235294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=10905",
+      "verified_utc": "2026-10-26T19:41:35.030828+00:00"
+    },
+    "65": {
+      "sha256": "62e7da159404844a812ce1074393ba5c50f21196f66fa898f04cff8a1eec1c99",
+      "bytes": 5864565,
+      "etag": "\"e8400514df87b145ccc6ff4c62129383\"",
+      "seconds": 365.064,
+      "bitrate": 128000,
+      "timing_sha256": "c7f1432f0286a2450caef40ac901c4ba08c9a2ef7f03e97ecf0612d2102324cd",
+      "timing_bytes": 2991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.6590909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=10905",
+      "verified_utc": "2026-10-26T19:41:36.908125+00:00"
+    },
+    "66": {
+      "sha256": "1cba8e63dfcb9de761a257ce339a158459dadc54269992dc8b8da2a129ff581e",
+      "bytes": 5192572,
+      "etag": "\"ef3286cc8ea8cf5eb56dad06d7671172\"",
+      "seconds": 323.064,
+      "bitrate": 128000,
+      "timing_sha256": "5b4cca73232475436269037b7002275c1a59a31675bf01634a8d0efeb550964c",
+      "timing_bytes": 2985,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.47727272727272724,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=10905",
+      "verified_utc": "2026-10-26T19:41:38.710373+00:00"
+    },
+    "67": {
+      "sha256": "037d950b422fcbaec50ae57c6c5abf0ba81b34502d70232d5de054cad561f888",
+      "bytes": 6440559,
+      "etag": "\"d6cd01638f519bf73f8980e9013a537c\"",
+      "seconds": 401.064,
+      "bitrate": 128000,
+      "timing_sha256": "2bf6da7043e58ceb1b4569a4dc3c9153b9999bd4a2675b1227b06dc1c777e685",
+      "timing_bytes": 7293,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.46551724137931033,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=10905",
+      "verified_utc": "2026-10-26T19:41:40.651640+00:00"
+    },
+    "68": {
+      "sha256": "bdf8fd1068cb3438ac736a7e1ccb1fb750e2f8d8b9e5cef465ee0c823d5537d5",
+      "bytes": 6264303,
+      "etag": "\"82b06625c2c4111b5ede8ccce3bd3d0a\"",
+      "seconds": 390.048,
+      "bitrate": 128000,
+      "timing_sha256": "a75d2e594ca37662de9d5d74c4b4113625aab3a7a43d6e02d90d7d0ee6a86d3e",
+      "timing_bytes": 12272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6212745098039215,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=10905",
+      "verified_utc": "2026-10-26T19:41:42.368263+00:00"
+    },
+    "69": {
+      "sha256": "f583104b651449dffd6274da30475d2ad195d64398a516df6ae628b9103a1252",
+      "bytes": 5544314,
+      "etag": "\"ff1d451a4c04453b212bbba62b46aa1f\"",
+      "seconds": 345.048,
+      "bitrate": 128000,
+      "timing_sha256": "1c93b85d17b2c0ed2b4fc246627f579b545ef57a05e136c0cc92093e6de1a972",
+      "timing_bytes": 12081,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6208823529411764,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=10905",
+      "verified_utc": "2026-10-26T19:41:44.050514+00:00"
+    },
+    "70": {
+      "sha256": "2fcd4363c39a8a1f64987a0e5c8734244e30505f74be43f50f6b69a7e8369633",
+      "bytes": 4568576,
+      "etag": "\"ea2af7e4d438e6e163d2dfea52bdc690\"",
+      "seconds": 284.064,
+      "bitrate": 128000,
+      "timing_sha256": "d91ac1a95375375bf0327020de3ede226f7ff36730c7d97e1bff4335efb71f15",
+      "timing_bytes": 10305,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.6104651162790697,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=10905",
+      "verified_utc": "2026-10-26T19:41:45.683266+00:00"
+    },
+    "71": {
+      "sha256": "16c776594fc37898feb98dff179ec65cce1611d9f04f09e0792450b8501afa43",
+      "bytes": 4584292,
+      "etag": "\"8c447d15cd91fabf3907b90113703a23\"",
+      "seconds": 285.048,
+      "bitrate": 128000,
+      "timing_sha256": "d2bbe93e4892549a7eb1a7cc152c28acf6dfc17fc1f2af5d03b60f3fa7f0d57f",
+      "timing_bytes": 6828,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.4722222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=10905",
+      "verified_utc": "2026-10-26T19:41:47.151548+00:00"
+    },
+    "72": {
+      "sha256": "fa3427fde23af2969909f29f6bf12ae38b24d96d940296190dfd92fca01465ce",
+      "bytes": 5336557,
+      "etag": "\"866bf025fdcaf1e65ada80397b141274\"",
+      "seconds": 332.064,
+      "bitrate": 128000,
+      "timing_sha256": "7cb4a52f50237ed0323bb13ee493d42d382387bf44e881940b7f0641a0f0946b",
+      "timing_bytes": 7094,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.4444444444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=10905",
+      "verified_utc": "2026-10-26T19:41:48.803295+00:00"
+    },
+    "73": {
+      "sha256": "dc7195bb36c24b5112a067d1450272485387beb7169951fedaa8e0d28116f1e2",
+      "bytes": 3960329,
+      "etag": "\"28f447ca0c42d0c0899b37a0fe1ebd48\"",
+      "seconds": 246.048,
+      "bitrate": 128000,
+      "timing_sha256": "c5aefc0c89e8bd81269d32e46cfab0eb5a433e131621595f7cb4cb85d174afd7",
+      "timing_bytes": 4762,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.618421052631579,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=10905",
+      "verified_utc": "2026-10-26T19:41:51.391625+00:00"
+    },
+    "74": {
+      "sha256": "429e3fb6c1347fb2cc9ea3b719bf9806d9efdf27245f8848571a98d56d44a064",
+      "bytes": 5336577,
+      "etag": "\"2223cd06c5282b181b8dacbb35481784\"",
+      "seconds": 332.064,
+      "bitrate": 128000,
+      "timing_sha256": "ac183785be53fdf3f1a0934fd00ab7758b35a14f907e0f2a5f2960cee60c1704",
+      "timing_bytes": 12734,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.7636363636363637,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=10905",
+      "verified_utc": "2026-10-26T19:41:53.200764+00:00"
+    },
+    "75": {
+      "sha256": "0f87ebff3e4b88f636c05bb9a358f4413907afb78e375381ba03a253721e3df5",
+      "bytes": 3448446,
+      "etag": "\"0f4c7ae6624c020ebbd3ad8fddeb926f\"",
+      "seconds": 214.056,
+      "bitrate": 128000,
+      "timing_sha256": "7c40905442382f76c694f2cf1f622e3f19d38734149e9422a21efbbe6040bf7b",
+      "timing_bytes": 9281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.6858974358974359,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=10905",
+      "verified_utc": "2026-10-26T19:41:54.679662+00:00"
+    },
+    "76": {
+      "sha256": "7cfd37a0c435b8e26229c5f63364dd3af4f1dddda60f3f532b76705e3f89feda",
+      "bytes": 5400303,
+      "etag": "\"1bddd663a239ef0f238720a4878b66ba\"",
+      "seconds": 336.048,
+      "bitrate": 128000,
+      "timing_sha256": "19d894f6ed6dfc4e99116a65a4264da70a28c0d5a42056913f7d24739f08b9bf",
+      "timing_bytes": 7441,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.5916666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=10905",
+      "verified_utc": "2026-10-26T19:41:56.425375+00:00"
+    },
+    "77": {
+      "sha256": "6fe11487b37eb03a2e735001c69a517890a63b0be0d24fbcf6bf5bda8fbcb6e9",
+      "bytes": 4328577,
+      "etag": "\"691778439ab6b2e6f2b350bdc9318a86\"",
+      "seconds": 269.064,
+      "bitrate": 128000,
+      "timing_sha256": "c9b91a4cbc82dc297ddcdf1cb8face26a3ed33f3745887f52ea21df20883e9ba",
+      "timing_bytes": 11573,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.6938775510204082,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=10905",
+      "verified_utc": "2026-10-26T19:41:58.052313+00:00"
+    },
+    "78": {
+      "sha256": "a8a980387873cd6050324f8f3785b0560b7d5556d9f1a15d5e2afbe5e7e002b2",
+      "bytes": 4040566,
+      "etag": "\"a27790ef07d478b1dce95f87d67453ba\"",
+      "seconds": 251.064,
+      "bitrate": 128000,
+      "timing_sha256": "a3cb7eb9d86f39c7411ee9809f5bad8340f7a36d8e48140d5b033c24ad963288",
+      "timing_bytes": 9369,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.6987179487179487,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=10905",
+      "verified_utc": "2026-10-26T19:41:59.816060+00:00"
+    },
+    "79": {
+      "sha256": "fddd1ce8a4a747ff7fbed4588f628518e26fa90e2d1ea1b0409e3ae1b386568e",
+      "bytes": 3720322,
+      "etag": "\"17e1d6ebc2aac9dcd9dbf65a8bfd95e5\"",
+      "seconds": 231.048,
+      "bitrate": 128000,
+      "timing_sha256": "1771b303af742dd089db1a0cedfe119bc3512faee86715b9b9a04bb4659fff99",
+      "timing_bytes": 10584,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=10905",
+      "verified_utc": "2026-10-26T19:42:01.400344+00:00"
+    },
+    "80": {
+      "sha256": "a7c5da3e1fa276e41f9911428947a548370d346a94ee958b6b8f1b285abf3e7f",
+      "bytes": 3080555,
+      "etag": "\"a73d18b589e214042f68747d7971d9cb\"",
+      "seconds": 191.064,
+      "bitrate": 128000,
+      "timing_sha256": "2c5ad7ddf34e25c86bde5e99daf0cf837552819ed055785a226f4e25ce88c403",
+      "timing_bytes": 9579,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.6990853658536585,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=10905",
+      "verified_utc": "2026-10-26T19:42:02.822191+00:00"
+    },
+    "81": {
+      "sha256": "34a492250469b2e531bd302a7ca6f5e1eaf7ac2bad2856109928945545aeb492",
+      "bytes": 2216585,
+      "etag": "\"1752fc27607fbb8915d44b008261abda\"",
+      "seconds": 137.064,
+      "bitrate": 128000,
+      "timing_sha256": "a80220400a773d2424c0734dc875bd8cbcb8996395fd7595b514903f38251e35",
+      "timing_bytes": 6661,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6160714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=10905",
+      "verified_utc": "2026-10-26T19:42:04.224725+00:00"
+    },
+    "82": {
+      "sha256": "bfde55c02b7ce62ba826c9234575104a84d29c4a18defa79f57834619f19adc6",
+      "bytes": 1784572,
+      "etag": "\"1c0b31c5a51f85198e792df7e3ec28cf\"",
+      "seconds": 110.064,
+      "bitrate": 128000,
+      "timing_sha256": "ae755f808bdb87e990d9ff5e9d77aa1f1407b108c40e63b6019e81f407d1c9bb",
+      "timing_bytes": 4460,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.5555555555555556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=10905",
+      "verified_utc": "2026-10-26T19:42:05.490885+00:00"
+    },
+    "83": {
+      "sha256": "5b88958877f46f5e6bf7eb572f951aed59b68d6f4c57eeb1196b1282602dca88",
+      "bytes": 3784458,
+      "etag": "\"057eeb0ff347b4c3ff3eb4bceee1a066\"",
+      "seconds": 235.056,
+      "bitrate": 128000,
+      "timing_sha256": "f32ffccdf2f3f4ad5fbbd6b4c2b5453405aa967cee93f5ed8c0cb8eeb765ca1a",
+      "timing_bytes": 8281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.5857142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=10905",
+      "verified_utc": "2026-10-26T19:42:06.988814+00:00"
+    },
+    "84": {
+      "sha256": "5b8d90d430d08161016c4db7ef9ee6cec55879f52ef61773a5c558fad5723ebe",
+      "bytes": 2216582,
+      "etag": "\"779dd7779b3b3ad8d6b50fce5869ec61\"",
+      "seconds": 137.064,
+      "bitrate": 128000,
+      "timing_sha256": "b37ea2758770475e90f2027de158138465358e06e081d0df1acdb509cfe64dba",
+      "timing_bytes": 5760,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.6458333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=10905",
+      "verified_utc": "2026-10-26T19:42:08.259248+00:00"
+    },
+    "85": {
+      "sha256": "da1a0605273d9025ce6717a5f16706a6c159bd1083113176ae937470845607ed",
+      "bytes": 2392440,
+      "etag": "\"5aae8b56d9764aa6b0521c79f6867f19\"",
+      "seconds": 148.056,
+      "bitrate": 128000,
+      "timing_sha256": "8175408f60af64eec4d0f2cc8cb2e4e2192240db4ac46fb422e146a91531c568",
+      "timing_bytes": 5174,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.519047619047619,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=10905",
+      "verified_utc": "2026-10-26T19:42:09.760784+00:00"
+    },
+    "86": {
+      "sha256": "d49dedb8a2a2eebbc9ae99e93af98e1294edee7b720d7b599ebba06f9c176611",
+      "bytes": 1448569,
+      "etag": "\"c93aef0120882ff06ac10037501ef996\"",
+      "seconds": 89.064,
+      "bitrate": 128000,
+      "timing_sha256": "e0e45cecb0454cfe1ab8513eafe2d6c379ae2fac6746f10eccd850c98afcddc2",
+      "timing_bytes": 3852,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=10905",
+      "verified_utc": "2026-10-26T19:42:11.020113+00:00"
+    },
+    "87": {
+      "sha256": "7167b44e4d9f956c43e104c328a31c355b8e99bf2796dc1d3575474f38cf1376",
+      "bytes": 1544566,
+      "etag": "\"3c83300b477d95acedf668bb70db97ca\"",
+      "seconds": 95.064,
+      "bitrate": 128000,
+      "timing_sha256": "c09c1a9061d5ad5be6a12fb3967eb6e26ba3b962c052015ec81ff7e1c298c502",
+      "timing_bytes": 4230,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.7728758169934641,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=10905",
+      "verified_utc": "2026-10-26T19:42:12.441699+00:00"
+    },
+    "88": {
+      "sha256": "2a5e69e5961f3fb13d4b3031ee3b74a2c31d43313376989e10dc30c7c1703022",
+      "bytes": 1944319,
+      "etag": "\"c9d470d762b49e6bacf85a012bb3f772\"",
+      "seconds": 120.048,
+      "bitrate": 128000,
+      "timing_sha256": "0e59b00428d99c52f8fc36e0d78f01bbaf2da6b4c61a401f5d936fbfd129b2c5",
+      "timing_bytes": 5950,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.6154166666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=10905",
+      "verified_utc": "2026-10-26T19:42:13.742237+00:00"
+    },
+    "89": {
+      "sha256": "03660f43176f5e1bbc75d8e30b52c8bbea8d1e934b4bbe169088a05bf80e7f2b",
+      "bytes": 2792559,
+      "etag": "\"ad6aa1ae5b3bbadec11958434db993c3\"",
+      "seconds": 173.064,
+      "bitrate": 128000,
+      "timing_sha256": "e701f2555397a472b23d816cf4abaed1fc6dc4f053d850737d641aa8bf447840",
+      "timing_bytes": 7040,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8094211822660099,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=10905",
+      "verified_utc": "2026-10-26T19:42:15.140726+00:00"
+    },
+    "90": {
+      "sha256": "fdf17cbbe345edd2e8e25d5b57725137a3f97aa4a0244eaca13ae975afeea5c9",
+      "bytes": 1640560,
+      "etag": "\"20c4eefcfda131b89121236fd6f4d647\"",
+      "seconds": 101.064,
+      "bitrate": 128000,
+      "timing_sha256": "2f30dbd26e7c2827f95de92cb2856159ab09bf4893c4bbdf34200bfa4ddee47c",
+      "timing_bytes": 4545,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.597953216374269,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=10905",
+      "verified_utc": "2026-10-26T19:42:16.424471+00:00"
+    },
+    "91": {
+      "sha256": "fc871a59862593640d531fc8afcabb4f068b881a00f8d41d42439371c1ab124c",
+      "bytes": 1320304,
+      "etag": "\"13ae9722be7042f038f170079d3cfd9c\"",
+      "seconds": 81.048,
+      "bitrate": 128000,
+      "timing_sha256": "5b5681607445b2342bcee82b21f801d2e970df9c3818e80574dc0d55c6faa3e0",
+      "timing_bytes": 3459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.6318681318681318,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=10905",
+      "verified_utc": "2026-10-26T19:42:17.769128+00:00"
+    },
+    "92": {
+      "sha256": "960ff1abf5bbbda7660492e3ca7f23c5a9164c10d8d0301038081efe4a8e14d8",
+      "bytes": 1656304,
+      "etag": "\"2ac57c4bb9dc1479bcad763d3932d371\"",
+      "seconds": 102.048,
+      "bitrate": 128000,
+      "timing_sha256": "cd49118fe0fd5d49dfd70b220b0307d6dfcdc71d934f4b56804f27dc1a608b6a",
+      "timing_bytes": 4705,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.6296052631578948,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=10905",
+      "verified_utc": "2026-10-26T19:42:19.011046+00:00"
+    },
+    "93": {
+      "sha256": "d3e935610a2817cff3b63991fd45b60044bc6c99875c3db9b8c5002ed349453f",
+      "bytes": 984308,
+      "etag": "\"a4addd83d258ee68209e7997d0fc3a34\"",
+      "seconds": 60.048,
+      "bitrate": 128000,
+      "timing_sha256": "fc847934d93dff9a093bf35f2cfb6d8330a987f3194d678dc9533d87db4f4a20",
+      "timing_bytes": 2497,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7944444444444445,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=10905",
+      "verified_utc": "2026-10-26T19:42:20.191036+00:00"
+    },
+    "94": {
+      "sha256": "e9801c58afb87fdf21388205095c2d0f638e7ef0a53975459be67a3229f410e8",
+      "bytes": 680569,
+      "etag": "\"b15854057fac42ea28391a03824f1288\"",
+      "seconds": 41.064,
+      "bitrate": 128000,
+      "timing_sha256": "96ca5979036d6cf17129eabf405f0d77f5a2eaa4b01aa632c967f3bc6175c268",
+      "timing_bytes": 1696,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7738095238095237,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=10905",
+      "verified_utc": "2026-10-26T19:42:21.795696+00:00"
+    },
+    "95": {
+      "sha256": "fa8dc4f69c608ee4d31fb019ce78eee92dca32794c86a6d45846900ff4d2dc11",
+      "bytes": 872557,
+      "etag": "\"2a460b0c53db4b648d24646a99d1da8b\"",
+      "seconds": 53.064,
+      "bitrate": 128000,
+      "timing_sha256": "9ce30639cb51b1ca3afbfc3c15fa0c99a80bdbbee1eb0d5d8229782a846b88d1",
+      "timing_bytes": 1793,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8571428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=10905",
+      "verified_utc": "2026-10-26T19:42:23.050684+00:00"
+    },
+    "96": {
+      "sha256": "7c1b03aa881249f3e57a4bbcc3d3eb3bec2c39a8ea68686c93df2f2e0fc3078f",
+      "bytes": 1464304,
+      "etag": "\"07f1fec3e379f0417edaa9dcb3089f86\"",
+      "seconds": 90.048,
+      "bitrate": 128000,
+      "timing_sha256": "fbc209489928241600729b6e2989ef6539b2bbb790d0d8b2c1c719b70b68bff6",
+      "timing_bytes": 4258,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.7320261437908497,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=10905",
+      "verified_utc": "2026-10-26T19:42:24.261536+00:00"
+    },
+    "97": {
+      "sha256": "59c7806fd0f6601839c019cf0182341268e91a15d31946e1f01e4896b33d3bf1",
+      "bytes": 696314,
+      "etag": "\"2dc618ed0fe5e809faa118b2efb615f5\"",
+      "seconds": 42.048,
+      "bitrate": 128000,
+      "timing_sha256": "e9d57962901f84934aa97c9920271c8fee5eb0901ac6fa2564c6960acc3cf134",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=10905",
+      "verified_utc": "2026-10-26T19:42:25.476960+00:00"
+    },
+    "98": {
+      "sha256": "cfe22ca035af822a6131ad1a05135ec87e3ecfc4fa3f2940fcc84436a607852b",
+      "bytes": 1800319,
+      "etag": "\"fb341305c05e670ce3990f73d2c6819c\"",
+      "seconds": 111.048,
+      "bitrate": 128000,
+      "timing_sha256": "f354c07da8f49cfb869fb6b2e226110017782d0ff6ee92b1a538cd84b38741cc",
+      "timing_bytes": 1971,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6071428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=10905",
+      "verified_utc": "2026-10-26T19:42:26.732010+00:00"
+    },
+    "99": {
+      "sha256": "469fe09c47a0bb44709d4640d1b074d43b5f4aed57b6bec44e4c0cb2d23a78a5",
+      "bytes": 968573,
+      "etag": "\"d4472a6712e978dfb2bf5e46a43c49f3\"",
+      "seconds": 59.064,
+      "bitrate": 128000,
+      "timing_sha256": "59b59323bfdbfd7d43cfbdb3c4df16a86ebc2881aa82d07c792d3db87e9d7c01",
+      "timing_bytes": 1834,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6071428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=10905",
+      "verified_utc": "2026-10-26T19:42:27.920771+00:00"
+    },
+    "100": {
+      "sha256": "4468d61212436a9ee03e38c83e3debffc6e9e12b446998e46520eafb3b9aa845",
+      "bytes": 984318,
+      "etag": "\"6b45810daae32430a3af9ec237964d49\"",
+      "seconds": 60.048,
+      "bitrate": 128000,
+      "timing_sha256": "dfba256a3a332c1d856a1054f7795c20fc615429af8f3ef9f42adb8e351e10f6",
+      "timing_bytes": 2415,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8500000000000001,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=10905",
+      "verified_utc": "2026-10-26T19:42:29.137387+00:00"
+    },
+    "101": {
+      "sha256": "c71b38042f9a671f66068f21096602bf35fe299171210c2e310fc4173b93d8ae",
+      "bytes": 920575,
+      "etag": "\"d6d4353e684c01fe5bcf24eb756e8ae4\"",
+      "seconds": 56.064,
+      "bitrate": 128000,
+      "timing_sha256": "55d207494e47c1a3cd9bf297d0cbe7f6cf2388803687396858c8f237bf735d69",
+      "timing_bytes": 2526,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7916666666666666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=10905",
+      "verified_utc": "2026-10-26T19:42:30.324196+00:00"
+    },
+    "102": {
+      "sha256": "3bc3282988b6c3780824407122d11e2913c7e76d8c043c92ffd34610bef96a7f",
+      "bytes": 824572,
+      "etag": "\"6c6c8a6a34fba38a8f816b4bc37e77a1\"",
+      "seconds": 50.064,
+      "bitrate": 128000,
+      "timing_sha256": "57d6e955a78a58295a06a39249085f6952942aae3635468bd413ce9602dbca34",
+      "timing_bytes": 1799,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6071428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=10905",
+      "verified_utc": "2026-10-26T19:42:31.513947+00:00"
+    },
+    "103": {
+      "sha256": "e86f30e8ba5842659ab70e87e27738c188e97632d7d23aa4361c17e9388a88fb",
+      "bytes": 488558,
+      "etag": "\"0f6a2f5bf238f79aa415deca4905c50e\"",
+      "seconds": 29.064,
+      "bitrate": 128000,
+      "timing_sha256": "8bc7e276e31f47931d6ca31d51c2da3ee8bdc15c25e231bc12a6a6faee5127b2",
+      "timing_bytes": 668,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=10905",
+      "verified_utc": "2026-10-26T19:42:32.672478+00:00"
+    },
+    "104": {
+      "sha256": "219767a1e1547d73f0287f951a394cefdf5d0a7b7698193cfccce0013ba7333b",
+      "bytes": 824569,
+      "etag": "\"b21dc9e01b11c74da15de1023ec5c66d\"",
+      "seconds": 50.064,
+      "bitrate": 128000,
+      "timing_sha256": "eb9e5e9e8e4b9e36973c5c49286e81d576ca4022ff35e0cad4fcebbc9a795aa9",
+      "timing_bytes": 2035,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.6830357142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=10905",
+      "verified_utc": "2026-10-26T19:42:33.832705+00:00"
+    },
+    "105": {
+      "sha256": "8bd0866c3e2e23fbb2711ce335cf493db09e1e43b51062e76caf341ab7330e66",
+      "bytes": 664434,
+      "etag": "\"6c5d29dcb78c6083b8424d50817a0d59\"",
+      "seconds": 40.056,
+      "bitrate": 128000,
+      "timing_sha256": "3cec1ee75fd10a0d82cd27cd5c2612d0b3e745aec11425b7ed194b45dc39f466",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=10905",
+      "verified_utc": "2026-10-26T19:42:35.039602+00:00"
+    },
+    "106": {
+      "sha256": "99276c1eff8a87f57b85b2f37b6f36b44bfac0fc34d977556a8e4ac555476d40",
+      "bytes": 584556,
+      "etag": "\"86b09d24b3c41b3b95d48b828048b2de\"",
+      "seconds": 35.064,
+      "bitrate": 128000,
+      "timing_sha256": "56fc8eea829d584d3520a551c9103882d70e592d83dcaa386a53411661399000",
+      "timing_bytes": 921,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=10905",
+      "verified_utc": "2026-10-26T19:42:36.182830+00:00"
+    },
+    "107": {
+      "sha256": "53b98dd702e0d6714ad3b05a8882adeef3c4b469e4309f046ae5972f7be85195",
+      "bytes": 728572,
+      "etag": "\"3a408153d737369a19d3cb34e1da20c6\"",
+      "seconds": 44.064,
+      "bitrate": 128000,
+      "timing_sha256": "b08c702ad63673d7d44e9039e7480e4ba739a42ec4b35208195061bf284bf892",
+      "timing_bytes": 1630,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.7333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=10905",
+      "verified_utc": "2026-10-26T19:42:37.324786+00:00"
+    },
+    "108": {
+      "sha256": "71e5849ee271b8342190c577ac29183d1697e70421f175b2a61ffc9dd0191406",
+      "bytes": 424447,
+      "etag": "\"098e291b0eda820da2697db9765fb646\"",
+      "seconds": 25.056,
+      "bitrate": 128000,
+      "timing_sha256": "d333570c681851fb52ae28f9e448c8b5bcee100cb09564c9da71a639b97a8e00",
+      "timing_bytes": 657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=10905",
+      "verified_utc": "2026-10-26T19:42:38.364969+00:00"
+    },
+    "109": {
+      "sha256": "3eb5279e49fa1506add8676a64101f8553dc1788cdf683959c4a064d1d16f207",
+      "bytes": 648321,
+      "etag": "\"04ae825ae1d4704f4072d0273a9a25b9\"",
+      "seconds": 39.048,
+      "bitrate": 128000,
+      "timing_sha256": "c5f7f39ee211aba0cb98c836b1767917675d1d7e67c5a334c1a102adddb609c1",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.5875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=10905",
+      "verified_utc": "2026-10-26T19:42:39.602037+00:00"
+    },
+    "110": {
+      "sha256": "646605ac2440f013206f082c4d3f5268dc10e9b54f1daa067453be87d07c3671",
+      "bytes": 600303,
+      "etag": "\"daa190f65408611a00f0894f278d7e27\"",
+      "seconds": 36.048,
+      "bitrate": 128000,
+      "timing_sha256": "47e47d02a29b79693cc798cc23dd80505c3ec4292c264d307952ee6dd6707576",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=10905",
+      "verified_utc": "2026-10-26T19:42:40.683402+00:00"
+    },
+    "111": {
+      "sha256": "5e937a0b1db94c587fe9af48901c8a2f81b40b5ea1deb0421ded8b3a45a18214",
+      "bytes": 632566,
+      "etag": "\"b5ca93933db7e62a7899c89833f18f04\"",
+      "seconds": 38.064,
+      "bitrate": 128000,
+      "timing_sha256": "18b74bea749490f08043d83ed62ac5481a38157836144c50040dea1d46143824",
+      "timing_bytes": 1127,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=10905",
+      "verified_utc": "2026-10-26T19:42:41.849404+00:00"
+    },
+    "112": {
+      "sha256": "8176102cee1ad5a6e593c97c4fb34fa9af16b825261e94d524d2040f104eee33",
+      "bytes": 424442,
+      "etag": "\"f4597d86fadf61270e1d18ae03be25c9\"",
+      "seconds": 25.056,
+      "bitrate": 128000,
+      "timing_sha256": "9e41cf0ece008a4cff3eee28f2252dcf3915be339c2c5c32e6ef40012a04b3bc",
+      "timing_bytes": 875,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.5416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=10905",
+      "verified_utc": "2026-10-26T19:42:42.960658+00:00"
+    },
+    "113": {
+      "sha256": "c46a90cc6e8c3ffcce84bae9719d31e0e75d6e21e53c8ce54ed845b1dbd0aa7f",
+      "bytes": 584564,
+      "etag": "\"9de9e57fb95191f4cd06e5cf011f36ab\"",
+      "seconds": 35.064,
+      "bitrate": 128000,
+      "timing_sha256": "233fc08ffad1053044671cbcec3b1ae791571566fb00e2ce52cb16c9436b1cb4",
+      "timing_bytes": 1143,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.7291666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=10905",
+      "verified_utc": "2026-10-26T19:42:43.959536+00:00"
+    },
+    "114": {
+      "sha256": "ddd58613d95815f4f222a041f22d1a0c241f68aebc35e25e223def99972bc3ac",
+      "bytes": 664429,
+      "etag": "\"6f940863004fb5a1afc7f8b67d7fae6f\"",
+      "seconds": 40.056,
+      "bitrate": 128000,
+      "timing_sha256": "f8f7f84d37318048f78aa74a19bdf3736c869c2ab278ecf5a12bec9076a4b228",
+      "timing_bytes": 1418,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.8,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=10905",
+      "verified_utc": "2026-10-26T19:42:45.070455+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

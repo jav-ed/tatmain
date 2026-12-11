@@ -1,0 +1,9 @@
+# Release: how the app reaches readers
+
+**Owner, 2026-12-11:** nothing of the app is public yet. When it goes out, it goes out as a signed APK on GitHub and through the Play Store, and a reader should learn in some way that a newer version is there. We are early, so we would rather have everyone on the newest version. On the same day the owner chose a calm update notice of our own, a minimum version only for a real break, a short "what's new" after an update, and one signing key for both channels.
+
+This folder owns the app's own releases: the channels, the signing, the version numbers and how a reader hears of an update. The releases of the hosted files (fonts, texts, audio) are the Quran_Hosting repository's, and the gates before anything is public (the licence, the new GitHub repository, the app id) stay in [open issues](../../Live_Working/open_Issues.md); this folder links to them and does not repeat them. The `ci-cd` skill covers static sites and server releases, not an Android app: say Gap: there until a pipeline for the APK is written.
+
+- [Channels](channels.md): GitHub Releases and the Play Store side by side: what each needs, the Play rule for a new personal account (a closed test, 12 testers, 14 days), the one signing key that lets a GitHub install and a Play install update each other, Google's coming developer verification, and where the version number lives today. Read it before the first public build or before touching signing.
+- [Telling readers of an update](updates.md): why we want it, the options (the store alone, Play's in-app update, our own quiet check against GitHub's latest release, a minimum version, "what's new" after an update), what each costs and rules out, and the mix the owner chose. Read it before building any update notice.
+- [Open tasks](open_Tasks.md): what is still to decide and to build, in order.

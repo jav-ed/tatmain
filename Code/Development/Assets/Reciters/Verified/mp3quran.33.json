@@ -1,0 +1,2177 @@
+{
+  "source": {
+    "person_id": 33,
+    "id": "mp3quran.33",
+    "name": "Zaki Daghistani",
+    "moshaf_id": 33,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/",
+    "timing_id": 33,
+    "folder": "mp3quran-33"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "a9e8c4ca83b2a10805ae7a61a11bf378ea33789d119dedbaa503b434dc5321aa",
+      "bytes": 1226185,
+      "etag": "\"8e2005e876a8268986f7886edaa98cbf\"",
+      "seconds": 50.834256,
+      "bitrate": 192000,
+      "timing_sha256": "d3f095f20e74b3faa03cdf288276b6aebcb25a6ed3bd9aa71d8d63c458347a46",
+      "timing_bytes": 1598,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=33",
+      "verified_utc": "2026-10-26T23:21:25.344146+00:00"
+    },
+    "2": {
+      "sha256": "c28c43397c270116b0bc98420a658ebbe13324831112a11cc668deebd8ca4483",
+      "bytes": 169521427,
+      "etag": "\"c2f578fe1eb19acd364c8bbe5233ac61\"",
+      "seconds": 10594.704,
+      "bitrate": 128000,
+      "timing_sha256": "429d545c2a2e232f38e35dc7cb5aad1aed27bcaee06768bdf58b6f9b0dac550b",
+      "timing_bytes": 72129,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9508771929824561,
+        "control": 0.5824561403508772,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=33",
+      "verified_utc": "2026-10-26T23:21:55.663508+00:00"
+    },
+    "3": {
+      "sha256": "26528b402298b9634fb4246f4712abdd07059b8bcdb8e2fb3809e87afcd8b4d7",
+      "bytes": 97133585,
+      "etag": "\"0d1429cf53f366fa0eaee43aa88ae543\"",
+      "seconds": 6070.464,
+      "bitrate": 128000,
+      "timing_sha256": "2a7d9db49513a34866764d6df17c7fc98647b69d345f7c2410ddf3040f0d62c3",
+      "timing_bytes": 50252,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9447236180904522,
+        "control": 0.5841708542713568,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=33",
+      "verified_utc": "2026-10-26T23:22:13.770972+00:00"
+    },
+    "4": {
+      "sha256": "80c9e04fdf65f420d14de4772c0c8d93948099955152809f3e0cce09d8c2f665",
+      "bytes": 96928145,
+      "etag": "\"ebc51148458dd2c33214e04ce8988613\"",
+      "seconds": 6057.624,
+      "bitrate": 128000,
+      "timing_sha256": "14355a3b1392a8dd4aec9c28b553d4490edf7ebc4ddf685c9a5ac60a4db27776",
+      "timing_bytes": 44372,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.96,
+        "control": 0.69,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=33",
+      "verified_utc": "2026-10-26T23:22:36.090347+00:00"
+    },
+    "5": {
+      "sha256": "9b3fab1ec23c7a9c8ed509e62948341469df365b82d1ef43a9ed26ab136e1d82",
+      "bytes": 72570643,
+      "etag": "\"5c5459dbb8a7c2ea081caaf520611d84\"",
+      "seconds": 4535.28,
+      "bitrate": 128000,
+      "timing_sha256": "b1c8a290599a55f06d99c9072ff1e6bb5cd1272f74c35de8949def0a793436c2",
+      "timing_bytes": 30306,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9327731092436975,
+        "control": 0.6932773109243697,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=33",
+      "verified_utc": "2026-10-26T23:22:47.580528+00:00"
+    },
+    "6": {
+      "sha256": "788d3f3c6566f6e881a3625b1dfcd1a9a352ff3c910f179bc4147658d7e71f3d",
+      "bytes": 76584593,
+      "etag": "\"44f6d4cd111194528275efc2f9b63ecf\"",
+      "seconds": 4786.152,
+      "bitrate": 128000,
+      "timing_sha256": "82b6f674a4cb30220acb0efb9c6b53f47a10de057d01f7a2a86c971abf3d82df",
+      "timing_bytes": 41519,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9512195121951219,
+        "control": 0.698170731707317,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=33",
+      "verified_utc": "2026-10-26T23:23:07.248240+00:00"
+    },
+    "7": {
+      "sha256": "1af2f3aba7a76b46e664ddafc72e1795762683cfbbacc4efe66ac4b7864d5a67",
+      "bytes": 88667153,
+      "etag": "\"0c4d95f360e7baa3077c7281ca6bb557\"",
+      "seconds": 5541.312,
+      "bitrate": 128000,
+      "timing_sha256": "4ff1544e33b2da667dab094f8ff996844962b58a0ad6ceb9714fff0302727abd",
+      "timing_bytes": 51430,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9658536585365853,
+        "control": 0.7219512195121951,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=33",
+      "verified_utc": "2026-10-26T23:23:24.001885+00:00"
+    },
+    "8": {
+      "sha256": "b034241a2246f854730a652a54323f3d09536ed5f3948faa39840ea7e4b510fd",
+      "bytes": 31252625,
+      "etag": "\"561638a49db47823d4f1827080104658\"",
+      "seconds": 1952.904,
+      "bitrate": 128000,
+      "timing_sha256": "f131a616353dbb5eef9215a8190d097eaa4982ff6767c04e2bd69ffc00f3da7e",
+      "timing_bytes": 19067,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9459459459459459,
+        "control": 0.6790540540540541,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=33",
+      "verified_utc": "2026-10-26T23:23:29.833627+00:00"
+    },
+    "9": {
+      "sha256": "12e921381ebcac70658cee9620c5b5b5a9b5b6c8cd303c11b64fa681f15ba517",
+      "bytes": 67589778,
+      "etag": "\"7e9e494c81dc87d194ae31a1556f8c88\"",
+      "seconds": 4223.976,
+      "bitrate": 128000,
+      "timing_sha256": "8aa986adbd33da9aa39374eda412452630126608328611b46ad1d691c379e923",
+      "timing_bytes": 32579,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.96875,
+        "control": 0.640625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=33",
+      "verified_utc": "2026-10-26T23:23:42.286122+00:00"
+    },
+    "10": {
+      "sha256": "d4b6ff1c68050cb2c4642328ba3d1f5d99cd8848d3bcf165d27a0a1c91490cd6",
+      "bytes": 49350158,
+      "etag": "\"0b87d7bfd2788e7a90519640f3264ea0\"",
+      "seconds": 3084.0,
+      "bitrate": 128000,
+      "timing_sha256": "be606afaf993b4cae45eed6e684b72bdd34efb5127febf602a963f71471e199e",
+      "timing_bytes": 27285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9537037037037037,
+        "control": 0.7152777777777778,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=33",
+      "verified_utc": "2026-10-26T23:23:54.758557+00:00"
+    },
+    "11": {
+      "sha256": "78691faac89dbc7e0e64cccc4c6d3899fc66c17de15bcf39d3c426d43f5e34dc",
+      "bytes": 52215565,
+      "etag": "\"c8bf3c54c482ee7a63a813e017de1e65\"",
+      "seconds": 3263.088,
+      "bitrate": 128000,
+      "timing_sha256": "7801cf3764970d839980775e2e1c0d3ea7f200aa20c5dd2a91a3c063b0566e49",
+      "timing_bytes": 30729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9262295081967213,
+        "control": 0.6721311475409836,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=33",
+      "verified_utc": "2026-10-26T23:24:03.508891+00:00"
+    },
+    "12": {
+      "sha256": "293ab023dd1d69337797efd33c7d93f6e54fb9059af46f875405bfa8cf6e2439",
+      "bytes": 50167310,
+      "etag": "\"a128d68a6b6c1d2823c82bb3ba37c0df\"",
+      "seconds": 3135.072,
+      "bitrate": 128000,
+      "timing_sha256": "3e1d91cfb4daf95beeb84416930cee3f97fc082c599209ff1eaada25ea564b32",
+      "timing_bytes": 27819,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9727272727272728,
+        "control": 0.6454545454545455,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=33",
+      "verified_utc": "2026-10-26T23:24:12.235201+00:00"
+    },
+    "13": {
+      "sha256": "291a43d02770ed9d4e729a374dc1c5eef40fa67b7b9f885de60d420433491961",
+      "bytes": 23434768,
+      "etag": "\"adad95181d7a8788ef670485ec001c06\"",
+      "seconds": 1464.288,
+      "bitrate": 128000,
+      "timing_sha256": "7549ff1fbe397ea2622c99560d523dae3a73c5233ec6315f00b1a364fe4e7425",
+      "timing_bytes": 10761,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.7261904761904762,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=33",
+      "verified_utc": "2026-10-26T23:24:19.584691+00:00"
+    },
+    "14": {
+      "sha256": "f79032d9dc41cd7f7add7acc331ea59785b20067f9f477f41c0beddefb9bd0a4",
+      "bytes": 24132880,
+      "etag": "\"7e2515664cfb4c30f9186422ae5d4be4\"",
+      "seconds": 1507.92,
+      "bitrate": 128000,
+      "timing_sha256": "8e069a2a063dea21ed505c72b53935ab76ef36dfee5d62bc8ab0650ce63714ee",
+      "timing_bytes": 13183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8627450980392157,
+        "control": 0.6519607843137255,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=33",
+      "verified_utc": "2026-10-26T23:24:24.263092+00:00"
+    },
+    "15": {
+      "sha256": "3e49ce47015c42b79ea0c56da2b0e5110f78861dd6ce801683a36df864fbc32d",
+      "bytes": 19878544,
+      "etag": "\"5e7832ac436d8c14eab212489d2a14af\"",
+      "seconds": 1242.024,
+      "bitrate": 128000,
+      "timing_sha256": "25116bb1bb6ce861b59b9cbec12045a4d4f51472a099d4850605c6183d60c305",
+      "timing_bytes": 24051,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9183673469387755,
+        "control": 0.6556122448979592,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=33",
+      "verified_utc": "2026-10-26T23:24:27.963879+00:00"
+    },
+    "16": {
+      "sha256": "b54a1e238f504408a3c4def802f90e2b08a03f01b93f89b6d78f6eb89d1feee6",
+      "bytes": 52396432,
+      "etag": "\"da41bcf5681e4465a56960d1e4d3efa4\"",
+      "seconds": 3274.392,
+      "bitrate": 128000,
+      "timing_sha256": "03c21f84ccf0305f17213112e3647f40f67ebea8f9e71c70348c930e1f477222",
+      "timing_bytes": 31892,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.952755905511811,
+        "control": 0.6417322834645669,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=33",
+      "verified_utc": "2026-10-26T23:24:37.391266+00:00"
+    },
+    "17": {
+      "sha256": "f6132433f842548cc80741be53171c5a626442ccb301445f290e4d8b5b122d40",
+      "bytes": 43552144,
+      "etag": "\"23d0e244b09ba29db7ab0b28c95ee363\"",
+      "seconds": 2721.624,
+      "bitrate": 128000,
+      "timing_sha256": "a3a941093986cda66ee7b383351ebbd186809d3a6ce24b3647c5937cc620e2d1",
+      "timing_bytes": 28007,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9727272727272728,
+        "control": 0.6931818181818181,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=33",
+      "verified_utc": "2026-10-26T23:24:45.509572+00:00"
+    },
+    "18": {
+      "sha256": "081e15063859cc48c0609cd0abbf1e24811cc0a2cd51bb32b9fda3d953d1a58f",
+      "bytes": 44889232,
+      "etag": "\"94c174e032b3766659ec77a547c7b69f\"",
+      "seconds": 2805.192,
+      "bitrate": 128000,
+      "timing_sha256": "2079f51aa6dadd08b81bc19f33613efc2661dcb6557c35fc8f45d00c9a7e3722",
+      "timing_bytes": 27583,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.963302752293578,
+        "control": 0.6811926605504588,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=33",
+      "verified_utc": "2026-10-26T23:24:54.144584+00:00"
+    },
+    "19": {
+      "sha256": "f15a361c8985306c4845fe82d764e3d57758e650dffce834404c549669bfc711",
+      "bytes": 29198607,
+      "etag": "\"e47f2e5a75614282bbb30d015ec8cd4f\"",
+      "seconds": 1824.528,
+      "bitrate": 128000,
+      "timing_sha256": "a2a945414e7270aca590038fa0704edd9ef0ada51e25feb1a008f0c7bb3e78a8",
+      "timing_bytes": 24511,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9587628865979382,
+        "control": 0.7268041237113402,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=33",
+      "verified_utc": "2026-10-26T23:24:59.217707+00:00"
+    },
+    "20": {
+      "sha256": "d68a3b09d97ec89d8ed51dbf3cdcb3c49201bd1eebc1a4264f21bddaacf961eb",
+      "bytes": 35535757,
+      "etag": "\"4d07fd1bd1f18a9bce8922156a729dcd\"",
+      "seconds": 2220.6,
+      "bitrate": 128000,
+      "timing_sha256": "6fe02ff31d88f6f5141d8392d43169e6288e75d45f99030343f8dacfc7e82e97",
+      "timing_bytes": 33345,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9328358208955224,
+        "control": 0.7164179104477612,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=33",
+      "verified_utc": "2026-10-26T23:25:05.962581+00:00"
+    },
+    "21": {
+      "sha256": "7e1ab73f734f7a5596599463b4554914e76ddcf9522e180a15f7312077d87b8a",
+      "bytes": 32859667,
+      "etag": "\"6b7189fb29a31bb3858649e66835ac80\"",
+      "seconds": 2053.344,
+      "bitrate": 128000,
+      "timing_sha256": "db2d358f1fc469152481d49e460a765e0f5ac977bba3adc84b17d2a3ca8cd074",
+      "timing_bytes": 27867,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.972972972972973,
+        "control": 0.6599099099099099,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=33",
+      "verified_utc": "2026-10-26T23:25:12.585915+00:00"
+    },
+    "22": {
+      "sha256": "a17f90fed711d061888fddc85bad389bd02718b709f783c559364f5768cab70a",
+      "bytes": 33522448,
+      "etag": "\"f3bb57aa92c1b84e29f88ed6ebf8dd77\"",
+      "seconds": 2094.768,
+      "bitrate": 128000,
+      "timing_sha256": "879df529d3dfb7676417e8a14d78657487e5b2b87a09aff33d59bb6103776d41",
+      "timing_bytes": 19503,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.948051948051948,
+        "control": 0.6331168831168831,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=33",
+      "verified_utc": "2026-10-26T23:25:18.691999+00:00"
+    },
+    "23": {
+      "sha256": "f92314352e4c6ca24e282a1fe9b721badd6f458b7a04f506580ed69bffd01487",
+      "bytes": 32779028,
+      "etag": "\"3bd5c50f9df918d5c928cc407a5aa7e6\"",
+      "seconds": 2048.304,
+      "bitrate": 128000,
+      "timing_sha256": "b11e36e730da598a4cb3040247130f361e9bb9347eef69268748a13f9e0bea20",
+      "timing_bytes": 28903,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9401709401709402,
+        "control": 0.6858974358974359,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=33",
+      "verified_utc": "2026-10-26T23:25:26.032448+00:00"
+    },
+    "24": {
+      "sha256": "48277233a814a91fef88f6f44903641ef8a98481acc59c95c194a61569ba928c",
+      "bytes": 37932303,
+      "etag": "\"6d34767581cc5be5a3b18de21aa4eeb3\"",
+      "seconds": 2370.384,
+      "bitrate": 128000,
+      "timing_sha256": "11062046b087ffc376bdbce408bf83035831d535ef7ddb84cc824669802b6872",
+      "timing_bytes": 16020,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.6190476190476191,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=33",
+      "verified_utc": "2026-10-26T23:25:33.453130+00:00"
+    },
+    "25": {
+      "sha256": "3cd11944901af31ccd92786170fa8fe04e9e16d9f8b3db3dda1964b61ef22b8a",
+      "bytes": 23231634,
+      "etag": "\"f868d738b3e6ae9947a21f31af1c971e\"",
+      "seconds": 1451.592,
+      "bitrate": 128000,
+      "timing_sha256": "58b73eb6684f4e354482804fa7ebe11f729959ec16d9cff2f777446f9c755736",
+      "timing_bytes": 19277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9868421052631579,
+        "control": 0.694078947368421,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=33",
+      "verified_utc": "2026-10-26T23:25:38.883493+00:00"
+    },
+    "26": {
+      "sha256": "bfc3a157c5be8027b4e06e770360b6dff95517cd7e6a2b41382f2132d51ede8e",
+      "bytes": 36184341,
+      "etag": "\"e77dc119d13e22d9345478567600f99d\"",
+      "seconds": 2261.136,
+      "bitrate": 128000,
+      "timing_sha256": "a04908c668e6d68009b95ea5b23e0ebbbd33faacb43ccfb571b3cc317f8427a5",
+      "timing_bytes": 54595,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.8716814159292036,
+        "control": 0.6913716814159292,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=33",
+      "verified_utc": "2026-10-26T23:25:45.586992+00:00"
+    },
+    "27": {
+      "sha256": "8b2340c32bbcc38f485c272b71efe7fb326984bcdfe03374d46be218c2818a5f",
+      "bytes": 31577488,
+      "etag": "\"a672e956cf82591797e8c0ee1a92d471\"",
+      "seconds": 1973.208,
+      "bitrate": 128000,
+      "timing_sha256": "6ea69aa7493d4db3fbc001ea256784ab64952a77860c2f5b515e510e2be9f10f",
+      "timing_bytes": 23332,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9891304347826086,
+        "control": 0.6331521739130435,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=33",
+      "verified_utc": "2026-10-26T23:25:51.369714+00:00"
+    },
+    "28": {
+      "sha256": "075ad5b454dbd2c55aaf8163da64e6f58fd10bd9ec234796e6425956ad0da8f1",
+      "bytes": 38654609,
+      "etag": "\"4e22319561aff94741882cc6abafcb9c\"",
+      "seconds": 2415.528,
+      "bitrate": 128000,
+      "timing_sha256": "9e5a9e18200a3bade3f0b9c369d13fa7975b67a81cefc011ff7aa4a5c1160560",
+      "timing_bytes": 22028,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.6867816091954023,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=33",
+      "verified_utc": "2026-10-26T23:25:58.892857+00:00"
+    },
+    "29": {
+      "sha256": "2eb545b15c2f281dee6bd478b4eae09fd0efdd3e64a085b5edfc73f8f2d11242",
+      "bytes": 25698068,
+      "etag": "\"03263169ae1d5e05c8ffa81ab8ea0893\"",
+      "seconds": 1605.744,
+      "bitrate": 128000,
+      "timing_sha256": "7467620769d0aa4546a2a0d030e37e546a9888f08fd2cb5e078e7aad79075e18",
+      "timing_bytes": 17142,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.6801470588235294,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=33",
+      "verified_utc": "2026-10-26T23:26:03.773390+00:00"
+    },
+    "30": {
+      "sha256": "f8970628bb5f4db240bf2176090f89646342b4d83f22c22fed9fec949dcdf0ed",
+      "bytes": 31455288,
+      "etag": "\"f8248aa2a390cbae38ffe54b7f7cf339\"",
+      "seconds": 1310.380378,
+      "bitrate": 192000,
+      "timing_sha256": "bef1cfb76b29c7901f6cee55f58ef23f5e61b9a1e7ecf57bb6df3aec1c50e96f",
+      "timing_bytes": 14844,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.7542372881355932,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=33",
+      "verified_utc": "2026-10-26T23:26:09.885576+00:00"
+    },
+    "31": {
+      "sha256": "c3799439d368c9e3eabd8b5446d356f848d09a6d1c2e4ec0e52f5cf364e8f107",
+      "bytes": 20458782,
+      "etag": "\"9bce9194df1836a49f80a220f20ddcb9\"",
+      "seconds": 852.192625,
+      "bitrate": 192000,
+      "timing_sha256": "b236f6f668c78277c18092daa6bd4f15eb71b5cf7244a79928c10508c483a09a",
+      "timing_bytes": 8481,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.9393939393939394,
+        "control": 0.6742424242424243,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=33",
+      "verified_utc": "2026-10-26T23:26:14.228011+00:00"
+    },
+    "32": {
+      "sha256": "ba3ee43dbe9652abd7c86777fb9517cf4a7dc0a69e15fd8785b5a48e47b96c4b",
+      "bytes": 14186889,
+      "etag": "\"9917164695b5064ba5b61954af451e27\"",
+      "seconds": 590.863667,
+      "bitrate": 192000,
+      "timing_sha256": "3d3efcc1b7e3010da67a90b9ac0afc69d10a620f8eb325098d5207b58343d8f2",
+      "timing_bytes": 7323,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9310344827586207,
+        "control": 0.4051724137931035,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=33",
+      "verified_utc": "2026-10-26T23:26:17.504272+00:00"
+    },
+    "33": {
+      "sha256": "5829379be8d24f91d971d2eb120b75f482ebd1eee21a8f950d69c80c923bbf18",
+      "bytes": 46240386,
+      "etag": "\"84e2a492702be8b81c66a3980f2b9374\"",
+      "seconds": 1926.426089,
+      "bitrate": 192000,
+      "timing_sha256": "de26d92028ca6a3e2ca11d44422aac64744493eaca9c9bbfc01cd1cd79432678",
+      "timing_bytes": 18292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9305555555555556,
+        "control": 0.4722222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=33",
+      "verified_utc": "2026-10-26T23:26:25.723410+00:00"
+    },
+    "34": {
+      "sha256": "b8fa711f3ac7c06c5836f71b8fc5ab5ac062f9dc6042b531ee6a93e96ee725e4",
+      "bytes": 28020917,
+      "etag": "\"82bc9302b3826d07bcd633f03d7a9080\"",
+      "seconds": 1167.281625,
+      "bitrate": 192000,
+      "timing_sha256": "2b831137511e6f0cb1431442a6fdf778d018717b58af01321bb1bd57ba4cb829",
+      "timing_bytes": 13416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.3867924528301887,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=33",
+      "verified_utc": "2026-10-26T23:26:31.110512+00:00"
+    },
+    "35": {
+      "sha256": "0c1b25458ddd1970fadf75810b55cc2ff14ea3b2463a8a8561db738e9b01c57c",
+      "bytes": 25212858,
+      "etag": "\"61648f576548408da22b53e20445a16a\"",
+      "seconds": 1050.279167,
+      "bitrate": 192000,
+      "timing_sha256": "e33b1185d0154ba1a631ce0328dcf3f47cdb961d8d4a0d22774223dddb48257a",
+      "timing_bytes": 11083,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9090909090909091,
+        "control": 0.5227272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=33",
+      "verified_utc": "2026-10-26T23:26:35.911528+00:00"
+    },
+    "36": {
+      "sha256": "46accbaae45e5e943346b317ecdefd74b60bd371ac375c396c018555df27cb92",
+      "bytes": 25552032,
+      "etag": "\"4e16fc37eab905cc2c6150612fad08d1\"",
+      "seconds": 1064.411422,
+      "bitrate": 192000,
+      "timing_sha256": "efead181ce5b2f2d1081e0b6926154a07115609ab02f17185454a183dd17a577",
+      "timing_bytes": 20595,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.8902439024390244,
+        "control": 0.40059470039144834,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=33",
+      "verified_utc": "2026-10-26T23:26:40.352835+00:00"
+    },
+    "37": {
+      "sha256": "c2d3eeafd4c1ce8c8fa80f3a4ce6f78657f3ec7a2b32597c769ed50b0eaa79e6",
+      "bytes": 32205110,
+      "etag": "\"3fd5a7c958f43f5bfb7030015f941e35\"",
+      "seconds": 1341.622833,
+      "bitrate": 192000,
+      "timing_sha256": "7042730b424f3d17d24976ca36f8c066bf21c3392972e88fe7c13ec7c0201c1a",
+      "timing_bytes": 43072,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.7900552486187845,
+        "control": 0.46674340085942295,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=33",
+      "verified_utc": "2026-10-26T23:26:45.561997+00:00"
+    },
+    "38": {
+      "sha256": "462551c51f25b717f16fd8296fd30ca9232d7747f5437d3c071712c4d9c890cc",
+      "bytes": 19185804,
+      "etag": "\"032f6d223d3581df3ef87fa5340ff643\"",
+      "seconds": 1198.728,
+      "bitrate": 128000,
+      "timing_sha256": "20862fbcefde6fe7cb2481c51f1e2356a87f4fece52750627a6c311779095bbd",
+      "timing_bytes": 21396,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9425287356321839,
+        "control": 0.688953488372093,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=33",
+      "verified_utc": "2026-10-26T23:26:48.929754+00:00"
+    },
+    "39": {
+      "sha256": "35cad147bfeb930edb708681f874e8242ba9b6534e723c83660c004a7287cfdc",
+      "bytes": 42376564,
+      "etag": "\"5f7acacc0d69597a3dd16ddbeb1a97f1\"",
+      "seconds": 1765.433458,
+      "bitrate": 192000,
+      "timing_sha256": "88e68ca77c0ca08a0a0db542808342d39d5c95f616bc56e6d344500eae098228",
+      "timing_bytes": 18609,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9324324324324325,
+        "control": 0.5033783783783784,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=33",
+      "verified_utc": "2026-10-26T23:26:55.409991+00:00"
+    },
+    "40": {
+      "sha256": "907480058062c1eb58ce00a73e8e9c2477007ed09e93ad7f684ec6b335d4402d",
+      "bytes": 41556526,
+      "etag": "\"c67bd59552a588f185aee684d0edc12b\"",
+      "seconds": 1731.265292,
+      "bitrate": 192000,
+      "timing_sha256": "8fc8ebfcd835b08d7068835ba80cd12a509f3065038ade134338849a05e230ce",
+      "timing_bytes": 21518,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9166666666666666,
+        "control": 0.4375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=33",
+      "verified_utc": "2026-10-26T23:27:01.578012+00:00"
+    },
+    "41": {
+      "sha256": "bf1656245e49870fd8e1c2149cd14a8254f71fea169a4d5e2bbde1b7178cd219",
+      "bytes": 30191382,
+      "etag": "\"3574683b7c52092493e9b8803346ea00\"",
+      "seconds": 1257.717544,
+      "bitrate": 192000,
+      "timing_sha256": "05e0172e87786be80f32639718d178bf8b5600a19321678ab810f3d9cad96979",
+      "timing_bytes": 13582,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9245283018867925,
+        "control": 0.40094339622641506,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=33",
+      "verified_utc": "2026-10-26T23:27:06.231324+00:00"
+    },
+    "42": {
+      "sha256": "861d7c7bb710932036c9d4fcc6112c6f3a914896d355881f340ab1042a6a2d83",
+      "bytes": 30345610,
+      "etag": "\"07485c1a748469d94de3a01c7468b3b3\"",
+      "seconds": 1264.143667,
+      "bitrate": 192000,
+      "timing_sha256": "0fb8030a9354bbfbfb2709dbf8203ebeb6f0b3526d23ed43d496ed81696a104d",
+      "timing_bytes": 13240,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.46634615384615385,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=33",
+      "verified_utc": "2026-10-26T23:27:12.126044+00:00"
+    },
+    "43": {
+      "sha256": "1073a96ff4f54011272922284f2cb55896d20448616088dd503a9b1d8b922052",
+      "bytes": 31684752,
+      "etag": "\"8162082856bd67d315b4dc14e4f705a8\"",
+      "seconds": 1319.941211,
+      "bitrate": 192000,
+      "timing_sha256": "e479380694ef43f15bc2ee1fa134206df58df8f5ab2a3ca07edbda2ec71919be",
+      "timing_bytes": 22292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.8977272727272727,
+        "control": 0.42613636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=33",
+      "verified_utc": "2026-10-26T23:27:18.435371+00:00"
+    },
+    "44": {
+      "sha256": "b3a60a0d26f9c5cb832c44d40556871eb5e1df96614e80ab59199da91576611d",
+      "bytes": 14137362,
+      "etag": "\"f9d5a36c8eddf1bfd31cf62fe341de90\"",
+      "seconds": 588.8,
+      "bitrate": 192000,
+      "timing_sha256": "91e3b34abac2e91ea0dac6ca5d22d9d166b46cb9b395c1bfdf76e1b6db85dcce",
+      "timing_bytes": 14245,
+      "timing_rejected": "Last timing does not fit recording length: gap=51.800s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=33",
+      "verified_utc": "2026-10-26T23:27:21.686814+00:00"
+    },
+    "45": {
+      "sha256": "ddc9015d3c1a59322627fc34ee74d702a46cfd16330c2b2b7afd12edca38d39e",
+      "bytes": 16842603,
+      "etag": "\"085d9947992873fc32d85e87647dd8aa\"",
+      "seconds": 701.518333,
+      "bitrate": 192000,
+      "timing_sha256": "3e818b26a729bdf4092f10253d7d22cb1bcd399ca3948bc7af6705c4f77a38e8",
+      "timing_bytes": 9136,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.3402777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=33",
+      "verified_utc": "2026-10-26T23:27:25.708415+00:00"
+    },
+    "46": {
+      "sha256": "5088755d2cf7d8b5cddcbfc91f0e0eb57d21ad703e20d677d867bc3a2d001b45",
+      "bytes": 22485677,
+      "etag": "\"a3c8bd03ae0adb6f938cf3e9e9a3bcb6\"",
+      "seconds": 936.6465,
+      "bitrate": 192000,
+      "timing_sha256": "86161cff97e029bb558e6a7b26825a315b598c7060df0376dd30bbcd4f911da7",
+      "timing_bytes": 8690,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.29411764705882354,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=33",
+      "verified_utc": "2026-10-26T23:27:30.437902+00:00"
+    },
+    "47": {
+      "sha256": "ba2da6a0ca3c8202de9d29650f537c21d79291290d816ac6ffab22eb38e199ce",
+      "bytes": 18580476,
+      "etag": "\"95611c69f3e849b3c6afc6d1e00bb385\"",
+      "seconds": 773.929792,
+      "bitrate": 192000,
+      "timing_sha256": "30ec2eeba19253325a352f1b5fddc32b6220723e8cc40f008ed1c4b0892a4bb1",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.43243243243243246,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=33",
+      "verified_utc": "2026-10-26T23:27:34.796029+00:00"
+    },
+    "48": {
+      "sha256": "3a733b2aae5616c3a3c61df6a1defc4a03b4c9b99f4f7c1fd51d771d782e3ad7",
+      "bytes": 19121523,
+      "etag": "\"6e1610596e44632026ea7724199e6397\"",
+      "seconds": 796.473458,
+      "bitrate": 192000,
+      "timing_sha256": "05915eb8c5aae728d593bdb209b6dbe705afb8e69606efb28e74ae387f76ce31",
+      "timing_bytes": 7255,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9285714285714286,
+        "control": 0.45535714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=33",
+      "verified_utc": "2026-10-26T23:27:38.344339+00:00"
+    },
+    "49": {
+      "sha256": "e031a1a8dd0953a7c22f524a770a4ee1ab62d6841fa146264ba1cab54b6ce7f6",
+      "bytes": 13539263,
+      "etag": "\"9eff3f8fab039bd3cb8de1a99a02f75b\"",
+      "seconds": 563.879167,
+      "bitrate": 192000,
+      "timing_sha256": "560d4c364945d2ad33ff8cbd0b7391c2c8359e4350e277b6c5343c20a6061215",
+      "timing_bytes": 4488,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.3823529411764706,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=33",
+      "verified_utc": "2026-10-26T23:27:41.096959+00:00"
+    },
+    "50": {
+      "sha256": "651ffdd96e040d03f6f3746f9d1ddc140b84ecc624b09332c47a7fa3631fc575",
+      "bytes": 13173751,
+      "etag": "\"16055e494adf3856c41fa10022ca4fbc\"",
+      "seconds": 548.649792,
+      "bitrate": 192000,
+      "timing_sha256": "eaf301e42585c844d4ec61361ab08cbbbaaafef3bf0eb8f094dfa5861b8aaebc",
+      "timing_bytes": 11013,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9090909090909091,
+        "control": 0.34090909090909094,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=33",
+      "verified_utc": "2026-10-26T23:27:43.567592+00:00"
+    },
+    "51": {
+      "sha256": "b9a78ed74fb5228367c9004c8ace04c59256d1d0a7f15321ba2697e14edb43ee",
+      "bytes": 13316073,
+      "etag": "\"6d00fe79986dd8c84699cd454b17ceac\"",
+      "seconds": 554.579589,
+      "bitrate": 192000,
+      "timing_sha256": "d678a1280bf466e6c21da68e4fb0009efc526c4eb82674b39a9e1112f29eeec0",
+      "timing_bytes": 14178,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9322033898305084,
+        "control": 0.5847457627118644,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=33",
+      "verified_utc": "2026-10-26T23:27:47.476839+00:00"
+    },
+    "52": {
+      "sha256": "f51407c7f431019f30568d060dfb7ea987718e76f9a418029f512114b27e276e",
+      "bytes": 11658443,
+      "etag": "\"d96fc5e42c1c947f29aa89a7f7fc5df4\"",
+      "seconds": 485.511833,
+      "bitrate": 192000,
+      "timing_sha256": "7b611b6d961ebf8d828659f2727572fe33c02f7d79c6681097ff6d47a27ca699",
+      "timing_bytes": 11773,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.8541666666666666,
+        "control": 0.41566932624113473,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=33",
+      "verified_utc": "2026-10-26T23:27:50.640200+00:00"
+    },
+    "53": {
+      "sha256": "a88d79521da1a5a395302ddb75dec8955dd673a3c56e5c70146a55434d4f4c86",
+      "bytes": 12205134,
+      "etag": "\"6bd0ad7241080a0ed8d38e6456b9d7bb\"",
+      "seconds": 508.290589,
+      "bitrate": 192000,
+      "timing_sha256": "bf2cf32d7b055e16932fa448aede94dc8bea187a8699926aa72f18b7f18456f4",
+      "timing_bytes": 14475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.7049180327868853,
+        "control": 0.5289617486338798,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=33",
+      "verified_utc": "2026-10-26T23:27:54.320925+00:00"
+    },
+    "54": {
+      "sha256": "c4de2c1cc24b454856e947f2d46d9e5f933bf8bca165b5d4aaf886793b053d99",
+      "bytes": 12517978,
+      "etag": "\"3ba5ccab2afa20ad3c6d8c7b83acba70\"",
+      "seconds": 521.325711,
+      "bitrate": 192000,
+      "timing_sha256": "b0bec2895f216daa287242973ef7460af16bbfb763630f9f99e53b318d7fe25b",
+      "timing_bytes": 13141,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.9444444444444444,
+        "control": 0.3862683438155136,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=33",
+      "verified_utc": "2026-10-26T23:27:57.452302+00:00"
+    },
+    "55": {
+      "sha256": "e63454bd1c9445ce1b8f7e6c57d36d131e6070e76660f828a44bc5c443e33d4c",
+      "bytes": 15983696,
+      "etag": "\"a44369ed647cef22c620cd51829eb510\"",
+      "seconds": 665.730589,
+      "bitrate": 192000,
+      "timing_sha256": "9e4a53272b5ac42f70facb355119078a6de5cfb42545ff0209c3fa9248ab5042",
+      "timing_bytes": 18285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.8701298701298701,
+        "control": 0.6254699248120301,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=33",
+      "verified_utc": "2026-10-26T23:28:00.469713+00:00"
+    },
+    "56": {
+      "sha256": "f4f7b2c2f1384323374bde945312f5e594798f7af9e9cc06ac31234716f4ab3d",
+      "bytes": 15880879,
+      "etag": "\"34dea5f0ca0cf481c19541ca541f32fc\"",
+      "seconds": 661.4465,
+      "bitrate": 192000,
+      "timing_sha256": "de890d322b2bb59ae8ae0aa947351c8758fabb4a758cdaf5e57931221f3b8bf5",
+      "timing_bytes": 22477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.6736842105263158,
+        "control": 0.3571668533034714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=33",
+      "verified_utc": "2026-10-26T23:28:03.322909+00:00"
+    },
+    "57": {
+      "sha256": "da0a63b78a9ff4ffd7fe5b4da5847aed7deb6100117b43918e07085ca5cd0389",
+      "bytes": 19787960,
+      "etag": "\"a94864e5a24adf2c720b88774a3b22c4\"",
+      "seconds": 824.241625,
+      "bitrate": 192000,
+      "timing_sha256": "31000b0c7ec19375c54566f7fcc4cf608e394b2f75a1ee382c921647802dabdb",
+      "timing_bytes": 7265,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.4017857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=33",
+      "verified_utc": "2026-10-26T23:28:08.068016+00:00"
+    },
+    "58": {
+      "sha256": "b6a1fda104846e53c0cdef8fbffca105d9534722c7972efe75b58ce474e68853",
+      "bytes": 16875833,
+      "etag": "\"935cec076353474cafd82b820f659ca0\"",
+      "seconds": 702.902833,
+      "bitrate": 192000,
+      "timing_sha256": "a0b0d85850edb5be95b60089c9b0e07685149a186a66e1ce5bab0748214b19b8",
+      "timing_bytes": 5591,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.23809523809523808,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=33",
+      "verified_utc": "2026-10-26T23:28:12.533474+00:00"
+    },
+    "59": {
+      "sha256": "e5682c562fb2c9ea759c8498f1ff55cef29208d2cfa6c743640331aa5bf07307",
+      "bytes": 16746053,
+      "etag": "\"5796a98a612ab9503f7d8a8233205102\"",
+      "seconds": 697.4955,
+      "bitrate": 192000,
+      "timing_sha256": "de4741bbb0d13cd2f79f9f5ead4273f09a4b667776785772cebb585c484e3e21",
+      "timing_bytes": 6008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.391304347826087,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=33",
+      "verified_utc": "2026-10-26T23:28:16.021423+00:00"
+    },
+    "60": {
+      "sha256": "1162daf98a2bd140e9212c5a0ff869d4f28d0b6d1d826a2922c021faf5c425ab",
+      "bytes": 13215139,
+      "etag": "\"4c69b6511169763d771fccb06b5f9db5\"",
+      "seconds": 550.373878,
+      "bitrate": 192000,
+      "timing_sha256": "b18ee50f19852a698b791d053bfdc69457a0ce8eba5abeca4502458fb68494e4",
+      "timing_bytes": 3185,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=33",
+      "verified_utc": "2026-10-26T23:28:19.405455+00:00"
+    },
+    "61": {
+      "sha256": "5b6ff769c92c9dce2ae1030d2d37473641f9b41631a3fc8869cd740db76e5df9",
+      "bytes": 8362000,
+      "etag": "\"e01e3b507df610faa212612a9d484a06\"",
+      "seconds": 348.16,
+      "bitrate": 192000,
+      "timing_sha256": "bbad87285be8c21ce3f90928c9a6f42695eb4d586669a506f893d37112e6c383",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.17307692307692307,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=33",
+      "verified_utc": "2026-10-26T23:28:21.480109+00:00"
+    },
+    "62": {
+      "sha256": "023b3b008f39f81cd3492fb4023b7490645975f3b0e3d1f1106726f8a786d53d",
+      "bytes": 6214737,
+      "etag": "\"05be20a359238a81f9ad5bfc5671f53d\"",
+      "seconds": 258.690589,
+      "bitrate": 192000,
+      "timing_sha256": "10a8a5c610e2a72c8d71393beabc813520979171adf1a656c59aa645110fbe05",
+      "timing_bytes": 2729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.35000000000000003,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=33",
+      "verified_utc": "2026-10-26T23:28:23.260505+00:00"
+    },
+    "63": {
+      "sha256": "06bd47096c09fe6ad6584567fc3075d20d2e1ffa2d94c280d05e55504e9dfab4",
+      "bytes": 7130697,
+      "etag": "\"fc338c851e8bfa29fa075b060e1798da\"",
+      "seconds": 296.8555,
+      "bitrate": 192000,
+      "timing_sha256": "a62e808efc1d48430844af62b646686e2885c956c20341df6c6bea63e59f8631",
+      "timing_bytes": 2730,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.3,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=33",
+      "verified_utc": "2026-10-26T23:28:24.900478+00:00"
+    },
+    "64": {
+      "sha256": "b0e9bd4a2a3811b688562b2adabb04f113ef368222042efef213343d7aa21b96",
+      "bytes": 8871078,
+      "etag": "\"0acc5d253a27982dd3c7fda231bf3cfa\"",
+      "seconds": 369.371422,
+      "bitrate": 192000,
+      "timing_sha256": "cc4ab5aae0fbf0c98558b503e414e2b0b91e07b4fe16f5c788fed2cb56bce98b",
+      "timing_bytes": 4491,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.3382352941176471,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=33",
+      "verified_utc": "2026-10-26T23:28:27.458327+00:00"
+    },
+    "65": {
+      "sha256": "96b5beb7d2c03e90f8dbc7774dd44aa01fbb34e603a0a029e9b2a6ab5ee038ff",
+      "bytes": 10339365,
+      "etag": "\"dfe86753d50922de38c27221b4a6e569\"",
+      "seconds": 430.550167,
+      "bitrate": 192000,
+      "timing_sha256": "c1afa08b0ae64e10c3df9194eacea335d2612a56a3f0ad3034d76077ea9594e6",
+      "timing_bytes": 2992,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.8181818181818182,
+        "control": 0.3181818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=33",
+      "verified_utc": "2026-10-26T23:28:30.322553+00:00"
+    },
+    "66": {
+      "sha256": "31c8be7c9dd934a974abe3a35f4227e0c19cba40ba46e35276a7057433c4544f",
+      "bytes": 10090472,
+      "etag": "\"27fa8c52f9b72d95909d3e272e1e5be3\"",
+      "seconds": 420.179589,
+      "bitrate": 192000,
+      "timing_sha256": "5551c1f61caf92011b5d091a0dcbf7d4ee47cbfd1ffefac90e4a25b27e61d4cd",
+      "timing_bytes": 2986,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.34090909090909094,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=33",
+      "verified_utc": "2026-10-26T23:28:33.153763+00:00"
+    },
+    "67": {
+      "sha256": "09e698b87da660a83a1e8d7f3db62543d3278f28316202b48e6b198c0f1f402d",
+      "bytes": 12989435,
+      "etag": "\"ca7622cbe2680d89671587437e3cbad3\"",
+      "seconds": 540.969792,
+      "bitrate": 192000,
+      "timing_sha256": "1bb2507e5a8e740eaf442a15d735b7acb2b4c8dd9e67e446ccdadeb7ca98e5be",
+      "timing_bytes": 7296,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.3879310344827586,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=33",
+      "verified_utc": "2026-10-26T23:28:36.517371+00:00"
+    },
+    "68": {
+      "sha256": "316a04eb843cd02e6e1c177fd6d4ea9df110ec093e4627bab026ab9e748c9184",
+      "bytes": 12899783,
+      "etag": "\"ec7b14e90057a546b7329c52c775b324\"",
+      "seconds": 537.234256,
+      "bitrate": 192000,
+      "timing_sha256": "45ffd7d6be7176eb2ad5852d790913a02a66a97be2a57aa9be913e3cb9c548ab",
+      "timing_bytes": 12278,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8431372549019608,
+        "control": 0.37470588235294117,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=33",
+      "verified_utc": "2026-10-26T23:28:39.131988+00:00"
+    },
+    "69": {
+      "sha256": "b632deea25ec95c5295d43c88ba80a9c74a042c7d7cd1a6aa3dcb5c2ac9946e8",
+      "bytes": 10872891,
+      "etag": "\"70c58f833a17288ed0a6aa6d6780816a\"",
+      "seconds": 452.780378,
+      "bitrate": 192000,
+      "timing_sha256": "7159f2d3333e85eeda663300fb40023c09da0a9da8b856995ced5520ec5e5b1d",
+      "timing_bytes": 12084,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8431372549019608,
+        "control": 0.5419607843137255,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=33",
+      "verified_utc": "2026-10-26T23:28:41.258532+00:00"
+    },
+    "70": {
+      "sha256": "819c56a58884f77c4e52ea09f21ad909ad1c1d14191962439c23478c9e7b87e2",
+      "bytes": 9864148,
+      "etag": "\"81a2a14a700c4178fc7fab760b49a9fe\"",
+      "seconds": 410.749378,
+      "bitrate": 192000,
+      "timing_sha256": "ed97b60518fbaebdf4549812405dc1bde1fedaf8d1de29ef35f7c8415b75e278",
+      "timing_bytes": 10317,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.6511627906976745,
+        "control": 0.5174418604651163,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=33",
+      "verified_utc": "2026-10-26T23:28:44.036154+00:00"
+    },
+    "71": {
+      "sha256": "062b30a95e680df7bc73a2e4b95bce42a84872ad16305fce677243b57dbb8d2c",
+      "bytes": 9121846,
+      "etag": "\"9a24dc860696e8ed9ea1b2358816f89a\"",
+      "seconds": 379.820378,
+      "bitrate": 192000,
+      "timing_sha256": "47e17757740efb1a08519f1ebda9d604ccf4b3bd596c5b444fa191b2f59b9b84",
+      "timing_bytes": 6831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.5555555555555556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=33",
+      "verified_utc": "2026-10-26T23:28:46.649470+00:00"
+    },
+    "72": {
+      "sha256": "0d397729f9f2fb5fe9ecd6de9ba048d4069d27900ff8d2edca58d9d605d6723a",
+      "bytes": 10818973,
+      "etag": "\"dd808bbd478456db68c7536d5e819107\"",
+      "seconds": 450.533878,
+      "bitrate": 192000,
+      "timing_sha256": "706f7ba01a53871a6f075164e108216549a330ac7fb2f1efc8e8e8a0590268d0",
+      "timing_bytes": 7097,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9629629629629629,
+        "control": 0.41666666666666663,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=33",
+      "verified_utc": "2026-10-26T23:28:49.629014+00:00"
+    },
+    "73": {
+      "sha256": "4226ad8527236136a912e354740c42898da4390bdccbc96a66f386969a6ba11c",
+      "bytes": 8050416,
+      "etag": "\"c59f340dd3568e120a8a3f47dbcab417\"",
+      "seconds": 335.177125,
+      "bitrate": 192000,
+      "timing_sha256": "cc524803e91ceff33c3bfffc7d71623e60a9a6db5268e09015fb14161aeeda58",
+      "timing_bytes": 4768,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.47368421052631576,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=33",
+      "verified_utc": "2026-10-26T23:28:51.913458+00:00"
+    },
+    "74": {
+      "sha256": "3223ae31af16b7481db4d1e03581e82c92516b837b806c723c41789e3e577eb4",
+      "bytes": 9604599,
+      "etag": "\"e858ebbd683651031b0d5813fa9470c1\"",
+      "seconds": 399.934667,
+      "bitrate": 192000,
+      "timing_sha256": "c58936fcf3587c01e9b3bddfd8e2b2d5831b87814daa254144dba953785691fb",
+      "timing_bytes": 12741,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.6,
+        "control": 0.4636363636363636,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=33",
+      "verified_utc": "2026-10-26T23:28:54.264114+00:00"
+    },
+    "75": {
+      "sha256": "4978459daea5e9d8123e80f6ed1878e7733c30e854666fd40e21ffee22d05a3a",
+      "bytes": 6109412,
+      "etag": "\"ca40ec62a5c610a16bd5f33fa0fa3c6b\"",
+      "seconds": 254.302044,
+      "bitrate": 192000,
+      "timing_sha256": "72b9ed1877beb2ddb7a87b0bfb464c83013726ab51e29ef0c4b1e5379e73ee0e",
+      "timing_bytes": 9286,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.6666666666666666,
+        "control": 0.4423076923076923,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=33",
+      "verified_utc": "2026-10-26T23:28:56.024633+00:00"
+    },
+    "76": {
+      "sha256": "38fc43e8e65b4c69734217ce435ae22d33830f65d4f18a23430f7c731576df88",
+      "bytes": 10880414,
+      "etag": "\"7c04dd53f08ac690c9024a40c9dc0642\"",
+      "seconds": 453.093878,
+      "bitrate": 192000,
+      "timing_sha256": "2500bab501c362fd87922d062900c7619b8cce4e9e366182a92347d357caa95e",
+      "timing_bytes": 7444,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9666666666666667,
+        "control": 0.2833333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=33",
+      "verified_utc": "2026-10-26T23:28:58.134096+00:00"
+    },
+    "77": {
+      "sha256": "1592e2d4b8e761dbd3100cb8088f59f4f9cf8849e55dcff2e098fca690a83504",
+      "bytes": 4465893,
+      "etag": "\"38defcba5dd51a2a71195183bc29c9a8\"",
+      "seconds": 371.644089,
+      "bitrate": 96000,
+      "timing_sha256": "ae31bac5240209ac7b2a7c57dc2ec63ce51bfabb21c4b9706ff3ead65d47b714",
+      "timing_bytes": 11585,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.8571428571428571,
+        "control": 0.6326530612244898,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=33",
+      "verified_utc": "2026-10-26T23:29:00.105006+00:00"
+    },
+    "78": {
+      "sha256": "df765542e7dc6587102e42f8e975190970ea9341d2dad3789ea79c0bbc4c49a9",
+      "bytes": 8512466,
+      "etag": "\"45ed2f1f8570bcaf542b2fac101777ae\"",
+      "seconds": 354.429378,
+      "bitrate": 192000,
+      "timing_sha256": "ad7bc3405343f6bd6c31466ccbcc043ba65c53f6062542707e2a6fa6eb0d9846",
+      "timing_bytes": 9378,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8717948717948718,
+        "control": 0.46794871794871795,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=33",
+      "verified_utc": "2026-10-26T23:29:02.704772+00:00"
+    },
+    "79": {
+      "sha256": "6dee2cb882e87be4c321e5f4a1deba5e2ac9976ec4d2cf1c17caa215780e3177",
+      "bytes": 7678012,
+      "etag": "\"42111ea57a336ca35352a15ebd4de823\"",
+      "seconds": 319.660378,
+      "bitrate": 192000,
+      "timing_sha256": "6b5aec8f1b63a2c7ee261a42eab562d93f10245a2ef48cf6cdf134668f38ea73",
+      "timing_bytes": 10597,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.7777777777777778,
+        "control": 0.5222222222222223,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=33",
+      "verified_utc": "2026-10-26T23:29:05.228966+00:00"
+    },
+    "80": {
+      "sha256": "ff8d925033627ce2c999c9c12f088cf3176fecf51a759ac266f824a3838e520b",
+      "bytes": 6662368,
+      "etag": "\"dc98df13382c6b23a93a757a95a0b35a\"",
+      "seconds": 277.342044,
+      "bitrate": 192000,
+      "timing_sha256": "b6a3caf9dece5aa623ff095f1df502ae41a0350c8e32f7634ee6902a7e6d7b36",
+      "timing_bytes": 9590,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.6585365853658537,
+        "control": 0.4024390243902439,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=33",
+      "verified_utc": "2026-10-26T23:29:07.651886+00:00"
+    },
+    "81": {
+      "sha256": "bff0e30ef08c28231096a65ace581e1ce68deb1b5ef39855717bc6fd214b8706",
+      "bytes": 4261822,
+      "etag": "\"fd154f5562af8da9df4e70e8ffe3cc58\"",
+      "seconds": 177.319167,
+      "bitrate": 192000,
+      "timing_sha256": "9c346802482667a4bc9dd093b17ded017a2752bde79b035facae43d0be7b2123",
+      "timing_bytes": 6669,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.6428571428571429,
+        "control": 0.5267857142857143,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=33",
+      "verified_utc": "2026-10-26T23:29:09.519407+00:00"
+    },
+    "82": {
+      "sha256": "d8c44c14511bb3b045f2d2c87eaf53d6a0ff467fae584bd7e99d059ca25e7cb4",
+      "bytes": 3496331,
+      "etag": "\"3f9b875fd12d9a934474e4bb8430d965\"",
+      "seconds": 145.423667,
+      "bitrate": 192000,
+      "timing_sha256": "62ebe97c6be0061566274733431e522eb461f82e9a74bb9955b6fe63bdc4856e",
+      "timing_bytes": 4469,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.5,
+        "control": 0.5138888888888888,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=33",
+      "verified_utc": "2026-10-26T23:29:10.954374+00:00"
+    },
+    "83": {
+      "sha256": "ea7b4f4f7ee93cf140ac775fd5e696999eed0ca81b5382f4ec2a9a0a1d8874d2",
+      "bytes": 7862962,
+      "etag": "\"83ba9fed6c41dbb8a54ab8ea0e6c5872\"",
+      "seconds": 327.3665,
+      "bitrate": 192000,
+      "timing_sha256": "17a76ee986c35a347b8f0a83dad368383880514a4e5d0df4def47681557da6be",
+      "timing_bytes": 8289,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.6857142857142857,
+        "control": 0.44999999999999996,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=33",
+      "verified_utc": "2026-10-26T23:29:12.916549+00:00"
+    },
+    "84": {
+      "sha256": "7af0e9d83f3c4f78a008c202161237a9a90f18992033a3e2d67df4b3b1ced81a",
+      "bytes": 4512599,
+      "etag": "\"17860470b6c68d433fe328c3bbeb7dae\"",
+      "seconds": 187.768125,
+      "bitrate": 192000,
+      "timing_sha256": "34073b3aafc9db8b6ade0b4643ead800f9a787cbe1f7a0a63f399fd39398d5f2",
+      "timing_bytes": 5769,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.5833333333333334,
+        "control": 0.3125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=33",
+      "verified_utc": "2026-10-26T23:29:14.477189+00:00"
+    },
+    "85": {
+      "sha256": "e1fc8e906ffb27baed3220a88e7dfd671a9250cacd34ccd2f5907e3873375088",
+      "bytes": 4301945,
+      "etag": "\"f32c512044b896e89845e557c7fd3e34\"",
+      "seconds": 178.991,
+      "bitrate": 192000,
+      "timing_sha256": "6f2ed907f4d585337e6bf87b2339e2da382b78f51ffef088b24a6dcca8ae176e",
+      "timing_bytes": 5175,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.7142857142857143,
+        "control": 0.4095238095238095,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=33",
+      "verified_utc": "2026-10-26T23:29:15.883776+00:00"
+    },
+    "86": {
+      "sha256": "1bc84f08fb00f677c9c82818b1552240bb8dadbca999379ae71cb0d63578f774",
+      "bytes": 2451222,
+      "etag": "\"34120e32d02f93b51a217a9a89b96974\"",
+      "seconds": 101.877544,
+      "bitrate": 192000,
+      "timing_sha256": "fe07ff781d2359aecd3d5b2fb1c2ce42e8540b315b0b98172b933e6ed5dac3b7",
+      "timing_bytes": 3852,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.5625,
+        "control": 0.459375,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=33",
+      "verified_utc": "2026-10-26T23:29:17.769988+00:00"
+    },
+    "87": {
+      "sha256": "770c7cbeb6db1207b324d5a7897ebb6f006ee7a679eb77d7f548c23dfa0e38be",
+      "bytes": 2735851,
+      "etag": "\"37cea69b5101a12218eab6bbb83ca783\"",
+      "seconds": 113.737125,
+      "bitrate": 192000,
+      "timing_sha256": "bb2dfc91f1c621ea8fad97ff3e7c71854372f756e774c9b29bdbb2a4c5199db8",
+      "timing_bytes": 4233,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.6111111111111112,
+        "control": 0.5138888888888888,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=33",
+      "verified_utc": "2026-10-26T23:29:19.387965+00:00"
+    },
+    "88": {
+      "sha256": "51e432c01b8ded86358989e0ce03c3d5366bccd63d8fa05751f661d83fa1d965",
+      "bytes": 3695699,
+      "etag": "\"9c08969fa1e05924d5faed1c12360176\"",
+      "seconds": 153.730589,
+      "bitrate": 192000,
+      "timing_sha256": "a8f1dabb4123e66e3946621d95ae715ca6df4cbd4905b83f2de15c405eb4e155",
+      "timing_bytes": 5960,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.68,
+        "control": 0.43583333333333335,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=33",
+      "verified_utc": "2026-10-26T23:29:20.742157+00:00"
+    },
+    "89": {
+      "sha256": "2e7e9ce1090196a4eedbff6dbb74fdee4ad91be000787e82caaa1651718c1b93",
+      "bytes": 5348932,
+      "etag": "\"f5f600d237b5e2c26ac9cdf67ab903e1\"",
+      "seconds": 222.6155,
+      "bitrate": 192000,
+      "timing_sha256": "838b98f96b626fca342e02353fb9a3513d70c982a8f0b0c26e6c849cbbdc883c",
+      "timing_bytes": 7043,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.7241379310344828,
+        "control": 0.47353357051632916,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=33",
+      "verified_utc": "2026-10-26T23:29:22.171338+00:00"
+    },
+    "90": {
+      "sha256": "d8efc34f83f0b58497ee492c41479664c8eb57aa29d6b9f13a7139bebc0e87a0",
+      "bytes": 2980985,
+      "etag": "\"4aebdb0e126394625fdf9f563e415383\"",
+      "seconds": 123.951,
+      "bitrate": 192000,
+      "timing_sha256": "1b46e27b670bb3bba8b108fad7d328f1d8f16997052e6e5554eb47fc367aca04",
+      "timing_bytes": 4551,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.631578947368421,
+        "control": 0.5365497076023392,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=33",
+      "verified_utc": "2026-10-26T23:29:23.793009+00:00"
+    },
+    "91": {
+      "sha256": "7504f69c31811cce7c85687d82725b8aa0b921c5dfd59eea454b1f8114680368",
+      "bytes": 2415487,
+      "etag": "\"457786b7a2bd1bf9a1b503349070ad83\"",
+      "seconds": 100.388544,
+      "bitrate": 192000,
+      "timing_sha256": "44fdf44cd25b90e3609a69d48ffac389e80788e569a1a3e7c3a67057a9ea49c4",
+      "timing_bytes": 3458,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.42857142857142855,
+        "control": 0.5206043956043956,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=33",
+      "verified_utc": "2026-10-26T23:29:25.346136+00:00"
+    },
+    "92": {
+      "sha256": "b27aaa1ae44854eefac01c1d8cace7f9da085533cacaa3bc2d05130bff6b7287",
+      "bytes": 2965938,
+      "etag": "\"ce8c474e948b6523ecfd35b402801fdd\"",
+      "seconds": 123.324089,
+      "bitrate": 192000,
+      "timing_sha256": "c7ecbbfc8634850a34a33ec7aaf5177b0e81e05f505878350ff70886aea2e2e0",
+      "timing_bytes": 4711,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.7,
+        "control": 0.4493421052631579,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=33",
+      "verified_utc": "2026-10-26T23:29:27.272420+00:00"
+    },
+    "93": {
+      "sha256": "47c16638821d08da2d52c5d6d123f54890bc09000d24784c6165687aa0885fe1",
+      "bytes": 1823655,
+      "etag": "\"e587904818312e57053b304de463221d\"",
+      "seconds": 75.728958,
+      "bitrate": 192000,
+      "timing_sha256": "cad7343056a3e4d65eb6bf903e5ab79b0fc0683ac2c25e705206ca140a27f883",
+      "timing_bytes": 2494,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.7,
+        "control": 0.6444444444444444,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=33",
+      "verified_utc": "2026-10-26T23:29:28.676352+00:00"
+    },
+    "94": {
+      "sha256": "fb394ab95c5517cf76d28351c390392094ebb8c946959704a919cd2891afc41c",
+      "bytes": 1006129,
+      "etag": "\"075a6689a52098db371f4e27543db84c\"",
+      "seconds": 41.665292,
+      "bitrate": 192000,
+      "timing_sha256": "e17b80b3e3a4255b944d9323cdb44c12acc71a0bd58624619930125057abb5a0",
+      "timing_bytes": 1695,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.42857142857142855,
+        "control": 0.4226190476190476,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=33",
+      "verified_utc": "2026-10-26T23:29:29.938512+00:00"
+    },
+    "95": {
+      "sha256": "3b752edaa555372e86d6f70cfcb6fb869526dbbc69ff25ebd3bc8e4302902066",
+      "bytes": 1457522,
+      "etag": "\"4c3a475a09f5cfb192d3db04a2013e8a\"",
+      "seconds": 60.473458,
+      "bitrate": 192000,
+      "timing_sha256": "3be8a3260509e6b869f2cba7fb53217160e0ef9e1b1a1ad817385d2763962044",
+      "timing_bytes": 1793,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.4345238095238095,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=33",
+      "verified_utc": "2026-10-26T23:29:31.031629+00:00"
+    },
+    "96": {
+      "sha256": "be8a5355597778f34b6a9859ee42d42cb013bca85fc88880b2d9a6eb61ffdf32",
+      "bytes": 2681308,
+      "etag": "\"c6da4322808f001b4db70ab9764d6532\"",
+      "seconds": 111.464458,
+      "bitrate": 192000,
+      "timing_sha256": "8cb44c9af7d8c0da4cb36b18552736eee117def474a8d3dc8206d618786923b0",
+      "timing_bytes": 4263,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.6666666666666666,
+        "control": 0.5751633986928104,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=33",
+      "verified_utc": "2026-10-26T23:29:32.340338+00:00"
+    },
+    "97": {
+      "sha256": "931c35014532e3a2ac94bee9f610b6890842c4457c959ad8ae79cdea9bae02c5",
+      "bytes": 1256902,
+      "etag": "\"d5230259c996d90fd6dc9526d2ea6001\"",
+      "seconds": 52.114256,
+      "bitrate": 192000,
+      "timing_sha256": "f68f4f750bc80e6a3eb112630a5e6cd8be7cab955ff3ed47efda7eadbdaa14c8",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=33",
+      "verified_utc": "2026-10-26T23:29:33.421631+00:00"
+    },
+    "98": {
+      "sha256": "decb312e21898b82b4c96a87b33dc34661370e060b8bf5fab176cf765d600411",
+      "bytes": 3352136,
+      "etag": "\"f7077305859da43ead6a65998dbad467\"",
+      "seconds": 139.4155,
+      "bitrate": 192000,
+      "timing_sha256": "e51b624d2625917162a39d832867ea28ee160482c4c05ae618e03e46652475c0",
+      "timing_bytes": 1972,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5357142857142857,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=33",
+      "verified_utc": "2026-10-26T23:29:34.747561+00:00"
+    },
+    "99": {
+      "sha256": "d674e5c663731629ca07c5f020babbf213c2bd3d8d7e7cac63c30ea5f65aeffc",
+      "bytes": 1588557,
+      "etag": "\"5e97185d96d2d5c283a7829885fc2b40\"",
+      "seconds": 65.933044,
+      "bitrate": 192000,
+      "timing_sha256": "ea9cedd900bd979509c48abf9d827ea828d214211c6678e7c1f27a051d17fc8d",
+      "timing_bytes": 1833,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.42857142857142855,
+        "control": 0.7142857142857143,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=33",
+      "verified_utc": "2026-10-26T23:29:36.110599+00:00"
+    },
+    "100": {
+      "sha256": "588aaf1917e8d27db78ec34040c51763ef3bf27fa0d17d9c7733b7f05b8c5874",
+      "bytes": 1722094,
+      "etag": "\"5665883f7f54fd9f9ae35f62954c0499\"",
+      "seconds": 71.497125,
+      "bitrate": 192000,
+      "timing_sha256": "e8c844af41b4b32a4cab7c6c016d54c00fa40e551e62898f064a4e8d604f340f",
+      "timing_bytes": 2415,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=33",
+      "verified_utc": "2026-10-26T23:29:37.549088+00:00"
+    },
+    "101": {
+      "sha256": "8a87742edc8de583ec50a44a495151eb11808040e617cd69e354d6f9c08c4736",
+      "bytes": 1483230,
+      "etag": "\"77ee0f65b9dc3903c4615236c432244f\"",
+      "seconds": 61.544458,
+      "bitrate": 192000,
+      "timing_sha256": "73d97d76ee52e5653a3b3a1a4b08846c9472b4f0b82658bc33388dee25872fef",
+      "timing_bytes": 2524,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.5944444444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=33",
+      "verified_utc": "2026-10-26T23:29:38.913969+00:00"
+    },
+    "102": {
+      "sha256": "dd5a21ae20d0db998ab76a13764801bd316ffe549e8c18333c2084384005107b",
+      "bytes": 1250637,
+      "etag": "\"ed13fad80355288fbfaf66c784155e3d\"",
+      "seconds": 51.853044,
+      "bitrate": 192000,
+      "timing_sha256": "c426753cecbd26fa4217e43efb2cf792096590d27ffc128768b38b45ec3efb90",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.2857142857142857,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=33",
+      "verified_utc": "2026-10-26T23:29:40.239427+00:00"
+    },
+    "103": {
+      "sha256": "1380536cd0581eabc5bb0cec1a90c533a667c6678620b03bb57cf485597994d8",
+      "bytes": 668834,
+      "etag": "\"bf847f58faff27beb93816ec320cadd4\"",
+      "seconds": 27.611422,
+      "bitrate": 192000,
+      "timing_sha256": "71483b1ab5f6ae7578272316e6f578fba7406353a22c31139bb0f1c019b241bd",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=33",
+      "verified_utc": "2026-10-26T23:29:41.243607+00:00"
+    },
+    "104": {
+      "sha256": "d1781ad412037cc26aa6c7f1db2f9973edc3c5d798fb65492af163d314ebf454",
+      "bytes": 1305807,
+      "etag": "\"014eb4adf3cf301b1a0ab9683d84f5c6\"",
+      "seconds": 54.151833,
+      "bitrate": 192000,
+      "timing_sha256": "aac3d7f290e3c104c4de1ff760a125dc934ada051235e504de29801563a5677d",
+      "timing_bytes": 2035,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 0.75,
+        "control": 0.6026785714285714,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=33",
+      "verified_utc": "2026-10-26T23:29:42.337330+00:00"
+    },
+    "105": {
+      "sha256": "01fa7744a97d8c5c51db07f77dedf746a2cd90c4a3328fc54eaf13645a681c1a",
+      "bytes": 1040608,
+      "etag": "\"55c676e4ab63c18d339dd325d5915552\"",
+      "seconds": 43.102044,
+      "bitrate": 192000,
+      "timing_sha256": "7c8f540fadedc707cc2dae00ad938ce57dd5d2b2e347affb53f4c5c48a686242",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=33",
+      "verified_utc": "2026-10-26T23:29:43.370835+00:00"
+    },
+    "106": {
+      "sha256": "ca4de34ad52bce8f4fadc066040c0520f9f262f5e7a1f2d12e918988cf57ba95",
+      "bytes": 835600,
+      "etag": "\"93b13c8f85fe8b4f7c3b5634834d11cb\"",
+      "seconds": 34.56,
+      "bitrate": 192000,
+      "timing_sha256": "b19ee51ce4e7463af909156a3b918cb280e0d2a118ba75a78af023a80eefce34",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=33",
+      "verified_utc": "2026-10-26T23:29:44.565334+00:00"
+    },
+    "107": {
+      "sha256": "78a4b61c2fe0f68f34e97c96626bd892c08930ad107f90c810706db584015d19",
+      "bytes": 1006755,
+      "etag": "\"09151074c88026e42b7de80bbbd5c520\"",
+      "seconds": 41.691422,
+      "bitrate": 192000,
+      "timing_sha256": "c5a77d140ff9f41687fdb6a99585b53a3cb68722cff5b6eaa32c9a4912df53f3",
+      "timing_bytes": 1630,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.16666666666666666,
+        "control": 0.5166666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=33",
+      "verified_utc": "2026-10-26T23:29:45.821133+00:00"
+    },
+    "108": {
+      "sha256": "363a8aad7ef1f55b534a8b43d8a33dd467c794bad4c86b93c4d94f09ffae5689",
+      "bytes": 552853,
+      "etag": "\"1df750b3757e76deacc7b1230d459076\"",
+      "seconds": 22.778756,
+      "bitrate": 192000,
+      "timing_sha256": "8797b2bfe7f58b867cc1a97728752a2fd45faac6ffdcb7c13a9a3bc1474efb22",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=33",
+      "verified_utc": "2026-10-26T23:29:47.012336+00:00"
+    },
+    "109": {
+      "sha256": "35489938d5bdad78a489c125632d32f96bf0ceb8a58b98daa94153df9e8b2703",
+      "bytes": 1134652,
+      "etag": "\"f99cae1c01c65eab0f982d7b0eecca8d\"",
+      "seconds": 47.020378,
+      "bitrate": 192000,
+      "timing_sha256": "700d4239e1cd97125b88258bb018ec2d09b6d3f95812b85cbe393db82e6d65ed",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.4,
+        "control": 0.6125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=33",
+      "verified_utc": "2026-10-26T23:29:48.430147+00:00"
+    },
+    "110": {
+      "sha256": "cc8c2b00b940392507e5a93af3c7541edaa05385fe47466225c47c1fe0697451",
+      "bytes": 839361,
+      "etag": "\"a2c7a709aa28c4bc341fee6ef36f585d\"",
+      "seconds": 34.716711,
+      "bitrate": 192000,
+      "timing_sha256": "dac8fe4f23bd8a6a09accac12477185d5c3cade6652967400c736252e18d2980",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=33",
+      "verified_utc": "2026-10-26T23:29:49.678609+00:00"
+    },
+    "111": {
+      "sha256": "86eb654e88db65149d6d01e64b21a0f97dd8abca3b8c57930035424884a7bef6",
+      "bytes": 901429,
+      "etag": "\"2d3cbf867dbe8f027d75f73b33326bb7\"",
+      "seconds": 37.302833,
+      "bitrate": 192000,
+      "timing_sha256": "1cf18b43bee0b0233a294e5efd1946d2ff42509422300e7e59251a78ce7ba528",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=33",
+      "verified_utc": "2026-10-26T23:29:50.831331+00:00"
+    },
+    "112": {
+      "sha256": "fda8aa07bf2b712d284cab6127fe812545eb4bca63c51c11cf117865bd041c7f",
+      "bytes": 491412,
+      "etag": "\"ffdb550f63636cde9c9cbc11f69745fc\"",
+      "seconds": 20.218756,
+      "bitrate": 192000,
+      "timing_sha256": "56aad8fc6360dd719c6139fad3d587f7eddab2a91d041a2599842d1efb34111c",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.5833333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=33",
+      "verified_utc": "2026-10-26T23:29:51.906992+00:00"
+    },
+    "113": {
+      "sha256": "79bdd423907509440156df27bdc4d4402621d195392a7c8505992d3c7c6cc71a",
+      "bytes": 867574,
+      "etag": "\"d17566025d3051a4e88f19390febbdd6\"",
+      "seconds": 35.892211,
+      "bitrate": 192000,
+      "timing_sha256": "fbd2bade835310229a393445def8df94bcc109c5a9caadc6a964a5e1ecbda74c",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=33",
+      "verified_utc": "2026-10-26T23:29:53.275805+00:00"
+    },
+    "114": {
+      "sha256": "e25e99525e216826b35fcf0575871a3a72081a02111ef6f77993d8d26b0a28aa",
+      "bytes": 1002364,
+      "etag": "\"451dbdfaa3f2105b39489e17d8c645d9\"",
+      "seconds": 41.508544,
+      "bitrate": 192000,
+      "timing_sha256": "36f245ea6d47a77617f7d5fa8f1487d32ecc2b7281f8465b2ef5757b84c48e0a",
+      "timing_bytes": 1418,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.6,
+        "control": 0.3625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=33",
+      "verified_utc": "2026-10-26T23:29:54.622694+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

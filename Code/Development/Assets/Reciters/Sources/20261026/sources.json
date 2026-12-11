@@ -1,0 +1,27 @@
+{
+  "purpose": "reciter-source-review",
+  "retrieved_utc": "2026-10-26T14:32:38.684792+00:00",
+  "sources": [
+    {
+      "source": "mp3quran",
+      "url": "https://www.mp3quran.net/api/v3/reciters?language=eng",
+      "file": "mp3quran.json",
+      "bytes": 161430,
+      "sha256": "b308e88b7fe4dd51c17cca20563a4f46930887fd02a71b80f538b08b065d2e78"
+    },
+    {
+      "source": "timing_reads",
+      "url": "https://www.mp3quran.net/api/v3/ayat_timing/reads",
+      "file": "timing_reads.json",
+      "bytes": 38306,
+      "sha256": "b22204b9af280a4bcfbbf9bfd44129a6744d6b3d97b14fed3306207df8ac7e78"
+    },
+    {
+      "source": "alquran",
+      "url": "https://api.alquran.cloud/v1/edition?format=audio&language=ar&type=versebyverse",
+      "file": "alquran.json",
+      "bytes": 4220,
+      "sha256": "09a3d8af8a96d4255c955ae7f2fbea6a923cf0fbc4ecf9c8578dd8d87c189c35"
+    }
+  ]
+}

@@ -1,0 +1,3238 @@
+{
+  "schema": 1,
+  "summary": {
+    "xz": {
+      "download_bytes": 8916204,
+      "paths": {
+        "discard": {
+          "cold_ms": {
+            "n": 3,
+            "median": 2184.601175,
+            "p95": 7619.081663,
+            "min": 1744.099423,
+            "max": 7619.081663
+          },
+          "warm_ms": {
+            "n": 9,
+            "median": 1769.312776,
+            "p95": 4274.264424,
+            "min": 1639.709501,
+            "max": 4274.264424
+          },
+          "warm_cpu_ms": {
+            "n": 9,
+            "median": 1727.020489,
+            "p95": 2380.928987,
+            "min": 1619.726994,
+            "max": 2380.928987
+          }
+        },
+        "write": {
+          "cold_ms": {
+            "n": 3,
+            "median": 1853.360589,
+            "p95": 3091.495421,
+            "min": 1777.256603,
+            "max": 3091.495421
+          },
+          "warm_ms": {
+            "n": 9,
+            "median": 1758.756664,
+            "p95": 1969.189597,
+            "min": 1657.127582,
+            "max": 1969.189597
+          },
+          "warm_cpu_ms": {
+            "n": 9,
+            "median": 1707.529609,
+            "p95": 1880.369318,
+            "min": 1616.038393,
+            "max": 1880.369318
+          }
+        }
+      },
+      "memory": {
+        "observed_peak_rss_kib": {
+          "n": 3,
+          "median": 88916,
+          "p95": 94568,
+          "min": 88748,
+          "max": 94568
+        },
+        "observed_rss_growth_kib": {
+          "n": 3,
+          "median": 15048,
+          "p95": 20904,
+          "min": 14892,
+          "max": 20904
+        },
+        "observed_java_growth_bytes": {
+          "n": 3,
+          "median": 25860424,
+          "p95": 27145320,
+          "min": 19957080,
+          "max": 27145320
+        },
+        "observed_native_growth_bytes": {
+          "n": 3,
+          "median": 356016,
+          "p95": 472928,
+          "min": 350944,
+          "max": 472928
+        },
+        "hwm_after_kib": {
+          "n": 3,
+          "median": 88936,
+          "p95": 94780,
+          "min": 88752,
+          "max": 94780
+        }
+      },
+      "apk": {
+        "d8": {
+          "x86_64": {
+            "bytes": 74190,
+            "delta_bytes": 57344
+          }
+        },
+        "r8": {
+          "x86_64": {
+            "bytes": 33230,
+            "delta_bytes": 16384
+          }
+        }
+      }
+    },
+    "brotli": {
+      "download_bytes": 9164304,
+      "paths": {
+        "discard": {
+          "cold_ms": {
+            "n": 3,
+            "median": 673.158086,
+            "p95": 915.021115,
+            "min": 615.99696,
+            "max": 915.021115
+          },
+          "warm_ms": {
+            "n": 9,
+            "median": 553.044327,
+            "p95": 830.364493,
+            "min": 543.158774,
+            "max": 830.364493
+          },
+          "warm_cpu_ms": {
+            "n": 9,
+            "median": 543.598038,
+            "p95": 721.421083,
+            "min": 530.033548,
+            "max": 721.421083
+          }
+        },
+        "write": {
+          "cold_ms": {
+            "n": 3,
+            "median": 815.721104,
+            "p95": 879.364303,
+            "min": 714.965919,
+            "max": 879.364303
+          },
+          "warm_ms": {
+            "n": 9,
+            "median": 629.474604,
+            "p95": 720.95524,
+            "min": 559.906391,
+            "max": 720.95524
+          },
+          "warm_cpu_ms": {
+            "n": 9,
+            "median": 605.154288,
+            "p95": 697.236924,
+            "min": 544.531424,
+            "max": 697.236924
+          }
+        }
+      },
+      "memory": {
+        "observed_peak_rss_kib": {
+          "n": 3,
+          "median": 91220,
+          "p95": 92308,
+          "min": 88756,
+          "max": 92308
+        },
+        "observed_rss_growth_kib": {
+          "n": 3,
+          "median": 17376,
+          "p95": 18532,
+          "min": 14764,
+          "max": 18532
+        },
+        "observed_java_growth_bytes": {
+          "n": 3,
+          "median": 18278968,
+          "p95": 21842760,
+          "min": 12746632,
+          "max": 21842760
+        },
+        "observed_native_growth_bytes": {
+          "n": 3,
+          "median": 346848,
+          "p95": 402064,
+          "min": 227648,
+          "max": 402064
+        },
+        "hwm_after_kib": {
+          "n": 3,
+          "median": 91632,
+          "p95": 92556,
+          "min": 88780,
+          "max": 92556
+        }
+      },
+      "apk": {
+        "d8": {
+          "x86_64": {
+            "bytes": 94670,
+            "delta_bytes": 77824
+          }
+        },
+        "r8": {
+          "x86_64": {
+            "bytes": 90574,
+            "delta_bytes": 73728
+          }
+        }
+      }
+    },
+    "zstd": {
+      "download_bytes": 9746731,
+      "paths": {
+        "discard": {
+          "cold_ms": {
+            "n": 3,
+            "median": 195.183602,
+            "p95": 467.660965,
+            "min": 192.462399,
+            "max": 467.660965
+          },
+          "warm_ms": {
+            "n": 9,
+            "median": 254.846982,
+            "p95": 287.071428,
+            "min": 182.351303,
+            "max": 287.071428
+          },
+          "warm_cpu_ms": {
+            "n": 9,
+            "median": 238.131445,
+            "p95": 271.345879,
+            "min": 179.276949,
+            "max": 271.345879
+          }
+        },
+        "write": {
+          "cold_ms": {
+            "n": 3,
+            "median": 247.765447,
+            "p95": 262.76434,
+            "min": 237.848044,
+            "max": 262.76434
+          },
+          "warm_ms": {
+            "n": 9,
+            "median": 245.652695,
+            "p95": 410.959812,
+            "min": 236.496532,
+            "max": 410.959812
+          },
+          "warm_cpu_ms": {
+            "n": 9,
+            "median": 236.199123,
+            "p95": 318.045097,
+            "min": 224.573446,
+            "max": 318.045097
+          }
+        }
+      },
+      "memory": {
+        "observed_peak_rss_kib": {
+          "n": 3,
+          "median": 87568,
+          "p95": 87980,
+          "min": 87256,
+          "max": 87980
+        },
+        "observed_rss_growth_kib": {
+          "n": 3,
+          "median": 12916,
+          "p95": 13700,
+          "min": 12908,
+          "max": 13700
+        },
+        "observed_java_growth_bytes": {
+          "n": 3,
+          "median": 1888544,
+          "p95": 1909024,
+          "min": 1835296,
+          "max": 1909024
+        },
+        "observed_native_growth_bytes": {
+          "n": 3,
+          "median": 9068000,
+          "p95": 9129936,
+          "min": 9056960,
+          "max": 9129936
+        },
+        "hwm_after_kib": {
+          "n": 3,
+          "median": 87568,
+          "p95": 88004,
+          "min": 87256,
+          "max": 88004
+        }
+      },
+      "apk": {
+        "d8": {
+          "arm64-v8a": {
+            "bytes": 266785,
+            "delta_bytes": 249939
+          },
+          "armeabi-v7a": {
+            "bytes": 242211,
+            "delta_bytes": 225365
+          },
+          "x86": {
+            "bytes": 283163,
+            "delta_bytes": 266317
+          },
+          "x86_64": {
+            "bytes": 274974,
+            "delta_bytes": 258128
+          },
+          "all": {
+            "bytes": 938771,
+            "delta_bytes": 921925
+          }
+        },
+        "r8": {
+          "arm64-v8a": {
+            "bytes": 262689,
+            "delta_bytes": 245843
+          },
+          "armeabi-v7a": {
+            "bytes": 238115,
+            "delta_bytes": 221269
+          },
+          "x86": {
+            "bytes": 283163,
+            "delta_bytes": 266317
+          },
+          "x86_64": {
+            "bytes": 274974,
+            "delta_bytes": 258128
+          },
+          "all": {
+            "bytes": 938771,
+            "delta_bytes": 921925
+          }
+        }
+      }
+    }
+  },
+  "evidence": {
+    "date": "2026-10-27",
+    "abi": "x86_64",
+    "android_api": 34,
+    "avd": "Tatmain_Milli_Packs",
+    "build": {
+      "sdk": 37,
+      "min_api": 24,
+      "build_tools": "36.0.0",
+      "java": "openjdk version \"24.0.2\" 2025-07-15",
+      "payloads": [
+        {
+          "codec": "xz",
+          "name": "libc++_shared.so.xz",
+          "encoded_bytes": 358556,
+          "encoded_sha256": "05fd6c38129ccfeaed68b1ebd01f232b213d4b2e8fa90c2d8803e2dceae70002",
+          "decoded_bytes": 1337488,
+          "decoded_sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf"
+        },
+        {
+          "codec": "brotli",
+          "name": "libc++_shared.so.br",
+          "encoded_bytes": 369764,
+          "encoded_sha256": "88412b770d63d87842f3f74097339bcdcb4aaed971137f8ea0e90a54329877b0",
+          "decoded_bytes": 1337488,
+          "decoded_sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf"
+        },
+        {
+          "codec": "zstd",
+          "name": "libc++_shared.so.zst",
+          "encoded_bytes": 392508,
+          "encoded_sha256": "fd663ab945fdd58cc11039c7d9db71d097dec33a5de0b56e45d65e7bf5502a72",
+          "decoded_bytes": 1337488,
+          "decoded_sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf"
+        },
+        {
+          "codec": "xz",
+          "name": "libtatmain_milli_delivery.so.xz",
+          "encoded_bytes": 6688952,
+          "encoded_sha256": "bb782a1af7eb6a0b8c296ee3d974f9ce208cabe6e52c3e1d29b1dafa1cb1fefb",
+          "decoded_bytes": 25678048,
+          "decoded_sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1"
+        },
+        {
+          "codec": "brotli",
+          "name": "libtatmain_milli_delivery.so.br",
+          "encoded_bytes": 6955685,
+          "encoded_sha256": "ae4669d12d3ed91fe4510c3af8a6884e9e658be12694bcc371fbc9aba3332db2",
+          "decoded_bytes": 25678048,
+          "decoded_sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1"
+        },
+        {
+          "codec": "zstd",
+          "name": "libtatmain_milli_delivery.so.zst",
+          "encoded_bytes": 7360020,
+          "encoded_sha256": "5a512fb4e0ee4c42693ebb25b58143315c9aa25ef4db4a492c2b7807945e3494",
+          "decoded_bytes": 25678048,
+          "decoded_sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1"
+        },
+        {
+          "codec": "xz",
+          "name": "documents.jsonl.xz",
+          "encoded_bytes": 1868696,
+          "encoded_sha256": "528462b9b11af6c42379d79f5b7efe2254128c0053a789758a7d5b0f2d7f29f0",
+          "decoded_bytes": 7411171,
+          "decoded_sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f"
+        },
+        {
+          "codec": "brotli",
+          "name": "documents.jsonl.br",
+          "encoded_bytes": 1838855,
+          "encoded_sha256": "60d15772995aa5977d9af6a853386c39a6b6a0e817a475c29b826ef4fa898a1b",
+          "decoded_bytes": 7411171,
+          "decoded_sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f"
+        },
+        {
+          "codec": "zstd",
+          "name": "documents.jsonl.zst",
+          "encoded_bytes": 1994203,
+          "encoded_sha256": "afb8a5ae421aacd83d447fd0ec6ed78f3acbe8e9dd808def78100024c31e5c79",
+          "decoded_bytes": 7411171,
+          "decoded_sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f"
+        }
+      ],
+      "dependencies": {
+        "baseline": {
+          "jars": [],
+          "license": "project host only"
+        },
+        "xz": {
+          "jars": [
+            "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Compressed/Deps/xz-android.jar"
+          ],
+          "coordinate": "org.tukaani:xz:1.12",
+          "url": "https://repo.maven.apache.org/maven2/org/tukaani/xz/1.12/xz-1.12.jar",
+          "original_sha256": "3e158a87bd73d8afb4b6e8239c013b7d049c48563f45860ce99cd2e448cf4a6b",
+          "original_bytes": 168792,
+          "android_sha256": "e35a02cc7cfe7a88d6773a410f3bf1ac53bbe5b3a4069a813bda72677e86075d",
+          "android_bytes": 161289,
+          "license": "0BSD",
+          "decoder_memory_limit_kib": 65536
+        },
+        "brotli": {
+          "jars": [
+            "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Deps/brotli.jar"
+          ],
+          "revision": "028fb5a23661f123017c060daa546b55cf4bde29",
+          "tag": "v1.2.0",
+          "license": "MIT",
+          "jar_bytes": 90592,
+          "jar_sha256": "44e3d54511580bb94adf36c07845c378c0abec5f8be18419794d6e9e15fd3a96",
+          "source_sha256": {
+            "Repos/brotli/java/org/brotli/dec/BitReader.java": "b8877c4c29054f942b1a731164605f7b9e047d48fec1116e87a0f650f0e743a1",
+            "Repos/brotli/java/org/brotli/dec/BrotliError.java": "45b1f63023bf8b37f80673d4f4f1e0effb486c707f834ab1600c4f9e86720059",
+            "Repos/brotli/java/org/brotli/dec/BrotliInputStream.java": "116f2695bdaaa5a28a169e439abf0218b849403a4439c0355bb84ed28e65d2ff",
+            "Repos/brotli/java/org/brotli/dec/BrotliRuntimeException.java": "6f81b032c60eda39177f73c9805677962770a1519796c492b5f367270a8a4aa8",
+            "Repos/brotli/java/org/brotli/dec/Context.java": "862a4e8a0310b02c55f6a85e6a1aeb580a4f1a1bebc10b51e60b5ddb3229817c",
+            "Repos/brotli/java/org/brotli/dec/Decode.java": "cc0753f59a2ab22a57c3f165e395629dc529fc5cd07638a1204a64100e5ae701",
+            "Repos/brotli/java/org/brotli/dec/Decoder.java": "f7297d089f9d2b140844d062742d679399757c589049fedf3f76749d65bb2364",
+            "Repos/brotli/java/org/brotli/dec/Dictionary.java": "2e400896e740f3b1fe343f22e9d07726bee930a4574c6a564269d0c808114cea",
+            "Repos/brotli/java/org/brotli/dec/DictionaryData.java": "a4046e6e3cb1815b0d81767bcbca85b73e9dd706852f617f53b9818157b91bc0",
+            "Repos/brotli/java/org/brotli/dec/Huffman.java": "67b20cf74a8a54b500956595dcd50f104dbcad46ab1b2d2025c993179d0fa6bc",
+            "Repos/brotli/java/org/brotli/dec/State.java": "76bc3e9757814c2824363256f6bf91e277b2e65f635587a88b0fb725cb966daf",
+            "Repos/brotli/java/org/brotli/dec/Transform.java": "b43509c93ff67ed195a6ab45c90ae751bf4b52f28be52998d82d72071558a619",
+            "Repos/brotli/java/org/brotli/dec/Utils.java": "bd78e842b95cc12aa02633acecd3ff38dbf6fd747a15d8ed5e7613486d218180"
+          }
+        },
+        "zstd": {
+          "jars": [
+            "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Deps/zstd-classes.jar"
+          ],
+          "coordinate": "com.github.luben:zstd-jni:1.5.7-24@aar",
+          "url": "https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.7-24/zstd-jni-1.5.7-24.aar",
+          "aar_sha256": "5214d7d034d3a6388c60d0233db75665d59110f7e463811c521c15f377253263",
+          "license": "BSD-2-Clause bindings; BSD-3-Clause Zstd",
+          "native": {
+            "arm64-v8a": {
+              "file": "jni/arm64-v8a/libzstd-jni-1.5.7-24.so",
+              "bytes": 485840,
+              "sha256": "be54e7e5240854539d927c8a95d1b66239f906109b8318347fd6215cee18e3b1"
+            },
+            "armeabi-v7a": {
+              "file": "jni/armeabi-v7a/libzstd-jni-1.5.7-24.so",
+              "bytes": 369596,
+              "sha256": "da19ac6b49893642314acfafcb1c762f7ceba18c36f60b135e4afec4ced10d63"
+            },
+            "x86": {
+              "file": "jni/x86/libzstd-jni-1.5.7-24.so",
+              "bytes": 562184,
+              "sha256": "f524b063e18f698b2d3b640bfba01b301742e1eb0389a8692e2ee24794bc368f"
+            },
+            "x86_64": {
+              "file": "jni/x86_64/libzstd-jni-1.5.7-24.so",
+              "bytes": 556640,
+              "sha256": "4d1ab00030d0873548418ca59d7df4ce43372dc9de183311b3abf648811370af"
+            }
+          },
+          "provided_jars": [
+            "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Deps/annotations.jar"
+          ],
+          "provided_annotations_sha256": "27a770dc7ce50500918bb8c3c0660c98290630ec796b5e3cf6b90f403b3033c6"
+        }
+      },
+      "variants": {
+        "baseline": {
+          "d8": {
+            "x86_64": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/baseline/d8-x86_64/probe.apk",
+              "bytes": 16846,
+              "sha256": "2d4b16e98ee461c59d1d6c0dfa39801c078a40376a6b6f3ee4368f4b914d9fa2",
+              "native": {}
+            }
+          },
+          "r8": {
+            "x86_64": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/baseline/r8-x86_64/probe.apk",
+              "bytes": 16846,
+              "sha256": "5a363cbe00cc01e371da618411a94aaa561739eb61eb7e043fd50e35ae04abee",
+              "native": {}
+            }
+          }
+        },
+        "xz": {
+          "d8": {
+            "x86_64": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/xz/d8-x86_64/probe.apk",
+              "bytes": 74190,
+              "sha256": "7e8c8ff207eabae5e4247323a6c3dc0099491904feb1487db49d6d4d6c7df202",
+              "native": {}
+            }
+          },
+          "r8": {
+            "x86_64": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/xz/r8-x86_64/probe.apk",
+              "bytes": 33230,
+              "sha256": "6308687f727c6253757c1f86ca5c750c402dc4c6d24383ce9a5ea10caabdf15a",
+              "native": {}
+            }
+          }
+        },
+        "brotli": {
+          "d8": {
+            "x86_64": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/brotli/d8-x86_64/probe.apk",
+              "bytes": 94670,
+              "sha256": "3cb5e6e59a3bd2a714d7d9fdbf89eb07a56762884d576939c540d18db5ea1d94",
+              "native": {}
+            }
+          },
+          "r8": {
+            "x86_64": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/brotli/r8-x86_64/probe.apk",
+              "bytes": 90574,
+              "sha256": "9a237d9e1b60c2811a7adbd007e2b630c9dbee058dbb40e152433f25725fd58a",
+              "native": {}
+            }
+          }
+        },
+        "zstd": {
+          "d8": {
+            "arm64-v8a": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/zstd/d8-arm64-v8a/probe.apk",
+              "bytes": 266785,
+              "sha256": "677b51da6d677bbff14027d72732543ebdadfae9bd69b865f276fbb2f8eb6c1b",
+              "native": {
+                "lib/arm64-v8a/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 485840,
+                  "zip_bytes": 223403
+                }
+              }
+            },
+            "armeabi-v7a": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/zstd/d8-armeabi-v7a/probe.apk",
+              "bytes": 242211,
+              "sha256": "dffc20204599ad441115567ddc2a6886bb1fd09b033177e883c5c96d11e4a56c",
+              "native": {
+                "lib/armeabi-v7a/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 369596,
+                  "zip_bytes": 198558
+                }
+              }
+            },
+            "x86": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/zstd/d8-x86/probe.apk",
+              "bytes": 283163,
+              "sha256": "603c5849a2b0cb4887897f09af0f4ec8fc7500e299fe8f51b2a29e455dac2beb",
+              "native": {
+                "lib/x86/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 562184,
+                  "zip_bytes": 240617
+                }
+              }
+            },
+            "x86_64": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/zstd/d8-x86_64/probe.apk",
+              "bytes": 274974,
+              "sha256": "6c7a6625969bb053ba81429464590dac0c7858932470858c31d4d18b31bdf8f8",
+              "native": {
+                "lib/x86_64/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 556640,
+                  "zip_bytes": 232885
+                }
+              }
+            },
+            "all": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/zstd/d8-all/probe.apk",
+              "bytes": 938771,
+              "sha256": "d7018c74b8676ac5eb7193ce369cb3f6367f4e538bb7de9d26a1bf40f26b2bae",
+              "native": {
+                "lib/arm64-v8a/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 485840,
+                  "zip_bytes": 223403
+                },
+                "lib/armeabi-v7a/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 369596,
+                  "zip_bytes": 198558
+                },
+                "lib/x86/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 562184,
+                  "zip_bytes": 240617
+                },
+                "lib/x86_64/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 556640,
+                  "zip_bytes": 232885
+                }
+              }
+            }
+          },
+          "r8": {
+            "arm64-v8a": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/zstd/r8-arm64-v8a/probe.apk",
+              "bytes": 262689,
+              "sha256": "0fad8c89ff7da017768ede5872d7e283e1eebe512eed6dda1a096bc2975a672e",
+              "native": {
+                "lib/arm64-v8a/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 485840,
+                  "zip_bytes": 223403
+                }
+              }
+            },
+            "armeabi-v7a": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/zstd/r8-armeabi-v7a/probe.apk",
+              "bytes": 238115,
+              "sha256": "8caef4dd655d08427c7a9c3f1b16cbe4de64ffcca00ba0c929df72f79691dad0",
+              "native": {
+                "lib/armeabi-v7a/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 369596,
+                  "zip_bytes": 198558
+                }
+              }
+            },
+            "x86": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/zstd/r8-x86/probe.apk",
+              "bytes": 283163,
+              "sha256": "3b63f69aa39a0f7dc7f827f37db6519724d0270679927493358ec5d2d6fe9dc3",
+              "native": {
+                "lib/x86/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 562184,
+                  "zip_bytes": 240617
+                }
+              }
+            },
+            "x86_64": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/zstd/r8-x86_64/probe.apk",
+              "bytes": 274974,
+              "sha256": "4cf67ef9f52ec951a3aa6e9b9aa0d25e09233db222b09eca7a94ee31f5d20436",
+              "native": {
+                "lib/x86_64/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 556640,
+                  "zip_bytes": 232885
+                }
+              }
+            },
+            "all": {
+              "path": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Build/zstd/r8-all/probe.apk",
+              "bytes": 938771,
+              "sha256": "63d0647a1ec9c16f8216a0f6e5277e2b9809fd25a8213cbfbc87e3b863157327",
+              "native": {
+                "lib/arm64-v8a/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 485840,
+                  "zip_bytes": 223403
+                },
+                "lib/armeabi-v7a/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 369596,
+                  "zip_bytes": 198558
+                },
+                "lib/x86/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 562184,
+                  "zip_bytes": 240617
+                },
+                "lib/x86_64/libzstd-jni-1.5.7-24.so": {
+                  "raw_bytes": 556640,
+                  "zip_bytes": 232885
+                }
+              }
+            }
+          }
+        }
+      },
+      "source_sha256": {
+        "Code/Development/Milli_Delivery/Comparison/Android/Common/Memory.java": "f6220fc591a16ec3daf8344f618f0e6874d44df5c353fcf1fb7adc0e472d70ec",
+        "Code/Development/Milli_Delivery/Comparison/Android/Common/Probe.java": "3f48186409a492fc2b95ada22cd1dcdfbd58ab0b771d98449d687c57203192dd",
+        "Code/Development/Milli_Delivery/Comparison/Android/Common/Work.java": "ba1a67f8f084afbe52328d62c226f02de97fd4f0ae8980edc7d019ddd53784ed",
+        "Code/Development/Milli_Delivery/Comparison/Android/Decoders/baseline.java": "5fe354e82193680ee5457f154246da8d4f5e5513b6a1aed83237e4c4505b12bf",
+        "Code/Development/Milli_Delivery/Comparison/Android/Decoders/brotli.java": "19060e1aaa16834285a20d3ca33ca9c8196680e416da173a391ab31c16b3750d",
+        "Code/Development/Milli_Delivery/Comparison/Android/Decoders/xz.java": "c70c67720cea4c25faf45861844f4656bcb1ca0e052a1577b929db2c45c0b51d",
+        "Code/Development/Milli_Delivery/Comparison/Android/Decoders/zstd.java": "97990dcddbfa80b519a3f05880cd80ce1d1be6bfc4d47436098b5f497ff6258d",
+        "Code/Development/Milli_Delivery/Comparison/Tools/build.py": "bfc24b2a586442eaab22d37dec0ed2b3916e34f963f74b204cd928a75d80bed9",
+        "Code/Development/Milli_Delivery/Comparison/Tools/common.py": "1d9184c9fc68d7d9fb43cd884a6789e04abd95db96ff6521eff0475bd830689a",
+        "Code/Development/Milli_Delivery/Comparison/Tools/dependencies.py": "fb1d135a8db9534569b13fb3bc77dded2bbac79f50393f1cdc4afb80745c1b71",
+        "Code/Development/Milli_Delivery/Comparison/Tools/profile.py": "ed1f6e425561a332cad1821c64e36e40f247ca6d17fbc67f9d01c06b1f791eb2",
+        "Code/Development/Milli_Delivery/Comparison/run.py": "15121f9f11d69303aad9cbc1fa75dcf7b89d379feb29e90db9cab8ab9d91dc38"
+      }
+    },
+    "timings": [
+      {
+        "round": 0,
+        "mode": "discard",
+        "ok": true,
+        "codec": "xz",
+        "action": "timing",
+        "pid": 3099,
+        "uid": 10193,
+        "cold": {
+          "ms": 7619.081663,
+          "cpu_ms": 3308.493369,
+          "write_fsync": false,
+          "files": [
+            {
+              "name": "libc++_shared.so.xz",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 1548.405004
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.xz",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 5322.965214
+            },
+            {
+              "name": "documents.jsonl.xz",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 747.511526
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 4274.264424,
+            "cpu_ms": 2310.560249,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 125.768739
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 3323.364565
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 825.015792
+              }
+            ]
+          },
+          {
+            "ms": 3401.742766,
+            "cpu_ms": 2380.928987,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 154.584699
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 2485.220048
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 761.825739
+              }
+            ]
+          },
+          {
+            "ms": 2145.744241,
+            "cpu_ms": 1978.394425,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 95.087986
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1565.189912
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 485.368947
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 0,
+        "mode": "discard",
+        "ok": true,
+        "codec": "brotli",
+        "action": "timing",
+        "pid": 4105,
+        "uid": 10194,
+        "cold": {
+          "ms": 915.021115,
+          "cpu_ms": 799.18936,
+          "write_fsync": false,
+          "files": [
+            {
+              "name": "libc++_shared.so.br",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 184.830249
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.br",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 570.760236
+            },
+            {
+              "name": "documents.jsonl.br",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 159.2808
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 830.364493,
+            "cpu_ms": 721.421083,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 33.592576
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 627.717055
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 168.944961
+              }
+            ]
+          },
+          {
+            "ms": 766.697587,
+            "cpu_ms": 693.696408,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 35.472715
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 556.969625
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 174.157877
+              }
+            ]
+          },
+          {
+            "ms": 733.449274,
+            "cpu_ms": 687.29432,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 40.468988
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 549.364968
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 143.503187
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 0,
+        "mode": "discard",
+        "ok": true,
+        "codec": "zstd",
+        "action": "timing",
+        "pid": 4143,
+        "uid": 10195,
+        "cold": {
+          "ms": 467.660965,
+          "cpu_ms": 316.141588,
+          "write_fsync": false,
+          "files": [
+            {
+              "name": "libc++_shared.so.zst",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 14.850204
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.zst",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 337.165084
+            },
+            {
+              "name": "documents.jsonl.zst",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 115.488318
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 287.071428,
+            "cpu_ms": 263.406829,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 10.839496
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 212.068736
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 64.051618
+              }
+            ]
+          },
+          {
+            "ms": 282.61215,
+            "cpu_ms": 255.654686,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 10.155677
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 209.881582
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 62.471649
+              }
+            ]
+          },
+          {
+            "ms": 254.846982,
+            "cpu_ms": 238.131445,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 9.66398
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 189.244223
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 55.843624
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 0,
+        "mode": "write",
+        "ok": true,
+        "codec": "xz",
+        "action": "timing",
+        "pid": 4245,
+        "uid": 10193,
+        "cold": {
+          "ms": 3091.495421,
+          "cpu_ms": 2720.834814,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.xz",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 540.622586
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.xz",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 1904.308835
+            },
+            {
+              "name": "documents.jsonl.xz",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 646.336106
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 1839.401315,
+            "cpu_ms": 1790.191722,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 78.600521
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1367.741986
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 392.967409
+              }
+            ]
+          },
+          {
+            "ms": 1928.748843,
+            "cpu_ms": 1863.921837,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 74.797177
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1421.611763
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 432.257669
+              }
+            ]
+          },
+          {
+            "ms": 1969.189597,
+            "cpu_ms": 1880.369318,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 80.004424
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1378.669012
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 510.421198
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 0,
+        "mode": "write",
+        "ok": true,
+        "codec": "brotli",
+        "action": "timing",
+        "pid": 4371,
+        "uid": 10194,
+        "cold": {
+          "ms": 879.364303,
+          "cpu_ms": 835.898316,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.br",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 167.492165
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.br",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 583.000136
+            },
+            {
+              "name": "documents.jsonl.br",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 128.728868
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 720.95524,
+            "cpu_ms": 697.236924,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 27.886225
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 475.292442
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 217.668139
+              }
+            ]
+          },
+          {
+            "ms": 697.158776,
+            "cpu_ms": 677.573986,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 42.248409
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 529.473314
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 125.33361
+              }
+            ]
+          },
+          {
+            "ms": 578.926057,
+            "cpu_ms": 565.788532,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 27.987288
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 434.280475
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 116.56315
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 0,
+        "mode": "write",
+        "ok": true,
+        "codec": "zstd",
+        "action": "timing",
+        "pid": 4410,
+        "uid": 10195,
+        "cold": {
+          "ms": 237.848044,
+          "cpu_ms": 227.479661,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.zst",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 14.063728
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.zst",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 172.117881
+            },
+            {
+              "name": "documents.jsonl.zst",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 51.555481
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 241.399762,
+            "cpu_ms": 227.441935,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 10.719146
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 178.002197
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 52.577122
+              }
+            ]
+          },
+          {
+            "ms": 238.512641,
+            "cpu_ms": 226.524251,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 10.489334
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 172.85659
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 55.088247
+              }
+            ]
+          },
+          {
+            "ms": 237.971033,
+            "cpu_ms": 224.844381,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 10.301012
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 169.820093
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 57.775949
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "mode": "discard",
+        "ok": true,
+        "codec": "brotli",
+        "action": "timing",
+        "pid": 4447,
+        "uid": 10194,
+        "cold": {
+          "ms": 615.99696,
+          "cpu_ms": 602.713514,
+          "write_fsync": false,
+          "files": [
+            {
+              "name": "libc++_shared.so.br",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 113.357877
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.br",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 400.006768
+            },
+            {
+              "name": "documents.jsonl.br",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 102.512157
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 553.044327,
+            "cpu_ms": 543.598038,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 25.771463
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 416.506061
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 110.66548
+              }
+            ]
+          },
+          {
+            "ms": 551.818463,
+            "cpu_ms": 530.033548,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 23.532141
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 414.363295
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 113.835019
+              }
+            ]
+          },
+          {
+            "ms": 562.800137,
+            "cpu_ms": 549.627671,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 27.46909
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 420.209753
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 115.032031
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "mode": "discard",
+        "ok": true,
+        "codec": "zstd",
+        "action": "timing",
+        "pid": 4484,
+        "uid": 10195,
+        "cold": {
+          "ms": 192.462399,
+          "cpu_ms": 187.14097,
+          "write_fsync": false,
+          "files": [
+            {
+              "name": "libc++_shared.so.zst",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 10.446493
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.zst",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 139.368307
+            },
+            {
+              "name": "documents.jsonl.zst",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 42.516064
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 184.752093,
+            "cpu_ms": 181.738495,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 6.950765
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 136.976675
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 40.741723
+              }
+            ]
+          },
+          {
+            "ms": 182.351303,
+            "cpu_ms": 179.308656,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 7.098113
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 135.290281
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 39.885524
+              }
+            ]
+          },
+          {
+            "ms": 182.797605,
+            "cpu_ms": 179.276949,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 7.030432
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 134.920717
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 40.769561
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "mode": "discard",
+        "ok": true,
+        "codec": "xz",
+        "action": "timing",
+        "pid": 4522,
+        "uid": 10193,
+        "cold": {
+          "ms": 1744.099423,
+          "cpu_ms": 1713.466991,
+          "write_fsync": false,
+          "files": [
+            {
+              "name": "libc++_shared.so.xz",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 117.379551
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.xz",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 1262.676277
+            },
+            {
+              "name": "documents.jsonl.xz",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 363.933642
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 1769.312776,
+            "cpu_ms": 1727.020489,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 76.546227
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1279.502424
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 413.182544
+              }
+            ]
+          },
+          {
+            "ms": 1683.797985,
+            "cpu_ms": 1662.974867,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 70.975749
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1206.512402
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 406.227738
+              }
+            ]
+          },
+          {
+            "ms": 1639.709501,
+            "cpu_ms": 1619.726994,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 71.978706
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1205.296374
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 362.360344
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "mode": "write",
+        "ok": true,
+        "codec": "brotli",
+        "action": "timing",
+        "pid": 4575,
+        "uid": 10194,
+        "cold": {
+          "ms": 714.965919,
+          "cpu_ms": 686.752063,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.br",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 116.783374
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.br",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 477.02932
+            },
+            {
+              "name": "documents.jsonl.br",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 121.013206
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 562.965487,
+            "cpu_ms": 549.328365,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 27.313235
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 424.582769
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 110.984724
+              }
+            ]
+          },
+          {
+            "ms": 575.842163,
+            "cpu_ms": 554.048713,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 26.2239
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 432.930862
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 116.607634
+              }
+            ]
+          },
+          {
+            "ms": 559.906391,
+            "cpu_ms": 544.531424,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 27.212453
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 413.585947
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 119.014064
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "mode": "write",
+        "ok": true,
+        "codec": "zstd",
+        "action": "timing",
+        "pid": 4613,
+        "uid": 10195,
+        "cold": {
+          "ms": 262.76434,
+          "cpu_ms": 234.598241,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.zst",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 14.39056
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.zst",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 193.645992
+            },
+            {
+              "name": "documents.jsonl.zst",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 54.616703
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 236.496532,
+            "cpu_ms": 224.573446,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 10.617289
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 172.872296
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 52.889069
+              }
+            ]
+          },
+          {
+            "ms": 258.167833,
+            "cpu_ms": 246.45753,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 11.109968
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 173.495587
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 73.469118
+              }
+            ]
+          },
+          {
+            "ms": 245.652695,
+            "cpu_ms": 236.199123,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 10.55603
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 177.863358
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 57.153557
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "mode": "write",
+        "ok": true,
+        "codec": "xz",
+        "action": "timing",
+        "pid": 4655,
+        "uid": 10193,
+        "cold": {
+          "ms": 1777.256603,
+          "cpu_ms": 1738.180796,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.xz",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 119.168701
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.xz",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 1261.286881
+            },
+            {
+              "name": "documents.jsonl.xz",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 396.68067
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 1664.834408,
+            "cpu_ms": 1628.610054,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 69.906766
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1202.053756
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 392.791171
+              }
+            ]
+          },
+          {
+            "ms": 1657.127582,
+            "cpu_ms": 1616.038393,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 72.6685
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1195.56951
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 388.802079
+              }
+            ]
+          },
+          {
+            "ms": 1678.153928,
+            "cpu_ms": 1641.584087,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 69.765195
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1213.911039
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 394.386626
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "mode": "discard",
+        "ok": true,
+        "codec": "zstd",
+        "action": "timing",
+        "pid": 4692,
+        "uid": 10195,
+        "cold": {
+          "ms": 195.183602,
+          "cpu_ms": 192.22471,
+          "write_fsync": false,
+          "files": [
+            {
+              "name": "libc++_shared.so.zst",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 10.101725
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.zst",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 141.051385
+            },
+            {
+              "name": "documents.jsonl.zst",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 43.907082
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 188.780022,
+            "cpu_ms": 185.829061,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 7.366922
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 139.914366
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 41.415418
+              }
+            ]
+          },
+          {
+            "ms": 278.026314,
+            "cpu_ms": 271.345879,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 7.086588
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 195.137907
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 75.692065
+              }
+            ]
+          },
+          {
+            "ms": 270.409804,
+            "cpu_ms": 265.266542,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 13.120683
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 204.561232
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 52.60699
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "mode": "discard",
+        "ok": true,
+        "codec": "xz",
+        "action": "timing",
+        "pid": 4729,
+        "uid": 10193,
+        "cold": {
+          "ms": 2184.601175,
+          "cpu_ms": 2118.067889,
+          "write_fsync": false,
+          "files": [
+            {
+              "name": "libc++_shared.so.xz",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 183.370293
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.xz",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 1597.932386
+            },
+            {
+              "name": "documents.jsonl.xz",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 403.163971
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 1748.873045,
+            "cpu_ms": 1698.958003,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 71.473646
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1272.884665
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 404.43419
+              }
+            ]
+          },
+          {
+            "ms": 2016.469854,
+            "cpu_ms": 1852.60392,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 76.453685
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1553.573084
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 386.362312
+              }
+            ]
+          },
+          {
+            "ms": 1707.662353,
+            "cpu_ms": 1668.179454,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 71.383148
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1244.195782
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 392.007856
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "mode": "discard",
+        "ok": true,
+        "codec": "brotli",
+        "action": "timing",
+        "pid": 4786,
+        "uid": 10194,
+        "cold": {
+          "ms": 673.158086,
+          "cpu_ms": 663.780013,
+          "write_fsync": false,
+          "files": [
+            {
+              "name": "libc++_shared.so.br",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 114.873819
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.br",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 448.594088
+            },
+            {
+              "name": "documents.jsonl.br",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 109.566187
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 550.120444,
+            "cpu_ms": 538.850373,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 24.434535
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 416.092231
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 109.498699
+              }
+            ]
+          },
+          {
+            "ms": 543.158774,
+            "cpu_ms": 531.826748,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 25.312111
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 407.412242
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 110.350857
+              }
+            ]
+          },
+          {
+            "ms": 545.279031,
+            "cpu_ms": 539.678846,
+            "write_fsync": false,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 26.307904
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 411.347599
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 107.539184
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "mode": "write",
+        "ok": true,
+        "codec": "zstd",
+        "action": "timing",
+        "pid": 4823,
+        "uid": 10195,
+        "cold": {
+          "ms": 247.765447,
+          "cpu_ms": 234.349147,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.zst",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 13.66964
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.zst",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 178.898334
+            },
+            {
+              "name": "documents.jsonl.zst",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 55.092384
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 334.594471,
+            "cpu_ms": 279.092196,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 11.925686
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 242.681214
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 79.892403
+              }
+            ]
+          },
+          {
+            "ms": 410.959812,
+            "cpu_ms": 318.045097,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 22.531581
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 292.872086
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 95.436192
+              }
+            ]
+          },
+          {
+            "ms": 346.64,
+            "cpu_ms": 301.250102,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.zst",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 19.461773
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.zst",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 258.88633
+              },
+              {
+                "name": "documents.jsonl.zst",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 68.19364
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "mode": "write",
+        "ok": true,
+        "codec": "xz",
+        "action": "timing",
+        "pid": 4866,
+        "uid": 10193,
+        "cold": {
+          "ms": 1853.360589,
+          "cpu_ms": 1794.923545,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.xz",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 139.250209
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.xz",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 1314.463768
+            },
+            {
+              "name": "documents.jsonl.xz",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 399.520397
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 1710.709379,
+            "cpu_ms": 1651.302197,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 72.983938
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1228.038511
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 409.586429
+              }
+            ]
+          },
+          {
+            "ms": 1761.973146,
+            "cpu_ms": 1707.924951,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 75.012399
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1285.382723
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 401.487564
+              }
+            ]
+          },
+          {
+            "ms": 1758.756664,
+            "cpu_ms": 1707.529609,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.xz",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 73.153182
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.xz",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 1288.754771
+              },
+              {
+                "name": "documents.jsonl.xz",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 396.764054
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "mode": "write",
+        "ok": true,
+        "codec": "brotli",
+        "action": "timing",
+        "pid": 4902,
+        "uid": 10194,
+        "cold": {
+          "ms": 815.721104,
+          "cpu_ms": 782.710711,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.br",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 173.103904
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.br",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 513.749777
+            },
+            {
+              "name": "documents.jsonl.br",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 128.683699
+            }
+          ]
+        },
+        "warm": [
+          {
+            "ms": 688.275237,
+            "cpu_ms": 636.578102,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 29.549351
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 491.70398
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 166.898123
+              }
+            ]
+          },
+          {
+            "ms": 672.902418,
+            "cpu_ms": 639.904288,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 33.388297
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 492.751785
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 146.660791
+              }
+            ]
+          },
+          {
+            "ms": 629.474604,
+            "cpu_ms": 605.154288,
+            "write_fsync": true,
+            "files": [
+              {
+                "name": "libc++_shared.so.br",
+                "decoded_bytes": 1337488,
+                "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+                "ms": 36.048331
+              },
+              {
+                "name": "libtatmain_milli_delivery.so.br",
+                "decoded_bytes": 25678048,
+                "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+                "ms": 464.421062
+              },
+              {
+                "name": "documents.jsonl.br",
+                "decoded_bytes": 7411171,
+                "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+                "ms": 128.909226
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "round": 0,
+        "ok": true,
+        "codec": "xz",
+        "action": "memory",
+        "pid": 4937,
+        "uid": 10193,
+        "decode": {
+          "ms": 1879.655883,
+          "cpu_ms": 1821.508384,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.xz",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 142.248725
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.xz",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 1313.329293
+            },
+            {
+              "name": "documents.jsonl.xz",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 423.939645
+            }
+          ]
+        },
+        "memory": {
+          "before": {
+            "rss_kib": 73868,
+            "hwm_kib": 74276,
+            "java_used_bytes": 2131192,
+            "native_allocated_bytes": 4763376,
+            "pss_kib": 14050
+          },
+          "after": {
+            "rss_kib": 86092,
+            "hwm_kib": 88936,
+            "java_used_bytes": 12649528,
+            "native_allocated_bytes": 5090112,
+            "pss_kib": 23017
+          },
+          "sample_interval_ms": 5,
+          "samples": 266,
+          "peak_observed_rss_kib": 88916,
+          "peak_observed_java_used_bytes": 27991616,
+          "peak_observed_native_allocated_bytes": 5119392
+        }
+      },
+      {
+        "round": 0,
+        "ok": true,
+        "codec": "brotli",
+        "action": "memory",
+        "pid": 4975,
+        "uid": 10194,
+        "decode": {
+          "ms": 844.814966,
+          "cpu_ms": 779.194338,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.br",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 159.344611
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.br",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 555.851474
+            },
+            {
+              "name": "documents.jsonl.br",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 129.495111
+            }
+          ]
+        },
+        "memory": {
+          "before": {
+            "rss_kib": 73776,
+            "hwm_kib": 74184,
+            "java_used_bytes": 2131408,
+            "native_allocated_bytes": 4763664,
+            "pss_kib": 14206
+          },
+          "after": {
+            "rss_kib": 90360,
+            "hwm_kib": 92556,
+            "java_used_bytes": 16256624,
+            "native_allocated_bytes": 4976128,
+            "pss_kib": 27343
+          },
+          "sample_interval_ms": 5,
+          "samples": 114,
+          "peak_observed_rss_kib": 92308,
+          "peak_observed_java_used_bytes": 20410376,
+          "peak_observed_native_allocated_bytes": 5110512
+        }
+      },
+      {
+        "round": 0,
+        "ok": true,
+        "codec": "zstd",
+        "action": "memory",
+        "pid": 5012,
+        "uid": 10195,
+        "decode": {
+          "ms": 257.113654,
+          "cpu_ms": 242.696577,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.zst",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 14.316925
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.zst",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 184.099469
+            },
+            {
+              "name": "documents.jsonl.zst",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 58.583497
+            }
+          ]
+        },
+        "memory": {
+          "before": {
+            "rss_kib": 74660,
+            "hwm_kib": 75072,
+            "java_used_bytes": 2132232,
+            "native_allocated_bytes": 4763600,
+            "pss_kib": 14157
+          },
+          "after": {
+            "rss_kib": 79148,
+            "hwm_kib": 87568,
+            "java_used_bytes": 2877560,
+            "native_allocated_bytes": 4808624,
+            "pss_kib": 16983
+          },
+          "sample_interval_ms": 5,
+          "samples": 41,
+          "peak_observed_rss_kib": 87568,
+          "peak_observed_java_used_bytes": 4020776,
+          "peak_observed_native_allocated_bytes": 13831600
+        }
+      },
+      {
+        "round": 1,
+        "ok": true,
+        "codec": "brotli",
+        "action": "memory",
+        "pid": 5050,
+        "uid": 10194,
+        "decode": {
+          "ms": 801.417023,
+          "cpu_ms": 757.899719,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.br",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 143.312875
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.br",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 520.290152
+            },
+            {
+              "name": "documents.jsonl.br",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 137.68787
+            }
+          ]
+        },
+        "memory": {
+          "before": {
+            "rss_kib": 73992,
+            "hwm_kib": 74400,
+            "java_used_bytes": 2131160,
+            "native_allocated_bytes": 4763520,
+            "pss_kib": 14181
+          },
+          "after": {
+            "rss_kib": 88740,
+            "hwm_kib": 88780,
+            "java_used_bytes": 13785712,
+            "native_allocated_bytes": 4875968,
+            "pss_kib": 25661
+          },
+          "sample_interval_ms": 5,
+          "samples": 110,
+          "peak_observed_rss_kib": 88756,
+          "peak_observed_java_used_bytes": 14877792,
+          "peak_observed_native_allocated_bytes": 4991168
+        }
+      },
+      {
+        "round": 1,
+        "ok": true,
+        "codec": "zstd",
+        "action": "memory",
+        "pid": 5087,
+        "uid": 10195,
+        "decode": {
+          "ms": 510.349943,
+          "cpu_ms": 458.300798,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.zst",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 31.024265
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.zst",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 393.249947
+            },
+            {
+              "name": "documents.jsonl.zst",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 85.833065
+            }
+          ]
+        },
+        "memory": {
+          "before": {
+            "rss_kib": 74280,
+            "hwm_kib": 74692,
+            "java_used_bytes": 2126944,
+            "native_allocated_bytes": 4763648,
+            "pss_kib": 14138
+          },
+          "after": {
+            "rss_kib": 80120,
+            "hwm_kib": 88004,
+            "java_used_bytes": 3501168,
+            "native_allocated_bytes": 4897808,
+            "pss_kib": 17383
+          },
+          "sample_interval_ms": 5,
+          "samples": 64,
+          "peak_observed_rss_kib": 87980,
+          "peak_observed_java_used_bytes": 4035968,
+          "peak_observed_native_allocated_bytes": 13893584
+        }
+      },
+      {
+        "round": 1,
+        "ok": true,
+        "codec": "xz",
+        "action": "memory",
+        "pid": 5125,
+        "uid": 10193,
+        "decode": {
+          "ms": 2007.807686,
+          "cpu_ms": 1961.242795,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.xz",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 156.649249
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.xz",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 1405.792367
+            },
+            {
+              "name": "documents.jsonl.xz",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 445.17365
+            }
+          ]
+        },
+        "memory": {
+          "before": {
+            "rss_kib": 73856,
+            "hwm_kib": 74268,
+            "java_used_bytes": 2131288,
+            "native_allocated_bytes": 4772800,
+            "pss_kib": 14078
+          },
+          "after": {
+            "rss_kib": 86020,
+            "hwm_kib": 88752,
+            "java_used_bytes": 12780896,
+            "native_allocated_bytes": 5121488,
+            "pss_kib": 23098
+          },
+          "sample_interval_ms": 5,
+          "samples": 279,
+          "peak_observed_rss_kib": 88748,
+          "peak_observed_java_used_bytes": 29276608,
+          "peak_observed_native_allocated_bytes": 5123744
+        }
+      },
+      {
+        "round": 2,
+        "ok": true,
+        "codec": "zstd",
+        "action": "memory",
+        "pid": 5164,
+        "uid": 10195,
+        "decode": {
+          "ms": 258.109732,
+          "cpu_ms": 246.996252,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.zst",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 13.648162
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.zst",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 186.457301
+            },
+            {
+              "name": "documents.jsonl.zst",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 57.893014
+            }
+          ]
+        },
+        "memory": {
+          "before": {
+            "rss_kib": 74340,
+            "hwm_kib": 74752,
+            "java_used_bytes": 2132328,
+            "native_allocated_bytes": 4763792,
+            "pss_kib": 14143
+          },
+          "after": {
+            "rss_kib": 79052,
+            "hwm_kib": 87256,
+            "java_used_bytes": 2766984,
+            "native_allocated_bytes": 4792128,
+            "pss_kib": 16932
+          },
+          "sample_interval_ms": 5,
+          "samples": 38,
+          "peak_observed_rss_kib": 87256,
+          "peak_observed_java_used_bytes": 3967624,
+          "peak_observed_native_allocated_bytes": 13820752
+        }
+      },
+      {
+        "round": 2,
+        "ok": true,
+        "codec": "xz",
+        "action": "memory",
+        "pid": 5201,
+        "uid": 10193,
+        "decode": {
+          "ms": 1871.784475,
+          "cpu_ms": 1823.722935,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.xz",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 126.028158
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.xz",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 1314.916421
+            },
+            {
+              "name": "documents.jsonl.xz",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 430.684234
+            }
+          ]
+        },
+        "memory": {
+          "before": {
+            "rss_kib": 73664,
+            "hwm_kib": 74072,
+            "java_used_bytes": 2131200,
+            "native_allocated_bytes": 4763568,
+            "pss_kib": 14037
+          },
+          "after": {
+            "rss_kib": 94780,
+            "hwm_kib": 94780,
+            "java_used_bytes": 21350184,
+            "native_allocated_bytes": 5110464,
+            "pss_kib": 31747
+          },
+          "sample_interval_ms": 5,
+          "samples": 260,
+          "peak_observed_rss_kib": 94568,
+          "peak_observed_java_used_bytes": 22088280,
+          "peak_observed_native_allocated_bytes": 5236496
+        }
+      },
+      {
+        "round": 2,
+        "ok": true,
+        "codec": "brotli",
+        "action": "memory",
+        "pid": 5238,
+        "uid": 10194,
+        "decode": {
+          "ms": 762.589897,
+          "cpu_ms": 736.965917,
+          "write_fsync": true,
+          "files": [
+            {
+              "name": "libc++_shared.so.br",
+              "decoded_bytes": 1337488,
+              "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf",
+              "ms": 141.484243
+            },
+            {
+              "name": "libtatmain_milli_delivery.so.br",
+              "decoded_bytes": 25678048,
+              "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1",
+              "ms": 492.305869
+            },
+            {
+              "name": "documents.jsonl.br",
+              "decoded_bytes": 7411171,
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+              "ms": 128.652996
+            }
+          ]
+        },
+        "memory": {
+          "before": {
+            "rss_kib": 73844,
+            "hwm_kib": 74248,
+            "java_used_bytes": 2131096,
+            "native_allocated_bytes": 4754496,
+            "pss_kib": 14184
+          },
+          "after": {
+            "rss_kib": 90580,
+            "hwm_kib": 91632,
+            "java_used_bytes": 16837480,
+            "native_allocated_bytes": 4885008,
+            "pss_kib": 27586
+          },
+          "sample_interval_ms": 5,
+          "samples": 111,
+          "peak_observed_rss_kib": 91220,
+          "peak_observed_java_used_bytes": 23973856,
+          "peak_observed_native_allocated_bytes": 5156560
+        }
+      }
+    ],
+    "proof_source_sha256": {
+      "Code/Development/Milli_Delivery/Comparison/Android/Common/Memory.java": "f6220fc591a16ec3daf8344f618f0e6874d44df5c353fcf1fb7adc0e472d70ec",
+      "Code/Development/Milli_Delivery/Comparison/Android/Common/Probe.java": "3f48186409a492fc2b95ada22cd1dcdfbd58ab0b771d98449d687c57203192dd",
+      "Code/Development/Milli_Delivery/Comparison/Android/Common/Work.java": "ba1a67f8f084afbe52328d62c226f02de97fd4f0ae8980edc7d019ddd53784ed",
+      "Code/Development/Milli_Delivery/Comparison/Android/Decoders/baseline.java": "5fe354e82193680ee5457f154246da8d4f5e5513b6a1aed83237e4c4505b12bf",
+      "Code/Development/Milli_Delivery/Comparison/Android/Decoders/brotli.java": "19060e1aaa16834285a20d3ca33ca9c8196680e416da173a391ab31c16b3750d",
+      "Code/Development/Milli_Delivery/Comparison/Android/Decoders/xz.java": "c70c67720cea4c25faf45861844f4656bcb1ca0e052a1577b929db2c45c0b51d",
+      "Code/Development/Milli_Delivery/Comparison/Android/Decoders/zstd.java": "97990dcddbfa80b519a3f05880cd80ce1d1be6bfc4d47436098b5f497ff6258d",
+      "Code/Development/Milli_Delivery/Comparison/Tools/build.py": "bfc24b2a586442eaab22d37dec0ed2b3916e34f963f74b204cd928a75d80bed9",
+      "Code/Development/Milli_Delivery/Comparison/Tools/common.py": "1d9184c9fc68d7d9fb43cd884a6789e04abd95db96ff6521eff0475bd830689a",
+      "Code/Development/Milli_Delivery/Comparison/Tools/dependencies.py": "fb1d135a8db9534569b13fb3bc77dded2bbac79f50393f1cdc4afb80745c1b71",
+      "Code/Development/Milli_Delivery/Comparison/Tools/profile.py": "ed1f6e425561a332cad1821c64e36e40f247ca6d17fbc67f9d01c06b1f791eb2",
+      "Code/Development/Milli_Delivery/Comparison/Tools/report.py": "227f23bb90f81d425346dd6fbd3d07e75a1b807b8fa0a5f7392cb578f6390e50",
+      "Code/Development/Milli_Delivery/Comparison/run.py": "d343a915727f122c8986fa35318806885e53664b4afd95ccade0ca1868aaa205"
+    },
+    "baseline": {
+      "ok": true,
+      "codec": "baseline",
+      "action": "idle",
+      "pid": 2931,
+      "uid": 10192,
+      "memory": {
+        "rss_kib": 74368,
+        "hwm_kib": 74368,
+        "java_used_bytes": 2398976,
+        "native_allocated_bytes": 4753328
+      }
+    },
+    "complete": true,
+    "cleanup_errors": [],
+    "packages_removed": true
+  },
+  "report_source_sha256": "227f23bb90f81d425346dd6fbd3d07e75a1b807b8fa0a5f7392cb578f6390e50"
+}

@@ -1,0 +1,43 @@
+{
+  "format": "maidah-chunk-inspection-proof/v1",
+  "date": "2026-10-29",
+  "cache_id": "b3d85260d72d001409732f2342e70e7432eb8e781cb71b9e0a7b5e51e4d4bd72",
+  "reciter": "Raad Al-Kurdi",
+  "surah": 5,
+  "recording_sha256": "52f106b9090db0e3aaadcb0275e2ef25b1b66f2bb4c2b9c881823ac1c924a086",
+  "reference_sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+  "raw_response_index_sha256": "1d9f11648ba11b8b66f0f6f74fc4909ebe05dce6cdfe5cb9fa0964c000d144c0",
+  "agent_text_review_sha256": "84aa988989dc432ca38fd8ac57159946f7ec540c9189135d9eb0cbfa5e21845e",
+  "raw_responses": 15,
+  "raw_bytes": 371256,
+  "merged_word_observations": 2928,
+  "phrase_evidence_ayahs": 115,
+  "strict_phrase_both_bounds": 59,
+  "agent_inspected_ayahs": 120,
+  "strict_exact_source_matches": 2652,
+  "diagnostic_exact_source_matches": 2696,
+  "source_words": 2841,
+  "agent_drafts_with_both_bounds": 118,
+  "unresolved_start_ayahs": [
+    1,
+    65
+  ],
+  "manual_listening_approvals": 0,
+  "join_review_seconds": [
+    298.0,
+    596.0,
+    894.0,
+    1192.0,
+    1490.0,
+    1788.0,
+    2086.0,
+    2384.0,
+    2682.0,
+    2980.0,
+    3278.0,
+    3576.0,
+    3874.0,
+    4172.0
+  ],
+  "app_adoption": false
+}

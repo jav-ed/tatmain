@@ -1,0 +1,88 @@
+{
+  "format": "speech-window-review/v1",
+  "review_required": true,
+  "app_adoption": false,
+  "recording": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1/005.mp3",
+    "sha256": "52f106b9090db0e3aaadcb0275e2ef25b1b66f2bb4c2b9c881823ac1c924a086",
+    "bytes": 67164895
+  },
+  "source": {
+    "sha256": "b40c2f195b78d0cd08abb60c5a48dece8eb9067b6efd6f5dc132e8566fa73cef",
+    "bytes": 9600330,
+    "frames": 4800000,
+    "sample_rate": 16000,
+    "duration_seconds": 300.0
+  },
+  "reference_source": {
+    "path": "Text/Tanzil/quran-simple-clean.txt",
+    "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+    "bytes": 781176
+  },
+  "original_offset_seconds": 0,
+  "by_ayah": [
+    {
+      "ayah": 1,
+      "complete_in_window_by_provider": true,
+      "source_words": 28,
+      "exact_anchors": 17,
+      "ambiguous": 0,
+      "unmatched": 11
+    },
+    {
+      "ayah": 2,
+      "complete_in_window_by_provider": true,
+      "source_words": 53,
+      "exact_anchors": 53,
+      "ambiguous": 0,
+      "unmatched": 0
+    },
+    {
+      "ayah": 3,
+      "complete_in_window_by_provider": true,
+      "source_words": 61,
+      "exact_anchors": 59,
+      "ambiguous": 0,
+      "unmatched": 2
+    },
+    {
+      "ayah": 4,
+      "complete_in_window_by_provider": true,
+      "source_words": 31,
+      "exact_anchors": 29,
+      "ambiguous": 1,
+      "unmatched": 1
+    },
+    {
+      "ayah": 5,
+      "complete_in_window_by_provider": true,
+      "source_words": 43,
+      "exact_anchors": 43,
+      "ambiguous": 0,
+      "unmatched": 0
+    },
+    {
+      "ayah": 6,
+      "complete_in_window_by_provider": false,
+      "source_words": 62,
+      "exact_anchors": 25,
+      "ambiguous": 2,
+      "unmatched": 35
+    }
+  ],
+  "complete_ayah_source_words": 216,
+  "complete_ayah_exact_anchors": 201,
+  "complete_ayah_ambiguous": 1,
+  "complete_ayah_unmatched": 14,
+  "all_model_word_units": 239,
+  "all_model_bounds_valid": true,
+  "acoustically_flagged_model_units": 0,
+  "complete_source_words_with_review_flags": 15,
+  "above_minus45dbfs_seconds_outside_model_span": 9.06,
+  "estimated_model_cost_usd": 0.002565,
+  "request_elapsed_seconds": 16.416563547001715,
+  "preferred_pause_candidates": [],
+  "manual_listening_approvals": 0,
+  "numeric_corrections_applied": 0,
+  "limitation": "Exact written anchors and energy flags do not establish phonetic word-boundary accuracy."
+}

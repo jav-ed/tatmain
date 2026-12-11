@@ -1,0 +1,74 @@
+package com.example.quran.core.audio.queue
+
+import com.example.quran.core.audio.AudioShape
+import com.example.quran.core.audio.PlayMode
+import com.example.quran.core.audio.PlayerState
+import com.example.quran.core.audio.engine.AudioClip
+import com.example.quran.core.audio.engine.AudioItem
+import com.example.quran.core.audio.engine.AudioLibrary
+import com.example.quran.core.audio.timing.BadTimesFile
+import com.example.quran.core.model.AyahRef
+
+/** File/timing preflight and queue composition, shared by ordinary playback, selections, spans and reciter changes. */
+internal class PlaybackQueueBuilder(private val library: AudioLibrary) {
+    fun build(request: PlaybackRequest, mode: PlayMode): PlaybackQueue = when (request.reciter.shape) {
+        AudioShape.PerAyah -> ayahFiles(request)
+        is AudioShape.PerSurah -> surahFile(request, mode)
+    }
+
+    // The queue is one round of the files of the range, repeated. The lead-in belongs to ayah 1 in every round.
+    private fun ayahFiles(request: PlaybackRequest): PlaybackQueue {
+        val leadIn = if (request.range.first == 1 && request.surah != 1 && request.surah != 9) 1 else 0
+        val refs = List(leadIn) { AyahRef(1, 1) } + request.range.map { AyahRef(request.surah, it) }
+        val items = refs.mapIndexed { index, ref ->
+            val file = library.fileOf(request.reciter, ref)
+            val stream = if (file == null) library.streamOf(request.reciter, ref) else null
+            val address = file ?: stream?.url ?: return missing(request, ref)
+            AudioItem(address, "${request.surahName} · ${if (index < leadIn) "Bismillah" else "ayah ${ref.ayah}"}", request.reciter.name, repeatableAyah = !request.sample, stream = stream)
+        }
+        val state = stateOf(request).copy(leadIn = leadIn)
+        return PlaybackQueue.Ready(state, List(request.rounds) { items }.flatten(), state.queueIndexOf(request.ayah), 0L)
+    }
+
+    private fun surahFile(request: PlaybackRequest, mode: PlayMode): PlaybackQueue {
+        val file = library.surahFileOf(request.reciter, request.surah)
+        val stream = if (file == null) library.surahStreamOf(request.reciter, request.surah) else null
+        val address = file ?: stream?.url ?: return missing(request, AyahRef(request.surah, request.ayah))
+        val item = AudioItem(address, request.surahName, request.reciter.name, repeatableAyah = false, stream = stream)
+        if (!request.reciter.startsAtAyah(request.surah)) {
+            if (request.bounded) return failed(request,
+                "${request.reciter.name} has no usable ayah timings for ${request.surahName}. It can play whole, but cannot play a selection or repeat each ayah.")
+            // A surah without accepted times plays whole from its start, installed or streamed alike: the cause is the published table (missing, another count of rows, made for another take), not the download,
+            // and nothing is ever marked or cut on a guess. Why, and how many surahs: Project_Manag/Docs/Assets/Reciters/known_Issues.md ("A surah that plays whole"). The failure above is worded for every cause.
+            return PlaybackQueue.Ready(stateOf(request).copy(ayah = AyahRef(request.surah, 1), following = false), listOf(item), 0, 0L)
+        }
+        val times = try {
+            library.timesOf(request.reciter, request.surah, request.ayahCount)
+        } catch (bad: BadTimesFile) {
+            val reason = "The ayah times of ${request.reciter.name} for ${request.surahName} could not be read"
+            if (request.bounded) return failed(request, "$reason, so a selection cannot be played: ${bad.message}")
+            // The owner's choice (2026-12-03): say what went wrong and still let the surah be heard, whole from its start, with no ayah marked on a guess.
+            return PlaybackQueue.Ready(stateOf(request).copy(ayah = AyahRef(request.surah, 1), following = false, note = "$reason, so it plays whole. What went wrong: ${bad.message}"), listOf(item), 0, 0L)
+        } ?: return failed(request, "The ayah timings of ${request.reciter.name} for ${request.surahName} are not on this device yet")
+        val sliced = !request.sample && mode.repeatEach.times > 1
+        val state = stateOf(request).copy(times = times, sliced = sliced)
+        val round = if (sliced) request.range.map { ayah ->
+            item.copy(title = "${request.surahName} · ayah $ayah", clip = AudioClip(times.startOf(ayah), times.endOf(ayah)), repeatableAyah = true)
+        } else listOf(item.copy(ayahStarts = times.startsMillis, clip = if (request.bounded) AudioClip(times.startOf(request.range.first), times.endOf(request.range.last)) else null))
+        val items = List(request.rounds) { round }.flatten()
+        val index = if (sliced) state.queueIndexOf(request.ayah) else request.round - 1
+        val position = times.startOf(request.ayah)
+        items[index].requirePosition(position)
+        return PlaybackQueue.Ready(state, items, index, position)
+    }
+
+    private fun stateOf(request: PlaybackRequest) = PlayerState.Playing(
+        request.reciter, AyahRef(request.surah, request.ayah), request.ayahCount, isPlaying = true,
+        range = request.range, round = request.round, rounds = request.rounds, sample = request.sample, span = request.span,
+        bounded = request.bounded, surahName = request.surahName,
+    )
+
+    private fun missing(request: PlaybackRequest, ref: AyahRef) = failed(request, "The audio of ${request.reciter.name} for $ref is not on this device yet")
+
+    private fun failed(request: PlaybackRequest, reason: String) = PlaybackQueue.Failed(PlayerState.Problem(request.reciter, AyahRef(request.surah, request.ayah), reason))
+}

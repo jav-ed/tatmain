@@ -1,0 +1,91 @@
+package com.example.quran.feature.surahlist
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.seek.edge.FastScroller
+import com.example.quran.core.design.components.fields.SearchDoor
+import com.example.quran.core.design.components.pages.PageHeader
+import com.example.quran.core.design.components.rows.places.PlaceRow
+import com.example.quran.core.design.components.rows.places.RowAudio
+import com.example.quran.core.design.components.rows.places.RowDivider
+import com.example.quran.core.design.components.rows.places.SurahRow
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.model.PageNames
+import com.example.quran.core.model.QuranMetadata
+
+/**
+ * The page itself while nothing is searched: its name, the door to the search, the ways to browse (feature N3) and the list. The door and the tabs scroll away with the list, so the
+ * entries take the whole screen.
+ */
+@Composable
+internal fun BrowseList(
+    metadata: QuranMetadata,
+    browseBy: BrowseBy,
+    onBrowseBy: (BrowseBy) -> Unit,
+    listState: LazyListState,
+    onSearch: () -> Unit,
+    onOpen: (surah: Int, ayah: Int) -> Unit,
+    onBack: () -> Unit,
+    onOpenFacts: (surah: Int) -> Unit,
+    onListen: (BrowseBy, index: Int) -> Unit,
+    audioOf: (BrowseBy, index: Int) -> RowAudio,
+) {
+    Column(Modifier.fillMaxSize()) {
+        PageHeader(PageNames.ALL_SURAHS, onBack)
+        // The list and its quick scroll share the room under the header.
+        Box(Modifier.fillMaxSize()) {
+            LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+                item(key = "search") {
+                    SearchDoor(SURAH_SEARCH_HINT, onSearch, Modifier.padding(horizontal = Spacing.pageSide).padding(top = Spacing.l, bottom = Spacing.m), shortHint = SURAH_SEARCH_SHORT_HINT)
+                }
+                item(key = "tabs") {
+                    UnderlineTabs(BrowseBy.entries.map { it.label }, selected = browseBy.ordinal, onSelect = { onBrowseBy(BrowseBy.entries[it]) }, modifier = Modifier.padding(horizontal = Spacing.pageSide).padding(bottom = Spacing.s))
+                }
+                if (browseBy == BrowseBy.Surah) {
+                    items(metadata.surahs, key = { it.number }) { surah ->
+                        SurahRow(
+                            surah = surah,
+                            onClick = { onOpen(surah.number, 1) },
+                            onLongClick = { onOpenFacts(surah.number) },
+                            longClickLabel = "Facts about this surah",
+                            onListen = { onListen(BrowseBy.Surah, surah.number - 1) },
+                            audio = audioOf(BrowseBy.Surah, surah.number - 1),
+                        )
+                        RowDivider()
+                    }
+                } else {
+                    itemsIndexed(browseBy.starts(metadata), key = { index, _ -> "${browseBy.name}:$index" }) { index, start ->
+                        PlaceRow(
+                            badge = browseBy.badge(index),
+                            title = browseBy.title(index),
+                            detail = browseBy.detail(metadata, index),
+                            arabicName = metadata.surah(start.surah).arabicName,
+                            onClick = { onOpen(start.surah, start.ayah) },
+                            onListen = { onListen(browseBy, index) },
+                            audio = audioOf(browseBy, index),
+                        )
+                        RowDivider()
+                    }
+                }
+            }
+            // The quick scroll names the place at the top; the door and the tabs come before the first entry.
+            FastScroller(listState, label = { first -> placeLabel(browseBy, metadata, (first - LEADING_ITEMS).coerceAtLeast(0)) })
+        }
+    }
+}
+
+private const val LEADING_ITEMS = 2
+
+private fun placeLabel(browseBy: BrowseBy, metadata: QuranMetadata, index: Int): String {
+    val position = minOf(index, browseBy.starts(metadata).size - 1)
+    return if (browseBy == BrowseBy.Surah) "${position + 1}. ${metadata.surah(position + 1).transliteratedName}" else browseBy.title(position)
+}

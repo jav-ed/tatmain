@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-27",
+  "engine_revision": "731937cf5231e3e9ebbb858b94f65f9469b0f494",
+  "facet_value_limit_bytes": 468,
+  "corpora": [
+    {
+      "corpus_sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+      "queries_sha256": "5045ac5dc60a1246b33afee7a5f17e74ff6cc73e6f816005566c71e2b597133f",
+      "documents": 24944,
+      "cases": 26,
+      "source_count": 4,
+      "derived_key_bytes_before_facet_normalization": {
+        "p50": 115,
+        "p95": 384,
+        "max": 2305,
+        "above_facet_limit": 692
+      },
+      "target_queries_absent_from_first_limit_bytes_before_normalization": 0,
+      "engine_filter_executed": false
+    },
+    {
+      "corpus_sha256": "022c4fc06024cbf917a7b3bb1d7da0b0a33e333546c102f7ee4b76cdaee73ef5",
+      "queries_sha256": "1543f3b58853bf8edf1229453c1d178c16d4f418aa1eb89c5403b950452cf08d",
+      "documents": 49888,
+      "cases": 46,
+      "source_count": 8,
+      "derived_key_bytes_before_facet_normalization": {
+        "p50": 126,
+        "p95": 392,
+        "max": 2305,
+        "above_facet_limit": 1473
+      },
+      "target_queries_absent_from_first_limit_bytes_before_normalization": 0,
+      "engine_filter_executed": false
+    }
+  ],
+  "source_sha256": {
+    "Code/Development/Milli_Prototype/Analysis/limits.py": "ee6fb7b027169dd40f3daca986abf067e56ca3fa203ee125553f8573f1e52c24",
+    "Repos/meilisearch/crates/milli/src/lib.rs": "db76d168100337c692076abeace0e18215ff457ea6738e1ca91299e2d05f0a4c",
+    "Repos/meilisearch/crates/milli/src/search/facet/filter/index_filter.rs": "15cda1581314bbfff970469118540c92656281e72eac5d19676600a4eebc6282",
+    "Repos/meilisearch/crates/milli/src/update/new/extract/faceted/extract_facets.rs": "1a7a7c09694d417e1b5bcb94dadb0a4a76dfd23aaca2e2e711f2fe9e32b8f282"
+  },
+  "boundary": "Structural exposure in Kotlin-derived keys before facet normalization; no filter/relevance/performance claim"
+}

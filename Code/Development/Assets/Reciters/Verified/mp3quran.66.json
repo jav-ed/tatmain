@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 66,
+    "id": "mp3quran.66",
+    "name": "Abdulmohsin Al-Harthy",
+    "moshaf_id": 66,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/",
+    "timing_id": 66,
+    "folder": "mp3quran-66"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "09e1ea79f9d656bff8916967805918a8f1d11bae6fe96463fbaa33446352fde6",
+      "bytes": 477675,
+      "etag": "\"8edce49a51f91effdc307f8f8c498073\"",
+      "seconds": 39.235922,
+      "bitrate": 96000,
+      "timing_sha256": "07b13a675cba37e16044bb6881c7a0f57dbe36aa6f56ea572cf7361f56f4134e",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.775,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=66",
+      "verified_utc": "2026-10-26T16:56:15.849096+00:00"
+    },
+    "2": {
+      "sha256": "66b4bf7a0639d636c5e4d7b3dff492815d2f3c9260271861aed04a3770e26bd4",
+      "bytes": 81230524,
+      "etag": "\"9fe490be199e84f0388c11d2006ad337\"",
+      "seconds": 6768.64,
+      "bitrate": 96000,
+      "timing_sha256": "54a40b09e238f07fce454c86996f25523f3b22baa7d768324af0804767507309",
+      "timing_bytes": 72053,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.6429824561403509,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=66",
+      "verified_utc": "2026-10-26T16:56:27.513005+00:00"
+    },
+    "3": {
+      "sha256": "c74c823a216f8d40b16f7abc1f208685828836a0118875e9712e7f526c278b9d",
+      "bytes": 45328246,
+      "etag": "\"a598da211af7ba561e064664c0295d85\"",
+      "seconds": 3776.783667,
+      "bitrate": 96000,
+      "timing_sha256": "9f507272414b0873ea90a7a19f4696141f4304dcb9c29a848492e9e05d187018",
+      "timing_bytes": 50212,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.664572864321608,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=66",
+      "verified_utc": "2026-10-26T16:56:36.824928+00:00"
+    },
+    "4": {
+      "sha256": "a37bd202ead8150c8687e4f90dfac958cc41926e82355a236fb4ae4ce25de625",
+      "bytes": 49476700,
+      "etag": "\"1b9f502660ccce4e8df03a1252ea2f21\"",
+      "seconds": 4122.488167,
+      "bitrate": 96000,
+      "timing_sha256": "12e0178fead3fb2b9d03cd9b37120835d2b82e7ab8f1af9aefa28cbefa2e7cd8",
+      "timing_bytes": 44341,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.6985714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=66",
+      "verified_utc": "2026-10-26T16:56:46.406200+00:00"
+    },
+    "5": {
+      "sha256": "5b2989bdc16e8963ad064b5c4d3e003323dad919413003cdb4452d0ea1c07c5c",
+      "bytes": 45607863,
+      "etag": "\"a94e5e3098ed4a322caffadf865b4216\"",
+      "seconds": 3800.084922,
+      "bitrate": 96000,
+      "timing_sha256": "47d31e3a18ee8fd50c2c5ed9b120233ea123775eb63695f71df8c72ec9940ff1",
+      "timing_bytes": 30291,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.4684873949579832,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=66",
+      "verified_utc": "2026-10-26T16:56:55.799712+00:00"
+    },
+    "6": {
+      "sha256": "3648ab46d45fdfff751819a376ab1d9334cb2c7f06bdb74bebcd541b00a81627",
+      "bytes": 38473611,
+      "etag": "\"ac076d74acff0f312f2794a30ff88053\"",
+      "seconds": 3205.564089,
+      "bitrate": 96000,
+      "timing_sha256": "0b791850cb5f6b854d43daae6c06f7cd15c20cd1560e6923812d06ec7e3a88d4",
+      "timing_bytes": 41480,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.6722560975609756,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=66",
+      "verified_utc": "2026-10-26T16:57:04.900595+00:00"
+    },
+    "7": {
+      "sha256": "3c3022a5239d77bf05c1f8e15962e472e7fba0a185d5bd4350b324986f2cbc28",
+      "bytes": 43761213,
+      "etag": "\"acf7aeaad81379848c0416b68b22de6c\"",
+      "seconds": 3646.197589,
+      "bitrate": 96000,
+      "timing_sha256": "5bfdcadb4b16242a3aafab60c40f8a8038fb82adffc0d47dd8a0bf51b1ee6090",
+      "timing_bytes": 51397,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 1.0,
+        "control": 0.5707317073170732,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=66",
+      "verified_utc": "2026-10-26T16:57:14.539056+00:00"
+    },
+    "8": {
+      "sha256": "dfd1a28afa6b3e103e55f6e6ccaecf4fc30c47a6e9d3857d8afd9a53d741afcb",
+      "bytes": 15543012,
+      "etag": "\"0e53c7abe3a3a9770c9be1cee0c3b5bd\"",
+      "seconds": 1294.680833,
+      "bitrate": 96000,
+      "timing_sha256": "4304606b22b7d027fedb1791497f5e066c4b60a3cb22cc35102afc091729879c",
+      "timing_bytes": 19022,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.6959459459459459,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=66",
+      "verified_utc": "2026-10-26T16:57:17.731866+00:00"
+    },
+    "9": {
+      "sha256": "6d4ebd8658099c1d96cb6f2cb4589104bcc718f1d0f231b56b554d2eb91a1e4a",
+      "bytes": 32752796,
+      "etag": "\"e810c05d999d8d5dca0f79d73d56a2a5\"",
+      "seconds": 2728.829422,
+      "bitrate": 96000,
+      "timing_sha256": "d35bfe2273c2a461b45e180aeab2b3ab002c43c7d2020c46283f086cb6f44561",
+      "timing_bytes": 32540,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=66",
+      "verified_utc": "2026-10-26T16:57:23.545593+00:00"
+    },
+    "10": {
+      "sha256": "8427764e9abe9431aabdc85020ac15c2cda723e7fe625dba0ce8bcb6e1b262b6",
+      "bytes": 24613246,
+      "etag": "\"5eba925987502b9f52e61f96dd27d98d\"",
+      "seconds": 2050.533922,
+      "bitrate": 96000,
+      "timing_sha256": "90b5437be2f8ce8600ba0f211e2ce2b15e959190e27a432227506596114443ce",
+      "timing_bytes": 27236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.7152777777777778,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=66",
+      "verified_utc": "2026-10-26T16:57:27.890399+00:00"
+    },
+    "11": {
+      "sha256": "d5ab933cb7c8587a61910d6aadfa05a95dc14b37481faa41ae6f3518c37fcaf0",
+      "bytes": 25139246,
+      "etag": "\"963f8be2cf5c64d64d3a1acb1b3f9446\"",
+      "seconds": 2094.367333,
+      "bitrate": 96000,
+      "timing_sha256": "b2ba4e3dd66b3010d5d0476323594f2cc0778046db3b289da880f4705cf43084",
+      "timing_bytes": 30682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.694672131147541,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=66",
+      "verified_utc": "2026-10-26T16:57:32.740833+00:00"
+    },
+    "12": {
+      "sha256": "f4e4184778afdfc2fec7cb70a900a7d9f97f67b68777b87360233f742d54ae7f",
+      "bytes": 22879446,
+      "etag": "\"c028d995c206fc13bf25bda4215e6d61\"",
+      "seconds": 1906.050589,
+      "bitrate": 96000,
+      "timing_sha256": "2f262d3d0f705845120222bf98ddd5624df7f1c41aebbcac752e0064df2158a2",
+      "timing_bytes": 27768,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6386363636363637,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=66",
+      "verified_utc": "2026-10-26T16:57:36.632847+00:00"
+    },
+    "13": {
+      "sha256": "6862b63ffd0ec78e55937c990282b56b58d8b4833b475caeb6081bfe1ec913ed",
+      "bytes": 11234061,
+      "etag": "\"bcb5941d4f0b24857b670a2ba9a13b79\"",
+      "seconds": 935.601667,
+      "bitrate": 96000,
+      "timing_sha256": "c30ec0f21db1af36661f450fbb65d05c9211bc4e33106b284425b2cd09621d03",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.7142857142857143,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=66",
+      "verified_utc": "2026-10-26T16:57:39.065742+00:00"
+    },
+    "14": {
+      "sha256": "e63824410f235e7c077ac5e9d9e9c46f67d7bdeaad78f3af86a9115fe2ef7318",
+      "bytes": 12024003,
+      "etag": "\"a4347c09168fefc6092a50220c980b2c\"",
+      "seconds": 1001.430167,
+      "bitrate": 96000,
+      "timing_sha256": "2a2e26f49495601429cb748a1849a8a01238ce494e3ec20ccafc811addf8c452",
+      "timing_bytes": 13139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6568627450980392,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=66",
+      "verified_utc": "2026-10-26T16:57:41.459087+00:00"
+    },
+    "15": {
+      "sha256": "9d7908a50c653af349a8b08ad92742f3abb0e074e6ea0949c0296f0cc1961164",
+      "bytes": 8288075,
+      "etag": "\"62db6b062bad23ea9444473b93238b5f\"",
+      "seconds": 690.102833,
+      "bitrate": 96000,
+      "timing_sha256": "f73e2535ba35bac71dfcbf2ebdc9106321b09b35645a2a82fc72b81e437bd5d9",
+      "timing_bytes": 23991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9897959183673469,
+        "control": 0.7392173364191037,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=66",
+      "verified_utc": "2026-10-26T16:57:43.451422+00:00"
+    },
+    "16": {
+      "sha256": "54a646288bc5ff06ad0a5c9516e86b8d815e35520a42de6b7f91d7cb6a775b44",
+      "bytes": 22950919,
+      "etag": "\"4a530bf7a6109531ec838d19caff5756\"",
+      "seconds": 1912.0065,
+      "bitrate": 96000,
+      "timing_sha256": "45339a75a6dcdce6afbcc2884a769b8fac0c54f57ce8433d8429eff0deb06731",
+      "timing_bytes": 31823,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.6476377952755905,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=66",
+      "verified_utc": "2026-10-26T16:57:47.340005+00:00"
+    },
+    "17": {
+      "sha256": "9691145408aed77740e0324928c3d74d58361ed183c8bb39696d58f0196b0975",
+      "bytes": 19801179,
+      "etag": "\"c7ed55f5b08a34580690d61557b5fef7\"",
+      "seconds": 1649.528167,
+      "bitrate": 96000,
+      "timing_sha256": "c6f91632d19a6be319dab09bd76b6426b398a0d9f083ba1294e3d76ce8c2ae27",
+      "timing_bytes": 27946,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.4409090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=66",
+      "verified_utc": "2026-10-26T16:57:51.357043+00:00"
+    },
+    "18": {
+      "sha256": "2573e7505c993603ca4a8be805698dc7428474b7c7093dac31f25fa9b91f7c59",
+      "bytes": 20156340,
+      "etag": "\"c412a3848d7af9f2e7cd5b1e8fb0752f\"",
+      "seconds": 1679.124922,
+      "bitrate": 96000,
+      "timing_sha256": "a734e523438eb81bc19d571922fb0305214357d3308bc583648bd3f3fc043811",
+      "timing_bytes": 27528,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.6536697247706422,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=66",
+      "verified_utc": "2026-10-26T16:57:56.001601+00:00"
+    },
+    "19": {
+      "sha256": "035363ecbe21f4e6e6a96e5b2122f04efffd96dcda8a5d2a811a575f1f5d5da4",
+      "bytes": 11708025,
+      "etag": "\"861448f49afd58e028465acb20c1cad2\"",
+      "seconds": 975.098756,
+      "bitrate": 96000,
+      "timing_sha256": "128ca54787058f0b4b313a06129dd465dfac7e374c9232995f13f1bd94030c64",
+      "timing_bytes": 24395,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 1.0,
+        "control": 0.7963917525773195,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=66",
+      "verified_utc": "2026-10-26T16:57:59.042657+00:00"
+    },
+    "20": {
+      "sha256": "8c43e482be35efe43cc20eab6ab858d893dcd7b3fb53598805c03913f5d3ae63",
+      "bytes": 15532665,
+      "etag": "\"a28c294e62efe10adaedbc5dcd02485e\"",
+      "seconds": 1293.818756,
+      "bitrate": 96000,
+      "timing_sha256": "e5cb530d3dff566a6243ddac7efad3c051c197f0880805842ad5183c31cb3cfe",
+      "timing_bytes": 33254,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9925373134328358,
+        "control": 0.8446021770845022,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=66",
+      "verified_utc": "2026-10-26T16:58:03.356352+00:00"
+    },
+    "21": {
+      "sha256": "4607e1d9f2b3487d59f78069df16ee19e5f75a09a1c4798624ae61a2cd9293ef",
+      "bytes": 15668715,
+      "etag": "\"40ba32594aff7e235be80ba16c937181\"",
+      "seconds": 1305.155922,
+      "bitrate": 96000,
+      "timing_sha256": "e56a21f616945aa674494aebc0c6f417c252efaa52e1476a5bc5cd67677dfa3b",
+      "timing_bytes": 27782,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.5405405405405406,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=66",
+      "verified_utc": "2026-10-26T16:58:06.878105+00:00"
+    },
+    "22": {
+      "sha256": "8b1eca477b547f49b5e40e6c707ceae78a612f15e3642df7427bee99fa17e76c",
+      "bytes": 16165561,
+      "etag": "\"63da8051d07fc4d573184b092876f96c\"",
+      "seconds": 1346.56,
+      "bitrate": 96000,
+      "timing_sha256": "659b5905618198f243586e27298142ff281157bbc7ff0e98c8b8aa9be9f4a355",
+      "timing_bytes": 19458,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.4772727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=66",
+      "verified_utc": "2026-10-26T16:58:09.903676+00:00"
+    },
+    "23": {
+      "sha256": "3fc01bf08f9bfa8b9bbc2f8ed00cc0ce33fd9fe5498852db1ac98593eb6c5a7f",
+      "bytes": 14212337,
+      "etag": "\"2f076d73a526468a8c77b837529a8218\"",
+      "seconds": 1183.791,
+      "bitrate": 96000,
+      "timing_sha256": "048b1f3d25df33f42bd3d8e05a0f3e14a3f6bbdb9ee53122c5e0e98df854b264",
+      "timing_bytes": 28784,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.6957707043913941,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=66",
+      "verified_utc": "2026-10-26T16:58:12.736803+00:00"
+    },
+    "24": {
+      "sha256": "2bcfc18ae0c2c28e397983ee2778d8ecf65e7e30fe2633ea32924d5d0411b5cf",
+      "bytes": 17008479,
+      "etag": "\"28fc42449a950f714a6a2b2f3ed8a636\"",
+      "seconds": 1416.803256,
+      "bitrate": 96000,
+      "timing_sha256": "93fff8ee5f014799a4f250f7bff1e9179b0a8d022502699683a70b377e8077a7",
+      "timing_bytes": 15975,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.7222222222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=66",
+      "verified_utc": "2026-10-26T16:58:16.105866+00:00"
+    },
+    "25": {
+      "sha256": "fae163bc1ffe10b8378ebe6f1e76ea7422c8ea7844d7c40f5b2274a9fe5ac5cc",
+      "bytes": 11574490,
+      "etag": "\"575107d580a4649c49e115c7efb9dd87\"",
+      "seconds": 963.970589,
+      "bitrate": 96000,
+      "timing_sha256": "a465064ce6e0b67c40f1f408261711571ef137fe884309e2d2b84922ae0a155f",
+      "timing_bytes": 19219,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.7335526315789473,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=66",
+      "verified_utc": "2026-10-26T16:58:18.550198+00:00"
+    },
+    "26": {
+      "sha256": "a0a6eaae7c3ca3d2919ee707d2aa8fe1ab4dbc1fbc54e83b634d623616e58c6d",
+      "bytes": 16593452,
+      "etag": "\"445d89e0dc579d28ce6a79fc326e9e20\"",
+      "seconds": 1382.217167,
+      "bitrate": 96000,
+      "timing_sha256": "db9cedcfbc88a07495b1b424a471d2ac938567e4a8ac963617b8bd2e623bec28",
+      "timing_bytes": 54430,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9734513274336283,
+        "control": 0.37057522123893805,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=66",
+      "verified_utc": "2026-10-26T16:58:21.680972+00:00"
+    },
+    "27": {
+      "sha256": "19c4605b92b2c503790863cf53f6fe0ba1b98bd0f96448f312fc363089a9c377",
+      "bytes": 14701346,
+      "etag": "\"6ae4b13bafbe2d46803f311dfaca27d4\"",
+      "seconds": 1224.542089,
+      "bitrate": 96000,
+      "timing_sha256": "629e043e66ffc589e8bec56cb55e6412469b491dce06f9c508a9baac2e73735c",
+      "timing_bytes": 23263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.4320652173913043,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=66",
+      "verified_utc": "2026-10-26T16:58:24.581408+00:00"
+    },
+    "28": {
+      "sha256": "3c04cf9000cf2f973f81fc2eece374cd3e4b024ad56068fb5b3017ef1468669e",
+      "bytes": 17969578,
+      "etag": "\"4af99c611dbceb38302bfc7291c7b9ca\"",
+      "seconds": 1496.894667,
+      "bitrate": 96000,
+      "timing_sha256": "da876284e8daf452dd797c42a41e0a1548faa56dc5f1fa4966dd5f93432c814b",
+      "timing_bytes": 21971,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.4281609195402299,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=66",
+      "verified_utc": "2026-10-26T16:58:27.995277+00:00"
+    },
+    "29": {
+      "sha256": "a215baa09b47a06f8c7739269c8e92d7a7653edec9b391a597cec4d2ffd0aa98",
+      "bytes": 13031498,
+      "etag": "\"257290e2e451a642e3a7d49d04f4eb79\"",
+      "seconds": 1085.387756,
+      "bitrate": 96000,
+      "timing_sha256": "4c021303e35687fc5584456a98379a2f5dcada7d7192f89e9f838d22e73774d9",
+      "timing_bytes": 17093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.4742647058823529,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=66",
+      "verified_utc": "2026-10-26T16:58:30.930924+00:00"
+    },
+    "30": {
+      "sha256": "79f138a5b17f053aee50d0b78631f671b53f28e886c289e8ec16c0875b7bb6e8",
+      "bytes": 10966045,
+      "etag": "\"9ccf959ed793fd04d00194a2b741488b\"",
+      "seconds": 913.266922,
+      "bitrate": 96000,
+      "timing_sha256": "89760df84d538498c48b5260795b8064c16c9e4b833fb0a2189476b6a3360cbf",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.538135593220339,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=66",
+      "verified_utc": "2026-10-26T16:58:33.453351+00:00"
+    },
+    "31": {
+      "sha256": "74e78906dd4f353c203bd344bb2f8110e4906d399702a0896b01f1f214560539",
+      "bytes": 6608505,
+      "etag": "\"8ae4da26f0a08fca93d57085b6eaec89\"",
+      "seconds": 550.138756,
+      "bitrate": 96000,
+      "timing_sha256": "ed034dc2eb437c3b8818559070a9a774692116ef927035646d2129898e2ccfb1",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.5454545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=66",
+      "verified_utc": "2026-10-26T16:58:35.315903+00:00"
+    },
+    "32": {
+      "sha256": "273be62240bb36897070b5ce3dd50d41be41a9d26242a9755f28a96ba48d6263",
+      "bytes": 5231752,
+      "etag": "\"c7357e57858beaef9687f59c6b6fae6c\"",
+      "seconds": 435.409,
+      "bitrate": 96000,
+      "timing_sha256": "7fcd12ce81133bb849f0ee8a23efa5d803c44618a26910357cefd4577c6aa585",
+      "timing_bytes": 7315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.4310344827586207,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=66",
+      "verified_utc": "2026-10-26T16:58:36.923292+00:00"
+    },
+    "33": {
+      "sha256": "dd134c8319c3c1f915e44b957f23c608fcff9f0b3560acf9d4946f150f1039f5",
+      "bytes": 17383392,
+      "etag": "\"5a45a50bea2bed5725f859975f3ebc19\"",
+      "seconds": 1448.045756,
+      "bitrate": 96000,
+      "timing_sha256": "44e55dcce09519bb0be19e1aaa553111405dc1fd0647a76187804571ae863e64",
+      "timing_bytes": 18264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.4861111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=66",
+      "verified_utc": "2026-10-26T16:58:40.014125+00:00"
+    },
+    "34": {
+      "sha256": "51d36a45d5d23722ebced4235532877e95604dd1591fe4bb1f195e4f8ccf3a38",
+      "bytes": 10852253,
+      "etag": "\"8cc7276cd8cfbab500edab0f29d872a3\"",
+      "seconds": 903.7845,
+      "bitrate": 96000,
+      "timing_sha256": "64cba5e0b0cb867c0f8b8a0a475d8afc9c93c0171363e30e170c8936579df21f",
+      "timing_bytes": 13389,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.4528301886792453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=66",
+      "verified_utc": "2026-10-26T16:58:42.526235+00:00"
+    },
+    "35": {
+      "sha256": "4099cce80a1f35d354eb5b00f4bd228af5974ac188b4532c24390a70ac061330",
+      "bytes": 9609347,
+      "etag": "\"4dbbc39a1fbaca57d7a38452930ae747\"",
+      "seconds": 800.209,
+      "bitrate": 96000,
+      "timing_sha256": "51c5f61626cbecf7903b1a92af2ed4df4423b0f45ff7de8a589730c898917ae7",
+      "timing_bytes": 11076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.5397727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=66",
+      "verified_utc": "2026-10-26T16:58:44.651068+00:00"
+    },
+    "36": {
+      "sha256": "3d7f753fc41b6d8db8c815459055cbf291a5299f7ba7698c79c3986742eb2acd",
+      "bytes": 9707151,
+      "etag": "\"c17d180803b3eabaa91293575053fc46\"",
+      "seconds": 808.359167,
+      "bitrate": 96000,
+      "timing_sha256": "9c0fe2f2a272c37eaca85e59a3fac1ccb63468a0410e4794a3db98368f80f9fe",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 1.0,
+        "control": 0.6667795844625113,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=66",
+      "verified_utc": "2026-10-26T16:58:46.660862+00:00"
+    },
+    "37": {
+      "sha256": "bae130c2c4b96a4f83b40259374114e5c63b5ddfdb510e280fff39df394f541e",
+      "bytes": 11369481,
+      "etag": "\"9435b0439d4ceb899e7b96c1e3d69c22\"",
+      "seconds": 946.8865,
+      "bitrate": 96000,
+      "timing_sha256": "fd2a75b730e1065b7ccb016c1525d9cb39759b560772658c2efa9b2c093433ed",
+      "timing_bytes": 42949,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9613259668508287,
+        "control": 0.6193139963167588,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=66",
+      "verified_utc": "2026-10-26T16:58:49.028093+00:00"
+    },
+    "38": {
+      "sha256": "71d78dcbab7de95fec28f200d7ee02c51b60edf19b1876afde8502a894554947",
+      "bytes": 10035036,
+      "etag": "\"d6a24b629901eebfa407f58beed9c4f3\"",
+      "seconds": 835.683256,
+      "bitrate": 96000,
+      "timing_sha256": "39fbc2b26c6f25de86ba6672a7512b6508c80ec15ce687228ae94d2799e6c9f0",
+      "timing_bytes": 21346,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.6947674418604651,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=66",
+      "verified_utc": "2026-10-26T16:58:51.174306+00:00"
+    },
+    "39": {
+      "sha256": "8fb9aa569e5332e1af803ef1d3d23cbaf4eab987b89e0b46254b2d9b11705cab",
+      "bytes": 21536755,
+      "etag": "\"0f3a5a50d3df8f883afcd3bb97f8b6c1\"",
+      "seconds": 1345.619567,
+      "bitrate": 128000,
+      "timing_sha256": "9266f5687949912a9ac69fdf85444fab5df1df3989c2fc1c2fe092ebff6f9865",
+      "timing_bytes": 18575,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.972972972972973,
+        "control": 0.6486486486486487,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=66",
+      "verified_utc": "2026-10-26T16:58:55.084895+00:00"
+    },
+    "40": {
+      "sha256": "d6cfdb3672bca374130c6373f6c06a9176f18d18a6b0a00319b8db6c60c4766e",
+      "bytes": 22688231,
+      "etag": "\"c2d456b206f8c218e7b11f7fc71624f3\"",
+      "seconds": 1417.586938,
+      "bitrate": 128000,
+      "timing_sha256": "ba9e6ca27c7f8811aa5ff0a00a8d2750e9d9616cab7fa6162ac9c23af94f357b",
+      "timing_bytes": 21488,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.677710843373494,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=66",
+      "verified_utc": "2026-10-26T16:58:59.017555+00:00"
+    },
+    "41": {
+      "sha256": "49f645d4c6d141ff5cd6b9230b93e7e58d803b088d701667ad4833704debc552",
+      "bytes": 11235002,
+      "etag": "\"66764b575b6ff736da0977281907f16b\"",
+      "seconds": 935.68,
+      "bitrate": 96000,
+      "timing_sha256": "fd6c229ea623e1e6d35972414aeb5aff626ddafa83ade1e9905debdbb0ed0ca5",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.4977322206095791,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=66",
+      "verified_utc": "2026-10-26T16:59:01.482475+00:00"
+    },
+    "42": {
+      "sha256": "ece80beb1c8a8baacaaf2621fb2740fbed9c934a8c8d0e4f53d2b3d71b64d566",
+      "bytes": 11512110,
+      "etag": "\"754a85c0f4ae42cb5e5e3512671c889e\"",
+      "seconds": 958.772256,
+      "bitrate": 96000,
+      "timing_sha256": "21d2bb683e1f3762ff9d05c12ac4d17706b8c1342b636808618da0a3d1bf94ae",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.44984917043740574,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=66",
+      "verified_utc": "2026-10-26T16:59:03.845968+00:00"
+    },
+    "43": {
+      "sha256": "cd6b28929e30a7f926948126f4c1d2f0f4c1691b3cb0334540e42b1a87a990bc",
+      "bytes": 12117107,
+      "etag": "\"3c58e805c282452a5a181ac4897a0e1d\"",
+      "seconds": 1009.188589,
+      "bitrate": 96000,
+      "timing_sha256": "c9da97acc7b355adf21fdd66580d92f0aa4c3163802106a6e81dfb57499c2e85",
+      "timing_bytes": 22236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.5442136886102403,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=66",
+      "verified_utc": "2026-10-26T16:59:06.288266+00:00"
+    },
+    "44": {
+      "sha256": "34a17e9d9dc010dd3d694d93266dfcc622aaaeaeb908d4b27557a2272aeeb6e9",
+      "bytes": 4456854,
+      "etag": "\"8a92a09085b6af7e5a60622dbad3bfd2\"",
+      "seconds": 370.834256,
+      "bitrate": 96000,
+      "timing_sha256": "834d60878d1d83accca2f3216169004ace531656c7e1f95ed903f3b36a5a485c",
+      "timing_bytes": 14231,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9827586206896551,
+        "control": 0.6138082274652148,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=66",
+      "verified_utc": "2026-10-26T16:59:07.828414+00:00"
+    },
+    "45": {
+      "sha256": "b45e07f31498935386b719bce85433998877a8a60eb9d260987821f4539d0ecb",
+      "bytes": 6548010,
+      "etag": "\"f8cb62699d1c13050905a4e0b1fadf06\"",
+      "seconds": 545.097167,
+      "bitrate": 96000,
+      "timing_sha256": "cd1142109cfe58262f1183ede541c876e3e8b74b0f61755349cd3bd1a9d4f7b5",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9722222222222222,
+        "control": 0.6232142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=66",
+      "verified_utc": "2026-10-26T16:59:09.642793+00:00"
+    },
+    "46": {
+      "sha256": "dda6e79ebe7de32fd898a8762171860c60021eec231fc32e239614e2ffb41c4b",
+      "bytes": 8541673,
+      "etag": "\"771b48d65112ff161836d4c476391768\"",
+      "seconds": 711.235922,
+      "bitrate": 96000,
+      "timing_sha256": "1418ea3ee44879cbc7f953a4a3c43975a0aa5145b23bece94e42206e28186d3f",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.5777629233511586,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=66",
+      "verified_utc": "2026-10-26T16:59:11.669041+00:00"
+    },
+    "47": {
+      "sha256": "5dccfa696bf4fde859293b3f21a8d1c2bccbde6789531a9a2a98e66916d42dec",
+      "bytes": 7540138,
+      "etag": "\"e7c9e61c6801dba797263ad3998eb987\"",
+      "seconds": 627.774667,
+      "bitrate": 96000,
+      "timing_sha256": "d68c6c4a1bb6828d6136dfc7a28ed527137980826c3ca0cbafe2074d02c0a615",
+      "timing_bytes": 9530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.972972972972973,
+        "control": 0.6418918918918919,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=66",
+      "verified_utc": "2026-10-26T16:59:13.586776+00:00"
+    },
+    "48": {
+      "sha256": "2b033f70c9f27d271bd1d823af3feceaeb24c877d79dc3ea96a164a65c5788c0",
+      "bytes": 7827275,
+      "etag": "\"775a168cfa60e743d75ab4515a2ef43d\"",
+      "seconds": 651.702833,
+      "bitrate": 96000,
+      "timing_sha256": "5943ab41eb4c129ac785a628e34129cad7595a1676cc6a4eebf6e408e8fc84f3",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5952380952380952,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=66",
+      "verified_utc": "2026-10-26T16:59:15.566215+00:00"
+    },
+    "49": {
+      "sha256": "3316e91a910685bb1c9e91b9215b407516018c1a2b75a38e95986d8946671cb6",
+      "bytes": 4935523,
+      "etag": "\"8d1e0dcc742cbe1133b2053309dcb66a\"",
+      "seconds": 410.723256,
+      "bitrate": 96000,
+      "timing_sha256": "98c2fa7637eb603dbd52f7b1ac83ec253de9bb4de67ab0ac9b2a10ab93ecfbd4",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6470588235294117,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=66",
+      "verified_utc": "2026-10-26T16:59:18.988518+00:00"
+    },
+    "50": {
+      "sha256": "c7157a628d68a14e6c47a8e600390c950f7036097b9c52f7a2166f2733187707",
+      "bytes": 5457443,
+      "etag": "\"c0daf7cf08ecf4fb9dfd2b6a31e372ec\"",
+      "seconds": 454.217167,
+      "bitrate": 96000,
+      "timing_sha256": "1bf5882db343515938865c0fb4a0a1e32412b1e9cbc68e481f5f44b34b9a34c5",
+      "timing_bytes": 11006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6306818181818181,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=66",
+      "verified_utc": "2026-10-26T16:59:20.600678+00:00"
+    },
+    "51": {
+      "sha256": "645b24da8c967ee5d1041029796b0775ecdeb1b16afc92815912a1c93e60f42c",
+      "bytes": 4770952,
+      "etag": "\"c569a8c4de7faf6b9a02e1c042be7ab7\"",
+      "seconds": 397.009,
+      "bitrate": 96000,
+      "timing_sha256": "2c4fc9f9ab28ca526d0ee94259a565475b3744050ca1b01548f7cc327451faef",
+      "timing_bytes": 14170,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.6528768956289028,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=66",
+      "verified_utc": "2026-10-26T16:59:22.107948+00:00"
+    },
+    "52": {
+      "sha256": "e28a3be91d63fd3cbc3b34ad465c72ab4fecd9daf716b64d1ba8c89e33abcf1d",
+      "bytes": 4474719,
+      "etag": "\"f6d4754cb456f8ab097d7d8a196aada2\"",
+      "seconds": 372.323256,
+      "bitrate": 96000,
+      "timing_sha256": "fb16f39dc41470f4579c6e5fb2d0221959ce8ed584c3ab6eae5239429635df59",
+      "timing_bytes": 11765,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.6989140070921986,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=66",
+      "verified_utc": "2026-10-26T16:59:23.667426+00:00"
+    },
+    "53": {
+      "sha256": "e3afbc2685a84806bef65bf4516918dd88f59fe58107f78fbe6ee2aee3baa9da",
+      "bytes": 4733959,
+      "etag": "\"2ab757564f2b190ec47d2fae596cbbb4\"",
+      "seconds": 393.9265,
+      "bitrate": 96000,
+      "timing_sha256": "ac1b84af3bdaca6586732eb1fafeaeadcc099b7aa7721e4ed6d638d4a1e4fbae",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9344262295081968,
+        "control": 0.6184426229508196,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=66",
+      "verified_utc": "2026-10-26T16:59:25.292386+00:00"
+    },
+    "54": {
+      "sha256": "75f1675e792f12f96d7afcde88eb5a6059c59d64e902a671fd55d00701eaff4e",
+      "bytes": 4943358,
+      "etag": "\"cf83783f34833282b06bd6ea1e9a6243\"",
+      "seconds": 411.376333,
+      "bitrate": 96000,
+      "timing_sha256": "def4dbd651d2bdb5302c346611c714c3f42cc5ce8a98bbf59e6d672f3f7046d9",
+      "timing_bytes": 13133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.6282320055904962,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=66",
+      "verified_utc": "2026-10-26T16:59:26.792887+00:00"
+    },
+    "55": {
+      "sha256": "371f98339abf33d5876b7b09ee428e126c4950b6008ba35fa5801b909a14354c",
+      "bytes": 6507258,
+      "etag": "\"88e343462600ffd4a7ce6488a2d9e143\"",
+      "seconds": 541.701256,
+      "bitrate": 96000,
+      "timing_sha256": "faaf9ea02dec5c8fd4ea27c6283f24facbf5491984ad5dfd1d43374a7ca8ac1c",
+      "timing_bytes": 18277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.948051948051948,
+        "control": 0.6014974937343358,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=66",
+      "verified_utc": "2026-10-26T16:59:28.440125+00:00"
+    },
+    "56": {
+      "sha256": "558dd35f753dcc8c75708b2439ec027b98b6e0cc0b6cb58da66ca2c94a9e36d5",
+      "bytes": 6448013,
+      "etag": "\"335dd4540a4269b7711cb5985978ea68\"",
+      "seconds": 536.764089,
+      "bitrate": 96000,
+      "timing_sha256": "e3a71cc73ddb95486d0624862c59976b5fc48ca801b9c00ae4c09df8a10424ec",
+      "timing_bytes": 22465,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9578947368421052,
+        "control": 0.6747480403135498,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=66",
+      "verified_utc": "2026-10-26T16:59:30.124940+00:00"
+    },
+    "57": {
+      "sha256": "9202189accde5274dcccfaa620e35c9735ec17601ca7b0638ddf39ed7568e659",
+      "bytes": 8538225,
+      "etag": "\"9f73bd38fbd6cfa6da31828ecd748d40\"",
+      "seconds": 710.948589,
+      "bitrate": 96000,
+      "timing_sha256": "d8b80967b65c808f505b22171f3e46642d50295a6ce083ea9aedb8cb2eca15b3",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6785714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=66",
+      "verified_utc": "2026-10-26T16:59:32.395328+00:00"
+    },
+    "58": {
+      "sha256": "2df10c0edba5dcbc4df0a1fd11846455b004bb9d46831af684eed6e4bdac6647",
+      "bytes": 6078435,
+      "etag": "\"7813408c64dbe7e86653bc8e96533a9e\"",
+      "seconds": 505.965756,
+      "bitrate": 96000,
+      "timing_sha256": "545a270f1c2a9e21e829f2d3ea48bee5b26cced75fed5aad60ceca21e1930fc0",
+      "timing_bytes": 5587,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.6071428571428572,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=66",
+      "verified_utc": "2026-10-26T16:59:34.335630+00:00"
+    },
+    "59": {
+      "sha256": "f4f0eecd3b05713ccd1ef74e5dceb255e112ed3a4f84aaa1f8ce006747ed2fd2",
+      "bytes": 6332341,
+      "etag": "\"a0c56edd8d9f670bfa58fad0d5dfb4cc\"",
+      "seconds": 527.124922,
+      "bitrate": 96000,
+      "timing_sha256": "97754e6256637477ec1cf8c3b029f1946d8b2348ca9a60546ecae7fee7952222",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.6195652173913043,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=66",
+      "verified_utc": "2026-10-26T16:59:36.342898+00:00"
+    },
+    "60": {
+      "sha256": "4f8acf7901b0209518ea2eb9d82cb035302a548af5b6e51315dc933ec878162a",
+      "bytes": 4880669,
+      "etag": "\"233101fb426990165a6ff61e9c1aa544\"",
+      "seconds": 406.151833,
+      "bitrate": 96000,
+      "timing_sha256": "9eb60bc050b00657f0f227c3f90475f786aed9d4556afa3b0b82f952a3e99323",
+      "timing_bytes": 3181,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.5208333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=66",
+      "verified_utc": "2026-10-26T16:59:38.237229+00:00"
+    },
+    "61": {
+      "sha256": "0fff3ba307b7971757dd6a698bce7dfc43583c9776aae309c17604f483311ecf",
+      "bytes": 2837156,
+      "etag": "\"fb1fb23d19326e0806029d0b430b2689\"",
+      "seconds": 235.859589,
+      "bitrate": 96000,
+      "timing_sha256": "f1ebd8c8d7587dfdcc29a4d58438e6bf1cc08b0bf0f44aa5960a886979efc94e",
+      "timing_bytes": 3448,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.7692307692307693,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=66",
+      "verified_utc": "2026-10-26T16:59:39.588981+00:00"
+    },
+    "62": {
+      "sha256": "805ef54b2b2a4f8850a0d067bd9dd6bbf42979a83232054d3cc97e431beee96e",
+      "bytes": 2344385,
+      "etag": "\"3290827b905a402a17a5312ef7035f83\"",
+      "seconds": 194.795089,
+      "bitrate": 96000,
+      "timing_sha256": "d746b4722f1cbad3fc98a0155d13e49ed90be057412edd221ac186220c8c0b5d",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6499999999999999,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=66",
+      "verified_utc": "2026-10-26T16:59:41.166561+00:00"
+    },
+    "63": {
+      "sha256": "64a8df7aa85d9a3968c53d1c69ac307f39ef3daad5c01e4c642ee39ab427e7b7",
+      "bytes": 3244985,
+      "etag": "\"89d7d5b452460a54d2fb5b7abe7cee6f\"",
+      "seconds": 269.844922,
+      "bitrate": 96000,
+      "timing_sha256": "12e22ae0e34a156c06294c353b1144d72999a9b62486ba4dda3f0b746ad93f51",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=66",
+      "verified_utc": "2026-10-26T16:59:42.790051+00:00"
+    },
+    "64": {
+      "sha256": "690b1fbfdc08c399d814e07f9abe09b9b1ae347d7b37b90d13194704e3138218",
+      "bytes": 3370685,
+      "etag": "\"a1970efae126b772df69c3bec3ce4b3c\"",
+      "seconds": 280.32,
+      "bitrate": 96000,
+      "timing_sha256": "a5a983c8ba51555e255499dd25f207acefafc242a3052f8949e2d1f17e4192a8",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.4797794117647059,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=66",
+      "verified_utc": "2026-10-26T16:59:44.209070+00:00"
+    },
+    "65": {
+      "sha256": "7d772f1a19a8677c80aa2251f3ae4572192ba1639d7f00b0bb5a9d8facb88ae0",
+      "bytes": 4215482,
+      "etag": "\"f59ccac3c59960fe9d34e77ff30311dc\"",
+      "seconds": 350.72,
+      "bitrate": 96000,
+      "timing_sha256": "56c66d0cd30e8a34e0bf99c5682ce68c65c5a09db70b6f88c127fc496fe14df0",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5681818181818181,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=66",
+      "verified_utc": "2026-10-26T16:59:45.758815+00:00"
+    },
+    "66": {
+      "sha256": "97f83f23dcbba5e3bf7f765eefea362bcfca55c89da5cb73bc91cc569f7cf189",
+      "bytes": 3842454,
+      "etag": "\"5f88e46aa9533e1fdf61b33cab87f2e5\"",
+      "seconds": 319.634256,
+      "bitrate": 96000,
+      "timing_sha256": "ddd604928a84e23f0b4a69a48b0502f9da302b262aefbb2bfcfba05d28845dff",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5227272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=66",
+      "verified_utc": "2026-10-26T16:59:47.182232+00:00"
+    },
+    "67": {
+      "sha256": "fd137deefa0b37dc5c717de1d0ff4f46267bb01435e88a1a496abcaf9da92570",
+      "bytes": 5099778,
+      "etag": "\"320574f0b88842d56f634af79e0fd0e4\"",
+      "seconds": 424.411422,
+      "bitrate": 96000,
+      "timing_sha256": "87b71a6ba78af2db20471da3b52eacf38ca278f5cfcb366dfd7fe8c1742ac455",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5603448275862069,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=66",
+      "verified_utc": "2026-10-26T16:59:48.769525+00:00"
+    },
+    "68": {
+      "sha256": "a763815611a49a128cfa71e056bf509a814f8e731b94e2369613b13723e2d816",
+      "bytes": 4437732,
+      "etag": "\"42e192594a3f8479027484100f9613b1\"",
+      "seconds": 369.240833,
+      "bitrate": 96000,
+      "timing_sha256": "1c6e0174787f5b6c46055afeb6e651abf4d9ecd7ac3d113389ca8c2131f80834",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9411764705882353,
+        "control": 0.5766666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=66",
+      "verified_utc": "2026-10-26T16:59:50.334582+00:00"
+    },
+    "69": {
+      "sha256": "9662813793ebeec55603a275369f031ee0d66b16278538a41acd76dae7c6372c",
+      "bytes": 4540237,
+      "etag": "\"0aeb216daeaf8e170894a43eb78f187c\"",
+      "seconds": 377.782833,
+      "bitrate": 96000,
+      "timing_sha256": "cf1eed67cae0b684ac269cbf6101e75beb0721e3d8cf17984a808d0a584cc9e3",
+      "timing_bytes": 12076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.7085294117647059,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=66",
+      "verified_utc": "2026-10-26T16:59:51.859945+00:00"
+    },
+    "70": {
+      "sha256": "4a7788ea0fdc2c4c7d040f6c853bf6963612b454cf94954946ee46a70b328b54",
+      "bytes": 3615190,
+      "etag": "\"11d8f3fefb7bf58c420b3851904ebad8\"",
+      "seconds": 300.6955,
+      "bitrate": 96000,
+      "timing_sha256": "4b0ed713510ef62e12331851b83131b563bfc29c2e4ca5986730873feb0b6f6b",
+      "timing_bytes": 10309,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9534883720930233,
+        "control": 0.6046511627906976,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=66",
+      "verified_utc": "2026-10-26T16:59:53.310963+00:00"
+    },
+    "71": {
+      "sha256": "0efaac7d7d51db0f816fc9867612059071a901724e7eb19bdcd392e1c7013ca7",
+      "bytes": 3307357,
+      "etag": "\"a864fadbf3d8a1cf628f33f5aae5597a\"",
+      "seconds": 275.043256,
+      "bitrate": 96000,
+      "timing_sha256": "10fd58224a39412c5af6e50663751ae726456a3fedd0f84c89e7c198cf6ddfcf",
+      "timing_bytes": 6823,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6296296296296297,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=66",
+      "verified_utc": "2026-10-26T16:59:54.682452+00:00"
+    },
+    "72": {
+      "sha256": "14b077334c784268ba76a4a0d7cfe230312c955e10de0e4f8b5d9eb92a2dadb7",
+      "bytes": 4350586,
+      "etag": "\"8a1541f6d96ee9a4ff5564f5cdfa1366\"",
+      "seconds": 361.978756,
+      "bitrate": 96000,
+      "timing_sha256": "f13c42a8dc3c62bf087622d038a6682de3d97f9c3626cf3755d9b6421fe4347d",
+      "timing_bytes": 7095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5462962962962963,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=66",
+      "verified_utc": "2026-10-26T16:59:56.282683+00:00"
+    },
+    "73": {
+      "sha256": "add73afb9850793f36cb292e3f662d4e4af415c983cd256756dc63c49b7f1e3f",
+      "bytes": 3323039,
+      "etag": "\"30700a763358d62864dcd3bb10ecb905\"",
+      "seconds": 276.349422,
+      "bitrate": 96000,
+      "timing_sha256": "e127a8bd303702b9995ff2eed9a7a53099dc5b49963c38a8794abed4b4ecaee1",
+      "timing_bytes": 4762,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.5789473684210527,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=66",
+      "verified_utc": "2026-10-26T16:59:57.828432+00:00"
+    },
+    "74": {
+      "sha256": "dbf28082f00cbb7e908276a9743a5d56db70437836592ca75fbe9b879feb66e9",
+      "bytes": 3936187,
+      "etag": "\"163c09c13a40f21d323a377bbee498ab\"",
+      "seconds": 327.444922,
+      "bitrate": 96000,
+      "timing_sha256": "129e2ae19583b175abfe4a0322d1824a7576234edb896b28a3b32c440f78067c",
+      "timing_bytes": 12729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9272727272727272,
+        "control": 0.6802188552188553,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=66",
+      "verified_utc": "2026-10-26T16:59:59.497746+00:00"
+    },
+    "75": {
+      "sha256": "6691aeedf64d1e7750ce7f3c091685de1a3dee4dff2c61b9f746bc95bacd6e34",
+      "bytes": 2505509,
+      "etag": "\"25d534057c21a8585021e7d227f41492\"",
+      "seconds": 208.222089,
+      "bitrate": 96000,
+      "timing_sha256": "d65c862b6b0e36bf931da2a57eb9f8a135fd9564d534d8428e16f33dc12985bb",
+      "timing_bytes": 9272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7171052631578947,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=66",
+      "verified_utc": "2026-10-26T17:00:00.913450+00:00"
+    },
+    "76": {
+      "sha256": "ea2f48cb1719f9525908e1bcc4a8fcd9ae91afbc6ea6d59dad7bbd1c0e689f80",
+      "bytes": 4025206,
+      "etag": "\"81b071e639bec222684a0cf8b70305bb\"",
+      "seconds": 334.863667,
+      "bitrate": 96000,
+      "timing_sha256": "251e4b7e85e560790975f4ac17400c7ad2df80034316c98b64546524537fbc38",
+      "timing_bytes": 7438,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.6583333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=66",
+      "verified_utc": "2026-10-26T17:00:02.479296+00:00"
+    },
+    "77": {
+      "sha256": "b1ce5acafc0fc053f3383f9f31d2ce5445ae712af53a056aaf27982fdc9c8f79",
+      "bytes": 3117088,
+      "etag": "\"156a8c288b2ec4957bf506653db23a16\"",
+      "seconds": 259.186922,
+      "bitrate": 96000,
+      "timing_sha256": "4256881a783d84e55bc4568bf258e205c9b4ae5a292abad091169b91395434d7",
+      "timing_bytes": 11562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9591836734693877,
+        "control": 0.7200255102040816,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=66",
+      "verified_utc": "2026-10-26T17:00:03.927439+00:00"
+    },
+    "78": {
+      "sha256": "aa1d8360cba479fc6ed51e0e5690fe4fdafc0f4dffa0f4ae8c6fca12c3bd3e06",
+      "bytes": 2980099,
+      "etag": "\"d06183c850ce872a50385891616e7fa7\"",
+      "seconds": 247.771422,
+      "bitrate": 96000,
+      "timing_sha256": "4c5029dc42ff30124acfaa40ecf540a0eeea53018679e784f4e6b09b7b708cdf",
+      "timing_bytes": 9360,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9230769230769231,
+        "control": 0.7243589743589743,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=66",
+      "verified_utc": "2026-10-26T17:00:05.626408+00:00"
+    },
+    "79": {
+      "sha256": "2bb55008f52278940ff696f05be7d06acf8302d6017298a9c0472d6756bcc73f",
+      "bytes": 2672588,
+      "etag": "\"d660bd5bb169f78ec810275112d07bca\"",
+      "seconds": 222.145333,
+      "bitrate": 96000,
+      "timing_sha256": "f07b62c91c069da3de53808b2315d848b5922d76c5eff6b1263e055a50925832",
+      "timing_bytes": 10575,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9777777777777777,
+        "control": 0.6821969696969696,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=66",
+      "verified_utc": "2026-10-26T17:00:07.129367+00:00"
+    },
+    "80": {
+      "sha256": "caf7f20095a123479bc71f129428a9fe62fdb36c0289d0e0229de4532c26a2e5",
+      "bytes": 2290151,
+      "etag": "\"3f523a92031b3327fd6e7186a46e5b89\"",
+      "seconds": 190.275922,
+      "bitrate": 96000,
+      "timing_sha256": "329189315eb35348cb01a22fe57231d3b8056c754822b14ca6d79d6fc25582ca",
+      "timing_bytes": 9574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.9512195121951219,
+        "control": 0.7202743902439024,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=66",
+      "verified_utc": "2026-10-26T17:00:08.445817+00:00"
+    },
+    "81": {
+      "sha256": "70147f242b8d5341834d14cace8b4c1ec328dfc13d73c7ab495e6e4eb7dbaf3f",
+      "bytes": 1575757,
+      "etag": "\"34d15726346118d3166e74f0e0b1cb4d\"",
+      "seconds": 130.742833,
+      "bitrate": 96000,
+      "timing_sha256": "c16c61a281e4fb59dd0f3bfe579836b4acd76f165158b2d87ce635348fe493cc",
+      "timing_bytes": 6655,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7628968253968254,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=66",
+      "verified_utc": "2026-10-26T17:00:09.734820+00:00"
+    },
+    "82": {
+      "sha256": "0a444310a7addb9d19388c9b45730738bc10cac50a9010e734635b08793e350c",
+      "bytes": 1245675,
+      "etag": "\"4c9db60e43b3829f47e37b0863dcdadf\"",
+      "seconds": 103.235922,
+      "bitrate": 96000,
+      "timing_sha256": "360a7c1f48bd3c5a0ad2665dce2d0ba3c3522badbb0cfb5674ef644e0e0b6d07",
+      "timing_bytes": 4457,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=66",
+      "verified_utc": "2026-10-26T17:00:10.905382+00:00"
+    },
+    "83": {
+      "sha256": "cdd4ca9cbef89d583064a9fe21ce0f764e52bdc58ce60e9a2607a02eead33471",
+      "bytes": 2721805,
+      "etag": "\"9bcb2164d2f76c88b429ec54194d3a9a\"",
+      "seconds": 226.2465,
+      "bitrate": 96000,
+      "timing_sha256": "5af18c38c1a9008ffe6bf655d657a5137fcc9cd9decd92f8a4785a67e749a767",
+      "timing_bytes": 8279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.6743697478991597,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=66",
+      "verified_utc": "2026-10-26T17:00:12.312559+00:00"
+    },
+    "84": {
+      "sha256": "4ccddc99de7e468f18299b7ca1ff657cc5e9a999a80d960fe4a0b71cccb4b643",
+      "bytes": 1749735,
+      "etag": "\"bf995be049caaa86c2d78615deb35e34\"",
+      "seconds": 145.240833,
+      "bitrate": 96000,
+      "timing_sha256": "c1c36d08cd17bb75afecac0415eaeb4bc7becf1843b1be16e983b84fd8b5ebba",
+      "timing_bytes": 5759,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.7269021739130435,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=66",
+      "verified_utc": "2026-10-26T17:00:13.589191+00:00"
+    },
+    "85": {
+      "sha256": "9c0424328f788da0e798a2000418c1b3e69dc2f12a2409d6a453bea667d7016e",
+      "bytes": 1559769,
+      "etag": "\"1c05c888c08c8656bf0e6b81213d12de\"",
+      "seconds": 129.410589,
+      "bitrate": 96000,
+      "timing_sha256": "3561f0ab6b15c96b2b7c6fbead8d7d7ebb5af7a5cb16f08d55a73fc4bf3e856f",
+      "timing_bytes": 5165,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.6455200501253133,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=66",
+      "verified_utc": "2026-10-26T17:00:14.921784+00:00"
+    },
+    "86": {
+      "sha256": "bd9e56f42aa392ce0f07be4797d7a95bc88230561f3cd5873b0393a414dc04e1",
+      "bytes": 935025,
+      "etag": "\"89675f3ed2471d6c5d82b8557305645d\"",
+      "seconds": 77.348589,
+      "bitrate": 96000,
+      "timing_sha256": "b53bb65ab3f0abd23226153d70a7b4eb792e695ebb645c419045535dd6467c05",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.875,
+        "control": 0.6302083333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=66",
+      "verified_utc": "2026-10-26T17:00:16.095435+00:00"
+    },
+    "87": {
+      "sha256": "f686353012872275f7b98c45b0115f1cac84d59273272d1662814295b237237d",
+      "bytes": 996150,
+      "etag": "\"b062c7151f215281cac693d513aab102\"",
+      "seconds": 82.442422,
+      "bitrate": 96000,
+      "timing_sha256": "145716c64de42ef9d144762bb83867ffdbdb51ec1f7b64f15508807d061906eb",
+      "timing_bytes": 4226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.7246732026143791,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=66",
+      "verified_utc": "2026-10-26T17:00:17.175396+00:00"
+    },
+    "88": {
+      "sha256": "f622cd809e82a2e9b78d916514128e0ee3cd98aaf26d749637f48aff3b1439f8",
+      "bytes": 1315894,
+      "etag": "\"93cb92809fe3477dcf3ae7c836af1372\"",
+      "seconds": 109.087333,
+      "bitrate": 96000,
+      "timing_sha256": "03e74e6a3e973f1cebc249a4946ad81286b9f4361b5e564411b4723320acf6aa",
+      "timing_bytes": 5944,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.96,
+        "control": 0.6320833333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=66",
+      "verified_utc": "2026-10-26T17:00:18.301287+00:00"
+    },
+    "89": {
+      "sha256": "7901eace5eb1aa9a513e95e7051846664fd4288daaabaf00afbacced055b6719",
+      "bytes": 2037496,
+      "etag": "\"302e6850bccbe065528c40101a9c55f2\"",
+      "seconds": 169.221256,
+      "bitrate": 96000,
+      "timing_sha256": "3d4afddf03c0c84fd7c4d69cf8ac291812c374636a228106b3412e4a092b2283",
+      "timing_bytes": 7029,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.896551724137931,
+        "control": 0.7676790801790802,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=66",
+      "verified_utc": "2026-10-26T17:00:19.444732+00:00"
+    },
+    "90": {
+      "sha256": "14e30b5b4a468c64d20ecd809ef265d0084b2c57831961d73a29aebdedca26b9",
+      "bytes": 1108373,
+      "etag": "\"3b99708da4a530d45074239abff80a57\"",
+      "seconds": 91.794256,
+      "bitrate": 96000,
+      "timing_sha256": "6c1fbe8cbc2973717c37a9b8814e0a06f445b8ff9db8baf0a5e3c03284c039de",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.9473684210526315,
+        "control": 0.6293859649122807,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=66",
+      "verified_utc": "2026-10-26T17:00:20.501168+00:00"
+    },
+    "91": {
+      "sha256": "ab2288a04ff73436f7a07d458e922b583f56cf8370a9383b2c470c25e818c042",
+      "bytes": 813086,
+      "etag": "\"d49a08b85a27d4c9384d31bb0f192ef8\"",
+      "seconds": 67.186922,
+      "bitrate": 96000,
+      "timing_sha256": "6f582702b1d195c515581bd684c50b54bf420e3f4129fe2d66740f126313f0d2",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.8571428571428571,
+        "control": 0.7067307692307693,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=66",
+      "verified_utc": "2026-10-26T17:00:21.613883+00:00"
+    },
+    "92": {
+      "sha256": "83ea45fee8fe444a37a94464a36fed711dfc24e5aaefb4cd44500d40510bd4b3",
+      "bytes": 1071070,
+      "etag": "\"38497a133a67980e5903bd44119fea94\"",
+      "seconds": 88.685756,
+      "bitrate": 96000,
+      "timing_sha256": "3a59933e558bd4a55d48e61d778ef843f718def564ff9edab4b5dfb6708ac29f",
+      "timing_bytes": 4700,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.85,
+        "control": 0.6842105263157895,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=66",
+      "verified_utc": "2026-10-26T17:00:22.750869+00:00"
+    },
+    "93": {
+      "sha256": "2debbb350fcdc8d1f30f17660ef7377a82b2db927ee6cf4c9fc62a2d95508462",
+      "bytes": 617479,
+      "etag": "\"5168564c809e441a5f3d20f0adad2c58\"",
+      "seconds": 50.8865,
+      "bitrate": 96000,
+      "timing_sha256": "28e810c44faaac69d337a26815675e75381f9f286ba29038bb6c5a8c1727749f",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.6284722222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=66",
+      "verified_utc": "2026-10-26T17:00:23.722916+00:00"
+    },
+    "94": {
+      "sha256": "6101cfbc87f50fe8ff4fc600d8aa3757c87dd084f1c3cc599da776624cad08fc",
+      "bytes": 365452,
+      "etag": "\"69e2c9b3a4ce0b9617ae4f94aa96ffd5\"",
+      "seconds": 29.884089,
+      "bitrate": 96000,
+      "timing_sha256": "7f06c93c5bf44a7901b99b6362530311a99f6d8fff066edbae2eaa45a865d29c",
+      "timing_bytes": 1691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5,
+        "control": 0.7619047619047619,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=66",
+      "verified_utc": "2026-10-26T17:00:24.799295+00:00"
+    },
+    "95": {
+      "sha256": "6610579299711acb0df45070bcbeddad0873853193e56ef96bb8be749190cc4b",
+      "bytes": 489269,
+      "etag": "\"0355dd34c2376c8159dc47220c746599\"",
+      "seconds": 40.202422,
+      "bitrate": 96000,
+      "timing_sha256": "dbd722a7528e068213041adaac57be63841224c33c5f60c77d82fb8f07c6f844",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=66",
+      "verified_utc": "2026-10-26T17:00:25.806886+00:00"
+    },
+    "96": {
+      "sha256": "531c7ce73bad1be1bceff4f2e7aa27901356b649188d5361c508faf41a70be98",
+      "bytes": 973582,
+      "etag": "\"6f8918de1a5175d7258f5a05942975e3\"",
+      "seconds": 80.561667,
+      "bitrate": 96000,
+      "timing_sha256": "dccbd8db8fc295c6c2a71ea5065fc67872a1b057fc82182ae75db0c2e0506e40",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.5130718954248366,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=66",
+      "verified_utc": "2026-10-26T17:00:26.849037+00:00"
+    },
+    "97": {
+      "sha256": "0c0221d7c61f6257876523962c87e74181b0a3087fd064d356bb8ee991201e1d",
+      "bytes": 470149,
+      "etag": "\"7977623f2b945c148963ed77d37a504b\"",
+      "seconds": 38.609,
+      "bitrate": 96000,
+      "timing_sha256": "f2477d9afb58ade6fffef5f4d5c5a4d063595e790dba30d4f5b26e892661cdb5",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=66",
+      "verified_utc": "2026-10-26T17:00:27.932794+00:00"
+    },
+    "98": {
+      "sha256": "e2d420305a37a024105ac70ef350216257f68e596dfccdadaa8822f2d0b5308e",
+      "bytes": 1397709,
+      "etag": "\"bd305d19a6af9af8402ed24e2748703b\"",
+      "seconds": 115.905333,
+      "bitrate": 96000,
+      "timing_sha256": "a81b75aafd7e152db188f30702a26fcf6eb8b7ff0eb932ecae5fd4617f9516ad",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6428571428571428,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=66",
+      "verified_utc": "2026-10-26T17:00:29.071882+00:00"
+    },
+    "99": {
+      "sha256": "338a12eab677f6aa36f6d1e292e6555b7161ffb1363f06efffe7b77c73b897a2",
+      "bytes": 583315,
+      "etag": "\"5e4504fb09a8ac42369679eb4d2a16f0\"",
+      "seconds": 48.039167,
+      "bitrate": 96000,
+      "timing_sha256": "94bf4f7800545d3446e71b25a3d9ffb10b434e83b0f229c9ce6e03a303355dc4",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.5297619047619048,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=66",
+      "verified_utc": "2026-10-26T17:00:30.057653+00:00"
+    },
+    "100": {
+      "sha256": "c6daaf4e18bcf7a832b44a21fc6fcad3bb6c5b532d1b071b3651885e73fc31c4",
+      "bytes": 553848,
+      "etag": "\"c6b344aaea63a6d3542e46b5c0768ad1\"",
+      "seconds": 45.583667,
+      "bitrate": 96000,
+      "timing_sha256": "3db525c80eb0c79edc561144df74f948151ad69bb174fc26a808a03fd6600b3f",
+      "timing_bytes": 2411,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7020833333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=66",
+      "verified_utc": "2026-10-26T17:00:31.053993+00:00"
+    },
+    "101": {
+      "sha256": "e23d8701433b27e65505e4ede9f6f98e5b8a801dcfc9debd462e4bd27454dfa1",
+      "bytes": 562625,
+      "etag": "\"9383605c545abc2b4b76c34cd7da6593\"",
+      "seconds": 46.315089,
+      "bitrate": 96000,
+      "timing_sha256": "e8507f979e955ccf3010475ce20731017059634182dc923d69fbc35f743d943d",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.5729166666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=66",
+      "verified_utc": "2026-10-26T17:00:32.213692+00:00"
+    },
+    "102": {
+      "sha256": "d494bf5bc9f22c14b12acfb39baa63293731aaf6256054fb979f6e376dcf09ea",
+      "bytes": 514665,
+      "etag": "\"1e0583612280a8130899524015797694\"",
+      "seconds": 42.318333,
+      "bitrate": 96000,
+      "timing_sha256": "95ebcd0508a6637237ce6ab67dd7c8a35c85f2f84462213c6240e6a0a25fe95b",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5833333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=66",
+      "verified_utc": "2026-10-26T17:00:33.240986+00:00"
+    },
+    "103": {
+      "sha256": "a00890cc046eb46394a7cb2ad24f8035875763b57f41c74124a3f57fc3556021",
+      "bytes": 253228,
+      "etag": "\"a8afeb1fd9bfcd7dccd33429961d511e\"",
+      "seconds": 20.532256,
+      "bitrate": 96000,
+      "timing_sha256": "2407e4d4f6dc366fd74f055b711ca42502757c572820ae610d9965486925a098",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=66",
+      "verified_utc": "2026-10-26T17:00:34.952982+00:00"
+    },
+    "104": {
+      "sha256": "4b0ee629178f2d6e79a2c8d508e00efb8585f18e9a56c00fc0ea296c7870566f",
+      "bytes": 503380,
+      "etag": "\"12f78b6cea8641207e7cd3909e99a33c\"",
+      "seconds": 41.378,
+      "bitrate": 96000,
+      "timing_sha256": "53d088b78ea300fa1a1a425dceea115cc7a7f45cd3a0eca252d4871728974753",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.5580357142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=66",
+      "verified_utc": "2026-10-26T17:00:35.956502+00:00"
+    },
+    "105": {
+      "sha256": "f634d384d04c589955976f07a2e5b59165daaeb4524e4221225d481959b883ae",
+      "bytes": 373913,
+      "etag": "\"6ef652a314c99a56faee223e712ac000\"",
+      "seconds": 30.589422,
+      "bitrate": 96000,
+      "timing_sha256": "0ac3f39edda95b08a296e6bbf4df2c8356566b430607b21097510297dee1a680",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.8125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=66",
+      "verified_utc": "2026-10-26T17:00:36.910440+00:00"
+    },
+    "106": {
+      "sha256": "505dde4e33904c5d16494007cd29d513ad3334672f9f56017a62a5f8cef05cb6",
+      "bytes": 323759,
+      "etag": "\"a0581a1c74c076ba968b32012fd7ace7\"",
+      "seconds": 26.409833,
+      "bitrate": 96000,
+      "timing_sha256": "98620c994988a7abdfe484e34b32c67a719ad12a921c80eb003510151a24f67e",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=66",
+      "verified_utc": "2026-10-26T17:00:38.025925+00:00"
+    },
+    "107": {
+      "sha256": "b8de0e01e0d6dda73f4f34dacd94e9ef1d77945ea5911bf8a7591b01166f4338",
+      "bytes": 394917,
+      "etag": "\"e964116bb4207e3de7a6ce6b0405ce04\"",
+      "seconds": 32.339589,
+      "bitrate": 96000,
+      "timing_sha256": "84649ec417126e207b7fd57118c752459c8e7ca8f49c65efd6b216aa57fb3dc7",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.675,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=66",
+      "verified_utc": "2026-10-26T17:00:38.999907+00:00"
+    },
+    "108": {
+      "sha256": "44a47344a3f54eea16b0515d852bef146139a3d7d604c7c03b544391ee53f7c7",
+      "bytes": 194299,
+      "etag": "\"789ac44899040c84f0601a823fe1e41e\"",
+      "seconds": 15.621256,
+      "bitrate": 96000,
+      "timing_sha256": "8bc60f6d40eabcc1b99c9aa2b695be6cd81ee5d93a205085547281f34331291e",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=66",
+      "verified_utc": "2026-10-26T17:00:39.940111+00:00"
+    },
+    "109": {
+      "sha256": "c90b2870919520853acdcaf38d00b37a332e0220b55f03e1c0ddf386c9294ba9",
+      "bytes": 429087,
+      "etag": "\"c8346ec8c0ce89cc19b9ec320e645112\"",
+      "seconds": 35.186922,
+      "bitrate": 96000,
+      "timing_sha256": "006e9fa29612a828824a48b93dd1fa3e6ab7ac8d447b11fb3fdd1bb652d54914",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=66",
+      "verified_utc": "2026-10-26T17:00:40.998058+00:00"
+    },
+    "110": {
+      "sha256": "5831dd081b5557c9e307b9215f0132ca8adfe32f1d23a78aca299bb019a2f3f2",
+      "bytes": 298054,
+      "etag": "\"d74d6af0a9aeb104e8c8e1f930283dbe\"",
+      "seconds": 24.267756,
+      "bitrate": 96000,
+      "timing_sha256": "c316b303d345cd440c6d36d9d7b36aaf95285ecc7aa19de025aa84633a57e10a",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=66",
+      "verified_utc": "2026-10-26T17:00:41.966752+00:00"
+    },
+    "111": {
+      "sha256": "8c9320128ce18b8181364100633a360e2aed73bec9eaeb68ea33c55b2911aea4",
+      "bytes": 355107,
+      "etag": "\"9de98982f0b657dec1877f1e90e762bc\"",
+      "seconds": 29.022089,
+      "bitrate": 96000,
+      "timing_sha256": "85d9496fb2fbd54c329f4c6f5cba79dadb1a1278ae27e9f0b91a8daa57f0b8ae",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=66",
+      "verified_utc": "2026-10-26T17:00:42.969698+00:00"
+    },
+    "112": {
+      "sha256": "a92621e3d9b304491350e9d320a394e52b21507cf6f3acf3a65f6431da78b8e7",
+      "bytes": 190536,
+      "etag": "\"7bd765556031ce9570fce7b50ee85326\"",
+      "seconds": 15.307756,
+      "bitrate": 96000,
+      "timing_sha256": "ff535bea6968406ef5b6066e2085b54a7ebf11cf08cea1aedfc2275d84607dfc",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=66",
+      "verified_utc": "2026-10-26T17:00:44.192373+00:00"
+    },
+    "113": {
+      "sha256": "c33bf683f1065a71625d5d229397d65d2aae85c9ed78713d9808f13d938fa3aa",
+      "bytes": 304011,
+      "etag": "\"28fa2505c2cc5998514fab68fb82821b\"",
+      "seconds": 24.764089,
+      "bitrate": 96000,
+      "timing_sha256": "3bc8df076b6215a311b03b839b3a5b1a9971e9c3ea2c73da726dd1bfd1a51267",
+      "timing_bytes": 1138,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=66",
+      "verified_utc": "2026-10-26T17:00:45.271044+00:00"
+    },
+    "114": {
+      "sha256": "baa51e70d395cf290599cfc2dcecb74f193b9773ffd0e1cd8d8644c50b38dace",
+      "bytes": 376734,
+      "etag": "\"60bcc940e98541231111c2794f442f91\"",
+      "seconds": 30.8245,
+      "bitrate": 96000,
+      "timing_sha256": "1a723855b7a761f7452deea5ac5cd45dd568b7c05eb82679a40b5457479cf776",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.7,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=66",
+      "verified_utc": "2026-10-26T17:00:46.242383+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

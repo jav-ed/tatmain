@@ -1,0 +1,82 @@
+package com.example.quran.offscreen
+
+import com.example.quran.core.audio.engine.AudioEngine
+import com.example.quran.core.audio.engine.AudioItem
+import com.example.quran.core.audio.engine.AudioLibrary
+import com.example.quran.core.audio.timing.AyahTimes
+import com.example.quran.core.audio.Reciter
+import com.example.quran.core.model.AyahRef
+
+/**
+ * The player of an offscreen run: it makes no sound and reports at once what a real engine would report, so the
+ * pictures show the real player bar and the follow-along of the real reader without any audio file.
+ */
+class SilentAudioEngine(private val buffering: Boolean = false) : AudioEngine {
+    override var listener: AudioEngine.Listener? = null
+
+    // The position stays where playing started, so a recitation per surah shows the ayah it was started at.
+    private var position = 0L
+    private var items: List<AudioItem> = emptyList()
+
+    override fun play(items: List<AudioItem>, startIndex: Int, startMillis: Long, playWhenReady: Boolean) {
+        this.items = items
+        position = startMillis
+        listener?.onItem(startIndex)
+        listener?.onPlayingChanged(playWhenReady)
+        listener?.onBufferingChanged(buffering)
+    }
+
+    override fun pause() {
+        listener?.onPlayingChanged(false)
+    }
+
+    override fun resume() {
+        listener?.onPlayingChanged(true)
+    }
+
+    override fun skipTo(index: Int, play: Boolean) {
+        position = items[index].startMillis
+        listener?.onItem(index)
+        listener?.onPlayingChanged(play)
+    }
+
+    override fun seekTo(millis: Long) {
+        position = millis
+    }
+
+    override fun positionMillis(): Long = position
+
+    override fun repeatEach(times: Int) = Unit
+
+    override fun setSpeed(speed: Float) = Unit
+
+    override fun setVolume(volume: Float) = Unit
+
+    override fun stop() = Unit
+}
+
+/** A library that has every file ([present]) or none, under made-up paths, to see the player with or without audio. */
+class SilentAudioLibrary(private val present: Boolean, private val mode: String = "on") : AudioLibrary {
+    private var attempts = 0
+    private var prepared = false
+
+    override fun needsPreparation(reciter: Reciter, surah: Int, ayahCount: Int): Boolean = !prepared && mode in setOf("preparing", "again", "retry")
+
+    override suspend fun prepare(reciter: Reciter, surah: Int, ayahCount: Int, onRetry: (com.example.quran.core.download.transfer.Retry) -> Unit) {
+        when (mode) {
+            "preparing" -> kotlinx.coroutines.awaitCancellation()
+            "again" -> { onRetry(com.example.quran.core.download.transfer.Retry(2, 3)); kotlinx.coroutines.awaitCancellation() }
+            "retry" -> if (attempts++ == 0) throw com.example.quran.core.download.transfer.DownloadFailure.NoConnection()
+            else -> error("No preparation scenario was selected: $mode")
+        }
+        prepared = true
+    }
+
+    override fun fileOf(reciter: Reciter, ref: AyahRef): String? = if (present) "/silent/${reciter.folder}/${reciter.fileName(ref)}" else null
+
+    override fun surahFileOf(reciter: Reciter, surah: Int): String? = if (present) "/silent/${reciter.folder}/${reciter.surahFileName(surah)}" else null
+
+    // Evenly spaced made-up times, so the follow-along can be looked at without a recording.
+    override fun timesOf(reciter: Reciter, surah: Int, ayahCount: Int): AyahTimes? =
+        if (present) AyahTimes(List(ayahCount) { it * 10_000L }, List(ayahCount) { it * 10_000L + 9_000L }) else null
+}

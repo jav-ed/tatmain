@@ -1,0 +1,23 @@
+{
+  "format": "private-preview-browser-proof/v1",
+  "date": "2026-10-29",
+  "revision": "350bbb6933890de5f6089c84ae4f9a65698e1397a90ffbb0513835ba89dfe3ba",
+  "exact_original_source_slices": true,
+  "checked_ayahs": [1, 2, 65, 120],
+  "unresolved_starts_preserved": [1, 65],
+  "recognized_string_exact": true,
+  "provider_stream_advanced": true,
+  "provider_duration_seconds": 4196.336313,
+  "changed_data_refused": true,
+  "viewports": [
+    {"width": 1400, "scheme": "light", "horizontal_overflow": false},
+    {"width": 1400, "scheme": "dark", "horizontal_overflow": false},
+    {"width": 375, "scheme": "light", "horizontal_overflow": false},
+    {"width": 375, "scheme": "dark", "horizontal_overflow": false}
+  ],
+  "console_errors": 0,
+  "console_warnings": 0,
+  "visual_rating_out_of_ten": 8,
+  "physical_phone_verified": false,
+  "manual_listening_approvals": 0
+}

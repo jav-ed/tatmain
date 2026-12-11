@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Al-Ma’idah · Raad Al-Kurdi · Private preview</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div><h1>Al-Ma’idah</h1><p>Raad Al-Kurdi · Private listening preview</p></div>
+    <p>Audio streamed from MP3Quran</p>
+  </header>
+  <p id="loading" role="status">Bismillah, checking the original text and preview data…</p>
+  <p id="fatal" role="alert" hidden></p>
+  <main id="workspace" hidden>
+    <article>
+      <p class="notice">Draft ayah timings: 120 ayahs inspected against the recognized text, 118 complete draft intervals. Starts of ayahs 1 and 65 remain unresolved. Listening approval: 0/120.</p>
+      <section aria-label="Recitation player">
+        <audio id="audio" controls preload="metadata" playsinline></audio>
+        <p id="current" aria-live="polite">Choose an ayah or play the full recitation.</p>
+        <p class="hint">Playback follows draft intervals. Pauses and unresolved intervals stay unassigned. This preview does not record listening approvals.</p>
+        <label class="follow"><input id="follow" type="checkbox" checked> Follow the current draft ayah</label>
+      </section>
+      <section aria-label="Selected ayah">
+        <label for="jump">Ayah</label>
+        <div class="navigation"><button id="previous" type="button">Previous</button><select id="jump"></select><button id="next" type="button">Next</button></div>
+        <h2 id="heading"></h2>
+        <p id="verse" lang="ar" dir="rtl"></p>
+        <p id="bounds" class="hint"></p>
+        <div class="actions">
+          <button id="play-draft" class="primary" type="button">Play draft interval</button>
+          <button id="play-context" type="button">Play with 2 s context</button>
+          <button id="play-reference" type="button">Play published locating reference</button>
+        </div>
+        <p id="feedback" role="status"></p>
+        <details id="recognition">
+          <summary id="recognition-title">Whisper recognition for review</summary>
+          <p class="hint">Untrusted machine output, kept separately from the original Arabic above. These words may be wrong or unrelated. Tap an observation to hear its returned interval.</p>
+          <p id="recognition-scope" class="hint"></p>
+          <div id="recognized-words" lang="ar" dir="rtl"></div>
+        </details>
+      </section>
+      <details>
+        <summary>Sources and review status</summary>
+        <p>The Arabic is displayed verbatim from the unchanged Tanzil source. Agent inspection compares that text with retained Whisper output. Actual listening and boundary approval are still required before app adoption.</p>
+        <p>Audio: <a href="https://www.mp3quran.net/eng/qari/221">MP3Quran</a>. It streams directly from its provider; this preview does not host or pre-download the recording. Thank you, and may Ar-Rahman accept from them.</p>
+        <p>Arabic text: <a href="https://tanzil.net">Tanzil Project</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Thank you, and may Ar-Rahman accept from them.</p>
+        <pre id="copyright"></pre>
+      </details>
+    </article>
+  </main>
+</body>
+</html>

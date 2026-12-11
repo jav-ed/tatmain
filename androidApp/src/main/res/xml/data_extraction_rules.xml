@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The same rule for Android 12 and newer. The cloud backup has a quota of 25 MB per app, and the recitations are far over it, so without this
+  rule no backup was made at all. A transfer from phone to phone by cable has no such limit and keeps everything, the recitations included.
+  Scheduled calendar metadata is likewise excluded and rebuilt from choices.
+  The calls to prayer that are set (call_notices.xml) stay out of both: alarms set on one phone mean nothing on another.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="external" path="." />
+        <exclude domain="sharedpref" path="call_notices.xml" />
+        <exclude domain="sharedpref" path="calendar_notices.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="call_notices.xml" />
+        <exclude domain="sharedpref" path="calendar_notices.xml" />
+    </device-transfer>
+</data-extraction-rules>

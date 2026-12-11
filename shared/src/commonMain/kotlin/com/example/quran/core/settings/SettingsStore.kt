@@ -1,0 +1,248 @@
+package com.example.quran.core.settings
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.example.quran.core.audio.AfterSurah
+import com.example.quran.core.audio.PlaybackSpeed
+import com.example.quran.core.audio.RepeatTimes
+import com.example.quran.core.audio.Reciters
+import com.example.quran.core.calendar.CalendarSettingsStore
+import com.example.quran.core.design.theme.AppTheme
+import com.example.quran.core.design.typography.ArabicFont
+import com.example.quran.core.design.typography.LatinFont
+import com.example.quran.core.design.typography.LineSpacing
+import com.example.quran.core.design.typography.NumberDigits
+import com.example.quran.core.design.backdrop.ReaderBackground
+import com.example.quran.core.home.HomeSettingsStore
+import com.example.quran.core.model.AyahRef
+import com.example.quran.core.model.SavedPassage
+import kotlinx.coroutines.flow.first
+import com.example.quran.core.prayer.PrayerSettingsStore
+import com.example.quran.core.prayer.call.CallSettingsStore
+import okio.Path.Companion.toPath
+
+/**
+ * Keeps the reader's choices, last position, recent places and recent searches on the device (a small preferences file, nothing leaves it).
+ *
+ * Choices are stored under plain keys, enums by their constant name, so renaming an enum constant means
+ * writing a migration. Nothing saved yet is the first launch and gives the defaults. A file that holds only
+ * some of the settings, or a name or a number that no longer fits, is broken data: loading stops with an
+ * error instead of quietly choosing something else. A setting added in a later version has to say here
+ * how readers who saved before it get its value: the background and its movement, and following the system
+ * with its two themes, the reciter, how the player plays (and how a range repeats), the marks, the digits, the line spacing, the reading aids, the Latin fonts and the translations shown under the chosen one (all added after the first release of this file) take their defaults when the file does
+ * not have them yet, and nothing else does.
+ *
+ * One file must have one store in the whole process, so the platform apps create it once.
+ */
+class SettingsStore(private val dataStore: DataStore<Preferences>) {
+    val translationSizes = com.example.quran.core.settings.translation.TranslationSizeStore(dataStore)
+    val downloads = com.example.quran.core.download.policy.DownloadSettingsStore(dataStore)
+
+    /** The asks about missing downloads the reader declined with "Not now", kept in this same file under a key of their own. */
+    val needs = com.example.quran.core.download.need.NeedMemoryStore(dataStore)
+
+    /** The prayer times choices, kept in this same file under keys of their own. */
+    val prayer = PrayerSettingsStore(dataStore)
+
+    /** The choices for the call to prayer (a notice at each prayer, a reminder before), kept in this same file under keys of their own. */
+    val call = CallSettingsStore(dataStore)
+
+    /** The choices of the Islamic calendar (the way of counting, the adjustment, the first day of the week), kept in this same file under keys of their own. */
+    val calendar = CalendarSettingsStore(dataStore)
+    val calendarNotices = com.example.quran.core.calendar.notices.CalendarNoticeStore(dataStore)
+
+    /** The choices of the home (starting picture, what each slide brings), kept in this same file under keys of their own. */
+    val home = HomeSettingsStore(dataStore)
+
+    /** The look of the adhan screen (its scene, its effects, the meaning under the phrase), kept in this same file under keys of its own. */
+    val adhanLook = com.example.quran.core.prayer.adhan.look.AdhanLookStore(dataStore)
+
+    suspend fun load(): SavedState {
+        val saved = dataStore.data.first()
+        return SavedState(settings = readSettings(saved), lastPosition = readPosition(saved), legacyFavorites = readLegacyFavorites(saved), recentSearches = readRecentSearches(saved), welcomed = saved[WELCOMED] == true, recentPlaces = readRecentPlaces(saved))
+    }
+
+    suspend fun saveSettings(settings: ReadingSettings) {
+        dataStore.edit { saved ->
+            saved[LAYOUT] = settings.layout.name
+            saved[ARABIC_FONT] = settings.arabicFont.name
+            saved[INTERFACE_FONT] = settings.interfaceFont.name
+            saved[TRANSLATION_FONT] = settings.translationFont.name
+            saved[ARABIC_SIZE] = settings.arabicSize
+            saved[TRANSLATION_SIZE] = settings.translationSize
+            saved[THEME] = settings.theme.name
+            saved[FOLLOW_SYSTEM] = settings.followSystem
+            saved[LIGHT_THEME] = settings.lightTheme.name
+            saved[DARK_THEME] = settings.darkTheme.name
+            saved[TRANSLATION_ID] = settings.translationId ?: NO_TRANSLATION
+            // An empty list is the usual state: one translation. Stored one per line, an id has no line breaks.
+            saved[EXTRA_TRANSLATION_IDS] = settings.extraTranslationIds.joinToString("\n")
+            saved[BACKGROUND] = settings.background.name
+            saved[ANIMATE_BACKGROUND] = settings.animateBackground
+            saved[RECITER] = settings.reciterId
+            saved[AFTER_SURAH] = settings.afterSurah.name
+            saved[REPEAT_EACH] = settings.repeatEach.name
+            saved[REPEAT_RANGE] = settings.repeatRange.name
+            saved[SPEED] = settings.speed.name
+            // An empty set is a chosen state (no marks), and stays different from nothing saved yet.
+            saved[MARKS] = settings.marks.map { it.name }.toSet()
+            saved[DIGITS] = settings.digits.name
+            saved[LINE_SPACING] = settings.lineSpacing.name
+            saved[KEEP_SCREEN_ON] = settings.keepScreenOn
+            saved[AUTO_SCROLL] = settings.autoScroll.name
+            saved[FOCUS_MODE] = settings.focusMode
+            saved[TOUCH_FEEDBACK] = settings.touchFeedback
+            saved[PLAYER_SCENE] = settings.playerScene
+            saved[CELEBRATION] = settings.celebration
+        }
+    }
+
+    /** Takes the saved places out of this file once the database has them (see [SavedState.legacyFavorites]). */
+    suspend fun clearLegacyFavorites() {
+        dataStore.edit { saved -> saved.remove(FAVORITES) }
+    }
+
+    /** The recent searches replace what was saved before. They are stored one per line, a search field has no line breaks. */
+    suspend fun saveRecentSearches(searches: List<String>) {
+        dataStore.edit { saved -> saved[RECENT_SEARCHES] = searches.joinToString("\n") }
+    }
+
+    /** The history of places replaces what was saved before. They are stored one per line as `surah:ayah`. */
+    suspend fun saveRecentPlaces(places: List<AyahRef>) {
+        dataStore.edit { saved -> saved[RECENT_PLACES] = places.joinToString("\n") }
+    }
+
+    /** Remembers that the first-run page was shown. Nothing saved is the first launch, so the page is shown until this is written. */
+    suspend fun saveWelcomed() {
+        dataStore.edit { saved -> saved[WELCOMED] = true }
+    }
+
+    suspend fun savePosition(position: AyahRef) {
+        dataStore.edit { saved ->
+            saved[LAST_SURAH] = position.surah
+            saved[LAST_AYAH] = position.ayah
+        }
+    }
+
+    private fun readSettings(saved: Preferences): ReadingSettings {
+        val present = SETTING_KEYS.count { it in saved }
+        if (present == 0) return ReadingSettings()
+        check(present == SETTING_KEYS.size) { "The saved reading settings are incomplete ($present of ${SETTING_KEYS.size} values)" }
+
+        return ReadingSettings(
+            layout = ReaderLayout.valueOf(saved[LAYOUT]!!),
+            // A style taken out of the choice (King Fahd Indo-Pak, 2026-12-03) is read as the one that replaces it.
+            arabicFont = ArabicFont.valueOf(saved[ARABIC_FONT]!!).stillChosen,
+            // The migration for files saved before the Latin fonts could be chosen: the system font, as it always was.
+            interfaceFont = saved[INTERFACE_FONT]?.let(LatinFont::valueOf) ?: ReadingSettings().interfaceFont,
+            translationFont = saved[TRANSLATION_FONT]?.let(LatinFont::valueOf) ?: ReadingSettings().translationFont,
+            arabicSize = saved[ARABIC_SIZE]!!,
+            translationSize = saved[TRANSLATION_SIZE]!!,
+            theme = AppTheme.valueOf(saved[THEME]!!),
+            translationId = saved[TRANSLATION_ID]!!.takeIf { it != NO_TRANSLATION },
+            // The migration for files saved before several translations could be shown, see the class comment.
+            extraTranslationIds = saved[EXTRA_TRANSLATION_IDS]?.lines()?.filter { it.isNotBlank() } ?: ReadingSettings().extraTranslationIds,
+            // The migration for files saved before following the system existed, see the class comment.
+            followSystem = saved[FOLLOW_SYSTEM] ?: ReadingSettings().followSystem,
+            lightTheme = saved[LIGHT_THEME]?.let(AppTheme::valueOf) ?: ReadingSettings().lightTheme,
+            darkTheme = saved[DARK_THEME]?.let(AppTheme::valueOf) ?: ReadingSettings().darkTheme,
+            // The migration for files saved before backgrounds existed, see the class comment.
+            background = saved[BACKGROUND]?.let(ReaderBackground::valueOf) ?: ReadingSettings().background,
+            animateBackground = saved[ANIMATE_BACKGROUND] ?: ReadingSettings().animateBackground,
+            // The migration for files saved before audio existed, see the class comment.
+            reciterId = saved[RECITER]?.let(Reciters::currentId) ?: ReadingSettings().reciterId,
+            // The migration for files saved before the player had a mode, see the class comment.
+            afterSurah = saved[AFTER_SURAH]?.let(AfterSurah::valueOf) ?: ReadingSettings().afterSurah,
+            repeatEach = saved[REPEAT_EACH]?.let(RepeatTimes::valueOf) ?: ReadingSettings().repeatEach,
+            repeatRange = saved[REPEAT_RANGE]?.let(RepeatTimes::valueOf) ?: ReadingSettings().repeatRange,
+            speed = saved[SPEED]?.let(PlaybackSpeed::valueOf) ?: ReadingSettings().speed,
+            // The migration for files saved before the marks and the digits existed, see the class comment.
+            marks = saved[MARKS]?.map(ReaderMark::valueOf)?.toSet() ?: ReadingSettings().marks,
+            digits = saved[DIGITS]?.let(NumberDigits::valueOf) ?: ReadingSettings().digits,
+            // The migration for files saved before the line spacing existed, see the class comment.
+            lineSpacing = saved[LINE_SPACING]?.let(LineSpacing::valueOf) ?: ReadingSettings().lineSpacing,
+            // The migration for files saved before the reading aids existed, see the class comment.
+            keepScreenOn = saved[KEEP_SCREEN_ON] ?: ReadingSettings().keepScreenOn,
+            autoScroll = saved[AUTO_SCROLL]?.let(AutoScrollSpeed::valueOf) ?: ReadingSettings().autoScroll,
+            focusMode = saved[FOCUS_MODE] ?: ReadingSettings().focusMode,
+            // The migration for files saved before the touch feedback existed: it is on, like a phone's own keys.
+            touchFeedback = saved[TOUCH_FEEDBACK] ?: ReadingSettings().touchFeedback,
+            // The migration for files saved before the scene in the player existed: it shows, as the owner chose it.
+            playerScene = saved[PLAYER_SCENE] ?: ReadingSettings().playerScene,
+            // The migration for files saved before the celebration existed: it is off.
+            celebration = saved[CELEBRATION] ?: ReadingSettings().celebration,
+        )
+    }
+
+    // Saved places that older versions kept here, stored as "surah:ayah" or "surah:first-last" words in a set. None is the normal state.
+    // A word that is neither is broken data and stops the load.
+    private fun readLegacyFavorites(saved: Preferences): Set<SavedPassage> = (saved[FAVORITES] ?: emptySet()).map(SavedPassage::parse).toSet()
+
+    // No history yet is the normal first state.
+    private fun readRecentPlaces(saved: Preferences): List<AyahRef> = saved[RECENT_PLACES]?.lines()?.filter { it.isNotBlank() }?.map(::parsePlace) ?: emptyList()
+
+    // Nothing searched yet is the normal first state.
+    private fun readRecentSearches(saved: Preferences): List<String> = saved[RECENT_SEARCHES]?.lines()?.filter { it.isNotBlank() } ?: emptyList()
+
+    private fun readPosition(saved: Preferences): AyahRef? {
+        val surah = saved[LAST_SURAH]
+        val ayah = saved[LAST_AYAH]
+        if (surah == null && ayah == null) return null
+        check(surah != null && ayah != null) { "The saved position is incomplete" }
+        return AyahRef(surah, ayah)
+    }
+
+    private companion object {
+        val LAYOUT = stringPreferencesKey("layout")
+        val ARABIC_FONT = stringPreferencesKey("arabic_font")
+        val INTERFACE_FONT = stringPreferencesKey("interface_font")
+        val TRANSLATION_FONT = stringPreferencesKey("translation_font")
+        val ARABIC_SIZE = floatPreferencesKey("arabic_size")
+        val TRANSLATION_SIZE = floatPreferencesKey("translation_size")
+        val THEME = stringPreferencesKey("theme")
+        val TRANSLATION_ID = stringPreferencesKey("translation_id")
+        val EXTRA_TRANSLATION_IDS = stringPreferencesKey("extra_translation_ids")
+        val FOLLOW_SYSTEM = booleanPreferencesKey("follow_system")
+        val LIGHT_THEME = stringPreferencesKey("light_theme")
+        val DARK_THEME = stringPreferencesKey("dark_theme")
+        val BACKGROUND = stringPreferencesKey("background")
+        val ANIMATE_BACKGROUND = booleanPreferencesKey("animate_background")
+        val RECITER = stringPreferencesKey("reciter")
+        val AFTER_SURAH = stringPreferencesKey("after_surah")
+        val REPEAT_EACH = stringPreferencesKey("repeat_each")
+        val REPEAT_RANGE = stringPreferencesKey("repeat_range")
+        val SPEED = stringPreferencesKey("speed")
+        val MARKS = stringSetPreferencesKey("marks")
+        val DIGITS = stringPreferencesKey("digits")
+        val LINE_SPACING = stringPreferencesKey("line_spacing")
+        val KEEP_SCREEN_ON = booleanPreferencesKey("keep_screen_on")
+        val AUTO_SCROLL = stringPreferencesKey("auto_scroll")
+        val FOCUS_MODE = booleanPreferencesKey("focus_mode")
+        val TOUCH_FEEDBACK = booleanPreferencesKey("touch_feedback")
+        val PLAYER_SCENE = booleanPreferencesKey("player_scene")
+        val CELEBRATION = booleanPreferencesKey("celebration")
+        val FAVORITES = stringSetPreferencesKey("favorites")
+        val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
+        val WELCOMED = booleanPreferencesKey("welcomed")
+        val RECENT_PLACES = stringPreferencesKey("recent_places")
+        val LAST_SURAH = intPreferencesKey("last_surah")
+        val LAST_AYAH = intPreferencesKey("last_ayah")
+
+        val SETTING_KEYS = listOf(LAYOUT, ARABIC_FONT, ARABIC_SIZE, TRANSLATION_SIZE, THEME, TRANSLATION_ID)
+
+        // "No translation" is a chosen state, stored as this word because a preference cannot hold null.
+        // Translation ids are language codes and names (en.sahih), so no id can be this word.
+        const val NO_TRANSLATION = "none"
+    }
+}
+
+/** The store for the preferences file at [filePath], the same file path must be used only once per process. */
+fun createSettingsStore(filePath: String): SettingsStore =
+    SettingsStore(PreferenceDataStoreFactory.createWithPath(produceFile = { filePath.toPath() }))

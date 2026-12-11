@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 110,
+    "id": "mp3quran.110",
+    "name": "Mohammad Saleh Alim Shah",
+    "moshaf_id": 110,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/",
+    "timing_id": 110,
+    "folder": "mp3quran-110"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "f22f274c6bd00ffb26fc2c1769601c85a9350f70ced827d2609147d3a638ade8",
+      "bytes": 540723,
+      "etag": "\"6fdde908d5f176ea3de57efdb2a3474f\"",
+      "seconds": 33.410567,
+      "bitrate": 128000,
+      "timing_sha256": "b3d8a1e7d6864f83fbd40c56973ec27ea633c8e33dd2af980f95ac3253b265d3",
+      "timing_bytes": 1594,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.3333333333333333,
+        "control": 0.43333333333333335,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=110",
+      "verified_utc": "2026-10-26T21:12:13.300564+00:00"
+    },
+    "2": {
+      "sha256": "348b56c23dc1d83ddfddf5b5541cd99c7d49057adeee60329238490abf78f92b",
+      "bytes": 104400655,
+      "etag": "\"86b4f4ff4a63b7901f620657c93ca448\"",
+      "seconds": 6524.656313,
+      "bitrate": 128000,
+      "timing_sha256": "eaebacbc9103f667bf6d73710e06b98858f32e6ee2dc64206c36cfd9642e88ed",
+      "timing_bytes": 72053,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9964912280701754,
+        "control": 0.3043859649122807,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=110",
+      "verified_utc": "2026-10-26T21:12:28.938150+00:00"
+    },
+    "3": {
+      "sha256": "944524cb0d83f9e67669cc4918cf64f553be514f444e82c0c3c435cfa9a01096",
+      "bytes": 55472261,
+      "etag": "\"0949721d2d1adbe8c57ffdd02a5dcb06\"",
+      "seconds": 3466.631813,
+      "bitrate": 128000,
+      "timing_sha256": "e45f3b1448d90aeaa6480a5700ac5c7586a873ba8de61d9cef864b7ae779b02f",
+      "timing_bytes": 50194,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9849246231155779,
+        "control": 0.36809045226130654,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=110",
+      "verified_utc": "2026-10-26T21:12:38.008726+00:00"
+    },
+    "4": {
+      "sha256": "447fd99837eaeb4cfa768d021f70050a97bf71e87b7b0e874f10bbab033bfcab",
+      "bytes": 62207673,
+      "etag": "\"05456127d8b62eafa6eb81f24d9e7915\"",
+      "seconds": 3887.595067,
+      "bitrate": 128000,
+      "timing_sha256": "684729724b7f97e4e3edd407fe7db28bd6f1b0fc7b41e191cd5afb192c552ec7",
+      "timing_bytes": 44337,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9942857142857143,
+        "control": 0.6185714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=110",
+      "verified_utc": "2026-10-26T21:12:49.578057+00:00"
+    },
+    "5": {
+      "sha256": "c7b827e717c5ac4f4f988ef66ed943a5e5e8cba6dfa53e639e0ee8cef827b755",
+      "bytes": 46829703,
+      "etag": "\"3e6ddd48ecca22b34d4eecfc562f0b89\"",
+      "seconds": 2926.471813,
+      "bitrate": 128000,
+      "timing_sha256": "7639842d003a674bee8eca5dfde2d87da068000690289828a13233595f6dc8dd",
+      "timing_bytes": 30263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.42857142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=110",
+      "verified_utc": "2026-10-26T21:12:57.007845+00:00"
+    },
+    "6": {
+      "sha256": "d2420bfc59a26f53d9a7c19002aa04992bb29b5141323da757ada1e755e3d189",
+      "bytes": 50234396,
+      "etag": "\"c434fd6cc19403693c26156800798f4e\"",
+      "seconds": 3139.265256,
+      "bitrate": 128000,
+      "timing_sha256": "520580bd71d44413c4b0035091dbf698e50b449d86cdb61d843ec30e3bd4d2ae",
+      "timing_bytes": 41478,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.3932926829268293,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=110",
+      "verified_utc": "2026-10-26T21:13:05.257957+00:00"
+    },
+    "7": {
+      "sha256": "805b23936b51f706653ffc81789cb2e00ddf3de11effd89ddb3fa12b07a8ec14",
+      "bytes": 50152058,
+      "etag": "\"192bc005a092c98694ade6eaf0394385\"",
+      "seconds": 3134.119125,
+      "bitrate": 128000,
+      "timing_sha256": "f7b0a7d11ec157a5fcdfcfee3e7cc093b80229825e920f5cea539f93a2b0ab23",
+      "timing_bytes": 51359,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9902439024390244,
+        "control": 0.4560975609756098,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=110",
+      "verified_utc": "2026-10-26T21:13:12.945215+00:00"
+    },
+    "8": {
+      "sha256": "5429407864a27e3231ee37d1c1da79d8bcd446067f2fbfbed142ac98c1118faa",
+      "bytes": 19058403,
+      "etag": "\"cf611f9dd1a3277b100d46c1b168f544\"",
+      "seconds": 1190.765689,
+      "bitrate": 128000,
+      "timing_sha256": "b41248c1704b755eea08f3573914486dfe8f7665fed40137fe3d955e5c17d1f0",
+      "timing_bytes": 19006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.42905405405405406,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=110",
+      "verified_utc": "2026-10-26T21:13:16.428811+00:00"
+    },
+    "9": {
+      "sha256": "0a8a7924f092120f17bb86da3e6cf576c7f8c15e95d1149e42cd26ff4a65cafe",
+      "bytes": 42127243,
+      "etag": "\"72509f4bf56c2a50927930f9b1d0db78\"",
+      "seconds": 2632.568125,
+      "bitrate": 128000,
+      "timing_sha256": "48c4bdfda8086a6c6f361ac2c4eb339bf556420f9d9b96f7e7a2036af79c6e8d",
+      "timing_bytes": 32538,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.328125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=110",
+      "verified_utc": "2026-10-26T21:13:23.361246+00:00"
+    },
+    "10": {
+      "sha256": "56c0a71ce8e7d89d79960e929e0020081898beef582232b10fa5f1f8620683b0",
+      "bytes": 27462723,
+      "etag": "\"67913fae4ec6dac15c788b08ab023aec\"",
+      "seconds": 1716.035878,
+      "bitrate": 128000,
+      "timing_sha256": "7dfe607f0b3ed836d2b12166affa2c95b73cf672502f553ef0a54cff83b1d2bf",
+      "timing_bytes": 27216,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.40046296296296297,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=110",
+      "verified_utc": "2026-10-26T21:13:28.229134+00:00"
+    },
+    "11": {
+      "sha256": "b4c1e424eac4b826bab02bb4f37871688efb48223ff022f984c0ff1492637a4f",
+      "bytes": 28336675,
+      "etag": "\"1bf0c606b902993f4f12555989ab57c0\"",
+      "seconds": 1770.657938,
+      "bitrate": 128000,
+      "timing_sha256": "b5810cb81fdb3c329ac5d77a231a4df1ea3c883887d8f3ee20dd196f94aa3541",
+      "timing_bytes": 30666,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.47540983606557374,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=110",
+      "verified_utc": "2026-10-26T21:13:33.324228+00:00"
+    },
+    "12": {
+      "sha256": "db081fee142b1a9282bfb3d6a59d235ac71c470638269ee54390978ff54e5436",
+      "bytes": 27619458,
+      "etag": "\"2400cf2671ef09097f327e2d54e7fcbe\"",
+      "seconds": 1725.831813,
+      "bitrate": 128000,
+      "timing_sha256": "f587492c003d38d022c6e28b1cc12ce66a834f3926c1e7969829f37521d0a9cf",
+      "timing_bytes": 27750,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.42954545454545456,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=110",
+      "verified_utc": "2026-10-26T21:13:38.087913+00:00"
+    },
+    "13": {
+      "sha256": "10bd2c45ab0a8e7eaac5d203a9eb8012acc8404a7e3c4e94265cb116ce2414c0",
+      "bytes": 13234141,
+      "etag": "\"496d1077ae49b87075005815d2290301\"",
+      "seconds": 826.749378,
+      "bitrate": 128000,
+      "timing_sha256": "0d4b7acbf23268e2d0c6c8f6a4b6f6912c1869d526dd70e90640a0bb6c1650ea",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.30357142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=110",
+      "verified_utc": "2026-10-26T21:13:40.754639+00:00"
+    },
+    "14": {
+      "sha256": "f2c58e531d3ef4303cadd7d08d59b6ce8119dcf62a362e16c1481ac12472dc4c",
+      "bytes": 14965328,
+      "etag": "\"76940ac1530728f6f0d3834a400b38f1\"",
+      "seconds": 934.948567,
+      "bitrate": 128000,
+      "timing_sha256": "cf18dc2b816af98b0ca1c3c83e5c0cc2bcb7d8350da841cb44498ae88c8e4340",
+      "timing_bytes": 13139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.3382352941176471,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=110",
+      "verified_utc": "2026-10-26T21:13:43.724054+00:00"
+    },
+    "15": {
+      "sha256": "9acbc8b8e14d9adcaa5f8ff2ab98f56c1af2c807ee6d557e10ef98d865c4de18",
+      "bytes": 11176110,
+      "etag": "\"c775924cfa25e3516c3d0386fa4bf679\"",
+      "seconds": 698.122438,
+      "bitrate": 128000,
+      "timing_sha256": "ac5376c085b0583b67587a05545f7efc3dbf3a0117d3c0570c3d661ca7f33af7",
+      "timing_bytes": 23991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9285714285714286,
+        "control": 0.2663580896276036,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=110",
+      "verified_utc": "2026-10-26T21:13:45.980762+00:00"
+    },
+    "16": {
+      "sha256": "76ae4c9c584fab527692c935fde03863d9ab21a8238e0ec293094743580a0286",
+      "bytes": 30500453,
+      "etag": "\"da79beea46d8f578945c8524679b47d8\"",
+      "seconds": 1905.893878,
+      "bitrate": 128000,
+      "timing_sha256": "33bb2e37893c84228121a5c5e76ded42b2786bd25b50a5a0cae9db51c3c6b9ad",
+      "timing_bytes": 31823,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9921259842519685,
+        "control": 0.21653543307086615,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=110",
+      "verified_utc": "2026-10-26T21:13:50.747328+00:00"
+    },
+    "17": {
+      "sha256": "0440882ab9513ee9e77fdfbd49cf0523a4e71d87029343c427dcf455e3321de2",
+      "bytes": 25535515,
+      "etag": "\"b4b163bc8f28926a774217cd7157922b\"",
+      "seconds": 1595.585256,
+      "bitrate": 128000,
+      "timing_sha256": "f22cf2585d6b73a0f3a31736ecedfeb7b292f3fa2a74745249ab6fd8824b97d5",
+      "timing_bytes": 27942,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9181818181818182,
+        "control": 0.21818181818181817,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=110",
+      "verified_utc": "2026-10-26T21:13:55.330598+00:00"
+    },
+    "18": {
+      "sha256": "740b26e73562fc7bdce5a9ff1f4b847ebf7ebea712f1a0b25a9c61ab34db3245",
+      "bytes": 25982732,
+      "etag": "\"b1b8e4599f3de23a8ab69a892234e946\"",
+      "seconds": 1623.536313,
+      "bitrate": 128000,
+      "timing_sha256": "33dbfb8126bcf5dfa2aeae151437230daa2702f2162cc7f29f99f56c5a7d6354",
+      "timing_bytes": 27518,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9724770642201835,
+        "control": 0.27522935779816515,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=110",
+      "verified_utc": "2026-10-26T21:13:59.789791+00:00"
+    },
+    "19": {
+      "sha256": "69e6e5bcbf42d1760067ee22e8c121d0f6a3132123a23172ae61be24072302e5",
+      "bytes": 16991593,
+      "etag": "\"1b303e5cf31ae2bcaa58c24dd2a0a0c0\"",
+      "seconds": 1061.590189,
+      "bitrate": 128000,
+      "timing_sha256": "fa569614dd81e03f8b660ba745da9469b2a11052d6a5a8d1858bac42537487bc",
+      "timing_bytes": 24410,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.2912371134020619,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=110",
+      "verified_utc": "2026-10-26T21:14:03.077052+00:00"
+    },
+    "20": {
+      "sha256": "a76c7e4aea1d062f65f441c8f3cc534971e27ecd7148e9b8b78e8b70ac99d7d5",
+      "bytes": 24917769,
+      "etag": "\"ee0815d80483a9c59995a7df1af6ca5b\"",
+      "seconds": 1556.976313,
+      "bitrate": 128000,
+      "timing_sha256": "1705459712dc5e19caebf0902381a1f456ba9e03db7770fce6f26114cc555e20",
+      "timing_bytes": 33296,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9925373134328358,
+        "control": 0.3908091123330715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=110",
+      "verified_utc": "2026-10-26T21:14:07.466683+00:00"
+    },
+    "21": {
+      "sha256": "dae6bb8bc3379e28b67675ad9d6325611f4df348bcee698db6981365ed064058",
+      "bytes": 18112145,
+      "etag": "\"08448abf86fd54546121d864339f06f7\"",
+      "seconds": 1131.624438,
+      "bitrate": 128000,
+      "timing_sha256": "c722d3608e99c8009775f0675237a0b42d3dfb47d0495c0156519577570b0cba",
+      "timing_bytes": 27758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.4009009009009009,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=110",
+      "verified_utc": "2026-10-26T21:14:10.653993+00:00"
+    },
+    "22": {
+      "sha256": "eddf86daf474892b9670c72e26835726d435e754e188fc971ee03e3664969228",
+      "bytes": 19543653,
+      "etag": "\"e82195c23107485f6a490d7bd691da07\"",
+      "seconds": 1221.093878,
+      "bitrate": 128000,
+      "timing_sha256": "9e5cc9faed683dd5a1a788df13da2c30b88788efa28a8f080de8c0188e03c130",
+      "timing_bytes": 19440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.3084415584415584,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=110",
+      "verified_utc": "2026-10-26T21:14:14.028431+00:00"
+    },
+    "23": {
+      "sha256": "de17468399ef62c9460573f199be211b30ab0448e2e0ac8bcf6f45f58c9cb000",
+      "bytes": 16394752,
+      "etag": "\"b4d05be2070db4141fc6d426dea36343\"",
+      "seconds": 1024.287313,
+      "bitrate": 128000,
+      "timing_sha256": "6dad4669481ddaf3a8cff3515b8bb3640d699d63e6924fbd310075f0b0849c26",
+      "timing_bytes": 28756,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9829059829059829,
+        "control": 0.3179339817270852,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=110",
+      "verified_utc": "2026-10-26T21:14:17.255320+00:00"
+    },
+    "24": {
+      "sha256": "7288f473dbf6241d2b31033756a869d2eb45ad31bf93a0d4500e9f75c19c1e55",
+      "bytes": 20848102,
+      "etag": "\"4fffd1d197bcb534335b0c2614587957\"",
+      "seconds": 1302.622,
+      "bitrate": 128000,
+      "timing_sha256": "43023b7b0066643b702028b882f9e5109fd376bfd0a6a5f7dc861aa8c22c7011",
+      "timing_bytes": 15965,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.9841269841269841,
+        "control": 0.28968253968253965,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=110",
+      "verified_utc": "2026-10-26T21:14:20.842749+00:00"
+    },
+    "25": {
+      "sha256": "391a6bb36f0d2a5dc7e0c2970a2f2a39918a95040b6a9d867b3e7b22a3102847",
+      "bytes": 13790864,
+      "etag": "\"f7e54b7884cc5f896d0478445532f56b\"",
+      "seconds": 861.544438,
+      "bitrate": 128000,
+      "timing_sha256": "df8b05b6d9f7ee8bd547cc694579953f03711e68e97aedcb1984c37a31dd3810",
+      "timing_bytes": 19217,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9868421052631579,
+        "control": 0.2763157894736842,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=110",
+      "verified_utc": "2026-10-26T21:14:23.535721+00:00"
+    },
+    "26": {
+      "sha256": "f9f3dc3e3c4f4791056ad6ccefcaa3bd9c8dc0ad00bb47b8bc13c0be087002d0",
+      "bytes": 21052072,
+      "etag": "\"50752925b6ef8019c606cbf9121e99f5\"",
+      "seconds": 1315.369756,
+      "bitrate": 128000,
+      "timing_sha256": "367c5c21ab23629c7c6b3508d4b9dda6bbd3ad00f5538c61284f41296cf7393b",
+      "timing_bytes": 54410,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.995575221238938,
+        "control": 0.5188053097345133,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=110",
+      "verified_utc": "2026-10-26T21:14:27.240778+00:00"
+    },
+    "27": {
+      "sha256": "56bdd3b56d22494747afc109fdf96a857f037ad9be8714c220a2c31639ff9e5c",
+      "bytes": 19818252,
+      "etag": "\"31265190d00f00af6cb39b5037cc1a95\"",
+      "seconds": 1238.256313,
+      "bitrate": 128000,
+      "timing_sha256": "1afdaf7fd5285d0626746a4e4e3fe649adaabfd53e2cf5b095ca0cea7f43a1cf",
+      "timing_bytes": 23267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.36684782608695654,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=110",
+      "verified_utc": "2026-10-26T21:14:30.679158+00:00"
+    },
+    "28": {
+      "sha256": "ca37efed8eec1aaf2b32a6f445dc43b137b2fbd7cefb9075443d7eea1b4a08f4",
+      "bytes": 23584065,
+      "etag": "\"415c6bf562a02528aa79f34664bdf9fd\"",
+      "seconds": 1473.619567,
+      "bitrate": 128000,
+      "timing_sha256": "010365d40f4725b9af5f68b7fb967f603599a75c48e7c27f271ca4c175a65ca5",
+      "timing_bytes": 21975,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.41954022988505746,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=110",
+      "verified_utc": "2026-10-26T21:14:34.580379+00:00"
+    },
+    "29": {
+      "sha256": "5d8dbd2537ce617980eaaaad8d815d5f4a70ea528bab83a4fd7658845000f9c3",
+      "bytes": 16470403,
+      "etag": "\"8b8e7a2669a38d3a559ffd0c97a9ab49\"",
+      "seconds": 1029.0155,
+      "bitrate": 128000,
+      "timing_sha256": "6e69f86b7c457a332bc0c3fc997c41f1371bcf63dec4fef211ffd872de82d681",
+      "timing_bytes": 17083,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9852941176470589,
+        "control": 0.4411764705882353,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=110",
+      "verified_utc": "2026-10-26T21:14:37.700960+00:00"
+    },
+    "30": {
+      "sha256": "00086e29b5dd2fba7ac1c5403fe4e6dc6d5634927e66d11e6c4ddd1b6b81ab3b",
+      "bytes": 12740950,
+      "etag": "\"359bb299b3fc87f95aac322fccba753d\"",
+      "seconds": 795.924878,
+      "bitrate": 128000,
+      "timing_sha256": "e674286b711c09e6d3f43d1915275e83b2be45ed41618fb5fd0dd0cebb13ad28",
+      "timing_bytes": 14813,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.5084745762711864,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=110",
+      "verified_utc": "2026-10-26T21:14:40.188051+00:00"
+    },
+    "31": {
+      "sha256": "daec174823641fdba54848cbdced7eb1f64de7bcaa47d7a1f9701348240f86f4",
+      "bytes": 8709314,
+      "etag": "\"2d048a9424b269d203e18f105041ab8c\"",
+      "seconds": 543.947756,
+      "bitrate": 128000,
+      "timing_sha256": "2cb116b0390ff103084f0f3304e9b60b31a2c1fe84d4ad384d348c616d4e6c53",
+      "timing_bytes": 8473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.49242424242424243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=110",
+      "verified_utc": "2026-10-26T21:14:42.162645+00:00"
+    },
+    "32": {
+      "sha256": "a7aa8b103d4b8eb9bdae070add567908b44f3d9811736dcfa2b70c3f48c3ac04",
+      "bytes": 5773570,
+      "etag": "\"ff82ef65e05e03d11326795d5f85a4b0\"",
+      "seconds": 360.463625,
+      "bitrate": 128000,
+      "timing_sha256": "dd3a3dc4cf694abc7401d9b90c0075c46f49a20ad20c8f6d18726fca73e477ce",
+      "timing_bytes": 7311,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5689655172413793,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=110",
+      "verified_utc": "2026-10-26T21:14:43.901162+00:00"
+    },
+    "33": {
+      "sha256": "7945513f873e63b2bb5c00b980adfca7ec27483c732479bc212fe0b6bb8daa88",
+      "bytes": 23289823,
+      "etag": "\"c5781bcc2c4567749643154e695f4011\"",
+      "seconds": 1455.229378,
+      "bitrate": 128000,
+      "timing_sha256": "488de0c8b839b73065159cf446e230ebf7c6423a98206564bef4b519d169a49e",
+      "timing_bytes": 18262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9861111111111112,
+        "control": 0.47916666666666663,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=110",
+      "verified_utc": "2026-10-26T21:14:47.917503+00:00"
+    },
+    "34": {
+      "sha256": "da63444839411b06b31a1de74191d2509a4f1a29e12dec31e58a063260276552",
+      "bytes": 14977446,
+      "etag": "\"c47b864ca2ea861de2052246fda3a623\"",
+      "seconds": 935.706067,
+      "bitrate": 128000,
+      "timing_sha256": "2659fcc5610cf9135ef41b17554e829fee91b262437f6f2e2413f6d8b80dc285",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.20754716981132074,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=110",
+      "verified_utc": "2026-10-26T21:14:50.874450+00:00"
+    },
+    "35": {
+      "sha256": "80ccb0a9b74b090ca010b9322c203000e9aa54ca7dc68773ad6beb4e556d517e",
+      "bytes": 12862573,
+      "etag": "\"ca81ad7713315186d1dae50a976dcef3\"",
+      "seconds": 803.5265,
+      "bitrate": 128000,
+      "timing_sha256": "0969420e27cb3862c01ebe5b0a6305b1207b529cdbbc82e1e4c94fb84aaab6ab",
+      "timing_bytes": 11076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.2954545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=110",
+      "verified_utc": "2026-10-26T21:14:54.061413+00:00"
+    },
+    "36": {
+      "sha256": "a265159164674e46ff4959bb25490c5096d232eff02ca7e7e269db394100eecc",
+      "bytes": 12346811,
+      "etag": "\"8275589547aef322be02b97eb941cb54\"",
+      "seconds": 771.291378,
+      "bitrate": 128000,
+      "timing_sha256": "abf498f839c71ef869c60adf5aec20c55eb1adfe401c75590308eb9f06a2f268",
+      "timing_bytes": 20584,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9634146341463414,
+        "control": 0.3062330623306233,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=110",
+      "verified_utc": "2026-10-26T21:14:56.659938+00:00"
+    },
+    "37": {
+      "sha256": "02bae0f3fcecec8d12773d93f6f4cd1d0bbe055da0ac2baf8594c86758d21fc0",
+      "bytes": 15270858,
+      "etag": "\"5af7336c2bdf89cd366e30a2fe2c890e\"",
+      "seconds": 954.044067,
+      "bitrate": 128000,
+      "timing_sha256": "49d330434dc124602d0e6ed2375357fe8185aa04b4524e66a3d3e52a3b4c49a6",
+      "timing_bytes": 42947,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9613259668508287,
+        "control": 0.38435389809699205,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=110",
+      "verified_utc": "2026-10-26T21:14:59.480289+00:00"
+    },
+    "38": {
+      "sha256": "dc55e15897f756a43f80dd5ea8d1fcc70b11ef3e733e8a86e8c33219029b6a2c",
+      "bytes": 12123619,
+      "etag": "\"bafce3765b39074d38b15b8bb107bf26\"",
+      "seconds": 757.342,
+      "bitrate": 128000,
+      "timing_sha256": "0ac05a744f57c32fa9293f0132d74f589ef88aac1ae0029904b4f151fb30b2f9",
+      "timing_bytes": 21344,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9540229885057471,
+        "control": 0.3201349906442128,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=110",
+      "verified_utc": "2026-10-26T21:15:02.102739+00:00"
+    },
+    "39": {
+      "sha256": "9cac7b8dedab49b99b996985d49b45c39d878889f17c8a6315e4b7bba2f3a802",
+      "bytes": 19661518,
+      "etag": "\"f7fbe99ded4aaae34144b7d3792d3e12\"",
+      "seconds": 1228.460378,
+      "bitrate": 128000,
+      "timing_sha256": "e92c515166ce7b53f67baa73ed59ca85e78f4b43a99f236f4571da9beff7eaf7",
+      "timing_bytes": 18563,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.21621621621621623,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=110",
+      "verified_utc": "2026-10-26T21:15:05.897452+00:00"
+    },
+    "40": {
+      "sha256": "890d4afb4dea0ea5f91720c0719290d4650eda63891857c480a6bc12ac03807a",
+      "bytes": 19972478,
+      "etag": "\"3afadb2ab600e385c77d9694146185fe\"",
+      "seconds": 1247.8955,
+      "bitrate": 128000,
+      "timing_sha256": "00a57e89239a012ed7b17b3616986ba8dac6be54e28d2bfa9fdf2925c18af86e",
+      "timing_bytes": 21476,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.5446428571428572,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=110",
+      "verified_utc": "2026-10-26T21:15:09.866767+00:00"
+    },
+    "41": {
+      "sha256": "b08ed5f4423d168c1221989eb84d9e65ba882190e697543b1c66c05ed27f949d",
+      "bytes": 14081345,
+      "etag": "\"529494266204aad81467c4821f321ddc\"",
+      "seconds": 879.699567,
+      "bitrate": 128000,
+      "timing_sha256": "1e222870e79631eeaba785026d9a58637541929d468649e6bf0550884f72589b",
+      "timing_bytes": 13553,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.5072568940493468,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=110",
+      "verified_utc": "2026-10-26T21:15:12.966056+00:00"
+    },
+    "42": {
+      "sha256": "2894c77a2047adda47faab16e71a3cdb2b2b95aa49b236bac86b973fcd063f61",
+      "bytes": 13252115,
+      "etag": "\"1de444e3434a2bf2cb4bd3827c5e1bd0\"",
+      "seconds": 827.872625,
+      "bitrate": 128000,
+      "timing_sha256": "034d3da88dc7d8ed455d45890b97268e96b4aa3fd9ebd7945bcb02fb619abd16",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9615384615384616,
+        "control": 0.4545625942684766,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=110",
+      "verified_utc": "2026-10-26T21:15:15.816581+00:00"
+    },
+    "43": {
+      "sha256": "19ce96c7cd542d66710443c0321af1852509d85749416fbee93472e4e43bc5b0",
+      "bytes": 13933807,
+      "etag": "\"72a6d8eb378287895a36c0006f6d7394\"",
+      "seconds": 870.478313,
+      "bitrate": 128000,
+      "timing_sha256": "b366b1dbe60edc388ae40f9aa3e7f554196a0d4a23b46458f3a51c50768c4017",
+      "timing_bytes": 22231,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.4644723092998955,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=110",
+      "verified_utc": "2026-10-26T21:15:18.596720+00:00"
+    },
+    "44": {
+      "sha256": "ac842b45af5e422218b4714d2faf9f340a3e905b30c41af79a260a2e0d7ca9e0",
+      "bytes": 5920693,
+      "etag": "\"2035422e5fa7d14cdd4f6dc132f09cff\"",
+      "seconds": 369.658756,
+      "bitrate": 128000,
+      "timing_sha256": "0cffb64eeddd04da55144b9526f97ff41f6b82f7636b7117528586ef73d1ffd0",
+      "timing_bytes": 14229,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.6119177253478524,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=110",
+      "verified_utc": "2026-10-26T21:15:20.315400+00:00"
+    },
+    "45": {
+      "sha256": "ae773cf931556bf09bb28b1d9518bca475d7ca2b3c57f645316c5da88c9f757b",
+      "bytes": 8071512,
+      "etag": "\"bc956d4f2f3288330b83a968355c6abd\"",
+      "seconds": 504.084878,
+      "bitrate": 128000,
+      "timing_sha256": "03ce3160dfb3353286a5af15ac9adc915b689a110a13f902a075b5b4d8d26c35",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.48988095238095236,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=110",
+      "verified_utc": "2026-10-26T21:15:22.278811+00:00"
+    },
+    "46": {
+      "sha256": "c94755626997e300905b15a7a1431036305d3c60bc3634c4070519bf127a3a6b",
+      "bytes": 10403304,
+      "etag": "\"d9a8ed593b922629b69fa1ebdab60a82\"",
+      "seconds": 649.822,
+      "bitrate": 128000,
+      "timing_sha256": "fc0dd6c074c8a1022c73ab5254d7992d29c7161e7a6b28a1666b803914972c66",
+      "timing_bytes": 8682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.3235294117647059,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=110",
+      "verified_utc": "2026-10-26T21:15:24.586558+00:00"
+    },
+    "47": {
+      "sha256": "bc26e1f96d2c1dfb0c0bd506a59ad31dae1480805f8c79b3c63962ec5035a2e2",
+      "bytes": 9113900,
+      "etag": "\"a849fe371960d6e1aa48a81e8397659e\"",
+      "seconds": 569.234256,
+      "bitrate": 128000,
+      "timing_sha256": "bb5faf226dbd19972ebf64bb6e38caf3f81879603b10ff61a3a617f48139262f",
+      "timing_bytes": 9528,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.3310810810810811,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=110",
+      "verified_utc": "2026-10-26T21:15:26.700834+00:00"
+    },
+    "48": {
+      "sha256": "cdb8f57458b57246eb0114afa6a79cc9aa7110094550c0834bc8cb0fcf1a4906",
+      "bytes": 9622137,
+      "etag": "\"4980bfc3064adfe971143ac1172f126d\"",
+      "seconds": 600.999125,
+      "bitrate": 128000,
+      "timing_sha256": "30c8a88cf70d56c86b91d349a0c91636cc49181ae97c23b361b9c60ec340993d",
+      "timing_bytes": 7249,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.28009259259259256,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=110",
+      "verified_utc": "2026-10-26T21:15:29.006557+00:00"
+    },
+    "49": {
+      "sha256": "6a542e1bf7e2e9a4d8e49710fd32531c18033eb87c633c4d4e55c78321f42734",
+      "bytes": 6057367,
+      "etag": "\"f8fbc64e8bb4a2aaa97ac816b0b4a8f1\"",
+      "seconds": 378.200813,
+      "bitrate": 128000,
+      "timing_sha256": "2f68afa0c580577f8dd68b1f93bc46dd2534aa522dd271321199057a1f8f8c10",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.29411764705882354,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=110",
+      "verified_utc": "2026-10-26T21:15:30.701304+00:00"
+    },
+    "50": {
+      "sha256": "b19a7debe21b84b595bf80fbf946dbb0181dc25f27aba11e43416dee0691b55e",
+      "bytes": 6092886,
+      "etag": "\"e7cebdbe948fc0c8c26aea02caba1cbb\"",
+      "seconds": 380.421189,
+      "bitrate": 128000,
+      "timing_sha256": "698dcabebd082a08464ee36731a5addb309ee732c0c8f741a3efe46b8ad4ba47",
+      "timing_bytes": 11002,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.3579545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=110",
+      "verified_utc": "2026-10-26T21:15:32.421029+00:00"
+    },
+    "51": {
+      "sha256": "f2203b03cad8e2a9d39ac552ab326ec4781c46b509a8ecef9a635f0a4717307c",
+      "bytes": 6073667,
+      "etag": "\"ae2d5cf519ffbfbae243835da4ad949b\"",
+      "seconds": 379.219567,
+      "bitrate": 128000,
+      "timing_sha256": "61a7cce795a481d07199a6ee11410820e518ec30258cbc07c080f8ddd9bbad6c",
+      "timing_bytes": 14164,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.4227726680816595,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=110",
+      "verified_utc": "2026-10-26T21:15:34.099023+00:00"
+    },
+    "52": {
+      "sha256": "ab4fd1ee640131b7ecc2a3db975ffef56339252468d3313b7828485fda7640b9",
+      "bytes": 5422483,
+      "etag": "\"35596b36397636fb5fe6b968da962e13\"",
+      "seconds": 338.520813,
+      "bitrate": 128000,
+      "timing_sha256": "dbea0b15541de2f2da7fbb2fde8e8f0b77624e24bddcfe7aca0b33dabe486108",
+      "timing_bytes": 11765,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9791666666666666,
+        "control": 0.3603723404255319,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=110",
+      "verified_utc": "2026-10-26T21:15:35.881510+00:00"
+    },
+    "53": {
+      "sha256": "b6a30dea301b5ef423900fb6e917e85b9a59a2500594879987ac7b658a8b212a",
+      "bytes": 5845876,
+      "etag": "\"c1244751585a2a84505b5351bb440886\"",
+      "seconds": 364.982813,
+      "bitrate": 128000,
+      "timing_sha256": "3dfa34490fe010a0bb76d24753a6fb2464127398091ee5c71d609775dc1cc6cb",
+      "timing_bytes": 14469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.8032786885245902,
+        "control": 0.36898907103825135,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=110",
+      "verified_utc": "2026-10-26T21:15:37.630227+00:00"
+    },
+    "54": {
+      "sha256": "098e0850d1f7a333957f12453827e09f13180ed043a8c9a492c40aff9a56bfbe",
+      "bytes": 6181498,
+      "etag": "\"77b19445a1fef1b34babaf2ffce8ba02\"",
+      "seconds": 385.959125,
+      "bitrate": 128000,
+      "timing_sha256": "7a7224fdf7161d046813b7fcb55f4bb521b8437af0e886d6e555ca4fb1ba2f18",
+      "timing_bytes": 13129,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.37264150943396224,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=110",
+      "verified_utc": "2026-10-26T21:15:39.321772+00:00"
+    },
+    "55": {
+      "sha256": "55fe9d1cde393e2e0cfc570c63a4c7078fd400386e6e22e896741cd4da36f898",
+      "bytes": 7496817,
+      "etag": "\"ef9fa9d8c07a59315814b46bb4dff4f3\"",
+      "seconds": 468.1665,
+      "bitrate": 128000,
+      "timing_sha256": "950a4509339f1b1208ca79dafcedffa3c69b19582656d6174b3cfdce58db48fe",
+      "timing_bytes": 18271,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.6054898610161767,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=110",
+      "verified_utc": "2026-10-26T21:15:41.289723+00:00"
+    },
+    "56": {
+      "sha256": "7690bfdc968b865a9183391e9e86ccaf14db82b0a3324799ba7370d8551878d6",
+      "bytes": 7728367,
+      "etag": "\"3382057188ac344e6140163a396f4059\"",
+      "seconds": 482.638313,
+      "bitrate": 128000,
+      "timing_sha256": "4c1ce729c7393904ba66217b9c7bc6898f7731e74f109e4c6ac1bf3ef1668bae",
+      "timing_bytes": 22463,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9263157894736842,
+        "control": 0.45282754759238525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=110",
+      "verified_utc": "2026-10-26T21:15:43.361924+00:00"
+    },
+    "57": {
+      "sha256": "d0e840fb402e8e0a4932e5d4dff29e87d3dc7474efcf13d2e7efd3dc53536b21",
+      "bytes": 9439490,
+      "etag": "\"765ed675f8b14eecfe62cedd90064878\"",
+      "seconds": 589.583625,
+      "bitrate": 128000,
+      "timing_sha256": "6877f4a2def05721a186a518cb877bebb34a13101a89bc83bdc62228b153863f",
+      "timing_bytes": 7257,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.2767857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=110",
+      "verified_utc": "2026-10-26T21:15:46.818613+00:00"
+    },
+    "58": {
+      "sha256": "7d851abcb70aa351210cb6a8b531f13b1478ba39c19f62ea7d3b41346a3891bc",
+      "bytes": 8327305,
+      "etag": "\"1bce27cc81ef85325e42f278c53e9f4b\"",
+      "seconds": 520.071813,
+      "bitrate": 128000,
+      "timing_sha256": "a132a7fedb10e049a71c674017ad1672ffa302a070eb6a9a1fc1a1df8e246bb2",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.40476190476190477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=110",
+      "verified_utc": "2026-10-26T21:15:49.444223+00:00"
+    },
+    "59": {
+      "sha256": "11331a47cac63fc7e04ef6942d3544ed426cd428448fe3d8a790d52bfead7aa8",
+      "bytes": 7507683,
+      "etag": "\"64841d2eeddabb9b9fb64a0681f1e8a1\"",
+      "seconds": 468.845689,
+      "bitrate": 128000,
+      "timing_sha256": "2e328b0e19d192868ee793cad527c52fccab8ad227a20a27337778bfd66e2c68",
+      "timing_bytes": 6004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.43478260869565216,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=110",
+      "verified_utc": "2026-10-26T21:15:51.847164+00:00"
+    },
+    "60": {
+      "sha256": "37efb2dc408155d1fa2ca77fbf62b42a80068f25cdf209fa433b9b8d7e9c3054",
+      "bytes": 6465716,
+      "etag": "\"23f9912d3c0b36ba82022238cfd347d9\"",
+      "seconds": 403.722438,
+      "bitrate": 128000,
+      "timing_sha256": "cf444950920c72819f69cb58b483b8826e32bf46679f7e92f14fb592e1d333d8",
+      "timing_bytes": 3181,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=110",
+      "verified_utc": "2026-10-26T21:15:54.141272+00:00"
+    },
+    "61": {
+      "sha256": "d9cd916db33b40c80fef88c6d82c9d90e5c1f379e6a88a9e612b57762eb8e0f1",
+      "bytes": 4032351,
+      "etag": "\"0b3e4e5bcbe5371884ba8eb6dd4b676a\"",
+      "seconds": 251.6375,
+      "bitrate": 128000,
+      "timing_sha256": "55b23ef04a9ceb86e6f7f3297fb6dd2196b1b426a41adfd94ecb5ff0a28fc1dc",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.5192307692307693,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=110",
+      "verified_utc": "2026-10-26T21:15:55.760398+00:00"
+    },
+    "62": {
+      "sha256": "fd35b3a26361b6b5dbca5be97a7d621578a98df18948f3a4d47ab24cf5576a1c",
+      "bytes": 2896341,
+      "etag": "\"5e94635bfecb8d6becb64d136793022c\"",
+      "seconds": 180.636689,
+      "bitrate": 128000,
+      "timing_sha256": "cff5ddbcbef99bfc1f33e3a3157c11b67d44b9d0a35f43c59a59c927fdd257ff",
+      "timing_bytes": 2725,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.4,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=110",
+      "verified_utc": "2026-10-26T21:15:57.119150+00:00"
+    },
+    "63": {
+      "sha256": "63721406985ba932b7ed277a93b63072de194d0cc3cf0c8f764161db7f570412",
+      "bytes": 3424644,
+      "etag": "\"99c30b9d6514255edd26d473c8356b58\"",
+      "seconds": 213.6555,
+      "bitrate": 128000,
+      "timing_sha256": "86bebd350d8bfee71ba9085be3b495529d63f4309668dfe7131a2b3d757b906b",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=110",
+      "verified_utc": "2026-10-26T21:15:58.510779+00:00"
+    },
+    "64": {
+      "sha256": "e68c88502259469fe60b46f9df1c97e17320960b2ed1fbed7c78f287c2309cd5",
+      "bytes": 4410190,
+      "etag": "\"1fe5ea6e3535d6df49e1aaada9903730\"",
+      "seconds": 275.252189,
+      "bitrate": 128000,
+      "timing_sha256": "a36a20241be4f68eaa9311bfddbb0933df311db1e905cdca6a6cf79c473d3c11",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.4641544117647059,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=110",
+      "verified_utc": "2026-10-26T21:16:00.164141+00:00"
+    },
+    "65": {
+      "sha256": "c9ad4d93d8e6796bf8413a8c4b06c774c4d884fe7a1dcc42967a80ffcce28019",
+      "bytes": 5479327,
+      "etag": "\"95022209908abef851a6e33110692d00\"",
+      "seconds": 342.073438,
+      "bitrate": 128000,
+      "timing_sha256": "e904dce32c24e258d5ed9314da8bd4e26acaab3787c2749ba0e8db422e931e2e",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.4772727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=110",
+      "verified_utc": "2026-10-26T21:16:01.930180+00:00"
+    },
+    "66": {
+      "sha256": "0508987ddcafd4352bdfa278a50ecd9f7e805451ab50ac1ad15fac7361a6e338",
+      "bytes": 5197624,
+      "etag": "\"9a4012e9279928da08c38506f34d1b97\"",
+      "seconds": 324.466938,
+      "bitrate": 128000,
+      "timing_sha256": "0086e9ecc2733a8cab95d008b295b04e95e8d93e436f8bebce704466cfb9cb9d",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.38636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=110",
+      "verified_utc": "2026-10-26T21:16:03.764522+00:00"
+    },
+    "67": {
+      "sha256": "cc8e39a7f9aec43f44ad9083cb712dc7c0322c7bdddb6a7339200a433fe8ee28",
+      "bytes": 5058859,
+      "etag": "\"76ba1a72c427147cab7a939bc3ecf038\"",
+      "seconds": 315.794256,
+      "bitrate": 128000,
+      "timing_sha256": "d98a6515877ad2287eefee6ff525f3387f5f725850bf589de143a013445ca451",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.4827586206896552,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=110",
+      "verified_utc": "2026-10-26T21:16:05.833129+00:00"
+    },
+    "68": {
+      "sha256": "e84f541acc281433365dadba6a73d708709be87643d8056005397a9a30f562f9",
+      "bytes": 4891258,
+      "etag": "\"88e40273f80c27bbe39ac9b4e34b869b\"",
+      "seconds": 305.319125,
+      "bitrate": 128000,
+      "timing_sha256": "62560d2362e2b407a9100c192556bbf96c26429781cf3adf7c6438322747b43f",
+      "timing_bytes": 12257,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.5173529411764706,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=110",
+      "verified_utc": "2026-10-26T21:16:07.416836+00:00"
+    },
+    "69": {
+      "sha256": "9cac40eaf6012d914ea93f1fe38f421135a86f39b8b5071d0bfeb908745d01f6",
+      "bytes": 4329940,
+      "etag": "\"c311f7b519224f1f18671fa475fb6adf\"",
+      "seconds": 270.236689,
+      "bitrate": 128000,
+      "timing_sha256": "a3c3e51f0146acdd5982cf164449b48114a74bb38305be040bae5f174f20fcde",
+      "timing_bytes": 12068,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.5870588235294117,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=110",
+      "verified_utc": "2026-10-26T21:16:08.898736+00:00"
+    },
+    "70": {
+      "sha256": "6f47a8933d78d097e4514e7aba2c18c806e3a37ac5dc344dbd56761856332187",
+      "bytes": 3961719,
+      "etag": "\"f0093653a9ce32bdf4a83735a1162dff\"",
+      "seconds": 247.222813,
+      "bitrate": 128000,
+      "timing_sha256": "4267e5b1fe69566f2761f8b8ae8e7d10bb79c3e3feebd7edeab7692e27860383",
+      "timing_bytes": 10295,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.8837209302325582,
+        "control": 0.48255813953488375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=110",
+      "verified_utc": "2026-10-26T21:16:10.396364+00:00"
+    },
+    "71": {
+      "sha256": "0c9fa4f2ecd76c015bf95a2511ef5c8c00dc8b03f90addab4730aca548912987",
+      "bytes": 4014376,
+      "etag": "\"413627f64eb449866804f9419aceec0e\"",
+      "seconds": 250.514256,
+      "bitrate": 128000,
+      "timing_sha256": "db28a7092483818218562d3d24e8a29a203573b044ddeebba9ad7e4d84f02e5e",
+      "timing_bytes": 6819,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.38888888888888884,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=110",
+      "verified_utc": "2026-10-26T21:16:11.802418+00:00"
+    },
+    "72": {
+      "sha256": "a2c5f8a124909d974a2ae1a791e6f5885109e427573cfc25661eaf75e22370ea",
+      "bytes": 4703176,
+      "etag": "\"6d5149d2fb6f5da4f5274ded463f9341\"",
+      "seconds": 293.564067,
+      "bitrate": 128000,
+      "timing_sha256": "709198e2deea65656b4cc92c1f1a5dac19af5b9edecb9089480305d1ceee6490",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.3796296296296296,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=110",
+      "verified_utc": "2026-10-26T21:16:13.509340+00:00"
+    },
+    "73": {
+      "sha256": "b505da88cbdd285784ee7e64c1043d73a17724027eafd5c281663b70f85c01ae",
+      "bytes": 3455573,
+      "etag": "\"ae17b74183b6a07e9ad41ad185401d5f\"",
+      "seconds": 215.588567,
+      "bitrate": 128000,
+      "timing_sha256": "5582419d4f2c15dbef2f934b48b35f232c4ea0bef430ec3d95ef86f7be253f2f",
+      "timing_bytes": 4754,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.5197368421052632,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=110",
+      "verified_utc": "2026-10-26T21:16:14.978114+00:00"
+    },
+    "74": {
+      "sha256": "c69893d529d7acd5a6614fc12199140ed63b4281452c97a022457ab73087ceba",
+      "bytes": 4539343,
+      "etag": "\"bbf4cb1890fa7f0fcaaa37b767582164\"",
+      "seconds": 283.324067,
+      "bitrate": 128000,
+      "timing_sha256": "f04e0d4372eec9af6921c4c4777a39ec0343b21c882f3b21d40aef172bf0ac5f",
+      "timing_bytes": 12717,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9636363636363636,
+        "control": 0.5845959595959596,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=110",
+      "verified_utc": "2026-10-26T21:16:16.823780+00:00"
+    },
+    "75": {
+      "sha256": "485f80d488189501d72668d6f51b94a9da193aace11cfb8ba2827d86d301c622",
+      "bytes": 3002085,
+      "etag": "\"90da0f34fd843947ce2423d5598b21fe\"",
+      "seconds": 187.245689,
+      "bitrate": 128000,
+      "timing_sha256": "eaa4aa1394e3de1941091398071eb4190eb2aa5e66b7af03779dd5d8eb8e3089",
+      "timing_bytes": 9268,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.5167004048582996,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=110",
+      "verified_utc": "2026-10-26T21:16:18.436231+00:00"
+    },
+    "76": {
+      "sha256": "0d4449ef4f3704f15547c5c7aa7d1293dd1d2e47f1eeacabaf490550d333f53b",
+      "bytes": 4997420,
+      "etag": "\"497e2fa92ef31f28b6519dbaefc62034\"",
+      "seconds": 311.954256,
+      "bitrate": 128000,
+      "timing_sha256": "4e34ad07177433e24baa77bde615a7dbaef9db2a132c47c73b88bff18c945148",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9666666666666667,
+        "control": 0.4,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=110",
+      "verified_utc": "2026-10-26T21:16:20.534542+00:00"
+    },
+    "77": {
+      "sha256": "922e4786480b42129aaeef047611dfbbed34faa468964e86f2f1844419137755",
+      "bytes": 3596842,
+      "etag": "\"e4948488cd338e04fdba85330cf14a19\"",
+      "seconds": 224.417938,
+      "bitrate": 128000,
+      "timing_sha256": "ccef4da0a60f69958711d6c77d7fc5e63b78c4d229ffe2cafa97eb6ca7a0a5ee",
+      "timing_bytes": 11560,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9591836734693877,
+        "control": 0.5632870169344333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=110",
+      "verified_utc": "2026-10-26T21:16:22.015411+00:00"
+    },
+    "78": {
+      "sha256": "bd3aaf956e6cc813183083f697e3f144278185d20a584f8cbdb486cfb7f9e46f",
+      "bytes": 3285877,
+      "etag": "\"f95ace31a27ba0ca9a70091b36562caf\"",
+      "seconds": 204.982813,
+      "bitrate": 128000,
+      "timing_sha256": "4433b446c0ce4b02f24db06e07d6a552d19b1a1125f2f7304132d249dbeff9d7",
+      "timing_bytes": 9358,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9743589743589743,
+        "control": 0.6282051282051282,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=110",
+      "verified_utc": "2026-10-26T21:16:23.472000+00:00"
+    },
+    "79": {
+      "sha256": "3f4c80437697777d60aaf50a803dde0d772704302e0b9d285e592442e48c2e64",
+      "bytes": 3066869,
+      "etag": "\"2e953673b07453d81ba98f374e0327ed\"",
+      "seconds": 191.294689,
+      "bitrate": 128000,
+      "timing_sha256": "6e85d5ac219c300b00730dd3d2701fb1afb36a636b239a5d73fe6a4d8ef934f4",
+      "timing_bytes": 10571,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9333333333333333,
+        "control": 0.5866161616161616,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=110",
+      "verified_utc": "2026-10-26T21:16:24.792060+00:00"
+    },
+    "80": {
+      "sha256": "5425c36a682be9e0bc58461c530a611acec90bf41964473861950c1695c83c43",
+      "bytes": 2482140,
+      "etag": "\"c369f6c14e6037eb8f1e84c664af9de6\"",
+      "seconds": 154.749378,
+      "bitrate": 128000,
+      "timing_sha256": "a44d452106262a51429520ca0ef7a97517425e2f785f3243617383ee98777fd0",
+      "timing_bytes": 9562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.975609756097561,
+        "control": 0.576829268292683,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=110",
+      "verified_utc": "2026-10-26T21:16:26.077698+00:00"
+    },
+    "81": {
+      "sha256": "b60d829a3d2a340f210d5fa517858c9f5f626f7ffd80147d7ada8be6c2f891c8",
+      "bytes": 1781643,
+      "etag": "\"4fe41f9495b5544096cbf58c77860cec\"",
+      "seconds": 110.968125,
+      "bitrate": 128000,
+      "timing_sha256": "742f6e3dc57392efea99c7d539617435ae07139f76af1dd5f1e5ad31e9d57cb2",
+      "timing_bytes": 6647,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.6062525437525438,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=110",
+      "verified_utc": "2026-10-26T21:16:27.242073+00:00"
+    },
+    "82": {
+      "sha256": "173591524fb227aaf794e1bfc4c279b78adb74cd2efd9afe9c88312ca185b69e",
+      "bytes": 1474444,
+      "etag": "\"18378fa7dd1ae1571fbf089751763c4a\"",
+      "seconds": 91.768125,
+      "bitrate": 128000,
+      "timing_sha256": "a64a235f50817da8f4d177c52ed4c21255ce5bc37b23fc4a680e0069d4dfb8cc",
+      "timing_bytes": 4456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.5220588235294118,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=110",
+      "verified_utc": "2026-10-26T21:16:28.278555+00:00"
+    },
+    "83": {
+      "sha256": "f7732afd3843e06611fdcd06ad247a1f36dbbea48922b22e3b4f4761c777d859",
+      "bytes": 3183064,
+      "etag": "\"f6a467e53b5bd7b932dbbeddcb7ed52b\"",
+      "seconds": 198.556689,
+      "bitrate": 128000,
+      "timing_sha256": "5959800af4fef1140bd94e8b3296fd41c00ccc0501f859fec28c80b8004aecc7",
+      "timing_bytes": 8273,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.47247899159663864,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=110",
+      "verified_utc": "2026-10-26T21:16:29.692052+00:00"
+    },
+    "84": {
+      "sha256": "ea9c27a3f03d0ba4c1fa365349622670b82456db9261a45a69f3bee65c9ce2cc",
+      "bytes": 1961786,
+      "etag": "\"5697ceedc9d924ee5873b7b8fcecaa9b\"",
+      "seconds": 122.226938,
+      "bitrate": 128000,
+      "timing_sha256": "03a565751d3dc8743ccb06122019397a440de6ba284db5a9995d759e3365093e",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.6413043478260869,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=110",
+      "verified_utc": "2026-10-26T21:16:30.845050+00:00"
+    },
+    "85": {
+      "sha256": "58f6b5f286d13bc0c592b9da17ca6c8d34fab1c2956510807ec84de2205fcbe8",
+      "bytes": 2026984,
+      "etag": "\"417189361a6ec34ea2a2f7f0ac10d508\"",
+      "seconds": 126.302,
+      "bitrate": 128000,
+      "timing_sha256": "1ce8ea2055f3b7d523d47572fd8e0fe474fd501770c6333ccb799f87cc68337d",
+      "timing_bytes": 5163,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.9523809523809523,
+        "control": 0.5922619047619048,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=110",
+      "verified_utc": "2026-10-26T21:16:32.142514+00:00"
+    },
+    "86": {
+      "sha256": "84964b4ae729fb27cb210c31d2fbb56e8c4ad1754cfd4b345aaf902fee979c5e",
+      "bytes": 1042272,
+      "etag": "\"6e4e25f169b0e34225b4598ce70db9ad\"",
+      "seconds": 64.7575,
+      "bitrate": 128000,
+      "timing_sha256": "9b157ef463a31f2641860764d5bc3282fb740794fa04d6f583cabae3b7b38b49",
+      "timing_bytes": 3847,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.75,
+        "control": 0.4977678571428571,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=110",
+      "verified_utc": "2026-10-26T21:16:33.221863+00:00"
+    },
+    "87": {
+      "sha256": "8b7afa07c99a704c082ca1660f3540abad91e5bec8de1ca98c03ee052a4a5333",
+      "bytes": 1127953,
+      "etag": "\"aa95476acf40ad467276413bc95d1346\"",
+      "seconds": 70.112625,
+      "bitrate": 128000,
+      "timing_sha256": "d5715f07831f7741c1cb58f256a420c4c4f086717864cfa33d0267f88ff3fb11",
+      "timing_bytes": 4226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7777777777777778,
+        "control": 0.49183006535947715,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=110",
+      "verified_utc": "2026-10-26T21:16:34.244005+00:00"
+    },
+    "88": {
+      "sha256": "e9f7a6f499fcb8f440144efbc12b38d5c89758f1d2b1f0cd1c7765b8ab5327ff",
+      "bytes": 1562218,
+      "etag": "\"4d07b856d70fe1cfe7ab2ccdd266d10f\"",
+      "seconds": 97.253878,
+      "bitrate": 128000,
+      "timing_sha256": "1a2c63e1c40f9bef20698c08577532ddee3613e8ed05ff3d22bbd4437dd78725",
+      "timing_bytes": 5939,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.92,
+        "control": 0.5975,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=110",
+      "verified_utc": "2026-10-26T21:16:35.493403+00:00"
+    },
+    "89": {
+      "sha256": "05a54cdca85424c57a5fc08cb2907fa157f3dc3e02e33d6a9c427e69028c1e14",
+      "bytes": 2401475,
+      "etag": "\"7e64956f78b1487c35830b84f17f4f88\"",
+      "seconds": 149.707756,
+      "bitrate": 128000,
+      "timing_sha256": "62dc0dfbbe85e6b5b9893d2fe0c9ba35c29a3eee077d898c052f82967354160a",
+      "timing_bytes": 7027,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9310344827586207,
+        "control": 0.6261701261701261,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=110",
+      "verified_utc": "2026-10-26T21:16:36.861536+00:00"
+    },
+    "90": {
+      "sha256": "a2540e8d82e97183cfc69ffc12bc225c45d1d9428c61b80cc8fd6218a76a53e3",
+      "bytes": 1343203,
+      "etag": "\"503612376531dc2e4245334d00f39fae\"",
+      "seconds": 83.565689,
+      "bitrate": 128000,
+      "timing_sha256": "be50d89a05bcd3026bd20331180e1952fdc30fb54781609f1377b25d66a574e0",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8947368421052632,
+        "control": 0.5321637426900585,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=110",
+      "verified_utc": "2026-10-26T21:16:37.987483+00:00"
+    },
+    "91": {
+      "sha256": "5c67e577cfb80d68e580b0223c5c0fc03eb0c3407a20e10e32fe5383c6efbec2",
+      "bytes": 1067769,
+      "etag": "\"d891f877793b78d33891db2d94cd50e9\"",
+      "seconds": 66.351,
+      "bitrate": 128000,
+      "timing_sha256": "3c7cc97178ac4c0907a08075e089e0305a22d8017e570f686dfa6ac7524a937e",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.8571428571428571,
+        "control": 0.6233974358974359,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=110",
+      "verified_utc": "2026-10-26T21:16:39.013234+00:00"
+    },
+    "92": {
+      "sha256": "ae9f76bff53b2176aa5a1d3baae83a7fd26a63854a7fa7078e98a96ed3f4bd60",
+      "bytes": 1223248,
+      "etag": "\"b3c5e09f15e3aa24335677e297bf5b30\"",
+      "seconds": 76.068567,
+      "bitrate": 128000,
+      "timing_sha256": "0cca3b9bf6bf2db045659a30f5cffddd81017993306f79bda24f271d727d2375",
+      "timing_bytes": 4700,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.9,
+        "control": 0.6644736842105263,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=110",
+      "verified_utc": "2026-10-26T21:16:40.110679+00:00"
+    },
+    "93": {
+      "sha256": "df0d4d020aac75331fdb22a101857aa9a9d94cc65a1a5b1efb6c2fb65a45538a",
+      "bytes": 743013,
+      "etag": "\"4b88c46c4133f606cb31ffa5c0c5a494\"",
+      "seconds": 46.053878,
+      "bitrate": 128000,
+      "timing_sha256": "a0b28a53029d10167e03c89400f5e34d2cd2bebf02f5e70f6fede3901b9051d5",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.5173611111111112,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=110",
+      "verified_utc": "2026-10-26T21:16:41.145458+00:00"
+    },
+    "94": {
+      "sha256": "92dfae6836ed2b457060ab3ec6e48089d4d583e0db01f918dc5059307baceb96",
+      "bytes": 488477,
+      "etag": "\"ff45b089cffe9b8e16f1e3b365bcbe69\"",
+      "seconds": 30.145256,
+      "bitrate": 128000,
+      "timing_sha256": "be954ae284304718cea1e1e1e0d83237365343547f509c79e42d57aee9004deb",
+      "timing_bytes": 1691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6476190476190476,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=110",
+      "verified_utc": "2026-10-26T21:16:42.271015+00:00"
+    },
+    "95": {
+      "sha256": "567911acf642e43165da8f4b50ccc41c33ab59904507a369caf35cb1e79a845d",
+      "bytes": 678228,
+      "etag": "\"1cf3eae9ade23ceffccaa6fee14319f2\"",
+      "seconds": 42.004878,
+      "bitrate": 128000,
+      "timing_sha256": "11244d6f9d55f3921cd4aab2edf9b097a89cbbdcd945d84677e5cd540bafb04b",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.6369047619047619,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=110",
+      "verified_utc": "2026-10-26T21:16:43.432495+00:00"
+    },
+    "96": {
+      "sha256": "ea512990015c624c416805ecea620f313d688cccc79b7c5f99ef5c5fa5c08b55",
+      "bytes": 1155539,
+      "etag": "\"c81bceeb5fbca84203100e3d015555cb\"",
+      "seconds": 71.836689,
+      "bitrate": 128000,
+      "timing_sha256": "ebd83169460fa23df296a577d5edf6a1a70fdf7d3c92972bbe483dda03e902ae",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.6326593137254902,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=110",
+      "verified_utc": "2026-10-26T21:16:44.704640+00:00"
+    },
+    "97": {
+      "sha256": "4ad9436d08d5fdd4a83f54c1cbd9d447ed8819301565f5a12ed148eb4b9719a5",
+      "bytes": 602996,
+      "etag": "\"0784ee87b9ba93b248c2a5109ee688c3\"",
+      "seconds": 37.302813,
+      "bitrate": 128000,
+      "timing_sha256": "eb790c930673c5e63cbeb5674cd9a827989473d2c149603a9215288dff4f8935",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=110",
+      "verified_utc": "2026-10-26T21:16:45.751588+00:00"
+    },
+    "98": {
+      "sha256": "931304d571fef1fd0e0c261c5097d7f129a5ec338c06e088e9bc3f3cbbf516be",
+      "bytes": 1613208,
+      "etag": "\"b3f83e148a9af0433c9e0f2ff0333c85\"",
+      "seconds": 100.440813,
+      "bitrate": 128000,
+      "timing_sha256": "ae7e12fe777bb1a5bb5788c20530e9a99bffdfb17f1ecf87c0f204d637c61ad9",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.42857142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=110",
+      "verified_utc": "2026-10-26T21:16:46.940326+00:00"
+    },
+    "99": {
+      "sha256": "77dc42c5f04b518569915d65816ba114af9f1b2f83d1574fbf86c8d424ffefda",
+      "bytes": 687846,
+      "etag": "\"681b8f1fb7f8b3bd3c34217a3d147b0e\"",
+      "seconds": 42.605689,
+      "bitrate": 128000,
+      "timing_sha256": "357e4de4e4a927de5e0dcbd3e3f3eea9fc10dce0a5f23bc9586c319e828de186",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.4583333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=110",
+      "verified_utc": "2026-10-26T21:16:47.983499+00:00"
+    },
+    "100": {
+      "sha256": "e1c53caebf41d86e9b5b37f976e447747ead17e55a19d5df2369de519ff35e42",
+      "bytes": 744687,
+      "etag": "\"b639f011c2d65edafb911684a620cdb5\"",
+      "seconds": 46.158313,
+      "bitrate": 128000,
+      "timing_sha256": "30dbf9f550f0f3a7aa813d24893dfc9a29d0aa958180cbb267e768c736cd5246",
+      "timing_bytes": 2411,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.59375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=110",
+      "verified_utc": "2026-10-26T21:16:49.036233+00:00"
+    },
+    "101": {
+      "sha256": "be61e980c26f7ab2ecbbef6314eba4be63d735a38004bd65c6aac9f8df274646",
+      "bytes": 654408,
+      "etag": "\"195e4f1c70d74e4befc38a56ef262e6f\"",
+      "seconds": 40.515878,
+      "bitrate": 128000,
+      "timing_sha256": "630ef8ec0c43661db7f68f071a3ab4c77eb6a2ea9d51d6343f42110d6cda4a92",
+      "timing_bytes": 2520,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.5277777777777778,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=110",
+      "verified_utc": "2026-10-26T21:16:50.200443+00:00"
+    },
+    "102": {
+      "sha256": "a533470a9657ed633966bce4c7e679d27b362b3d4b6a51168b61e9b965f4276a",
+      "bytes": 571653,
+      "etag": "\"6109c424e1b4b2f41d7cf1bbec10fae0\"",
+      "seconds": 35.343625,
+      "bitrate": 128000,
+      "timing_sha256": "e1e08c914e07d554fc0fcb1e5b9430e64483803450c9a7325850b9ed456b1a59",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.4654761904761905,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=110",
+      "verified_utc": "2026-10-26T21:16:51.294117+00:00"
+    },
+    "103": {
+      "sha256": "77ade886c2a18ba850699f584bb5dc668fa0c7b127ab0d438e397b58a710d8d1",
+      "bytes": 296632,
+      "etag": "\"3fdf2451ccffa43c1193dafd5fbc4ba2\"",
+      "seconds": 18.155067,
+      "bitrate": 128000,
+      "timing_sha256": "1b5ee9a6617ea19328e5b68002849800495044b4b36eb0b517f3e717b27419a3",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=110",
+      "verified_utc": "2026-10-26T21:16:52.310650+00:00"
+    },
+    "104": {
+      "sha256": "581dd4873503e524b4632569b4caa2e0a19abaac3b2401eda6b6e74bd928ecba",
+      "bytes": 605089,
+      "etag": "\"e68b81fa3d09fa508173d7d819f0ca35\"",
+      "seconds": 37.433438,
+      "bitrate": 128000,
+      "timing_sha256": "f5eb595c88122bb4224dac00f1c575d08a687af8acb1cbb1e5048aef992220f3",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.4568452380952381,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=110",
+      "verified_utc": "2026-10-26T21:16:53.419990+00:00"
+    },
+    "105": {
+      "sha256": "288b9c808d5ce114ae66b926c34538b4103e6b4e27a170fc2f2f801cbe305212",
+      "bytes": 443753,
+      "etag": "\"75fe52089f390eeb66ee5ef9a065d733\"",
+      "seconds": 27.350189,
+      "bitrate": 128000,
+      "timing_sha256": "fe173fc8b2320cf3fd0104a3616877d65193a23470a52d19f0c7edd50724519e",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.7708333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=110",
+      "verified_utc": "2026-10-26T21:16:54.410010+00:00"
+    },
+    "106": {
+      "sha256": "4730c5272f4c8b99d17e1611b0c47e4faf04a16f0d56a52c2647f3902ee54a55",
+      "bytes": 414915,
+      "etag": "\"e35c3f8aa30ceedf25e54502a2c6d3ec\"",
+      "seconds": 25.547756,
+      "bitrate": 128000,
+      "timing_sha256": "398782b7c4bb2644570ab26d654eff5bb0bc2de9573c6b01572430a03e1fe542",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=110",
+      "verified_utc": "2026-10-26T21:16:55.425142+00:00"
+    },
+    "107": {
+      "sha256": "87d180cd40024549f805207f0fe1ec85075da55b33ee4df6106ffe9daed70194",
+      "bytes": 477192,
+      "etag": "\"84927985fe0eb6a5934df44927be4c07\"",
+      "seconds": 29.44,
+      "bitrate": 128000,
+      "timing_sha256": "097df7cf34d31472f5e58801f2d493d90ffac3317236bf49783204cf86358d43",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6,
+        "control": 0.5208333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=110",
+      "verified_utc": "2026-10-26T21:16:56.442424+00:00"
+    },
+    "108": {
+      "sha256": "93346dcc1eab993cbddda1a849b5dfef0ab7ce695477fecb454e9219716192cb",
+      "bytes": 254003,
+      "etag": "\"adf74a0b589288b981a85f910211051a\"",
+      "seconds": 15.490567,
+      "bitrate": 128000,
+      "timing_sha256": "0e646c95d5125953c9dbeb6ab0515fcac61b97ae2fc4c55c1b38f6233543d446",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=110",
+      "verified_utc": "2026-10-26T21:16:57.464465+00:00"
+    },
+    "109": {
+      "sha256": "a6391c32b96f4677c8ac6cca6d7ef87126bd36e521b2f2bea24742f60230841f",
+      "bytes": 497674,
+      "etag": "\"3d8d9793fb8c290409c5345ca943fbfb\"",
+      "seconds": 30.72,
+      "bitrate": 128000,
+      "timing_sha256": "16ab4008ec2c9dbb47f157b9fa31b121300992a658197490504451586193b08e",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.6,
+        "control": 0.3625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=110",
+      "verified_utc": "2026-10-26T21:16:58.520037+00:00"
+    },
+    "110": {
+      "sha256": "9cfb5c2f2f245a18e868d6483f7f584cff395e85c3b3544e71aee9345cb44129",
+      "bytes": 382314,
+      "etag": "\"e80f75f22043517658873058cc43df1e\"",
+      "seconds": 23.510189,
+      "bitrate": 128000,
+      "timing_sha256": "de94de441a80ac8f5011a25f39a06d7a1d8477a9798f64f9ad9ac0b2d2d2c02c",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=110",
+      "verified_utc": "2026-10-26T21:16:59.542913+00:00"
+    },
+    "111": {
+      "sha256": "b1d3711477409a7cfcac6d48fe05b2c9e9223325830a6d8d6e88d565d511c2a2",
+      "bytes": 455040,
+      "etag": "\"a20e3773ff3e881ceb02bb19fc795d4e\"",
+      "seconds": 28.0555,
+      "bitrate": 128000,
+      "timing_sha256": "3b4d9571f73c2100ec40e1116a29186404f888f50043d2b9ce6dd2c9c54b05cb",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=110",
+      "verified_utc": "2026-10-26T21:17:00.609930+00:00"
+    },
+    "112": {
+      "sha256": "90d7b475a743cc0a2e73a08e3174cb6a104ed5998d24cdfb8fabc3817e9934b9",
+      "bytes": 231015,
+      "etag": "\"afc5a460c86719c5d19790f9a26f5276\"",
+      "seconds": 14.053878,
+      "bitrate": 128000,
+      "timing_sha256": "c60b97b21807894c481325257b774957189ca02f867bfc6e113bd7e98ca96de9",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=110",
+      "verified_utc": "2026-10-26T21:17:01.542642+00:00"
+    },
+    "113": {
+      "sha256": "185de44648a6f7bf991babeb26bee5805c14aa52073d0dbca901d2d175b751f5",
+      "bytes": 359327,
+      "etag": "\"c2031af11bbdcfd37c932bd7e0127b18\"",
+      "seconds": 22.073438,
+      "bitrate": 128000,
+      "timing_sha256": "5fcf5c47529494bb7b2c862b520de664b72c4f4f94c71eb85263551c584aef69",
+      "timing_bytes": 1138,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.7291666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=110",
+      "verified_utc": "2026-10-26T21:17:02.483897+00:00"
+    },
+    "114": {
+      "sha256": "de443eaad11d913103e32cde162477be98f1a8bc5ad697716d0b29a7c0c96233",
+      "bytes": 422019,
+      "etag": "\"10512288e4e4507129d0eed36f778d1d\"",
+      "seconds": 25.991813,
+      "bitrate": 128000,
+      "timing_sha256": "a5f7f5ad84841870ae50894b8295ec227b053620287d9fcb6ddbf28caf488c10",
+      "timing_bytes": 1414,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.6,
+        "control": 0.65,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=110",
+      "verified_utc": "2026-10-26T21:17:03.459973+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

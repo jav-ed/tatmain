@@ -1,0 +1,2137 @@
+{
+  "source": {
+    "person_id": 42,
+    "id": "mp3quran.42",
+    "name": "Saleh Al-Habdan",
+    "moshaf_id": 42,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/",
+    "timing_id": 42,
+    "folder": "mp3quran-42"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "4f300a331a51d9e84b63ddf9d499407d92851cd20b2be81fdbe8de4d7dcf2be2",
+      "bytes": 1162346,
+      "etag": "\"08eed1a2ff693a2aea3471febbdbeafb\"",
+      "seconds": 48.143667,
+      "bitrate": 192000,
+      "timing_sha256": "d7b1e9505e7c6cf2d4f68a9a7bea20c9a8a04021bc05c078f0b27f8280af8863",
+      "timing_bytes": 1595,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8333333333333334,
+        "control": 0.675,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=42",
+      "verified_utc": "2026-10-26T22:19:21.196301+00:00"
+    },
+    "2": {
+      "sha256": "1250243a0c72f24a65e98078f76626be0755f8826703eb5f36d1b795c245914d",
+      "bytes": 173605616,
+      "etag": "\"b975abec05cd7913d00d80f5b9080685\"",
+      "seconds": 7233.28,
+      "bitrate": 192000,
+      "timing_sha256": "8aa819d68810120ede0070e344a0f6009ded469773ac0be1bd86af9a82f9287f",
+      "timing_bytes": 72067,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.775438596491228,
+        "control": 0.17456140350877192,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=42",
+      "verified_utc": "2026-10-26T22:19:54.478353+00:00"
+    },
+    "3": {
+      "sha256": "337dc5fbfb0dddf08712638e84372341e1fb697fd3f5552cbf7b30117fac4779",
+      "bytes": 93654623,
+      "etag": "\"93940cbd6daecc2be5cd30c1b9a56a5f\"",
+      "seconds": 3901.988544,
+      "bitrate": 192000,
+      "timing_sha256": "5a8227fa1ccaf960609e18d1b4a3186b30461bb2a4cc66d45ec267532deae204",
+      "timing_bytes": 50214,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9949748743718593,
+        "control": 0.6381909547738693,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=42",
+      "verified_utc": "2026-10-26T22:20:09.309379+00:00"
+    },
+    "4": {
+      "sha256": "4e36a9c54dbd43dbb1f1b6d9c5b24917966772f8b1d8493024ef6c8047b88de5",
+      "bytes": 104489375,
+      "etag": "\"b8cfba41e2dbc71ce24b837693367a83\"",
+      "seconds": 4353.436711,
+      "bitrate": 192000,
+      "timing_sha256": "010a6cbccd28712882e553566c47d24c48b295f31dd8ad96b3c97b784e42143a",
+      "timing_bytes": 44345,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9314285714285714,
+        "control": 0.4185714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=42",
+      "verified_utc": "2026-10-26T22:20:27.790480+00:00"
+    },
+    "5": {
+      "sha256": "c1f4f8d62968b302befc6e331032ab6a6c5e70aeac7c6c0cbd47d2922ff7ead5",
+      "bytes": 75394404,
+      "etag": "\"6352995670d3d659b0587e4629c86c84\"",
+      "seconds": 3141.146089,
+      "bitrate": 192000,
+      "timing_sha256": "f91bd07ff17cf35667337d5b6e6a7ea323a7e463011a82f601c40e2f7a17e75f",
+      "timing_bytes": 30271,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9915966386554622,
+        "control": 0.40336134453781514,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=42",
+      "verified_utc": "2026-10-26T22:20:45.742422+00:00"
+    },
+    "6": {
+      "sha256": "1e4c452f146e59cd092b5d4fc6191f8d10dad27b69bb84f057c8308ad3ba7355",
+      "bytes": 83350256,
+      "etag": "\"818e1dc38e2e7c6b8318ae13616415c2\"",
+      "seconds": 3472.64,
+      "bitrate": 192000,
+      "timing_sha256": "3782a45061996be95b32f27747dcccd8db4950935d1c273a9564426f459c6086",
+      "timing_bytes": 41494,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9878048780487805,
+        "control": 0.42073170731707316,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=42",
+      "verified_utc": "2026-10-26T22:20:58.583301+00:00"
+    },
+    "7": {
+      "sha256": "6a613b99298272e410a588e622886400b9b20c7ea2d08e3b859abd5b01970a43",
+      "bytes": 89876688,
+      "etag": "\"46a9263e76282de8c4d389835eb247c9\"",
+      "seconds": 3744.574667,
+      "bitrate": 192000,
+      "timing_sha256": "28e002d5262ad87ca9cda06ba29a1b8f3be172dd6cb17739b5cd84b4be96d0fa",
+      "timing_bytes": 51395,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9658536585365853,
+        "control": 0.37073170731707317,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=42",
+      "verified_utc": "2026-10-26T22:21:17.757970+00:00"
+    },
+    "8": {
+      "sha256": "c43e772e97bb8d8c3c61048cee54b8d5b872811d18a46d3311634d8b6c16d2b9",
+      "bytes": 33244682,
+      "etag": "\"e003bfc6ea50380f04355962cd66242c\"",
+      "seconds": 1384.907756,
+      "bitrate": 192000,
+      "timing_sha256": "2f85241c41aff70cde32e6c459218c896d8827a0bc0ed46ee437d6cfc556f268",
+      "timing_bytes": 19032,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.46621621621621623,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=42",
+      "verified_utc": "2026-10-26T22:21:32.133125+00:00"
+    },
+    "9": {
+      "sha256": "1012da671fb354097032da80942e6ae0ef2c0114f24ff9d193c93687d912d32c",
+      "bytes": 68239149,
+      "etag": "\"c011f5295382d5e0666e6bee8c344544\"",
+      "seconds": 2843.010589,
+      "bitrate": 192000,
+      "timing_sha256": "2c92ecf0ce0225901f76baf2feb24023d74cddb27b9f985a2266ed287b97b472",
+      "timing_bytes": 32550,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.421875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=42",
+      "verified_utc": "2026-10-26T22:21:50.417079+00:00"
+    },
+    "10": {
+      "sha256": "b754538f73bba80fee96a933e786378ae41b2cb9a5ffd158d2c0ccf011b46ac0",
+      "bytes": 51534358,
+      "etag": "\"19b4cd0187a63174a37da22b46418619\"",
+      "seconds": 2146.977958,
+      "bitrate": 192000,
+      "timing_sha256": "51dd5bce686f92a132d4780912eacb041ac38708a9a06f57ed48d10eabd42237",
+      "timing_bytes": 27244,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.4166666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=42",
+      "verified_utc": "2026-10-26T22:22:06.299242+00:00"
+    },
+    "11": {
+      "sha256": "9cdf60cc3558243d5a5e75d3501406fcf1bce66896c27c1eea7a5d5361a68340",
+      "bytes": 56454569,
+      "etag": "\"671b1e91b95f7f704a428e21c8dec6d7\"",
+      "seconds": 2351.986922,
+      "bitrate": 192000,
+      "timing_sha256": "a18286e7893899edb9b8dda49e467c796a7e219eee54d880e4a7dfedeb237d25",
+      "timing_bytes": 30692,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9836065573770492,
+        "control": 0.4057377049180328,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=42",
+      "verified_utc": "2026-10-26T22:22:18.438149+00:00"
+    },
+    "12": {
+      "sha256": "48caba2ab0e7228ce920061b953e7e1dfc89a9c61ae15cde0158b0c2df9e2236",
+      "bytes": 54597580,
+      "etag": "\"5b526541381f4cbc8ec67f453b7343b5\"",
+      "seconds": 2274.612211,
+      "bitrate": 192000,
+      "timing_sha256": "215130af57484ce37181321a78f5e3934731e52af9ae0b4d70293244cfa05df6",
+      "timing_bytes": 27782,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9818181818181818,
+        "control": 0.4590909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=42",
+      "verified_utc": "2026-10-26T22:22:29.826540+00:00"
+    },
+    "13": {
+      "sha256": "071be23d345e43d4c255b8ae168f77238e18962bc5cb7c350d6a26681a0fd3bf",
+      "bytes": 24318949,
+      "etag": "\"688136d170f7fd73334fb8bc009ca258\"",
+      "seconds": 1013.002422,
+      "bitrate": 192000,
+      "timing_sha256": "b3166f9b9ebc0c00a5d853c878b08358deb7166586576fb305e8f0838797011e",
+      "timing_bytes": 10732,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.4642857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=42",
+      "verified_utc": "2026-10-26T22:22:35.069623+00:00"
+    },
+    "14": {
+      "sha256": "cf6a6eaf03dabebdcda41b3b05c9f3d2f7c6bc43d216678671fb93c26c464948",
+      "bytes": 30215939,
+      "etag": "\"650058fba71b91622ebcc6c7f9809b11\"",
+      "seconds": 1258.710167,
+      "bitrate": 192000,
+      "timing_sha256": "459614f03724f5f176f624f8efebe4c79197e6b5e1ef543c873b3336a47f79e5",
+      "timing_bytes": 13156,
+      "timing_rejected": "Last timing does not fit recording length: gap=84.170s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=42",
+      "verified_utc": "2026-10-26T22:22:40.650397+00:00"
+    },
+    "15": {
+      "sha256": "59ebe75f630efb3f4c5a9e9461d1747618dfe29b1b5f1ecfb6f3e46a4b778788",
+      "bytes": 19092788,
+      "etag": "\"41e711e9fdaeca46b6b23282fed6bd5d\"",
+      "seconds": 795.245711,
+      "bitrate": 192000,
+      "timing_sha256": "f268f9ad2fafef15c0d3f15eaa16e0b94130cea1bd15feadabe4229b7539ee41",
+      "timing_bytes": 23995,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9897959183673469,
+        "control": 0.46938775510204084,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=42",
+      "verified_utc": "2026-10-26T22:22:44.504411+00:00"
+    },
+    "16": {
+      "sha256": "55c6b11af38d19e10d2cd8d00127acbd35c275f8e09e5248c6638cbc175c1457",
+      "bytes": 48687433,
+      "etag": "\"d9e42efb2a065f39959df616020264bc\"",
+      "seconds": 2028.355922,
+      "bitrate": 192000,
+      "timing_sha256": "faf14a76925873acf43be782caf6a7d79141e1a9f6a60f4b88586131160824e5",
+      "timing_bytes": 31825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.984251968503937,
+        "control": 0.39566929133858264,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=42",
+      "verified_utc": "2026-10-26T22:22:52.635562+00:00"
+    },
+    "17": {
+      "sha256": "b97ba2b4fb267136d819fd44656c036e3ac31e116608df1b3b7cac6b29fb5157",
+      "bytes": 41981074,
+      "etag": "\"1854f0c07568287d3548842f647a9835\"",
+      "seconds": 1748.924089,
+      "bitrate": 192000,
+      "timing_sha256": "e4c31d89efba84a383f1e0b612a649bd20939fa84094aebeeca1757f89e0d7d2",
+      "timing_bytes": 27954,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9818181818181818,
+        "control": 0.5159090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=42",
+      "verified_utc": "2026-10-26T22:22:58.964004+00:00"
+    },
+    "18": {
+      "sha256": "0ba3233b897dae79fa2b27074a3e7bc046c7d3cea65fdd8504e48b870e1a34ff",
+      "bytes": 44014231,
+      "etag": "\"670ba5a3a263b279e927dd59ff0191c2\"",
+      "seconds": 1833.639167,
+      "bitrate": 192000,
+      "timing_sha256": "bb663ea830d8713a9730ff6c18c49d502e7a3e35e2606d29aba3095dfb3fa9f2",
+      "timing_bytes": 27536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.963302752293578,
+        "control": 0.4518348623853211,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=42",
+      "verified_utc": "2026-10-26T22:23:05.217952+00:00"
+    },
+    "19": {
+      "sha256": "c0c8ea9e1721e070042323cf4fa13cc7107918ae6d81224333e3d51986fcd1f9",
+      "bytes": 29630372,
+      "etag": "\"70bf26491354110f72490ad8e375827e\"",
+      "seconds": 1234.311833,
+      "bitrate": 192000,
+      "timing_sha256": "95cee854bf3cbbb6dd981a4377fca55792833ae99135b960154296257558bae8",
+      "timing_bytes": 24440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.979381443298969,
+        "control": 0.4948453608247423,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=42",
+      "verified_utc": "2026-10-26T22:23:09.893734+00:00"
+    },
+    "20": {
+      "sha256": "3ab635c2a2e8d62dcd8bd84f896dbb51b4e9b7e5156ae017908f42fe8ee7bf06",
+      "bytes": 36372466,
+      "etag": "\"5b59ce4862244cd38552b56990c4249c\"",
+      "seconds": 1515.232625,
+      "bitrate": 192000,
+      "timing_sha256": "9eb5b824b2db7fb5f9f5c82a0527f51e9811b077ad5b2f843aedb7d602e90c18",
+      "timing_bytes": 33288,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9402985074626866,
+        "control": 0.40649197620917965,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=42",
+      "verified_utc": "2026-10-26T22:23:15.299503+00:00"
+    },
+    "21": {
+      "sha256": "24fd5e083d02d61f50e5015c1cf3c1928166f4ab6a211603b20ab2b1eb484678",
+      "bytes": 37339850,
+      "etag": "\"668678814b0a5bbdbfe4e446445162da\"",
+      "seconds": 1555.539589,
+      "bitrate": 192000,
+      "timing_sha256": "26cfdd2bca2690375cddeb154735bc6bac971b741c3167e146bec7b9eeb7f7db",
+      "timing_bytes": 27804,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.990990990990991,
+        "control": 0.4617117117117117,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=42",
+      "verified_utc": "2026-10-26T22:23:20.761039+00:00"
+    },
+    "22": {
+      "sha256": "74e3c0b78cdd7e576a7ee2b5371126ca0d9dd733b19a8e1a4e78e27620c3d6a1",
+      "bytes": 39502778,
+      "etag": "\"cc36b5851094a98fd54d224378e893c2\"",
+      "seconds": 1645.662044,
+      "bitrate": 192000,
+      "timing_sha256": "c9703516e3bf23beb23464376db0a4216706f584cc14f23768a691e4d873668a",
+      "timing_bytes": 19480,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.47077922077922074,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=42",
+      "verified_utc": "2026-10-26T22:23:26.546029+00:00"
+    },
+    "23": {
+      "sha256": "82967e17274b19e42d2f05b7dda32654bdab91b2e2096ccd2801496e259a80bf",
+      "bytes": 36816357,
+      "etag": "\"c51278f272a4be31e14ebe40443c23de\"",
+      "seconds": 1533.727333,
+      "bitrate": 192000,
+      "timing_sha256": "9741c020c87e9a4b2a76c48dac49fded38eee469f20727733b26f0c7ea1ae169",
+      "timing_bytes": 28816,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9401709401709402,
+        "control": 0.517094017094017,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=42",
+      "verified_utc": "2026-10-26T22:23:31.920801+00:00"
+    },
+    "24": {
+      "sha256": "a64cc94a8577358ee451d230a41498b01e1c69d46355978aa64d15d98ef80c7c",
+      "bytes": 39099657,
+      "etag": "\"5e53e77b7453769e9ad46b2adbcb418c\"",
+      "seconds": 1628.865292,
+      "bitrate": 192000,
+      "timing_sha256": "5a8960458932daa0e64a808ca1853f170fe91adf8b9b516c4b834571a07baacd",
+      "timing_bytes": 15993,
+      "timing_rejected": "Last timing does not fit recording length: gap=32.225s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=42",
+      "verified_utc": "2026-10-26T22:23:37.723123+00:00"
+    },
+    "25": {
+      "sha256": "721f09b58d7bc50f26ef3fcbf79f8c6ac023f0dd6cf69d2ccb10e286d236fc86",
+      "bytes": 29183373,
+      "etag": "\"bd90b471ff805dd7eccd992969fec676\"",
+      "seconds": 1215.6865,
+      "bitrate": 192000,
+      "timing_sha256": "147488dd6d4a84395d35c25e9a685389245b3b38807c0f12fbf264bb0f6eee3d",
+      "timing_bytes": 19238,
+      "timing_rejected": "Last timing does not fit recording length: gap=69.667s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=42",
+      "verified_utc": "2026-10-26T22:23:43.458263+00:00"
+    },
+    "26": {
+      "sha256": "7553ae2fe15797314f690418951cefa55c6bac5a373d5de4a6fea7d7d32a7928",
+      "bytes": 39999324,
+      "etag": "\"ba681c801bfd67c79c4c6c7fb625a7f3\"",
+      "seconds": 1666.351,
+      "bitrate": 192000,
+      "timing_sha256": "019544e41c871ac8ac76de4a683f91d2a1ae9a5dd724077d5f5e6256bf5c2587",
+      "timing_bytes": 54522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9778761061946902,
+        "control": 0.5309734513274337,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=42",
+      "verified_utc": "2026-10-26T22:23:49.411794+00:00"
+    },
+    "27": {
+      "sha256": "23ef38798104d6f6105d616c62bc5c48505c0b3ba3ee735acd42224ff8efbd84",
+      "bytes": 33741212,
+      "etag": "\"f32e3349543aec42301c0e38cf787333\"",
+      "seconds": 1405.596711,
+      "bitrate": 192000,
+      "timing_sha256": "1f6a63100367b298a88e84032bbaa2643e9a2870d9b9940accf01db0fa534eaa",
+      "timing_bytes": 23285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9782608695652174,
+        "control": 0.49184782608695654,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=42",
+      "verified_utc": "2026-10-26T22:23:54.468039+00:00"
+    },
+    "28": {
+      "sha256": "87c1061ef827ca3c9a23e162eba49164357eb0f0c22504684b1027202ac5e076",
+      "bytes": 40367956,
+      "etag": "\"2ce19b2c1e57948b8ef22083ac06c680\"",
+      "seconds": 1681.711,
+      "bitrate": 192000,
+      "timing_sha256": "01408a6e50582182cc8fc5515fcd0c6c48036542139d1f1f2f7377cfd0e65f6f",
+      "timing_bytes": 21987,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.5229885057471264,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=42",
+      "verified_utc": "2026-10-26T22:24:00.402448+00:00"
+    },
+    "29": {
+      "sha256": "442cd598751b8ebaa984b9a0949cd592933c59e74fa730147c24151baca8fc7d",
+      "bytes": 28720696,
+      "etag": "\"7c3e04d4a21f40d6bea0baf85ec94c4d\"",
+      "seconds": 1196.408125,
+      "bitrate": 192000,
+      "timing_sha256": "0793dcc18e5039923438191754db659dea3becf387d3e1c057bdcf06cd182fac",
+      "timing_bytes": 17118,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.5772058823529411,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=42",
+      "verified_utc": "2026-10-26T22:24:04.855231+00:00"
+    },
+    "30": {
+      "sha256": "6d54f6058218ba2bb60335b0a00e5c0284e4680a2edbbd6a3a9fb81523525226",
+      "bytes": 23324623,
+      "etag": "\"8da3a6902d837ae699957cf2a460b8b0\"",
+      "seconds": 971.572211,
+      "bitrate": 192000,
+      "timing_sha256": "04b29f353ed84b2dcc50230fc687de9f8294133136e9d4e99d95d3e1bda17518",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.635593220338983,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=42",
+      "verified_utc": "2026-10-26T22:24:08.892008+00:00"
+    },
+    "31": {
+      "sha256": "b0859d8becbab536adc10ab84979f607507805358fefb5fb37561ded2e35e01c",
+      "bytes": 14253446,
+      "etag": "\"76e41cdd52e38753c979d0ae8b74171d\"",
+      "seconds": 593.6065,
+      "bitrate": 192000,
+      "timing_sha256": "953628afad1cbb262b75c3edaef0601bc7db41b46bf19ace834a2e965e36df52",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.9696969696969697,
+        "control": 0.5303030303030303,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=42",
+      "verified_utc": "2026-10-26T22:24:11.565831+00:00"
+    },
+    "32": {
+      "sha256": "6d51e1c4833bae47495aaf64d0de5a91b335d9975b48c34f5c563501eed29fdc",
+      "bytes": 10741340,
+      "etag": "\"cf4d4627a421b2f527e9134aae12e0d2\"",
+      "seconds": 447.268544,
+      "bitrate": 192000,
+      "timing_sha256": "624e7ab75177a191f92ead5f05af2ad87049bb3cfc950960cc50cff400d4415c",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5689655172413793,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=42",
+      "verified_utc": "2026-10-26T22:24:13.824130+00:00"
+    },
+    "33": {
+      "sha256": "5db6ef34f0c70bd0a330bd99a18d020415e655bf8dca5b12be066e67535d8639",
+      "bytes": 35657142,
+      "etag": "\"634651b8466da62a4a2c7b74437cb880\"",
+      "seconds": 1485.426922,
+      "bitrate": 192000,
+      "timing_sha256": "a16f70ea856d9a2fbedd33442e575cf86f499483fd38ec24aa35b08e51ed3a91",
+      "timing_bytes": 18264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9861111111111112,
+        "control": 0.4965277777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=42",
+      "verified_utc": "2026-10-26T22:24:19.164395+00:00"
+    },
+    "34": {
+      "sha256": "580627c9f0b382204980802a2d41c78e524a6bfa67b7f0d60a2158bd17af605e",
+      "bytes": 22724011,
+      "etag": "\"088b31a43c05cbddac4b7aa4bb014109\"",
+      "seconds": 946.546922,
+      "bitrate": 192000,
+      "timing_sha256": "869d8957d0a54112c6bd39c20f58215e60d59e1c23f4e7677b2baac122ce1cd0",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.4858490566037736,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=42",
+      "verified_utc": "2026-10-26T22:24:22.959055+00:00"
+    },
+    "35": {
+      "sha256": "69df20e9c81dc54e2b708a7d833a9bf30efa96daedc39ef2450bbfed01704767",
+      "bytes": 24298883,
+      "etag": "\"413a77c2f693a9e661d6d5265471c662\"",
+      "seconds": 1012.1665,
+      "bitrate": 192000,
+      "timing_sha256": "5ff4e9e11e4dd84dd60f2ba5cf02b49889048d33faa65bb1db8fe8dc7614ba39",
+      "timing_bytes": 11079,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.43181818181818177,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=42",
+      "verified_utc": "2026-10-26T22:24:27.404933+00:00"
+    },
+    "36": {
+      "sha256": "cd764120017d52c34f71177260a8c2640e154a5b5762b8b734e5758d82e35fe2",
+      "bytes": 26522005,
+      "etag": "\"98ae2b14a4b8bcf54a0877eb1fb35ef0\"",
+      "seconds": 1104.796711,
+      "bitrate": 192000,
+      "timing_sha256": "7d25fb44e26bc80f0cadf1612b6d78d67f21b37ded0fa4301865f2aceedd1e53",
+      "timing_bytes": 20595,
+      "timing_rejected": "Last timing does not fit recording length: gap=31.877s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=42",
+      "verified_utc": "2026-10-26T22:24:32.382219+00:00"
+    },
+    "37": {
+      "sha256": "65a22f4c0b87c5c9fb1602ac340a45646027c3a784074beb7aba93ba0788e1e0",
+      "bytes": 32269793,
+      "etag": "\"b192263e7faa3d7bd34a24657b248e76\"",
+      "seconds": 1344.287333,
+      "bitrate": 192000,
+      "timing_sha256": "853a3fbbc821eeabd087557ae5b7642e8dfcbcf74db7d610828cf3974b52f741",
+      "timing_bytes": 43072,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.988950276243094,
+        "control": 0.5649171270718232,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=42",
+      "verified_utc": "2026-10-26T22:24:37.343063+00:00"
+    },
+    "38": {
+      "sha256": "b0f73cd7c46004121cf9ca72b26610eafc8582e8e47caebd5553e85af6f37ef0",
+      "bytes": 21612443,
+      "etag": "\"067a40365429da24a9ad6ef5eecf8b46\"",
+      "seconds": 900.231833,
+      "bitrate": 192000,
+      "timing_sha256": "0ef99648d20ebc9bb45f583a0b06ac0b32edefefab4225e36627cfdea5287f8f",
+      "timing_bytes": 21350,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.5565690991713446,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=42",
+      "verified_utc": "2026-10-26T22:24:40.970772+00:00"
+    },
+    "39": {
+      "sha256": "2f6a987072b18444534738d18e115669a3696e1563b122c0a5a21f5304fe574e",
+      "bytes": 43757814,
+      "etag": "\"3cd1399f39c1358b40bf10c572b579fe\"",
+      "seconds": 1822.955089,
+      "bitrate": 192000,
+      "timing_sha256": "240fda18ac346ff917e4f6cf6575af4d8a58d05ba3eacfb7b62529c8e6c575db",
+      "timing_bytes": 18587,
+      "timing_rejected": "Last timing does not fit recording length: gap=32.235s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=42",
+      "verified_utc": "2026-10-26T22:24:47.452625+00:00"
+    },
+    "40": {
+      "sha256": "d6f8247aa04f006ad7209e10146eb898e6b064b8e43ae0c3540a8f9fd41c9677",
+      "bytes": 36527952,
+      "etag": "\"c70c9a43e5b62502f0aaf2193aae25d1\"",
+      "seconds": 1521.711,
+      "bitrate": 192000,
+      "timing_sha256": "0f134676788dd821d0774b11169a4f7959cf4123d632e0d1d01c3b3a69e63834",
+      "timing_bytes": 21508,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.49702380952380953,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=42",
+      "verified_utc": "2026-10-26T22:24:53.154114+00:00"
+    },
+    "41": {
+      "sha256": "4807564f163695526c6c8761d99888ebc16b0f56139fc4987e00f8f9d298920e",
+      "bytes": 22666338,
+      "etag": "\"99c31fc3a55424b676b427f09c292fad\"",
+      "seconds": 944.143667,
+      "bitrate": 192000,
+      "timing_sha256": "2d9c8f6d95eaf477a96c0fda50fff8348037e077c4761706aba0ca707bf44b93",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.4503809869375907,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=42",
+      "verified_utc": "2026-10-26T22:24:57.450822+00:00"
+    },
+    "42": {
+      "sha256": "6204b5f4d32e6961eb1f06361ee21e9bef9c46f71e7765a0bf2a2639f3560425",
+      "bytes": 24280710,
+      "etag": "\"b95d2432fb14ee9f1dfa32462c774e5c\"",
+      "seconds": 1011.408958,
+      "bitrate": 192000,
+      "timing_sha256": "28f0224d0ef064baa2bc00715649f580ee054cf0a57f042af7b89152e5f8e82d",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9615384615384616,
+        "control": 0.375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=42",
+      "verified_utc": "2026-10-26T22:25:01.309924+00:00"
+    },
+    "43": {
+      "sha256": "190960b26433c661534197100a1542da0d1d1bfc4eb42082c7c8d721d2d558f4",
+      "bytes": 23653776,
+      "etag": "\"fe0ddfce604b7408afde08b710ac7eec\"",
+      "seconds": 985.2865,
+      "bitrate": 192000,
+      "timing_sha256": "54549a72d6ec5784e76b7e36d77280752f788da4dc9fae1f588fe70b19d8a64e",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.5527690700104493,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=42",
+      "verified_utc": "2026-10-26T22:25:05.093997+00:00"
+    },
+    "44": {
+      "sha256": "1e8c054744424efb5378373fbb39f22332dc73e506cbfb973a02d63c6100fffb",
+      "bytes": 11550718,
+      "etag": "\"9106da51bd84e5db28f3a11972bac3d4\"",
+      "seconds": 480.992625,
+      "bitrate": 192000,
+      "timing_sha256": "2ca4392d2aedfcf1a569e21baffc066a626ad067f3ab2f2ff5c62f46a5d6672f",
+      "timing_bytes": 14237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9655172413793104,
+        "control": 0.5756957047791893,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=42",
+      "verified_utc": "2026-10-26T22:25:07.509483+00:00"
+    },
+    "45": {
+      "sha256": "4f92482d29dbd1553bd4b5208683bca0f62e2730f4a8881b598b1660847ac510",
+      "bytes": 14830239,
+      "etag": "\"ee6740fcf54ea44caf66859cfb57d54f\"",
+      "seconds": 617.639167,
+      "bitrate": 192000,
+      "timing_sha256": "305aa33a71e3bd0d0fd7829388e6473d57d136f2adb73570307cbfca8853ee44",
+      "timing_bytes": 9132,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.5625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=42",
+      "verified_utc": "2026-10-26T22:25:10.300444+00:00"
+    },
+    "46": {
+      "sha256": "e79ce054036efa28fd5b9a432705ff44306f269484333428dcd29d53bf0c9979",
+      "bytes": 19603748,
+      "etag": "\"c15fa18b7b570f2be7d1ce64f15f4ac5\"",
+      "seconds": 816.5355,
+      "bitrate": 192000,
+      "timing_sha256": "9381b6b1de4fdf359c85f2d4314e16ec042a81f90b5c4a0d59b6606c816df048",
+      "timing_bytes": 8682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.5254010695187166,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=42",
+      "verified_utc": "2026-10-26T22:25:13.578938+00:00"
+    },
+    "47": {
+      "sha256": "909b0efae60f566e5f86bccd71857f9692105445bd1c2b14cf64bcd0e09e12f0",
+      "bytes": 17294099,
+      "etag": "\"b1c3cfad94be9aa1e53c3d50681756a4\"",
+      "seconds": 720.300378,
+      "bitrate": 192000,
+      "timing_sha256": "72382576367af80e3a35d259ed185cea1e8cdd92919848ca657d13e6b0624ffa",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.918918918918919,
+        "control": 0.5743243243243243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=42",
+      "verified_utc": "2026-10-26T22:25:16.752096+00:00"
+    },
+    "48": {
+      "sha256": "2ae0ed49fdfee0947037143b98eddb593ba839d848a0fad62a50b0f621aa8e61",
+      "bytes": 18136079,
+      "etag": "\"6323e2f1521b38e90e97c74d86501cdf\"",
+      "seconds": 755.382833,
+      "bitrate": 192000,
+      "timing_sha256": "0b5c11e23a1424ee87601602e67cfe756e903b2b8dbe7571b0b9d4fcbca21a6a",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.6428571428571429,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=42",
+      "verified_utc": "2026-10-26T22:25:19.926528+00:00"
+    },
+    "49": {
+      "sha256": "c2f3bce7997b7e55439b281669c396b20b354b9674089ad3a6e31138faded7a5",
+      "bytes": 10869866,
+      "etag": "\"53391b46355c61e3aebeecf3ebfd5fff\"",
+      "seconds": 452.623667,
+      "bitrate": 192000,
+      "timing_sha256": "e38f65e5f6208f019ddf69a3017655d93565604e38ac0a325cedf82136bc2cc2",
+      "timing_bytes": 4486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.4411764705882353,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=42",
+      "verified_utc": "2026-10-26T22:25:22.335758+00:00"
+    },
+    "50": {
+      "sha256": "f1f81d498612d089ae0b84ded815f06514029c8216f8099331edd71752521ee5",
+      "bytes": 17254591,
+      "etag": "\"05dcb87c9a98a5c59c3a35d884d56db3\"",
+      "seconds": 718.654667,
+      "bitrate": 192000,
+      "timing_sha256": "f605385b418be785e79201c07b5fa04157746b6d30c80818fc1f9a9ff387abda",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9318181818181818,
+        "control": 0.4715909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=42",
+      "verified_utc": "2026-10-26T22:25:25.367954+00:00"
+    },
+    "51": {
+      "sha256": "850e18f426bb716a70e3ad4e41ff8e0ae67d4b28c946fdde9f6accea1c66b1e3",
+      "bytes": 11767019,
+      "etag": "\"bebf6d68177ab644ade1a72cce0117f0\"",
+      "seconds": 490.004878,
+      "bitrate": 192000,
+      "timing_sha256": "903bbb9449c557359c7a8e11e8969d07bf102def1ea273afa6706f5b2e024e16",
+      "timing_bytes": 14178,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.5748831092928113,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=42",
+      "verified_utc": "2026-10-26T22:25:27.752132+00:00"
+    },
+    "52": {
+      "sha256": "058729daf2e7dd51c40a672c6d6a0c17397f62aeb1848a27dfcd81585786ee47",
+      "bytes": 9781492,
+      "etag": "\"d7bf0b523a9a990bc0a06ecf6a216c37\"",
+      "seconds": 407.275089,
+      "bitrate": 192000,
+      "timing_sha256": "91f91bf8b9578463f04ac2fe611439b9c0e5ecf33700ae44d82603d811f79728",
+      "timing_bytes": 11771,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9791666666666666,
+        "control": 0.5503102836879432,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=42",
+      "verified_utc": "2026-10-26T22:25:29.887791+00:00"
+    },
+    "53": {
+      "sha256": "2bc13c840ad922d93d2c72320fadd3e2d7f9a82a42d83c3299c34809f5541368",
+      "bytes": 10126936,
+      "etag": "\"7e3409580ed5a64e71813dce2d5bb666\"",
+      "seconds": 421.668544,
+      "bitrate": 192000,
+      "timing_sha256": "a0d463ae6f7e15b75ea11ace8b0b8f936045ab48dc28c0d2788dbe577006fdff",
+      "timing_bytes": 14473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9836065573770492,
+        "control": 0.608879781420765,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=42",
+      "verified_utc": "2026-10-26T22:25:32.056567+00:00"
+    },
+    "54": {
+      "sha256": "e517447096b9dd3c25948f104680ba5eed8bfbd56251d1522d51cef2154e6408",
+      "bytes": 11066718,
+      "etag": "\"83ac160dda20baeb240f0fb8f5262dcd\"",
+      "seconds": 460.826089,
+      "bitrate": 192000,
+      "timing_sha256": "bfd6a65a271bc2c399718f46e0dece7ba3e3fecca921192f93c0d8bb1c63e8f5",
+      "timing_bytes": 13131,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.9629629629629629,
+        "control": 0.44907407407407407,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=42",
+      "verified_utc": "2026-10-26T22:25:34.285442+00:00"
+    },
+    "55": {
+      "sha256": "62ddbe90dbc621ec6299dd4a20aeeb302399dcb11385ebad53e36b4b0c77e8bf",
+      "bytes": 15512344,
+      "etag": "\"5c30ae19d696564d4acf68b80f06123d\"",
+      "seconds": 646.060378,
+      "bitrate": 192000,
+      "timing_sha256": "d019382fba3a70b7af8fa6c7828b250b2f7e2fa701aa1e469623b082232b97e9",
+      "timing_bytes": 18287,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.9090909090909091,
+        "control": 0.4654391660970608,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=42",
+      "verified_utc": "2026-10-26T22:25:37.036045+00:00"
+    },
+    "56": {
+      "sha256": "a4e01f6ee97a430d22bb08dfaddd943efb3ef0e3a1b98f8fc8813e1dba2e8855",
+      "bytes": 19194359,
+      "etag": "\"cc9194a1069ca6fe43c0f327b0bbf70a\"",
+      "seconds": 799.477544,
+      "bitrate": 192000,
+      "timing_sha256": "818f110ad2db7664a5c48552465d22b1e383a6275a42e70841745354a83a2c70",
+      "timing_bytes": 22486,
+      "timing_rejected": "Last timing does not fit recording length: gap=87.118s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=42",
+      "verified_utc": "2026-10-26T22:25:40.208697+00:00"
+    },
+    "57": {
+      "sha256": "2b4c7b1caad2475a4637a08091ef792ea4eb502bed4475cfe70b45e51ae6bfce",
+      "bytes": 20678319,
+      "etag": "\"89f05919438faddd8b3239648f243d00\"",
+      "seconds": 861.309378,
+      "bitrate": 192000,
+      "timing_sha256": "60978f8ca320a94ae308cfb4be1b699edefa1ef6b069de470f4956e3ebf0bc17",
+      "timing_bytes": 7263,
+      "timing_rejected": "Last timing does not fit recording length: gap=42.949s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=42",
+      "verified_utc": "2026-10-26T22:25:43.633936+00:00"
+    },
+    "58": {
+      "sha256": "7e28527f3fb8534617ae0f6de1cfe1454d30a2da825a39d8c222edb3512eafa7",
+      "bytes": 14753128,
+      "etag": "\"60cc92726bbaa280370e3d3cffe782c2\"",
+      "seconds": 614.426089,
+      "bitrate": 192000,
+      "timing_sha256": "721aa34446671995613c7ee5a4e2059cf6b030dee13cb8590a70ecef0961391a",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=42",
+      "verified_utc": "2026-10-26T22:25:46.441681+00:00"
+    },
+    "59": {
+      "sha256": "ff6000dc8083ad3e198b39aabfc589f08caf24422ac5a291a85056fdb32db503",
+      "bytes": 12913053,
+      "etag": "\"8ed1becebfe8f537a998c0ee3aab11ff\"",
+      "seconds": 537.756711,
+      "bitrate": 192000,
+      "timing_sha256": "5ed0b11da5ab9c88731197d48f62eda0e42092fe55ca02c71fcd9139b00e3af0",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.34782608695652173,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=42",
+      "verified_utc": "2026-10-26T22:25:48.997892+00:00"
+    },
+    "60": {
+      "sha256": "eb3195ebbf9b75176004ba0cf284239c7251b464135fa4cf01e24b8670d48446",
+      "bytes": 10103752,
+      "etag": "\"fc97eb7efe1fc9646a4a9f259548fa26\"",
+      "seconds": 420.702044,
+      "bitrate": 192000,
+      "timing_sha256": "419733786f24f4dbe10fc851dbc72d8dc415426bd6fce6da2388dcb6cbce2583",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=42",
+      "verified_utc": "2026-10-26T22:25:51.163287+00:00"
+    },
+    "61": {
+      "sha256": "5cf3dff0f690e969a81cfa61f9543bd93647ac92a9b943f24132d0b0a03a1995",
+      "bytes": 7577174,
+      "etag": "\"61b833d8df7617e169944757cd593ed6\"",
+      "seconds": 315.428544,
+      "bitrate": 192000,
+      "timing_sha256": "9036aaf2ad002103d060caafcab900b699f4fec3c573e6f450c274e097807d67",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=42",
+      "verified_utc": "2026-10-26T22:25:53.337891+00:00"
+    },
+    "62": {
+      "sha256": "bf08119c9c75138099a5ad9e2cb5574c5bd21e6efd84c1e6154faeb29a64c93f",
+      "bytes": 4885106,
+      "etag": "\"3de51d4a144f240a9357f40e919a12e7\"",
+      "seconds": 203.258756,
+      "bitrate": 192000,
+      "timing_sha256": "3f214b64b3f81ee558ecbad42771c54341cdf26d7e61dbdea5218ee11e8c5d24",
+      "timing_bytes": 2725,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.275,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=42",
+      "verified_utc": "2026-10-26T22:25:54.783456+00:00"
+    },
+    "63": {
+      "sha256": "ebf9962705ea1969d4b0029d6e77713c8c37d72776754bfd59a8ba6354d5922b",
+      "bytes": 7067488,
+      "etag": "\"1d01af33a19aa2a85b95db4ff63d3e92\"",
+      "seconds": 294.191,
+      "bitrate": 192000,
+      "timing_sha256": "20aec3faaab12ba5db13baa76ba86083127cba1748c51d17afaa685173b88bdc",
+      "timing_bytes": 2726,
+      "timing_rejected": "Last timing does not fit recording length: gap=61.891s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=42",
+      "verified_utc": "2026-10-26T22:25:56.490780+00:00"
+    },
+    "64": {
+      "sha256": "0e56d93712a1daa9007e46d7ed9fbef2617489d53cd085307ea88bc6339145f0",
+      "bytes": 7972783,
+      "etag": "\"442740f1d11c04b3592eb0aa2746b0cc\"",
+      "seconds": 331.911833,
+      "bitrate": 192000,
+      "timing_sha256": "458119f13b3381687c4e9f01be20f2a9c010fcb9c2bbfe4243ccdd9efa54a4c5",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.3823529411764706,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=42",
+      "verified_utc": "2026-10-26T22:25:58.403265+00:00"
+    },
+    "65": {
+      "sha256": "d5d3dcec4fb5062ae851ae44396e4954d33fb9572254dbfeb51847988eb6893f",
+      "bytes": 8573385,
+      "etag": "\"8d02421654e18c4cc39572ba27a970dd\"",
+      "seconds": 356.937125,
+      "bitrate": 192000,
+      "timing_sha256": "a0e49a0e9dd22cfd7593f910dab5a05a34d41907d53814679454bc2feae48485",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5909090909090908,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=42",
+      "verified_utc": "2026-10-26T22:26:00.451784+00:00"
+    },
+    "66": {
+      "sha256": "77a11a3401c56b73e17856677f19bb3715d9474328f543cff32415795d78be5e",
+      "bytes": 7639249,
+      "etag": "\"57d28cb978b3e58286272817a30ad962\"",
+      "seconds": 318.014667,
+      "bitrate": 192000,
+      "timing_sha256": "276e60756d5c5d884ed6706b73e011a479151f681a2bc571df4054319954e69d",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.38636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=42",
+      "verified_utc": "2026-10-26T22:26:02.624210+00:00"
+    },
+    "67": {
+      "sha256": "0b02a2bd3f3098ef33a7950229e1e810d5334268b2956249492ecbdfa60c89d5",
+      "bytes": 8987789,
+      "etag": "\"cc0d3299ee2ad26e79dbb5691cb320b0\"",
+      "seconds": 374.204089,
+      "bitrate": 192000,
+      "timing_sha256": "1ef29d513fbc1da816401b7ea1fa4281c72309ac152a155618e25160ac9763e4",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.39655172413793105,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=42",
+      "verified_utc": "2026-10-26T22:26:04.558332+00:00"
+    },
+    "68": {
+      "sha256": "db92720b0d8f102f46abf48381dc73dbff27ad1a8d93d37630379dc5698d7a76",
+      "bytes": 8788423,
+      "etag": "\"5537950aed3b658d5bfc330663668fb8\"",
+      "seconds": 365.897125,
+      "bitrate": 192000,
+      "timing_sha256": "6710e397bec2ee51f9cc472bb172d0b0666bc4380ad08a07605ef1adf8868ff2",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9411764705882353,
+        "control": 0.47549019607843135,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=42",
+      "verified_utc": "2026-10-26T22:26:06.577518+00:00"
+    },
+    "69": {
+      "sha256": "6f9f0565b880d78fcae31a1c473faef13f2b951d75837ec86340a766faddfd40",
+      "bytes": 9115061,
+      "etag": "\"bfac96a530d8a2df5b36b8a5375367c3\"",
+      "seconds": 379.506922,
+      "bitrate": 192000,
+      "timing_sha256": "995fc626081ea8d0dce03abae535983e4c88fc9c5a50af63e1e80b7fc48bce04",
+      "timing_bytes": 12076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.5049019607843137,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=42",
+      "verified_utc": "2026-10-26T22:26:08.760545+00:00"
+    },
+    "70": {
+      "sha256": "876fe80adfd52b642c95dbd16c0dfe1187e1a2f856314848f586da2344082b88",
+      "bytes": 8106947,
+      "etag": "\"949d2a80b81cd29aa2bfce87e93e25d5\"",
+      "seconds": 337.502044,
+      "bitrate": 192000,
+      "timing_sha256": "ca17f613e5d6dad8b376fc28cd7f973140a8e8f18d6cc3d7afeb037ae5e70048",
+      "timing_bytes": 10317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9767441860465116,
+        "control": 0.4767441860465116,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=42",
+      "verified_utc": "2026-10-26T22:26:11.090044+00:00"
+    },
+    "71": {
+      "sha256": "892b7d9598374498027564fff91e5e40d3bc03fd13c0d58aa950f0e3bb9adc6f",
+      "bytes": 6189126,
+      "etag": "\"a34056ff2d3bde1b42d186db9722c2e0\"",
+      "seconds": 257.593458,
+      "bitrate": 192000,
+      "timing_sha256": "1ee039f4b1ed16944f57edf010715d2178036676b48e67269c8807089516d58a",
+      "timing_bytes": 6823,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.4444444444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=42",
+      "verified_utc": "2026-10-26T22:26:12.878784+00:00"
+    },
+    "72": {
+      "sha256": "0c08766b05b21621d57c95161eaec12204eba62072cdc48e1fd0aef866052823",
+      "bytes": 7459937,
+      "etag": "\"904fbe1063f4caffdf78f71bbdfc961e\"",
+      "seconds": 310.543667,
+      "bitrate": 192000,
+      "timing_sha256": "0df54118064bcb3b7d3cf79df471d5c373b509b6c69c54f5450230c6c2ac00ca",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.4907407407407407,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=42",
+      "verified_utc": "2026-10-26T22:26:15.305720+00:00"
+    },
+    "73": {
+      "sha256": "1cf627db1159db57bc4b4465503a9504693b360d53a123699f0ef7e7e1ff791e",
+      "bytes": 5948396,
+      "etag": "\"f9fe1832fce290cc19391d66115c96a8\"",
+      "seconds": 247.562422,
+      "bitrate": 192000,
+      "timing_sha256": "fd1cf4266d4f9c5d899d4fd278317296dc549c76872e53e178ee4e51b140cc16",
+      "timing_bytes": 4760,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.9473684210526315,
+        "control": 0.5175438596491228,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=42",
+      "verified_utc": "2026-10-26T22:26:17.656991+00:00"
+    },
+    "74": {
+      "sha256": "2d23fe268a86715c81703a5bb349b880476b49d1631ae5157135fb02e96d4ce5",
+      "bytes": 7425467,
+      "etag": "\"e852f42dcde595142a26be12195bfe59\"",
+      "seconds": 309.106922,
+      "bitrate": 192000,
+      "timing_sha256": "4428eeb7214e8e4e17863616bccd1bc789a13cef40fa6c5276286e4883a898a9",
+      "timing_bytes": 12729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9636363636363636,
+        "control": 0.5663299663299664,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=42",
+      "verified_utc": "2026-10-26T22:26:20.305349+00:00"
+    },
+    "75": {
+      "sha256": "b9dd7cfadbb727a965f430c9835ab0c8f060686fc2864cfdc01d6226b7595af6",
+      "bytes": 5982878,
+      "etag": "\"1241c74840289c4041a9c20bceb3c87a\"",
+      "seconds": 248.999167,
+      "bitrate": 192000,
+      "timing_sha256": "67a3e5201ca4823ad8278f6af8fe00de904109a4391b2120a0746eb7621d7076",
+      "timing_bytes": 9284,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8974358974358975,
+        "control": 0.5512820512820513,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=42",
+      "verified_utc": "2026-10-26T22:26:22.582263+00:00"
+    },
+    "76": {
+      "sha256": "46323b5065d507f82dab20728ddb477ab910432ab7d2db6206dd0fa4b3f1ae67",
+      "bytes": 10377717,
+      "etag": "\"3beaef6586b912d2df6696cefbe76650\"",
+      "seconds": 432.117544,
+      "bitrate": 192000,
+      "timing_sha256": "6f90051d28c4ad11b98b31962df9d5db0b9d519f5fdafe202d63e59c106a8f03",
+      "timing_bytes": 7442,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9666666666666667,
+        "control": 0.425,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=42",
+      "verified_utc": "2026-10-26T22:26:25.697648+00:00"
+    },
+    "77": {
+      "sha256": "6c99f0142a843b47e229273707f6f38e10f170634df166d6976a3857ef50984c",
+      "bytes": 7666212,
+      "etag": "\"13ab36bc1d81b7bc751b6db384965f85\"",
+      "seconds": 319.137958,
+      "bitrate": 192000,
+      "timing_sha256": "92452dddefab6943c12fd149783dbb19275f239202847383060c1542d9ce4df1",
+      "timing_bytes": 11576,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9591836734693877,
+        "control": 0.5188137755102041,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=42",
+      "verified_utc": "2026-10-26T22:26:27.502767+00:00"
+    },
+    "78": {
+      "sha256": "4f8f842ad0245544b7c578329c8ca6baeae56dc4f5691359db860d83c4e0b9fc",
+      "bytes": 7212299,
+      "etag": "\"884110d3360a1a5a2913b3da147c7e26\"",
+      "seconds": 300.225292,
+      "bitrate": 192000,
+      "timing_sha256": "6a3bf65b928c17cbcdfd3bdaa9b089adfa3035130b9f1e9074ae007d7223a576",
+      "timing_bytes": 9370,
+      "timing_rejected": "Last timing does not fit recording length: gap=52.505s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=42",
+      "verified_utc": "2026-10-26T22:26:29.342736+00:00"
+    },
+    "79": {
+      "sha256": "5bf84f4b25ab1cfcb677f9f9708784d07f00196911a59d07da3f01b95c68fce3",
+      "bytes": 5530857,
+      "etag": "\"650e903d763b90c92495bfd338631de8\"",
+      "seconds": 230.164878,
+      "bitrate": 192000,
+      "timing_sha256": "678f540b5d1da6e95539d1fb7688acbaea87a242d7b3ae7928e4f880f419947f",
+      "timing_bytes": 10579,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.7041666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=42",
+      "verified_utc": "2026-10-26T22:26:31.017968+00:00"
+    },
+    "80": {
+      "sha256": "ed9561135d97fdd7c42c3298151b6b4b436a23d5964474077e7f4f05c274de20",
+      "bytes": 5211731,
+      "etag": "\"93a1f3ca49e0d9eb44a85aa8e1c82fcc\"",
+      "seconds": 216.868544,
+      "bitrate": 192000,
+      "timing_sha256": "8dd845857fad41901174b4db7612aa045023ead0243e97844bf91c2273099235",
+      "timing_bytes": 9574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.9512195121951219,
+        "control": 0.730030487804878,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=42",
+      "verified_utc": "2026-10-26T22:26:32.622753+00:00"
+    },
+    "81": {
+      "sha256": "ce9a23ff7f82467763740ca9fffa6928d91ad1cdcb7bad96fba9cbfc8ed85a0e",
+      "bytes": 3216196,
+      "etag": "\"0ebb88c95bf959b1c669aace44507066\"",
+      "seconds": 133.720792,
+      "bitrate": 192000,
+      "timing_sha256": "8e90dc4bcb7b405db1c39f50c2212f5bc2a9478bf8238ecdf1bb921721d07392",
+      "timing_bytes": 6657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6931216931216931,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=42",
+      "verified_utc": "2026-10-26T22:26:33.902389+00:00"
+    },
+    "82": {
+      "sha256": "0e5475b8016799ec6c4d12ba9a09a76aee03bfa7d0baf19a03314ed6368183d2",
+      "bytes": 2887683,
+      "etag": "\"de36888792a4ea227442b186604b92c6\"",
+      "seconds": 120.032625,
+      "bitrate": 192000,
+      "timing_sha256": "cbb874444da4aaa121b4ec5e731e36679d20019280fa3694424a88c07ef88dfe",
+      "timing_bytes": 4459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.6527777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=42",
+      "verified_utc": "2026-10-26T22:26:35.406938+00:00"
+    },
+    "83": {
+      "sha256": "082c767e0c09d4819f577944fbb20786c5320b130b2fb8532c2588be3acc7239",
+      "bytes": 7762762,
+      "etag": "\"91471ba85154797470a27245ee937344\"",
+      "seconds": 323.160792,
+      "bitrate": 192000,
+      "timing_sha256": "b5cf82d875bf460542befc2a4271505d8d1fabfa81df2e5731e629a4440d1e4e",
+      "timing_bytes": 8281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9714285714285714,
+        "control": 0.5428571428571428,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=42",
+      "verified_utc": "2026-10-26T22:26:37.327335+00:00"
+    },
+    "84": {
+      "sha256": "7c3030ea58f129adc0d34debdbd398318ec14056806e89b03a450c380bdd7ebc",
+      "bytes": 4550953,
+      "etag": "\"7d171ff94e17709f7f793ec59756bd96\"",
+      "seconds": 189.3355,
+      "bitrate": 192000,
+      "timing_sha256": "c597fd65ace93e5702dfa0c853a0e628acbfb431a4155ee64f5f0160f21f9091",
+      "timing_bytes": 5775,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9583333333333334,
+        "control": 0.6666666666666666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=42",
+      "verified_utc": "2026-10-26T22:26:38.808030+00:00"
+    },
+    "85": {
+      "sha256": "2205021e0d4c54e1324bdd345a626200d1ab55899d2ed5d06fd1bf197beed93b",
+      "bytes": 3987955,
+      "etag": "\"baf69968edbdbad5f0e16eda9d661caa\"",
+      "seconds": 165.877544,
+      "bitrate": 192000,
+      "timing_sha256": "f1b16f2d9fc7f76494d2b9fef26ce9b6fbdac73d1f427206c60c14aaff304412",
+      "timing_bytes": 5173,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.6708333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=42",
+      "verified_utc": "2026-10-26T22:26:40.344674+00:00"
+    },
+    "86": {
+      "sha256": "9ee81cfd8b9a6f8c9051ddcf958cae7bf67d4f17937ffd9e76244e8bd1a16bfe",
+      "bytes": 1956046,
+      "etag": "\"ad6e30bd0ffa7c4ca9b28ad1b3c8c5e0\"",
+      "seconds": 81.214667,
+      "bitrate": 192000,
+      "timing_sha256": "19dc13792e28a4a8aaf0ef690f4d534d8e773d58032ce22e6448cec2b301fd47",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.8072916666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=42",
+      "verified_utc": "2026-10-26T22:26:41.722090+00:00"
+    },
+    "87": {
+      "sha256": "29657bd0dfc53695d77a86c65f69bf94ce2f3e2aaccc3303e1220d914169e257",
+      "bytes": 2261364,
+      "etag": "\"b8f3e02e646059da850fff72bdc6b9d0\"",
+      "seconds": 93.936292,
+      "bitrate": 192000,
+      "timing_sha256": "38dfaf521b5cd4b609351f6207497d10823d40da518cf53ffe09de4ed95d09b4",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.7263071895424837,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=42",
+      "verified_utc": "2026-10-26T22:26:43.064812+00:00"
+    },
+    "88": {
+      "sha256": "cea8c2a07f24d260a678911cbc03d8892ce61595853d47448c589b855fb0f725",
+      "bytes": 2693332,
+      "etag": "\"11958131a811fa3a273c7e7522238d02\"",
+      "seconds": 111.934667,
+      "bitrate": 192000,
+      "timing_sha256": "6f50988d889d653706ed1e51bfb1dd9f16a59b2679d6528d9b0e5adc39a5c0a2",
+      "timing_bytes": 5944,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.6466666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=42",
+      "verified_utc": "2026-10-26T22:26:44.448023+00:00"
+    },
+    "89": {
+      "sha256": "21d5b2bb8352ed1d9adc3d936c8130c71c323cd09fb0a8ca3eb6023fdc367576",
+      "bytes": 5592288,
+      "etag": "\"764646353add335d81d860231b7a283e\"",
+      "seconds": 232.724878,
+      "bitrate": 192000,
+      "timing_sha256": "d4f3f6aead6ed34226ccd99a4f912e7e587247fa332b106e45e30bbe1ff4eb79",
+      "timing_bytes": 7039,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.7109788359788359,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=42",
+      "verified_utc": "2026-10-26T22:26:46.307413+00:00"
+    },
+    "90": {
+      "sha256": "0ceb468efc9285433d1d55061ee1f0c146e5ff8aa115ffe487d90da37975b083",
+      "bytes": 2426875,
+      "etag": "\"948e4777d90071f3ec42a577a29826d3\"",
+      "seconds": 100.832625,
+      "bitrate": 192000,
+      "timing_sha256": "d2675914b4e79fc5d3339202efd5809cec13b091eb4086eabafa9fc2f1b18a44",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.6016081871345029,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=42",
+      "verified_utc": "2026-10-26T22:26:47.902741+00:00"
+    },
+    "91": {
+      "sha256": "7db8d24c8fb5542e3c56000294bf2eb4bfc1dfd4cb740fd236c9887a545f238c",
+      "bytes": 1664519,
+      "etag": "\"8fb940b766c1d4cbfb83b015b9a30e51\"",
+      "seconds": 69.067756,
+      "bitrate": 192000,
+      "timing_sha256": "c62307f65ee3e94c93713f8f28f6ca41dd7f238d90aee494f1e18b2758fa609f",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.7348901098901099,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=42",
+      "verified_utc": "2026-10-26T22:26:49.164882+00:00"
+    },
+    "92": {
+      "sha256": "26130cb481aec65db4e30d7eafec19a2ac2756f734a7ee5ca8a20b25ae38bdd3",
+      "bytes": 2466998,
+      "etag": "\"640f07f33d55fc55ab6ddaa2771e2259\"",
+      "seconds": 102.504458,
+      "bitrate": 192000,
+      "timing_sha256": "1b0ac14f539761272da4c96bed878d756694eef6d71908b3b4fa320878692c6f",
+      "timing_bytes": 4702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.6282894736842105,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=42",
+      "verified_utc": "2026-10-26T22:26:50.664061+00:00"
+    },
+    "93": {
+      "sha256": "a409ca20afc5cd8351d086a7e16529ab540c4cab7898fe5a5b93b2e860a67a5d",
+      "bytes": 1247602,
+      "etag": "\"92302ab7fc005f5671f4e0f4897dd487\"",
+      "seconds": 51.696292,
+      "bitrate": 192000,
+      "timing_sha256": "183a90b284ddd0d8a7daaf4deadefba00b391b1469add4c939f130e3b1aba389",
+      "timing_bytes": 2492,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.7513888888888889,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=42",
+      "verified_utc": "2026-10-26T22:26:51.977889+00:00"
+    },
+    "94": {
+      "sha256": "4984674e6aeeeb397c2b3c5c0fabaec3c0dfcb4cc600a706852bd83451de962b",
+      "bytes": 785551,
+      "etag": "\"e204ee73116c39f3633aa6fd5bc06623\"",
+      "seconds": 32.444089,
+      "bitrate": 192000,
+      "timing_sha256": "471c2d95b19c490afc8a086e8266d22ab9a2782408c2133ccfc4eb24a28f5f1d",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7392857142857143,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=42",
+      "verified_utc": "2026-10-26T22:26:53.151489+00:00"
+    },
+    "95": {
+      "sha256": "0ca8f4953c8b52c492e69e3b4a1dc2a75bc0e8991f2b8d36a5761c51a4c6aefe",
+      "bytes": 1067043,
+      "etag": "\"a2adef19cfe9dfb887356687087151eb\"",
+      "seconds": 44.173044,
+      "bitrate": 192000,
+      "timing_sha256": "a36f5e7adf44a609e108032add3846e09b6f9fc5b449b932404d3de294249e31",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.6321428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=42",
+      "verified_utc": "2026-10-26T22:26:54.254505+00:00"
+    },
+    "96": {
+      "sha256": "cb0ea29726fe9d60e9c89ee55670c5379ce19a304b71f0a2abd999c0010a44bc",
+      "bytes": 1917801,
+      "etag": "\"84250ccc2c13ac55afc27052a2388d42\"",
+      "seconds": 79.621211,
+      "bitrate": 192000,
+      "timing_sha256": "bc61f97c1d4d4e88910538af10592f7e72897cbbd46bb2f2f3f1f22f9316de6a",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.7434640522875817,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=42",
+      "verified_utc": "2026-10-26T22:26:55.443858+00:00"
+    },
+    "97": {
+      "sha256": "0c82f68bc8b00d6536dd6f5c7adb82ed7d2e3e046049db91d02e0fb8ef2ff1eb",
+      "bytes": 876455,
+      "etag": "\"e108b636c4ee3541191275b247163731\"",
+      "seconds": 36.231833,
+      "bitrate": 192000,
+      "timing_sha256": "281fdc10060e0101ca0299c55cdbeab379de8c430ccacbf640337885dc2b4dd7",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.7916666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=42",
+      "verified_utc": "2026-10-26T22:26:56.613395+00:00"
+    },
+    "98": {
+      "sha256": "2743ac683d9731e4a77262aa9548c92c071c898d88dfd0b254344de168859730",
+      "bytes": 2537848,
+      "etag": "\"65feb2ed126b835f891f33022798caa1\"",
+      "seconds": 105.456292,
+      "bitrate": 192000,
+      "timing_sha256": "2d66ff88eda9d683dba4c6ac060089738b5b161183fb9c31a1f62d27839ef4b5",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7857142857142857,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=42",
+      "verified_utc": "2026-10-26T22:26:57.892927+00:00"
+    },
+    "99": {
+      "sha256": "a023f5ad2b0945f21cdc4ca346ab00e2df4ed271e844d074542feec998112c44",
+      "bytes": 1095891,
+      "etag": "\"f4536fa9989feb6bc087fe42ba556984\"",
+      "seconds": 45.374667,
+      "bitrate": 192000,
+      "timing_sha256": "a4204c3d39a01a3a4418f54bdfedae6ead982a3899a893d0e72eb985bf76c58b",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5833333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=42",
+      "verified_utc": "2026-10-26T22:26:58.916547+00:00"
+    },
+    "100": {
+      "sha256": "ee298950165575c5b5a84e1ed7cb2e7fe49a876f16758b6bdfb9ac339d662e97",
+      "bytes": 1274570,
+      "etag": "\"7920684e3f4957b1446be7677a257817\"",
+      "seconds": 52.819589,
+      "bitrate": 192000,
+      "timing_sha256": "cca248825989a720f94f70a6cf416236e037499737d0145b94458edb8366ab40",
+      "timing_bytes": 2411,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6611111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=42",
+      "verified_utc": "2026-10-26T22:27:00.013227+00:00"
+    },
+    "101": {
+      "sha256": "aeb94216020c4559e5e760f3cbe376ae563a7d885d4fd31162a41eda420adcd8",
+      "bytes": 1151061,
+      "etag": "\"6dd3c97668eaaa6be063b2e656dddae7\"",
+      "seconds": 47.673458,
+      "bitrate": 192000,
+      "timing_sha256": "97934660d38f9456fb31d5d7f5a5e3cf8511c4a07413503baf6501dbb5a99bc7",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7479166666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=42",
+      "verified_utc": "2026-10-26T22:27:01.104373+00:00"
+    },
+    "102": {
+      "sha256": "5811f81dd7023fc8271a9f8b0de70032369c5aacc75b115024168c701f9d05e0",
+      "bytes": 932887,
+      "etag": "\"859293c785401d321f055b5795ddfed6\"",
+      "seconds": 38.582833,
+      "bitrate": 192000,
+      "timing_sha256": "dd947c8cbe65c4313f604d85e3e85fb751461458ee5fe46d4ea59f90c3d8d774",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7619047619047619,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=42",
+      "verified_utc": "2026-10-26T22:27:02.144745+00:00"
+    },
+    "103": {
+      "sha256": "a3ef5e838fdfb1b7bc4a03a82ad37af6a2c20ceb1d815056e49767f85db64e7b",
+      "bytes": 539162,
+      "etag": "\"7315938a51b53362a5a31d32a7df35b7\"",
+      "seconds": 22.177958,
+      "bitrate": 192000,
+      "timing_sha256": "b9f10f57b3a1f3dfb733fa8fceaa992fd05be46464f2d485eb46050b9736a884",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=42",
+      "verified_utc": "2026-10-26T22:27:03.151775+00:00"
+    },
+    "104": {
+      "sha256": "d72ae2f3a0fff5bd6de96abe37564efa2d3336d8af567d7e276fab0ebb0fab72",
+      "bytes": 1041971,
+      "etag": "\"f5c47a2eec7d45836e5c053cbf1521c8\"",
+      "seconds": 43.128125,
+      "bitrate": 192000,
+      "timing_sha256": "ebfc03335f7e1ff21f4bda9adbdba7eb0966767ae1d3c4942ca453a4d6d065f6",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.45535714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=42",
+      "verified_utc": "2026-10-26T22:27:04.196585+00:00"
+    },
+    "105": {
+      "sha256": "5919b2efa7bfeaf67ea43c5a72f7d396f93fd8cc464e3cc2366e3ccde371d9a1",
+      "bytes": 722854,
+      "etag": "\"216a95ebf30a564057dd682e127ef6d6\"",
+      "seconds": 29.831833,
+      "bitrate": 192000,
+      "timing_sha256": "a38e0f4d948c8041569952c1d6c2bcdcc9c4ccb7cd3cfe759b49973f5de5ded7",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=42",
+      "verified_utc": "2026-10-26T22:27:05.391195+00:00"
+    },
+    "106": {
+      "sha256": "275b704c13e5f47fe0e77e62385268b9a21ac792a0db1666e486f10e9bfc20c1",
+      "bytes": 646993,
+      "etag": "\"40528e9093ba0e8eeab8fe2ad2aa88a3\"",
+      "seconds": 26.671,
+      "bitrate": 192000,
+      "timing_sha256": "9e2f348c84c3b8e0fd83527f0d9d4159c5974f729d70e26dc0a30bf7fdcc7bff",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=42",
+      "verified_utc": "2026-10-26T22:27:06.465398+00:00"
+    },
+    "107": {
+      "sha256": "bb713c56c7b3014c435ccb81501f250865933e2e3524f1f33b38f7d87ed1f0d1",
+      "bytes": 818781,
+      "etag": "\"186fc04f4660c6345a8ea4a02f78d222\"",
+      "seconds": 33.828544,
+      "bitrate": 192000,
+      "timing_sha256": "09225140fd9797c097110ec7ee5dedda4be260127f34ac47a21add591ae56943",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8333333333333334,
+        "control": 0.6333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=42",
+      "verified_utc": "2026-10-26T22:27:07.663223+00:00"
+    },
+    "108": {
+      "sha256": "2b93b05552cf912ec7c0ddddbcc9c792ff75eeb82df681bfff039174b9ffdb90",
+      "bytes": 432587,
+      "etag": "\"8e4f2bca36cccce2a7400ce4ba61ba9e\"",
+      "seconds": 17.737125,
+      "bitrate": 192000,
+      "timing_sha256": "967c092f7c66f81f308c21267c68c052b6d59a52476ea6b0f0d7ac8584583e83",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=42",
+      "verified_utc": "2026-10-26T22:27:08.670581+00:00"
+    },
+    "109": {
+      "sha256": "4a484fc39a8d4a1a6948e6d3d05ae8ac11f6b9e873b93d7b4b6177d7a7944017",
+      "bytes": 914080,
+      "etag": "\"c9b0112d765952b164d2a458543f04ea\"",
+      "seconds": 37.799167,
+      "bitrate": 192000,
+      "timing_sha256": "2e5ab91df805206cbc73dd4fe41683c34c92a9ac89ffaa4d5b47a16dfb2e7d9a",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=42",
+      "verified_utc": "2026-10-26T22:27:09.728926+00:00"
+    },
+    "110": {
+      "sha256": "0733d6d846f0790b678c4b36389cf86cbbae2530a178de19dcdf0ce0dbedf359",
+      "bytes": 608125,
+      "etag": "\"4401e768b26e92590e7091bf527c5a9c\"",
+      "seconds": 25.051422,
+      "bitrate": 192000,
+      "timing_sha256": "1dfc243bf9706afe029d8493c4f398171671c0e609549d4381b32db51b8a2404",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=42",
+      "verified_utc": "2026-10-26T22:27:10.787949+00:00"
+    },
+    "111": {
+      "sha256": "48938fe964716d1c3fe5d7646b6f533468cb93cd33c16f81703f46aeff1d9d3f",
+      "bytes": 731633,
+      "etag": "\"10ba67acc815841e86f620662ee8a935\"",
+      "seconds": 30.197544,
+      "bitrate": 192000,
+      "timing_sha256": "7429f60a3292e0367ba614907381ba5fe2d60ff43405bbb5e4d24b83ce850f22",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5833333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=42",
+      "verified_utc": "2026-10-26T22:27:11.799479+00:00"
+    },
+    "112": {
+      "sha256": "c585bf1267ec18473cbf2558ad361e1eeefd63c456ea388c5cc22b1032badb7e",
+      "bytes": 420049,
+      "etag": "\"39f91d1c4b73ab2300c604c24c6483f9\"",
+      "seconds": 17.214667,
+      "bitrate": 192000,
+      "timing_sha256": "83248abfcb2dacd8024aa1c918ddad2d99a476e8eb2236fd81b254730a91d72a",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=42",
+      "verified_utc": "2026-10-26T22:27:12.771197+00:00"
+    },
+    "113": {
+      "sha256": "7488508ea56b0723b13778a8808ec9eb403acfcd641252560b58d0531436e66b",
+      "bytes": 634457,
+      "etag": "\"8e0e0e0fcc7de464dc834a972c5d4a5b\"",
+      "seconds": 26.148544,
+      "bitrate": 192000,
+      "timing_sha256": "53bfe341df9700889eeb74cab2426e3e390da62133f68293704f8b0e7413c81c",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=42",
+      "verified_utc": "2026-10-26T22:27:13.908226+00:00"
+    },
+    "114": {
+      "sha256": "31be6eed7e18979f1797b9ee285b8c73aa5bc741f8b7ec9faf14d199553f1908",
+      "bytes": 939148,
+      "etag": "\"69ba420676f6aa0a22f21b7ff950dba8\"",
+      "seconds": 38.844089,
+      "bitrate": 192000,
+      "timing_sha256": "ba7ce59530d84fdf08e640e12d06435fa9cc0d2a3473e67a271e7fd081b03b0f",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.5125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=42",
+      "verified_utc": "2026-10-26T22:27:14.940574+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

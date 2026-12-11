@@ -1,0 +1,2167 @@
+{
+  "source": {
+    "person_id": 139,
+    "id": "mp3quran.139",
+    "name": "Majed Al-Zamil",
+    "moshaf_id": 139,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/majed-zamil/r1/",
+    "timing_id": 139,
+    "folder": "mp3quran-139"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "21490c411a347ccd29a395b0e86fed1d25b1790dca4947d8d3dac8facb914cc3",
+      "bytes": 971125,
+      "etag": "\"416aaa9e35bdd16b16874633ae55461a\"",
+      "seconds": 40.176292,
+      "bitrate": 192000,
+      "timing_sha256": "d68680a3e9f5a452031905027ec2472f8c09b8cc458a5317ae573d9e0cdd05ad",
+      "timing_bytes": 1593,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.8583333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=139",
+      "verified_utc": "2026-10-26T20:49:50.132200+00:00"
+    },
+    "2": {
+      "sha256": "d2f46e11cd05b106be9fdce8aa48b92678b8189b279779fe059a1a65c4ba7171",
+      "bytes": 105529403,
+      "etag": "\"4af5337b396b91fcdf3aad6c24bdc521\"",
+      "seconds": 6595.160813,
+      "bitrate": 128000,
+      "timing_sha256": "9a2d90a65de1ea4d94b3536deac96111fe577221cccae9167111300dd9b4ab7a",
+      "timing_bytes": 72053,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9894736842105263,
+        "control": 0.47017543859649125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=139",
+      "verified_utc": "2026-10-26T20:50:05.819443+00:00"
+    },
+    "3": {
+      "sha256": "4424fa9347e91038f6d2efeac5d96f0e9a54a27f47705d81cac029c1a973739e",
+      "bytes": 53427301,
+      "etag": "\"18c6c477523b68d76dc27f92505680a9\"",
+      "seconds": 3905.462857,
+      "bitrate": 109423,
+      "timing_sha256": "053be93d1b4d326d26568bcba2561e17fa2a656b8b4a2c51b523628021d90ae2",
+      "timing_bytes": 50206,
+      "timing_rejected": "Last timing does not fit recording length: gap=244.383s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=139",
+      "verified_utc": "2026-10-26T20:50:14.696884+00:00"
+    },
+    "4": {
+      "sha256": "90438bf8e6254472c905c2630cb91cd93446fd48d1f0aa87210c93ca5c6d882b",
+      "bytes": 92519229,
+      "etag": "\"bb499e25ec93c3ad6aa1f0ebc41d0e9f\"",
+      "seconds": 3854.680792,
+      "bitrate": 192000,
+      "timing_sha256": "f285355fda6636880909b097007a209194daa702af130b8921e3b14287d35cac",
+      "timing_bytes": 44333,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.8228571428571428,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=139",
+      "verified_utc": "2026-10-26T20:50:27.336418+00:00"
+    },
+    "5": {
+      "sha256": "f293d2a74bd348b7a7974e9937687213516ea44187be4ac5e8ced8b40a154865",
+      "bytes": 48024906,
+      "etag": "\"8b1c44d55fd5e2c6423341a6b54268e9\"",
+      "seconds": 3001.129756,
+      "bitrate": 128000,
+      "timing_sha256": "ce4f7947e5054566bf086ec25717769426b11f03a76caed692844e845e86e9b0",
+      "timing_bytes": 30269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.2647058823529412,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=139",
+      "verified_utc": "2026-10-26T20:50:35.114881+00:00"
+    },
+    "6": {
+      "sha256": "1889cfd2550776eed72d7893cac6bcbd651d87be031b4934778929e421948985",
+      "bytes": 78688335,
+      "etag": "\"cd358769aff670a2dbc4ac645d0d664a\"",
+      "seconds": 3278.393458,
+      "bitrate": 192000,
+      "timing_sha256": "e3c58a392371dfe26be9bff7dbedbcd122f0f5558acd533ec46579928a788782",
+      "timing_bytes": 41482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.7942073170731707,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=139",
+      "verified_utc": "2026-10-26T20:50:45.566979+00:00"
+    },
+    "7": {
+      "sha256": "5a18bccd8d8007c0e347b7be2960b49cd5ad5c309b782845a4fbe3b776c26ff7",
+      "bytes": 90467887,
+      "etag": "\"c07d4a0cf8a0442fd11d6552a66718cb\"",
+      "seconds": 3769.208125,
+      "bitrate": 192000,
+      "timing_sha256": "17b3278f65405e2aae46a254ef9a9ce9b56e0687905650654fda34be6ebdaf7b",
+      "timing_bytes": 51395,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.8036585365853659,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=139",
+      "verified_utc": "2026-10-26T20:50:57.554819+00:00"
+    },
+    "8": {
+      "sha256": "dec90434d1760fac8f408df8b1c6fd58fd830d2493c8562e4a0b849553983878",
+      "bytes": 20495879,
+      "etag": "\"be8baaf819ff413aaa70fe1561ef0b19\"",
+      "seconds": 1280.600813,
+      "bitrate": 128000,
+      "timing_sha256": "a81fc4129e588ff66b227db7d08ff9eba49cc37d520031d5057bb6cfec74400c",
+      "timing_bytes": 19022,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.972972972972973,
+        "control": 0.27702702702702703,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=139",
+      "verified_utc": "2026-10-26T20:51:01.548287+00:00"
+    },
+    "9": {
+      "sha256": "f54f91b479f4d71775e48c21ae32afba95c965c58dccdc799def9bc59a484168",
+      "bytes": 70219645,
+      "etag": "\"8ff0e0d5c63694caf562ac62e8c63eda\"",
+      "seconds": 2925.531422,
+      "bitrate": 192000,
+      "timing_sha256": "73f0dce71ead2771f10035088d3a81f1c32d349cbf0e266a9e77638e86cb4b73",
+      "timing_bytes": 32550,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.720703125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=139",
+      "verified_utc": "2026-10-26T20:51:11.183467+00:00"
+    },
+    "10": {
+      "sha256": "8846635c4a3a743b0811f3c2203b85ee7dcac3b7cac8da85c8cd52725fbd7c16",
+      "bytes": 49155748,
+      "etag": "\"e543168bf363fd6b8e5fd43ea7036ae7\"",
+      "seconds": 2047.869378,
+      "bitrate": 192000,
+      "timing_sha256": "c27f0fc914206f5e55e45c8d00251b5e752b98b9a42a21cd8ec09c09311e0651",
+      "timing_bytes": 27242,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.7986111111111112,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=139",
+      "verified_utc": "2026-10-26T20:51:18.934258+00:00"
+    },
+    "11": {
+      "sha256": "c74f1086a298c2ce07d3ea30e5904051a818f6a4da23f02c0cf90689a143d4ff",
+      "bytes": 50022173,
+      "etag": "\"309efa5367d7720a61d2b733a5665f33\"",
+      "seconds": 2083.970589,
+      "bitrate": 192000,
+      "timing_sha256": "b9ab55f1d5f455d4148ab908bc06ce88caeccae9248ce7bfdc15de53ca6bb5a4",
+      "timing_bytes": 30682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.7950819672131147,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=139",
+      "verified_utc": "2026-10-26T20:51:26.042490+00:00"
+    },
+    "12": {
+      "sha256": "285466533490c3059fcc3bcf2948375df4807d23f43c9431b009f15f3dea8a84",
+      "bytes": 47237315,
+      "etag": "\"8a80a4acc5a5e39b03547f33fe401d58\"",
+      "seconds": 1967.934667,
+      "bitrate": 192000,
+      "timing_sha256": "3af74581bd323364b5cfe14afbeb54df5bb809a16df254d8066cf603c4beecd9",
+      "timing_bytes": 27770,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.7954545454545454,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=139",
+      "verified_utc": "2026-10-26T20:51:34.437808+00:00"
+    },
+    "13": {
+      "sha256": "49debc18725ce19cfd50725936f7b84b91134923e86def00189ce9c0a3367f38",
+      "bytes": 14107516,
+      "etag": "\"5cab36ba711f63919c7a1761fc2e7c32\"",
+      "seconds": 881.293067,
+      "bitrate": 128000,
+      "timing_sha256": "cd2bf3268c18a4ddfab0e7dabd81167389523e8abf15e9a6a4b5140fbfd05ca2",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9285714285714286,
+        "control": 0.1488095238095238,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=139",
+      "verified_utc": "2026-10-26T20:51:37.368933+00:00"
+    },
+    "14": {
+      "sha256": "c4e4c4789304e8acc9226c1516c359bb522b5dc5bea84815de6c5d3d1c7cbec6",
+      "bytes": 13715470,
+      "etag": "\"b11d1569b09887a135a44eaec4f7ef10\"",
+      "seconds": 856.790189,
+      "bitrate": 128000,
+      "timing_sha256": "7270d925588a59499d9dcbfb25657a6d5a8e8a81f6b2622e85595c85ef8c50e8",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.3088235294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=139",
+      "verified_utc": "2026-10-26T20:51:40.718687+00:00"
+    },
+    "15": {
+      "sha256": "84bfd858c3cbb4d733cafb01316d6e76f28942b3e572b22202804e3fb23ed6e2",
+      "bytes": 12838591,
+      "etag": "\"cca330bf72dec962bc5c8ee0c71c8c21\"",
+      "seconds": 801.985256,
+      "bitrate": 128000,
+      "timing_sha256": "8fa29f2c9f286993757b8279d3d3fc8a043776e3166f44e73d9afec16408a9d2",
+      "timing_bytes": 23995,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9489795918367347,
+        "control": 0.7270408163265306,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=139",
+      "verified_utc": "2026-10-26T20:51:43.380587+00:00"
+    },
+    "16": {
+      "sha256": "8aa8cca45799e2536c698b0e14d6ad3975e15540022e4fa1d38a0f9028ed41d9",
+      "bytes": 48847925,
+      "etag": "\"3cfa3af3abdc4473f41e4f8058b06592\"",
+      "seconds": 2035.043256,
+      "bitrate": 192000,
+      "timing_sha256": "703f353660147db93ed2b66f07b951339091da48ea0a292f725ff3a96be123cb",
+      "timing_bytes": 31827,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.7716535433070866,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=139",
+      "verified_utc": "2026-10-26T20:51:51.104552+00:00"
+    },
+    "17": {
+      "sha256": "5b4aa0dcdefe7af0666448ac5b330b76e2ee0b03903187c46a6c89f4f0394620",
+      "bytes": 27188802,
+      "etag": "\"50b4c74ca7e5d25c108566df46d7e7b8\"",
+      "seconds": 1698.873438,
+      "bitrate": 128000,
+      "timing_sha256": "e1151f2d4544da985fa7f8bd620f003ec71172cc52123a1f8c9f9bf550f625c7",
+      "timing_bytes": 27956,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.990909090909091,
+        "control": 0.4772727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=139",
+      "verified_utc": "2026-10-26T20:51:56.107240+00:00"
+    },
+    "18": {
+      "sha256": "2c1935e740c0ceeb6c588e0d0101031510b178451a88459a7cee66cc347eccc7",
+      "bytes": 35965587,
+      "etag": "\"1c76141588252907e99382bb9b83dc66\"",
+      "seconds": 1498.279167,
+      "bitrate": 192000,
+      "timing_sha256": "6bd8d4506a64495ba39615b8581fdc6cace364a526a28b1a4942bbf08a6adb73",
+      "timing_bytes": 27508,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.8211009174311927,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=139",
+      "verified_utc": "2026-10-26T20:52:01.348517+00:00"
+    },
+    "19": {
+      "sha256": "3dc7fd9ad01ebe71dbb31adc42c515bff3cb4523ad1e0b9582ea17fc737d7b9c",
+      "bytes": 22988578,
+      "etag": "\"741175774e81af7d4e4a4dcd1907af6b\"",
+      "seconds": 957.570589,
+      "bitrate": 192000,
+      "timing_sha256": "bbbb2364808d27afc5209f5fb741809579beee4efb23757b3949b7242590ef49",
+      "timing_bytes": 24395,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 1.0,
+        "control": 0.8041237113402062,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=139",
+      "verified_utc": "2026-10-26T20:52:05.051262+00:00"
+    },
+    "20": {
+      "sha256": "1511d28e06e209fcf1b2b95a99f7003e91a0cf9b7b7cedafb6b6df01460e09d7",
+      "bytes": 30292410,
+      "etag": "\"f7e4fd58dc200c1412ef8b0ddb5210c9\"",
+      "seconds": 1261.897125,
+      "bitrate": 192000,
+      "timing_sha256": "08c24940bb0821fd8e659bd4f3b1cde858968a92dc0c9e0c0b84b2626c16934b",
+      "timing_bytes": 33248,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 1.0,
+        "control": 0.8521069464706542,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=139",
+      "verified_utc": "2026-10-26T20:52:09.671187+00:00"
+    },
+    "21": {
+      "sha256": "9c5c84c19ec641f9b5e9a771128595d9c3c763ff000cb4df46042c9b7f32a320",
+      "bytes": 22954043,
+      "etag": "\"4fd6161b5fcf246f23ad19b758ef0326\"",
+      "seconds": 1434.200813,
+      "bitrate": 128000,
+      "timing_sha256": "39b004a5812b6b36aa79a432e21fcace3bb837022f17d25daae4facf1e63122d",
+      "timing_bytes": 27796,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.990990990990991,
+        "control": 0.4774774774774775,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=139",
+      "verified_utc": "2026-10-26T20:52:14.025587+00:00"
+    },
+    "22": {
+      "sha256": "9996a2b2ce7980b83ed05c696c1118c547dea9b7ddc92afee09d6ecc50680db0",
+      "bytes": 22546782,
+      "etag": "\"0078bc8d9859002c7dbd6ebb6991934e\"",
+      "seconds": 1408.783625,
+      "bitrate": 128000,
+      "timing_sha256": "3a6381d7fc297d1c0db73a4cb768293250c74322e35c4230ffd28341ffb25f54",
+      "timing_bytes": 19464,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.5746753246753247,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=139",
+      "verified_utc": "2026-10-26T20:52:18.135306+00:00"
+    },
+    "23": {
+      "sha256": "eca5946452fd5994934bfc6e6b3221a830a4070d0fbab80160d75842a9072d42",
+      "bytes": 18600416,
+      "etag": "\"ebecb0c94f450279b61b7581613fde72\"",
+      "seconds": 1162.1355,
+      "bitrate": 128000,
+      "timing_sha256": "4813b8628f3da4031ebf48a9910e274af1ae1bce07cf93d89f87f0c00094fa0f",
+      "timing_bytes": 28776,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9743589743589743,
+        "control": 0.6209475390509873,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=139",
+      "verified_utc": "2026-10-26T20:52:21.676266+00:00"
+    },
+    "24": {
+      "sha256": "7cb9f7d2c270b10622ed1e9597e9f200041371479c144189cf73fceeb0a248c3",
+      "bytes": 33758761,
+      "etag": "\"9c51d58541f30f1ffaf2f1d06b4e26ab\"",
+      "seconds": 1406.328125,
+      "bitrate": 192000,
+      "timing_sha256": "e862d4e17b9b0e2081ac77a1eb2c146c6079ce2dc9851331581060af139f1032",
+      "timing_bytes": 15979,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.9841269841269841,
+        "control": 0.8214285714285714,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=139",
+      "verified_utc": "2026-10-26T20:52:26.722020+00:00"
+    },
+    "25": {
+      "sha256": "11abd269b742a074ee9c0c3d690ad62d17192400ae627c737ed75493e4b92444",
+      "bytes": 18228430,
+      "etag": "\"47a6ea7e0a40c017f89403a509663a17\"",
+      "seconds": 1138.8865,
+      "bitrate": 128000,
+      "timing_sha256": "3ec20cf537c1bb34cd3657a2038d5ddf79a68b62350b7cad1b03879a472727ac",
+      "timing_bytes": 19236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9473684210526315,
+        "control": 0.569078947368421,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=139",
+      "verified_utc": "2026-10-26T20:52:30.222649+00:00"
+    },
+    "26": {
+      "sha256": "c6f764926ecdcafb1931695a15c4592681757675aa24b38e3743595667220df3",
+      "bytes": 32743758,
+      "etag": "\"a4ddd78c1137a52bc3146c4506e90009\"",
+      "seconds": 1364.035922,
+      "bitrate": 192000,
+      "timing_sha256": "58ae2393cfe3ce9f1a4d82d9cc80e3b3b47c951db805b0e21d7745dc40525b06",
+      "timing_bytes": 54426,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.7975663716814159,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=139",
+      "verified_utc": "2026-10-26T20:52:35.056396+00:00"
+    },
+    "27": {
+      "sha256": "3bd95a0dd7fda536a123b7cc8531a0dc31edd98881192039a617a939188db578",
+      "bytes": 28083086,
+      "etag": "\"b9f4e074f49661b029285c097901e8f7\"",
+      "seconds": 1169.841625,
+      "bitrate": 192000,
+      "timing_sha256": "22a0e623ddd4875c4f3b4bd9da38e9eff18854b6948f955e7c2a8f565120abee",
+      "timing_bytes": 23249,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.7635869565217391,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=139",
+      "verified_utc": "2026-10-26T20:52:39.369803+00:00"
+    },
+    "28": {
+      "sha256": "b013fc9965a0a5984b80da73dcdcb8fbbf26d1de1c69c4b1137ce1368556fb06",
+      "bytes": 34087906,
+      "etag": "\"737a2a836b16c6d269b0729da57ef4e1\"",
+      "seconds": 1420.042422,
+      "bitrate": 192000,
+      "timing_sha256": "77dc7de4192e20332bd1f62b4ee06a8633d952aa9e3a9af9ad24eaaf6f491df7",
+      "timing_bytes": 21965,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.7097701149425287,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=139",
+      "verified_utc": "2026-10-26T20:52:44.366813+00:00"
+    },
+    "29": {
+      "sha256": "b19de5f22cdc9ee52aff599690f4caec4b9b27fa1b962257b608833e1645d105",
+      "bytes": 25160934,
+      "etag": "\"370bf52dd105d571ab9fa7395a908b67\"",
+      "seconds": 1048.084878,
+      "bitrate": 192000,
+      "timing_sha256": "f6810bb2bcd0b46d31997a18f466df42ab5b42c3aa339bcb40818b18d3b17960",
+      "timing_bytes": 17087,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9852941176470589,
+        "control": 0.7463235294117647,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=139",
+      "verified_utc": "2026-10-26T20:52:48.863276+00:00"
+    },
+    "30": {
+      "sha256": "3de293aa22edd64cd330cd369cedd4117a2cc02edbe655e219402b859a68f040",
+      "bytes": 20749782,
+      "etag": "\"40fc3e7beb099234f91d6b30e81a577e\"",
+      "seconds": 864.287333,
+      "bitrate": 192000,
+      "timing_sha256": "93776d532255bdc00e123cfac9e37a1a79181031d87c7d7502a16c33851ad888",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.7584745762711864,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=139",
+      "verified_utc": "2026-10-26T20:52:52.288309+00:00"
+    },
+    "31": {
+      "sha256": "b488909fd7149ac2e5f3936a3727e1d4d2d1c9a2b84e92c3dfc7b8516eb089c6",
+      "bytes": 7910696,
+      "etag": "\"152b8b81cb89118878ac283082eb175e\"",
+      "seconds": 554.971429,
+      "bitrate": 113902,
+      "timing_sha256": "fa0be9a98214f4fa784666fb3ca6ca96ab614d771076fee94130cab6a4547bc5",
+      "timing_bytes": 8475,
+      "timing_rejected": "Last timing does not fit recording length: gap=277.431s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=139",
+      "verified_utc": "2026-10-26T20:52:54.290744+00:00"
+    },
+    "32": {
+      "sha256": "069829e122d07cab93f724de162be268b77065540c5c8068b00f4c14973126f6",
+      "bytes": 9065529,
+      "etag": "\"99c3ef266816e415c338f1e238733288\"",
+      "seconds": 377.443256,
+      "bitrate": 192000,
+      "timing_sha256": "91b039493a24200aea23911c05b0885794b4e13753bbb0c272d3db0fb2a58415",
+      "timing_bytes": 7315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8275862068965517,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=139",
+      "verified_utc": "2026-10-26T20:52:56.210972+00:00"
+    },
+    "33": {
+      "sha256": "f4a8ab61ec884e258d4b18d32bd4a3e051b2aefa49c0b74793f520caa4f21936",
+      "bytes": 32019639,
+      "etag": "\"a26c27043de999430a74b34a40f60755\"",
+      "seconds": 1333.864458,
+      "bitrate": 192000,
+      "timing_sha256": "581bb769f84fc04bc97fcde6cafe8ac0059afe4835de4e1c44557124821176c2",
+      "timing_bytes": 18258,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.7881944444444444,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=139",
+      "verified_utc": "2026-10-26T20:53:01.029442+00:00"
+    },
+    "34": {
+      "sha256": "c166a25510c63447edf8812a6829102208e6771c3a699fcdf8756da9c63fa491",
+      "bytes": 21990489,
+      "etag": "\"d13fddc1e77b7787a667e7eb18b38374\"",
+      "seconds": 915.983667,
+      "bitrate": 192000,
+      "timing_sha256": "d74d8d5db683a3fd2cab0377b535d6406b83304a2dc204adf2924dc697d0b56d",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.8207547169811321,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=139",
+      "verified_utc": "2026-10-26T20:53:04.670462+00:00"
+    },
+    "35": {
+      "sha256": "da924262465ea0da1e371244e7fa59c4f141bb739950961b234844bb4133c7cd",
+      "bytes": 19692760,
+      "etag": "\"3ab2727b8e5c4ca63dcda6dd4c65e587\"",
+      "seconds": 820.244878,
+      "bitrate": 192000,
+      "timing_sha256": "2e441c52758a44ca9f5b3db66069e051741beba373639f5f4871c30181ee4269",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.7954545454545454,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=139",
+      "verified_utc": "2026-10-26T20:53:08.236965+00:00"
+    },
+    "36": {
+      "sha256": "776208cd9087737ec1015b67801efc6390b34a06d2885e99421ee0c0c2a05c2a",
+      "bytes": 12007479,
+      "etag": "\"6c2bbcb9a67394840e0f4f39e52b59d7\"",
+      "seconds": 750.08,
+      "bitrate": 128000,
+      "timing_sha256": "443f7a577577b881be0ed548775e7b7ff2b8e337fde3c898169cce5a2667b967",
+      "timing_bytes": 20578,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.975609756097561,
+        "control": 0.810034628124059,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=139",
+      "verified_utc": "2026-10-26T20:53:10.983471+00:00"
+    },
+    "37": {
+      "sha256": "902dbd6861830f40c83435c7cfc2bec59e84848113cae6ca7dfa0bb51f492859",
+      "bytes": 25295722,
+      "etag": "\"1a92c9db59217b5157e7406c19d50c6c\"",
+      "seconds": 1053.701211,
+      "bitrate": 192000,
+      "timing_sha256": "0a5994e8fc6830799576b08e50ec9c5826f5c8d6e8e2661df34012c798409d34",
+      "timing_bytes": 42970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9668508287292817,
+        "control": 0.7743247391037447,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=139",
+      "verified_utc": "2026-10-26T20:53:15.148181+00:00"
+    },
+    "38": {
+      "sha256": "bb1b52e2479b00d5c04193ab6b960f5348415228b0ea5ba19b3259adde9b52de",
+      "bytes": 19605608,
+      "etag": "\"653a23a63d174f447eeefd6a69c6b7a2\"",
+      "seconds": 816.613878,
+      "bitrate": 192000,
+      "timing_sha256": "549bef8807f529f95b3b2d207ab779ff6fadd973402804b0b9e9c3dcf4795581",
+      "timing_bytes": 21346,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.7902298850574713,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=139",
+      "verified_utc": "2026-10-26T20:53:18.377559+00:00"
+    },
+    "39": {
+      "sha256": "42690fbd194cc586aa7395afa6dd18ec08f565ad6a183ecfe5cc522070578698",
+      "bytes": 29651061,
+      "etag": "\"9f5c30f523a6cd6706fc06ce683aed64\"",
+      "seconds": 1235.173878,
+      "bitrate": 192000,
+      "timing_sha256": "5358bd86fcb493e5807040268e28d22451c5ffaf63c15082c5989c934da35190",
+      "timing_bytes": 18557,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.7635135135135135,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=139",
+      "verified_utc": "2026-10-26T20:53:23.028427+00:00"
+    },
+    "40": {
+      "sha256": "1ea71c7f97fbec2412f234b3d6a61f677ceded55e4eaa49645305a347ba43369",
+      "bytes": 31837819,
+      "etag": "\"f86c0ebb49c40778e08517ee7f02cee5\"",
+      "seconds": 1326.288958,
+      "bitrate": 192000,
+      "timing_sha256": "05885bb8fac67666dbd8cd0093dae945f369b4960d4ff20b6f8401dccfe00d6c",
+      "timing_bytes": 21486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.7842082616179001,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=139",
+      "verified_utc": "2026-10-26T20:53:27.815354+00:00"
+    },
+    "41": {
+      "sha256": "27645a223462e042c11ca73bc8bc8733b55fa3126c8d3b755186a668c37ae3cc",
+      "bytes": 21340985,
+      "etag": "\"ee1c5977e0925be12d15298d266f337c\"",
+      "seconds": 888.920792,
+      "bitrate": 192000,
+      "timing_sha256": "0a6afe9d75c0751d3376072ef2970b4966bf0215e1925b267fc5343bb90a2c47",
+      "timing_bytes": 13553,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6899492017416546,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=139",
+      "verified_utc": "2026-10-26T20:53:31.304110+00:00"
+    },
+    "42": {
+      "sha256": "bb98dd547852cf2e27e220dc1a472f896bf3548cbfde40153dee32a5dc513317",
+      "bytes": 21549134,
+      "etag": "\"ef4ac909a2af7910710da29261e371d2\"",
+      "seconds": 897.593458,
+      "bitrate": 192000,
+      "timing_sha256": "5cfcd67cf7c531208c3b1f6f1a75a341e21dfbe07a585b239f61e53db299574e",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.7389705882352942,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=139",
+      "verified_utc": "2026-10-26T20:53:34.882373+00:00"
+    },
+    "43": {
+      "sha256": "e115349f102cc44ac4d2ad8fa4ff28bbf7cc76f45098ab104c809187e4eed5aa",
+      "bytes": 22867591,
+      "etag": "\"7b44633b39ebe476ec9278f22cb18ac1\"",
+      "seconds": 952.528958,
+      "bitrate": 192000,
+      "timing_sha256": "8e84154e7d4b76aa99fd73cdaf7e6308e939c60f0e3e9a78288ec57a1fc310b2",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.7665229885057472,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=139",
+      "verified_utc": "2026-10-26T20:53:38.693900+00:00"
+    },
+    "44": {
+      "sha256": "36a233344b33121c82d97ec136b9f8cd17b40786627328a95222851ee66bf146",
+      "bytes": 7699633,
+      "etag": "\"114e54f35d56f3996499e7855dbf51e2\"",
+      "seconds": 480.835878,
+      "bitrate": 128000,
+      "timing_sha256": "960203a90cceb581d0d44636b8eb73788246201c158029f9584a7d1f58de8448",
+      "timing_bytes": 14235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9310344827586207,
+        "control": 0.34913793103448276,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=139",
+      "verified_utc": "2026-10-26T20:53:40.789144+00:00"
+    },
+    "45": {
+      "sha256": "30e9111b587011e686db0eca36da2ffb58c769ad5d4f8ecdb396b4213963145e",
+      "bytes": 13454104,
+      "etag": "\"5d125c3657af4dc98b58057435f68015\"",
+      "seconds": 560.300378,
+      "bitrate": 192000,
+      "timing_sha256": "68b5dc7dcd3406d0db199ee6d8a647f466ecee13f33ec5ce8142ebb08bb7e09d",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.8392857142857143,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=139",
+      "verified_utc": "2026-10-26T20:53:43.296252+00:00"
+    },
+    "46": {
+      "sha256": "fe562fc77d10ea84b3628782e42ba617b26d26bf932146681ce21b3c920aa1f7",
+      "bytes": 11240569,
+      "etag": "\"980a28055fb8a5e0eff0ac931e4efe38\"",
+      "seconds": 702.145256,
+      "bitrate": 128000,
+      "timing_sha256": "f49da8b21acb09a4d6c6adb24e00d5d5c5b8297b5110be57e81261363477f46a",
+      "timing_bytes": 8682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.4523172905525847,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=139",
+      "verified_utc": "2026-10-26T20:53:45.890053+00:00"
+    },
+    "47": {
+      "sha256": "58ef16978e470b71ddccea6cdd0fcc4045f9da85b35b01dbef7875c9783fae23",
+      "bytes": 10452298,
+      "etag": "\"f3df16a350047d4894b44661916e35fb\"",
+      "seconds": 652.878313,
+      "bitrate": 128000,
+      "timing_sha256": "e0433d11d249126dbe83360d468a29d39f6d1a539106d992f9f14d9ac96ebedd",
+      "timing_bytes": 9532,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.3918918918918919,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=139",
+      "verified_utc": "2026-10-26T20:53:48.267469+00:00"
+    },
+    "48": {
+      "sha256": "50fc1bc499ff27d0f75f5427cf28f71a8253036859eb9ab466ca84abcb9aac34",
+      "bytes": 10915396,
+      "etag": "\"ab4becf5326f546e476af26656a0a5b0\"",
+      "seconds": 681.822,
+      "bitrate": 128000,
+      "timing_sha256": "fea53c8e84d994a6d24dc9328a9fb6c9aa636a14909941b0ec248311a7d26dc0",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9285714285714286,
+        "control": 0.30357142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=139",
+      "verified_utc": "2026-10-26T20:53:50.771992+00:00"
+    },
+    "49": {
+      "sha256": "6687fcab8e92afea5a8e6fe6222a45f38d38e6b395fdbd59e9bf85044a8714c3",
+      "bytes": 7631076,
+      "etag": "\"4517679dc8abf64e2532e6f6943f4dc8\"",
+      "seconds": 476.551813,
+      "bitrate": 128000,
+      "timing_sha256": "f661b28de50c0a0abc5e949ddc4deba313cc44b40481add4a187611b7c8bdb68",
+      "timing_bytes": 4484,
+      "timing_rejected": "Last timing does not fit recording length: gap=32.252s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=139",
+      "verified_utc": "2026-10-26T20:53:52.846366+00:00"
+    },
+    "50": {
+      "sha256": "a60e3327524f39b528bfc9813d5d1a15376030ec028d2bf0960119a479fb9f6b",
+      "bytes": 8043342,
+      "etag": "\"722e7c3d42d59a5afd3db802f5f17c89\"",
+      "seconds": 502.282438,
+      "bitrate": 128000,
+      "timing_sha256": "884f579393b62c485aec76348027409da02f33ff11cd1115770ca1f30381fd47",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.46590909090909094,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=139",
+      "verified_utc": "2026-10-26T20:53:54.927410+00:00"
+    },
+    "51": {
+      "sha256": "5a7ca1fceb77508535e7d5ccd910c5a9d67f43e305a725679938bc1de202bcb3",
+      "bytes": 7591117,
+      "etag": "\"a4f77f3ddfe5443fcc4ea0224ac66056\"",
+      "seconds": 474.017938,
+      "bitrate": 128000,
+      "timing_sha256": "08e604625cb066f77c56e5c1334c037793e50d63fb2606227b38f7aebc08fb50",
+      "timing_bytes": 14170,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.4790327293980129,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=139",
+      "verified_utc": "2026-10-26T20:53:56.999657+00:00"
+    },
+    "52": {
+      "sha256": "2c0a90fd869dd99dfdbdf815143f0f40717ba123357ac000708f43165ab88367",
+      "bytes": 6643181,
+      "etag": "\"c22f0f3c3e58f187df282a2717df2c3d\"",
+      "seconds": 414.772189,
+      "bitrate": 128000,
+      "timing_sha256": "ca6329dc88db05346eb60c8f351e6a044062e894d182284a017a00f0a1e0bcb9",
+      "timing_bytes": 11767,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9583333333333334,
+        "control": 0.511202012025902,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=139",
+      "verified_utc": "2026-10-26T20:53:58.821424+00:00"
+    },
+    "53": {
+      "sha256": "abfaa33aa76882981f6203b32ebd0faa9a83ebde6c3571cb2e912feb364760ff",
+      "bytes": 7249223,
+      "etag": "\"95c5d75f76d523d8a75ffcfd666ff431\"",
+      "seconds": 452.649756,
+      "bitrate": 128000,
+      "timing_sha256": "138d2175a27d455c93582cff55b5c6d8c7cede2761e3487a02932fd340af8571",
+      "timing_bytes": 14469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9180327868852459,
+        "control": 0.5333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=139",
+      "verified_utc": "2026-10-26T20:54:00.787131+00:00"
+    },
+    "54": {
+      "sha256": "f2e8bff8182725e98314afaa51f6fbb7805394728353e65f4f26d1248b866e3b",
+      "bytes": 6353120,
+      "etag": "\"c5661d07c9e00acf66d2dda97dda3a39\"",
+      "seconds": 396.643256,
+      "bitrate": 128000,
+      "timing_sha256": "41ae745f43e7f92eed431bb5a0912003c34d4103dc141cc78f6646a58132df7b",
+      "timing_bytes": 13131,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.5030573025856044,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=139",
+      "verified_utc": "2026-10-26T20:54:02.628867+00:00"
+    },
+    "55": {
+      "sha256": "4a1ea813068690e80e215fd31085b3e765658265714ad047cbe43a341f272fbf",
+      "bytes": 9593140,
+      "etag": "\"9726833a0d4fcab14ea39ee301fd9e6c\"",
+      "seconds": 599.144438,
+      "bitrate": 128000,
+      "timing_sha256": "9f806feddfdadf89ca08177603dee98448d72f235c54032f1eecc960b25fee8d",
+      "timing_bytes": 18277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.922077922077922,
+        "control": 0.3802380952380952,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=139",
+      "verified_utc": "2026-10-26T20:54:05.095652+00:00"
+    },
+    "56": {
+      "sha256": "21e202df3c73e35d29c0c7ad58ed09f35bceed7fea882c9244f2e41bb8c12bc6",
+      "bytes": 10169925,
+      "etag": "\"acf9b34decb7377146c462e644e6b1eb\"",
+      "seconds": 635.193438,
+      "bitrate": 128000,
+      "timing_sha256": "a99a56d3ca506e2db6462c09eb7acc1fa695d34bf11f7271ac65651a1b1b6cb1",
+      "timing_bytes": 22469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9789473684210527,
+        "control": 0.48171892497200447,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=139",
+      "verified_utc": "2026-10-26T20:54:07.417464+00:00"
+    },
+    "57": {
+      "sha256": "ef045f6372efbc4cac449d7db66ea69464d832d3a11d0a5bfc62ef4e5832eafa",
+      "bytes": 11297159,
+      "etag": "\"0a3f2ff8e1d6ccccd531fc5cad33c11d\"",
+      "seconds": 705.645689,
+      "bitrate": 128000,
+      "timing_sha256": "f8cd2c087e7341eb8166ffbd24d8af542d530c5e372577781d0541cd0fa4c19f",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.4642857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=139",
+      "verified_utc": "2026-10-26T20:54:11.555580+00:00"
+    },
+    "58": {
+      "sha256": "467bc70ad8a9b8b1feb8065d93ec9384a68329d6295035d9ee56e9c02491f21b",
+      "bytes": 12161360,
+      "etag": "\"011d028bd77782d9c33c746df97948b3\"",
+      "seconds": 506.435922,
+      "bitrate": 192000,
+      "timing_sha256": "c7d905c5f45b40590ca72facd2202d33f5d1e7aa45af9796f23626f9053e1ac9",
+      "timing_bytes": 5589,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.8928571428571428,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=139",
+      "verified_utc": "2026-10-26T20:54:13.868129+00:00"
+    },
+    "59": {
+      "sha256": "e44691c296fc716d316d4610da6702cac80c9b0f14ececf799f8b49439cec8d0",
+      "bytes": 12390182,
+      "etag": "\"68ab2b7bcd4044d2be120459fd58ffb4\"",
+      "seconds": 515.970589,
+      "bitrate": 192000,
+      "timing_sha256": "49c4c1498f9fba088c46f0cf8193029808223f52f120a7e5d3966f192787d7ec",
+      "timing_bytes": 6004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.7934782608695652,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=139",
+      "verified_utc": "2026-10-26T20:54:16.152023+00:00"
+    },
+    "60": {
+      "sha256": "939da51c0dfbb2ec84c4b39d1746666f9a567fd9a4ec5498a04b61f96d4544f9",
+      "bytes": 9282458,
+      "etag": "\"d1cef3131945bc868db4cab68faa35c3\"",
+      "seconds": 386.481625,
+      "bitrate": 192000,
+      "timing_sha256": "5094046184bcfbdcabad1c76c36b407cad5d927bf49c4bb3b0864a53bced6297",
+      "timing_bytes": 3181,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=139",
+      "verified_utc": "2026-10-26T20:54:18.237612+00:00"
+    },
+    "61": {
+      "sha256": "6ff395d8f4ccfb7761806c00e6633b067a4ec1b372a5a3a74dd8b22f7751016c",
+      "bytes": 5476298,
+      "etag": "\"8d416810ff4d91001e11faf99b54e078\"",
+      "seconds": 227.892211,
+      "bitrate": 192000,
+      "timing_sha256": "0f349093db399bc3cde3ec1b41de027fb3e721618f2fc7e52997e94f23ef39c7",
+      "timing_bytes": 3450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.8269230769230769,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=139",
+      "verified_utc": "2026-10-26T20:54:19.832466+00:00"
+    },
+    "62": {
+      "sha256": "5838eec642906912b218820a05b4de68ecdecc01b467417992bcbf3251eeb5cb",
+      "bytes": 4436214,
+      "etag": "\"a13687ecfeca80e42b4953d6f0a88159\"",
+      "seconds": 184.555089,
+      "bitrate": 192000,
+      "timing_sha256": "d9278afbb58fcabe2b385a0cc09f1d1d29d8936f8af728b6d76a307cba2f5965",
+      "timing_bytes": 2725,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.9,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=139",
+      "verified_utc": "2026-10-26T20:54:21.200915+00:00"
+    },
+    "63": {
+      "sha256": "e63f36c5ddc6c1c815bc635f577c70beed2a5ffa85e25efcaeb747f3a83e62fd",
+      "bytes": 5115824,
+      "etag": "\"b203866b3438daba8c10753d3e7f4dd6\"",
+      "seconds": 212.871833,
+      "bitrate": 192000,
+      "timing_sha256": "ed3874bf2eb5b4d46ea9e7456249c2d940aabb69fcb40a3199a3886cb17b25c2",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.825,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=139",
+      "verified_utc": "2026-10-26T20:54:22.735504+00:00"
+    },
+    "64": {
+      "sha256": "d517db88a8d7a7783c34bcf9c6ffb792d2508689006945561030fc20b3d9c846",
+      "bytes": 6068766,
+      "etag": "\"c79765222fadecc7d4901fe97bfd25f8\"",
+      "seconds": 252.577958,
+      "bitrate": 192000,
+      "timing_sha256": "a1ddf7cc690f6990df9a521b14be1b6ddf0157512b844f5160855b3f71e09d9c",
+      "timing_bytes": 4487,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.8970588235294117,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=139",
+      "verified_utc": "2026-10-26T20:54:24.444383+00:00"
+    },
+    "65": {
+      "sha256": "09fa2ca5b445c5290e881c1fc82fa5eb900d6eedc4145b906fd8a9562ba3b598",
+      "bytes": 6659337,
+      "etag": "\"f8d0b87cb9d165b634c1195bfc6df595\"",
+      "seconds": 277.185292,
+      "bitrate": 192000,
+      "timing_sha256": "df264db7dbb2dbb4d669c4306e06d41fc49bf85caf745f1ddc8ef22de1dd6789",
+      "timing_bytes": 2988,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.8863636363636364,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=139",
+      "verified_utc": "2026-10-26T20:54:26.129137+00:00"
+    },
+    "66": {
+      "sha256": "ec5d9e11dd0ddc143df71e75ed778ea8eb1fe855ae269c9eef3baaeb997d52f0",
+      "bytes": 6290073,
+      "etag": "\"a95e201d7c83e68c7108a499ba8110a2\"",
+      "seconds": 261.799167,
+      "bitrate": 192000,
+      "timing_sha256": "b478e4f0fe509a8a0288f72742f579803d86fceb0cfc8367728be6757ce5f692",
+      "timing_bytes": 2982,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.7727272727272727,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=139",
+      "verified_utc": "2026-10-26T20:54:27.743336+00:00"
+    },
+    "67": {
+      "sha256": "0e48826870003f8f2e89fe37dfb433eb3b4b0eca2662b7f7bebd3ff246761770",
+      "bytes": 5616028,
+      "etag": "\"d778627c7d7b2c997c113b9eee074efb\"",
+      "seconds": 350.563256,
+      "bitrate": 128000,
+      "timing_sha256": "5a2238cef7a5a82ae0113518712902f3ca067e1d9576d37d060e75f0f009df47",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6293103448275862,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=139",
+      "verified_utc": "2026-10-26T20:54:29.560079+00:00"
+    },
+    "68": {
+      "sha256": "9317c37a8944a0e6258d318ae86bccd9fac70209f967ccecee2c68c4d923389d",
+      "bytes": 4636750,
+      "etag": "\"5b0d8cc2e3f0f8f2b2bfbeafa637fd47\"",
+      "seconds": 289.358313,
+      "bitrate": 128000,
+      "timing_sha256": "262346f8902fc160b6d5eaaab034fc64b1be580c37b6494d2d99280620e961b8",
+      "timing_bytes": 12257,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.7422549019607843,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=139",
+      "verified_utc": "2026-10-26T20:54:31.261185+00:00"
+    },
+    "69": {
+      "sha256": "82fb0d6cf5e6ea64ad9bc0f4d1a0e874549b23cf00de6c94f37e36988a3758bf",
+      "bytes": 5881434,
+      "etag": "\"4a05fc1f69a7242f00fa01b6ff9eef9d\"",
+      "seconds": 367.151,
+      "bitrate": 128000,
+      "timing_sha256": "d2f190c541230d214b1b9649b0f0b9bcd578c65b57b286e388286d82f508ce31",
+      "timing_bytes": 12072,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.5402941176470588,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=139",
+      "verified_utc": "2026-10-26T20:54:33.022670+00:00"
+    },
+    "70": {
+      "sha256": "55fe2b5fda1cd55df0f1e034fb1a01444b2e14cd0c2e5ce880565d2c4d53a7ea",
+      "bytes": 3753605,
+      "etag": "\"7720ac57a93dd75ca5db2b84a0b78671\"",
+      "seconds": 234.161625,
+      "bitrate": 128000,
+      "timing_sha256": "d021e064efead76348326669a57acae0d3bfbca1bfc02e56b15aeeca70e99759",
+      "timing_bytes": 10295,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9767441860465116,
+        "control": 0.4825581395348837,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=139",
+      "verified_utc": "2026-10-26T20:54:34.528801+00:00"
+    },
+    "71": {
+      "sha256": "3ccf110ac5ae49c4f74479338ea5c874fa5d5de0eb2471d1706be20e302a58d0",
+      "bytes": 3786617,
+      "etag": "\"4e8a47123d868844ab00037040f437a0\"",
+      "seconds": 236.225256,
+      "bitrate": 128000,
+      "timing_sha256": "d7a1d7b799312354fd192f8163484bc1f464ac33149e0b639adc127e337a4aeb",
+      "timing_bytes": 6821,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6203703703703703,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=139",
+      "verified_utc": "2026-10-26T20:54:35.954293+00:00"
+    },
+    "72": {
+      "sha256": "b0673677d99ae764f42183aa91cd558a50141e8f724a7f7f33e9ba972995a6dd",
+      "bytes": 4103433,
+      "etag": "\"eff9d5599e4d03f18b89b2a05d4b0b5e\"",
+      "seconds": 256.026067,
+      "bitrate": 128000,
+      "timing_sha256": "a465224dd5bea5c3ba709dec66a52acbd091b01a60df83fe8c0cac43f1803107",
+      "timing_bytes": 7089,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6018518518518519,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=139",
+      "verified_utc": "2026-10-26T20:54:37.425715+00:00"
+    },
+    "73": {
+      "sha256": "b9b4f448d8b2f6d9e5414a66c9e50ba90905d06631e817ba86c790b9a7f8dfd7",
+      "bytes": 2959066,
+      "etag": "\"2898d3f113e898c5520d57ba4b9f11a9\"",
+      "seconds": 184.502813,
+      "bitrate": 128000,
+      "timing_sha256": "60502ed281ba535ebf35c79f60192763ef7094bee545b0e4a89ffd86149b3ad4",
+      "timing_bytes": 4750,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.9473684210526315,
+        "control": 0.7083333333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=139",
+      "verified_utc": "2026-10-26T20:54:38.675040+00:00"
+    },
+    "74": {
+      "sha256": "2b57fc1c246b90944c47a939b751b02ca0a5513ec8defe9a82d1e69b266b5ccf",
+      "bytes": 3746085,
+      "etag": "\"4f7f8ebd2e278ff64330c10e4605a8c3\"",
+      "seconds": 233.691378,
+      "bitrate": 128000,
+      "timing_sha256": "743c20ed3d38b37c287b95ac7d6fa2ff176b85c76aa2750f221d582278b09b21",
+      "timing_bytes": 12713,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9454545454545454,
+        "control": 0.7790054634394257,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=139",
+      "verified_utc": "2026-10-26T20:54:40.116758+00:00"
+    },
+    "75": {
+      "sha256": "f7b1f70c4e565aa8fb8dff0b2f397e266de2d89777eceb630b1aece493edaee7",
+      "bytes": 3153415,
+      "etag": "\"ff435d09f96a7041b9b6ae542fc3ff5b\"",
+      "seconds": 196.649756,
+      "bitrate": 128000,
+      "timing_sha256": "6f9a9af94ff7cab7fa9a6752bcc6b0559aa8e5c1791e7e7146d93f3c95e91c42",
+      "timing_bytes": 9266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9743589743589743,
+        "control": 0.5998650472334683,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=139",
+      "verified_utc": "2026-10-26T20:54:41.405076+00:00"
+    },
+    "76": {
+      "sha256": "16d9703c97fc16887832e9f3f38059f1f3ae2725cf9fb6a67dee60152436ac0f",
+      "bytes": 4068744,
+      "etag": "\"5bf7479047c76bc8143ebdd062350ca4\"",
+      "seconds": 253.857938,
+      "bitrate": 128000,
+      "timing_sha256": "a31b4401ba50915e0de60a14e27ded769a386ca483b37bafa6b78923b4d2db27",
+      "timing_bytes": 7432,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.7083333333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=139",
+      "verified_utc": "2026-10-26T20:54:42.842234+00:00"
+    },
+    "77": {
+      "sha256": "9aae0da8e4f1c0f7d6dd9fcceea37504d480e1514a5b895f6d8cf1241ef95122",
+      "bytes": 3114964,
+      "etag": "\"9ab24f3aa9eceab54b43eaefe4ab0737\"",
+      "seconds": 194.2465,
+      "bitrate": 128000,
+      "timing_sha256": "f4a6b1300a4a28746985f495c0dcc26556dc8284a5b9ec63ea2b8c846472c341",
+      "timing_bytes": 11552,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9795918367346939,
+        "control": 0.6973218808800116,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=139",
+      "verified_utc": "2026-10-26T20:54:44.160807+00:00"
+    },
+    "78": {
+      "sha256": "985ca1150b82b1c6bbc818b6d69d0bf60b22e3834054def3bfe5c1f2ca0b3221",
+      "bytes": 3414254,
+      "etag": "\"9065f3593bd8ec03d34e222bda4c4196\"",
+      "seconds": 212.950189,
+      "bitrate": 128000,
+      "timing_sha256": "698ac3a92536e720e2c794cfac545fd4699139ace9b4076c23d6a66b536efe8c",
+      "timing_bytes": 9362,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9743589743589743,
+        "control": 0.5897435897435898,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=139",
+      "verified_utc": "2026-10-26T20:54:45.557770+00:00"
+    },
+    "79": {
+      "sha256": "981dd2a0a70cb3bd55ca9fb332360ee043c1c1a36fa75a07fff441adab24e7b0",
+      "bytes": 2926497,
+      "etag": "\"a35191c9dc3f0d75a17a4bc44d6dd30e\"",
+      "seconds": 182.465256,
+      "bitrate": 128000,
+      "timing_sha256": "67b9369018d506e463f88419a641ec6fe36d0e8636fc1dd102339202a6e24c52",
+      "timing_bytes": 10567,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.587778952313836,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=139",
+      "verified_utc": "2026-10-26T20:54:52.971801+00:00"
+    },
+    "80": {
+      "sha256": "082f2ddcdf85d68b7d9c534064a509b3c3d48972cdbfa34fc38b5aa8f2ca2ad7",
+      "bytes": 2538209,
+      "etag": "\"d4b8c9a7606efa33e960d890cf94f1fa\"",
+      "seconds": 158.1975,
+      "bitrate": 128000,
+      "timing_sha256": "a6fb3a6cb0f8698b5b3f539e7997debac87f04cd88bfc114bed9363ac6bcbae7",
+      "timing_bytes": 9560,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.592389774859287,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=139",
+      "verified_utc": "2026-10-26T20:54:54.309623+00:00"
+    },
+    "81": {
+      "sha256": "011dbbe0d45dec068b66499e2437a185724435ab29544c3a2051291d0b2b615c",
+      "bytes": 1736567,
+      "etag": "\"11a19a55d95c845c9e7a843d2f36f5ec\"",
+      "seconds": 108.094689,
+      "bitrate": 128000,
+      "timing_sha256": "aba62eb0d98f5f6d55fe91131237093e023cca78851c5c07503355c3b863d4fa",
+      "timing_bytes": 6647,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.658068783068783,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=139",
+      "verified_utc": "2026-10-26T20:54:55.420884+00:00"
+    },
+    "82": {
+      "sha256": "217aec3a0b5dbad32e87e8e61895ea61dfec74f504325c2712b1633fd34976ee",
+      "bytes": 1488718,
+      "etag": "\"d37cd06a9523a61ff827dfab6ce7e29f\"",
+      "seconds": 92.604067,
+      "bitrate": 128000,
+      "timing_sha256": "64b987217bca9f5cb1fd6835f43f3ba5f40ace73c99ee24e5ee66ec25834b0c7",
+      "timing_bytes": 4454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.5408496732026145,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=139",
+      "verified_utc": "2026-10-26T20:54:56.543728+00:00"
+    },
+    "83": {
+      "sha256": "065b9f1ff05cabf07e492158fb4b84d3063fc83d84584f734fe5509c904d271e",
+      "bytes": 3228267,
+      "etag": "\"4594d6da2b6c3d70104b6bc6015c1d30\"",
+      "seconds": 201.325689,
+      "bitrate": 128000,
+      "timing_sha256": "be0fb9aed96cba16e586a9ff77e4435bce22efdd73a6e36800803541afa9740a",
+      "timing_bytes": 8275,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.5105042016806722,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=139",
+      "verified_utc": "2026-10-26T20:54:57.899518+00:00"
+    },
+    "84": {
+      "sha256": "9a53db89217c36e3f8acda382c9824b66a36c8e1d4faec0ecf805ab83adbe7b9",
+      "bytes": 1908350,
+      "etag": "\"d0a042758010f264a91aff4a0cf4a0f1\"",
+      "seconds": 118.831,
+      "bitrate": 128000,
+      "timing_sha256": "95c385361300d15d0459d81c8cb97d4ac803439587b19af6cf0f4514baac8642",
+      "timing_bytes": 5749,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.5087285902503293,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=139",
+      "verified_utc": "2026-10-26T20:54:59.023731+00:00"
+    },
+    "85": {
+      "sha256": "22c4e28ba0fa01f29337a2382763f56750ff21a97a3bc3f4fbc459730a12c90f",
+      "bytes": 2163720,
+      "etag": "\"56ba0cc4adca7e3ebf1c4a753df03552\"",
+      "seconds": 134.791813,
+      "bitrate": 128000,
+      "timing_sha256": "d974d49ad3c49aed82e5cf28e2240426ab7f7450e4064926f202ddd463f723ed",
+      "timing_bytes": 5163,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.3839285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=139",
+      "verified_utc": "2026-10-26T20:55:00.209166+00:00"
+    },
+    "86": {
+      "sha256": "57024142dca0d927e52b9894d661a4b0610a7d10700809a8f36cd7849993c574",
+      "bytes": 1076190,
+      "etag": "\"c6d19c87ab7fed57979588bab91e01e0\"",
+      "seconds": 66.821189,
+      "bitrate": 128000,
+      "timing_sha256": "dc01c9a969c2f61b351a58bd4e38b649de3f464e01142dddbff54a98dd05152b",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.6659226190476191,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=139",
+      "verified_utc": "2026-10-26T20:55:01.242977+00:00"
+    },
+    "87": {
+      "sha256": "6672dceccf12f4fbcde6a505e74c9b2d654d2499a6250dedf7a7ae41aee545dc",
+      "bytes": 1196979,
+      "etag": "\"ea27b2dfde4897dcaad8c5ce4646d1c6\"",
+      "seconds": 74.370567,
+      "bitrate": 128000,
+      "timing_sha256": "d9f100f383efcb8c96d5c4f571746c74724bb46b168d68c89fbdfe5860825675",
+      "timing_bytes": 4226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.5588235294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=139",
+      "verified_utc": "2026-10-26T20:55:02.325320+00:00"
+    },
+    "88": {
+      "sha256": "e4a2229767d058e6d88f40d49300a8022a1487ace00ffe0a0161d8ca34253b5b",
+      "bytes": 1543055,
+      "etag": "\"f6a4cf047bb242517ff98be6cfba9879\"",
+      "seconds": 96.0,
+      "bitrate": 128000,
+      "timing_sha256": "d147a80ebcb1cc37f645b487dcaad7461bc4f3b26e2cd4c198807b74a7d82696",
+      "timing_bytes": 5939,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.686340579710145,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=139",
+      "verified_utc": "2026-10-26T20:55:03.664250+00:00"
+    },
+    "89": {
+      "sha256": "0280c2416ba1079ff10c8a6f21645f90f208f17f63980229a0ec5588a9589b07",
+      "bytes": 2436228,
+      "etag": "\"3c504cf127bccb68deef09d5de54e3c2\"",
+      "seconds": 151.823625,
+      "bitrate": 128000,
+      "timing_sha256": "13747db962ece3cc670672ae30a0902791aebfda056529f67db0be1fbdc21840",
+      "timing_bytes": 7025,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9285714285714286,
+        "control": 0.5091941391941391,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=139",
+      "verified_utc": "2026-10-26T20:55:04.909040+00:00"
+    },
+    "90": {
+      "sha256": "446bc56dcc8e26f4a8f15e82af18a652e6d30a54843da0e7ad4e07169f4a8021",
+      "bytes": 1282662,
+      "etag": "\"f30c70c8dbf42db58f71925f20fbe2c7\"",
+      "seconds": 79.725689,
+      "bitrate": 128000,
+      "timing_sha256": "66fe417f69f651e414efd549b9825d77ce47b084bec3d596454c8fc2bec64ead",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.4722222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=139",
+      "verified_utc": "2026-10-26T20:55:06.001006+00:00"
+    },
+    "91": {
+      "sha256": "91e30e64c8d4668ace6553c9b98bb1328eccd6423ed4c2a71522a8b3165eaec2",
+      "bytes": 977971,
+      "etag": "\"371be8845d4731997d738e3ad1966921\"",
+      "seconds": 60.682438,
+      "bitrate": 128000,
+      "timing_sha256": "87284c44ec072ac1fb91b58bcca2a99f702121bf3f62d4ae15b9bb791d2e0406",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.5625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=139",
+      "verified_utc": "2026-10-26T20:55:07.048145+00:00"
+    },
+    "92": {
+      "sha256": "67fc747eaffdfc037a2f5c34f8ec11bb77ead4f1ed13f60933b5b7a123ad720a",
+      "bytes": 1264689,
+      "etag": "\"d5e7ceff4ac03f0156515bf23ab1be92\"",
+      "seconds": 78.602438,
+      "bitrate": 128000,
+      "timing_sha256": "020041a88c220e7f053d9946d1d40cd96ee7eca564689ea8af4d7156060277df",
+      "timing_bytes": 4700,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.9,
+        "control": 0.5986842105263158,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=139",
+      "verified_utc": "2026-10-26T20:55:08.128665+00:00"
+    },
+    "93": {
+      "sha256": "7d5a2dd51d348c4652658c83b38b486b0759a71f6a2af3ad5a84e8faa396f167",
+      "bytes": 698772,
+      "etag": "\"bbdcd99b86b3c3580666aae9e07f16d7\"",
+      "seconds": 43.232625,
+      "bitrate": 128000,
+      "timing_sha256": "44243ccd2f22b3366d4591b4c014adf43ff5701d3337aae684f0fd9bda2c1292",
+      "timing_bytes": 2490,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.35416666666666663,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=139",
+      "verified_utc": "2026-10-26T20:55:09.137174+00:00"
+    },
+    "94": {
+      "sha256": "e9c0858ec2f476b1590b9f96ce06b98f567a17cae626db95f6db242c61037600",
+      "bytes": 404113,
+      "etag": "\"d58bad3be46ce5a077691be6b660c095\"",
+      "seconds": 24.816313,
+      "bitrate": 128000,
+      "timing_sha256": "e2cf87965644b7e16ec098cd0aca57cee373da30fb06fdc656c920463e69043f",
+      "timing_bytes": 1691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.3333333333333333,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=139",
+      "verified_utc": "2026-10-26T20:55:10.108864+00:00"
+    },
+    "95": {
+      "sha256": "0dd0127b4c2035f30cfa51e6a6aafbfde41df6711da996a06d5a3b4f685ca9e1",
+      "bytes": 622702,
+      "etag": "\"c63a4ced51f805599cc6c011739c1768\"",
+      "seconds": 38.478313,
+      "bitrate": 128000,
+      "timing_sha256": "262a4912918dfb5a67efa5529537f02d53d844105d46e964fa1c45f3da0ee5fc",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5166666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=139",
+      "verified_utc": "2026-10-26T20:55:11.078907+00:00"
+    },
+    "96": {
+      "sha256": "54572719a750502770abe7b2178ea39e6886ae1db5ebec067e29afeceda23f2f",
+      "bytes": 1045261,
+      "etag": "\"00ece9fdb0678470b19f53ff1cc11d4f\"",
+      "seconds": 64.888125,
+      "bitrate": 128000,
+      "timing_sha256": "3c201fc7b3348bbefbff89b1313add25c1b133060a8b73f98f55a20a940c7c1d",
+      "timing_bytes": 4253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.7729779411764706,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=139",
+      "verified_utc": "2026-10-26T20:55:12.104494+00:00"
+    },
+    "97": {
+      "sha256": "41e6c17932e1d6b11ea704a94d8d263c66e609d08acbad454357091fcfe0f7cc",
+      "bytes": 493554,
+      "etag": "\"1f62dc0520bf78b70607578f18b5fc60\"",
+      "seconds": 30.4065,
+      "bitrate": 128000,
+      "timing_sha256": "49e58e6bcdbb4b8dd00be190d1ccfa58ec312370709f6fac3560dd69c42018b2",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=139",
+      "verified_utc": "2026-10-26T20:55:13.142361+00:00"
+    },
+    "98": {
+      "sha256": "aa070a468a312a7d959f243bfbe8d22017e7bcc146af4889da4a741cc9a3cf37",
+      "bytes": 1512960,
+      "etag": "\"e404a07599fc40710d821f0779a2c06c\"",
+      "seconds": 94.119125,
+      "bitrate": 128000,
+      "timing_sha256": "634385c267e2aa10542e2c5f323d3424614526bfba547d67aa117419699a8171",
+      "timing_bytes": 1969,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.42857142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=139",
+      "verified_utc": "2026-10-26T20:55:14.401145+00:00"
+    },
+    "99": {
+      "sha256": "577fd93105b299ce952a6573750d47e4d1e45a19513bc69923434eff58e7c942",
+      "bytes": 677042,
+      "etag": "\"e5c90d619b7a8a32854640099fbd07a1\"",
+      "seconds": 41.874256,
+      "bitrate": 128000,
+      "timing_sha256": "ec7814ce6291294bb22e9b0f3182a1e98ac8ea937a6cd719fc59bfc19bf83c4b",
+      "timing_bytes": 1829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.23809523809523808,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=139",
+      "verified_utc": "2026-10-26T20:55:15.383008+00:00"
+    },
+    "100": {
+      "sha256": "f0c5d1dfb51d5c980417a78ed0e1db844a7ae2e592f839d6f22261936009ebbc",
+      "bytes": 763977,
+      "etag": "\"2d2a66202656cdc97c0143d1ec4f9b29\"",
+      "seconds": 47.307756,
+      "bitrate": 128000,
+      "timing_sha256": "66dd630a46e7cf054e76002d62dbf038333ffb888c56714eaed3dd6d609f2891",
+      "timing_bytes": 2409,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.7611111111111111,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=139",
+      "verified_utc": "2026-10-26T20:55:16.393728+00:00"
+    },
+    "101": {
+      "sha256": "1b646cf6e8ddf196bf2818d13ef07b7920a9997824f5d54606d6e54e40c22345",
+      "bytes": 703373,
+      "etag": "\"5787c34b2f02a4fb03552b3a00c93fb8\"",
+      "seconds": 43.52,
+      "bitrate": 128000,
+      "timing_sha256": "e30357f4ef094918f10c23cf76f893bed7a4ac7ec283493e7f1abb3e8d52e66a",
+      "timing_bytes": 2520,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6041666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=139",
+      "verified_utc": "2026-10-26T20:55:17.408808+00:00"
+    },
+    "102": {
+      "sha256": "d16e80c5faec9e48e07169cac3ed2d09c9bae64619f32c92809676150351d368",
+      "bytes": 617274,
+      "etag": "\"82c9a7416d6833c99f3874ec5fb24868\"",
+      "seconds": 38.138756,
+      "bitrate": 128000,
+      "timing_sha256": "929002f9722e566512219de075716fc6e50dd1914bea1710d5b938fbde4a8879",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5214285714285715,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=139",
+      "verified_utc": "2026-10-26T20:55:18.357600+00:00"
+    },
+    "103": {
+      "sha256": "85b7ee878921c0d13e0cef630b1eb8d89522065e28945bfd4d12fe542fe92b00",
+      "bytes": 287918,
+      "etag": "\"53ac74ac1ca25627f697bec6ab443637\"",
+      "seconds": 17.554256,
+      "bitrate": 128000,
+      "timing_sha256": "5fdabe02dd1d78ea8babde7db121f0023d58fdde123812fad4bfd127065d04e0",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=139",
+      "verified_utc": "2026-10-26T20:55:19.338524+00:00"
+    },
+    "104": {
+      "sha256": "9789ca9574b3f9cc5d3c3e9cf7700ce6607ae6d212ad93c5cce36f187beefb9e",
+      "bytes": 561266,
+      "etag": "\"8f3ee7580f1863df380c746e16a492f6\"",
+      "seconds": 34.638313,
+      "bitrate": 128000,
+      "timing_sha256": "723a96c4830d267ee6e17c05b84839942f89b81474ddc01d3785818790899712",
+      "timing_bytes": 2031,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.5833333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=139",
+      "verified_utc": "2026-10-26T20:55:20.303793+00:00"
+    },
+    "105": {
+      "sha256": "3e3540ebf99f4759d5e5f246ced040955817617ea33e83ec166237bc402499fc",
+      "bytes": 418320,
+      "etag": "\"2e67cc67d342429ae2beaca536c6c2db\"",
+      "seconds": 25.704438,
+      "bitrate": 128000,
+      "timing_sha256": "df0191d5c30a37582fff2cae0e9826abfea71459edad5492c9a3ba3b5ad946cf",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=139",
+      "verified_utc": "2026-10-26T20:55:21.224703+00:00"
+    },
+    "106": {
+      "sha256": "cf02784bc85afa663052dc4f9deba47f8742cb1e2b95402ee8cd178fad11807e",
+      "bytes": 349358,
+      "etag": "\"6d27f76ae390026f98ef682b99192ce7\"",
+      "seconds": 21.394256,
+      "bitrate": 128000,
+      "timing_sha256": "51864d49d23066112895217ceae700c8c9a5ff052352e3f84a9c271d21d2c5ec",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.5833333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=139",
+      "verified_utc": "2026-10-26T20:55:22.182741+00:00"
+    },
+    "107": {
+      "sha256": "fd1eacd928f418fa5299457307814f9442361a4a6ee50ccfaf8199e63b491bc8",
+      "bytes": 488957,
+      "etag": "\"c3f79cc79eb59b3d57ba194a65eceb35\"",
+      "seconds": 30.119125,
+      "bitrate": 128000,
+      "timing_sha256": "8bd3fd5c18d60aea921d8ed37e2fb159bcea2f362bc1b079c3a2cddc8f923509",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=139",
+      "verified_utc": "2026-10-26T20:55:23.241427+00:00"
+    },
+    "108": {
+      "sha256": "ed251354e3c37e3f746bd08a6b7aaaf8f127db941a048c5a62f3ffd3b46d6028",
+      "bytes": 198896,
+      "etag": "\"65f7f78f37794df371a6b0b5930acfe0\"",
+      "seconds": 11.990189,
+      "bitrate": 128000,
+      "timing_sha256": "e94df48947e39c4fc0b15a9e6885a8f6041a18e675fe1cde55aac9c07c44477c",
+      "timing_bytes": 652,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=139",
+      "verified_utc": "2026-10-26T20:55:24.165022+00:00"
+    },
+    "109": {
+      "sha256": "fddfb4d1d80ed9802538d1078b20fa9cc8e71f1e8991334afc049f37537b869d",
+      "bytes": 493975,
+      "etag": "\"48bc1e3c36415205997ac99effe2d225\"",
+      "seconds": 30.432625,
+      "bitrate": 128000,
+      "timing_sha256": "3b9b9dea8da8551bb7f19c29422c8f1fdff376c053c95f3b5c2a8a4e5a02b85c",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=139",
+      "verified_utc": "2026-10-26T20:55:25.117981+00:00"
+    },
+    "110": {
+      "sha256": "ea4466ddc8b427bb73406f7dd286f78dd370e52fd6c30879d80584ca9228bfb6",
+      "bytes": 371928,
+      "etag": "\"d00064ebd2e3fbf15f3a12e4fda5c024\"",
+      "seconds": 22.804878,
+      "bitrate": 128000,
+      "timing_sha256": "ee988e6b980d5c4a43c1da2600aa53e39740fcd0ecb63fabb0f66490b993acff",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=139",
+      "verified_utc": "2026-10-26T20:55:26.092771+00:00"
+    },
+    "111": {
+      "sha256": "08b33bc5bb3dbfbfdabb153572816b3f95e8788d4e0ccba4deeca1c587c19fad",
+      "bytes": 387393,
+      "etag": "\"6b48e814502dfbfb75356973de3db892\"",
+      "seconds": 23.771378,
+      "bitrate": 128000,
+      "timing_sha256": "986c8fbb56eff56c8924d870c0a5bad0a0e2238fa454e7737d198eec7ebfe0ff",
+      "timing_bytes": 1122,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=139",
+      "verified_utc": "2026-10-26T20:55:27.077352+00:00"
+    },
+    "112": {
+      "sha256": "0e27188b21454d6056d3a6e8ad84ade93036b51a79fe58ab21ee64c591960bc9",
+      "bytes": 197223,
+      "etag": "\"ececfac267e979c082d4180a10495c96\"",
+      "seconds": 11.885689,
+      "bitrate": 128000,
+      "timing_sha256": "6ad6da04e23a61281b0148467e8821e977a0e0c74a02a8d15df39896235ed9ce",
+      "timing_bytes": 866,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=139",
+      "verified_utc": "2026-10-26T20:55:28.013949+00:00"
+    },
+    "113": {
+      "sha256": "224756952530a72d5c6f8ecdcea72b523649334f30ac313302fec46654f867de",
+      "bytes": 332223,
+      "etag": "\"2e4a753c8b81ce159d8356a4cac28845\"",
+      "seconds": 20.323256,
+      "bitrate": 128000,
+      "timing_sha256": "15cb359a0e10e442ad823d3a1df9ce44fd6738e68e524b78c70512f192bef714",
+      "timing_bytes": 1136,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=139",
+      "verified_utc": "2026-10-26T20:55:28.990359+00:00"
+    },
+    "114": {
+      "sha256": "33128d461c04157063cf23c7cc42396a6ab7d5ee65d99e6634c66a53726d8c6e",
+      "bytes": 398258,
+      "etag": "\"ee73cdc69ec75a6c2d1714045dd07d8a\"",
+      "seconds": 24.450567,
+      "bitrate": 128000,
+      "timing_sha256": "9ed088caa5196a725c120faf4dea5024eb757d191331eb9a6090c4ef82a5e780",
+      "timing_bytes": 1410,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.6,
+        "control": 0.5625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=139",
+      "verified_utc": "2026-10-26T20:55:29.999097+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 30,
+    "id": "mp3quran.30",
+    "name": "Saad Al-Ghamdi",
+    "moshaf_id": 30,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/",
+    "timing_id": 30,
+    "folder": "mp3quran-30"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "bc72ba2ac0807914cd8092212173eca5ebc8a16c83b814a02702b0c03c761916",
+      "bytes": 577295,
+      "etag": "\"94cdac3e6064b3f5351a0e5d304a3180\"",
+      "seconds": 48.091417,
+      "bitrate": 96000,
+      "timing_sha256": "fba5209655c9fae65c1fdafce4f6082f295ef3edd2cdfb777340a90ee7bdd602",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.44166666666666665,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=30",
+      "verified_utc": "2026-10-26T15:03:36.553454+00:00"
+    },
+    "2": {
+      "sha256": "7502a6ea43a9e19e0c61723a7f4c7911d51bb197db00fcf1ac248f82c205cd78",
+      "bytes": 84673609,
+      "etag": "\"6550ce304917d650f14d01116086408c\"",
+      "seconds": 7056.117583,
+      "bitrate": 96000,
+      "timing_sha256": "6240e0b71999b7cde1deff7c42f09cee5eed8582f7919fa2bb7c7816c5727c1c",
+      "timing_bytes": 72063,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9964912280701754,
+        "control": 0.531578947368421,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=30",
+      "verified_utc": "2026-10-26T15:03:48.654629+00:00"
+    },
+    "3": {
+      "sha256": "c54e5171a3d5b491b5376e71bf83ead5120e7e589e985c4ae80523bcf4399b86",
+      "bytes": 47245362,
+      "etag": "\"6aae6fbefb2efdba7df3765a2cebe96c\"",
+      "seconds": 3937.097167,
+      "bitrate": 96000,
+      "timing_sha256": "ffec27b3019c2d3d7a4bdfc820fe45757b4d62533d0b6357d485ee3e44c13f53",
+      "timing_bytes": 50214,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.4472361809045226,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=30",
+      "verified_utc": "2026-10-26T15:03:55.813169+00:00"
+    },
+    "4": {
+      "sha256": "e1b2ec8b43618a6796bb4c96f212a72f6d3203a4964d64dd4cf07ee3b9628957",
+      "bytes": 52669323,
+      "etag": "\"a02d8395cddd308b77bcc559dc0199ab\"",
+      "seconds": 4389.093917,
+      "bitrate": 96000,
+      "timing_sha256": "ae870db22d5a5e97c3933cf9f12712797d5110e8eef02a87b0f7953bb51e44cc",
+      "timing_bytes": 44347,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.48,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=30",
+      "verified_utc": "2026-10-26T15:04:03.817842+00:00"
+    },
+    "5": {
+      "sha256": "021d32e125d8d6c4aa25c6e23e6f1fac04ce3a3895b50a83fd5e9a0d3140b30d",
+      "bytes": 36229423,
+      "etag": "\"75b5e7813b4dc3d0d538a11a46fc9308\"",
+      "seconds": 3019.102083,
+      "bitrate": 96000,
+      "timing_sha256": "1a3abf6ae2d8e3c3c0deab3573a85cdc54712e5bcf0be4e7897f3f540c6e49ac",
+      "timing_bytes": 30267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.3382352941176471,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=30",
+      "verified_utc": "2026-10-26T15:04:09.555075+00:00"
+    },
+    "6": {
+      "sha256": "b197c57ca09e9554c73f56e0f3849adb4416148362f359499000e43cccca14d4",
+      "bytes": 40033372,
+      "etag": "\"778c3cf18859239767d37e7e598e75e0\"",
+      "seconds": 3336.098,
+      "bitrate": 96000,
+      "timing_sha256": "45c2e228d6912503838301d40a9c0c279815461282925bd25e7879b2f6a12c85",
+      "timing_bytes": 41488,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.4085365853658537,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=30",
+      "verified_utc": "2026-10-26T15:04:15.897744+00:00"
+    },
+    "7": {
+      "sha256": "2ab3d92cccc703aeb5d9e05017e5934e2df9a97ad3a35fed22a7f606c26adfe5",
+      "bytes": 46273607,
+      "etag": "\"d96e9901ab214ff101a141e7d9ce5eeb\"",
+      "seconds": 3856.117583,
+      "bitrate": 96000,
+      "timing_sha256": "1ce8ee3345d8a223b659e7ba62f8957861360b23a8f1f75c80d5659ec85d883e",
+      "timing_bytes": 51402,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.5170731707317073,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=30",
+      "verified_utc": "2026-10-26T15:04:24.359950+00:00"
+    },
+    "8": {
+      "sha256": "5cca005698f7f657257610e2bf0cb3d1fcd5fde048361e8bb98ff54db0a5eecc",
+      "bytes": 16273332,
+      "etag": "\"fe52fc545a300fcb9ea96ab0d6da8b3a\"",
+      "seconds": 1356.094667,
+      "bitrate": 96000,
+      "timing_sha256": "be211227d46d899cce0dc8e370bac7f73483bf1dedbe57cc641a171603f8a627",
+      "timing_bytes": 19024,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.5574324324324325,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=30",
+      "verified_utc": "2026-10-26T15:04:28.108792+00:00"
+    },
+    "9": {
+      "sha256": "0697c6c8171d0e84ec399d6f0bd28edf2f55d349c1d230a3bbe0c8c7656d0f9b",
+      "bytes": 35221304,
+      "etag": "\"7d5aad8f11fe72d2c536bac83f9e6730\"",
+      "seconds": 2935.09225,
+      "bitrate": 96000,
+      "timing_sha256": "9e52f79338ff02f6731e3f6dbb9ab0927778f5e7470f81e8376e9d7e8a03ab41",
+      "timing_bytes": 32552,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.451171875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=30",
+      "verified_utc": "2026-10-26T15:04:35.699210+00:00"
+    },
+    "10": {
+      "sha256": "4812d479e1b064ba8afffce66d8710ae7421b8d4446b49695948a4058072b629",
+      "bytes": 25465192,
+      "etag": "\"f4beff18e94198c312d10abae379bf45\"",
+      "seconds": 2122.08325,
+      "bitrate": 96000,
+      "timing_sha256": "4225bed5e29028dee8f0e028acf83f05ed93bb105a1c8646566a06549ae25a9f",
+      "timing_bytes": 27245,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.4930555555555556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=30",
+      "verified_utc": "2026-10-26T15:04:41.245138+00:00"
+    },
+    "11": {
+      "sha256": "b2c0a1e215305070b0c4a2a64ee905860426278168b1cffaa0bc566550b783dc",
+      "bytes": 25909377,
+      "etag": "\"6fa9d7bc2a32ff16ab3abd6b6e03072e\"",
+      "seconds": 2159.09875,
+      "bitrate": 96000,
+      "timing_sha256": "1e094a969c67c22cc814e4b8cf019ed5fffd8ea87e62e6b2392866419d6a8eca",
+      "timing_bytes": 30688,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.4016393442622951,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=30",
+      "verified_utc": "2026-10-26T15:04:47.290128+00:00"
+    },
+    "12": {
+      "sha256": "572365e16e0db469eff2cfefd601cf56627310f23c8bc522c67e11d3663a4864",
+      "bytes": 23245515,
+      "etag": "\"0872e2200bcee79f922fbe82f37ebc6a\"",
+      "seconds": 1937.110167,
+      "bitrate": 96000,
+      "timing_sha256": "9ba0f6af9a95c765d9635fb0672642ee4c32fdcd25eedd6d3812bebc7e499493",
+      "timing_bytes": 27777,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.3909090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=30",
+      "verified_utc": "2026-10-26T15:04:52.866590+00:00"
+    },
+    "13": {
+      "sha256": "fc5e81a35104d0e97eab13b7674b007df1fb77159c3aaf6f94f6912d5dba436c",
+      "bytes": 10789498,
+      "etag": "\"e33b83a649d393b97d67be18f2a55747\"",
+      "seconds": 899.108583,
+      "bitrate": 96000,
+      "timing_sha256": "11ad78bd42628123b39858a7efd317ecc15a7d0db71506e3e6edc72de1c60e95",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=30",
+      "verified_utc": "2026-10-26T15:04:56.036829+00:00"
+    },
+    "14": {
+      "sha256": "5d012e5eed13d0bc376671499d425bf9d096a2875439bfe2f53044229a58d505",
+      "bytes": 12901341,
+      "etag": "\"840e7234230a138c1558114138acd0bc\"",
+      "seconds": 1075.0955,
+      "bitrate": 96000,
+      "timing_sha256": "b6a63d090ecd7dc0225873d7a81ea42567220bc1b4e651d2145546d67a675872",
+      "timing_bytes": 13150,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.5637254901960784,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=30",
+      "verified_utc": "2026-10-26T15:04:59.425789+00:00"
+    },
+    "15": {
+      "sha256": "e3f99b0f7c3e5ff3b4a24a612e5eee978bdf966b94797daccc05debd51e57e38",
+      "bytes": 10057547,
+      "etag": "\"55a1c5652fac2c79d820719d02e35747\"",
+      "seconds": 838.112667,
+      "bitrate": 96000,
+      "timing_sha256": "b9facea697dadfc893b0ad8a01a40408ed86cf1bcba8b0ee70a746bd0fee4075",
+      "timing_bytes": 24000,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9387755102040817,
+        "control": 0.5535714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=30",
+      "verified_utc": "2026-10-26T15:05:02.514022+00:00"
+    },
+    "16": {
+      "sha256": "766522904eae9ce19e4036ab15ae3af9d5909138a3fba15eda0d5e1c514d5360",
+      "bytes": 24625410,
+      "etag": "\"49018b506da5033d10fb8d614a8b169d\"",
+      "seconds": 2052.10125,
+      "bitrate": 96000,
+      "timing_sha256": "042fd8745e52b522e25220a7794d123d9b45486cac7241a9704b1a05d5300666",
+      "timing_bytes": 31829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.5314960629921259,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=30",
+      "verified_utc": "2026-10-26T15:05:07.663913+00:00"
+    },
+    "17": {
+      "sha256": "73cffa1a5cfa858f5ac98d7fd26c67f4f54879ebafffa3ac3884a97572f0156d",
+      "bytes": 20905468,
+      "etag": "\"17cba8f6ef02ba3cb87bddd47b844a0f\"",
+      "seconds": 1742.106083,
+      "bitrate": 96000,
+      "timing_sha256": "577b0539f6b7fcdf8f623b0369bdc3acae564556ebeb2d22228c02346d24a9de",
+      "timing_bytes": 27954,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.49318181818181817,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=30",
+      "verified_utc": "2026-10-26T15:05:12.957395+00:00"
+    },
+    "18": {
+      "sha256": "595f3ca736d453320795b69af4f06abec5912bf0e44d0662113f62d45bc95c55",
+      "bytes": 21097312,
+      "etag": "\"a7175b2a56ff68b17150c7197fd25781\"",
+      "seconds": 1758.093083,
+      "bitrate": 96000,
+      "timing_sha256": "a5bdab262207895a0b0578eb9aa3f0248aa91b4c0719783e60d6bfeb025b9728",
+      "timing_bytes": 27532,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.591743119266055,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=30",
+      "verified_utc": "2026-10-26T15:05:17.596422+00:00"
+    },
+    "19": {
+      "sha256": "683c138ce30610b9f03d43cae10312626b6b2230e37d311b06d0c6224da8d3a1",
+      "bytes": 12697272,
+      "etag": "\"aeeb5b4cb01b8057057b483b6daf48d0\"",
+      "seconds": 1058.089833,
+      "bitrate": 96000,
+      "timing_sha256": "a009235f7f6b8621194dd150c082606d2ba1573009fd5acfb727380970468739",
+      "timing_bytes": 24410,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.979381443298969,
+        "control": 0.33762886597938147,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=30",
+      "verified_utc": "2026-10-26T15:05:21.522314+00:00"
+    },
+    "20": {
+      "sha256": "f8f1f0060d85d3a905cca86c77194e125906d448ea0107a91b20921c936e2b4e",
+      "bytes": 16357339,
+      "etag": "\"fb89f99f8043eef6f7c5cecb461d32a6\"",
+      "seconds": 1363.0955,
+      "bitrate": 96000,
+      "timing_sha256": "069d6bb2992ee0d9e8c808e1510857fa6d4eb9f5365284067cdf3e0daf75d186",
+      "timing_bytes": 33272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9776119402985075,
+        "control": 0.5626613174727864,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=30",
+      "verified_utc": "2026-10-26T15:05:25.642216+00:00"
+    },
+    "21": {
+      "sha256": "15ef311c4f572ea066edb4aa83695975020e7cab85553cb5b64aaf82cd9ff689",
+      "bytes": 18157285,
+      "etag": "\"90e72af25617d4c08e2edff0127d0d0d\"",
+      "seconds": 1513.090583,
+      "bitrate": 96000,
+      "timing_sha256": "d8208ebeec4028cb38ad121b76f007ac3f3c2e7853321f75b861b1aeeaab6166",
+      "timing_bytes": 27812,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.38963963963963966,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=30",
+      "verified_utc": "2026-10-26T15:05:30.977952+00:00"
+    },
+    "22": {
+      "sha256": "bd1e608cd43c3068157b5c93aa0d63e12445d4c04396f0f04420fc7175badb74",
+      "bytes": 17953527,
+      "etag": "\"8aa8938dc8f8c74aa39e4744861a3272\"",
+      "seconds": 1496.111,
+      "bitrate": 96000,
+      "timing_sha256": "b9b05fc734189d9aba67c8fad67180e57b172e397a938ed9eacc922c99921352",
+      "timing_bytes": 19468,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.35064935064935066,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=30",
+      "verified_utc": "2026-10-26T15:05:35.911383+00:00"
+    },
+    "23": {
+      "sha256": "674d82cffa5fb6374ec6fa6d9d8f642d26f949e2c3c07740ad96b8c550b8bad1",
+      "bytes": 15841375,
+      "etag": "\"cb5648694948b605806fa74e2e357095\"",
+      "seconds": 1320.098,
+      "bitrate": 96000,
+      "timing_sha256": "1f79632088fc22b1a5651ca17a3dae2b2c97ca8f30a378103ce223beb57c6c3d",
+      "timing_bytes": 28812,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.5876068376068376,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=30",
+      "verified_utc": "2026-10-26T15:05:40.483226+00:00"
+    },
+    "24": {
+      "sha256": "0f8b910f7493170d409ffee3c0a9cd41b6417d1f0c92b49685fdcddee557efa6",
+      "bytes": 19081389,
+      "etag": "\"265a20462e9c50e961b08dd246134558\"",
+      "seconds": 1590.099583,
+      "bitrate": 96000,
+      "timing_sha256": "c07499fc47e2adf28bc5416ea4e795220a683fe2dfc8dbbff4de831c46d96935",
+      "timing_bytes": 15991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.6111111111111112,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=30",
+      "verified_utc": "2026-10-26T15:05:45.259624+00:00"
+    },
+    "25": {
+      "sha256": "84ac25c61df91092866f686e2fdd024fbc4bc4e977ab3d65cdc2e6c459596e57",
+      "bytes": 12001373,
+      "etag": "\"3f37c9981a7657a7a68ed60558d212a2\"",
+      "seconds": 1000.098,
+      "bitrate": 96000,
+      "timing_sha256": "0ffd49ce4e1557ba4b168adfbb574d5701c6f29ed46f2078b5ab4e5a34fee597",
+      "timing_bytes": 19221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.3782894736842105,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=30",
+      "verified_utc": "2026-10-26T15:05:48.885104+00:00"
+    },
+    "26": {
+      "sha256": "516ae748235069f79fa3b3c24ad278fb90d3beb271e23cfaf40d67e9a985c056",
+      "bytes": 17053562,
+      "etag": "\"41713f6ee05db15eff7cc7b2864e1779\"",
+      "seconds": 1421.1135,
+      "bitrate": 96000,
+      "timing_sha256": "dfeae2dfa2f0bcdf2a40738b542879d756ca3fe9e692c7b0b7b7a0162e7a1a4a",
+      "timing_bytes": 54448,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9646017699115044,
+        "control": 0.47123893805309736,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=30",
+      "verified_utc": "2026-10-26T15:05:53.431630+00:00"
+    },
+    "27": {
+      "sha256": "f96c7158f7b0dea04de28729b74c8a164aa665cfd013c51bfd233d2037f556dd",
+      "bytes": 17029420,
+      "etag": "\"411569c3d31e9efbfa2cb3d4c2941f97\"",
+      "seconds": 1419.102083,
+      "bitrate": 96000,
+      "timing_sha256": "7f8a3fe497c32fd5a3c17b2b1b8235219810a3a2ec7b71f55c211ddfb1350791",
+      "timing_bytes": 23293,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9891304347826086,
+        "control": 0.46467391304347827,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=30",
+      "verified_utc": "2026-10-26T15:05:58.018940+00:00"
+    },
+    "28": {
+      "sha256": "c077df38802f9c3f686e5f5802caaf26093ea7f47c628a150292d5bea6a49ef5",
+      "bytes": 17821558,
+      "etag": "\"46a18d01ce72fd5a1e5e15fd008d8f75\"",
+      "seconds": 1485.1135,
+      "bitrate": 96000,
+      "timing_sha256": "e034d9df70d9aac9d1415c04b19b04ae23da67113b4e4945290b8a4c9989f85c",
+      "timing_bytes": 21973,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.43103448275862066,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=30",
+      "verified_utc": "2026-10-26T15:06:02.531046+00:00"
+    },
+    "29": {
+      "sha256": "1163cf18b4074c3b798a856644c25d5120886fa3efd425560a2f9321ae22e854",
+      "bytes": 14401296,
+      "etag": "\"eb3b08dfcb6dff3290935c1052a9717f\"",
+      "seconds": 1200.091417,
+      "bitrate": 96000,
+      "timing_sha256": "771ba06cd95d3a8c190e4fd866694be14dfc74d74a4d896ee4653f461b4e780c",
+      "timing_bytes": 17107,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.5330882352941176,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=30",
+      "verified_utc": "2026-10-26T15:06:06.429933+00:00"
+    },
+    "30": {
+      "sha256": "a042e1477a26e0a5951fe719ddf3ec05d383ac4559a30592cd79ed9f94e455d0",
+      "bytes": 10681351,
+      "etag": "\"2a960d75b8055af0039f32d43993fdd9\"",
+      "seconds": 890.096333,
+      "bitrate": 96000,
+      "timing_sha256": "db6d0d27aa942c41c1984625b88e2ecccedaeab251eb11e150cf75a2479f569c",
+      "timing_bytes": 14816,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.326271186440678,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=30",
+      "verified_utc": "2026-10-26T15:06:09.474664+00:00"
+    },
+    "31": {
+      "sha256": "3cb118d7940dc34a6110fdd207735608c20f49a592872866920adb0788fa42ab",
+      "bytes": 6829438,
+      "etag": "\"73c7f9e0e3c6e4de4b25493305b7073e\"",
+      "seconds": 569.103667,
+      "bitrate": 96000,
+      "timing_sha256": "b0c51a7b42a6756c2839712fe16a21b9ae8d9a720222d2d51d7c64f108790465",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.2727272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=30",
+      "verified_utc": "2026-10-26T15:06:11.966368+00:00"
+    },
+    "32": {
+      "sha256": "4cb1bcbe03f6f8d64a41da40178174d3d9f5857c6933ed1844fa8437e1660924",
+      "bytes": 5161470,
+      "etag": "\"8779f796b583b88b0463520c07beb9c1\"",
+      "seconds": 430.106083,
+      "bitrate": 96000,
+      "timing_sha256": "c0bae3d2bc1135f145509f806c054da5837d9231e00932c35e4cf590ea51f879",
+      "timing_bytes": 7319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.3275862068965517,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=30",
+      "verified_utc": "2026-10-26T15:06:13.993367+00:00"
+    },
+    "33": {
+      "sha256": "df3f33b28504981f20393dfe57160c809ef9a54a23d903e5f51810c7fe3981ac",
+      "bytes": 18445362,
+      "etag": "\"408cd46d90235df54f33d22ac163c9d1\"",
+      "seconds": 1537.097167,
+      "bitrate": 96000,
+      "timing_sha256": "19c779c8f2f6940e9f3bea0e5ee5c4eba85640ae3b49cee5ca69d7d530c6c066",
+      "timing_bytes": 18266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.3472222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=30",
+      "verified_utc": "2026-10-26T15:06:19.395032+00:00"
+    },
+    "34": {
+      "sha256": "2af504bbc8d02376847bd197f7e4c9f90393297452c7289b9a0ecb7c42d9f981",
+      "bytes": 12229574,
+      "etag": "\"6eed76e0fcbf5f6cc6a534afbf160be8\"",
+      "seconds": 1019.115083,
+      "bitrate": 96000,
+      "timing_sha256": "d64245e3a79c44f01d7bf8c614eb28ed3064cd93a61a753f78873092477a4ae3",
+      "timing_bytes": 13392,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.34905660377358494,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=30",
+      "verified_utc": "2026-10-26T15:06:22.865573+00:00"
+    },
+    "35": {
+      "sha256": "91099afe5d051297a80cb81ae87957f446e1dc4ff4273a686fbf7d7f8da1f944",
+      "bytes": 10369447,
+      "etag": "\"16550c1543ae09c397638f61189bcae4\"",
+      "seconds": 864.1045,
+      "bitrate": 96000,
+      "timing_sha256": "d102508a5f70cfbe79b781c238ae81c8e624d2f236ba5fb1ab2689ef2317dc76",
+      "timing_bytes": 11080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.47159090909090906,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=30",
+      "verified_utc": "2026-10-26T15:06:25.847627+00:00"
+    },
+    "36": {
+      "sha256": "df0a47ea6c291146cb4e876cb753220cbfd96e8bed88db677e3714e0795f8831",
+      "bytes": 9493301,
+      "etag": "\"aebd9c905f1a1e158fd67a7ca579012c\"",
+      "seconds": 791.09225,
+      "bitrate": 96000,
+      "timing_sha256": "73d7765f2ebb668adfd7427527f438e647d846e46a22587e01d1a99c7dc04c59",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9512195121951219,
+        "control": 0.5015808491418248,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=30",
+      "verified_utc": "2026-10-26T15:06:28.591332+00:00"
+    },
+    "37": {
+      "sha256": "285ee49dbc4a225ee64a6c42cee494c9b558c2344e80ece2da4f60b4297ca166",
+      "bytes": 12841470,
+      "etag": "\"9bcab162c6dd9095e086e5fc782a5241\"",
+      "seconds": 1070.106083,
+      "bitrate": 96000,
+      "timing_sha256": "e6d2bba98b2345d05acbc66d75d9979e9354a5e73e9fcd283add971c1d95f063",
+      "timing_bytes": 42984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.7845303867403315,
+        "control": 0.4917127071823204,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=30",
+      "verified_utc": "2026-10-26T15:06:32.255054+00:00"
+    },
+    "38": {
+      "sha256": "a4793f27a649c4e826d86a7982910087b64ce7a1fa90d3beeaa07340931dec7b",
+      "bytes": 10597337,
+      "etag": "\"fe22c3f76125435be57fe6df8fd38462\"",
+      "seconds": 883.0955,
+      "bitrate": 96000,
+      "timing_sha256": "af33ce20985b805597d2b4892591af18f6dc2b86f425d8acea6e7ea5c1dc7b9f",
+      "timing_bytes": 21352,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.481488906709436,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=30",
+      "verified_utc": "2026-10-26T15:06:35.624737+00:00"
+    },
+    "39": {
+      "sha256": "1db61bacd4a4d45595f41e6f1717cd2f266df832150869dfe4035780e1540b0a",
+      "bytes": 16981460,
+      "etag": "\"1a90b7c3adc2f7ed2888227600e05af0\"",
+      "seconds": 1415.105333,
+      "bitrate": 96000,
+      "timing_sha256": "ae2a7aed8728721d2155b7727bd074b66424f3e30ea63fbe0f922ab98d81fdb5",
+      "timing_bytes": 18585,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5337837837837838,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=30",
+      "verified_utc": "2026-10-26T15:06:39.959267+00:00"
+    },
+    "40": {
+      "sha256": "db9229b46f92cb26c65be394503fba96e3d099d92be476f26c2a54337b906bf8",
+      "bytes": 16045438,
+      "etag": "\"c84faa3924f623f9db9f7db78c315819\"",
+      "seconds": 1337.103667,
+      "bitrate": 96000,
+      "timing_sha256": "65bf6b7647983f65f03e9de4cc9ff3169bd5647e8f22f9d45f62ec8187b112b6",
+      "timing_bytes": 21482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9761904761904762,
+        "control": 0.3601190476190476,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=30",
+      "verified_utc": "2026-10-26T15:06:44.379875+00:00"
+    },
+    "41": {
+      "sha256": "b8b1cbf65c38a15b6c7d9c38c3b13f94ae7e0485bb2aea38eb227c7c2e93792d",
+      "bytes": 11077264,
+      "etag": "\"9e099e90b4199cc37a263bdbabe7df39\"",
+      "seconds": 923.089,
+      "bitrate": 96000,
+      "timing_sha256": "9ef1685784c61da9ec108da48b43cf348996f0e34c7ab44220f850cbfce9a21b",
+      "timing_bytes": 13557,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.36320754716981135,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=30",
+      "verified_utc": "2026-10-26T15:06:47.621799+00:00"
+    },
+    "42": {
+      "sha256": "9cba3cd984abdd6f3d4ed3338d3557f1394956d1d2ee63014396771650d914ae",
+      "bytes": 11137451,
+      "etag": "\"a95a1b5d29835c229454bd7a47dfa33d\"",
+      "seconds": 928.1045,
+      "bitrate": 96000,
+      "timing_sha256": "99984847a9877a27ce1c91f4589873e127f88f116fc10134d8742e43109b80ee",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.3125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=30",
+      "verified_utc": "2026-10-26T15:06:50.899929+00:00"
+    },
+    "43": {
+      "sha256": "0ccca850254cde4df43cd8b77c20c92c33a901230c65bfaf91f7f34a6be3072d",
+      "bytes": 12037423,
+      "etag": "\"718e0db69d7e86b20eed6ec8699257f9\"",
+      "seconds": 1003.102083,
+      "bitrate": 96000,
+      "timing_sha256": "07890d136095c76de7df04c22ef136c8c1690f4b4285d6be22765d5275af1d20",
+      "timing_bytes": 22240,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.3380681818181818,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=30",
+      "verified_utc": "2026-10-26T15:06:54.601665+00:00"
+    },
+    "44": {
+      "sha256": "73a42b7674d7a172d62c902f4f463e36fdb888b7d7f150cf051e75d3858af8e9",
+      "bytes": 4969627,
+      "etag": "\"582b4fe4a13dca405a31f2f672ad4d6c\"",
+      "seconds": 414.119167,
+      "bitrate": 96000,
+      "timing_sha256": "5668cf54c63a58d20d9192acf574d41417e0d294cd54e5b2395e15337ba92a61",
+      "timing_bytes": 14237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9137931034482759,
+        "control": 0.4354960677555959,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=30",
+      "verified_utc": "2026-10-26T15:06:56.448090+00:00"
+    },
+    "45": {
+      "sha256": "fe66f3a81ebed4f150e109edc396ff5a1a49d5dc3f8f5d1a36262d50ee3a2052",
+      "bytes": 6505628,
+      "etag": "\"f51dfefec87d416e7e583d8ad9f82d90\"",
+      "seconds": 542.119167,
+      "bitrate": 96000,
+      "timing_sha256": "ada5620ab71ab732d716732c6e9b00a847f33b27ae20c6bf6bc684f819e4afd8",
+      "timing_bytes": 9132,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.44107142857142856,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=30",
+      "verified_utc": "2026-10-26T15:06:58.703413+00:00"
+    },
+    "46": {
+      "sha256": "abd4ff25abb8765c5ab71cea101ea96e2090680c01bf93eabeda8749786ff04e",
+      "bytes": 8617469,
+      "etag": "\"043fd54554e1ed1c680b6b6922f3866e\"",
+      "seconds": 718.106083,
+      "bitrate": 96000,
+      "timing_sha256": "c3e86e7d9d83d23558ae4a75635b9e5ca1892f2ccf2fc4c7d935824010e3aefd",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.45877896613190733,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=30",
+      "verified_utc": "2026-10-26T15:07:01.228276+00:00"
+    },
+    "47": {
+      "sha256": "ef0d993a1b7d671afbe68857512a8cc68a63bb499c1fa82b1f1552b50c91de0a",
+      "bytes": 7117518,
+      "etag": "\"4c5bd29c2fedd813d7d5044af2c50c67\"",
+      "seconds": 593.110167,
+      "bitrate": 96000,
+      "timing_sha256": "a81fb400c706fdd9d88b766695c871a8951463d14d6d8229b90c8f8a9b6ffef0",
+      "timing_bytes": 9530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.41891891891891897,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=30",
+      "verified_utc": "2026-10-26T15:07:03.592826+00:00"
+    },
+    "48": {
+      "sha256": "85cc7f42d712551de0988e091fb553f3f8fc1c08880c59892d3797547a9c4406",
+      "bytes": 7477380,
+      "etag": "\"53aa3e99fb84cdf073651beaeb14448c\"",
+      "seconds": 623.09875,
+      "bitrate": 96000,
+      "timing_sha256": "94fe67ce6bdcae52878f46aabd759afd69dd2ea066140fabd95686c77887efc1",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.36607142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=30",
+      "verified_utc": "2026-10-26T15:07:05.815344+00:00"
+    },
+    "49": {
+      "sha256": "e1aaf2cba32008449fdd1ceac556643b01dd5a3d6a882f52b5e05294f00d145f",
+      "bytes": 4693462,
+      "etag": "\"e02a9027f523fe56d3c5b861b5042f70\"",
+      "seconds": 391.105333,
+      "bitrate": 96000,
+      "timing_sha256": "ba13e7035fa7c3f62d0a10cc735a7ea290e83f39166852e253a58e81084b2051",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.5441176470588236,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=30",
+      "verified_utc": "2026-10-26T15:07:07.620366+00:00"
+    },
+    "50": {
+      "sha256": "15b7e24e5072c3f23680fbfee481c21455ea5f3f8ee1beaa725e93d1135fc741",
+      "bytes": 5269298,
+      "etag": "\"2f513023cc1b7a9594a16207289ec558\"",
+      "seconds": 439.09225,
+      "bitrate": 96000,
+      "timing_sha256": "3618052a2c967244ae3bef50c7c3ef9b077e1f67ef617b5d0943c6eac519c94e",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.5965909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=30",
+      "verified_utc": "2026-10-26T15:07:09.518935+00:00"
+    },
+    "51": {
+      "sha256": "81463577a173926d460b2acaf91de00d65cdba709f51e43bba329f756e6eefc3",
+      "bytes": 5005364,
+      "etag": "\"23c1412c90a55ae56836c959fc89ec2f\"",
+      "seconds": 417.097167,
+      "bitrate": 96000,
+      "timing_sha256": "930f2077fc64407a0c1e6ad964e8293561a6705223b2c877e5faa266db036ade",
+      "timing_bytes": 14172,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.5151227352425483,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=30",
+      "verified_utc": "2026-10-26T15:07:11.212025+00:00"
+    },
+    "52": {
+      "sha256": "f8ab3c5ca909f181b75f607f5423bc0be05a3608f528b3ba60be4e74d71edb2f",
+      "bytes": 4381242,
+      "etag": "\"3184271a9f2ef1e001b2793c71cc032c\"",
+      "seconds": 365.087333,
+      "bitrate": 96000,
+      "timing_sha256": "f31267e14c677568cfef2752dcba510472ae00a148941df34a3bcd1f5c546aeb",
+      "timing_bytes": 11767,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9791666666666666,
+        "control": 0.5082003546099291,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=30",
+      "verified_utc": "2026-10-26T15:07:13.194263+00:00"
+    },
+    "53": {
+      "sha256": "80781505cb73d05670d032e7c2583a9ca48560ee00f583c67a6f358f31b0120f",
+      "bytes": 5185606,
+      "etag": "\"69e2867effeea0f613980eaab7e41f2a\"",
+      "seconds": 432.117583,
+      "bitrate": 96000,
+      "timing_sha256": "22ec0f4de2684b8accd9d173c7c6f55cacb0e7e483449ec09a7d2ed3a5062e25",
+      "timing_bytes": 14473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9508196721311475,
+        "control": 0.5235655737704918,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=30",
+      "verified_utc": "2026-10-26T15:07:15.259154+00:00"
+    },
+    "54": {
+      "sha256": "4bfee832092bda843b4b5d161aa87cec3db15d2a0724faf90858007403ca0b60",
+      "bytes": 4777469,
+      "etag": "\"6f4b48ca246a84c998b393d3ce525142\"",
+      "seconds": 398.106083,
+      "bitrate": 96000,
+      "timing_sha256": "2e27a1d7a2a156c9a6447cf2d72f2e6aae7a8cce9931d9c9f1e5d0f2e219d3fb",
+      "timing_bytes": 13133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.5957372466806429,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=30",
+      "verified_utc": "2026-10-26T15:07:17.164677+00:00"
+    },
+    "55": {
+      "sha256": "a355c10b9b82bd73c03aae682af3651aaa240941c9de75c988997f064ef798ae",
+      "bytes": 6157676,
+      "etag": "\"06b43eeca9950e76d88f97dad083c346\"",
+      "seconds": 513.12325,
+      "bitrate": 96000,
+      "timing_sha256": "c3d8a016347c2a7761a39687a691e9d48e9115417443d970870edd9d24f1ef5e",
+      "timing_bytes": 18283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.6381578947368421,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=30",
+      "verified_utc": "2026-10-26T15:07:19.345299+00:00"
+    },
+    "56": {
+      "sha256": "921f7cd50419d751c12d3c3f184b7a68a05c5cf5a859b3763dd7051409dd084a",
+      "bytes": 6061442,
+      "etag": "\"e34e1f938ae15bf8070d9f23315b4be7\"",
+      "seconds": 505.103667,
+      "bitrate": 96000,
+      "timing_sha256": "ec2e55980b0216e7e42816870d0ce5b1c9cb0a219a1f4318ebe9eb623277c3bd",
+      "timing_bytes": 22469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9157894736842105,
+        "control": 0.5928051511758119,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=30",
+      "verified_utc": "2026-10-26T15:07:21.408324+00:00"
+    },
+    "57": {
+      "sha256": "6663860e299ff95e7a6b77bba3dc4e45424507f03e512419c71622197ccba309",
+      "bytes": 8125636,
+      "etag": "\"3ce08ac597d3c10230794da934b32a93\"",
+      "seconds": 677.12,
+      "bitrate": 96000,
+      "timing_sha256": "a13e37de3f2a72dd082f80de847fba11a50abbbddce7de69170bff6a2784d6b4",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.4732142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=30",
+      "verified_utc": "2026-10-26T15:07:24.116255+00:00"
+    },
+    "58": {
+      "sha256": "b52b12944b0a68a24e5f5c01caae816a1a284225c25cd9126bafb96e6a95eba6",
+      "bytes": 6361434,
+      "etag": "\"75bd882744fee57d151f660d7e22790e\"",
+      "seconds": 530.102833,
+      "bitrate": 96000,
+      "timing_sha256": "eaa8852fdb4033f99515e75c9545dac525d5ab6c1e97aac447c44ebfa41120b0",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.39285714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=30",
+      "verified_utc": "2026-10-26T15:07:26.234232+00:00"
+    },
+    "59": {
+      "sha256": "4436d2f762fabf949e83c4ce45fedc2d0a2aeb77d962894ec8a7d4198355aa97",
+      "bytes": 6049528,
+      "etag": "\"4a8cb984ee5ae2ff2e0e21d253db8a89\"",
+      "seconds": 504.111,
+      "bitrate": 96000,
+      "timing_sha256": "0173a16419635127987b93103d9a5254b745c806c8f9806fe4d581782e76d2f1",
+      "timing_bytes": 6004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.4347826086956522,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=30",
+      "verified_utc": "2026-10-26T15:07:28.078816+00:00"
+    },
+    "60": {
+      "sha256": "e37cbc0b58935690b364e40f078a39ef7a126a488c82195a4b3be498880f6e57",
+      "bytes": 5041416,
+      "etag": "\"25f11deedb01a06a30cfcd64172b1c28\"",
+      "seconds": 420.10125,
+      "bitrate": 96000,
+      "timing_sha256": "2e25f66353865b89687d709c79e562da49f8ba5ad619d7f65b30540f9f44e4f8",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=30",
+      "verified_utc": "2026-10-26T15:07:30.389657+00:00"
+    },
+    "61": {
+      "sha256": "e338b24266489507b4ee709d081fbc03e6195fc44851e2277ce9022f6b50064e",
+      "bytes": 3025488,
+      "etag": "\"d970c6a881b36234962f425f2e36acd5\"",
+      "seconds": 252.10775,
+      "bitrate": 96000,
+      "timing_sha256": "d893d1294e851888150f3d026adfb92a75c191ff26430a0d561c02260592e7d7",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.5384615384615384,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=30",
+      "verified_utc": "2026-10-26T15:07:32.029811+00:00"
+    },
+    "62": {
+      "sha256": "7f5437fd7a19eaa5cf0fb1079af34047668485f4f45aa9e969c2451f5c3e8828",
+      "bytes": 2305452,
+      "etag": "\"9eff5ce9f88fbca97251c6a3e7db3408\"",
+      "seconds": 192.1045,
+      "bitrate": 96000,
+      "timing_sha256": "deceebf70d55e8108c38f197b7c5b7ea4d6c93dd180d548bbc610ad041071cde",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=30",
+      "verified_utc": "2026-10-26T15:07:33.497135+00:00"
+    },
+    "63": {
+      "sha256": "4e69e95cba5a365e39de70a1d286400420765b3e5b8b39d0d8b0f9986c03ed03",
+      "bytes": 2413287,
+      "etag": "\"cd092d9193f772adb1eb784562f512f7\"",
+      "seconds": 201.090583,
+      "bitrate": 96000,
+      "timing_sha256": "a0faa569555a7ad127d040510e5963a63ea4ad33bbfa2a82903f8513b463b451",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.45,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=30",
+      "verified_utc": "2026-10-26T15:07:34.694995+00:00"
+    },
+    "64": {
+      "sha256": "7bec712b9dd99aad5db55d6cbcdbf135d3f760f2b7fed73fee1149d332ef8532",
+      "bytes": 3265610,
+      "etag": "\"3f3157a558653e553e57273071343021\"",
+      "seconds": 272.117583,
+      "bitrate": 96000,
+      "timing_sha256": "8bc5aad29b4025f466d7e569e82ace1713993e22f7532fa50e9f95260915cf8e",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.47058823529411764,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=30",
+      "verified_utc": "2026-10-26T15:07:36.242496+00:00"
+    },
+    "65": {
+      "sha256": "8f0a98c0eb4c2ee15e4f74f416cc47fbf8d8ac483dc8a733bfbc8290bfa3ebc3",
+      "bytes": 3865274,
+      "etag": "\"033102ef3cdf240ad9bdc4d7481abbe1\"",
+      "seconds": 322.089833,
+      "bitrate": 96000,
+      "timing_sha256": "7d652738f320b494bb7e18062b210f0e7d97e3f3479bc4dece8ec0d5fdb99e27",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.4772727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=30",
+      "verified_utc": "2026-10-26T15:07:37.983957+00:00"
+    },
+    "66": {
+      "sha256": "c2ae5ac0564eafa67ec7b014c1e7c981a5b567ecbe41bb0b9c79998733d04777",
+      "bytes": 3517324,
+      "etag": "\"a55b6081297d611e45b73b7d4b8af8d8\"",
+      "seconds": 293.093917,
+      "bitrate": 96000,
+      "timing_sha256": "24398cadb1490ac7106015b2d1d452d948702c407d46015e31ad0e0f31ce59cc",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.36363636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=30",
+      "verified_utc": "2026-10-26T15:07:39.698889+00:00"
+    },
+    "67": {
+      "sha256": "fda8578151ef047355c17528c52f25f1537af40801f0cc22d21065d8ae62c50a",
+      "bytes": 4633273,
+      "etag": "\"5a727d3ae1f3a78e928e3f150b0aa86a\"",
+      "seconds": 386.089833,
+      "bitrate": 96000,
+      "timing_sha256": "c5cbf9498ef8b6cd842bc205f80e2ec1a117f61393e888ce6580f730032e48e2",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5086206896551724,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=30",
+      "verified_utc": "2026-10-26T15:07:41.773051+00:00"
+    },
+    "68": {
+      "sha256": "c14b13ec1f641a5416574655a79ccb0e71c5f55c5c047e4b0f0d8dfef6034269",
+      "bytes": 4309460,
+      "etag": "\"bac25f6933098c05f6ef223681339ca5\"",
+      "seconds": 359.105333,
+      "bitrate": 96000,
+      "timing_sha256": "8b25091a6866c36201601c0b43371b9baa41e37d9c774069534e2bc542272d3b",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.5275490196078432,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=30",
+      "verified_utc": "2026-10-26T15:07:43.582430+00:00"
+    },
+    "69": {
+      "sha256": "2a117ba4dbedd740d797a6acdf54ed4e10b48b689afd8be62c36bbe25ab4b7c3",
+      "bytes": 3985333,
+      "etag": "\"c37bff1d2b8d97ef687c15fd15b252c2\"",
+      "seconds": 332.094667,
+      "bitrate": 96000,
+      "timing_sha256": "9ddb98888f834da6a75e71f88dfece7674bed4982aa0fe19a0ccff5302636e72",
+      "timing_bytes": 12076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6113725490196078,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=30",
+      "verified_utc": "2026-10-26T15:07:45.336643+00:00"
+    },
+    "70": {
+      "sha256": "fb04942c50bb2a13d97d43a3864abd8077a54aa29c6c7fcdbdacaf6483aa0c51",
+      "bytes": 3373442,
+      "etag": "\"34196e479739a378fcd0fe0da2c229e4\"",
+      "seconds": 281.103667,
+      "bitrate": 96000,
+      "timing_sha256": "bdaf2adb0428b03e7f6155a8a6239b52655e37489365211b9b0720c3f6f75230",
+      "timing_bytes": 10303,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.5058139534883721,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=30",
+      "verified_utc": "2026-10-26T15:07:47.169316+00:00"
+    },
+    "71": {
+      "sha256": "4b968703d606152188c7e78f51558c4b119b89ed36aa39f36b8d9a6ba69a34cf",
+      "bytes": 3169368,
+      "etag": "\"0cff2ca854cbebb506b26f5518a6814c\"",
+      "seconds": 264.098,
+      "bitrate": 96000,
+      "timing_sha256": "c6186a13e1310721070a26f68d13ea65c02ba4de9e1e3bc61cf7cf79efd71f39",
+      "timing_bytes": 6825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.3888888888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=30",
+      "verified_utc": "2026-10-26T15:07:48.929318+00:00"
+    },
+    "72": {
+      "sha256": "4fe9913f79f5190e62681a9d1434eb2c72b62a76c71702c112395158985d9454",
+      "bytes": 3673429,
+      "etag": "\"73ebca257b27d256cd08e2689aa3efbe\"",
+      "seconds": 306.102833,
+      "bitrate": 96000,
+      "timing_sha256": "81da39a20285a3e9238ebdddf2fd3b3195c9d82292e9c2dff871294faeff62f0",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.35185185185185186,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=30",
+      "verified_utc": "2026-10-26T15:07:50.656703+00:00"
+    },
+    "73": {
+      "sha256": "faa89fc0003633e4b180d0b2fa696e85090d86900b5afda02e5d578759b42771",
+      "bytes": 2833650,
+      "etag": "\"b9d1bd7ae29e3cdb86b0de3c0491ab6c\"",
+      "seconds": 236.120833,
+      "bitrate": 96000,
+      "timing_sha256": "342b898917c4fb7620167b356dc6006812d716560328c8ab418c2060cdb90596",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.40789473684210525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=30",
+      "verified_utc": "2026-10-26T15:07:52.195614+00:00"
+    },
+    "74": {
+      "sha256": "7fadf950aff9807a36398c06fd86926348ee3e45d0c57987f32e24d86ff52810",
+      "bytes": 3613564,
+      "etag": "\"0e48bd8fe027ad8e10e74bac4fd3c044\"",
+      "seconds": 301.1135,
+      "bitrate": 96000,
+      "timing_sha256": "b534ee4bb626f5f8a9da659f36fe1992a3c9c78ca87cd75295ccea4d6afe97a3",
+      "timing_bytes": 12729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.6545454545454545,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=30",
+      "verified_utc": "2026-10-26T15:07:53.904475+00:00"
+    },
+    "75": {
+      "sha256": "b6b6b9d3a40010ed809fb35c593484a4fc53ce2f1766a1f1dd8dd44820c09a2c",
+      "bytes": 2185393,
+      "etag": "\"18b79f7f687d75914da37f138e4538d1\"",
+      "seconds": 182.099583,
+      "bitrate": 96000,
+      "timing_sha256": "e42ea351b1e21b921364911a43c6308ebe4eb2d35c13832e0222790ed84e0967",
+      "timing_bytes": 9270,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.717948717948718,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=30",
+      "verified_utc": "2026-10-26T15:07:55.367622+00:00"
+    },
+    "76": {
+      "sha256": "7fe26cb9cd31a9c02abcac2e03e264eae20222027b4d957b476da3cfcc20e08a",
+      "bytes": 3445538,
+      "etag": "\"b6b720f85abd58fc7251586d38883f09\"",
+      "seconds": 287.111833,
+      "bitrate": 96000,
+      "timing_sha256": "3752f293a575eab24c4d2483407df9f5e24436def2cbe96b4eb7354153b9f2fe",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.48333333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=30",
+      "verified_utc": "2026-10-26T15:07:56.881858+00:00"
+    },
+    "77": {
+      "sha256": "b9a105f2dc5e073ba905b8f9e0e809fd782c1ea1d1ab9180bbbe0d1907bc7c5c",
+      "bytes": 2929257,
+      "etag": "\"340dc16b7540e3ab9d11807f6d51f7c2\"",
+      "seconds": 244.088167,
+      "bitrate": 96000,
+      "timing_sha256": "8ba226dd3e489a5592018e0b0825bf3e02a24dc717af55ea5cd17c78b649299d",
+      "timing_bytes": 11564,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.6371173469387755,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=30",
+      "verified_utc": "2026-10-26T15:07:58.602993+00:00"
+    },
+    "78": {
+      "sha256": "a4313d1f2dc07d8d3e09c97dac427da166d28b5dd98a209d49bd5fc70dbfdf53",
+      "bytes": 2893205,
+      "etag": "\"11860ac925a22417487d4fbfb6224488\"",
+      "seconds": 241.084083,
+      "bitrate": 96000,
+      "timing_sha256": "2546784f19539a1e7008797dd00eab027c1379f443d929bd291d37151a639d34",
+      "timing_bytes": 9368,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.7692307692307693,
+        "control": 0.5641025641025641,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=30",
+      "verified_utc": "2026-10-26T15:08:00.028279+00:00"
+    },
+    "79": {
+      "sha256": "71f9633ba6e554f34db50cf94a4eba5986adc31e9fb1e1175d2019e29a9df38a",
+      "bytes": 2653403,
+      "etag": "\"c6433e364c6bf1c3c7c817490e631520\"",
+      "seconds": 221.100417,
+      "bitrate": 96000,
+      "timing_sha256": "036d921c78c94666ab91e459e4841ac911cb69e78da25a8490180be297f04ff8",
+      "timing_bytes": 10577,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.8222222222222222,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=30",
+      "verified_utc": "2026-10-26T15:08:01.399785+00:00"
+    },
+    "80": {
+      "sha256": "3c4cb9ee3b4243c6ee025553da9ef50d000901b0094ae94afcd95fc747198e13",
+      "bytes": 2245262,
+      "etag": "\"0afd4de4f248dfe7fa2e1952d05495ee\"",
+      "seconds": 187.089,
+      "bitrate": 96000,
+      "timing_sha256": "1e6c8813db575d3c1aed811e53be14062fb8340a0bc8768194e4c68035d91fa8",
+      "timing_bytes": 9574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.8536585365853658,
+        "control": 0.6048780487804878,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=30",
+      "verified_utc": "2026-10-26T15:08:03.092630+00:00"
+    },
+    "81": {
+      "sha256": "6a31d3bf1937af5148bf71036d905704ebceadb632cd001f6b34a61bc823833e",
+      "bytes": 1501402,
+      "etag": "\"d7a4c4db76403c597d9b9e1ea9620ad2\"",
+      "seconds": 125.100417,
+      "bitrate": 96000,
+      "timing_sha256": "15e5fd3a30dd2731c8f1603dac41066bfbd04a3fe5a1275e17a65d54e9b89ecf",
+      "timing_bytes": 6653,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.6785714285714286,
+        "control": 0.548941798941799,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=30",
+      "verified_utc": "2026-10-26T15:08:04.487607+00:00"
+    },
+    "82": {
+      "sha256": "12fd6ffd4be0f99de42efce27a2a0a34422319b4ddfc81866a76185afc88fe65",
+      "bytes": 1237462,
+      "etag": "\"2624af5d512ff7042537176249373471\"",
+      "seconds": 103.105333,
+      "bitrate": 96000,
+      "timing_sha256": "804eb6bd6422e3c591f5e17f43837c84470da08a957eb331534bdba606ea2b8c",
+      "timing_bytes": 4456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7777777777777778,
+        "control": 0.4444444444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=30",
+      "verified_utc": "2026-10-26T15:08:05.718805+00:00"
+    },
+    "83": {
+      "sha256": "af0eff74c82775a26d65cebdf2a71bcb4917f9fbf02ae1d27769f7df2a5622ab",
+      "bytes": 2737416,
+      "etag": "\"9043f3164a8b7b1f31092b6aac17f4df\"",
+      "seconds": 228.10125,
+      "bitrate": 96000,
+      "timing_sha256": "59dceedaca6a69b1a4e1acb38cc230f546bea3f762b2ca7289039353672e6df2",
+      "timing_bytes": 8279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.7714285714285715,
+        "control": 0.5029411764705882,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=30",
+      "verified_utc": "2026-10-26T15:08:07.095919+00:00"
+    },
+    "84": {
+      "sha256": "cebe03eac956d0179942039a8a33581d7df2e23ccc1806b26f54b5cac18f19c4",
+      "bytes": 1537453,
+      "etag": "\"1374ac41cef9e0ed3d670c86731e512c\"",
+      "seconds": 128.1045,
+      "bitrate": 96000,
+      "timing_sha256": "a564013e6ceb6da6cdbb04c21a887d0c83e8a736e152e1f1a9660ee5c1be682e",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9583333333333334,
+        "control": 0.59375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=30",
+      "verified_utc": "2026-10-26T15:08:08.256563+00:00"
+    },
+    "85": {
+      "sha256": "4dbe2bdd5bab3a6e265b31d2d6ed9df8680acaf027a7bab335f17326ae7c1835",
+      "bytes": 1669421,
+      "etag": "\"f097846bf1c299be13585f9706c3b82c\"",
+      "seconds": 139.102083,
+      "bitrate": 96000,
+      "timing_sha256": "e52f302fa8886b17cf6e1b254fbe3f4c8ecb8dc9277012e2b80d19f57049d4c6",
+      "timing_bytes": 5167,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.6190476190476191,
+        "control": 0.3416666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=30",
+      "verified_utc": "2026-10-26T15:08:09.630487+00:00"
+    },
+    "86": {
+      "sha256": "9b8072f2b3be5b498e2191d24f9de7cca317bf0927513557f5399ff2bccbe5a4",
+      "bytes": 925244,
+      "etag": "\"0e70887b58048145ed395315dc6b8650\"",
+      "seconds": 77.087333,
+      "bitrate": 96000,
+      "timing_sha256": "83bc66b4cc136bab10c4df346ca3f62eb113093b903c45aa558fd891912fd0aa",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.8125,
+        "control": 0.6364583333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=30",
+      "verified_utc": "2026-10-26T15:08:10.727893+00:00"
+    },
+    "87": {
+      "sha256": "82aa5e9287b3bf0d688b5312f51b02c9b8ed4709b99deda516aa618984ed8be1",
+      "bytes": 985429,
+      "etag": "\"8b827052efd7aa81aa58246dd6daa14e\"",
+      "seconds": 82.102833,
+      "bitrate": 96000,
+      "timing_sha256": "1a55a563deebd13afdf0a46aae5f47e2bbfc928fea0b722b85cfa7587c35717e",
+      "timing_bytes": 4228,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.5800653594771242,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=30",
+      "verified_utc": "2026-10-26T15:08:11.853780+00:00"
+    },
+    "88": {
+      "sha256": "0ba686dad5ba270ba800b9c2c04c178e8b07f0737f755ed5d90c6f855fb54f7f",
+      "bytes": 1369434,
+      "etag": "\"ede7f84bc97d0b6e2cf7f2b6d4c865e7\"",
+      "seconds": 114.102833,
+      "bitrate": 96000,
+      "timing_sha256": "ae86c3b438c52aece12f67a3d577ae06dd180b8b678f1e1cbf0039a18d029b94",
+      "timing_bytes": 5946,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.92,
+        "control": 0.57125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=30",
+      "verified_utc": "2026-10-26T15:08:12.952359+00:00"
+    },
+    "89": {
+      "sha256": "1249e184559fbefa2d5ed4fd64ee2b4afceb1756dc3ace885735041b22b2d57b",
+      "bytes": 2077557,
+      "etag": "\"c58d7fc2882dbbe80c74c8969afe87c7\"",
+      "seconds": 173.1135,
+      "bitrate": 96000,
+      "timing_sha256": "b3bf66ebd3a07525b8d084930a29d17b4607ebd27232125004bae62fb7813a0b",
+      "timing_bytes": 7035,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.8620689655172413,
+        "control": 0.5943486590038314,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=30",
+      "verified_utc": "2026-10-26T15:08:14.418363+00:00"
+    },
+    "90": {
+      "sha256": "100280546bc56e8de0f89dce7b81b4117880b221b5fc110ba3f1f688d091b9ed",
+      "bytes": 1165362,
+      "etag": "\"dea1cd180f0bc9bd3eb4f8191a58f109\"",
+      "seconds": 97.097167,
+      "bitrate": 96000,
+      "timing_sha256": "6e0a5dad9c87fdbbde8f6f9f056ca1a13b918d0acf2c5e8ca3b142d981fa15bf",
+      "timing_bytes": 4544,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8947368421052632,
+        "control": 0.635233918128655,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=30",
+      "verified_utc": "2026-10-26T15:08:15.489512+00:00"
+    },
+    "91": {
+      "sha256": "1af052d9610cc6c3d609db523a9c935e3ca6a36dac44ea6f79f715857ffba6e9",
+      "bytes": 865373,
+      "etag": "\"f79f7f998be8785d5e9818da761024c1\"",
+      "seconds": 72.098,
+      "bitrate": 96000,
+      "timing_sha256": "34c2be5aeaff28c49cdbb92833cda57c3d79ae8a130ecc75e990a9e99ccbe3dd",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.7857142857142857,
+        "control": 0.5274725274725275,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=30",
+      "verified_utc": "2026-10-26T15:08:16.486881+00:00"
+    },
+    "92": {
+      "sha256": "33e8bd7dd638bbe803eea968974de0f5ce074c82453bfed5ff52e1226c4bc8e8",
+      "bytes": 1117400,
+      "etag": "\"1db8c00dd62908eea5b57ff074dc4dc8\"",
+      "seconds": 93.100417,
+      "bitrate": 96000,
+      "timing_sha256": "530edad7fc26216599382b90b809c3cc5ecf9e97ccb2d9a87bf2dac8e9d3e52c",
+      "timing_bytes": 4702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.8,
+        "control": 0.6256578947368421,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=30",
+      "verified_utc": "2026-10-26T15:08:17.605210+00:00"
+    },
+    "93": {
+      "sha256": "5e667da760b019e78f66027d8d0d0c423810e850198a550b531d92f6393eed7c",
+      "bytes": 649390,
+      "etag": "\"6d2c905b8d3e886a366502daa2b84fa6\"",
+      "seconds": 54.099583,
+      "bitrate": 96000,
+      "timing_sha256": "8cc6c13a954eba2c2b49835e2c4f32cd1b038468760768f38368aa6d9a96d5b0",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.6638888888888889,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=30",
+      "verified_utc": "2026-10-26T15:08:18.558287+00:00"
+    },
+    "94": {
+      "sha256": "5fa6e504761555a4f7ece23693bf4d89380479eeb32ca220126debc3b6a7556c",
+      "bytes": 397363,
+      "etag": "\"fcea0627befefcdcc9768e9de7b67829\"",
+      "seconds": 33.097167,
+      "bitrate": 96000,
+      "timing_sha256": "78c49be4205c962bae0ff18f82923a73af5e7f45acfd64e20a2ce32aa3b4930a",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.8095238095238095,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=30",
+      "verified_utc": "2026-10-26T15:08:19.497454+00:00"
+    },
+    "95": {
+      "sha256": "6babc6bba5203bb2bc4913d757c52b32aa5654d85040fd06762c816a8bee5500",
+      "bytes": 589516,
+      "etag": "\"086cdfd1837daceacb49d7a1415e0392\"",
+      "seconds": 49.110167,
+      "bitrate": 96000,
+      "timing_sha256": "3ac82afa97a6851709e39cd12c3f8361c29badc87be550faedae9b7f1fe2f909",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.47023809523809523,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=30",
+      "verified_utc": "2026-10-26T15:08:20.482500+00:00"
+    },
+    "96": {
+      "sha256": "9effc4edbdafe25daef4e273bed90aa81f411c893a9d1111997b22ecabe440a9",
+      "bytes": 997656,
+      "etag": "\"1a639f647117c72e431e167cfc2eb05f\"",
+      "seconds": 83.121667,
+      "bitrate": 96000,
+      "timing_sha256": "f9151f09f1a7303b99e741bdc3d2fc56fa06ec56a1e887ac93f2747db8a8d4a1",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.5204248366013072,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=30",
+      "verified_utc": "2026-10-26T15:08:21.551864+00:00"
+    },
+    "97": {
+      "sha256": "916d30882cdc068313dca92af6956dc5f554ee0f2961be1e7ea3342027bc7f23",
+      "bytes": 457547,
+      "etag": "\"f1828aba355b5468297c5b64c856bb1a\"",
+      "seconds": 38.112667,
+      "bitrate": 96000,
+      "timing_sha256": "b63eb28f0c64cbee506607986462cad50571af83fe4a40687dcf9ae926854ed7",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.5208333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=30",
+      "verified_utc": "2026-10-26T15:08:22.521196+00:00"
+    },
+    "98": {
+      "sha256": "b13af3c9c14e8d3dd9daf5ac762834d0e3f3b99a9228cc1b020af8776b37d006",
+      "bytes": 1345610,
+      "etag": "\"dbd0f158eacce2678c67fd5ca3668ab2\"",
+      "seconds": 112.117583,
+      "bitrate": 96000,
+      "timing_sha256": "f44f60e4897c06a5e6faef3ea87b3ece5d1eb3785c89457af3328615991e1f8e",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6785714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=30",
+      "verified_utc": "2026-10-26T15:08:23.590967+00:00"
+    },
+    "99": {
+      "sha256": "a154e2d3b87f80807a5380312eb36554e2e1242f2444404de48534f4df2d86bc",
+      "bytes": 589521,
+      "etag": "\"d19d6fbb2a0de556e8282d385fb83d52\"",
+      "seconds": 49.110167,
+      "bitrate": 96000,
+      "timing_sha256": "a12e365ee07c41f075c211ed26ece0d012cd152f9be713cccac007b81bf6630a",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.6071428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=30",
+      "verified_utc": "2026-10-26T15:08:24.489482+00:00"
+    },
+    "100": {
+      "sha256": "26b99061543513937ebcebef5e5203c1f16b0f81fe86271270f1697b795ef15b",
+      "bytes": 685442,
+      "etag": "\"438288ef558eadd0300be017d35a66bd\"",
+      "seconds": 57.103667,
+      "bitrate": 96000,
+      "timing_sha256": "2c52da49fa5d4617d894d98d97bbd446fdc9e21eac3a14ca38fd50e83d5498c5",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.5138888888888888,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=30",
+      "verified_utc": "2026-10-26T15:08:25.464922+00:00"
+    },
+    "101": {
+      "sha256": "5a8b898b898126d6cf9a470a965a76d2179bad70b9775bdb6c75707da59e15e5",
+      "bytes": 613344,
+      "etag": "\"3318d2356be88c0c18de6ef42e17a570\"",
+      "seconds": 51.0955,
+      "bitrate": 96000,
+      "timing_sha256": "53499764f41b9b828f6566f0c0a6e9a39122e45fea73962ebc597140e22b1439",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.5506944444444445,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=30",
+      "verified_utc": "2026-10-26T15:08:26.407879+00:00"
+    },
+    "102": {
+      "sha256": "9b6c9aada6496b7948f55e8612e0d25f41bcf5e10ed16195873f4b113750287f",
+      "bytes": 541561,
+      "etag": "\"e1e0b381fb1d3b5f259678cf0079a6cd\"",
+      "seconds": 45.1135,
+      "bitrate": 96000,
+      "timing_sha256": "c4eff2ba07f3375517664dada2f8426ab6eb9dd794316bd0a336ebd0f65105fa",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.48214285714285715,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=30",
+      "verified_utc": "2026-10-26T15:08:27.381536+00:00"
+    },
+    "103": {
+      "sha256": "d7e4147e67485c0cb74c79a721e506d3f4b64cde8111c8bb237c3c2eb18338c3",
+      "bytes": 265390,
+      "etag": "\"d6379388b97037de8cbb878c1d291ba9\"",
+      "seconds": 22.099583,
+      "bitrate": 96000,
+      "timing_sha256": "7647442d321ce0d0d56ad13d6f89a2773dcdcd35bf1ecf11d8434f97ffe173bf",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=30",
+      "verified_utc": "2026-10-26T15:08:28.328620+00:00"
+    },
+    "104": {
+      "sha256": "50a21a3b451a4174294a52c36bd856b024a488e542add341c3425edd5424818a",
+      "bytes": 541560,
+      "etag": "\"8997c97a0be2765d2a98244cfaca1047\"",
+      "seconds": 45.1135,
+      "bitrate": 96000,
+      "timing_sha256": "0a144f591be905b334ff981c32db6e0a05f543a109447a2df99de00857281009",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.6071428571428572,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=30",
+      "verified_utc": "2026-10-26T15:08:29.289344+00:00"
+    },
+    "105": {
+      "sha256": "3017d3d0a3314c3924bb71ae071f8acda46cb2660c0a32407f62cee757404ebd",
+      "bytes": 397360,
+      "etag": "\"dae869543e47ea8932aee0a8314320de\"",
+      "seconds": 33.097167,
+      "bitrate": 96000,
+      "timing_sha256": "26fd3e9f6c71bf8ea73b2d23fdbe3db3a359a758e0e20090c5aa3e99d66c44e4",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=30",
+      "verified_utc": "2026-10-26T15:08:30.201629+00:00"
+    },
+    "106": {
+      "sha256": "25a37e8b256ac77914ef3026b26e9645f5ded137c1b16dc8318ec1389f37cfb2",
+      "bytes": 385449,
+      "etag": "\"3d251242853e520ff4214a62429c1d59\"",
+      "seconds": 32.1045,
+      "bitrate": 96000,
+      "timing_sha256": "be6af1f61bcba20a5ecb9f3559e77b35abcfb40a9f0307ba48c8728e3d755fc7",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=30",
+      "verified_utc": "2026-10-26T15:08:31.129873+00:00"
+    },
+    "107": {
+      "sha256": "e4bd80b908df3b7121fc9ea188a981f935e2f8d43a4e5f8a5d9604ef3edf02a5",
+      "bytes": 493283,
+      "etag": "\"2d26aa9f11fada46dcbcb7b2aeb670b6\"",
+      "seconds": 41.090583,
+      "bitrate": 96000,
+      "timing_sha256": "106301d9551bd0bc911ca7fa8191096b723ba974ba0b268fc47b8a4216e083c7",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.4083333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=30",
+      "verified_utc": "2026-10-26T15:08:32.100454+00:00"
+    },
+    "108": {
+      "sha256": "c9023199a29d546b65b264300b92a1aa938882e4f29bc6e4113e5afda6a482e0",
+      "bytes": 229344,
+      "etag": "\"6bd94fa6948317cb28c5bd6181d437db\"",
+      "seconds": 19.0955,
+      "bitrate": 96000,
+      "timing_sha256": "8edf08840c5ea9cc6f4858a40bf9d58a67ced31db07d0b9373c74ef021282df2",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=30",
+      "verified_utc": "2026-10-26T15:08:32.966781+00:00"
+    },
+    "109": {
+      "sha256": "21b25a427f8bd6ee669fcff5f8711cbca3783c0a988dcb493f5280828eb3510a",
+      "bytes": 481374,
+      "etag": "\"21737fe23a337e8fc82490aff7bded56\"",
+      "seconds": 40.098,
+      "bitrate": 96000,
+      "timing_sha256": "51cc07a33ad5f9db4bc4596cc463d6aca765061b3f6cab48af8324a5a921f844",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.5875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=30",
+      "verified_utc": "2026-10-26T15:08:33.925713+00:00"
+    },
+    "110": {
+      "sha256": "e03410d686f18c86fa80b7d5aacc61225fac6b55a71a7d3de9827c07069b06d0",
+      "bytes": 337488,
+      "etag": "\"6788548b856e1401ca87da7f0e126ce4\"",
+      "seconds": 28.10775,
+      "bitrate": 96000,
+      "timing_sha256": "23039e2a02a19db26b23743fb0b48220870ab67ed3a0d41b6939612d835d219e",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=30",
+      "verified_utc": "2026-10-26T15:08:34.793386+00:00"
+    },
+    "111": {
+      "sha256": "34932a60de05d13bbfcd10c48a7778b35206d7ef3f899901f05cb05a35804e80",
+      "bytes": 385450,
+      "etag": "\"5a1f18643c3ac3e519bf5957cce44a7c\"",
+      "seconds": 32.1045,
+      "bitrate": 96000,
+      "timing_sha256": "702565416ca1a956e4acbea39af3bd83a8d57fa69a142013c55ddf1b01545767",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.4583333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=30",
+      "verified_utc": "2026-10-26T15:08:35.774934+00:00"
+    },
+    "112": {
+      "sha256": "23ae68728e744f8ce7a84da8844b7b8e9357e90550afe34b1295d56902b94d83",
+      "bytes": 217431,
+      "etag": "\"56ababfaffc90e4cad26ec01d3046848\"",
+      "seconds": 18.102833,
+      "bitrate": 96000,
+      "timing_sha256": "0036d7577ce21026c8682325952f8065d2492431b6fce64584077bec93cda8b7",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=30",
+      "verified_utc": "2026-10-26T15:08:36.731729+00:00"
+    },
+    "113": {
+      "sha256": "eccab5d3deb73278b225f3c1ed7ccefb8a7b670d92366cafb48598f170446849",
+      "bytes": 349401,
+      "etag": "\"46d960905672597edbad38bc19693804\"",
+      "seconds": 29.100417,
+      "bitrate": 96000,
+      "timing_sha256": "099a297f70f6c35bee8ac5f9755d2cfde11bf6c1f09788b1ab314d83a4be9045",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=30",
+      "verified_utc": "2026-10-26T15:08:37.667948+00:00"
+    },
+    "114": {
+      "sha256": "969c6148cc1d72ef4515e137e313147f52ae0dfb6f8ddc4c47a0be44a77c891e",
+      "bytes": 433409,
+      "etag": "\"92e7c53fcbd5866425099e3624556943\"",
+      "seconds": 36.10125,
+      "bitrate": 96000,
+      "timing_sha256": "a6d59bbabd5f451edfeb78270b72b9dd443fe796fbfd4151ab15a03dba194a52",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.4875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=30",
+      "verified_utc": "2026-10-26T15:08:38.606836+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

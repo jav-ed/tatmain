@@ -1,0 +1,29 @@
+# Decision: Audio Route
+
+**Decision (2026-10-08, owner):** the first audio comes from a source that needs no account. The files are downloaded once into the assets folder, checked, and put on the device by a script. The player is built on them. **Owner update, 2026-10-25:** the [asset delivery decision](asset_Delivery.md) now permits our own licensed hosting, with Caddy as the current replaceable choice and a local simulation first. The Hugging Face discussion below is historical research, not the selected host.
+
+## What was chosen
+
+**Alignment update, owner 2026-10-27:** A2 ayah-level follow-along is the baseline; A3 word highlighting is optional. Prefer usable published intervals matched to the recording. Where those are missing, the [ASR/unchanged-text investigation](../Investigation/Audio_Timing/linker_Audio_Timing.md) may prepare candidate ayah times. Every generated timing file requires manual audio/text/boundary review, reviewer/date and logged corrections before release. Original Quran text is never repaired from recognition. If validated, reviewed timestamp files may use our own hosting, bound to the exact original recording hash/revision; this does not independently permit audio mirroring.
+
+- **Source:** the audio CDN of Al Quran Cloud (Islamic Network), no key and no sign-in. A second, independent mirror (EveryAyah) proves that every file is the right ayah of the right reciter (Al Quran Cloud (Quran_Assets, `Project_Manag/Docs/Providers/Collections/islamic_Network.md`), EveryAyah (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/every_Ayah.md`)).
+- **First reciters:** Mishary Alafasy and Mahmoud Khalil Al-Husary at 64 kbps, one mp3 per ayah. More reciters are a fetch away (`fetch_audio.py ar.<name>:64`) and a line in `Reciters.kt`.
+- **Follow along per ayah.** The reader marks the ayah being recited and scrolls to it. Word by word highlight needs timings that only QUL has, so it waits for the QUL account (QUL (Quran_Assets, `Project_Manag/Docs/Providers/Collections/qul_Tarteel.md`)).
+- **Not inside the app package.** The owner said to include the audio once we install the app. It goes into the app's own folder on the device by `install_audio.py`, because about 0.9 to 1.2 GB per reciter inside the package would be sent again with every code change, and a store build could not carry it. The folder layout (`Audio/<reciter folder>/<SSS><AAA>.mp3`) is the one a later download uses too, so nothing changes in the player when downloads arrive.
+- **Who may see the files:** only the private development build for now. The terms of the source say the recordings are licensed to them for free non-commercial redistribution and the copyright stays with the reciters. Before anything is published the permission question in Audio (Quran_Assets, `Project_Manag/Docs/Categories/audio.md`) has to be settled.
+
+## Hosting on Hugging Face: what we found
+
+Checked against the Hub documentation on 2026-10-08 (`docs/hub/storage-limits.md` of the hub-docs repo).
+
+- **Technically it fits.** Free accounts get best-effort public storage and 100 GB private, with the wish that public data is useful to the community. One reciter at 64 kbps is 0.9 GB (Alafasy) to 1.2 GB (Husary), measured, so the first two reciters are 2.1 GB, already at the edge of "the first few gigabytes" that the free tier is generous with. Ten reciters would be around 10 GB, which needs a PRO account or a case for community value. A repo should stay under 100k files and a folder under 10k entries, and one reciter folder has 6236 files, so the one-folder-per-reciter layout is already inside the limit.
+- **A private repo cannot serve an app.** Reading it needs a token, and a token inside an app is public the moment the app is. So the audio would sit in a **public** repo, which makes it a public mirror of recordings whose rights stay with the reciters.
+- **Hence the order.** Streaming and caching from the Islamic Network CDN is what the source itself invites (they ask users to cache, and limit each IP address, next point), and it needs no copy of ours. Hugging Face is good as our own mirror, once Islamic Network or the reciters have said yes in writing, or for recordings that are free to redistribute. Until then it stays an idea, not a step.
+- **The Islamic Network's limit is 70 requests in 7 seconds for each IP address, its audio CDN included** (read 2026-12-01). Above it, requests time out for the rest of the 7 seconds. The app stays below it: **at most 8 requests a second to this host, downloads and the player together** (`RequestPace`, one object for the process; `PacedFileFetcher` for downloads, `ProviderConnection` for the player), because the server counts them together and a file takes about 0.04 s, so nothing else slows us down. A 429 is waited out for 7 seconds and asked again, three tries in all; a request that got no answer at all is asked again too (three tries for a download, two for the player). A download tells the reader ("Trying again · 2 of 3"), the player shows that it loads. Cost: the longest surah takes 36 seconds at least, a whole recitation 13 minutes. Other hosts are not paced: MP3Quran gives one file for each surah (its own limits are not known). Weighed and dropped: a pause after each file or a limit for each pack, which leave the player out. Never test it by breaking their limit; `RequestPaceTest` holds it on a clock of its own.
+- **What the app needs for either:** a base address per reciter and the same file names. That is one setting, so switching from a device folder to a download or a mirror will inshallah not touch the player.
+
+## Rejected for now
+
+- **Bundling into the package:** size and the reinstall cost above.
+- **A public Hugging Face repo before permission:** it would publish recordings that are not ours to publish.
+- **Waiting for the QUL account:** the account is only needed for word timings and more reciters, not for hearing a reciter with the text.

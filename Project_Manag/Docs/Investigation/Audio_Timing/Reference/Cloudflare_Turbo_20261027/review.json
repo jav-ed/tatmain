@@ -1,0 +1,65 @@
+{
+  "format": "speech-timing-review/v1",
+  "review_required": true,
+  "app_adoption": false,
+  "recording": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1/112.mp3",
+    "sha256": "a50aac7fb924f2ef03494f14b7ff3e26784ee282c29785ca7123bcbc6a3f9559",
+    "bytes": 324452
+  },
+  "reference_source": {
+    "path": "Text/Tanzil/quran-simple-clean.txt",
+    "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+    "bytes": 781176
+  },
+  "canonical_words": 19,
+  "model_word_units": 20,
+  "exact_anchors": 18,
+  "unresolved_reference_words": [
+    {
+      "surah": 112,
+      "ayah": 2,
+      "word": 1
+    }
+  ],
+  "overlapping_model_units": 0,
+  "last_model_end_seconds": 15.52,
+  "clip_duration_seconds": 18.8081875,
+  "comparison_to_published_ayah_intervals": [
+    {
+      "ayah": 1,
+      "published_start_seconds": 4.158,
+      "published_end_seconds": 6.552,
+      "start_comparison": "unscored: first imported word is not assumed to be the provider first-ayah start",
+      "candidate_end_seconds": 6.1,
+      "end_delta_seconds": -0.452
+    },
+    {
+      "ayah": 2,
+      "published_start_seconds": 6.552,
+      "published_end_seconds": 8.694,
+      "start_comparison": "unresolved: first canonical word lacks an unambiguous exact anchor",
+      "candidate_end_seconds": 8.2,
+      "end_delta_seconds": -0.494
+    },
+    {
+      "ayah": 3,
+      "published_start_seconds": 8.694,
+      "published_end_seconds": 11.739,
+      "candidate_start_seconds": 8.2,
+      "start_delta_seconds": -0.494,
+      "candidate_end_seconds": 11.12,
+      "end_delta_seconds": -0.619
+    },
+    {
+      "ayah": 4,
+      "published_start_seconds": 11.739,
+      "published_end_seconds": 16.274,
+      "candidate_start_seconds": 11.12,
+      "start_delta_seconds": -0.619,
+      "candidate_end_seconds": 15.52,
+      "end_delta_seconds": -0.754
+    }
+  ],
+  "limitation": "Provider intervals are coarse and not independent word-level acoustic ground truth. Pauses, repeated passages and spelling mismatches need a separate acoustic alignment/review."
+}

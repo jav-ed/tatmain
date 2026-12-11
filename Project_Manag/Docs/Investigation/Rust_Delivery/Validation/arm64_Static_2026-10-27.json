@@ -1,0 +1,1378 @@
+{
+  "schema": 1,
+  "date": "2026-10-27",
+  "build_static_checks_complete": true,
+  "native": {
+    "target": "aarch64-linux-android",
+    "elapsed_seconds": 234.23803098299868,
+    "library_sha256": "3564d895be6e1dae5105cddc17242b3d2b611369ebb4634becc5415f0627b7c4",
+    "library_bytes": 22438032,
+    "lock_sha256": "cf815c55df4e76f30d5fc13a7884ad7a371d46c181b9512c406fb849234b3586",
+    "rust_toolchain": "1.98.1",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "source_sha256": {
+      "Code/Development/Milli_Delivery/Native/src/lib.rs": "a1416b83df1e492d648a437bc91a274634ad6c1d769f2c2bca6661d19f1404e9"
+    },
+    "core_source_sha256": {
+      "Code/Development/Milli_Prototype/Rust/src/bindings.rs": "1d42278268b8b4ec01ce4c8691e762b840dd732082f7c197d128afb79d0d0392",
+      "Code/Development/Milli_Prototype/Rust/src/index.rs": "ddde7afb4c29bbf6aa2d2e3b94268c493c53bca9c509eb177cab61ee3d6953a8",
+      "Code/Development/Milli_Prototype/Rust/src/lib.rs": "12a1a8337088179164914e14dc9962dcef5a4f5214b31862ee0cd50ac5beea38",
+      "Code/Development/Milli_Prototype/Rust/src/main.rs": "f4df02a2d80c8f00773120fb6141baf6640368cb0ee7d60fc3a88211dab71a5e",
+      "Code/Development/Milli_Prototype/Rust/src/model.rs": "94b9c26dba87c41ac0d2854ad0f326e2ccaa7978792c84844bfe7a31cd7867e1",
+      "Code/Development/Milli_Prototype/Rust/src/query.rs": "a77ab501913e959fb16ee437d21dee63fbe5c342573c8c8256c83ff33132b0dd"
+    }
+  },
+  "native_elf": [
+    {
+      "name": "libc++_shared.so",
+      "bytes": 1374336,
+      "sha256": "cf65eb7efa31da1bba59962e028e94b4bd9795a44a44839f6695b667647e02bd",
+      "machine": 183,
+      "segments": [
+        {
+          "kind": "LOAD",
+          "flags": 5,
+          "offset": 0,
+          "vaddr": 0,
+          "file_bytes": 1329912,
+          "memory_bytes": 1329912,
+          "alignment": 16384
+        },
+        {
+          "kind": "LOAD",
+          "flags": 6,
+          "offset": 1329912,
+          "vaddr": 1346296,
+          "file_bytes": 41104,
+          "memory_bytes": 42248,
+          "alignment": 16384
+        },
+        {
+          "kind": "LOAD",
+          "flags": 6,
+          "offset": 1371016,
+          "vaddr": 1403784,
+          "file_bytes": 568,
+          "memory_bytes": 32192,
+          "alignment": 16384
+        },
+        {
+          "kind": "GNU_RELRO",
+          "flags": 4,
+          "offset": 1329912,
+          "vaddr": 1346296,
+          "file_bytes": 41104,
+          "memory_bytes": 42248,
+          "alignment": 1
+        }
+      ],
+      "load_aligned_16k": true,
+      "relro_end_aligned_16k": false,
+      "relro_16k_safe": true
+    },
+    {
+      "name": "libtatmain_milli_delivery.so",
+      "bytes": 22438024,
+      "sha256": "ce28183b1c4787d6810c22ea9e8f4f389040954ba2e2b77c29204e9ec3a3ed09",
+      "machine": 183,
+      "segments": [
+        {
+          "kind": "LOAD",
+          "flags": 5,
+          "offset": 0,
+          "vaddr": 0,
+          "file_bytes": 21561264,
+          "memory_bytes": 21561264,
+          "alignment": 16384
+        },
+        {
+          "kind": "LOAD",
+          "flags": 6,
+          "offset": 21561264,
+          "vaddr": 21577648,
+          "file_bytes": 842816,
+          "memory_bytes": 843856,
+          "alignment": 16384
+        },
+        {
+          "kind": "LOAD",
+          "flags": 6,
+          "offset": 22404080,
+          "vaddr": 22436848,
+          "file_bytes": 31720,
+          "memory_bytes": 43888,
+          "alignment": 16384
+        },
+        {
+          "kind": "GNU_RELRO",
+          "flags": 4,
+          "offset": 21561264,
+          "vaddr": 21577648,
+          "file_bytes": 842816,
+          "memory_bytes": 843856,
+          "alignment": 1
+        }
+      ],
+      "load_aligned_16k": true,
+      "relro_end_aligned_16k": false,
+      "relro_16k_safe": true
+    }
+  ],
+  "sizes": {
+    "date": "2026-10-27",
+    "abi": "arm64-v8a",
+    "target": "aarch64-linux-android",
+    "ndk": "29.0.13846066",
+    "files": [
+      {
+        "name": "libc++_shared.so",
+        "original_bytes": 9284112,
+        "original_sha256": "110659f4831e059df6a0aa5e64730e447b01e349032ac85c33250329d4eb50cf",
+        "stripped_bytes": 1374336,
+        "stripped_sha256": "cf65eb7efa31da1bba59962e028e94b4bd9795a44a44839f6695b667647e02bd",
+        "elf_before": {
+          "name": "libc++_shared.so",
+          "bytes": 9284112,
+          "sha256": "110659f4831e059df6a0aa5e64730e447b01e349032ac85c33250329d4eb50cf",
+          "machine": 183,
+          "segments": [
+            {
+              "kind": "LOAD",
+              "flags": 5,
+              "offset": 0,
+              "vaddr": 0,
+              "file_bytes": 1329912,
+              "memory_bytes": 1329912,
+              "alignment": 16384
+            },
+            {
+              "kind": "LOAD",
+              "flags": 6,
+              "offset": 1329912,
+              "vaddr": 1346296,
+              "file_bytes": 41104,
+              "memory_bytes": 42248,
+              "alignment": 16384
+            },
+            {
+              "kind": "LOAD",
+              "flags": 6,
+              "offset": 1371016,
+              "vaddr": 1403784,
+              "file_bytes": 568,
+              "memory_bytes": 32192,
+              "alignment": 16384
+            },
+            {
+              "kind": "GNU_RELRO",
+              "flags": 4,
+              "offset": 1329912,
+              "vaddr": 1346296,
+              "file_bytes": 41104,
+              "memory_bytes": 42248,
+              "alignment": 1
+            }
+          ],
+          "load_aligned_16k": true,
+          "relro_end_aligned_16k": false,
+          "relro_16k_safe": true
+        },
+        "elf_after": {
+          "name": "libc++_shared.so",
+          "bytes": 1374336,
+          "sha256": "cf65eb7efa31da1bba59962e028e94b4bd9795a44a44839f6695b667647e02bd",
+          "machine": 183,
+          "segments": [
+            {
+              "kind": "LOAD",
+              "flags": 5,
+              "offset": 0,
+              "vaddr": 0,
+              "file_bytes": 1329912,
+              "memory_bytes": 1329912,
+              "alignment": 16384
+            },
+            {
+              "kind": "LOAD",
+              "flags": 6,
+              "offset": 1329912,
+              "vaddr": 1346296,
+              "file_bytes": 41104,
+              "memory_bytes": 42248,
+              "alignment": 16384
+            },
+            {
+              "kind": "LOAD",
+              "flags": 6,
+              "offset": 1371016,
+              "vaddr": 1403784,
+              "file_bytes": 568,
+              "memory_bytes": 32192,
+              "alignment": 16384
+            },
+            {
+              "kind": "GNU_RELRO",
+              "flags": 4,
+              "offset": 1329912,
+              "vaddr": 1346296,
+              "file_bytes": 41104,
+              "memory_bytes": 42248,
+              "alignment": 1
+            }
+          ],
+          "load_aligned_16k": true,
+          "relro_end_aligned_16k": false,
+          "relro_16k_safe": true
+        },
+        "elf_identity": {
+          "dependencies": [
+            "libc.so",
+            "libm.so",
+            "libdl.so",
+            "libc++_shared.so"
+          ],
+          "jni_exports": []
+        }
+      },
+      {
+        "name": "libtatmain_milli_delivery.so",
+        "original_bytes": 22438032,
+        "original_sha256": "3564d895be6e1dae5105cddc17242b3d2b611369ebb4634becc5415f0627b7c4",
+        "stripped_bytes": 22438024,
+        "stripped_sha256": "ce28183b1c4787d6810c22ea9e8f4f389040954ba2e2b77c29204e9ec3a3ed09",
+        "elf_before": {
+          "name": "libtatmain_milli_delivery.so",
+          "bytes": 22438032,
+          "sha256": "3564d895be6e1dae5105cddc17242b3d2b611369ebb4634becc5415f0627b7c4",
+          "machine": 183,
+          "segments": [
+            {
+              "kind": "LOAD",
+              "flags": 5,
+              "offset": 0,
+              "vaddr": 0,
+              "file_bytes": 21561264,
+              "memory_bytes": 21561264,
+              "alignment": 16384
+            },
+            {
+              "kind": "LOAD",
+              "flags": 6,
+              "offset": 21561264,
+              "vaddr": 21577648,
+              "file_bytes": 842816,
+              "memory_bytes": 843856,
+              "alignment": 16384
+            },
+            {
+              "kind": "LOAD",
+              "flags": 6,
+              "offset": 22404080,
+              "vaddr": 22436848,
+              "file_bytes": 31720,
+              "memory_bytes": 43888,
+              "alignment": 16384
+            },
+            {
+              "kind": "GNU_RELRO",
+              "flags": 4,
+              "offset": 21561264,
+              "vaddr": 21577648,
+              "file_bytes": 842816,
+              "memory_bytes": 843856,
+              "alignment": 1
+            }
+          ],
+          "load_aligned_16k": true,
+          "relro_end_aligned_16k": false,
+          "relro_16k_safe": true
+        },
+        "elf_after": {
+          "name": "libtatmain_milli_delivery.so",
+          "bytes": 22438024,
+          "sha256": "ce28183b1c4787d6810c22ea9e8f4f389040954ba2e2b77c29204e9ec3a3ed09",
+          "machine": 183,
+          "segments": [
+            {
+              "kind": "LOAD",
+              "flags": 5,
+              "offset": 0,
+              "vaddr": 0,
+              "file_bytes": 21561264,
+              "memory_bytes": 21561264,
+              "alignment": 16384
+            },
+            {
+              "kind": "LOAD",
+              "flags": 6,
+              "offset": 21561264,
+              "vaddr": 21577648,
+              "file_bytes": 842816,
+              "memory_bytes": 843856,
+              "alignment": 16384
+            },
+            {
+              "kind": "LOAD",
+              "flags": 6,
+              "offset": 22404080,
+              "vaddr": 22436848,
+              "file_bytes": 31720,
+              "memory_bytes": 43888,
+              "alignment": 16384
+            },
+            {
+              "kind": "GNU_RELRO",
+              "flags": 4,
+              "offset": 21561264,
+              "vaddr": 21577648,
+              "file_bytes": 842816,
+              "memory_bytes": 843856,
+              "alignment": 1
+            }
+          ],
+          "load_aligned_16k": true,
+          "relro_end_aligned_16k": false,
+          "relro_16k_safe": true
+        },
+        "elf_identity": {
+          "dependencies": [
+            "libdl.so",
+            "libm.so",
+            "libc.so"
+          ],
+          "jni_exports": [
+            "JNI_OnLoad",
+            "Java_quran_milli_ImportBridge_build",
+            "Java_quran_milli_JniBridge_close",
+            "Java_quran_milli_JniBridge_open",
+            "Java_quran_milli_JniBridge_search",
+            "Java_quran_milli_JniBridge_searchCompact"
+          ]
+        }
+      },
+      {
+        "name": "documents.jsonl",
+        "original_bytes": 7411171,
+        "original_sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+        "stripped_bytes": 7411171,
+        "stripped_sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+        "elf_before": null,
+        "elf_after": null,
+        "elf_identity": null
+      }
+    ],
+    "tool_sha256": {
+      "Code/Development/Milli_Delivery/Validation/Tools/native_pack.py": "edb6507573f28d7a1b4d619158a24f79770ec72199a9c7923dcf033f9d5ea3d6"
+    }
+  },
+  "pack": {
+    "protocol": 3,
+    "transport": "brotli",
+    "abi": "arm64-v8a",
+    "public_key_sha256": "2cdb8e18993961335a80b347946749b725012abdd5717c7ca811dd8d369b8f7e",
+    "rejections": {
+      "bad-signature": "SIGNATURE",
+      "bad-compressed-hash": "PAYLOAD_HASH",
+      "bad-decoded-size": "DECODE_LIMIT",
+      "bad-encoding": "ENCODING_ALLOWLIST",
+      "bad-abi": "ABI"
+    },
+    "manifest_sha256": "3e7c8b4d26b3a3e95a8974673f227ad505d5e33b94365a78a152d9b72a27b05f",
+    "files": [
+      {
+        "name": "libc++_shared.so",
+        "bytes": 1374336,
+        "sha256": "cf65eb7efa31da1bba59962e028e94b4bd9795a44a44839f6695b667647e02bd",
+        "download": {
+          "name": "libcxx_shared.so.br",
+          "encoding": "brotli",
+          "bytes": 358676,
+          "sha256": "b26cfe62fa935c10828c381d6e9a1d99dcc841b94f56ed85495ae85ef6a0146f"
+        }
+      },
+      {
+        "name": "libtatmain_milli_delivery.so",
+        "bytes": 22438024,
+        "sha256": "ce28183b1c4787d6810c22ea9e8f4f389040954ba2e2b77c29204e9ec3a3ed09",
+        "download": {
+          "name": "libtatmain_milli_delivery.so.br",
+          "encoding": "brotli",
+          "bytes": 6367712,
+          "sha256": "71237cb62e03ad8b21a01d45cdd0217aba175b54d7eef3fcf5dbcb49a87f25f7"
+        }
+      },
+      {
+        "name": "documents.jsonl",
+        "bytes": 7411171,
+        "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f",
+        "download": {
+          "name": "documents.jsonl.br",
+          "encoding": "brotli",
+          "bytes": 1838667,
+          "sha256": "ab27564f6fb6e2864ffdbcedd0f99f5813a2e36c5626a7cc4d7dbef2c3063eaa"
+        }
+      }
+    ],
+    "payload_bytes": 8565055,
+    "decoded_bytes": 31223531,
+    "metadata_bytes": 1425,
+    "producer": {
+      "binary_sha256": "1a384bc80096746ff58f95c979785d20b5ff63a9b827276658c439059dea00f5",
+      "source_revision": "d06d1a87c39c8a13c0ea12dd227b4e66a0c79cdb",
+      "report_sha256": "9af687399ef3be790cab2cf40c0c15762db04251003cc17bce4ed24e43771537",
+      "inventory": {
+        "complete": true,
+        "files": [
+          {
+            "input": {
+              "bytes": 7411171,
+              "path": "documents.jsonl",
+              "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f"
+            },
+            "outputs": [
+              {
+                "bytes": 1838667,
+                "codec": "brotli",
+                "path": "documents.jsonl.br",
+                "sha256": "ab27564f6fb6e2864ffdbcedd0f99f5813a2e36c5626a7cc4d7dbef2c3063eaa"
+              }
+            ]
+          },
+          {
+            "input": {
+              "bytes": 1374336,
+              "path": "libc++_shared.so",
+              "sha256": "cf65eb7efa31da1bba59962e028e94b4bd9795a44a44839f6695b667647e02bd"
+            },
+            "outputs": [
+              {
+                "bytes": 358676,
+                "codec": "brotli",
+                "path": "libc++_shared.so.br",
+                "sha256": "b26cfe62fa935c10828c381d6e9a1d99dcc841b94f56ed85495ae85ef6a0146f"
+              }
+            ]
+          },
+          {
+            "input": {
+              "bytes": 22438024,
+              "path": "libtatmain_milli_delivery.so",
+              "sha256": "ce28183b1c4787d6810c22ea9e8f4f389040954ba2e2b77c29204e9ec3a3ed09"
+            },
+            "outputs": [
+              {
+                "bytes": 6367712,
+                "codec": "brotli",
+                "path": "libtatmain_milli_delivery.so.br",
+                "sha256": "71237cb62e03ad8b21a01d45cdd0217aba175b54d7eef3fcf5dbcb49a87f25f7"
+              }
+            ]
+          }
+        ],
+        "schema": 1,
+        "settings": {
+          "brotli_level": 11,
+          "brotli_lgwin": 22,
+          "gzip_level": 12,
+          "zstd_level": 19
+        }
+      }
+    },
+    "development_key_only": true
+  },
+  "host_apk": {
+    "apk_sha256": "01e0144ed4725bc2cb5c3b204e2ee70983061fb0c3adcb72e46d6ee05549c5f7",
+    "apk_bytes": 1889441,
+    "native_payloads_in_apk": 0,
+    "decoder": {
+      "jars": [
+        "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Deps/brotli.jar"
+      ],
+      "revision": "028fb5a23661f123017c060daa546b55cf4bde29",
+      "tag": "v1.2.0",
+      "license": "MIT",
+      "jar_bytes": 90592,
+      "jar_sha256": "44e3d54511580bb94adf36c07845c378c0abec5f8be18419794d6e9e15fd3a96",
+      "source_sha256": {
+        "Repos/brotli/java/org/brotli/dec/BitReader.java": "b8877c4c29054f942b1a731164605f7b9e047d48fec1116e87a0f650f0e743a1",
+        "Repos/brotli/java/org/brotli/dec/BrotliError.java": "45b1f63023bf8b37f80673d4f4f1e0effb486c707f834ab1600c4f9e86720059",
+        "Repos/brotli/java/org/brotli/dec/BrotliInputStream.java": "116f2695bdaaa5a28a169e439abf0218b849403a4439c0355bb84ed28e65d2ff",
+        "Repos/brotli/java/org/brotli/dec/BrotliRuntimeException.java": "6f81b032c60eda39177f73c9805677962770a1519796c492b5f367270a8a4aa8",
+        "Repos/brotli/java/org/brotli/dec/Context.java": "862a4e8a0310b02c55f6a85e6a1aeb580a4f1a1bebc10b51e60b5ddb3229817c",
+        "Repos/brotli/java/org/brotli/dec/Decode.java": "cc0753f59a2ab22a57c3f165e395629dc529fc5cd07638a1204a64100e5ae701",
+        "Repos/brotli/java/org/brotli/dec/Decoder.java": "f7297d089f9d2b140844d062742d679399757c589049fedf3f76749d65bb2364",
+        "Repos/brotli/java/org/brotli/dec/Dictionary.java": "2e400896e740f3b1fe343f22e9d07726bee930a4574c6a564269d0c808114cea",
+        "Repos/brotli/java/org/brotli/dec/DictionaryData.java": "a4046e6e3cb1815b0d81767bcbca85b73e9dd706852f617f53b9818157b91bc0",
+        "Repos/brotli/java/org/brotli/dec/Huffman.java": "67b20cf74a8a54b500956595dcd50f104dbcad46ab1b2d2025c993179d0fa6bc",
+        "Repos/brotli/java/org/brotli/dec/State.java": "76bc3e9757814c2824363256f6bf91e277b2e65f635587a88b0fb725cb966daf",
+        "Repos/brotli/java/org/brotli/dec/Transform.java": "b43509c93ff67ed195a6ab45c90ae751bf4b52f28be52998d82d72071558a619",
+        "Repos/brotli/java/org/brotli/dec/Utils.java": "bd78e842b95cc12aa02633acecd3ff38dbf6fd747a15d8ed5e7613486d218180"
+      }
+    },
+    "public_key_sha256": "2cdb8e18993961335a80b347946749b725012abdd5717c7ca811dd8d369b8f7e",
+    "target_api": 37,
+    "min_api": 24,
+    "transport": "brotli",
+    "shrinker": "r8",
+    "decoder_adapter_sha256": "7d4077198178ab45d11bbdeeefee3fb45acbc19a15224929a61bdb8a21a7f6b5",
+    "r8_obfuscation": true,
+    "abi": "arm64-v8a",
+    "debuggable": false,
+    "https_only": true,
+    "test_instrumentation_present": true,
+    "dex_compiler": {
+      "agp": "9.3.3",
+      "kotlin": "2.4.21",
+      "version": "R8 9.3.28 (build 874c96e43fb19956ea84c1d60d7f0d3e656e902f from go/r8bot (luci-r8-custom-ci-archive-us-east1-b-0-r62b))",
+      "jar_sha256": "b31ec36c0f3a8d431348cc8cb116f77bb16ab48107431d05d460ba9313395375"
+    },
+    "source_sha256": {
+      "Code/Development/Milli_Delivery/Android/Kotlin/Import.kt": "d27d6a123ab81c316b4f48ff5ce27e8a751b82ba44bb164c6fb674ec3127b84c",
+      "Code/Development/Milli_Delivery/Android/Kotlin/Packs.kt": "319349d3d6574ef70efce86604395d431b46490ee8bd1056d48eca7b2c7a7670",
+      "Code/Development/Milli_Delivery/Android/Kotlin/Probe.kt": "708731d1894f1c69017a7d99915a83b5f64e649d59f83a8f478f3f428ab2c52d",
+      "Code/Development/Milli_Delivery/Android/Decoders/Brotli.kt": "7d4077198178ab45d11bbdeeefee3fb45acbc19a15224929a61bdb8a21a7f6b5",
+      "Code/Development/Milli_Delivery/Validation/Android/ShellCredentialInput.kt": "f221aad723f38e01265e18b9290f4566b7636f700366c3018b0eac80c41ce79a",
+      "Code/Development/Milli_Delivery/Validation/Android/AndroidManifest.xml": "adc5245d6c895999446b4c3d29fdadd49aaf473896326c75505a6fff663e8ea5",
+      "Code/Development/Milli_Delivery/Tools/Edge/proof.py": "748cb5753835c567fa981436fb0b0778b1d807bcdfcde5305814f72602f513e7",
+      "Code/Development/Milli_Delivery/Tools/Edge/store.py": "bff67a2aa644151812f91d87cbc78205abbea3039ce598283d4b13a1eb45ef88",
+      "Code/Development/Milli_Delivery/Tools/Edge/transport.py": "3696a31d7d28e9146ffd099cabe2928d8d482764526be221a53039ec19b3d6da",
+      "Code/Development/Milli_Delivery/Tools/apk.py": "142b6145303cdc045b8538214bf235d922334e0faf65dbd24e197f1fd94bcbf7",
+      "Code/Development/Milli_Delivery/Tools/artifacts.py": "c7e603231aacf37e419e4b056575a2e2eb06db85408e1f29cf6729b4c183e176",
+      "Code/Development/Milli_Delivery/Tools/brotli.py": "990d801b839b6e3cb05a1dfba20049be56a33bec8beae00e10ca5127aad78817",
+      "Code/Development/Milli_Delivery/Tools/compressed.py": "0bb70d4bc8f9c6912dc4e7863846896b57b34db245b3e10be488cc4e347a64b0",
+      "Code/Development/Milli_Delivery/Tools/compression.py": "5053f35c4ec3fe801ba2aec85e4e25b6da487f51c64c4a612fee01f8e42f07ea",
+      "Code/Development/Milli_Delivery/Tools/context.py": "0464a39dc957f838f10ba39824438f1c7521e6ebae96bb105641fd97f0885044",
+      "Code/Development/Milli_Delivery/Tools/device.py": "56bc32ed9b833a7a5136a2db085047827a9c9fdbcf5b38122e28378f7fa024da",
+      "Code/Development/Milli_Delivery/Tools/packs.py": "654fb8ef8194c6a316d67874349508a0784049e37ceb7fe34a78b0dcc1fe6510",
+      "Code/Development/Milli_Delivery/run.py": "5e0674959eb789e0a0a09f03f8251cdc9b6f7163fd730a32693e84f7e0d5d228",
+      "gradle/libs.versions.toml": "c3da702a2d8f0085b4d2aac2b236cb2c4320e74803b5cbd254b843537cfd7257",
+      "Code/Development/Milli_Delivery/Validation/Android/rules.pro": "ed89db2a6f477e9181a47b5763f4c5eeb078f5794f09c314dc71ab9aea95896f",
+      "Code/Development/Milli_Delivery/Validation/Tools/elf.py": "86ab9b50754519325ac0180efca6cc2cc0b01b5ce95371bbed4ff93b4561c990",
+      "Code/Development/Milli_Delivery/Validation/Tools/elf_cases.py": "9905583f5c15a295a36d2c008fa48d08ee1b7012be8cd2b947e10bf797be450b",
+      "Code/Development/Milli_Delivery/Validation/Tools/native_pack.py": "edb6507573f28d7a1b4d619158a24f79770ec72199a9c7923dcf033f9d5ea3d6",
+      "Code/Development/Milli_Delivery/Validation/Tools/phone.py": "35da63ed35b33393ce09861984667dd95d4d3d3b64cf611d891567f22b23b1fc",
+      "Code/Development/Milli_Delivery/Validation/Tools/product.py": "89e01583d2c2865d782a79be37d01c9731474e2d053d2938200320eb30e2ef20",
+      "Code/Development/Milli_Delivery/Validation/Tools/product_install.py": "6929b1c37d28b589b9a80c002a2adbca13a57c54a8bfb0a01ba5fd59150a6c72",
+      "Code/Development/Milli_Delivery/Validation/Tools/release_apk.py": "ee4bf77d3d3bea781f89c9ae58fedbced9b25d67d87f071089a9c5d3155b22fe",
+      "Code/Development/Milli_Delivery/Validation/Tools/report.py": "a24dde5e319b383bd5ae860a90bdd222c0727df42a75b1596e1383a96d8f5ebc",
+      "Code/Development/Milli_Delivery/Validation/Tools/state.py": "856b858c373063156c40e004af7c06c9940ea2d57637cff035544e65f736a6f1",
+      "Code/Development/Milli_Delivery/Validation/run.py": "c219486e9079247bd52cb3883eb5ead1ae989d0a64ebc61a741e0cf414d3998f"
+    },
+    "core_jars_sha256": {
+      "comparison.jar": "150e1fb5c6cc6b9bc5e87b7a8a30215b38e47f523f150f6969bcb27aceb70812",
+      "profile.jar": "5785292031c706709565d3295dd887206f1e1baa16eebbc5e248017ddbdfde68"
+    },
+    "expected_sha256": "a25e1dac53abd06c1794c9c9d10efb4346b8ed1f872be5e6ffdbd89d6ff9eacd"
+  },
+  "release_audit": {
+    "complete": true,
+    "apk_sha256": "01e0144ed4725bc2cb5c3b204e2ee70983061fb0c3adcb72e46d6ee05549c5f7",
+    "mapping_sha256": "2c93d73c9f8e92a6962f611a9e25be05ca82b47f60889a30bfd31ee02e6b9dc9",
+    "fixed_class_names": [
+      "quran.delivery.Probe",
+      "quran.delivery.ShellCredentialInput",
+      "quran.milli.JniBridge",
+      "quran.milli.ImportBridge",
+      "org.brotli.dec.Dictionary",
+      "org.brotli.dec.DictionaryData"
+    ],
+    "obfuscated_prototype_classes": {
+      "quran.delivery.PackDecoder": "R8$$REMOVED$$CLASS$$65",
+      "quran.delivery.PackFailure": "y8",
+      "quran.delivery.Packs": "a9",
+      "quran.delivery.Probe$execute$1": "l9",
+      "quran.delivery.Probe$onStart$result$1": "m9",
+      "quran.delivery.Probe$search$1": "n9",
+      "quran.delivery.Probe$search$kotlin$1": "o9",
+      "quran.milli.Answer": "l",
+      "quran.milli.Case": "i0",
+      "quran.milli.Corpus": "j2",
+      "quran.milli.Corpus$0": "i2",
+      "quran.milli.Native": "q8",
+      "quran.milli.NativeKt$project$$inlined$sortedBy$1": "r8",
+      "quran.milli.Row": "x9",
+      "quran.profiling.Source": "ma"
+    },
+    "debuggable": false,
+    "https_only": true,
+    "physical_runtime_verified": false,
+    "development_signature_only": true,
+    "test_instrumentation_and_shell_input_present": true,
+    "source_sha256": {
+      "Code/Development/Milli_Delivery/Android/Kotlin/Import.kt": "d27d6a123ab81c316b4f48ff5ce27e8a751b82ba44bb164c6fb674ec3127b84c",
+      "Code/Development/Milli_Delivery/Android/Kotlin/Packs.kt": "319349d3d6574ef70efce86604395d431b46490ee8bd1056d48eca7b2c7a7670",
+      "Code/Development/Milli_Delivery/Android/Kotlin/Probe.kt": "708731d1894f1c69017a7d99915a83b5f64e649d59f83a8f478f3f428ab2c52d",
+      "Code/Development/Milli_Delivery/Android/Decoders/Brotli.kt": "7d4077198178ab45d11bbdeeefee3fb45acbc19a15224929a61bdb8a21a7f6b5",
+      "Code/Development/Milli_Delivery/Validation/Android/ShellCredentialInput.kt": "f221aad723f38e01265e18b9290f4566b7636f700366c3018b0eac80c41ce79a",
+      "Code/Development/Milli_Delivery/Validation/Android/AndroidManifest.xml": "adc5245d6c895999446b4c3d29fdadd49aaf473896326c75505a6fff663e8ea5",
+      "Code/Development/Milli_Delivery/Tools/Edge/proof.py": "748cb5753835c567fa981436fb0b0778b1d807bcdfcde5305814f72602f513e7",
+      "Code/Development/Milli_Delivery/Tools/Edge/store.py": "bff67a2aa644151812f91d87cbc78205abbea3039ce598283d4b13a1eb45ef88",
+      "Code/Development/Milli_Delivery/Tools/Edge/transport.py": "3696a31d7d28e9146ffd099cabe2928d8d482764526be221a53039ec19b3d6da",
+      "Code/Development/Milli_Delivery/Tools/apk.py": "142b6145303cdc045b8538214bf235d922334e0faf65dbd24e197f1fd94bcbf7",
+      "Code/Development/Milli_Delivery/Tools/artifacts.py": "c7e603231aacf37e419e4b056575a2e2eb06db85408e1f29cf6729b4c183e176",
+      "Code/Development/Milli_Delivery/Tools/brotli.py": "990d801b839b6e3cb05a1dfba20049be56a33bec8beae00e10ca5127aad78817",
+      "Code/Development/Milli_Delivery/Tools/compressed.py": "0bb70d4bc8f9c6912dc4e7863846896b57b34db245b3e10be488cc4e347a64b0",
+      "Code/Development/Milli_Delivery/Tools/compression.py": "5053f35c4ec3fe801ba2aec85e4e25b6da487f51c64c4a612fee01f8e42f07ea",
+      "Code/Development/Milli_Delivery/Tools/context.py": "0464a39dc957f838f10ba39824438f1c7521e6ebae96bb105641fd97f0885044",
+      "Code/Development/Milli_Delivery/Tools/device.py": "56bc32ed9b833a7a5136a2db085047827a9c9fdbcf5b38122e28378f7fa024da",
+      "Code/Development/Milli_Delivery/Tools/packs.py": "654fb8ef8194c6a316d67874349508a0784049e37ceb7fe34a78b0dcc1fe6510",
+      "Code/Development/Milli_Delivery/run.py": "5e0674959eb789e0a0a09f03f8251cdc9b6f7163fd730a32693e84f7e0d5d228",
+      "gradle/libs.versions.toml": "c3da702a2d8f0085b4d2aac2b236cb2c4320e74803b5cbd254b843537cfd7257",
+      "Code/Development/Milli_Delivery/Validation/Android/rules.pro": "ed89db2a6f477e9181a47b5763f4c5eeb078f5794f09c314dc71ab9aea95896f",
+      "Code/Development/Milli_Delivery/Validation/Tools/elf.py": "86ab9b50754519325ac0180efca6cc2cc0b01b5ce95371bbed4ff93b4561c990",
+      "Code/Development/Milli_Delivery/Validation/Tools/elf_cases.py": "9905583f5c15a295a36d2c008fa48d08ee1b7012be8cd2b947e10bf797be450b",
+      "Code/Development/Milli_Delivery/Validation/Tools/native_pack.py": "edb6507573f28d7a1b4d619158a24f79770ec72199a9c7923dcf033f9d5ea3d6",
+      "Code/Development/Milli_Delivery/Validation/Tools/phone.py": "35da63ed35b33393ce09861984667dd95d4d3d3b64cf611d891567f22b23b1fc",
+      "Code/Development/Milli_Delivery/Validation/Tools/product.py": "89e01583d2c2865d782a79be37d01c9731474e2d053d2938200320eb30e2ef20",
+      "Code/Development/Milli_Delivery/Validation/Tools/product_install.py": "6929b1c37d28b589b9a80c002a2adbca13a57c54a8bfb0a01ba5fd59150a6c72",
+      "Code/Development/Milli_Delivery/Validation/Tools/release_apk.py": "ee4bf77d3d3bea781f89c9ae58fedbced9b25d67d87f071089a9c5d3155b22fe",
+      "Code/Development/Milli_Delivery/Validation/Tools/report.py": "a24dde5e319b383bd5ae860a90bdd222c0727df42a75b1596e1383a96d8f5ebc",
+      "Code/Development/Milli_Delivery/Validation/Tools/state.py": "856b858c373063156c40e004af7c06c9940ea2d57637cff035544e65f736a6f1",
+      "Code/Development/Milli_Delivery/Validation/run.py": "c219486e9079247bd52cb3883eb5ead1ae989d0a64ebc61a741e0cf414d3998f"
+    }
+  },
+  "elf_gate_cases": {
+    "complete": true,
+    "source_sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+    "valid_isolated_relro": {
+      "name": "libandroidx.graphics.path.so",
+      "bytes": 10096,
+      "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "machine": 183,
+      "segments": [
+        {
+          "kind": "LOAD",
+          "flags": 5,
+          "offset": 0,
+          "vaddr": 0,
+          "file_bytes": 7232,
+          "memory_bytes": 7232,
+          "alignment": 16384
+        },
+        {
+          "kind": "LOAD",
+          "flags": 6,
+          "offset": 7232,
+          "vaddr": 23616,
+          "file_bytes": 912,
+          "memory_bytes": 912,
+          "alignment": 16384
+        },
+        {
+          "kind": "LOAD",
+          "flags": 6,
+          "offset": 8144,
+          "vaddr": 40912,
+          "file_bytes": 0,
+          "memory_bytes": 16,
+          "alignment": 16384
+        },
+        {
+          "kind": "GNU_RELRO",
+          "flags": 4,
+          "offset": 7232,
+          "vaddr": 23616,
+          "file_bytes": 912,
+          "memory_bytes": 960,
+          "alignment": 1
+        }
+      ],
+      "load_aligned_16k": true,
+      "relro_end_aligned_16k": false,
+      "relro_16k_safe": true
+    },
+    "writable_overlap_rejected": {
+      "name": "writable-overlap.so",
+      "bytes": 10096,
+      "sha256": "4b89890dd23b73a59fed0df6192b8896cfe42918d366ceadb6cefc7a129058c4",
+      "machine": 183,
+      "segments": [
+        {
+          "kind": "LOAD",
+          "flags": 5,
+          "offset": 0,
+          "vaddr": 0,
+          "file_bytes": 7232,
+          "memory_bytes": 7232,
+          "alignment": 16384
+        },
+        {
+          "kind": "LOAD",
+          "flags": 6,
+          "offset": 7232,
+          "vaddr": 23616,
+          "file_bytes": 912,
+          "memory_bytes": 9152,
+          "alignment": 16384
+        },
+        {
+          "kind": "LOAD",
+          "flags": 6,
+          "offset": 8144,
+          "vaddr": 40912,
+          "file_bytes": 0,
+          "memory_bytes": 16,
+          "alignment": 16384
+        },
+        {
+          "kind": "GNU_RELRO",
+          "flags": 4,
+          "offset": 7232,
+          "vaddr": 23616,
+          "file_bytes": 912,
+          "memory_bytes": 960,
+          "alignment": 1
+        }
+      ],
+      "load_aligned_16k": true,
+      "relro_end_aligned_16k": false,
+      "relro_16k_safe": false
+    },
+    "four_k_load_rejected": {
+      "name": "four-k-load.so",
+      "bytes": 10096,
+      "sha256": "349394d90eeb66597b02f9f8c539f2f5001c4413d800cfbf3c7840cc4ef3497c",
+      "machine": 183,
+      "segments": [
+        {
+          "kind": "LOAD",
+          "flags": 5,
+          "offset": 0,
+          "vaddr": 0,
+          "file_bytes": 7232,
+          "memory_bytes": 7232,
+          "alignment": 4096
+        },
+        {
+          "kind": "LOAD",
+          "flags": 6,
+          "offset": 7232,
+          "vaddr": 23616,
+          "file_bytes": 912,
+          "memory_bytes": 912,
+          "alignment": 16384
+        },
+        {
+          "kind": "LOAD",
+          "flags": 6,
+          "offset": 8144,
+          "vaddr": 40912,
+          "file_bytes": 0,
+          "memory_bytes": 16,
+          "alignment": 16384
+        },
+        {
+          "kind": "GNU_RELRO",
+          "flags": 4,
+          "offset": 7232,
+          "vaddr": 23616,
+          "file_bytes": 912,
+          "memory_bytes": 960,
+          "alignment": 1
+        }
+      ],
+      "load_aligned_16k": false,
+      "relro_end_aligned_16k": false,
+      "relro_16k_safe": true
+    },
+    "copies_executed": false,
+    "auditor_sha256": "86ab9b50754519325ac0180efca6cc2cc0b01b5ce95371bbed4ff93b4561c990"
+  },
+  "product": {
+    "debug": {
+      "variant": "debug",
+      "source_revision": "505ebe8caf653440cdd8f326313e607caf9e8eb8",
+      "input_inventory_sha256": "faa79154f6d57b36c9ce1b6e2b646f1cca3d6b6f98fde1b62905688d94040dbc",
+      "apk_bytes": 26836630,
+      "apk_sha256": "9d5ad079cb596ab8a22156b5e3346489e3dc7c40c8b9e95a98eb39d47c63dc7b",
+      "signer_sha256": "19a6a6f831ff83a56fae5d4390de628312ad1a7b8bbebf5b15d9b421461f903c",
+      "debuggable": true,
+      "native_libraries": [
+        {
+          "path": "lib/arm64-v8a/libandroidx.graphics.path.so",
+          "abi": "arm64-v8a",
+          "bytes": 10096,
+          "zip_bytes": 10096,
+          "zip_method": 0,
+          "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+          "elf": {
+            "name": "libandroidx.graphics.path.so",
+            "bytes": 10096,
+            "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+            "machine": 183,
+            "segments": [
+              {
+                "kind": "LOAD",
+                "flags": 5,
+                "offset": 0,
+                "vaddr": 0,
+                "file_bytes": 7232,
+                "memory_bytes": 7232,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 7232,
+                "vaddr": 23616,
+                "file_bytes": 912,
+                "memory_bytes": 912,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 8144,
+                "vaddr": 40912,
+                "file_bytes": 0,
+                "memory_bytes": 16,
+                "alignment": 16384
+              },
+              {
+                "kind": "GNU_RELRO",
+                "flags": 4,
+                "offset": 7232,
+                "vaddr": 23616,
+                "file_bytes": 912,
+                "memory_bytes": 960,
+                "alignment": 1
+              }
+            ],
+            "load_aligned_16k": true,
+            "relro_end_aligned_16k": false,
+            "relro_16k_safe": true
+          }
+        },
+        {
+          "path": "lib/arm64-v8a/libdatastore_shared_counter.so",
+          "abi": "arm64-v8a",
+          "bytes": 10360,
+          "zip_bytes": 10360,
+          "zip_method": 0,
+          "sha256": "deed4546c8dafad0e68ea2c25e4c0a62ca97343614ae386b7ed2af6abb7fa999",
+          "elf": {
+            "name": "libdatastore_shared_counter.so",
+            "bytes": 10360,
+            "sha256": "deed4546c8dafad0e68ea2c25e4c0a62ca97343614ae386b7ed2af6abb7fa999",
+            "machine": 183,
+            "segments": [
+              {
+                "kind": "LOAD",
+                "flags": 4,
+                "offset": 0,
+                "vaddr": 0,
+                "file_bytes": 3304,
+                "memory_bytes": 3304,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 5,
+                "offset": 3304,
+                "vaddr": 19688,
+                "file_bytes": 1880,
+                "memory_bytes": 1880,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 5184,
+                "vaddr": 37952,
+                "file_bytes": 592,
+                "memory_bytes": 11200,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 5776,
+                "vaddr": 54928,
+                "file_bytes": 8,
+                "memory_bytes": 8,
+                "alignment": 16384
+              },
+              {
+                "kind": "GNU_RELRO",
+                "flags": 4,
+                "offset": 5184,
+                "vaddr": 37952,
+                "file_bytes": 592,
+                "memory_bytes": 11200,
+                "alignment": 1
+              }
+            ],
+            "load_aligned_16k": true,
+            "relro_end_aligned_16k": true,
+            "relro_16k_safe": true
+          }
+        },
+        {
+          "path": "lib/armeabi-v7a/libandroidx.graphics.path.so",
+          "abi": "armeabi-v7a",
+          "bytes": 7252,
+          "zip_bytes": 7252,
+          "zip_method": 0,
+          "sha256": "41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b"
+        },
+        {
+          "path": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+          "abi": "armeabi-v7a",
+          "bytes": 8432,
+          "zip_bytes": 8432,
+          "zip_method": 0,
+          "sha256": "f51d0b6801896a20be66bd389a024f30be3284b757ac02377833d20e70b9c628"
+        },
+        {
+          "path": "lib/x86/libandroidx.graphics.path.so",
+          "abi": "x86",
+          "bytes": 9284,
+          "zip_bytes": 9284,
+          "zip_method": 0,
+          "sha256": "eb0570b41fd3bff25d8204a967c03bd7550719e768b791f680cc40cbe35f29af"
+        },
+        {
+          "path": "lib/x86/libdatastore_shared_counter.so",
+          "abi": "x86",
+          "bytes": 7976,
+          "zip_bytes": 7976,
+          "zip_method": 0,
+          "sha256": "c38104bd173ef2e405d32e90ef753725c54aaeca08f2e9a57820df8782f4d790"
+        },
+        {
+          "path": "lib/x86_64/libandroidx.graphics.path.so",
+          "abi": "x86_64",
+          "bytes": 10760,
+          "zip_bytes": 10760,
+          "zip_method": 0,
+          "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+          "elf": {
+            "name": "libandroidx.graphics.path.so",
+            "bytes": 10760,
+            "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+            "machine": 62,
+            "segments": [
+              {
+                "kind": "LOAD",
+                "flags": 5,
+                "offset": 0,
+                "vaddr": 0,
+                "file_bytes": 7872,
+                "memory_bytes": 7872,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 7872,
+                "vaddr": 24256,
+                "file_bytes": 936,
+                "memory_bytes": 936,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 8808,
+                "vaddr": 41576,
+                "file_bytes": 0,
+                "memory_bytes": 16,
+                "alignment": 16384
+              },
+              {
+                "kind": "GNU_RELRO",
+                "flags": 4,
+                "offset": 7872,
+                "vaddr": 24256,
+                "file_bytes": 936,
+                "memory_bytes": 4416,
+                "alignment": 1
+              }
+            ],
+            "load_aligned_16k": true,
+            "relro_end_aligned_16k": false,
+            "relro_16k_safe": true
+          }
+        },
+        {
+          "path": "lib/x86_64/libdatastore_shared_counter.so",
+          "abi": "x86_64",
+          "bytes": 9424,
+          "zip_bytes": 9424,
+          "zip_method": 0,
+          "sha256": "c3973140a0e6144a83e7dd7ee3c4e161f42181591feda254e12c8395d3bbacd0",
+          "elf": {
+            "name": "libdatastore_shared_counter.so",
+            "bytes": 9424,
+            "sha256": "c3973140a0e6144a83e7dd7ee3c4e161f42181591feda254e12c8395d3bbacd0",
+            "machine": 62,
+            "segments": [
+              {
+                "kind": "LOAD",
+                "flags": 4,
+                "offset": 0,
+                "vaddr": 0,
+                "file_bytes": 3372,
+                "memory_bytes": 3372,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 5,
+                "offset": 3376,
+                "vaddr": 19760,
+                "file_bytes": 1360,
+                "memory_bytes": 1360,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 4736,
+                "vaddr": 37504,
+                "file_bytes": 592,
+                "memory_bytes": 11648,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 5328,
+                "vaddr": 54480,
+                "file_bytes": 8,
+                "memory_bytes": 8,
+                "alignment": 16384
+              },
+              {
+                "kind": "GNU_RELRO",
+                "flags": 4,
+                "offset": 4736,
+                "vaddr": 37504,
+                "file_bytes": 592,
+                "memory_bytes": 11648,
+                "alignment": 1
+              }
+            ],
+            "load_aligned_16k": true,
+            "relro_end_aligned_16k": true,
+            "relro_16k_safe": true
+          }
+        }
+      ],
+      "native_16k_alignment": true,
+      "zip_alignment_16k": true,
+      "font_base_origin": "https://tatmain.javedab.com",
+      "development_signing_only": true,
+      "kotlin_default": true,
+      "elf_auditor_sha256": "86ab9b50754519325ac0180efca6cc2cc0b01b5ce95371bbed4ff93b4561c990"
+    },
+    "release": {
+      "variant": "release",
+      "source_revision": "505ebe8caf653440cdd8f326313e607caf9e8eb8",
+      "input_inventory_sha256": "faa79154f6d57b36c9ce1b6e2b646f1cca3d6b6f98fde1b62905688d94040dbc",
+      "apk_bytes": 10592146,
+      "apk_sha256": "fc982fba9dfa0822a74e302490c64dcf1c5c5b69a50a68c1db5b9e2bf1638900",
+      "signer_sha256": "19a6a6f831ff83a56fae5d4390de628312ad1a7b8bbebf5b15d9b421461f903c",
+      "debuggable": false,
+      "native_libraries": [
+        {
+          "path": "lib/arm64-v8a/libandroidx.graphics.path.so",
+          "abi": "arm64-v8a",
+          "bytes": 10096,
+          "zip_bytes": 10096,
+          "zip_method": 0,
+          "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+          "elf": {
+            "name": "libandroidx.graphics.path.so",
+            "bytes": 10096,
+            "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+            "machine": 183,
+            "segments": [
+              {
+                "kind": "LOAD",
+                "flags": 5,
+                "offset": 0,
+                "vaddr": 0,
+                "file_bytes": 7232,
+                "memory_bytes": 7232,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 7232,
+                "vaddr": 23616,
+                "file_bytes": 912,
+                "memory_bytes": 912,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 8144,
+                "vaddr": 40912,
+                "file_bytes": 0,
+                "memory_bytes": 16,
+                "alignment": 16384
+              },
+              {
+                "kind": "GNU_RELRO",
+                "flags": 4,
+                "offset": 7232,
+                "vaddr": 23616,
+                "file_bytes": 912,
+                "memory_bytes": 960,
+                "alignment": 1
+              }
+            ],
+            "load_aligned_16k": true,
+            "relro_end_aligned_16k": false,
+            "relro_16k_safe": true
+          }
+        },
+        {
+          "path": "lib/arm64-v8a/libdatastore_shared_counter.so",
+          "abi": "arm64-v8a",
+          "bytes": 10360,
+          "zip_bytes": 10360,
+          "zip_method": 0,
+          "sha256": "deed4546c8dafad0e68ea2c25e4c0a62ca97343614ae386b7ed2af6abb7fa999",
+          "elf": {
+            "name": "libdatastore_shared_counter.so",
+            "bytes": 10360,
+            "sha256": "deed4546c8dafad0e68ea2c25e4c0a62ca97343614ae386b7ed2af6abb7fa999",
+            "machine": 183,
+            "segments": [
+              {
+                "kind": "LOAD",
+                "flags": 4,
+                "offset": 0,
+                "vaddr": 0,
+                "file_bytes": 3304,
+                "memory_bytes": 3304,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 5,
+                "offset": 3304,
+                "vaddr": 19688,
+                "file_bytes": 1880,
+                "memory_bytes": 1880,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 5184,
+                "vaddr": 37952,
+                "file_bytes": 592,
+                "memory_bytes": 11200,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 5776,
+                "vaddr": 54928,
+                "file_bytes": 8,
+                "memory_bytes": 8,
+                "alignment": 16384
+              },
+              {
+                "kind": "GNU_RELRO",
+                "flags": 4,
+                "offset": 5184,
+                "vaddr": 37952,
+                "file_bytes": 592,
+                "memory_bytes": 11200,
+                "alignment": 1
+              }
+            ],
+            "load_aligned_16k": true,
+            "relro_end_aligned_16k": true,
+            "relro_16k_safe": true
+          }
+        },
+        {
+          "path": "lib/armeabi-v7a/libandroidx.graphics.path.so",
+          "abi": "armeabi-v7a",
+          "bytes": 7252,
+          "zip_bytes": 7252,
+          "zip_method": 0,
+          "sha256": "41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b"
+        },
+        {
+          "path": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+          "abi": "armeabi-v7a",
+          "bytes": 8432,
+          "zip_bytes": 8432,
+          "zip_method": 0,
+          "sha256": "f51d0b6801896a20be66bd389a024f30be3284b757ac02377833d20e70b9c628"
+        },
+        {
+          "path": "lib/x86/libandroidx.graphics.path.so",
+          "abi": "x86",
+          "bytes": 9284,
+          "zip_bytes": 9284,
+          "zip_method": 0,
+          "sha256": "eb0570b41fd3bff25d8204a967c03bd7550719e768b791f680cc40cbe35f29af"
+        },
+        {
+          "path": "lib/x86/libdatastore_shared_counter.so",
+          "abi": "x86",
+          "bytes": 7976,
+          "zip_bytes": 7976,
+          "zip_method": 0,
+          "sha256": "c38104bd173ef2e405d32e90ef753725c54aaeca08f2e9a57820df8782f4d790"
+        },
+        {
+          "path": "lib/x86_64/libandroidx.graphics.path.so",
+          "abi": "x86_64",
+          "bytes": 10760,
+          "zip_bytes": 10760,
+          "zip_method": 0,
+          "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+          "elf": {
+            "name": "libandroidx.graphics.path.so",
+            "bytes": 10760,
+            "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+            "machine": 62,
+            "segments": [
+              {
+                "kind": "LOAD",
+                "flags": 5,
+                "offset": 0,
+                "vaddr": 0,
+                "file_bytes": 7872,
+                "memory_bytes": 7872,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 7872,
+                "vaddr": 24256,
+                "file_bytes": 936,
+                "memory_bytes": 936,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 8808,
+                "vaddr": 41576,
+                "file_bytes": 0,
+                "memory_bytes": 16,
+                "alignment": 16384
+              },
+              {
+                "kind": "GNU_RELRO",
+                "flags": 4,
+                "offset": 7872,
+                "vaddr": 24256,
+                "file_bytes": 936,
+                "memory_bytes": 4416,
+                "alignment": 1
+              }
+            ],
+            "load_aligned_16k": true,
+            "relro_end_aligned_16k": false,
+            "relro_16k_safe": true
+          }
+        },
+        {
+          "path": "lib/x86_64/libdatastore_shared_counter.so",
+          "abi": "x86_64",
+          "bytes": 9424,
+          "zip_bytes": 9424,
+          "zip_method": 0,
+          "sha256": "c3973140a0e6144a83e7dd7ee3c4e161f42181591feda254e12c8395d3bbacd0",
+          "elf": {
+            "name": "libdatastore_shared_counter.so",
+            "bytes": 9424,
+            "sha256": "c3973140a0e6144a83e7dd7ee3c4e161f42181591feda254e12c8395d3bbacd0",
+            "machine": 62,
+            "segments": [
+              {
+                "kind": "LOAD",
+                "flags": 4,
+                "offset": 0,
+                "vaddr": 0,
+                "file_bytes": 3372,
+                "memory_bytes": 3372,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 5,
+                "offset": 3376,
+                "vaddr": 19760,
+                "file_bytes": 1360,
+                "memory_bytes": 1360,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 4736,
+                "vaddr": 37504,
+                "file_bytes": 592,
+                "memory_bytes": 11648,
+                "alignment": 16384
+              },
+              {
+                "kind": "LOAD",
+                "flags": 6,
+                "offset": 5328,
+                "vaddr": 54480,
+                "file_bytes": 8,
+                "memory_bytes": 8,
+                "alignment": 16384
+              },
+              {
+                "kind": "GNU_RELRO",
+                "flags": 4,
+                "offset": 4736,
+                "vaddr": 37504,
+                "file_bytes": 592,
+                "memory_bytes": 11648,
+                "alignment": 1
+              }
+            ],
+            "load_aligned_16k": true,
+            "relro_end_aligned_16k": true,
+            "relro_16k_safe": true
+          }
+        }
+      ],
+      "native_16k_alignment": true,
+      "zip_alignment_16k": true,
+      "font_base_origin": "https://tatmain.javedab.com",
+      "development_signing_only": true,
+      "kotlin_default": true,
+      "mapping_sha256": "8bb2f1e027e261223792adc6ed5cc7f6ca630b17519b94f1a33bccdf87f62711"
+    }
+  },
+  "phone_install": {
+    "variant": "release",
+    "apk_sha256": "fc982fba9dfa0822a74e302490c64dcf1c5c5b69a50a68c1db5b9e2bf1638900",
+    "signer_sha256": "19a6a6f831ff83a56fae5d4390de628312ad1a7b8bbebf5b15d9b421461f903c",
+    "existing_app_updated": true,
+    "uid": 10397,
+    "uid_preserved": true,
+    "uninstall_used": false,
+    "launch_acknowledged": true,
+    "kotlin_default_unchanged": true,
+    "model": "SM-S926B"
+  },
+  "native_phone_run": {
+    "status": "deferred_by_owner",
+    "runtime_verified": false,
+    "probe_installed": false,
+    "phone_connectivity_changed": false
+  },
+  "kotlin_default_unchanged": true,
+  "six_original_inputs_verified": true,
+  "physical_16k_kernel_tested": false
+}

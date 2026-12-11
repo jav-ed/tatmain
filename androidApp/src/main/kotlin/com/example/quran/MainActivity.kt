@@ -1,0 +1,138 @@
+package com.example.quran
+
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.example.quran.call.AndroidCallScheduler
+import com.example.quran.core.audio.SecondPlayer
+import com.example.quran.core.model.EpochDay
+import com.example.quran.navigation.parseStartRoute
+import java.util.TimeZone
+
+// `adb shell am start -n <activity> --es start_route reader:2:34` opens that screen, see parseStartRoute. A tap on a notice of the call to prayer opens the prayer times the same way.
+internal const val START_ROUTE_EXTRA = "start_route"
+internal const val OPEN_NOTICE_ACTION = "com.example.quran.OPEN_NOTICE"
+
+class MainActivity : ComponentActivity() {
+    private val noticeNavigation = com.example.quran.core.notifications.NoticeNavigation()
+    // A link that was asked for and not opened yet. Set when the activity starts from a link and when a link arrives while it runs.
+    private var link by mutableStateOf<String?>(null)
+
+    // Made in onCreate (see there) and read again on every return to the front.
+    private lateinit var callScheduler: AndroidCallScheduler
+    private lateinit var calendarNotices: com.example.quran.calendar.notices.AndroidCalendarNotices
+    private lateinit var secondPlayer: SecondPlayer
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // A turn of the phone starts the activity again with the same intent: the link was opened the first time and must not be opened again.
+        if (savedInstanceState == null) link = intent.dataString
+        // Until the saved theme is known the bars follow the system, then the app reports each theme change.
+        enableEdgeToEdge()
+        val startRoutes = intent.getStringExtra(START_ROUTE_EXTRA)?.let(::parseStartRoute)
+        // Made now, while the activity is created, because the result handlers of the file chooser must be known before it starts.
+        val backupFiles = BackupFileChooser(this).files
+        val shareImage = ShareImage(this)::share
+        // Made now for the same reason: the question of the phone about the approximate place has its result handler registered with the activity.
+        val placeLocator = AndroidPlaceLocator(this)
+        // The same for the question of the phone about notices (Android 13 and newer), for the calls to prayer.
+        val noticeAccess = com.example.quran.notifications.NoticeAccess(this)
+        callScheduler = AndroidCallScheduler(this, noticeAccess)
+        calendarNotices = com.example.quran.calendar.notices.AndroidCalendarNotices(noticeAccess, (application as QuranApplication).calendarNotices)
+        val settingsStore = (application as QuranApplication).settingsStore
+        val personalData = (application as QuranApplication).personalData
+        // First use of the player, on the main thread, as ExoPlayer wants.
+        val player = (application as QuranApplication).player
+        secondPlayer = (application as QuranApplication).secondPlayer
+        val downloads = (application as QuranApplication).downloads
+        // Made once, outside the composition, so the app sees the same object on every recomposition.
+        val platform = PlatformServices(
+            onThemeBrightness = ::matchSystemBarsTo,
+            systemReducesMotion = { rememberSystemReducesMotion() },
+            shareText = ::shareText,
+            shareImage = shareImage,
+            backupFiles = backupFiles,
+            keepScreenOn = ::keepScreenOn,
+            today = ::localToday,
+            downloads = downloads,
+            placeLocator = placeLocator,
+            callScheduler = callScheduler,
+            calendarNotices = calendarNotices,
+            noticeNavigation = noticeNavigation,
+            adhanPlayer = (application as QuranApplication).adhanPlayer,
+            secondPlayer = secondPlayer,
+            // Only the builds for our own phones hold the file (androidApp/build.gradle.kts, localDuas); a release build has no duas section.
+            oursDrafts = if (BuildConfig.DEBUG) com.example.quran.core.dua.ours.Drafts.Allowed else com.example.quran.core.dua.ours.Drafts.Refused,
+            duasFile = if (BuildConfig.LOCAL_DUAS) assets.open("duas.json").bufferedReader().use { it.readText() } else null,
+        )
+        setContent {
+            App(settingsStore, personalData, player, startRoutes, platform, link = link, onLinkHandled = { link = null })
+        }
+    }
+
+    // The reader may have come back from the phone's settings, where notices or exact alarms were allowed or taken away: the page of the call follows.
+    override fun onResume() {
+        super.onResume()
+        callScheduler.refresh()
+        calendarNotices.refresh()
+    }
+
+    // A passage of a dua is heard only while the app is on the screen: it has no notification or lock-screen entry to stop it from, so leaving the screen (another app, the lock) ends it, and the recitation that
+    // waited for it goes on. A turn of the phone also stops the activity, and must not end the sound.
+    override fun onStop() {
+        if (!isChangingConfigurations) secondPlayer.stop()
+        super.onStop()
+    }
+
+    // The app is already open and another app sends a link to it (launch mode singleTask).
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        link = intent.dataString
+        if (intent.action == OPEN_NOTICE_ACTION) {
+            val route = intent.getStringExtra(START_ROUTE_EXTRA)
+            val destination = when (route) {
+                "prayer" -> com.example.quran.core.notifications.NoticeDestination.PrayerTimes
+                "calendar" -> com.example.quran.core.notifications.NoticeDestination.Calendar
+                else -> error("A notification opened unsupported route '$route'; expected prayer or calendar")
+            }
+            noticeNavigation.open(destination)
+        }
+    }
+
+    // The day it is now in the phone's own time zone, for the reading goal (feature P6). java.time needs Android 8, so the old calendar classes do it.
+    private fun localToday(): Long {
+        val now = System.currentTimeMillis()
+        return EpochDay.of(now, TimeZone.getDefault().getOffset(now).toLong())
+    }
+
+    // The system's share sheet with a plain text, to any app that takes text (feature P8).
+    private fun shareText(text: String) {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+        startActivity(Intent.createChooser(send, null))
+    }
+
+    // The window flag that keeps the screen on while the reader is open (feature R13). It goes away with the reader, so the phone sleeps as usual elsewhere.
+    private fun keepScreenOn(on: Boolean) {
+        if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    // Edge to edge with transparent bars, and icons that are light on a dark theme and dark on a light one.
+    // The theme decides, not the system setting, because the reader can pick a dark theme in a light system.
+    private fun matchSystemBarsTo(isDark: Boolean) {
+        val style = if (isDark) {
+            SystemBarStyle.dark(Color.TRANSPARENT)
+        } else {
+            SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        }
+        enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+    }
+}

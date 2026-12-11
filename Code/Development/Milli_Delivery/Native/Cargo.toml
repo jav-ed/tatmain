@@ -1,0 +1,25 @@
+[package]
+name = "tatmain-milli-delivery"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anyhow = "1.0.104"
+jni = "=0.21.1"
+serde_json = "1.0.151"
+tatmain-milli-prototype = { path = "../../Milli_Prototype/Rust" }
+
+[patch.crates-io]
+heed = { git = "https://github.com/meilisearch/heed", branch = "mutexify-open-dbi", version = "0.22.1" }
+
+[profile.release]
+codegen-units = 8
+lto = false
+debug = false
+strip = true
+
+[workspace]

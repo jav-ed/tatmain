@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 70,
+    "id": "mp3quran.70",
+    "name": "Abdulhadi Kanakeri",
+    "moshaf_id": 70,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/",
+    "timing_id": 70,
+    "folder": "mp3quran-70"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "afb02ba9af8a120d75003ebf3742f0c3d68625c1b4854759cb5afebb55983291",
+      "bytes": 934427,
+      "etag": "\"47abea22ceb66cbd9f29b1be47cad22c\"",
+      "seconds": 57.965689,
+      "bitrate": 128000,
+      "timing_sha256": "a5c0751f782f0f56a8d988fef4efa1fbd7475f29b04c72ab37a3681b2090a587",
+      "timing_bytes": 1599,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=70",
+      "verified_utc": "2026-10-26T16:22:01.276770+00:00"
+    },
+    "2": {
+      "sha256": "07ddde130d87172f0f5ce4c4ad4176308549c0a1d8cfd11fd08e2e5447f95c88",
+      "bytes": 125106757,
+      "etag": "\"ef1fe8e7a4a7a6f85e10381914781771\"",
+      "seconds": 7818.736313,
+      "bitrate": 128000,
+      "timing_sha256": "dd90c3ba38d7b681f86f326c431e1ce951614470f8642b38c1e36251fbb951d3",
+      "timing_bytes": 72069,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.24035087719298248,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=70",
+      "verified_utc": "2026-10-26T16:22:18.289464+00:00"
+    },
+    "3": {
+      "sha256": "ad191a23214774b3fe5d79ff13f17eb1ac12e45194e00db6fe040d97efc8c05c",
+      "bytes": 70391718,
+      "etag": "\"c31f330e8a42ec09634a09e6b76d8383\"",
+      "seconds": 4399.0465,
+      "bitrate": 128000,
+      "timing_sha256": "58443d74791ccf76152da252c5875d8017e93a6bceb41a2bb7f96537380c3c9d",
+      "timing_bytes": 50224,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.16080402010050251,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=70",
+      "verified_utc": "2026-10-26T16:22:28.069010+00:00"
+    },
+    "4": {
+      "sha256": "fce352d303f98f4d55b4eaa41968f451ab4f707287bccf16a17a9494b1ffe818",
+      "bytes": 76275329,
+      "etag": "\"bf2da72d7a6d5c700c9261e0c0acd933\"",
+      "seconds": 4766.772189,
+      "bitrate": 128000,
+      "timing_sha256": "3dadfcc35f896f20901b6dbdea15d0fbc9c5ebee26e3f4b2c1078c745f05fa2b",
+      "timing_bytes": 44353,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9942857142857143,
+        "control": 0.2928571428571428,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=70",
+      "verified_utc": "2026-10-26T16:22:38.756798+00:00"
+    },
+    "5": {
+      "sha256": "92f0fce756e36c066ff21817e843440935d1ce61d93144d18a8580b2647b1a89",
+      "bytes": 56942211,
+      "etag": "\"1558bfbd20489e58b7703ff188ab6f39\"",
+      "seconds": 3558.452189,
+      "bitrate": 128000,
+      "timing_sha256": "e681ffa93c4ce3c0819ec2039db4d9b2e5c1825c7015ab0a0278eb444165e6e3",
+      "timing_bytes": 30285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.1953781512605042,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=70",
+      "verified_utc": "2026-10-26T16:22:46.909520+00:00"
+    },
+    "6": {
+      "sha256": "578bc9749f8bd7a11c64bd47be453fafc2ecbf6db4ca584a645ac49b9e620073",
+      "bytes": 62187179,
+      "etag": "\"1bab6ad395b2c706e59d330774ed89e6\"",
+      "seconds": 3886.262813,
+      "bitrate": 128000,
+      "timing_sha256": "8db5c29f6e0f155ae100672504f2cf84d51853aa0871b22d3ccdb9cdb0ca573a",
+      "timing_bytes": 41500,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.24847560975609756,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=70",
+      "verified_utc": "2026-10-26T16:22:55.615958+00:00"
+    },
+    "7": {
+      "sha256": "0390359602834627b104701343dd7228aee50f84afa0f5b1929ffdd76b638283",
+      "bytes": 70303947,
+      "etag": "\"bcdeadd4b4c3af889055f99776eb7551\"",
+      "seconds": 4393.560813,
+      "bitrate": 128000,
+      "timing_sha256": "68cb90929c460eae73456682b44e7cfcac2d560cca12c3b227a2e1610b02fe5b",
+      "timing_bytes": 51405,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.18414634146341463,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=70",
+      "verified_utc": "2026-10-26T16:23:05.324153+00:00"
+    },
+    "8": {
+      "sha256": "fda8a6f702dcb1d0df567636bdb7addce365edbaebcfe25dac48ac6f1c948ce6",
+      "bytes": 26093896,
+      "etag": "\"db2f5f1d40211f6b72e2112a70c223d9\"",
+      "seconds": 1630.432625,
+      "bitrate": 128000,
+      "timing_sha256": "d712ffa586db577d2fc12fa7e8fdac4af136d76ed707fa65cb316b28944293b3",
+      "timing_bytes": 19048,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.14189189189189189,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=70",
+      "verified_utc": "2026-10-26T16:23:09.780988+00:00"
+    },
+    "9": {
+      "sha256": "c80f516354cb4c4591bfe6bdf70d407919eeb5fdbe6812d3942c27159f38ac27",
+      "bytes": 51902877,
+      "etag": "\"5d257831138d33318552dec39bf2191c\"",
+      "seconds": 3243.493878,
+      "bitrate": 128000,
+      "timing_sha256": "b1e0e72a400870ded5e9685d8eeea1b046ad9b5b43286730243666c0ce67c13f",
+      "timing_bytes": 32558,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.314453125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=70",
+      "verified_utc": "2026-10-26T16:23:17.213096+00:00"
+    },
+    "10": {
+      "sha256": "43970ac88619b04ebebc1c2f863f3a528d88077c01aadeb26f6b2fa001772658",
+      "bytes": 39372038,
+      "etag": "\"b1d134e4f0e1c838d0902fa52edeb06d\"",
+      "seconds": 2460.316689,
+      "bitrate": 128000,
+      "timing_sha256": "42d8a9420855742b96874d2bb221949edf7d97058c4c774c27a8219a43e8b498",
+      "timing_bytes": 27262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.3101851851851852,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=70",
+      "verified_utc": "2026-10-26T16:23:23.151910+00:00"
+    },
+    "11": {
+      "sha256": "dd50f27fb9e9d2021e7903b3c94cc6e24e433954081e3e823bc15017977c49fa",
+      "bytes": 38401954,
+      "etag": "\"85c2264f03cc85d40634ceeebedb3293\"",
+      "seconds": 2399.6865,
+      "bitrate": 128000,
+      "timing_sha256": "e363f5c104dad02f292f27b4963fe08e7a7f969a7f89190e5f570adec64d7ccc",
+      "timing_bytes": 30700,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.1885245901639344,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=70",
+      "verified_utc": "2026-10-26T16:23:28.883130+00:00"
+    },
+    "12": {
+      "sha256": "5027c6d9a0444cec81b4cf675f08035d2ac731629c2c12480ea8b124cd9237f2",
+      "bytes": 36186771,
+      "etag": "\"6f82613a001fec6f2ca43208a00914f0\"",
+      "seconds": 2261.2375,
+      "bitrate": 128000,
+      "timing_sha256": "b2f99708b1f864d3f5c15cef1baec4da470cb91618791b0d14b51529a5b80ed8",
+      "timing_bytes": 27792,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.2,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=70",
+      "verified_utc": "2026-10-26T16:23:34.552620+00:00"
+    },
+    "13": {
+      "sha256": "aeebc7d6af6f22a9261e0a932e160fa3c31aaf08e2acb08f4e2617757e52aae0",
+      "bytes": 17399090,
+      "etag": "\"11cf62e0a62daf0c6e5275a73699c4a6\"",
+      "seconds": 1087.007313,
+      "bitrate": 128000,
+      "timing_sha256": "90d0aef48a87446f23516171863b32728a5d14480415e4c25e6ebe2e2a8276b4",
+      "timing_bytes": 10743,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.17857142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=70",
+      "verified_utc": "2026-10-26T16:23:37.909218+00:00"
+    },
+    "14": {
+      "sha256": "d6b1236db71176851a5715df18366f0cb0b80758564377c2a656b031b632c7b9",
+      "bytes": 16841115,
+      "etag": "\"fce2a529aadf502e001f8eefbd350acc\"",
+      "seconds": 1052.133878,
+      "bitrate": 128000,
+      "timing_sha256": "e1218560bcc38f049d17baab850f3e1ad26986de30264867a54391fe013fc945",
+      "timing_bytes": 13148,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.18137254901960784,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=70",
+      "verified_utc": "2026-10-26T16:23:41.068817+00:00"
+    },
+    "15": {
+      "sha256": "28c4a1c1bb1336523c44091a72eb23a1e7d0e38027d7c58b49755cd77a06be4f",
+      "bytes": 14311626,
+      "etag": "\"1031d33cb9ad6812ae2c0f607a0cec4b\"",
+      "seconds": 894.040813,
+      "bitrate": 128000,
+      "timing_sha256": "5c0e45911695ea31de33f8e04257e35eba1ae7e0c068de64493de5323a342341",
+      "timing_bytes": 23999,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.251183463075952,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=70",
+      "verified_utc": "2026-10-26T16:23:43.804774+00:00"
+    },
+    "16": {
+      "sha256": "3ed9bb3ad54ef4eafa4302f112a443fcb68c08acb714c2faac6977407b892c80",
+      "bytes": 37697278,
+      "etag": "\"34ba8211917afdda2619f3cf372c7184\"",
+      "seconds": 2355.644067,
+      "bitrate": 128000,
+      "timing_sha256": "3394bb75eb5ca2c64631977f9d3c5e1b2058d33c0cb10f62986291476034ca43",
+      "timing_bytes": 31847,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.17913385826771655,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=70",
+      "verified_utc": "2026-10-26T16:23:49.584065+00:00"
+    },
+    "17": {
+      "sha256": "aa4605cf349f06efececb0b7a018f37e9d71f096abebba1209b64659b44587b6",
+      "bytes": 29714675,
+      "etag": "\"ba2af2a664229c9ae9b97fff6583fd54\"",
+      "seconds": 1856.731378,
+      "bitrate": 128000,
+      "timing_sha256": "6d00c575496b76cc843f72e654ec8738285730646c5199da12f70397c87350f1",
+      "timing_bytes": 27962,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.17272727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=70",
+      "verified_utc": "2026-10-26T16:23:54.200880+00:00"
+    },
+    "18": {
+      "sha256": "a7b141c20085e6fddc66e4a6a838c176aabcaf8107b1738b77f70dccac8809be",
+      "bytes": 31552442,
+      "etag": "\"0f2ef16ecd79c8b9681614105fa9bfcf\"",
+      "seconds": 1971.591813,
+      "bitrate": 128000,
+      "timing_sha256": "631ca2a0e64f8b8323237d77cca947cb2ae10308d4d805394282dc59a118b0e2",
+      "timing_bytes": 27542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.18807339449541285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=70",
+      "verified_utc": "2026-10-26T16:23:59.045088+00:00"
+    },
+    "19": {
+      "sha256": "6f4616f61d99d6aee9b1d149ada0ac16ab087ea3066de03be299d475574d85d9",
+      "bytes": 18731961,
+      "etag": "\"f7b12a7af0ad4c75c1cb51e9bdd052b8\"",
+      "seconds": 1170.311813,
+      "bitrate": 128000,
+      "timing_sha256": "fd14a2c2e897c5b679f8e9b9c8d0a1b0463639f8d232f747b42ef973dbc19e02",
+      "timing_bytes": 24440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.18814432989690721,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=70",
+      "verified_utc": "2026-10-26T16:24:02.280577+00:00"
+    },
+    "20": {
+      "sha256": "95a3643fac0b1108118949ac919b9d4c4fe7a69cf036a6b0ef2f1d6e1d0dd278",
+      "bytes": 26096402,
+      "etag": "\"e1fd4a72db4b51ebd757bed54c88ca3f\"",
+      "seconds": 1630.589378,
+      "bitrate": 128000,
+      "timing_sha256": "6fe070dac09e702dfc3a23172f7e43c3d3b758a87110efd22fa63bbc73446621",
+      "timing_bytes": 33306,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 1.0,
+        "control": 0.2973010885422511,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=70",
+      "verified_utc": "2026-10-26T16:24:06.480633+00:00"
+    },
+    "21": {
+      "sha256": "4a94201b7ea77f2c0144d15eb556848e48b31696c936bd5999de7ee1730f6016",
+      "bytes": 24706691,
+      "etag": "\"842aac6d1b0db2a718ee0c9296aebaaa\"",
+      "seconds": 1543.732189,
+      "bitrate": 128000,
+      "timing_sha256": "5b362b81b1e1a9d008bdac1bb09e07c8ec9582b40044c58f39e7ce292376a75f",
+      "timing_bytes": 27818,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.21621621621621623,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=70",
+      "verified_utc": "2026-10-26T16:24:10.511985+00:00"
+    },
+    "22": {
+      "sha256": "e78066419dd7ab08adb1cb59e5c5492ea178e6a9ec1420264f14aaa1ac4d0f1d",
+      "bytes": 25518365,
+      "etag": "\"463b27b674511286d919ae895cdff557\"",
+      "seconds": 1594.462,
+      "bitrate": 128000,
+      "timing_sha256": "03bc28d9b0fcacbf2baa54997b0991fb517a8e804cc986d6e310f2e46c18098d",
+      "timing_bytes": 19474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.23376623376623376,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=70",
+      "verified_utc": "2026-10-26T16:24:14.599237+00:00"
+    },
+    "23": {
+      "sha256": "8c11cca12e55e90813bd09520bec791523e361eeeb5380c96c89a94be61921bc",
+      "bytes": 23280616,
+      "etag": "\"70da8b6d18007a332b678539f57aea74\"",
+      "seconds": 1454.602438,
+      "bitrate": 128000,
+      "timing_sha256": "ef270ed66464b44574f4115f803282292bb0ec553fa2e523b685ee8128fdc9a8",
+      "timing_bytes": 28836,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.3085027998821102,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=70",
+      "verified_utc": "2026-10-26T16:24:18.583660+00:00"
+    },
+    "24": {
+      "sha256": "fb252e0d30b39a0dac5bc99fcd357ff27ba6b09ded5d989664b8da53e9b871a2",
+      "bytes": 28103024,
+      "etag": "\"373f2c89d215362ff25ba403a70ee954\"",
+      "seconds": 1756.003256,
+      "bitrate": 128000,
+      "timing_sha256": "adb3a99cd7a0b5e0024c94ef22c2f0f7a05666ae68ac760a24810660e9ca48b9",
+      "timing_bytes": 16001,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.23809523809523808,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=70",
+      "verified_utc": "2026-10-26T16:24:23.277123+00:00"
+    },
+    "25": {
+      "sha256": "986ec45e5715c9c44225bdfca14caebf1ac4e1a6ba157b10ee7546081e4dd14b",
+      "bytes": 18515043,
+      "etag": "\"f540978d40169ee32464d99d7daf1093\"",
+      "seconds": 1156.754256,
+      "bitrate": 128000,
+      "timing_sha256": "ff17184d5d1af306e60d4e0b893d58f002156fac1b4795a95d0ebf84ed8d9d0e",
+      "timing_bytes": 19244,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=70",
+      "verified_utc": "2026-10-26T16:24:26.705970+00:00"
+    },
+    "26": {
+      "sha256": "38d708fbab2013cc5b80d204ce433dcd4d4437ff010b385d7135f051e4cf6234",
+      "bytes": 28136049,
+      "etag": "\"3365f4992bb15ff6b3cda6831301cbbd\"",
+      "seconds": 1758.066938,
+      "bitrate": 128000,
+      "timing_sha256": "88d4f9e6a76a97050889a2c69e5ef5027054428add767ebf51bae646695b5327",
+      "timing_bytes": 54518,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.36393805309734517,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=70",
+      "verified_utc": "2026-10-26T16:24:31.373926+00:00"
+    },
+    "27": {
+      "sha256": "1602f2e96edb9d237fbcd3bf0ec714047d6f230c08ba2389825104cfc02ac723",
+      "bytes": 22873102,
+      "etag": "\"73e66eede396af04046c18e757ce24f6\"",
+      "seconds": 1429.133067,
+      "bitrate": 128000,
+      "timing_sha256": "5e7b9efef3caa916fc3d6c90f2746360fb99208e15d3318f50d1de1111b1ceed",
+      "timing_bytes": 23293,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.3125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=70",
+      "verified_utc": "2026-10-26T16:24:35.740679+00:00"
+    },
+    "28": {
+      "sha256": "e99ae28165bcead22b435f8996c593d6d61f09aa53ac37f2fcd296b362f9aee2",
+      "bytes": 30328658,
+      "etag": "\"d61c498156f9e0bcdec3641b9f0f7d65\"",
+      "seconds": 1895.105256,
+      "bitrate": 128000,
+      "timing_sha256": "1c645be92e6b109b5b9e68991678a635dbd7f9a23a77a1afb3c823d9c3e4b32f",
+      "timing_bytes": 22001,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.353448275862069,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=70",
+      "verified_utc": "2026-10-26T16:24:41.057273+00:00"
+    },
+    "29": {
+      "sha256": "906b6a12811733d0c4ed1fc3a63daf054e592f963212d5394fc0975617cba968",
+      "bytes": 20997723,
+      "etag": "\"fc92577f66440b92fdca6572c9da5963\"",
+      "seconds": 1311.921625,
+      "bitrate": 128000,
+      "timing_sha256": "4fd3dd79c99a9734e8252ee39b02b7d4a091b659a63b48c1e4933e48f1898e36",
+      "timing_bytes": 17121,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.25735294117647056,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=70",
+      "verified_utc": "2026-10-26T16:24:44.677261+00:00"
+    },
+    "30": {
+      "sha256": "1b60841b72dbc4c662ecf046e5e27f536157b240310ae91ba995f1f0a435db97",
+      "bytes": 17249880,
+      "etag": "\"20af65d43daa287ded6b3bcf7e878a65\"",
+      "seconds": 1077.681625,
+      "bitrate": 128000,
+      "timing_sha256": "37dd7f214785b1b148d63c240985a9bb6421460f2b706967851799db44c027f4",
+      "timing_bytes": 14826,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.2457627118644068,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=70",
+      "verified_utc": "2026-10-26T16:24:48.008973+00:00"
+    },
+    "31": {
+      "sha256": "74bec3a992d7995cb1fed30bc6498d6e56e263e6a267addd453fcc76c19158fb",
+      "bytes": 10729714,
+      "etag": "\"b92d26705f17bbccdf27008889984af7\"",
+      "seconds": 670.171378,
+      "bitrate": 128000,
+      "timing_sha256": "518a7b5a3dfc6fec27dca36a882a86fc78603fe5aef632f933c588ce70c5a4fe",
+      "timing_bytes": 8477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.21212121212121213,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=70",
+      "verified_utc": "2026-10-26T16:24:50.423923+00:00"
+    },
+    "32": {
+      "sha256": "d526b1a485a1420688289585dd6132e429535a8a8044736bec326f2e05c90c8b",
+      "bytes": 7902642,
+      "etag": "\"844e9a15be93d95d79d6a128808ef52d\"",
+      "seconds": 493.479125,
+      "bitrate": 128000,
+      "timing_sha256": "d65feb5a635d9bb720c4cf2fa1d2f2535bbf1172beac0939073d9fc2b4773321",
+      "timing_bytes": 7319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.1724137931034483,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=70",
+      "verified_utc": "2026-10-26T16:24:52.376365+00:00"
+    },
+    "33": {
+      "sha256": "316405bbfb781e4c3a4cb1885dbd161fc2d8184256d930b3ddcc670d97e09647",
+      "bytes": 27794155,
+      "etag": "\"49b9566c0711dc845fefe2682f425f1e\"",
+      "seconds": 1736.698756,
+      "bitrate": 128000,
+      "timing_sha256": "642a333842587ccba410ed6cf7b7f97e986b0579d4d661568a86bdf66c44a8a4",
+      "timing_bytes": 18280,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.19791666666666669,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=70",
+      "verified_utc": "2026-10-26T16:24:56.963619+00:00"
+    },
+    "34": {
+      "sha256": "3e798e3154ddb56e2b3bd32a0066e189ac03dad24132e9f43a08081ba24c4356",
+      "bytes": 17383624,
+      "etag": "\"bcc6d5cbb0184da3815065d7266a8c30\"",
+      "seconds": 1086.040813,
+      "bitrate": 128000,
+      "timing_sha256": "0e555f25e3c0e3d0ce7738fb30b34b145b0ee1ecbf0980a01d9e8c7518fa770e",
+      "timing_bytes": 13406,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.20283018867924527,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=70",
+      "verified_utc": "2026-10-26T16:25:01.014148+00:00"
+    },
+    "35": {
+      "sha256": "d92af6f94425d26ea78af1481d6fd5b93dd9cc8a5b98e4242fc1fca477ab9a74",
+      "bytes": 16143957,
+      "etag": "\"9bdf00aa75f0f5aadd988f28b5aead7f\"",
+      "seconds": 1008.561625,
+      "bitrate": 128000,
+      "timing_sha256": "aac2580e15ef92d301fd324bca1c7bf3e6d3008e4342aa57832d9b76b63fce77",
+      "timing_bytes": 11081,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.2840909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=70",
+      "verified_utc": "2026-10-26T16:25:05.821087+00:00"
+    },
+    "36": {
+      "sha256": "bf2d9547042b420f1dfb87b20c0e0f92298dd1c996407b98208e0e30fd14b66c",
+      "bytes": 15243503,
+      "etag": "\"cb372732176ac7e594bc84c268bd1233\"",
+      "seconds": 951.248938,
+      "bitrate": 128000,
+      "timing_sha256": "2ccf88a243f6e5de9004297304d81fa0e51db04ae54d0f93265d1bfcc3bba24f",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9878048780487805,
+        "control": 0.24488105992171033,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=70",
+      "verified_utc": "2026-10-26T16:25:08.673197+00:00"
+    },
+    "37": {
+      "sha256": "096573257a10c57d69ecab15f169e052f48fe654f7d99fb6426734b41b9efb7f",
+      "bytes": 19563285,
+      "etag": "\"021f6c28087b22e6bdd7d56a0190c235\"",
+      "seconds": 1222.269378,
+      "bitrate": 128000,
+      "timing_sha256": "0b7dfba7a4cc1bffeefc72f40c4346d8d6ac4a85851433346d51f45dbe6361a9",
+      "timing_bytes": 43034,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 1.0,
+        "control": 0.413804481276857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=70",
+      "verified_utc": "2026-10-26T16:25:12.016994+00:00"
+    },
+    "38": {
+      "sha256": "0dcdb4b6e2c2d1267353dc14ec0c56df61c2c61ebeffbf53ac047e48578cbefa",
+      "bytes": 15421303,
+      "etag": "\"22518676f2054385def8b798e3c99982\"",
+      "seconds": 963.395878,
+      "bitrate": 128000,
+      "timing_sha256": "8231867c6b77acd7c4d36210e124801c8eae7fed5e6b5ba0a15ac33666e148e3",
+      "timing_bytes": 21354,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.3374431970061481,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=70",
+      "verified_utc": "2026-10-26T16:25:14.869128+00:00"
+    },
+    "39": {
+      "sha256": "53554ee2401871a8d008b6660a276a4a4512fc1b908a1a8231e8ad0aab987c85",
+      "bytes": 22508224,
+      "etag": "\"b1edce1faa3eb488985b7d5db563d66c\"",
+      "seconds": 1406.328125,
+      "bitrate": 128000,
+      "timing_sha256": "8665a0077a9b612f7cdfa49156438737ed6d04d8c035862e5e933f75e6625bc4",
+      "timing_bytes": 18587,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.2702702702702703,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=70",
+      "verified_utc": "2026-10-26T16:25:19.010077+00:00"
+    },
+    "40": {
+      "sha256": "7e005a4f00846c1552cc27f68abb817df4cdb9bf026e67ffe1baefb13b46733c",
+      "bytes": 23012699,
+      "etag": "\"7d941b7cb6ca6208c67ceccf35712266\"",
+      "seconds": 1437.857938,
+      "bitrate": 128000,
+      "timing_sha256": "2d5d2416d9e7caacb526848b17c41f20503f671571e013c7c9690bee5f8eb860",
+      "timing_bytes": 21492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.18154761904761904,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=70",
+      "verified_utc": "2026-10-26T16:25:23.552621+00:00"
+    },
+    "41": {
+      "sha256": "b3c4f262eed6e3be4faf89bb61002a1ca80bfbda7851956c9ccc99cd60c4d14e",
+      "bytes": 15377423,
+      "etag": "\"f4a544750174041aec14c911d60d5cb8\"",
+      "seconds": 960.653067,
+      "bitrate": 128000,
+      "timing_sha256": "a6d27595cb77e4959cd73a65c92bbb6374d15115f6c41bd2f345a327762c919e",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.1812409288824383,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=70",
+      "verified_utc": "2026-10-26T16:25:27.001761+00:00"
+    },
+    "42": {
+      "sha256": "7afd08bf0d6e342530e3eb120f79924ebac1e753529f20ad17e471d7dd71f389",
+      "bytes": 16087954,
+      "etag": "\"17a0040721281d07fce34ba86ba9fd22\"",
+      "seconds": 1005.061189,
+      "bitrate": 128000,
+      "timing_sha256": "33fb6c3e72911c0ef01bdd543e594ab9858cd00bdb23169d342c286a74aaebcc",
+      "timing_bytes": 13224,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.17939291101055807,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=70",
+      "verified_utc": "2026-10-26T16:25:30.508478+00:00"
+    },
+    "43": {
+      "sha256": "22556f50b790a2b004a07cc47f23ce3de6486fb9f3e415619e48e616a7ea7844",
+      "bytes": 16750002,
+      "etag": "\"b2aa487278f7b4b79578a34e60fbffb2\"",
+      "seconds": 1046.439125,
+      "bitrate": 128000,
+      "timing_sha256": "8a43ddbeb9881545676705b071be0e03c7bd9652e90b8f0367c1b90a56e84314",
+      "timing_bytes": 22246,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.18237330198537094,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=70",
+      "verified_utc": "2026-10-26T16:25:34.122864+00:00"
+    },
+    "44": {
+      "sha256": "5ec722274fff42bc4df1f740b78a896d427318a3fb26285d7a06e9a79739ae6f",
+      "bytes": 7183752,
+      "etag": "\"3dcaf2afef93fb7723114a5ba10e661a\"",
+      "seconds": 448.548567,
+      "bitrate": 128000,
+      "timing_sha256": "fc3d63d853c48a2e4ef2abd6ea0a75bcf5ea9c7287eef11c330f11a1e6eaf69a",
+      "timing_bytes": 14239,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.2964307320024198,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=70",
+      "verified_utc": "2026-10-26T16:25:36.220180+00:00"
+    },
+    "45": {
+      "sha256": "6e18df58a556021e9d38a577c99c325c7d863278ad5c7c236c83792b5f5070ba",
+      "bytes": 9327465,
+      "etag": "\"690004b90958d1da448ecae7bab4c18a\"",
+      "seconds": 582.530567,
+      "bitrate": 128000,
+      "timing_sha256": "86a765606a3764f39a54ecd90225a23a485bda5afa256230823f04a65121710c",
+      "timing_bytes": 9132,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.32896825396825397,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=70",
+      "verified_utc": "2026-10-26T16:25:38.881853+00:00"
+    },
+    "46": {
+      "sha256": "5140327f513ac1e8723bb11b801ddfe11f7cab4e30b6a4a725c3b3473595cf6a",
+      "bytes": 12232698,
+      "etag": "\"96c1711a9253c424da1399aea732ddf4\"",
+      "seconds": 764.107756,
+      "bitrate": 128000,
+      "timing_sha256": "d8f5ffcdf6716e2075a96c31c8234506c91c0b0398cffc473c7d8daedb66c9f8",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.2963458110516934,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=70",
+      "verified_utc": "2026-10-26T16:25:42.151674+00:00"
+    },
+    "47": {
+      "sha256": "54d5e9597b22cae57e81e8bdfb8e92309dd65f355e174bdfd3da22a8b009021a",
+      "bytes": 11393018,
+      "etag": "\"a8468899eb7fe0fee09b9d5c2de823ca\"",
+      "seconds": 711.627756,
+      "bitrate": 128000,
+      "timing_sha256": "655c7447f893721347e61f32ef0b1f209d70c729e111370c21c683083d903e1a",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.2702702702702703,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=70",
+      "verified_utc": "2026-10-26T16:25:45.003107+00:00"
+    },
+    "48": {
+      "sha256": "31ecb5e5181d21e0b68493db76df6703d7a1dd4b42d87e27bfc78ca9adf58ca7",
+      "bytes": 11642795,
+      "etag": "\"d5e7ba8c5b32cb8eb496d2f4248d0ab1\"",
+      "seconds": 726.204067,
+      "bitrate": 128000,
+      "timing_sha256": "b26ce98aba6d97bcbc2eb34593af0865475d8a65c67c860a8446162800c656e9",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.30357142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=70",
+      "verified_utc": "2026-10-26T16:25:48.109732+00:00"
+    },
+    "49": {
+      "sha256": "92535fe09f47e4a4926fec740dbefdc8940a46135c106f011796c5484974af6d",
+      "bytes": 7874221,
+      "etag": "\"a9e069e2e1c0517513c897d5005c663f\"",
+      "seconds": 491.702813,
+      "bitrate": 128000,
+      "timing_sha256": "fb0f74fc13e61dfd65d25a080f90cc976cc82c3d507b133269fd4a13ee2bf6b2",
+      "timing_bytes": 4486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.32352941176470584,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=70",
+      "verified_utc": "2026-10-26T16:25:50.408682+00:00"
+    },
+    "50": {
+      "sha256": "31d12bdb5c97dc81ae0b61af89b2ad0a9dccc9c3a495e57bab29e354b4874567",
+      "bytes": 7984555,
+      "etag": "\"392839a22d11e47c11c54f8c4fa24109\"",
+      "seconds": 498.599125,
+      "bitrate": 128000,
+      "timing_sha256": "c75deb2028af641fdde37c3684ea1c0d24d37a91059ca200fbe43a5303deab07",
+      "timing_bytes": 11010,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.26136363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=70",
+      "verified_utc": "2026-10-26T16:25:52.857787+00:00"
+    },
+    "51": {
+      "sha256": "c9b2b38cba9551ee6eba12af4f4161b733fe692cb4d379e497241aa6175dc130",
+      "bytes": 7867116,
+      "etag": "\"ba16c3d6671dee638803356f49f16d5b\"",
+      "seconds": 491.258756,
+      "bitrate": 128000,
+      "timing_sha256": "2e778152a932f27e30034b1010a05b4bf29c3fbcfb59ee3787a68f8d5b2b152e",
+      "timing_bytes": 14176,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.31502045587375804,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=70",
+      "verified_utc": "2026-10-26T16:25:55.412600+00:00"
+    },
+    "52": {
+      "sha256": "86b345095cbedea6f31f10d32154ee37e3c64ca8ea2ff741b8bfe033c2a1e9b3",
+      "bytes": 6863174,
+      "etag": "\"cb98a616ba01e44fea06210c774508d0\"",
+      "seconds": 428.512625,
+      "bitrate": 128000,
+      "timing_sha256": "0f2bc12accba2218dcbcae48b0e502e261469700053a8e7f54d89e99525c0b1b",
+      "timing_bytes": 11771,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.30042109929078015,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=70",
+      "verified_utc": "2026-10-26T16:25:57.860629+00:00"
+    },
+    "53": {
+      "sha256": "e4c9dfa41b58960501756e966b5524fb25f072f999989b7f5d9ba0bc0f5303a4",
+      "bytes": 7179152,
+      "etag": "\"cc3c002f7535376dd053103d2862d77c\"",
+      "seconds": 448.261189,
+      "bitrate": 128000,
+      "timing_sha256": "b42af21cb983b6d4952ec750d1ee224c70194ee7f8c537c4654e6fc9427d94ea",
+      "timing_bytes": 14475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9836065573770492,
+        "control": 0.3574453551912568,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=70",
+      "verified_utc": "2026-10-26T16:26:00.279294+00:00"
+    },
+    "54": {
+      "sha256": "a409a3c90599862ba74fd6df5b8ac2d77f1b20cce0ac234991378a6f7aa61417",
+      "bytes": 7312900,
+      "etag": "\"9cc232d539369194ae5fa824d704b9b3\"",
+      "seconds": 456.620378,
+      "bitrate": 128000,
+      "timing_sha256": "01ae4aa831ba022d8e43f9d7dfa18b59d0a9f95ab7707daaf2198754f0d5a1f3",
+      "timing_bytes": 13135,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.9814814814814815,
+        "control": 0.22370719776380155,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=70",
+      "verified_utc": "2026-10-26T16:26:02.791353+00:00"
+    },
+    "55": {
+      "sha256": "05f38006f5ff8cab3f3be73efc0f70174e7ebf935d7f91ace07fb2a1c13dbd2a",
+      "bytes": 9226318,
+      "etag": "\"8c8f04f36ef43b94c294e4b23bdd77ce\"",
+      "seconds": 576.208938,
+      "bitrate": 128000,
+      "timing_sha256": "0507372e749a31e28f4e1c6827f49680557bba21c79863d40acd47eac88f43f3",
+      "timing_bytes": 18283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.2551691729323308,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=70",
+      "verified_utc": "2026-10-26T16:26:05.345426+00:00"
+    },
+    "56": {
+      "sha256": "8ecbde128aef16e6c90e907b4d819704c735ac37e85fc1989d81e8919507b7e1",
+      "bytes": 9372605,
+      "etag": "\"18081f22eaab94cb1288566b22153120\"",
+      "seconds": 585.351813,
+      "bitrate": 128000,
+      "timing_sha256": "f9b19d8ea0763f93b212d3d9fb9581ed503d3e5cf8baf8189f14998e011d4aff",
+      "timing_bytes": 22475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 1.0,
+        "control": 0.2889977603583427,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=70",
+      "verified_utc": "2026-10-26T16:26:08.116950+00:00"
+    },
+    "57": {
+      "sha256": "fb6abffd9f96b93788615611a8afeceeb12065358afc1e49bd0a3bd4b5aba000",
+      "bytes": 11940126,
+      "etag": "\"bfc756a8c7724fc3f4570a49d6eecff5\"",
+      "seconds": 745.822,
+      "bitrate": 128000,
+      "timing_sha256": "be3f598544c01aa7e47a5771d233e37d17383b10352eb2de157305cdce47757c",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.1875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=70",
+      "verified_utc": "2026-10-26T16:26:11.059265+00:00"
+    },
+    "58": {
+      "sha256": "48dc0fe87e59d0d1c11c033a1b2cbc34c09d33b234ebc260595395f5870a21d1",
+      "bytes": 10074778,
+      "etag": "\"c7330175a0e5a9d185ba90b1fbfac9e6\"",
+      "seconds": 629.2375,
+      "bitrate": 128000,
+      "timing_sha256": "e984c6d6d918ad91b5c722c08e4d8c1df84b96b33b00f0d2d24e52ee6c55f423",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.14285714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=70",
+      "verified_utc": "2026-10-26T16:26:14.146515+00:00"
+    },
+    "59": {
+      "sha256": "8b115291a574e55386936647e377ab7614db04a7eece4cb9b08a7b13a1d5be3d",
+      "bytes": 9391411,
+      "etag": "\"6d2cd1927241ef10c409cc425e76e085\"",
+      "seconds": 586.527313,
+      "bitrate": 128000,
+      "timing_sha256": "d55badb1bab406cb33700f78e2fb94ba3e100d04f122d4ef0365813f14faa091",
+      "timing_bytes": 6008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.05434782608695652,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=70",
+      "verified_utc": "2026-10-26T16:26:16.704519+00:00"
+    },
+    "60": {
+      "sha256": "540b4dfe1b3df0cdaf2130cac2b8aa0811fb56187281149adbf3bb09209b480a",
+      "bytes": 7732954,
+      "etag": "\"5036bc93f3658083d206261bba8814b6\"",
+      "seconds": 482.873438,
+      "bitrate": 128000,
+      "timing_sha256": "0b3e8ae7ff430b8a208b624f20a0096d7bcf6bdf77b3b9e2c038943cbe947399",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.14583333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=70",
+      "verified_utc": "2026-10-26T16:26:18.965470+00:00"
+    },
+    "61": {
+      "sha256": "ae0601ef49c054d711b5c398bd4e8719f713f024550fa04da463b9890e034a01",
+      "bytes": 4634199,
+      "etag": "\"570a09e469d228679b53262b7c030270\"",
+      "seconds": 289.201625,
+      "bitrate": 128000,
+      "timing_sha256": "81bf02c7189b3720dc08ead245481575d43a28d868a83546a3b7b9c6ed4e015d",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.07692307692307693,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=70",
+      "verified_utc": "2026-10-26T16:26:20.663007+00:00"
+    },
+    "62": {
+      "sha256": "0333479d49119fb895b3161595c945772fe36445a17a5df8e6a33cdd318e7fcd",
+      "bytes": 3666626,
+      "etag": "\"d53413f97f9fe3f52a70c92dea2c3afc\"",
+      "seconds": 228.728125,
+      "bitrate": 128000,
+      "timing_sha256": "85ae872f70f4172327583da57945c7a50b3c79b6d62a09e115ab2dd9b296a314",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.225,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=70",
+      "verified_utc": "2026-10-26T16:26:22.377483+00:00"
+    },
+    "63": {
+      "sha256": "83c385ff573ad48cf26fcdaf0c0c920c28d83cde2d1cfd504e669c2c25e4cbef",
+      "bytes": 4055748,
+      "etag": "\"e4a6b94d8b09219fc8d81f7c00ec43fb\"",
+      "seconds": 253.048125,
+      "bitrate": 128000,
+      "timing_sha256": "5167c53ad2e55ebc55c439b1b154ae00f2e0e8e26e1811baab0d8e2ada40a007",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.15000000000000002,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=70",
+      "verified_utc": "2026-10-26T16:26:24.293632+00:00"
+    },
+    "64": {
+      "sha256": "6a4635f8799392b51898fcd21db73ea0b2e94ca843ac2d1d00eb3a002c8665ac",
+      "bytes": 5349331,
+      "etag": "\"c946b5ed2c424fd4c1ed74dedf19b153\"",
+      "seconds": 333.897125,
+      "bitrate": 128000,
+      "timing_sha256": "5cc2c4b7ffb4f08c9cf956c287908ce9f31aded4c3a42e623519b08ebf53425b",
+      "timing_bytes": 4491,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.16176470588235295,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=70",
+      "verified_utc": "2026-10-26T16:26:26.238718+00:00"
+    },
+    "65": {
+      "sha256": "e8e91048a409a08a76d29e279194150923d02711f0e15917025c1d24d931df2a",
+      "bytes": 6179813,
+      "etag": "\"86a08c80dccd89bbb5a109146a19ba83\"",
+      "seconds": 385.802438,
+      "bitrate": 128000,
+      "timing_sha256": "32a8e6eede9576ba3929237c4b2c8b184367c47854c93e0cb15038b320ae87c6",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.22727272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=70",
+      "verified_utc": "2026-10-26T16:26:28.447225+00:00"
+    },
+    "66": {
+      "sha256": "375f2dbbf93380e4877ef1409f55a86109fa1a71d85534462d64482f886fa40f",
+      "bytes": 5532813,
+      "etag": "\"a4911b34b0efcebd5e225c21fe2673b9\"",
+      "seconds": 345.364878,
+      "bitrate": 128000,
+      "timing_sha256": "0668782965a69407f0c20b6b6a91c8d7a9568d99b1ed4959446c88c769da01d8",
+      "timing_bytes": 2986,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.13636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=70",
+      "verified_utc": "2026-10-26T16:26:30.504555+00:00"
+    },
+    "67": {
+      "sha256": "3f5d05a3b9a04c72fad79ed81a8e7853f5bafde5e057444e7e18d8cd2b30ed40",
+      "bytes": 6737787,
+      "etag": "\"ac78e9e7920822fc831df8184d07fd23\"",
+      "seconds": 420.675878,
+      "bitrate": 128000,
+      "timing_sha256": "e9a6cd51a951918c79ce853234dcfd7f8f6d4285e76e7f29296e15e3427f5536",
+      "timing_bytes": 7294,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.1896551724137931,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=70",
+      "verified_utc": "2026-10-26T16:26:32.612557+00:00"
+    },
+    "68": {
+      "sha256": "eb0d2162bdd1fdd398790faeea545b98f8083c7b2f9c6bd7c17e327de969c559",
+      "bytes": 6510000,
+      "etag": "\"a0259f917ca296bbe0ed410b0e921568\"",
+      "seconds": 406.439125,
+      "bitrate": 128000,
+      "timing_sha256": "5833b98c24d2d36db9e547f99896a10cbe97382a5c61fa03da6e58b6960c62a4",
+      "timing_bytes": 12271,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.27637254901960784,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=70",
+      "verified_utc": "2026-10-26T16:26:34.828466+00:00"
+    },
+    "69": {
+      "sha256": "ca26e81540bd6136c6ccbeb759ae61176156e0a7eeec991e493ac7a4a745874b",
+      "bytes": 5597179,
+      "etag": "\"7f7bc92c08c58de6c79f99e3903f8b3f\"",
+      "seconds": 349.387756,
+      "bitrate": 128000,
+      "timing_sha256": "eda59a89d591af6ec9ea2eb2d570e47ba408a1bd3c7d8c51ffd71d9154a79624",
+      "timing_bytes": 12078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.34294117647058825,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=70",
+      "verified_utc": "2026-10-26T16:26:36.754691+00:00"
+    },
+    "70": {
+      "sha256": "5ce6037e0f8cccdc1bea379a4b31312f43dcfc5a674836ce10ff9a44523ef10b",
+      "bytes": 4609960,
+      "etag": "\"5c046bb75e1e098de52e19b0dfc01893\"",
+      "seconds": 287.6865,
+      "bitrate": 128000,
+      "timing_sha256": "176e940ef706de577160df65053a5d229c591f3c606b6687c2ebcb31765356e2",
+      "timing_bytes": 10305,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9534883720930233,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=70",
+      "verified_utc": "2026-10-26T16:26:38.573072+00:00"
+    },
+    "71": {
+      "sha256": "8aac5466727335454c273c4e3125b0a6768694bf7656fb372b909771436fe939",
+      "bytes": 4583205,
+      "etag": "\"0fad1c25c2cad69990d0331be84bb837\"",
+      "seconds": 286.014689,
+      "bitrate": 128000,
+      "timing_sha256": "56c1e3a7292962f9c7714b2cb6383f5f23867da881b9cea0967e33fe76dab9da",
+      "timing_bytes": 6825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.19444444444444442,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=70",
+      "verified_utc": "2026-10-26T16:26:40.425877+00:00"
+    },
+    "72": {
+      "sha256": "ac244dcff802f15df08fefed8369aa348e91c889535c3ed6aa1c373cffb30367",
+      "bytes": 5366463,
+      "etag": "\"a4cb84bbed101d3c03582b50d7f4c258\"",
+      "seconds": 334.968125,
+      "bitrate": 128000,
+      "timing_sha256": "582d8bec579ccab7346250679a7bb8e6253b1381cb7472da6b636c7e4d954cd4",
+      "timing_bytes": 7093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.1388888888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=70",
+      "verified_utc": "2026-10-26T16:26:42.341629+00:00"
+    },
+    "73": {
+      "sha256": "1858ae393ab708d3b8283f0f6ef909e3fae344514bdf6893657ae3613cf92a8e",
+      "bytes": 4056166,
+      "etag": "\"3a1da19e8a38d2e1a8c3a3f63981b69e\"",
+      "seconds": 253.074256,
+      "bitrate": 128000,
+      "timing_sha256": "2d146044698f97a7c4b136d5da2e2bf87625a0c16b09a6777328c5ab03f93484",
+      "timing_bytes": 4760,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.9473684210526315,
+        "control": 0.15789473684210525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=70",
+      "verified_utc": "2026-10-26T16:26:44.273296+00:00"
+    },
+    "74": {
+      "sha256": "37ddaf2260fe3dc0651a3051009a57e0374536a431d87917bcc469b2ec1b3463",
+      "bytes": 5389458,
+      "etag": "\"77c975097fb3d2748b73e1cdb7cdb23f\"",
+      "seconds": 336.404878,
+      "bitrate": 128000,
+      "timing_sha256": "1f627fbf47b96ffd593265ca9cb51dbb808e06bc965b77a61c15f8364aefe27d",
+      "timing_bytes": 12731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9454545454545454,
+        "control": 0.4409090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=70",
+      "verified_utc": "2026-10-26T16:26:46.320758+00:00"
+    },
+    "75": {
+      "sha256": "8058aa320641634f835fab2b9edc69bdedc5c9d006f871d0628759d37ef4ead8",
+      "bytes": 3502786,
+      "etag": "\"c664a6274e95fd52e357ee28517d58b8\"",
+      "seconds": 218.488125,
+      "bitrate": 128000,
+      "timing_sha256": "40afdcbd3b548ab34c20c56d1fbe42babd91ab0e67e7326f8b80cef940c0ce68",
+      "timing_bytes": 9280,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.4551282051282051,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=70",
+      "verified_utc": "2026-10-26T16:26:48.059080+00:00"
+    },
+    "76": {
+      "sha256": "481150ee4f6821420ee8dc47e25bcec81afde66f7b62b565067507a080192f6f",
+      "bytes": 5549948,
+      "etag": "\"238c3b85f7e7df48f06001d5ee72b95e\"",
+      "seconds": 346.435878,
+      "bitrate": 128000,
+      "timing_sha256": "f5022c5542d39a73036da07ebcc34b96619d76e5b4aae1a07c7381e0d6c59a19",
+      "timing_bytes": 7440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.18333333333333332,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=70",
+      "verified_utc": "2026-10-26T16:26:50.100956+00:00"
+    },
+    "77": {
+      "sha256": "199f2267aaf4a3f57fba1c734ab1461227380ffa8882324a19b3507adfac7f89",
+      "bytes": 4384681,
+      "etag": "\"c42d0673f6ba85e57077afaef30daa90\"",
+      "seconds": 273.6065,
+      "bitrate": 128000,
+      "timing_sha256": "890f4a3f673449611e5741815fd0fade280d66eaed1081aec645d41bc3a4d7d2",
+      "timing_bytes": 11570,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.4192176870748299,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=70",
+      "verified_utc": "2026-10-26T16:26:52.071588+00:00"
+    },
+    "78": {
+      "sha256": "3f7ffe93a33e6c76214625d6f90a51c1f8df89f263c39413cb84769963ee9183",
+      "bytes": 4165249,
+      "etag": "\"c16f82578241576c4ac9e3bff50eac71\"",
+      "seconds": 259.892189,
+      "bitrate": 128000,
+      "timing_sha256": "45a39b26de95fc4df88a209f07555c9ac30aea500e88f97a72f2f5288ff300d8",
+      "timing_bytes": 9368,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.5705128205128205,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=70",
+      "verified_utc": "2026-10-26T16:26:53.766542+00:00"
+    },
+    "79": {
+      "sha256": "274e5a404059525fbb410a8210506a778596cce1d152d1a0c2682b02da7575e4",
+      "bytes": 3957526,
+      "etag": "\"3f897958da8369b08d98ee96fb531654\"",
+      "seconds": 246.909378,
+      "bitrate": 128000,
+      "timing_sha256": "aa9dc21735ed05f56668c7022304382560a39e2daf19f90d802cd10363de8d42",
+      "timing_bytes": 10585,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.5146464646464646,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=70",
+      "verified_utc": "2026-10-26T16:26:55.549546+00:00"
+    },
+    "80": {
+      "sha256": "5f9bb16851241703d04b6e402c33f0a7e2ac5c8672ab1b576a85fc856e445d01",
+      "bytes": 3097780,
+      "etag": "\"ee6d987a3f674af038ace353a9ab9c22\"",
+      "seconds": 193.1755,
+      "bitrate": 128000,
+      "timing_sha256": "ccbce00f5bb7b131441d25f28690398f5146cc59605199234f22b3d862f178d9",
+      "timing_bytes": 9576,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.5373475609756098,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=70",
+      "verified_utc": "2026-10-26T16:26:57.275742+00:00"
+    },
+    "81": {
+      "sha256": "edf807a099290a3d76e6506aec57217269eae7610787779e40a167c047a25b38",
+      "bytes": 2248908,
+      "etag": "\"7bfd2f0ac92ced059267c2f1a9e46c55\"",
+      "seconds": 140.120813,
+      "bitrate": 128000,
+      "timing_sha256": "8c182e90b8f15d61497c9704ae725571c787ac4c476f59e1efd78300bb03329c",
+      "timing_bytes": 6661,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5320767195767195,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=70",
+      "verified_utc": "2026-10-26T16:26:58.871594+00:00"
+    },
+    "82": {
+      "sha256": "0091d1000906a7f3193cd5ad7d35b06447b48efc6c9a2511291d4a10760762bd",
+      "bytes": 1777451,
+      "etag": "\"3534f8eb815fec490b7a1a040cacfbf2\"",
+      "seconds": 110.654689,
+      "bitrate": 128000,
+      "timing_sha256": "f0832d8540c182b6eb33c918fa3d6e562613ed2c8c995ce76dbc7e3abe13ff06",
+      "timing_bytes": 4457,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.5833333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=70",
+      "verified_utc": "2026-10-26T16:27:00.327863+00:00"
+    },
+    "83": {
+      "sha256": "80afb62c2e0dd9d133951e455b82d45aac34a060a0305f88e54267958ac1b4f6",
+      "bytes": 3840918,
+      "etag": "\"6a3d5119d56b1ed654c8cd9310e775da\"",
+      "seconds": 239.621189,
+      "bitrate": 128000,
+      "timing_sha256": "5dd6ffe8b3468ecd6452de77ffebbfcc4ed7a5e8a5f0ea3dc98fbe4595f23190",
+      "timing_bytes": 8279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.45714285714285713,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=70",
+      "verified_utc": "2026-10-26T16:27:02.250464+00:00"
+    },
+    "84": {
+      "sha256": "3f4a6af3b9f86d3de44177b752c5a024afd9b4e94ff425a1dba2c4b377841bc6",
+      "bytes": 2260194,
+      "etag": "\"974874e54955ad08901b2d2164684da1\"",
+      "seconds": 140.826067,
+      "bitrate": 128000,
+      "timing_sha256": "ea7efb0639c73af5fed0391bb84634e92f6e1acabdf965c4410fa2bbb2c4d551",
+      "timing_bytes": 5757,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.48324275362318836,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=70",
+      "verified_utc": "2026-10-26T16:27:03.850229+00:00"
+    },
+    "85": {
+      "sha256": "e602609faf8c7d38095a96bc26f63dadafa2caf530151a81b8edc7d3feb82f47",
+      "bytes": 2323721,
+      "etag": "\"1d345f4734da402efade3ed11c006437\"",
+      "seconds": 144.796689,
+      "bitrate": 128000,
+      "timing_sha256": "b2f685307465aaea1bc436ee8d72d5b949ba4bace34a6800957eec058c3c8f34",
+      "timing_bytes": 5169,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.4529761904761905,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=70",
+      "verified_utc": "2026-10-26T16:27:05.421046+00:00"
+    },
+    "86": {
+      "sha256": "faa0dd4f2c04a08fec3d41d814ec6fa935a24977c7074f9151910eb5647e1c4b",
+      "bytes": 1370356,
+      "etag": "\"38cc1ca3e98aa6e5ac705019917c7463\"",
+      "seconds": 85.211378,
+      "bitrate": 128000,
+      "timing_sha256": "4adbf1fc6518939022e9a259118feea64b1c516d202bcea5e5ed7cc6a5074fd7",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.540625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=70",
+      "verified_utc": "2026-10-26T16:27:06.816003+00:00"
+    },
+    "87": {
+      "sha256": "9c3fcfeb15fbc0715598ff6fff066ca1e14da42c06a974c60fb2362d04703e99",
+      "bytes": 1518313,
+      "etag": "\"acd42c461b0481c614025e033f131b3e\"",
+      "seconds": 94.458756,
+      "bitrate": 128000,
+      "timing_sha256": "8fa0a2dce8b2ec97387ddeabd0be749e859e9a2300946efe47ae99dcc31f4d3d",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.5808823529411764,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=70",
+      "verified_utc": "2026-10-26T16:27:08.257739+00:00"
+    },
+    "88": {
+      "sha256": "0dd7dbdaf693710d88509a0db499715ba94368833184413a09bcde13d93f25cf",
+      "bytes": 1932933,
+      "etag": "\"bde28fc8b6879452d76756dd4ff6a8b5\"",
+      "seconds": 120.372189,
+      "bitrate": 128000,
+      "timing_sha256": "372ab10d51dd76cde417764925731e33e9c159f9c3da5af4b11179535c77ef5b",
+      "timing_bytes": 5948,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.38875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=70",
+      "verified_utc": "2026-10-26T16:27:09.708343+00:00"
+    },
+    "89": {
+      "sha256": "d8f21fefa6f0cfce48a9165b57f585cd0ccc82778d9c0dec2b7419418640f95a",
+      "bytes": 2911789,
+      "etag": "\"9356d65747f672f4c611dcff5b29030e\"",
+      "seconds": 181.551,
+      "bitrate": 128000,
+      "timing_sha256": "29acd85e998eb0c7b62a0284a3570dde562105f1387f5b4254eaf326ec4f1891",
+      "timing_bytes": 7037,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9310344827586207,
+        "control": 0.5383597883597884,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=70",
+      "verified_utc": "2026-10-26T16:27:11.331064+00:00"
+    },
+    "90": {
+      "sha256": "3be9631fdbf82416a0ce6e9154147bdfe5027163be094aaf319f57af55172e63",
+      "bytes": 1677556,
+      "etag": "\"78ef6cb853471507ed8d1b23bdeb85c6\"",
+      "seconds": 104.411378,
+      "bitrate": 128000,
+      "timing_sha256": "a9c56cfe8faa7f5f0869f24a8cdc8c8328284043a24b7b3f6e8c0619dbd7d7e3",
+      "timing_bytes": 4543,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.4590643274853801,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=70",
+      "verified_utc": "2026-10-26T16:27:12.950488+00:00"
+    },
+    "91": {
+      "sha256": "f1925cfc4608f071e3016ef9458882a28923f7664135ad780b63e547b857a4ee",
+      "bytes": 1298886,
+      "etag": "\"c21f2d9cc70ab465d96ded2ebb58c795\"",
+      "seconds": 80.744438,
+      "bitrate": 128000,
+      "timing_sha256": "c51b554c4be185aecacd8128060eb619be9785afda330c044395b20014bd2003",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.3804945054945055,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=70",
+      "verified_utc": "2026-10-26T16:27:14.209458+00:00"
+    },
+    "92": {
+      "sha256": "8e9b89cc24da8755ac4cfc93c98302e5569e8fcf43fc442b28551300b43dd06e",
+      "bytes": 1661255,
+      "etag": "\"8f9f4edbaed2754d7aa3621771748e74\"",
+      "seconds": 103.392625,
+      "bitrate": 128000,
+      "timing_sha256": "741e7bf13300fb96f3e33c85215e0aed36399280f3764f7d63476610124ca83f",
+      "timing_bytes": 4703,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.3638157894736842,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=70",
+      "verified_utc": "2026-10-26T16:27:15.615764+00:00"
+    },
+    "93": {
+      "sha256": "b0a811166cd086398b195bb470f19e4f2c860047d7488a1ffca2488aeacaa637",
+      "bytes": 946127,
+      "etag": "\"67dca9fe99e208832ef326a01f1e9017\"",
+      "seconds": 58.697125,
+      "bitrate": 128000,
+      "timing_sha256": "b5b3bbabc1a38f9182e7293036e8152e11bfa7be99e75ae5c987454590ea158a",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.41388888888888886,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=70",
+      "verified_utc": "2026-10-26T16:27:16.954088+00:00"
+    },
+    "94": {
+      "sha256": "76639ea06170d4700727b73dfe955e8ad886d005345778ef56a223cbf3d24f3b",
+      "bytes": 595043,
+      "etag": "\"3775ab209fd3ca155bc02ca2b34f8234\"",
+      "seconds": 36.754256,
+      "bitrate": 128000,
+      "timing_sha256": "44cdb02679e1ca5e4c2a06ef60aad77ead037cd7ffdddbdfa52b7b2a8a49a7a6",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.40476190476190477,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=70",
+      "verified_utc": "2026-10-26T16:27:18.248072+00:00"
+    },
+    "95": {
+      "sha256": "dbdcd3c85edde1116dba391c3274f055120ac713b4910015c70e800a974327be",
+      "bytes": 812379,
+      "etag": "\"c5183307bcf6cfe5b78099d2f3c7c3b9\"",
+      "seconds": 50.337938,
+      "bitrate": 128000,
+      "timing_sha256": "9babd0638183cec91e82b815999b799a3235d9b975b1ecfe27b25c4a61200f7d",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6190476190476191,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=70",
+      "verified_utc": "2026-10-26T16:27:19.536660+00:00"
+    },
+    "96": {
+      "sha256": "b43b9c570b002c1e92409b5a6e84cdde4ff08ad3f3e9e259799a0f989ae67902",
+      "bytes": 1437230,
+      "etag": "\"78a0e1911d66e784b974bba3237a757f\"",
+      "seconds": 89.391,
+      "bitrate": 128000,
+      "timing_sha256": "1f1c49acbc23fe7db75913f7011517f6da1da39a2cfc7c49845f54f6488962cd",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.4133986928104575,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=70",
+      "verified_utc": "2026-10-26T16:27:21.014698+00:00"
+    },
+    "97": {
+      "sha256": "ad3115cca94d88fd0d47e4f77ca320b141b95c5503b42a884aeebfd025cbc31a",
+      "bytes": 629314,
+      "etag": "\"58e84ec69487c0c0b5b7b40980786e20\"",
+      "seconds": 38.896313,
+      "bitrate": 128000,
+      "timing_sha256": "5adb0bf4a5824419823a3d91f75234224aee5c147b7cd3a0f1da5f95e1da568d",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.35416666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=70",
+      "verified_utc": "2026-10-26T16:27:22.389440+00:00"
+    },
+    "98": {
+      "sha256": "950cef87e330027908c35d2618df981697aff7b8e4f14dcc563947dbe53fd997",
+      "bytes": 1853102,
+      "etag": "\"ec53760ff8ec21d89f3afe76ab2ef6e2\"",
+      "seconds": 115.382813,
+      "bitrate": 128000,
+      "timing_sha256": "faef11e3ee67a920c23936ae8c2fe8b51048c282c2f48d403ab425b05bfb0760",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.17857142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=70",
+      "verified_utc": "2026-10-26T16:27:24.183918+00:00"
+    },
+    "99": {
+      "sha256": "2c6ce9e5746983ca50bd9a51e8a0b8653a011aefb93fb45220f2d94cb20c5a02",
+      "bytes": 832864,
+      "etag": "\"1ea6f34618ee3322cbf8c6f94256af04\"",
+      "seconds": 51.617938,
+      "bitrate": 128000,
+      "timing_sha256": "444518d9440a8f80489e0f6367b4e95c030ca256c640002ab4c5f67845c0db78",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.22023809523809523,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=70",
+      "verified_utc": "2026-10-26T16:27:25.460755+00:00"
+    },
+    "100": {
+      "sha256": "3e798387ba4865344e18d6a8b08ecff4ee25bb1dc05815d1fe4cc751d72e3d92",
+      "bytes": 941114,
+      "etag": "\"dcef22bac57af2d6823b3cafa7065869\"",
+      "seconds": 58.383625,
+      "bitrate": 128000,
+      "timing_sha256": "3714f55ee16578b9252e6b469143b750ee0814edc56846dab92b226506cb992f",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.5361111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=70",
+      "verified_utc": "2026-10-26T16:27:26.801320+00:00"
+    },
+    "101": {
+      "sha256": "2e2c3a2adf79ffaec59f021973b882e293c84128ba2141c03c5433f9b6b4744e",
+      "bytes": 821160,
+      "etag": "\"c51c33eb2aa72aa0e10eb9b5ac6b3372\"",
+      "seconds": 50.8865,
+      "bitrate": 128000,
+      "timing_sha256": "a205fd47da11beb8e48a141dacf794e2535d0a29c7cb1bd6f2d0bb40fe059f34",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.4513888888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=70",
+      "verified_utc": "2026-10-26T16:27:28.166498+00:00"
+    },
+    "102": {
+      "sha256": "cb6c2707fb7a484c62bc5c856cd9333410c68c383fa1ddcd11fe5ce0674d5bc9",
+      "bytes": 690340,
+      "etag": "\"5a93629a1c0c53aaf3f3954d4ebb7b61\"",
+      "seconds": 42.710189,
+      "bitrate": 128000,
+      "timing_sha256": "2cef972dc96adbc5dbaada07a076001ea1554d603c19a00426384967999266f2",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.39285714285714285,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=70",
+      "verified_utc": "2026-10-26T16:27:29.281288+00:00"
+    },
+    "103": {
+      "sha256": "91ba9e041480172d4131138fc609284b34a61efd115137df24c94be0c4f28ad2",
+      "bytes": 358476,
+      "etag": "\"19acc53d1e4164c4c091ab6bd6edd1be\"",
+      "seconds": 21.968938,
+      "bitrate": 128000,
+      "timing_sha256": "4970f961a5a66327755f834b765e14779eaa7ba709e6255067d98316851c3053",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=70",
+      "verified_utc": "2026-10-26T16:27:30.394097+00:00"
+    },
+    "104": {
+      "sha256": "c31580efd78d531bf30b3ae4982866cdc8681debdb10b0a78e61b5c6aabf4bf0",
+      "bytes": 739240,
+      "etag": "\"a2ee0f98da65dffeb3dc09257f72d195\"",
+      "seconds": 45.7665,
+      "bitrate": 128000,
+      "timing_sha256": "f8ac4dc0fc25bd5b0c81c65928959998cc07f0c04c2aedece3bc2583d6d9c5f4",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.38839285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=70",
+      "verified_utc": "2026-10-26T16:27:31.496828+00:00"
+    },
+    "105": {
+      "sha256": "5667c452fb94749f192d0b16105cc67aca993c17fef240aaae5c9ef55fdde00f",
+      "bytes": 559514,
+      "etag": "\"05f97b30b7480b06fb76a09b1d09a9f3\"",
+      "seconds": 34.533878,
+      "bitrate": 128000,
+      "timing_sha256": "f3c0ace309f8c6c904fabd1e97a78044f1a4bbdc7c35a9dd5ddc5723e0f2aa5a",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6458333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=70",
+      "verified_utc": "2026-10-26T16:27:32.585638+00:00"
+    },
+    "106": {
+      "sha256": "f312f4e62597095437ee9e8e6d866bbe20b7520e93febc7e0de6fa3c1b59688c",
+      "bytes": 494313,
+      "etag": "\"dca9d4722c513802efacc9d09444bdf8\"",
+      "seconds": 30.458756,
+      "bitrate": 128000,
+      "timing_sha256": "8ca72341314e39d84fe311b66bb0069ef59ddfbfbb10b782b0563ee9252bb3b9",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.5416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=70",
+      "verified_utc": "2026-10-26T16:27:34.009923+00:00"
+    },
+    "107": {
+      "sha256": "3ed91a11297bf2dfc05409a8e42c0d6c400001a77fde084d9abd001bbe636f79",
+      "bytes": 638928,
+      "etag": "\"37b9891c215240b515e7b5f220c91b7d\"",
+      "seconds": 39.497125,
+      "bitrate": 128000,
+      "timing_sha256": "0f0a3e35a42e5844ed7d4cfb49cd7f3d729ad63c3ee8c0b73e5a53097264b5b3",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.6,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=70",
+      "verified_utc": "2026-10-26T16:27:35.283364+00:00"
+    },
+    "108": {
+      "sha256": "4a736996608e94dab772171600c1b7170b4817c09cb437f3f207b428ef3092d5",
+      "bytes": 297457,
+      "etag": "\"d723bd3928a847bd89332faefdf60d89\"",
+      "seconds": 18.155067,
+      "bitrate": 128000,
+      "timing_sha256": "b00bbb4388e42713863475715dce3d5b24d63ccd63049f362421acf8e89a5c74",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=70",
+      "verified_utc": "2026-10-26T16:27:36.232876+00:00"
+    },
+    "109": {
+      "sha256": "f7090c7ff0e4d4da3293e58e7ec86482a184a8a78e7fc8266edf8d161974747b",
+      "bytes": 598388,
+      "etag": "\"6aeabae70966e95d0e6026b4abf6c4f4\"",
+      "seconds": 36.963256,
+      "bitrate": 128000,
+      "timing_sha256": "1bf55a2f87f6071366e49d5fd625ed8609c073188f41225b5d1cfadf181b1ed8",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.4,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=70",
+      "verified_utc": "2026-10-26T16:27:37.408958+00:00"
+    },
+    "110": {
+      "sha256": "85a0d37cd9a652709f77d7066fc661e9c5f043dc4f289f7ca3790bfd88aa5e2f",
+      "bytes": 447919,
+      "etag": "\"8178413fd580f36bad52a17b85d45398\"",
+      "seconds": 27.559125,
+      "bitrate": 128000,
+      "timing_sha256": "6d5ece3ae062b84017b3d5f998ceefdda67e35b9a49a6330cf5c0e4ad72b01e2",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=70",
+      "verified_utc": "2026-10-26T16:27:38.565883+00:00"
+    },
+    "111": {
+      "sha256": "b455cad391ecf496edb688a46c4e57bd386ed45ee3cbe29cdf9dec7053f4a504",
+      "bytes": 501001,
+      "etag": "\"f6160b3fbfd7c793a7924f8304d84379\"",
+      "seconds": 30.876689,
+      "bitrate": 128000,
+      "timing_sha256": "aa30324902c00023077881cf34c8dff91d8584ba6d1dbbf9c213be84dab44930",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=70",
+      "verified_utc": "2026-10-26T16:27:39.595175+00:00"
+    },
+    "112": {
+      "sha256": "7b82227ab81d9bbaa35c127cf687d7e42879129fb51df1ef16ba49dc56d0f9eb",
+      "bytes": 284499,
+      "etag": "\"13e0c96e15baedb85d847321b291ba08\"",
+      "seconds": 17.345256,
+      "bitrate": 128000,
+      "timing_sha256": "d55ff6d29b2d414b2c17c83fbedab19d3dd121b1f4718fd8d118fb27a5fa5a92",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.7916666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=70",
+      "verified_utc": "2026-10-26T16:27:40.684301+00:00"
+    },
+    "113": {
+      "sha256": "6b4898389d0de910d314d26e6b8d4b5f7c085b3b42e67d77935b51285fcf0fb0",
+      "bytes": 431202,
+      "etag": "\"4f7cb9418249f3665cbc1498ac22ec07\"",
+      "seconds": 26.514256,
+      "bitrate": 128000,
+      "timing_sha256": "732e95e95a6fa839d02404874b7aa24f3701405751d72e99d68edb5417f29cf9",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=70",
+      "verified_utc": "2026-10-26T16:27:41.820404+00:00"
+    },
+    "114": {
+      "sha256": "e0bbb8bd37f83df33ca8d994d80f57fead394d9ecb42802cc5b997cec5089d7a",
+      "bytes": 494730,
+      "etag": "\"2fd8a57912be6235188a8b9780edbb7b\"",
+      "seconds": 30.484878,
+      "bitrate": 128000,
+      "timing_sha256": "1939c0b88b4d6d257b7f7e23316687cddb8ee5231f445e9ff9d0eb4b3e921bea",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.8875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=70",
+      "verified_utc": "2026-10-26T16:27:42.886509+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

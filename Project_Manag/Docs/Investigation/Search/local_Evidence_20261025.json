@@ -1,0 +1,6261 @@
+{
+  "date": "2026-10-25",
+  "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+  "environment": {
+    "host": "javPc",
+    "kernel": "6.1.149-2-MANJARO",
+    "python": "3.12.14",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+    "packages": {
+      "aiohappyeyeballs": "2.7.1",
+      "volcenginesdk-acep": "5.0.54",
+      "volcenginesdk-graph": "5.0.54",
+      "volcenginesdk-cloudcontrol": "5.0.54",
+      "tree-sitter-rust": "0.24.0",
+      "volcenginesdk-milvus": "5.0.54",
+      "volcenginesdk-vpc": "5.0.54",
+      "volcenginesdk-advdefence": "5.0.54",
+      "volcenginesdk-vikingdb": "5.0.54",
+      "jmespath": "1.1.0",
+      "volcenginesdk-livesaas": "5.0.54",
+      "w3lib": "2.5.0",
+      "tree-sitter": "0.25.2",
+      "tree-sitter-php": "0.24.1",
+      "readerwriterlock": "1.0.10",
+      "volcenginesdk-veenedge": "5.0.54",
+      "distro": "1.9.0",
+      "retry": "0.9.2",
+      "brotli": "1.2.1",
+      "volcenginesdk-efs": "5.0.54",
+      "openai": "2.54.0",
+      "PyJWT": "2.15.1",
+      "xxhash": "4.0.2",
+      "volcenginesdk-emr": "5.0.54",
+      "tenacity": "9.2.1",
+      "zipp": "4.1.2",
+      "volcenginesdk-clawsentry": "5.0.54",
+      "httpcore2": "2.16.0",
+      "wrapt": "2.5.1",
+      "six": "1.17.0",
+      "htmldate": "1.11.0",
+      "tokenizers": "0.23.3",
+      "volcenginesdk-mcdn": "5.0.54",
+      "onnxruntime": "1.30.0",
+      "requests-file": "3.0.1",
+      "volcenginesdk-spark": "5.0.54",
+      "frozenlist": "1.8.0",
+      "Twisted": "26.4.0",
+      "argon2-cffi": "25.1.0",
+      "pytz": "2026.5",
+      "backports.zstd": "1.8.0",
+      "filelock": "4.2.4",
+      "h11": "0.16.0",
+      "volcenginesdk-resourcecenter": "5.0.54",
+      "volcenginesdk-vke": "5.0.54",
+      "volcenginesdk-mlplatform20240701": "5.0.54",
+      "volcenginesdk-sts": "5.0.54",
+      "pdfminer.six": "20260107",
+      "volcenginesdk-cloudmonitor": "5.0.54",
+      "lxml_html_clean": "0.4.5",
+      "volcenginesdk-resourceshare": "5.0.54",
+      "courlan": "1.4.0",
+      "volcenginesdk-id": "5.0.54",
+      "platformdirs": "4.13.5",
+      "volcenginesdk-dataleap20260301": "5.0.54",
+      "mdurl": "0.1.2",
+      "idna": "3.20",
+      "jsonschema": "4.26.0",
+      "Scrapy": "2.19.0",
+      "tzdata": "2026.5",
+      "truststore": "0.10.5",
+      "referencing": "0.37.0",
+      "itemloaders": "1.5.0",
+      "volcenginesdk-core": "5.0.54",
+      "volcenginesdk-kms": "5.0.54",
+      "orjson": "3.13.0",
+      "python-dotenv": "1.2.4",
+      "volcenginesdk-privatelink": "5.0.54",
+      "volcenginesdk-seccenter20240508": "5.0.54",
+      "lark-oapi": "1.7.5",
+      "volcenginesdk-dbw": "5.0.54",
+      "volcenginesdk-rocketmq": "5.0.54",
+      "volcengine": "1.0.229",
+      "volcenginesdk-cloudmonitor20251201": "5.0.54",
+      "volcenginesdk-bmq20240901": "5.0.54",
+      "fastuuid": "0.14.0",
+      "jusText": "3.0.2",
+      "openviking-sdk": "0.1.16",
+      "jsonschema-specifications": "2025.9.1",
+      "volcenginesdk-clouddetect20251031": "5.0.54",
+      "certifi": "2026.10.23",
+      "tree-sitter-typescript": "0.23.2",
+      "volcenginesdk-cr": "5.0.54",
+      "volcenginesdk-rcs5g": "5.0.54",
+      "webencodings": "0.6.1",
+      "volcenginesdk-dataleap": "5.0.54",
+      "volcenginesdk-pca": "5.0.54",
+      "cactus-needle": "3.2.8",
+      "volcenginesdk-ark": "5.0.54",
+      "pypdfium2": "5.14.0",
+      "googleapis-common-protos": "1.76.0",
+      "volcenginesdk-rdsmssql": "5.0.54",
+      "httpcore": "1.0.9",
+      "volcenginesdk-httpdns": "5.0.54",
+      "volcenginesdk-cdn": "5.0.54",
+      "volcenginesdk-arkclaw": "5.0.54",
+      "volcenginesdk-na": "5.0.54",
+      "volcenginesdk-cfs": "5.0.54",
+      "regex": "2026.9.29",
+      "volcenginesdk-cbr": "5.0.54",
+      "volcenginesdk-aidap": "5.0.54",
+      "volcenginesdk-llmscan": "5.0.54",
+      "zope.interface": "8.7",
+      "fsspec": "2026.9.0",
+      "multidict": "7.2.1",
+      "volcenginesdk-bio": "5.0.54",
+      "websockets": "15.0.1",
+      "MarkupSafe": "3.0.4",
+      "opentelemetry-proto": "1.45.1",
+      "volcenginesdk-apig20221112": "5.0.54",
+      "volcenginesdk-speechsaasprod20250521": "5.0.54",
+      "volcenginesdk-bytehousece20240831": "5.0.54",
+      "constantly": "23.10.4",
+      "volcenginesdk-rdsmysqlv2": "5.0.54",
+      "volcenginesdk-wafruntime": "5.0.54",
+      "rich": "15.0.0",
+      "volcenginesdk-aiotvideo20231001": "5.0.54",
+      "volcenginesdk-kafka": "5.0.54",
+      "volcenginesdk-dms": "5.0.54",
+      "volcenginesdk-config": "5.0.54",
+      "volcenginesdk-volcsms": "5.0.54",
+      "pillow": "13.0.0",
+      "trafilatura": "2.3.1",
+      "Pygments": "2.21.0",
+      "volcenginesdk-dts": "5.0.54",
+      "lxml": "6.1.3",
+      "volcenginesdk-filenas": "5.0.54",
+      "attrs": "26.1.0",
+      "litellm": "1.91.1",
+      "volcenginesdk-inframanager": "5.0.54",
+      "httpx2": "2.16.0",
+      "opentelemetry-api": "1.45.1",
+      "volcenginesdk-transitrouter": "5.0.54",
+      "volcenginesdk-pca20251001": "5.0.54",
+      "Jinja2": "3.1.6",
+      "loguru": "0.7.3",
+      "cssselect2": "0.10.1",
+      "click": "8.5.0",
+      "volcenginesdk-tidb": "5.0.54",
+      "volcenginesdk-volcobserve": "5.0.54",
+      "feedparser-sgmllib": "2.1.0",
+      "volcenginesdk-apig": "5.0.54",
+      "packaging": "26.3",
+      "volcenginesdk-rdsmysql": "5.0.54",
+      "volcenginesdk-cv20240606": "5.0.54",
+      "uvicorn": "0.54.0",
+      "volcenginesdk-dns": "5.0.54",
+      "dateparser": "1.4.3",
+      "volcenginesdk-mcs": "5.0.54",
+      "defusedxml": "0.7.1",
+      "volcenginesdk-dts20180101": "5.0.54",
+      "volcenginesdk-partner": "5.0.54",
+      "volcenginesdk-cpaas": "5.0.54",
+      "volcenginesdk-vepfs": "5.0.54",
+      "async-timeout": "5.0.1",
+      "volcenginesdk-billing": "5.0.54",
+      "volcenginesdk-mem0": "5.0.54",
+      "protobuf": "7.36.2",
+      "mcp": "1.30.0",
+      "volcenginesdk-vod20260101": "5.0.54",
+      "volcenginesdk-autoscaling": "5.0.54",
+      "opentelemetry-exporter-otlp-proto-common": "1.45.1",
+      "tree-sitter-lua": "0.5.0",
+      "tree-sitter-cpp": "0.23.4",
+      "service-identity": "26.1.0",
+      "volcenginesdk-directconnect": "5.0.54",
+      "volcenginesdk-dramart": "5.0.54",
+      "volcenginesdk-vod20250101": "5.0.54",
+      "volcenginesdk-cloudtrail": "5.0.54",
+      "decorator": "5.3.1",
+      "pydantic-settings": "2.16.1",
+      "volcenginesdk-vmp": "5.0.54",
+      "tree-sitter-language-pack": "1.13.3",
+      "volcenginesdk-tis": "5.0.54",
+      "sniffio": "1.3.1",
+      "tinycss2": "1.5.1",
+      "importlib_metadata": "8.9.0",
+      "requests-toolbelt": "1.0.0",
+      "volcenginesdk-iam20210801": "5.0.54",
+      "volcenginesdk-iam": "5.0.54",
+      "volcenginesdk-edx": "5.0.54",
+      "PyYAML": "6.0.3",
+      "pycryptodome": "3.24.1",
+      "volcenginesdk-metakms": "5.0.54",
+      "shellingham": "1.5.4",
+      "volcenginesdk-ga": "5.0.54",
+      "hyperlink": "21.0.0",
+      "volcenginesdk-llmshield": "5.0.54",
+      "volcenginesdk-translate20250301": "5.0.54",
+      "opentelemetry-exporter-otlp-proto-grpc": "1.45.1",
+      "pycparser": "3.12",
+      "itemadapter": "0.13.1",
+      "volcenginesdk-vefaas": "5.0.54",
+      "volcenginesdk-clb": "5.0.54",
+      "tree-sitter-go": "0.25.0",
+      "firecrawl-anydoc": "0.2.4",
+      "annotated-types": "0.8.0",
+      "pydantic_core": "2.50.1",
+      "tree-sitter-c-sharp": "0.23.1",
+      "queuelib": "1.10.0",
+      "volcenginesdk-advdefence20230308": "5.0.54",
+      "volcenginesdk-insight": "5.0.54",
+      "py": "1.11.0",
+      "python-multipart": "0.0.32",
+      "volcenginesdk-certificateservice": "5.0.54",
+      "markdown-it-py": "4.2.0",
+      "volcenginesdk-cen": "5.0.54",
+      "jiter": "0.18.0",
+      "tree-sitter-python": "0.25.0",
+      "pydantic": "2.14.1",
+      "tree-sitter-javascript": "0.25.0",
+      "volcenginesdk-livesaas20230801": "5.0.54",
+      "volcenginesdk-vefaasdev": "5.0.54",
+      "tree-sitter-java": "0.23.5",
+      "APScheduler": "3.11.3",
+      "Protego": "0.7.0",
+      "google": "3.0.0",
+      "opentelemetry-semantic-conventions": "0.66b1",
+      "grep-ast": "0.9.0",
+      "charset-normalizer": "3.5.2",
+      "volcenginesdk-fwcenter": "5.0.54",
+      "opentelemetry-sdk": "1.45.1",
+      "volcenginesdk-speechsaasprod": "5.0.54",
+      "volcenginesdk-vedbm": "5.0.54",
+      "cairocffi": "1.7.1",
+      "tldextract": "5.4.0",
+      "volcenginesdk-secagent": "5.0.54",
+      "numpy": "2.5.3",
+      "volcenginesdk-dms20250101": "5.0.54",
+      "beautifulsoup4": "4.15.0",
+      "soupsieve": "3.0.4",
+      "tqdm": "4.70.1",
+      "aiosignal": "1.4.0",
+      "feedparser": "6.0.14",
+      "volcenginesdk-sqs": "5.0.54",
+      "hf-xet": "1.7.0",
+      "volcenginesdk-redis": "5.0.54",
+      "Automat": "25.4.16",
+      "volcenginesdk-ecs": "5.0.54",
+      "opentelemetry-exporter-otlp-common": "0.66b1",
+      "argon2-cffi-bindings": "26.1.0",
+      "opentelemetry-instrumentation-asyncio": "0.66b1",
+      "fastapi": "0.162.0",
+      "volcenginesdk-flink20250101": "5.0.54",
+      "typing_extensions": "4.16.0",
+      "volcenginesdk-rabbitmq": "5.0.54",
+      "volcenginesdk-rdspostgresql": "5.0.54",
+      "huggingface_hub": "2.3.0",
+      "volcenginesdk-organization": "5.0.54",
+      "cryptography": "50.0.2",
+      "volcenginesdk-origindefence": "5.0.54",
+      "volcenginesdk-vms": "5.0.54",
+      "volcenginesdk-mongodb": "5.0.54",
+      "volcenginesdk-tag": "5.0.54",
+      "sse-starlette": "3.5.1",
+      "opentelemetry-exporter-otlp-proto-http": "1.45.1",
+      "PyDispatcher": "2.0.7",
+      "volcenginesdk-seccenter": "5.0.54",
+      "volcenginesdk-clouddetect": "5.0.54",
+      "typer": "0.27.3",
+      "volcenginesdk-cp": "5.0.54",
+      "cffi": "2.1.1",
+      "volcenginesdk-natgateway": "5.0.54",
+      "RapidFuzz": "3.14.6",
+      "httpx": "0.28.1",
+      "tld": "0.13.2",
+      "yarl": "1.25.1",
+      "anyio": "4.15.1",
+      "json_repair": "0.64.2",
+      "annotated-doc": "0.0.5",
+      "volcenginesdk-fasttrack": "5.0.54",
+      "volcenginesdk-storageebs": "5.0.54",
+      "propcache": "0.5.4",
+      "volcenginesdk-waf": "5.0.54",
+      "volcenginesdk-veiapi": "5.0.54",
+      "CairoSVG": "2.9.1",
+      "volcenginesdk-alb": "5.0.54",
+      "volcenginesdk-nta": "5.0.54",
+      "cssselect": "1.6.0",
+      "volcenginesdk-apmplusserver": "5.0.54",
+      "tabulate": "0.10.0",
+      "starlette": "1.10.0",
+      "pyOpenSSL": "26.4.0",
+      "volcenginesdk-vpn": "5.0.54",
+      "httpx-sse": "0.4.3",
+      "flatbuffers": "25.12.19",
+      "tiktoken": "0.14.0",
+      "volcenginesdk-hbase": "5.0.54",
+      "typing-inspection": "0.4.4",
+      "volcenginesdk-escloud": "5.0.54",
+      "babel": "2.18.0",
+      "Incremental": "24.11.0",
+      "volcenginesdk-privatezone": "5.0.54",
+      "volcenginesdk-gtm": "5.0.54",
+      "opentelemetry-instrumentation": "0.66b1",
+      "tzlocal": "5.4.5",
+      "python-dateutil": "3.0.0",
+      "pdfplumber": "0.11.10",
+      "volcengine-python-sdk": "5.0.54",
+      "volcenginesdk-coze20250601": "5.0.54",
+      "aiohttp": "3.14.5",
+      "volcenginesdk-aiotvideo": "5.0.54",
+      "volcengine-ark-runtime": "5.0.54",
+      "volcenginesdk-bmq": "5.0.54",
+      "volcenginesdk-cloudidentity": "5.0.54",
+      "openviking": "0.5.2",
+      "volcenginesdk-graph20250815": "5.0.54",
+      "parsel": "1.12.1",
+      "rpds-py": "2026.9.1",
+      "volcenginesdk-quota": "5.0.54",
+      "pathspec": "1.1.1",
+      "volcenginesdk-smc": "5.0.54",
+      "volcenginesdk-cloudtrail20180101": "5.0.54",
+      "opentelemetry-exporter-http-transport": "0.66b1",
+      "requests": "2.34.2",
+      "urllib3": "2.8.0",
+      "volcenginesdk-i18nopenapi": "5.0.54",
+      "grpcio": "1.84.1"
+    },
+    "source_revisions": {
+      "openviking": "4ab22a4923452362b60aef2826c2083ce36168d2",
+      "needle": "b4fc11b04f1852888d375c8c6dfbaca44572d014",
+      "hindsight": "d863f78aa24408583d69bbc32203649fc6fc230a"
+    },
+    "e5_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "e5_artifacts": {
+      "onnx/model.onnx": {
+        "bytes": 470268510,
+        "sha256": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665"
+      },
+      "tokenizer.json": {
+        "bytes": 17082730,
+        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      },
+      "tokenizer_config.json": {
+        "bytes": 443,
+        "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+      }
+    },
+    "hindsight_api_processes": {
+      "processes": [
+        {
+          "pid": 188707,
+          "name": "python",
+          "rss_mib": 1195.140625,
+          "high_water_mib": 1477.1015625
+        }
+      ],
+      "resident_total_mib": 1195.140625
+    },
+    "needle_mobile_artifacts": {
+      "android-arm64": [
+        {
+          "path": "android-arm64/libneedle.a",
+          "bytes": 2177676
+        },
+        {
+          "path": "android-arm64/needle",
+          "bytes": 1586416
+        },
+        {
+          "path": "android-arm64/needle.h",
+          "bytes": 4528
+        }
+      ],
+      "ios-arm64": [
+        {
+          "path": "ios-arm64/libneedle.a",
+          "bytes": 1501688
+        },
+        {
+          "path": "ios-arm64/needle.h",
+          "bytes": 4528
+        }
+      ]
+    },
+    "caddy_version": "v2.11.1 h1:C7sQpsFOC5CH+31KqJc7EoOf8mXrOEkFyYd6GpIqm/s="
+  },
+  "engines": {
+    "literal": {
+      "engine": "literal",
+      "date": "2026-10-25",
+      "details": {
+        "contract": "all whitespace-separated case-insensitive substrings; all fixture documents"
+      },
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "summary": {
+        "all_positive": {
+          "count": 23,
+          "hit_at_1": 3,
+          "hit_at_3": 3,
+          "mrr_at_3": 0.13043478260869565
+        },
+        "accent": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        },
+        "cross_language": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        },
+        "literal": {
+          "count": 3,
+          "hit_at_1": 3,
+          "hit_at_3": 3,
+          "mrr_at_3": 1.0
+        },
+        "multilingual": {
+          "count": 4,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        },
+        "negation": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        },
+        "paraphrase": {
+          "count": 8,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        },
+        "typo": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        }
+      },
+      "median_ms": 0.015261999578797258,
+      "max_ms": 0.11659899973892607,
+      "peak_process_rss_mib": 32.8203125,
+      "absent_with_results": 0,
+      "source_fidelity": "all returned text equals fixture text exactly",
+      "queries": [
+        {
+          "id": "exact-1",
+          "kind": "literal",
+          "text": "sleep timer",
+          "relevant": [
+            "timer-en"
+          ],
+          "hits": [
+            {
+              "id": "timer-en"
+            }
+          ],
+          "ms": 0.026809000701177865,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-2",
+          "kind": "literal",
+          "text": "bookmarks",
+          "relevant": [
+            "bookmark-en",
+            "remove-en"
+          ],
+          "hits": [
+            {
+              "id": "remove-en"
+            }
+          ],
+          "ms": 0.018445998648530804,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-3",
+          "kind": "literal",
+          "text": "GPS coordinates",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "location-en"
+            }
+          ],
+          "ms": 0.01605400029802695,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-1",
+          "kind": "accent",
+          "text": "Cafe",
+          "relevant": [
+            "cafe-de"
+          ],
+          "hits": [],
+          "ms": 0.015537998478976078,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "accent-2",
+          "kind": "accent",
+          "text": "Losche",
+          "relevant": [
+            "remove-de"
+          ],
+          "hits": [],
+          "ms": 0.01472100120736286,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "typo-1",
+          "kind": "typo",
+          "text": "notifcations",
+          "relevant": [
+            "notify-en",
+            "silent-en"
+          ],
+          "hits": [],
+          "ms": 0.014445999113377184,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "typo-2",
+          "kind": "typo",
+          "text": "downlaod",
+          "relevant": [
+            "offline-en",
+            "remove-en",
+            "wifi-en"
+          ],
+          "hits": [],
+          "ms": 0.014040000678505749,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-1",
+          "kind": "paraphrase",
+          "text": "I want to listen on an airplane with no network",
+          "relevant": [
+            "offline-en",
+            "offline-de",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [],
+          "ms": 0.01969099866983015,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-2",
+          "kind": "paraphrase",
+          "text": "My phone is running out of space",
+          "relevant": [
+            "remove-en",
+            "remove-de"
+          ],
+          "hits": [],
+          "ms": 0.015261999578797258,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-3",
+          "kind": "paraphrase",
+          "text": "The letters are too small for me",
+          "relevant": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "hits": [],
+          "ms": 0.01734000034048222,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-4",
+          "kind": "paraphrase",
+          "text": "Keep playing this part again and again",
+          "relevant": [
+            "repeat-en"
+          ],
+          "hits": [],
+          "ms": 0.01471900031901896,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-5",
+          "kind": "paraphrase",
+          "text": "Stop the sound automatically when I fall asleep",
+          "relevant": [
+            "timer-en",
+            "timer-ur"
+          ],
+          "hits": [],
+          "ms": 0.014463001207332127,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-6",
+          "kind": "paraphrase",
+          "text": "I do not want to reveal my precise whereabouts",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [],
+          "ms": 0.019052999050472863,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-7",
+          "kind": "paraphrase",
+          "text": "Pick up where the sound stopped yesterday",
+          "relevant": [
+            "resume-en",
+            "resume-de"
+          ],
+          "hits": [],
+          "ms": 0.01416300074197352,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-8",
+          "kind": "paraphrase",
+          "text": "Don't spend my cellular allowance on audio files",
+          "relevant": [
+            "wifi-en"
+          ],
+          "hits": [],
+          "ms": 0.01462399995943997,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "negation-1",
+          "kind": "negation",
+          "text": "I want to turn reminders off",
+          "relevant": [
+            "silent-en"
+          ],
+          "hits": [],
+          "ms": 0.01836299998103641,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "negation-2",
+          "kind": "negation",
+          "text": "I want to turn reminders on",
+          "relevant": [
+            "notify-en"
+          ],
+          "hits": [],
+          "ms": 0.0428059993282659,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "de-1",
+          "kind": "multilingual",
+          "text": "Wie kann ich ohne Netz hören?",
+          "relevant": [
+            "offline-de",
+            "offline-en",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [],
+          "ms": 0.020899000446661375,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "ur-1",
+          "kind": "multilingual",
+          "text": "انٹرنیٹ کے بغیر کیسے سنوں؟",
+          "relevant": [
+            "offline-ur",
+            "offline-en",
+            "offline-de",
+            "offline-ar"
+          ],
+          "hits": [],
+          "ms": 0.022010999600752257,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "ur-2",
+          "kind": "multilingual",
+          "text": "حروف بہت چھوٹے ہیں",
+          "relevant": [
+            "fontsize-ur",
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "hits": [],
+          "ms": 0.014659999578725547,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "ar-1",
+          "kind": "multilingual",
+          "text": "كيف أستمع دون إنترنت؟",
+          "relevant": [
+            "offline-ar",
+            "offline-en",
+            "offline-de",
+            "offline-ur"
+          ],
+          "hits": [],
+          "ms": 0.11659899973892607,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "cross-1",
+          "kind": "cross_language",
+          "text": "Make the writing bigger",
+          "relevant": [
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "exclude_language": "en",
+          "hits": [],
+          "ms": 0.009142000635620207,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "cross-2",
+          "kind": "cross_language",
+          "text": "Resume from the previous spot",
+          "relevant": [
+            "resume-de"
+          ],
+          "exclude_language": "en",
+          "hits": [],
+          "ms": 0.008586999683757313,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-1",
+          "kind": "absent",
+          "text": "Where can I buy train tickets?",
+          "relevant": [],
+          "hits": [],
+          "ms": 0.014767998436582275,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-2",
+          "kind": "absent",
+          "text": "What is the temperature on Mars?",
+          "relevant": [],
+          "hits": [],
+          "ms": 0.014081999324844219,
+          "first_relevant_rank": null
+        }
+      ],
+      "live_process_tree": {
+        "processes": [
+          {
+            "pid": 191395,
+            "name": "python",
+            "rss_mib": 20.25390625,
+            "high_water_mib": 20.25390625
+          }
+        ],
+        "resident_total_mib": 20.25390625
+      }
+    },
+    "sqlite_fts5": {
+      "engine": "sqlite_fts5",
+      "date": "2026-10-25",
+      "details": {
+        "sqlite": "3.53.1",
+        "tokenizer": "unicode61 remove_diacritics 2",
+        "terms": "OR",
+        "ranking": "BM25"
+      },
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "summary": {
+        "all_positive": {
+          "count": 23,
+          "hit_at_1": 13,
+          "hit_at_3": 15,
+          "mrr_at_3": 0.6014492753623188
+        },
+        "accent": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "cross_language": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        },
+        "literal": {
+          "count": 3,
+          "hit_at_1": 3,
+          "hit_at_3": 3,
+          "mrr_at_3": 1.0
+        },
+        "multilingual": {
+          "count": 4,
+          "hit_at_1": 4,
+          "hit_at_3": 4,
+          "mrr_at_3": 1.0
+        },
+        "negation": {
+          "count": 2,
+          "hit_at_1": 1,
+          "hit_at_3": 2,
+          "mrr_at_3": 0.75
+        },
+        "paraphrase": {
+          "count": 8,
+          "hit_at_1": 3,
+          "hit_at_3": 4,
+          "mrr_at_3": 0.4166666666666667
+        },
+        "typo": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        }
+      },
+      "median_ms": 0.024404000214417465,
+      "max_ms": 0.18275000002176967,
+      "peak_process_rss_mib": 32.8203125,
+      "absent_with_results": 1,
+      "source_fidelity": "all returned text equals fixture text exactly",
+      "queries": [
+        {
+          "id": "exact-1",
+          "kind": "literal",
+          "text": "sleep timer",
+          "relevant": [
+            "timer-en"
+          ],
+          "hits": [
+            {
+              "id": "timer-en"
+            }
+          ],
+          "ms": 0.18275000002176967,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-2",
+          "kind": "literal",
+          "text": "bookmarks",
+          "relevant": [
+            "bookmark-en",
+            "remove-en"
+          ],
+          "hits": [
+            {
+              "id": "remove-en"
+            }
+          ],
+          "ms": 0.02458199924149085,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-3",
+          "kind": "literal",
+          "text": "GPS coordinates",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "location-en"
+            }
+          ],
+          "ms": 0.01752900061546825,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-1",
+          "kind": "accent",
+          "text": "Cafe",
+          "relevant": [
+            "cafe-de"
+          ],
+          "hits": [
+            {
+              "id": "cafe-de"
+            }
+          ],
+          "ms": 0.012176999007351696,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-2",
+          "kind": "accent",
+          "text": "Losche",
+          "relevant": [
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-de"
+            }
+          ],
+          "ms": 0.010157000360777602,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-1",
+          "kind": "typo",
+          "text": "notifcations",
+          "relevant": [
+            "notify-en",
+            "silent-en"
+          ],
+          "hits": [],
+          "ms": 0.008258000889327377,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "typo-2",
+          "kind": "typo",
+          "text": "downlaod",
+          "relevant": [
+            "offline-en",
+            "remove-en",
+            "wifi-en"
+          ],
+          "hits": [],
+          "ms": 0.00668099892209284,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-1",
+          "kind": "paraphrase",
+          "text": "I want to listen on an airplane with no network",
+          "relevant": [
+            "offline-en",
+            "offline-de",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-en"
+            },
+            {
+              "id": "remove-en"
+            },
+            {
+              "id": "resume-de"
+            }
+          ],
+          "ms": 0.044251999497646466,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-2",
+          "kind": "paraphrase",
+          "text": "My phone is running out of space",
+          "relevant": [
+            "remove-en",
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "timer-en"
+            },
+            {
+              "id": "contrast-en"
+            }
+          ],
+          "ms": 0.024404000214417465,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-3",
+          "kind": "paraphrase",
+          "text": "The letters are too small for me",
+          "relevant": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-en"
+            },
+            {
+              "id": "brightness-en"
+            },
+            {
+              "id": "voice-en"
+            }
+          ],
+          "ms": 0.028989999918849207,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-4",
+          "kind": "paraphrase",
+          "text": "Keep playing this part again and again",
+          "relevant": [
+            "repeat-en"
+          ],
+          "hits": [],
+          "ms": 0.01298300048802048,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-5",
+          "kind": "paraphrase",
+          "text": "Stop the sound automatically when I fall asleep",
+          "relevant": [
+            "timer-en",
+            "timer-ur"
+          ],
+          "hits": [
+            {
+              "id": "timer-en"
+            },
+            {
+              "id": "fontsize-en"
+            },
+            {
+              "id": "resume-en"
+            }
+          ],
+          "ms": 0.029660999643965624,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-6",
+          "kind": "paraphrase",
+          "text": "I do not want to reveal my precise whereabouts",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "wifi-en"
+            },
+            {
+              "id": "bookmark-en"
+            },
+            {
+              "id": "fontsize-en"
+            }
+          ],
+          "ms": 0.03136799932690337,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-7",
+          "kind": "paraphrase",
+          "text": "Pick up where the sound stopped yesterday",
+          "relevant": [
+            "resume-en",
+            "resume-de"
+          ],
+          "hits": [
+            {
+              "id": "timer-en"
+            },
+            {
+              "id": "fontsize-en"
+            },
+            {
+              "id": "resume-en"
+            }
+          ],
+          "ms": 0.024467999537591822,
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "semantic-8",
+          "kind": "paraphrase",
+          "text": "Don't spend my cellular allowance on audio files",
+          "relevant": [
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "remove-en"
+            },
+            {
+              "id": "offline-en"
+            },
+            {
+              "id": "repeat-en"
+            }
+          ],
+          "ms": 0.026857000193558633,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "negation-1",
+          "kind": "negation",
+          "text": "I want to turn reminders off",
+          "relevant": [
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en"
+            },
+            {
+              "id": "silent-en"
+            },
+            {
+              "id": "wifi-en"
+            }
+          ],
+          "ms": 0.02687900087039452,
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "negation-2",
+          "kind": "negation",
+          "text": "I want to turn reminders on",
+          "relevant": [
+            "notify-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en"
+            },
+            {
+              "id": "remove-en"
+            },
+            {
+              "id": "silent-en"
+            }
+          ],
+          "ms": 0.024418999601039104,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "de-1",
+          "kind": "multilingual",
+          "text": "Wie kann ich ohne Netz hören?",
+          "relevant": [
+            "offline-de",
+            "offline-en",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-de"
+            },
+            {
+              "id": "resume-de"
+            }
+          ],
+          "ms": 0.021525998818106018,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-1",
+          "kind": "multilingual",
+          "text": "انٹرنیٹ کے بغیر کیسے سنوں؟",
+          "relevant": [
+            "offline-ur",
+            "offline-en",
+            "offline-de",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur"
+            },
+            {
+              "id": "fontsize-ur"
+            },
+            {
+              "id": "timer-ur"
+            }
+          ],
+          "ms": 0.027316000341670588,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-2",
+          "kind": "multilingual",
+          "text": "حروف بہت چھوٹے ہیں",
+          "relevant": [
+            "fontsize-ur",
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ur"
+            }
+          ],
+          "ms": 0.016955998944467865,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ar-1",
+          "kind": "multilingual",
+          "text": "كيف أستمع دون إنترنت؟",
+          "relevant": [
+            "offline-ar",
+            "offline-en",
+            "offline-de",
+            "offline-ur"
+          ],
+          "hits": [
+            {
+              "id": "offline-ar"
+            }
+          ],
+          "ms": 0.016661999325151555,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "cross-1",
+          "kind": "cross_language",
+          "text": "Make the writing bigger",
+          "relevant": [
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "exclude_language": "en",
+          "hits": [],
+          "ms": 0.023757000235491432,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "cross-2",
+          "kind": "cross_language",
+          "text": "Resume from the previous spot",
+          "relevant": [
+            "resume-de"
+          ],
+          "exclude_language": "en",
+          "hits": [],
+          "ms": 0.02524800038372632,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-1",
+          "kind": "absent",
+          "text": "Where can I buy train tickets?",
+          "relevant": [],
+          "hits": [],
+          "ms": 0.012758999218931422,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-2",
+          "kind": "absent",
+          "text": "What is the temperature on Mars?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "remove-en"
+            },
+            {
+              "id": "timer-en"
+            },
+            {
+              "id": "fontsize-en"
+            }
+          ],
+          "ms": 0.023923999833641574,
+          "first_relevant_rank": null
+        }
+      ],
+      "live_process_tree": {
+        "processes": [
+          {
+            "pid": 191395,
+            "name": "python",
+            "rss_mib": 20.25390625,
+            "high_water_mib": 20.25390625
+          }
+        ],
+        "resident_total_mib": 20.25390625
+      }
+    },
+    "e5_direct": {
+      "engine": "e5_direct",
+      "date": "2026-10-25",
+      "details": {
+        "onnxruntime": "1.30.0",
+        "model": "intfloat/multilingual-e5-small",
+        "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "dimension": 384,
+        "prefixes": [
+          "query: ",
+          "passage: "
+        ],
+        "pooling": "masked mean; unit L2",
+        "load_ms": 810.0749099994573,
+        "ingest_ms": 293.6854529998527,
+        "timing_scope": "query tokenization + CPU encoding + exact cosine scan"
+      },
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "summary": {
+        "all_positive": {
+          "count": 23,
+          "hit_at_1": 19,
+          "hit_at_3": 20,
+          "mrr_at_3": 0.8405797101449275
+        },
+        "accent": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "cross_language": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "literal": {
+          "count": 3,
+          "hit_at_1": 3,
+          "hit_at_3": 3,
+          "mrr_at_3": 1.0
+        },
+        "multilingual": {
+          "count": 4,
+          "hit_at_1": 4,
+          "hit_at_3": 4,
+          "mrr_at_3": 1.0
+        },
+        "negation": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "paraphrase": {
+          "count": 8,
+          "hit_at_1": 5,
+          "hit_at_3": 5,
+          "mrr_at_3": 0.625
+        },
+        "typo": {
+          "count": 2,
+          "hit_at_1": 1,
+          "hit_at_3": 2,
+          "mrr_at_3": 0.6666666666666666
+        }
+      },
+      "median_ms": 7.522071000494179,
+      "max_ms": 10.166282001591753,
+      "peak_process_rss_mib": 890.5234375,
+      "absent_with_results": 2,
+      "source_fidelity": "all returned text equals fixture text exactly",
+      "queries": [
+        {
+          "id": "exact-1",
+          "kind": "literal",
+          "text": "sleep timer",
+          "relevant": [
+            "timer-en"
+          ],
+          "hits": [
+            {
+              "id": "timer-en",
+              "score": 0.8562831847771727
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8142444469489594
+            },
+            {
+              "id": "notify-en",
+              "score": 0.8016762054240406
+            }
+          ],
+          "ms": 7.5442779998411424,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-2",
+          "kind": "literal",
+          "text": "bookmarks",
+          "relevant": [
+            "bookmark-en",
+            "remove-en"
+          ],
+          "hits": [
+            {
+              "id": "bookmark-en",
+              "score": 0.849782697150713
+            },
+            {
+              "id": "remove-en",
+              "score": 0.8481928678116464
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.808021868156269
+            }
+          ],
+          "ms": 7.010015000560088,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-3",
+          "kind": "literal",
+          "text": "GPS coordinates",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "location-en",
+              "score": 0.8639517076530409
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8095409543928275
+            },
+            {
+              "id": "remove-en",
+              "score": 0.7915628818150205
+            }
+          ],
+          "ms": 7.9017279986146605,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-1",
+          "kind": "accent",
+          "text": "Cafe",
+          "relevant": [
+            "cafe-de"
+          ],
+          "hits": [
+            {
+              "id": "cafe-de",
+              "score": 0.8129455233076341
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.801017223882164
+            },
+            {
+              "id": "notify-en",
+              "score": 0.7980520205359655
+            }
+          ],
+          "ms": 5.6405859995720675,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-2",
+          "kind": "accent",
+          "text": "Losche",
+          "relevant": [
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-de",
+              "score": 0.7903627000272617
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.7655980255678168
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.7638792508963461
+            }
+          ],
+          "ms": 7.090094000886893,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-1",
+          "kind": "typo",
+          "text": "notifcations",
+          "relevant": [
+            "notify-en",
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en",
+              "score": 0.8299749426388434
+            },
+            {
+              "id": "silent-en",
+              "score": 0.8104764773016786
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.7965483080515825
+            }
+          ],
+          "ms": 7.099857999492087,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-2",
+          "kind": "typo",
+          "text": "downlaod",
+          "relevant": [
+            "offline-en",
+            "remove-en",
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-de",
+              "score": 0.7859088414157568
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.7794447164701671
+            },
+            {
+              "id": "remove-en",
+              "score": 0.774067910419554
+            }
+          ],
+          "ms": 7.066457999826525,
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "semantic-1",
+          "kind": "paraphrase",
+          "text": "I want to listen on an airplane with no network",
+          "relevant": [
+            "offline-en",
+            "offline-de",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.9012273547390466
+            },
+            {
+              "id": "offline-en",
+              "score": 0.8768060053203932
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.8645895465304665
+            }
+          ],
+          "ms": 9.584409999661148,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-2",
+          "kind": "paraphrase",
+          "text": "My phone is running out of space",
+          "relevant": [
+            "remove-en",
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.824898806430516
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.8206905487409241
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8170203915061718
+            }
+          ],
+          "ms": 8.180360000551445,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-3",
+          "kind": "paraphrase",
+          "text": "The letters are too small for me",
+          "relevant": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.8448023056009821
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.8273221268920071
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.8234380358732861
+            }
+          ],
+          "ms": 7.619244001034531,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-4",
+          "kind": "paraphrase",
+          "text": "Keep playing this part again and again",
+          "relevant": [
+            "repeat-en"
+          ],
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.8478202841599252
+            },
+            {
+              "id": "resume-en",
+              "score": 0.8380476073030715
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8282400649964204
+            }
+          ],
+          "ms": 8.739201000935282,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-5",
+          "kind": "paraphrase",
+          "text": "Stop the sound automatically when I fall asleep",
+          "relevant": [
+            "timer-en",
+            "timer-ur"
+          ],
+          "hits": [
+            {
+              "id": "timer-ur",
+              "score": 0.8723019598516613
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.85531034290743
+            },
+            {
+              "id": "resume-de",
+              "score": 0.8408111704445091
+            }
+          ],
+          "ms": 9.124852000240935,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-6",
+          "kind": "paraphrase",
+          "text": "I do not want to reveal my precise whereabouts",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.8122047565111523
+            },
+            {
+              "id": "resume-de",
+              "score": 0.8064836576157635
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.7966454991323948
+            }
+          ],
+          "ms": 10.166282001591753,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-7",
+          "kind": "paraphrase",
+          "text": "Pick up where the sound stopped yesterday",
+          "relevant": [
+            "resume-en",
+            "resume-de"
+          ],
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.8669548634993052
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8508669230653305
+            },
+            {
+              "id": "resume-en",
+              "score": 0.8445026818818883
+            }
+          ],
+          "ms": 7.522190000599949,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-8",
+          "kind": "paraphrase",
+          "text": "Don't spend my cellular allowance on audio files",
+          "relevant": [
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.8712733000609562
+            },
+            {
+              "id": "remove-en",
+              "score": 0.8622772108926303
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.8480057386836493
+            }
+          ],
+          "ms": 9.690960998341325,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "negation-1",
+          "kind": "negation",
+          "text": "I want to turn reminders off",
+          "relevant": [
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "silent-en",
+              "score": 0.8574678065443608
+            },
+            {
+              "id": "notify-en",
+              "score": 0.8386133712744486
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8359080289073844
+            }
+          ],
+          "ms": 7.203482000477379,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "negation-2",
+          "kind": "negation",
+          "text": "I want to turn reminders on",
+          "relevant": [
+            "notify-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en",
+              "score": 0.8507539178528535
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8381559371974467
+            },
+            {
+              "id": "resume-de",
+              "score": 0.8360219569332712
+            }
+          ],
+          "ms": 7.522071000494179,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "de-1",
+          "kind": "multilingual",
+          "text": "Wie kann ich ohne Netz hören?",
+          "relevant": [
+            "offline-de",
+            "offline-en",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-de",
+              "score": 0.867952625281954
+            },
+            {
+              "id": "offline-en",
+              "score": 0.8373973104335504
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.8251617135154568
+            }
+          ],
+          "ms": 7.030073000350967,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-1",
+          "kind": "multilingual",
+          "text": "انٹرنیٹ کے بغیر کیسے سنوں؟",
+          "relevant": [
+            "offline-ur",
+            "offline-en",
+            "offline-de",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.8989447577930677
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.88206316716541
+            },
+            {
+              "id": "offline-en",
+              "score": 0.8763415079531078
+            }
+          ],
+          "ms": 7.737223999356502,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-2",
+          "kind": "multilingual",
+          "text": "حروف بہت چھوٹے ہیں",
+          "relevant": [
+            "fontsize-ur",
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ar",
+              "score": 0.8728527559070574
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8645986937427911
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.8503630148451096
+            }
+          ],
+          "ms": 6.365481000102591,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ar-1",
+          "kind": "multilingual",
+          "text": "كيف أستمع دون إنترنت؟",
+          "relevant": [
+            "offline-ar",
+            "offline-en",
+            "offline-de",
+            "offline-ur"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.8853987517440176
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.857857450197229
+            },
+            {
+              "id": "offline-en",
+              "score": 0.8284595353621341
+            }
+          ],
+          "ms": 8.66552599836723,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "cross-1",
+          "kind": "cross_language",
+          "text": "Make the writing bigger",
+          "relevant": [
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.8838332432657494
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.8578710177527133
+            },
+            {
+              "id": "fontsize-ar",
+              "score": 0.8522805551300094
+            }
+          ],
+          "ms": 6.327688000965281,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "cross-2",
+          "kind": "cross_language",
+          "text": "Resume from the previous spot",
+          "relevant": [
+            "resume-de"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.8582963776407655
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8150672638714787
+            },
+            {
+              "id": "remove-de",
+              "score": 0.809318280356311
+            }
+          ],
+          "ms": 6.787469999835594,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "absent-1",
+          "kind": "absent",
+          "text": "Where can I buy train tickets?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "location-en",
+              "score": 0.7821591576161989
+            },
+            {
+              "id": "remove-en",
+              "score": 0.7777283803434283
+            },
+            {
+              "id": "offline-en",
+              "score": 0.7741370891692766
+            }
+          ],
+          "ms": 7.392771998638636,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-2",
+          "kind": "absent",
+          "text": "What is the temperature on Mars?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.7566294748072082
+            },
+            {
+              "id": "location-en",
+              "score": 0.7528623255998089
+            },
+            {
+              "id": "fontsize-ar",
+              "score": 0.7424448446455274
+            }
+          ],
+          "ms": 6.815300999733154,
+          "first_relevant_rank": null
+        }
+      ],
+      "live_process_tree": {
+        "processes": [
+          {
+            "pid": 191399,
+            "name": "python",
+            "rss_mib": 810.984375,
+            "high_water_mib": 890.5234375
+          }
+        ],
+        "resident_total_mib": 810.984375
+      }
+    },
+    "hindsight": {
+      "engine": "hindsight",
+      "date": "2026-10-25",
+      "details": {
+        "bank": "tatmain-synthetic-search-20261025",
+        "api": "0.10.2",
+        "llm": "none",
+        "extraction": "chunks",
+        "embedding": "multilingual-e5-small ONNX",
+        "reranker": "ms-marco-TinyBERT-L-2-v2",
+        "ingest_ms": 69.25102800050809,
+        "timing_scope": "loopback API including embedding, retrieval and reranking; warm service"
+      },
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "summary": {
+        "all_positive": {
+          "count": 23,
+          "hit_at_1": 13,
+          "hit_at_3": 16,
+          "mrr_at_3": 0.6231884057971014
+        },
+        "accent": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "cross_language": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        },
+        "literal": {
+          "count": 3,
+          "hit_at_1": 3,
+          "hit_at_3": 3,
+          "mrr_at_3": 1.0
+        },
+        "multilingual": {
+          "count": 4,
+          "hit_at_1": 3,
+          "hit_at_3": 4,
+          "mrr_at_3": 0.8333333333333334
+        },
+        "negation": {
+          "count": 2,
+          "hit_at_1": 1,
+          "hit_at_3": 2,
+          "mrr_at_3": 0.75
+        },
+        "paraphrase": {
+          "count": 8,
+          "hit_at_1": 4,
+          "hit_at_3": 5,
+          "mrr_at_3": 0.5625
+        },
+        "typo": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        }
+      },
+      "median_ms": 75.84321699869179,
+      "max_ms": 156.23497500018857,
+      "peak_process_rss_mib": 32.83984375,
+      "absent_with_results": 2,
+      "source_fidelity": "all returned text equals fixture text exactly",
+      "queries": [
+        {
+          "id": "exact-1",
+          "kind": "literal",
+          "text": "sleep timer",
+          "relevant": [
+            "timer-en"
+          ],
+          "hits": [
+            {
+              "id": "timer-en"
+            },
+            {
+              "id": "brightness-en"
+            },
+            {
+              "id": "fontsize-de"
+            }
+          ],
+          "ms": 53.75139099851367,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-2",
+          "kind": "literal",
+          "text": "bookmarks",
+          "relevant": [
+            "bookmark-en",
+            "remove-en"
+          ],
+          "hits": [
+            {
+              "id": "remove-en"
+            },
+            {
+              "id": "bookmark-en"
+            },
+            {
+              "id": "remove-de"
+            }
+          ],
+          "ms": 130.6400539997412,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-3",
+          "kind": "literal",
+          "text": "GPS coordinates",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "location-en"
+            },
+            {
+              "id": "offline-ar"
+            },
+            {
+              "id": "offline-ur"
+            }
+          ],
+          "ms": 109.58543000015197,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-1",
+          "kind": "accent",
+          "text": "Cafe",
+          "relevant": [
+            "cafe-de"
+          ],
+          "hits": [
+            {
+              "id": "cafe-de"
+            },
+            {
+              "id": "remove-de"
+            },
+            {
+              "id": "offline-ar"
+            }
+          ],
+          "ms": 27.15945899944927,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-2",
+          "kind": "accent",
+          "text": "Losche",
+          "relevant": [
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-de"
+            },
+            {
+              "id": "offline-ar"
+            },
+            {
+              "id": "fontsize-ar"
+            }
+          ],
+          "ms": 29.43680200041854,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-1",
+          "kind": "typo",
+          "text": "notifcations",
+          "relevant": [
+            "notify-en",
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-ar"
+            },
+            {
+              "id": "fontsize-ar"
+            },
+            {
+              "id": "timer-ur"
+            }
+          ],
+          "ms": 44.85272900092241,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "typo-2",
+          "kind": "typo",
+          "text": "downlaod",
+          "relevant": [
+            "offline-en",
+            "remove-en",
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-de"
+            },
+            {
+              "id": "remove-de"
+            },
+            {
+              "id": "offline-ar"
+            }
+          ],
+          "ms": 30.386940999960643,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-1",
+          "kind": "paraphrase",
+          "text": "I want to listen on an airplane with no network",
+          "relevant": [
+            "offline-en",
+            "offline-de",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-en"
+            },
+            {
+              "id": "resume-en"
+            },
+            {
+              "id": "repeat-en"
+            }
+          ],
+          "ms": 48.55579800096166,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-2",
+          "kind": "paraphrase",
+          "text": "My phone is running out of space",
+          "relevant": [
+            "remove-en",
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "contrast-en"
+            },
+            {
+              "id": "remove-de"
+            },
+            {
+              "id": "offline-ar"
+            }
+          ],
+          "ms": 55.19942099999753,
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "semantic-3",
+          "kind": "paraphrase",
+          "text": "The letters are too small for me",
+          "relevant": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-en"
+            },
+            {
+              "id": "remove-de"
+            },
+            {
+              "id": "offline-ar"
+            }
+          ],
+          "ms": 53.63141300040297,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-4",
+          "kind": "paraphrase",
+          "text": "Keep playing this part again and again",
+          "relevant": [
+            "repeat-en"
+          ],
+          "hits": [
+            {
+              "id": "resume-en"
+            },
+            {
+              "id": "remove-en"
+            },
+            {
+              "id": "bookmark-en"
+            }
+          ],
+          "ms": 82.21988399964175,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-5",
+          "kind": "paraphrase",
+          "text": "Stop the sound automatically when I fall asleep",
+          "relevant": [
+            "timer-en",
+            "timer-ur"
+          ],
+          "hits": [
+            {
+              "id": "timer-en"
+            },
+            {
+              "id": "resume-en"
+            },
+            {
+              "id": "repeat-en"
+            }
+          ],
+          "ms": 88.6162749993673,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-6",
+          "kind": "paraphrase",
+          "text": "I do not want to reveal my precise whereabouts",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-ar"
+            },
+            {
+              "id": "timer-ur"
+            },
+            {
+              "id": "resume-en"
+            }
+          ],
+          "ms": 95.39835599935031,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-7",
+          "kind": "paraphrase",
+          "text": "Pick up where the sound stopped yesterday",
+          "relevant": [
+            "resume-en",
+            "resume-de"
+          ],
+          "hits": [
+            {
+              "id": "resume-en"
+            },
+            {
+              "id": "repeat-en"
+            },
+            {
+              "id": "timer-en"
+            }
+          ],
+          "ms": 88.480360000176,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-8",
+          "kind": "paraphrase",
+          "text": "Don't spend my cellular allowance on audio files",
+          "relevant": [
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "remove-en"
+            },
+            {
+              "id": "offline-en"
+            },
+            {
+              "id": "offline-de"
+            }
+          ],
+          "ms": 156.23497500018857,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "negation-1",
+          "kind": "negation",
+          "text": "I want to turn reminders off",
+          "relevant": [
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en"
+            },
+            {
+              "id": "silent-en"
+            },
+            {
+              "id": "brightness-en"
+            }
+          ],
+          "ms": 108.59968899967498,
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "negation-2",
+          "kind": "negation",
+          "text": "I want to turn reminders on",
+          "relevant": [
+            "notify-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en"
+            },
+            {
+              "id": "silent-en"
+            },
+            {
+              "id": "brightness-en"
+            }
+          ],
+          "ms": 66.00528700073482,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "de-1",
+          "kind": "multilingual",
+          "text": "Wie kann ich ohne Netz hören?",
+          "relevant": [
+            "offline-de",
+            "offline-en",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-de"
+            },
+            {
+              "id": "resume-de"
+            },
+            {
+              "id": "wifi-en"
+            }
+          ],
+          "ms": 68.85216400041827,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-1",
+          "kind": "multilingual",
+          "text": "انٹرنیٹ کے بغیر کیسے سنوں؟",
+          "relevant": [
+            "offline-ur",
+            "offline-en",
+            "offline-de",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur"
+            },
+            {
+              "id": "timer-ur"
+            },
+            {
+              "id": "fontsize-ur"
+            }
+          ],
+          "ms": 97.52368899899011,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-2",
+          "kind": "multilingual",
+          "text": "حروف بہت چھوٹے ہیں",
+          "relevant": [
+            "fontsize-ur",
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur"
+            },
+            {
+              "id": "timer-ur"
+            },
+            {
+              "id": "fontsize-ur"
+            }
+          ],
+          "ms": 96.55234300043958,
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "ar-1",
+          "kind": "multilingual",
+          "text": "كيف أستمع دون إنترنت؟",
+          "relevant": [
+            "offline-ar",
+            "offline-en",
+            "offline-de",
+            "offline-ur"
+          ],
+          "hits": [
+            {
+              "id": "offline-ar"
+            },
+            {
+              "id": "fontsize-ar"
+            },
+            {
+              "id": "timer-ur"
+            }
+          ],
+          "ms": 104.41518799962068,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "cross-1",
+          "kind": "cross_language",
+          "text": "Make the writing bigger",
+          "relevant": [
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "remove-de"
+            },
+            {
+              "id": "offline-ar"
+            },
+            {
+              "id": "offline-ur"
+            }
+          ],
+          "ms": 75.84321699869179,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "cross-2",
+          "kind": "cross_language",
+          "text": "Resume from the previous spot",
+          "relevant": [
+            "resume-de"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "remove-de"
+            },
+            {
+              "id": "fontsize-de"
+            },
+            {
+              "id": "offline-ar"
+            }
+          ],
+          "ms": 74.50438699925144,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-1",
+          "kind": "absent",
+          "text": "Where can I buy train tickets?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "remove-de"
+            },
+            {
+              "id": "offline-ar"
+            },
+            {
+              "id": "fontsize-de"
+            }
+          ],
+          "ms": 101.10832000100345,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-2",
+          "kind": "absent",
+          "text": "What is the temperature on Mars?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "offline-ar"
+            },
+            {
+              "id": "fontsize-de"
+            },
+            {
+              "id": "remove-de"
+            }
+          ],
+          "ms": 68.94053199903283,
+          "first_relevant_rank": null
+        }
+      ],
+      "live_process_tree": {
+        "processes": [
+          {
+            "pid": 191468,
+            "name": "python",
+            "rss_mib": 22.4296875,
+            "high_water_mib": 22.4296875
+          }
+        ],
+        "resident_total_mib": 22.4296875
+      }
+    },
+    "needle": {
+      "engine": "needle",
+      "date": "2026-10-25",
+      "details": {
+        "package": "3.2.8",
+        "engine": "3.3.3",
+        "hub_revision": "d6c7d6a2e9655505e0f8e23339356dd1705900eb",
+        "dimension": 3072,
+        "load_ms": 173.21992100005446,
+        "ingest_ms": 3156.288995000068,
+        "telemetry": "disabled",
+        "timing_scope": "embedding worker IPC + CPU encoding + Python exact cosine scan"
+      },
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "summary": {
+        "all_positive": {
+          "count": 23,
+          "hit_at_1": 11,
+          "hit_at_3": 16,
+          "mrr_at_3": 0.572463768115942
+        },
+        "accent": {
+          "count": 2,
+          "hit_at_1": 1,
+          "hit_at_3": 2,
+          "mrr_at_3": 0.75
+        },
+        "cross_language": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        },
+        "literal": {
+          "count": 3,
+          "hit_at_1": 3,
+          "hit_at_3": 3,
+          "mrr_at_3": 1.0
+        },
+        "multilingual": {
+          "count": 4,
+          "hit_at_1": 2,
+          "hit_at_3": 4,
+          "mrr_at_3": 0.7083333333333334
+        },
+        "negation": {
+          "count": 2,
+          "hit_at_1": 1,
+          "hit_at_3": 2,
+          "mrr_at_3": 0.6666666666666666
+        },
+        "paraphrase": {
+          "count": 8,
+          "hit_at_1": 4,
+          "hit_at_3": 5,
+          "mrr_at_3": 0.5625
+        },
+        "typo": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        }
+      },
+      "median_ms": 45.70018199956394,
+      "max_ms": 207.66423500026576,
+      "peak_process_rss_mib": 68.515625,
+      "absent_with_results": 2,
+      "source_fidelity": "all returned text equals fixture text exactly",
+      "queries": [
+        {
+          "id": "exact-1",
+          "kind": "literal",
+          "text": "sleep timer",
+          "relevant": [
+            "timer-en"
+          ],
+          "hits": [
+            {
+              "id": "timer-en",
+              "score": 0.9394576664672113
+            },
+            {
+              "id": "brightness-en",
+              "score": 0.9199443859744355
+            },
+            {
+              "id": "bookmark-en",
+              "score": 0.9149761030830855
+            }
+          ],
+          "ms": 19.931086999349645,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-2",
+          "kind": "literal",
+          "text": "bookmarks",
+          "relevant": [
+            "bookmark-en",
+            "remove-en"
+          ],
+          "hits": [
+            {
+              "id": "bookmark-en",
+              "score": 0.9189662067179308
+            },
+            {
+              "id": "cafe-de",
+              "score": 0.9080742658821377
+            },
+            {
+              "id": "remove-en",
+              "score": 0.9074055758921112
+            }
+          ],
+          "ms": 41.51662200092687,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-3",
+          "kind": "literal",
+          "text": "GPS coordinates",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "location-en",
+              "score": 0.9325738777098597
+            },
+            {
+              "id": "cafe-de",
+              "score": 0.9230502192621175
+            },
+            {
+              "id": "voice-en",
+              "score": 0.9094530005367097
+            }
+          ],
+          "ms": 34.50498200072616,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-1",
+          "kind": "accent",
+          "text": "Cafe",
+          "relevant": [
+            "cafe-de"
+          ],
+          "hits": [
+            {
+              "id": "cafe-de",
+              "score": 0.9275319974176764
+            },
+            {
+              "id": "brightness-en",
+              "score": 0.9232607568557648
+            },
+            {
+              "id": "timer-en",
+              "score": 0.9176836070976487
+            }
+          ],
+          "ms": 27.192317000299226,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-2",
+          "kind": "accent",
+          "text": "Losche",
+          "relevant": [
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "cafe-de",
+              "score": 0.9419278888378141
+            },
+            {
+              "id": "remove-de",
+              "score": 0.9334921316871949
+            },
+            {
+              "id": "offline-de",
+              "score": 0.9231582904034001
+            }
+          ],
+          "ms": 39.69579299882753,
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "typo-1",
+          "kind": "typo",
+          "text": "notifcations",
+          "relevant": [
+            "notify-en",
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "brightness-en",
+              "score": 0.924574323860592
+            },
+            {
+              "id": "timer-en",
+              "score": 0.9212926486950634
+            },
+            {
+              "id": "cafe-de",
+              "score": 0.921086101352186
+            }
+          ],
+          "ms": 18.996542001332273,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "typo-2",
+          "kind": "typo",
+          "text": "downlaod",
+          "relevant": [
+            "offline-en",
+            "remove-en",
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "cafe-de",
+              "score": 0.9182108935452185
+            },
+            {
+              "id": "offline-de",
+              "score": 0.9159222627718243
+            },
+            {
+              "id": "brightness-en",
+              "score": 0.909366177211429
+            }
+          ],
+          "ms": 47.50755299937737,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-1",
+          "kind": "paraphrase",
+          "text": "I want to listen on an airplane with no network",
+          "relevant": [
+            "offline-en",
+            "offline-de",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-en",
+              "score": 0.952422820052899
+            },
+            {
+              "id": "voice-en",
+              "score": 0.9505805195589737
+            },
+            {
+              "id": "location-en",
+              "score": 0.9478666977778613
+            }
+          ],
+          "ms": 45.70018199956394,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-2",
+          "kind": "paraphrase",
+          "text": "My phone is running out of space",
+          "relevant": [
+            "remove-en",
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.9418616946688081
+            },
+            {
+              "id": "offline-en",
+              "score": 0.9412603074799165
+            },
+            {
+              "id": "location-en",
+              "score": 0.9374830495157759
+            }
+          ],
+          "ms": 45.10419699909107,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-3",
+          "kind": "paraphrase",
+          "text": "The letters are too small for me",
+          "relevant": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-en",
+              "score": 0.9506822536080808
+            },
+            {
+              "id": "timer-en",
+              "score": 0.9450076095098199
+            },
+            {
+              "id": "brightness-en",
+              "score": 0.9438247406596744
+            }
+          ],
+          "ms": 50.18470499999239,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-4",
+          "kind": "paraphrase",
+          "text": "Keep playing this part again and again",
+          "relevant": [
+            "repeat-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-en",
+              "score": 0.9455474298262224
+            },
+            {
+              "id": "location-en",
+              "score": 0.9442240419799501
+            },
+            {
+              "id": "cafe-de",
+              "score": 0.9433115198754265
+            }
+          ],
+          "ms": 37.76578100041661,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-5",
+          "kind": "paraphrase",
+          "text": "Stop the sound automatically when I fall asleep",
+          "relevant": [
+            "timer-en",
+            "timer-ur"
+          ],
+          "hits": [
+            {
+              "id": "timer-en",
+              "score": 0.9589214250612176
+            },
+            {
+              "id": "location-en",
+              "score": 0.9434874768877156
+            },
+            {
+              "id": "bookmark-en",
+              "score": 0.9424307024072077
+            }
+          ],
+          "ms": 54.53349100025662,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-6",
+          "kind": "paraphrase",
+          "text": "I do not want to reveal my precise whereabouts",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "voice-en",
+              "score": 0.9516119078661459
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.9513104414817007
+            },
+            {
+              "id": "offline-en",
+              "score": 0.95110272334148
+            }
+          ],
+          "ms": 35.455504001220106,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-7",
+          "kind": "paraphrase",
+          "text": "Pick up where the sound stopped yesterday",
+          "relevant": [
+            "resume-en",
+            "resume-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.9479652878591601
+            },
+            {
+              "id": "timer-en",
+              "score": 0.947490209438757
+            },
+            {
+              "id": "offline-en",
+              "score": 0.9461641736223876
+            }
+          ],
+          "ms": 40.778365000733174,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-8",
+          "kind": "paraphrase",
+          "text": "Don't spend my cellular allowance on audio files",
+          "relevant": [
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-en",
+              "score": 0.9528224069666619
+            },
+            {
+              "id": "wifi-en",
+              "score": 0.9464670054746666
+            },
+            {
+              "id": "remove-en",
+              "score": 0.9463679934648753
+            }
+          ],
+          "ms": 71.9945219989313,
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "negation-1",
+          "kind": "negation",
+          "text": "I want to turn reminders off",
+          "relevant": [
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "silent-en",
+              "score": 0.9523922406399622
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.9464417627664915
+            },
+            {
+              "id": "notify-en",
+              "score": 0.9443294311347986
+            }
+          ],
+          "ms": 51.35057000006782,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "negation-2",
+          "kind": "negation",
+          "text": "I want to turn reminders on",
+          "relevant": [
+            "notify-en"
+          ],
+          "hits": [
+            {
+              "id": "silent-en",
+              "score": 0.9471304710575091
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.945301443827251
+            },
+            {
+              "id": "notify-en",
+              "score": 0.9406566036699973
+            }
+          ],
+          "ms": 32.10500299974228,
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "de-1",
+          "kind": "multilingual",
+          "text": "Wie kann ich ohne Netz hören?",
+          "relevant": [
+            "offline-de",
+            "offline-en",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-de",
+              "score": 0.9709815772380602
+            },
+            {
+              "id": "remove-de",
+              "score": 0.9650273478620642
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.9629265250826511
+            }
+          ],
+          "ms": 62.62004899872409,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-1",
+          "kind": "multilingual",
+          "text": "انٹرنیٹ کے بغیر کیسے سنوں؟",
+          "relevant": [
+            "offline-ur",
+            "offline-en",
+            "offline-de",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.9947224595212685
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.9945894721357759
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.994178753411264
+            }
+          ],
+          "ms": 103.19244200036337,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-2",
+          "kind": "multilingual",
+          "text": "حروف بہت چھوٹے ہیں",
+          "relevant": [
+            "fontsize-ur",
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "timer-ur",
+              "score": 0.9924262275390686
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.992234549409406
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9918301078355028
+            }
+          ],
+          "ms": 112.22450700006448,
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "ar-1",
+          "kind": "multilingual",
+          "text": "كيف أستمع دون إنترنت؟",
+          "relevant": [
+            "offline-ar",
+            "offline-en",
+            "offline-de",
+            "offline-ur"
+          ],
+          "hits": [
+            {
+              "id": "timer-ur",
+              "score": 0.9858686890361261
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.985249635166328
+            },
+            {
+              "id": "fontsize-ar",
+              "score": 0.9846568011496815
+            }
+          ],
+          "ms": 207.66423500026576,
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "cross-1",
+          "kind": "cross_language",
+          "text": "Make the writing bigger",
+          "relevant": [
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "cafe-de",
+              "score": 0.9206987025906799
+            },
+            {
+              "id": "offline-de",
+              "score": 0.9201766047043937
+            },
+            {
+              "id": "remove-de",
+              "score": 0.916601462168624
+            }
+          ],
+          "ms": 67.11360599911131,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "cross-2",
+          "kind": "cross_language",
+          "text": "Resume from the previous spot",
+          "relevant": [
+            "resume-de"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "offline-de",
+              "score": 0.9265360230698195
+            },
+            {
+              "id": "cafe-de",
+              "score": 0.9238432384246466
+            },
+            {
+              "id": "remove-de",
+              "score": 0.9225739314900828
+            }
+          ],
+          "ms": 75.46474599985231,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-1",
+          "kind": "absent",
+          "text": "Where can I buy train tickets?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "offline-en",
+              "score": 0.9398655968848724
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.9373282471444597
+            },
+            {
+              "id": "location-en",
+              "score": 0.9372509823858066
+            }
+          ],
+          "ms": 59.50169999960053,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-2",
+          "kind": "absent",
+          "text": "What is the temperature on Mars?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "timer-en",
+              "score": 0.9499687394184784
+            },
+            {
+              "id": "brightness-en",
+              "score": 0.9437229249776987
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.9346055101547327
+            }
+          ],
+          "ms": 42.12941100013268,
+          "first_relevant_rank": null
+        }
+      ],
+      "live_process_tree": {
+        "processes": [
+          {
+            "pid": 191500,
+            "name": "python",
+            "rss_mib": 35.375,
+            "high_water_mib": 68.515625
+          },
+          {
+            "pid": 191501,
+            "name": "python",
+            "rss_mib": 100.0390625,
+            "high_water_mib": 101.06640625
+          }
+        ],
+        "resident_total_mib": 135.4140625
+      }
+    },
+    "openviking_vector": {
+      "engine": "openviking_vector",
+      "date": "2026-10-25",
+      "details": {
+        "package": "0.5.2",
+        "scope": "embedded vector layer only; not L0/L1 generation or hierarchical find/search",
+        "embedding": "precomputed real multilingual-e5-small CPU embeddings",
+        "dimension": 384,
+        "index": "flat inner product of unit vectors",
+        "ingest_ms": 42.377284000394866,
+        "timing_scope": "vector lookup only; query embedding measured separately in e5_direct"
+      },
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "summary": {
+        "all_positive": {
+          "count": 23,
+          "hit_at_1": 19,
+          "hit_at_3": 20,
+          "mrr_at_3": 0.8405797101449275
+        },
+        "accent": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "cross_language": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "literal": {
+          "count": 3,
+          "hit_at_1": 3,
+          "hit_at_3": 3,
+          "mrr_at_3": 1.0
+        },
+        "multilingual": {
+          "count": 4,
+          "hit_at_1": 4,
+          "hit_at_3": 4,
+          "mrr_at_3": 1.0
+        },
+        "negation": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "paraphrase": {
+          "count": 8,
+          "hit_at_1": 5,
+          "hit_at_3": 5,
+          "mrr_at_3": 0.625
+        },
+        "typo": {
+          "count": 2,
+          "hit_at_1": 1,
+          "hit_at_3": 2,
+          "mrr_at_3": 0.6666666666666666
+        }
+      },
+      "median_ms": 0.10520400064706337,
+      "max_ms": 0.2292930003022775,
+      "peak_process_rss_mib": 69.625,
+      "absent_with_results": 2,
+      "source_fidelity": "all returned text equals fixture text exactly",
+      "queries": [
+        {
+          "id": "exact-1",
+          "kind": "literal",
+          "text": "sleep timer",
+          "relevant": [
+            "timer-en"
+          ],
+          "hits": [
+            {
+              "id": "timer-en",
+              "score": 0.8562831878662109
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8142445087432861
+            },
+            {
+              "id": "notify-en",
+              "score": 0.8016762733459473
+            }
+          ],
+          "ms": 0.2292930003022775,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-2",
+          "kind": "literal",
+          "text": "bookmarks",
+          "relevant": [
+            "bookmark-en",
+            "remove-en"
+          ],
+          "hits": [
+            {
+              "id": "bookmark-en",
+              "score": 0.8497827053070068
+            },
+            {
+              "id": "remove-en",
+              "score": 0.8481929302215576
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.8080219030380249
+            }
+          ],
+          "ms": 0.15272500058927108,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-3",
+          "kind": "literal",
+          "text": "GPS coordinates",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "location-en",
+              "score": 0.8639517426490784
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8095409870147705
+            },
+            {
+              "id": "remove-en",
+              "score": 0.7915628552436829
+            }
+          ],
+          "ms": 0.12444299864000641,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-1",
+          "kind": "accent",
+          "text": "Cafe",
+          "relevant": [
+            "cafe-de"
+          ],
+          "hits": [
+            {
+              "id": "cafe-de",
+              "score": 0.8129454851150513
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8010172247886658
+            },
+            {
+              "id": "notify-en",
+              "score": 0.7980520725250244
+            }
+          ],
+          "ms": 0.11817500126198865,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-2",
+          "kind": "accent",
+          "text": "Losche",
+          "relevant": [
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-de",
+              "score": 0.7903627157211304
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.7655979990959167
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.7638792395591736
+            }
+          ],
+          "ms": 0.1146240010712063,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-1",
+          "kind": "typo",
+          "text": "notifcations",
+          "relevant": [
+            "notify-en",
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en",
+              "score": 0.8299749493598938
+            },
+            {
+              "id": "silent-en",
+              "score": 0.8104764223098755
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.7965483069419861
+            }
+          ],
+          "ms": 0.11109400111308787,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-2",
+          "kind": "typo",
+          "text": "downlaod",
+          "relevant": [
+            "offline-en",
+            "remove-en",
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-de",
+              "score": 0.7859088182449341
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.779444694519043
+            },
+            {
+              "id": "remove-en",
+              "score": 0.7740679979324341
+            }
+          ],
+          "ms": 0.10629600001266226,
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "semantic-1",
+          "kind": "paraphrase",
+          "text": "I want to listen on an airplane with no network",
+          "relevant": [
+            "offline-en",
+            "offline-de",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.9012273550033569
+            },
+            {
+              "id": "offline-en",
+              "score": 0.8768059611320496
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.8645895719528198
+            }
+          ],
+          "ms": 0.10520400064706337,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-2",
+          "kind": "paraphrase",
+          "text": "My phone is running out of space",
+          "relevant": [
+            "remove-en",
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.8248988389968872
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.8206905722618103
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8170204162597656
+            }
+          ],
+          "ms": 0.10439400102768559,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-3",
+          "kind": "paraphrase",
+          "text": "The letters are too small for me",
+          "relevant": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.8448023200035095
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.8273221254348755
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.8234380483627319
+            }
+          ],
+          "ms": 0.10345999908167869,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-4",
+          "kind": "paraphrase",
+          "text": "Keep playing this part again and again",
+          "relevant": [
+            "repeat-en"
+          ],
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.8478202819824219
+            },
+            {
+              "id": "resume-en",
+              "score": 0.8380476236343384
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.828240156173706
+            }
+          ],
+          "ms": 0.12684000103035942,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-5",
+          "kind": "paraphrase",
+          "text": "Stop the sound automatically when I fall asleep",
+          "relevant": [
+            "timer-en",
+            "timer-ur"
+          ],
+          "hits": [
+            {
+              "id": "timer-ur",
+              "score": 0.8723019957542419
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.8553103804588318
+            },
+            {
+              "id": "resume-de",
+              "score": 0.8408111333847046
+            }
+          ],
+          "ms": 0.1066250006260816,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-6",
+          "kind": "paraphrase",
+          "text": "I do not want to reveal my precise whereabouts",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.8122048377990723
+            },
+            {
+              "id": "resume-de",
+              "score": 0.8064836859703064
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.7966455221176147
+            }
+          ],
+          "ms": 0.10238600043521728,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-7",
+          "kind": "paraphrase",
+          "text": "Pick up where the sound stopped yesterday",
+          "relevant": [
+            "resume-en",
+            "resume-de"
+          ],
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.8669548034667969
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8508670330047607
+            },
+            {
+              "id": "resume-en",
+              "score": 0.8445026874542236
+            }
+          ],
+          "ms": 0.10325800030841492,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-8",
+          "kind": "paraphrase",
+          "text": "Don't spend my cellular allowance on audio files",
+          "relevant": [
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.8712732791900635
+            },
+            {
+              "id": "remove-en",
+              "score": 0.8622772693634033
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.8480057716369629
+            }
+          ],
+          "ms": 0.10174900126003195,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "negation-1",
+          "kind": "negation",
+          "text": "I want to turn reminders off",
+          "relevant": [
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "silent-en",
+              "score": 0.8574678897857666
+            },
+            {
+              "id": "notify-en",
+              "score": 0.8386133909225464
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.835908055305481
+            }
+          ],
+          "ms": 0.10154399933526292,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "negation-2",
+          "kind": "negation",
+          "text": "I want to turn reminders on",
+          "relevant": [
+            "notify-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en",
+              "score": 0.850753903388977
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8381559252738953
+            },
+            {
+              "id": "resume-de",
+              "score": 0.836021900177002
+            }
+          ],
+          "ms": 0.10099700011778623,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "de-1",
+          "kind": "multilingual",
+          "text": "Wie kann ich ohne Netz hören?",
+          "relevant": [
+            "offline-de",
+            "offline-en",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-de",
+              "score": 0.8679525852203369
+            },
+            {
+              "id": "offline-en",
+              "score": 0.8373972773551941
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.8251616954803467
+            }
+          ],
+          "ms": 0.10172699876420666,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-1",
+          "kind": "multilingual",
+          "text": "انٹرنیٹ کے بغیر کیسے سنوں؟",
+          "relevant": [
+            "offline-ur",
+            "offline-en",
+            "offline-de",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.8989447355270386
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.8820631504058838
+            },
+            {
+              "id": "offline-en",
+              "score": 0.8763415217399597
+            }
+          ],
+          "ms": 0.10105599903909024,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-2",
+          "kind": "multilingual",
+          "text": "حروف بہت چھوٹے ہیں",
+          "relevant": [
+            "fontsize-ur",
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ar",
+              "score": 0.8728528022766113
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8645986318588257
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.85036301612854
+            }
+          ],
+          "ms": 0.10341899906052276,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ar-1",
+          "kind": "multilingual",
+          "text": "كيف أستمع دون إنترنت؟",
+          "relevant": [
+            "offline-ar",
+            "offline-en",
+            "offline-de",
+            "offline-ur"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.8853987455368042
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.8578574061393738
+            },
+            {
+              "id": "offline-en",
+              "score": 0.8284595012664795
+            }
+          ],
+          "ms": 0.10451700109115336,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "cross-1",
+          "kind": "cross_language",
+          "text": "Make the writing bigger",
+          "relevant": [
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.8838332891464233
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.8578709959983826
+            },
+            {
+              "id": "fontsize-ar",
+              "score": 0.8522804975509644
+            }
+          ],
+          "ms": 0.10714900054153986,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "cross-2",
+          "kind": "cross_language",
+          "text": "Resume from the previous spot",
+          "relevant": [
+            "resume-de"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.8582963943481445
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8150672912597656
+            },
+            {
+              "id": "remove-de",
+              "score": 0.8093183040618896
+            }
+          ],
+          "ms": 0.1066269996954361,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "absent-1",
+          "kind": "absent",
+          "text": "Where can I buy train tickets?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "location-en",
+              "score": 0.782159149646759
+            },
+            {
+              "id": "remove-en",
+              "score": 0.7777283787727356
+            },
+            {
+              "id": "offline-en",
+              "score": 0.7741370797157288
+            }
+          ],
+          "ms": 0.10715600001276471,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-2",
+          "kind": "absent",
+          "text": "What is the temperature on Mars?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.756629467010498
+            },
+            {
+              "id": "location-en",
+              "score": 0.7528623342514038
+            },
+            {
+              "id": "fontsize-ar",
+              "score": 0.7424448132514954
+            }
+          ],
+          "ms": 0.10489799933566246,
+          "first_relevant_rank": null
+        }
+      ],
+      "live_process_tree": {
+        "processes": [
+          {
+            "pid": 191517,
+            "name": "python",
+            "rss_mib": 69.625,
+            "high_water_mib": 69.625
+          }
+        ],
+        "resident_total_mib": 69.625
+      }
+    },
+    "openviking_api": {
+      "engine": "openviking_api",
+      "date": "2026-10-25",
+      "details": {
+        "package": "0.5.2",
+        "scope": "HTTP add_resource vectors_only + find read_content",
+        "llm": "not configured; embedding-only bridge",
+        "ingest_ms": 1994.5843830009835,
+        "server_processes": {
+          "processes": [
+            {
+              "pid": 191535,
+              "name": "python",
+              "rss_mib": 484.21875,
+              "high_water_mib": 484.21875
+            }
+          ],
+          "resident_total_mib": 484.21875
+        },
+        "embedding_processes": {
+          "processes": [
+            {
+              "pid": 191528,
+              "name": "python",
+              "rss_mib": 810.9453125,
+              "high_water_mib": 888.4921875
+            }
+          ],
+          "resident_total_mib": 810.9453125
+        },
+        "timing_scope": "full loopback HTTP API including CPU query encoding and source reads"
+      },
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "summary": {
+        "all_positive": {
+          "count": 23,
+          "hit_at_1": 19,
+          "hit_at_3": 20,
+          "mrr_at_3": 0.8405797101449275
+        },
+        "accent": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "cross_language": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "literal": {
+          "count": 3,
+          "hit_at_1": 3,
+          "hit_at_3": 3,
+          "mrr_at_3": 1.0
+        },
+        "multilingual": {
+          "count": 4,
+          "hit_at_1": 4,
+          "hit_at_3": 4,
+          "mrr_at_3": 1.0
+        },
+        "negation": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "paraphrase": {
+          "count": 8,
+          "hit_at_1": 5,
+          "hit_at_3": 5,
+          "mrr_at_3": 0.625
+        },
+        "typo": {
+          "count": 2,
+          "hit_at_1": 1,
+          "hit_at_3": 2,
+          "mrr_at_3": 0.6666666666666666
+        }
+      },
+      "median_ms": 31.85258200028329,
+      "max_ms": 94.36149999964982,
+      "peak_process_rss_mib": 35.1328125,
+      "absent_with_results": 2,
+      "source_fidelity": "all returned text equals fixture text exactly",
+      "queries": [
+        {
+          "id": "exact-1",
+          "kind": "literal",
+          "text": "sleep timer",
+          "relevant": [
+            "timer-en"
+          ],
+          "hits": [
+            {
+              "id": "timer-en",
+              "score": 0.928466796875
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.9071422815322876
+            },
+            {
+              "id": "notify-en",
+              "score": 0.9008362293243408
+            }
+          ],
+          "ms": 94.36149999964982,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-2",
+          "kind": "literal",
+          "text": "bookmarks",
+          "relevant": [
+            "bookmark-en",
+            "remove-en"
+          ],
+          "hits": [
+            {
+              "id": "bookmark-en",
+              "score": 0.9249733686447144
+            },
+            {
+              "id": "remove-en",
+              "score": 0.924056887626648
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.903694748878479
+            }
+          ],
+          "ms": 22.51016499940306,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-3",
+          "kind": "literal",
+          "text": "GPS coordinates",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "location-en",
+              "score": 0.9321702122688293
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9049261808395386
+            },
+            {
+              "id": "remove-en",
+              "score": 0.8958501815795898
+            }
+          ],
+          "ms": 27.638163999654353,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-1",
+          "kind": "accent",
+          "text": "Cafe",
+          "relevant": [
+            "cafe-de"
+          ],
+          "hits": [
+            {
+              "id": "cafe-de",
+              "score": 0.9063271284103394
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9007598757743835
+            },
+            {
+              "id": "notify-en",
+              "score": 0.8988875150680542
+            }
+          ],
+          "ms": 28.917030998854898,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-2",
+          "kind": "accent",
+          "text": "Losche",
+          "relevant": [
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-de",
+              "score": 0.8948036432266235
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.882840096950531
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8816415071487427
+            }
+          ],
+          "ms": 31.75648200158321,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-1",
+          "kind": "typo",
+          "text": "notifcations",
+          "relevant": [
+            "notify-en",
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en",
+              "score": 0.9148656129837036
+            },
+            {
+              "id": "silent-en",
+              "score": 0.904914140701294
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8986057043075562
+            }
+          ],
+          "ms": 25.98783299981733,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-2",
+          "kind": "typo",
+          "text": "downlaod",
+          "relevant": [
+            "offline-en",
+            "remove-en",
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-de",
+              "score": 0.8934332132339478
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8901070356369019
+            },
+            {
+              "id": "remove-en",
+              "score": 0.8874115943908691
+            }
+          ],
+          "ms": 25.304071999926236,
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "semantic-1",
+          "kind": "paraphrase",
+          "text": "I want to listen on an airplane with no network",
+          "relevant": [
+            "offline-en",
+            "offline-de",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.9504973292350769
+            },
+            {
+              "id": "offline-en",
+              "score": 0.9382684826850891
+            },
+            {
+              "id": "offline-de",
+              "score": 0.9322364330291748
+            }
+          ],
+          "ms": 29.757946000245283,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-2",
+          "kind": "paraphrase",
+          "text": "My phone is running out of space",
+          "relevant": [
+            "remove-en",
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.9126198887825012
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.9101191759109497
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.9083935022354126
+            }
+          ],
+          "ms": 29.61696199963626,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-3",
+          "kind": "paraphrase",
+          "text": "The letters are too small for me",
+          "relevant": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.922752320766449
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.913728654384613
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.9119563102722168
+            }
+          ],
+          "ms": 31.599112000549212,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-4",
+          "kind": "paraphrase",
+          "text": "Keep playing this part again and again",
+          "relevant": [
+            "repeat-en"
+          ],
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.9239411354064941
+            },
+            {
+              "id": "resume-en",
+              "score": 0.9190824031829834
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9143673777580261
+            }
+          ],
+          "ms": 31.942059000357403,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-5",
+          "kind": "paraphrase",
+          "text": "Stop the sound automatically when I fall asleep",
+          "relevant": [
+            "timer-en",
+            "timer-ur"
+          ],
+          "hits": [
+            {
+              "id": "timer-ur",
+              "score": 0.9360978603363037
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.9275732040405273
+            },
+            {
+              "id": "resume-de",
+              "score": 0.9203170537948608
+            }
+          ],
+          "ms": 35.304596998685156,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-6",
+          "kind": "paraphrase",
+          "text": "I do not want to reveal my precise whereabouts",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.906390905380249
+            },
+            {
+              "id": "resume-de",
+              "score": 0.9032971858978271
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.8982938528060913
+            }
+          ],
+          "ms": 36.70288899957086,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-7",
+          "kind": "paraphrase",
+          "text": "Pick up where the sound stopped yesterday",
+          "relevant": [
+            "resume-en",
+            "resume-de"
+          ],
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.9332332611083984
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.9252587556838989
+            },
+            {
+              "id": "resume-en",
+              "score": 0.9221805930137634
+            }
+          ],
+          "ms": 31.85258200028329,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-8",
+          "kind": "paraphrase",
+          "text": "Don't spend my cellular allowance on audio files",
+          "relevant": [
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.9352692365646362
+            },
+            {
+              "id": "remove-en",
+              "score": 0.9310660362243652
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.9238119125366211
+            }
+          ],
+          "ms": 37.091766000230564,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "negation-1",
+          "kind": "negation",
+          "text": "I want to turn reminders off",
+          "relevant": [
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "silent-en",
+              "score": 0.9284348487854004
+            },
+            {
+              "id": "notify-en",
+              "score": 0.9193519353866577
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.9177360534667969
+            }
+          ],
+          "ms": 31.29144900049141,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "negation-2",
+          "kind": "negation",
+          "text": "I want to turn reminders on",
+          "relevant": [
+            "notify-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en",
+              "score": 0.9255305528640747
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9191889762878418
+            },
+            {
+              "id": "resume-de",
+              "score": 0.9177700281143188
+            }
+          ],
+          "ms": 32.329532001313055,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "de-1",
+          "kind": "multilingual",
+          "text": "Wie kann ich ohne Netz hören?",
+          "relevant": [
+            "offline-de",
+            "offline-en",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-de",
+              "score": 0.934108555316925
+            },
+            {
+              "id": "offline-en",
+              "score": 0.9186217188835144
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.9124164581298828
+            }
+          ],
+          "ms": 32.02002100078971,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-1",
+          "kind": "multilingual",
+          "text": "انٹرنیٹ کے بغیر کیسے سنوں؟",
+          "relevant": [
+            "offline-ur",
+            "offline-en",
+            "offline-de",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.949334979057312
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.9409353733062744
+            },
+            {
+              "id": "offline-en",
+              "score": 0.9380680322647095
+            }
+          ],
+          "ms": 29.004571999394102,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-2",
+          "kind": "multilingual",
+          "text": "حروف بہت چھوٹے ہیں",
+          "relevant": [
+            "fontsize-ur",
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ar",
+              "score": 0.9364929795265198
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9327932596206665
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.925186276435852
+            }
+          ],
+          "ms": 31.990239000151632,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ar-1",
+          "kind": "multilingual",
+          "text": "كيف أستمع دون إنترنت؟",
+          "relevant": [
+            "offline-ar",
+            "offline-en",
+            "offline-de",
+            "offline-ur"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.9425098896026611
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.9288334846496582
+            },
+            {
+              "id": "offline-en",
+              "score": 0.9141122102737427
+            }
+          ],
+          "ms": 33.34661299959407,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "cross-1",
+          "kind": "cross_language",
+          "text": "Make the writing bigger",
+          "relevant": [
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.9421831369400024
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.928657054901123
+            },
+            {
+              "id": "fontsize-ar",
+              "score": 0.9259867668151855
+            }
+          ],
+          "ms": 32.026736000261735,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "cross-2",
+          "kind": "cross_language",
+          "text": "Resume from the previous spot",
+          "relevant": [
+            "resume-de"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.9285661578178406
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9076821208000183
+            },
+            {
+              "id": "remove-de",
+              "score": 0.9043182730674744
+            }
+          ],
+          "ms": 33.61086000040814,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "absent-1",
+          "kind": "absent",
+          "text": "Where can I buy train tickets?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "location-en",
+              "score": 0.8911209106445312
+            },
+            {
+              "id": "remove-en",
+              "score": 0.8887081146240234
+            },
+            {
+              "id": "offline-en",
+              "score": 0.8869740962982178
+            }
+          ],
+          "ms": 30.834488999971654,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-2",
+          "kind": "absent",
+          "text": "What is the temperature on Mars?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.878219485282898
+            },
+            {
+              "id": "location-en",
+              "score": 0.8765996694564819
+            },
+            {
+              "id": "fontsize-ar",
+              "score": 0.8712456822395325
+            }
+          ],
+          "ms": 31.964445999619784,
+          "first_relevant_rank": null
+        }
+      ],
+      "live_process_tree": {
+        "processes": [
+          {
+            "pid": 191527,
+            "name": "python",
+            "rss_mib": 35.1328125,
+            "high_water_mib": 35.1328125
+          },
+          {
+            "pid": 191535,
+            "name": "python",
+            "rss_mib": 488.02734375,
+            "high_water_mib": 488.02734375
+          },
+          {
+            "pid": 191528,
+            "name": "python",
+            "rss_mib": 811.7265625,
+            "high_water_mib": 888.4921875
+          }
+        ],
+        "resident_total_mib": 1334.88671875
+      }
+    },
+    "meilisearch_lexical": {
+      "engine": "meilisearch_lexical",
+      "date": "2026-10-25",
+      "details": {
+        "version": {
+          "commitSha": "420ff1362801adb58c938aec89700e8f7e32e566",
+          "commitDate": "2026-10-12T08:45:13.000000000Z",
+          "pkgVersion": "1.55.0"
+        },
+        "binary_sha256": "7e33f5889235f14290074a19a6d3574bd9b10fb2ee8731eabb7dafd0714b0513",
+        "ingest_ms": 117.47754300085944,
+        "server_processes": {
+          "processes": [
+            {
+              "pid": 191734,
+              "name": "meilisearch-lin",
+              "rss_mib": 272.4453125,
+              "high_water_mib": 276.33203125
+            }
+          ],
+          "resident_total_mib": 272.4453125
+        },
+        "embedding": "none",
+        "semantic_ratio": 0,
+        "timing_scope": "loopback API; hybrid query encoding excluded, measured separately in e5_direct"
+      },
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "summary": {
+        "all_positive": {
+          "count": 23,
+          "hit_at_1": 10,
+          "hit_at_3": 10,
+          "mrr_at_3": 0.43478260869565216
+        },
+        "accent": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "cross_language": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        },
+        "literal": {
+          "count": 3,
+          "hit_at_1": 3,
+          "hit_at_3": 3,
+          "mrr_at_3": 1.0
+        },
+        "multilingual": {
+          "count": 4,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 0.5
+        },
+        "negation": {
+          "count": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "mrr_at_3": 0
+        },
+        "paraphrase": {
+          "count": 8,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "mrr_at_3": 0.125
+        },
+        "typo": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        }
+      },
+      "median_ms": 0.8890310000424506,
+      "max_ms": 1.979660999495536,
+      "peak_process_rss_mib": 30.5859375,
+      "absent_with_results": 0,
+      "source_fidelity": "all returned text equals fixture text exactly",
+      "queries": [
+        {
+          "id": "exact-1",
+          "kind": "literal",
+          "text": "sleep timer",
+          "relevant": [
+            "timer-en"
+          ],
+          "hits": [
+            {
+              "id": "timer-en",
+              "score": 0.9947089947089947
+            }
+          ],
+          "ms": 1.771913999618846,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-2",
+          "kind": "literal",
+          "text": "bookmarks",
+          "relevant": [
+            "bookmark-en",
+            "remove-en"
+          ],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.797979797979798
+            },
+            {
+              "id": "bookmark-en",
+              "score": 0.5808080808080808
+            }
+          ],
+          "ms": 1.979660999495536,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-3",
+          "kind": "literal",
+          "text": "GPS coordinates",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "location-en",
+              "score": 0.9871031746031746
+            }
+          ],
+          "ms": 1.2192330013931496,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-1",
+          "kind": "accent",
+          "text": "Cafe",
+          "relevant": [
+            "cafe-de"
+          ],
+          "hits": [
+            {
+              "id": "cafe-de",
+              "score": 0.9242424242424242
+            }
+          ],
+          "ms": 0.9727939996082569,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-2",
+          "kind": "accent",
+          "text": "Losche",
+          "relevant": [
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-de",
+              "score": 0.9848484848484849
+            }
+          ],
+          "ms": 0.957073001700337,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-1",
+          "kind": "typo",
+          "text": "notifcations",
+          "relevant": [
+            "notify-en",
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en",
+              "score": 0.6111111111111112
+            },
+            {
+              "id": "silent-en",
+              "score": 0.6111111111111112
+            }
+          ],
+          "ms": 1.2526339996838942,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-2",
+          "kind": "typo",
+          "text": "downlaod",
+          "relevant": [
+            "offline-en",
+            "remove-en",
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-en",
+              "score": 0.4621212121212121
+            },
+            {
+              "id": "wifi-en",
+              "score": 0.4166666666666667
+            },
+            {
+              "id": "remove-en",
+              "score": 0.3712121212121212
+            }
+          ],
+          "ms": 1.0843090003618272,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-1",
+          "kind": "paraphrase",
+          "text": "I want to listen on an airplane with no network",
+          "relevant": [
+            "offline-en",
+            "offline-de",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [],
+          "ms": 0.8890310000424506,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-2",
+          "kind": "paraphrase",
+          "text": "My phone is running out of space",
+          "relevant": [
+            "remove-en",
+            "remove-de"
+          ],
+          "hits": [],
+          "ms": 0.8963700001913821,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-3",
+          "kind": "paraphrase",
+          "text": "The letters are too small for me",
+          "relevant": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-en",
+              "score": 0.2830687830687831
+            },
+            {
+              "id": "brightness-en",
+              "score": 0.1406926406926407
+            },
+            {
+              "id": "timer-en",
+              "score": 0.1406926406926407
+            }
+          ],
+          "ms": 1.3408249997155508,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-4",
+          "kind": "paraphrase",
+          "text": "Keep playing this part again and again",
+          "relevant": [
+            "repeat-en"
+          ],
+          "hits": [],
+          "ms": 0.9021229998324998,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-5",
+          "kind": "paraphrase",
+          "text": "Stop the sound automatically when I fall asleep",
+          "relevant": [
+            "timer-en",
+            "timer-ur"
+          ],
+          "hits": [],
+          "ms": 0.7542919993284158,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-6",
+          "kind": "paraphrase",
+          "text": "I do not want to reveal my precise whereabouts",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [],
+          "ms": 0.8121250011754455,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-7",
+          "kind": "paraphrase",
+          "text": "Pick up where the sound stopped yesterday",
+          "relevant": [
+            "resume-en",
+            "resume-de"
+          ],
+          "hits": [],
+          "ms": 0.5707390009774826,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-8",
+          "kind": "paraphrase",
+          "text": "Don't spend my cellular allowance on audio files",
+          "relevant": [
+            "wifi-en"
+          ],
+          "hits": [],
+          "ms": 0.7262149993039202,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "negation-1",
+          "kind": "negation",
+          "text": "I want to turn reminders off",
+          "relevant": [
+            "silent-en"
+          ],
+          "hits": [],
+          "ms": 0.6742669993400341,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "negation-2",
+          "kind": "negation",
+          "text": "I want to turn reminders on",
+          "relevant": [
+            "notify-en"
+          ],
+          "hits": [],
+          "ms": 0.7299700009752996,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "de-1",
+          "kind": "multilingual",
+          "text": "Wie kann ich ohne Netz hören?",
+          "relevant": [
+            "offline-de",
+            "offline-en",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [],
+          "ms": 0.6278319997363724,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "ur-1",
+          "kind": "multilingual",
+          "text": "انٹرنیٹ کے بغیر کیسے سنوں؟",
+          "relevant": [
+            "offline-ur",
+            "offline-en",
+            "offline-de",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.5999231950844854
+            }
+          ],
+          "ms": 1.01515499954985,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-2",
+          "kind": "multilingual",
+          "text": "حروف بہت چھوٹے ہیں",
+          "relevant": [
+            "fontsize-ur",
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.20833333333333334
+            },
+            {
+              "id": "fontsize-ar",
+              "score": 0.20833333333333334
+            }
+          ],
+          "ms": 0.694748998284922,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ar-1",
+          "kind": "multilingual",
+          "text": "كيف أستمع دون إنترنت؟",
+          "relevant": [
+            "offline-ar",
+            "offline-en",
+            "offline-de",
+            "offline-ur"
+          ],
+          "hits": [],
+          "ms": 0.676404999467195,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "cross-1",
+          "kind": "cross_language",
+          "text": "Make the writing bigger",
+          "relevant": [
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "exclude_language": "en",
+          "hits": [],
+          "ms": 1.0312779995729215,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "cross-2",
+          "kind": "cross_language",
+          "text": "Resume from the previous spot",
+          "relevant": [
+            "resume-de"
+          ],
+          "exclude_language": "en",
+          "hits": [],
+          "ms": 0.8038259984459728,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-1",
+          "kind": "absent",
+          "text": "Where can I buy train tickets?",
+          "relevant": [],
+          "hits": [],
+          "ms": 0.656254000205081,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-2",
+          "kind": "absent",
+          "text": "What is the temperature on Mars?",
+          "relevant": [],
+          "hits": [],
+          "ms": 0.759603999540559,
+          "first_relevant_rank": null
+        }
+      ],
+      "live_process_tree": {
+        "processes": [
+          {
+            "pid": 191731,
+            "name": "python",
+            "rss_mib": 25.1484375,
+            "high_water_mib": 25.34765625
+          },
+          {
+            "pid": 191734,
+            "name": "meilisearch-lin",
+            "rss_mib": 273.2109375,
+            "high_water_mib": 276.33203125
+          }
+        ],
+        "resident_total_mib": 298.359375
+      }
+    },
+    "meilisearch_hybrid": {
+      "engine": "meilisearch_hybrid",
+      "date": "2026-10-25",
+      "details": {
+        "version": {
+          "commitSha": "420ff1362801adb58c938aec89700e8f7e32e566",
+          "commitDate": "2026-10-12T08:45:13.000000000Z",
+          "pkgVersion": "1.55.0"
+        },
+        "binary_sha256": "7e33f5889235f14290074a19a6d3574bd9b10fb2ee8731eabb7dafd0714b0513",
+        "ingest_ms": 117.47754300085944,
+        "server_processes": {
+          "processes": [
+            {
+              "pid": 191734,
+              "name": "meilisearch-lin",
+              "rss_mib": 273.2109375,
+              "high_water_mib": 276.33203125
+            }
+          ],
+          "resident_total_mib": 273.2109375
+        },
+        "embedding": "real precomputed CPU E5; userProvided",
+        "semantic_ratio": 0.5,
+        "timing_scope": "loopback API; hybrid query encoding excluded, measured separately in e5_direct"
+      },
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "summary": {
+        "all_positive": {
+          "count": 23,
+          "hit_at_1": 19,
+          "hit_at_3": 20,
+          "mrr_at_3": 0.8405797101449275
+        },
+        "accent": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "cross_language": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "literal": {
+          "count": 3,
+          "hit_at_1": 3,
+          "hit_at_3": 3,
+          "mrr_at_3": 1.0
+        },
+        "multilingual": {
+          "count": 4,
+          "hit_at_1": 4,
+          "hit_at_3": 4,
+          "mrr_at_3": 1.0
+        },
+        "negation": {
+          "count": 2,
+          "hit_at_1": 2,
+          "hit_at_3": 2,
+          "mrr_at_3": 1.0
+        },
+        "paraphrase": {
+          "count": 8,
+          "hit_at_1": 5,
+          "hit_at_3": 5,
+          "mrr_at_3": 0.625
+        },
+        "typo": {
+          "count": 2,
+          "hit_at_1": 1,
+          "hit_at_3": 2,
+          "mrr_at_3": 0.6666666666666666
+        }
+      },
+      "median_ms": 1.5878630001679994,
+      "max_ms": 2.0008650008094264,
+      "peak_process_rss_mib": 30.5859375,
+      "absent_with_results": 2,
+      "source_fidelity": "all returned text equals fixture text exactly",
+      "queries": [
+        {
+          "id": "exact-1",
+          "kind": "literal",
+          "text": "sleep timer",
+          "relevant": [
+            "timer-en"
+          ],
+          "hits": [
+            {
+              "id": "timer-en",
+              "score": 0.9947089947089947
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.9071222543716431
+            },
+            {
+              "id": "notify-en",
+              "score": 0.9008381366729736
+            }
+          ],
+          "ms": 1.7355219988530735,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-2",
+          "kind": "literal",
+          "text": "bookmarks",
+          "relevant": [
+            "bookmark-en",
+            "remove-en"
+          ],
+          "hits": [
+            {
+              "id": "bookmark-en",
+              "score": 0.9248913526535034
+            },
+            {
+              "id": "remove-en",
+              "score": 0.9240965247154236
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.9040110111236572
+            }
+          ],
+          "ms": 1.5295520006475272,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "exact-3",
+          "kind": "literal",
+          "text": "GPS coordinates",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "location-en",
+              "score": 0.9871031746031746
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9047704935073853
+            },
+            {
+              "id": "remove-en",
+              "score": 0.8957815170288086
+            }
+          ],
+          "ms": 1.8608549999044044,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-1",
+          "kind": "accent",
+          "text": "Cafe",
+          "relevant": [
+            "cafe-de"
+          ],
+          "hits": [
+            {
+              "id": "cafe-de",
+              "score": 0.9242424242424242
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9005086421966553
+            },
+            {
+              "id": "notify-en",
+              "score": 0.8990259766578674
+            }
+          ],
+          "ms": 1.2904010000056587,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "accent-2",
+          "kind": "accent",
+          "text": "Losche",
+          "relevant": [
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-de",
+              "score": 0.9848484848484849
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8827990293502808
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8819396495819092
+            }
+          ],
+          "ms": 1.3062870002613636,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-1",
+          "kind": "typo",
+          "text": "notifcations",
+          "relevant": [
+            "notify-en",
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en",
+              "score": 0.9149874448776245
+            },
+            {
+              "id": "silent-en",
+              "score": 0.9052382707595825
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.8982741832733154
+            }
+          ],
+          "ms": 1.3083089997962816,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "typo-2",
+          "kind": "typo",
+          "text": "downlaod",
+          "relevant": [
+            "offline-en",
+            "remove-en",
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-de",
+              "score": 0.8929544687271118
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.8897223472595215
+            },
+            {
+              "id": "remove-en",
+              "score": 0.887033998966217
+            }
+          ],
+          "ms": 1.4509630000247853,
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "semantic-1",
+          "kind": "paraphrase",
+          "text": "I want to listen on an airplane with no network",
+          "relevant": [
+            "offline-en",
+            "offline-de",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.9506136775016785
+            },
+            {
+              "id": "offline-en",
+              "score": 0.9384030103683472
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.9322947859764099
+            }
+          ],
+          "ms": 1.595140000063111,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-2",
+          "kind": "paraphrase",
+          "text": "My phone is running out of space",
+          "relevant": [
+            "remove-en",
+            "remove-de"
+          ],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.9124494791030884
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.9103453159332275
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.9085102081298828
+            }
+          ],
+          "ms": 1.495512000474264,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-3",
+          "kind": "paraphrase",
+          "text": "The letters are too small for me",
+          "relevant": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.9224011898040771
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.9136610627174377
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.911719024181366
+            }
+          ],
+          "ms": 1.8908729998656781,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-4",
+          "kind": "paraphrase",
+          "text": "Keep playing this part again and again",
+          "relevant": [
+            "repeat-en"
+          ],
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.9239101409912109
+            },
+            {
+              "id": "resume-en",
+              "score": 0.9190238118171692
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.914120078086853
+            }
+          ],
+          "ms": 1.6916919994400814,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-5",
+          "kind": "paraphrase",
+          "text": "Stop the sound automatically when I fall asleep",
+          "relevant": [
+            "timer-en",
+            "timer-ur"
+          ],
+          "hits": [
+            {
+              "id": "timer-ur",
+              "score": 0.9361509680747986
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.9276552200317383
+            },
+            {
+              "id": "resume-de",
+              "score": 0.9204055666923523
+            }
+          ],
+          "ms": 1.466566000090097,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-6",
+          "kind": "paraphrase",
+          "text": "I do not want to reveal my precise whereabouts",
+          "relevant": [
+            "location-en"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.9061024188995361
+            },
+            {
+              "id": "resume-de",
+              "score": 0.9032418131828308
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.8983227610588074
+            }
+          ],
+          "ms": 1.5878630001679994,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "semantic-7",
+          "kind": "paraphrase",
+          "text": "Pick up where the sound stopped yesterday",
+          "relevant": [
+            "resume-en",
+            "resume-de"
+          ],
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.9334774017333984
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.9254335165023804
+            },
+            {
+              "id": "resume-en",
+              "score": 0.9222513437271118
+            }
+          ],
+          "ms": 1.5444969994860003,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "semantic-8",
+          "kind": "paraphrase",
+          "text": "Don't spend my cellular allowance on audio files",
+          "relevant": [
+            "wifi-en"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.9356366395950317
+            },
+            {
+              "id": "remove-en",
+              "score": 0.9311386346817017
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.9240028858184814
+            }
+          ],
+          "ms": 1.7747630008670967,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "negation-1",
+          "kind": "negation",
+          "text": "I want to turn reminders off",
+          "relevant": [
+            "silent-en"
+          ],
+          "hits": [
+            {
+              "id": "silent-en",
+              "score": 0.9287338852882385
+            },
+            {
+              "id": "notify-en",
+              "score": 0.9193066358566284
+            },
+            {
+              "id": "timer-ur",
+              "score": 0.9179539680480957
+            }
+          ],
+          "ms": 1.4255939986469457,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "negation-2",
+          "kind": "negation",
+          "text": "I want to turn reminders on",
+          "relevant": [
+            "notify-en"
+          ],
+          "hits": [
+            {
+              "id": "notify-en",
+              "score": 0.9253769516944885
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.91907799243927
+            },
+            {
+              "id": "resume-de",
+              "score": 0.918010950088501
+            }
+          ],
+          "ms": 1.3987439997436013,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "de-1",
+          "kind": "multilingual",
+          "text": "Wie kann ich ohne Netz hören?",
+          "relevant": [
+            "offline-de",
+            "offline-en",
+            "offline-ur",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-de",
+              "score": 0.9339762926101685
+            },
+            {
+              "id": "offline-en",
+              "score": 0.9186986684799194
+            },
+            {
+              "id": "offline-ur",
+              "score": 0.9125808477401733
+            }
+          ],
+          "ms": 1.2955279999005143,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-1",
+          "kind": "multilingual",
+          "text": "انٹرنیٹ کے بغیر کیسے سنوں؟",
+          "relevant": [
+            "offline-ur",
+            "offline-en",
+            "offline-de",
+            "offline-ar"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.9494724273681641
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.9410315752029419
+            },
+            {
+              "id": "offline-en",
+              "score": 0.9381707906723022
+            }
+          ],
+          "ms": 1.7109469990828075,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ur-2",
+          "kind": "multilingual",
+          "text": "حروف بہت چھوٹے ہیں",
+          "relevant": [
+            "fontsize-ur",
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "hits": [
+            {
+              "id": "fontsize-ar",
+              "score": 0.9364263415336609
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9322993755340576
+            },
+            {
+              "id": "fontsize-en",
+              "score": 0.92518150806427
+            }
+          ],
+          "ms": 1.6950619992712745,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "ar-1",
+          "kind": "multilingual",
+          "text": "كيف أستمع دون إنترنت؟",
+          "relevant": [
+            "offline-ar",
+            "offline-en",
+            "offline-de",
+            "offline-ur"
+          ],
+          "hits": [
+            {
+              "id": "offline-ur",
+              "score": 0.9426993727684021
+            },
+            {
+              "id": "offline-ar",
+              "score": 0.9289287328720093
+            },
+            {
+              "id": "offline-en",
+              "score": 0.9142297506332397
+            }
+          ],
+          "ms": 1.9289459996798541,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "cross-1",
+          "kind": "cross_language",
+          "text": "Make the writing bigger",
+          "relevant": [
+            "fontsize-de",
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "fontsize-ur",
+              "score": 0.9419166445732117
+            },
+            {
+              "id": "fontsize-de",
+              "score": 0.9289355278015137
+            },
+            {
+              "id": "fontsize-ar",
+              "score": 0.926140308380127
+            }
+          ],
+          "ms": 1.661014001001604,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "cross-2",
+          "kind": "cross_language",
+          "text": "Resume from the previous spot",
+          "relevant": [
+            "resume-de"
+          ],
+          "exclude_language": "en",
+          "hits": [
+            {
+              "id": "resume-de",
+              "score": 0.9291481971740723
+            },
+            {
+              "id": "fontsize-ur",
+              "score": 0.9075336456298828
+            },
+            {
+              "id": "remove-de",
+              "score": 0.9046591520309448
+            }
+          ],
+          "ms": 2.0008650008094264,
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "absent-1",
+          "kind": "absent",
+          "text": "Where can I buy train tickets?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "location-en",
+              "score": 0.8910795450210571
+            },
+            {
+              "id": "remove-en",
+              "score": 0.8888641595840454
+            },
+            {
+              "id": "offline-en",
+              "score": 0.887068510055542
+            }
+          ],
+          "ms": 1.50285299969255,
+          "first_relevant_rank": null
+        },
+        {
+          "id": "absent-2",
+          "kind": "absent",
+          "text": "What is the temperature on Mars?",
+          "relevant": [],
+          "hits": [
+            {
+              "id": "remove-en",
+              "score": 0.8783147931098938
+            },
+            {
+              "id": "location-en",
+              "score": 0.8764311671257019
+            },
+            {
+              "id": "fontsize-ar",
+              "score": 0.8712223768234253
+            }
+          ],
+          "ms": 1.766670000506565,
+          "first_relevant_rank": null
+        }
+      ],
+      "live_process_tree": {
+        "processes": [
+          {
+            "pid": 191731,
+            "name": "python",
+            "rss_mib": 25.1484375,
+            "high_water_mib": 25.34765625
+          },
+          {
+            "pid": 191734,
+            "name": "meilisearch-lin",
+            "rss_mib": 273.515625,
+            "high_water_mib": 276.33203125
+          }
+        ],
+        "resident_total_mib": 298.6640625
+      }
+    }
+  },
+  "needle_artifacts": {
+    "hub_revision": "d6c7d6a2e9655505e0f8e23339356dd1705900eb",
+    "engine": "3.3.3",
+    "artifacts": {
+      "needle3.cact": {
+        "bytes": 35335380,
+        "sha256": "c9d915eca282ed42d1a09b143b592adb4cc6744ffe2d294adf5cfc5548170c38"
+      },
+      "python/cactus_needle-3.3.3-py3-none-manylinux2014_x86_64.whl": {
+        "bytes": 689201,
+        "sha256": "b909897e11cf4da9566df6370f8a63564693fbd6edeaac0b8678b71865d4dc24"
+      },
+      "README.md": {
+        "bytes": 8103,
+        "sha256": "01d4e14e5aa7876d24542881f1e2152cc437ad2ba981ec8f25e27dd20fa20b42"
+      }
+    },
+    "library_bytes": 1590584
+  },
+  "openviking_persistence": {
+    "verified_records": 24,
+    "exact_text": true,
+    "disk_bytes": 81759
+  },
+  "openviking_api_ingestion": {
+    "response": {
+      "status": "ok",
+      "result": {
+        "status": "success",
+        "errors": [],
+        "source_path": "fixtures.zip",
+        "meta": {
+          "file_count": 24,
+          "dir_name": "fixtures.zip",
+          "total_processable": 24,
+          "processed_files": [
+            {
+              "path": "bookmark-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "brightness-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "cafe-de.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "contrast-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "fontsize-ar.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "fontsize-de.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "fontsize-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "fontsize-ur.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "location-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "notify-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "offline-ar.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "offline-de.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "offline-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "offline-ur.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "remove-de.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "remove-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "repeat-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "resume-de.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "resume-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "silent-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "timer-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "timer-ur.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "voice-en.txt",
+              "parser": "TextParser"
+            },
+            {
+              "path": "wifi-en.txt",
+              "parser": "TextParser"
+            }
+          ],
+          "failed_files": [],
+          "unsupported_files": [],
+          "skipped_files": []
+        },
+        "root_uri": "viking://resources/tatmain_synthetic",
+        "temp_uri": "viking://temp/default/10250233_230b87/fixtures.zip",
+        "queue_status": {
+          "Semantic": {
+            "processed": 0,
+            "requeue_count": 0,
+            "error_count": 0,
+            "errors": []
+          },
+          "Embedding": {
+            "processed": 24,
+            "requeue_count": 0,
+            "error_count": 0,
+            "errors": []
+          }
+        },
+        "context_count": 24,
+        "telemetry": {
+          "id": "tm_c7ab1fc9b4bf47d082984ca5b7317bcf",
+          "summary": {
+            "operation": "add_resource_job",
+            "status": "ok",
+            "duration_ms": 1609.678,
+            "queue": {
+              "embedding": {
+                "processed": 24,
+                "queue_wait": {
+                  "duration_ms": 4095.007
+                },
+                "execute": {
+                  "duration_ms": 2880.79
+                }
+              }
+            },
+            "resource": {
+              "total": {
+                "duration_ms": 1609.674
+              },
+              "source_execute": {
+                "duration_ms": 249.08
+              },
+              "source_prepare": {
+                "duration_ms": 2.08
+              },
+              "parse_artifact": {
+                "duration_ms": 179.97
+              },
+              "target_resolve": {
+                "duration_ms": 0.67
+              },
+              "update_plan": {
+                "duration_ms": 16.403,
+                "artifact_inventory": {
+                  "duration_ms": 11.738
+                },
+                "rnfv_snapshot": {
+                  "duration_ms": 1.067
+                },
+                "diff_and_compile": {
+                  "duration_ms": 3.36
+                }
+              },
+              "content_commit": {
+                "duration_ms": 28.459
+              },
+              "derived_enqueue": {
+                "duration_ms": 136.588
+              },
+              "embedding": {
+                "queue_wait": {
+                  "duration_ms": 4095.007
+                },
+                "execute": {
+                  "duration_ms": 2880.79
+                }
+              },
+              "flags": {
+                "wait": false,
+                "build_index": true,
+                "summarize": false,
+                "watch_enabled": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "ingest_ms": 1994.5843830009835
+  },
+  "meilisearch_resources": {
+    "server_processes": {
+      "processes": [
+        {
+          "pid": 191734,
+          "name": "meilisearch-lin",
+          "rss_mib": 273.515625,
+          "high_water_mib": 276.33203125
+        }
+      ],
+      "resident_total_mib": 273.515625
+    },
+    "disk_bytes": 656515
+  },
+  "caddy": {
+    "full_download_sha256": "cb4a2a2b91e9db0242184cfdfda98400fce79b8528748a33b1c4cf437c0b2a73",
+    "pack_bytes": 204677,
+    "range_status": 206,
+    "exact_source_after_server_stop": true,
+    "scope": "static synthetic vector pack, not mobile app or production TLS"
+  }
+}

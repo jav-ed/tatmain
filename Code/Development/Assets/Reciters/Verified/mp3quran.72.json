@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 72,
+    "id": "mp3quran.72",
+    "name": "Abdulwali Al-Arkani",
+    "moshaf_id": 72,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/",
+    "timing_id": 72,
+    "folder": "mp3quran-72"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "c123dd0538fb4e421ff25dbf29fdd0624cf768f710a81f8394d155fbc1223bf3",
+      "bytes": 747635,
+      "etag": "\"6eb54e349f2b3f54acfdd4fe29352aa4\"",
+      "seconds": 46.341189,
+      "bitrate": 128000,
+      "timing_sha256": "ec92fbf912ed2e43376d2f433f104c9bd56532985e41a92ecdd91d096c65c1a6",
+      "timing_bytes": 1588,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=72",
+      "verified_utc": "2026-10-26T17:24:46.932147+00:00"
+    },
+    "2": {
+      "sha256": "004aa6508660d844ae78284ecf514aafa7067d6518cbb3ec418dafed1c5a92ad",
+      "bytes": 104375807,
+      "etag": "\"e1ddd8e51962e860f544c15effa7b1f1\"",
+      "seconds": 6522.017938,
+      "bitrate": 128000,
+      "timing_sha256": "871cc51340616e29212912ad6f35e42354dd8d1f85e9b69664b22edf62f7ae65",
+      "timing_bytes": 72049,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9263157894736842,
+        "control": 0.4359649122807018,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=72",
+      "verified_utc": "2026-10-26T17:25:01.653480+00:00"
+    },
+    "3": {
+      "sha256": "bbd793f0f634cb261acc287b7c962f07b75ac51d3ffb005a1d14cda625e5b65b",
+      "bytes": 65487667,
+      "etag": "\"087efa89e02c84365237539a6041c682\"",
+      "seconds": 4092.551813,
+      "bitrate": 128000,
+      "timing_sha256": "af86b501bf8d546ad3fe8fec52d1bba39eb583b0992885923606b4188f5ef119",
+      "timing_bytes": 50218,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9798994974874372,
+        "control": 0.5238693467336684,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=72",
+      "verified_utc": "2026-10-26T17:25:11.948739+00:00"
+    },
+    "4": {
+      "sha256": "87f95a4eb80589ea9fed11917141e387480ea8f9cf1407abcddc43a5d5fab89d",
+      "bytes": 66458202,
+      "etag": "\"c9aa3d125716959c3d483b6fba334291\"",
+      "seconds": 4152.168,
+      "bitrate": 128000,
+      "timing_sha256": "359f34635c899482e19d5560526ce08fcc899a22b7667a071ba8c1fbc8303be1",
+      "timing_bytes": 44339,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9714285714285714,
+        "control": 0.5414285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=72",
+      "verified_utc": "2026-10-26T17:25:21.795748+00:00"
+    },
+    "5": {
+      "sha256": "ee936b87b98b227ee8abb2ad20137648c8ae1db50b347d7b457eba5fd3e328bd",
+      "bytes": 47285487,
+      "etag": "\"9ea011a0b784752b9bdac81940827b47\"",
+      "seconds": 2953.872,
+      "bitrate": 128000,
+      "timing_sha256": "ffa4e23bd7edbb41c876df9fb255ef25a2fbc9018fb913ad7265bf98be8130f5",
+      "timing_bytes": 30264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.5504201680672268,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=72",
+      "verified_utc": "2026-10-26T17:25:29.125035+00:00"
+    },
+    "6": {
+      "sha256": "891aeec88dd93c4b1044507152735b5ff5f5ffb2783b176028962a28da4ed72f",
+      "bytes": 51521026,
+      "etag": "\"433d4d3d135e70dd89cec5ded699ab7a\"",
+      "seconds": 3218.592,
+      "bitrate": 128000,
+      "timing_sha256": "05e2cdb45be627d211ecf9ff618773c827f23a61d0358ec5284d1820c2339715",
+      "timing_bytes": 41484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.7972560975609756,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=72",
+      "verified_utc": "2026-10-26T17:25:36.971856+00:00"
+    },
+    "7": {
+      "sha256": "296ee7de42041c95d4b1fa3165e93198cec57a080ea6acc60a8738ad4b22f19d",
+      "bytes": 59921040,
+      "etag": "\"73491c6b18b011fe679b39c5ac2eac0a\"",
+      "seconds": 3744.679125,
+      "bitrate": 128000,
+      "timing_sha256": "467253c2b851ad1ab33ea0d0afd8f60aa7aa9d87336e85e678a6795bd431eb18",
+      "timing_bytes": 51395,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.5914634146341463,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=72",
+      "verified_utc": "2026-10-26T17:25:47.800497+00:00"
+    },
+    "8": {
+      "sha256": "45fde3be343337f3a1a474331b7079df359abe3960067c96976ef0563cd8ec4a",
+      "bytes": 17219829,
+      "etag": "\"8bdd07ae6b2a34e12e91578f842318d6\"",
+      "seconds": 1433.025333,
+      "bitrate": 96000,
+      "timing_sha256": "312fb0db1d6173610fede440818da63b1142ab56a00cd1d55f9a8a522079ebc9",
+      "timing_bytes": 19034,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.4695945945945946,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=72",
+      "verified_utc": "2026-10-26T17:25:50.785807+00:00"
+    },
+    "9": {
+      "sha256": "5b06ab0764c728872095ff386d314c85f1880a112ec6f1e00b1be46d0d2a1c92",
+      "bytes": 44718504,
+      "etag": "\"37a58217f1dce5ad1bca7d7c571164b9\"",
+      "seconds": 2793.430189,
+      "bitrate": 128000,
+      "timing_sha256": "dd3448e85a6750210edc2481c0685f40765e9724aa933dcb6e57da4a3e02de55",
+      "timing_bytes": 32551,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.4921875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=72",
+      "verified_utc": "2026-10-26T17:25:57.040010+00:00"
+    },
+    "10": {
+      "sha256": "6f9a391976cd7c3c97170177a6ecc8608d1321c63a2c8c3e21118fd65efa5dfe",
+      "bytes": 26844921,
+      "etag": "\"fc19ee8107a9e5b0633cbb700294fa68\"",
+      "seconds": 2235.115089,
+      "bitrate": 96000,
+      "timing_sha256": "3be661790e37a8a0dccce54cf9c8e51773ca85bddf2a369b4e7808366dce6871",
+      "timing_bytes": 27258,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9907407407407407,
+        "control": 0.49537037037037035,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=72",
+      "verified_utc": "2026-10-26T17:26:01.259688+00:00"
+    },
+    "11": {
+      "sha256": "eeff00c02a3edee476408a2435f40d3497f6194f5fb245fe0f9cf1671959fddb",
+      "bytes": 32496458,
+      "etag": "\"fbb757a950aa6907cf9d6eca0bb4cc76\"",
+      "seconds": 2029.56,
+      "bitrate": 128000,
+      "timing_sha256": "098648c502eb5a017ee1ca6fe61da8d4527a1481a1563142fd8e96344c97a51e",
+      "timing_bytes": 30682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.7930327868852459,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=72",
+      "verified_utc": "2026-10-26T17:26:06.529502+00:00"
+    },
+    "12": {
+      "sha256": "e2072952bea7aaa1e635f895bb5176e9fb927ea492e3b1c0a02dedd1c484ea3c",
+      "bytes": 33684068,
+      "etag": "\"66d3e94ba6f8390abb3ee763415fe40b\"",
+      "seconds": 2104.868567,
+      "bitrate": 128000,
+      "timing_sha256": "864ceaf8a04e751db6d9da0c89b23d499d3e3bdd091c054dbbd6691fdaec3cac",
+      "timing_bytes": 27782,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.3886363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=72",
+      "verified_utc": "2026-10-26T17:26:11.901079+00:00"
+    },
+    "13": {
+      "sha256": "8e5a8c621941367b0a436932267869f77b1849b60c6afc25bbe28c95c52e7974",
+      "bytes": 14815614,
+      "etag": "\"1f9ff4bccdc72919f71b1a6c12495e55\"",
+      "seconds": 924.504,
+      "bitrate": 128000,
+      "timing_sha256": "01bda735e06aff94701756f74d89efa2e99d7fbef29e37eadacf25e7b553f7b8",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.5952380952380952,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=72",
+      "verified_utc": "2026-10-26T17:26:14.744540+00:00"
+    },
+    "14": {
+      "sha256": "ccdebf6d059bee0568c13bb7a2a19203a7a00abf57a30ed94f33597745a57a97",
+      "bytes": 18411423,
+      "etag": "\"41291755d29835eb6dbbd15d1935e5f2\"",
+      "seconds": 1150.328125,
+      "bitrate": 128000,
+      "timing_sha256": "d3657fb4ab1aaab34a63fd8ca14b9255d6965c5105c3de21d10375a233dc40e1",
+      "timing_bytes": 13156,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8823529411764706,
+        "control": 0.4117647058823529,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=72",
+      "verified_utc": "2026-10-26T17:26:18.209375+00:00"
+    },
+    "15": {
+      "sha256": "a4dc360a2ba0964ed0d3417f4c1241619df5bde0eff4f65fa2ced7aca2f2b6a1",
+      "bytes": 12310473,
+      "etag": "\"0336686cecc4c6900edc209f2f7dcb93\"",
+      "seconds": 769.018756,
+      "bitrate": 128000,
+      "timing_sha256": "412681ab4bb2e0e86f00dfc252f697f021569e5da6936c8a0e92654c093c78ee",
+      "timing_bytes": 23997,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9591836734693877,
+        "control": 0.3494897959183674,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=72",
+      "verified_utc": "2026-10-26T17:26:20.744504+00:00"
+    },
+    "16": {
+      "sha256": "96797b27d0479613ea7b36ad339e0f0afd39e0421b87f88170f591d3a66fde54",
+      "bytes": 31966675,
+      "etag": "\"f0545bf55ee70350f8aec51d59a6a627\"",
+      "seconds": 1997.531378,
+      "bitrate": 128000,
+      "timing_sha256": "d60d172bbdf046eab44698e24bf81bc4193c86fcbef0b691bd7efaa0b40986f4",
+      "timing_bytes": 31827,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.905511811023622,
+        "control": 0.2736220472440945,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=72",
+      "verified_utc": "2026-10-26T17:26:25.870789+00:00"
+    },
+    "17": {
+      "sha256": "003b5630d6bfce03f55771fd9861bb6852a9b6c2f742da84160d6cca65217433",
+      "bytes": 27156801,
+      "etag": "\"57c8eee2d1d67c24d16ac07c73697f60\"",
+      "seconds": 1696.914256,
+      "bitrate": 128000,
+      "timing_sha256": "3c3870267c16670bf1f2c539d239458ffe3668345cb086fbe46972e8ec4114d2",
+      "timing_bytes": 27946,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9,
+        "control": 0.34318181818181814,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=72",
+      "verified_utc": "2026-10-26T17:26:30.398737+00:00"
+    },
+    "18": {
+      "sha256": "0df110e693ef1571c2e76c2475a9184942a4f3f75b058254f1ac896dc6e2c3cc",
+      "bytes": 41554659,
+      "etag": "\"6500eef45160f3c1a3e02389355a179d\"",
+      "seconds": 1731.186922,
+      "bitrate": 192000,
+      "timing_sha256": "dce8d34c61b9ffa64957a49ad2a7db3b9298c45220f2807b65cb01089f99d7fb",
+      "timing_bytes": 27528,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.981651376146789,
+        "control": 0.48394495412844035,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=72",
+      "verified_utc": "2026-10-26T17:26:36.109893+00:00"
+    },
+    "19": {
+      "sha256": "270a533f9ffe58916958c89b1e935bdefea4322c1647b9c69137d03cb718ad7e",
+      "bytes": 16625483,
+      "etag": "\"2a6287e285d2b59f0ed14dc8e02858dd\"",
+      "seconds": 1038.706938,
+      "bitrate": 128000,
+      "timing_sha256": "48a041d928378a320222b835a563ed8e25d8a39e59c30da80532f64cd7cf11cb",
+      "timing_bytes": 24404,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9484536082474226,
+        "control": 0.34536082474226804,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=72",
+      "verified_utc": "2026-10-26T17:26:39.229342+00:00"
+    },
+    "20": {
+      "sha256": "9216ed130e90a63a44d8c0102fa0f57534613beede124a160bf1ee2362b72540",
+      "bytes": 22894450,
+      "etag": "\"124838c8ac73650f03d17eebf67e7186\"",
+      "seconds": 1430.5175,
+      "bitrate": 128000,
+      "timing_sha256": "13954da4e0c5c4699c1c5d886f7d47fd1829286848a32ec126b4b2f9db34eee8",
+      "timing_bytes": 33278,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9477611940298507,
+        "control": 0.43262540680058353,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=72",
+      "verified_utc": "2026-10-26T17:26:43.107856+00:00"
+    },
+    "21": {
+      "sha256": "48535b0d04059979c6ad8e8f595021f0e3acd8afe9ad6427e771bb229c46d6fd",
+      "bytes": 18166227,
+      "etag": "\"2eb9f7cdc76614c656f78bb3794e1a18\"",
+      "seconds": 1511.889,
+      "bitrate": 96000,
+      "timing_sha256": "5344ddbaa33e95faed71e6634df1c691e346d53706564473ad1b96bfbffa86c7",
+      "timing_bytes": 27814,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.5405405405405406,
+        "control": 0.09684684684684684,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=72",
+      "verified_utc": "2026-10-26T17:26:46.091804+00:00"
+    },
+    "22": {
+      "sha256": "e508508132eeaab3a268f16dbd6c52f440e7c0f3794b671d82e47b11c4034fd5",
+      "bytes": 24311577,
+      "etag": "\"fcc899d7970ad91e39e6f9cf02c53f7c\"",
+      "seconds": 1518.001625,
+      "bitrate": 128000,
+      "timing_sha256": "b6584ceafd39ba5ed783ba63be46405d7197abe051c60dbd0731535d23866350",
+      "timing_bytes": 19470,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.5064935064935064,
+        "control": 0.08766233766233766,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=72",
+      "verified_utc": "2026-10-26T17:26:50.100368+00:00"
+    },
+    "23": {
+      "sha256": "d682247ae11c658920f1c72158005d8697303adbf9ff73c2b9a8250a9378eb80",
+      "bytes": 17230336,
+      "etag": "\"c270f284d14a69d610c4df2d4430cf2a\"",
+      "seconds": 1075.416,
+      "bitrate": 128000,
+      "timing_sha256": "05a0bf1fbf68e84b3639181422a0774b95b14e742b2a1259034ae380ab5bdfb7",
+      "timing_bytes": 28770,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9914529914529915,
+        "control": 0.858366489832007,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=72",
+      "verified_utc": "2026-10-26T17:26:53.383096+00:00"
+    },
+    "24": {
+      "sha256": "a4e451dd61b50e8f3ab24d577f2987cd14462084971167d7e96c7755c5cb1aee",
+      "bytes": 22296146,
+      "etag": "\"1ed7d3023e5d540fafb65b9420508fc5\"",
+      "seconds": 1392.024,
+      "bitrate": 128000,
+      "timing_sha256": "82faaa0c5c0d8c8f684f0ffbc233b4c11230cc0e03bc6ce027b422ca87addf15",
+      "timing_bytes": 15973,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.8333333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=72",
+      "verified_utc": "2026-10-26T17:26:57.393686+00:00"
+    },
+    "25": {
+      "sha256": "ae8273e03a88c5d35214ac5e720607b7905c94840403e211fe0c52852394a09c",
+      "bytes": 16448738,
+      "etag": "\"9cc6c42fb6e2ced712c950b3bb360774\"",
+      "seconds": 1026.576,
+      "bitrate": 128000,
+      "timing_sha256": "c5382341deb680f17605429e1b234ee508a72c3d5a6130e06c7dba41436bdc0e",
+      "timing_bytes": 19221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.7796052631578947,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=72",
+      "verified_utc": "2026-10-26T17:27:00.667116+00:00"
+    },
+    "26": {
+      "sha256": "6be82bdf74fece83a6d3c9294e58b4089115e270352bad1241dc0f767908d6dc",
+      "bytes": 21948803,
+      "etag": "\"9d0bbcc327a23bb056002373b0160048\"",
+      "seconds": 1370.328,
+      "bitrate": 128000,
+      "timing_sha256": "eaec3434867a01f1572d5512834423bfb41938b00887982c1f432e5568551348",
+      "timing_bytes": 54430,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.879424778761062,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=72",
+      "verified_utc": "2026-10-26T17:27:04.575496+00:00"
+    },
+    "27": {
+      "sha256": "9f165dab81dded2169ea0fff9ede65b33190220abdeb579359d41cc90a4a94d0",
+      "bytes": 20253015,
+      "etag": "\"d755deb4b5e030fe18a3f120505547f0\"",
+      "seconds": 1264.344,
+      "bitrate": 128000,
+      "timing_sha256": "0fb953c058ef46485148ec4558e0859b045f2cf253790532b910809ae247537c",
+      "timing_bytes": 23266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.7853260869565217,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=72",
+      "verified_utc": "2026-10-26T17:27:08.357486+00:00"
+    },
+    "28": {
+      "sha256": "b9b43371dfb58caf00d14ef9658acf2460df8d72fc585b22804cb241a51cba2d",
+      "bytes": 23503231,
+      "etag": "\"30d717b80b982fecc786ec67789f3609\"",
+      "seconds": 1467.48,
+      "bitrate": 128000,
+      "timing_sha256": "1522e1a3a18d69c65a10004b4b2920f1c4609c21298b0d1ba20d61b5a02f750e",
+      "timing_bytes": 21973,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.7931034482758621,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=72",
+      "verified_utc": "2026-10-26T17:27:12.442737+00:00"
+    },
+    "29": {
+      "sha256": "7b6a04bc209ed8a378471216ff22347e9cf40815580f14a04e533870f8722829",
+      "bytes": 17404935,
+      "etag": "\"5a5de69695f5183d53ad93d5f10937a6\"",
+      "seconds": 1086.336,
+      "bitrate": 128000,
+      "timing_sha256": "94a55d3374054b086a88447ec594ee1872457610aada032c5ff7c03edb2f4cc8",
+      "timing_bytes": 17093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.7720588235294118,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=72",
+      "verified_utc": "2026-10-26T17:27:15.852643+00:00"
+    },
+    "30": {
+      "sha256": "84afcd1d11df36122b8c4c2803de1c1dd97bbfb665446598ee86ddbfcb5f84ee",
+      "bytes": 14661977,
+      "etag": "\"72a683032b7166b15ae8223aad660836\"",
+      "seconds": 914.904,
+      "bitrate": 128000,
+      "timing_sha256": "e2969f70381b1394a18aea37966d36ae7fbb2ea89b773da3f8337c3c78d30702",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.8008474576271186,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=72",
+      "verified_utc": "2026-10-26T17:27:18.764871+00:00"
+    },
+    "31": {
+      "sha256": "c18e216ad361ecedfc518a49e97bb335e0d3c0002219dfdce9e40ae8f9580dad",
+      "bytes": 8842665,
+      "etag": "\"4424d93a5c262c89fb90d59f2511f63f\"",
+      "seconds": 552.280813,
+      "bitrate": 128000,
+      "timing_sha256": "b28f332d0268f4d53434586d7c90cb56d9228d9ef052acb182fe8ab4adec20d0",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.38636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=72",
+      "verified_utc": "2026-10-26T17:27:20.800273+00:00"
+    },
+    "32": {
+      "sha256": "d6f9b87f6fd0e2a16617047977c0551cfb9c61416789aaece8829f6375261245",
+      "bytes": 7382147,
+      "etag": "\"d9cc90ac5701fc00bdd3ad42bd11b980\"",
+      "seconds": 459.911813,
+      "bitrate": 128000,
+      "timing_sha256": "b2f0eed8022b17fdcb2d917fa4385dab92cc3f69e688f323df4b3eaa636cf506",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.21551724137931036,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=72",
+      "verified_utc": "2026-10-26T17:27:22.833534+00:00"
+    },
+    "33": {
+      "sha256": "72709c1a9f7f7224eb4caca6632d764729e941474ab9472c204ca63ee7e7a6ef",
+      "bytes": 23096164,
+      "etag": "\"fe856aa4f1d4fe9126935b1098e42837\"",
+      "seconds": 1442.04,
+      "bitrate": 128000,
+      "timing_sha256": "f6c3e9018f108d37b7107281c23f99c9e135ca0304cee862ab1c2cb1bcd7630d",
+      "timing_bytes": 18262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.78125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=72",
+      "verified_utc": "2026-10-26T17:27:26.966058+00:00"
+    },
+    "34": {
+      "sha256": "e6d6ce4553cfc1821e5b86dd2e18509d757fb822c8c90206452a99ab6597f61d",
+      "bytes": 11625353,
+      "etag": "\"1a4626bf671eb6191ef840bc15451d90\"",
+      "seconds": 966.818,
+      "bitrate": 96000,
+      "timing_sha256": "37bf112fb5cbfccc92dfe2ab879178a4048d32ae292d76d986ebe4c82101313d",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.5613207547169812,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=72",
+      "verified_utc": "2026-10-26T17:27:29.278734+00:00"
+    },
+    "35": {
+      "sha256": "38ee4c769f7f0610bf702178f45de7032c105423d937cc3b4cbc4e9414881046",
+      "bytes": 13619032,
+      "etag": "\"f9a294798fb39b9b42aebecea43f345a\"",
+      "seconds": 849.72,
+      "bitrate": 128000,
+      "timing_sha256": "184cfb0f276755dd0429b74505b0c502cf94173fc980b2bebf71dc9c5cbbd273",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.8181818181818181,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=72",
+      "verified_utc": "2026-10-26T17:27:31.935950+00:00"
+    },
+    "36": {
+      "sha256": "2821f7d8fe45996423d2d5309c1b4187c13a8c2945a00229ffbbfc0dba82a215",
+      "bytes": 11637139,
+      "etag": "\"b335db68fafb655e1a8c5e7192f1d79a\"",
+      "seconds": 726.9355,
+      "bitrate": 128000,
+      "timing_sha256": "8cd1c27fff21a524c7658bf860554d3cec155e82642d1704d37f665d8a083b73",
+      "timing_bytes": 20580,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9634146341463414,
+        "control": 0.4387232761216501,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=72",
+      "verified_utc": "2026-10-26T17:27:34.383018+00:00"
+    },
+    "37": {
+      "sha256": "6c489b2f8f46ba65cddce8ee2d7b64425a45175a392ed98228d51708ae13948d",
+      "bytes": 13977124,
+      "etag": "\"9f6488bcdba95b7a12824270e6f44cb7\"",
+      "seconds": 873.142813,
+      "bitrate": 128000,
+      "timing_sha256": "25bb6889eacf18b5b8b19b795fae687bf6dcb753e4174c2e37c3bebc39812071",
+      "timing_bytes": 42955,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.14917127071823205,
+        "control": 0.04834254143646409,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=72",
+      "verified_utc": "2026-10-26T17:27:37.115745+00:00"
+    },
+    "38": {
+      "sha256": "4e674208b70f5862be5e720ed69364fb3404106fb601b7cc2df0f92896536c77",
+      "bytes": 12017745,
+      "etag": "\"0f981940cb19b6813aa3d88a4185666b\"",
+      "seconds": 749.64,
+      "bitrate": 128000,
+      "timing_sha256": "31ffba19eb12bfa246ca1790278c73b587341a50374a2ccdbcca209eea9986fd",
+      "timing_bytes": 21346,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.8185979684576317,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=72",
+      "verified_utc": "2026-10-26T17:27:39.648066+00:00"
+    },
+    "39": {
+      "sha256": "d5258c904dc9734b4813546ade148bd55c668cc32e83b1d9fc744a897888e4b8",
+      "bytes": 22808355,
+      "etag": "\"7ca5f759a2a7f9fc5a3b7e8838255c53\"",
+      "seconds": 1425.136313,
+      "bitrate": 128000,
+      "timing_sha256": "274b914807a341a21659c9468d66dacaae3026d6cc0a5835b42ab1c829004c7c",
+      "timing_bytes": 18581,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.6013513513513513,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=72",
+      "verified_utc": "2026-10-26T17:27:43.620191+00:00"
+    },
+    "40": {
+      "sha256": "bafce1bd05693c917d11bd3e0777ef28d5127c3262cf547dbad6fd513d9e724f",
+      "bytes": 23654302,
+      "etag": "\"25c3df8d9d47762a031a051ad648d8cd\"",
+      "seconds": 1478.008125,
+      "bitrate": 128000,
+      "timing_sha256": "e18ce13301c23f9db8ed56b60416d663bba7929925a03bcdfcf1fc3a0328e368",
+      "timing_bytes": 21496,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.5029761904761905,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=72",
+      "verified_utc": "2026-10-26T17:27:47.564305+00:00"
+    },
+    "41": {
+      "sha256": "59ddf52debe8aebc1788c45b807684ada7a60f0eecf62800fbc07f9f3a209bdc",
+      "bytes": 13708129,
+      "etag": "\"7ca95515e0658fcc13aa94757be55ce0\"",
+      "seconds": 855.288,
+      "bitrate": 128000,
+      "timing_sha256": "b0f9a6ca43bc808b99522bb1aef8f1d36ec2b453c801a2d0e8387571d793c781",
+      "timing_bytes": 13553,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.7965348330914369,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=72",
+      "verified_utc": "2026-10-26T17:27:50.423463+00:00"
+    },
+    "42": {
+      "sha256": "f37f90d20bd3318bb1cb7577263771e7f39cccac3c4195ec11cab5f8deb4da37",
+      "bytes": 14265731,
+      "etag": "\"eeaf5d5545eb36d1e8648887897cee26\"",
+      "seconds": 890.136,
+      "bitrate": 128000,
+      "timing_sha256": "3c56b45ab6933413a2a4ff578cf1d1aa23028482c0a3ee29bd2c2970bed6319b",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.8017533936651584,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=72",
+      "verified_utc": "2026-10-26T17:27:53.138919+00:00"
+    },
+    "43": {
+      "sha256": "2dbbbc6036aff444192a5b375862f7457867845e4d9d76ea9669bb17507d315c",
+      "bytes": 14588646,
+      "etag": "\"51cfe1febd045488f35f1a92992a1ee6\"",
+      "seconds": 910.32,
+      "bitrate": 128000,
+      "timing_sha256": "8b9527f627b95c2f9e8e405de77b11874cbdd7dcbe8d2326fcb3cd332811a9d8",
+      "timing_bytes": 22231,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.846492946708464,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=72",
+      "verified_utc": "2026-10-26T17:27:56.171515+00:00"
+    },
+    "44": {
+      "sha256": "3107938e224aaa6d9a475eaa91b2a8f4c756ad31385a645b0982507fe1272738",
+      "bytes": 6713788,
+      "etag": "\"c49544df635f4e34eb39f156bef9b6fd\"",
+      "seconds": 418.142,
+      "bitrate": 128000,
+      "timing_sha256": "7812f134b23ac904453771269fd7f93c098f25975ef3465b326272a90b221de1",
+      "timing_bytes": 14237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.41379310344827586,
+        "control": 0.07410768300060495,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=72",
+      "verified_utc": "2026-10-26T17:27:58.010191+00:00"
+    },
+    "45": {
+      "sha256": "de9930048dfb42ace48bb34761d06910673a7a6e90f488bf9c1e12c4ff81fd0e",
+      "bytes": 8340195,
+      "etag": "\"c8e5395cd43faa1b343b9d86ddb2eb4b\"",
+      "seconds": 519.792,
+      "bitrate": 128000,
+      "timing_sha256": "29d058e8f527193a925615831c65df6f57e0e43ba01f4c26afbef337ae2832d0",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.8184523809523809,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=72",
+      "verified_utc": "2026-10-26T17:28:00.079590+00:00"
+    },
+    "46": {
+      "sha256": "3d372fa18ce30bc9ab4186263c3df89809456c756a6a58cdf38ff438ce22b97d",
+      "bytes": 10441449,
+      "etag": "\"af6df311c84da2add4dd85a0bbef989a\"",
+      "seconds": 651.12,
+      "bitrate": 128000,
+      "timing_sha256": "be8a958c5b4806aa30210d216e274c7b277c9fb4f6ed83a337fa15a63cc685e7",
+      "timing_bytes": 8682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.7709447415329769,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=72",
+      "verified_utc": "2026-10-26T17:28:02.488547+00:00"
+    },
+    "47": {
+      "sha256": "c42587755bce310b4481b83d893b0d98ab77edc0066318bc677f74737f6178f0",
+      "bytes": 9263318,
+      "etag": "\"f9acc3123237a5c7314e6cef5a2ead1f\"",
+      "seconds": 577.488,
+      "bitrate": 128000,
+      "timing_sha256": "83fa1c98e6bf5de7e5c05017255bbc23444ac71cd2c2f591034d794c763ff423",
+      "timing_bytes": 9528,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.7972972972972974,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=72",
+      "verified_utc": "2026-10-26T17:28:04.570071+00:00"
+    },
+    "48": {
+      "sha256": "3def887f7361fa2eb819cf267d28b3d8b57c0382a4b94068301dbe0eb90cd9e3",
+      "bytes": 8467475,
+      "etag": "\"1db1225fbb6fa10b7d888a7494ab9d97\"",
+      "seconds": 703.660422,
+      "bitrate": 96000,
+      "timing_sha256": "a19505851490660d7e4fe3bf54f297a2037451e5832b6254eb0d361bc6e48655",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9285714285714286,
+        "control": 0.6838624338624338,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=72",
+      "verified_utc": "2026-10-26T17:28:06.413656+00:00"
+    },
+    "49": {
+      "sha256": "2820a0c7be56ea50ec363d0145c4fd6f57b9d68e4800f5853dd50bcbf99806d4",
+      "bytes": 6864050,
+      "etag": "\"c10302cea2d18a738a3f72a339afef49\"",
+      "seconds": 428.617125,
+      "bitrate": 128000,
+      "timing_sha256": "79aa33b5ddead7ebf19ca288365f0c1b8ea80140beba3b27c39a1858ef7ce3c5",
+      "timing_bytes": 4483,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.1323529411764706,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=72",
+      "verified_utc": "2026-10-26T17:28:08.181712+00:00"
+    },
+    "50": {
+      "sha256": "dea86516d1f437884987b9e54772e59d90004bd58a7d891ccad27350a23ac976",
+      "bytes": 7980194,
+      "etag": "\"1ef1be165f498792fc7accab99ea8ed4\"",
+      "seconds": 497.293067,
+      "bitrate": 128000,
+      "timing_sha256": "e43febe8ec77faaeb42ef5c12ee82c07f3551056fd870778495d5f5162bb6018",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.5454545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=72",
+      "verified_utc": "2026-10-26T17:28:10.190883+00:00"
+    },
+    "51": {
+      "sha256": "7e8d641c17850b5e5828fee4970e3eaaa39b99a89742939a72472edd9c138b8f",
+      "bytes": 7249631,
+      "etag": "\"419783f21a3633600343ca908ad3318e\"",
+      "seconds": 451.631,
+      "bitrate": 128000,
+      "timing_sha256": "09704bb6c0fcc2799d14125537be8390ab664777ed63e2927dbb355f9b6ecba9",
+      "timing_bytes": 14172,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6967416715371128,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=72",
+      "verified_utc": "2026-10-26T17:28:12.710263+00:00"
+    },
+    "52": {
+      "sha256": "8c15bfbd3c3c2ebadf136fb47e4a8921dce6de1239e8acdfed6e0be63ba1cfb6",
+      "bytes": 6847112,
+      "etag": "\"a7a47cd6dc8e278b0d0e5599a45f16e9\"",
+      "seconds": 426.475067,
+      "bitrate": 128000,
+      "timing_sha256": "775ca446dcee0b1c46919e736070c39fe438e13c648cea6d7233ad177ba2aaae",
+      "timing_bytes": 11769,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.6263297872340425,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=72",
+      "verified_utc": "2026-10-26T17:28:14.573374+00:00"
+    },
+    "53": {
+      "sha256": "9203b8a4941302784ac5fc9be3a24018ac8b190f71c3032ac8b0cb3f1e814067",
+      "bytes": 6354756,
+      "etag": "\"e9255be24e31f2eb0f782d0fc90d573b\"",
+      "seconds": 395.702813,
+      "bitrate": 128000,
+      "timing_sha256": "0b8fdaf9e3b6920977a28d1f787b4b42f58f99601880fb0348b988daf1c96689",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.2459016393442623,
+        "control": 0.09139344262295082,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=72",
+      "verified_utc": "2026-10-26T17:28:16.338214+00:00"
+    },
+    "54": {
+      "sha256": "75ed67ddd2e0ed9443babda22090a068cf2b531ae502aaedff33c7329074e201",
+      "bytes": 6750844,
+      "etag": "\"29e34d3c609bb8cee67649ef8d1b354f\"",
+      "seconds": 420.456,
+      "bitrate": 128000,
+      "timing_sha256": "a41c1a745e5f207594008fb20936b7dd00adb97696c677e2019b59bfc65f0355",
+      "timing_bytes": 13130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.7477288609364081,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=72",
+      "verified_utc": "2026-10-26T17:28:18.646386+00:00"
+    },
+    "55": {
+      "sha256": "9b06593421685d82f47e17bad47f608b180be9fd4fc294d0282cbcb15a759bb8",
+      "bytes": 7661097,
+      "etag": "\"a363b855a24031c11fee68584dac8bf9\"",
+      "seconds": 478.432625,
+      "bitrate": 128000,
+      "timing_sha256": "14442cba60afeca25951e4c0d0e21cdc452248b2ad021a20049ae34251c8e554",
+      "timing_bytes": 18271,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.8571428571428571,
+        "control": 0.5133663704716337,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=72",
+      "verified_utc": "2026-10-26T17:28:20.472925+00:00"
+    },
+    "56": {
+      "sha256": "3c4cb10075f206ee5dd990894590b475275c1a3d818fc70453155c1487214be7",
+      "bytes": 6944298,
+      "etag": "\"e8d256fcaccc3c746439379c1bd48a1f\"",
+      "seconds": 433.632625,
+      "bitrate": 128000,
+      "timing_sha256": "52fa106f6ba5ad1b3adaf31f8c608a2b9081cee45391456134b162df1a627105",
+      "timing_bytes": 22459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9052631578947369,
+        "control": 0.5334305650880805,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=72",
+      "verified_utc": "2026-10-26T17:28:22.220634+00:00"
+    },
+    "57": {
+      "sha256": "b78f4050cf92667bddace3e4078e359322df185fb3525277bb51174bcb6fc4bc",
+      "bytes": 9345816,
+      "etag": "\"b302ae5c1ff2544b43b3eeee600cfd5e\"",
+      "seconds": 776.8555,
+      "bitrate": 96000,
+      "timing_sha256": "f93fec1124f7dec7b412606b4073cd8271ca579b6ba88fa31272d2f9c4739b68",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7053571428571428,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=72",
+      "verified_utc": "2026-10-26T17:28:24.192674+00:00"
+    },
+    "58": {
+      "sha256": "baa7016047e1aa5d7916f4de351ecd1223976c621950bff82313ef65c71bf2c5",
+      "bytes": 8232720,
+      "etag": "\"83fbccbeb936cad97695d4c0da0430c4\"",
+      "seconds": 513.072,
+      "bitrate": 128000,
+      "timing_sha256": "685eda1802a2454f7a05ce64727405431b47244d5c27f0213c0e68c9aa88abb5",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.7619047619047619,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=72",
+      "verified_utc": "2026-10-26T17:28:26.135960+00:00"
+    },
+    "59": {
+      "sha256": "490cb25cb775aa0d81b07e870e73f21fd9339a9b76c9265e2a32ee10ef7f68d2",
+      "bytes": 9191069,
+      "etag": "\"f3fbb3aaa5dc7ea4cf6ac1b62513de9c\"",
+      "seconds": 572.969756,
+      "bitrate": 128000,
+      "timing_sha256": "85c314ef8ac79c591a2476ea11cec6f2dbac2426654780ca06a23c8923e6a169",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.48913043478260865,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=72",
+      "verified_utc": "2026-10-26T17:28:28.266419+00:00"
+    },
+    "60": {
+      "sha256": "90b043f242c9973832053b7e20aeb10659a11621a0af640e9e2cf323a404cfd1",
+      "bytes": 10551130,
+      "etag": "\"1b076a63313f5d9b85456a14aba4c84d\"",
+      "seconds": 438.648125,
+      "bitrate": 192000,
+      "timing_sha256": "6386866c247c421c61f171cd78504dc108c39074a369f569d06203c66b3a97cf",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.4583333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=72",
+      "verified_utc": "2026-10-26T17:28:30.425440+00:00"
+    },
+    "61": {
+      "sha256": "7f19762c39d07b1933969cff034748fa81c4c939758d13c27dd3a247748f98db",
+      "bytes": 7338665,
+      "etag": "\"4e78d714860de7f0afb2faab809ec4d2\"",
+      "seconds": 304.796711,
+      "bitrate": 192000,
+      "timing_sha256": "e9d7ef286a1b03affb69d8e1a50c13f9194e33b80c1527ed0b61a681e18341ef",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.7692307692307693,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=72",
+      "verified_utc": "2026-10-26T17:28:32.161998+00:00"
+    },
+    "62": {
+      "sha256": "d2ddc3837f1905361045699de5bfb1818139a183a2dc8cfc09a71eaefabed91d",
+      "bytes": 6322403,
+      "etag": "\"8a5052499786a81734330eab94520031\"",
+      "seconds": 262.452211,
+      "bitrate": 192000,
+      "timing_sha256": "7c9fe4d6bdaa6c1db478f9b2e855895d1b445fcd883be7bde14fc1a75bfdf7ad",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.6,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=72",
+      "verified_utc": "2026-10-26T17:28:33.993211+00:00"
+    },
+    "63": {
+      "sha256": "1bfa1d09b977a7de782f102a6801822f15cd98bc0e13ef62d7708cbffd777e6f",
+      "bytes": 6434642,
+      "etag": "\"64627b5c7e982e60e75b4564fd1b2238\"",
+      "seconds": 267.128125,
+      "bitrate": 192000,
+      "timing_sha256": "d85f13032fdbbc50341b3a47224c768792c3413adf7b5bf2d30ab0ecf7dd860b",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=72",
+      "verified_utc": "2026-10-26T17:28:35.751738+00:00"
+    },
+    "64": {
+      "sha256": "d5c3a9881a5332281dbe3f81e75b9f038fa13197dd09ae790fe3ea1721cdee33",
+      "bytes": 7796978,
+      "etag": "\"e835609dd1f6eb5808198ff3f7de3f29\"",
+      "seconds": 323.892211,
+      "bitrate": 192000,
+      "timing_sha256": "777ac0cf4a684f317abe7e9f1eaa030ca12827c74f908bf147211211c9fdb9dd",
+      "timing_bytes": 4491,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.47058823529411764,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=72",
+      "verified_utc": "2026-10-26T17:28:37.515555+00:00"
+    },
+    "65": {
+      "sha256": "47deebd4a1ba16414af3d844cc63e13c390ad89b0e6ae03ef97e7c169a4ba712",
+      "bytes": 9253345,
+      "etag": "\"e6b1017ef53263984a7b3a088685c2f2\"",
+      "seconds": 384.574667,
+      "bitrate": 192000,
+      "timing_sha256": "7d8cf09e09bf0558026e61f7ce23a3787e6d3a5e612bf50ca3bbd083ff1ab01e",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.36363636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=72",
+      "verified_utc": "2026-10-26T17:28:39.515234+00:00"
+    },
+    "66": {
+      "sha256": "d71cd7ee676e9c224cb94f4765a9137a4b907f93480d5298362959111545d69a",
+      "bytes": 8270312,
+      "etag": "\"6bc116c6c1b0056729955d0e52fb06ff\"",
+      "seconds": 343.614667,
+      "bitrate": 192000,
+      "timing_sha256": "e4ea4d7d09cf888253325375323fd8231dab08a0456c05ce1cf7127697092e30",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.9090909090909091,
+        "control": 0.20454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=72",
+      "verified_utc": "2026-10-26T17:28:42.440990+00:00"
+    },
+    "67": {
+      "sha256": "f3a4f1bbbe35dc907e6cad50cf23cb589d11b7a1606581be791c6a167d16439c",
+      "bytes": 5675371,
+      "etag": "\"def7cb5bd0cb0f449770473d9939a98e\"",
+      "seconds": 354.324878,
+      "bitrate": 128000,
+      "timing_sha256": "3f88fe9bcfb7454beb93f7c6686055e89c7a9057981e7f691781c9fe70a84811",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9310344827586207,
+        "control": 0.25862068965517243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=72",
+      "verified_utc": "2026-10-26T17:28:44.076222+00:00"
+    },
+    "68": {
+      "sha256": "51c5e1ef5e57665dde2eea516ff9bde4eecef62213a397f8e7dcd1d37ec5f7a6",
+      "bytes": 5674536,
+      "etag": "\"8b8d37d01a730131b7e575d08626a607\"",
+      "seconds": 354.272625,
+      "bitrate": 128000,
+      "timing_sha256": "16bd0e4c36372bd21db22e764507da36921a5742fce0062d8cc567af7feaf414",
+      "timing_bytes": 12265,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6685294117647058,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=72",
+      "verified_utc": "2026-10-26T17:28:45.704129+00:00"
+    },
+    "69": {
+      "sha256": "2840d076be991010a8f9869dd738601ffa251ede636d667b0e904576a0877ead",
+      "bytes": 7294861,
+      "etag": "\"56edec0fe2bbfafec5744e38604429e8\"",
+      "seconds": 364.4343,
+      "bitrate": 160000,
+      "timing_sha256": "b68c77d754ff8b811c4936f5d623df9a410c4123f7558b2bf6dce01873ea16e4",
+      "timing_bytes": 12077,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.652843137254902,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=72",
+      "verified_utc": "2026-10-26T17:28:47.447542+00:00"
+    },
+    "70": {
+      "sha256": "0080a7ae85551dbbb158b41aac7653801899f7bf4247191db364f19d824afdc8",
+      "bytes": 4479175,
+      "etag": "\"872fb6bce569a54ef77932534e2085d6\"",
+      "seconds": 279.562438,
+      "bitrate": 128000,
+      "timing_sha256": "db552bbc275d1d3baf5f4c98ffca7de9e87d5cabaea188bf94c926143ac670e1",
+      "timing_bytes": 10296,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9767441860465116,
+        "control": 0.7019656699889258,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=72",
+      "verified_utc": "2026-10-26T17:28:48.886589+00:00"
+    },
+    "71": {
+      "sha256": "be052d2cb9d3fb243c1559cbaf5b0b78499eae977c1cea7a7aea3c84a7056e43",
+      "bytes": 4402264,
+      "etag": "\"f082a8b26326f4d4a6f89439df149871\"",
+      "seconds": 274.755878,
+      "bitrate": 128000,
+      "timing_sha256": "348edcce2f1f37e84245ab05e71c5a7b62c31352ff8eb4aa8e5080ed37acabb7",
+      "timing_bytes": 6820,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6388888888888888,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=72",
+      "verified_utc": "2026-10-26T17:28:50.309157+00:00"
+    },
+    "72": {
+      "sha256": "beddaa6694ea99735f86d377ce42cab22c012040299254b35aa56dba2eed1057",
+      "bytes": 4770489,
+      "etag": "\"abb57f70af98009049015aa1d842f3aa\"",
+      "seconds": 297.769756,
+      "bitrate": 128000,
+      "timing_sha256": "1fee8c0e413ab8b3bbe9b9ed7e287a882e97eb272f10e3aaee63e29aa37d62dd",
+      "timing_bytes": 7090,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5925925925925926,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=72",
+      "verified_utc": "2026-10-26T17:28:51.762513+00:00"
+    },
+    "73": {
+      "sha256": "88d9617eb712a35b3bcb6c7d7a147ae88f230d8f4ee348068bf747abcf445dd5",
+      "bytes": 4286603,
+      "etag": "\"4a264c41e044e229e6ffeab03bbc9191\"",
+      "seconds": 214.021256,
+      "bitrate": 160000,
+      "timing_sha256": "0851ecfede52fb85e3fa33643e640935bc675c0bd993d0e15722f9dd44c1ba6f",
+      "timing_bytes": 4753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.7966116271069832,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=72",
+      "verified_utc": "2026-10-26T17:28:53.192413+00:00"
+    },
+    "74": {
+      "sha256": "9c16f4b17fee2faba4167f1f7ec51226a680d3ba944a114b4a9b48c7ba052d7c",
+      "bytes": 4885435,
+      "etag": "\"64656d63e730dafcee155db5504124e2\"",
+      "seconds": 304.953438,
+      "bitrate": 128000,
+      "timing_sha256": "6d977d08539fc9250d41f5a6d42540cf49b5861e8bfa5377627b81b36c431e91",
+      "timing_bytes": 12710,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9259259259259259,
+        "control": 0.7251500857632933,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=72",
+      "verified_utc": "2026-10-26T17:28:54.708626+00:00"
+    },
+    "75": {
+      "sha256": "ae3ad5007f6de289c14670c3b8b386bd5f6d596e10b3f4b46e3e72afc958af34",
+      "bytes": 3405856,
+      "etag": "\"90caae75c6f8255ed1700023fe11c304\"",
+      "seconds": 212.48,
+      "bitrate": 128000,
+      "timing_sha256": "b4dbcad9a756c9c175b603839f8c4c9e1297a3c4d93e6ccb0e3cf54f0bac9764",
+      "timing_bytes": 9267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7720985155195681,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=72",
+      "verified_utc": "2026-10-26T17:28:56.019294+00:00"
+    },
+    "76": {
+      "sha256": "02995581a9c77cca54dfb3799a823891608ef1e670edb8c37caaecf48986bc08",
+      "bytes": 6281309,
+      "etag": "\"99cb137b48ba5211af3d3eed2dc923ac\"",
+      "seconds": 313.756756,
+      "bitrate": 160000,
+      "timing_sha256": "0cf381748a1e1fd530280f29d369b37e81492b8b2fb257ff6b9eae7761046280",
+      "timing_bytes": 7433,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=72",
+      "verified_utc": "2026-10-26T17:28:57.676366+00:00"
+    },
+    "77": {
+      "sha256": "b7beac3d66c13a6c62ffff712b4794fcf1d39a74e97f0111f66fbde8696867c5",
+      "bytes": 4835168,
+      "etag": "\"bef09288cbf09af95beb1a96c0453993\"",
+      "seconds": 241.4237,
+      "bitrate": 160000,
+      "timing_sha256": "cd019901ac4d3d67efe46d9ea133d61e43052261bf7d4b202dc4d7760dc59e2f",
+      "timing_bytes": 11557,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9791666666666666,
+        "control": 0.6800165544941381,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=72",
+      "verified_utc": "2026-10-26T17:28:59.110581+00:00"
+    },
+    "78": {
+      "sha256": "01417297a5c5ebff14f37cd94df186c54b054e74b7d07817f7f2c2d6622dfb00",
+      "bytes": 4351672,
+      "etag": "\"e1ecb43c2af3e19940e870217ee8879a\"",
+      "seconds": 270.497938,
+      "bitrate": 128000,
+      "timing_sha256": "9be08ce855a8e761501ff7b0ffe0952efe9bd460adef9e683bc33eacc82c5408",
+      "timing_bytes": 9366,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.7435897435897436,
+        "control": 0.33974358974358976,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=72",
+      "verified_utc": "2026-10-26T17:29:00.963724+00:00"
+    },
+    "79": {
+      "sha256": "94832b4e87a501cc982eced614ef5692e582df9b69cec87cea6f53b417388af0",
+      "bytes": 3729292,
+      "etag": "\"0ae282a6d17b1527d0a33e1204a5ec68\"",
+      "seconds": 231.601625,
+      "bitrate": 128000,
+      "timing_sha256": "f487d41fe29ce25c23dd0b71934cad3216551a41d42e532197e6326f692ca9ff",
+      "timing_bytes": 10577,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.7333333333333333,
+        "control": 0.375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=72",
+      "verified_utc": "2026-10-26T17:29:02.486781+00:00"
+    },
+    "80": {
+      "sha256": "b09dbbbc30a5923106204d7b9b174f533ee6e60d906ae8390cb6aeebeba17fc8",
+      "bytes": 3587063,
+      "etag": "\"a2189c6acaa320e6cab93b30721405d9\"",
+      "seconds": 222.72,
+      "bitrate": 128000,
+      "timing_sha256": "3aeb01d4993993841f914e47591dcf2dfd7847caf538b351d6af3a61ece17690",
+      "timing_bytes": 9578,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.975609756097561,
+        "control": 0.5121951219512195,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=72",
+      "verified_utc": "2026-10-26T17:29:04.004542+00:00"
+    },
+    "81": {
+      "sha256": "36f0f6eb1ec503998bff278cae3b2f2c864a257ee621623804afa1913474ffa2",
+      "bytes": 2387968,
+      "etag": "\"70b6a5cbf56f18b1514dad8decdf444b\"",
+      "seconds": 147.774689,
+      "bitrate": 128000,
+      "timing_sha256": "d1a6a87496aca1d71b708392a1a0ebcdf8595d7dfd2a840a258924259f26013b",
+      "timing_bytes": 6659,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5720899470899471,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=72",
+      "verified_utc": "2026-10-26T17:29:05.475966+00:00"
+    },
+    "82": {
+      "sha256": "588222307d7e862965f5f562f092b7e7603c5ba8d3748a7266d13381bf4640ca",
+      "bytes": 1949097,
+      "etag": "\"a8d93c459c028dbf79e2f08f60a72156\"",
+      "seconds": 120.346067,
+      "bitrate": 128000,
+      "timing_sha256": "d7eb49032bb2f0d444581c53871788e8e5fa20feb2c5120287aade92c4a6db2e",
+      "timing_bytes": 4457,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.6805555555555556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=72",
+      "verified_utc": "2026-10-26T17:29:06.705139+00:00"
+    },
+    "83": {
+      "sha256": "de556b77f9e094a9ac34b2b6dbf4c1a638abc5617280f391c69bc76915c5362c",
+      "bytes": 3777683,
+      "etag": "\"f8a313261c180c002031ac3e8d48bacb\"",
+      "seconds": 234.631813,
+      "bitrate": 128000,
+      "timing_sha256": "ebf0a48366a0b47b479eb4bdf87641cc44ba0880394d4fbce0b9379c6556b489",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.5554621848739496,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=72",
+      "verified_utc": "2026-10-26T17:29:08.041508+00:00"
+    },
+    "84": {
+      "sha256": "1ba48619325452a9310ce8f9a11d36d74346c5e73b0072297e29de9e67652d08",
+      "bytes": 1925138,
+      "etag": "\"261fd7fd41800fb35d15d501c6ce1287\"",
+      "seconds": 118.848,
+      "bitrate": 128000,
+      "timing_sha256": "fec4051fc269237a08d0d2fa406844cbfd4e412f4991c0ab14be7bea9c940920",
+      "timing_bytes": 5751,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.8740942028985508,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=72",
+      "verified_utc": "2026-10-26T17:29:09.215082+00:00"
+    },
+    "85": {
+      "sha256": "d6074133dd4b01a997943b2301918a9d28635269e2d98f394e1c5294e162bcf6",
+      "bytes": 2478230,
+      "etag": "\"f8c0ba65359ca8eaea7f6f519cd9699e\"",
+      "seconds": 153.417125,
+      "bitrate": 128000,
+      "timing_sha256": "04fa443e3bd3f97eaad7a1c5fef815276624f53d11f52b62a9a84013e9a1fb0d",
+      "timing_bytes": 5169,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.9523809523809523,
+        "control": 0.28154761904761905,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=72",
+      "verified_utc": "2026-10-26T17:29:10.356028+00:00"
+    },
+    "86": {
+      "sha256": "b82acbb5a5f274da8ae04acefa11ae951c2ca1418afd6f98f5ce34a67d297069",
+      "bytes": 1488086,
+      "etag": "\"50d3191c71bc32a354d7a67bc5fc3727\"",
+      "seconds": 91.533067,
+      "bitrate": 128000,
+      "timing_sha256": "7593a4f64bb49ed6fdf01efd1fa36732c880bb886355f0fc8aa4bab317bf46fa",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.6875,
+        "control": 0.3208333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=72",
+      "verified_utc": "2026-10-26T17:29:11.446678+00:00"
+    },
+    "87": {
+      "sha256": "b3e885a5f43c191845fd9ec636464b6ea57b06775af5804adeecc39d26e5aba9",
+      "bytes": 1289970,
+      "etag": "\"47d39360cf3f211966800bdd844bf59f\"",
+      "seconds": 79.151,
+      "bitrate": 128000,
+      "timing_sha256": "b3e5e7ada88890b2a3d8045b1bb95f18aadeceea578b934776913f1915a2f0b5",
+      "timing_bytes": 4226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.5555555555555556,
+        "control": 0.359375,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=72",
+      "verified_utc": "2026-10-26T17:29:12.535987+00:00"
+    },
+    "88": {
+      "sha256": "cfda7cf437b9f56a60f3ed6b656bf51ba7173c85021ed05e1ffe7ef563f3d873",
+      "bytes": 2106671,
+      "etag": "\"dde433116a38db7cc5d59521b71cecee\"",
+      "seconds": 130.194256,
+      "bitrate": 128000,
+      "timing_sha256": "30cc1d3d79c8fa0f71ec9872b6635e5a99ff291f3a56642187d17ada7f85ec40",
+      "timing_bytes": 5952,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.96,
+        "control": 0.38458333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=72",
+      "verified_utc": "2026-10-26T17:29:13.697208+00:00"
+    },
+    "89": {
+      "sha256": "51bf0ffb371c279925740ccabb56363b0edc0e041f8eb47ebf973d6cf6875d7e",
+      "bytes": 3245745,
+      "etag": "\"24f2fc8abe5d6970dcbb5647288febb7\"",
+      "seconds": 201.377938,
+      "bitrate": 128000,
+      "timing_sha256": "7cf58ffe13423f7d48a025388b2c1ae469aaf1df40174689aa905c121d1f5079",
+      "timing_bytes": 7035,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.13793103448275862,
+        "control": 0.04466566320014596,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=72",
+      "verified_utc": "2026-10-26T17:29:15.005086+00:00"
+    },
+    "90": {
+      "sha256": "660d717c9c51eb39c2ddbf9fbddd6f2556455288331034113a297f30d172980b",
+      "bytes": 1308924,
+      "etag": "\"45258b32568cdcaf166d32e4ceaee2ad\"",
+      "seconds": 107.102089,
+      "bitrate": 96000,
+      "timing_sha256": "7b12bde303e5474e37a75800a0295d72936594dd25d5dbeb78d846ec24730f2d",
+      "timing_bytes": 4545,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.7894736842105263,
+        "control": 0.3742690058479532,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=72",
+      "verified_utc": "2026-10-26T17:29:16.071555+00:00"
+    },
+    "91": {
+      "sha256": "66bc5335c1611a5e2323fd5c3ee29fdd9ad126ebfafa155b1045a38ed5a8ff34",
+      "bytes": 1088764,
+      "etag": "\"54b51d3b8e6c9b1599f66ce55c4f4828\"",
+      "seconds": 66.576,
+      "bitrate": 128000,
+      "timing_sha256": "a2dabf627e624195c00c4978a4580dba9117f9bf9efb966253393a3cf4a44688",
+      "timing_bytes": 3454,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.8571428571428571,
+        "control": 0.8637820512820513,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=72",
+      "verified_utc": "2026-10-26T17:29:17.177222+00:00"
+    },
+    "92": {
+      "sha256": "4d860eb77a8a7d0c52d81b808c217cb2fdc03162413ab11be72b80cfc3409603",
+      "bytes": 2757001,
+      "etag": "\"6a61e9aa79fc69875e1174ead30bb2c2\"",
+      "seconds": 113.893878,
+      "bitrate": 192000,
+      "timing_sha256": "5a8db9148998b51bcaf25a73e8c8945d749466f211442bbd62363d8f994454e8",
+      "timing_bytes": 4707,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.8,
+        "control": 0.475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=72",
+      "verified_utc": "2026-10-26T17:29:18.447567+00:00"
+    },
+    "93": {
+      "sha256": "99496cd36eafa268ebd8a09d36c13e6b83663683f6a7f1e079bc703a97d33273",
+      "bytes": 844160,
+      "etag": "\"46fc8f90908d5c46eb44e288c1d9f7f4\"",
+      "seconds": 51.288,
+      "bitrate": 128000,
+      "timing_sha256": "d5d94ae23e70f068e186b8a1abbcfaac0e31532a408e11b6e0880a09ab1af95f",
+      "timing_bytes": 2490,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.6284722222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=72",
+      "verified_utc": "2026-10-26T17:29:19.454162+00:00"
+    },
+    "94": {
+      "sha256": "467bb6dd0fc2a445f042cbebe2e99a86200562cea8d2013890566f109c573151",
+      "bytes": 581893,
+      "etag": "\"a6bc36c6c3cf32ad799d69f46d8bcad5\"",
+      "seconds": 34.896,
+      "bitrate": 128000,
+      "timing_sha256": "d82d21460a45e76eb91dd36600e4a70b33c29456f2bebd3b171500f791f8a9dc",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6904761904761905,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=72",
+      "verified_utc": "2026-10-26T17:29:20.399139+00:00"
+    },
+    "95": {
+      "sha256": "07024e8a93a6a96f9808cf4a102145b16db62605dce5db797a14d2da9fd81efa",
+      "bytes": 1253598,
+      "etag": "\"b7c72918e1342d69b72f46e52cb8aa13\"",
+      "seconds": 51.252211,
+      "bitrate": 192000,
+      "timing_sha256": "f753189d0405136b7c34bd8b7b822d40a236fdfe3e9a03a2e3f10b8d11d9ac67",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.2857142857142857,
+        "control": 0.07738095238095238,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=72",
+      "verified_utc": "2026-10-26T17:29:21.494331+00:00"
+    },
+    "96": {
+      "sha256": "ad769b25216836fa484f162a06c8b8c17b8838b0569029a6406a8be4ec297847",
+      "bytes": 1380604,
+      "etag": "\"47fd8995ffc34065fd65099d35274b92\"",
+      "seconds": 84.816,
+      "bitrate": 128000,
+      "timing_sha256": "fa86d7c315d8121e985f9816fedeec82453fe794f2b34f2f2eab614563af94c2",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.7824754901960784,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=72",
+      "verified_utc": "2026-10-26T17:29:22.529114+00:00"
+    },
+    "97": {
+      "sha256": "82b6b3fa09b39c5a7ad96ec91c33f99336e738379774eb454f53823450214ea3",
+      "bytes": 975878,
+      "etag": "\"e1dfc6db57418a9b7d242e7815072899\"",
+      "seconds": 39.68,
+      "bitrate": 192000,
+      "timing_sha256": "58160209e015135989a807e7e04cfbd66b0f89a3b5bfa47fa4f30b931623e7f3",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.35416666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=72",
+      "verified_utc": "2026-10-26T17:29:23.559546+00:00"
+    },
+    "98": {
+      "sha256": "aa5ec32c961174df5f314121fbf3c75394b8a4a15dabbe8e3f937e365876650d",
+      "bytes": 2748238,
+      "etag": "\"26af0918ff573d82e58bf7a603d35f26\"",
+      "seconds": 113.528125,
+      "bitrate": 192000,
+      "timing_sha256": "24566a5e50506ffa11b22dc1a17a1694b3eabffdbc418c53b4f69c10a0fbec5a",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.4642857142857143,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=72",
+      "verified_utc": "2026-10-26T17:29:24.792372+00:00"
+    },
+    "99": {
+      "sha256": "472bb078740991dd8ae839f1065a9b6b4a54e093d416b1b6a59c9ff9c391d3e9",
+      "bytes": 1278065,
+      "etag": "\"cb86b20310a2a248276ba88912f5bff3\"",
+      "seconds": 52.271,
+      "bitrate": 192000,
+      "timing_sha256": "56b17ed0c2bb148601a1ec992725ce0b790d8952f6141a5facd77eaecc2ee974",
+      "timing_bytes": 1833,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8928571428571428,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=72",
+      "verified_utc": "2026-10-26T17:29:25.808379+00:00"
+    },
+    "100": {
+      "sha256": "3edb211e4817a1e5d9d6ddd89416a3fca20560bdea61a201b3c54948ff9b52f2",
+      "bytes": 1498748,
+      "etag": "\"271c49728d9de650c35bc9850442eaa7\"",
+      "seconds": 61.466089,
+      "bitrate": 192000,
+      "timing_sha256": "7263bd5b1295a618dc4969205fdd0aca69f083f1483e14d55782362dca90b137",
+      "timing_bytes": 2413,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.0,
+        "control": 0.025,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=72",
+      "verified_utc": "2026-10-26T17:29:26.876424+00:00"
+    },
+    "101": {
+      "sha256": "2dd790d7c4667ce71a21cef559020ce73020b46ab608c51be78fd3cd7c5d726a",
+      "bytes": 1242332,
+      "etag": "\"5bb71c484d27ee1560cb2c4a30e2a1e2\"",
+      "seconds": 50.782044,
+      "bitrate": 192000,
+      "timing_sha256": "3a081a14fa287ebcee6c945c68466133fc52be379e0cb2b09c39ef6ea80d4055",
+      "timing_bytes": 2522,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.1,
+        "control": 0.08055555555555555,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=72",
+      "verified_utc": "2026-10-26T17:29:27.988476+00:00"
+    },
+    "102": {
+      "sha256": "de04833917da00d0bd6f3ea6bf952dd0d62accf8ed2d22a2c6719bb12fbba522",
+      "bytes": 1100640,
+      "etag": "\"fe14bd33e255bee66eb871352ecf6a4a\"",
+      "seconds": 44.878333,
+      "bitrate": 192000,
+      "timing_sha256": "465df722add34dfb7208db96bc4b7836802bd6d722c269e884b6a35841c2b7b9",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8214285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=72",
+      "verified_utc": "2026-10-26T17:29:29.072815+00:00"
+    },
+    "103": {
+      "sha256": "9bc4594783a006199f11a2907f16af1404432e8bd824a7484b153eb510a88e20",
+      "bytes": 301178,
+      "etag": "\"e1560bc99f0a3c445b63c45b25239d2f\"",
+      "seconds": 17.352,
+      "bitrate": 128000,
+      "timing_sha256": "d5dcf2806d89ae942705d777b7641a57ffb58304a0bcb6181d01cf4f6bd14cce",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=72",
+      "verified_utc": "2026-10-26T17:29:30.441111+00:00"
+    },
+    "104": {
+      "sha256": "054365ad2e44ecb96b814a61077f858aaecd3f142ea89b97efe4c2ae9b580618",
+      "bytes": 767106,
+      "etag": "\"a08b1f9967e46f7ff9c085be3a6de1fe\"",
+      "seconds": 46.471813,
+      "bitrate": 128000,
+      "timing_sha256": "ec5cfdac52053b6c84dc0e5dd4a816e168d5d07ad0297d9aaabc1e0f10fc1dbb",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.7053571428571428,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=72",
+      "verified_utc": "2026-10-26T17:29:31.402844+00:00"
+    },
+    "105": {
+      "sha256": "ac39da85cd6786bcf3d1954f569be7579ccdbe04eba46530c29799cc4094d3df",
+      "bytes": 896875,
+      "etag": "\"8096d2aa54b608193d737fd7023c714e\"",
+      "seconds": 36.388544,
+      "bitrate": 192000,
+      "timing_sha256": "f5ddaad619cc4c4e811c68b40f52de26f18e687e972183a1b8f33c9cdbbc5a3f",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.7916666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=72",
+      "verified_utc": "2026-10-26T17:29:32.743794+00:00"
+    },
+    "106": {
+      "sha256": "4db913cc214cf21fa74c7fe2a1280d7d8f3e346f448152063507834fca73a022",
+      "bytes": 415992,
+      "etag": "\"bcf02534b8664582bf6403cc7e23d259\"",
+      "seconds": 24.528,
+      "bitrate": 128000,
+      "timing_sha256": "301fbb51293face37affa8e7eaad897d8e929c2bd29048110c9cba6c2cc4bb47",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=72",
+      "verified_utc": "2026-10-26T17:29:33.842238+00:00"
+    },
+    "107": {
+      "sha256": "90c9417ee8619ca83a5a47bee36ba9064f3801ca2280cfcf40fb0090bf576eca",
+      "bytes": 563848,
+      "etag": "\"6444e96713ecfb9aca0695dde5c2c17a\"",
+      "seconds": 33.768,
+      "bitrate": 128000,
+      "timing_sha256": "e8a0d0a8fc2ad3c0464e9df0416a8e42c6dbad02ba3957cc361eabcfe18fb7ab",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.8083333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=72",
+      "verified_utc": "2026-10-26T17:29:34.958614+00:00"
+    },
+    "108": {
+      "sha256": "88597a290da58710ac855ba4dc20a0dc3528665865621dd943a494bd4c5d5fd2",
+      "bytes": 277771,
+      "etag": "\"01a6632c81de8f60bd26cb0b5a541d2e\"",
+      "seconds": 15.888,
+      "bitrate": 128000,
+      "timing_sha256": "326e6b51ee0bc171540cd1b2e0f0c1caa3c23d3d6363d6f4a35e79d39667b88d",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=72",
+      "verified_utc": "2026-10-26T17:29:35.891985+00:00"
+    },
+    "109": {
+      "sha256": "5f62f54e7e00dc0ead6407024822aad05d4158c95c101e447e2490222b161763",
+      "bytes": 835450,
+      "etag": "\"46bfbd78b01f0655d2aa537dd522c9af\"",
+      "seconds": 33.828544,
+      "bitrate": 192000,
+      "timing_sha256": "00c3e361916d6855cca80b430e2cf3c04324c82b13045f67aa1aba4945cb74f4",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.3875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=72",
+      "verified_utc": "2026-10-26T17:29:37.016964+00:00"
+    },
+    "110": {
+      "sha256": "bb5b7b41cbc1fedf42f4fa663bf9bda1ea132c97e8b1ab98e60a925cbd3f1cb6",
+      "bytes": 581883,
+      "etag": "\"ffa52c6411005d76c4ddb50e36ce0c5b\"",
+      "seconds": 34.896,
+      "bitrate": 128000,
+      "timing_sha256": "454098f55d9f7f97c38b49d692e21f1909c3730891cf2230a8879c0afe4c4f27",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=72",
+      "verified_utc": "2026-10-26T17:29:38.100846+00:00"
+    },
+    "111": {
+      "sha256": "526214170fc0534d671d53006199e7beaea88081b99d442edc7fc07bc441094e",
+      "bytes": 618370,
+      "etag": "\"f1d49bf058388cf848d293863c53e268\"",
+      "seconds": 37.176,
+      "bitrate": 128000,
+      "timing_sha256": "d45a2ff310c6f705b08d5e075bbd1f6b8aeeedc98c79f3a456b327ee9ba55dc9",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=72",
+      "verified_utc": "2026-10-26T17:29:39.234535+00:00"
+    },
+    "112": {
+      "sha256": "de86c1f99e15c4c78252439f1ce96240c0fcb5897efc25b149b9ff70ea943231",
+      "bytes": 505673,
+      "etag": "\"ff85dd8215ff8e8ee64e30cb41f6302f\"",
+      "seconds": 20.088125,
+      "bitrate": 192000,
+      "timing_sha256": "fe3ede145e987ace0190e6a08b833d07408b4ebcfe2c7ec324001f11216582b5",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.9166666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=72",
+      "verified_utc": "2026-10-26T17:29:40.291371+00:00"
+    },
+    "113": {
+      "sha256": "04b1bab4fe6e70678a8337424602f89a75c1e8477119e9aef8f0e19f52345f9f",
+      "bytes": 463232,
+      "etag": "\"80ecd3686955d9164bc8325e2e11a300\"",
+      "seconds": 27.48,
+      "bitrate": 128000,
+      "timing_sha256": "eb28811f9af88ce25985125dd19935fe1a30dcd3e41db8eea59503073f42df81",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=72",
+      "verified_utc": "2026-10-26T17:29:41.355256+00:00"
+    },
+    "114": {
+      "sha256": "dd821fc007f06f4853ca8a73f7b638a356bd1c748fbf6379347e3b9be6ea8b32",
+      "bytes": 550777,
+      "etag": "\"7c987e3f2ef98adfffdbdbe9fd220ea7\"",
+      "seconds": 32.952,
+      "bitrate": 128000,
+      "timing_sha256": "b3c593791be921e4d961491169f14ae20d56c5062af39d61f6da00b2e154e41c",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.8875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=72",
+      "verified_utc": "2026-10-26T17:29:42.362466+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

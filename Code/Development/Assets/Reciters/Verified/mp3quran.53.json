@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 51,
+    "id": "mp3quran.53",
+    "name": "Abdulbasit Abdulsamad",
+    "moshaf_id": 53,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/",
+    "timing_id": 53,
+    "folder": "mp3quran-53"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "b9b3180e7357d3b8959351528a56d6c0cf92096f40f193c20cedab2f2c8b13fe",
+      "bytes": 188417,
+      "etag": "\"dd53d9d96178c5657a4573b1b0a68911\"",
+      "seconds": 47.05225,
+      "bitrate": 32000,
+      "timing_sha256": "0a9df851612d34cc05c27a2808a2ba90c930c1b2ec06c32d910535269041ade5",
+      "timing_bytes": 1683,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.7083333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=53",
+      "verified_utc": "2026-12-01T18:04:20.030423+00:00"
+    },
+    "2": {
+      "sha256": "298b14f01d2accb625dbc7138cf283c06428d6aeb8089b16eaf176a3e92ae0d5",
+      "bytes": 38764378,
+      "etag": "\"53f528bfd5c43e88a69319b3e91448d5\"",
+      "seconds": 9691.0425,
+      "bitrate": 32000,
+      "timing_sha256": "901fb1e43a6474416993f921a5cfe97662bb7de6dea53e26c848b7363f10a517",
+      "timing_bytes": 72164,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9964912280701754,
+        "control": 0.6447368421052632,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=53",
+      "verified_utc": "2026-12-01T18:04:26.688303+00:00"
+    },
+    "3": {
+      "sha256": "d7ef3c16c0a552d80d62093f7fb63ca469f7f949f8a8decd00dbd8b5d711178d",
+      "bytes": 21076554,
+      "etag": "\"b95cdfe274f8407ee8548d9a6a6e748a\"",
+      "seconds": 5269.0865,
+      "bitrate": 32000,
+      "timing_sha256": "010350649eb702f2740bd7206fff9e03bcf02735fff5357f419619a9f8bc1e16",
+      "timing_bytes": 50321,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.6532663316582914,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=53",
+      "verified_utc": "2026-12-01T18:04:30.874852+00:00"
+    },
+    "4": {
+      "sha256": "83c5b6a428e91e6f45bbfc74d24f46c3dce113e395df4cf4491a38640ee5587b",
+      "bytes": 21132561,
+      "etag": "\"55729b6a1fa729570acb4ca45c9f1fe4\"",
+      "seconds": 5283.08825,
+      "bitrate": 32000,
+      "timing_sha256": "7ddf6f8cb4687b8e0d9d9013bcc9f9a9cf9e8ab49ebe1df89da0cc005d5832e6",
+      "timing_bytes": 44450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.6814285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=53",
+      "verified_utc": "2026-12-01T18:04:35.179752+00:00"
+    },
+    "5": {
+      "sha256": "26c9b29c2c7e4131a6b3c34045a25760fafdaf905d23b26aae48b4e1d2d2e811",
+      "bytes": 16260411,
+      "etag": "\"b0acf6142822154ed8d73a0d4a4c1f7e\"",
+      "seconds": 4065.05075,
+      "bitrate": 32000,
+      "timing_sha256": "6e18001cee5fa60c374484440c5d286e6cbe5291b0d61516b41bd4717cc4248f",
+      "timing_bytes": 30384,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.6764705882352942,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=53",
+      "verified_utc": "2026-12-01T18:04:38.765673+00:00"
+    },
+    "6": {
+      "sha256": "d5a909fe9fbc3c5f5b82fb8bd3469a1f9ae1dd9092ee2a3d29b8839ebb0486b5",
+      "bytes": 19440453,
+      "etag": "\"619379badb634e1c07f37c6434963571\"",
+      "seconds": 4860.06125,
+      "bitrate": 32000,
+      "timing_sha256": "ce87db1c08867522800e1d58322e8e4e59784fa8391bd5613092704d32cf9f0b",
+      "timing_bytes": 41599,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.6737804878048781,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=53",
+      "verified_utc": "2026-12-01T18:04:42.837145+00:00"
+    },
+    "7": {
+      "sha256": "e339a426226fff75a944745a5d679339942a1ff1442b924665340268b57c0db5",
+      "bytes": 22812548,
+      "etag": "\"88f5a3d32d55fe02ef3a6db931f9dfa4\"",
+      "seconds": 5703.085,
+      "bitrate": 32000,
+      "timing_sha256": "f10b5c21128e322a93771c189729436a01da985d2f54bdf6daa27d56e30b1f76",
+      "timing_bytes": 51512,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 1.0,
+        "control": 0.6268292682926829,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=53",
+      "verified_utc": "2026-12-01T18:04:47.413488+00:00"
+    },
+    "8": {
+      "sha256": "af2765f1b8823dc31525b6f760ab65d61bb03431d1322c6877c9cb5733fd3968",
+      "bytes": 6672427,
+      "etag": "\"2750190312dd852af47159479e60e69a\"",
+      "seconds": 1668.05475,
+      "bitrate": 32000,
+      "timing_sha256": "7daf3f0b850bcb3cd235584c003a89e9056e24b3463b6d0767616a831051f320",
+      "timing_bytes": 19137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.6587837837837838,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=53",
+      "verified_utc": "2026-12-01T18:04:49.315771+00:00"
+    },
+    "9": {
+      "sha256": "28528ea13f5c403df538b439649d1cda0e64e6a1b501591d92b57c4d7a74367b",
+      "bytes": 13108371,
+      "etag": "\"0c21cd0adc856d721de329791e6da1f0\"",
+      "seconds": 3277.04075,
+      "bitrate": 32000,
+      "timing_sha256": "24115452ecff80353df2ceedfb88ab4692c4f8b9cbff6ec332a29f601600d401",
+      "timing_bytes": 32649,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=53",
+      "verified_utc": "2026-12-01T18:04:52.387538+00:00"
+    },
+    "10": {
+      "sha256": "4802a91221bc7ab950ab57c45ec58b0caec7895f3b47afb4096783269c339e33",
+      "bytes": 9520401,
+      "etag": "\"33bdff9ac2d58675b7c38d6a55f990b0\"",
+      "seconds": 2380.04825,
+      "bitrate": 32000,
+      "timing_sha256": "298925671c21e21fb75e1ae60205a4063c2bd1d88a6ed499efc55340d0855dbf",
+      "timing_bytes": 27345,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.724537037037037,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=53",
+      "verified_utc": "2026-12-01T18:04:54.595509+00:00"
+    },
+    "11": {
+      "sha256": "ed35f79d39534d607f46393a2eb8322707d0d4bf84646c8c085128e2fcdc2767",
+      "bytes": 9764489,
+      "etag": "\"c64a6b7d121fec8ea18258d675d5ef91\"",
+      "seconds": 2441.07025,
+      "bitrate": 32000,
+      "timing_sha256": "d15ffa6d587dd0e187542adbe281c0268befa5bc7de315dd53013061150526c3",
+      "timing_bytes": 30793,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.7110655737704918,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=53",
+      "verified_utc": "2026-12-01T18:04:56.821577+00:00"
+    },
+    "12": {
+      "sha256": "d1708c8d5f65a309056522aa6fbbfa945eb52a98b70414100aa5377c679a5a23",
+      "bytes": 8824499,
+      "etag": "\"f8a2d82c7a2bdd35f1ab8e9bcd57a67f\"",
+      "seconds": 2206.07275,
+      "bitrate": 32000,
+      "timing_sha256": "ec34c77423602f0054b866d5b1ef00ef58ff8971909bf6468fc597395536769e",
+      "timing_bytes": 27877,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6659090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=53",
+      "verified_utc": "2026-12-01T18:04:59.036822+00:00"
+    },
+    "13": {
+      "sha256": "e8e766fe4edd1385a7c1286bd5d028810b6599cdb53cd366cdfd4c0d97b13206",
+      "bytes": 4268326,
+      "etag": "\"e5bb38c852ba3fc39984a4e4e6ed4463\"",
+      "seconds": 1067.0295,
+      "bitrate": 32000,
+      "timing_sha256": "ff8bb86cb29cbbcd8b6d8c013d87c5088f0a0e3113d0e5ecfbbcd061ec2902f6",
+      "timing_bytes": 10827,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.7142857142857143,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=53",
+      "verified_utc": "2026-12-01T18:05:00.772576+00:00"
+    },
+    "14": {
+      "sha256": "377eacf12002f9f121cba06bda355093deea56017a658f85907963b53b62ea4f",
+      "bytes": 4056420,
+      "etag": "\"426e96ba9bc7d9755c99c197eb61c878\"",
+      "seconds": 1014.053,
+      "bitrate": 32000,
+      "timing_sha256": "4e43a1acd777fa474c6d47a84b17057c9ce968cd07d0ee91a92d38375d9a50da",
+      "timing_bytes": 13227,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.7058823529411765,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=53",
+      "verified_utc": "2026-12-01T18:05:02.276908+00:00"
+    },
+    "15": {
+      "sha256": "091596801eb07a9ce9eef25527eeffed1020d05222db77b1508c03339aaa0607",
+      "bytes": 3340456,
+      "etag": "\"a2d6bf530f49728911d62b8f0971f348\"",
+      "seconds": 835.062,
+      "bitrate": 32000,
+      "timing_sha256": "838dbbc701dfdf14007f3c9ecaebe49ddbef0d9c77a54a9477d9d2234643bb89",
+      "timing_bytes": 24084,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.7331685251420156,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=53",
+      "verified_utc": "2026-12-01T18:05:03.906111+00:00"
+    },
+    "16": {
+      "sha256": "6976a273860b69d0b0c9dff210a25b3abfffb82a4069507592add7e816cccdfc",
+      "bytes": 9868352,
+      "etag": "\"3270387753183e8df715e6e6d7ed1e18\"",
+      "seconds": 2467.036,
+      "bitrate": 32000,
+      "timing_sha256": "670bbeed42cb623689093c8f971473e52ee53fe0b70e6853189752dce8d18489",
+      "timing_bytes": 31930,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.6437007874015748,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=53",
+      "verified_utc": "2026-12-01T18:05:06.142141+00:00"
+    },
+    "17": {
+      "sha256": "cc07d4a2c230419e34d58641c9050e3b33ce2789c3b50abee64c21e6212ffec9",
+      "bytes": 8904329,
+      "etag": "\"321e96e1cbf5bbef766ec21a02b8fa63\"",
+      "seconds": 2226.03025,
+      "bitrate": 32000,
+      "timing_sha256": "d6923acad44a3d59e6b44eb0cdb50b5d59477a4d77d164ade9eb70855d30ece7",
+      "timing_bytes": 28069,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6727272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=53",
+      "verified_utc": "2026-12-01T18:05:08.468907+00:00"
+    },
+    "18": {
+      "sha256": "803919a97b4f9dd6cac54a1f2ebad0b974f2f5bacac85910b039e68cc7af2047",
+      "bytes": 9328349,
+      "etag": "\"e5deb839d3b2aaf29c0e960c8ecc25f5\"",
+      "seconds": 2332.03525,
+      "bitrate": 32000,
+      "timing_sha256": "52d0069e2bfe41e749293d89f75c7c9368387ea6f6ab201f842d0cc2d57b3097",
+      "timing_bytes": 27645,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.6674311926605505,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=53",
+      "verified_utc": "2026-12-01T18:05:10.997675+00:00"
+    },
+    "19": {
+      "sha256": "371553d587735379a48720738b6b8cd04b69ee2fd07c54cb8ec768ed0a879584",
+      "bytes": 5632544,
+      "etag": "\"c690ccbf31db95be26819511a57804b9\"",
+      "seconds": 1408.084,
+      "bitrate": 32000,
+      "timing_sha256": "b52d56e3ae8473e6a59c5c7f7319fcfd40bc1e5eaee8815d6952e318405dc89d",
+      "timing_bytes": 24553,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 1.0,
+        "control": 0.7190721649484536,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=53",
+      "verified_utc": "2026-12-01T18:05:13.009529+00:00"
+    },
+    "20": {
+      "sha256": "a0796b4a6a6bc993c824d5e816431cc0156ee8be08f9bc438da289a68d1a415b",
+      "bytes": 7656512,
+      "etag": "\"0987a7b9f2dc19cce228526ed2d494e2\"",
+      "seconds": 1914.076,
+      "bitrate": 32000,
+      "timing_sha256": "3b07eabe2eb97eba01f7eb49334f8c8d7e6af1ddb353fb1ca8eaa60f79fc9254",
+      "timing_bytes": 33415,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 1.0,
+        "control": 0.7313432835820896,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=53",
+      "verified_utc": "2026-12-01T18:05:15.073260+00:00"
+    },
+    "21": {
+      "sha256": "1a74140ff15721d70a093882aab8e04459e34cabd47159919e8d8038b45644ac",
+      "bytes": 7324443,
+      "etag": "\"b3b231e4c9e01558d5712c368e697e66\"",
+      "seconds": 1831.05875,
+      "bitrate": 32000,
+      "timing_sha256": "95dc32589def4de0053bea1d4f6c45c1c1d90ab272ae668b4a187dbb862bb2e5",
+      "timing_bytes": 27919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.6328828828828829,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=53",
+      "verified_utc": "2026-12-01T18:05:17.242905+00:00"
+    },
+    "22": {
+      "sha256": "e974e55754ce5b84fd6565bf811130b9791ee4deabbfecccb3ea7d5c851c468c",
+      "bytes": 7480342,
+      "etag": "\"bcf70996d41d09fec79f6df15f1ce734\"",
+      "seconds": 1870.0335,
+      "bitrate": 32000,
+      "timing_sha256": "44a16c312eeccb2e0f8e21c0225b5bb737b3319f5a1eb5a13c6341b57b08b5d9",
+      "timing_bytes": 19577,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.6753246753246753,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=53",
+      "verified_utc": "2026-12-01T18:05:19.445193+00:00"
+    },
+    "23": {
+      "sha256": "eb38683d5e34e1c27cc5bf52a874a4d3112bf1aa3c30c762bd80af5de84b81a5",
+      "bytes": 6152486,
+      "etag": "\"46e1ea50aceb0c35a9381eef96b18550\"",
+      "seconds": 1538.0695,
+      "bitrate": 32000,
+      "timing_sha256": "ea172b6aeefc72c6255128c677040945e3a72d9a8ee632aee1686aab69a558ca",
+      "timing_bytes": 28937,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.688034188034188,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=53",
+      "verified_utc": "2026-12-01T18:05:21.317798+00:00"
+    },
+    "24": {
+      "sha256": "0fa92e9d91c7376010bdca368cb4efd9659f520aadc25c54b3720350be10e17a",
+      "bytes": 6624571,
+      "etag": "\"e9545089acbc4ffd582836a7c332d9de\"",
+      "seconds": 1656.09075,
+      "bitrate": 32000,
+      "timing_sha256": "f351e9098a001e2078fb97ce92f0704688c26f7d1070c4eacd833242c54a8f8a",
+      "timing_bytes": 16086,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=53",
+      "verified_utc": "2026-12-01T18:05:23.374251+00:00"
+    },
+    "25": {
+      "sha256": "4af0c5fcb48609d26f2cfa5dd0111604ae3519e678d1c6e9e9e626d6eed1ebfb",
+      "bytes": 4060391,
+      "etag": "\"6025b41cae73b0e10e740855c70d3b39\"",
+      "seconds": 1015.04575,
+      "bitrate": 32000,
+      "timing_sha256": "3df425da024a8471e54c65081d44555d195ced9f0bbd7e945bb833de69286119",
+      "timing_bytes": 19311,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.7730263157894737,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=53",
+      "verified_utc": "2026-12-01T18:05:25.057473+00:00"
+    },
+    "26": {
+      "sha256": "d127a620bfce668f5efeaf9114addb9c40f39be8bb1148e425618f55b66c9848",
+      "bytes": 7412424,
+      "etag": "\"2f689b6d2e0549206705b28f788ef5c3\"",
+      "seconds": 1853.054,
+      "bitrate": 32000,
+      "timing_sha256": "c68e6ffe317930dc92170d51d3f1aba51c0f0dac314d7e33f24a92eccfb1ab8d",
+      "timing_bytes": 54595,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.6946902654867256,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=53",
+      "verified_utc": "2026-12-01T18:05:27.095004+00:00"
+    },
+    "27": {
+      "sha256": "316a7b5b8a6e7227d40cc361ac40971a6244d9c147b06a07f2c155f37ec90738",
+      "bytes": 7484522,
+      "etag": "\"ac5fedd02ff959b5a0b810ac87315c5a\"",
+      "seconds": 1871.0785,
+      "bitrate": 32000,
+      "timing_sha256": "21128d994f315ea94f1f9148f5b346df3064792e1c4e8a1aa33614ccd5cdd48d",
+      "timing_bytes": 23412,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.6222826086956521,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=53",
+      "verified_utc": "2026-12-01T18:05:28.943018+00:00"
+    },
+    "28": {
+      "sha256": "45eb4b7d8cfba716750403bdc849ef48c895c1ba847c5c54cb412c8390091351",
+      "bytes": 9000460,
+      "etag": "\"4213636005b58d4c0609f2a587079364\"",
+      "seconds": 2250.063,
+      "bitrate": 32000,
+      "timing_sha256": "e72c77831f6f9af780ed886647e0c4ad54f61ba3513a44d2d612f75df5241f74",
+      "timing_bytes": 22106,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.5402298850574713,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=53",
+      "verified_utc": "2026-12-01T18:05:30.936585+00:00"
+    },
+    "29": {
+      "sha256": "600405fd9955d2b0248b511d492dc2a83e9d257d0883643fb5a811c54694d419",
+      "bytes": 5952492,
+      "etag": "\"b89c5c5e6562c6e02a96d2f39073293f\"",
+      "seconds": 1488.071,
+      "bitrate": 32000,
+      "timing_sha256": "ae2d84ff4c6bcd9af5c679b0a84b7a6f710aca10add1d4696e6887ab58322076",
+      "timing_bytes": 17218,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.6139705882352942,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=53",
+      "verified_utc": "2026-12-01T18:05:32.573483+00:00"
+    },
+    "30": {
+      "sha256": "c847705a4d3699818e64f0042264064975fd5b7a058646345ce4375beafa1dcf",
+      "bytes": 4712407,
+      "etag": "\"bd4146d5d0b4ba745cea7df947a40aad\"",
+      "seconds": 1178.04975,
+      "bitrate": 32000,
+      "timing_sha256": "98e8da2c3186510baa792a103727e87b7e96a2cb728a1188e422ca432caee3ef",
+      "timing_bytes": 14927,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.7161016949152542,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=53",
+      "verified_utc": "2026-12-01T18:05:34.107189+00:00"
+    },
+    "31": {
+      "sha256": "d68c955bd4e536998052bf3a7373e565185bb212122e05fc4ef12eca65871b4b",
+      "bytes": 2464414,
+      "etag": "\"741e5be9f870d6bee162f9de4ba1e828\"",
+      "seconds": 616.0515,
+      "bitrate": 32000,
+      "timing_sha256": "047754eb462cf7831a1801440a7f7e47963a0d8d58a2500e12b9620154152cc1",
+      "timing_bytes": 8562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.4318181818181818,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=53",
+      "verified_utc": "2026-12-01T18:05:35.231520+00:00"
+    },
+    "32": {
+      "sha256": "5822765058948fdbea8e67de359d3004fc136601c7fc4a8b5469ca9b8fe3963a",
+      "bytes": 1796515,
+      "etag": "\"7bc1c8e3804635c2c72103da990f1604\"",
+      "seconds": 449.07675,
+      "bitrate": 32000,
+      "timing_sha256": "3987f62e4a27f5175bd929aa138ccd91ef3883089543f0ae49f47592fe267f7f",
+      "timing_bytes": 7406,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.4482758620689655,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=53",
+      "verified_utc": "2026-12-01T18:05:36.410853+00:00"
+    },
+    "33": {
+      "sha256": "403a1fe706936fdbe9707f72d8a3db6e63d47eced8e83ee7e45a4167c7c68d62",
+      "bytes": 6380482,
+      "etag": "\"4ea062ccd30946bcdaf220631a176c05\"",
+      "seconds": 1595.0685,
+      "bitrate": 32000,
+      "timing_sha256": "7aeca589b70780cdaab9fa94960a8ef36affc7aeb829e9193335a4e918025e47",
+      "timing_bytes": 18355,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.3472222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=53",
+      "verified_utc": "2026-12-01T18:05:38.295031+00:00"
+    },
+    "34": {
+      "sha256": "5eb6974bd880d86c5ca12e58173a46cad4b767a57c2a479664081ba9f4472fe0",
+      "bytes": 4128518,
+      "etag": "\"1d2e869201d8d8d78e1243d526700056\"",
+      "seconds": 1032.0775,
+      "bitrate": 32000,
+      "timing_sha256": "040921a74d8239eecfd5c12966ec3fcc99b6f3f5da3cfe12d2f68083f572ca98",
+      "timing_bytes": 13483,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.3915094339622642,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=53",
+      "verified_utc": "2026-12-01T18:05:39.990201+00:00"
+    },
+    "35": {
+      "sha256": "6bb77eb8644eadfec500af07bf4467a3211eebcc11e216bd6a157204b6a8bef1",
+      "bytes": 3888401,
+      "etag": "\"17bdb7b8211b864e9875ead178d2236d\"",
+      "seconds": 972.04825,
+      "bitrate": 32000,
+      "timing_sha256": "ff9d964683501b5a64d6eda6df82209cc99f8fbb31868d7b9177d7420d5fac17",
+      "timing_bytes": 11167,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.42045454545454547,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=53",
+      "verified_utc": "2026-12-01T18:05:41.298269+00:00"
+    },
+    "36": {
+      "sha256": "4f04b04f6627d8f0d8761ec8e577ef68bd3c818fc55a809f2075f2b013e1c313",
+      "bytes": 3488414,
+      "etag": "\"42680a41763a25cd52f4d50906fb909a\"",
+      "seconds": 872.0515,
+      "bitrate": 32000,
+      "timing_sha256": "93ca4cd8aa3044747c7e853c6a01436c8f5b224a7b79883a84cc52cd2c9655ab",
+      "timing_bytes": 20673,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 1.0,
+        "control": 0.4467780788919,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=53",
+      "verified_utc": "2026-12-01T18:05:42.692903+00:00"
+    },
+    "37": {
+      "sha256": "acc7438d9a4a8fd6d04a2f27eb14d1de806e91c0a8d801ffa067d578f6ae79e3",
+      "bytes": 4568420,
+      "etag": "\"8911b73bcfe329d91e6e620869209bfb\"",
+      "seconds": 1142.053,
+      "bitrate": 32000,
+      "timing_sha256": "991aef3e9d09dededb2df1bf4e99bd0ea2df77b1a13409a76cb3346d553b9093",
+      "timing_bytes": 43095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 1.0,
+        "control": 0.5651319828115409,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=53",
+      "verified_utc": "2026-12-01T18:05:44.432786+00:00"
+    },
+    "38": {
+      "sha256": "b948324e3cdbac977da343329178a27b49950650cfe7f9ad2cf557a7112d6beb",
+      "bytes": 3980352,
+      "etag": "\"efcb78c46b6bc3e6f8b6f612a0a439c0\"",
+      "seconds": 995.036,
+      "bitrate": 32000,
+      "timing_sha256": "341b9d31883cc9bf269f2b7400362586fd3f21345361d1d08cf1a0041557a669",
+      "timing_bytes": 21441,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6054196738839882,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=53",
+      "verified_utc": "2026-12-01T18:05:45.931618+00:00"
+    },
+    "39": {
+      "sha256": "fb85391fae8826c699e9fc3da47ad5801920ded1ebbb210a0a3e0578f52ee514",
+      "bytes": 6864479,
+      "etag": "\"f59d3fc2f9cf1cf4ad8333ffca766231\"",
+      "seconds": 1716.06775,
+      "bitrate": 32000,
+      "timing_sha256": "89776e7ece7bb116cf5960874c4317d5a33abae65b6cc9b1dbb36c88ba561ed9",
+      "timing_bytes": 18694,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5777027027027026,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=53",
+      "verified_utc": "2026-12-01T18:05:48.078755+00:00"
+    },
+    "40": {
+      "sha256": "fa3fa90be73ffd33d7490034f700701ac1d60f87b0d07ed85b36c376f0cc23ef",
+      "bytes": 6796352,
+      "etag": "\"37be75a5e9b0665d74dbbbe912e2ede5\"",
+      "seconds": 1699.036,
+      "bitrate": 32000,
+      "timing_sha256": "fd2e3a03935401d93b86b789451433a5f825cc78e6c25c86edba183ca64edfdb",
+      "timing_bytes": 21603,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.6309523809523809,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=53",
+      "verified_utc": "2026-12-01T18:05:50.048433+00:00"
+    },
+    "41": {
+      "sha256": "0f2d938f0fe18494362cdc3de6b431552c79a5d65d3dff9ba77844f9431726e1",
+      "bytes": 4840512,
+      "etag": "\"29ba80f5f1db00b629537d5a823a2998\"",
+      "seconds": 1210.076,
+      "bitrate": 32000,
+      "timing_sha256": "b583e360de86455e66b26dea5ef3cd14fb4625bfc96b6ffedf2fc36839c14f4e",
+      "timing_bytes": 13663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.5896226415094339,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=53",
+      "verified_utc": "2026-12-01T18:05:51.813611+00:00"
+    },
+    "42": {
+      "sha256": "a7136f3febfa876f4230f6a39234139f71e40186f0ba8d5f7eabe5bf274b9564",
+      "bytes": 5184492,
+      "etag": "\"af2403230ec89d9381ee432e7efc7585\"",
+      "seconds": 1296.071,
+      "bitrate": 32000,
+      "timing_sha256": "e15c3e4acbdadafdacaeb806e90c220cdab569808ccda9b30b56c92277735c43",
+      "timing_bytes": 13329,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.6762820512820513,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=53",
+      "verified_utc": "2026-12-01T18:05:53.559793+00:00"
+    },
+    "43": {
+      "sha256": "5470ae8b67221c87e5dd87fc97b75c652c2499e7f833b5f93929a8eeef2628c0",
+      "bytes": 5312388,
+      "etag": "\"490a66f26f2fdf05a0a386fd8219a21d\"",
+      "seconds": 1328.045,
+      "bitrate": 32000,
+      "timing_sha256": "b0a958af5a03a1a9b3abb0ab048bc5efa369f45858a8ae7e5fa8b836204abeb3",
+      "timing_bytes": 22377,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.6278409090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=53",
+      "verified_utc": "2026-12-01T18:05:55.307139+00:00"
+    },
+    "44": {
+      "sha256": "29ca17f4405f9fbb5dee9374b9cda739891795aa3533d5d7409ffcbab49fcb54",
+      "bytes": 2188352,
+      "etag": "\"f782a2d87059755a28924f7eb59e4f20\"",
+      "seconds": 547.036,
+      "bitrate": 32000,
+      "timing_sha256": "823def93faee08f9b39203011f2dce1e66cf702d0e2352ce1d4572abf67534c2",
+      "timing_bytes": 14330,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.6523744706594071,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=53",
+      "verified_utc": "2026-12-01T18:05:56.506086+00:00"
+    },
+    "45": {
+      "sha256": "d45b414bf1494719d9c8c9d05b0f314e3e63ca0a2782d607f7bd7c944ff1eb9a",
+      "bytes": 3028450,
+      "etag": "\"d47e1eadf2c97c007a6cd541b123d8ad\"",
+      "seconds": 757.0605,
+      "bitrate": 32000,
+      "timing_sha256": "de70386a8dca93887f8c92c228417bd8ce7fcef52ab5c78616c95e5e193a3ec3",
+      "timing_bytes": 9227,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.6458333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=53",
+      "verified_utc": "2026-12-01T18:05:58.070804+00:00"
+    },
+    "46": {
+      "sha256": "3a841a124e3fdf9a56313d5780b6a907801b0e11aefd36d1cda94b49c3d606aa",
+      "bytes": 4060391,
+      "etag": "\"d169ed7f31c2e34170e9d5ec1a75c7f6\"",
+      "seconds": 1015.04575,
+      "bitrate": 32000,
+      "timing_sha256": "27eb6e2078af8905198cfdd4d28bf8e5720dec452ea7e0b1b010e5e9e9a123be",
+      "timing_bytes": 8776,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.5632798573975044,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=53",
+      "verified_utc": "2026-12-01T18:05:59.648984+00:00"
+    },
+    "47": {
+      "sha256": "b37aee7b9c2b0b660525f833501cba017da2d52136f7ded8878acfa7177b1e41",
+      "bytes": 3380371,
+      "etag": "\"05e3db8dce4b9b667c9e8374786a7561\"",
+      "seconds": 845.04075,
+      "bitrate": 32000,
+      "timing_sha256": "bb946d1d5a317d385be6fa479c7e01099b8ff8a052e18dc4472fbc6b04cc1e1a",
+      "timing_bytes": 9623,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.5337837837837838,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=53",
+      "verified_utc": "2026-12-01T18:06:01.279627+00:00"
+    },
+    "48": {
+      "sha256": "de5917fed8eb2688d090149c125e3c1fd8933c5c7f0114b90caed21fffb66de0",
+      "bytes": 3224473,
+      "etag": "\"962c6a1320a9c625144bb06e161275b4\"",
+      "seconds": 806.06625,
+      "bitrate": 32000,
+      "timing_sha256": "69da5354b0515506d1b6fdf911dde5118c5faf1bf2d0b478ff5016c703b3f91d",
+      "timing_bytes": 7340,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7053571428571428,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=53",
+      "verified_utc": "2026-12-01T18:06:02.718341+00:00"
+    },
+    "49": {
+      "sha256": "3bcdaba584ac33531818410408d9eb1fc47400a620a78ff19df5f27ea524b7f4",
+      "bytes": 2020332,
+      "etag": "\"83412f64c2729ab60daecded8e7782a4\"",
+      "seconds": 505.031,
+      "bitrate": 32000,
+      "timing_sha256": "83c4e369c212241d2a7efbfa2f5d29bb9c52f7b572ed6b222ecfe02afcf5e9eb",
+      "timing_bytes": 4573,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6764705882352942,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=53",
+      "verified_utc": "2026-12-01T18:06:03.984157+00:00"
+    },
+    "50": {
+      "sha256": "128e6914ab6eb8676da57b28c7c510668b235cf08b81a3d9def35b4730fa698e",
+      "bytes": 1984388,
+      "etag": "\"30e15a9eadda89f3fcf215d55b57fee8\"",
+      "seconds": 496.045,
+      "bitrate": 32000,
+      "timing_sha256": "5272e2d0ee221c3d0ca7178dae3275285396edb034fe1758a685f0fb2530ff88",
+      "timing_bytes": 11097,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6534090909090908,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=53",
+      "verified_utc": "2026-12-01T18:06:05.345938+00:00"
+    },
+    "51": {
+      "sha256": "f2d102a4637a2e75f54ea864ae2eff3f2cd446542eb44adc87d9ad95bc2cf644",
+      "bytes": 2152407,
+      "etag": "\"1905f4301ed10e2eaad63fdb14e4e914\"",
+      "seconds": 538.04975,
+      "bitrate": 32000,
+      "timing_sha256": "5f8326ed64272d40f72b0b19c320f1b5a5e1c6320e9767f52f0720d118a07352",
+      "timing_bytes": 14269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.5720338983050848,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=53",
+      "verified_utc": "2026-12-01T18:06:06.750069+00:00"
+    },
+    "52": {
+      "sha256": "6f0bd2b2d5b0817403286c29297ba10122f5c2f2e0bde30e2153c5831d81f99c",
+      "bytes": 1852522,
+      "etag": "\"19414ea1952eb0ae05918e291035d198\"",
+      "seconds": 463.0785,
+      "bitrate": 32000,
+      "timing_sha256": "bea6df50d3e0383b83abae5e6a7140729662d99c7572ba3c2cab73487d301a1b",
+      "timing_bytes": 11860,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.5903147163120568,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=53",
+      "verified_utc": "2026-12-01T18:06:08.220704+00:00"
+    },
+    "53": {
+      "sha256": "23be10a3751f2c643cfa90752bd147b3efc83a3d275819cd11c233ad62c9ec4c",
+      "bytes": 2044365,
+      "etag": "\"0e0405b2d1d67764bace541d4564fb36\"",
+      "seconds": 511.03925,
+      "bitrate": 32000,
+      "timing_sha256": "ac912e9d43ef083c3c9b2179821c9550e88cb8af636eb0bcf8d2dd085ef68f15",
+      "timing_bytes": 14566,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.6237704918032787,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=53",
+      "verified_utc": "2026-12-01T18:06:09.490622+00:00"
+    },
+    "54": {
+      "sha256": "4318d265fd1295600c36048bac5093e92a8af194d0f07454c038d02765dc7897",
+      "bytes": 2168499,
+      "etag": "\"4c2efbc01d7491320abb51f070d16140\"",
+      "seconds": 542.07275,
+      "bitrate": 32000,
+      "timing_sha256": "c9d350344c596678e4a07ac20d9cb69c79a2aac83eeb81d8f777812867be267d",
+      "timing_bytes": 13228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.5509259259259259,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=53",
+      "verified_utc": "2026-12-01T18:06:10.903436+00:00"
+    },
+    "55": {
+      "sha256": "1588e4dc06e863eb1a5bfbf8f216336e012766b71e3a9c4b637126c8028a352f",
+      "bytes": 2476326,
+      "etag": "\"db8b1611c1b3d4e5375faf744a8327c0\"",
+      "seconds": 619.0295,
+      "bitrate": 32000,
+      "timing_sha256": "25a930828c8074c5d040626dce1bee0f4a3103f3eb36b99f446e32d113ab8f2c",
+      "timing_bytes": 18374,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.6017173615857827,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=53",
+      "verified_utc": "2026-12-01T18:06:12.191619+00:00"
+    },
+    "56": {
+      "sha256": "9cf3211e40d002ff010dd277c29c6f77984a04885b9e9df56d7622939ced4d7f",
+      "bytes": 2484476,
+      "etag": "\"c7f15418ac1f664d15f330a53d1a25c7\"",
+      "seconds": 621.067,
+      "bitrate": 32000,
+      "timing_sha256": "5240fa5b3279fbd8e5d1df6293f2aa8f7f327880121e75e1085bb43069ebc73b",
+      "timing_bytes": 22564,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 1.0,
+        "control": 0.60498320268757,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=53",
+      "verified_utc": "2026-12-01T18:06:13.508901+00:00"
+    },
+    "57": {
+      "sha256": "51fb8bcf360de7fc843cc8ff6c763aff6acadb29aa3a5d4e76923b888a1af208",
+      "bytes": 3212561,
+      "etag": "\"73647c39be1fec993fd60f5c80e6d173\"",
+      "seconds": 803.08825,
+      "bitrate": 32000,
+      "timing_sha256": "783d913bf8a7614b2cdfd9074b4e96d8b7468cced81b0ad62081f588649a8599",
+      "timing_bytes": 7352,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=53",
+      "verified_utc": "2026-12-01T18:06:14.700461+00:00"
+    },
+    "58": {
+      "sha256": "f356a50d709384320fbe88869ea36f3dede55a426969f9a1dc05e0940018cfe6",
+      "bytes": 2712473,
+      "etag": "\"255333e08e8aec7eb9117d7e3613d99f\"",
+      "seconds": 678.06625,
+      "bitrate": 32000,
+      "timing_sha256": "321f47f11dac75ff346b438d8dacaaa62e55429afe72f5dd5022c459d3ab149a",
+      "timing_bytes": 5676,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.4880952380952381,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=53",
+      "verified_utc": "2026-12-01T18:06:15.798564+00:00"
+    },
+    "59": {
+      "sha256": "7f283051788301ea4f26068a5bfbd9a767c931e8a3a59a59842d1e2dc5b575f5",
+      "bytes": 2764509,
+      "etag": "\"85c0d8fad32571a2684f4dca867a93ed\"",
+      "seconds": 691.07525,
+      "bitrate": 32000,
+      "timing_sha256": "8b01c11b4f9304e172c0c3d4a1f98ebd22d497643f0324f2e24c3c6b0b62876e",
+      "timing_bytes": 6095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.4782608695652174,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=53",
+      "verified_utc": "2026-12-01T18:06:17.251331+00:00"
+    },
+    "60": {
+      "sha256": "ceee041a2fd22804b931610a1e81acb1b48e8af6c791d98db1a11b644f8468da",
+      "bytes": 2328368,
+      "etag": "\"733386d2dc39f5932a7f4ab261197fa5\"",
+      "seconds": 582.04,
+      "bitrate": 32000,
+      "timing_sha256": "989b92d9098b2dd6573afbe92e4f487634df11b9ebcfbf6521493c17243a2ad3",
+      "timing_bytes": 3272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.5416666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=53",
+      "verified_utc": "2026-12-01T18:06:18.628375+00:00"
+    },
+    "61": {
+      "sha256": "85611f50e5b8dd573794db040a39a230b83007602ab93e6f9d3b68916f0942a5",
+      "bytes": 1264453,
+      "etag": "\"4c06d58b8861a67a5bcb5d8dd6db5a02\"",
+      "seconds": 316.06125,
+      "bitrate": 32000,
+      "timing_sha256": "a6056cb5c6fa358a439b19c0b48c3df05433b6718973a46c5c32ef028b70d5fe",
+      "timing_bytes": 3539,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.5192307692307693,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=53",
+      "verified_utc": "2026-12-01T18:06:19.817943+00:00"
+    },
+    "62": {
+      "sha256": "bc736de7d26549ff176ac7a9806563364ba03cd2335588918e679685218e8230",
+      "bytes": 1008453,
+      "etag": "\"927dd4f19829096414b3898b4e4127e2\"",
+      "seconds": 252.06125,
+      "bitrate": 32000,
+      "timing_sha256": "9147a50cb23fdb8aa69b1d9a42534088ef4eb2295913afd8c230d516b77c35d7",
+      "timing_bytes": 2816,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=53",
+      "verified_utc": "2026-12-01T18:06:20.734669+00:00"
+    },
+    "63": {
+      "sha256": "3819b2fac0a2b7c7827818f9b56ebdf66e28828ca6fdc003e7fde9d7026f19eb",
+      "bytes": 1096433,
+      "etag": "\"5330ea9d1480261c1df2c574ffcd6e12\"",
+      "seconds": 274.05625,
+      "bitrate": 32000,
+      "timing_sha256": "9a3edf60c2483c96e8fa3f0e5d32a47606f89b2837b677e1816a68a396525587",
+      "timing_bytes": 2817,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.675,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=53",
+      "verified_utc": "2026-12-01T18:06:21.771433+00:00"
+    },
+    "64": {
+      "sha256": "bd71e53e3fab4d1ed4378826c687dbef7d6044881f2e97caf3e5aa554a5652ef",
+      "bytes": 1412411,
+      "etag": "\"1dcd37b2208f9f5dc9725925c9cb5b2d\"",
+      "seconds": 353.05075,
+      "bitrate": 32000,
+      "timing_sha256": "3ff9149373f82a4fe6680401ecabf872c74fdd4684266acbeccd2674cd9a066c",
+      "timing_bytes": 4578,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6139705882352942,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=53",
+      "verified_utc": "2026-12-01T18:06:22.774364+00:00"
+    },
+    "65": {
+      "sha256": "9db231a73f5f5875ee3d5faa3d804a3b9eb561a4bb6577d6b775b50ea2c49e66",
+      "bytes": 1724417,
+      "etag": "\"7040225859bec5d3e0b4ccd9a71e60b1\"",
+      "seconds": 431.05225,
+      "bitrate": 32000,
+      "timing_sha256": "c02afc4327502563f340706745b49eea11cd51256c6c38357741c317ada1ddb3",
+      "timing_bytes": 3079,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5681818181818181,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=53",
+      "verified_utc": "2026-12-01T18:06:24.060041+00:00"
+    },
+    "66": {
+      "sha256": "1e52aab9a505fd1854ac9fe265ff72be584b0e9a364e5e886686d90bc331c884",
+      "bytes": 1716476,
+      "etag": "\"fc0796029e334f795afcbf24dac9a7a8\"",
+      "seconds": 429.067,
+      "bitrate": 32000,
+      "timing_sha256": "d4182f26fef3a598be747a85f4f34233cdef8d3d18ad05dfddc0a6288d08e9a1",
+      "timing_bytes": 3073,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.43181818181818177,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=53",
+      "verified_utc": "2026-12-01T18:06:25.189698+00:00"
+    },
+    "67": {
+      "sha256": "4b333fc8db7d99c3ccab4d8474c49a64f4e206edc928390bfc5bf0b668e8a301",
+      "bytes": 1976447,
+      "etag": "\"fae0f2c9e7bea984157518271ca64967\"",
+      "seconds": 494.05975,
+      "bitrate": 32000,
+      "timing_sha256": "afd50157fd0ba1ac6a969779860cd039a5f527f4d385628795fd50fff91096a0",
+      "timing_bytes": 7383,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5862068965517241,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=53",
+      "verified_utc": "2026-12-01T18:06:26.232119+00:00"
+    },
+    "68": {
+      "sha256": "aab600138b9dbe9f70f0d983086a4cff78cc5883d05ddb95cae78d2c1231a68f",
+      "bytes": 1868404,
+      "etag": "\"8744efeb2f643a7bc4338b55503a581a\"",
+      "seconds": 467.049,
+      "bitrate": 32000,
+      "timing_sha256": "e2c5ee78ba5ca0121582233957afa0d4a7426ab9ca09a137706f88eec34da36e",
+      "timing_bytes": 12362,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6457843137254902,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=53",
+      "verified_utc": "2026-12-01T18:06:27.523174+00:00"
+    },
+    "69": {
+      "sha256": "208f459bef086e29d2baa9562b6de4baa546a6d41c42d3387407509cbc23dbab",
+      "bytes": 1680531,
+      "etag": "\"d9e2e220ba12e168a6b8ffcd4f9bfee8\"",
+      "seconds": 420.08075,
+      "bitrate": 32000,
+      "timing_sha256": "ec07361ad634cb15c6647956cc2e19804a7e82e8ade95a8f236321486f6a4ba1",
+      "timing_bytes": 12169,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6801960784313725,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=53",
+      "verified_utc": "2026-12-01T18:06:28.744397+00:00"
+    },
+    "70": {
+      "sha256": "00391a4192da77affac8445eb185f67a0d150903d8cb1b41569b312887fbe07f",
+      "bytes": 1404469,
+      "etag": "\"ca265daf42dd6eca10478b321cbeaae3\"",
+      "seconds": 351.06525,
+      "bitrate": 32000,
+      "timing_sha256": "340cf2b8c8ea30ca37704fa6a2748df04ce046ac69c3697d4fe28d45e68fbc96",
+      "timing_bytes": 10402,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.6569767441860465,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=53",
+      "verified_utc": "2026-12-01T18:06:29.892400+00:00"
+    },
+    "71": {
+      "sha256": "d3c0609c6dad28e05bdfd864aa1d2002621a70dfdb04e3fd4b70621685ebd01b",
+      "bytes": 1424322,
+      "etag": "\"2eea65dc421d2e2b764d7a1b5e83ce0d\"",
+      "seconds": 356.0285,
+      "bitrate": 32000,
+      "timing_sha256": "59c2cf8bdc5be713e25f5f9968e370911daaa9dd1d00645617b05cc1988d3849",
+      "timing_bytes": 6916,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5925925925925926,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=53",
+      "verified_utc": "2026-12-01T18:06:31.080827+00:00"
+    },
+    "72": {
+      "sha256": "48d9262235b7ef414266b581f5a11939e150880bcf20b4189dc2e652d2b92c59",
+      "bytes": 1660469,
+      "etag": "\"472e6155ac3128002970d38031816b5d\"",
+      "seconds": 415.06525,
+      "bitrate": 32000,
+      "timing_sha256": "2f4c76810011657d66479b2672c55891c9454ad9524395514225cb2aae1e85ac",
+      "timing_bytes": 7184,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.4907407407407407,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=53",
+      "verified_utc": "2026-12-01T18:06:32.511646+00:00"
+    },
+    "73": {
+      "sha256": "5c58ff6ee25f09c37c59c453e9ce99685b0252420bba7e286ada9f2bd424f18e",
+      "bytes": 1192355,
+      "etag": "\"6aa5ced4e2615ac3cbd26141aa452276\"",
+      "seconds": 298.03675,
+      "bitrate": 32000,
+      "timing_sha256": "e1c750981b5fb68d2fb80540e0245c68864b8efc5e14e634e4198a9b379ee8b8",
+      "timing_bytes": 4853,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.6184210526315789,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=53",
+      "verified_utc": "2026-12-01T18:06:33.617791+00:00"
+    },
+    "74": {
+      "sha256": "162c03a3c3379d83e1f60d3c935369cb63bfe2296ba148a2f58f1af4a715e4aa",
+      "bytes": 1628496,
+      "etag": "\"837c4e434a391cf44baea605dc787734\"",
+      "seconds": 407.072,
+      "bitrate": 32000,
+      "timing_sha256": "68f5b7eb357a55d7446de4ec0790f918bd893a6613d9be6ef4c9dee111c65a61",
+      "timing_bytes": 12824,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.7,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=53",
+      "verified_utc": "2026-12-01T18:06:34.943589+00:00"
+    },
+    "75": {
+      "sha256": "a4cc7a32c2a7692a539bb3af4ba70d38dfe59473346e890b4a06f590b9209ec8",
+      "bytes": 1012424,
+      "etag": "\"7e87366abe62fb406ce33d3c835bf02f\"",
+      "seconds": 253.054,
+      "bitrate": 32000,
+      "timing_sha256": "41aa0c4b57ce97d45b7d33bd825947521c2ffe1db5c472715a96fce71b288a4f",
+      "timing_bytes": 9371,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.6346153846153846,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=53",
+      "verified_utc": "2026-12-01T18:06:35.986462+00:00"
+    },
+    "76": {
+      "sha256": "19cfd486d9a0b474168d6f610331c04bace435a3470bcb9a1614ee51698dbd42",
+      "bytes": 1468417,
+      "etag": "\"5b8d9ed485680b56f345e0005dea727b\"",
+      "seconds": 367.05225,
+      "bitrate": 32000,
+      "timing_sha256": "0097abffae7a61f8ef276a32c0ce12bca5b5c88488aa2df79d7fd80500cf5406",
+      "timing_bytes": 7527,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.5583333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=53",
+      "verified_utc": "2026-12-01T18:06:37.249125+00:00"
+    },
+    "77": {
+      "sha256": "f99826251895c2545ab4bb13c0626fa488e79a5e7b1c3206e3722f3c72696b83",
+      "bytes": 1148469,
+      "etag": "\"398c24aff0c1893d82f881f1ba213d43\"",
+      "seconds": 287.06525,
+      "bitrate": 32000,
+      "timing_sha256": "18d397468ccc280f319985cfdcafce694ff250315fe87f4024adaf1a409718a4",
+      "timing_bytes": 11659,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.6721938775510204,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=53",
+      "verified_utc": "2026-12-01T18:06:38.372319+00:00"
+    },
+    "78": {
+      "sha256": "350c49241a57dcd819f22db1306a017f7c69768f8b81d124069c52b7fcca2340",
+      "bytes": 1124437,
+      "etag": "\"c501fc47c29da7463847dd9637937547\"",
+      "seconds": 281.05725,
+      "bitrate": 32000,
+      "timing_sha256": "d24ea5223179b98760b9b0c69fdb49051c558d2270eab854547a33e05b01105c",
+      "timing_bytes": 9459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.8141025641025641,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=53",
+      "verified_utc": "2026-12-01T18:06:39.429625+00:00"
+    },
+    "79": {
+      "sha256": "a80501c198644060536159c10c702a7aacdff1b2a6c488d9c822868d442ca006",
+      "bytes": 1040427,
+      "etag": "\"690c47eeddfb37186a4c27735e46152f\"",
+      "seconds": 260.05475,
+      "bitrate": 32000,
+      "timing_sha256": "906ec470ae053cf305607259be0eacded526013c34fbdbf863d0b8e240462b96",
+      "timing_bytes": 10676,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.7488636363636364,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=53",
+      "verified_utc": "2026-12-01T18:06:40.715981+00:00"
+    },
+    "80": {
+      "sha256": "c549ee070dc873c9c5743a99b9535e4360c8613de1fe5f44d4c46074e8554ab9",
+      "bytes": 856316,
+      "etag": "\"90c27af8b226c3917436d8969a6c41ed\"",
+      "seconds": 214.027,
+      "bitrate": 32000,
+      "timing_sha256": "be8c8b4b471e1024621ea367e58c791bc4fd896d7be436d12b3891f2394d31e6",
+      "timing_bytes": 9667,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.7599085365853658,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=53",
+      "verified_utc": "2026-12-01T18:06:41.788899+00:00"
+    },
+    "81": {
+      "sha256": "bab2f5690fb56a7e45b7257d2f3e36dc5adc3d6175dfcd840d8389a3f72a0eb0",
+      "bytes": 596345,
+      "etag": "\"83a1cbc5777d9c4e853482a139a2744e\"",
+      "seconds": 149.03425,
+      "bitrate": 32000,
+      "timing_sha256": "8d77f73f629da53650e059622aa25cfbb10ff22ecf1057b9a22d9eaedd5019cb",
+      "timing_bytes": 6750,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7757936507936507,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=53",
+      "verified_utc": "2026-12-01T18:06:42.661210+00:00"
+    },
+    "82": {
+      "sha256": "18abe0a98702e6ea30ae7aa0b43f76d60fd62814d137e4b4f6177ae451443d65",
+      "bytes": 472420,
+      "etag": "\"f189d949ac90db22e177d67bac205f1e\"",
+      "seconds": 118.053,
+      "bitrate": 32000,
+      "timing_sha256": "a5f80ceade42ec256ab167322d931b297a9946b322af55385ed58a3eba8919b4",
+      "timing_bytes": 4546,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=53",
+      "verified_utc": "2026-12-01T18:06:43.649133+00:00"
+    },
+    "83": {
+      "sha256": "9b3642eb20af8043c2c0bfb6793bf694e5d701dc48c35093afea7ff2432f01a8",
+      "bytes": 1020365,
+      "etag": "\"cabe30bd44d40ff52f0ba144ba179895\"",
+      "seconds": 255.03925,
+      "bitrate": 32000,
+      "timing_sha256": "9ebde00b1db4b57cd965726b5c377e37997b38ef58961cc17b533aba58650fd8",
+      "timing_bytes": 8368,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.6894957983193277,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=53",
+      "verified_utc": "2026-12-01T18:06:44.879965+00:00"
+    },
+    "84": {
+      "sha256": "e0eda8b83cd8a4618a62665326175da2c0a56684ee851a8cd4fa0bd9a425fe19",
+      "bytes": 592375,
+      "etag": "\"2327d162740f6bc2c0aa7c3175adaef9\"",
+      "seconds": 148.04175,
+      "bitrate": 32000,
+      "timing_sha256": "e3bf6063948db66e366b9eb706322ed2d560b31ca2b4c7e77878aa9817b8e377",
+      "timing_bytes": 5848,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.7604166666666666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=53",
+      "verified_utc": "2026-12-01T18:06:45.755021+00:00"
+    },
+    "85": {
+      "sha256": "6c2916f80902181b382bbc53d8e3fbf016c14a67fc482e99fd529a20609d7357",
+      "bytes": 580463,
+      "etag": "\"55397a60994a16d9e70a5953ba22aa18\"",
+      "seconds": 145.06375,
+      "bitrate": 32000,
+      "timing_sha256": "60c3c93996d1ce65b66d8834a0da027a9646b842141755623f16674a23e369e1",
+      "timing_bytes": 5256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.6232142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=53",
+      "verified_utc": "2026-12-01T18:06:46.760988+00:00"
+    },
+    "86": {
+      "sha256": "d726a6c16a6cf3e124967af5d32c161d9c6e450fb04f203e19362a047331e13a",
+      "bytes": 372319,
+      "etag": "\"7b100bc89852d36226a6b434d73f3c2f\"",
+      "seconds": 93.02775,
+      "bitrate": 32000,
+      "timing_sha256": "5f7d40bba2f006c9ca8781ba76b66f20f84c2a2466e166f6ab676c0808bc9455",
+      "timing_bytes": 3936,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.6520833333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=53",
+      "verified_utc": "2026-12-01T18:06:47.838692+00:00"
+    },
+    "87": {
+      "sha256": "df85d58780f8f934cfabc0443ad63fe1a6adfd78d631a84a6375b2ae984f1d5a",
+      "bytes": 420384,
+      "etag": "\"b827618c722d747157bb8362d2a506e5\"",
+      "seconds": 105.044,
+      "bitrate": 32000,
+      "timing_sha256": "4083dbcffb204c1973645216cdef8e4ff8aa0650ffc1170430d33fefe349b697",
+      "timing_bytes": 4318,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.7401960784313726,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=53",
+      "verified_utc": "2026-12-01T18:06:48.891273+00:00"
+    },
+    "88": {
+      "sha256": "881515157b30d776db68b460509a356f56f18536f765b4a77a744c1c17c00a9a",
+      "bytes": 520486,
+      "etag": "\"5ce3525e1f2ebeeb8e5f86ce53022617\"",
+      "seconds": 130.0695,
+      "bitrate": 32000,
+      "timing_sha256": "e08d98c88974e041544fc83677e1c421686f70ebd59045a1bdea84d11a3c602c",
+      "timing_bytes": 6039,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.6825,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=53",
+      "verified_utc": "2026-12-01T18:06:49.921557+00:00"
+    },
+    "89": {
+      "sha256": "3d02251e69df8477e2a7f7ff2b518b661b674685e95b6131509b87e1ff3c8c85",
+      "bytes": 772515,
+      "etag": "\"7fc27e550eb7ec0d07bb182df32a3494\"",
+      "seconds": 193.07675,
+      "bitrate": 32000,
+      "timing_sha256": "d16ec8160fc51f406181d64bb9e1587583e4d2babf5828314eefeb71190b4d92",
+      "timing_bytes": 7124,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8558201058201058,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=53",
+      "verified_utc": "2026-12-01T18:06:51.173014+00:00"
+    },
+    "90": {
+      "sha256": "c57240ea7935fdbdfc101344d595c73a5e003ac124630cf4176aa7b4663863de",
+      "bytes": 456538,
+      "etag": "\"f5d8f8cc710d0a0f693b0a62867c7bfb\"",
+      "seconds": 114.0825,
+      "bitrate": 32000,
+      "timing_sha256": "90efda9f675aaf1e3ce0666602c639e6d944328db913575ca9ddcc7f1ec1d6e8",
+      "timing_bytes": 4634,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.756578947368421,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=53",
+      "verified_utc": "2026-12-01T18:06:52.233443+00:00"
+    },
+    "91": {
+      "sha256": "38627d6c0ecfc50d97c1088c2f2384af109bd5c31b8c732d34733ca9ea3f220f",
+      "bytes": 340554,
+      "etag": "\"e4cdda348df3b5cc93e86a2c22df2322\"",
+      "seconds": 85.0865,
+      "bitrate": 32000,
+      "timing_sha256": "304f45982805fe4a411ab5ead1b38e9f26a7868cdd33be86696d6b6c48209bab",
+      "timing_bytes": 3543,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.7376373626373627,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=53",
+      "verified_utc": "2026-12-01T18:06:53.407240+00:00"
+    },
+    "92": {
+      "sha256": "d24fb226a585844357ae9ac70a8dc3366edb42899cf95cfd56d45fba72d12226",
+      "bytes": 452358,
+      "etag": "\"60d631b122890a246a6c1f3ad09bd0f2\"",
+      "seconds": 113.0375,
+      "bitrate": 32000,
+      "timing_sha256": "d7a0825500baa16bbbf3e6bad6c4042a87a9d5f6ea5ff13e81ab86d3f33085f8",
+      "timing_bytes": 4794,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.7427631578947369,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=53",
+      "verified_utc": "2026-12-01T18:06:54.378294+00:00"
+    },
+    "93": {
+      "sha256": "c6aff7b60c61ff33e07844cdc8efc887dbc652ff0c4ddedc9f7a8fec354d00cf",
+      "bytes": 256336,
+      "etag": "\"18bbdf3516b1bab0c1ef5f1c7808627c\"",
+      "seconds": 64.032,
+      "bitrate": 32000,
+      "timing_sha256": "4301e6acdb3a54470dedab52df62a2549a2419979a2b55b2c069d09b1c54575a",
+      "timing_bytes": 2579,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8416666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=53",
+      "verified_utc": "2026-12-01T18:06:55.409802+00:00"
+    },
+    "94": {
+      "sha256": "471517fcc4594cd1c75e24ee4bdfde2f5433cc9d77505a67952a4352ca5879fe",
+      "bytes": 156443,
+      "etag": "\"a3b751cb745718509b8eda8d198f70cc\"",
+      "seconds": 39.05875,
+      "bitrate": 32000,
+      "timing_sha256": "fb6716859fd9b02dd296ab8cee486c2edcd1fcf84cd64ba8ea022e2221d4ee1a",
+      "timing_bytes": 1780,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7738095238095238,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=53",
+      "verified_utc": "2026-12-01T18:06:56.320044+00:00"
+    },
+    "95": {
+      "sha256": "ffd572ca6d1fbda3de0dba50e170b5f87f165e04178a18edcadaabf74a8d5e6f",
+      "bytes": 200329,
+      "etag": "\"049874200054a8755e9c142325acf4a2\"",
+      "seconds": 50.03025,
+      "bitrate": 32000,
+      "timing_sha256": "6ee17ec7fff832ae483c8fa3f361f9a2874582c208b291fa9a2a1efe3d99a66b",
+      "timing_bytes": 1878,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6785714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=53",
+      "verified_utc": "2026-12-01T18:06:57.318979+00:00"
+    },
+    "96": {
+      "sha256": "d96b74f5bbf377a716ba8711d1dd1002671d7caa49fb3f78c8d9c6d9a75d0d58",
+      "bytes": 408473,
+      "etag": "\"4f9e5a10a1dc46e7519c1385b7e97f24\"",
+      "seconds": 102.06625,
+      "bitrate": 32000,
+      "timing_sha256": "8c18c6564188832ae83a55ca94a1b7e95d7facf9cb94d222927da16fdd95df2c",
+      "timing_bytes": 4344,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8308823529411765,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=53",
+      "verified_utc": "2026-12-01T18:06:58.571835+00:00"
+    },
+    "97": {
+      "sha256": "3b3f1e0f6da960a060d046952001296afb573fd8b84faf9ed639c26fd44de48f",
+      "bytes": 164384,
+      "etag": "\"5e533c2740984e0e1018bb83df96e121\"",
+      "seconds": 41.044,
+      "bitrate": 32000,
+      "timing_sha256": "1e38bc0a3542b1d942104377516b61c7e2e67eb7e23788dbac4ad144dd79e55e",
+      "timing_bytes": 1226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.7291666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=53",
+      "verified_utc": "2026-12-01T18:06:59.710433+00:00"
+    },
+    "98": {
+      "sha256": "c2e0a5a8b22d46057695828e24a14fdeb178235d3fda9b816145ec44dc6b56d4",
+      "bytes": 496453,
+      "etag": "\"078ed6cb4d996bcfa44ce5f4254e18de\"",
+      "seconds": 124.06125,
+      "bitrate": 32000,
+      "timing_sha256": "a38ff910e13ce110d5f6a0e3f32bea786901039bb59371c1d6f920d4f870a254",
+      "timing_bytes": 2057,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=53",
+      "verified_utc": "2026-12-01T18:07:00.913205+00:00"
+    },
+    "99": {
+      "sha256": "e5f1de7838f99759a38e4d8059161266a516290dba9a7ac2b0234cd4e0e53b87",
+      "bytes": 220391,
+      "etag": "\"d005980c030ce2d7e989762214f508e4\"",
+      "seconds": 55.04575,
+      "bitrate": 32000,
+      "timing_sha256": "90386774f2f16f590ad48f15e7fb591c6977287f9cba8d1aa07977a1c0e3cd50",
+      "timing_bytes": 1918,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.9285714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=53",
+      "verified_utc": "2026-12-01T18:07:01.931877+00:00"
+    },
+    "100": {
+      "sha256": "c4bfc939585880fc12c5218f23e2c0a2439c6f811fa48195a08a69dd36f20695",
+      "bytes": 232512,
+      "etag": "\"7f081e46d9ec3885a2d15c074a34a2ef\"",
+      "seconds": 58.076,
+      "bitrate": 32000,
+      "timing_sha256": "559cff9304df610666a6ce464e1767f79818bec50803a574069e877b17b05286",
+      "timing_bytes": 2500,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8138888888888889,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=53",
+      "verified_utc": "2026-12-01T18:07:03.040191+00:00"
+    },
+    "101": {
+      "sha256": "df25d61b268669b354fdb7d7b28078b36ad273344a1354b362980ce6e05eb4f1",
+      "bytes": 224362,
+      "etag": "\"85440c9afcf8de9a51ed1b2c1f9640f8\"",
+      "seconds": 56.0385,
+      "bitrate": 32000,
+      "timing_sha256": "449dfab03a6b25c0936335333fa02cf749d72d5e14b962f8b88b18010b9bdccd",
+      "timing_bytes": 2609,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8597222222222223,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=53",
+      "verified_utc": "2026-12-01T18:07:04.211129+00:00"
+    },
+    "102": {
+      "sha256": "62eca467a77b20bd8ca9cc82c0694b8d855b1a3df03f4e60d17c9429a8a301cb",
+      "bytes": 184447,
+      "etag": "\"3114dc3e6416040b6d4a712e89b97799\"",
+      "seconds": 46.05975,
+      "bitrate": 32000,
+      "timing_sha256": "ece407073314ed44266da7780bc797aff56e5c1b3cbce67281073b080bb21e0e",
+      "timing_bytes": 1884,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7440476190476191,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=53",
+      "verified_utc": "2026-12-01T18:07:05.057502+00:00"
+    },
+    "103": {
+      "sha256": "ebef932ba8fc4f95fd8c9251c0ee8cad53116d0d2abd6ce7f6e86cac0ec25345",
+      "bytes": 92496,
+      "etag": "\"bd7ee582912847519b285fab9461c85e\"",
+      "seconds": 23.072,
+      "bitrate": 32000,
+      "timing_sha256": "1bd93514b0c69de85ec4fb5b9a8217c378a4ce5314932797cfffb899e7613e5e",
+      "timing_bytes": 752,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=53",
+      "verified_utc": "2026-12-01T18:07:06.135468+00:00"
+    },
+    "104": {
+      "sha256": "5d3671f200f7e972549e9dd81700e89f49c5476e79d3fbec9e09b70cdb6c9500",
+      "bytes": 204509,
+      "etag": "\"9f911ea92787f4603e81d55f588ff4e0\"",
+      "seconds": 51.07525,
+      "bitrate": 32000,
+      "timing_sha256": "cf890386cd32eb2ce5853fba076f8a0867f87ffc11738b452318a56df66caeec",
+      "timing_bytes": 2120,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.7008928571428571,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=53",
+      "verified_utc": "2026-12-01T18:07:07.300663+00:00"
+    },
+    "105": {
+      "sha256": "9c69970c08881566473e046956cd47b6613490a479160c8c971bfa290a9382dc",
+      "bytes": 136381,
+      "etag": "\"75e836ef549028b1f84246198260618e\"",
+      "seconds": 34.04325,
+      "bitrate": 32000,
+      "timing_sha256": "aa2c5a2d172c7166f94fa597a1191e2abb098525dd6fe6e8ff7db2b61ab9bae2",
+      "timing_bytes": 1215,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=53",
+      "verified_utc": "2026-12-01T18:07:08.117451+00:00"
+    },
+    "106": {
+      "sha256": "5f4bb2fd7e0c710211d928bea04009a4c119bcd15b99ee78dc2bdf97c091aead",
+      "bytes": 120499,
+      "etag": "\"8be27443276f0365a4277492436b9fad\"",
+      "seconds": 30.07275,
+      "bitrate": 32000,
+      "timing_sha256": "391fc2eaf176e346f07426e809fcecef63d9d8b017c4199c0b5939c13d726409",
+      "timing_bytes": 1006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=53",
+      "verified_utc": "2026-12-01T18:07:08.917569+00:00"
+    },
+    "107": {
+      "sha256": "e67c7ed9c23ae1c1691eafd390aa9a19eea1049af22abce5b8b24f3ac16d9fc2",
+      "bytes": 156443,
+      "etag": "\"701f6b0f8f174765c88442899f37ead3\"",
+      "seconds": 39.05875,
+      "bitrate": 32000,
+      "timing_sha256": "94c2bd5863d645307c3b347b46a0b78d979edd4fe6ce0d5891ad8c8f63951947",
+      "timing_bytes": 1715,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.725,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=53",
+      "verified_utc": "2026-12-01T18:07:09.939078+00:00"
+    },
+    "108": {
+      "sha256": "b61b60e1e229b16ece2894bc8c080c0696fbc8d8aaa6752a9d5a8874ccf826e7",
+      "bytes": 76404,
+      "etag": "\"8579b15fd269463512d49937fbdb225f\"",
+      "seconds": 19.049,
+      "bitrate": 32000,
+      "timing_sha256": "aeeeb645b68b415bbd857cea0a4526103a21d55b490382372abdd5fc01e92a46",
+      "timing_bytes": 741,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=53",
+      "verified_utc": "2026-12-01T18:07:10.722351+00:00"
+    },
+    "109": {
+      "sha256": "2a8de6d0abdc848e6ee866218e04cf9fcde50b5caf29e68c0c9bf9b561d03900",
+      "bytes": 164384,
+      "etag": "\"505843484b373801408a9c6d825b75f3\"",
+      "seconds": 41.044,
+      "bitrate": 32000,
+      "timing_sha256": "7dd3f1c93b110acd145147594d228fc06a000877d05c8a35301ae53cf3bb660f",
+      "timing_bytes": 1402,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.55,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=53",
+      "verified_utc": "2026-12-01T18:07:11.648307+00:00"
+    },
+    "110": {
+      "sha256": "f96eeb33dd30f08eff4743f0333b6be047256f2849baa5e1cebfb272e5bef936",
+      "bytes": 112349,
+      "etag": "\"1b6149ff74dabef11ab4ae18265a1c37\"",
+      "seconds": 28.03525,
+      "bitrate": 32000,
+      "timing_sha256": "befc311a84c7852f9a347f296be9cd1104575b40622fc123ca057809d792dbcf",
+      "timing_bytes": 799,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=53",
+      "verified_utc": "2026-12-01T18:07:12.757903+00:00"
+    },
+    "111": {
+      "sha256": "2659b4452ea233e1b65810503636f3208cad8cb24322c23b6c7a87a0fc1bcc9c",
+      "bytes": 132411,
+      "etag": "\"77810e3a6c32cca22fee6f69ee45cb50\"",
+      "seconds": 33.05075,
+      "bitrate": 32000,
+      "timing_sha256": "e57e48f88c9d2977b0b049a257e7f5f125c4fcd78489f271838bda4825c0e67f",
+      "timing_bytes": 1211,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=53",
+      "verified_utc": "2026-12-01T18:07:13.662615+00:00"
+    },
+    "112": {
+      "sha256": "3438e8e6fd64288bbe8988d25682c55ca2b8860484b70ae01d084a74ec7d864d",
+      "bytes": 72433,
+      "etag": "\"475106665afb9b19cb2d7200f6b9333e\"",
+      "seconds": 18.05625,
+      "bitrate": 32000,
+      "timing_sha256": "93e0ce99775001a57b95549dd2f28557bd19c207076058d3ebc9fc3f01e402b3",
+      "timing_bytes": 957,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=53",
+      "verified_utc": "2026-12-01T18:07:14.719720+00:00"
+    },
+    "113": {
+      "sha256": "482b6ab1a22b4564eb5bc3c2d75f2d80ad16092372702bdce7338730962dd647",
+      "bytes": 116528,
+      "etag": "\"f39d6140607b9e726161cd0a8082d293\"",
+      "seconds": 29.08,
+      "bitrate": 32000,
+      "timing_sha256": "e9c5007bc5ecbf9b0ce898eccbca28f867b1caadd13aeb93a22640bb482fc737",
+      "timing_bytes": 1227,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.8333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=53",
+      "verified_utc": "2026-12-01T18:07:15.603704+00:00"
+    },
+    "114": {
+      "sha256": "7265f83a4452a0c4089c16422dd84818a14533c71965f12a93f0c633b80e9255",
+      "bytes": 140352,
+      "etag": "\"c3c3629973497c590ae7ad951ee4217e\"",
+      "seconds": 35.036,
+      "bitrate": 32000,
+      "timing_sha256": "b1f9e5ee29372b8e373a9b9cbfa480d79369f6bf8c756fc7b8a5fe53d12c6e05",
+      "timing_bytes": 1503,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.7875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=53",
+      "verified_utc": "2026-12-01T18:07:16.509619+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

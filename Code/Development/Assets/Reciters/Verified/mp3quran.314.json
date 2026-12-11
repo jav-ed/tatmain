@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 302,
+    "id": "mp3quran.314",
+    "name": "Anas Alemadi",
+    "moshaf_id": 314,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/anas-emadi/r1/",
+    "timing_id": 314,
+    "folder": "mp3quran-314"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "68052769ceb02ce7b0a3d0c073f3659bae8164a43ef4d475eacb305326ad3b57",
+      "bytes": 736275,
+      "etag": "\"6dd8fe1d82e61f632016797c1a6299ed\"",
+      "seconds": 44.538756,
+      "bitrate": 128000,
+      "timing_sha256": "46b2e77170931c639d15dd5ba422752e6bcc7ca323f1d1cdf596cee5b927b35a",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.825,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=314",
+      "verified_utc": "2026-10-26T18:57:23.444409+00:00"
+    },
+    "2": {
+      "sha256": "89685f258c85bc1a969e496bd5fa1aa68f7a8986d2aed20c2784462c43d23dbd",
+      "bytes": 117162027,
+      "etag": "\"63e0874195a843a49afd152cb9fd0cb3\"",
+      "seconds": 7321.155878,
+      "bitrate": 128000,
+      "timing_sha256": "41369eeda93b065f545ca1ef1aefbc7ed77c7f71870d7f7ab51a6f1dcd7a519c",
+      "timing_bytes": 72059,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.6877192982456141,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=314",
+      "verified_utc": "2026-10-26T18:57:42.912372+00:00"
+    },
+    "3": {
+      "sha256": "fdbed98bedfac0ef34d1ea5fc2cca90dd7f0cc42e248d7857395a6c6dcf31998",
+      "bytes": 71832658,
+      "etag": "\"82f35f8f43b1b736ad58587528ded17a\"",
+      "seconds": 4488.071813,
+      "bitrate": 128000,
+      "timing_sha256": "cce55b544ce0b75a5fa8ab0352748e07d14e556e88cce9c8a24d03420109a9d4",
+      "timing_bytes": 50228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.6821608040201005,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=314",
+      "verified_utc": "2026-10-26T18:57:55.217647+00:00"
+    },
+    "4": {
+      "sha256": "ec6aa2c51f1ad84a535c619207ab4df1d4e94d8e1e2ff60758737996997646b1",
+      "bytes": 73511586,
+      "etag": "\"2bd40cfe82a09cc9bfdebee94f4549ce\"",
+      "seconds": 4593.005689,
+      "bitrate": 128000,
+      "timing_sha256": "8601c314401f110fa3b5fc9d0bb52715c01f8f29622b961c2ab035d5ff20e5c4",
+      "timing_bytes": 44351,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.6714285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=314",
+      "verified_utc": "2026-10-26T18:58:06.046417+00:00"
+    },
+    "5": {
+      "sha256": "d093333ad1de1eb562e713e737dacd8e3a2ef27667666733beb84cb138070945",
+      "bytes": 54813367,
+      "etag": "\"8f013df4e184105b7a3d5cf9f4aa94bc\"",
+      "seconds": 3424.365689,
+      "bitrate": 128000,
+      "timing_sha256": "3509d1344c1c6ad6b72ac18526af2c6fa50c33b5f1e19b778c8d840e346f8943",
+      "timing_bytes": 30279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.6596638655462185,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=314",
+      "verified_utc": "2026-10-26T18:58:14.583999+00:00"
+    },
+    "6": {
+      "sha256": "1406dd9a186e0546ab4f0fba96067fbfb4958375968e55b166edee0c6923fa8f",
+      "bytes": 57692707,
+      "etag": "\"7f13a10ac52f91a1186cdd71937a9f6d\"",
+      "seconds": 3604.323256,
+      "bitrate": 128000,
+      "timing_sha256": "a5d971ca97c0b478c0f85b193f7390ddc840800bb59875778d24dacc1baaf8d5",
+      "timing_bytes": 41492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.7286585365853658,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=314",
+      "verified_utc": "2026-10-26T18:58:23.969690+00:00"
+    },
+    "7": {
+      "sha256": "0d6da16782de7b16c10bdb0364dd82951e026bfc793141f3f681375b64b3f478",
+      "bytes": 64592796,
+      "etag": "\"89925d98ee15c7881ed57c533df6a80a\"",
+      "seconds": 4035.578756,
+      "bitrate": 128000,
+      "timing_sha256": "97cf72670811e67246407a19c99fa55915548a75f075b4a617ca70eb66a8d3b7",
+      "timing_bytes": 51403,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.7109756097560975,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=314",
+      "verified_utc": "2026-10-26T18:58:33.958272+00:00"
+    },
+    "8": {
+      "sha256": "37c479033b854135db0c7fed38a3836381f465214e9d3c44e277093e291945c7",
+      "bytes": 25282451,
+      "etag": "\"ad3b83725dfd206a386ff4959e81b6e4\"",
+      "seconds": 1578.684067,
+      "bitrate": 128000,
+      "timing_sha256": "e73c01e4ac26ff45259f8d3406524c5d0fe14640b8e405bac4e5b5ec55a7e829",
+      "timing_bytes": 19048,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.6959459459459459,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=314",
+      "verified_utc": "2026-10-26T18:58:38.455497+00:00"
+    },
+    "9": {
+      "sha256": "99ed3f67d83ea5b4f890b3828c3596cdb0d5b3c33bffcdfd13d8e5ebf2f00f2e",
+      "bytes": 51168331,
+      "etag": "\"e0155582aceae8148e65f6ab2cbf8f0b\"",
+      "seconds": 3196.551813,
+      "bitrate": 128000,
+      "timing_sha256": "79e412be199374636133c0cade86c4324a31c2609eb0c14c38339f5d0da8bde1",
+      "timing_bytes": 32558,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.673828125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=314",
+      "verified_utc": "2026-10-26T18:58:46.764681+00:00"
+    },
+    "10": {
+      "sha256": "83d52b332bad8ecc9268b9d2d8e8cb70f8ca387b5bc23668ba9afcbe8c552e29",
+      "bytes": 35682544,
+      "etag": "\"99a0fe620e17efaacafa6e46bad16059\"",
+      "seconds": 2228.688938,
+      "bitrate": 128000,
+      "timing_sha256": "10f3a13a3a02a00b060d6a2a0a39462214beeb3fb2fca6d243fabe38e0aa5d41",
+      "timing_bytes": 27254,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9907407407407407,
+        "control": 0.6805555555555556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=314",
+      "verified_utc": "2026-10-26T18:58:53.484205+00:00"
+    },
+    "11": {
+      "sha256": "43a13cf6e224b7b59b06c1b86cb60774b1ca7ac98d2ac917428786a9c50940ea",
+      "bytes": 36250509,
+      "etag": "\"23716372f34e8c46cfd95b575e4147ca\"",
+      "seconds": 2264.189378,
+      "bitrate": 128000,
+      "timing_sha256": "a81c71eb4c85e72e0ffdbeac8a53b1c1582c385d635935abfa18432e4fe54cf1",
+      "timing_bytes": 30694,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.7028688524590164,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=314",
+      "verified_utc": "2026-10-26T18:58:59.925695+00:00"
+    },
+    "12": {
+      "sha256": "3954506348d9fd809ed7c64cef50f78ee43a9e903798424d2eac77efa09bbe0e",
+      "bytes": 34273987,
+      "etag": "\"6bcbe3b5191881f2725ae4337406ee6d\"",
+      "seconds": 2140.656313,
+      "bitrate": 128000,
+      "timing_sha256": "05b9b9d1942b45c3c1358f6b75f9f0cdd48e81fbe745bddb9a3142c9aa6eca5b",
+      "timing_bytes": 27786,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6590909090909092,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=314",
+      "verified_utc": "2026-10-26T18:59:07.281850+00:00"
+    },
+    "13": {
+      "sha256": "0bc52e48cefc53d97582a274c040743c31289b931958792261c66cd0bcad281b",
+      "bytes": 16646603,
+      "etag": "\"0d54edfec9675df4afe6954eed44f428\"",
+      "seconds": 1038.942,
+      "bitrate": 128000,
+      "timing_sha256": "293dbd70d4c33b55e3d086ed3b7e1d24f5f7953b8e7a834e056de2c4928ba1a6",
+      "timing_bytes": 10736,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.7023809523809523,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=314",
+      "verified_utc": "2026-10-26T18:59:11.653528+00:00"
+    },
+    "14": {
+      "sha256": "7c2f6537e58787cb07fb6147d2dddbc0540f249de211495f86538c5491bbe2f2",
+      "bytes": 16740608,
+      "etag": "\"100ceec245048c1f5cceaf9b44ea1659\"",
+      "seconds": 1044.819567,
+      "bitrate": 128000,
+      "timing_sha256": "22856293bb114de8808f0b51df1591e4302fdda8701ad698a81b6ce8046eeb3e",
+      "timing_bytes": 13147,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6862745098039216,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=314",
+      "verified_utc": "2026-10-26T18:59:15.994875+00:00"
+    },
+    "15": {
+      "sha256": "776a9654f06f95a364ed58f5ead2a4d853afa5b0f54dc1828490abec696c364f",
+      "bytes": 13027081,
+      "etag": "\"0ccd2978546c9490c24b7e69f2aafc49\"",
+      "seconds": 812.721625,
+      "bitrate": 128000,
+      "timing_sha256": "ee36577f87da6230cad9b414e91fb7ba8b2b1293d0658430c621c0d07e2a9b30",
+      "timing_bytes": 23995,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.6887755102040817,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=314",
+      "verified_utc": "2026-10-26T18:59:20.012822+00:00"
+    },
+    "16": {
+      "sha256": "9c88554d91013c050ae07183fce7d8d81e9f4611b782bc76063e0f4a4b963e2e",
+      "bytes": 37005356,
+      "etag": "\"c029c0696e72ce4371f43e4295f5435b\"",
+      "seconds": 2311.3665,
+      "bitrate": 128000,
+      "timing_sha256": "447b94e0dc64c649676ed78829a1ca846843f4168bea80a781589597ea698bb7",
+      "timing_bytes": 31837,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.6515748031496063,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=314",
+      "verified_utc": "2026-10-26T18:59:26.860711+00:00"
+    },
+    "17": {
+      "sha256": "59317c04ab212e71d3e0179c502666f607662ce23bb784c5d727bfd3b5c45962",
+      "bytes": 28452252,
+      "etag": "\"04bc44ef1473f1ca40e4762b06d4e972\"",
+      "seconds": 1776.796689,
+      "bitrate": 128000,
+      "timing_sha256": "72e1e5aa02b9fd3c9d74389a0f24d3be3cd41092271bba86ff8b92f5c8d87ea6",
+      "timing_bytes": 27956,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.7159090909090909,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=314",
+      "verified_utc": "2026-10-26T18:59:31.670357+00:00"
+    },
+    "18": {
+      "sha256": "6bab1f3b20f6ba2fd5dedcb65ea3f97b7ab681a98d888a73e3247b341a6fca44",
+      "bytes": 27432037,
+      "etag": "\"ae476a62958d7fa89d4069b4e1bddccc\"",
+      "seconds": 1713.031813,
+      "bitrate": 128000,
+      "timing_sha256": "7b350e65d3352e6bcb1008034417b85934fd33ada6d2e558d16efec36dd216bf",
+      "timing_bytes": 27528,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.6422018348623854,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=314",
+      "verified_utc": "2026-10-26T18:59:36.299497+00:00"
+    },
+    "19": {
+      "sha256": "2e87d5448664d266b17974303b3315dcc48a18f24427e2cf55a35a84261ed628",
+      "bytes": 18323445,
+      "etag": "\"69558d62c3a7620d4c63c5bd2ba0514a\"",
+      "seconds": 1143.745256,
+      "bitrate": 128000,
+      "timing_sha256": "86db4eab17d988fcf29f7ccf98b0cefdbd6965cab6ede70a492ab6bcd6dc90a2",
+      "timing_bytes": 24436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 1.0,
+        "control": 0.6881443298969072,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=314",
+      "verified_utc": "2026-10-26T18:59:39.767031+00:00"
+    },
+    "20": {
+      "sha256": "971e60aa7fdd51d2188736d738c8822c210ebb2bd9ebb212c5d0ba616330aca6",
+      "bytes": 21600203,
+      "etag": "\"60b0dcd4e400314ffd84d60ffb371f7d\"",
+      "seconds": 1348.545256,
+      "bitrate": 128000,
+      "timing_sha256": "e199fe180f3fd22563972df1960c398dc6ab91b6456490983c61887452092e8d",
+      "timing_bytes": 33266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9776119402985075,
+        "control": 0.7700173942318482,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=314",
+      "verified_utc": "2026-10-26T18:59:43.973388+00:00"
+    },
+    "21": {
+      "sha256": "0826537d71b9ed93edcdce471a4fe05f2a39b539981ff86aa1c9651fd3077aaa",
+      "bytes": 22076320,
+      "etag": "\"afbcbf8a5557114fb3c89c42bb316a2a\"",
+      "seconds": 1378.298756,
+      "bitrate": 128000,
+      "timing_sha256": "4878b9e318c2e9e585c9671d718de0637093f9ad6e8a2ed610a1d05e6d06c624",
+      "timing_bytes": 27798,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.6666666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=314",
+      "verified_utc": "2026-10-26T18:59:47.928307+00:00"
+    },
+    "22": {
+      "sha256": "c7de88c4293f1aa170c00b8cd331597b5983ef28af04934fc6728f6ddd26b64b",
+      "bytes": 23590160,
+      "etag": "\"37b0e57e1f40f49d4d2f8964614733df\"",
+      "seconds": 1472.914256,
+      "bitrate": 128000,
+      "timing_sha256": "72425c32df35e75249ecb0c2f1e560210211f4933991d57c7c5b31cfdc822297",
+      "timing_bytes": 19466,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.6071428571428571,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=314",
+      "verified_utc": "2026-10-26T18:59:52.296958+00:00"
+    },
+    "23": {
+      "sha256": "cb4fa68900947a0df55f17aef65cf2e08c7b45716b7ed110cf0204ddd18a1b56",
+      "bytes": 18392967,
+      "etag": "\"469a6437cb816aaeff8e46beb47cae54\"",
+      "seconds": 1148.081625,
+      "bitrate": 128000,
+      "timing_sha256": "34b140e311c476344a1a5731811c9e0b24a9d4341b8eaea1d60ce3955ecf58f8",
+      "timing_bytes": 28786,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.7622863247863247,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=314",
+      "verified_utc": "2026-10-26T18:59:55.621419+00:00"
+    },
+    "24": {
+      "sha256": "35bd29b96f079600f5121032b5b4d4742b09561e8657c2cdf716c254a9b550f8",
+      "bytes": 24132464,
+      "etag": "\"503c7209b929458d285fe44dbe954bb0\"",
+      "seconds": 1506.795067,
+      "bitrate": 128000,
+      "timing_sha256": "ce3d091cb33d40345c0514e4e5e9d126ea49c45553f230d261da9f11f78c9716",
+      "timing_bytes": 15985,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.6825396825396826,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=314",
+      "verified_utc": "2026-10-26T18:59:59.792239+00:00"
+    },
+    "25": {
+      "sha256": "6a1403f1d34c047aea00e22fef14694494b96d90ef66e08b2f06894f6bc4f96d",
+      "bytes": 16037609,
+      "etag": "\"84771252a6585518b9cbb1a7ddc68d73\"",
+      "seconds": 1000.881625,
+      "bitrate": 128000,
+      "timing_sha256": "016d86883fbe315e63596367e645999592fac5da680d374722341020c0030b0d",
+      "timing_bytes": 19221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.7401315789473685,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=314",
+      "verified_utc": "2026-10-26T19:00:02.861025+00:00"
+    },
+    "26": {
+      "sha256": "2c310e7f8daabe7f8bbf2a7cd4b5c3ea0567c19d8c7766f75f45955faece243b",
+      "bytes": 24015229,
+      "etag": "\"8ad6a9f48790bbf906df784100db443d\"",
+      "seconds": 1499.480813,
+      "bitrate": 128000,
+      "timing_sha256": "54e39b383c378072b0b715c1ea2a4effb7c98a4b44d4ebe0f834774e7674523e",
+      "timing_bytes": 54458,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.706858407079646,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=314",
+      "verified_utc": "2026-10-26T19:00:07.133062+00:00"
+    },
+    "27": {
+      "sha256": "c546005bd8c8513166079adba99865b8cf480fb1025b17c08b5b9e63e6fd7bd5",
+      "bytes": 21081529,
+      "etag": "\"2c5a7a864eadda3c176810613ba8dd46\"",
+      "seconds": 1316.127313,
+      "bitrate": 128000,
+      "timing_sha256": "775bd95665ce0f38207be1979df827d2e0266703057589d8f6d5a202fb0c898b",
+      "timing_bytes": 23283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.6929347826086957,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=314",
+      "verified_utc": "2026-10-26T19:00:10.888879+00:00"
+    },
+    "28": {
+      "sha256": "ddce0f8b4a759a9b1fc0dd27b155c582771b7e07e2c1b38cfd35edae7a732450",
+      "bytes": 24639238,
+      "etag": "\"fa0448fa392eb02d34b0644f873b1174\"",
+      "seconds": 1538.481625,
+      "bitrate": 128000,
+      "timing_sha256": "a76c5d7e012e8a7b3471d6429fd7f3da961a163ed717613e7ef6871f8c8b58e3",
+      "timing_bytes": 21981,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=314",
+      "verified_utc": "2026-10-26T19:00:15.080902+00:00"
+    },
+    "29": {
+      "sha256": "555cbaed4396d82aaf0d4440e13d8e78d36faa3ece8f7809cf04c7ae27d8ddac",
+      "bytes": 17779282,
+      "etag": "\"29ba84139a68b037a6c2ae93c5789bad\"",
+      "seconds": 1109.733878,
+      "bitrate": 128000,
+      "timing_sha256": "5d2e94082ae8f6a75a7b20026ca402bfd8cb9fbc4655351e086d46a1e5001e0d",
+      "timing_bytes": 17095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.6911764705882353,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=314",
+      "verified_utc": "2026-10-26T19:00:18.552832+00:00"
+    },
+    "30": {
+      "sha256": "f16213f2ff789ad1ed06b51195408a61bd387f806262306c4480095b4bea673c",
+      "bytes": 14615703,
+      "etag": "\"b0dbda0d26c2d9a86eb41fc51b7b77a0\"",
+      "seconds": 912.013067,
+      "bitrate": 128000,
+      "timing_sha256": "cdd57f32c55c10c747f47050f8d41b9f7f71302cae1ad3124cc88a82a7f0d03b",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6864406779661016,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=314",
+      "verified_utc": "2026-10-26T19:00:21.471463+00:00"
+    },
+    "31": {
+      "sha256": "9be05067de66c6aa30af0ab3f803bbc0d58d9eddd4c981157849c1ca909e2d1c",
+      "bytes": 9107867,
+      "etag": "\"eb7cf232526895b6cffc3b3d86045022\"",
+      "seconds": 567.771378,
+      "bitrate": 128000,
+      "timing_sha256": "65bd2b1e39d4b9827bcc2062fba80595b1ecabb50db0b79f52556ea71157d67f",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.7272727272727273,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=314",
+      "verified_utc": "2026-10-26T19:00:23.612993+00:00"
+    },
+    "32": {
+      "sha256": "47a54c53e8defa5d5a325f517d332112628bd82a08fa17c67d38437c9ec69208",
+      "bytes": 6693749,
+      "etag": "\"d483ae5cf29fbb862db47404d36b19fc\"",
+      "seconds": 416.888125,
+      "bitrate": 128000,
+      "timing_sha256": "23ba5c803a861dae2a1f50d4cb2f9d0f3e8bc456af9a0df0bec6cc25a9db4479",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.7068965517241379,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=314",
+      "verified_utc": "2026-10-26T19:00:25.729664+00:00"
+    },
+    "33": {
+      "sha256": "b0b525d21bfb934f560019fa5ef08aee7644423fa6f6dd7ee95718d6a949cc32",
+      "bytes": 24962293,
+      "etag": "\"fa469f1fda3d637967852e8553b4edf1\"",
+      "seconds": 1558.674256,
+      "bitrate": 128000,
+      "timing_sha256": "d99e9f4a999dcf7ccd7a3100944fa18a53ba9c2f32d479859661de2981144c7e",
+      "timing_bytes": 18264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.7083333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=314",
+      "verified_utc": "2026-10-26T19:00:29.971173+00:00"
+    },
+    "34": {
+      "sha256": "1ce046004dd13707d1d2d88541df2eaa075d22c20daaab38a1b9bc93c17ef3b4",
+      "bytes": 15235142,
+      "etag": "\"35c22ba98097aa9496f9f88d19b84471\"",
+      "seconds": 950.7265,
+      "bitrate": 128000,
+      "timing_sha256": "87a8a19839caf8d286c39e80811516517643c2206b645306778a3c25ae24a70b",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.7358490566037736,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=314",
+      "verified_utc": "2026-10-26T19:00:32.920342+00:00"
+    },
+    "35": {
+      "sha256": "6475868e56bea8c162addb68aaf546f1294d89ae4100be37bd6c6416c121d9f9",
+      "bytes": 15029063,
+      "etag": "\"b6d81d73f1fc4f7a561968ac14078b28\"",
+      "seconds": 937.848125,
+      "bitrate": 128000,
+      "timing_sha256": "941e9ab8dbd43229cd34afb918625ce85915909ca5504a6b67042f05d616555d",
+      "timing_bytes": 11080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6477272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=314",
+      "verified_utc": "2026-10-26T19:00:36.015157+00:00"
+    },
+    "36": {
+      "sha256": "545295702d94f45085b134955a02fa99d76b3fa11cea6a6ab1b790b8a0b070df",
+      "bytes": 12881199,
+      "etag": "\"32b9d933f094eff35bda2b867b445ad0\"",
+      "seconds": 803.604878,
+      "bitrate": 128000,
+      "timing_sha256": "b291ea15df7c2517244a4331bdf74712ae56f7853290f7648fb6e1010aa4fd72",
+      "timing_bytes": 20584,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9878048780487805,
+        "control": 0.7123983739837398,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=314",
+      "verified_utc": "2026-10-26T19:00:38.876857+00:00"
+    },
+    "37": {
+      "sha256": "3042bf9ef9627bcfeb81533b4450577aaa3be8d50070aa345b2e8c80afeb0a4e",
+      "bytes": 17387662,
+      "etag": "\"1e2af15d9c8683f98841959dd6378a10\"",
+      "seconds": 1085.257125,
+      "bitrate": 128000,
+      "timing_sha256": "92da457d9217196fdb0f683609c5b636531c055f08ed1c80792fdf0dc9baad45",
+      "timing_bytes": 42988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 1.0,
+        "control": 0.7123618784530387,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=314",
+      "verified_utc": "2026-10-26T19:00:42.210799+00:00"
+    },
+    "38": {
+      "sha256": "cd62020b6a5f8b2365f888313be8562ab2dd5508106f7eb22ea5d1d7309aaf6e",
+      "bytes": 12895792,
+      "etag": "\"eb32628063e0c48aebcb2560ee16944d\"",
+      "seconds": 804.519125,
+      "bitrate": 128000,
+      "timing_sha256": "2e6fd64aafb63034eb11072f7b0a6478e2794562962910d82a36f25392128be0",
+      "timing_bytes": 21348,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.7183908045977011,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=314",
+      "verified_utc": "2026-10-26T19:00:47.222995+00:00"
+    },
+    "39": {
+      "sha256": "e9d3786476bcd30ef2f7d34e83629382ff5f3e529147fa21aa4a36ced2df056c",
+      "bytes": 21691371,
+      "etag": "\"1d0f2f12a5ca3f57bcecf8f9c2cdba6d\"",
+      "seconds": 1354.24,
+      "bitrate": 128000,
+      "timing_sha256": "36694e3c51bda8b71a2df0e4d7de9aae338febf4f26a3b483f1e48effbded9b8",
+      "timing_bytes": 18577,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.7432432432432432,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=314",
+      "verified_utc": "2026-10-26T19:00:51.188397+00:00"
+    },
+    "40": {
+      "sha256": "18600205cc893d5f6e9792f9a493d610903e443ba54856ff1493ae1d4a22c6c6",
+      "bytes": 21960116,
+      "etag": "\"c910f9de626dd43629181de7add33658\"",
+      "seconds": 1371.036689,
+      "bitrate": 128000,
+      "timing_sha256": "2820c969f22b23bcb490bddfb73acc3ff3feac615a8c74c99d8e9cc8e333281b",
+      "timing_bytes": 21484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.6696428571428572,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=314",
+      "verified_utc": "2026-10-26T19:00:55.165583+00:00"
+    },
+    "41": {
+      "sha256": "f05b02874994d93d30fbd7eb2850902707c42c5a517d915b264c164acc020844",
+      "bytes": 14808808,
+      "etag": "\"6c2d9ddbc870c6eece2f972b298835c7\"",
+      "seconds": 924.081625,
+      "bitrate": 128000,
+      "timing_sha256": "dcc3795f25d9d8cfcdc2f2fb491125ec63932a2bfdaa6148b67cae4c904443f1",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.7346698113207547,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=314",
+      "verified_utc": "2026-10-26T19:00:58.037546+00:00"
+    },
+    "42": {
+      "sha256": "cbd9698bae0c2c543162e1677f583e290fe47bbfc851861ef3688846a0843fdc",
+      "bytes": 14762030,
+      "etag": "\"a97ea74570122060e5b1557efd0c511a\"",
+      "seconds": 921.155878,
+      "bitrate": 128000,
+      "timing_sha256": "1d563e634548ba7209e0983ff74f65fddfb309263112a5df6f4d47c0ee1bef0f",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.6760935143288085,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=314",
+      "verified_utc": "2026-10-26T19:01:00.771232+00:00"
+    },
+    "43": {
+      "sha256": "e47d45bbcc00e65c42f8defca7e6a31b1337e918e68467b5d82fd53491eae79b",
+      "bytes": 16578452,
+      "etag": "\"3d1c20cf35eb635f10cb41d3c0710981\"",
+      "seconds": 1034.684067,
+      "bitrate": 128000,
+      "timing_sha256": "f2bc1db9f7ce97b5784a5f5c9660526e0d17885b4ed15dad59e467a728d930ff",
+      "timing_bytes": 22242,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.6221590909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=314",
+      "verified_utc": "2026-10-26T19:01:03.962325+00:00"
+    },
+    "44": {
+      "sha256": "419735bbd9b6d58c751741372178a7b38e41fe5db7959bfaeeb7102aa460f28d",
+      "bytes": 7537149,
+      "etag": "\"55ee11f66cf382346301d4d565770533\"",
+      "seconds": 469.603256,
+      "bitrate": 128000,
+      "timing_sha256": "211430716b5b0babb55c51afcf056b4311e3edf0ccb7d73be8760783d3efc3d0",
+      "timing_bytes": 14241,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.6626588021778584,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=314",
+      "verified_utc": "2026-10-26T19:01:05.984231+00:00"
+    },
+    "45": {
+      "sha256": "adf6f9d843f815bc4c75d75dba4126d5ae7e7ecd9188f056c8d7f0505a39571c",
+      "bytes": 9290077,
+      "etag": "\"de1e85d622943cd3608f2cd80aa1a09c\"",
+      "seconds": 579.160813,
+      "bitrate": 128000,
+      "timing_sha256": "c71dc83d7d69571f92cb2fc87714f38d581ff561e82746ab20b7d147bb3ea5eb",
+      "timing_bytes": 9134,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.6430555555555556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=314",
+      "verified_utc": "2026-10-26T19:01:08.149435+00:00"
+    },
+    "46": {
+      "sha256": "5fdaee186ea16fea3d2f6595555892df750c123e5b1128450c866b27612833e5",
+      "bytes": 11518223,
+      "etag": "\"3ec316318e575a4fc84aa4efe788a36c\"",
+      "seconds": 718.419567,
+      "bitrate": 128000,
+      "timing_sha256": "6a44f928e7d7753bf2a19cee8328528f41f5e6aba732b8111bcac13b056fb0b5",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.6764705882352942,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=314",
+      "verified_utc": "2026-10-26T19:01:10.627860+00:00"
+    },
+    "47": {
+      "sha256": "ac5de95e518e68ec9c03c8a955a1a044a235e40ade71a18fdb8fe0f5ee7e0f7a",
+      "bytes": 10231726,
+      "etag": "\"a69cc4fae949010dded7ac5c7197c9c4\"",
+      "seconds": 638.014689,
+      "bitrate": 128000,
+      "timing_sha256": "3ec31dd2ba9938304e13ab9a2f3b4acaef15b99631981fa3c0baa2533756450c",
+      "timing_bytes": 9534,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.6959459459459459,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=314",
+      "verified_utc": "2026-10-26T19:01:12.948356+00:00"
+    },
+    "48": {
+      "sha256": "d3b939eae8169059f4b2eece8bbf8814a58af3d321e35c3bec4e0b2843f100c5",
+      "bytes": 9942956,
+      "etag": "\"0bee0975581a325f334625b24278e366\"",
+      "seconds": 619.964067,
+      "bitrate": 128000,
+      "timing_sha256": "956eb843edee5652358ed69a999df330e53223737797c86d1bbb6d2ad29d200c",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7767857142857143,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=314",
+      "verified_utc": "2026-10-26T19:01:15.211099+00:00"
+    },
+    "49": {
+      "sha256": "6b52ff54807818eb5e5ec2a0ee681b552ebdc9065009772fb15b22aca3a3f95b",
+      "bytes": 6991301,
+      "etag": "\"b6a94c084862b6ed6e1a29418b016687\"",
+      "seconds": 435.487313,
+      "bitrate": 128000,
+      "timing_sha256": "57cc667ae66681450cadabde539e63a6a76faf8033e90244627c125d03c1276e",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7647058823529411,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=314",
+      "verified_utc": "2026-10-26T19:01:17.071005+00:00"
+    },
+    "50": {
+      "sha256": "8c51afc1c342a0d441dfa9aace8276b99ceefc80d5e852e93fc0b216060f92e7",
+      "bytes": 7040602,
+      "etag": "\"80dca6017d90d0c248b1362faa857157\"",
+      "seconds": 438.569756,
+      "bitrate": 128000,
+      "timing_sha256": "d73db28823a20ee54be17c4dc6dcb42d79c374973e23ed622749a39dc3f1c476",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.7443181818181819,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=314",
+      "verified_utc": "2026-10-26T19:01:18.862887+00:00"
+    },
+    "51": {
+      "sha256": "58f07f19fb6dfef5b7cef394c238b0e2aa1b932ab60f14ea2850f3fb4475e20c",
+      "bytes": 6412022,
+      "etag": "\"754624e310e2cd284e01ca6840dd5c5b\"",
+      "seconds": 399.281625,
+      "bitrate": 128000,
+      "timing_sha256": "fb861f98c25af25b432d5eb431860c749358d567ca200e5c2066d8140250e1c2",
+      "timing_bytes": 14168,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.7833138515488018,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=314",
+      "verified_utc": "2026-10-26T19:01:20.597214+00:00"
+    },
+    "52": {
+      "sha256": "bb73c5fa8241a8ddb48732c90cae0f3d252bd6f6eb958aa2445b0cc1b8870aaf",
+      "bytes": 5714842,
+      "etag": "\"228116b0d8d491e260d5e43f078437dc\"",
+      "seconds": 355.709378,
+      "bitrate": 128000,
+      "timing_sha256": "c9413982ca9aeba0bede7fe4268068a0ce7dd45552cc995f29e7d7b6f440ba23",
+      "timing_bytes": 11767,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9375,
+        "control": 0.502770390070922,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=314",
+      "verified_utc": "2026-10-26T19:01:22.347158+00:00"
+    },
+    "53": {
+      "sha256": "8c7a491022c206e90d0c991bac0b1204fac5ad3f8537b1dcdd680439d8689783",
+      "bytes": 6153699,
+      "etag": "\"656e46503eccb00ab830fb6490294a61\"",
+      "seconds": 383.137938,
+      "bitrate": 128000,
+      "timing_sha256": "0f1cdf93e482b134bc144b4487f980266f95815bac9ff5054138cdcc363ba733",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9672131147540983,
+        "control": 0.7717896174863388,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=314",
+      "verified_utc": "2026-10-26T19:01:24.057387+00:00"
+    },
+    "54": {
+      "sha256": "ef537e4e2a47d1ffbb0623260e8f95a69e1b38b1c3d48fdb2635731f6408e412",
+      "bytes": 5890422,
+      "etag": "\"d90a075f3b1f36efddafd623f503d1c7\"",
+      "seconds": 366.680813,
+      "bitrate": 128000,
+      "timing_sha256": "1e78c75807124b2fc04df388023aa39fa6f8a66866cf2dfb5e262f5d9d63b231",
+      "timing_bytes": 13129,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.7083333333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=314",
+      "verified_utc": "2026-10-26T19:01:30.697794+00:00"
+    },
+    "55": {
+      "sha256": "503b3818247591333f799871d00b3be6c4396df5467c256b718d874d60640626",
+      "bytes": 9070686,
+      "etag": "\"001e58b3eb624fe04d989a7f875704ba\"",
+      "seconds": 565.4465,
+      "bitrate": 128000,
+      "timing_sha256": "68d4cb7ba5fb05f8b1ea821134a2a7de11e38a15a4b54b2422dd833304d0a72d",
+      "timing_bytes": 18283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.6833988380041012,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=314",
+      "verified_utc": "2026-10-26T19:01:32.759412+00:00"
+    },
+    "56": {
+      "sha256": "a44f185582880d249b97bd72f2dde52735bd65a4670491b6098f7fcbdf7aad04",
+      "bytes": 8926902,
+      "etag": "\"1d917bf8ef12bb18039b6264a731370e\"",
+      "seconds": 556.460378,
+      "bitrate": 128000,
+      "timing_sha256": "724244d1ca1fd90099cf56c885a8541842469205ee27bc8673749d0db3bada30",
+      "timing_bytes": 22473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 1.0,
+        "control": 0.6836786114221725,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=314",
+      "verified_utc": "2026-10-26T19:01:34.853707+00:00"
+    },
+    "57": {
+      "sha256": "e73facf09999ab3a3164ea5e0d768489361cecfd7b6bf5830c3d0281d628028c",
+      "bytes": 11425875,
+      "etag": "\"e58b3af12b808d352bf6c2b9a6336225\"",
+      "seconds": 712.6465,
+      "bitrate": 128000,
+      "timing_sha256": "eaffad77bcc513500cb75b53a2954542cbc36842946759a024f2e5a4c3661802",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7321428571428571,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=314",
+      "verified_utc": "2026-10-26T19:01:37.577778+00:00"
+    },
+    "58": {
+      "sha256": "cf034ffa062e1e77ee4f2f0c8ecd6b4147a78f89ed82bc93fab1f8c44fb1b1c6",
+      "bytes": 9445602,
+      "etag": "\"555c732bc5b437cfe323fd99d9daf99f\"",
+      "seconds": 588.878313,
+      "bitrate": 128000,
+      "timing_sha256": "572fd55e7a2f35425b1641054dbc184f018704ef3a2b3eaf9949fb22c6050a86",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.5476190476190476,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=314",
+      "verified_utc": "2026-10-26T19:01:39.718888+00:00"
+    },
+    "59": {
+      "sha256": "429da3b23a2efa0204cdba70af072f125f7eab4cb4c41fcd0248c4c3e073c54d",
+      "bytes": 9051870,
+      "etag": "\"ebef939d54f9c3296463353b820fb94d\"",
+      "seconds": 564.271,
+      "bitrate": 128000,
+      "timing_sha256": "09784e45346b693aac7153df37bcb718159f3fc682a5c64c206ae214b065d469",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.6739130434782609,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=314",
+      "verified_utc": "2026-10-26T19:01:41.817715+00:00"
+    },
+    "60": {
+      "sha256": "171538a953bbc9911589b75b667ae68976c60b6d57b350d7e73c91e251ee2858",
+      "bytes": 6804943,
+      "etag": "\"d8b79d1d2fc269fa7ebe1f41c22da3d0\"",
+      "seconds": 423.836689,
+      "bitrate": 128000,
+      "timing_sha256": "5075a0aea55de3151d40430182b0ab9c84de75bfae72f8c5c5eefde2045f01c0",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.7083333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=314",
+      "verified_utc": "2026-10-26T19:01:43.628155+00:00"
+    },
+    "61": {
+      "sha256": "8246ed0804bb7f74a056cf9d28be03fe4226a32e5fc38954d5cf5e56fbe733ed",
+      "bytes": 4263302,
+      "etag": "\"1ab31269d2c80c8b15e133a0d2d2b374\"",
+      "seconds": 264.986067,
+      "bitrate": 128000,
+      "timing_sha256": "7327a6faf8dd70e66351d0a1351763b9e903736e68b2b84649cc9093c1772693",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.7307692307692308,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=314",
+      "verified_utc": "2026-10-26T19:01:45.129506+00:00"
+    },
+    "62": {
+      "sha256": "c981417dbf96a4316325361e72d7ef9347088a924770dd5b8955e4ca23b69c32",
+      "bytes": 3375145,
+      "etag": "\"18d0d4ba822b7df56683bc0acc3210c3\"",
+      "seconds": 209.475878,
+      "bitrate": 128000,
+      "timing_sha256": "bf25d50cea1c6679dffa59700f9194ea5358eef48b0f3ceaa7f0cee85a351166",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=314",
+      "verified_utc": "2026-10-26T19:01:46.510628+00:00"
+    },
+    "63": {
+      "sha256": "67a4ff19a10aa5c39f9a8c35a42c51e3cb5e733911a6bc072d14e08183a2173d",
+      "bytes": 3508073,
+      "etag": "\"dbc11fad758a50c310692d0a92450278\"",
+      "seconds": 217.782813,
+      "bitrate": 128000,
+      "timing_sha256": "776f3e6fa237f4fc0e569ab4cce57ebacf1f553eabb4231440456affafd6635c",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=314",
+      "verified_utc": "2026-10-26T19:01:47.926404+00:00"
+    },
+    "64": {
+      "sha256": "f8ddb1ed3d342962e33548d24350fde1203ff0de2633f52a9df508ec51223367",
+      "bytes": 4619425,
+      "etag": "\"40d1db43f17b6b361de1f1823a040513\"",
+      "seconds": 287.242438,
+      "bitrate": 128000,
+      "timing_sha256": "d2895560e4752c8b1128bb15ad167fbe85c9574438efd8ef3194fef1c26cfe53",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7058823529411765,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=314",
+      "verified_utc": "2026-10-26T19:01:49.514863+00:00"
+    },
+    "65": {
+      "sha256": "1947fae1b6fde388113108f705a9f1e8cd5884c7b1bebb9c7d4f53c6c93cd754",
+      "bytes": 5665147,
+      "etag": "\"8a53097f45d326649bdf69ee7017a060\"",
+      "seconds": 352.600813,
+      "bitrate": 128000,
+      "timing_sha256": "dd59cfa672c6d9ecb2318115178fe6ea1559485928f139a20a721664f4bc0187",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.7272727272727273,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=314",
+      "verified_utc": "2026-10-26T19:01:51.225069+00:00"
+    },
+    "66": {
+      "sha256": "cf3ca62736b6dbdf2dbe93d59b3380f441920a41b40579351c7daf09141230dc",
+      "bytes": 5448233,
+      "etag": "\"c9e9f8822a36056670b36da0401b2cc2\"",
+      "seconds": 339.043256,
+      "bitrate": 128000,
+      "timing_sha256": "1d518402a9ecaddb92aa12ccdead07e55afddaf42405ba47d7ecb97971c26393",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.7272727272727273,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=314",
+      "verified_utc": "2026-10-26T19:01:52.833400+00:00"
+    },
+    "67": {
+      "sha256": "bbb3f42e32cf102eb090778cf762e805ad723ca766e1160785e774c3465008d5",
+      "bytes": 6225624,
+      "etag": "\"5d42e32306de4c4f2eb5637193000446\"",
+      "seconds": 387.631,
+      "bitrate": 128000,
+      "timing_sha256": "75d4dae937ccb47699ed99715b26ecf0fb0e93aff12e34e30d7d9bf7c5b6dcf5",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.646551724137931,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=314",
+      "verified_utc": "2026-10-26T19:01:54.595354+00:00"
+    },
+    "68": {
+      "sha256": "c40d8ecf5c4b74c36936462ae9d146eded0cb9ec7821d2706dea5b4c6ab90b35",
+      "bytes": 6281212,
+      "etag": "\"4d961bf1a616918c55aa3d00b218bcd8\"",
+      "seconds": 391.105256,
+      "bitrate": 128000,
+      "timing_sha256": "58821ece2dfa5c689df62c78396f3422169cb36285db593f79cce888ac02683b",
+      "timing_bytes": 12273,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6752941176470588,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=314",
+      "verified_utc": "2026-10-26T19:01:56.367785+00:00"
+    },
+    "69": {
+      "sha256": "a519136695289aa80700cc7b8ce7fd0bd44dbc0cd5c5deea21dfb555ada05be1",
+      "bytes": 5367565,
+      "etag": "\"ef483f3c3185ecc2174956ddd4291ee9\"",
+      "seconds": 334.001625,
+      "bitrate": 128000,
+      "timing_sha256": "0f5d20e35452612854977b9b37b961408e024385b14ceca66440b446b91abd62",
+      "timing_bytes": 12076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.7303921568627451,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=314",
+      "verified_utc": "2026-10-26T19:01:58.007193+00:00"
+    },
+    "70": {
+      "sha256": "5447c27c370b790b55083bdf78a70e8380825525ce2202ef8e5cec8115f450f4",
+      "bytes": 4374082,
+      "etag": "\"ab6f94619664ad9a3f6ec229a6c61985\"",
+      "seconds": 271.908567,
+      "bitrate": 128000,
+      "timing_sha256": "ad705a928becf536c60bbafab62eaeeb338d0676c7877d239be426a4bd810762",
+      "timing_bytes": 10305,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.6802325581395349,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=314",
+      "verified_utc": "2026-10-26T19:01:59.498239+00:00"
+    },
+    "71": {
+      "sha256": "371724ad589cf4127f9502a6fbdd1830191aa2b0853aba3cc395718109007ab5",
+      "bytes": 4668715,
+      "etag": "\"2fd29da817a6869f53295acf5eb649e7\"",
+      "seconds": 290.324878,
+      "bitrate": 128000,
+      "timing_sha256": "96bf83b5f1c50475f9cf22ca1f05be1240e89b98174275c3080fb7b9e3cde27d",
+      "timing_bytes": 6827,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6666666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=314",
+      "verified_utc": "2026-10-26T19:02:01.068679+00:00"
+    },
+    "72": {
+      "sha256": "16e5d770de041e7d587674c10b77699f4427ca833741321cd37ec9cc93c0eea7",
+      "bytes": 5186157,
+      "etag": "\"ba4748edc6669e7ea7d4b2f622c3d1f4\"",
+      "seconds": 322.664438,
+      "bitrate": 128000,
+      "timing_sha256": "fddf449d0bde58fc2e66b1a3e90cc924208d01fa00431c4b3e5750185aa43568",
+      "timing_bytes": 7093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5833333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=314",
+      "verified_utc": "2026-10-26T19:02:02.595441+00:00"
+    },
+    "73": {
+      "sha256": "ca6d1a0ab05addf530dd3ed45c55e08f13cc9706126a194a9c840ca66ef4c0b1",
+      "bytes": 3807338,
+      "etag": "\"1034a69b26a8dcfeab038ff5b162f385\"",
+      "seconds": 236.4865,
+      "bitrate": 128000,
+      "timing_sha256": "3a07abb89edc8cbc780f2cabb827a8f0e54a097755174de1cff867cba68c165c",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=314",
+      "verified_utc": "2026-10-26T19:02:04.008894+00:00"
+    },
+    "74": {
+      "sha256": "2cac78bc2c5e3dfa59bddf510280a685064eb0350d9e9f9ae1f4243939698ca8",
+      "bytes": 4831330,
+      "etag": "\"c56bff94a550868b44b63ec570b34748\"",
+      "seconds": 300.4865,
+      "bitrate": 128000,
+      "timing_sha256": "06f524c14cdb4c476705c205131928ada5e738be98b7f8300286fc33f352704d",
+      "timing_bytes": 12725,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.7672558922558923,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=314",
+      "verified_utc": "2026-10-26T19:02:05.542920+00:00"
+    },
+    "75": {
+      "sha256": "d65a82f754301272da9e9d60bdc9f20212354607bd9cf06326191e4deb1ae1fb",
+      "bytes": 3192091,
+      "etag": "\"6e4c6451f4ab3164537ea73a33ffea73\"",
+      "seconds": 198.034256,
+      "bitrate": 128000,
+      "timing_sha256": "5775854f72e055d0601b02db0414fc1593f60fd615f7290539da49837e46bbc3",
+      "timing_bytes": 9272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7034412955465588,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=314",
+      "verified_utc": "2026-10-26T19:02:06.910853+00:00"
+    },
+    "76": {
+      "sha256": "715c7a5143740012f3e9cdc7d78f1085d2244312038837a79c8cc9343542e770",
+      "bytes": 4835492,
+      "etag": "\"0ee86e8318a9eb321a22d8d21debdac3\"",
+      "seconds": 300.747756,
+      "bitrate": 128000,
+      "timing_sha256": "cfbd048987166e67799c0b531430c7a6d5e2c61014a680e28ed6b8a4f333b140",
+      "timing_bytes": 7438,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.675,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=314",
+      "verified_utc": "2026-10-26T19:02:08.503422+00:00"
+    },
+    "77": {
+      "sha256": "751b836643ceb9950dff33fc5a22da01651f55c356eea82bc3e2bbd94c57b7fe",
+      "bytes": 4161341,
+      "etag": "\"b172e162570286b7e216ab1a4faabe91\"",
+      "seconds": 258.612189,
+      "bitrate": 128000,
+      "timing_sha256": "435a392051876a61affdbab5200788170c50e50bbbe4d970cdc4480735b22353",
+      "timing_bytes": 11566,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9795918367346939,
+        "control": 0.6771896258503401,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=314",
+      "verified_utc": "2026-10-26T19:02:10.003221+00:00"
+    },
+    "78": {
+      "sha256": "515fa47f86c82e5836573a22154f4e0bef232dd04b4423fb77cee31e1a4e6ae1",
+      "bytes": 3748387,
+      "etag": "\"c377a2958b4695e3db3130437b1a296c\"",
+      "seconds": 232.803256,
+      "bitrate": 128000,
+      "timing_sha256": "3ca8afcf1db6145c30318a61235cb900d588cd637dc253c7634d83118100c912",
+      "timing_bytes": 9364,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7371794871794872,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=314",
+      "verified_utc": "2026-10-26T19:02:11.438125+00:00"
+    },
+    "79": {
+      "sha256": "51da09ce0d4f125ced18f33c099a68f5edf25ac3b40f0df69bfd53747fb0cd58",
+      "bytes": 3503057,
+      "etag": "\"05beac567db6d809c1ac606a9b5c7209\"",
+      "seconds": 217.469378,
+      "bitrate": 128000,
+      "timing_sha256": "652edd91adca62770279827c52368c473faa1f5ff5abed83d0eab9ab24097f90",
+      "timing_bytes": 10577,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9777777777777777,
+        "control": 0.7266414141414141,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=314",
+      "verified_utc": "2026-10-26T19:02:12.830545+00:00"
+    },
+    "80": {
+      "sha256": "f429609a7b708e1684d7b78ab70cc242bd579e99db8b64f774800525ead9410e",
+      "bytes": 2880693,
+      "etag": "\"b5e54e3da5522d9fc8b3559aa08fbdad\"",
+      "seconds": 178.573067,
+      "bitrate": 128000,
+      "timing_sha256": "d25847f7a5be39fbf336f61165014ff04aa8781fe604a699c52d32ffbe343d26",
+      "timing_bytes": 9572,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.703201219512195,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=314",
+      "verified_utc": "2026-10-26T19:02:14.080524+00:00"
+    },
+    "81": {
+      "sha256": "1ba4036e61819f1342ab72bd916a518fee6b28f278cee74b4df85834a8022ca0",
+      "bytes": 1969154,
+      "etag": "\"eb2e6c2dac893110991829f7d7a62a66\"",
+      "seconds": 121.6,
+      "bitrate": 128000,
+      "timing_sha256": "a96674d3dc0315d59b30b529bef1252942b9ef1abd96333991ec67d30af16ff2",
+      "timing_bytes": 6651,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7546296296296297,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=314",
+      "verified_utc": "2026-10-26T19:02:15.286917+00:00"
+    },
+    "82": {
+      "sha256": "f3fccba6cb7108df8489c9bc1c405ff06b9b1bd5d300f040a216de5f0a23cdb4",
+      "bytes": 1686600,
+      "etag": "\"a645f53993e94a8031ecf52b3c451df2\"",
+      "seconds": 103.941189,
+      "bitrate": 128000,
+      "timing_sha256": "256e1abf5b0e9cee758b42ee652eeaeb278fb6becf060f5bf1ea029dc5c93d22",
+      "timing_bytes": 4459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.7222222222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=314",
+      "verified_utc": "2026-10-26T19:02:16.425328+00:00"
+    },
+    "83": {
+      "sha256": "d40bfd45e54a477fba16136f391a13d8cbb693a4a3222bf5013a89a768a93b80",
+      "bytes": 3467956,
+      "etag": "\"56beb91bf32350781f2b9f4d511b4d00\"",
+      "seconds": 215.275067,
+      "bitrate": 128000,
+      "timing_sha256": "6d14591fea126755e38f065444fe6a4d5b686ec8418874fce6322d8bbb0aa031",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9714285714285714,
+        "control": 0.6739495798319328,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=314",
+      "verified_utc": "2026-10-26T19:02:17.822616+00:00"
+    },
+    "84": {
+      "sha256": "6f40979912fb0f387f53d6e6a43e1dc9a5b28c72d75cd31d0f74fd7be2bc6847",
+      "bytes": 2041040,
+      "etag": "\"b2979f7ce24763a27e5d4dcc38eb53a3\"",
+      "seconds": 126.093067,
+      "bitrate": 128000,
+      "timing_sha256": "09606692b42940125246d0824b8880fb306b405dc927c26c55d3fe57b91fc34e",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.78125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=314",
+      "verified_utc": "2026-10-26T19:02:18.989599+00:00"
+    },
+    "85": {
+      "sha256": "f95c1ae8bf23f654507bea6228a85c4a8c81d8c41c7dcaec8e7ad3d5d3393359",
+      "bytes": 2294727,
+      "etag": "\"5a06ed0f0c30329c2278efc481452eca\"",
+      "seconds": 141.949378,
+      "bitrate": 128000,
+      "timing_sha256": "d6f75d566f1856f7afa8d70e0761355fdee3055050a39b59568d8475dba8a5a7",
+      "timing_bytes": 5169,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.6095238095238095,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=314",
+      "verified_utc": "2026-10-26T19:02:20.214576+00:00"
+    },
+    "86": {
+      "sha256": "a0a68339f6cb3d972baf9574dc16ad4b2020d699ce0789f16e50e6f3afb1277d",
+      "bytes": 1315031,
+      "etag": "\"811cd09728190ff4fb8defb836744614\"",
+      "seconds": 80.718313,
+      "bitrate": 128000,
+      "timing_sha256": "43c036442705468c4558529ca401a7de46f6248d59cdff405c135dc3614d8564",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.684375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=314",
+      "verified_utc": "2026-10-26T19:02:21.373462+00:00"
+    },
+    "87": {
+      "sha256": "88f342cf8a459e64c5627feee3b8935262ad6a7964bd542f7bd084bd79f8faf0",
+      "bytes": 1401964,
+      "etag": "\"b74c4ef363b4daa929cdcf0a970ea78c\"",
+      "seconds": 86.151813,
+      "bitrate": 128000,
+      "timing_sha256": "4393cb3471f73b11d48340f5eee1ccdcd255d0875df884e52576b8222b65f2de",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.767156862745098,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=314",
+      "verified_utc": "2026-10-26T19:02:22.468054+00:00"
+    },
+    "88": {
+      "sha256": "857570d52dedae88a6c260ce1d3776c8aa96c6d28643a0bb43a89addf456ee86",
+      "bytes": 1777718,
+      "etag": "\"f043aadd621666139ef179591e905de3\"",
+      "seconds": 109.635878,
+      "bitrate": 128000,
+      "timing_sha256": "f6768851d8e2d526e9775f99a497e547a43df104c5667203ac031662e2172d30",
+      "timing_bytes": 5944,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.6941666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=314",
+      "verified_utc": "2026-10-26T19:02:23.667833+00:00"
+    },
+    "89": {
+      "sha256": "3c6378f9904f64e349b037324bd2efd79cc1dddd3dd72e97455bd34fd1ca3e91",
+      "bytes": 2748203,
+      "etag": "\"4f8c71926848dce4c08133a713210278\"",
+      "seconds": 170.292189,
+      "bitrate": 128000,
+      "timing_sha256": "c777eccb39700eb57f19911036e355e52c5c665c53e53bf5dfb8577902aed38f",
+      "timing_bytes": 7035,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.792544699872286,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=314",
+      "verified_utc": "2026-10-26T19:02:24.931556+00:00"
+    },
+    "90": {
+      "sha256": "feb49b54e4df70644684e71395f7ea4db11799ed7c3fa460bc324a350c159ffb",
+      "bytes": 1498924,
+      "etag": "\"ad72bf106d9d5f4bb0c3dc13a387cd79\"",
+      "seconds": 92.212189,
+      "bitrate": 128000,
+      "timing_sha256": "31dca62ea2d8179b79b56137c5c695b96155950e652fdb1d7a082fd8727b2044",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.672514619883041,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=314",
+      "verified_utc": "2026-10-26T19:02:26.024745+00:00"
+    },
+    "91": {
+      "sha256": "04fc369765a3d2686c11416236c397ed505a057a0d7c5aedf38d5d49c7ced2d6",
+      "bytes": 1132792,
+      "etag": "\"5e753ac50244bce514512f92bc163690\"",
+      "seconds": 69.328938,
+      "bitrate": 128000,
+      "timing_sha256": "44d2e641d0821e03dcf430d33bfafeb8b333d7057abfb00c6e368e2edaf5cf85",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.9285714285714286,
+        "control": 0.7362637362637363,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=314",
+      "verified_utc": "2026-10-26T19:02:27.052582+00:00"
+    },
+    "92": {
+      "sha256": "5d276160010764389f122e29205a1de057f5681193f92c14cd791f9a18fa8409",
+      "bytes": 1475101,
+      "etag": "\"e1f7afb5b3496224148a417d883c3d23\"",
+      "seconds": 90.723256,
+      "bitrate": 128000,
+      "timing_sha256": "b37e6f730e4dd83d0455f16b9169fe26307afa91c7e4ea89a65ddf80ca1210a1",
+      "timing_bytes": 4702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.7263157894736842,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=314",
+      "verified_utc": "2026-10-26T19:02:28.118156+00:00"
+    },
+    "93": {
+      "sha256": "8b1784ea88bb60d62ebc77bcbf01301ca750ab362148aa9113f80548cf2a4841",
+      "bytes": 887872,
+      "etag": "\"b4f5d63ede76acebcea43853664a3944\"",
+      "seconds": 54.021189,
+      "bitrate": 128000,
+      "timing_sha256": "316c8e11ef5110129ddac176437ce3bf558e6475586ba600a6893684be416f1f",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8069444444444445,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=314",
+      "verified_utc": "2026-10-26T19:02:29.114559+00:00"
+    },
+    "94": {
+      "sha256": "fc370dec73de7b1e61044e5e8b5a3605add3443c0bf53807fb786547cc6f949c",
+      "bytes": 552256,
+      "etag": "\"329d54cece23dc57a50978fc2ae8d887\"",
+      "seconds": 33.044878,
+      "bitrate": 128000,
+      "timing_sha256": "2645e824b0717b7297372eab9fc37ae228f76f10df801ac922db4a7792e5794b",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7678571428571428,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=314",
+      "verified_utc": "2026-10-26T19:02:30.099177+00:00"
+    },
+    "95": {
+      "sha256": "4b96feae3354bec01dbe1cfc5a1032e262c98183459483993669382fb954ef9a",
+      "bytes": 736564,
+      "etag": "\"8d84a8d0f13ad6cdd64d24d1178c3a15\"",
+      "seconds": 44.564878,
+      "bitrate": 128000,
+      "timing_sha256": "543c048e6b39034ad436eb09299c1e70b8e02d339df6055cfc3e3969b3e2ee51",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8452380952380952,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=314",
+      "verified_utc": "2026-10-26T19:02:31.187810+00:00"
+    },
+    "96": {
+      "sha256": "d1ad337388bc44fa0943e5a9e7a985f4ff7837a9c71f6d6483edf75740f1793a",
+      "bytes": 1279078,
+      "etag": "\"69dcf772762b539580982331b7f65f18\"",
+      "seconds": 78.471813,
+      "bitrate": 128000,
+      "timing_sha256": "be530ca8c2bad45517fef4a37bf4450f1d888e265148462ea785d116e29d65b5",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.6584967320261438,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=314",
+      "verified_utc": "2026-10-26T19:02:32.332199+00:00"
+    },
+    "97": {
+      "sha256": "00a96b2c0e0f77dbbfeb6155c8ff980b1f0e4a9f2f75c3a98cf19faeea094094",
+      "bytes": 560616,
+      "etag": "\"24be9241b04920e4ace0913816446f1f\"",
+      "seconds": 33.567313,
+      "bitrate": 128000,
+      "timing_sha256": "828f3c490676bd4453199000710f7cdc55521253be60584bb2a44f19400b9c38",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.7291666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=314",
+      "verified_utc": "2026-10-26T19:02:33.354387+00:00"
+    },
+    "98": {
+      "sha256": "6a6e323248a0bb58fa5da72da37b1fb913a25a45ab8393e8ac61a6e6f9b8166b",
+      "bytes": 1664033,
+      "etag": "\"e7c1e6a32f1dbb94fb91d8a7a7861339\"",
+      "seconds": 102.530567,
+      "bitrate": 128000,
+      "timing_sha256": "0bbd488fc84e837d40a232f83b612bf63bf2763844931e0c9869c8067d161f91",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8571428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=314",
+      "verified_utc": "2026-10-26T19:02:34.500335+00:00"
+    },
+    "99": {
+      "sha256": "5220d9cded941692711701da4f78a36247be0076cf110150039ad9e14cc45ad3",
+      "bytes": 769181,
+      "etag": "\"86aa964f8656de2d7cc49c8059f1606b\"",
+      "seconds": 46.602438,
+      "bitrate": 128000,
+      "timing_sha256": "f5aab775fb505c7d1240073ba25c89e893702917fe3d49398ac52dde63816d05",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6845238095238095,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=314",
+      "verified_utc": "2026-10-26T19:02:35.526819+00:00"
+    },
+    "100": {
+      "sha256": "7ebf0fe330267d8dce44c8f5cff87df114ad1ff0471a3b4faf8a2f51dcfcf9cd",
+      "bytes": 882449,
+      "etag": "\"17a30fdccf60ed3b5a051269ce8f69e5\"",
+      "seconds": 53.681625,
+      "bitrate": 128000,
+      "timing_sha256": "74e9ad90a9a968af316c13a8832d95f3a79a60ab44e781a772f74ee0003600a4",
+      "timing_bytes": 2411,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.9472222222222222,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=314",
+      "verified_utc": "2026-10-26T19:02:36.638117+00:00"
+    },
+    "101": {
+      "sha256": "63dd4457499c915d41ddb52766222b442db0c4c8db8d4b769187602b1759754b",
+      "bytes": 771690,
+      "etag": "\"bd29fcc03e42ab367ec0397923338527\"",
+      "seconds": 46.759125,
+      "bitrate": 128000,
+      "timing_sha256": "21be804cf69cf4461949379ae4e2db9a22981f3d6f4db56ba1fa668d60cf687f",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8194444444444444,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=314",
+      "verified_utc": "2026-10-26T19:02:37.670959+00:00"
+    },
+    "102": {
+      "sha256": "3b4fc2ec71216e20388d4a7a3c428d1624d387d8937d0f474ac8bce79c9ac834",
+      "bytes": 704814,
+      "etag": "\"6e874e3f398e18df56533aedccd83224\"",
+      "seconds": 42.579567,
+      "bitrate": 128000,
+      "timing_sha256": "e890c556308eb8db8566bdcca88ad1d95ca7b4631b7a4eb3ad909ad03ee44e48",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7083333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=314",
+      "verified_utc": "2026-10-26T19:02:38.670606+00:00"
+    },
+    "103": {
+      "sha256": "d023fe6bba792c3593a2be76e74411ddf40338d062c980b7a72f517c546d1ae5",
+      "bytes": 381300,
+      "etag": "\"0ba9b08fd82c135e91ae70190c6f6603\"",
+      "seconds": 22.360813,
+      "bitrate": 128000,
+      "timing_sha256": "59d3920083519491e6f4c01e7879ec969c455984a295729fa6a55733e7af6f46",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=314",
+      "verified_utc": "2026-10-26T19:02:39.650498+00:00"
+    },
+    "104": {
+      "sha256": "5f64e4eb365d77d2d4f908b84e8908be85aca3679309cb5d151cdcd532ba7b9b",
+      "bytes": 688511,
+      "etag": "\"6fa0e297bce842db572d48b0677f27a5\"",
+      "seconds": 41.560813,
+      "bitrate": 128000,
+      "timing_sha256": "16cae6f7f93dee6b02fb22b042d83ea1f6b02c680fb41831fbe9ea41af15bb33",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.6607142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=314",
+      "verified_utc": "2026-10-26T19:02:40.645950+00:00"
+    },
+    "105": {
+      "sha256": "8fec1c706f143e4ad12f896ac649273ea2daccfa1c1db127548167c14e2d8822",
+      "bytes": 543472,
+      "etag": "\"ac3d4301e97e85a0f390e2c6b8504b59\"",
+      "seconds": 32.496313,
+      "bitrate": 128000,
+      "timing_sha256": "711479497cb71b762dae4c742cb8a52bf9fe8e35657591a6250dcaea7c5fee2e",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.8541666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=314",
+      "verified_utc": "2026-10-26T19:02:41.655839+00:00"
+    },
+    "106": {
+      "sha256": "167736b014240cec19c5242a7a87cbdfb5d6e17b0ee1ea57a8af7d94d50c6b2c",
+      "bytes": 461128,
+      "etag": "\"45ef0ad39a745699f0442f95ef296db4\"",
+      "seconds": 27.350189,
+      "bitrate": 128000,
+      "timing_sha256": "c38dcc988d0bef2fff133da039bfcd51d02eb34f70db4130aefb3fb35bf27044",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=314",
+      "verified_utc": "2026-10-26T19:02:42.687499+00:00"
+    },
+    "107": {
+      "sha256": "57e71caed96474891c43eef7387a495e9efab1d6f6fc9c8e0ea09748c15cbb19",
+      "bytes": 637523,
+      "etag": "\"5eb12c441bf7378a669d1f068c071cf4\"",
+      "seconds": 38.373878,
+      "bitrate": 128000,
+      "timing_sha256": "b26d50f3238b81a18cc4328da75a8ef76cb729b1169c7aa8080cf339f772dd96",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.8583333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=314",
+      "verified_utc": "2026-10-26T19:02:43.741079+00:00"
+    },
+    "108": {
+      "sha256": "12772575ec44c0ea7d84280db50fdcf3d08a57b84091d83ded990ea92077560d",
+      "bytes": 297725,
+      "etag": "\"7f7705d8f6faaed6a93bc09ec40ce97c\"",
+      "seconds": 17.136313,
+      "bitrate": 128000,
+      "timing_sha256": "751fb477586cfbe7f454a620ee4b8f8377bc0bbcb172e8c647cff549c95f1f47",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=314",
+      "verified_utc": "2026-10-26T19:02:44.712526+00:00"
+    },
+    "109": {
+      "sha256": "abdb944c875faf64d1ba3684c303f6aaac848aa317b4544d4271c03164ca42d8",
+      "bytes": 504199,
+      "etag": "\"dcb85f23f81ad56704c576a5a4445033\"",
+      "seconds": 30.040813,
+      "bitrate": 128000,
+      "timing_sha256": "7183e8fa9647da42baa0c3176503c871ffa8b9287012d8fdff7166f950b0876d",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.8375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=314",
+      "verified_utc": "2026-10-26T19:02:45.720952+00:00"
+    },
+    "110": {
+      "sha256": "4a66a33f8c0db69dc9d2bf57d776a0ea7196e2be96df76318b6f1c616841ba7c",
+      "bytes": 434381,
+      "etag": "\"bbd20786d09dc5ad7fd7bbafb4da5992\"",
+      "seconds": 25.678313,
+      "bitrate": 128000,
+      "timing_sha256": "6bde8e318e27f7fe20f0449b349674f9ad7299d063bf1a9986778e3f648e90c8",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=314",
+      "verified_utc": "2026-10-26T19:02:46.682635+00:00"
+    },
+    "111": {
+      "sha256": "eaecf5c1faeb82f8365c9d544a642e16624c10179212d789fd1a40a943a5c043",
+      "bytes": 472423,
+      "etag": "\"6291ed48cecc409ecbefbf160db6990a\"",
+      "seconds": 28.0555,
+      "bitrate": 128000,
+      "timing_sha256": "13e863fdda863a4da251b75e2c9aa81d14fc1785ae78ee2317aaae86d57ded12",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=314",
+      "verified_utc": "2026-10-26T19:02:47.665474+00:00"
+    },
+    "112": {
+      "sha256": "ab3790cbad46cb69a9811160ca2ccf9cbc16625f3bf7d8d1eccd44b13dd7f7d9",
+      "bytes": 283927,
+      "etag": "\"f459179d39264176cdcaf272d4f9a3c7\"",
+      "seconds": 16.274256,
+      "bitrate": 128000,
+      "timing_sha256": "57a314ecbf02c0ce10ab46b8f482d3a2da411bed6c056d7df6ea962a4c22647c",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=314",
+      "verified_utc": "2026-10-26T19:02:48.571861+00:00"
+    },
+    "113": {
+      "sha256": "84b5ef431a27be0252c6d66fbe0dac7642fff47a4368352bae8c8a076aa71bbe",
+      "bytes": 459046,
+      "etag": "\"9bc36f829aa3b03c1aa2a7afb247bbf7\"",
+      "seconds": 27.219567,
+      "bitrate": 128000,
+      "timing_sha256": "69c55de3e60203b06b2829263dbd31626682b94572e752f7d7b669e7aac92646",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.8333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=314",
+      "verified_utc": "2026-10-26T19:02:49.529496+00:00"
+    },
+    "114": {
+      "sha256": "0d61df6826752f880e2583663d6032d583bbfe02b45211381dac14f77719c7c6",
+      "bytes": 600727,
+      "etag": "\"d84c660aaa62333fd77f923150ffd1d0\"",
+      "seconds": 36.075067,
+      "bitrate": 128000,
+      "timing_sha256": "276c412b6aa7b579cc2693ffbfb9a36a72fcbc5a38f628d45f14910e2c5a31bb",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=314",
+      "verified_utc": "2026-10-26T19:02:50.509186+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

@@ -1,0 +1,58 @@
+{
+  "format": "ayah-review-player-verification/v1",
+  "verified_date": "2026-10-29",
+  "profile": {
+    "surah": 5,
+    "ayah_count": 120,
+    "reciter_folder": "raad-kurdi-r1",
+    "recording_sha256": "52f106b9090db0e3aaadcb0275e2ef25b1b66f2bb4c2b9c881823ac1c924a086",
+    "reference_sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+    "browser_original_duration_seconds": 4196.336313,
+    "legacy_raw_recognized_words_available": false
+  },
+  "service_checks": {
+    "all_120_verified_source_rows_loaded": true,
+    "arabic_bytes_sha256_verified": true,
+    "original_audio_byte_ranges": true,
+    "bounded_original_clock_waveform": true,
+    "wrong_host_refused": true,
+    "cross_site_request_refused": true,
+    "wrong_write_origin_refused": true,
+    "stale_revision_refused": true,
+    "missing_confirmations_refused": true,
+    "missing_playback_evidence_refused": true,
+    "invalid_waveform_and_audio_ranges_refused": true,
+    "validation_export_refused": true,
+    "incomplete_real_export_refused": true
+  },
+  "browser_checks": {
+    "source_span_sample_ayahs": [10, 30, 86, 120],
+    "exact_source_byte_slices": true,
+    "missing_model_endpoints_remained_empty_for": [10, 30, 86],
+    "context_playback_started_before_selected_ayah": true,
+    "actual_native_audio_playback_recorded": true,
+    "latest_validation_draft_played_range_count": 2,
+    "labelled_validation_draft_survived_reload": true,
+    "partial_playback_did_not_approve": true,
+    "validation_journal_separate_from_real_reviews": true,
+    "legacy_transcript_warning_visible": true,
+    "captures": [
+      {"width_px": 1400, "theme": "light", "horizontal_overflow": false},
+      {"width_px": 1400, "theme": "dark", "horizontal_overflow": false},
+      {"width_px": 375, "theme": "light", "horizontal_overflow": false},
+      {"width_px": 375, "theme": "dark", "horizontal_overflow": false}
+    ]
+  },
+  "real_manual_approvals": 0,
+  "new_inference_requests": 0,
+  "reviewed_pack_exported": false,
+  "positive_export_after_120_real_approvals_verified": false,
+  "public_upload_or_native_adoption": false,
+  "canonical_quran_or_translations_changed": false,
+  "native_app_design_changed": false,
+  "limitations": [
+    "Workflow verification is not an actual content or boundary listening review.",
+    "All 120 ayahs still require explicit actual review before export and native adoption.",
+    "The local review profile deliberately accepts only this exact retained recording."
+  ]
+}

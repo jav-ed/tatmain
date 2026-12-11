@@ -1,0 +1,51 @@
+{
+  "format": "lfm3-local-comparison/v1",
+  "model": "LiquidAI/LFM3-Audio-2B-GGUF",
+  "revision": "642697a5597a675cb819ed236ac415c1e60a4f6f",
+  "licence": {
+    "name": "LFM Open License v1.0",
+    "reviewed_utc_date": "2026-10-28",
+    "approved_scope": "private noncommercial research comparison only",
+    "source": "https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF/blob/642697a5597a675cb819ed236ac415c1e60a4f6f/LICENSE",
+    "note": "Keep the licence and notices; commercial use by entities exceeding the USD 10 million annual revenue threshold requires separate terms. No app distribution is selected."
+  },
+  "files": [
+    {
+      "role": "licence",
+      "name": "LICENSE",
+      "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF/resolve/642697a5597a675cb819ed236ac415c1e60a4f6f/LICENSE",
+      "bytes": 10574,
+      "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c"
+    },
+    {
+      "role": "model",
+      "name": "LFM3-Audio-2B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF/resolve/642697a5597a675cb819ed236ac415c1e60a4f6f/LFM3-Audio-2B-Q4_K_M.gguf",
+      "bytes": 1099626016,
+      "sha256": "9a773289bd321ed879cd3a76545f6aca506e403851a45fb315420aee45625be2"
+    },
+    {
+      "role": "projector",
+      "name": "mmproj-LFM3-Audio-2B-Q8_0.gguf",
+      "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF/resolve/642697a5597a675cb819ed236ac415c1e60a4f6f/mmproj-LFM3-Audio-2B-Q8_0.gguf",
+      "bytes": 337862080,
+      "sha256": "26601e904245a85bd8f3cf320a629e897cfc01c1d09369e8b4fd951f13024d3e"
+    },
+    {
+      "role": "runtime",
+      "name": "llama-b11960-bin-ubuntu-vulkan-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11960/llama-b11960-bin-ubuntu-vulkan-x64.tar.gz",
+      "bytes": 35474467,
+      "sha256": "164199e978304bb32a8a6c24b8efa015528ddf286821596eab676c90b375feac"
+    }
+  ],
+  "runtime": {
+    "release": "b11960",
+    "commit": "8642541b255bfb5dc39cd351a178be09013a55d6",
+    "licence": "MIT",
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b11960",
+    "checksum_source": "GitHub release asset SHA-256 digest",
+    "platform": "Linux x86_64, Vulkan and CPU backends"
+  },
+  "weight_checksum_source": "Hugging Face pinned revision LFS SHA-256 metadata"
+}

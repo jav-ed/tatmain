@@ -1,0 +1,112 @@
+package com.example.quran.core.design.components.fields
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.layout.isLargeText
+import com.example.quran.core.design.icons.LucideIcon
+import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.components.text.QuranText
+
+/**
+ * A one-line field for short inputs such as the quick jump and later the search. The hint shows while the
+ * field is empty. The keyboard's action key (Enter on a desktop) calls [onGo]. Built on the foundation
+ * text field so the look comes from our theme, not from a component library.
+ */
+@Composable
+fun SearchField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    hint: String,
+    onGo: () -> Unit,
+    modifier: Modifier = Modifier,
+    /** What is shown in place of [hint] at the larger text sizes, where the whole sentence would wrap into a tall box; a screen reader still says [hint]. */
+    shortHint: String? = null,
+) {
+    val colors = QuranTheme.colors
+    val typography = QuranTheme.typography
+    BasicTextField(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier
+            .searchBox()
+            .padding(horizontal = Spacing.l, vertical = Spacing.m)
+            .semantics { contentDescription = hint },
+        singleLine = true,
+        textStyle = typography.body.copy(color = colors.text),
+        cursorBrush = SolidColor(colors.accent),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
+        keyboardActions = KeyboardActions(onGo = { onGo() }),
+        decorationBox = { field ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                LucideIcon(LucideIcons.Search, colors.textSecondary, size = 20.dp)
+                Box(Modifier.weight(1f)) {
+                    if (value.isEmpty()) Hint(hint, shortHint)
+                    field()
+                }
+                if (value.isNotEmpty()) {
+                    Box(
+                        Modifier.size(28.dp).clip(CircleShape).semantics { contentDescription = "Clear what you typed" }.clickable(role = Role.Button) { onValueChange("") },
+                        contentAlignment = Alignment.Center,
+                    ) { LucideIcon(LucideIcons.X, colors.textSecondary, size = 18.dp) }
+                }
+            }
+        },
+    )
+}
+
+/**
+ * The [SearchField] as a button: it looks like the field and says the same, and a tap opens a search that has a field of its own (the All surahs page), so nothing is typed here.
+ */
+@Composable
+fun SearchDoor(hint: String, onClick: () -> Unit, modifier: Modifier = Modifier, shortHint: String? = null) {
+    val colors = QuranTheme.colors
+    Row(
+        modifier = modifier
+            .searchBox()
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = Spacing.l, vertical = Spacing.m)
+            .semantics { contentDescription = hint },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        LucideIcon(LucideIcons.Search, colors.textSecondary, size = 20.dp)
+        Hint(hint, shortHint)
+    }
+}
+
+@Composable
+private fun Hint(hint: String, shortHint: String?) {
+    val shown = if (shortHint != null && isLargeText()) shortHint else hint
+    QuranText(shown, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
+}
+
+// The box of the field and of its door, so the one cannot drift from the other.
+@Composable
+private fun Modifier.searchBox(): Modifier {
+    val shape = RoundedCornerShape(14.dp)
+    return fillMaxWidth().clip(shape).background(QuranTheme.colors.surface).border(1.dp, QuranTheme.colors.edge, shape)
+}

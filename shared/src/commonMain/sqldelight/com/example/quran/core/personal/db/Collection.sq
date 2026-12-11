@@ -1,0 +1,49 @@
+-- Named collections of places (feature P2): "for my mother", "patience". A place may sit in several collections. A collection
+-- holds the same kind of place as the saved places do: an ayah, or a run of ayahs inside one surah.
+CREATE TABLE collection (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1))
+);
+
+CREATE TABLE collection_item (
+    collection_id TEXT NOT NULL,
+    surah INTEGER NOT NULL,
+    first_ayah INTEGER NOT NULL,
+    last_ayah INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+    PRIMARY KEY (collection_id, surah, first_ayah, last_ayah),
+    CHECK (surah BETWEEN 1 AND 114),
+    CHECK (first_ayah >= 1),
+    CHECK (last_ayah >= first_ayah)
+);
+
+selectAllCollections:
+SELECT * FROM collection ORDER BY created_at, id;
+
+selectLiveCollections:
+SELECT * FROM collection WHERE deleted = 0 ORDER BY created_at, id;
+
+selectOneCollection:
+SELECT * FROM collection WHERE id = ?;
+
+writeCollection:
+INSERT OR REPLACE INTO collection (id, name, created_at, updated_at, deleted) VALUES (?, ?, ?, ?, ?);
+
+selectAllItems:
+SELECT * FROM collection_item ORDER BY collection_id, surah, first_ayah, last_ayah;
+
+selectLiveItems:
+SELECT collection_item.* FROM collection_item
+JOIN collection ON collection.id = collection_item.collection_id
+WHERE collection_item.deleted = 0 AND collection.deleted = 0
+ORDER BY collection_item.collection_id, collection_item.surah, collection_item.first_ayah, collection_item.last_ayah;
+
+selectOneItem:
+SELECT * FROM collection_item WHERE collection_id = ? AND surah = ? AND first_ayah = ? AND last_ayah = ?;
+
+writeItem:
+INSERT OR REPLACE INTO collection_item (collection_id, surah, first_ayah, last_ayah, updated_at, deleted) VALUES (?, ?, ?, ?, ?, ?);

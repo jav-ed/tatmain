@@ -1,0 +1,4329 @@
+{
+  "format": "speech-acoustic-review/v1",
+  "review_required": true,
+  "app_adoption": false,
+  "source": {
+    "sha256": "b40c2f195b78d0cd08abb60c5a48dece8eb9067b6efd6f5dc132e8566fa73cef",
+    "bytes": 9600330,
+    "frames": 4800000,
+    "sample_rate": 16000,
+    "duration_seconds": 300.0
+  },
+  "recording": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1/005.mp3",
+    "sha256": "52f106b9090db0e3aaadcb0275e2ef25b1b66f2bb4c2b9c881823ac1c924a086",
+    "bytes": 67164895
+  },
+  "original_offset_seconds": 0,
+  "method": {
+    "frame_seconds": 0.02,
+    "rms_quiet_thresholds_dbfs": [
+      -50,
+      -60
+    ],
+    "minimum_quiet_run_seconds": 0.4,
+    "spectral_band_hz": [
+      100,
+      4000
+    ],
+    "feature": "Hann-window RFFT; descriptive energy fraction/centroid",
+    "limitation": "Low energy is not a phonetic word label; quiet recitation/noise/breathing need listening."
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  },
+  "rms_dbfs_percentiles": {
+    "5": -102.56085205078125,
+    "50": -17.47629165649414,
+    "95": -14.842243194580078
+  },
+  "quiet_intervals": {
+    "-50": [
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 2.56,
+        "duration_seconds": 2.56
+      },
+      {
+        "start_seconds": 2.68,
+        "end_seconds": 4.38,
+        "duration_seconds": 1.7
+      },
+      {
+        "start_seconds": 4.48,
+        "end_seconds": 16.66,
+        "duration_seconds": 12.18
+      },
+      {
+        "start_seconds": 21.86,
+        "end_seconds": 22.36,
+        "duration_seconds": 0.5
+      },
+      {
+        "start_seconds": 22.78,
+        "end_seconds": 23.7,
+        "duration_seconds": 0.92
+      }
+    ],
+    "-60": [
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 2.56,
+        "duration_seconds": 2.56
+      },
+      {
+        "start_seconds": 2.68,
+        "end_seconds": 4.38,
+        "duration_seconds": 1.7
+      },
+      {
+        "start_seconds": 4.5,
+        "end_seconds": 7.1,
+        "duration_seconds": 2.6
+      },
+      {
+        "start_seconds": 7.2,
+        "end_seconds": 16.66,
+        "duration_seconds": 9.46
+      },
+      {
+        "start_seconds": 23.12,
+        "end_seconds": 23.7,
+        "duration_seconds": 0.58
+      }
+    ]
+  },
+  "pause_candidates_60_to_180_seconds": [],
+  "model_bounds_valid": true,
+  "observation_count": 239,
+  "flagged_observations": 0,
+  "above_minus45dbfs_seconds_outside_model_span": 9.06,
+  "discarded_tail_samples_for_features": 0,
+  "observations": [
+    {
+      "observation_index": 0,
+      "review_flags": [],
+      "start_seconds": 27.3,
+      "end_seconds": 28.7,
+      "duration_seconds": 1.3999999999999986,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.199071884155273,
+      "median_100_4000hz_energy_fraction": 0.9994537042757936,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 1,
+      "review_flags": [],
+      "start_seconds": 28.7,
+      "end_seconds": 28.98,
+      "duration_seconds": 0.28000000000000114,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -15.888861656188965,
+      "median_100_4000hz_energy_fraction": 0.9996659363402277,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 2,
+      "review_flags": [],
+      "start_seconds": 28.98,
+      "end_seconds": 29.9,
+      "duration_seconds": 0.9199999999999982,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.941036224365234,
+      "median_100_4000hz_energy_fraction": 0.9996486432957408,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 3,
+      "review_flags": [],
+      "start_seconds": 30,
+      "end_seconds": 32.26,
+      "duration_seconds": 2.259999999999998,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.901229858398438,
+      "median_100_4000hz_energy_fraction": 0.9988811367468792,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 11
+        }
+      ]
+    },
+    {
+      "observation_index": 4,
+      "review_flags": [],
+      "start_seconds": 32.26,
+      "end_seconds": 32.94,
+      "duration_seconds": 0.6799999999999997,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.43958854675293,
+      "median_100_4000hz_energy_fraction": 0.9929792352147689,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 12
+        }
+      ]
+    },
+    {
+      "observation_index": 5,
+      "review_flags": [],
+      "start_seconds": 32.94,
+      "end_seconds": 34.08,
+      "duration_seconds": 1.1400000000000006,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.42822265625,
+      "median_100_4000hz_energy_fraction": 0.9960834700878785,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 13
+        }
+      ]
+    },
+    {
+      "observation_index": 6,
+      "review_flags": [],
+      "start_seconds": 34.08,
+      "end_seconds": 35.1,
+      "duration_seconds": 1.0200000000000031,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.440048217773438,
+      "median_100_4000hz_energy_fraction": 0.995306432683893,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 14
+        }
+      ]
+    },
+    {
+      "observation_index": 7,
+      "review_flags": [],
+      "start_seconds": 35.1,
+      "end_seconds": 35.7,
+      "duration_seconds": 0.6000000000000014,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.29328155517578,
+      "median_100_4000hz_energy_fraction": 0.9895810427738746,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 15
+        }
+      ]
+    },
+    {
+      "observation_index": 8,
+      "review_flags": [],
+      "start_seconds": 35.7,
+      "end_seconds": 36.08,
+      "duration_seconds": 0.37999999999999545,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.366802215576172,
+      "median_100_4000hz_energy_fraction": 0.9875241715262241,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 16
+        }
+      ]
+    },
+    {
+      "observation_index": 9,
+      "review_flags": [],
+      "start_seconds": 36.08,
+      "end_seconds": 36.78,
+      "duration_seconds": 0.7000000000000028,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.05437469482422,
+      "median_100_4000hz_energy_fraction": 0.9914163937690845,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 17
+        }
+      ]
+    },
+    {
+      "observation_index": 10,
+      "review_flags": [],
+      "start_seconds": 36.78,
+      "end_seconds": 37.6,
+      "duration_seconds": 0.8200000000000003,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.671545028686523,
+      "median_100_4000hz_energy_fraction": 0.9955415132486123,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 18
+        }
+      ]
+    },
+    {
+      "observation_index": 11,
+      "review_flags": [],
+      "start_seconds": 37.6,
+      "end_seconds": 38.26,
+      "duration_seconds": 0.6599999999999966,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.94659423828125,
+      "median_100_4000hz_energy_fraction": 0.9989008044920079,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 19
+        }
+      ]
+    },
+    {
+      "observation_index": 12,
+      "review_flags": [],
+      "start_seconds": 38.26,
+      "end_seconds": 39,
+      "duration_seconds": 0.740000000000002,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.036075592041016,
+      "median_100_4000hz_energy_fraction": 0.9976570772324151,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 13,
+      "review_flags": [],
+      "start_seconds": 39,
+      "end_seconds": 39.72,
+      "duration_seconds": 0.7199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.888439178466797,
+      "median_100_4000hz_energy_fraction": 0.9919510022516259,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 21
+        }
+      ]
+    },
+    {
+      "observation_index": 14,
+      "review_flags": [],
+      "start_seconds": 39.72,
+      "end_seconds": 41,
+      "duration_seconds": 1.2800000000000011,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.883033752441406,
+      "median_100_4000hz_energy_fraction": 0.9967871462453984,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 22
+        }
+      ]
+    },
+    {
+      "observation_index": 15,
+      "review_flags": [],
+      "start_seconds": 41,
+      "end_seconds": 41.64,
+      "duration_seconds": 0.6400000000000006,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.81171417236328,
+      "median_100_4000hz_energy_fraction": 0.9993008996896567,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 23
+        }
+      ]
+    },
+    {
+      "observation_index": 16,
+      "review_flags": [],
+      "start_seconds": 41.64,
+      "end_seconds": 42.62,
+      "duration_seconds": 0.9799999999999969,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -25.2329158782959,
+      "median_100_4000hz_energy_fraction": 0.9974383539268181,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 24
+        }
+      ]
+    },
+    {
+      "observation_index": 17,
+      "review_flags": [],
+      "start_seconds": 42.62,
+      "end_seconds": 43.48,
+      "duration_seconds": 0.8599999999999994,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.67717933654785,
+      "median_100_4000hz_energy_fraction": 0.996903101697331,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 25
+        }
+      ]
+    },
+    {
+      "observation_index": 18,
+      "review_flags": [],
+      "start_seconds": 43.48,
+      "end_seconds": 44.42,
+      "duration_seconds": 0.9400000000000048,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.484378814697266,
+      "median_100_4000hz_energy_fraction": 0.9956384668693204,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 26
+        }
+      ]
+    },
+    {
+      "observation_index": 19,
+      "review_flags": [],
+      "start_seconds": 44.42,
+      "end_seconds": 44.78,
+      "duration_seconds": 0.35999999999999943,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.80931854248047,
+      "median_100_4000hz_energy_fraction": 0.9985586588982147,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 27
+        }
+      ]
+    },
+    {
+      "observation_index": 20,
+      "review_flags": [],
+      "start_seconds": 44.78,
+      "end_seconds": 46.96,
+      "duration_seconds": 2.1799999999999997,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.74107551574707,
+      "median_100_4000hz_energy_fraction": 0.9935449278225864,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 1,
+          "word": 28
+        }
+      ]
+    },
+    {
+      "observation_index": 21,
+      "review_flags": [],
+      "start_seconds": 46.96,
+      "end_seconds": 47.84,
+      "duration_seconds": 0.8800000000000026,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -25.493732452392578,
+      "median_100_4000hz_energy_fraction": 0.9956488871906133,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 1
+        }
+      ]
+    },
+    {
+      "observation_index": 22,
+      "review_flags": [],
+      "start_seconds": 47.84,
+      "end_seconds": 49.28,
+      "duration_seconds": 1.4399999999999977,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -15.938835144042969,
+      "median_100_4000hz_energy_fraction": 0.9952287829198885,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 2
+        }
+      ]
+    },
+    {
+      "observation_index": 23,
+      "review_flags": [],
+      "start_seconds": 49.28,
+      "end_seconds": 50.14,
+      "duration_seconds": 0.8599999999999994,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.715017318725586,
+      "median_100_4000hz_energy_fraction": 0.9765914349564875,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 3
+        }
+      ]
+    },
+    {
+      "observation_index": 24,
+      "review_flags": [],
+      "start_seconds": 50.14,
+      "end_seconds": 51.06,
+      "duration_seconds": 0.9200000000000017,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.656707763671875,
+      "median_100_4000hz_energy_fraction": 0.994907154819967,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 4
+        }
+      ]
+    },
+    {
+      "observation_index": 25,
+      "review_flags": [],
+      "start_seconds": 51.06,
+      "end_seconds": 51.32,
+      "duration_seconds": 0.259999999999998,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -15.879398345947266,
+      "median_100_4000hz_energy_fraction": 0.9892097161707778,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 5
+        }
+      ]
+    },
+    {
+      "observation_index": 26,
+      "review_flags": [],
+      "start_seconds": 51.32,
+      "end_seconds": 52.34,
+      "duration_seconds": 1.0200000000000031,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.962379455566406,
+      "median_100_4000hz_energy_fraction": 0.9944519592734521,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 6
+        }
+      ]
+    },
+    {
+      "observation_index": 27,
+      "review_flags": [],
+      "start_seconds": 52.34,
+      "end_seconds": 53.96,
+      "duration_seconds": 1.6199999999999974,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.153989791870117,
+      "median_100_4000hz_energy_fraction": 0.9985036168601892,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 7
+        }
+      ]
+    },
+    {
+      "observation_index": 28,
+      "review_flags": [],
+      "start_seconds": 53.96,
+      "end_seconds": 54.5,
+      "duration_seconds": 0.5399999999999991,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.607940673828125,
+      "median_100_4000hz_energy_fraction": 0.9987969078429241,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 8
+        }
+      ]
+    },
+    {
+      "observation_index": 29,
+      "review_flags": [],
+      "start_seconds": 54.5,
+      "end_seconds": 59.44,
+      "duration_seconds": 4.939999999999998,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.614727020263672,
+      "median_100_4000hz_energy_fraction": 0.9982082157141237,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 9
+        }
+      ]
+    },
+    {
+      "observation_index": 30,
+      "review_flags": [],
+      "start_seconds": 59.44,
+      "end_seconds": 60.16,
+      "duration_seconds": 0.7199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.365543365478516,
+      "median_100_4000hz_energy_fraction": 0.9963054134637642,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 10
+        }
+      ]
+    },
+    {
+      "observation_index": 31,
+      "review_flags": [],
+      "start_seconds": 60.16,
+      "end_seconds": 61.02,
+      "duration_seconds": 0.8600000000000065,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.389564514160156,
+      "median_100_4000hz_energy_fraction": 0.9990541504987711,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 11
+        }
+      ]
+    },
+    {
+      "observation_index": 32,
+      "review_flags": [],
+      "start_seconds": 61.02,
+      "end_seconds": 61.4,
+      "duration_seconds": 0.37999999999999545,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.386030197143555,
+      "median_100_4000hz_energy_fraction": 0.9987527443823334,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 12
+        }
+      ]
+    },
+    {
+      "observation_index": 33,
+      "review_flags": [],
+      "start_seconds": 61.4,
+      "end_seconds": 62.04,
+      "duration_seconds": 0.6400000000000006,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.17738914489746,
+      "median_100_4000hz_energy_fraction": 0.9907450819480976,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 13
+        }
+      ]
+    },
+    {
+      "observation_index": 34,
+      "review_flags": [],
+      "start_seconds": 62.04,
+      "end_seconds": 62.38,
+      "duration_seconds": 0.3400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.1885929107666,
+      "median_100_4000hz_energy_fraction": 0.9968066583414208,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 14
+        }
+      ]
+    },
+    {
+      "observation_index": 35,
+      "review_flags": [],
+      "start_seconds": 62.38,
+      "end_seconds": 64.46,
+      "duration_seconds": 2.079999999999991,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -15.727874755859375,
+      "median_100_4000hz_energy_fraction": 0.9956347903826128,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 15
+        }
+      ]
+    },
+    {
+      "observation_index": 36,
+      "review_flags": [],
+      "start_seconds": 64.46,
+      "end_seconds": 65.46,
+      "duration_seconds": 1.0,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.90848731994629,
+      "median_100_4000hz_energy_fraction": 0.9934126982048329,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 16
+        }
+      ]
+    },
+    {
+      "observation_index": 37,
+      "review_flags": [],
+      "start_seconds": 65.46,
+      "end_seconds": 68.88,
+      "duration_seconds": 3.4200000000000017,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.52324676513672,
+      "median_100_4000hz_energy_fraction": 0.9941112651102717,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 17
+        }
+      ]
+    },
+    {
+      "observation_index": 38,
+      "review_flags": [],
+      "start_seconds": 68.88,
+      "end_seconds": 69.6,
+      "duration_seconds": 0.7199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.91598129272461,
+      "median_100_4000hz_energy_fraction": 0.989258897995667,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 18
+        }
+      ]
+    },
+    {
+      "observation_index": 39,
+      "review_flags": [],
+      "start_seconds": 69.6,
+      "end_seconds": 70.46,
+      "duration_seconds": 0.8599999999999994,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -15.942845344543457,
+      "median_100_4000hz_energy_fraction": 0.9985988290144061,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 19
+        }
+      ]
+    },
+    {
+      "observation_index": 40,
+      "review_flags": [],
+      "start_seconds": 70.46,
+      "end_seconds": 71.54,
+      "duration_seconds": 1.0800000000000125,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.108470916748047,
+      "median_100_4000hz_energy_fraction": 0.9963467080665123,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 20
+        }
+      ]
+    },
+    {
+      "observation_index": 41,
+      "review_flags": [],
+      "start_seconds": 71.54,
+      "end_seconds": 72.32,
+      "duration_seconds": 0.7799999999999869,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.13048553466797,
+      "median_100_4000hz_energy_fraction": 0.9983560324595914,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 21
+        }
+      ]
+    },
+    {
+      "observation_index": 42,
+      "review_flags": [],
+      "start_seconds": 72.32,
+      "end_seconds": 72.84,
+      "duration_seconds": 0.5200000000000102,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.74794578552246,
+      "median_100_4000hz_energy_fraction": 0.9981565805370133,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 22
+        }
+      ]
+    },
+    {
+      "observation_index": 43,
+      "review_flags": [],
+      "start_seconds": 72.84,
+      "end_seconds": 73.8,
+      "duration_seconds": 0.9599999999999937,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.49671745300293,
+      "median_100_4000hz_energy_fraction": 0.9990328722462346,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 23
+        }
+      ]
+    },
+    {
+      "observation_index": 44,
+      "review_flags": [],
+      "start_seconds": 73.8,
+      "end_seconds": 75.34,
+      "duration_seconds": 1.5400000000000063,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.075071334838867,
+      "median_100_4000hz_energy_fraction": 0.9982575725173862,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 24
+        }
+      ]
+    },
+    {
+      "observation_index": 45,
+      "review_flags": [],
+      "start_seconds": 75.34,
+      "end_seconds": 76.7,
+      "duration_seconds": 1.3599999999999994,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -22.041664123535156,
+      "median_100_4000hz_energy_fraction": 0.9938924645712075,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 25
+        }
+      ]
+    },
+    {
+      "observation_index": 46,
+      "review_flags": [],
+      "start_seconds": 76.7,
+      "end_seconds": 77.54,
+      "duration_seconds": 0.8400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.149160385131836,
+      "median_100_4000hz_energy_fraction": 0.991659955671901,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 26
+        }
+      ]
+    },
+    {
+      "observation_index": 47,
+      "review_flags": [],
+      "start_seconds": 77.54,
+      "end_seconds": 79.02,
+      "duration_seconds": 1.4799999999999898,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.226306915283203,
+      "median_100_4000hz_energy_fraction": 0.9981350001212993,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 27
+        }
+      ]
+    },
+    {
+      "observation_index": 48,
+      "review_flags": [],
+      "start_seconds": 79.02,
+      "end_seconds": 79.74,
+      "duration_seconds": 0.7199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -20.32758331298828,
+      "median_100_4000hz_energy_fraction": 0.999042484778411,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 28
+        }
+      ]
+    },
+    {
+      "observation_index": 49,
+      "review_flags": [],
+      "start_seconds": 79.74,
+      "end_seconds": 81.5,
+      "duration_seconds": 1.7600000000000051,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.342731475830078,
+      "median_100_4000hz_energy_fraction": 0.9923367492140236,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 29
+        }
+      ]
+    },
+    {
+      "observation_index": 50,
+      "review_flags": [],
+      "start_seconds": 81.5,
+      "end_seconds": 82.46,
+      "duration_seconds": 0.9599999999999937,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.2845458984375,
+      "median_100_4000hz_energy_fraction": 0.9955628324537689,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 30
+        }
+      ]
+    },
+    {
+      "observation_index": 51,
+      "review_flags": [],
+      "start_seconds": 82.46,
+      "end_seconds": 83.04,
+      "duration_seconds": 0.5800000000000125,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.252424240112305,
+      "median_100_4000hz_energy_fraction": 0.9991050443201979,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 31
+        }
+      ]
+    },
+    {
+      "observation_index": 52,
+      "review_flags": [],
+      "start_seconds": 83.04,
+      "end_seconds": 83.52,
+      "duration_seconds": 0.47999999999998977,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.638870239257812,
+      "median_100_4000hz_energy_fraction": 0.9975786442934885,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 32
+        }
+      ]
+    },
+    {
+      "observation_index": 53,
+      "review_flags": [],
+      "start_seconds": 83.52,
+      "end_seconds": 84.92,
+      "duration_seconds": 1.4000000000000057,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.826555252075195,
+      "median_100_4000hz_energy_fraction": 0.9981873167098662,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 33
+        }
+      ]
+    },
+    {
+      "observation_index": 54,
+      "review_flags": [],
+      "start_seconds": 84.92,
+      "end_seconds": 85.36,
+      "duration_seconds": 0.4399999999999977,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.271615982055664,
+      "median_100_4000hz_energy_fraction": 0.9989706695453602,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 34
+        }
+      ]
+    },
+    {
+      "observation_index": 55,
+      "review_flags": [],
+      "start_seconds": 85.36,
+      "end_seconds": 86.26,
+      "duration_seconds": 0.9000000000000057,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.803443908691406,
+      "median_100_4000hz_energy_fraction": 0.9931782798552916,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 35
+        }
+      ]
+    },
+    {
+      "observation_index": 56,
+      "review_flags": [],
+      "start_seconds": 86.26,
+      "end_seconds": 88.76,
+      "duration_seconds": 2.5,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -15.584549903869629,
+      "median_100_4000hz_energy_fraction": 0.9992192311408103,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 36
+        }
+      ]
+    },
+    {
+      "observation_index": 57,
+      "review_flags": [],
+      "start_seconds": 88.76,
+      "end_seconds": 89.66,
+      "duration_seconds": 0.8999999999999915,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -25.568058013916016,
+      "median_100_4000hz_energy_fraction": 0.9979027642890742,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 37
+        }
+      ]
+    },
+    {
+      "observation_index": 58,
+      "review_flags": [],
+      "start_seconds": 89.66,
+      "end_seconds": 95.34,
+      "duration_seconds": 5.680000000000007,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.20502471923828,
+      "median_100_4000hz_energy_fraction": 0.9971955971462221,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 38
+        }
+      ]
+    },
+    {
+      "observation_index": 59,
+      "review_flags": [],
+      "start_seconds": 95.86,
+      "end_seconds": 97.64,
+      "duration_seconds": 1.7800000000000011,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.137691497802734,
+      "median_100_4000hz_energy_fraction": 0.998342577394566,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 39
+        }
+      ]
+    },
+    {
+      "observation_index": 60,
+      "review_flags": [],
+      "start_seconds": 97.64,
+      "end_seconds": 97.96,
+      "duration_seconds": 0.3199999999999932,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.18199920654297,
+      "median_100_4000hz_energy_fraction": 0.9965958091293847,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 40
+        }
+      ]
+    },
+    {
+      "observation_index": 61,
+      "review_flags": [],
+      "start_seconds": 97.96,
+      "end_seconds": 98.48,
+      "duration_seconds": 0.5200000000000102,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.242122650146484,
+      "median_100_4000hz_energy_fraction": 0.9917252394587945,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 41
+        }
+      ]
+    },
+    {
+      "observation_index": 62,
+      "review_flags": [],
+      "start_seconds": 98.48,
+      "end_seconds": 99.94,
+      "duration_seconds": 1.4599999999999937,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.28035545349121,
+      "median_100_4000hz_energy_fraction": 0.9968429618992123,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 42
+        }
+      ]
+    },
+    {
+      "observation_index": 63,
+      "review_flags": [],
+      "start_seconds": 99.94,
+      "end_seconds": 100.72,
+      "duration_seconds": 0.7800000000000011,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.3541316986084,
+      "median_100_4000hz_energy_fraction": 0.9937167814381053,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 43
+        }
+      ]
+    },
+    {
+      "observation_index": 64,
+      "review_flags": [],
+      "start_seconds": 100.72,
+      "end_seconds": 101.98,
+      "duration_seconds": 1.2600000000000051,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.552356719970703,
+      "median_100_4000hz_energy_fraction": 0.9974071281197892,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 44
+        }
+      ]
+    },
+    {
+      "observation_index": 65,
+      "review_flags": [],
+      "start_seconds": 101.98,
+      "end_seconds": 102.32,
+      "duration_seconds": 0.3399999999999892,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.352022171020508,
+      "median_100_4000hz_energy_fraction": 0.9980044093675257,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 45
+        }
+      ]
+    },
+    {
+      "observation_index": 66,
+      "review_flags": [],
+      "start_seconds": 102.32,
+      "end_seconds": 103,
+      "duration_seconds": 0.6800000000000068,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.30197525024414,
+      "median_100_4000hz_energy_fraction": 0.9936383632003847,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 46
+        }
+      ]
+    },
+    {
+      "observation_index": 67,
+      "review_flags": [],
+      "start_seconds": 103,
+      "end_seconds": 104.34,
+      "duration_seconds": 1.3400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.71875762939453,
+      "median_100_4000hz_energy_fraction": 0.9968727321768835,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 47
+        }
+      ]
+    },
+    {
+      "observation_index": 68,
+      "review_flags": [],
+      "start_seconds": 104.34,
+      "end_seconds": 106.48,
+      "duration_seconds": 2.1400000000000006,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.709575653076172,
+      "median_100_4000hz_energy_fraction": 0.997301604109818,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 48
+        }
+      ]
+    },
+    {
+      "observation_index": 69,
+      "review_flags": [],
+      "start_seconds": 106.48,
+      "end_seconds": 107.72,
+      "duration_seconds": 1.2399999999999949,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.021255493164062,
+      "median_100_4000hz_energy_fraction": 0.9992440609685441,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 49
+        }
+      ]
+    },
+    {
+      "observation_index": 70,
+      "review_flags": [],
+      "start_seconds": 107.72,
+      "end_seconds": 109.24,
+      "duration_seconds": 1.519999999999996,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.46658706665039,
+      "median_100_4000hz_energy_fraction": 0.9980344267449892,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 50
+        }
+      ]
+    },
+    {
+      "observation_index": 71,
+      "review_flags": [],
+      "start_seconds": 109.24,
+      "end_seconds": 110.14,
+      "duration_seconds": 0.9000000000000057,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.31658935546875,
+      "median_100_4000hz_energy_fraction": 0.9975974268962278,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 51
+        }
+      ]
+    },
+    {
+      "observation_index": 72,
+      "review_flags": [],
+      "start_seconds": 110.14,
+      "end_seconds": 111.2,
+      "duration_seconds": 1.0600000000000023,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.46396827697754,
+      "median_100_4000hz_energy_fraction": 0.9970892691070888,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 52
+        }
+      ]
+    },
+    {
+      "observation_index": 73,
+      "review_flags": [],
+      "start_seconds": 111.2,
+      "end_seconds": 112.86,
+      "duration_seconds": 1.6599999999999966,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.337894439697266,
+      "median_100_4000hz_energy_fraction": 0.9992529391457147,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 2,
+          "word": 53
+        }
+      ]
+    },
+    {
+      "observation_index": 74,
+      "review_flags": [],
+      "start_seconds": 113.64,
+      "end_seconds": 115.14,
+      "duration_seconds": 1.5,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -24.43597412109375,
+      "median_100_4000hz_energy_fraction": 0.9972841399808172,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 1
+        }
+      ]
+    },
+    {
+      "observation_index": 75,
+      "review_flags": [],
+      "start_seconds": 115.14,
+      "end_seconds": 115.94,
+      "duration_seconds": 0.7999999999999972,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.10971450805664,
+      "median_100_4000hz_energy_fraction": 0.99560376358828,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 2
+        }
+      ]
+    },
+    {
+      "observation_index": 76,
+      "review_flags": [],
+      "start_seconds": 115.94,
+      "end_seconds": 116.94,
+      "duration_seconds": 1.0,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.451961517333984,
+      "median_100_4000hz_energy_fraction": 0.9940921469938717,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 3
+        }
+      ]
+    },
+    {
+      "observation_index": 77,
+      "review_flags": [],
+      "start_seconds": 116.94,
+      "end_seconds": 117.58,
+      "duration_seconds": 0.6400000000000006,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.218334197998047,
+      "median_100_4000hz_energy_fraction": 0.997913706825484,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 4
+        }
+      ]
+    },
+    {
+      "observation_index": 78,
+      "review_flags": [],
+      "start_seconds": 117.58,
+      "end_seconds": 118.3,
+      "duration_seconds": 0.7199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.776363372802734,
+      "median_100_4000hz_energy_fraction": 0.9977796788306424,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 5
+        }
+      ]
+    },
+    {
+      "observation_index": 79,
+      "review_flags": [],
+      "start_seconds": 118.3,
+      "end_seconds": 119.82,
+      "duration_seconds": 1.519999999999996,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.364368438720703,
+      "median_100_4000hz_energy_fraction": 0.988829579289773,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 6
+        }
+      ]
+    },
+    {
+      "observation_index": 80,
+      "review_flags": [],
+      "start_seconds": 119.82,
+      "end_seconds": 120.44,
+      "duration_seconds": 0.6200000000000045,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.79178237915039,
+      "median_100_4000hz_energy_fraction": 0.9977911210292515,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 7
+        }
+      ]
+    },
+    {
+      "observation_index": 81,
+      "review_flags": [],
+      "start_seconds": 120.44,
+      "end_seconds": 121.56,
+      "duration_seconds": 1.1200000000000045,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.288169860839844,
+      "median_100_4000hz_energy_fraction": 0.9987653556464557,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 8
+        }
+      ]
+    },
+    {
+      "observation_index": 82,
+      "review_flags": [],
+      "start_seconds": 121.56,
+      "end_seconds": 122.34,
+      "duration_seconds": 0.7800000000000011,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.265214920043945,
+      "median_100_4000hz_energy_fraction": 0.995748904336256,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 9
+        }
+      ]
+    },
+    {
+      "observation_index": 83,
+      "review_flags": [],
+      "start_seconds": 122.34,
+      "end_seconds": 122.86,
+      "duration_seconds": 0.519999999999996,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.66657066345215,
+      "median_100_4000hz_energy_fraction": 0.992965835850182,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 10
+        }
+      ]
+    },
+    {
+      "observation_index": 84,
+      "review_flags": [],
+      "start_seconds": 122.86,
+      "end_seconds": 123.42,
+      "duration_seconds": 0.5600000000000023,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.814411163330078,
+      "median_100_4000hz_energy_fraction": 0.9970366248133343,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 11
+        }
+      ]
+    },
+    {
+      "observation_index": 85,
+      "review_flags": [],
+      "start_seconds": 123.42,
+      "end_seconds": 125.26,
+      "duration_seconds": 1.8400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.60680389404297,
+      "median_100_4000hz_energy_fraction": 0.9957763452471657,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 86,
+      "review_flags": [],
+      "start_seconds": 125.26,
+      "end_seconds": 126.66,
+      "duration_seconds": 1.3999999999999915,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.79465675354004,
+      "median_100_4000hz_energy_fraction": 0.9981077304973734,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 13
+        }
+      ]
+    },
+    {
+      "observation_index": 87,
+      "review_flags": [],
+      "start_seconds": 126.66,
+      "end_seconds": 128.18,
+      "duration_seconds": 1.5200000000000102,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.89514923095703,
+      "median_100_4000hz_energy_fraction": 0.9974604808466482,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 14
+        }
+      ]
+    },
+    {
+      "observation_index": 88,
+      "review_flags": [],
+      "start_seconds": 128.18,
+      "end_seconds": 129.64,
+      "duration_seconds": 1.4599999999999795,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.183372497558594,
+      "median_100_4000hz_energy_fraction": 0.9973402231775751,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 15
+        }
+      ]
+    },
+    {
+      "observation_index": 89,
+      "review_flags": [],
+      "start_seconds": 129.64,
+      "end_seconds": 130.22,
+      "duration_seconds": 0.5800000000000125,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.493606567382812,
+      "median_100_4000hz_energy_fraction": 0.998030899043836,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 16
+        }
+      ]
+    },
+    {
+      "observation_index": 90,
+      "review_flags": [],
+      "start_seconds": 130.22,
+      "end_seconds": 130.94,
+      "duration_seconds": 0.7199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.694156646728516,
+      "median_100_4000hz_energy_fraction": 0.9960426847090298,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 17
+        }
+      ]
+    },
+    {
+      "observation_index": 91,
+      "review_flags": [],
+      "start_seconds": 130.94,
+      "end_seconds": 131.6,
+      "duration_seconds": 0.6599999999999966,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.815982818603516,
+      "median_100_4000hz_energy_fraction": 0.9949795520602958,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 18
+        }
+      ]
+    },
+    {
+      "observation_index": 92,
+      "review_flags": [],
+      "start_seconds": 131.6,
+      "end_seconds": 132.14,
+      "duration_seconds": 0.539999999999992,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.69601821899414,
+      "median_100_4000hz_energy_fraction": 0.994997746897301,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 19
+        }
+      ]
+    },
+    {
+      "observation_index": 93,
+      "review_flags": [],
+      "start_seconds": 132.14,
+      "end_seconds": 132.56,
+      "duration_seconds": 0.4200000000000159,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.565937042236328,
+      "median_100_4000hz_energy_fraction": 0.9930562361445565,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 20
+        }
+      ]
+    },
+    {
+      "observation_index": 94,
+      "review_flags": [],
+      "start_seconds": 132.56,
+      "end_seconds": 133.34,
+      "duration_seconds": 0.7800000000000011,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.57817840576172,
+      "median_100_4000hz_energy_fraction": 0.9949482473074173,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 21
+        }
+      ]
+    },
+    {
+      "observation_index": 95,
+      "review_flags": [],
+      "start_seconds": 133.34,
+      "end_seconds": 134.94,
+      "duration_seconds": 1.5999999999999943,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.470443725585938,
+      "median_100_4000hz_energy_fraction": 0.9967756884932042,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 22
+        }
+      ]
+    },
+    {
+      "observation_index": 96,
+      "review_flags": [],
+      "start_seconds": 134.94,
+      "end_seconds": 135.48,
+      "duration_seconds": 0.539999999999992,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.3863582611084,
+      "median_100_4000hz_energy_fraction": 0.9933873877332627,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 23
+        }
+      ]
+    },
+    {
+      "observation_index": 97,
+      "review_flags": [],
+      "start_seconds": 135.48,
+      "end_seconds": 135.96,
+      "duration_seconds": 0.4800000000000182,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.688081741333008,
+      "median_100_4000hz_energy_fraction": 0.9968653004757171,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 24
+        }
+      ]
+    },
+    {
+      "observation_index": 98,
+      "review_flags": [],
+      "start_seconds": 135.96,
+      "end_seconds": 136.82,
+      "duration_seconds": 0.8599999999999852,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.138877868652344,
+      "median_100_4000hz_energy_fraction": 0.9975541622965209,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 25
+        }
+      ]
+    },
+    {
+      "observation_index": 99,
+      "review_flags": [],
+      "start_seconds": 136.82,
+      "end_seconds": 137.48,
+      "duration_seconds": 0.6599999999999966,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.67456817626953,
+      "median_100_4000hz_energy_fraction": 0.9962375794451386,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 26
+        }
+      ]
+    },
+    {
+      "observation_index": 100,
+      "review_flags": [],
+      "start_seconds": 137.48,
+      "end_seconds": 138.9,
+      "duration_seconds": 1.420000000000016,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.62777328491211,
+      "median_100_4000hz_energy_fraction": 0.9964139142045483,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 27
+        }
+      ]
+    },
+    {
+      "observation_index": 101,
+      "review_flags": [],
+      "start_seconds": 138.9,
+      "end_seconds": 140.64,
+      "duration_seconds": 1.7399999999999807,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.180749893188477,
+      "median_100_4000hz_energy_fraction": 0.997639388423842,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 28
+        }
+      ]
+    },
+    {
+      "observation_index": 102,
+      "review_flags": [],
+      "start_seconds": 141.18,
+      "end_seconds": 143.38,
+      "duration_seconds": 2.1999999999999886,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.233661651611328,
+      "median_100_4000hz_energy_fraction": 0.9974241118713044,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 29
+        }
+      ]
+    },
+    {
+      "observation_index": 103,
+      "review_flags": [],
+      "start_seconds": 143.38,
+      "end_seconds": 144.06,
+      "duration_seconds": 0.6800000000000068,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -25.033767700195312,
+      "median_100_4000hz_energy_fraction": 0.989751645395363,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 30
+        }
+      ]
+    },
+    {
+      "observation_index": 104,
+      "review_flags": [],
+      "start_seconds": 144.06,
+      "end_seconds": 145.16,
+      "duration_seconds": 1.0999999999999943,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.322357177734375,
+      "median_100_4000hz_energy_fraction": 0.9865229959952205,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 31
+        }
+      ]
+    },
+    {
+      "observation_index": 105,
+      "review_flags": [],
+      "start_seconds": 145.16,
+      "end_seconds": 145.74,
+      "duration_seconds": 0.5800000000000125,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.591249465942383,
+      "median_100_4000hz_energy_fraction": 0.9911131138530689,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 32
+        }
+      ]
+    },
+    {
+      "observation_index": 106,
+      "review_flags": [],
+      "start_seconds": 145.74,
+      "end_seconds": 146.54,
+      "duration_seconds": 0.799999999999983,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.824142456054688,
+      "median_100_4000hz_energy_fraction": 0.9859019817867736,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 33
+        }
+      ]
+    },
+    {
+      "observation_index": 107,
+      "review_flags": [],
+      "start_seconds": 146.54,
+      "end_seconds": 147.4,
+      "duration_seconds": 0.8600000000000136,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.916542053222656,
+      "median_100_4000hz_energy_fraction": 0.9979916813492724,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 34
+        }
+      ]
+    },
+    {
+      "observation_index": 108,
+      "review_flags": [],
+      "start_seconds": 147.4,
+      "end_seconds": 147.78,
+      "duration_seconds": 0.37999999999999545,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.026037216186523,
+      "median_100_4000hz_energy_fraction": 0.9949454177486791,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 35
+        }
+      ]
+    },
+    {
+      "observation_index": 109,
+      "review_flags": [],
+      "start_seconds": 147.78,
+      "end_seconds": 148.84,
+      "duration_seconds": 1.0600000000000023,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.8575439453125,
+      "median_100_4000hz_energy_fraction": 0.9925152539525031,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 36
+        }
+      ]
+    },
+    {
+      "observation_index": 110,
+      "review_flags": [],
+      "start_seconds": 148.84,
+      "end_seconds": 149.4,
+      "duration_seconds": 0.5600000000000023,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.434051513671875,
+      "median_100_4000hz_energy_fraction": 0.9973102398950258,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 37
+        }
+      ]
+    },
+    {
+      "observation_index": 111,
+      "review_flags": [],
+      "start_seconds": 149.4,
+      "end_seconds": 150.58,
+      "duration_seconds": 1.1800000000000068,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.644638061523438,
+      "median_100_4000hz_energy_fraction": 0.9983331850043689,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 38
+        }
+      ]
+    },
+    {
+      "observation_index": 112,
+      "review_flags": [],
+      "start_seconds": 150.58,
+      "end_seconds": 151.8,
+      "duration_seconds": 1.2199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.0044002532959,
+      "median_100_4000hz_energy_fraction": 0.999514659520099,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 113,
+      "review_flags": [],
+      "start_seconds": 152.4,
+      "end_seconds": 153.72,
+      "duration_seconds": 1.3199999999999932,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.35169219970703,
+      "median_100_4000hz_energy_fraction": 0.9984850984010304,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 40
+        }
+      ]
+    },
+    {
+      "observation_index": 114,
+      "review_flags": [],
+      "start_seconds": 153.72,
+      "end_seconds": 154.62,
+      "duration_seconds": 0.9000000000000057,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.7679386138916,
+      "median_100_4000hz_energy_fraction": 0.9975385646624914,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 41
+        }
+      ]
+    },
+    {
+      "observation_index": 115,
+      "review_flags": [],
+      "start_seconds": 154.62,
+      "end_seconds": 155.1,
+      "duration_seconds": 0.47999999999998977,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.63610076904297,
+      "median_100_4000hz_energy_fraction": 0.9988082062990188,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 42
+        }
+      ]
+    },
+    {
+      "observation_index": 116,
+      "review_flags": [],
+      "start_seconds": 155.1,
+      "end_seconds": 155.98,
+      "duration_seconds": 0.8799999999999955,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.751413345336914,
+      "median_100_4000hz_energy_fraction": 0.9905812242902005,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 43
+        }
+      ]
+    },
+    {
+      "observation_index": 117,
+      "review_flags": [],
+      "start_seconds": 155.98,
+      "end_seconds": 157.08,
+      "duration_seconds": 1.1000000000000227,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.415830612182617,
+      "median_100_4000hz_energy_fraction": 0.9985901545208511,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 44
+        }
+      ]
+    },
+    {
+      "observation_index": 118,
+      "review_flags": [],
+      "start_seconds": 157.08,
+      "end_seconds": 157.94,
+      "duration_seconds": 0.8599999999999852,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.774288177490234,
+      "median_100_4000hz_energy_fraction": 0.9957153148845329,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 45
+        }
+      ]
+    },
+    {
+      "observation_index": 119,
+      "review_flags": [],
+      "start_seconds": 157.94,
+      "end_seconds": 158.84,
+      "duration_seconds": 0.9000000000000057,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.453630447387695,
+      "median_100_4000hz_energy_fraction": 0.9990929839407328,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 46
+        }
+      ]
+    },
+    {
+      "observation_index": 120,
+      "review_flags": [],
+      "start_seconds": 158.84,
+      "end_seconds": 159.86,
+      "duration_seconds": 1.0200000000000102,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.26374053955078,
+      "median_100_4000hz_energy_fraction": 0.9983158807335459,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 47
+        }
+      ]
+    },
+    {
+      "observation_index": 121,
+      "review_flags": [],
+      "start_seconds": 159.86,
+      "end_seconds": 160.46,
+      "duration_seconds": 0.5999999999999943,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.17780113220215,
+      "median_100_4000hz_energy_fraction": 0.9985571099022379,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 48
+        }
+      ]
+    },
+    {
+      "observation_index": 122,
+      "review_flags": [],
+      "start_seconds": 160.46,
+      "end_seconds": 161.4,
+      "duration_seconds": 0.9399999999999977,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.18414878845215,
+      "median_100_4000hz_energy_fraction": 0.9948296010648172,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 49
+        }
+      ]
+    },
+    {
+      "observation_index": 123,
+      "review_flags": [],
+      "start_seconds": 161.4,
+      "end_seconds": 162.26,
+      "duration_seconds": 0.8599999999999852,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.443105697631836,
+      "median_100_4000hz_energy_fraction": 0.99538917213066,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 50
+        }
+      ]
+    },
+    {
+      "observation_index": 124,
+      "review_flags": [],
+      "start_seconds": 162.26,
+      "end_seconds": 163.58,
+      "duration_seconds": 1.3200000000000216,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.372024536132812,
+      "median_100_4000hz_energy_fraction": 0.9902503644821556,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 51
+        }
+      ]
+    },
+    {
+      "observation_index": 125,
+      "review_flags": [],
+      "start_seconds": 163.58,
+      "end_seconds": 164.32,
+      "duration_seconds": 0.7399999999999807,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -22.14397430419922,
+      "median_100_4000hz_energy_fraction": 0.9969502828520197,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 52
+        }
+      ]
+    },
+    {
+      "observation_index": 126,
+      "review_flags": [],
+      "start_seconds": 164.32,
+      "end_seconds": 164.72,
+      "duration_seconds": 0.4000000000000057,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.08989715576172,
+      "median_100_4000hz_energy_fraction": 0.9968811144487575,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 53
+        }
+      ]
+    },
+    {
+      "observation_index": 127,
+      "review_flags": [],
+      "start_seconds": 164.72,
+      "end_seconds": 165.76,
+      "duration_seconds": 1.039999999999992,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.557601928710938,
+      "median_100_4000hz_energy_fraction": 0.9973299646897362,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 54
+        }
+      ]
+    },
+    {
+      "observation_index": 128,
+      "review_flags": [],
+      "start_seconds": 165.76,
+      "end_seconds": 166.38,
+      "duration_seconds": 0.6200000000000045,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.83824348449707,
+      "median_100_4000hz_energy_fraction": 0.9981898925391589,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 55
+        }
+      ]
+    },
+    {
+      "observation_index": 129,
+      "review_flags": [],
+      "start_seconds": 166.38,
+      "end_seconds": 167.62,
+      "duration_seconds": 1.240000000000009,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.24980926513672,
+      "median_100_4000hz_energy_fraction": 0.9963208917417724,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 56
+        }
+      ]
+    },
+    {
+      "observation_index": 130,
+      "review_flags": [],
+      "start_seconds": 167.62,
+      "end_seconds": 168.46,
+      "duration_seconds": 0.8400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.820154190063477,
+      "median_100_4000hz_energy_fraction": 0.9969581794344586,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 57
+        }
+      ]
+    },
+    {
+      "observation_index": 131,
+      "review_flags": [],
+      "start_seconds": 168.46,
+      "end_seconds": 170.18,
+      "duration_seconds": 1.7199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.44036865234375,
+      "median_100_4000hz_energy_fraction": 0.9984832562542263,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 58
+        }
+      ]
+    },
+    {
+      "observation_index": 132,
+      "review_flags": [],
+      "start_seconds": 170.18,
+      "end_seconds": 170.92,
+      "duration_seconds": 0.7399999999999807,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.2889404296875,
+      "median_100_4000hz_energy_fraction": 0.9995176287007324,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 59
+        }
+      ]
+    },
+    {
+      "observation_index": 133,
+      "review_flags": [],
+      "start_seconds": 170.92,
+      "end_seconds": 174.46,
+      "duration_seconds": 3.5400000000000205,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.937681198120117,
+      "median_100_4000hz_energy_fraction": 0.9986928878887528,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 60
+        }
+      ]
+    },
+    {
+      "observation_index": 134,
+      "review_flags": [],
+      "start_seconds": 174.46,
+      "end_seconds": 175.98,
+      "duration_seconds": 1.5199999999999818,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.765823364257812,
+      "median_100_4000hz_energy_fraction": 0.9946394979475016,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 3,
+          "word": 61
+        }
+      ]
+    },
+    {
+      "observation_index": 135,
+      "review_flags": [],
+      "start_seconds": 175.98,
+      "end_seconds": 177.82,
+      "duration_seconds": 1.8400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.757667541503906,
+      "median_100_4000hz_energy_fraction": 0.9950736503242853,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 1
+        }
+      ]
+    },
+    {
+      "observation_index": 136,
+      "review_flags": [],
+      "start_seconds": 177.82,
+      "end_seconds": 178.86,
+      "duration_seconds": 1.0400000000000205,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.381345748901367,
+      "median_100_4000hz_energy_fraction": 0.9954217519351352,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 2
+        }
+      ]
+    },
+    {
+      "observation_index": 137,
+      "review_flags": [],
+      "start_seconds": 178.86,
+      "end_seconds": 179.66,
+      "duration_seconds": 0.799999999999983,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.736042022705078,
+      "median_100_4000hz_energy_fraction": 0.9965637756254783,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 3
+        }
+      ]
+    },
+    {
+      "observation_index": 138,
+      "review_flags": [],
+      "start_seconds": 179.66,
+      "end_seconds": 180.34,
+      "duration_seconds": 0.6800000000000068,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.639995574951172,
+      "median_100_4000hz_energy_fraction": 0.9964899900652604,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 4
+        }
+      ]
+    },
+    {
+      "observation_index": 139,
+      "review_flags": [],
+      "start_seconds": 180.34,
+      "end_seconds": 181.08,
+      "duration_seconds": 0.7400000000000091,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -24.24405860900879,
+      "median_100_4000hz_energy_fraction": 0.9983872628917264,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 5
+        }
+      ]
+    },
+    {
+      "observation_index": 140,
+      "review_flags": [],
+      "start_seconds": 181.08,
+      "end_seconds": 181.76,
+      "duration_seconds": 0.6799999999999784,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.999229431152344,
+      "median_100_4000hz_energy_fraction": 0.9974060419672264,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 6
+        }
+      ]
+    },
+    {
+      "observation_index": 141,
+      "review_flags": [],
+      "start_seconds": 181.76,
+      "end_seconds": 182.34,
+      "duration_seconds": 0.5800000000000125,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.383041381835938,
+      "median_100_4000hz_energy_fraction": 0.9982877467496267,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 7
+        }
+      ]
+    },
+    {
+      "observation_index": 142,
+      "review_flags": [],
+      "start_seconds": 182.34,
+      "end_seconds": 183.48,
+      "duration_seconds": 1.1399999999999864,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.21592140197754,
+      "median_100_4000hz_energy_fraction": 0.9976355334544349,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 8
+        }
+      ]
+    },
+    {
+      "observation_index": 143,
+      "review_flags": [],
+      "start_seconds": 183.48,
+      "end_seconds": 183.96,
+      "duration_seconds": 0.4800000000000182,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.36554718017578,
+      "median_100_4000hz_energy_fraction": 0.9980887314653082,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 9
+        }
+      ]
+    },
+    {
+      "observation_index": 144,
+      "review_flags": [],
+      "start_seconds": 183.96,
+      "end_seconds": 184.94,
+      "duration_seconds": 0.9799999999999898,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.624282836914062,
+      "median_100_4000hz_energy_fraction": 0.9979314603186202,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 10
+        }
+      ]
+    },
+    {
+      "observation_index": 145,
+      "review_flags": [],
+      "start_seconds": 184.94,
+      "end_seconds": 185.5,
+      "duration_seconds": 0.5600000000000023,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.734943389892578,
+      "median_100_4000hz_energy_fraction": 0.998808041572288,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 11
+        }
+      ]
+    },
+    {
+      "observation_index": 146,
+      "review_flags": [],
+      "start_seconds": 185.5,
+      "end_seconds": 186.54,
+      "duration_seconds": 1.039999999999992,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.08802604675293,
+      "median_100_4000hz_energy_fraction": 0.9967167070682935,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 12
+        }
+      ]
+    },
+    {
+      "observation_index": 147,
+      "review_flags": [],
+      "start_seconds": 186.54,
+      "end_seconds": 188.56,
+      "duration_seconds": 2.0200000000000102,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.78047752380371,
+      "median_100_4000hz_energy_fraction": 0.9946551461227118,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 148,
+      "review_flags": [],
+      "start_seconds": 188.56,
+      "end_seconds": 190.22,
+      "duration_seconds": 1.6599999999999966,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.73217010498047,
+      "median_100_4000hz_energy_fraction": 0.9916378640933229,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 149,
+      "review_flags": [],
+      "start_seconds": 190.22,
+      "end_seconds": 192.42,
+      "duration_seconds": 2.1999999999999886,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.87211036682129,
+      "median_100_4000hz_energy_fraction": 0.9987078557486312,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 14
+        }
+      ]
+    },
+    {
+      "observation_index": 150,
+      "review_flags": [],
+      "start_seconds": 192.42,
+      "end_seconds": 193.26,
+      "duration_seconds": 0.8400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.362796783447266,
+      "median_100_4000hz_energy_fraction": 0.9980679979090485,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 15
+        }
+      ]
+    },
+    {
+      "observation_index": 151,
+      "review_flags": [],
+      "start_seconds": 193.26,
+      "end_seconds": 194.28,
+      "duration_seconds": 1.0200000000000102,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.12895965576172,
+      "median_100_4000hz_energy_fraction": 0.9964004429678561,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 16
+        }
+      ]
+    },
+    {
+      "observation_index": 152,
+      "review_flags": [],
+      "start_seconds": 194.28,
+      "end_seconds": 194.96,
+      "duration_seconds": 0.6800000000000068,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.26793670654297,
+      "median_100_4000hz_energy_fraction": 0.9992967561964883,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 17
+        }
+      ]
+    },
+    {
+      "observation_index": 153,
+      "review_flags": [],
+      "start_seconds": 194.96,
+      "end_seconds": 197.24,
+      "duration_seconds": 2.280000000000001,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.28174591064453,
+      "median_100_4000hz_energy_fraction": 0.9994747407551411,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 154,
+      "review_flags": [],
+      "start_seconds": 197.24,
+      "end_seconds": 198.38,
+      "duration_seconds": 1.1399999999999864,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.934782028198242,
+      "median_100_4000hz_energy_fraction": 0.998776387423441,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 19
+        }
+      ]
+    },
+    {
+      "observation_index": 155,
+      "review_flags": [],
+      "start_seconds": 198.38,
+      "end_seconds": 200.28,
+      "duration_seconds": 1.9000000000000057,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.283119201660156,
+      "median_100_4000hz_energy_fraction": 0.9965168441856751,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 20
+        }
+      ]
+    },
+    {
+      "observation_index": 156,
+      "review_flags": [],
+      "start_seconds": 200.28,
+      "end_seconds": 201.08,
+      "duration_seconds": 0.8000000000000114,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.12752342224121,
+      "median_100_4000hz_energy_fraction": 0.9979593951372902,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 21
+        }
+      ]
+    },
+    {
+      "observation_index": 157,
+      "review_flags": [],
+      "start_seconds": 201.08,
+      "end_seconds": 201.94,
+      "duration_seconds": 0.8599999999999852,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.975292205810547,
+      "median_100_4000hz_energy_fraction": 0.9991761118385879,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 22
+        }
+      ]
+    },
+    {
+      "observation_index": 158,
+      "review_flags": [],
+      "start_seconds": 201.94,
+      "end_seconds": 202.26,
+      "duration_seconds": 0.3199999999999932,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -20.90334701538086,
+      "median_100_4000hz_energy_fraction": 0.9985598396905184,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 23
+        }
+      ]
+    },
+    {
+      "observation_index": 159,
+      "review_flags": [],
+      "start_seconds": 202.26,
+      "end_seconds": 202.78,
+      "duration_seconds": 0.5200000000000102,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.428306579589844,
+      "median_100_4000hz_energy_fraction": 0.999205366203477,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 24
+        }
+      ]
+    },
+    {
+      "observation_index": 160,
+      "review_flags": [],
+      "start_seconds": 202.78,
+      "end_seconds": 203.74,
+      "duration_seconds": 0.960000000000008,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.460615158081055,
+      "median_100_4000hz_energy_fraction": 0.9992891734323346,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 25
+        }
+      ]
+    },
+    {
+      "observation_index": 161,
+      "review_flags": [],
+      "start_seconds": 205.88,
+      "end_seconds": 207.28,
+      "duration_seconds": 1.4000000000000057,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -35.551456451416016,
+      "median_100_4000hz_energy_fraction": 0.9965792232226262,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 26
+        }
+      ]
+    },
+    {
+      "observation_index": 162,
+      "review_flags": [],
+      "start_seconds": 207.28,
+      "end_seconds": 207.66,
+      "duration_seconds": 0.37999999999999545,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.767536163330078,
+      "median_100_4000hz_energy_fraction": 0.9950049700763591,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 27
+        }
+      ]
+    },
+    {
+      "observation_index": 163,
+      "review_flags": [],
+      "start_seconds": 207.66,
+      "end_seconds": 208.24,
+      "duration_seconds": 0.5800000000000125,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.549528121948242,
+      "median_100_4000hz_energy_fraction": 0.9949703200243626,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 28
+        }
+      ]
+    },
+    {
+      "observation_index": 164,
+      "review_flags": [],
+      "start_seconds": 208.24,
+      "end_seconds": 209.46,
+      "duration_seconds": 1.2199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.302152633666992,
+      "median_100_4000hz_energy_fraction": 0.9950645073250088,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 29
+        }
+      ]
+    },
+    {
+      "observation_index": 165,
+      "review_flags": [],
+      "start_seconds": 209.46,
+      "end_seconds": 210.44,
+      "duration_seconds": 0.9799999999999898,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.606014251708984,
+      "median_100_4000hz_energy_fraction": 0.9953411951754255,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 30
+        }
+      ]
+    },
+    {
+      "observation_index": 166,
+      "review_flags": [],
+      "start_seconds": 210.44,
+      "end_seconds": 212.28,
+      "duration_seconds": 1.8400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.810388565063477,
+      "median_100_4000hz_energy_fraction": 0.9974065685978757,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 4,
+          "word": 31
+        }
+      ]
+    },
+    {
+      "observation_index": 167,
+      "review_flags": [],
+      "start_seconds": 212.28,
+      "end_seconds": 213.44,
+      "duration_seconds": 1.1599999999999966,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.97456169128418,
+      "median_100_4000hz_energy_fraction": 0.9969168813993365,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 1
+        }
+      ]
+    },
+    {
+      "observation_index": 168,
+      "review_flags": [],
+      "start_seconds": 213.44,
+      "end_seconds": 214.1,
+      "duration_seconds": 0.6599999999999966,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.033859252929688,
+      "median_100_4000hz_energy_fraction": 0.9953298454704007,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 2
+        }
+      ]
+    },
+    {
+      "observation_index": 169,
+      "review_flags": [],
+      "start_seconds": 214.1,
+      "end_seconds": 214.68,
+      "duration_seconds": 0.5800000000000125,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.168888092041016,
+      "median_100_4000hz_energy_fraction": 0.9943474542823236,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 3
+        }
+      ]
+    },
+    {
+      "observation_index": 170,
+      "review_flags": [],
+      "start_seconds": 214.68,
+      "end_seconds": 217.2,
+      "duration_seconds": 2.519999999999982,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.88677215576172,
+      "median_100_4000hz_energy_fraction": 0.9967234203493303,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 4
+        }
+      ]
+    },
+    {
+      "observation_index": 171,
+      "review_flags": [],
+      "start_seconds": 217.76000000000002,
+      "end_seconds": 219.4,
+      "duration_seconds": 1.6399999999999864,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -25.24846649169922,
+      "median_100_4000hz_energy_fraction": 0.9961721218114605,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 5
+        }
+      ]
+    },
+    {
+      "observation_index": 172,
+      "review_flags": [],
+      "start_seconds": 219.4,
+      "end_seconds": 220.26,
+      "duration_seconds": 0.8599999999999852,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.44782066345215,
+      "median_100_4000hz_energy_fraction": 0.9895884162658404,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 6
+        }
+      ]
+    },
+    {
+      "observation_index": 173,
+      "review_flags": [],
+      "start_seconds": 220.26,
+      "end_seconds": 221,
+      "duration_seconds": 0.7400000000000091,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.870967864990234,
+      "median_100_4000hz_energy_fraction": 0.9982249443016293,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 7
+        }
+      ]
+    },
+    {
+      "observation_index": 174,
+      "review_flags": [],
+      "start_seconds": 221,
+      "end_seconds": 221.78,
+      "duration_seconds": 0.7800000000000011,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.43164825439453,
+      "median_100_4000hz_energy_fraction": 0.9979786595424223,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 8
+        }
+      ]
+    },
+    {
+      "observation_index": 175,
+      "review_flags": [],
+      "start_seconds": 221.78,
+      "end_seconds": 222.34,
+      "duration_seconds": 0.5600000000000023,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.6429386138916,
+      "median_100_4000hz_energy_fraction": 0.9983740136057848,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 9
+        }
+      ]
+    },
+    {
+      "observation_index": 176,
+      "review_flags": [],
+      "start_seconds": 222.34,
+      "end_seconds": 223.02,
+      "duration_seconds": 0.6800000000000068,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.917081832885742,
+      "median_100_4000hz_energy_fraction": 0.9971903967787507,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 10
+        }
+      ]
+    },
+    {
+      "observation_index": 177,
+      "review_flags": [],
+      "start_seconds": 223.02,
+      "end_seconds": 224.24,
+      "duration_seconds": 1.2199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.344282150268555,
+      "median_100_4000hz_energy_fraction": 0.9984851622135907,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 11
+        }
+      ]
+    },
+    {
+      "observation_index": 178,
+      "review_flags": [],
+      "start_seconds": 224.24,
+      "end_seconds": 224.92,
+      "duration_seconds": 0.6799999999999784,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.070329666137695,
+      "median_100_4000hz_energy_fraction": 0.9984917738939519,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 12
+        }
+      ]
+    },
+    {
+      "observation_index": 179,
+      "review_flags": [],
+      "start_seconds": 224.92,
+      "end_seconds": 225.74,
+      "duration_seconds": 0.8200000000000216,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.166290283203125,
+      "median_100_4000hz_energy_fraction": 0.9957506018766279,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 13
+        }
+      ]
+    },
+    {
+      "observation_index": 180,
+      "review_flags": [],
+      "start_seconds": 225.74,
+      "end_seconds": 227.74,
+      "duration_seconds": 2.0,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.370750427246094,
+      "median_100_4000hz_energy_fraction": 0.9939936101862946,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 14
+        }
+      ]
+    },
+    {
+      "observation_index": 181,
+      "review_flags": [],
+      "start_seconds": 227.74,
+      "end_seconds": 228.06,
+      "duration_seconds": 0.3199999999999932,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.39501953125,
+      "median_100_4000hz_energy_fraction": 0.9982378565057667,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 15
+        }
+      ]
+    },
+    {
+      "observation_index": 182,
+      "review_flags": [],
+      "start_seconds": 228.06,
+      "end_seconds": 229.28,
+      "duration_seconds": 1.2199999999999989,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.97648811340332,
+      "median_100_4000hz_energy_fraction": 0.9942731819306315,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 16
+        }
+      ]
+    },
+    {
+      "observation_index": 183,
+      "review_flags": [],
+      "start_seconds": 229.28,
+      "end_seconds": 230.66,
+      "duration_seconds": 1.3799999999999955,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.546581268310547,
+      "median_100_4000hz_energy_fraction": 0.9972387130142082,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 17
+        }
+      ]
+    },
+    {
+      "observation_index": 184,
+      "review_flags": [],
+      "start_seconds": 230.66,
+      "end_seconds": 231,
+      "duration_seconds": 0.3400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.130830764770508,
+      "median_100_4000hz_energy_fraction": 0.9976934982767314,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 18
+        }
+      ]
+    },
+    {
+      "observation_index": 185,
+      "review_flags": [],
+      "start_seconds": 231,
+      "end_seconds": 231.84,
+      "duration_seconds": 0.8400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.529067993164062,
+      "median_100_4000hz_energy_fraction": 0.9926080248485873,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 19
+        }
+      ]
+    },
+    {
+      "observation_index": 186,
+      "review_flags": [],
+      "start_seconds": 231.84,
+      "end_seconds": 232.58,
+      "duration_seconds": 0.7400000000000091,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.288358688354492,
+      "median_100_4000hz_energy_fraction": 0.9990234590157705,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 20
+        }
+      ]
+    },
+    {
+      "observation_index": 187,
+      "review_flags": [],
+      "start_seconds": 232.58,
+      "end_seconds": 233.32,
+      "duration_seconds": 0.7399999999999807,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.549558639526367,
+      "median_100_4000hz_energy_fraction": 0.9969171532751747,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 21
+        }
+      ]
+    },
+    {
+      "observation_index": 188,
+      "review_flags": [],
+      "start_seconds": 233.32,
+      "end_seconds": 233.74,
+      "duration_seconds": 0.4200000000000159,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.713058471679688,
+      "median_100_4000hz_energy_fraction": 0.995594964695218,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 22
+        }
+      ]
+    },
+    {
+      "observation_index": 189,
+      "review_flags": [],
+      "start_seconds": 233.74,
+      "end_seconds": 235.08,
+      "duration_seconds": 1.3400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.230913162231445,
+      "median_100_4000hz_energy_fraction": 0.9986528636661638,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 23
+        }
+      ]
+    },
+    {
+      "observation_index": 190,
+      "review_flags": [],
+      "start_seconds": 235.08,
+      "end_seconds": 236.36,
+      "duration_seconds": 1.2800000000000011,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.843563079833984,
+      "median_100_4000hz_energy_fraction": 0.9962409659642808,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 24
+        }
+      ]
+    },
+    {
+      "observation_index": 191,
+      "review_flags": [],
+      "start_seconds": 236.36,
+      "end_seconds": 239.66,
+      "duration_seconds": 3.299999999999983,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.812265396118164,
+      "median_100_4000hz_energy_fraction": 0.9973003385505695,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 25
+        }
+      ]
+    },
+    {
+      "observation_index": 192,
+      "review_flags": [],
+      "start_seconds": 239.66,
+      "end_seconds": 241.3,
+      "duration_seconds": 1.6400000000000148,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.001800537109375,
+      "median_100_4000hz_energy_fraction": 0.9987035126874079,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 26
+        }
+      ]
+    },
+    {
+      "observation_index": 193,
+      "review_flags": [],
+      "start_seconds": 241.3,
+      "end_seconds": 243.2,
+      "duration_seconds": 1.8999999999999773,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.599708557128906,
+      "median_100_4000hz_energy_fraction": 0.989020984203087,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 27
+        }
+      ]
+    },
+    {
+      "observation_index": 194,
+      "review_flags": [],
+      "start_seconds": 243.2,
+      "end_seconds": 246.64,
+      "duration_seconds": 3.4399999999999977,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.38393783569336,
+      "median_100_4000hz_energy_fraction": 0.9974783571247987,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 28
+        }
+      ]
+    },
+    {
+      "observation_index": 195,
+      "review_flags": [],
+      "start_seconds": 246.64,
+      "end_seconds": 248.78,
+      "duration_seconds": 2.140000000000015,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.197372436523438,
+      "median_100_4000hz_energy_fraction": 0.9923986461258442,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 29
+        }
+      ]
+    },
+    {
+      "observation_index": 196,
+      "review_flags": [],
+      "start_seconds": 248.78,
+      "end_seconds": 249.7,
+      "duration_seconds": 0.9199999999999875,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.942541122436523,
+      "median_100_4000hz_energy_fraction": 0.9951168972314097,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 30
+        }
+      ]
+    },
+    {
+      "observation_index": 197,
+      "review_flags": [],
+      "start_seconds": 249.7,
+      "end_seconds": 251.18,
+      "duration_seconds": 1.4800000000000182,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.305883407592773,
+      "median_100_4000hz_energy_fraction": 0.9962316750353076,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 31
+        }
+      ]
+    },
+    {
+      "observation_index": 198,
+      "review_flags": [],
+      "start_seconds": 251.18,
+      "end_seconds": 253.48,
+      "duration_seconds": 2.299999999999983,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.92569923400879,
+      "median_100_4000hz_energy_fraction": 0.9964243837558341,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 32
+        }
+      ]
+    },
+    {
+      "observation_index": 199,
+      "review_flags": [],
+      "start_seconds": 253.48,
+      "end_seconds": 255.34,
+      "duration_seconds": 1.8600000000000136,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.79697036743164,
+      "median_100_4000hz_energy_fraction": 0.9980779292933885,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 33
+        }
+      ]
+    },
+    {
+      "observation_index": 200,
+      "review_flags": [],
+      "start_seconds": 255.34,
+      "end_seconds": 256.18,
+      "duration_seconds": 0.8400000000000034,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.502079010009766,
+      "median_100_4000hz_energy_fraction": 0.9890533830552919,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 34
+        }
+      ]
+    },
+    {
+      "observation_index": 201,
+      "review_flags": [],
+      "start_seconds": 256.18,
+      "end_seconds": 257.28,
+      "duration_seconds": 1.099999999999966,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.18294906616211,
+      "median_100_4000hz_energy_fraction": 0.9926977763774488,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 35
+        }
+      ]
+    },
+    {
+      "observation_index": 202,
+      "review_flags": [],
+      "start_seconds": 257.28,
+      "end_seconds": 257.9,
+      "duration_seconds": 0.6200000000000045,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.267303466796875,
+      "median_100_4000hz_energy_fraction": 0.9973205129349149,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 36
+        }
+      ]
+    },
+    {
+      "observation_index": 203,
+      "review_flags": [],
+      "start_seconds": 257.9,
+      "end_seconds": 258.54,
+      "duration_seconds": 0.6400000000000432,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.636226654052734,
+      "median_100_4000hz_energy_fraction": 0.9980252558576919,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 37
+        }
+      ]
+    },
+    {
+      "observation_index": 204,
+      "review_flags": [],
+      "start_seconds": 258.54,
+      "end_seconds": 259.36,
+      "duration_seconds": 0.8199999999999932,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.380657196044922,
+      "median_100_4000hz_energy_fraction": 0.9994372740418722,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 38
+        }
+      ]
+    },
+    {
+      "observation_index": 205,
+      "review_flags": [],
+      "start_seconds": 259.36,
+      "end_seconds": 259.98,
+      "duration_seconds": 0.6200000000000045,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.46811866760254,
+      "median_100_4000hz_energy_fraction": 0.9992966155326216,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 39
+        }
+      ]
+    },
+    {
+      "observation_index": 206,
+      "review_flags": [],
+      "start_seconds": 259.98,
+      "end_seconds": 260.18,
+      "duration_seconds": 0.19999999999998863,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -20.80752944946289,
+      "median_100_4000hz_energy_fraction": 0.9946241518943221,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 40
+        }
+      ]
+    },
+    {
+      "observation_index": 207,
+      "review_flags": [],
+      "start_seconds": 260.18,
+      "end_seconds": 261.18,
+      "duration_seconds": 1.0,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.656396865844727,
+      "median_100_4000hz_energy_fraction": 0.9979701412492621,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 41
+        }
+      ]
+    },
+    {
+      "observation_index": 208,
+      "review_flags": [],
+      "start_seconds": 261.18,
+      "end_seconds": 263.92,
+      "duration_seconds": 2.740000000000009,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.45557403564453,
+      "median_100_4000hz_energy_fraction": 0.9972208547683893,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 42
+        }
+      ]
+    },
+    {
+      "observation_index": 209,
+      "review_flags": [],
+      "start_seconds": 263.92,
+      "end_seconds": 266.98,
+      "duration_seconds": 3.0600000000000023,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.648725509643555,
+      "median_100_4000hz_energy_fraction": 0.9935429905444157,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 5,
+          "word": 43
+        }
+      ]
+    },
+    {
+      "observation_index": 210,
+      "review_flags": [],
+      "start_seconds": 266.98,
+      "end_seconds": 267.98,
+      "duration_seconds": 1.0,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -27.922636032104492,
+      "median_100_4000hz_energy_fraction": 0.9964481715479248,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 1
+        }
+      ]
+    },
+    {
+      "observation_index": 211,
+      "review_flags": [],
+      "start_seconds": 267.98,
+      "end_seconds": 269.48,
+      "duration_seconds": 1.5,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.382457733154297,
+      "median_100_4000hz_energy_fraction": 0.9947628414211385,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 2
+        }
+      ]
+    },
+    {
+      "observation_index": 212,
+      "review_flags": [],
+      "start_seconds": 269.48,
+      "end_seconds": 270.28,
+      "duration_seconds": 0.7999999999999545,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.224348068237305,
+      "median_100_4000hz_energy_fraction": 0.9885963876376589,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 3
+        }
+      ]
+    },
+    {
+      "observation_index": 213,
+      "review_flags": [],
+      "start_seconds": 270.28,
+      "end_seconds": 271.34,
+      "duration_seconds": 1.0600000000000023,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.543577194213867,
+      "median_100_4000hz_energy_fraction": 0.9971224375435734,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 4
+        }
+      ]
+    },
+    {
+      "observation_index": 214,
+      "review_flags": [],
+      "start_seconds": 271.34,
+      "end_seconds": 271.84,
+      "duration_seconds": 0.5,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.35660743713379,
+      "median_100_4000hz_energy_fraction": 0.9981904488847271,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 5
+        }
+      ]
+    },
+    {
+      "observation_index": 215,
+      "review_flags": [],
+      "start_seconds": 271.84,
+      "end_seconds": 272.48,
+      "duration_seconds": 0.6400000000000432,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.34264373779297,
+      "median_100_4000hz_energy_fraction": 0.998238673722778,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 6
+        }
+      ]
+    },
+    {
+      "observation_index": 216,
+      "review_flags": [],
+      "start_seconds": 272.48,
+      "end_seconds": 272.9,
+      "duration_seconds": 0.4199999999999591,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.91164779663086,
+      "median_100_4000hz_energy_fraction": 0.9976884301873312,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 7
+        }
+      ]
+    },
+    {
+      "observation_index": 217,
+      "review_flags": [],
+      "start_seconds": 272.9,
+      "end_seconds": 273.74,
+      "duration_seconds": 0.8400000000000318,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.039897918701172,
+      "median_100_4000hz_energy_fraction": 0.9902160192888964,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 8
+        }
+      ]
+    },
+    {
+      "observation_index": 218,
+      "review_flags": [],
+      "start_seconds": 273.74,
+      "end_seconds": 274.7,
+      "duration_seconds": 0.9599999999999795,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.376401901245117,
+      "median_100_4000hz_energy_fraction": 0.9985859266562049,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 9
+        }
+      ]
+    },
+    {
+      "observation_index": 219,
+      "review_flags": [],
+      "start_seconds": 274.7,
+      "end_seconds": 275.7,
+      "duration_seconds": 1.0,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -15.83751106262207,
+      "median_100_4000hz_energy_fraction": 0.9996091263988103,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 10
+        }
+      ]
+    },
+    {
+      "observation_index": 220,
+      "review_flags": [],
+      "start_seconds": 275.7,
+      "end_seconds": 276.92,
+      "duration_seconds": 1.2200000000000273,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.796504974365234,
+      "median_100_4000hz_energy_fraction": 0.9984852599890673,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 11
+        }
+      ]
+    },
+    {
+      "observation_index": 221,
+      "review_flags": [],
+      "start_seconds": 276.92,
+      "end_seconds": 281.14,
+      "duration_seconds": 4.21999999999997,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.582332611083984,
+      "median_100_4000hz_energy_fraction": 0.9975141842684648,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 12
+        }
+      ]
+    },
+    {
+      "observation_index": 222,
+      "review_flags": [],
+      "start_seconds": 281.14,
+      "end_seconds": 282.18,
+      "duration_seconds": 1.0400000000000205,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.690149307250977,
+      "median_100_4000hz_energy_fraction": 0.9978912628086041,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 13
+        }
+      ]
+    },
+    {
+      "observation_index": 223,
+      "review_flags": [],
+      "start_seconds": 282.18,
+      "end_seconds": 283.2,
+      "duration_seconds": 1.0199999999999818,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.704973220825195,
+      "median_100_4000hz_energy_fraction": 0.9989642790252097,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 14
+        }
+      ]
+    },
+    {
+      "observation_index": 224,
+      "review_flags": [],
+      "start_seconds": 283.2,
+      "end_seconds": 284.36,
+      "duration_seconds": 1.160000000000025,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.818622589111328,
+      "median_100_4000hz_energy_fraction": 0.9991464157454775,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 225,
+      "review_flags": [],
+      "start_seconds": 284.36,
+      "end_seconds": 285.76,
+      "duration_seconds": 1.3999999999999773,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.117713928222656,
+      "median_100_4000hz_energy_fraction": 0.999140368533751,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 16
+        }
+      ]
+    },
+    {
+      "observation_index": 226,
+      "review_flags": [],
+      "start_seconds": 285.76,
+      "end_seconds": 286.08,
+      "duration_seconds": 0.3199999999999932,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.199670791625977,
+      "median_100_4000hz_energy_fraction": 0.9972446510870285,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 17
+        }
+      ]
+    },
+    {
+      "observation_index": 227,
+      "review_flags": [],
+      "start_seconds": 286.08,
+      "end_seconds": 287.58,
+      "duration_seconds": 1.5,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.730274200439453,
+      "median_100_4000hz_energy_fraction": 0.9944511818923016,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 18
+        }
+      ]
+    },
+    {
+      "observation_index": 228,
+      "review_flags": [],
+      "start_seconds": 287.58,
+      "end_seconds": 289.78,
+      "duration_seconds": 2.1999999999999886,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.24724769592285,
+      "median_100_4000hz_energy_fraction": 0.9882605893764245,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 19
+        }
+      ]
+    },
+    {
+      "observation_index": 229,
+      "review_flags": [],
+      "start_seconds": 289.78,
+      "end_seconds": 291.04,
+      "duration_seconds": 1.2600000000000477,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.76427459716797,
+      "median_100_4000hz_energy_fraction": 0.9929850774744584,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 20
+        }
+      ]
+    },
+    {
+      "observation_index": 230,
+      "review_flags": [],
+      "start_seconds": 291.04,
+      "end_seconds": 292,
+      "duration_seconds": 0.9599999999999795,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.9573974609375,
+      "median_100_4000hz_energy_fraction": 0.9971346092409845,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 21
+        }
+      ]
+    },
+    {
+      "observation_index": 231,
+      "review_flags": [],
+      "start_seconds": 292,
+      "end_seconds": 293.6,
+      "duration_seconds": 1.6000000000000227,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.086244583129883,
+      "median_100_4000hz_energy_fraction": 0.9989357893376946,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 232,
+      "review_flags": [],
+      "start_seconds": 293.6,
+      "end_seconds": 294.74,
+      "duration_seconds": 1.1399999999999864,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -19.151288986206055,
+      "median_100_4000hz_energy_fraction": 0.9981932411630243,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 23
+        }
+      ]
+    },
+    {
+      "observation_index": 233,
+      "review_flags": [],
+      "start_seconds": 294.74,
+      "end_seconds": 296,
+      "duration_seconds": 1.259999999999991,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.753135681152344,
+      "median_100_4000hz_energy_fraction": 0.9965709707080198,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 24
+        }
+      ]
+    },
+    {
+      "observation_index": 234,
+      "review_flags": [],
+      "start_seconds": 296,
+      "end_seconds": 297.98,
+      "duration_seconds": 1.9800000000000182,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.318208694458008,
+      "median_100_4000hz_energy_fraction": 0.9988917223449685,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    },
+    {
+      "observation_index": 235,
+      "review_flags": [],
+      "start_seconds": 297.98,
+      "end_seconds": 298.5,
+      "duration_seconds": 0.5199999999999818,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -17.244091033935547,
+      "median_100_4000hz_energy_fraction": 0.9990720416119514,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 26
+        }
+      ]
+    },
+    {
+      "observation_index": 236,
+      "review_flags": [],
+      "start_seconds": 298.5,
+      "end_seconds": 298.84,
+      "duration_seconds": 0.339999999999975,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -16.7528133392334,
+      "median_100_4000hz_energy_fraction": 0.9967435129956129,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 27
+        }
+      ]
+    },
+    {
+      "observation_index": 237,
+      "review_flags": [],
+      "start_seconds": 298.84,
+      "end_seconds": 299.52,
+      "duration_seconds": 0.6800000000000068,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -18.12586212158203,
+      "median_100_4000hz_energy_fraction": 0.9916468986448297,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": [
+        {
+          "surah": 5,
+          "ayah": 6,
+          "word": 28
+        }
+      ]
+    },
+    {
+      "observation_index": 238,
+      "review_flags": [],
+      "start_seconds": 299.52,
+      "end_seconds": 299.86,
+      "duration_seconds": 0.34000000000003183,
+      "quiet_frame_fraction_50dbfs": 0.0,
+      "median_rms_dbfs": -20.426828384399414,
+      "median_100_4000hz_energy_fraction": 0.9978103216292828,
+      "largest_quiet_overlap_seconds": 0,
+      "exact_source_references": []
+    }
+  ]
+}

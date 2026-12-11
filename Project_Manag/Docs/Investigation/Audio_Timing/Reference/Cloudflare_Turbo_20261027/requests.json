@@ -1,0 +1,49 @@
+{
+  "format": "speech-timing-request-summary/v1",
+  "calls": [
+    {
+      "model": "@cf/openai/whisper-large-v3-turbo",
+      "created_utc": "2026-10-27T20:33:42.829730+00:00",
+      "source": {
+        "sha256": "98d06e302126905393a77dcdb5a47f6df9362d95e0aa9193189f72d3d81d2c9c",
+        "bytes": 602172,
+        "frames": 300931,
+        "sample_rate": 16000,
+        "duration_seconds": 18.8081875
+      },
+      "settings": {
+        "task": "transcribe",
+        "language": "ar",
+        "vad_filter": false,
+        "condition_on_previous_text": false,
+        "beam_size": 5
+      },
+      "request_elapsed_seconds": 2.217839904000357,
+      "estimated_model_cost_usd": 0.000160810003125
+    },
+    {
+      "model": "@cf/openai/whisper-large-v3-turbo",
+      "created_utc": "2026-10-27T20:35:10.289053+00:00",
+      "source": {
+        "sha256": "98d06e302126905393a77dcdb5a47f6df9362d95e0aa9193189f72d3d81d2c9c",
+        "bytes": 602172,
+        "frames": 300931,
+        "sample_rate": 16000,
+        "duration_seconds": 18.8081875
+      },
+      "settings": {
+        "task": "transcribe",
+        "language": "ar",
+        "vad_filter": false,
+        "condition_on_previous_text": false,
+        "beam_size": 5
+      },
+      "request_elapsed_seconds": 2.7155879809997714,
+      "estimated_model_cost_usd": 0.000160810003125
+    }
+  ],
+  "total_estimated_model_cost_usd": 0.00032162000625,
+  "bill_or_free_quota_balance_checked": false,
+  "both_calls_returned_same_numeric_times": true,
+  "first_comparison_limitation": "Compared ASR units including whitespace padding; zero verbatim matches. Second comparison extracts ASR delimiter whitespace only; imported text stays unchanged."
+}

@@ -1,0 +1,27 @@
+# What the app-skills scripts (.agents/skills/app-skills) need to know about this app. Every key, who reads it and what a repository may change:
+# .agents/skills/app-skills/Repository/what_Must_Hold.md. A missing key stops the script that needs it and names the key; nothing is guessed.
+# The repository's own rules for the skill are in Project_Manag/Docs/Setup/App_Skills/linker_App_Skills.md.
+
+[android]
+package = "com.example.quran"             # the application id
+activity = ".MainActivity"                # the launcher activity, relative to the package
+start_route_extra = "start_route"         # the intent extra the app reads to open a screen at launch
+audio_log_tag = "TatmainAudio"            # the logcat tag of the app's audio diagnostics
+
+[build]
+compile_tasks = [":androidApp:compileDebugKotlin", ":desktopApp:compileKotlin", ":shared:compileTestKotlinJvm"]
+apk_task = ":androidApp:assembleDebug"
+shrunk_apk_task = ":androidApp:assembleReleaseCheck"
+schema_task = ":shared:verifyCommonMainPersonalDatabaseMigration"
+origin_property = "quran.assets.fontBaseUrl"   # the Gradle -P property that points a build at the asset service
+debug_apk = "androidApp/build/outputs/apk/debug/androidApp-debug.apk"
+shrunk_apk = "androidApp/build/outputs/apk/releaseCheck/androidApp-releaseCheck.apk"
+
+[hosting]
+# The folder (relative to this file) whose publication.py has verified_root(folder): offscreen.py --font-host refuses a publication folder that is not exactly what was reviewed.
+publication_code = "../03_Quran_Hosting/Code/Publication"
+
+[watch]
+# What live_phone.py watches: a change in these is built and installed again.
+trees = ["shared/src", "androidApp/src"]
+files = ["build.gradle.kts", "settings.gradle.kts", "gradle.properties", "gradle/libs.versions.toml", "shared/build.gradle.kts", "androidApp/build.gradle.kts"]

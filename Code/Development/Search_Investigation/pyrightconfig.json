@@ -1,0 +1,7 @@
+{
+  "include": [
+    "**/*.py"
+  ],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "basic"
+}

@@ -1,0 +1,7 @@
+-- The duas the reader saved (block Z-D14 of the duas redesign), see SavedDua.sq. They travel in a backup like the saved places.
+CREATE TABLE saved_dua (
+    id TEXT NOT NULL PRIMARY KEY,
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+    CHECK (length(id) > 0)
+);

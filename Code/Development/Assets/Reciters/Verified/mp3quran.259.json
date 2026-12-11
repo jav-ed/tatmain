@@ -1,0 +1,2172 @@
+{
+  "source": {
+    "person_id": 259,
+    "id": "mp3quran.259",
+    "name": "Ahmad Al Nufais",
+    "moshaf_id": 259,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/",
+    "timing_id": 259,
+    "folder": "mp3quran-259"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "1f1ccba4676cf55634b98580733be30401cc0039d8264787a5b5770fa33085bf",
+      "bytes": 796781,
+      "etag": "\"763eeb85f2ea8d77edde396238ea9a92\"",
+      "seconds": 48.3265,
+      "bitrate": 128000,
+      "timing_sha256": "91cc0754c2ac442e7213e831b472247f97eb5d34c90e3338fb11fbee9d9b6d53",
+      "timing_bytes": 1589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.5625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=259",
+      "verified_utc": "2026-10-26T17:34:56.148089+00:00"
+    },
+    "2": {
+      "sha256": "efb4d267562393b8161835bd32d3bf61857fb67581ac60c5942a8e43e8f56714",
+      "bytes": 165403409,
+      "etag": "\"a1bbb1115278692c3e2929fbf8cf4d90\"",
+      "seconds": 8163.709388,
+      "bitrate": 162061,
+      "timing_sha256": "546e758182839ecace532fbe66abd851c596248f928d9959abe7ae722845cd06",
+      "timing_bytes": 72080,
+      "timing_rejected": "Last timing does not fit recording length: gap=708.329s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=259",
+      "verified_utc": "2026-10-26T17:35:17.705616+00:00"
+    },
+    "3": {
+      "sha256": "d9d335fbd1c67635d60cbbce81a79755d35884f6b8c6e10de62e3843ead357c9",
+      "bytes": 60005618,
+      "etag": "\"088fddb7f5e028433d03501e9e79207d\"",
+      "seconds": 4998.5045,
+      "bitrate": 96000,
+      "timing_sha256": "b0e77e1448c27fa2dc5c656b6e46a497052906da258a7a309be2c8f1dd024c36",
+      "timing_bytes": 50234,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.5728643216080402,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=259",
+      "verified_utc": "2026-10-26T17:35:26.258615+00:00"
+    },
+    "4": {
+      "sha256": "a8ef5b3fe87d3c5205799ef53c6f56fac4008693aba6840cf719c9e1e5af0de4",
+      "bytes": 82368632,
+      "etag": "\"403894cc833bb81622fff156c729317a\"",
+      "seconds": 5146.5665,
+      "bitrate": 128000,
+      "timing_sha256": "2fc2ebc124de3066981ca85e6d5a1a50e2a072dd3d639d0c76b2a50aca202dd0",
+      "timing_bytes": 44363,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9714285714285714,
+        "control": 0.3771428571428571,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=259",
+      "verified_utc": "2026-10-26T17:35:38.013638+00:00"
+    },
+    "5": {
+      "sha256": "f7c0f00afb4464cf14724cd9d2ed5430bdf748174c4e2f865b455feab04c981b",
+      "bytes": 93936291,
+      "etag": "\"56f06423254aa6093a9581a8ed566531\"",
+      "seconds": 3913.032,
+      "bitrate": 192000,
+      "timing_sha256": "3e47e0aa1f85261a413d6620f01438a5b1015cd6dbc1c7f7f49538a7a6825abb",
+      "timing_bytes": 30297,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9831932773109243,
+        "control": 0.3172268907563025,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=259",
+      "verified_utc": "2026-10-26T17:35:49.925593+00:00"
+    },
+    "6": {
+      "sha256": "cd091697b20ae7ad4fe5d937510e15ad69219a2fb8e5a27e9ccc864f173a323b",
+      "bytes": 68070640,
+      "etag": "\"f7f4bd511b0ed45ee080659a81dceb0a\"",
+      "seconds": 4252.943625,
+      "bitrate": 128000,
+      "timing_sha256": "f72e7fbdfa52d1abd1c23123efa88a1d90e193d7173c80e9bf9bc8e944c3be88",
+      "timing_bytes": 41508,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9817073170731707,
+        "control": 0.29115853658536583,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=259",
+      "verified_utc": "2026-10-26T17:35:59.675948+00:00"
+    },
+    "7": {
+      "sha256": "db604c716ee7a8bccecd89c392d7121f5e9e8bdc05c756cd72d211c1feb6ad47",
+      "bytes": 114659298,
+      "etag": "\"c5ef584b764cf446e07332aa0ad5e8b8\"",
+      "seconds": 4776.489792,
+      "bitrate": 192000,
+      "timing_sha256": "e460687b1e813aae1bea9adb7b5c9baf51400de981985f77316da1662caf95b4",
+      "timing_bytes": 51418,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.8731707317073171,
+        "control": 0.08170731707317073,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=259",
+      "verified_utc": "2026-10-26T17:36:13.988866+00:00"
+    },
+    "8": {
+      "sha256": "2e11cb720d0ebb9ead2ecfffa29e09e163ed068351465a53171b0b8d5c3d1cc4",
+      "bytes": 20745141,
+      "etag": "\"9fa4a43f43e63bc17f0384e22457243d\"",
+      "seconds": 1726.798333,
+      "bitrate": 96000,
+      "timing_sha256": "0bbc2ff97ff9d5a21e9c15e1d9bd0d37ddc5e2a39c9b1870fed8fc8db9c69ee7",
+      "timing_bytes": 19054,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5878378378378378,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=259",
+      "verified_utc": "2026-10-26T17:36:17.504734+00:00"
+    },
+    "9": {
+      "sha256": "b2cf0369fd6067ae242e2f48a5111dcc04f17d990f01251014b6243655c01b44",
+      "bytes": 84551783,
+      "etag": "\"125062df50ae396182c980cac8ec4be4\"",
+      "seconds": 3522.011422,
+      "bitrate": 192000,
+      "timing_sha256": "2e07fd928369d014f20708fdf23234127bd1898d227c00dc51580b623c7e1552",
+      "timing_bytes": 32559,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.9921875,
+        "control": 0.24609375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=259",
+      "verified_utc": "2026-10-26T17:36:28.246934+00:00"
+    },
+    "10": {
+      "sha256": "f415cff2a233e6352884c40dd6fb43e457c34e4e6f20afd5111b935be7a9deb0",
+      "bytes": 50896475,
+      "etag": "\"58ceac00e43064392c23dc70a4605ea7\"",
+      "seconds": 2543.647356,
+      "bitrate": 160000,
+      "timing_sha256": "8ec000b1cfd5722d1cb585bfff68689e6503a43451cbb567d77844285d097ad5",
+      "timing_bytes": 27267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9907407407407407,
+        "control": 0.26851851851851855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=259",
+      "verified_utc": "2026-10-26T17:36:35.428988+00:00"
+    },
+    "11": {
+      "sha256": "9fa53b5f23168abf841c77b2163aff9f583305af99a0063c0c320f6725c6f521",
+      "bytes": 53558833,
+      "etag": "\"49b758df744a3a4bee35c5ce84e4933e\"",
+      "seconds": 2676.767356,
+      "bitrate": 160000,
+      "timing_sha256": "71ba89c25b6131e93b3a80fe13b20c955a3ee5dec0a455ec651418a8efdfdc4f",
+      "timing_bytes": 30705,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.26639344262295084,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=259",
+      "verified_utc": "2026-10-26T17:36:42.949959+00:00"
+    },
+    "12": {
+      "sha256": "6bbc3919ee4b19375565352900dc86542b926c26359395d2ce485eaef27dd8b8",
+      "bytes": 29576181,
+      "etag": "\"f90515d4e304018b601de5638db05eed\"",
+      "seconds": 2462.72,
+      "bitrate": 96000,
+      "timing_sha256": "a337bd7484bfe529f6483c3d522afb255dfa6c06d52f9ba2e7fcfeed3d71a970",
+      "timing_bytes": 27796,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9727272727272728,
+        "control": 0.16363636363636364,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=259",
+      "verified_utc": "2026-10-26T17:36:47.620037+00:00"
+    },
+    "13": {
+      "sha256": "db191e5a5c622963567b773fb607542378dc90561a86d98949f119e8cc468523",
+      "bytes": 15073215,
+      "etag": "\"f8722b5a13bd83863196d093fae18178\"",
+      "seconds": 1254.138756,
+      "bitrate": 96000,
+      "timing_sha256": "8abd302ee6ce60829f8a64e6e8b3b773178fa9e39092ac766ebe15bf0b51a4fd",
+      "timing_bytes": 10751,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.42857142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=259",
+      "verified_utc": "2026-10-26T17:36:50.416031+00:00"
+    },
+    "14": {
+      "sha256": "b6c24e40a7c87bb659f23cc736bfb3f51fa06a3162ca8aa6b807575850a40d1d",
+      "bytes": 16349036,
+      "etag": "\"e284f8c74032fdd5e19905ef00e7b440\"",
+      "seconds": 1360.457167,
+      "bitrate": 96000,
+      "timing_sha256": "74df9c25afadced35a9e2ebf76a5756e21b4d119b7b8fcc3ffb8d99f3195e67c",
+      "timing_bytes": 13173,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9019607843137255,
+        "control": 0.3284313725490196,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=259",
+      "verified_utc": "2026-10-26T17:36:53.372179+00:00"
+    },
+    "15": {
+      "sha256": "6f53ebde9d0e2a7c7d76c9ede62b44702c63e7202032b1a092a0aee8dd66c3c1",
+      "bytes": 16408377,
+      "etag": "\"dafff8fefbb2598a8ad84e9caf824c21\"",
+      "seconds": 1024.052189,
+      "bitrate": 128000,
+      "timing_sha256": "f1eff0fbbc36f9fba41add657da92cb946b947f4879fdecb05437c69477e4923",
+      "timing_bytes": 24002,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.8775510204081632,
+        "control": 0.24489795918367346,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=259",
+      "verified_utc": "2026-10-26T17:36:56.569321+00:00"
+    },
+    "16": {
+      "sha256": "ff2c49e2ac3d309e69ca0c237c1e3572c3564bbb20bc104890ce58acc5e32f20",
+      "bytes": 53167009,
+      "etag": "\"b24c5804c9a65fbd506448c715547470\"",
+      "seconds": 2657.1755,
+      "bitrate": 160000,
+      "timing_sha256": "9200157385052b3c11e1ea8937b27483a70bddae91bd1732f301b3e91bb31560",
+      "timing_bytes": 31864,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9212598425196851,
+        "control": 0.24212598425196852,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=259",
+      "verified_utc": "2026-10-26T17:37:04.047203+00:00"
+    },
+    "17": {
+      "sha256": "fc6e9cbfbeb19b8f4f37fd12e2287d00f028a859a6994d7c27a7962012c4319a",
+      "bytes": 43936916,
+      "etag": "\"d3c9825c21143957134f416da0c7f669\"",
+      "seconds": 2195.6702,
+      "bitrate": 160000,
+      "timing_sha256": "7a27e3ecd7d4b2c0b8bff773a0588e9df2047ee569c9e54ec183719f738c0443",
+      "timing_bytes": 27986,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9727272727272728,
+        "control": 0.17272727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=259",
+      "verified_utc": "2026-10-26T17:37:10.316548+00:00"
+    },
+    "18": {
+      "sha256": "dd526753d5aa70a3d1763e86baa6cfc20c96b0b9d88f9f41a65172068b63c2a5",
+      "bytes": 31667236,
+      "etag": "\"6cb6e8042dda0037ca4e256ebb95e194\"",
+      "seconds": 1977.730567,
+      "bitrate": 128000,
+      "timing_sha256": "507d68cc732b5696f73cbe8eb44461c90808cef6f8388783ea244a74330a3d00",
+      "timing_bytes": 27542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.6032110091743119,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=259",
+      "verified_utc": "2026-10-26T17:37:15.646856+00:00"
+    },
+    "19": {
+      "sha256": "ff373edc87cd55d65bddbd0f87594e6c8a0259275fba4175c5e5ae4efc4ecb09",
+      "bytes": 27230059,
+      "etag": "\"e4bc11e84b69c494f171b5e25464e428\"",
+      "seconds": 1360.326556,
+      "bitrate": 160000,
+      "timing_sha256": "1a10bee918eb7654ba3662b902d2c9642a42f36e3d00d4de0f22b11eb7791b30",
+      "timing_bytes": 24458,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.979381443298969,
+        "control": 0.6108247422680413,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=259",
+      "verified_utc": "2026-10-26T17:37:19.968412+00:00"
+    },
+    "20": {
+      "sha256": "fdf76b901fb27d7d4cf14181fe69fa43933e34662c4cfcd5c47b214c26415606",
+      "bytes": 44663407,
+      "etag": "\"e2d0446c0dc194b12f81f4ffefc220be\"",
+      "seconds": 1859.996711,
+      "bitrate": 192000,
+      "timing_sha256": "c27bd5f0cb0aa360dca4d7f45b5d785a08915587e6dc382d21125c42e39ab9e1",
+      "timing_bytes": 33324,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.8805970149253731,
+        "control": 0.21828358208955223,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=259",
+      "verified_utc": "2026-10-26T17:37:26.456967+00:00"
+    },
+    "21": {
+      "sha256": "f1d109db2b0129408f488efd3f8baa19236e4a7d8cc7fcb3ee8073293da777a6",
+      "bytes": 46055911,
+      "etag": "\"4371511826f1fc04c3d770bc00288608\"",
+      "seconds": 1918.014667,
+      "bitrate": 192000,
+      "timing_sha256": "f27cd103f91bcfc0735c2297858c293fd1ee1a0829167119a28b95f17244c8b2",
+      "timing_bytes": 27836,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.963963963963964,
+        "control": 0.27477477477477474,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=259",
+      "verified_utc": "2026-10-26T17:37:32.849690+00:00"
+    },
+    "22": {
+      "sha256": "11e2355680ad422084f229bf8470a424474d159763a66817b0877857db2e77e8",
+      "bytes": 27370190,
+      "etag": "\"77f4f5ff02de69e78481a45db9e57034\"",
+      "seconds": 1709.165689,
+      "bitrate": 128000,
+      "timing_sha256": "62058b60fe13a924b0ecbc2d2394a689d711d79fba3a647ffbd36135cbf0aef4",
+      "timing_bytes": 19480,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.40584415584415584,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=259",
+      "verified_utc": "2026-10-26T17:37:37.400615+00:00"
+    },
+    "23": {
+      "sha256": "461b7a17047574a8b4e1c0524570bbe0b6375343725452ee5adb563be9d96c2f",
+      "bytes": 40059978,
+      "etag": "\"488dd6482acf43db2a8faabf6831e64a\"",
+      "seconds": 1668.179589,
+      "bitrate": 192000,
+      "timing_sha256": "32506970328b8918e4a43ff64d070a710c44b1c8c8c45e1fc0a31b9cc7f6c6d5",
+      "timing_bytes": 28858,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9487179487179487,
+        "control": 0.1794871794871795,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=259",
+      "verified_utc": "2026-10-26T17:37:43.453115+00:00"
+    },
+    "24": {
+      "sha256": "aefae7b2097085c5579de89627aaec88df23d68597b58f18452e7710ccd0fc25",
+      "bytes": 46463612,
+      "etag": "\"66ed9ec95bf21504565f43ec6c4842e1\"",
+      "seconds": 1934.994256,
+      "bitrate": 192000,
+      "timing_sha256": "fbefe15f4cd456cb464873b5ea831d779bbc00b507de693c51e9b226993b8064",
+      "timing_bytes": 16005,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.2103174603174603,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=259",
+      "verified_utc": "2026-10-26T17:37:49.941542+00:00"
+    },
+    "25": {
+      "sha256": "1f35501e0d4cd3b3489f997c779f5859bd0f2fc8e233df0718dc4318b6661eea",
+      "bytes": 34387905,
+      "etag": "\"8438b0fa9dfdff6b0256435b68876b08\"",
+      "seconds": 1431.849792,
+      "bitrate": 192000,
+      "timing_sha256": "bc19bee48119d1d7c6e547ccea2c429d8fb0c7a17fc463c01208d27024c08b4b",
+      "timing_bytes": 19276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9736842105263158,
+        "control": 0.2598684210526316,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=259",
+      "verified_utc": "2026-10-26T17:37:55.049815+00:00"
+    },
+    "26": {
+      "sha256": "3c9753eb00c88e099f41e7b27ae235e4e9fd849a8f198d3253bf727a4a59bee1",
+      "bytes": 23175464,
+      "etag": "\"4b902ae15e1eb13f812848efd4fd73a6\"",
+      "seconds": 1929.325756,
+      "bitrate": 96000,
+      "timing_sha256": "04571545ecdab0d534485f74d2aef85caebc049b53f83c206962e4c3ed040b42",
+      "timing_bytes": 54534,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9292035398230089,
+        "control": 0.25995575221238937,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=259",
+      "verified_utc": "2026-10-26T17:37:59.154274+00:00"
+    },
+    "27": {
+      "sha256": "382b7ce96d7ef5aefb7b0bc9790416df274767b9b1d5fb792f2f8ad94544067c",
+      "bytes": 41387038,
+      "etag": "\"b199bca9b962328f8bff5d0077da927c\"",
+      "seconds": 1723.480792,
+      "bitrate": 192000,
+      "timing_sha256": "f3f8706a1d5b1fa3bcc3a824dfcec97ffc5eb6bc8f5c15260bf0e5032d28e0dd",
+      "timing_bytes": 23311,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9891304347826086,
+        "control": 0.2391304347826087,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=259",
+      "verified_utc": "2026-10-26T17:38:05.087917+00:00"
+    },
+    "28": {
+      "sha256": "4e6359176843c3c8b8d02b1ca1a7226e31c7bc09091013b1b4af0b43fdf1c60d",
+      "bytes": 41615180,
+      "etag": "\"af0e4439db05c7879de869ae4fc2450e\"",
+      "seconds": 2079.582056,
+      "bitrate": 160000,
+      "timing_sha256": "99d507ff9ef20b0192698b95f5383a7f0a41f41dd8f7730c53bf0499528a686f",
+      "timing_bytes": 22009,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.20402298850574713,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=259",
+      "verified_utc": "2026-10-26T17:38:11.237016+00:00"
+    },
+    "29": {
+      "sha256": "dc0b16d3bc40e492b24e3a1eb63a22a95a8cae7e024758ad5c26ae37618a875a",
+      "bytes": 17364372,
+      "etag": "\"00457e1d215d6251ab777fd54a3860f5\"",
+      "seconds": 1445.067756,
+      "bitrate": 96000,
+      "timing_sha256": "63dd2b0f021e3f86c6258612d5594172754c5e7c179b15d300ae68b9f12a9172",
+      "timing_bytes": 17123,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9852941176470589,
+        "control": 0.2610294117647059,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=259",
+      "verified_utc": "2026-10-26T17:38:14.312663+00:00"
+    },
+    "30": {
+      "sha256": "20fd336a887926277733c69f779cdb6f0c1c042b10b062922c6f15e6ce617d40",
+      "bytes": 18615997,
+      "etag": "\"1b97a2a05e6d37d49e2e48be213bae1b\"",
+      "seconds": 1162.031,
+      "bitrate": 128000,
+      "timing_sha256": "d7132465a7c4229db54bffa772ad53d27711519735e847999380e4cc6050ccec",
+      "timing_bytes": 14838,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.18329924021040328,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=259",
+      "verified_utc": "2026-10-26T17:38:17.690532+00:00"
+    },
+    "31": {
+      "sha256": "4fdba9bd5f2186b2b2ca62181c66c6282f83f4361531ee882655e150b428c77a",
+      "bytes": 17762137,
+      "etag": "\"0c2f50831f9514349c755929b9f8ef95\"",
+      "seconds": 739.108544,
+      "bitrate": 192000,
+      "timing_sha256": "edae54cb9a0b405301de7c9d41b9a29e9cfa72a0863994a77372cf959928dfb2",
+      "timing_bytes": 8480,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.20454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=259",
+      "verified_utc": "2026-10-26T17:38:20.673793+00:00"
+    },
+    "32": {
+      "sha256": "7218dd75be729e4bd75dd4cf3d6247a97dccff0367da0b192c4c1454262ead3e",
+      "bytes": 6574441,
+      "etag": "\"d71007128a8b945da063680c1909c9bb\"",
+      "seconds": 545.906922,
+      "bitrate": 96000,
+      "timing_sha256": "bb5cc7e76390e87fdeb309bf304adf8aac0053192bac65d448e3f71d6722a549",
+      "timing_bytes": 7319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5086206896551725,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=259",
+      "verified_utc": "2026-10-26T17:38:22.428988+00:00"
+    },
+    "33": {
+      "sha256": "96f87731f56af3d81688ca9a105969cb390682cd6c8fdeb44799ccf3de6efe86",
+      "bytes": 29130189,
+      "etag": "\"2060c5ffc4282e7b4e909fdc5b7ee8ec\"",
+      "seconds": 1819.167313,
+      "bitrate": 128000,
+      "timing_sha256": "1ac5e295431c5d9d3d421843f023538c4e2a79c78685aa5bf37990be7dfae527",
+      "timing_bytes": 18286,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.4583333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=259",
+      "verified_utc": "2026-10-26T17:38:27.280155+00:00"
+    },
+    "34": {
+      "sha256": "634b7d0c611aa1895984c3e576019693c479ebec8c9e580eb094e61aa8ff87fe",
+      "bytes": 29055492,
+      "etag": "\"069d72ce48c6ba2e7067816a75131643\"",
+      "seconds": 1451.598356,
+      "bitrate": 160000,
+      "timing_sha256": "50e8f181bdcdce88b9fdc4080f611f9698ae468b2058309043f39e8326e78d4e",
+      "timing_bytes": 13430,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9245283018867925,
+        "control": 0.2783018867924528,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=259",
+      "verified_utc": "2026-10-26T17:38:31.838379+00:00"
+    },
+    "35": {
+      "sha256": "fc49b600af14f19f390f5ad04763579f7c274714752a32fa46547cf73ba8ba3d",
+      "bytes": 16586016,
+      "etag": "\"dac90f1fffdb1206c6de6991fef0b196\"",
+      "seconds": 1035.154256,
+      "bitrate": 128000,
+      "timing_sha256": "96cc36256ce9b1e78ffb5e3508ba720d0a12c6e213aa5ea36c311cd2cfcfe097",
+      "timing_bytes": 11081,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.6193181818181819,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=259",
+      "verified_utc": "2026-10-26T17:38:35.050355+00:00"
+    },
+    "36": {
+      "sha256": "862ff51217869bfb48215b078c5260ae110428a3ed9d2c9dcdf9fe1a8689c8f0",
+      "bytes": 24555642,
+      "etag": "\"69d046af0660ffd56d7a1c1dc40de24b\"",
+      "seconds": 1226.6057,
+      "bitrate": 160000,
+      "timing_sha256": "48ba4ff9168f4beb98777f200dfe53bb1a74f6fbbf3b2498a4754c3c31937ac5",
+      "timing_bytes": 20621,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9512195121951219,
+        "control": 0.3445121951219512,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=259",
+      "verified_utc": "2026-10-26T17:38:39.130540+00:00"
+    },
+    "37": {
+      "sha256": "1d9233cbe51b2580a5c602b48cfabc5844d1c31cd6d393e84bfc944e08fa2209",
+      "bytes": 19831906,
+      "etag": "\"66424321be59d9a5bfa730120a9f7ffe\"",
+      "seconds": 1238.021189,
+      "bitrate": 128000,
+      "timing_sha256": "6a63278b7c77ec55ef550bd2ce81bf4a455fc809983a8c614ba301535825bdc0",
+      "timing_bytes": 43034,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9779005524861878,
+        "control": 0.7403314917127072,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=259",
+      "verified_utc": "2026-10-26T17:38:42.853612+00:00"
+    },
+    "38": {
+      "sha256": "218ce225cb29bae01d215923d53173bca1e779066d2698542f431ecc74cdce24",
+      "bytes": 16067740,
+      "etag": "\"67ffbedfc5fb4af7071e5bdc6be705a6\"",
+      "seconds": 1002.762438,
+      "bitrate": 128000,
+      "timing_sha256": "6cfdff440e91dea29e3cad659727fce1e37e170e440d890b2cda287f2465b90d",
+      "timing_bytes": 21352,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9425287356321839,
+        "control": 0.5977011494252873,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=259",
+      "verified_utc": "2026-10-26T17:38:45.995735+00:00"
+    },
+    "39": {
+      "sha256": "38b0d4d98f9654003cb6bfab7297abcf384df44c0bd6964289007bb23f57692c",
+      "bytes": 23100748,
+      "etag": "\"29aa9fed1cdafccf4757252fb4ce32ae\"",
+      "seconds": 1442.324878,
+      "bitrate": 128000,
+      "timing_sha256": "fcf6121857f729528a47993567f70a8ed83cd9b7554e64b578b93bdb10eb7f9b",
+      "timing_bytes": 18581,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.6722972972972974,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=259",
+      "verified_utc": "2026-10-26T17:38:50.429671+00:00"
+    },
+    "40": {
+      "sha256": "379aafe8146f078b9a96ab4235bbdde4a3c099c13672fa9987423d2138a285b6",
+      "bytes": 24521389,
+      "etag": "\"1c072b6a88a723105aad5a27a826b208\"",
+      "seconds": 1531.115067,
+      "bitrate": 128000,
+      "timing_sha256": "704e7c227005dcd19784d06b0e1d8a38186e5ead73ad85a4ea7621c2a433756b",
+      "timing_bytes": 21498,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.6718660355708548,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=259",
+      "verified_utc": "2026-10-26T17:38:54.557670+00:00"
+    },
+    "41": {
+      "sha256": "8b95b69da080ad343b141915aca95138923e45438b70a2c9a791b100d01d0b60",
+      "bytes": 16236611,
+      "etag": "\"a3b6a6a87ee3a7f0dd8b1507ada32083\"",
+      "seconds": 1013.315878,
+      "bitrate": 128000,
+      "timing_sha256": "a189f7d1725602c07f901e0eb759ff6204403b43aea800ccc186d32c4961c79f",
+      "timing_bytes": 13556,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9622641509433962,
+        "control": 0.5787373004354136,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=259",
+      "verified_utc": "2026-10-26T17:38:57.769555+00:00"
+    },
+    "42": {
+      "sha256": "7212cffcca1df6a56dc2f2c305ef2a9f7de1167c5c1753dda683521072ec7a15",
+      "bytes": 20177952,
+      "etag": "\"2409f7ed9bae135c51c67c4ce02bbd41\"",
+      "seconds": 1259.650567,
+      "bitrate": 128000,
+      "timing_sha256": "233f717e2c0850e1f88823a7ef118bbafb5537a529b2090cbb96530e7d83b9bf",
+      "timing_bytes": 13245,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9423076923076923,
+        "control": 0.20192307692307693,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=259",
+      "verified_utc": "2026-10-26T17:39:01.264876+00:00"
+    },
+    "43": {
+      "sha256": "26baebf45dfe4f9f3528abc5652caaea817bebb84a608d19e1e39b7deeec19fb",
+      "bytes": 22324144,
+      "etag": "\"718191b286c0a57e3d77a2f34a94ea53\"",
+      "seconds": 1393.789378,
+      "bitrate": 128000,
+      "timing_sha256": "b13213e4bb9b1208c7cd4b9e6fbcbba663b391090122ccb11a9ea4d81a18df3b",
+      "timing_bytes": 22292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9659090909090909,
+        "control": 0.23863636363636362,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=259",
+      "verified_utc": "2026-10-26T17:39:05.072516+00:00"
+    },
+    "44": {
+      "sha256": "9dbc57a13a5342b9d8202048c6c7929427c55c51a5bdcbb38b0430a03a382289",
+      "bytes": 7483497,
+      "etag": "\"c35980d342ed8c0261e87b9b0a7788d1\"",
+      "seconds": 621.662089,
+      "bitrate": 96000,
+      "timing_sha256": "ca1abfec1013ab607f14bafc5cb7ae9a0e391f072f1b3170cc9b04f85565158b",
+      "timing_bytes": 14247,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9827586206896551,
+        "control": 0.20689655172413793,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=259",
+      "verified_utc": "2026-10-26T17:39:06.871626+00:00"
+    },
+    "45": {
+      "sha256": "1c8da4f9ccf2f5fa211162871ad014ca6654b847dcce906b4d6e885ac590d6e4",
+      "bytes": 15389780,
+      "etag": "\"6dec598539e4adb4c0c7877aaca4eeda\"",
+      "seconds": 768.313456,
+      "bitrate": 160000,
+      "timing_sha256": "ea4cffbba1fe490d7a2c817408772f9e65d42a36e0241fa638e833ddb6923846",
+      "timing_bytes": 9141,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9166666666666666,
+        "control": 0.09027777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=259",
+      "verified_utc": "2026-10-26T17:39:09.610712+00:00"
+    },
+    "46": {
+      "sha256": "8245bc4c2cc97ad66715b56d216492c3f2538124151a3f06c23be3dcc4e44fb9",
+      "bytes": 11489021,
+      "etag": "\"85ac39cd6495c4e9cadac088b566f047\"",
+      "seconds": 955.454667,
+      "bitrate": 96000,
+      "timing_sha256": "efdb43fb871a7954220b38ded3513cc44bc4829e09e0a9b5c2975b08e93e1387",
+      "timing_bytes": 8686,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.5808823529411765,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=259",
+      "verified_utc": "2026-10-26T17:39:11.930583+00:00"
+    },
+    "47": {
+      "sha256": "40321d27fcbba9ee6e076d9d2e399a32f380cf651542d00472e3e4ce19b00115",
+      "bytes": 17960216,
+      "etag": "\"6037f2d8a533548b37112965aae661e4\"",
+      "seconds": 747.363256,
+      "bitrate": 192000,
+      "timing_sha256": "e8b04a06155dad9aa68001e400c8445b6c89587b5abb75d9585db5f2c2a23dab",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.5202702702702703,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=259",
+      "verified_utc": "2026-10-26T17:39:14.837412+00:00"
+    },
+    "48": {
+      "sha256": "c98d7be74e14923a77187fd960ce7d9e421d453015ed9cb86d25b9a08412d16e",
+      "bytes": 12062028,
+      "etag": "\"746bd70edc27ee47ce44d2b0ca1796e5\"",
+      "seconds": 752.404878,
+      "bitrate": 128000,
+      "timing_sha256": "705ed1495006e64bfa15247bc8cf8f33f94d79f94d33b2b8f98cf35ac97b4e3f",
+      "timing_bytes": 7255,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5178571428571428,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=259",
+      "verified_utc": "2026-10-26T17:39:17.345412+00:00"
+    },
+    "49": {
+      "sha256": "8dda104fc4d3888370777cf77e1377e1b56b6f3e9d36cffd71c0227547e8d8c3",
+      "bytes": 8810266,
+      "etag": "\"a5a4e8ebda3f517acf85ac55a9ce4774\"",
+      "seconds": 549.172189,
+      "bitrate": 128000,
+      "timing_sha256": "92b675782d9f8b9a134e700371e9829ca9e7ed7a4f2e533a7a9c7169f0b78209",
+      "timing_bytes": 4486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=259",
+      "verified_utc": "2026-10-26T17:39:19.488801+00:00"
+    },
+    "50": {
+      "sha256": "a92a7a2b7353b74dddfb167cca7c9f987a99e39f334e4bbf47ffe24da7c7d379",
+      "bytes": 6752475,
+      "etag": "\"9e1bb14ce62bc3a44e417b6df0eb30db\"",
+      "seconds": 560.7445,
+      "bitrate": 96000,
+      "timing_sha256": "3bdc5e520c0ae5684dbb91633f34b8367e9a8907a2480f41892782e6b58c8b7c",
+      "timing_bytes": 11007,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6477272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=259",
+      "verified_utc": "2026-10-26T17:39:21.348597+00:00"
+    },
+    "51": {
+      "sha256": "abfed159d61223784ba2d4c663822b1653551e3001cce28b860bb02f54ec9390",
+      "bytes": 7293553,
+      "etag": "\"63cc51b474cc721043c118acd1498618\"",
+      "seconds": 605.831833,
+      "bitrate": 96000,
+      "timing_sha256": "43587c1e92ecd138567af2cccdf3f4f0f0fceafd4055fef5314d592576d196e2",
+      "timing_bytes": 14180,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.5847457627118644,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=259",
+      "verified_utc": "2026-10-26T17:39:23.394673+00:00"
+    },
+    "52": {
+      "sha256": "200a1c804692154f6810fa051a6b7a92d72f1b6ea712f56548ddeb2a0aabdbc0",
+      "bytes": 7877836,
+      "etag": "\"22b97c68da012fd6c7dc07dcb0a13e88\"",
+      "seconds": 490.893067,
+      "bitrate": 128000,
+      "timing_sha256": "f00ed952d877e2a661283a003667e96044dd5c0651daf76f2a303431e179d2bf",
+      "timing_bytes": 11771,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.875,
+        "control": 0.30031028368794327,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=259",
+      "verified_utc": "2026-10-26T17:39:25.357523+00:00"
+    },
+    "53": {
+      "sha256": "fc0a1464eb8e11803394ed2a4ebeeb1bddf60fdb9858de96666011e86ee28bb8",
+      "bytes": 5996079,
+      "etag": "\"d5c8729dc7734dea563e5d9c75684757\"",
+      "seconds": 497.711,
+      "bitrate": 96000,
+      "timing_sha256": "db6134cf193a02f14d4277f7d934e52eea24e8ee7852f79a8075debae05fd29c",
+      "timing_bytes": 14472,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.7377049180327869,
+        "control": 0.3139263221265166,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=259",
+      "verified_utc": "2026-10-26T17:39:26.998728+00:00"
+    },
+    "54": {
+      "sha256": "1b653467eb15566a6846d200942c493e3650e0ffab65704cc12ce56dd1c5b598",
+      "bytes": 9747879,
+      "etag": "\"210eb7ab9d8099ac8126ed9606527202\"",
+      "seconds": 486.217156,
+      "bitrate": 160000,
+      "timing_sha256": "abf085cc64e40c487da06e4048a8058bd4a8635719618014552683af07657295",
+      "timing_bytes": 13140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.4305555555555556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=259",
+      "verified_utc": "2026-10-26T17:39:29.147486+00:00"
+    },
+    "55": {
+      "sha256": "b6c02c1c1c2d46a7a7624f19501cd9d21d915e4f7f2de8091ef9fa3700321afe",
+      "bytes": 9981020,
+      "etag": "\"092233aa6e7ffc64bec443fa6f5deaf2\"",
+      "seconds": 622.341189,
+      "bitrate": 128000,
+      "timing_sha256": "501aece141edc8cc6fa584120a9587467a60537f3f4d8e61a11568d54e67ba0e",
+      "timing_bytes": 18281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.948051948051948,
+        "control": 0.33116883116883117,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=259",
+      "verified_utc": "2026-10-26T17:39:31.399329+00:00"
+    },
+    "56": {
+      "sha256": "6f366295664f3c293a0fb8babd2c1b89f4269dccdf3000d4f27f2e7303091ca1",
+      "bytes": 8033952,
+      "etag": "\"7ee410721cc04b3b819eb5e00a58d9a4\"",
+      "seconds": 667.533089,
+      "bitrate": 96000,
+      "timing_sha256": "24ef318f9d31814eb741618fb9c000f240b4339046988e08e51377b17072a6ec",
+      "timing_bytes": 22476,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9263157894736842,
+        "control": 0.2789708485352021,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=259",
+      "verified_utc": "2026-10-26T17:39:33.292928+00:00"
+    },
+    "57": {
+      "sha256": "7cda370b1735569f9fe1ccbf42918de4d9090b9cc6f8eeca535d19339426e791",
+      "bytes": 8484716,
+      "etag": "\"a8ba0cbd591f8a475c6d6257808a6184\"",
+      "seconds": 705.097167,
+      "bitrate": 96000,
+      "timing_sha256": "459ebe2bb8843fb9ded45707d10ee375f7dc1e6434154ef57845416281c41d4c",
+      "timing_bytes": 7260,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.640542328042328,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=259",
+      "verified_utc": "2026-10-26T17:39:35.339126+00:00"
+    },
+    "58": {
+      "sha256": "2e431036b81410ce6af834cb0a513bd07d3e02ee9c29e5346303973eedd0f1ab",
+      "bytes": 11050991,
+      "etag": "\"03114bcd734548981603355018b0c0cf\"",
+      "seconds": 689.214689,
+      "bitrate": 128000,
+      "timing_sha256": "9fa118c1117ce7003f7541121f7ff40a5ae0533ebdbd3a21d90b2e301a3c1215",
+      "timing_bytes": 5592,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.369047619047619,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=259",
+      "verified_utc": "2026-10-26T17:39:37.693986+00:00"
+    },
+    "59": {
+      "sha256": "d1f2461851578210209f965645fa4c62ce84b59d22c7cc5fe6996708814d4b0a",
+      "bytes": 11722218,
+      "etag": "\"cbb253d9355b8f9b279a6c662c0b0109\"",
+      "seconds": 731.167313,
+      "bitrate": 128000,
+      "timing_sha256": "7261fec692eb4dd9aa803503c9fd2a9d0acbe78e43f3da32fcb09fee3c055cfa",
+      "timing_bytes": 6011,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.2608695652173913,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=259",
+      "verified_utc": "2026-10-26T17:39:40.198180+00:00"
+    },
+    "60": {
+      "sha256": "81df269857bf98519d8e6e30173645986f8c301220b6bc85387254050234cc31",
+      "bytes": 6652799,
+      "etag": "\"b85a215711d5629d399787b8d0f12c54\"",
+      "seconds": 554.370583,
+      "bitrate": 96000,
+      "timing_sha256": "95d2c4197180238c4fc7edb35e5622b8f460dba160d704983209ab28cf9ce821",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.10416666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=259",
+      "verified_utc": "2026-10-26T17:39:41.922540+00:00"
+    },
+    "61": {
+      "sha256": "d3d1da1cba9306e82054ab73b89bd5ecbba6daeebfee327a316c232375fd2ae0",
+      "bytes": 5271427,
+      "etag": "\"611e1bccc20d52a55832dc1714258b02\"",
+      "seconds": 327.993438,
+      "bitrate": 128000,
+      "timing_sha256": "97af313abdc14da42da88a76c6075806cc546fb2c2e7a1e73e00824c7661cff0",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=259",
+      "verified_utc": "2026-10-26T17:39:43.461318+00:00"
+    },
+    "62": {
+      "sha256": "61915c336ece44f929090cdfe379ff1bf6b3e03c3cf64f669126abc745707d64",
+      "bytes": 4063961,
+      "etag": "\"e8d2d85e99107269c2dd8105dacb59a4\"",
+      "seconds": 252.525689,
+      "bitrate": 128000,
+      "timing_sha256": "4ddbccae283ab6d0d8fb1d1a18e75787c8d75618ea64778433ba3aa0f03272c0",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.17500000000000002,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=259",
+      "verified_utc": "2026-10-26T17:39:44.874484+00:00"
+    },
+    "63": {
+      "sha256": "195ccd95fa06211bc289893f077661ec89aa9585d7223819f24e319dce599dd1",
+      "bytes": 4664991,
+      "etag": "\"64f1e2a28281ab81c653609fefe22c76\"",
+      "seconds": 290.089756,
+      "bitrate": 128000,
+      "timing_sha256": "bdb207c381be8e90931fb80a915b4025e5f21f14cb9caa5785b38804e4e994da",
+      "timing_bytes": 2731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=259",
+      "verified_utc": "2026-10-26T17:39:46.298175+00:00"
+    },
+    "64": {
+      "sha256": "74bbf7040900c45db9ce3a6f23a9192991a78e612443b444eae2d755141f8a91",
+      "bytes": 6313838,
+      "etag": "\"d67600a30af7572d364715f631e4a6e3\"",
+      "seconds": 393.142813,
+      "bitrate": 128000,
+      "timing_sha256": "49bde28b41182a44a9e51c1a356293a2df3c85be6b8e8fc03297e343e947bb3c",
+      "timing_bytes": 4492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.36764705882352944,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=259",
+      "verified_utc": "2026-10-26T17:39:48.018237+00:00"
+    },
+    "65": {
+      "sha256": "cd47f435bfa892dd496b1ad52cfd1ff6a8c79eeafcd667dae0a69026829d4c28",
+      "bytes": 7000115,
+      "etag": "\"4702e247ed1038b0b62fe581fb5eb622\"",
+      "seconds": 436.035878,
+      "bitrate": 128000,
+      "timing_sha256": "fefcee3e73abc9f9742160b5568d6db65c19d38feeef88dd0fa9b7fe412c516d",
+      "timing_bytes": 2993,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.38636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=259",
+      "verified_utc": "2026-10-26T17:39:49.805218+00:00"
+    },
+    "66": {
+      "sha256": "ff1b0bf0a0125e8921a4fc3ccb756471a14963746222866bf8f2dec3a469fb44",
+      "bytes": 7000122,
+      "etag": "\"cb9c866642e1d68df98fb35625b46b64\"",
+      "seconds": 436.035878,
+      "bitrate": 128000,
+      "timing_sha256": "007ce7198b9411a9d90c2e03234535427bbf7e55ab694958f137eb5437afd192",
+      "timing_bytes": 2987,
+      "timing_rejected": "Last timing does not fit recording length: gap=35.776s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=259",
+      "verified_utc": "2026-10-26T17:39:51.580116+00:00"
+    },
+    "67": {
+      "sha256": "4caa5409ae004b023e153f133c7cfb5e5f31149b632b933f57ae178d52d1cb3e",
+      "bytes": 6344971,
+      "etag": "\"f935afdd24ef5b6ae80b7102f72d0f24\"",
+      "seconds": 526.785333,
+      "bitrate": 96000,
+      "timing_sha256": "58ec3a43cbdf9e7f8dbdcc31a9cd23295b5b0d1cfe4c013be0af35c1a005a613",
+      "timing_bytes": 7294,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5258620689655172,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=259",
+      "verified_utc": "2026-10-26T17:39:53.297452+00:00"
+    },
+    "68": {
+      "sha256": "a17d58822ccad6c650dd014aeb212beeb97c12e569b4eaa35fdb631420a1dee9",
+      "bytes": 11474571,
+      "etag": "\"405964d5b6d45f0b422c3cc2e6ccc56c\"",
+      "seconds": 477.1265,
+      "bitrate": 192000,
+      "timing_sha256": "72c45ba1b927db10cce127646a346e7a3375f1cb6cb75f2c78bc38e2752e114c",
+      "timing_bytes": 12276,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.13725490196078433,
+        "control": 0.0392156862745098,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=259",
+      "verified_utc": "2026-10-26T17:39:55.458478+00:00"
+    },
+    "69": {
+      "sha256": "70228518f97e266f9b93cef97ba21994cb22e3b9b23d3c50c45894cacd9dfa8d",
+      "bytes": 9438077,
+      "etag": "\"14947ecf4839d37695ca867b5e72b3b1\"",
+      "seconds": 470.726556,
+      "bitrate": 160000,
+      "timing_sha256": "fc33bc509eac2d18bcd4d63d19f2b009515a9efa13438b532efdf903b15e3c8a",
+      "timing_bytes": 12082,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.6813725490196079,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=259",
+      "verified_utc": "2026-10-26T17:39:57.551637+00:00"
+    },
+    "70": {
+      "sha256": "e5bce38d4e8409ae6d41d5271b54081c1cf2edd2cae2dfd5697325585875f6b1",
+      "bytes": 5698613,
+      "etag": "\"071bd01c2aeedab0e731a8f482e6d62e\"",
+      "seconds": 354.690567,
+      "bitrate": 128000,
+      "timing_sha256": "e3b46dc8201d043084b42b09813eec314a81e9dc71db7e5d38e56bba84b4c0fa",
+      "timing_bytes": 10313,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.627906976744186,
+        "control": 0.12209302325581395,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=259",
+      "verified_utc": "2026-10-26T17:39:59.177080+00:00"
+    },
+    "71": {
+      "sha256": "98c3141f7c8622bcd12478974668e4365fe867be00a934916b3c35f8f332144b",
+      "bytes": 4809997,
+      "etag": "\"49bfd1ff441e57ca5ac45827d6402984\"",
+      "seconds": 299.154256,
+      "bitrate": 128000,
+      "timing_sha256": "f045f2902fb48b2e32660074610a81b99c33c215697f7ab10c737a3721f90151",
+      "timing_bytes": 6825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.6296296296296297,
+        "control": 0.07407407407407407,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=259",
+      "verified_utc": "2026-10-26T17:40:00.647179+00:00"
+    },
+    "72": {
+      "sha256": "deb375a73d56e29e2b07d476a4a54b695c49ff005e11fb6fddaab4d6dc9e7450",
+      "bytes": 3891444,
+      "etag": "\"573f8badca6e6a06a6464d001d388d38\"",
+      "seconds": 322.324922,
+      "bitrate": 96000,
+      "timing_sha256": "b114ea0538b9f97bc8ba291986332b40b104cb05cdb1ae31aac4fd7299b4edc7",
+      "timing_bytes": 7090,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5555555555555556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=259",
+      "verified_utc": "2026-10-26T17:40:02.049249+00:00"
+    },
+    "73": {
+      "sha256": "8aba2e485010b286318f2acb921b36a3f618f80718afd20f5d94ea6cd107cee8",
+      "bytes": 3401833,
+      "etag": "\"c04c0a9a62387685c05e4576e57991e8\"",
+      "seconds": 281.521667,
+      "bitrate": 96000,
+      "timing_sha256": "ef56511fc2f5d95877c16a95d1314dda18dfe9e2bec3d7109ae7786128983966",
+      "timing_bytes": 4764,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.5789473684210527,
+        "control": 0.06725146198830409,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=259",
+      "verified_utc": "2026-10-26T17:40:03.416299+00:00"
+    },
+    "74": {
+      "sha256": "f9b40ef4ed35036d071179c2659631070dfb06da52420994485af230f6ac0959",
+      "bytes": 4344741,
+      "etag": "\"fdcebd7971eb4b88fa18d4a4d47a87cf\"",
+      "seconds": 360.098,
+      "bitrate": 96000,
+      "timing_sha256": "70bbd222dc82de35e22d082f3f50b3cfcbf54b90cbecab66baef5350d7de2462",
+      "timing_bytes": 12730,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9814814814814815,
+        "control": 0.7074828473413379,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=259",
+      "verified_utc": "2026-10-26T17:40:04.884675+00:00"
+    },
+    "75": {
+      "sha256": "49d9791cf27fa0b1a9e0348b82c1b1af208080c2942c6f7276281e969b0dc0d3",
+      "bytes": 2923781,
+      "etag": "\"77e3f2935ab98e857a108ef56e80f609\"",
+      "seconds": 241.684922,
+      "bitrate": 96000,
+      "timing_sha256": "5df26a330434428056ba0792ef3af23d3d4afd25da2c2743d7406b7126529989",
+      "timing_bytes": 9284,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9487179487179487,
+        "control": 0.42948717948717946,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=259",
+      "verified_utc": "2026-10-26T17:40:06.193586+00:00"
+    },
+    "76": {
+      "sha256": "6538a948959d2b88e0b91f9a7197fe070fad3823007fd0898fc3aa9544dd5cc4",
+      "bytes": 5110164,
+      "etag": "\"b33edbf70fa9b4a4dc41530fa0f6dca6\"",
+      "seconds": 317.910189,
+      "bitrate": 128000,
+      "timing_sha256": "dc9cf6a7767dd5782061a17771d18438281bb1dc9e0fcf6bbe98b4dcc5adc3fa",
+      "timing_bytes": 7438,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.2583333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=259",
+      "verified_utc": "2026-10-26T17:40:07.733787+00:00"
+    },
+    "77": {
+      "sha256": "e47652ff81caf71460d74723b9e78b55febb7fbd886114d6a9623f9db191ae17",
+      "bytes": 6148745,
+      "etag": "\"59f14b434563b85c347ee53c1f37eb71\"",
+      "seconds": 306.2596,
+      "bitrate": 160000,
+      "timing_sha256": "e4060a85aea431457e9f99297c961c4e84176fa854ec3ef06f031834e1c990cc",
+      "timing_bytes": 11574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.6479591836734694,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=259",
+      "verified_utc": "2026-10-26T17:40:09.370918+00:00"
+    },
+    "78": {
+      "sha256": "528109e3a0277626dbbd5d0c6666f3abdb0c6b1f65871a86b247baecdad4bb62",
+      "bytes": 3673592,
+      "etag": "\"9de56c3b5aae4b9a5af44708f546fe7e\"",
+      "seconds": 304.169833,
+      "bitrate": 96000,
+      "timing_sha256": "572147deb1bc78223670194a62841c2735ab3b674cb4db3c5e3c6cf69f108f3e",
+      "timing_bytes": 9374,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9743589743589743,
+        "control": 0.5705128205128205,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=259",
+      "verified_utc": "2026-10-26T17:40:10.687872+00:00"
+    },
+    "79": {
+      "sha256": "8d86cc765f19a087a3fb51e439515dcbe0f3e73ce5027259e26ff47a8b6fa747",
+      "bytes": 3473297,
+      "etag": "\"b453d3e52e4296b29ed32dbd420df7fc\"",
+      "seconds": 287.477589,
+      "bitrate": 96000,
+      "timing_sha256": "ec42ad44d06f035950d78a63ce3fb63c3802a340b73a2bbe2e6252e788894191",
+      "timing_bytes": 10584,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.46035353535353535,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=259",
+      "verified_utc": "2026-10-26T17:40:12.037797+00:00"
+    },
+    "80": {
+      "sha256": "339fee8db88b670a6d78eafd7e631f9256feffab1c3481c6a9d0fbb472d64d71",
+      "bytes": 2842260,
+      "etag": "\"383ee1acaeed796adb2ab5e3ce6204f9\"",
+      "seconds": 234.893089,
+      "bitrate": 96000,
+      "timing_sha256": "a4f94844430a9058a2ce5818ac964c4da7ed6da224e1659670a42548a358d4fb",
+      "timing_bytes": 9580,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.5707317073170732,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=259",
+      "verified_utc": "2026-10-26T17:40:13.275481+00:00"
+    },
+    "81": {
+      "sha256": "3a126b8429e3040883e2341f9f6a564c76825865d9100c6f3e8c703f4e89e256",
+      "bytes": 2002505,
+      "etag": "\"04c600e8bc2afcf5bad689ec58cac85c\"",
+      "seconds": 164.911,
+      "bitrate": 96000,
+      "timing_sha256": "cdfc2eeb4953924b53453bc8f9bf413a4d641c7088d2cffeb97d80be7bdbc29f",
+      "timing_bytes": 6663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9285714285714286,
+        "control": 0.6137566137566137,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=259",
+      "verified_utc": "2026-10-26T17:40:14.427849+00:00"
+    },
+    "82": {
+      "sha256": "5247ca17c2af0cb9fca808f2e8bbf65967396c254c4aaf31e41badbd7bdfe4d6",
+      "bytes": 1706264,
+      "etag": "\"fbf477e2000b01d8e9f3e97af46ae2d3\"",
+      "seconds": 140.225333,
+      "bitrate": 96000,
+      "timing_sha256": "2367b74e30800126335b95126deef12e0cf390d5f1431a659996de60c06322be",
+      "timing_bytes": 4465,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.4861111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=259",
+      "verified_utc": "2026-10-26T17:40:15.559395+00:00"
+    },
+    "83": {
+      "sha256": "9515e6f89402511732967fc350aabebc6b19981707e48a56a643ac5533737a82",
+      "bytes": 3464527,
+      "etag": "\"fcfe57b0c59a7f0913935eb383109c83\"",
+      "seconds": 286.746089,
+      "bitrate": 96000,
+      "timing_sha256": "471d461cf8e972eb612139ab006a14d5a84c867ea0d947c12497869b932a0a09",
+      "timing_bytes": 8281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.5611344537815126,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=259",
+      "verified_utc": "2026-10-26T17:40:16.915304+00:00"
+    },
+    "84": {
+      "sha256": "9f8928184726a981f80ee823a6cc590757223a09ca12963419c44af70eca5727",
+      "bytes": 2004383,
+      "etag": "\"1d399253c0bc6a2aad8356d121b7cc63\"",
+      "seconds": 165.067756,
+      "bitrate": 96000,
+      "timing_sha256": "ab15faa416de493db971c065139a91ab771438bab2867bc160d78fdf3c97e318",
+      "timing_bytes": 5765,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9583333333333334,
+        "control": 0.6041666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=259",
+      "verified_utc": "2026-10-26T17:40:18.075968+00:00"
+    },
+    "85": {
+      "sha256": "cf20843ab6fb77175aeb31cce6243586b5e698a99aa246c97528ea79fe253768",
+      "bytes": 2114397,
+      "etag": "\"e251e215da85287b851caed5d93aef78\"",
+      "seconds": 174.236756,
+      "bitrate": 96000,
+      "timing_sha256": "e586da4ccef8692b17181c16b5a5f10f4f6b65a726ce7e60c893853ce1e72589",
+      "timing_bytes": 5172,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.9523809523809523,
+        "control": 0.4583333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=259",
+      "verified_utc": "2026-10-26T17:40:19.225148+00:00"
+    },
+    "86": {
+      "sha256": "9ad20a3f708c0965108d527858d01acd49de1453324d79e9d05c6a7e75544f98",
+      "bytes": 1366146,
+      "etag": "\"8eb34c481e2e38497adfc24a424d994d\"",
+      "seconds": 111.882422,
+      "bitrate": 96000,
+      "timing_sha256": "7d2ef4ab7b04ff453e107b81edea6c7b1c2d09b0fc17de5636674987c9b9f260",
+      "timing_bytes": 3852,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=259",
+      "verified_utc": "2026-10-26T17:40:20.275442+00:00"
+    },
+    "87": {
+      "sha256": "3fc20fc68f9fd36829413fe153eea7934c5142ae67affd4e93bbc9f587433133",
+      "bytes": 1297494,
+      "etag": "\"a0c6db0061c53b915eb11f7a40b3752d\"",
+      "seconds": 106.161667,
+      "bitrate": 96000,
+      "timing_sha256": "197730346e246b996a3576a1142914e27d7eb86c5146770c9cbf7c50798b9a10",
+      "timing_bytes": 4226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8333333333333334,
+        "control": 0.5383986928104575,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=259",
+      "verified_utc": "2026-10-26T17:40:21.349673+00:00"
+    },
+    "88": {
+      "sha256": "cca2da9d306f4ae41ff214460527f665bc9164b4b0c96f6192a75bd3335afe36",
+      "bytes": 1683070,
+      "etag": "\"9cf6a9702f9c8c68f00621d76da1e9fd\"",
+      "seconds": 138.292256,
+      "bitrate": 96000,
+      "timing_sha256": "cf987510a33e34692b8bfacf60fd11ac3982fa2ed88c32ef7d44ce56e72f8af1",
+      "timing_bytes": 5949,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.92,
+        "control": 0.5466666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=259",
+      "verified_utc": "2026-10-26T17:40:22.435667+00:00"
+    },
+    "89": {
+      "sha256": "3ce84b8b194f79f6f27b2b864af9a9e3753fe70fc61bb72e613607c0b9c98d52",
+      "bytes": 2704964,
+      "etag": "\"13481e20cd5ab9cf0ca1deed791271ea\"",
+      "seconds": 223.451422,
+      "bitrate": 96000,
+      "timing_sha256": "49d24a483cf781c7c9c15983cb0bca4ad742cb395dbd2938a0a499c65c800ee7",
+      "timing_bytes": 7041,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.896551724137931,
+        "control": 0.499692118226601,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=259",
+      "verified_utc": "2026-10-26T17:40:23.645390+00:00"
+    },
+    "90": {
+      "sha256": "8f3313a308756325413a4a3f52b7f7db7b4f0e067d7ee84a8375f032fc4bce5b",
+      "bytes": 1375228,
+      "etag": "\"dee5e1e49d0db665bcd072d0a5a2fff2\"",
+      "seconds": 112.64,
+      "bitrate": 96000,
+      "timing_sha256": "4f04da4b0c601b3bc508f41b8cdaf20f78cb8aca47f921dd3bb2a23ec74ef69b",
+      "timing_bytes": 4545,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.679093567251462,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=259",
+      "verified_utc": "2026-10-26T17:40:24.708265+00:00"
+    },
+    "91": {
+      "sha256": "ef05aa6960960911942b03567f59cb67e70fccf048418beda71e90c3cd5b9cea",
+      "bytes": 1119124,
+      "etag": "\"64379d8cbe6fc53a553ab87a2323ace4\"",
+      "seconds": 91.298,
+      "bitrate": 96000,
+      "timing_sha256": "6bbf8848028f06b47ac55f0600851ff2c4a3726f9e60022f42198a944c696b7e",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.9230769230769231,
+        "control": 0.6588827838827839,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=259",
+      "verified_utc": "2026-10-26T17:40:25.887635+00:00"
+    },
+    "92": {
+      "sha256": "c657ecc696d83548e0eb8dddb965d560564e9695da12ebe91766d3f4e622838b",
+      "bytes": 1342627,
+      "etag": "\"61c740631cc9f305bec5970dbc7a215b\"",
+      "seconds": 109.923256,
+      "bitrate": 96000,
+      "timing_sha256": "efb56c6ca4019c8c2a78c203af662fa37517d1dea3f9f50e22ba32c7a9a2e53f",
+      "timing_bytes": 4703,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.75,
+        "control": 0.5572368421052631,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=259",
+      "verified_utc": "2026-10-26T17:40:26.982481+00:00"
+    },
+    "93": {
+      "sha256": "7c5f61f35bee5d32d3f703ef0f8363fd355e9a85f3be8123ed0c45e965070797",
+      "bytes": 694377,
+      "etag": "\"ffd51a285dbb80510fc29b892efbc0c1\"",
+      "seconds": 55.902089,
+      "bitrate": 96000,
+      "timing_sha256": "cbbda23614e43c47ca61e11a61fc71c54abd48e0baa8f53eaa0e7b15b6635e8e",
+      "timing_bytes": 2487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6483134920634921,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=259",
+      "verified_utc": "2026-10-26T17:40:27.983418+00:00"
+    },
+    "94": {
+      "sha256": "35a9e2f57f13806dc14433bf9c97ba199b1bb489af16e326032e46dce59e1dcf",
+      "bytes": 554261,
+      "etag": "\"7f0ab04c869856857d5017259e0af296\"",
+      "seconds": 44.225333,
+      "bitrate": 96000,
+      "timing_sha256": "ba4756cf796a680ad75d145a99fed57036224fbffcbf109b084b0d85cd3cd2b1",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6726190476190477,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=259",
+      "verified_utc": "2026-10-26T17:40:28.910858+00:00"
+    },
+    "95": {
+      "sha256": "ec9f00afd6dfd05c69fbbd9d0f63f707cfb77a26b9b47d2c1ac10c59256113f7",
+      "bytes": 656440,
+      "etag": "\"f172d69897d9edddf795d8b2817afd8c\"",
+      "seconds": 52.741256,
+      "bitrate": 96000,
+      "timing_sha256": "29a03af48886e1e0175da8c451959d8c7c23a96f698b803b6787159069269466",
+      "timing_bytes": 1788,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6785714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=259",
+      "verified_utc": "2026-10-26T17:40:29.873085+00:00"
+    },
+    "96": {
+      "sha256": "c900d7521292008d7757fd5ab4683dc312d56d0690e6bc22be92a882e11cddd7",
+      "bytes": 1171786,
+      "etag": "\"240b93cc3e0b54cf4137dfa7f7d613df\"",
+      "seconds": 95.6865,
+      "bitrate": 96000,
+      "timing_sha256": "3fbda8c2e95b87e9723f411edf6563f3e739d5a790b33ee1471f8c9be0306eda",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.6650326797385622,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=259",
+      "verified_utc": "2026-10-26T17:40:30.873257+00:00"
+    },
+    "97": {
+      "sha256": "afaa42cf0ce2adde3d82d59380fc5aba9b221fe3d181ed7937de05358c0208f4",
+      "bytes": 584668,
+      "etag": "\"a34991ce8284bae10dd623de631db1a6\"",
+      "seconds": 46.759167,
+      "bitrate": 96000,
+      "timing_sha256": "8de675ec7fa112a7f1cfe77708b1dde1ee86a8910196c40a95c8808f57354381",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=259",
+      "verified_utc": "2026-10-26T17:40:31.916952+00:00"
+    },
+    "98": {
+      "sha256": "da1754e2ea3cc839edb3cbbdf9d905fcc1e58fe024edd010087b1857052f3945",
+      "bytes": 1482136,
+      "etag": "\"e1f801b080e2927d2e84a436c675b2c2\"",
+      "seconds": 121.547756,
+      "bitrate": 96000,
+      "timing_sha256": "6da7cc4e5b37279a601fe9411e5e1f737baba704ccdeaefecbc0a245b9783db8",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5714285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=259",
+      "verified_utc": "2026-10-26T17:40:32.999362+00:00"
+    },
+    "99": {
+      "sha256": "e582cd6bfc02f8218c18271030e4d681b2716906c63b290a34cd2fd9c679fd66",
+      "bytes": 770559,
+      "etag": "\"ec40ffa29f9b0d5e05f8bb31ba65cdd7\"",
+      "seconds": 62.249833,
+      "bitrate": 96000,
+      "timing_sha256": "6c9ce0403941f32b4545b501bcd3698056622a335b5034260e5bfc7ef72bb1b7",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5952380952380952,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=259",
+      "verified_utc": "2026-10-26T17:40:33.957214+00:00"
+    },
+    "100": {
+      "sha256": "5a8ded1bf0973203da045cbdd8415bd5173bf0628fa63be4f34a9824114f0d34",
+      "bytes": 989675,
+      "etag": "\"695b3b3febe9a2bdb90abe544845c252\"",
+      "seconds": 80.509422,
+      "bitrate": 96000,
+      "timing_sha256": "1d003a2a589a7ac1a322b995ff6520e2f39a7dd12b1212a183f586332781d66a",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.5416666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=259",
+      "verified_utc": "2026-10-26T17:40:35.031674+00:00"
+    },
+    "101": {
+      "sha256": "8d47190bd7f4feea8b787a08ca56c4216505c21cda82a074f63651d89d9271d6",
+      "bytes": 798773,
+      "etag": "\"8e3dcada43907ee29eb3b9d2d14ee249\"",
+      "seconds": 64.600833,
+      "bitrate": 96000,
+      "timing_sha256": "c4849c7cfe007fd206402a890f93361787eecd9af9c8a5bff75267cffbc9db0e",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.5666666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=259",
+      "verified_utc": "2026-10-26T17:40:36.041689+00:00"
+    },
+    "102": {
+      "sha256": "f5581dfcdcfda597baa53735c0ea44fa1511359c32bd24b37bf7ad382a312a74",
+      "bytes": 780902,
+      "etag": "\"079f391176a58f5204b25b939a524164\"",
+      "seconds": 63.111833,
+      "bitrate": 96000,
+      "timing_sha256": "953355d8230e139012c799dbd927665ae7c02cb37a2736d3e7ac09f551152279",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5238095238095237,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=259",
+      "verified_utc": "2026-10-26T17:40:36.999655+00:00"
+    },
+    "103": {
+      "sha256": "a08ea4141aeabc52fde20fb0431c33b10e5a5a666cabd711e1859bf6e86749d5",
+      "bytes": 348927,
+      "etag": "\"5d7fae01a332f34094912ebdbf8f1ecd\"",
+      "seconds": 27.115089,
+      "bitrate": 96000,
+      "timing_sha256": "aa22951685614bef38d90bb1b5531fa885100a47751693c50221fbf71645ef7e",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=259",
+      "verified_utc": "2026-10-26T17:40:37.933087+00:00"
+    },
+    "104": {
+      "sha256": "76261ecb3206ed35c098aec355f281a4840a8a2d52976290243e0a4e39ac86a1",
+      "bytes": 698770,
+      "etag": "\"da089556c7432f4b9078ed7d4b20ce6b\"",
+      "seconds": 56.267756,
+      "bitrate": 96000,
+      "timing_sha256": "25208b1f966ca38235627bbf7b858cfba083f3843989b76b528a9f47c422a722",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.5803571428571428,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=259",
+      "verified_utc": "2026-10-26T17:40:38.945516+00:00"
+    },
+    "105": {
+      "sha256": "59e511298303f1f764ed0e4cdfcd263993a001ae3a0c8e87fb15f5d72ae72d26",
+      "bytes": 599393,
+      "etag": "\"a463b0238613e77374060c7a9bd88bac\"",
+      "seconds": 47.986922,
+      "bitrate": 96000,
+      "timing_sha256": "c47c457d3d85297613fcfe6fd981abc7f6bb0dbd0cd9ba2b738eb0577e21c45f",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=259",
+      "verified_utc": "2026-10-26T17:40:39.906294+00:00"
+    },
+    "106": {
+      "sha256": "92daff63f0c5e7e6f935852a6b786e721752121b42e05d74bf669c7f3d7fcba9",
+      "bytes": 404713,
+      "etag": "\"9424366621682617e586616320239645\"",
+      "seconds": 31.764922,
+      "bitrate": 96000,
+      "timing_sha256": "3cf84d6d6e52a8c21390bbf5ad8d84517be0da13e23033fe795767a044db1f70",
+      "timing_bytes": 918,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.7083333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=259",
+      "verified_utc": "2026-10-26T17:40:40.855589+00:00"
+    },
+    "107": {
+      "sha256": "ff2ad7e508320032a017c849d04238a6053963a9dd41e7b6d80f9f42e8ed66f0",
+      "bytes": 735136,
+      "etag": "\"f6b096350901c98a009cc067e9b1de3d\"",
+      "seconds": 59.298,
+      "bitrate": 96000,
+      "timing_sha256": "f365612982e7eafb9c7da2803a9db77f69bcb029bf693903b35420543e89a2c7",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8333333333333334,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=259",
+      "verified_utc": "2026-10-26T17:40:41.827160+00:00"
+    },
+    "108": {
+      "sha256": "032c32807c5643567475373e3e7efa88aea1e6a0c92471740d71283662a8abb5",
+      "bytes": 308193,
+      "etag": "\"cf8ce68fd8c0f9ec0e29a85edd16b819\"",
+      "seconds": 23.719167,
+      "bitrate": 96000,
+      "timing_sha256": "79ecbdcc23ee64857090f1b64921fad4f93e119383c8bfeb17f4d07dadc76f85",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=259",
+      "verified_utc": "2026-10-26T17:40:43.999143+00:00"
+    },
+    "109": {
+      "sha256": "1a78c95ee0555544622b761bc5a8f3f76f815bc6006b02972a22d550c321f91e",
+      "bytes": 625740,
+      "etag": "\"b373404af90b307beb824b88a5a4f4b7\"",
+      "seconds": 50.181256,
+      "bitrate": 96000,
+      "timing_sha256": "096cc084b5fcf87afef3a1b369459b53ce6ff8737a5f26f99fa9d036b93b4e73",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.4,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=259",
+      "verified_utc": "2026-10-26T17:40:44.965173+00:00"
+    },
+    "110": {
+      "sha256": "94490d3865fb9675585b51a230afc73d1f1d6068d3ef44e2a0d7b1263821e1e4",
+      "bytes": 486541,
+      "etag": "\"23b758c9798a0707263a292d394dec07\"",
+      "seconds": 38.582833,
+      "bitrate": 96000,
+      "timing_sha256": "f2be3a2d8b97abf49cdc3fa1b17129ae14fad625d78e5d05a77a2cf7fa774f47",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=259",
+      "verified_utc": "2026-10-26T17:40:45.935410+00:00"
+    },
+    "111": {
+      "sha256": "84a8eb2a74f5c8fc055cca7a6b6dd8f7554e824c41891f10f526d2ed560ceb74",
+      "bytes": 493758,
+      "etag": "\"8cb9d44a27d9c428038f81ac3a426a33\"",
+      "seconds": 39.183667,
+      "bitrate": 96000,
+      "timing_sha256": "d2d61bfc0c4aef3b90b3253610fa952f2012d08c4bd33d7f081b70865f70d248",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=259",
+      "verified_utc": "2026-10-26T17:40:46.886563+00:00"
+    },
+    "112": {
+      "sha256": "4491ee4b86e03182c4f8cd086076c7759aaea0af1e6b3cb475860ad3a8644858",
+      "bytes": 303173,
+      "etag": "\"681d08466ec9f7879b9cdec3a7b39111\"",
+      "seconds": 23.301256,
+      "bitrate": 96000,
+      "timing_sha256": "93eeab2d8ada6ec0850bbbec983a2dccd2955e72e50835d35eb208f0e1543136",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=259",
+      "verified_utc": "2026-10-26T17:40:47.800643+00:00"
+    },
+    "113": {
+      "sha256": "f5d03a1d598677f8aec092a8aabc35845b444bcf9d78b949a6dd4f6695bdb71a",
+      "bytes": 493443,
+      "etag": "\"e34d1d5761b7052cf52b1f41ff76c529\"",
+      "seconds": 39.157589,
+      "bitrate": 96000,
+      "timing_sha256": "2721d9b33e095226c9d1732db472161fda278633530587b9f0114eb82b750ba3",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.7291666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=259",
+      "verified_utc": "2026-10-26T17:40:48.660404+00:00"
+    },
+    "114": {
+      "sha256": "50aed449ddea190ab794abd25bc63d4b1ce44c6d3d12aa3132bb364e9b309ba6",
+      "bytes": 609419,
+      "etag": "\"2f9b15b06e54c06b51cb91ec1df72961\"",
+      "seconds": 48.822833,
+      "bitrate": 96000,
+      "timing_sha256": "5c1b3e9a15fb2a37c3659e5f911e6c38df592eb1d06a6d67637ed5df52ed33b4",
+      "timing_bytes": 1418,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.35,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=259",
+      "verified_utc": "2026-10-26T17:40:49.716448+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

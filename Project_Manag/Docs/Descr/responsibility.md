@@ -1,0 +1,53 @@
+# Descr: What this repo is responsible for
+
+Quran_Code is Tatmain, the app: Kotlin Multiplatform for Android and iOS, with its code, screens, design, features, prayer times and calendar, the docs about them, the build, the tests and the agent skills. The whole family of repositories, one line each, is in [the repos of this project](project_Repos.md).
+
+## This repository
+
+- The reader, search, player, personal tools and every other feature: [Features](Features/linker_Features.md), [Design](../Design/linker_Design.md).
+- Prayer times, the call to prayer, the calendar and the duas section as app features: [Azan](../Azan/linker_Azan.md), [Calendar](../Calendar/linker_Calendar.md), [Duas](../Dua/linker_Dua.md).
+- The app side of downloads: the catalogues of addresses, the installer that asks, downloads and checks on the phone, the thanks and credits screens: [Downloads (architecture)](../Architecture/downloads.md), [Downloads (decision)](../Decisions/downloads.md), [Thanks](../Thanks/linker_Thanks.md).
+- The app's own releases: GitHub and the Play Store, the signing key, the version number and how a reader hears of an update: [Release](../Release/linker_Release.md). How people hear of the app: [Outreach](../Outreach/linker_Outreach.md).
+- The app's name, icon and voice: [Brand](../Brand/linker_Brand.md). The one support address: [Contact](../Contact/linker_Contact.md).
+- Build, tests, device checks and the agent skills: [Setup](../Setup/linker_Setup.md).
+
+## Quran_Assets
+
+The media of the app and their licences. Start at its `Project_Manag/Docs/doc_Start.md`.
+
+It owns the media files, their licences, the permission register, the provider pages, which media we host, what stays deferred and which files get a hash; none of that is written here.
+
+- **What the app may show and fetch.** The register there says what is allowed; the app's catalogues of addresses here follow it. Check the register before adding a source to a catalogue.
+
+## Quran_Hosting
+
+The server side of the app's downloads. Start at its `Project_Manag/Docs/Delivery/linker_Delivery.md`.
+
+It owns how a file is compressed, served and protected, the recipes for images, fonts and audio, how hashing works, syncing with g12 and the releases of the hosted files. The app's own releases (the APK) are not those: they are [here](../Release/linker_Release.md).
+
+- **The hosted objects and their manifest.** The installer here reads what the publication there writes. A change to the manifest's form is made there first, then here, and an old app that can no longer read it gets the minimum-version notice ([updates](../Release/updates.md)).
+
+## Tatmain_Web
+
+The website of Tatmain (Astro). Start at its `Project_Manag/Docs/doc_Start.md`.
+
+It owns the pages, their words, the drawn screens and the motion, and its own contact page with its reasons (its `Project_Manag/Docs/Decisions/contact.md`).
+
+- **Claims, palettes, icon, month names.** It reads the feature catalogue, the palettes (`AppTheme.kt`), the icon's numbers (`make_icons.py`) and the Hijri month names (`HijriDate.kt`) from here, so a change to one of them is copied there; each of its files names its source here.
+- **Prayer times.** Its prayer page holds a TypeScript copy of `core/prayer` (model, solar, times and the schedule's rules) and of the city list (`composeResources/files/places/cities.tsv`), proven by a test that runs this repo's own Kotlin: after a change to either, run `Code/Development/Prayer/Fixtures/make_Fixtures.py` and `bun test` there (its `Project_Manag/Docs/Setup/prayer_Times.md`).
+- **Reciters.** Its reciters page holds a copy of the app's voices, made by its `Code/Development/Reciters/reciters.py` from `Reciter.kt` and the selections here (its `Project_Manag/Docs/Setup/reciters.md`).
+- **Where to get the app.** The site links to the app's GitHub release, and later to the Play Store; the channels and their order are owned [here](../Release/channels.md). When a channel opens or moves, the site's link follows.
+- **"Tatmain is still young" and writing to us.** The site and the app both say the app is early and both offer a letter to the one address. The app's note and its letter are designed here (the early-version note in the design work, [Contact](../Contact/linker_Contact.md)); keep the two in the same words, and the site's later GitHub issue templates (its contact decision) ask what the app's letter asks: what happened, the app version and the Android version.
+- **Outreach.** Posts about the app point to the site's landing page ([Outreach](../Outreach/linker_Outreach.md)).
+
+## Web_Runtime
+
+The Caddy configuration, DNS and TLS on g12, with the preview gate of the hosted files. Start at its `Project_Manag/Docs/doc_Start.md`. The host names (the preview at `tatmain.javedab.com`, the site's own name once chosen) are written there.
+
+## Quran_Provider_Copies
+
+A plain folder, not a repository: working copies of what other providers serve (recitations, translations readers download, files held for study), not hashed. Its README says what it holds. The build reads it through the property `quran.providerCopies.dir`.
+
+## Writing a fact that touches two repositories
+
+Some pages here still belong to Quran_Assets or Quran_Hosting and are moving out in batches ([open issues](../../Live_Working/open_Issues.md)). When a fact seems to belong in two places, write it in the repository that owns it according to this page, and leave one sentence and a pointer by the shortcut name in the other. The names resolve in [internal repo paths](../Setup/internal_Repo_Paths.md).

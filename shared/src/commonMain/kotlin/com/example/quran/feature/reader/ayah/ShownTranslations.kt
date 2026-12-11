@@ -1,0 +1,60 @@
+package com.example.quran.feature.reader.ayah
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.text.TextStyle
+import com.example.quran.core.app.AppState
+import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.design.typography.translationFace
+import com.example.quran.core.design.typography.translationStyle
+import com.example.quran.core.settings.shownTranslationIds
+import com.example.quran.core.settings.translation.AdditionalTranslationSizes
+import com.example.quran.core.settings.translation.LocalTranslationSizeChoices
+import com.example.quran.core.settings.translation.TranslationSizeChoices
+
+/**
+ * Which translations stand under the Arabic and in what type, made once for a list of ayat (the reader) or for the few ayat of a view (the player sheet): one line per shown translation with the
+ * face its language needs at the size the reader chose (a translation in Urdu is set in Nastaliq whatever the others are), its name when more than one is shown so the reader knows whose words they read,
+ * and the status line when none is chosen. [linesOf] turns the texts of one surah into the lines of one ayah, the text exactly as imported.
+ */
+class ShownTranslations internal constructor(
+    private val ids: List<String>,
+    private val styles: List<TextStyle>,
+    private val names: List<String>,
+    private val noneChosenStyle: TextStyle,
+    /** Only while more than one translation is shown: the sizes of the additional ones, which a pinch on the reader's list changes. */
+    val sizeChoices: TranslationSizeChoices?,
+) {
+    /** The text of each shown translation for [surah], in the order shown, or null for one that is still loading. */
+    fun textsOf(state: AppState.Ready, surah: Int): List<List<String>?> = ids.map { id -> state.shownTranslation(id)?.passages?.surah(surah) }
+
+    /** The lines under the ayah at [index] (counted from 0) of the surah whose texts are [texts], from [textsOf]. */
+    fun linesOf(texts: List<List<String>?>, index: Int): List<TranslationLine> {
+        if (ids.isEmpty()) return listOf(TranslationLine(TranslationSlot.NoneChosen, null, noneChosenStyle))
+        return ids.indices.map { i -> TranslationLine(slotOf(texts[i], index), names.getOrNull(i), styles[i]) }
+    }
+
+    // The text of the ayah if the translation is loaded, otherwise that it is still loading.
+    private fun slotOf(texts: List<String>?, index: Int): TranslationSlot = if (texts == null) TranslationSlot.Loading else TranslationSlot.Text(texts[index])
+}
+
+/** The translations the reader has chosen to see, with their types, for [state]. */
+@Composable
+fun shownTranslations(state: AppState.Ready): ShownTranslations {
+    val settings = state.settings
+    // One line per shown translation, with its type: a translation in Urdu is set in Nastaliq at the size the reader chose, whatever the others are.
+    val shown = settings.shownTranslationIds
+    val sizeChoices = if (shown.size > 1) LocalTranslationSizeChoices.current else null
+    val additionalSizes = if (sizeChoices != null) {
+        val sizes by sizeChoices.state.collectAsState()
+        sizes
+    } else AdditionalTranslationSizes()
+    // The first translation keeps the shared size. Only additional sources use their saved overrides.
+    val styles = shown.mapIndexed { index, id ->
+        val size = if (index == 0) settings.translationSize else additionalSizes.sizeFor(id, settings.translationSize)
+        translationStyle(translationFace(id, settings.translationFont), size, settings.lineSpacing)
+    }
+    val names = if (shown.size > 1) shown.map { id -> state.translationChoices.first { it.id == id }.label } else emptyList()
+    return ShownTranslations(shown, styles, names, QuranTheme.typography.translation, sizeChoices)
+}

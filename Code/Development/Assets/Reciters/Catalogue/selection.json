@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "purpose": "verified-reciter-catalogue",
+  "recordings": [
+    {
+      "file": "mp3quran.112.json",
+      "sha256": "01cb39ebb4442df95bbbaae0df55d72af3d6f31abb7cfdda5afdd953941b86a8"
+    },
+    {
+      "file": "mp3quran.30.json",
+      "sha256": "b754d9a3c539c0c0e7fefc6e241bef36c52a8c567b3fdc5dc1d3ea52229ba6f1"
+    },
+    {
+      "file": "mp3quran.62.json",
+      "sha256": "53d5da9731b2042823567b00a332bb41731c7f9b00e7bbb6a0736e7f41f3c1db"
+    },
+    {
+      "file": "mp3quran.92.json",
+      "sha256": "63c3e7e2c81cc7fb90408fa8c3a8299b36b459f222f7edefaa9e771a5291c36f"
+    },
+    {
+      "file": "mp3quran.109.json",
+      "sha256": "a0571a094840e0706cd36fc9ca8b8ec13b39a41aeb99a3de4e5d652667c30f4e"
+    },
+    {
+      "file": "mp3quran.245.json",
+      "sha256": "c65ef814aedcc93f3a42e1f0b57b680f43fd88dac2745e375f09455f7b77fa59"
+    },
+    {
+      "file": "mp3quran.250.json",
+      "sha256": "70e0c7452b61b88bf408b663bc1dd9b1e35b170fabebd09d5bcff13e3541f762"
+    },
+    {
+      "file": "mp3quran.49.json",
+      "sha256": "8eee0f98d570008a2d9bfa2f06d4f73e6e315b07dd31897e965da6415b56825e"
+    },
+    {
+      "file": "mp3quran.55.json",
+      "sha256": "9558348ddf637638067e52893d75973bb64d1abc6fdb243bd2dc0c339cc78e69"
+    },
+    {
+      "file": "mp3quran.282.json",
+      "sha256": "f96e31b7e4b4db2c122d90a48299ce09498f653f32fe2d9bc7bb5889fbd6ae16"
+    },
+    {
+      "file": "mp3quran.56.json",
+      "sha256": "2b4d4576a2ef985ea624bcf69692b925818f6aae7d27561ec8c658f15d47911c"
+    },
+    {
+      "file": "mp3quran.50.json",
+      "sha256": "f3dd2afb1816e9cd4808a9954f790fc36e847e0fcb48400bd6bf285b4829347a"
+    },
+    {
+      "file": "mp3quran.53.json",
+      "sha256": "69fa123b62f6d2c9c6965de955ea06205c462c78aaec4ec57c7ba535c912e05e"
+    },
+    {
+      "file": "mp3quran.70.json",
+      "sha256": "1a3bf86eb229cd89b0a353cc92026615c872a0904f848b36a9d9305ae2bca278"
+    },
+    {
+      "file": "mp3quran.244.json",
+      "sha256": "81a5fa62b95d3613038fb7a012439d225ea701c941f8b7b713ab9f04f21fb811"
+    },
+    {
+      "file": "mp3quran.59.json",
+      "sha256": "eeac4901045d85710c570072bdcb8a7d866c5277e27267b98e21b6a96ed29673"
+    },
+    {
+      "file": "mp3quran.243.json",
+      "sha256": "d157abd392ac98b0f589d5431b0f077cc1a39e4f0edd01e5718c2f18ca4f8ec9"
+    },
+    {
+      "file": "mp3quran.58.json",
+      "sha256": "56d52caf928ba988a1337b0831579eeeb16470a9bf4de809a4ee432a906fdb6e"
+    },
+    {
+      "file": "mp3quran.60.json",
+      "sha256": "7a3bb7cece2557c93f769ba7903058f8111be0c5f7f9978b922318e9ba6bcb48"
+    },
+    {
+      "file": "mp3quran.66.json",
+      "sha256": "49bac8ef7862931d7eddd4436f7f4aeb85dc2e2b1c209778edd4275513759f27"
+    },
+    {
+      "file": "mp3quran.236.json",
+      "sha256": "c9781c7366279736f19def854126324e953cd6d8b1fb76028370660a5c4749c4"
+    },
+    {
+      "file": "mp3quran.225.json",
+      "sha256": "d192543be212b0b46d3a277a3fabe3e39acabaeba8a4e34d29c36b7b5ae74cd7"
+    },
+    {
+      "file": "mp3quran.258.json",
+      "sha256": "668f4bc3c469a2851b4ade063caf3e8552dcecfecff531b5b842d07fd3523d9f"
+    },
+    {
+      "file": "mp3quran.71.json",
+      "sha256": "6896ba35f444c0133709ffa78be796a681be2e3fad1639bb30893249ab2d0b05"
+    },
+    {
+      "file": "mp3quran.72.json",
+      "sha256": "46c967180ed95e6c300fa9839a45731f28b7968b3956ce510b211f943839a158"
+    },
+    {
+      "file": "mp3quran.48.json",
+      "sha256": "1e64e03ba42ac4e3c64910953e4cba80d5a679fa9d9e9662ee1fa4a02a352f67"
+    },
+    {
+      "file": "mp3quran.259.json",
+      "sha256": "a52cb95edd9241bd995448f575eec2ec49b47f01b87348fa99c36c9ebd355a7d"
+    },
+    {
+      "file": "mp3quran.6.json",
+      "sha256": "3cbdcf003fb1cd21a1281f40b80d8358a646ca14279e87930246a64c522b58ed"
+    },
+    {
+      "file": "mp3quran.265.json",
+      "sha256": "f244737435e506081595535a457310846dea0291bf586c088ef36aef81423dad"
+    },
+    {
+      "file": "mp3quran.289.json",
+      "sha256": "ee24d7805e5b6233565196fb56be2a8c02bca74e603e294121397534b541a968"
+    },
+    {
+      "file": "mp3quran.9.json",
+      "sha256": "045b7ce7dd81bb688c85d42889503bca8cabdbc52aa4c6e36cd8d98598583e78"
+    },
+    {
+      "file": "mp3quran.8.json",
+      "sha256": "264135e39c3d6d3160c65e81a465071b413c063e1797cc22419f34df505e74d0"
+    },
+    {
+      "file": "mp3quran.256.json",
+      "sha256": "32e12a7f7a52bca510989da6f535e3fe5acd438e075ab5456a4a01754706fa76"
+    },
+    {
+      "file": "mp3quran.201.json",
+      "sha256": "144ffa8d4464f30fd35ef955980187ea1d68c0a3daf390b96ac9f31437521d83"
+    },
+    {
+      "file": "mp3quran.203.json",
+      "sha256": "2a6fbfeb1e5c342cbe956af91e33bed51ea53cbd44bab8f7261f9c5b6eab63a4"
+    },
+    {
+      "file": "mp3quran.10.json",
+      "sha256": "04bc04f2f86f86c72077e15d87e01ec09d1c47bcd59a86d773faad90e78bff18"
+    },
+    {
+      "file": "mp3quran.77.json",
+      "sha256": "5284acbb39350b52d56a220ee1f9098537228b19014323aed32b30f1e44206d9"
+    },
+    {
+      "file": "mp3quran.76.json",
+      "sha256": "66a39dd88c54debe15905c4282a2e0c92ae8e13bd2547b5a2ab069c727c68d04"
+    },
+    {
+      "file": "mp3quran.13.json",
+      "sha256": "1fabf562a9cf54f5dfbc48fbe581f4ab0ea6bf2dadb211a06bdfc788ffb57ea8"
+    },
+    {
+      "file": "mp3quran.314.json",
+      "sha256": "c06c4545c37b558301ea0b8e6dd04c1a5220ce16d93ddf5258482cb204195691"
+    },
+    {
+      "file": "mp3quran.217.json",
+      "sha256": "87e0eea4edf2c6d17c0f3b069123b939b64f9d7f85e94ce62baaa168909fd3e4"
+    },
+    {
+      "file": "mp3quran.25.json",
+      "sha256": "e248899528656e7eaa06a6544eb4e2deacba4bc4e75bac82c73b103936927eb7"
+    },
+    {
+      "file": "mp3quran.78.json",
+      "sha256": "a6f4674d71839454c9c7ccd031e730dd063d1ad0c5dd173dc87aa6186267b022"
+    },
+    {
+      "file": "mp3quran.81.json",
+      "sha256": "1614d5055982555e5cb58bbb7b2b3ad0d9ead3088f0dd986bfc2195f55e1e2ad"
+    },
+    {
+      "file": "mp3quran.89.json",
+      "sha256": "2edcf67dbbc45047c7bd99f395b6c0757bf2fe737c3a4f98a263c0f85482507a"
+    },
+    {
+      "file": "mp3quran.299.json",
+      "sha256": "5ad8ea0578878b41c52e19e0d2d376c924b1028ff5f5c112f176e654c48b019e"
+    },
+    {
+      "file": "mp3quran.10905.json",
+      "sha256": "bcc853d1754a59379b376a0c82df4305629ff62c36e8c1f3519529671f271c2a"
+    },
+    {
+      "file": "mp3quran.1.json",
+      "sha256": "967aa8e24f9d8d17114fb7603bb17d22ad6059aaec07b9b6061e9bdf1df906b7"
+    },
+    {
+      "file": "mp3quran.3.json",
+      "sha256": "57b7059ed1dbe8d0396e9fdee544e4e36af7b9b9d6aa5c339b55711f65b6786e"
+    },
+    {
+      "file": "mp3quran.232.json",
+      "sha256": "1133349e6b75f4a2c09ddc0fa0f0379e26993092d242cb3b3536407e15276c0d"
+    },
+    {
+      "file": "mp3quran.12.json",
+      "sha256": "c26cee58d79cf655bbabd629a7247a6dfa8808c63d9c536351a2a20301942c41"
+    },
+    {
+      "file": "mp3quran.303.json",
+      "sha256": "b20c54596886d7927d7088f436004964404fe2c80d59bc2dab196f9da2546a24"
+    },
+    {
+      "file": "mp3quran.181.json",
+      "sha256": "754b0a5bb60dbb6d825d59c027f6dff8b93e3d4bdc24bb581c5b08d61da373de"
+    },
+    {
+      "file": "mp3quran.21.json",
+      "sha256": "8569673f0656de8b764f119790c5b06eea16518769f4f714b94c447ab825067f"
+    },
+    {
+      "file": "mp3quran.22.json",
+      "sha256": "0cd6ca3551f10c91d677b364a60f46446de31b29397074ace780452c2bf75f61"
+    },
+    {
+      "file": "mp3quran.20.json",
+      "sha256": "039ec14ae9e4b806c7790bb263851092f298c9cdf0482dbc1ad46a84d657d1a4"
+    },
+    {
+      "file": "mp3quran.159.json",
+      "sha256": "25f7696e9cffc5d8995988771be4fb69d158670a9cc37e3db7af989c11f3dc62"
+    },
+    {
+      "file": "mp3quran.295.json",
+      "sha256": "8b7089d6a7883f3a9d4369517449fe1c3fbf9da262c3dd336b89a126e4743372"
+    },
+    {
+      "file": "mp3quran.24.json",
+      "sha256": "d1be9625bd1bfdb187b471b79ca8d9df28b054a9dedb7192aeba0bce7aa7c13e"
+    },
+    {
+      "file": "mp3quran.139.json",
+      "sha256": "bfb9d095c3cf07f30eee65d03fc1284eec3ee695f21764be34acbb2fd00ffb2e"
+    },
+    {
+      "file": "mp3quran.115.json",
+      "sha256": "f2f5fc1c037808b9484fdfb60e024db4a5b45b06f3164e694796fd5c06880735"
+    },
+    {
+      "file": "mp3quran.229.json",
+      "sha256": "af345b38c7e34dd0b226ffca4a38148e2c0aa1124d3457f5b73fed2a399f952e"
+    },
+    {
+      "file": "mp3quran.198.json",
+      "sha256": "f6d9e5803107f494a2845b09c0a13cc81234905eeff23b87c0d0d19d2b33b46a"
+    },
+    {
+      "file": "mp3quran.110.json",
+      "sha256": "65b8e7abea74c85034b79bc4e885531bbfadc08647e50448c4de5c2c1504f96b"
+    },
+    {
+      "file": "mp3quran.340.json",
+      "sha256": "46373fca0aba5d4f282369be6a709869a7c5e94036da90da4a3c99fdde9e1a2c"
+    },
+    {
+      "file": "mp3quran.87.json",
+      "sha256": "6002fd32dc18ded3b371fd72e951b6e01c4254b6d6be062c4732ccfbe21fc6f0"
+    },
+    {
+      "file": "mp3quran.88.json",
+      "sha256": "a01de0fb42e7416841f73cc3e10b344a5f91db26337bc995cac7c21845322419"
+    },
+    {
+      "file": "mp3quran.268.json",
+      "sha256": "fa7f42702900e031a1799bf33bc195d31160469430507f18001139d6cc6ec42c"
+    },
+    {
+      "file": "mp3quran.39.json",
+      "sha256": "f357324074af1013a4b82fedc26baee4822a0a1395ee36747aaf38ecb072432e"
+    },
+    {
+      "file": "mp3quran.43.json",
+      "sha256": "2d72f818960442ec0160f169a7853c55982c422c8d9209c41086bc08dcf850e6"
+    },
+    {
+      "file": "mp3quran.44.json",
+      "sha256": "fffcd819ac9d182ef95268bcbb8209c4c6793f4d46e6ef4d8e666a5aeb59858b"
+    },
+    {
+      "file": "mp3quran.42.json",
+      "sha256": "65a65c5015207d7348b9717c2f074c17225d7f276885bb43f0163f1d7d6256ff"
+    },
+    {
+      "file": "mp3quran.40.json",
+      "sha256": "e5dde6f11e33bd6cad7a32e9cf22d711417c36d1421b0187c74598ebbd83003a"
+    },
+    {
+      "file": "mp3quran.300.json",
+      "sha256": "53d8feafa71d0ee5f5a26c6df5d1d9cab5a03c48695a098518ad26b59659b0c5"
+    },
+    {
+      "file": "mp3quran.294.json",
+      "sha256": "685b51acd51203a8cf88a33d6e66a011d064b72ae0aaf3441ab5480462a33e09"
+    },
+    {
+      "file": "mp3quran.38.json",
+      "sha256": "31461ff9b1c43ee84b126fe2ced58c9b2ddfb99e6fc3ea518612a9acf46f6bcb"
+    },
+    {
+      "file": "mp3quran.46.json",
+      "sha256": "60cbed7a6ce9d144b3a99fcba495e970fa91c729f6438b5dfff56e9abff09df5"
+    },
+    {
+      "file": "mp3quran.17.json",
+      "sha256": "9fbbc404db41bdf86640af61ad3df5d614134db1c8681d282f7a1c81a355b516"
+    },
+    {
+      "file": "mp3quran.219.json",
+      "sha256": "dbbf0473591cb9d3642fa7f662f142808bd43087588bbe9c48e6561d8d58f93a"
+    },
+    {
+      "file": "mp3quran.193.json",
+      "sha256": "eb0ec049002503eebd1b6ad934a4379a98a9903c17f348b1f58c620c0a71e694"
+    },
+    {
+      "file": "mp3quran.10913.json",
+      "sha256": "f031909fdbcf3edf2d74849a11dd3f30958b134a5a46108b5f8f2c7b46539bec"
+    },
+    {
+      "file": "mp3quran.33.json",
+      "sha256": "eb45f0152d14b514439672166b9bded314e7471d972846a8ac73d90256302f0f"
+    },
+    {
+      "file": "mp3quran.10915.json",
+      "sha256": "19f93c60bfb8b70c288da8ee65d4dfa7a9165d14054aa9be57a47138fa4c81fb"
+    },
+    {
+      "file": "mp3quran.136.json",
+      "sha256": "69ccbe97b75823328161d3752d521cb6cb133c4b88294d0ccde17a23a57c7a70"
+    },
+    {
+      "file": "mp3quran.316.json",
+      "sha256": "3fa20ccda6a724e41d4988819da856099ac2d6c4ed2fadb3f50f19958574e7d9"
+    },
+    {
+      "file": "mp3quran.284.json",
+      "sha256": "f1bf4f60da5a909fd0e292fbdf8767833e421a8d77e5e0bfec29b607e4901807"
+    },
+    {
+      "file": "mp3quran.202.json",
+      "sha256": "6f2cd699ebfbe8b5ba2e6e7e230b049dae4091b321d815bf463cca806aea3145"
+    },
+    {
+      "file": "mp3quran.10914.json",
+      "sha256": "f1b9c6fa41bb463e05a570556fe42076051c4b6eff3a1a7f94994fffb9653633"
+    },
+    {
+      "file": "mp3quran.267.json",
+      "sha256": "6db102f8907bf46d36ff36830e51e84b097605fef0fae23a2cfc7611e8e12105"
+    },
+    {
+      "file": "mp3quran.302.json",
+      "sha256": "5c76bf4d9a02042beb70b7cd83ca448ccfce3cbf5a38d06522b21eb973b44fc6"
+    },
+    {
+      "file": "mp3quran.252.json",
+      "sha256": "98c4fcefc76bf4eb8a60f80d946d5540985b2956deee8e6145e54c0dd0545899"
+    },
+    {
+      "file": "mp3quran.102.json",
+      "sha256": "ac73c819be54e2b7a4494a4bf31a062b2c0ed4618ac4b7f765536d2b8cca2c13",
+      "name": "Maher Al-Muaiqly"
+    }
+  ]
+}

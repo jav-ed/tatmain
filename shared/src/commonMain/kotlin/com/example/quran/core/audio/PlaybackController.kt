@@ -1,0 +1,411 @@
+package com.example.quran.core.audio
+
+import com.example.quran.core.audio.engine.AudioEngine
+import com.example.quran.core.audio.engine.AudioLibrary
+import com.example.quran.core.audio.queue.PlaybackQueue
+import com.example.quran.core.audio.queue.PlaybackQueueBuilder
+import com.example.quran.core.audio.queue.PlaybackPreparation
+import com.example.quran.core.audio.queue.PlaybackRequest
+import com.example.quran.core.model.AyahRef
+import com.example.quran.core.model.SURAH_COUNT
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+/**
+ * What a listener can do: play a surah from an ayah on, pause, skip and stop. It decides which files make the queue
+ * (the whole surah, so Previous also works from the middle) and keeps [state], the one thing the screens show.
+ * Sound comes from the platform's [AudioEngine].
+ *
+ * Two shapes of recitation exist ([AudioShape]). With one file per ayah the queue holds an item per ayah and the engine
+ * says which one plays. With one file per surah the queue holds the one file, the start is a seek to the ayah's time and
+ * the screens call [followPosition] a few times a second, which finds the ayah at the playing position. The recording is
+ * continuous for ordinary whole-surah playback. Only an explicitly bounded selection or repeating each ayah uses the
+ * source's start and end times; no source file is rewritten. The accuracy of those cuts is the accuracy of the supplied timings.
+ *
+ * The Bismillah: the text of ayah 1 of every surah but 1 and 9 begins with it, as Tanzil publishes it, but the recordings
+ * of those ayat do not contain it (their lengths show it: ayah 1 of Al-Baqara is 7.8 seconds, the Bismillah alone 6.1). So a
+ * surah that shows it in its first ayah plays the recording of 1:1 first, and sound and text agree. While that file plays,
+ * the shown ayah is ayah 1.
+ *
+ * A run of ayat (feature A8, [playRange]) queues only its files, repeated as often as the mode says, and ends the player when it has played.
+ * A page or a juz ([playSpan]) is a run that crosses surahs: it plays one part (one surah) at a time and starts the next part when a part has ended.
+ *
+ * What happens after the last ayah is the [PlayMode]: stop, go on to the next surah or play the same one again. Going on
+ * needs the names and sizes of the surahs, which [surahLookup] gives once the screens have loaded them.
+ *
+ * The sleep timer ([sleepTimer]) pauses the recitation after some minutes, with a fade over the last seconds, or stops it
+ * at the end of the surah. It runs on [scope], which belongs to the process like the controller itself.
+ *
+ * The state lives only in the flow, never in fields beside it, because the engine reports from its own thread.
+ * A local-only library reports a missing recording through [PlayerState.Problem]. A streaming library first prepares
+ * verified timing metadata and then supplies explicitly pinned provider sources; it never substitutes another recording.
+ * One controller must exist per engine, so the platform apps create it once.
+ */
+class PlaybackController(
+    private val engine: AudioEngine,
+    private val library: AudioLibrary,
+    /** Runs the sleep timer. It must run where the engine may be called: the main thread for ExoPlayer and AVPlayer. */
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+) {
+    private val queues = PlaybackQueueBuilder(library)
+    private val preparation = PlaybackPreparation(library, scope)
+    private var lastRequest: PlaybackRequest? = null
+    private var lastPlayWhenReady = true
+    private val _state = MutableStateFlow<PlayerState>(PlayerState.Idle)
+    val state: StateFlow<PlayerState> = _state.asStateFlow()
+
+    // The word that sounds now, apart from [state]: it changes several times a second, and only the ayah that plays reads it, so the rest of the screen is not drawn again for it.
+    private val _word = MutableStateFlow<LitWord?>(null)
+    val word: StateFlow<LitWord?> = _word.asStateFlow()
+
+    private val _mode = MutableStateFlow(PlayMode())
+    val mode: StateFlow<PlayMode> = _mode.asStateFlow()
+
+    /** Set by the screens when the metadata is loaded. Without it a recitation that ends simply ends. */
+    @Volatile var surahLookup: SurahLookup? = null
+
+    fun setMode(mode: PlayMode) {
+        followPosition()
+        val before = _mode.value
+        _mode.value = mode
+        engine.repeatEach(mode.repeatEach.times)
+        engine.setSpeed(mode.speed.factor)
+        val current = _state.value as? PlayerState.Playing ?: return
+        if (current.reciter.shape !is AudioShape.PerSurah || current.sample || !current.following) return
+        if ((before.repeatEach.times == 1) == (mode.repeatEach.times == 1)) return
+        // Changing between continuous sound and repeated slices starts this ayah afresh, retaining the range/span round and pause.
+        resumeRequest(current, PlaybackRequest.of(current))
+    }
+
+    private val _sleepTimer = MutableStateFlow<SleepTimer>(SleepTimer.Off)
+    val sleepTimer: StateFlow<SleepTimer> = _sleepTimer.asStateFlow()
+    private var sleepJob: Job? = null
+
+    /** Pauses the recitation in [minutes] minutes, fading it out over the last seconds. Replaces a timer that runs. */
+    fun sleepAfter(minutes: Int) {
+        require(minutes > 0) { "A sleep timer of $minutes minutes makes no sense" }
+        cancelSleepTimer()
+        _sleepTimer.value = SleepTimer.Counting(minutes * SECONDS_PER_MINUTE, minutes)
+        sleepJob = scope.launch {
+            var left = minutes * SECONDS_PER_MINUTE
+            while (left > 0) {
+                delay(MILLIS_PER_SECOND)
+                left--
+                _sleepTimer.value = SleepTimer.Counting(left, minutes)
+                if (left < SLEEP_FADE_SECONDS) engine.setVolume(left.toFloat() / SLEEP_FADE_SECONDS)
+            }
+            // Paused, not stopped: the recitation can be taken up again, at full volume.
+            engine.pause()
+            engine.setVolume(FULL_VOLUME)
+            _sleepTimer.value = SleepTimer.Off
+        }
+    }
+
+    /** Stops the recitation when the surah that plays has ended, instead of going on or playing it again. Replaces a timer that runs. */
+    fun sleepAtEndOfSurah() {
+        cancelSleepTimer()
+        _sleepTimer.value = SleepTimer.AtEndOfSurah
+    }
+
+    fun cancelSleepTimer() {
+        sleepJob?.cancel()
+        sleepJob = null
+        if (_sleepTimer.value is SleepTimer.Counting) engine.setVolume(FULL_VOLUME)
+        _sleepTimer.value = SleepTimer.Off
+    }
+
+    init {
+        engine.listener = object : AudioEngine.Listener {
+            override fun onItem(index: Int) = _state.update { current ->
+                if (current !is PlayerState.Playing) return@update current
+                if (current.queuedPerAyah) return@update current.atQueueIndex(index)
+                if (current.times == null) return@update current
+                check(index in 0 until current.rounds) { "Continuous recording queue index $index is outside ${current.rounds} rounds" }
+                // One continuous clip per range round; its initial seek may be in the middle, so keep that ayah until position follows it.
+                current.copy(round = index + 1, ayah = if (current.round == index + 1) current.ayah else AyahRef(current.ayah.surah, current.range.first))
+            }
+
+            override fun onPlayingChanged(isPlaying: Boolean) = _state.update { current ->
+                if (current is PlayerState.Playing) current.copy(isPlaying = isPlaying) else current
+            }
+
+            override fun onBufferingChanged(isBuffering: Boolean) = _state.update { current ->
+                if (current is PlayerState.Playing) current.copy(isBuffering = isBuffering) else current
+            }
+
+            override fun onEnded() = onQueueEnded()
+
+            override fun onFailure(index: Int, reason: String) {
+                followPosition() // The native source clock may have advanced while the screen was off.
+                _state.update { current ->
+                    val playing = current as? PlayerState.Playing ?: return@update current
+                    val ayah = if (playing.queuedPerAyah) playing.atQueueIndex(index).ayah else playing.ayah
+                    lastRequest = PlaybackRequest.of(playing).copy(ayah = ayah.ayah)
+                    lastPlayWhenReady = playing.isPlaying
+                    PlayerState.Problem(playing.reciter, ayah, "Could not play $ayah: $reason", retryable = true)
+                }
+            }
+        }
+    }
+
+    /**
+     * Plays [surah] in [reciter]'s voice from [ayah] on, to the surah's last ayah, which is number [ayahCount]. [surahName]
+     * is the name the lock screen and the notification show.
+     */
+    fun playFrom(reciter: Reciter, surah: Int, surahName: String, ayah: Int, ayahCount: Int) {
+        require(ayah in 1..ayahCount) { "Ayah $ayah is outside 1..$ayahCount" }
+        start(PlaybackRequest(reciter, surah, surahName, ayah, ayahCount))
+    }
+
+    /**
+     * Plays the ayat [first] to [last] of [surah] (feature A8), as many times as the mode says ([PlayMode.repeatRange]), and then stops: what the mode
+     * does after a surah does not apply to a range. A single ayah is a range of one. [startAt] is the ayah to begin at, for a recitation that is moved to
+     * another voice in the middle of a range. Whole-surah files require valid source timings for both boundaries.
+     */
+    fun playRange(reciter: Reciter, surah: Int, surahName: String, first: Int, last: Int, ayahCount: Int, startAt: Int = first) {
+        require(first in 1..last && last <= ayahCount) { "The range $first to $last is outside 1..$ayahCount" }
+        require(startAt in first..last) { "Ayah $startAt is outside the range $first to $last" }
+        start(PlaybackRequest(reciter, surah, surahName, startAt, ayahCount, first..last, rounds = _mode.value.repeatRange.times, bounded = true))
+    }
+
+    /**
+     * Plays a page or a juz (feature A8): the parts of [span] one after the other, from the ayah [startAt] of its part number [part], and as many times
+     * as the mode says for a range ([PlayMode.repeatRange]), and then stops. What the mode does after a surah does not apply.
+     * Every part's source and timing contract is checked before anything starts. A local-only platform needs every original
+     * on the device; streaming can use its pinned provider route and may stop if that connection fails.
+     */
+    fun playSpan(reciter: Reciter, span: PlaySpan, part: Int = 0, startAt: Int? = null) {
+        require(part in span.parts.indices) { "Part $part is outside the ${span.parts.size} parts of ${span.title}" }
+        val first = startAt ?: span.parts[part].ayahs.first
+        require(first in span.parts[part].ayahs) { "Ayah $first is outside the part ${span.parts[part].ayahs} of ${span.title}" }
+        playSpanPart(reciter, SpanProgress(span, part, round = 1, rounds = _mode.value.repeatRange.times), first)
+    }
+
+    private fun preflightSpan(reciter: Reciter, span: PlaySpan): Boolean {
+        for (part in span.parts) {
+            val prepared = queues.build(PlaybackRequest(reciter, part.surah, part.surahName, part.ayahs.first, part.surahAyahCount, part.ayahs, bounded = true), _mode.value)
+            if (prepared is PlaybackQueue.Failed) { fail(prepared); return false }
+        }
+        return true
+    }
+
+    // One surah of a span: a checked range of its own, with the whole-span progress retained in the state.
+    private fun playSpanPart(reciter: Reciter, progress: SpanProgress, startAt: Int = progress.span.parts[progress.part].ayahs.first) {
+        val part = progress.span.parts[progress.part]
+        start(PlaybackRequest(reciter, part.surah, part.surahName, startAt, part.surahAyahCount, part.ayahs, bounded = true, span = progress))
+    }
+
+    private fun start(request: PlaybackRequest, playWhenReady: Boolean = true) {
+        lastRequest = request
+        lastPlayWhenReady = playWhenReady
+        val requests = request.span?.span?.parts?.map { part ->
+            PlaybackRequest(request.reciter, part.surah, part.surahName, part.ayahs.first, part.surahAyahCount, part.ayahs, bounded = true)
+        } ?: listOf(request)
+        preparation.run(request, requests,
+            waiting = { engine.stop(); _state.value = PlayerState.Preparing(request.reciter, AyahRef(request.surah, request.ayah)) },
+            retrying = { retry -> _state.value = PlayerState.Preparing(request.reciter, AyahRef(request.surah, request.ayah), retry) },
+            failed = { reason -> fail(PlaybackQueue.Failed(PlayerState.Problem(request.reciter, AyahRef(request.surah, request.ayah), reason, retryable = true))) },
+            ready = { if (request.span == null || preflightSpan(request.reciter, request.span.span)) startReady(request, playWhenReady) })
+    }
+
+    private fun startReady(request: PlaybackRequest, playWhenReady: Boolean) {
+        when (val prepared = queues.build(request, _mode.value)) {
+            is PlaybackQueue.Failed -> fail(prepared)
+            is PlaybackQueue.Ready -> {
+                _state.value = prepared.state.copy(isPlaying = playWhenReady)
+                _word.value = null
+                engine.play(prepared.items, prepared.startIndex, prepared.startMillis, playWhenReady)
+            }
+        }
+    }
+
+    private fun fail(prepared: PlaybackQueue.Failed) {
+        engine.stop()
+        _state.value = prepared.problem
+        _word.value = null
+    }
+
+    private fun resumeRequest(current: PlayerState.Playing, request: PlaybackRequest) {
+        start(request, playWhenReady = current.isPlaying)
+    }
+
+    /** Keeps the selected extent, completed rounds and pause when a different voice is chosen. Times are read for that voice. */
+    fun changeReciter(reciter: Reciter, surahName: String) {
+        preparation.current?.let { pending ->
+            if (pending.reciter != reciter) start(pending.copy(reciter = reciter, surahName = surahName))
+            return
+        }
+        followPosition()
+        val current = _state.value as? PlayerState.Playing ?: return
+        if (current.reciter == reciter) return
+        resumeRequest(current, PlaybackRequest.of(current).copy(reciter = reciter, surahName = surahName))
+    }
+
+    /**
+     * A short hearing of [reciter] (feature A5): the whole of [surah] once, in its voice, and then the player closes. The mode that says what follows a
+     * surah or how often to repeat a range does not apply, because the reader only wants to hear the voice. The screens pick a surah that has no lead-in
+     * (Al-Fatiha) so that the files of this one surah are all that must be on the device.
+     */
+    fun playSample(reciter: Reciter, surah: Int, surahName: String, ayahCount: Int) {
+        start(PlaybackRequest(reciter, surah, surahName, 1, ayahCount, sample = true))
+    }
+
+    /** True when this device holds what [playFrom] needs to play [surah] in [reciter]'s voice: every ayah file, or the file of the surah. */
+    fun hasSurah(reciter: Reciter, surah: Int, ayahCount: Int): Boolean = when (reciter.shape) {
+        AudioShape.PerAyah -> (1..ayahCount).all { library.fileOf(reciter, AyahRef(surah, it)) != null }
+        is AudioShape.PerSurah -> library.surahFileOf(reciter, surah) != null
+    }
+
+    /**
+     * Moves the shown ayah to where a recitation in one file per surah is now. The screens call this a few times a second
+     * while the player shows such a recitation. Nothing changes for any other state.
+     */
+    fun followPosition() {
+        val current = _state.value as? PlayerState.Playing
+        val times = current?.times
+        if (current == null || current.queuedPerAyah || times == null) {
+            _word.value = null
+            return
+        }
+        val position = engine.positionMillis()
+        // A native ended callback may follow the exact exclusive end position; never mark an ayah outside this selection.
+        val ayah = times.ayahAt(position).coerceIn(current.range)
+        if (ayah != current.ayah.ayah) {
+            _state.update { if (it is PlayerState.Playing && it.times == times) it.copy(ayah = AyahRef(it.ayah.surah, ayah)) else it }
+        }
+        // A word is shown only inside the ayah that is marked, so the two never disagree.
+        _word.value = times.words?.at(position)?.takeIf { it.ayah == ayah }?.let { LitWord(AyahRef(current.ayah.surah, it.ayah), it.word, it.words) }
+    }
+
+    fun pause() = engine.pause()
+
+    fun resume() = engine.resume()
+
+    /** The play and pause button: pauses what plays, plays what is paused. Does nothing when there is nothing to play. */
+    fun toggle() {
+        val current = _state.value as? PlayerState.Playing ?: return
+        if (current.isPlaying) pause() else resume()
+    }
+
+    fun skipToNext() = skipBy(1)
+
+    fun skipToPrevious() = skipBy(-1)
+
+    /**
+     * Moves [ayahs] ayat on (a negative number moves back) within the surah, and stops at its first or last ayah, so ten
+     * ayat on from the third-last is the last. In a page or a juz a move past the edge of a part goes into the next part, at its first ayah, or back into the
+     * one before, at its last, and stops at the ends of the span. Nothing happens when nothing plays, when the surah plays whole without marks
+     * or when the ayah would not change.
+     */
+    fun skipBy(ayahs: Int) {
+        followPosition() // Headset/session commands also arrive while the UI's follow-along timer is stopped.
+        val current = _state.value as? PlayerState.Playing ?: return
+        if (!current.following) return
+        val target = current.ayah.ayah + ayahs
+        val span = current.span
+        when {
+            // The next and previous buttons (and a headset's) play from the ayah they reach, as they always did; only the slider keeps a pause (goToAyah).
+            target in current.range -> if (target != current.ayah.ayah) moveTo(current, target, play = true)
+            span != null && target > current.range.last && !span.isLastPart -> playSpanPart(current.reciter, span.copy(part = span.part + 1))
+            span != null && target < current.range.first && !span.isFirstPart -> {
+                val before = span.copy(part = span.part - 1)
+                playSpanPart(current.reciter, before, startAt = span.span.parts[before.part].ayahs.last)
+            }
+            else -> target.coerceIn(current.range).let { edge -> if (edge != current.ayah.ayah) moveTo(current, edge, play = true) }
+        }
+    }
+
+    // Per ayah the engine jumps in its queue and reports the item. Per surah it seeks to the ayah's time and the ayah is set
+    // here, because the position only catches up at the next call of followPosition. [play] false leaves a paused recitation paused.
+    private fun moveTo(current: PlayerState.Playing, ayah: Int, play: Boolean) {
+        val times = current.times
+        if (current.queuedPerAyah) {
+            engine.skipTo(current.queueIndexOf(ayah), play)
+            return
+        }
+        checkNotNull(times) { "A followed continuous recording has no ayah timings: ${current.reciter.id}, ${current.ayah}" }
+        engine.seekTo(times.startOf(ayah))
+        if (play) engine.resume()
+        _state.update { if (it is PlayerState.Playing && it.times == times) it.copy(ayah = AyahRef(it.ayah.surah, ayah)) else it }
+    }
+
+    // The last ayah has played. The mode may start the next recitation here, which is why the engine must not clean up after this call when it did.
+    private fun onQueueEnded() {
+        val ended = _state.value as? PlayerState.Playing
+        if (ended == null || !playAfter(ended)) {
+            _state.value = PlayerState.Idle
+            _word.value = null
+            cancelSleepTimer()
+        }
+    }
+
+    private fun playAfter(ended: PlayerState.Playing): Boolean {
+        if (_sleepTimer.value == SleepTimer.AtEndOfSurah) return false
+        ended.span?.let { return playNextPart(ended.reciter, it) }
+        // What happens after a surah belongs to a surah played whole: a range that has played its rounds is over, and so is a sample.
+        if (ended.isRange || ended.sample) return false
+        val lookup = surahLookup ?: return false
+        val surah = ended.ayah.surah
+        val target = when (_mode.value.afterSurah) {
+            AfterSurah.Stop -> return false
+            AfterSurah.Repeat -> surah
+            AfterSurah.Continue -> if (surah < SURAH_COUNT) surah + 1 else return false
+        }
+        val summary = lookup.of(target)
+        playFrom(ended.reciter, target, summary.name, 1, summary.ayahCount)
+        return true
+    }
+
+    // A part of a page or a juz has ended: the next part plays, after the last one the span starts again while rounds are left, and then it is over.
+    private fun playNextPart(reciter: Reciter, progress: SpanProgress): Boolean {
+        val next = when {
+            !progress.isLastPart -> progress.copy(part = progress.part + 1)
+            progress.round < progress.rounds -> progress.copy(part = 0, round = progress.round + 1)
+            else -> return false
+        }
+        playSpanPart(reciter, next)
+        return true
+    }
+
+    /** Ends playback and clears the player from the screen, also when it shows a problem. */
+    fun stop() {
+        preparation.cancel()
+        lastRequest = null
+        engine.stop()
+        _state.value = PlayerState.Idle
+        _word.value = null
+        cancelSleepTimer()
+    }
+
+    /** Only a reader's explicit retry reopens a failed provider request; the range and current ayah are retained. */
+    fun retry() {
+        val problem = _state.value as? PlayerState.Problem ?: return
+        if (problem.retryable) start(checkNotNull(lastRequest) { "A retryable playback failure has lost its request" }, lastPlayWhenReady)
+    }
+
+    /**
+     * Goes to [ayah] of the surah that plays, which is what the ayah slider does: a recitation that plays goes on from there, a paused one stays paused there
+     * (owner 2026-12-04: a slide that starts the recitation by itself was not intended).
+     */
+    fun goToAyah(ayah: Int) {
+        followPosition()
+        val current = _state.value as? PlayerState.Playing ?: return
+        if (!current.following) return
+        val target = ayah.coerceIn(current.range)
+        if (target != current.ayah.ayah) moveTo(current, target, play = current.isPlaying)
+    }
+
+    private companion object {
+        const val SECONDS_PER_MINUTE = 60
+        const val MILLIS_PER_SECOND = 1_000L
+        const val FULL_VOLUME = 1f
+    }
+}

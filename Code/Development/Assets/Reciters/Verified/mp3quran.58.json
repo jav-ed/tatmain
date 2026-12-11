@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 58,
+    "id": "mp3quran.58",
+    "name": "Abdullah Albuajan",
+    "moshaf_id": 58,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/",
+    "timing_id": 58,
+    "folder": "mp3quran-58"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "686d7f39ed9a2ba280dd211d97a0897d8e283f993967b26947a89c0dbb5b740b",
+      "bytes": 867894,
+      "etag": "\"fd97e2b34b827fd0c11b4a17989a3c2b\"",
+      "seconds": 52.767313,
+      "bitrate": 128000,
+      "timing_sha256": "35d1aeaf871b74aec9f4a2e38cbad16da1eb6142a43dad929581983ca7108618",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.4166666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=58",
+      "verified_utc": "2026-10-26T16:43:23.470395+00:00"
+    },
+    "2": {
+      "sha256": "76d6a7c07b177e3539b1bdec33607f68db1c15fe81d75f11c6f1e36a444cf0a2",
+      "bytes": 106847708,
+      "etag": "\"0e6c462c10275ba54de67db917a511d1\"",
+      "seconds": 6677.551,
+      "bitrate": 128000,
+      "timing_sha256": "188ae1a2654501f7bcc02ad558be471786b417370e238e0cce67e646dfc30fae",
+      "timing_bytes": 72058,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.968421052631579,
+        "control": 0.34736842105263155,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=58",
+      "verified_utc": "2026-10-26T16:43:38.405215+00:00"
+    },
+    "3": {
+      "sha256": "01aff1b5b9bb6859d23b7d0c0af25910dc28cb46cc71b66fc422f5ad8785e066",
+      "bytes": 42392966,
+      "etag": "\"507a2f6fb0bf8bbc3e9f5c424dec85a7\"",
+      "seconds": 2649.129756,
+      "bitrate": 128000,
+      "timing_sha256": "47f6a5604637737f4860d813a272c61dca7711a12edb00f156e13d539579e3c4",
+      "timing_bytes": 50167,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9396984924623115,
+        "control": 0.3316582914572864,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=58",
+      "verified_utc": "2026-10-26T16:43:45.443095+00:00"
+    },
+    "4": {
+      "sha256": "fb4bc0e70f05af2d58c2d51b3fcde4e48023f4e64d20339bbbf3fe4eba2807ac",
+      "bytes": 57354651,
+      "etag": "\"e15b5ac956617e86bdb7eff502929b77\"",
+      "seconds": 3584.235067,
+      "bitrate": 128000,
+      "timing_sha256": "116c249433eda47fd3eba69e734a8cd9acee84446e6778ede6ed2f3affcfff4e",
+      "timing_bytes": 44318,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9371428571428572,
+        "control": 0.3657142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=58",
+      "verified_utc": "2026-10-26T16:43:54.052724+00:00"
+    },
+    "5": {
+      "sha256": "f01510586b2e026c09bfe5ae6dccfb24d57ef7eb6ceac6e924722fbc5a28d50d",
+      "bytes": 41368550,
+      "etag": "\"59baa5cc7db12cb95d87bcbbfae4d648\"",
+      "seconds": 2585.103625,
+      "bitrate": 128000,
+      "timing_sha256": "c4df61ee95036e22d94a74f8244a77e200fbb4481b25dceaa597ee508197d60e",
+      "timing_bytes": 30255,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.8991596638655462,
+        "control": 0.22268907563025211,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=58",
+      "verified_utc": "2026-10-26T16:44:05.138310+00:00"
+    },
+    "6": {
+      "sha256": "8b724df089a42ca7c2c093881d5a50df7d9c8346cd436129ee7644b99f495325",
+      "bytes": 45124747,
+      "etag": "\"a9bacaa59a33cc5f7cbcba2091511137\"",
+      "seconds": 2819.866067,
+      "bitrate": 128000,
+      "timing_sha256": "b3417013d19cd4a769b2f1f38467448c0b101514ddc16abb0b5e6ce23042a21d",
+      "timing_bytes": 41469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9878048780487805,
+        "control": 0.5320121951219512,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=58",
+      "verified_utc": "2026-10-26T16:44:12.227144+00:00"
+    },
+    "7": {
+      "sha256": "c58791cbc53b1cf5546c26176f8db950b5639b0758c007849b96269c32b9523c",
+      "bytes": 48918563,
+      "etag": "\"34c9f578f05e3471d47aeb438a07bd91\"",
+      "seconds": 3056.979567,
+      "bitrate": 128000,
+      "timing_sha256": "73fba9478193022468038c225782927b5c0cfcb6b42b302867642a014c3de820",
+      "timing_bytes": 51368,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.8341463414634146,
+        "control": 0.28414634146341466,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=58",
+      "verified_utc": "2026-10-26T16:44:21.110211+00:00"
+    },
+    "8": {
+      "sha256": "ac2316fede5e8d0282c59a8e89266115e0858cf76a2f991c40d666d2e1bc1002",
+      "bytes": 18153848,
+      "etag": "\"fd40649b89d254fc0e2bac05aeb70232\"",
+      "seconds": 1133.139567,
+      "bitrate": 128000,
+      "timing_sha256": "42ea560cb2eddb1ef32097fa625772e1cc05f1e9fa30d549d5a7d072c473073b",
+      "timing_bytes": 19005,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.5,
+        "control": 0.09121621621621623,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=58",
+      "verified_utc": "2026-10-26T16:44:24.856497+00:00"
+    },
+    "9": {
+      "sha256": "f9db0981cf303afb931a8e67aaa7ab4bb973911c8437c0b6f93fa67c098ceaa0",
+      "bytes": 45360895,
+      "etag": "\"b94d773cc784bd635fac96754a1fdc80\"",
+      "seconds": 2834.625256,
+      "bitrate": 128000,
+      "timing_sha256": "27e5b9fa394e12a04b5a37b42af52876baaede3b7e02fb99c32f8a41e98eff0d",
+      "timing_bytes": 32540,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.9296875,
+        "control": 0.248046875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=58",
+      "verified_utc": "2026-10-26T16:44:33.107535+00:00"
+    },
+    "10": {
+      "sha256": "a37bbfe017deb808cdeb988a564712bc84ded864c7251766ff5bff4b005049d7",
+      "bytes": 26528069,
+      "etag": "\"8e13b64f42e5189ea10a63eb32b3c754\"",
+      "seconds": 1656.528938,
+      "bitrate": 128000,
+      "timing_sha256": "00edc07f6ea1692ddce93f3ad3b986e00e3e855d52fd7d0d62db8bdaa2325824",
+      "timing_bytes": 27213,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.8981481481481481,
+        "control": 0.1550925925925926,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=58",
+      "verified_utc": "2026-10-26T16:44:37.606407+00:00"
+    },
+    "11": {
+      "sha256": "a80edd4ff4576559c6152a53c7499fa4b58a085ae4279f023df82d3bb458f93b",
+      "bytes": 28758713,
+      "etag": "\"cefa42647c4fe263bf742374b6d61245\"",
+      "seconds": 1795.944438,
+      "bitrate": 128000,
+      "timing_sha256": "481a63158c9f07f1ceb8a3798929e3b73dbdfc8da59b5b0cb9f61fd63a9c70c2",
+      "timing_bytes": 30665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9590163934426229,
+        "control": 0.2028688524590164,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=58",
+      "verified_utc": "2026-10-26T16:44:42.809341+00:00"
+    },
+    "12": {
+      "sha256": "fdf496b78695b18d3a1c6498fd8c4996da2734c15273a8d5452b2f4c9ce581e7",
+      "bytes": 28929527,
+      "etag": "\"11e8711573a453d86816f5384e472bef\"",
+      "seconds": 1806.628567,
+      "bitrate": 128000,
+      "timing_sha256": "4d0462fed7cf61c6fdadf841f5dc7cb56507d28814196ec5d12e177deb282598",
+      "timing_bytes": 27753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.7795454545454545,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=58",
+      "verified_utc": "2026-10-26T16:44:48.523601+00:00"
+    },
+    "13": {
+      "sha256": "b16f78aaf615c35a0ea235c5f9edb047d1856f61cdd12771ebc435a0f59a11b1",
+      "bytes": 12801040,
+      "etag": "\"0c4eb647664fc673ca0839b3f6211bd5\"",
+      "seconds": 798.589378,
+      "bitrate": 128000,
+      "timing_sha256": "243e9b6ce0a2df077d79e9850f07ef75a6603c00d901c4c320d757ad281b0a7f",
+      "timing_bytes": 10732,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.5476190476190477,
+        "control": 0.20238095238095238,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=58",
+      "verified_utc": "2026-10-26T16:44:51.210944+00:00"
+    },
+    "14": {
+      "sha256": "346be00f9422af4f9a994e0fe425a095ba0ca627930cbbf7a3210b3e90e91161",
+      "bytes": 14948989,
+      "etag": "\"6373963f04e3e21a4ec32b7e6cbcd57c\"",
+      "seconds": 932.832625,
+      "bitrate": 128000,
+      "timing_sha256": "e488337583814139cc4e788b05a3681cc10692d00808376d8776c8acfffc062c",
+      "timing_bytes": 13140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6470588235294117,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=58",
+      "verified_utc": "2026-10-26T16:44:54.200766+00:00"
+    },
+    "15": {
+      "sha256": "5a848a27fbafec30ec112bd40006e925be67878bfdbae18a7f47fe9630adbf26",
+      "bytes": 11265876,
+      "etag": "\"64d720fee5ee2d7a35c666552458e2b0\"",
+      "seconds": 702.641625,
+      "bitrate": 128000,
+      "timing_sha256": "c0051ec6f8643519bb8713a65808c33c13b19fb54ae30373b086bb040954dcfe",
+      "timing_bytes": 23994,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.673469387755102,
+        "control": 0.1377551020408163,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=58",
+      "verified_utc": "2026-10-26T16:44:56.573107+00:00"
+    },
+    "16": {
+      "sha256": "c192f320eb6c32ab7849b783d9fb63290cb676063e33ba9d6d18780daa10a03b",
+      "bytes": 28233344,
+      "etag": "\"fe3ebcb4b708b691f6e8abc98610c2ce\"",
+      "seconds": 1764.153438,
+      "bitrate": 128000,
+      "timing_sha256": "748ca16367e044ec94c7071ed55383836e4b094f55f8fec79aa5e05ec0df19bd",
+      "timing_bytes": 31810,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.8818897637795275,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=58",
+      "verified_utc": "2026-10-26T16:45:01.245764+00:00"
+    },
+    "17": {
+      "sha256": "c6b6b3401478dc811211caf5c4804d3a21a8647eabc63f304a521c5b52e18039",
+      "bytes": 23071420,
+      "etag": "\"3395ec5fb72ef98cd9bf576c8f250180\"",
+      "seconds": 1440.496313,
+      "bitrate": 128000,
+      "timing_sha256": "c667fcb89f0a8e01d63b8d0851a4b4586d39de8a227b48f3e9cd3d71bbaee51a",
+      "timing_bytes": 27927,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9818181818181818,
+        "control": 0.7113636363636364,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=58",
+      "verified_utc": "2026-10-26T16:45:05.229680+00:00"
+    },
+    "18": {
+      "sha256": "96f548cfda8c8d06867e0832803957ed00856c56f647f999f0f4236c688aa57f",
+      "bytes": 25560498,
+      "etag": "\"ecb82edb280ef773ae82bae2f249ccc3\"",
+      "seconds": 1596.0555,
+      "bitrate": 128000,
+      "timing_sha256": "b4fea1e77628967fe63ce7add4a419dcd38b8c64a8c9849ce91a0ad7b5960e20",
+      "timing_bytes": 27517,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.6605504587155964,
+        "control": 0.28899082568807344,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=58",
+      "verified_utc": "2026-10-26T16:45:09.359643+00:00"
+    },
+    "19": {
+      "sha256": "0735463930b093ec1abb0b34998c1d035947108a054960f18837da7e549b84fb",
+      "bytes": 10890023,
+      "etag": "\"1d324ea3623fb767f75f5dcbd96e0511\"",
+      "seconds": 905.534667,
+      "bitrate": 96000,
+      "timing_sha256": "ed9cc68deabd5ba9afeb54a3522a7e12e86abcad042a3b06e8dae7954ab3c4de",
+      "timing_bytes": 24398,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 1.0,
+        "control": 0.8067010309278351,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=58",
+      "verified_utc": "2026-10-26T16:45:11.837506+00:00"
+    },
+    "20": {
+      "sha256": "d1306917c8fe734a32ceae1c77d0f2bba2b9f319cc1e8cec04f5bf3430bbb7e4",
+      "bytes": 18839570,
+      "etag": "\"084370441b966f82580f78aee56e9be4\"",
+      "seconds": 1176.0065,
+      "bitrate": 128000,
+      "timing_sha256": "76b7b932245b59fd728ca4571e8d9b18b0a78e5aac839e556927dbe0b65822cd",
+      "timing_bytes": 33247,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9924812030075187,
+        "control": 0.7611001636508643,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=58",
+      "verified_utc": "2026-10-26T16:45:16.343057+00:00"
+    },
+    "21": {
+      "sha256": "d435abf44ece7d5775ee3d08f5721b28967812f84bbf829330ac2b089fc78951",
+      "bytes": 21860732,
+      "etag": "\"7aaa7fac5c6936593b04acafc6bb4ee3\"",
+      "seconds": 1364.819567,
+      "bitrate": 128000,
+      "timing_sha256": "79041708c81febc6f9d6c1ba16964d976f5af4f81c3c9106246ef13e28badef6",
+      "timing_bytes": 27799,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.2702702702702703,
+        "control": 0.18693693693693694,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=58",
+      "verified_utc": "2026-10-26T16:45:20.123157+00:00"
+    },
+    "22": {
+      "sha256": "0df16555227fe0a297aee93c5c160f947f97b662ffa27d4a9493291d31df4f41",
+      "bytes": 22818683,
+      "etag": "\"30bc6554abef8e994f39b745546b029e\"",
+      "seconds": 1424.692189,
+      "bitrate": 128000,
+      "timing_sha256": "f6b0fc799d892d61126299dea931f3db9a6e0b0c4da90898eb8f7654e69ba6a4",
+      "timing_bytes": 19463,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.5097402597402597,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=58",
+      "verified_utc": "2026-10-26T16:45:24.392829+00:00"
+    },
+    "23": {
+      "sha256": "045a492c8f7476e7cf5d24944d2bd73ae2f1b08f5c1a3020622ec6ea8c9dc62d",
+      "bytes": 20607691,
+      "etag": "\"f0b69649bdd6425b80b1601e6f49a8be\"",
+      "seconds": 1286.504438,
+      "bitrate": 128000,
+      "timing_sha256": "1c645a45dd956becd5c00653337082b178cafc6afa0acaf8314987260a3378ac",
+      "timing_bytes": 28815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.6773504273504274,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=58",
+      "verified_utc": "2026-10-26T16:45:28.892062+00:00"
+    },
+    "24": {
+      "sha256": "95f6673993f9ce6f18c32c986eda3902020bc715517bdecf842126bd4eee4330",
+      "bytes": 15478277,
+      "etag": "\"d752638e9c51fe7dc39fb0826e2fbd1e\"",
+      "seconds": 1287.889,
+      "bitrate": 96000,
+      "timing_sha256": "8efe80452a9d43e08d5a178709085ca9c8bc4d7638a23a1b710539ff61ff3592",
+      "timing_bytes": 15966,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.8055555555555556,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=58",
+      "verified_utc": "2026-10-26T16:45:32.704195+00:00"
+    },
+    "25": {
+      "sha256": "5d923687937bee4fe0b321cca93683237422ba38ac6b0e3e0c9b768e45657c3e",
+      "bytes": 15642750,
+      "etag": "\"260f2978dbcd00b6ebc132eaa99c349e\"",
+      "seconds": 976.195878,
+      "bitrate": 128000,
+      "timing_sha256": "249e085fb4e3e5087b68fb4ad4ff6a2baf4659448e9815c666ebc27ed580e024",
+      "timing_bytes": 19222,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.7236842105263158,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=58",
+      "verified_utc": "2026-10-26T16:45:36.713394+00:00"
+    },
+    "26": {
+      "sha256": "8584b2852593e0540c30d1953557e07881f03942d8d45efa685e3976b3227791",
+      "bytes": 26793486,
+      "etag": "\"4b58e2b28649b1498e3568a5cc944235\"",
+      "seconds": 1673.116689,
+      "bitrate": 128000,
+      "timing_sha256": "8bb4c9b42b3ee244cf7539057d4af7dc1a639385dafd04cb9340459574086326",
+      "timing_bytes": 54497,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9601769911504425,
+        "control": 0.5995575221238938,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=58",
+      "verified_utc": "2026-10-26T16:45:43.353115+00:00"
+    },
+    "27": {
+      "sha256": "6a1d08935bd0be9a4a666f42b10e49a90a61afd9b1b11d5f2c43f59bc703eddc",
+      "bytes": 17502242,
+      "etag": "\"48326f498a6c7d384eb2224897369c9d\"",
+      "seconds": 1093.459567,
+      "bitrate": 128000,
+      "timing_sha256": "c75cc798f89a29e48ddf69add1e181e86f65d87c69da888e7c409b9209c165a9",
+      "timing_bytes": 23240,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9456521739130435,
+        "control": 0.4429347826086957,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=58",
+      "verified_utc": "2026-10-26T16:45:48.011330+00:00"
+    },
+    "28": {
+      "sha256": "564a1ebdd6d5c025c24e398b4cbf3b43412185426ff36e615f6f4690437444e2",
+      "bytes": 21425628,
+      "etag": "\"eb15112c0e89c142aaf808a31891d053\"",
+      "seconds": 1337.626067,
+      "bitrate": 128000,
+      "timing_sha256": "6497c95b223aa25fe9592d198bedeb208e0e71c4e80e05daad70c4cdd46b5f3e",
+      "timing_bytes": 21955,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.5977011494252874,
+        "control": 0.13218390804597702,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=58",
+      "verified_utc": "2026-10-26T16:45:53.584767+00:00"
+    },
+    "29": {
+      "sha256": "ed3f0e937ee6d23890a92fe725daa29203012a442d90e647ba78794b64edf9c6",
+      "bytes": 15026264,
+      "etag": "\"84e25e30802cee63f9375ac8cfd9d1bc\"",
+      "seconds": 937.665256,
+      "bitrate": 128000,
+      "timing_sha256": "36ca9be5c75c65e507f1746ed258652dac81320a338ab671fb6d91a4dd9a1cb7",
+      "timing_bytes": 17083,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.6029411764705882,
+        "control": 0.1213235294117647,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=58",
+      "verified_utc": "2026-10-26T16:45:58.023069+00:00"
+    },
+    "30": {
+      "sha256": "b5f2d82276bb9cb159e59a13c7345d7f3f159d950c838a7ceb3948dd5cf509a9",
+      "bytes": 15228546,
+      "etag": "\"d2922752f67ea20390022bd3b8f9386d\"",
+      "seconds": 950.308567,
+      "bitrate": 128000,
+      "timing_sha256": "71a75d2dbc3035bfe3a6210620bdc89e0837bfc059638564da74f967e673ec02",
+      "timing_bytes": 14818,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9152542372881356,
+        "control": 0.6822033898305084,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=58",
+      "verified_utc": "2026-10-26T16:46:02.060894+00:00"
+    },
+    "31": {
+      "sha256": "73bc7edf932f0060d770e6b7bf154e36ae7d7cbfc3d788766f5347e90672e914",
+      "bytes": 9925059,
+      "etag": "\"1246309edfb86ff46a5e55b56f9d5708\"",
+      "seconds": 619.885689,
+      "bitrate": 128000,
+      "timing_sha256": "0a1073cccd734838959e86ed68bdc49446693a32c0c456147bbbe690ca0fe596",
+      "timing_bytes": 8478,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.9696969696969697,
+        "control": 0.1590909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=58",
+      "verified_utc": "2026-10-26T16:46:05.305242+00:00"
+    },
+    "32": {
+      "sha256": "81f30ce4531e69228a45254b67f28352c5417d242b1d250878ca54d6359ba463",
+      "bytes": 5899702,
+      "etag": "\"e04dae9d2771e5e1faeaa08fd2931da5\"",
+      "seconds": 367.2555,
+      "bitrate": 128000,
+      "timing_sha256": "31b7301b82208576229f43f9c1e881981aaa44550887ec443554bf1f3ce94ad3",
+      "timing_bytes": 7316,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.7931034482758621,
+        "control": 0.20689655172413793,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=58",
+      "verified_utc": "2026-10-26T16:46:07.585446+00:00"
+    },
+    "33": {
+      "sha256": "d92e24ee2c3ecb92052bbba5180ab81bef3ea45173c6410728d6b6de0e847ca6",
+      "bytes": 22605166,
+      "etag": "\"7fe915faed420fd7e8bf316293a2f3d8\"",
+      "seconds": 1411.343625,
+      "bitrate": 128000,
+      "timing_sha256": "481a58c3277c75fad83adb62cf7d0c069a34e1f7ae86a83e1e013fac742bd170",
+      "timing_bytes": 18264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.6041666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=58",
+      "verified_utc": "2026-10-26T16:46:13.399609+00:00"
+    },
+    "34": {
+      "sha256": "b7d2d1af6870a1c23dee0a259da534967c4323aa6c86b1de127ea48e6d8db693",
+      "bytes": 15835052,
+      "etag": "\"cf3ad2b6387a9850bf44cc4047f65563\"",
+      "seconds": 988.212189,
+      "bitrate": 128000,
+      "timing_sha256": "da150ad6b2d33088aceda31b795f0fc4e0b8b346f0f95332e3fae49e9e52e834",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.5188679245283019,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=58",
+      "verified_utc": "2026-10-26T16:46:17.680533+00:00"
+    },
+    "35": {
+      "sha256": "c974a8d2108d136335bc30b554995391962fdcb6918b2c1943de45c61d78a2ed",
+      "bytes": 8161898,
+      "etag": "\"5ffbdeff4a1415f74adc4ea7e35da0bb\"",
+      "seconds": 678.191,
+      "bitrate": 96000,
+      "timing_sha256": "0885e208f0132d205dfe506a670abec1c09154b22ff238b5a457721404a7680f",
+      "timing_bytes": 11077,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.7897727272727273,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=58",
+      "verified_utc": "2026-10-26T16:46:20.372629+00:00"
+    },
+    "36": {
+      "sha256": "1f6d698d57a82f50439d477f23bf54f707fa6ebfe29184decfd13ed1d9e28687",
+      "bytes": 10678640,
+      "etag": "\"20f662e9f2c9508bdff9de5e47ed5cb3\"",
+      "seconds": 666.984438,
+      "bitrate": 128000,
+      "timing_sha256": "517c1a6a26da78837263cf2ae8340cb9365f12d65e278f92a7c984bd0f2de990",
+      "timing_bytes": 20585,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.8414634146341463,
+        "control": 0.24085365853658536,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=58",
+      "verified_utc": "2026-10-26T16:46:23.599507+00:00"
+    },
+    "37": {
+      "sha256": "1ee95d9d08885caa381fb34dbd1516ec58493d6f39c771ae3f0c7a94af6c210d",
+      "bytes": 15576706,
+      "etag": "\"f5b20ae66c6c14d26e68ab5b9916c064\"",
+      "seconds": 973.113438,
+      "bitrate": 128000,
+      "timing_sha256": "0a484037d9cb35f8c69e40d7c5bdcc9f78961976690bd8d96ac47ff9b59452ba",
+      "timing_bytes": 42952,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9502762430939227,
+        "control": 0.40055248618784534,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=58",
+      "verified_utc": "2026-10-26T16:46:27.759907+00:00"
+    },
+    "38": {
+      "sha256": "efbcf7a9deb3bf4ba012f427ff696e5e8705ecde25f29dd224b843846a8e2dc0",
+      "bytes": 12199172,
+      "etag": "\"527613f705234c5da4513cc8b4f4231a\"",
+      "seconds": 762.017938,
+      "bitrate": 128000,
+      "timing_sha256": "8e3e0f7a69b26c0a54a121f1eccbf532aed80490b7bc51f7903ce79f71f096fa",
+      "timing_bytes": 21351,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9195402298850575,
+        "control": 0.28448275862068967,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=58",
+      "verified_utc": "2026-10-26T16:46:31.347887+00:00"
+    },
+    "39": {
+      "sha256": "860cbc7a68c0fe84722b7c1aaaa85d57b035a398dd9ae72a34c1b34931bd2d58",
+      "bytes": 14329100,
+      "etag": "\"86ac52f7d5a4cdeddab257787a66dbf2\"",
+      "seconds": 1192.124089,
+      "bitrate": 96000,
+      "timing_sha256": "0f38ad3029c689f85e290b29c40d263528fa6dd24667a6936a47a7871d24e119",
+      "timing_bytes": 18560,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.8783783783783784,
+        "control": 0.5135135135135135,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=58",
+      "verified_utc": "2026-10-26T16:46:35.713401+00:00"
+    },
+    "40": {
+      "sha256": "0bfc41648cd775fbd9d06837002feb423085a3102355af7c509d6ad35e9e0eec",
+      "bytes": 13826605,
+      "etag": "\"09f38ba2a030fa0070b1711c90f7fb2b\"",
+      "seconds": 1150.249833,
+      "bitrate": 96000,
+      "timing_sha256": "0b2be16293c788079a1af334da62a7f1181e23af388e18541e7a34076f7607fe",
+      "timing_bytes": 21465,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.7142857142857143,
+        "control": 0.35119047619047616,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=58",
+      "verified_utc": "2026-10-26T16:46:40.001815+00:00"
+    },
+    "41": {
+      "sha256": "60373d7d96517de974df317efd7b5543dca624ccc64a31d0a7f87169fdc438cf",
+      "bytes": 9523926,
+      "etag": "\"0a8a3408404aedb48610feaf44d3f1e3\"",
+      "seconds": 791.693089,
+      "bitrate": 96000,
+      "timing_sha256": "8ed62331fac54c5dd083dc1b61d0e4bdc5b153f77b0f4f96cec092397965be63",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.7924528301886793,
+        "control": 0.41037735849056606,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=58",
+      "verified_utc": "2026-10-26T16:46:43.139431+00:00"
+    },
+    "42": {
+      "sha256": "42c31991dd9a783b31af7986ce725fac6d635351df4da0a9b41dbb1d26f4a7ee",
+      "bytes": 9249645,
+      "etag": "\"0c708fad8e1a459cff67b42c859af727\"",
+      "seconds": 768.835922,
+      "bitrate": 96000,
+      "timing_sha256": "20c488f49cd40c93faaa09f1e93b349779e59a80dd7bf542766ec2a0fce49d42",
+      "timing_bytes": 13223,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.09615384615384616,
+        "control": 0.05288461538461539,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=58",
+      "verified_utc": "2026-10-26T16:46:46.060524+00:00"
+    },
+    "43": {
+      "sha256": "9df7674dd845c168d84a1ae3fedc5b8c123ee66fe02f6b37cab9c2a86963c31e",
+      "bytes": 9300432,
+      "etag": "\"d5cb95d6c3dfcf3d2e634c2444664c7d\"",
+      "seconds": 773.067756,
+      "bitrate": 96000,
+      "timing_sha256": "c49c7c68c24ea1611b8721685376df7572e1b68f5b73e315a2964909559f8356",
+      "timing_bytes": 22235,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.07954545454545454,
+        "control": 0.06841039707419018,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=58",
+      "verified_utc": "2026-10-26T16:46:48.611155+00:00"
+    },
+    "44": {
+      "sha256": "d9cfb660c895fbbcf69f74a5c460125720d715519c31ab995a10a5a8f5a3f714",
+      "bytes": 5353842,
+      "etag": "\"72bf71e1540bfe48ce44da8f1d9af663\"",
+      "seconds": 334.184438,
+      "bitrate": 128000,
+      "timing_sha256": "bc851b81489d0211e6c0a45069e469229c73a1b0ed62bda9859fd27d581e6577",
+      "timing_bytes": 14234,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9482758620689655,
+        "control": 0.3017241379310345,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=58",
+      "verified_utc": "2026-10-26T16:46:50.738765+00:00"
+    },
+    "45": {
+      "sha256": "97b69b2831af0c16a0a1e0a14dc2527f4280b9612276cef2bdc92c1683858f33",
+      "bytes": 6984302,
+      "etag": "\"e8aea4b615462b68dff3ae87f24f5f6a\"",
+      "seconds": 436.088125,
+      "bitrate": 128000,
+      "timing_sha256": "dab112fae45900804010693df7c93fd7f396ab9718062956b45063ceded062c3",
+      "timing_bytes": 9133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9444444444444444,
+        "control": 0.27083333333333337,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=58",
+      "verified_utc": "2026-10-26T16:46:54.015260+00:00"
+    },
+    "46": {
+      "sha256": "26ea4a080fbe930b6983712333810c711d6ef922e45d85897b5d2957b6d8a04a",
+      "bytes": 8873894,
+      "etag": "\"3c38262163b33998f561257470c3699a\"",
+      "seconds": 554.187756,
+      "bitrate": 128000,
+      "timing_sha256": "3bf0ca64099fb331e3ffe76402f6f2550d6eddfd31b8fa096d1510ff47874348",
+      "timing_bytes": 8685,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.2647058823529412,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=58",
+      "verified_utc": "2026-10-26T16:46:57.240562+00:00"
+    },
+    "47": {
+      "sha256": "e0a31a2d6596feb5ad31bb9a60f31d3f5e59a539d373f0f51ae6169bec8841b4",
+      "bytes": 8428767,
+      "etag": "\"afe10bfb637a73fadd1a28885bcb5128\"",
+      "seconds": 526.367313,
+      "bitrate": 128000,
+      "timing_sha256": "fbe74f80b77512fab49fab1bac86db24dbfb21d9b716392b901d331fb7205317",
+      "timing_bytes": 9529,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.972972972972973,
+        "control": 0.45945945945945943,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=58",
+      "verified_utc": "2026-10-26T16:47:00.585473+00:00"
+    },
+    "48": {
+      "sha256": "1ab96055d9184a6ec829497c908606ddaf12863c89e98f1393c46664f6ac06fd",
+      "bytes": 5752577,
+      "etag": "\"5dec6655082ee6f7afd67135523a8909\"",
+      "seconds": 477.413922,
+      "bitrate": 96000,
+      "timing_sha256": "231b8f44850b6e9506f4fe7c14597dff1a1c5fd14ef5b193979c1a862cd972ea",
+      "timing_bytes": 7250,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.8571428571428571,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=58",
+      "verified_utc": "2026-10-26T16:47:03.962253+00:00"
+    },
+    "49": {
+      "sha256": "cf590477ddf1864beaa4e700ae0001ebfe9c8ddd04a9cfc643e92f49f01eaff6",
+      "bytes": 4288995,
+      "etag": "\"52a2dc9f77044c09926f75426b96f188\"",
+      "seconds": 355.448167,
+      "bitrate": 96000,
+      "timing_sha256": "c5b9d7d52933ff317147e71fa90cb4b3fc6825cb999da29d383b514890126825",
+      "timing_bytes": 4485,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.8529411764705882,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=58",
+      "verified_utc": "2026-10-26T16:47:06.363429+00:00"
+    },
+    "50": {
+      "sha256": "6171d05bff1712a50b9f46268196138c212f1689d35825bc38f2bbddadb6dc2b",
+      "bytes": 4324398,
+      "etag": "\"99cf0160029c12d3703abaa9da516eca\"",
+      "seconds": 358.4,
+      "bitrate": 96000,
+      "timing_sha256": "6f3b340ff8c4f6d043ce68c3fa9cbec97aef95b32e33c693ab99ba6cf9e2b890",
+      "timing_bytes": 11003,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.8409090909090909,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=58",
+      "verified_utc": "2026-10-26T16:47:08.391232+00:00"
+    },
+    "51": {
+      "sha256": "ac6eec27d67c8060ca4e0d68aafcb815cd502d20e760386616e6dd2fdc1be811",
+      "bytes": 6228632,
+      "etag": "\"2bda298dd3237971b041d18c82ba2439\"",
+      "seconds": 388.858756,
+      "bitrate": 128000,
+      "timing_sha256": "f6d5438901734ade5f1324dd2471b2cf091b8b6a1a305433c9b28a67d3c50c8b",
+      "timing_bytes": 14175,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.4322033898305085,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=58",
+      "verified_utc": "2026-10-26T16:47:11.014275+00:00"
+    },
+    "52": {
+      "sha256": "5e07f2b3c4d7ac94632a9dc946b34d5375144f9b4858f91b984f4de201a71c9f",
+      "bytes": 5128977,
+      "etag": "\"d12650685264d5970d33a088aac7a7e2\"",
+      "seconds": 320.130567,
+      "bitrate": 128000,
+      "timing_sha256": "1615d00b07d600f904b6e1bc875c4fdf7dc1d4f1667a3f4a86840d1cbbb70f07",
+      "timing_bytes": 11768,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9583333333333334,
+        "control": 0.5104166666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=58",
+      "verified_utc": "2026-10-26T16:47:48.766963+00:00"
+    },
+    "53": {
+      "sha256": "53dd964ede8d952531b93e9c6433c81c15eb8204b723951ee2382f622fa46adc",
+      "bytes": 5370141,
+      "etag": "\"428f71342b44fc10fdf2f9aad9a9b8c5\"",
+      "seconds": 335.203256,
+      "bitrate": 128000,
+      "timing_sha256": "87b0b6b39e0990e8e459d0b020976ce335cdede32a3d8ba189965a6f7d515b84",
+      "timing_bytes": 14474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.6885245901639344,
+        "control": 0.34993169398907104,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=58",
+      "verified_utc": "2026-10-26T16:47:50.916910+00:00"
+    },
+    "54": {
+      "sha256": "500d75e68ca46cb3fbc48642fd6f9d9465bffce2879233541dc8ee393ad22e48",
+      "bytes": 6234481,
+      "etag": "\"870ee4336c225a9489c1be99e90eb5b6\"",
+      "seconds": 389.224438,
+      "bitrate": 128000,
+      "timing_sha256": "c8e4b237a2a7473207d24fd838c3addf281149a129ecc3c6c0dc2043bc3ec40e",
+      "timing_bytes": 13136,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=58",
+      "verified_utc": "2026-10-26T16:47:53.033300+00:00"
+    },
+    "55": {
+      "sha256": "e761eb4c3049209aebbc1b59838e534752a6e807d8bebf526cfbf8c9489cd4f4",
+      "bytes": 5575470,
+      "etag": "\"afdfcd6fdede088886dc8227469128e5\"",
+      "seconds": 462.654667,
+      "bitrate": 96000,
+      "timing_sha256": "aee32ba5a8c283e1b864e2378f650725fadd6625ca14b63ce3c14e24b647b639",
+      "timing_bytes": 18286,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.948051948051948,
+        "control": 0.32946001367054,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=58",
+      "verified_utc": "2026-10-26T16:47:55.111537+00:00"
+    },
+    "56": {
+      "sha256": "a44b271f5e7709bd183d76965d0d164b047b63a97184c6b0ca2d2e79ab12abf4",
+      "bytes": 5516855,
+      "etag": "\"cebab5a2df842abef951fa5a5d0748f4\"",
+      "seconds": 457.769833,
+      "bitrate": 96000,
+      "timing_sha256": "4c94e6c31289120d4e2ce9e91846e8f889d02c51aa0eab16c4bdcba40b0ec448",
+      "timing_bytes": 22468,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8421052631578947,
+        "control": 0.3351063829787234,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=58",
+      "verified_utc": "2026-10-26T16:47:57.284199+00:00"
+    },
+    "57": {
+      "sha256": "8df9bb85daf5c70304e4ad641d2689e37c2e001ce4c8a8d42c52f59655707279",
+      "bytes": 6591424,
+      "etag": "\"b561bd2b0965b5505e301d2187fc4d03\"",
+      "seconds": 547.317589,
+      "bitrate": 96000,
+      "timing_sha256": "ec66d934c51fee5f7e670bafffea82a2c7ebb72c35b6f8851029e27cd046c294",
+      "timing_bytes": 7262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.42857142857142855,
+        "control": 0.14285714285714285,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=58",
+      "verified_utc": "2026-10-26T16:47:59.245438+00:00"
+    },
+    "58": {
+      "sha256": "ec0e7ca2b15cf4dccd6554f42e9dddd48f6958a25a28fbeeb47718689b25a636",
+      "bytes": 7212510,
+      "etag": "\"27a1b27be5e28579e6b6f54432cc785c\"",
+      "seconds": 450.351,
+      "bitrate": 128000,
+      "timing_sha256": "ad606d5935006915a9a5f50db8fbf3902d6840a7fd8fe48e952cd50f9b3bd5f6",
+      "timing_bytes": 5588,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.9523809523809523,
+        "control": 0.17857142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=58",
+      "verified_utc": "2026-10-26T16:48:01.253082+00:00"
+    },
+    "59": {
+      "sha256": "b249bf9c60525d06067a009ba66d5ba1a7ed85259721f0c5478a63f3f776dcbc",
+      "bytes": 8117805,
+      "etag": "\"fc34bf0ed71100d54fec84de3c1ef517\"",
+      "seconds": 506.932189,
+      "bitrate": 128000,
+      "timing_sha256": "fbf6c255544c5aec2f9a4472226a988f39c34659f1ddf0280a4b8539895251ee",
+      "timing_bytes": 6005,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 0.9130434782608695,
+        "control": 0.2282608695652174,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=58",
+      "verified_utc": "2026-10-26T16:48:03.657084+00:00"
+    },
+    "60": {
+      "sha256": "62f024bfc87c7a703948eadedc42f15fb31947846057d545a337ea744e6036fd",
+      "bytes": 5077689,
+      "etag": "\"937de3af238bad0760db673c71f3f3af\"",
+      "seconds": 421.172256,
+      "bitrate": 96000,
+      "timing_sha256": "c7bfc130f5eb58b0b693608876d31c02d213ff8e4fc32c43f3188f4731d07f83",
+      "timing_bytes": 3184,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.20833333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=58",
+      "verified_utc": "2026-10-26T16:48:05.384977+00:00"
+    },
+    "61": {
+      "sha256": "904f7cc203f5d4db03492f2474227c7bd199a4bb6324329318ce62ba6c080818",
+      "bytes": 3449200,
+      "etag": "\"7db0387d7ea58d161bb7c90f2b011ee2\"",
+      "seconds": 215.144438,
+      "bitrate": 128000,
+      "timing_sha256": "814d8a4dd1fb85688c77b1da523a4015df0e31f90aa814d15d195bec0dd7df6e",
+      "timing_bytes": 3449,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.8269230769230769,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=58",
+      "verified_utc": "2026-10-26T16:48:06.872079+00:00"
+    },
+    "62": {
+      "sha256": "e5dd8e70dd6304edb74b196981e8fbbb01a2e5975914bed4cab1b90d7fcad9af",
+      "bytes": 2171821,
+      "etag": "\"594e6668ad192c65fc9ab4a1fde16e76\"",
+      "seconds": 179.017167,
+      "bitrate": 96000,
+      "timing_sha256": "6bd1f68a1be4c0600f8a1442d35d44255ada05ec21b7e2315d31a16773810b07",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=58",
+      "verified_utc": "2026-10-26T16:48:08.101220+00:00"
+    },
+    "63": {
+      "sha256": "4f90bebaec1c175b7d6594950c2138cdadd89ea2c358e159725c5f59427a52cd",
+      "bytes": 2234523,
+      "etag": "\"c8f5b42d30cd3f54091fad52ac64b002\"",
+      "seconds": 184.241667,
+      "bitrate": 96000,
+      "timing_sha256": "3048b062cad9190dde6693c65ffa895bde0dbdbc308f4ebaff74ed26a56e8d65",
+      "timing_bytes": 2725,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.925,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=58",
+      "verified_utc": "2026-10-26T16:48:09.742919+00:00"
+    },
+    "64": {
+      "sha256": "0afdab3db4a27eeefd0f32d392fd1d139d9c1cbfdab0ab5edc38da077c3f8654",
+      "bytes": 2642341,
+      "etag": "\"d450b3caadf3658a960ac3b815d12dee\"",
+      "seconds": 218.226922,
+      "bitrate": 96000,
+      "timing_sha256": "b8be1627b55089e1308428c7049edbff00ceb5121bb9ebd4898dd3897f878ef9",
+      "timing_bytes": 4486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7904411764705882,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=58",
+      "verified_utc": "2026-10-26T16:48:11.103597+00:00"
+    },
+    "65": {
+      "sha256": "3487b1317ef71fe9642e63bbbf4e43442f4377627bf2a13d054614c9eea5c5fb",
+      "bytes": 3233540,
+      "etag": "\"b7bb09b912dafbb175f6c27d0169043a\"",
+      "seconds": 267.493922,
+      "bitrate": 96000,
+      "timing_sha256": "aff9f4d843182a7a5483995d8d40609256fb31e97419188152f7f2a1c81d9c08",
+      "timing_bytes": 2989,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.7954545454545454,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=58",
+      "verified_utc": "2026-10-26T16:48:12.522338+00:00"
+    },
+    "66": {
+      "sha256": "1b54f0ec9649164f2f2ca2ca4f0834091155817e97e2353ae6f1bebb9d8f35b9",
+      "bytes": 3205330,
+      "etag": "\"16bd7db1e1eb61aa58e0fab9939d463a\"",
+      "seconds": 265.142833,
+      "bitrate": 96000,
+      "timing_sha256": "d328f6ae585dc40de9938bdb043b60685b1c9b49349d5dec505ffde60c2fab5b",
+      "timing_bytes": 2983,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.8409090909090909,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=58",
+      "verified_utc": "2026-10-26T16:48:13.896962+00:00"
+    },
+    "67": {
+      "sha256": "f3465f28368536dc87a231b698534ce8c2e84ecddf554b942587627d422a2144",
+      "bytes": 4818751,
+      "etag": "\"d61c991eb62609d782f611e1f50b2429\"",
+      "seconds": 399.595089,
+      "bitrate": 96000,
+      "timing_sha256": "49928b59c11e28012c96a6707ae5d84ceac37a7f6ee4eb28a1fd4d5926863769",
+      "timing_bytes": 7293,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.3017241379310345,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=58",
+      "verified_utc": "2026-10-26T16:48:15.417174+00:00"
+    },
+    "68": {
+      "sha256": "e54031ec70c3349f38717a872704d1253e7cbeceaa2bea3b0949de20d0742310",
+      "bytes": 4922197,
+      "etag": "\"4eedee1eafa1d852c9c610a6d47fd906\"",
+      "seconds": 408.2155,
+      "bitrate": 96000,
+      "timing_sha256": "fd96be71f19e35d28fe42b2ad5e103525320dab7b8ea2b5cdd75d6fd6e03ab9e",
+      "timing_bytes": 12276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.3357843137254902,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=58",
+      "verified_utc": "2026-10-26T16:48:17.647131+00:00"
+    },
+    "69": {
+      "sha256": "e21e1c5a2389f283123d1071467b4d7771000b82d3867da5eaed4601ec3fd157",
+      "bytes": 4119719,
+      "etag": "\"b838edd98ef0c97cce294f7339feb592\"",
+      "seconds": 341.342089,
+      "bitrate": 96000,
+      "timing_sha256": "4b7f67e20a9c48067a01c94c2afd32db17627b16c537cd004be83878ced24171",
+      "timing_bytes": 12081,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.38950980392156864,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=58",
+      "verified_utc": "2026-10-26T16:48:19.253339+00:00"
+    },
+    "70": {
+      "sha256": "c21a1d8d23345f8cae8eeadccc153bbb0f98585df2497c40576afcd5e96748f9",
+      "bytes": 3981265,
+      "etag": "\"0a1c0e0ae1109574b25cee59523afdb1\"",
+      "seconds": 248.398313,
+      "bitrate": 128000,
+      "timing_sha256": "924a7cf0c3d9c7286b472502b17d6dcb7fe5cdccc0b7fdb82a7fe5b674a57a37",
+      "timing_bytes": 10298,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.6686046511627907,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=58",
+      "verified_utc": "2026-10-26T16:48:20.878014+00:00"
+    },
+    "71": {
+      "sha256": "977e9ea3e25855b9c6216ac246410156d5471f8f9a577de36232c78f6683c95b",
+      "bytes": 3587542,
+      "etag": "\"af6fc5f45fcc99934c2972d9130aa329\"",
+      "seconds": 223.791,
+      "bitrate": 128000,
+      "timing_sha256": "b51ef1798c07ba7b36308ab66e9abcca2e65b56d462f5809cd0419aceeb1a80d",
+      "timing_bytes": 6818,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6018518518518519,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=58",
+      "verified_utc": "2026-10-26T16:48:22.402412+00:00"
+    },
+    "72": {
+      "sha256": "a56814b163b332c2766ee4cee198aa20e5295ed397f3655bb0be485892796cc9",
+      "bytes": 4367457,
+      "etag": "\"6b40f718b3a8454655857bbdd64fe7ba\"",
+      "seconds": 272.5355,
+      "bitrate": 128000,
+      "timing_sha256": "179ff8525c673b6e718957ce575db64a5adbacf61d56f63d0aff792c819113f1",
+      "timing_bytes": 7090,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.21296296296296297,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=58",
+      "verified_utc": "2026-10-26T16:48:23.973279+00:00"
+    },
+    "73": {
+      "sha256": "1fdff8d48e528b4a42841df69a5a85530085fbd9502c99334d0d6d46bbf852b8",
+      "bytes": 3502814,
+      "etag": "\"0ea434e1689d1896f2b720b818ed1484\"",
+      "seconds": 289.933089,
+      "bitrate": 96000,
+      "timing_sha256": "cfe50b7db216666090df3b41bf108039a2db614eab1cb0c2e32aac1b669f9d7a",
+      "timing_bytes": 4762,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.09210526315789473,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=58",
+      "verified_utc": "2026-10-26T16:48:25.395010+00:00"
+    },
+    "74": {
+      "sha256": "a00404b635c96d69fa175cce356daafccb79899adcd5aa35824db4ef44fc2292",
+      "bytes": 4741119,
+      "etag": "\"be563d5e5838579690fb59b547f9957b\"",
+      "seconds": 295.888938,
+      "bitrate": 128000,
+      "timing_sha256": "afa59666ae9adf56419f7df24f935a7ab3fe2cf0abcc305685dac8c8a52e56ce",
+      "timing_bytes": 12720,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.4,
+        "control": 0.16363636363636364,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=58",
+      "verified_utc": "2026-10-26T16:48:26.912082+00:00"
+    },
+    "75": {
+      "sha256": "7f7096ba547cfb0fd43a072493273829fa1aca5a1b4dafd6bd6226d07d130099",
+      "bytes": 2378713,
+      "etag": "\"65bd8887bd155d896208774ef6d7a096\"",
+      "seconds": 196.258,
+      "bitrate": 96000,
+      "timing_sha256": "384f55581fcdbc3699481d71aaccc75be9190d443741246f2b859a481c406006",
+      "timing_bytes": 9275,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.4551282051282051,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=58",
+      "verified_utc": "2026-10-26T16:48:28.244524+00:00"
+    },
+    "76": {
+      "sha256": "9869e55d3b98222aad6c731b1914f5c81858898af07ef84c0f545349c7dc8836",
+      "bytes": 3538547,
+      "etag": "\"b284d43016db144dd388453882c7530d\"",
+      "seconds": 292.911,
+      "bitrate": 96000,
+      "timing_sha256": "8081cc5dfd905a882970f4ad7b6328c04f26a2fe2226295d16e6186bef236e34",
+      "timing_bytes": 7437,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9666666666666667,
+        "control": 0.13333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=58",
+      "verified_utc": "2026-10-26T16:48:29.758704+00:00"
+    },
+    "77": {
+      "sha256": "c316001a37ee6b38e4b4b1f8ea437d003b5bc30288b1442c9a7b9477a2e28cc5",
+      "bytes": 3778556,
+      "etag": "\"7afa427926f1abdb66ceb68ce02113b1\"",
+      "seconds": 235.728938,
+      "bitrate": 128000,
+      "timing_sha256": "cacb9f5ffae29a758331655c5ff22d09044de211ff2e73f363938d0a02897308",
+      "timing_bytes": 11565,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.2857142857142857,
+        "control": 0.09693877551020408,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=58",
+      "verified_utc": "2026-10-26T16:48:31.227826+00:00"
+    },
+    "78": {
+      "sha256": "4295af8db610ede45fceee211ee3e4d29c5ec9f2d420770af50845338f849c79",
+      "bytes": 2626974,
+      "etag": "\"fcf744cbaaef7cfdddb34231cab7c727\"",
+      "seconds": 216.946922,
+      "bitrate": 96000,
+      "timing_sha256": "89848ac829a7f1ec30879e50ceb38ec90740bbf36b8becb0928456d7c47be948",
+      "timing_bytes": 9365,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=58",
+      "verified_utc": "2026-10-26T16:48:32.532382+00:00"
+    },
+    "79": {
+      "sha256": "4fd22566762c9cca27003e314af338c069a8e5dcc49a2e0fa56438ee164cd0fe",
+      "bytes": 2547361,
+      "etag": "\"26752059b570734ed9f459a87eab5375\"",
+      "seconds": 210.311833,
+      "bitrate": 96000,
+      "timing_sha256": "c60d8bbbd795b19dc84b865640845e1913ad1aa290d4944173f9e7d8e96ad8dd",
+      "timing_bytes": 10578,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.7944444444444444,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=58",
+      "verified_utc": "2026-10-26T16:48:33.923751+00:00"
+    },
+    "80": {
+      "sha256": "244f9b338588ae0174e149539e424dec3c2df56ab42f11b12f023669bce5ece8",
+      "bytes": 1921662,
+      "etag": "\"cbe59c7c512ef4f98404167f2678c84a\"",
+      "seconds": 158.171422,
+      "bitrate": 96000,
+      "timing_sha256": "dc4c2b44cbd6bcdb1f4780bed9fe0e3f090d6a4f06f761bdfcd20ae5398ab28a",
+      "timing_bytes": 9569,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.8036585365853659,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=58",
+      "verified_utc": "2026-10-26T16:48:35.142209+00:00"
+    },
+    "81": {
+      "sha256": "8deb4174f3672ffdfceb3ba9cf1fbfbd61f9b932be7038c0ae7908e2e9a33590",
+      "bytes": 1495668,
+      "etag": "\"3a3f1a8f6155857faebe606686868c20\"",
+      "seconds": 122.671,
+      "bitrate": 96000,
+      "timing_sha256": "de24c48814106a5f7f046c1f2cd945526413a67e72e752dcfb2dfe602f456716",
+      "timing_bytes": 6656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7857142857142857,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=58",
+      "verified_utc": "2026-10-26T16:48:36.204138+00:00"
+    },
+    "82": {
+      "sha256": "360f40f8d03cdab2ae4db2a68a8fc18033379788e2dbcb30973aaed633b9c527",
+      "bytes": 1665258,
+      "etag": "\"78da4c5146d33d037f33c33fbca417e9\"",
+      "seconds": 136.803256,
+      "bitrate": 96000,
+      "timing_sha256": "b8831a5edaf31388754fc6d827f421311b62576d56fba2428639224e502d5395",
+      "timing_bytes": 4468,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8194444444444444,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=58",
+      "verified_utc": "2026-10-26T16:48:37.432057+00:00"
+    },
+    "83": {
+      "sha256": "d473c21186c708659f1473533b1c864c12752ccb1297a56324336e5208e85d78",
+      "bytes": 2315083,
+      "etag": "\"a37178fe5daddf135423bcc5a67b7a17\"",
+      "seconds": 190.955089,
+      "bitrate": 96000,
+      "timing_sha256": "b863dacb35c3268d7301b4cd697669fdcea855257f0513b94dc90735c6a7c96a",
+      "timing_bytes": 8276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.7628151260504201,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=58",
+      "verified_utc": "2026-10-26T16:48:38.696630+00:00"
+    },
+    "84": {
+      "sha256": "80cc7837c1dfa82c89351511637399386b88c182f332d97fa840897b14c3308d",
+      "bytes": 1461504,
+      "etag": "\"86860ca371f94ffff61ad61843d651a9\"",
+      "seconds": 119.823667,
+      "bitrate": 96000,
+      "timing_sha256": "fc15373bb310d070f00c7372b780a259da02d94d08e7176cc6be26b1127ba47c",
+      "timing_bytes": 5754,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9583333333333334,
+        "control": 0.7916666666666666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=58",
+      "verified_utc": "2026-10-26T16:48:39.846601+00:00"
+    },
+    "85": {
+      "sha256": "790605bbfd1d78e607bba98412d498f9581945f700af31064f3c1356888c7803",
+      "bytes": 1565255,
+      "etag": "\"a40e2d59443730f5b700f1b410bde9d4\"",
+      "seconds": 128.470167,
+      "bitrate": 96000,
+      "timing_sha256": "7437cb808e217cb3b4906e7e3203517df32accba9655a2062699b4b9e2aadaca",
+      "timing_bytes": 5166,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.7208333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=58",
+      "verified_utc": "2026-10-26T16:48:41.043227+00:00"
+    },
+    "86": {
+      "sha256": "c424ccb4a9d9d5e5561bc3adf9b1eda8cab51e1afc790329afeb00461ed2b58a",
+      "bytes": 1010728,
+      "etag": "\"4a499b38d74d5fe73d4cc465f21994f9\"",
+      "seconds": 82.259589,
+      "bitrate": 96000,
+      "timing_sha256": "571ce0dd4626e2023a7b40ab8d6baa8fce2efd0493e8945edcaefc3504072162",
+      "timing_bytes": 3852,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.6854166666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=58",
+      "verified_utc": "2026-10-26T16:48:42.198166+00:00"
+    },
+    "87": {
+      "sha256": "5c9c0170d798d3f3204f24b5ac9f9033d75cb696e1bdd77e0463a95669e1ecfd",
+      "bytes": 1042701,
+      "etag": "\"56b2c8d74651e84ab76f1523a4b66669\"",
+      "seconds": 84.924089,
+      "bitrate": 96000,
+      "timing_sha256": "62da1969a59c922f139380a086037112d2b547e73f37e97b908bdc05d0e35329",
+      "timing_bytes": 4231,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.7263071895424836,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=58",
+      "verified_utc": "2026-10-26T16:48:43.399617+00:00"
+    },
+    "88": {
+      "sha256": "2a44237429f2b3be7bc9e030b54aa389b6d39b2c7c82ae690ae47c699405fa72",
+      "bytes": 1354297,
+      "etag": "\"52b08ecca5b189515814126657441ec9\"",
+      "seconds": 110.889833,
+      "bitrate": 96000,
+      "timing_sha256": "eb38b0d0e03bb2ab14b71bc5bceaf209665a6eaa1a7000c2739722ef581d144f",
+      "timing_bytes": 5947,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.68625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=58",
+      "verified_utc": "2026-10-26T16:48:44.609241+00:00"
+    },
+    "89": {
+      "sha256": "aff94a967e759c5623e72ab890a3703cc1ad130b3985719d663be74971076912",
+      "bytes": 2177145,
+      "etag": "\"60812731cc81ed5485983ec6dd9bcd7b\"",
+      "seconds": 179.461256,
+      "bitrate": 96000,
+      "timing_sha256": "3e94d969ec27d38afdf17cf049640d5081293860d479bcd3be525ff0704b8666",
+      "timing_bytes": 7042,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.7903325123152709,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=58",
+      "verified_utc": "2026-10-26T16:48:45.985828+00:00"
+    },
+    "90": {
+      "sha256": "d02f9601b470869757f9e037713228cacf4f04927a5fa18a39ec52dfc592e4fb",
+      "bytes": 1067464,
+      "etag": "\"9c6a18188e56dd55ebaa1ccee7fc1733\"",
+      "seconds": 86.987756,
+      "bitrate": 96000,
+      "timing_sha256": "e139e1cad68251f921dd4ab7d0ff4d984dcac90b0374af64076c520b358a9198",
+      "timing_bytes": 4545,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.797514619883041,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=58",
+      "verified_utc": "2026-10-26T16:48:47.255169+00:00"
+    },
+    "91": {
+      "sha256": "6a4d2cf669437b2b7d82a58b44d133f4b94add9706ae174bd14f22f6c7f03a5f",
+      "bytes": 988471,
+      "etag": "\"53dea006c711dc61349bc1ed3a7e0646\"",
+      "seconds": 80.404922,
+      "bitrate": 96000,
+      "timing_sha256": "eaba0f7a0a2a7d1da87dec08fcb60c77a5ba4d4a5305b6ea28709895525f5d41",
+      "timing_bytes": 3459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.5013736263736264,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=58",
+      "verified_utc": "2026-10-26T16:48:48.502010+00:00"
+    },
+    "92": {
+      "sha256": "7b04b4e118c0f595aff4dd3879f97dd5e7837787dade9ad24b3e6f08020612d0",
+      "bytes": 1336106,
+      "etag": "\"afdfc064d84e81aac79eb16eda73487e\"",
+      "seconds": 109.374667,
+      "bitrate": 96000,
+      "timing_sha256": "c2ca0be4b11f5bb2fb89b90b6d04e9ded566d6df37d14399815cc8b1fd21653f",
+      "timing_bytes": 4708,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.85,
+        "control": 0.27039473684210524,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=58",
+      "verified_utc": "2026-10-26T16:48:49.565967+00:00"
+    },
+    "93": {
+      "sha256": "979c354383f669b23c564c4df2f0c2aaa95f3ef4d2d89c4f360a7eb7cc566c63",
+      "bytes": 1007904,
+      "etag": "\"b2f4d811f25015e1a0ad7342ee6245df\"",
+      "seconds": 82.0245,
+      "bitrate": 96000,
+      "timing_sha256": "681f742530b80b15617ff3eacece74e6e8b72296b1a29888ca538144612fbc66",
+      "timing_bytes": 2497,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.38611111111111107,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=58",
+      "verified_utc": "2026-10-26T16:48:50.769864+00:00"
+    },
+    "94": {
+      "sha256": "8ebe2038e7bf9017e44000edecb8a74263a57716ac0fd9507912344ea33c2c61",
+      "bytes": 624219,
+      "etag": "\"8eb37e64982ac2a98ffef0345eab5681\"",
+      "seconds": 50.050589,
+      "bitrate": 96000,
+      "timing_sha256": "e1bba72c5d865442baaac035f54c03c2d68f59987d63015fe94db696434d025f",
+      "timing_bytes": 1696,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=58",
+      "verified_utc": "2026-10-26T16:48:51.870547+00:00"
+    },
+    "95": {
+      "sha256": "9b0b0830fb15bec74a94ee1cac8dde6bccc62fd4cab4498e2617ae81039f67ad",
+      "bytes": 719825,
+      "etag": "\"5371c9141417306b7b89b8453f7a617a\"",
+      "seconds": 58.018,
+      "bitrate": 96000,
+      "timing_sha256": "3b52aa380915499db0af67831ad3c3d22ce96e9d08702dd4dcf002b321c0d28f",
+      "timing_bytes": 1794,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=58",
+      "verified_utc": "2026-10-26T16:48:53.044547+00:00"
+    },
+    "96": {
+      "sha256": "cecc3044194ff04d0ea2fea43d37e6dddfd876daca86c109bcac6f7837f2eb7a",
+      "bytes": 1361495,
+      "etag": "\"8ec4bffc59960622ebbe58d3bd825121\"",
+      "seconds": 84.662813,
+      "bitrate": 128000,
+      "timing_sha256": "11b8cfc2a98d3464198653efe8e3526f3f8807003a232db0ba76c27eaf898326",
+      "timing_bytes": 4259,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.505718954248366,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=58",
+      "verified_utc": "2026-10-26T16:48:54.250452+00:00"
+    },
+    "97": {
+      "sha256": "a70c79fafbb9a1a62f2c6386423c9c663f91580e9ba6b78968f75ebd9ba01898",
+      "bytes": 612306,
+      "etag": "\"84bdf220d4b1592cb09e462d48fc0b27\"",
+      "seconds": 49.058,
+      "bitrate": 96000,
+      "timing_sha256": "d8a44ebc4761c5cf444f96ef67f7922f1318f833b3fde01691cff9784917f242",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.20833333333333331,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=58",
+      "verified_utc": "2026-10-26T16:48:55.390778+00:00"
+    },
+    "98": {
+      "sha256": "05b2f756d97458a47f1f3237fc4bb4b9ac35e5f2fef825fe77c33029dc366bdb",
+      "bytes": 1802863,
+      "etag": "\"7ece9cb24562921c22e7b66c47b15f2e\"",
+      "seconds": 112.248125,
+      "bitrate": 128000,
+      "timing_sha256": "85c31af8e7910205552d2cdfc770955ed79172a4e203789fd4262186f32afba9",
+      "timing_bytes": 1971,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.42857142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=58",
+      "verified_utc": "2026-10-26T16:48:56.552471+00:00"
+    },
+    "99": {
+      "sha256": "6e0d81fab372a7738bb407f600cc09f54fa8182867d03c6b75e6275ef64fb2a3",
+      "bytes": 790991,
+      "etag": "\"d63565a158236e0917ba2eb8e43a4c54\"",
+      "seconds": 63.947756,
+      "bitrate": 96000,
+      "timing_sha256": "992060aa4adaf0e123fb64a2964b3c812d951cac6bbd9decbb2e83a2b6a2cc09",
+      "timing_bytes": 1834,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6071428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=58",
+      "verified_utc": "2026-10-26T16:48:57.653689+00:00"
+    },
+    "100": {
+      "sha256": "8956cff66badfca1044ce522bc77fbb935b6b8d030e4d7256f579e206225a0c7",
+      "bytes": 838953,
+      "etag": "\"3aaa9b1e64b4c4ccc5cd39111fff3d26\"",
+      "seconds": 67.9445,
+      "bitrate": 96000,
+      "timing_sha256": "05c74108dade4e2b071fd042852db155a85e859a37a704075c75bca2be98cae1",
+      "timing_bytes": 2416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.45,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=58",
+      "verified_utc": "2026-10-26T16:48:59.086206+00:00"
+    },
+    "101": {
+      "sha256": "c7611efe5014946b4e55c54d7e8b6fff89e24641fcd85cef69e43bc01709ddde",
+      "bytes": 783780,
+      "etag": "\"6ada0a9209fb4f3073252254739789ec\"",
+      "seconds": 63.346922,
+      "bitrate": 96000,
+      "timing_sha256": "6baf7edc40b7deaa7ab4b6f006d543fe5adc7ff6651bfc24c86bfc7a055d1f4a",
+      "timing_bytes": 2527,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.3548611111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=58",
+      "verified_utc": "2026-10-26T16:49:00.475807+00:00"
+    },
+    "102": {
+      "sha256": "ec91aa9315117a05a0b4a7f3ee17238fa8db88417522ce5b107a8edcd35a0b9f",
+      "bytes": 756196,
+      "etag": "\"e9775ab4da9b26061b6725ad5b458ab2\"",
+      "seconds": 61.048167,
+      "bitrate": 96000,
+      "timing_sha256": "c0fe688a820fb49603a72382540ed7e307aa0e1e56147bf55a19cf8d4f8f4fa8",
+      "timing_bytes": 1800,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.3214285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=58",
+      "verified_utc": "2026-10-26T16:49:01.668349+00:00"
+    },
+    "103": {
+      "sha256": "e8256c4ae831bb2148ea32ae7dbae5a61df48611dc76f3c6db03accb8bd1d504",
+      "bytes": 377517,
+      "etag": "\"553fff6ed40688b718fcd956713b0be8\"",
+      "seconds": 29.492256,
+      "bitrate": 96000,
+      "timing_sha256": "53550c3fa9f401b136763e8a80b4ccdb3c381d601556fad32884419c9dc84014",
+      "timing_bytes": 668,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=58",
+      "verified_utc": "2026-10-26T16:49:02.901470+00:00"
+    },
+    "104": {
+      "sha256": "4b24791a10bd5d9a5f2bb3df978ed8178c5ca341596fe2f43ad886bd1b515022",
+      "bytes": 665600,
+      "etag": "\"c80d7d8aa928bbfab94362b5df096ba9\"",
+      "seconds": 53.498756,
+      "bitrate": 96000,
+      "timing_sha256": "89796d94b5926f35213f3fbb032666a38038baf5e3011a76fdb514e9395ecf3d",
+      "timing_bytes": 2036,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 0.875,
+        "control": 0.30357142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=58",
+      "verified_utc": "2026-10-26T16:49:04.219280+00:00"
+    },
+    "105": {
+      "sha256": "3e14f0d150e3544ad5ba63dd0d1da593db346c8a070905a0ad75d5014bde753c",
+      "bytes": 635501,
+      "etag": "\"9c8701b786526ad6f5ea99667f9acc40\"",
+      "seconds": 50.991,
+      "bitrate": 96000,
+      "timing_sha256": "17dc583e530baff17432d05a66d0dd2b7182fc87b5a7f9f44e46c6cb744dda0b",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.1875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=58",
+      "verified_utc": "2026-10-26T16:49:06.766606+00:00"
+    },
+    "106": {
+      "sha256": "a397ea2e43c0b0217a6070ebe6829744a5963b37ad57297c223a6de5c71463ea",
+      "bytes": 567477,
+      "etag": "\"3e6f20f88f0a53ef64743bc96aadf2c7\"",
+      "seconds": 45.322422,
+      "bitrate": 96000,
+      "timing_sha256": "dfd7545347cbdfdf22604001191ca80958cb26f47c8c0082839d471c1b5dc8cf",
+      "timing_bytes": 922,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.0,
+        "control": 0.08333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=58",
+      "verified_utc": "2026-10-26T16:49:08.043234+00:00"
+    },
+    "107": {
+      "sha256": "e030d9ac975530a734ce3135ab5166b32a5d1afadf6071d1328b0a1ac02a641c",
+      "bytes": 738012,
+      "etag": "\"95068d5122740a2a28aed532a2062f27\"",
+      "seconds": 59.533089,
+      "bitrate": 96000,
+      "timing_sha256": "454025061dea919f1805a6dc93013371692270800e67bc4c38688218647ee5d2",
+      "timing_bytes": 1631,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.275,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=58",
+      "verified_utc": "2026-10-26T16:49:09.256324+00:00"
+    },
+    "108": {
+      "sha256": "3298813209c252dcbb6e544a104fbd555169dae4e2ce99af40d2e388194fdfaa",
+      "bytes": 367804,
+      "etag": "\"b090a9d4d9a060deb552afd9de4c7c1d\"",
+      "seconds": 28.682422,
+      "bitrate": 96000,
+      "timing_sha256": "b7daa5b58fa334b8c3eb93c1df5bfb75a59af04c8fc6983a1ac857c9fbdc967d",
+      "timing_bytes": 657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=58",
+      "verified_utc": "2026-10-26T16:49:10.184224+00:00"
+    },
+    "109": {
+      "sha256": "e345160f515cef93b6b59e39ce53ab19d987a3f5107e1dbdfa6f0a84612d681b",
+      "bytes": 442101,
+      "etag": "\"d4f7269bd80cad0ebfdd24ec334d65e9\"",
+      "seconds": 34.8735,
+      "bitrate": 96000,
+      "timing_sha256": "5ca64f8e396600bbfc26013ec128439dd4e6048237ef8b519266e7e45986c975",
+      "timing_bytes": 1318,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.55,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=58",
+      "verified_utc": "2026-10-26T16:49:11.633585+00:00"
+    },
+    "110": {
+      "sha256": "f9c20c9b0ed75485712161233286874d71d3ff583261e6ad051aebe5ee5fe77d",
+      "bytes": 454317,
+      "etag": "\"e06f1e7e96507d4ec92e9317840b878d\"",
+      "seconds": 35.892256,
+      "bitrate": 96000,
+      "timing_sha256": "001a2e7216b1f69d47f5dadc31e6b0cd13521c7d682f056d820bbc2eac5b0a39",
+      "timing_bytes": 715,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=58",
+      "verified_utc": "2026-10-26T16:49:13.196094+00:00"
+    },
+    "111": {
+      "sha256": "6cec51f4e80d34b84d202dcceb1789b872e2f9f1c7cea2333a9a061c08639255",
+      "bytes": 483157,
+      "etag": "\"495615bf01f6e7590715a55bd9846a6c\"",
+      "seconds": 38.2955,
+      "bitrate": 96000,
+      "timing_sha256": "b5266a6cd6aa606831b1e8208c8b365bbc1441f146c9ac115ba23af4abf3efaa",
+      "timing_bytes": 1127,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=58",
+      "verified_utc": "2026-10-26T16:49:14.942293+00:00"
+    },
+    "112": {
+      "sha256": "9cdf92cb76e318a934da7f7b2d72dd266a0aef699b4a397c0ed0374d8f57d13c",
+      "bytes": 285676,
+      "etag": "\"91ac87370ccd69608ecfce00b53dd6be\"",
+      "seconds": 21.838333,
+      "bitrate": 96000,
+      "timing_sha256": "d82ba5a3b13a0a3b97b9e3f0608995bc53affb2694f579f47eee4bf801c1f251",
+      "timing_bytes": 875,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.8333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=58",
+      "verified_utc": "2026-10-26T16:49:16.413925+00:00"
+    },
+    "113": {
+      "sha256": "74c1bdbdbdeb0a398f5aef5da4e8c73ff43d560be122c4cca9b183da5670dd90",
+      "bytes": 484724,
+      "etag": "\"32e5261ace8f1a103b302d1b4c18292f\"",
+      "seconds": 38.426089,
+      "bitrate": 96000,
+      "timing_sha256": "cd7e03a1a94192b3d1f2e81aac2939df1bab33ac1c40432df9c964156d268474",
+      "timing_bytes": 1143,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=58",
+      "verified_utc": "2026-10-26T16:49:17.914576+00:00"
+    },
+    "114": {
+      "sha256": "a899cc9bdc442caad4bd6a2b305b036cf281dcda31f0c6275672fd6ca6006bfd",
+      "bytes": 541460,
+      "etag": "\"af3bb78cce9038622e94ffcffa4a9ee5\"",
+      "seconds": 43.154256,
+      "bitrate": 96000,
+      "timing_sha256": "562427720fbb1cc8225b7529fdfefc383c55fc1a4366d95cfee5cc9fec2bb991",
+      "timing_bytes": 1419,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=58",
+      "verified_utc": "2026-10-26T16:49:18.993844+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

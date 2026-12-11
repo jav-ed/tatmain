@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 229,
+    "id": "mp3quran.229",
+    "name": "Mohammad Khalil Al-Qari",
+    "moshaf_id": 229,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/",
+    "timing_id": 229,
+    "folder": "mp3quran-229"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "2b537d280343859f27836a0d38a01087725eed5a4264c33c081d0cd862afed68",
+      "bytes": 833408,
+      "etag": "\"1fe9c435d29e4f88ee216411b760f08a\"",
+      "seconds": 41.328,
+      "bitrate": 160000,
+      "timing_sha256": "555e59e285bca24ec80bd5efb40592b2b7170c446722ec399f9d121ec3f499c4",
+      "timing_bytes": 1595,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.31666666666666665,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=229",
+      "verified_utc": "2026-10-26T21:00:16.211505+00:00"
+    },
+    "2": {
+      "sha256": "fd2ea3245f7e9572bf30826e44e38ea5e50afd5e4b96b7c6fb923b6fc89de46a",
+      "bytes": 140476138,
+      "etag": "\"ad1aae41cffb3ba84eb57d0db6a2ae2a\"",
+      "seconds": 7023.4645,
+      "bitrate": 160000,
+      "timing_sha256": "8cca4732c2531cabd2bbd62f27c3d5f47e812d947ac36ebc72d839781d9e584c",
+      "timing_bytes": 72065,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9754385964912281,
+        "control": 0.18947368421052632,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=229",
+      "verified_utc": "2026-10-26T21:00:35.009508+00:00"
+    },
+    "3": {
+      "sha256": "5e9bc30b4e74a3d5bf03c299a8401eb8f1b95b37510a00c7faee8226793aa23f",
+      "bytes": 65289562,
+      "etag": "\"377ccc3534f07e9d62e45a2ef9a1bdee\"",
+      "seconds": 4080.169756,
+      "bitrate": 128000,
+      "timing_sha256": "37bccc5e2d01febb45b6696ddfd222900ddaf6939496da461e44d44acb91d5d4",
+      "timing_bytes": 50224,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.8241206030150754,
+        "control": 0.0678391959798995,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=229",
+      "verified_utc": "2026-10-26T21:00:44.371108+00:00"
+    },
+    "4": {
+      "sha256": "a5c6b14e0f72a5b3ac1fcd5575f4a8c2622b4c5b69b8ab30f6f32ac15eb1301b",
+      "bytes": 82399662,
+      "etag": "\"68b57723e10c0c37eb8a74f56b4cc9bf\"",
+      "seconds": 4119.6408,
+      "bitrate": 160000,
+      "timing_sha256": "54685d1c54efc7a27ca9691785f30be873e52339d1066adb2d40687130784467",
+      "timing_bytes": 44333,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9485714285714286,
+        "control": 0.19,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=229",
+      "verified_utc": "2026-10-26T21:00:55.632711+00:00"
+    },
+    "5": {
+      "sha256": "5d93ee3d6e4347f22797526f3af2a75be21859796280601c505f2bc11e114dc7",
+      "bytes": 64155746,
+      "etag": "\"2a5c83deff30c1d62434d5fe997e248d\"",
+      "seconds": 3207.4449,
+      "bitrate": 160000,
+      "timing_sha256": "04661d4e7c5dc4afd4dbdff8fe2ed28c9a71459af4969c4b4d2454d981059232",
+      "timing_bytes": 30277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.2920168067226891,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=229",
+      "verified_utc": "2026-10-26T21:01:04.993970+00:00"
+    },
+    "6": {
+      "sha256": "ad5000d8b2889a3bc6b2f74386a8ce01ee05e9f307dcbc62b3bec325f1b62288",
+      "bytes": 81044325,
+      "etag": "\"729ca3f6b150739fd5b49c68ec5a2de1\"",
+      "seconds": 3376.561625,
+      "bitrate": 192000,
+      "timing_sha256": "660ce6150797e1ab5ff2277a4aac3ba6c6756a3c96c351ed52d85db6718be4be",
+      "timing_bytes": 41488,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9939024390243902,
+        "control": 0.32164634146341464,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=229",
+      "verified_utc": "2026-10-26T21:01:15.612127+00:00"
+    },
+    "7": {
+      "sha256": "8b9d3c71bbb03a5e81427a4bde9f28ad736256b379b546430a72e8583266c0c9",
+      "bytes": 91383172,
+      "etag": "\"7d900595eddeaa838ad79f1d2b0d2bd8\"",
+      "seconds": 3807.346922,
+      "bitrate": 192000,
+      "timing_sha256": "aa441a548b3fa42196d6a22a35350bb95c4c41414fc2e108fa703ada73037b0f",
+      "timing_bytes": 51393,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9853658536585366,
+        "control": 0.28536585365853656,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=229",
+      "verified_utc": "2026-10-26T21:01:29.617749+00:00"
+    },
+    "8": {
+      "sha256": "6229db7f6e048da2c7762d385a606cad87fb065644a4ea018ab05034dee3aef5",
+      "bytes": 26382683,
+      "etag": "\"dce7fcd55592932777043399c134b98d\"",
+      "seconds": 1318.791856,
+      "bitrate": 160000,
+      "timing_sha256": "167474bf91eba78bc62e77f5950d38ed539dbcc025576831d10bc4ed9b022073",
+      "timing_bytes": 19022,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.8243243243243243,
+        "control": 0.07094594594594594,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=229",
+      "verified_utc": "2026-10-26T21:01:34.127730+00:00"
+    },
+    "9": {
+      "sha256": "8e2afe981d9dc2cc0caa9278a58548449b85b60a79136c226427a0797ca1b2af",
+      "bytes": 68327500,
+      "etag": "\"9e82fd84d7fc625a83849f20dc3520f6\"",
+      "seconds": 2846.693878,
+      "bitrate": 192000,
+      "timing_sha256": "c586e33126fe420e6ed81f591e8f8195209b9079231eb5379c9c158443d0c1a8",
+      "timing_bytes": 32547,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.9921875,
+        "control": 0.318359375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=229",
+      "verified_utc": "2026-10-26T21:01:43.843866+00:00"
+    },
+    "10": {
+      "sha256": "6c86e06bfcb5200867c56a1929418dd1f659305820eefb6cfd7e17de60f23dc3",
+      "bytes": 44455235,
+      "etag": "\"b7b82d91f9da7c9a7e7231e0a1c7f604\"",
+      "seconds": 2222.4196,
+      "bitrate": 160000,
+      "timing_sha256": "fec8bec4dbda0ed64b08a803b4c1342dfb5d5830dfa000104498839536d5db8a",
+      "timing_bytes": 27274,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9259259259259259,
+        "control": 0.2962962962962963,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=229",
+      "verified_utc": "2026-10-26T21:01:50.675590+00:00"
+    },
+    "11": {
+      "sha256": "07eeb82ad1011b2f0df660ef8cde34505fff64e99c6b851c99100dfcc101b866",
+      "bytes": 45459381,
+      "etag": "\"0e4c218131221610ca468be5c2f5e8fd\"",
+      "seconds": 2272.626956,
+      "bitrate": 160000,
+      "timing_sha256": "71826155b4a2844eaf91192e5fc7b2cea47bcd3eb1dc88998a4bedaac5db399a",
+      "timing_bytes": 30692,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9836065573770492,
+        "control": 0.24180327868852458,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=229",
+      "verified_utc": "2026-10-26T21:01:57.811944+00:00"
+    },
+    "12": {
+      "sha256": "ef0f20699a06fcb571fe325fc9a232f00d8b37e2c67ee4f65e4358ceb0572c15",
+      "bytes": 45187185,
+      "etag": "\"8a4b9dc513c09334ad1caa0b84d094c0\"",
+      "seconds": 1882.514256,
+      "bitrate": 192000,
+      "timing_sha256": "e73c3048674315d33638b7d84b6fdf032c33310870aa8fc8b320fc5b4a7173c3",
+      "timing_bytes": 27766,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.4204545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=229",
+      "verified_utc": "2026-10-26T21:02:04.481252+00:00"
+    },
+    "13": {
+      "sha256": "5a3030bed79bd8ce511cb0b799ff59a83dd631407e3a663884739d2377920998",
+      "bytes": 13506508,
+      "etag": "\"4fd6c1f4d01c3bf9168911125f2632c8\"",
+      "seconds": 843.728938,
+      "bitrate": 128000,
+      "timing_sha256": "d0c89e7ed261b9d1474dd4be8e9dd1780b83dfbc996fd0dfaa53dbe15f68a739",
+      "timing_bytes": 10728,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.0,
+        "control": 0.0,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=229",
+      "verified_utc": "2026-10-26T21:02:07.343618+00:00"
+    },
+    "14": {
+      "sha256": "f5bc83f468dd14fa8cb51c6d9c63f4d3b9a26b46eb10611a99cf2d6205934f6c",
+      "bytes": 20311825,
+      "etag": "\"0a4389e92be016ec6984ffde334434a3\"",
+      "seconds": 1015.249,
+      "bitrate": 160000,
+      "timing_sha256": "93286a714355619349cc288f35fb4a7bb5fe7c78a494818476a76c0f58b05ae3",
+      "timing_bytes": 13140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.7843137254901961,
+        "control": 0.06372549019607843,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=229",
+      "verified_utc": "2026-10-26T21:02:10.994575+00:00"
+    },
+    "15": {
+      "sha256": "dd5b1de0f2d582a931e700c1c835ce95736227d38f0fcdf4b2d2a667bc3d7ce2",
+      "bytes": 14046616,
+      "etag": "\"d8775ccf8269b17e8ac64595b8e26a0a\"",
+      "seconds": 701.988556,
+      "bitrate": 160000,
+      "timing_sha256": "3d9cefb7f5e09b4e791c264fd956993202f3bcb20376e6f35e4bfb2132e3330f",
+      "timing_bytes": 23991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9489795918367347,
+        "control": 0.4657321691563223,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=229",
+      "verified_utc": "2026-10-26T21:02:13.960717+00:00"
+    },
+    "16": {
+      "sha256": "5dd435bcad3db8aebe9f9feef4f0030ab6fddd6cd80a99690992c5080b5a3605",
+      "bytes": 39032216,
+      "etag": "\"0055bc9e240b1d4b82fb80136c0586a7\"",
+      "seconds": 1951.268556,
+      "bitrate": 160000,
+      "timing_sha256": "08389d6c765502c7d48394ec2b1ccca2a4e3d42a8655fc76d218800968eecb97",
+      "timing_bytes": 31827,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.8740157480314961,
+        "control": 0.045275590551181105,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=229",
+      "verified_utc": "2026-10-26T21:02:19.996509+00:00"
+    },
+    "17": {
+      "sha256": "924ea75cba8e20073d6c346f8db9bad0cc0d5c5ec18ed151c4feac9db89ec7c7",
+      "bytes": 43703223,
+      "etag": "\"477593e9f501dc4cbd5767e743970e3a\"",
+      "seconds": 1820.682422,
+      "bitrate": 192000,
+      "timing_sha256": "860eef8b7eb30bdd03f469c314d7cc25aba4fa7d6a5f66377ffdd9a8510851c8",
+      "timing_bytes": 27964,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9818181818181818,
+        "control": 0.32954545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=229",
+      "verified_utc": "2026-10-26T21:02:26.362542+00:00"
+    },
+    "18": {
+      "sha256": "c840c09c772fc59078feee02f1cd8336d100a9ac96e18758068cbe624a0c85c6",
+      "bytes": 35513523,
+      "etag": "\"8d467246a9bed068b8972481ef9d1ee8\"",
+      "seconds": 1775.3339,
+      "bitrate": 160000,
+      "timing_sha256": "043cb2f4dd095e218e077bb0c9613214f2ac4d0f1ce5068a61b0b6dea1a37f42",
+      "timing_bytes": 27540,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.6330275229357798,
+        "control": 0.034403669724770644,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=229",
+      "verified_utc": "2026-10-26T21:02:31.750196+00:00"
+    },
+    "19": {
+      "sha256": "4b4ca71ba95638a9753db7a02880694509e7e98719072981043b1ca37a5c03b5",
+      "bytes": 21783040,
+      "etag": "\"26fdb906c187fe4c743bf0afda2565a8\"",
+      "seconds": 1088.8098,
+      "bitrate": 160000,
+      "timing_sha256": "5f40d63e5fa1605ad5f1fc6c27e682ed5b37b7a42f2560bc0d8605d3e31ce91a",
+      "timing_bytes": 24422,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.26804123711340205,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=229",
+      "verified_utc": "2026-10-26T21:02:35.823062+00:00"
+    },
+    "20": {
+      "sha256": "8c8e2668a0bc6c154d2d48520d890875910dd44a79f918a6d4d5448b4bd8e5ee",
+      "bytes": 24568738,
+      "etag": "\"53edf45958b8683b0dabd978fa7e5633\"",
+      "seconds": 1228.0947,
+      "bitrate": 160000,
+      "timing_sha256": "b0f1d08f2531714d686d25cdfbbb534ac14f030273bcb0a730230fd79e66b934",
+      "timing_bytes": 33248,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.917910447761194,
+        "control": 0.47301088542251146,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=229",
+      "verified_utc": "2026-10-26T21:02:40.141374+00:00"
+    },
+    "21": {
+      "sha256": "0b9a7b29fc3557725d125ef354584b36378168d8e3b7861261af08cd86d44e2f",
+      "bytes": 32139550,
+      "etag": "\"827b728e572aa6c6a1051501222ca5c2\"",
+      "seconds": 1606.6351,
+      "bitrate": 160000,
+      "timing_sha256": "c4cfaae98325f2ff7cd25e08806fb5b3fb0d85f933da606ad4d0efaf38943a25",
+      "timing_bytes": 27812,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.990990990990991,
+        "control": 0.11711711711711711,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=229",
+      "verified_utc": "2026-10-26T21:02:45.420770+00:00"
+    },
+    "22": {
+      "sha256": "1fb2a3f51c908eab331c8744a310a65163b7faad6961959b45be542ab972755b",
+      "bytes": 24666437,
+      "etag": "\"3cf91daa54f068c1e0971e0c0405a238\"",
+      "seconds": 1232.9796,
+      "bitrate": 160000,
+      "timing_sha256": "f47bc779a264541dbaa7c1d66d81656ce8d602c433ff9a6f632b1702aa286c65",
+      "timing_bytes": 19440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.37337662337662336,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=229",
+      "verified_utc": "2026-10-26T21:02:49.717254+00:00"
+    },
+    "23": {
+      "sha256": "a43b9abeda90c0f8a75a8c03d268601ed3bb162688a3ee6b5232ccd23dc9291a",
+      "bytes": 22723453,
+      "etag": "\"c1e21b2f0387f479688697b55776c1c8\"",
+      "seconds": 1135.8302,
+      "bitrate": 160000,
+      "timing_sha256": "4e263a82f405e9c9ea30e28867592cc55985e4c425f29093e75f933117bcafdd",
+      "timing_bytes": 28784,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.6923076923076923,
+        "control": 0.07264957264957266,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=229",
+      "verified_utc": "2026-10-26T21:02:53.798999+00:00"
+    },
+    "24": {
+      "sha256": "253a892a8986ca041d5da9d4a6ac9bc59fb45126d46a0c7affa2a02fc2effc2e",
+      "bytes": 33163546,
+      "etag": "\"8f08927f0256ebcf518076c55c03df3d\"",
+      "seconds": 1657.8351,
+      "bitrate": 160000,
+      "timing_sha256": "5c2f7dc6521b122bace6663ae261c3912386343268e90fbd666121c8e4a28313",
+      "timing_bytes": 15989,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.8253968253968254,
+        "control": 0.06349206349206349,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=229",
+      "verified_utc": "2026-10-26T21:02:58.951780+00:00"
+    },
+    "25": {
+      "sha256": "07cf9c837559d92feac512ab9f942b0cdb51f869d3c444c2ade6d281095a5d1e",
+      "bytes": 20376088,
+      "etag": "\"3886f5284366bc3729c03b774e3612c2\"",
+      "seconds": 1018.462056,
+      "bitrate": 160000,
+      "timing_sha256": "679431bee0ce6e14adc8c9b022e3191d2e8140496bc3df235cd091380f41246f",
+      "timing_bytes": 19226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.5,
+        "control": 0.023026315789473683,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=229",
+      "verified_utc": "2026-10-26T21:03:02.491071+00:00"
+    },
+    "26": {
+      "sha256": "ab07db64a9d6d5b35992a37ce5286f2b4c136923e652249664eb1b29b015f1bb",
+      "bytes": 32411748,
+      "etag": "\"e16303729f53cb9e4f342bf834596e89\"",
+      "seconds": 1620.2449,
+      "bitrate": 160000,
+      "timing_sha256": "5f9a6ccafcd3be8ea151ddd106eac1dce5838dd5a442baaec96b554f6990daa1",
+      "timing_bytes": 54470,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.6283185840707964,
+        "control": 0.125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=229",
+      "verified_utc": "2026-10-26T21:03:07.651741+00:00"
+    },
+    "27": {
+      "sha256": "3051bea6e2db4fd6dbcd1d18d681e805a67dff8f0e510b018df1dad414ff11ce",
+      "bytes": 25483025,
+      "etag": "\"326581c25718dfde0b36c8ad78dace0a\"",
+      "seconds": 1273.809,
+      "bitrate": 160000,
+      "timing_sha256": "bb125bfd33d12814e9a8d9791a12414fc0e16dc490d342cc54ba483eb7abf306",
+      "timing_bytes": 23271,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9891304347826086,
+        "control": 0.34782608695652173,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=229",
+      "verified_utc": "2026-10-26T21:03:11.870473+00:00"
+    },
+    "28": {
+      "sha256": "2a5a524fd294646fbfad8922f75d559c9d19a14069b0c160e6e5bc3799dcc700",
+      "bytes": 31503205,
+      "etag": "\"63b336c5c752a7e05c935d1fed99105b\"",
+      "seconds": 1574.817956,
+      "bitrate": 160000,
+      "timing_sha256": "c98a132f97607656ab871cae009da21b8d8b634aa7689c2efa2728cef8c359f0",
+      "timing_bytes": 21993,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.32471264367816094,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=229",
+      "verified_utc": "2026-10-26T21:03:17.242367+00:00"
+    },
+    "29": {
+      "sha256": "f621a2c1740ffc5132e77a35402ab4c1d7b25805203ee08d7cc0b3da276a78a8",
+      "bytes": 20927274,
+      "etag": "\"a9fc642821fae6b91a250e3ee7982a15\"",
+      "seconds": 1046.021256,
+      "bitrate": 160000,
+      "timing_sha256": "abc8e7a2d2bee9a4149ccfcdfeb797bc7ed2815d9e34a0e6fa331892dd3d77df",
+      "timing_bytes": 17087,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.4227941176470588,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=229",
+      "verified_utc": "2026-10-26T21:03:21.200193+00:00"
+    },
+    "30": {
+      "sha256": "ec46cff3603ac254e961f370288ea32aaca866287601a33799fd77cd63a82df6",
+      "bytes": 17960805,
+      "etag": "\"7dad9b559b7180ee3b143310da8fce89\"",
+      "seconds": 897.697956,
+      "bitrate": 160000,
+      "timing_sha256": "303f5cf79f75661e38a3d54ab709832d2ca63f1f1b3cdb3724cd31d2bbee48d1",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.423728813559322,
+        "control": 0.012711864406779662,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=229",
+      "verified_utc": "2026-10-26T21:03:24.385570+00:00"
+    },
+    "31": {
+      "sha256": "7166af69f8bfd7c5b7eccf819ff40dea435364c3a0a9e727c09d5a3cf027cd99",
+      "bytes": 11532069,
+      "etag": "\"01cecc5d3caef874d217dfa48481c9a3\"",
+      "seconds": 576.261256,
+      "bitrate": 160000,
+      "timing_sha256": "6e21e8110496ae32a079992a98d7bd6c92c7f44640da0116000d83309f04294d",
+      "timing_bytes": 8477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.5454545454545454,
+        "control": 0.12121212121212122,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=229",
+      "verified_utc": "2026-10-26T21:03:26.813226+00:00"
+    },
+    "32": {
+      "sha256": "3e47ff47bd254c9f350c95bb164e956fff6d21a8858f377fb2f6bab3be1430ed",
+      "bytes": 7809101,
+      "etag": "\"4490b8fc514293d991522c26766ec138\"",
+      "seconds": 390.112656,
+      "bitrate": 160000,
+      "timing_sha256": "48560e2a5f60dfe6773890aa84a117bd1773594fdb5e31926c306306a69080a8",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.3103448275862069,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=229",
+      "verified_utc": "2026-10-26T21:03:28.964053+00:00"
+    },
+    "33": {
+      "sha256": "e7b23a8246d445602ce508f6c0285992d97520270ae3d60743d555f79d0110bb",
+      "bytes": 31708006,
+      "etag": "\"f1eaf9965456f4b546dea3c2ddd237e4\"",
+      "seconds": 1585.057956,
+      "bitrate": 160000,
+      "timing_sha256": "c9a4c13f7f1e5ad31be0dfa981c769e264739ae301b8a3ce2d547a482fd2f4c6",
+      "timing_bytes": 18270,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9305555555555556,
+        "control": 0.05555555555555555,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=229",
+      "verified_utc": "2026-10-26T21:03:34.119774+00:00"
+    },
+    "34": {
+      "sha256": "a3fe01b1f7c98389645949726a52a9ebeecdd40cfd0358393086cd47dd88528d",
+      "bytes": 17063235,
+      "etag": "\"381bf171c9fdff7f8c42a49991b7902a\"",
+      "seconds": 852.8196,
+      "bitrate": 160000,
+      "timing_sha256": "2ef9f33489c71119ae81bb5009ab416cb4f436e72afd414beb68f40ec696f5d3",
+      "timing_bytes": 13389,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.04245283018867924,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=229",
+      "verified_utc": "2026-10-26T21:03:37.193110+00:00"
+    },
+    "35": {
+      "sha256": "f38bba93470a69035e6d997bc1ced3561cfbdfb66ec0e538a3f4c000c7cd5096",
+      "bytes": 16049684,
+      "etag": "\"eecaffdc1bb744eeb0b6630c93c39a62\"",
+      "seconds": 802.142056,
+      "bitrate": 160000,
+      "timing_sha256": "b3779710513cb3771f4343bb6969ef55345ccd1cb6837f2f8c6d2e04336162e7",
+      "timing_bytes": 11080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9318181818181818,
+        "control": 0.4375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=229",
+      "verified_utc": "2026-10-26T21:03:40.369266+00:00"
+    },
+    "36": {
+      "sha256": "b35728b415bd9763c85a60ef6da3d6d2783502741e59061e31894e40b96c1af9",
+      "bytes": 12932232,
+      "etag": "\"cf7e984fe59cb2577b424f2dc5936fc2\"",
+      "seconds": 807.836689,
+      "bitrate": 128000,
+      "timing_sha256": "818a154fdfc401fa13a42fee800ba8cd7208524f947ecd67d11c8e071072626c",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.6585365853658537,
+        "control": 0.039634146341463415,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=229",
+      "verified_utc": "2026-10-26T21:03:43.118135+00:00"
+    },
+    "37": {
+      "sha256": "2458a0930dc86a53399ff07a6ba001c6b55133d1ab29c580581c1095a45f04f7",
+      "bytes": 19991043,
+      "etag": "\"d539fee746e57a13cbbb1d966aaf40ab\"",
+      "seconds": 999.2098,
+      "bitrate": 160000,
+      "timing_sha256": "af45533d4481462d52694e42eca54b6dbbbdfe91aa7fe67b6cc32616f50a3a07",
+      "timing_bytes": 42957,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.7569060773480663,
+        "control": 0.19651626764886435,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=229",
+      "verified_utc": "2026-10-26T21:03:46.817582+00:00"
+    },
+    "38": {
+      "sha256": "7390762036c7a1b7a8bffedde4019378ea7a507eda6953439cf4c095e84414aa",
+      "bytes": 15652098,
+      "etag": "\"fda647669553109db1e487dd1a4c48a5\"",
+      "seconds": 782.262856,
+      "bitrate": 160000,
+      "timing_sha256": "2c3a979310b3ef481a215e8eb19390f8fa3b4d442b09e1a59cbb8f02576e431c",
+      "timing_bytes": 21350,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.4066426089280941,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=229",
+      "verified_utc": "2026-10-26T21:03:49.889758+00:00"
+    },
+    "39": {
+      "sha256": "dd96fa2c056210f3f3607d297aef4730813edfdaa03aac2e514914376d2e592b",
+      "bytes": 25340397,
+      "etag": "\"b66344d811021659cf3ca667bec26ea9\"",
+      "seconds": 1266.677556,
+      "bitrate": 160000,
+      "timing_sha256": "ef1c678ac6d73348670b1ed9cb156d15360768f5b7503d0dbe42c216b47cbfc6",
+      "timing_bytes": 18567,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.8918918918918919,
+        "control": 0.19932432432432434,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=229",
+      "verified_utc": "2026-10-26T21:03:54.306658+00:00"
+    },
+    "40": {
+      "sha256": "b1ce03c0d79497386ce2ef13c7cb6efbd68ea74c0059548fcbe427553985a06e",
+      "bytes": 19505893,
+      "etag": "\"ed9b4f82b1b113e6db8ad016ec4b0560\"",
+      "seconds": 1218.690567,
+      "bitrate": 128000,
+      "timing_sha256": "a9012082468b42b7116737f533228c39c4e3d6093e45f5f3df0d9c64b570960c",
+      "timing_bytes": 21476,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.8214285714285714,
+        "control": 0.08928571428571427,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=229",
+      "verified_utc": "2026-10-26T21:03:58.030352+00:00"
+    },
+    "41": {
+      "sha256": "89cd9792974adc76f77d7007ef33afc2622a99962692bec9fc15219dd09ac5bf",
+      "bytes": 13277886,
+      "etag": "\"b8420277cad9e949bfa735ec218ee149\"",
+      "seconds": 829.44,
+      "bitrate": 128000,
+      "timing_sha256": "c53049dd99f2b748f0a3c584ac331cd17e00bb7750b544095361a19e5bc2a26a",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9433962264150944,
+        "control": 0.0660377358490566,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=229",
+      "verified_utc": "2026-10-26T21:04:00.887827+00:00"
+    },
+    "42": {
+      "sha256": "4ff5f1cc72ce63c5352597880b12c73f587575f265f2c8ce14ae33befb122e9b",
+      "bytes": 21205737,
+      "etag": "\"e9771614c44ef4ffcbc8edab43171ae3\"",
+      "seconds": 1059.9445,
+      "bitrate": 160000,
+      "timing_sha256": "57463dcb808084168a7537ecc8eec231b36de889950f8b36e992a0044d8ae06f",
+      "timing_bytes": 13228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.1201923076923077,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=229",
+      "verified_utc": "2026-10-26T21:04:04.700205+00:00"
+    },
+    "43": {
+      "sha256": "e608424a2053d7f62c75f34431e363beb298e133804da4850a270066d5c8c77a",
+      "bytes": 18670293,
+      "etag": "\"e5c0635e34a498761d71ee1e3012442a\"",
+      "seconds": 933.172256,
+      "bitrate": 160000,
+      "timing_sha256": "92bac7c52366b5290bccc71f34a207733e82e6d0a16d2826331465e868f4a5dc",
+      "timing_bytes": 22237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9545454545454546,
+        "control": 0.33914576802507834,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=229",
+      "verified_utc": "2026-10-26T21:04:08.201445+00:00"
+    },
+    "44": {
+      "sha256": "db2a92609a4da7e27fe36fb61efb700ca57d3429a09513fdaf178762679fe3bc",
+      "bytes": 7360316,
+      "etag": "\"a68af2c30e5b96dd90c47cc2efa44cb2\"",
+      "seconds": 367.673456,
+      "bitrate": 160000,
+      "timing_sha256": "e280b16a6391b0808adf9067eddf3a9fbc8f44c3263b570c9d6b5c4f7c32a6d9",
+      "timing_bytes": 14233,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9310344827586207,
+        "control": 0.42037205081669693,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=229",
+      "verified_utc": "2026-10-26T21:04:10.165894+00:00"
+    },
+    "45": {
+      "sha256": "ceda8eeb087d0d98fce1b2f742afe249f96768956452f8d2f860696cb63183b9",
+      "bytes": 9849264,
+      "etag": "\"f229ba8ae8e727df487036ddfb254cf7\"",
+      "seconds": 492.1208,
+      "bitrate": 160000,
+      "timing_sha256": "a7ee70e69edcc18180e92c4fe9b672566c6ecce35cb760f6043e668092417023",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9444444444444444,
+        "control": 0.3611111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=229",
+      "verified_utc": "2026-10-26T21:04:12.300818+00:00"
+    },
+    "46": {
+      "sha256": "c8b6df943725ec0df389cf6683929a9a12e7f7eb77e03246b871b9596f050173",
+      "bytes": 15408606,
+      "etag": "\"ab92a91edac2bafe4dfeeab90655236a\"",
+      "seconds": 770.088,
+      "bitrate": 160000,
+      "timing_sha256": "efb1086a719687337363bb01f68d34001abae840171897545d50247720b0ea72",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.18382352941176472,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=229",
+      "verified_utc": "2026-10-26T21:04:15.499748+00:00"
+    },
+    "47": {
+      "sha256": "e770ff91a60d0c0d72151453bb526ae02c6a5c8071d03b21a70d2a30d9e22503",
+      "bytes": 12943806,
+      "etag": "\"f7e5271def40e2fb55f6d92c1995acfc\"",
+      "seconds": 646.848,
+      "bitrate": 160000,
+      "timing_sha256": "2649a9a5bd44635b0973754ee18a39c5e9fbca4b3102be2a901b1a33968cd329",
+      "timing_bytes": 9532,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.15540540540540543,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=229",
+      "verified_utc": "2026-10-26T21:04:18.125287+00:00"
+    },
+    "48": {
+      "sha256": "420a7267d67bcde5e29ec490f45262dc23b667a7a2ba11cbe2fba045a35d6912",
+      "bytes": 15422909,
+      "etag": "\"15fc963b0b055444cc1b52f218e5d06d\"",
+      "seconds": 642.336,
+      "bitrate": 192000,
+      "timing_sha256": "e5172129216ee4da90fd429b109b4e1ffc92a4081a614e401ccdae59f5f16429",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.3214285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=229",
+      "verified_utc": "2026-10-26T21:04:21.014678+00:00"
+    },
+    "49": {
+      "sha256": "7a0fe9b0262b371a5f6c123dfc293dda1860e0da86c3e7862d658be2f5f68a36",
+      "bytes": 9503936,
+      "etag": "\"12e5d5bc2400f47f94f2ff49ec43dea1\"",
+      "seconds": 395.712,
+      "bitrate": 192000,
+      "timing_sha256": "4e38d82742406a16ad9cbe4e10180cd9cbeff47220fdaa5ee15a49b7b6b9d8df",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.4117647058823529,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=229",
+      "verified_utc": "2026-10-26T21:04:23.047871+00:00"
+    },
+    "50": {
+      "sha256": "83abd75bd5e67922cd7569461b0bcb06bedf8bf5539fc66357837fc617295e9b",
+      "bytes": 9976825,
+      "etag": "\"cc0980386e3578e9c141730341b32a9c\"",
+      "seconds": 415.416,
+      "bitrate": 192000,
+      "timing_sha256": "a59e2545e7628f8e9e187c073a5c3ac12f6de3c1d71bdd7d1bfe2a94f796f325",
+      "timing_bytes": 11006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.34659090909090906,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=229",
+      "verified_utc": "2026-10-26T21:04:25.257891+00:00"
+    },
+    "51": {
+      "sha256": "95c2fd25f51f9be79a2f4f5c2e348c9c07437ca48bbfe28ca2d984db870ea81c",
+      "bytes": 8520608,
+      "etag": "\"d60673ee32b499eae9821a090009f15e\"",
+      "seconds": 425.688,
+      "bitrate": 160000,
+      "timing_sha256": "3e2ebe21da6d2324d31b3b90e4ec4e351d343586be19ceb280cb7c92a182e35d",
+      "timing_bytes": 14172,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.847457627118644,
+        "control": 0.2542372881355932,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=229",
+      "verified_utc": "2026-10-26T21:04:27.332374+00:00"
+    },
+    "52": {
+      "sha256": "0bc1f0a3077ca647f7c7f57b75682e4c8d5d7e233931b70923be6546b2596139",
+      "bytes": 7729084,
+      "etag": "\"11603b37f43664aab9d822c9973598ad\"",
+      "seconds": 386.112,
+      "bitrate": 160000,
+      "timing_sha256": "7ad4d2d2d92b9c79eb7dd1995fb6015aa6448790b8106796beeee7c458a0fac1",
+      "timing_bytes": 11769,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.75,
+        "control": 0.14694148936170212,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=229",
+      "verified_utc": "2026-10-26T21:04:29.396783+00:00"
+    },
+    "53": {
+      "sha256": "bc70339519724e9ce50e0f0e86b30a3872b71ce0b2f5ffafa6d2768483396a56",
+      "bytes": 8373725,
+      "etag": "\"f188f0ef908e9d2289aab3b03a7e3b5e\"",
+      "seconds": 418.344,
+      "bitrate": 160000,
+      "timing_sha256": "b99ac5aea4eda657f641bf5b81d783a3214a5d641cfedf37947070ee00bfc2ae",
+      "timing_bytes": 14475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.45901639344262296,
+        "control": 0.09064207650273225,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=229",
+      "verified_utc": "2026-10-26T21:04:31.396043+00:00"
+    },
+    "54": {
+      "sha256": "33ed5d76b90c64a1535e5de2b3a45921d775810abb618b097fe8405e4512d179",
+      "bytes": 8856606,
+      "etag": "\"31fb48065bd8ecd4d0cdf44d408989fb\"",
+      "seconds": 442.488,
+      "bitrate": 160000,
+      "timing_sha256": "19552f07bb0b1ce955831cb2138eadfb907c3886fbdce5196037e6a1bb29b879",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.9814814814814815,
+        "control": 0.10185185185185185,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=229",
+      "verified_utc": "2026-10-26T21:04:33.500944+00:00"
+    },
+    "55": {
+      "sha256": "533600a235286b2d2c5f83dcfabfcfb4a7b093f1f4265dcfa55c1a2abcaa9dd9",
+      "bytes": 10306687,
+      "etag": "\"0d1f737468192a138e10fa0a7417ff9a\"",
+      "seconds": 514.992,
+      "bitrate": 160000,
+      "timing_sha256": "f361eb684144e338cc5e822a35a6287ed75132ef2bfdd9262d8f5531d3c143d7",
+      "timing_bytes": 18277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.9090909090909091,
+        "control": 0.38961038961038963,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=229",
+      "verified_utc": "2026-10-26T21:04:35.903821+00:00"
+    },
+    "56": {
+      "sha256": "6193aed9c3a791d7591b9adc4eb5d74874a3d4df3967dd98f5067ccab91a902d",
+      "bytes": 11703680,
+      "etag": "\"45618bc229078cd6da3a3d137a6d3d9e\"",
+      "seconds": 487.368,
+      "bitrate": 192000,
+      "timing_sha256": "3452d6490d4367d98d65738824f1e6b1baa9f292a6b4ea3821c8f66fc132717b",
+      "timing_bytes": 22467,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8842105263157894,
+        "control": 0.4778275475923852,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=229",
+      "verified_utc": "2026-10-26T21:04:38.562188+00:00"
+    },
+    "57": {
+      "sha256": "54f0e031379aa4ff9ff77ddf7a12cb0297db16ca831c8442e3639bfc42dc2b6a",
+      "bytes": 14988030,
+      "etag": "\"49df440adc1012c45449bb6d6159d531\"",
+      "seconds": 624.216,
+      "bitrate": 192000,
+      "timing_sha256": "a8f58b401e6700f226d8396414ec55ed4886d68ea6722058982cc782ec73e94e",
+      "timing_bytes": 7261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.2767857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=229",
+      "verified_utc": "2026-10-26T21:04:41.451154+00:00"
+    },
+    "58": {
+      "sha256": "34a207b7b8a094c112915e4b77f8f4fad08c115004016dab9431200b277382b5",
+      "bytes": 11738530,
+      "etag": "\"ba53fd5a73a3eaa63dacff94d12d58c6\"",
+      "seconds": 586.584,
+      "bitrate": 160000,
+      "timing_sha256": "95db2df372c0672b9f72db89c7b110de5b59901fda5365f09ac5b3075a21ab1c",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.17857142857142855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=229",
+      "verified_utc": "2026-10-26T21:04:43.891224+00:00"
+    },
+    "59": {
+      "sha256": "ed40b3c59c2bbaeb1da411e313abda3b6a52793208b95582ba53301a9cba3a47",
+      "bytes": 10681086,
+      "etag": "\"774a0dced128e9a4d3f0ee6c0c1553e2\"",
+      "seconds": 533.712,
+      "bitrate": 160000,
+      "timing_sha256": "9f3f51165876c76bcf587f6a737648df60b972325be18668d461e8ac24436f74",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.17391304347826086,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=229",
+      "verified_utc": "2026-10-26T21:04:46.300569+00:00"
+    },
+    "60": {
+      "sha256": "ab8776f7be3f37d1dcf7f419c3f8289b67675232099e5bc11a39eb09b726d370",
+      "bytes": 8715971,
+      "etag": "\"6f8a9fe97d6e52bdb8eb4cb5764455e9\"",
+      "seconds": 435.456,
+      "bitrate": 160000,
+      "timing_sha256": "926a1ded71980641e9c3dc7a3bd073f08915ca48565999428a6429373ddafc20",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.14583333333333331,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=229",
+      "verified_utc": "2026-10-26T21:04:48.308099+00:00"
+    },
+    "61": {
+      "sha256": "f8b846208aab14f04d59b21c862ece2a5fe44618f54811dcbb93abcb1fd1b2c8",
+      "bytes": 6804797,
+      "etag": "\"95669263d85b39c276b997db3c25516f\"",
+      "seconds": 283.248,
+      "bitrate": 192000,
+      "timing_sha256": "d281d6513d6fb275f45149b9f410db66862e89c6c84ac584aa996f0136c535af",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.21153846153846156,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=229",
+      "verified_utc": "2026-10-26T21:04:50.134827+00:00"
+    },
+    "62": {
+      "sha256": "61ec51b5ed76f79eca52c8cd7ef1f85d1d20e81e916b9d960d8ebf9c74c203df",
+      "bytes": 3875168,
+      "etag": "\"0e164327f29dafe3dfe585c0e2ed3882\"",
+      "seconds": 193.416,
+      "bitrate": 160000,
+      "timing_sha256": "3c066fad895539cde0311bd799dcab082ac594cc6e24a3e8c425fdff5e4a78e6",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.45,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=229",
+      "verified_utc": "2026-10-26T21:04:51.473778+00:00"
+    },
+    "63": {
+      "sha256": "48e21d1ea7872d447153b3df589f90f56d30fc47b83f718875e8a91cd4d98863",
+      "bytes": 4916674,
+      "etag": "\"5714ad5e2975ef942d674c0eb5d26b1f\"",
+      "seconds": 204.576,
+      "bitrate": 192000,
+      "timing_sha256": "04da2d8a4960751b1b33751701086d2fe29bbe069a2f1a24b96fc42c1701f503",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=229",
+      "verified_utc": "2026-10-26T21:04:53.186913+00:00"
+    },
+    "64": {
+      "sha256": "e519049e79388e1e9693a745736688615923de4895727483be9f88aa2ee637db",
+      "bytes": 6216705,
+      "etag": "\"c4e9683d1bae710053b97d9fd199217e\"",
+      "seconds": 258.744,
+      "bitrate": 192000,
+      "timing_sha256": "5c34ebcf3110c45ae1f7309874b55c88753ff1fbc23b262b8f217c7349af69bc",
+      "timing_bytes": 4487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.4117647058823529,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=229",
+      "verified_utc": "2026-10-26T21:04:55.158576+00:00"
+    },
+    "65": {
+      "sha256": "e743ca2463a6aa42996eab5a3e27e90b3ef49546b481b9591d6790f7a298ffd8",
+      "bytes": 7608894,
+      "etag": "\"9b8de01d2dbeffd5a377106c6e209c12\"",
+      "seconds": 316.752,
+      "bitrate": 192000,
+      "timing_sha256": "d9d7c3b0a659ea056e0964b2fdb297bed4c5ed20f61856e910f95137e39de50a",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.4772727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=229",
+      "verified_utc": "2026-10-26T21:04:57.073755+00:00"
+    },
+    "66": {
+      "sha256": "ea27e98d4060ed3962d4f685b3ebdb0991c8e5d17c8466c0228d09fddb24419a",
+      "bytes": 7387711,
+      "etag": "\"79da83f4400aa4a5b4aa5f3930a986ac\"",
+      "seconds": 307.536,
+      "bitrate": 192000,
+      "timing_sha256": "58080b4b3a9f6a77986cebc545c7a7918facb6262820b33c3c71cca346248c63",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.47727272727272724,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=229",
+      "verified_utc": "2026-10-26T21:04:58.910708+00:00"
+    },
+    "67": {
+      "sha256": "9188fea1ef1147d90ce25b8ce401c1e131183d699940f26567cb7adbfcfa1f63",
+      "bytes": 9328253,
+      "etag": "\"762686fa59ac7a7db4d0a155637a5b40\"",
+      "seconds": 388.392,
+      "bitrate": 192000,
+      "timing_sha256": "7186eda3955ec036b124f08052f0326720355cc6ff654e99522256eae858bfb6",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.1810344827586207,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=229",
+      "verified_utc": "2026-10-26T21:05:00.979306+00:00"
+    },
+    "68": {
+      "sha256": "97bbb44bfb4419559ad4a4282261a844dc234e938e4571b209b76df6843e2393",
+      "bytes": 9096702,
+      "etag": "\"a01c5756b7fe4639a7037767b6bf98ac\"",
+      "seconds": 378.744,
+      "bitrate": 192000,
+      "timing_sha256": "a1630751620e3c5c958f01a494284c6f36850a3e58298dadb7d625c34cc37b8a",
+      "timing_bytes": 12270,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9215686274509803,
+        "control": 0.28921568627450983,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=229",
+      "verified_utc": "2026-10-26T21:05:03.092359+00:00"
+    },
+    "69": {
+      "sha256": "5ebd2047887fee3cb88ae2dcbfc6040dc6eb1b002345f9ebe6228d0458c993ac",
+      "bytes": 8275327,
+      "etag": "\"d8286da0a53b1e593bf7cdb1e14f8bcb\"",
+      "seconds": 344.52,
+      "bitrate": 192000,
+      "timing_sha256": "d62e5ade17de4b7520f9736b6ad507e633e75252176b1a17a06170a545e94a9e",
+      "timing_bytes": 12080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9019607843137255,
+        "control": 0.34509803921568627,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=229",
+      "verified_utc": "2026-10-26T21:05:05.117050+00:00"
+    },
+    "70": {
+      "sha256": "3d886c40d7353b0699cc2b57ff6f54176311579bb41216823abaf547fca957de",
+      "bytes": 5527328,
+      "etag": "\"698ab783c2ac7ab833549e90bd2a6e45\"",
+      "seconds": 276.024,
+      "bitrate": 160000,
+      "timing_sha256": "be22d7ef252cde8449910d2d3fc3217163ac407832e8d9ed48e637687a67729d",
+      "timing_bytes": 10303,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.8604651162790697,
+        "control": 0.2441860465116279,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=229",
+      "verified_utc": "2026-10-26T21:05:06.755577+00:00"
+    },
+    "71": {
+      "sha256": "40981db4f3f5818ac886af8c9112727433cc15133312cefea2f15fd1c402c690",
+      "bytes": 6706874,
+      "etag": "\"e6809e633a989ddf2672104ed47d4abf\"",
+      "seconds": 279.168,
+      "bitrate": 192000,
+      "timing_sha256": "60109d0ba99449699b24bab23ff067fe0e6e55ed45f3a6ba5aead55916f6d28b",
+      "timing_bytes": 6825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.2037037037037037,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=229",
+      "verified_utc": "2026-10-26T21:05:08.510937+00:00"
+    },
+    "72": {
+      "sha256": "2cd1c1e9c34a17c0d641fd290f520b51d580db8051bac47d2a1ecc29d3a00b41",
+      "bytes": 6826685,
+      "etag": "\"55c990ecf59c6b8a69e60013ba193eed\"",
+      "seconds": 340.992,
+      "bitrate": 160000,
+      "timing_sha256": "2c6ac5190946829428d2c8018e856944c08eaf78fd6c72f71094b138c65eaf58",
+      "timing_bytes": 7093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.05555555555555555,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=229",
+      "verified_utc": "2026-10-26T21:05:10.224039+00:00"
+    },
+    "73": {
+      "sha256": "6834509f9cec45f9fae777f431b2463827f8698ebf038c685d6e2c583eddbc93",
+      "bytes": 4874434,
+      "etag": "\"df441dfb2a7648819b1c1c366b5d6b9c\"",
+      "seconds": 304.224,
+      "bitrate": 128000,
+      "timing_sha256": "ba6dcb0796f31c9a6d9ebb562ac0590f1e346f6d8935f5b7c41df3bd224ecf57",
+      "timing_bytes": 4766,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.7894736842105263,
+        "control": 0.02631578947368421,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=229",
+      "verified_utc": "2026-10-26T21:05:11.887256+00:00"
+    },
+    "74": {
+      "sha256": "8e6b72b7e1fd2a999b2998b700b75b233019df4bc30df9e6d953f1bfd8d99e21",
+      "bytes": 5751492,
+      "etag": "\"f96928bcd4951c82ff650ff857208b01\"",
+      "seconds": 359.04,
+      "bitrate": 128000,
+      "timing_sha256": "b53700f5ae506dd30b4a41704bc44b95435a9c38f5eef7d4416de0925f6b368c",
+      "timing_bytes": 12737,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.5818181818181818,
+        "control": 0.21363636363636362,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=229",
+      "verified_utc": "2026-10-26T21:05:13.560348+00:00"
+    },
+    "75": {
+      "sha256": "5b10f616e042f227dccdeced793de63bd2c032f8e97e6fa447988e7f975c1faf",
+      "bytes": 3842624,
+      "etag": "\"62aaa865e05d4b203ada7c1de624ab12\"",
+      "seconds": 239.736,
+      "bitrate": 128000,
+      "timing_sha256": "799d5d36a1369a969d960d7ced691db2bd81acc5194745c83f90fb1779cbc5c5",
+      "timing_bytes": 9284,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.5128205128205128,
+        "control": 0.1346153846153846,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=229",
+      "verified_utc": "2026-10-26T21:05:15.086789+00:00"
+    },
+    "76": {
+      "sha256": "b27a8de80d66dd96d9c8ed2d5e8c624459095d239f26e825b1ba8e4dc106f4fd",
+      "bytes": 5703102,
+      "etag": "\"ec27691d56aa92ad7cb9801d3f5bfd7d\"",
+      "seconds": 356.016,
+      "bitrate": 128000,
+      "timing_sha256": "fa967061866e7624ffd4dcaff8646bdb33c5ff863dd699c3fd96eb24444500bf",
+      "timing_bytes": 7438,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.1,
+        "control": 0.0,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=229",
+      "verified_utc": "2026-10-26T21:05:17.514205+00:00"
+    },
+    "77": {
+      "sha256": "780f72c53c8b39d57e82cf9de86cbd7c9eb462f67ef0e7aba711daf036d9af1e",
+      "bytes": 4803489,
+      "etag": "\"a6d7e7c90fb7249f15ad852444192dbd\"",
+      "seconds": 239.832,
+      "bitrate": 160000,
+      "timing_sha256": "950f9ab500950dc18702a1263339ec1b1d0568d7b6de138e62c41a9bb2e007f8",
+      "timing_bytes": 11562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.8775510204081632,
+        "control": 0.44387755102040816,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=229",
+      "verified_utc": "2026-10-26T21:05:19.167820+00:00"
+    },
+    "78": {
+      "sha256": "74b27324dcd9ed85f5079fa165223a6cf1c74318fe404e8e4c4d9e7cc48a91a6",
+      "bytes": 6413694,
+      "etag": "\"b0a528b3306c00d0bd7b81eee48903b8\"",
+      "seconds": 266.952,
+      "bitrate": 192000,
+      "timing_sha256": "41070bbaf101abc6a3fecacd65bcd40f0d7025e1d6f449757edee99609af1de5",
+      "timing_bytes": 9370,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9230769230769231,
+        "control": 0.40384615384615385,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=229",
+      "verified_utc": "2026-10-26T21:05:20.835836+00:00"
+    },
+    "79": {
+      "sha256": "90de5999f3578afb1e66b281ee13c763781409427057946fbeea5ac46e05e826",
+      "bytes": 5796224,
+      "etag": "\"f08a2bb030eb11f03e367711fa15d5cb\"",
+      "seconds": 241.224,
+      "bitrate": 192000,
+      "timing_sha256": "c67a895cf859cda4576b499a21f44731104cea2cc69848e12264a840406c83fe",
+      "timing_bytes": 10585,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.8222222222222222,
+        "control": 0.31666666666666665,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=229",
+      "verified_utc": "2026-10-26T21:05:22.585015+00:00"
+    },
+    "80": {
+      "sha256": "d1fb4870a708c31bc6108084ed5c4041c9e434f841636dfc2a054a98a0f7d929",
+      "bytes": 4736956,
+      "etag": "\"ecb0e5b09569734797913366599c5cd4\"",
+      "seconds": 197.088,
+      "bitrate": 192000,
+      "timing_sha256": "5230135bd1b2ee6b74fc10393c0dd6bb51151b5cb1c028862c4517d82278f261",
+      "timing_bytes": 9576,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.8292682926829268,
+        "control": 0.33125000000000004,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=229",
+      "verified_utc": "2026-10-26T21:05:24.141668+00:00"
+    },
+    "81": {
+      "sha256": "07f6c32b04ba8d8fbc5d9051584c6ef123dda0393d348bb0de824ba45bb974d2",
+      "bytes": 3291775,
+      "etag": "\"a8bdc14cd7ffd0c2107e74eb331fc85b\"",
+      "seconds": 136.872,
+      "bitrate": 192000,
+      "timing_sha256": "5c504598034d2dddd823120310802cc148accf32380d921aaae4424533570782",
+      "timing_bytes": 6659,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8928571428571429,
+        "control": 0.39285714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=229",
+      "verified_utc": "2026-10-26T21:05:25.426869+00:00"
+    },
+    "82": {
+      "sha256": "11e5b708b0e1858957ea582383fe2f0cba109641f82d1a517ca706f2349fb33a",
+      "bytes": 2822336,
+      "etag": "\"9ea31caff170415bab356de368034e89\"",
+      "seconds": 117.312,
+      "bitrate": 192000,
+      "timing_sha256": "a59375e7101c4f81e8ed2bf3cd1489bbad100c89968d86d26660e7f9acf0bf9f",
+      "timing_bytes": 4461,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7777777777777778,
+        "control": 0.3055555555555555,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=229",
+      "verified_utc": "2026-10-26T21:05:26.734340+00:00"
+    },
+    "83": {
+      "sha256": "2902286f026c88c250d3a4d51a2262856a060a52a197a1a97530beebcf6c0a5b",
+      "bytes": 5437379,
+      "etag": "\"c6ef38b8d7be9f177237e29d716e1c54\"",
+      "seconds": 226.272,
+      "bitrate": 192000,
+      "timing_sha256": "f8dd90c8dd343c585c4e4f7d93e0f42227464f8b916c09280c6c64d3f0790342",
+      "timing_bytes": 8279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.8285714285714286,
+        "control": 0.2571428571428571,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=229",
+      "verified_utc": "2026-10-26T21:05:28.366367+00:00"
+    },
+    "84": {
+      "sha256": "19cb78748c2c67b70a30b7013a8d00129ef71030dace8941e2e8d20772157496",
+      "bytes": 3571713,
+      "etag": "\"abfcb2b616402ba731ac0e0eb964bdd4\"",
+      "seconds": 148.536,
+      "bitrate": 192000,
+      "timing_sha256": "48cdb2b4c8cd01d8c8162eb151bfd91354555169eabf04629926e6328d72b3ba",
+      "timing_bytes": 5761,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9166666666666666,
+        "control": 0.3958333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=229",
+      "verified_utc": "2026-10-26T21:05:30.288237+00:00"
+    },
+    "85": {
+      "sha256": "a7d02068349e9b07caab82c3281ff8093d537a6403a8588f486b1e6e3c5df1d6",
+      "bytes": 3633342,
+      "etag": "\"42b505b79e6a93e29a36b518bd6882cc\"",
+      "seconds": 151.104,
+      "bitrate": 192000,
+      "timing_sha256": "e49c22fff56779a26160614592926b34a018be1376aadd113e5e9b243ceac963",
+      "timing_bytes": 5173,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.7142857142857143,
+        "control": 0.20654761904761904,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=229",
+      "verified_utc": "2026-10-26T21:05:31.593350+00:00"
+    },
+    "86": {
+      "sha256": "4b1a1174cb2afb50e713a59949e98f50a2273fd6de9b4114fa1e404d9d150c29",
+      "bytes": 2224446,
+      "etag": "\"b56985bc05c07210751cfc87b39939ab\"",
+      "seconds": 92.4,
+      "bitrate": 192000,
+      "timing_sha256": "c490a1f18e033027c8b6157b1da92ee7883ef1e4b412b65e3b7475a8e1532f69",
+      "timing_bytes": 3851,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.75,
+        "control": 0.296875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=229",
+      "verified_utc": "2026-10-26T21:05:32.717042+00:00"
+    },
+    "87": {
+      "sha256": "d2f4c65bd54de413bd84def0294a7b81d68d8ca55805e1b89a5a5945de4edb97",
+      "bytes": 1968125,
+      "etag": "\"871e2f72e76d20b4819194850fbade3b\"",
+      "seconds": 98.064,
+      "bitrate": 160000,
+      "timing_sha256": "f67e5710ad889267148ce95ba08d8b56f2121e2c3eb87282399b155d71b9ac76",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.2777777777777778,
+        "control": 0.08415032679738561,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=229",
+      "verified_utc": "2026-10-26T21:05:34.011918+00:00"
+    },
+    "88": {
+      "sha256": "bb27569d052081c9a3a26331660d411789640c40f183cd6311cbaae3adb7e91f",
+      "bytes": 2500450,
+      "etag": "\"f68bba06864b4c3a6540abffe89360bd\"",
+      "seconds": 124.68,
+      "bitrate": 160000,
+      "timing_sha256": "d0623375eca97b1eca4ff2f0c10937278264c423c031b2cb7fcd39b15e6cc2b8",
+      "timing_bytes": 5952,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.2,
+        "control": 0.05,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=229",
+      "verified_utc": "2026-10-26T21:05:35.187812+00:00"
+    },
+    "89": {
+      "sha256": "6d23cb356d6fc4e33b68a6daef16594b5dee3ddc3073fd1d424538aa9c15f12b",
+      "bytes": 3468605,
+      "etag": "\"199efa35edee0e9d99c09226ca001e89\"",
+      "seconds": 173.088,
+      "bitrate": 160000,
+      "timing_sha256": "94cb40429f598c3dc593b9e3de602395a57cc2c1a4f39cd55d4925091cad9a7c",
+      "timing_bytes": 7035,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.1724137931034483,
+        "control": 0.06219211822660098,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=229",
+      "verified_utc": "2026-10-26T21:05:36.615464+00:00"
+    },
+    "90": {
+      "sha256": "19e8b878821da18c682317895876b55d3125e058aa577b880a5acbe510768b84",
+      "bytes": 1899486,
+      "etag": "\"4608d940bf25d3501cd825432f5b87f7\"",
+      "seconds": 94.632,
+      "bitrate": 160000,
+      "timing_sha256": "be40d5f711a7b3074bd436a0f9e9b5542d8c2ddb7b67f334453a91ae7417c342",
+      "timing_bytes": 4544,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.15789473684210525,
+        "control": 0.04093567251461988,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=229",
+      "verified_utc": "2026-10-26T21:05:37.717060+00:00"
+    },
+    "91": {
+      "sha256": "63d686904cb18104b0e08749ca8d814fd75488bb203ce9f014f9a66b3fc25251",
+      "bytes": 1480447,
+      "etag": "\"f648357419df3d4218dd9fe26528899c\"",
+      "seconds": 73.68,
+      "bitrate": 160000,
+      "timing_sha256": "e1c4d89885ae4e66f010ccaa40a0661d6e6b4333d9310f73b499b4e6d3fac837",
+      "timing_bytes": 3456,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.07142857142857142,
+        "control": 0.05357142857142857,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=229",
+      "verified_utc": "2026-10-26T21:05:38.829912+00:00"
+    },
+    "92": {
+      "sha256": "891ac402468ec3dcd8817a7cd7929b65343fe762b83456e04a793b71b6cd4691",
+      "bytes": 1858205,
+      "etag": "\"695e35ff2d31e55e137967d280186ec5\"",
+      "seconds": 92.568,
+      "bitrate": 160000,
+      "timing_sha256": "92bf06df9805283a20cb527a3a0846d404818dbd9bd12aa29b14421796c0a431",
+      "timing_bytes": 4702,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.05,
+        "control": 0.037500000000000006,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=229",
+      "verified_utc": "2026-10-26T21:05:40.074428+00:00"
+    },
+    "93": {
+      "sha256": "efaf0a4fd5bd9214666f094bd60cef4c5294ad34b58afd655b6d11a6c21fe850",
+      "bytes": 1139165,
+      "etag": "\"7df36905ade7f0b2dc2061f441cafbcd\"",
+      "seconds": 56.616,
+      "bitrate": 160000,
+      "timing_sha256": "37c435eb7f38ae1e07f130d419fc3a25fa5bff87fcc04cc58643d3cd1b621c8b",
+      "timing_bytes": 2492,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.1,
+        "control": 0.025,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=229",
+      "verified_utc": "2026-10-26T21:05:41.203746+00:00"
+    },
+    "94": {
+      "sha256": "b5f6761eea9f16f578ae96e14e41c6302094298feb956f6ca06e80d0f01de670",
+      "bytes": 701887,
+      "etag": "\"52bf23796a938d978794ee38c5c183ce\"",
+      "seconds": 34.752,
+      "bitrate": 160000,
+      "timing_sha256": "62068a58f8c1a7f78de2dd8888c26f1316e1e2a998be5b1c01f712da8d717a81",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.14285714285714285,
+        "control": 0.11309523809523808,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=229",
+      "verified_utc": "2026-10-26T21:05:42.177944+00:00"
+    },
+    "95": {
+      "sha256": "626501c01ad985db134d417e2317e38e59974b1cce7be92a2e9a9e215afdde7e",
+      "bytes": 923644,
+      "etag": "\"c0de47f5a2e849d995d41dfc239c4cd2\"",
+      "seconds": 45.84,
+      "bitrate": 160000,
+      "timing_sha256": "d16fcf0d94a57dcb07835e8a5ca11b4090f3a35984eb7f15b230b8c458b6b296",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.14285714285714285,
+        "control": 0.07142857142857142,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=229",
+      "verified_utc": "2026-10-26T21:05:43.246911+00:00"
+    },
+    "96": {
+      "sha256": "7c9c326351f0e6a14ad4eca9214038bf186f85987222a6508bcf83ac8366c210",
+      "bytes": 1772766,
+      "etag": "\"db6063df4a49de8c9643d866e4022ebc\"",
+      "seconds": 88.296,
+      "bitrate": 160000,
+      "timing_sha256": "76c477375ba725e3b93932da2e7e308bc7d1a8b6bab6afc02b259bae83fdc1db",
+      "timing_bytes": 4258,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.1111111111111111,
+        "control": 0.07107843137254902,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=229",
+      "verified_utc": "2026-10-26T21:05:44.400855+00:00"
+    },
+    "97": {
+      "sha256": "1b96dd39f6ee996c18b60bc0f9d65581a0c935f8ed9530a12662f65f038d578c",
+      "bytes": 828605,
+      "etag": "\"57987599a7c7fe01f3a51580dcc7c531\"",
+      "seconds": 41.088,
+      "bitrate": 160000,
+      "timing_sha256": "37c07e9459f351f14d7feba23af23343e9ca2d161add220a8e7abde2f088e17a",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=229",
+      "verified_utc": "2026-10-26T21:05:45.420251+00:00"
+    },
+    "98": {
+      "sha256": "415c41fff7081f64d6b53dab675ca2fd993606d09a724aa0017f309eb9c225b4",
+      "bytes": 2217729,
+      "etag": "\"d7890cabe3672e047f11be792027feaf\"",
+      "seconds": 110.544,
+      "bitrate": 160000,
+      "timing_sha256": "d210c602b3982c8c4822e1e1cbf8f2a82c4d838877883742b499a5cbf9abd8ab",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.2857142857142857,
+        "control": 0.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=229",
+      "verified_utc": "2026-10-26T21:05:46.607139+00:00"
+    },
+    "99": {
+      "sha256": "5ed2c95f2801ab67cab77e1c1b479097a5e21c6cb99ec68fa91c555fff7dfce9",
+      "bytes": 1015809,
+      "etag": "\"e1400981569c8cd28ff27198281faecd\"",
+      "seconds": 50.448,
+      "bitrate": 160000,
+      "timing_sha256": "759dc3b3d16ac67d2a05c4721c50fc98939cc033ec9e7a9a914e5c80ebad33b3",
+      "timing_bytes": 1833,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.0,
+        "control": 0.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=229",
+      "verified_utc": "2026-10-26T21:05:47.686953+00:00"
+    },
+    "100": {
+      "sha256": "51811c45b09b82012c27d69658c0d4b4bff784339e8ceae8746bbf010208b3b6",
+      "bytes": 1088288,
+      "etag": "\"cfbd3d991c65e9bc7818ee6d269c4b1c\"",
+      "seconds": 54.072,
+      "bitrate": 160000,
+      "timing_sha256": "b66c1390cfa09c53294f66a3cd7c549814d9ccb492197f965dde9e4c6d7bd4d7",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.3,
+        "control": 0.125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=229",
+      "verified_utc": "2026-10-26T21:05:48.821765+00:00"
+    },
+    "101": {
+      "sha256": "a58764767e9765a83391bec0a41b71e086e2bc217a133c11609a59ca666b1272",
+      "bytes": 1025408,
+      "etag": "\"4b45024cc4990d22fafab5e75fa10bba\"",
+      "seconds": 50.928,
+      "bitrate": 160000,
+      "timing_sha256": "dd51c5aa3f7a82544b4d8f9b73b4238f0359da65aa560a55afabc8d8b0702ad6",
+      "timing_bytes": 2522,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.2,
+        "control": 0.08055555555555555,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=229",
+      "verified_utc": "2026-10-26T21:05:49.870355+00:00"
+    },
+    "102": {
+      "sha256": "0b60a79a6f6f296824654edc7ed03d9744b986da04ba6364f23381aef8ff3bf9",
+      "bytes": 905889,
+      "etag": "\"55667fdf66b9096f6e58d9b732e1d3c4\"",
+      "seconds": 44.952,
+      "bitrate": 160000,
+      "timing_sha256": "ce030c4cba83e50829227cb5c329f603dfc6498832b7dffe3c749bb2407d61e6",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.0,
+        "control": 0.07142857142857142,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=229",
+      "verified_utc": "2026-10-26T21:05:50.930214+00:00"
+    },
+    "103": {
+      "sha256": "8f380f9f01856f9b75d3d1c409d465049bb31ec8ebe441cad3bb0f24f0427a33",
+      "bytes": 545885,
+      "etag": "\"58d2098ece326bf56743821aa3d60746\"",
+      "seconds": 26.952,
+      "bitrate": 160000,
+      "timing_sha256": "f073a2eec5ecf86e0f04cfdaf9bac7ec625bd29392b0ac11e5de0be581372190",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=229",
+      "verified_utc": "2026-10-26T21:05:52.031139+00:00"
+    },
+    "104": {
+      "sha256": "b44a78ea0ace5f61f62cb94133cf9aedba90027a3217b2411eb21e751dff70d9",
+      "bytes": 1031648,
+      "etag": "\"a6208da50fd1715daf5899f9016fb401\"",
+      "seconds": 51.24,
+      "bitrate": 160000,
+      "timing_sha256": "788cee3cd0825fa983030bfa1872c1fbb6701b6b991aac317cbd291e57ad3484",
+      "timing_bytes": 2035,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 0.25,
+        "control": 0.09821428571428571,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=229",
+      "verified_utc": "2026-10-26T21:05:53.177361+00:00"
+    },
+    "105": {
+      "sha256": "25f9e94cd060bec62c20b2543b372c069bb5388bc16f2f5c5e1912a0a56bf86c",
+      "bytes": 708604,
+      "etag": "\"aaf27c3035196b03a58400437b3d0549\"",
+      "seconds": 35.088,
+      "bitrate": 160000,
+      "timing_sha256": "1d3296f8afc3309efec6aa6cd8d113122569ecc356473083edddd7d3b3f50fdb",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.1875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=229",
+      "verified_utc": "2026-10-26T21:05:54.218928+00:00"
+    },
+    "106": {
+      "sha256": "34352eb42e5ab36626d5e2489868f6edc56081b6ba265481bbe13cfc2a778097",
+      "bytes": 658685,
+      "etag": "\"e11f856fa239f295e27cd1349c1de82b\"",
+      "seconds": 32.592,
+      "bitrate": 160000,
+      "timing_sha256": "25de4fcd9ae3695fcc9c1b4f1005f3dce6a802b0f1624d3d2f1aa248c923ea63",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.0,
+        "control": 0.08333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=229",
+      "verified_utc": "2026-10-26T21:05:55.297535+00:00"
+    },
+    "107": {
+      "sha256": "c51f8660825745dc495adb5006bb2943d70ef7dbb4c898396b7701490f15299c",
+      "bytes": 754206,
+      "etag": "\"750280fc4a739705fb9695b3dfe2145c\"",
+      "seconds": 37.368,
+      "bitrate": 160000,
+      "timing_sha256": "7fff9fe9a98abeb250d959845d5952b83d698e9f4394ac606abea7dec8d45454",
+      "timing_bytes": 1630,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.0,
+        "control": 0.041666666666666664,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=229",
+      "verified_utc": "2026-10-26T21:05:56.266004+00:00"
+    },
+    "108": {
+      "sha256": "57e462c9b23912b27413243141f8ca96c6fe93193db325174150936318f06081",
+      "bytes": 512768,
+      "etag": "\"06b8cc7968215d5dcbe1de918694292e\"",
+      "seconds": 25.296,
+      "bitrate": 160000,
+      "timing_sha256": "28694cf0e4f7dc4b13531af53262b520542e1131737a2e760fe7f920adb502c0",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=229",
+      "verified_utc": "2026-10-26T21:05:57.119530+00:00"
+    },
+    "109": {
+      "sha256": "9ab9affe65843f02030db7d2b4f43225f43dce30e124249e0debfa414c4e2451",
+      "bytes": 985088,
+      "etag": "\"2bda5860d0c36c5429625f5e0bc2b9a3\"",
+      "seconds": 48.912,
+      "bitrate": 160000,
+      "timing_sha256": "c390d2e3ff47c781fcc7b15e0ac3f326ee38ea592d52f03a502f173dff1b73bb",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.6,
+        "control": 0.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=229",
+      "verified_utc": "2026-10-26T21:05:58.189678+00:00"
+    },
+    "110": {
+      "sha256": "5b8879948d6491af88bef230c86d3ba25e08d3ae5ebabedac98509d93d7540ce",
+      "bytes": 571805,
+      "etag": "\"d3863f1833cdef7d6dcc689f1d7e4309\"",
+      "seconds": 28.248,
+      "bitrate": 160000,
+      "timing_sha256": "871ac1383ad1dc4b29f7ef288fd0f38afa2c2ca3e9fb7295597eeb734f96f05c",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=229",
+      "verified_utc": "2026-10-26T21:05:59.254440+00:00"
+    },
+    "111": {
+      "sha256": "7bc28d63e54a92f302657410235416a4acfa935eb185969f2655fc56715f0366",
+      "bytes": 768126,
+      "etag": "\"09d88e5dec02c2eb0b043fc768c5d770\"",
+      "seconds": 38.064,
+      "bitrate": 160000,
+      "timing_sha256": "45b892a024e8cdda5ec713e2f2e34e7606bef4db30c581aacdc37e690c62390e",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.1875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=229",
+      "verified_utc": "2026-10-26T21:06:00.398877+00:00"
+    },
+    "112": {
+      "sha256": "e6fa48605e23c3aa88ec0369d0e7392aecd796052580d05a9a449bcb479f2c98",
+      "bytes": 441247,
+      "etag": "\"5406b3e4d9b149f0abd62d27b7c0931d\"",
+      "seconds": 21.72,
+      "bitrate": 160000,
+      "timing_sha256": "f350d46fae87d055ce623330da1eb5c78a582ead8351515d04e5e99af6d69b99",
+      "timing_bytes": 874,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.08333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=229",
+      "verified_utc": "2026-10-26T21:06:01.453080+00:00"
+    },
+    "113": {
+      "sha256": "c81a2538bfc324d0af211efa21400ef05d457eb574a1c7a2aa2b1595c4fbe08a",
+      "bytes": 697566,
+      "etag": "\"e3e55bb78c1900ea800915b2a9da329c\"",
+      "seconds": 34.536,
+      "bitrate": 160000,
+      "timing_sha256": "878d6bccad1c7825f881f500c6d00d96476418546dbbdca65e959631825806b0",
+      "timing_bytes": 1142,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=229",
+      "verified_utc": "2026-10-26T21:06:02.508719+00:00"
+    },
+    "114": {
+      "sha256": "b4f3135aa20ced878fc4a6d2276926b56a9443a33be0bd281a2a069c30753d19",
+      "bytes": 916924,
+      "etag": "\"1156a5099eaff3fafc656407a49692cf\"",
+      "seconds": 45.504,
+      "bitrate": 160000,
+      "timing_sha256": "b50f47361e1e3987f19b73bf649b3430ee55146006371dc2aeb64c3ec26518dc",
+      "timing_bytes": 1418,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.4,
+        "control": 0.05,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=229",
+      "verified_utc": "2026-10-26T21:06:03.523878+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

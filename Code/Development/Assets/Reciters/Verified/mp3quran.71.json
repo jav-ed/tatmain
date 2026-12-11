@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 71,
+    "id": "mp3quran.71",
+    "name": "Abdulwadood Haneef",
+    "moshaf_id": 71,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/",
+    "timing_id": 71,
+    "folder": "mp3quran-71"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "8ff3458a12ec2d994c36695f9acc8ffaf6b138476e361624f8206a498c6c63d6",
+      "bytes": 519255,
+      "etag": "\"91811a76e03118a648351d91d1930ac2\"",
+      "seconds": 32.026067,
+      "bitrate": 128000,
+      "timing_sha256": "b4c3cf028d0507beab82fcddc5402cbc64972e348a52c451d651ce3127805553",
+      "timing_bytes": 1591,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.4,
+        "control": 0.5166666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=71",
+      "verified_utc": "2026-10-26T17:20:08.637849+00:00"
+    },
+    "2": {
+      "sha256": "34a4768f5700f6ba6cf06a304112d228be01b5f256f2f881b03b013f5e50fdb9",
+      "bytes": 71207178,
+      "etag": "\"9b2718e76de10354d636d996a4743111\"",
+      "seconds": 5933.348589,
+      "bitrate": 96000,
+      "timing_sha256": "f58c82445251ad4d5debac81734272001639f0741ec2ecbc1b69cee4a95a63ea",
+      "timing_bytes": 72049,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.44035087719298244,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=71",
+      "verified_utc": "2026-10-26T17:20:31.171608+00:00"
+    },
+    "3": {
+      "sha256": "d3e0128e13b75f6cea96aa8925de9777698d4e9ef01653a99b92fb9f0ff76c84",
+      "bytes": 122486759,
+      "etag": "\"5182f29a7e856be07787e019461784f7\"",
+      "seconds": 3061.9951,
+      "bitrate": 320000,
+      "timing_sha256": "e49dd8959b5ea1b8f98ff478adccc72dbcbc4bdecad79910662a8972f26006ef",
+      "timing_bytes": 50180,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9849246231155779,
+        "control": 0.3379396984924623,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=71",
+      "verified_utc": "2026-10-26T17:20:44.924566+00:00"
+    },
+    "4": {
+      "sha256": "4389969fde7bdca10b30e2577bfd2b37c025ba940d145d0d28efc0b823eccec3",
+      "bytes": 52808455,
+      "etag": "\"d2e3b49001c74f1f9bf81bccf98e1a85\"",
+      "seconds": 3300.101189,
+      "bitrate": 128000,
+      "timing_sha256": "3f64b40899ab3969a38560e82b28c80e39b07c89442d74fee62780efc7aaaf9c",
+      "timing_bytes": 44315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9257142857142857,
+        "control": 0.3,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=71",
+      "verified_utc": "2026-10-26T17:20:53.207042+00:00"
+    },
+    "5": {
+      "sha256": "e52a88d791f06115339c8c04ae1bbbc46686026901fe012cdf9d7222a33015e0",
+      "bytes": 38758759,
+      "etag": "\"ff74c21e37c1a77a56cd34ccde433ee3\"",
+      "seconds": 2421.995067,
+      "bitrate": 128000,
+      "timing_sha256": "1948584b2e2c6e22f18c30c7d64c002db9e12d2d3e5caddd1107983051049f35",
+      "timing_bytes": 30251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.5546218487394958,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=71",
+      "verified_utc": "2026-10-26T17:20:59.238981+00:00"
+    },
+    "6": {
+      "sha256": "e5824b4f002c659222b7dd8f4cf5a8c56a7d15d33d68bf2da6d507eb4c7bd754",
+      "bytes": 40318999,
+      "etag": "\"64b89bb974d0d492a8d91bb525b2090b\"",
+      "seconds": 2519.510189,
+      "bitrate": 128000,
+      "timing_sha256": "1aa949403dda20b25dab2cda8c8108270e69c28b1f1f4b9696a7258d20b9e593",
+      "timing_bytes": 41448,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.5167682926829269,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=71",
+      "verified_utc": "2026-10-26T17:21:05.689655+00:00"
+    },
+    "7": {
+      "sha256": "2e6241d2c6fce81938ef88d4257bf87d3ed0d2fbf6754b709e2102d7e08bcbb8",
+      "bytes": 45569820,
+      "etag": "\"0a3e20468ff1c34bd56a9cdf366747f4\"",
+      "seconds": 2847.6865,
+      "bitrate": 128000,
+      "timing_sha256": "92f88e32610eb48512557d49fd0a2f5e309df0f272264b38e3deed385853c337",
+      "timing_bytes": 51349,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9853658536585366,
+        "control": 0.5585365853658537,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=71",
+      "verified_utc": "2026-10-26T17:21:12.657983+00:00"
+    },
+    "8": {
+      "sha256": "0dc0925b789080c2938d057a48704afac0126f9514008e888f07762bc4914e26",
+      "bytes": 17316197,
+      "etag": "\"3be1a46bb5badd94dd10fc89b0bffda3\"",
+      "seconds": 1081.835067,
+      "bitrate": 128000,
+      "timing_sha256": "33dda9da6a55c9f028363070e448d16f6a6980da9791ffa69754bf805b473ac2",
+      "timing_bytes": 18994,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.42567567567567566,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=71",
+      "verified_utc": "2026-10-26T17:21:16.001907+00:00"
+    },
+    "9": {
+      "sha256": "2bd59677e5ce72a7dd35776e284f54bcd60b0ba91f2e7abb6ec22a6738aaee24",
+      "bytes": 34097259,
+      "etag": "\"a8c3a12dfe3486280a8d79e47c9b1964\"",
+      "seconds": 2130.651378,
+      "bitrate": 128000,
+      "timing_sha256": "afb93165ed96b6459c4eb09c64f954d2fe7db570f4a9ff27cc7be1967c929b3f",
+      "timing_bytes": 32510,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.9921875,
+        "control": 0.470703125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=71",
+      "verified_utc": "2026-10-26T17:21:21.395840+00:00"
+    },
+    "10": {
+      "sha256": "331571a53b50796a423a86df76ba4d1a301feaba0e7ec473a37933ab865722e5",
+      "bytes": 25046349,
+      "etag": "\"236ea93083e980b23f57aa5dab5fd0df\"",
+      "seconds": 1564.969756,
+      "bitrate": 128000,
+      "timing_sha256": "8bf632e67ea4313d2613ac05cdda9ef45cb573fe5c260d0e78b9b699737ead43",
+      "timing_bytes": 27200,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9907407407407407,
+        "control": 0.49537037037037035,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=71",
+      "verified_utc": "2026-10-26T17:21:25.890386+00:00"
+    },
+    "11": {
+      "sha256": "68f592755b6cffdbbac898dfecd3aba9cbf4892dfbf7ae6f8fc69534ede8d291",
+      "bytes": 25628565,
+      "etag": "\"f384d5030bc4319c5f9346d466d3af86\"",
+      "seconds": 1601.358313,
+      "bitrate": 128000,
+      "timing_sha256": "81f33d81b79a0c891b82a679e3349118aed1ccadfdd3194f7fdf133698e870e7",
+      "timing_bytes": 30646,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9836065573770492,
+        "control": 0.2725409836065574,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=71",
+      "verified_utc": "2026-10-26T17:21:30.221895+00:00"
+    },
+    "12": {
+      "sha256": "f99a36e33c52224e313ed61f5674bdfb6fbb30abe9bf643ad0a0d7bfc34050e0",
+      "bytes": 24305308,
+      "etag": "\"44f5611731598c797879ad1e3ad50bac\"",
+      "seconds": 1518.654689,
+      "bitrate": 128000,
+      "timing_sha256": "5db1de6e861b6dcea225bfc2d187851243d2ce8057bacdc780cc56211dabf5c6",
+      "timing_bytes": 27732,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.27045454545454545,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=71",
+      "verified_utc": "2026-10-26T17:21:34.389072+00:00"
+    },
+    "13": {
+      "sha256": "5d37dfc19e975f9882d7cde0efd60ed1bbead837e7c2b5ca1467a7bdac290d5c",
+      "bytes": 11736441,
+      "etag": "\"985192484e217e554aae51f2d84e8aaa\"",
+      "seconds": 733.100378,
+      "bitrate": 128000,
+      "timing_sha256": "faeeaf67acfacd5752a5e38dbf06c0662abd6afbe771e3293198e9d220483fb2",
+      "timing_bytes": 10729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9761904761904762,
+        "control": 0.17857142857142858,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=71",
+      "verified_utc": "2026-10-26T17:21:37.001420+00:00"
+    },
+    "14": {
+      "sha256": "be10229e1bbf58b90471ae4956c464102f7b24c30310598008a28e4e4a1370a4",
+      "bytes": 11976350,
+      "etag": "\"49b6cae752e5cbb5c7afc24a9b28c0f5\"",
+      "seconds": 748.094689,
+      "bitrate": 128000,
+      "timing_sha256": "1104f0a6c1b053d9d8836ce4e3d6ccb6ef7207ff1e1efdd25a438446806e273e",
+      "timing_bytes": 13135,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.1715686274509804,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=71",
+      "verified_utc": "2026-10-26T17:21:39.742316+00:00"
+    },
+    "15": {
+      "sha256": "d5a3e0a9b2008a35d9618b7252697e112430f92bbc5bbbaf3ce9eb99cfcab90a",
+      "bytes": 9413424,
+      "etag": "\"6420dfe6f9ba9fa9379b9df6170c7301\"",
+      "seconds": 587.911813,
+      "bitrate": 128000,
+      "timing_sha256": "355a3c5638cfceaed2751f4da3b16f04cecb5fc4a4cb16b14b13f06ee9db31b2",
+      "timing_bytes": 23987,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9285714285714286,
+        "control": 0.2610982537344835,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=71",
+      "verified_utc": "2026-10-26T17:21:41.938168+00:00"
+    },
+    "16": {
+      "sha256": "f31edc86283a3deb77e9183c8d1861f738f28c4265125710006a5a49a98d5e1c",
+      "bytes": 24922635,
+      "etag": "\"4e028a8a95dddbb7bd273b7647ac8cbf\"",
+      "seconds": 1557.2375,
+      "bitrate": 128000,
+      "timing_sha256": "ba8c4c6016d932d02c9442d14a155a2d0e2dd270645147abe18532a51b1359a6",
+      "timing_bytes": 31793,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.5267935258092739,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=71",
+      "verified_utc": "2026-10-26T17:21:46.160850+00:00"
+    },
+    "17": {
+      "sha256": "d6daa4176c41af77d39fa6c2f69b8fb7d40a258d92d58ca03a2209be59cb00da",
+      "bytes": 20517764,
+      "etag": "\"ae7ac2f3b48a5ddeac4804f63d51de93\"",
+      "seconds": 1281.933067,
+      "bitrate": 128000,
+      "timing_sha256": "52a802ae1d40b4bc6395ee061c9c8f39f537be2f04f9de1bb9e580297ce46809",
+      "timing_bytes": 27898,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.5431818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=71",
+      "verified_utc": "2026-10-26T17:21:49.830575+00:00"
+    },
+    "18": {
+      "sha256": "1aadbccc2ab4165aec964e9411b5171d4fedfb15d5daf231db177cca4fcf159d",
+      "bytes": 19989045,
+      "etag": "\"60f3504cee1e87717d8a57164cfb63bb\"",
+      "seconds": 1248.888125,
+      "bitrate": 128000,
+      "timing_sha256": "70fefb782b99149cbdbf80653d992af30618c6ac804fd4f5b77d2b13fe776536",
+      "timing_bytes": 27470,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9908256880733946,
+        "control": 0.6353211009174312,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=71",
+      "verified_utc": "2026-10-26T17:21:53.419741+00:00"
+    },
+    "19": {
+      "sha256": "abdb2412acdebf2b09e4242a0aba659bbbeacb7dac55d159b1732839c9b0590e",
+      "bytes": 12306118,
+      "etag": "\"4a9ea61ee8ba9f38f72b2776cbce6d9d\"",
+      "seconds": 768.705256,
+      "bitrate": 128000,
+      "timing_sha256": "578e6e5af54fc1e18eb0c2faf4acbe7290e213578fcf83160a9693f63e262d40",
+      "timing_bytes": 24391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.979381443298969,
+        "control": 0.5979381443298969,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=71",
+      "verified_utc": "2026-10-26T17:21:55.906827+00:00"
+    },
+    "20": {
+      "sha256": "bb43c4e464df82000815636fd4b623549b4b5289b4c0674707698110c681f03e",
+      "bytes": 16541717,
+      "etag": "\"319d0df7f75ca9d56493ab7591ae4ee6\"",
+      "seconds": 1033.430189,
+      "bitrate": 128000,
+      "timing_sha256": "20ffc6491e6ff15e1ccc2cc00340b6a52fd52424e98c7f1ad403f7efdec86c1b",
+      "timing_bytes": 33204,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9925373134328358,
+        "control": 0.765893277971047,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=71",
+      "verified_utc": "2026-10-26T17:21:58.999534+00:00"
+    },
+    "21": {
+      "sha256": "7b0b81468ad9257b2072fffef11acebcececf7cd879306a1958cd550645b96d7",
+      "bytes": 16007569,
+      "etag": "\"55db4acaae38c96a22cc1751c6736015\"",
+      "seconds": 1000.045689,
+      "bitrate": 128000,
+      "timing_sha256": "3c6cf103c0f2f9e5e629906619ec511595d47a8353592625c35b1ad92777c67e",
+      "timing_bytes": 27727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.7381654381654381,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=71",
+      "verified_utc": "2026-10-26T17:22:01.993532+00:00"
+    },
+    "22": {
+      "sha256": "bff3a1adc91085bd92632be694e90f6a193c93d0e0e6676b2ee739dadac15a55",
+      "bytes": 17722035,
+      "etag": "\"ae8277e8bf0aedaaa040d6e3c6705136\"",
+      "seconds": 1107.2,
+      "bitrate": 128000,
+      "timing_sha256": "e30226872b24d3dd35076af1fa154e5f804ef9f189f2e31e348604e851158b71",
+      "timing_bytes": 19426,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.5324675324675324,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=71",
+      "verified_utc": "2026-10-26T17:22:05.334139+00:00"
+    },
+    "23": {
+      "sha256": "13b137b2f5412485b5cb3d1480ec1f5758d763dd1d9c967f2e5cb68cb37e8838",
+      "bytes": 14250888,
+      "etag": "\"23038d98c898ac53b8c622707ca88a2b\"",
+      "seconds": 890.253067,
+      "bitrate": 128000,
+      "timing_sha256": "efb8c2036a638f51836d48570ce613371ca6fe7dbe2f49e44708e7410e0b160f",
+      "timing_bytes": 28747,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9572649572649573,
+        "control": 0.5970982457489205,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=71",
+      "verified_utc": "2026-10-26T17:22:08.246200+00:00"
+    },
+    "24": {
+      "sha256": "e8839e07736b55504b8d6c4f9f6ec9025c7324de3408cba557c67bf45341925b",
+      "bytes": 19077057,
+      "etag": "\"bea08ed2067e0ca77326dfcc26466890\"",
+      "seconds": 1191.888938,
+      "bitrate": 128000,
+      "timing_sha256": "5f29eced0e613d9240789f4f39679dd7aa8c71ecc8e03d9ee48101d56e74b32b",
+      "timing_bytes": 15955,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.5833333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=71",
+      "verified_utc": "2026-10-26T17:22:11.941815+00:00"
+    },
+    "25": {
+      "sha256": "54e4893546b53cf7369471a9811c2a9a5eb791c1a0a5aa523afd62a4d8e7de34",
+      "bytes": 11290899,
+      "etag": "\"8d889bd95faa710a318abb0c8f7dc773\"",
+      "seconds": 705.253878,
+      "bitrate": 128000,
+      "timing_sha256": "41a8568a8915bbf9967cb0e11182b426c8f9ec3a310c139b8fe14ab7d881fe19",
+      "timing_bytes": 19211,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.775438596491228,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=71",
+      "verified_utc": "2026-10-26T17:22:14.338993+00:00"
+    },
+    "26": {
+      "sha256": "b280fbfdfc37ff948aaf8ceb2c5593b9bccaf6847e35b1f7a87c45e717574519",
+      "bytes": 17794764,
+      "etag": "\"1b8b4114efb2e44056c524464e86113e\"",
+      "seconds": 1111.745256,
+      "bitrate": 128000,
+      "timing_sha256": "26b9d368f43b5270f042c0c7722a63f139694b041398126a552c787ff7ee494f",
+      "timing_bytes": 54346,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9513274336283186,
+        "control": 0.7654867256637168,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=71",
+      "verified_utc": "2026-10-26T17:22:18.961600+00:00"
+    },
+    "27": {
+      "sha256": "5de8c66ee8c53f4fd22035d5736de1fb27ce5b663c09e937a3b6f80408d161bb",
+      "bytes": 15864206,
+      "etag": "\"b9dffd1d8bf1d8cb0080930e165aacdc\"",
+      "seconds": 991.085689,
+      "bitrate": 128000,
+      "timing_sha256": "cf75f040545b3a574870bc6ba487425d462b3c329b4519c9b551956efcf1c974",
+      "timing_bytes": 23228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.6603260869565217,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=71",
+      "verified_utc": "2026-10-26T17:22:23.695888+00:00"
+    },
+    "28": {
+      "sha256": "adfea60d8f1f692cf7b4a7dc80bf0ee018f73b707af03030918fdeebab87c242",
+      "bytes": 19108406,
+      "etag": "\"22c46b030b936849a0edd62dd23e9e95\"",
+      "seconds": 1193.848125,
+      "bitrate": 128000,
+      "timing_sha256": "61fc4e30a9fbdec139358404d769228d757f090c2d17d26c3b4b383ccf5aa87d",
+      "timing_bytes": 21939,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6293103448275862,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=71",
+      "verified_utc": "2026-10-26T17:22:32.421153+00:00"
+    },
+    "29": {
+      "sha256": "2f75becb08f7061b567917266daa7c3e6ea4d43699920a43d6e7724a16f35598",
+      "bytes": 12989069,
+      "etag": "\"89ae5f370f8d3d53cc9e551f42cfda35\"",
+      "seconds": 811.389378,
+      "bitrate": 128000,
+      "timing_sha256": "0c5088029315b16212d806da269d8a86dea5e137c0b02407270833f53ed27d10",
+      "timing_bytes": 17078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.5147058823529411,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=71",
+      "verified_utc": "2026-10-26T17:22:36.158972+00:00"
+    },
+    "30": {
+      "sha256": "50654f3838c78804e1e66afc6fcae2b4eb87695a622e267bb4227729ca91a714",
+      "bytes": 10858728,
+      "etag": "\"465a38b6e6175ad8afa528b34430b101\"",
+      "seconds": 678.243256,
+      "bitrate": 128000,
+      "timing_sha256": "8970cc04edee47f1e06a726bb8b61f8c8260f10a24105bd076ea1998aef3fbbe",
+      "timing_bytes": 14813,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.8177966101694915,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=71",
+      "verified_utc": "2026-10-26T17:22:38.840703+00:00"
+    },
+    "31": {
+      "sha256": "bc522e85564fafa09ed438a3ab12b5c579eaad015008a954f77f51efa22e21e9",
+      "bytes": 7137217,
+      "etag": "\"01dc48b28ae37696fc3757529c585c94\"",
+      "seconds": 445.648938,
+      "bitrate": 128000,
+      "timing_sha256": "c61b6571ce921849e6ad7f094cbfc0d98f65bd0af4beca47752ae89f3695e21c",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.7575757575757576,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=71",
+      "verified_utc": "2026-10-26T17:22:41.255020+00:00"
+    },
+    "32": {
+      "sha256": "8c04cd290b99f62e5b597513d411b2cdeb57189e1387599e470898e40f7faff7",
+      "bytes": 5240522,
+      "etag": "\"c89f4fc9e18c63091c9494e84a03a063\"",
+      "seconds": 327.105256,
+      "bitrate": 128000,
+      "timing_sha256": "af76f4331a582746ea633b9ce227dba57d891921fd67af9300456bd23c5d47d3",
+      "timing_bytes": 7313,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5917487684729064,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=71",
+      "verified_utc": "2026-10-26T17:22:43.769417+00:00"
+    },
+    "33": {
+      "sha256": "cdcf0aad1c7fcd077eade6d29274843e51c5d79c58e43c0aefb92507d7d1d294",
+      "bytes": 17206693,
+      "etag": "\"e540f35a18447b5ef8a0437bd8667d11\"",
+      "seconds": 1074.991,
+      "bitrate": 128000,
+      "timing_sha256": "a96123329cb22e77d48308742e1b46969a68ee63109633c82a1130c63d801cf2",
+      "timing_bytes": 18228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9861111111111112,
+        "control": 0.7604166666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=71",
+      "verified_utc": "2026-10-26T17:22:47.128751+00:00"
+    },
+    "34": {
+      "sha256": "843bfc8c8f1a0a15d95482400b0d7af13d91df0deff7e505bdb056b0d6397435",
+      "bytes": 11011280,
+      "etag": "\"57b69f85333a86e9e541e40c60d52939\"",
+      "seconds": 687.777938,
+      "bitrate": 128000,
+      "timing_sha256": "7fed63fed4393704b76bdc22941fa1529b8eb40481c04b99bac102e797f49a6e",
+      "timing_bytes": 13385,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.7169811320754718,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=71",
+      "verified_utc": "2026-10-26T17:22:49.481993+00:00"
+    },
+    "35": {
+      "sha256": "d00133b82156cf83a2b32a3cf58e4d173d10eb731bd6f2ac19c65b7804b05463",
+      "bytes": 8483359,
+      "etag": "\"286c74e39018663a9146293b1c4bbc55\"",
+      "seconds": 706.377167,
+      "bitrate": 96000,
+      "timing_sha256": "402e12e16b4c5cc283447cec89bf084b44e2f85093074abf3ca94e8445303eaa",
+      "timing_bytes": 11074,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.7784090909090909,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=71",
+      "verified_utc": "2026-10-26T17:22:51.357176+00:00"
+    },
+    "36": {
+      "sha256": "ed723eb919251b8868da1e4ad65bcb8a43353f54390a943ee6bcf9cbb124fc60",
+      "bytes": 9835145,
+      "etag": "\"c716d86d33457cab7ba7f125f4c6b06f\"",
+      "seconds": 614.269378,
+      "bitrate": 128000,
+      "timing_sha256": "f7cb2b1a1552660382592037f23c2e6456446f3717eb3ca01a6d86ca027c84a1",
+      "timing_bytes": 20580,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.975609756097561,
+        "control": 0.6503688647997591,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=71",
+      "verified_utc": "2026-10-26T17:22:53.577009+00:00"
+    },
+    "37": {
+      "sha256": "089151b391093c20a12ed6b350494d0c210f33a52340bf72ef0d9d2532420aa2",
+      "bytes": 12633801,
+      "etag": "\"0886c7248150ee9a3f835cf06cc70d90\"",
+      "seconds": 789.185256,
+      "bitrate": 128000,
+      "timing_sha256": "3145141a7ed4ffedd4c388d973d785b4594e94e3612351e574c88cc5e0e98724",
+      "timing_bytes": 42945,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9171270718232044,
+        "control": 0.7292123213679435,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=71",
+      "verified_utc": "2026-10-26T17:22:56.165650+00:00"
+    },
+    "38": {
+      "sha256": "13b4bacc475f6dbe0a4cfd02c4667ba36e08a842bcab96c0e40902d653681d40",
+      "bytes": 10047046,
+      "etag": "\"391e578e57a923e8f024b09b14680466\"",
+      "seconds": 627.513438,
+      "bitrate": 128000,
+      "timing_sha256": "6f708c579c0421f7c48e4946700df638a9a4bafb947bb3c642f2f9b039f0248b",
+      "timing_bytes": 21340,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.6781275060144346,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=71",
+      "verified_utc": "2026-10-26T17:22:58.323729+00:00"
+    },
+    "39": {
+      "sha256": "8f9400599048a2916eca1724723f510cd9e029af836859f700dd0bc2774fccf5",
+      "bytes": 16267120,
+      "etag": "\"4b8d53e63d4e437748ee2ffde66bc1e7\"",
+      "seconds": 1016.267756,
+      "bitrate": 128000,
+      "timing_sha256": "5367f78dc65b88371041ef18ce0ea8f628cd0ab102170d20bac86eb102fa81f1",
+      "timing_bytes": 18537,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5527119585338763,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=71",
+      "verified_utc": "2026-10-26T17:23:01.532565+00:00"
+    },
+    "40": {
+      "sha256": "d61bd7b21f5bbb2bbcdf142ae77cb18a1f4ebfccc2ac0c9037b653a6940dbc21",
+      "bytes": 16156358,
+      "etag": "\"e63ff977c2e59c0a0e3798c88136b182\"",
+      "seconds": 1009.345256,
+      "bitrate": 128000,
+      "timing_sha256": "657af1f264db8a7929fa8dba2b5768e6891f89b1771813c81ebd44ca526fc5ef",
+      "timing_bytes": 21436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.48343373493975905,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=71",
+      "verified_utc": "2026-10-26T17:23:04.587438+00:00"
+    },
+    "41": {
+      "sha256": "43e077d602750c01e6a58e3dfdf4ac8c10be8cb7a5e5adc5530a693a5d71f31b",
+      "bytes": 11095711,
+      "etag": "\"907c59ca75b374ee1dce535c751267ec\"",
+      "seconds": 693.054689,
+      "bitrate": 128000,
+      "timing_sha256": "4092f77665fa17cb34e228dd78942b09d8ab0e241d677d2bbe755160f65141e0",
+      "timing_bytes": 13551,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.6112119013062409,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=71",
+      "verified_utc": "2026-10-26T17:23:07.049390+00:00"
+    },
+    "42": {
+      "sha256": "414f53a2bdb10ebae8fb118eadb85ad893ac5d622287ca81d88390d82e244d4d",
+      "bytes": 11448051,
+      "etag": "\"233d4250fcc953c4d1e5a1cbde3cdd9c\"",
+      "seconds": 715.075878,
+      "bitrate": 128000,
+      "timing_sha256": "6fced6f46e62e49e82380ff28c00b168565a43eb086d26f4866590600c5b8307",
+      "timing_bytes": 13219,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9423076923076923,
+        "control": 0.5389328808446455,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=71",
+      "verified_utc": "2026-10-26T17:23:09.482131+00:00"
+    },
+    "43": {
+      "sha256": "c4d66cef2ad3e21fdff5fe19c39efe09a22884045c655ac7cce143110d6f3b91",
+      "bytes": 11743967,
+      "etag": "\"4fe1d35ef84de3c76ca7d0bf7c9440ff\"",
+      "seconds": 733.570567,
+      "bitrate": 128000,
+      "timing_sha256": "990a8196f54f2f33f37483a4dfa2e50e30e1e6702563f729882c81105a6b0b3a",
+      "timing_bytes": 22229,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.494644723092999,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=71",
+      "verified_utc": "2026-10-26T17:23:11.990397+00:00"
+    },
+    "44": {
+      "sha256": "1a3947a9a04ad03643f9de1257425d87a82857413ad3f41cdadc96dde3e67018",
+      "bytes": 4995597,
+      "etag": "\"b13d5ea7a1fdf125b88883e029fd6b34\"",
+      "seconds": 311.7975,
+      "bitrate": 128000,
+      "timing_sha256": "06f66e1814086a78f1b5850af685b653eb85763c7384cbdbcdac4e02e3950959",
+      "timing_bytes": 14227,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9482758620689655,
+        "control": 0.5154291979949874,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=71",
+      "verified_utc": "2026-10-26T17:23:13.575384+00:00"
+    },
+    "45": {
+      "sha256": "88a54e3e2188a82aece914b310e6a2638002f80918db54c87d0e50c7f44c5301",
+      "bytes": 6785300,
+      "etag": "\"3f24ea3b90f811d922876a65e2f690bf\"",
+      "seconds": 423.653878,
+      "bitrate": 128000,
+      "timing_sha256": "2dbc0ed70e8aa41bbd931866eb907442623654a39b3de74e512c46448c5eee55",
+      "timing_bytes": 9128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9166666666666666,
+        "control": 0.5922619047619048,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=71",
+      "verified_utc": "2026-10-26T17:23:15.392515+00:00"
+    },
+    "46": {
+      "sha256": "08c91b12def87298c448c09d7605005af96a4293d035683c45ff6a43f5c6fb3c",
+      "bytes": 8325895,
+      "etag": "\"b15c5adb7f8f9f5f2d23e11f173ffe29\"",
+      "seconds": 519.941189,
+      "bitrate": 128000,
+      "timing_sha256": "e74a4af34e753fd98fce26c009addc909fce58f89b41bdc03c1e42c3b06f3874",
+      "timing_bytes": 8680,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.5563725490196079,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=71",
+      "verified_utc": "2026-10-26T17:23:17.429644+00:00"
+    },
+    "47": {
+      "sha256": "b8353a42e480c4af83cbe4e92bd7e92b20431f17394e8957b5b743777c67163c",
+      "bytes": 7640024,
+      "etag": "\"df396ab30ea94ed063194dfde681001f\"",
+      "seconds": 477.074256,
+      "bitrate": 128000,
+      "timing_sha256": "c1b5630ea0ab398c0c8382fda80098d4801dc8567400ff33f6aaab5d59fae07a",
+      "timing_bytes": 9524,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.5103228228228228,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=71",
+      "verified_utc": "2026-10-26T17:23:19.357497+00:00"
+    },
+    "48": {
+      "sha256": "1cc0faf090b34c6ef8488a4e370594f8dd06b8d3f6b16e7c62caca87714ec4a1",
+      "bytes": 7369604,
+      "etag": "\"4c30c8697a5ad0396613a57565714de4\"",
+      "seconds": 460.173067,
+      "bitrate": 128000,
+      "timing_sha256": "53024c6ba9334fe2799bb22fc89c65705dab0a56bc25b8d7ccddbe2997e3c873",
+      "timing_bytes": 7243,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5509259259259259,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=71",
+      "verified_utc": "2026-10-26T17:23:21.189936+00:00"
+    },
+    "49": {
+      "sha256": "f754d722a81114a4fa2baea2372612da515f504dd4455f1bf536e04c519445df",
+      "bytes": 5071249,
+      "etag": "\"d91345a8214019b1de4b29590b0be721\"",
+      "seconds": 316.525689,
+      "bitrate": 128000,
+      "timing_sha256": "0914f5266562b8de07e64ad19cf338e66b1ab10277d862e963de5b86386ec731",
+      "timing_bytes": 4482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=71",
+      "verified_utc": "2026-10-26T17:23:22.800816+00:00"
+    },
+    "50": {
+      "sha256": "552fca655b7dd41edb71943cbc2e3e7c04c984e69894ec95828cf4ec51587e58",
+      "bytes": 5570285,
+      "etag": "\"766e3fa405da472e71ba59599e10850e\"",
+      "seconds": 347.715878,
+      "bitrate": 128000,
+      "timing_sha256": "03f2d70b8b8d7b5dc59873ec255a7aeae4d5f3d3f9bb19dda7a4782402087bd0",
+      "timing_bytes": 10994,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9318181818181818,
+        "control": 0.49735729386892175,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=71",
+      "verified_utc": "2026-10-26T17:23:24.464483+00:00"
+    },
+    "51": {
+      "sha256": "b07aedfaf801231a59d3229aab34fde7609dd1d24307bb49d07f02bf42bc7ef4",
+      "bytes": 5086713,
+      "etag": "\"f1a042d8117e515dd094b36aa4d7326a\"",
+      "seconds": 317.492189,
+      "bitrate": 128000,
+      "timing_sha256": "c3cb1d57e9814770ee43615cb64c7823c002f4cb6d39658f30a3c67fc1158a44",
+      "timing_bytes": 14158,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9152542372881356,
+        "control": 0.5953582084961088,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=71",
+      "verified_utc": "2026-10-26T17:23:26.155564+00:00"
+    },
+    "52": {
+      "sha256": "2c425d0e05ae2270e669d358ad36e59ef257380da8066fcd3b12ab924111255f",
+      "bytes": 4321008,
+      "etag": "\"2c97892f338e72cb5ea7122408e3c36f\"",
+      "seconds": 269.635878,
+      "bitrate": 128000,
+      "timing_sha256": "7ba8bc740b81cad0f50c66a1684a9b790218a0cf4ea71c1728c673b654d655e5",
+      "timing_bytes": 11759,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9583333333333334,
+        "control": 0.5938945420906568,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=71",
+      "verified_utc": "2026-10-26T17:23:27.595642+00:00"
+    },
+    "53": {
+      "sha256": "e3e806f49a1689db85aa3f23599daec493583c96243cdb7ae1f21e567cc90a28",
+      "bytes": 4484431,
+      "etag": "\"2441d41f5a558f8885f169fa2c44204a\"",
+      "seconds": 279.849756,
+      "bitrate": 128000,
+      "timing_sha256": "a35bbb176d9362b0e21ab212c164dce593e32012895f7ce198c904175adf0c84",
+      "timing_bytes": 14461,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.819672131147541,
+        "control": 0.5833333333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=71",
+      "verified_utc": "2026-10-26T17:23:29.153814+00:00"
+    },
+    "54": {
+      "sha256": "d30871a4a1c899ebe91df127641512ca070ebacb2d80b551bd287133eb0b987e",
+      "bytes": 4719325,
+      "etag": "\"f9521a089f8e52e9d0e513782ec8f3c0\"",
+      "seconds": 294.530567,
+      "bitrate": 128000,
+      "timing_sha256": "5f3514c3dcfcafa7945ce39d4008ee49ac8e937cd80fa2ee33b1fc07f8c44d98",
+      "timing_bytes": 13121,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.9814814814814815,
+        "control": 0.5758211041229909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=71",
+      "verified_utc": "2026-10-26T17:23:30.706974+00:00"
+    },
+    "55": {
+      "sha256": "abc4f07f7e1677f5965647e9a035aaac030f5f4ff98dc072cfc17b5472d6e175",
+      "bytes": 6128267,
+      "etag": "\"c6ea61ec11b224360c3b6b1aea5ebf6f\"",
+      "seconds": 382.589378,
+      "bitrate": 128000,
+      "timing_sha256": "390e86ddd122ed20585191e6cb0be2aeae94f32f14a103f8552b5106676531f3",
+      "timing_bytes": 18259,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.8701298701298701,
+        "control": 0.5695899607741712,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=71",
+      "verified_utc": "2026-10-26T17:23:32.629861+00:00"
+    },
+    "56": {
+      "sha256": "01c8d7c746ca2c3c32776413976f330d8557c22b15171ba9723bf77b0d328f31",
+      "bytes": 5959830,
+      "etag": "\"8503d90a30f2329293a80b36a2c0acc0\"",
+      "seconds": 372.062,
+      "bitrate": 128000,
+      "timing_sha256": "1a3a85961646ac4e341c6047cec37b07527db4d3118a21358b324576f23da84c",
+      "timing_bytes": 22447,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8,
+        "control": 0.5253374513841226,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=71",
+      "verified_utc": "2026-10-26T17:23:34.414515+00:00"
+    },
+    "57": {
+      "sha256": "7c83dc6ca39081236ec68a6ade3743d672c1a6f451a5101c53116cadadf95267",
+      "bytes": 8023711,
+      "etag": "\"f16c1426bcff359c781fc58131d9f415\"",
+      "seconds": 501.054689,
+      "bitrate": 128000,
+      "timing_sha256": "9f43424d6cfd7e37cba3ee6c19a634a6d122c2f6cebc90002cb8d1418a53a1bd",
+      "timing_bytes": 7255,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5042989417989417,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=71",
+      "verified_utc": "2026-10-26T17:23:36.322819+00:00"
+    },
+    "58": {
+      "sha256": "edb50d1aa7a713ae497617103c90068294b80c33fe36de2551c15c2488ffce0b",
+      "bytes": 6726369,
+      "etag": "\"75ab9df0993860c9c9f4f7d43f29bd59\"",
+      "seconds": 419.970567,
+      "bitrate": 128000,
+      "timing_sha256": "96b819eadf58f13eb74daf79e29c0c51dede9d8858309e173621ceb9ad14ffae",
+      "timing_bytes": 5587,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.40476190476190477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=71",
+      "verified_utc": "2026-10-26T17:23:38.168860+00:00"
+    },
+    "59": {
+      "sha256": "020ddfaf6a780729c8d7b85832f2414e4c3bfcc082b536a4022f972e31797f9b",
+      "bytes": 6338081,
+      "etag": "\"7528dd5af42e3a56d1f9b2ffb14b95ce\"",
+      "seconds": 395.702813,
+      "bitrate": 128000,
+      "timing_sha256": "73d872176d7d8cbecacdf17fabe42e55ece6a8ed0cf509c9f02c5db9214a4f57",
+      "timing_bytes": 6002,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.391304347826087,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=71",
+      "verified_utc": "2026-10-26T17:23:40.160475+00:00"
+    },
+    "60": {
+      "sha256": "392fba33c58c1921b5d910b7c2a6f1070c38eddba7ad349d9f920bf1507f8bac",
+      "bytes": 5040323,
+      "etag": "\"c808754e6290c6dfbb77b4f458f24833\"",
+      "seconds": 314.592625,
+      "bitrate": 128000,
+      "timing_sha256": "ccec76d433bb6e3cedfe6a98a82a61b4cc437705eae33bdbef07d3b70ac7ff02",
+      "timing_bytes": 3181,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=71",
+      "verified_utc": "2026-10-26T17:23:42.079845+00:00"
+    },
+    "61": {
+      "sha256": "1a40e9942e821053f0702235d64bab89454f3d9e22b48980d53086d0651aed71",
+      "bytes": 3113943,
+      "etag": "\"c6cd17eb9e9e04909e7472a033c9f06e\"",
+      "seconds": 194.194256,
+      "bitrate": 128000,
+      "timing_sha256": "7d0a94a9ce91f286c41947c7d242b08c69c2e0fd80254cedc073d8bf76ab1e09",
+      "timing_bytes": 3446,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.4230769230769231,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=71",
+      "verified_utc": "2026-10-26T17:23:43.736384+00:00"
+    },
+    "62": {
+      "sha256": "959fd1d8fdb980c4f8d5b37cd8bc67f9c2a9db4f1545e1a679be2a98d2782291",
+      "bytes": 2216588,
+      "etag": "\"c89e519c37a4ea83d33e3bb17542ef4e\"",
+      "seconds": 138.109378,
+      "bitrate": 128000,
+      "timing_sha256": "2b89141ee3508d72e5e546c0fcb8b8a772f4af77905da6936b64281c286b2b25",
+      "timing_bytes": 2721,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.35,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=71",
+      "verified_utc": "2026-10-26T17:23:45.253457+00:00"
+    },
+    "63": {
+      "sha256": "50326f04e4e3eafd6aa2b4cfe9991d35b8bba340235df0bab83e5a3b0b759b0a",
+      "bytes": 2588573,
+      "etag": "\"057a3e1e9f0f4e567d6e97a1f35dbbfe\"",
+      "seconds": 161.358313,
+      "bitrate": 128000,
+      "timing_sha256": "3f68910251e12ee8123a1fdb067cb0cf8e004b79f07dca0ed5f60a1eebdbc06d",
+      "timing_bytes": 2722,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.325,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=71",
+      "verified_utc": "2026-10-26T17:23:46.487061+00:00"
+    },
+    "64": {
+      "sha256": "35be17f1a0ffe14415424c6bfb78c7a485257c2eb80e76152b96888192c2b143",
+      "bytes": 3432850,
+      "etag": "\"d0f752630934147322a0bb37afefccea\"",
+      "seconds": 214.125689,
+      "bitrate": 128000,
+      "timing_sha256": "d61ea3c867bb64c8a1088ac1e2d05f72658955377a04ea478cb12b3e10a21bda",
+      "timing_bytes": 4485,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.38878676470588236,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=71",
+      "verified_utc": "2026-10-26T17:23:47.923280+00:00"
+    },
+    "65": {
+      "sha256": "2e0ed8ebcb14c3d3d55b2cfd5a78354a98abef44639e1d84a51e19a0f21b2bac",
+      "bytes": 4120390,
+      "etag": "\"5af60c4974384b6525d27c34d9a99169\"",
+      "seconds": 257.097125,
+      "bitrate": 128000,
+      "timing_sha256": "2c6c4a4c310e25145f748689778b4ae81a181f7e4c7dd94dd095d8321a1ac377",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.9090909090909091,
+        "control": 0.45454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=71",
+      "verified_utc": "2026-10-26T17:23:49.384703+00:00"
+    },
+    "66": {
+      "sha256": "7301196c0a007b90e79ce3732b1e668b7ac6d5e8aa26fff769c8d90c4999503c",
+      "bytes": 3811937,
+      "etag": "\"39f1db844b8836c66846e94343abc0e5\"",
+      "seconds": 237.818756,
+      "bitrate": 128000,
+      "timing_sha256": "5219abc6c9224fc02e0a1bf581ccdf75ff04fff72034e8917e88fbc0c1c79997",
+      "timing_bytes": 2982,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=71",
+      "verified_utc": "2026-10-26T17:23:50.810948+00:00"
+    },
+    "67": {
+      "sha256": "750b97b26118190fc68436a44566c01269572c28f36210e4176d74c75907ad33",
+      "bytes": 4285901,
+      "etag": "\"bd90ef4f9e55fb25ce1955683f39c943\"",
+      "seconds": 267.441625,
+      "bitrate": 128000,
+      "timing_sha256": "15adc82aaa13a5211399b84cd35fdd4399abe493da284ba327427313bede88d2",
+      "timing_bytes": 7284,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6637931034482758,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=71",
+      "verified_utc": "2026-10-26T17:23:52.235540+00:00"
+    },
+    "68": {
+      "sha256": "5df353586cc8d9886602a882c51286efad0a505b69c9c02e961811759a18fb33",
+      "bytes": 4077340,
+      "etag": "\"409d049d43f9985917f26c8627609c05\"",
+      "seconds": 254.4065,
+      "bitrate": 128000,
+      "timing_sha256": "d45f6f7efe7090747ccfface0798342b66d2b358ec0dc83fff56ab4521afd48d",
+      "timing_bytes": 12251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9019607843137255,
+        "control": 0.6843137254901961,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=71",
+      "verified_utc": "2026-10-26T17:23:53.681142+00:00"
+    },
+    "69": {
+      "sha256": "169dca74d1b4a19ddfb90353b3337cf7dc7707fbac11b754495fd54b46d731b5",
+      "bytes": 3544025,
+      "etag": "\"ff11b3d7b076d2492c707622f40765d9\"",
+      "seconds": 221.074256,
+      "bitrate": 128000,
+      "timing_sha256": "b97b605b4a4e12809210e82384408fdad6a44b8267ced73ff542286d67991948",
+      "timing_bytes": 12068,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9411764705882353,
+        "control": 0.7256422569027611,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=71",
+      "verified_utc": "2026-10-26T17:23:55.111345+00:00"
+    },
+    "70": {
+      "sha256": "cac423d79cdff73cebbeb4ba4f9ad65312342a472cb9e7c32a3fe3eed239f5e2",
+      "bytes": 3026175,
+      "etag": "\"4e6e8fbde5010ff4570a545771388b34\"",
+      "seconds": 188.708567,
+      "bitrate": 128000,
+      "timing_sha256": "1a85c54aca4beeb66e9089a3db7fa711377d8c3446caa6550a7c166c72f9e369",
+      "timing_bytes": 10283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9069767441860465,
+        "control": 0.6136489479512736,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=71",
+      "verified_utc": "2026-10-26T17:23:56.364019+00:00"
+    },
+    "71": {
+      "sha256": "bca79edd11d86783d101ac60871ea448dd7a2e29cf7b8659a0191b74606d8e98",
+      "bytes": 2979775,
+      "etag": "\"0d74d22bf143edb15245731537b0ac29\"",
+      "seconds": 185.808938,
+      "bitrate": 128000,
+      "timing_sha256": "25d11ab1742423b557aac098d806fd10b2097c7ea6951dd1f4746c7b6e761ce2",
+      "timing_bytes": 6809,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.7037037037037037,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=71",
+      "verified_utc": "2026-10-26T17:23:57.645839+00:00"
+    },
+    "72": {
+      "sha256": "0141ee36e13a80d593e80558e34322d00fee2ebb2ce70bcffca7742ef2a1e8d7",
+      "bytes": 3345910,
+      "etag": "\"d54db89d10116375e649f44b01fcf2e4\"",
+      "seconds": 208.692189,
+      "bitrate": 128000,
+      "timing_sha256": "3fd910028597be89ca963cab6055718016657b36c2211cc7b32cf478c3d4bbdc",
+      "timing_bytes": 7083,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6388888888888888,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=71",
+      "verified_utc": "2026-10-26T17:23:59.109607+00:00"
+    },
+    "73": {
+      "sha256": "75fcfda8f4d2bcc1aeb96eb373275085a70446954aab6a071987e5089cf13875",
+      "bytes": 2646252,
+      "etag": "\"94f02c676b7a7061edaa6fca0940f053\"",
+      "seconds": 164.963256,
+      "bitrate": 128000,
+      "timing_sha256": "9028af80a76b0d555c40b2ca47322215c496ef33d2865634a2d2a417ab56f64b",
+      "timing_bytes": 4746,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.7585139318885449,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=71",
+      "verified_utc": "2026-10-26T17:24:00.582021+00:00"
+    },
+    "74": {
+      "sha256": "3a8bf611ffe3ffa2fa4f293351cdf6d6eed70d1ea7a15dd166c94ee0e6b71ef9",
+      "bytes": 3457095,
+      "etag": "\"e493ea4093a12590e9da31719add444e\"",
+      "seconds": 215.640813,
+      "bitrate": 128000,
+      "timing_sha256": "eadf2fc12a07e4da70bec4883fe2582435d7a06489bd748d5b309142b42d2f89",
+      "timing_bytes": 12713,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9454545454545454,
+        "control": 0.7782320055904961,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=71",
+      "verified_utc": "2026-10-26T17:24:02.027317+00:00"
+    },
+    "75": {
+      "sha256": "60792939ac3c1f633da68c4d2b8e17708bec8e0a55dd30aceac9811b5dc83cf1",
+      "bytes": 2126727,
+      "etag": "\"2142e039883533b3fa48fd18f5011daa\"",
+      "seconds": 132.493067,
+      "bitrate": 128000,
+      "timing_sha256": "fc69f83ce0ad24bb22fff2b599f4aae7aaa2df59211623d43736f7c1fd08f3a4",
+      "timing_bytes": 9248,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8974358974358975,
+        "control": 0.7710863697705803,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=71",
+      "verified_utc": "2026-10-26T17:24:03.195321+00:00"
+    },
+    "76": {
+      "sha256": "9f85a3d3909b3c20adad05a903e8df9e7e872d07f265fd24eb54ebb2b516d1f9",
+      "bytes": 3255214,
+      "etag": "\"c0e147d135051e11e10ef2b41cc4b922\"",
+      "seconds": 203.023625,
+      "bitrate": 128000,
+      "timing_sha256": "2202fe9932826f74a7d1d886086f96eb98c322ded72067f54ca1a53328e17d90",
+      "timing_bytes": 7422,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.7416666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=71",
+      "verified_utc": "2026-10-26T17:24:04.513110+00:00"
+    },
+    "77": {
+      "sha256": "3a012ccdff5b9c4df5ee32afef0b185deadd1261a53389eda3357f892fec9c9c",
+      "bytes": 2790865,
+      "etag": "\"ac4b81e14a8ee5b099bdee5b5628d464\"",
+      "seconds": 174.001625,
+      "bitrate": 128000,
+      "timing_sha256": "06593161e9571f1c9e517b1abee1e8a65a3515f2be8417f454ffd8077bce5df4",
+      "timing_bytes": 11550,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9795918367346939,
+        "control": 0.7847960992907801,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=71",
+      "verified_utc": "2026-10-26T17:24:05.880049+00:00"
+    },
+    "78": {
+      "sha256": "29de4dd1eaf8250b56363f584b5abded50ac0a547e8ef174d8b8d53c6a34d185",
+      "bytes": 2611975,
+      "etag": "\"36e0fc7de2cc1466a890456008ad2bdb\"",
+      "seconds": 162.821189,
+      "bitrate": 128000,
+      "timing_sha256": "18a3d5942d562657de8651b28d9ba6bee7e8939358dce3ecde240a857a3e467f",
+      "timing_bytes": 9344,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8461538461538461,
+        "control": 0.6582321187584346,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=71",
+      "verified_utc": "2026-10-26T17:24:07.131795+00:00"
+    },
+    "79": {
+      "sha256": "1217cb77c8ff4f5fd9796745fb6c5917be8b50f59beb4ce70cc44f940b048476",
+      "bytes": 2594005,
+      "etag": "\"1596d83143b11b2074dee38598a9b7e0\"",
+      "seconds": 161.697938,
+      "bitrate": 128000,
+      "timing_sha256": "33e4b4b4ef65871d4cc6978a6d42c6311daabfeda1ce166273b3a156504f07d2",
+      "timing_bytes": 10563,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.8,
+        "control": 0.6101333098426122,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=71",
+      "verified_utc": "2026-10-26T17:24:08.383175+00:00"
+    },
+    "80": {
+      "sha256": "542b8400cddb1f5107e990694aac26c683e179bb34b0c14a6582ee44b187c01d",
+      "bytes": 2157651,
+      "etag": "\"3d4472cfda5d3ddb6972f7b7cfec3acc\"",
+      "seconds": 134.426067,
+      "bitrate": 128000,
+      "timing_sha256": "347c659f317d93ff23ccff1324223623b2f87d991644dfae8ae9354ac3354de4",
+      "timing_bytes": 9554,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.7560975609756098,
+        "control": 0.5974358974358974,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=71",
+      "verified_utc": "2026-10-26T17:24:09.598192+00:00"
+    },
+    "81": {
+      "sha256": "f17d4b7d421a2b9325335c433bf4918f3cf190286a04fc0977fd606c6ae34230",
+      "bytes": 1457573,
+      "etag": "\"9f17d2e3051b15131f221d909882eaac\"",
+      "seconds": 90.671,
+      "bitrate": 128000,
+      "timing_sha256": "2d346996dd9da639c016203c5ff3c916eeaa4bda89569fbf4e07b03f34d33cad",
+      "timing_bytes": 6644,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.6785714285714286,
+        "control": 0.5959503459503459,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=71",
+      "verified_utc": "2026-10-26T17:24:10.798629+00:00"
+    },
+    "82": {
+      "sha256": "c949c16d56d7a9ad54ebfd38a9fa2252644aa1dadfe3050e52bcfb3d46d774f6",
+      "bytes": 1170436,
+      "etag": "\"42e7c217d2eae3af63ed2e5e89df974f\"",
+      "seconds": 72.724878,
+      "bitrate": 128000,
+      "timing_sha256": "7639da8d54dcdcecad6b09f166b641699000b0c145f3bf91c90ef932f4eda97c",
+      "timing_bytes": 4454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.5514705882352942,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=71",
+      "verified_utc": "2026-10-26T17:24:11.892535+00:00"
+    },
+    "83": {
+      "sha256": "097da1ddace33823d3d04ef2cc44196a6bb901a98c1a9478f3c0069d2814edf3",
+      "bytes": 2647089,
+      "etag": "\"6d97b59202a7737cc1d78dd73a4a38a4\"",
+      "seconds": 165.0155,
+      "bitrate": 128000,
+      "timing_sha256": "68f1d5811840016c0fc5735a690c1226d666b513cf55be0c8ce1cb18f4ec9c3d",
+      "timing_bytes": 8259,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.8,
+        "control": 0.625,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=71",
+      "verified_utc": "2026-10-26T17:24:13.117602+00:00"
+    },
+    "84": {
+      "sha256": "6f27e8869275ee252db6ca193238a0dfe6e4d818e657ce22516da8e8eb84eb64",
+      "bytes": 1557049,
+      "etag": "\"d3359e3c57863ab7c60fa4e7f989b7ab\"",
+      "seconds": 96.888125,
+      "bitrate": 128000,
+      "timing_sha256": "06236f35c81a17c20420435c802e328af3a87d9c5183e4ae3a69e8cf55483853",
+      "timing_bytes": 5742,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9583333333333334,
+        "control": 0.6947463768115942,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=71",
+      "verified_utc": "2026-10-26T17:24:14.458601+00:00"
+    },
+    "85": {
+      "sha256": "de0674c838c81c4183dc9892883d52e6fcbd751df8a1bc4730ecf2a0abb28803",
+      "bytes": 1590901,
+      "etag": "\"8c94e5376f036437d96cf96b8a87e4ec\"",
+      "seconds": 99.004067,
+      "bitrate": 128000,
+      "timing_sha256": "5653e0a45239e041ff2bc57b89c4a917f765d37e596d68e0319d08d9c318932a",
+      "timing_bytes": 5148,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.6666666666666666,
+        "control": 0.5072055137844611,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=71",
+      "verified_utc": "2026-10-26T17:24:15.576454+00:00"
+    },
+    "86": {
+      "sha256": "7f97e6b4605b7cfa3455a118a46337246128e4b6f458503ff5257d3682ce21db",
+      "bytes": 951005,
+      "etag": "\"876eb2a0f126a3987049cc539652e44a\"",
+      "seconds": 59.010567,
+      "bitrate": 128000,
+      "timing_sha256": "f7659aabec081514d2e492ca1c94a220ff0edf313bebe84247dac8c32652e668",
+      "timing_bytes": 3847,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.875,
+        "control": 0.5967261904761905,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=71",
+      "verified_utc": "2026-10-26T17:24:16.662480+00:00"
+    },
+    "87": {
+      "sha256": "7e8e6473f5edaa86595f5531dd9c94c871337c50225b9cc000e5003f9ad96e28",
+      "bytes": 959364,
+      "etag": "\"78fe914682fdf48f1bf72e8c7c3de768\"",
+      "seconds": 59.533067,
+      "bitrate": 128000,
+      "timing_sha256": "299605614e183ef3b2bcac72366d0cc11408c2664b4917bf561e318cb35e0ebd",
+      "timing_bytes": 4224,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.6666666666666666,
+        "control": 0.6434436274509804,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=71",
+      "verified_utc": "2026-10-26T17:24:17.718700+00:00"
+    },
+    "88": {
+      "sha256": "9a3164385f6c21b18c457350ec4048d5ab6b08dcd8d2672e932e88c1ad602052",
+      "bytes": 1292900,
+      "etag": "\"f4f1234db24a4d011bdef4362963d8fa\"",
+      "seconds": 80.378756,
+      "bitrate": 128000,
+      "timing_sha256": "75a4c44de7c1644634f15711a6d5d7308071587ca915b1406734f4c194a76447",
+      "timing_bytes": 5939,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.8,
+        "control": 0.6517210144927537,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=71",
+      "verified_utc": "2026-10-26T17:24:18.772422+00:00"
+    },
+    "89": {
+      "sha256": "8d2a4787d50f178c178819f1869d22ff8f418c9bff459b927907d5fa02f29761",
+      "bytes": 2159324,
+      "etag": "\"1636458fb0f450b2a59e7a96b8da2fde\"",
+      "seconds": 134.530567,
+      "bitrate": 128000,
+      "timing_sha256": "27787a4d813b9e9e0363ffc4e4b4299581ab077fcaf57bcbdd8d8193f82d245f",
+      "timing_bytes": 7023,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.8571428571428571,
+        "control": 0.7200854700854701,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=71",
+      "verified_utc": "2026-10-26T17:24:19.928561+00:00"
+    },
+    "90": {
+      "sha256": "04937163bc3199f90f2877dee18cfedbba12a7e178009badb1fd4c95d16cab05",
+      "bytes": 1092276,
+      "etag": "\"64c51ded229dd192ea2c0fed9b2925d9\"",
+      "seconds": 67.84,
+      "bitrate": 128000,
+      "timing_sha256": "d7bbc0e6165e637498ec3b34052f589b2a0862024a04d4f24eb3ec21c6ecbb4c",
+      "timing_bytes": 4540,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8947368421052632,
+        "control": 0.690359477124183,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=71",
+      "verified_utc": "2026-10-26T17:24:21.025672+00:00"
+    },
+    "91": {
+      "sha256": "6d3efb49781def9ceb135030e77ca3903238e754e537b5be4225e15ce94e08d5",
+      "bytes": 814334,
+      "etag": "\"d2b8ac051368153c23c37a3345e4ffff\"",
+      "seconds": 50.468567,
+      "bitrate": 128000,
+      "timing_sha256": "f6344808d10d0fab5a21f31db883885fd5ae6244ec3715df5830d9c0f53ed1f8",
+      "timing_bytes": 3452,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.5714285714285714,
+        "control": 0.5881410256410257,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=71",
+      "verified_utc": "2026-10-26T17:24:22.065059+00:00"
+    },
+    "92": {
+      "sha256": "a2177a66c7c221f22cde2207371bb8e7c63debc9583b82e695c3edf17771932e",
+      "bytes": 973992,
+      "etag": "\"9cd414aa9344db099f5941a1d0503f28\"",
+      "seconds": 60.447313,
+      "bitrate": 128000,
+      "timing_sha256": "c5c7feeb6fadf2e3862837bd6cd8dff2342fc86d458cea20a313b1f75254d1b8",
+      "timing_bytes": 4698,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.7368421052631579,
+        "control": 0.5818713450292398,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=71",
+      "verified_utc": "2026-10-26T17:24:23.119811+00:00"
+    },
+    "93": {
+      "sha256": "1504233e7be5efb2d4ba1bde417373e8dad15dd788b6490e48d0c52e8e68a290",
+      "bytes": 607442,
+      "etag": "\"9ac7941e75974685355bcedee9d9ec54\"",
+      "seconds": 37.537938,
+      "bitrate": 128000,
+      "timing_sha256": "1c85209fbe7a48868fe18e2c32e47b2068b678e0d9c3d8b3509c6718e82ed9d7",
+      "timing_bytes": 2490,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.6498015873015873,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=71",
+      "verified_utc": "2026-10-26T17:24:24.237372+00:00"
+    },
+    "94": {
+      "sha256": "60288062d404ee32bfee6bff31a0fc94c363ecd578cb2c81d5da51e7aef49be8",
+      "bytes": 382164,
+      "etag": "\"4828da1fce8b9e5447c3621e7d1ea9e8\"",
+      "seconds": 23.457938,
+      "bitrate": 128000,
+      "timing_sha256": "53f30e5da6af76abdd9c211a2ff3818ac626f92b7732f6fa4fbe34847f6674e4",
+      "timing_bytes": 1691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.6666666666666666,
+        "control": 0.47916666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=71",
+      "verified_utc": "2026-10-26T17:24:25.216745+00:00"
+    },
+    "95": {
+      "sha256": "a2e5a559bcff6911176770cf253737b04226eb354b7d3ae6b53ce7eca9903027",
+      "bytes": 528029,
+      "etag": "\"561928df576185a3b8a6421cb260759f\"",
+      "seconds": 32.574689,
+      "bitrate": 128000,
+      "timing_sha256": "7a9729bc1edc54ac85090b50202a91edc79e556026720de7eadf4551a23b168b",
+      "timing_bytes": 1787,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=71",
+      "verified_utc": "2026-10-26T17:24:26.333762+00:00"
+    },
+    "96": {
+      "sha256": "82dcbf0c6658f6427d8217565dfecd89562ab62e54ddbdbedb18af009f5ea5ee",
+      "bytes": 926764,
+      "etag": "\"b1ac733462d46670fa703b516361503f\"",
+      "seconds": 57.4955,
+      "bitrate": 128000,
+      "timing_sha256": "1da49069577df12801a80532e4af0b289cf8f596c1c16c00d7dd3074f0e38d96",
+      "timing_bytes": 4254,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.7670955882352941,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=71",
+      "verified_utc": "2026-10-26T17:24:27.389878+00:00"
+    },
+    "97": {
+      "sha256": "807856f461427386df0757dedd753710b38aa85c69d64a3ecae45c0791da4ad8",
+      "bytes": 418106,
+      "etag": "\"25ba2df4192776ba345853e9c1df1d58\"",
+      "seconds": 25.704438,
+      "bitrate": 128000,
+      "timing_sha256": "2b736ef6194dfea80514122856cfa94a245273a5fd2da5dbe30c5aeac7233940",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.6458333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=71",
+      "verified_utc": "2026-10-26T17:24:28.436805+00:00"
+    },
+    "98": {
+      "sha256": "a03b04946ed0c7020c16bce237efa4a3eaadea3588315a27de78b143ec49fd10",
+      "bytes": 1280360,
+      "etag": "\"1f81c81105c9aa924a01ad4c4055eff2\"",
+      "seconds": 79.595067,
+      "bitrate": 128000,
+      "timing_sha256": "473adcf0f2cf017a19532cb0be8594b7467bd8c8612062be942f176d4793061b",
+      "timing_bytes": 1969,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7142857142857143,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=71",
+      "verified_utc": "2026-10-26T17:24:29.514096+00:00"
+    },
+    "99": {
+      "sha256": "c632993f05c2aa6548e330aab1e4aa8e93a03f3eddd3d4c3b1e2bb412474aa0c",
+      "bytes": 539736,
+      "etag": "\"be6bb3c3697f614e60132a36692115ca\"",
+      "seconds": 33.306067,
+      "bitrate": 128000,
+      "timing_sha256": "054ac0dc8b8131259a14fc13eb0db0bf44e49eff5a4bc95aab9622d67d1efcc8",
+      "timing_bytes": 1829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.8166666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=71",
+      "verified_utc": "2026-10-26T17:24:30.531168+00:00"
+    },
+    "100": {
+      "sha256": "7a9961c06584e1f771dc66d8a5ad709d3ce09fc2b86dc2dcb22075d565bad6f9",
+      "bytes": 649241,
+      "etag": "\"d69b64eacb5d129a91310c04d9625865\"",
+      "seconds": 40.150189,
+      "bitrate": 128000,
+      "timing_sha256": "53f2afa365d6ccd374770b0517e6d568357a7466b97c34d4db42d51f94f40817",
+      "timing_bytes": 2409,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.5430555555555555,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=71",
+      "verified_utc": "2026-10-26T17:24:31.609927+00:00"
+    },
+    "101": {
+      "sha256": "544d3771386ab0b94503762900b46d1075c98e39e7412a45c6a851a1499e24e6",
+      "bytes": 560215,
+      "etag": "\"81614d9eaa6f47142a80de55b29c1528\"",
+      "seconds": 34.586067,
+      "bitrate": 128000,
+      "timing_sha256": "f7be249459704ba332836f79917629b7a41617e73e8d10a95abc3a2f3cb58895",
+      "timing_bytes": 2520,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.7777777777777778,
+        "control": 0.6785714285714286,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=71",
+      "verified_utc": "2026-10-26T17:24:32.630336+00:00"
+    },
+    "102": {
+      "sha256": "49f04974db4bcf08773eaed4bf4ae3386fb9a234334e4bc3b2c96962bba78a11",
+      "bytes": 452383,
+      "etag": "\"6fc6e365584b1bf255548dff64871455\"",
+      "seconds": 27.8465,
+      "bitrate": 128000,
+      "timing_sha256": "8a6d36163087ad237c7983f001bf68fea7f993961e2d578e71f8b3898fa70909",
+      "timing_bytes": 1793,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.48333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=71",
+      "verified_utc": "2026-10-26T17:24:33.593751+00:00"
+    },
+    "103": {
+      "sha256": "dd7ed5475ef8ccb307b84a0ce8b895da01c379cf1b5c6990e0426252dfa457a5",
+      "bytes": 248833,
+      "etag": "\"dde883140f55e6136bb07038929af961\"",
+      "seconds": 15.124878,
+      "bitrate": 128000,
+      "timing_sha256": "5ff0a356eaabd758d3bc2db723a0e3947dec33cec3b8e6ec53e840af49e1050e",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=71",
+      "verified_utc": "2026-10-26T17:24:34.614321+00:00"
+    },
+    "104": {
+      "sha256": "aaa073d233ff4e86a6d82705116f83141ce326564a7bfac717385b45848bd5e6",
+      "bytes": 514658,
+      "etag": "\"45e918bdaab43e89df537d9a7074118c\"",
+      "seconds": 31.738756,
+      "bitrate": 128000,
+      "timing_sha256": "5c96d1e143ee2e7b8aaf8a8cd742229c2c6800424ad6741e5a1977d834893ada",
+      "timing_bytes": 2031,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.7023809523809523,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=71",
+      "verified_utc": "2026-10-26T17:24:35.598677+00:00"
+    },
+    "105": {
+      "sha256": "e6eadf2e93bf5728896d75244070ed051deb79b021e5ae1cd48efe2cd3c12c58",
+      "bytes": 382579,
+      "etag": "\"cf40bb0d9eedb43f5b0576a58ff569a7\"",
+      "seconds": 23.484067,
+      "bitrate": 128000,
+      "timing_sha256": "21e079667d07a572a6e1bfe66e63ace9e545876812649baf452270485595f538",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.5416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=71",
+      "verified_utc": "2026-10-26T17:24:36.602971+00:00"
+    },
+    "106": {
+      "sha256": "41ae265dae681a59622c32efdde520a5ffb092ddb16845a65e1390d136dd217e",
+      "bytes": 337440,
+      "etag": "\"f8ccb2cc6c781945b44dc4a6ba0020a1\"",
+      "seconds": 20.662813,
+      "bitrate": 128000,
+      "timing_sha256": "f8ae2618691f7ced4716b96265cff5d5e144855996f997d5768bdfaed2677e29",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.4583333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=71",
+      "verified_utc": "2026-10-26T17:24:37.599909+00:00"
+    },
+    "107": {
+      "sha256": "c895cbc1ee4fdf8cc78776db1883ab850d819c78b45757e4785271201287dd60",
+      "bytes": 430646,
+      "etag": "\"b3c7254355de052c7d323d407705d486\"",
+      "seconds": 26.488125,
+      "bitrate": 128000,
+      "timing_sha256": "163a7b67d6c9b35796a3f09bb2f9da87b363e00d1957d5c192574b1f6dfbdaf1",
+      "timing_bytes": 1626,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.4,
+        "control": 0.6416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=71",
+      "verified_utc": "2026-10-26T17:24:38.687870+00:00"
+    },
+    "108": {
+      "sha256": "a73ff77effab764ce5ab6ac47d9c0cb60e8576db9de6cbb005c19a227bece6b4",
+      "bytes": 206622,
+      "etag": "\"4dc87d9fcb378109c4ad564f0f36634b\"",
+      "seconds": 12.4865,
+      "bitrate": 128000,
+      "timing_sha256": "d8c7f7a3608d776b4f2dccce251e85f646dcf625add6f9badbdba983001556e8",
+      "timing_bytes": 652,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=71",
+      "verified_utc": "2026-10-26T17:24:39.693300+00:00"
+    },
+    "109": {
+      "sha256": "ebae87e8d4f33ee3a818ecbe6603435b71f1a743fe641a9ad6363f28b1a9d4e4",
+      "bytes": 395540,
+      "etag": "\"e482affc54810bdf4f7ed0d344cbcb1d\"",
+      "seconds": 24.293878,
+      "bitrate": 128000,
+      "timing_sha256": "2dff37786af6ae50c6e0a0f0191bba7076b861de959f1f0bdaaa7c204ff6aa9b",
+      "timing_bytes": 1313,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.5875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=71",
+      "verified_utc": "2026-10-26T17:24:40.722888+00:00"
+    },
+    "110": {
+      "sha256": "84a06dac5a1ffc7604e49ad65dde9b5c02b47d30fc94b123ace3c45641cef9ff",
+      "bytes": 316124,
+      "etag": "\"374d24a8becca2b781877f0df0c47acc\"",
+      "seconds": 19.330567,
+      "bitrate": 128000,
+      "timing_sha256": "82d28ade77ff578d599e6d0f059b315b9243e719d0a1ad97df3b8545e75d516e",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=71",
+      "verified_utc": "2026-10-26T17:24:41.755147+00:00"
+    },
+    "111": {
+      "sha256": "dcf073ce38b37ae34add267157aa5b70a4125123bb2c5e65998396cc43aac0e6",
+      "bytes": 352488,
+      "etag": "\"78a191d7deac1731aaa7bdf1e325a9c5\"",
+      "seconds": 21.603256,
+      "bitrate": 128000,
+      "timing_sha256": "9ecadb84025e69a285e46cdd7a854e9d3f4e4855ae5d810329f354eb9f0cb215",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=71",
+      "verified_utc": "2026-10-26T17:24:42.745682+00:00"
+    },
+    "112": {
+      "sha256": "12ed1081ec1d0ca61809841b2982dc43013ee7a63f728b2e848b1f5055c7e932",
+      "bytes": 208293,
+      "etag": "\"81dc51fe81b7624bc5a6079252b1f67a\"",
+      "seconds": 12.591,
+      "bitrate": 128000,
+      "timing_sha256": "9f42ae7b6a417250f3716634c3ba37ed6d16294cf935b8c2904480af977dd586",
+      "timing_bytes": 868,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.16666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=71",
+      "verified_utc": "2026-10-26T17:24:43.720426+00:00"
+    },
+    "113": {
+      "sha256": "aa980cb2b20a7cd9ab1a380a9834f7777ed3db16aa86c84a269b87dc9f99c93d",
+      "bytes": 337859,
+      "etag": "\"d96e9dcb030ffbccc525101539a81029\"",
+      "seconds": 20.688938,
+      "bitrate": 128000,
+      "timing_sha256": "e5f51808a57dd52ac7f2a54bb3f3dec53d90e4faec618cb8555b6d81063b5053",
+      "timing_bytes": 1138,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=71",
+      "verified_utc": "2026-10-26T17:24:44.710894+00:00"
+    },
+    "114": {
+      "sha256": "adc2cea9c69ee95d35e23f16da6551ace69fd58efdc1302d4e3f3bbdb57dfbda",
+      "bytes": 363771,
+      "etag": "\"fbde97c54d3ebb73da4598441a41821f\"",
+      "seconds": 22.308567,
+      "bitrate": 128000,
+      "timing_sha256": "66798c43bebd68a1b6cf7a8790ecbdc7d6519ba9f3a278f1ab91c07f4d0ca2ab",
+      "timing_bytes": 1412,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.2,
+        "control": 0.2791666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=71",
+      "verified_utc": "2026-10-26T17:24:45.815241+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

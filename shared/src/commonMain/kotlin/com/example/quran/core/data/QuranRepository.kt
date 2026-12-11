@@ -1,0 +1,125 @@
+package com.example.quran.core.data
+
+import com.example.quran.core.download.model.AssetKind
+import com.example.quran.core.download.model.DownloadPack
+import com.example.quran.core.model.QuranMetadata
+import com.example.quran.core.download.install.DownloadStore
+import com.example.quran.core.download.kinds.RecitationPacks
+import com.example.quran.core.download.kinds.SurahRecitationPacks
+import com.example.quran.core.download.kinds.JuzPacks
+import com.example.quran.core.download.kinds.ReadingPacks
+import com.example.quran.core.download.kinds.TranslationPacks
+import com.example.quran.core.model.ArabicFold
+import com.example.quran.core.model.Quran
+import com.example.quran.core.model.Translation
+import com.example.quran.core.model.TranslationChoice
+import com.example.quran.resources.Res
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/**
+ * Loads the Quran files that the build imported into the app's resources (see Architecture/asset_Import.md).
+ * The files are exactly the ones recorded in the checksum manifest, so reading them is the only import step.
+ * A file that is missing or malformed throws: the app must not run on text it cannot trust.
+ */
+class QuranRepository(
+    /** Where downloaded files are. Null where the platform cannot download: only what the build imported is then offered. */
+    private val downloads: DownloadStore? = null,
+) {
+    private var catalog: List<DownloadPack>? = null
+
+    /** The surah, juz and page tables: the part of the Quran data that ships with the app and holds no Quran text. */
+    suspend fun loadMetadata(): QuranMetadata = withContext(Dispatchers.Default) {
+        TanzilMetadataParser.parse(readText("$QURAN_DIR/quran-data.xml"))
+    }
+
+    /** The pack of the Quran text that the app installs by itself on the first start, from the list the build shipped (First run: Project_Manag/Docs/First_Run). */
+    suspend fun readingPack(metadata: QuranMetadata): DownloadPack = ReadingPacks.parse(readText(READING_CATALOG), metadata)
+
+    /**
+     * The Arabic text in every script and the search text, read and checked against [metadata] (a surah with another number of ayat stops the app). The Madani text and the search text are the
+     * installed [reading] pack, proven against its receipt as they are read: a file that changed on the phone stops the app and is removed, never shown. The Indo-Pak texts still ship with the
+     * app until they have packs of their own.
+     */
+    suspend fun loadQuran(metadata: QuranMetadata, reading: DownloadPack): Quran = withContext(Dispatchers.Default) {
+        val store = checkNotNull(downloads) { "The Quran text is installed through the downloads, and this platform has no way to download" }
+        suspend fun installed(name: String) = store.readVerified(reading, ReadingPacks.fileOf(reading, name)).decodeToString(throwOnInvalidSequence = true)
+        val arabic = TanzilTextParser.parse(installed(ReadingPacks.ARABIC_FILE)).passages
+        // The clean script is only for finding words: it is folded once here, and nothing of it is ever shown.
+        val searchText = TanzilTextParser.parse(installed(ReadingPacks.SEARCH_FILE)).passages.map(ArabicFold::fold)
+        val indoPak = KfgqpcJsonParser.parse(readText("$QURAN_DIR/hafs-nastaleeq.json"), metadata)
+        val indoPakSigns = KeyedTextParser.parse(readText("$QURAN_DIR/indopak-quranwbw.txt"), metadata)
+        Quran(metadata, arabic, searchText, indoPak, indoPakSigns)
+    }
+
+    /** The translations bundled in this build, from the index the build writes (`id|Language|Name` per line). */
+    suspend fun bundledTranslations(): List<TranslationChoice> =
+        readText("$TRANSLATIONS_DIR/index.txt").lines().filter { it.isNotEmpty() }.map { line ->
+            val parts = line.split('|')
+            require(parts.size == 3) { "Translation index line is not id|Language|Name: $line" }
+            TranslationChoice(id = parts[0], language = parts[1], name = parts[2])
+        }
+
+    /** The bundled translations and the ones the reader downloaded, which are on the phone and checked. */
+    suspend fun translationChoices(): List<TranslationChoice> {
+        val bundled = bundledTranslations()
+        val store = downloads ?: return bundled
+        val own = downloadCatalog()
+            .filter { pack -> pack.kind == AssetKind.Translation && TranslationPacks.translationId(pack.id) !in bundled.map { it.id } && store.isReady(pack) }
+            .map { pack -> TranslationChoice(id = TranslationPacks.translationId(pack.id), language = pack.detail, name = pack.title) }
+        return bundled + own
+    }
+
+    /**
+     * A translation by its id, from the build's files or, when the reader downloaded it, from the phone: proven again against the hash of the
+     * catalog before it is read, so a file that changed on the phone is never shown.
+     */
+    suspend fun loadTranslation(id: String): Translation = withContext(Dispatchers.Default) {
+        val store = downloads
+        val pack = if (store == null) null else downloadCatalog().firstOrNull { it.id == TranslationPacks.ID_PREFIX + id }
+        if (pack != null && store != null && store.isReady(pack) && id !in bundledTranslations().map { it.id }) {
+            TranslationParser.parse(id, store.readVerified(pack, pack.files.single()).decodeToString(throwOnInvalidSequence = true))
+        } else {
+            TranslationParser.parse(id, readText("$TRANSLATIONS_DIR/$id.txt"))
+        }
+    }
+
+    /** What can be downloaded: the catalog the build shipped, one pack per line, read once. */
+    suspend fun downloadCatalog(): List<DownloadPack> = catalog ?: (TranslationPacks.parse(readText(DOWNLOAD_CATALOG)) +
+        com.example.quran.core.prayer.adhan.AdhanVoices.load().map { it.pack } +
+        com.example.quran.core.audio.ReciterPictures.load(downloads).packs).also { catalog = it }
+
+    /**
+     * The recitations that can be downloaded: surahs and exact juz groups of each catalogued reciter, sharing the same verified file identities.
+     * Thousands of lines, so it is read off the main thread and not with the first catalog.
+     */
+    suspend fun recitationPacks(metadata: QuranMetadata): List<DownloadPack> = withContext(Dispatchers.Default) {
+        val text = readText(RECITATION_CATALOG)
+        RecitationPacks.packsByReciter(text, metadata) { number -> "$number · ${metadata.surah(number).transliteratedName}" }.flatMap { (reciter, surahs) ->
+            surahs + JuzPacks.packsOf(reciter, metadata, surahs)
+        } + SurahRecitationPacks.load(metadata)
+    }
+
+    /**
+     * Reads every text file of the app again and compares it with the fingerprint the build recorded (feature SD8). The bytes are
+     * read from the app's own resources, the same ones the Quran was loaded from, so this checks what is really on the device.
+     */
+    suspend fun checkText(): TextCheck = withContext(Dispatchers.Default) {
+        val files = parseChecksums(readText("$QURAN_DIR/checksums.txt")).map { (path, recorded) ->
+            FileCheck(path, recorded, sha256Hex(Res.readBytes("$QURAN_DIR/$path")))
+        }
+        TextCheck(textVersion(readText("$QURAN_DIR/quran-uthmani.txt")), files)
+    }
+
+    // Decoding must fail on an invalid byte sequence, never replace it with a substitute character.
+    private suspend fun readText(path: String): String =
+        Res.readBytes(path).decodeToString(throwOnInvalidSequence = true)
+
+    private companion object {
+        const val QURAN_DIR = "files/quran"
+        const val TRANSLATIONS_DIR = "$QURAN_DIR/translations"
+        const val DOWNLOAD_CATALOG = "files/downloads/catalog.txt"
+        const val RECITATION_CATALOG = "files/downloads/recitations.txt"
+        const val READING_CATALOG = "files/downloads/reading.txt"
+    }
+}

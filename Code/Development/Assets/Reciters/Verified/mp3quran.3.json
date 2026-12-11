@@ -1,0 +1,2167 @@
+{
+  "source": {
+    "person_id": 3,
+    "id": "mp3quran.3",
+    "name": "Ibrahim Al-Asiri",
+    "moshaf_id": 3,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/",
+    "timing_id": 3,
+    "folder": "mp3quran-3"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "7d876ef3869abfc4dd01a2c68fe56e3aa64b5e63a3604972e983125731ab323e",
+      "bytes": 767776,
+      "etag": "\"9fd9fc4030edac4475d58da271641ac7\"",
+      "seconds": 46.497938,
+      "bitrate": 128000,
+      "timing_sha256": "255f3308419b4c09691de0a82b197efc60474fdb48f0d31576d72a5d9ac5d820",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8333333333333334,
+        "control": 0.6083333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=3",
+      "verified_utc": "2026-10-26T19:46:20.594195+00:00"
+    },
+    "2": {
+      "sha256": "b60d8ee5c075888b4ffa35583264f02fb4ec8fd06ff325305ca8c97a6c70672a",
+      "bytes": 129990041,
+      "etag": "\"b04eed335b331517c177e2443b7334a8\"",
+      "seconds": 8122.906067,
+      "bitrate": 128000,
+      "timing_sha256": "771b5bc934c9e1b196bf1416b2b69387443df5bd752449da2cc0539976979cc4",
+      "timing_bytes": 72071,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9824561403508771,
+        "control": 0.4307017543859649,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=3",
+      "verified_utc": "2026-10-26T19:46:38.379841+00:00"
+    },
+    "3": {
+      "sha256": "0fcf4c40a863f54fe0816c405b8a75f6b3a232209f74166d017562c5866994c0",
+      "bytes": 82801979,
+      "etag": "\"f53a070ec36b489f4c68a2a47b11e276\"",
+      "seconds": 5173.629378,
+      "bitrate": 128000,
+      "timing_sha256": "73b1d0202f4f476c25075a7161e6e6d58034ac7e45e9ee8d5a12780f800c36a2",
+      "timing_bytes": 50244,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9798994974874372,
+        "control": 0.3919597989949749,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=3",
+      "verified_utc": "2026-10-26T19:46:50.033518+00:00"
+    },
+    "4": {
+      "sha256": "4690f1b19504556e21f28c35b284ace94c15e31b37178a13a0939be9a0febc8d",
+      "bytes": 85389978,
+      "etag": "\"2dc18fdf483c542b4a2c5a0a8e6adb7a\"",
+      "seconds": 5335.379567,
+      "bitrate": 128000,
+      "timing_sha256": "db3f7c67c5169e958d5baf7d7769d91ea21248ff45cd62717a6e768a9c3e8bfe",
+      "timing_bytes": 44364,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9828571428571429,
+        "control": 0.39714285714285713,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=3",
+      "verified_utc": "2026-10-26T19:47:02.047221+00:00"
+    },
+    "5": {
+      "sha256": "b3b983322c186f46c8118e1d441834339d660e3ef206f082129101bd10caee29",
+      "bytes": 65347167,
+      "etag": "\"4a31bfe362be104d90daa11238d5a38d\"",
+      "seconds": 4082.703625,
+      "bitrate": 128000,
+      "timing_sha256": "8283376e5e9ece7ef2977fafbe815548bb2e84feb510f4ba79c55fbf4f970a34",
+      "timing_bytes": 30287,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9747899159663865,
+        "control": 0.3865546218487395,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=3",
+      "verified_utc": "2026-10-26T19:47:11.724194+00:00"
+    },
+    "6": {
+      "sha256": "c5c36a88c3dc88feb914afd26195dfe85d9eed3c95ed48ed9cf130d3e2dae5d6",
+      "bytes": 71478266,
+      "etag": "\"a5d237157ef303047cb9f118404dcd18\"",
+      "seconds": 4465.92,
+      "bitrate": 128000,
+      "timing_sha256": "aad27d843ff501c29bcd877debb0e46856ca83b6f54d920323a553e8659cdcb7",
+      "timing_bytes": 41509,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.975609756097561,
+        "control": 0.39634146341463417,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=3",
+      "verified_utc": "2026-10-26T19:47:21.906916+00:00"
+    },
+    "7": {
+      "sha256": "7db3a0e671e75dc435a0e8e9f11148125c7a65ed232a4b9b0ae9e3b8ca3e4a40",
+      "bytes": 78309618,
+      "etag": "\"7b50eb7a3099a94a65d8ced3e8b06c82\"",
+      "seconds": 4887.928189,
+      "bitrate": 128000,
+      "timing_sha256": "a8d9ed216f9b077ba11c6640dc212812c6699e96f67534a4b56153cb8227d1ed",
+      "timing_bytes": 51423,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.5414634146341464,
+        "control": 0.44146341463414634,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=3",
+      "verified_utc": "2026-10-26T19:47:32.980770+00:00"
+    },
+    "8": {
+      "sha256": "108b3f21368d46e052c62c1e3ee779c954b3525b7d2de06c713668633033158f",
+      "bytes": 21306865,
+      "etag": "\"5a784a1f5f34fefab6afb64ba372bfca\"",
+      "seconds": 1773.583667,
+      "bitrate": 96000,
+      "timing_sha256": "fd7298c0a70ab4d0e44ae099043acb16dd2e29c6fb25e44c12b1800ac553e4f1",
+      "timing_bytes": 19056,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9594594594594594,
+        "control": 0.08783783783783784,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=3",
+      "verified_utc": "2026-10-26T19:47:36.276047+00:00"
+    },
+    "9": {
+      "sha256": "4025ba8a6e04743b8a7da932cb4120a9ed0478684b43e89b69f3a123319c973a",
+      "bytes": 56947245,
+      "etag": "\"e75eddc33b1c6d043a02b598dc50b00d\"",
+      "seconds": 3554.089796,
+      "bitrate": 128000,
+      "timing_sha256": "eab57bf6ac4e9e3fba747dbe662ec05e558599cc0e2f03abfb6c1258f453a280",
+      "timing_bytes": 32361,
+      "timing_rejected": "Last timing does not fit recording length: gap=2894.170s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=3",
+      "verified_utc": "2026-10-26T19:47:44.675328+00:00"
+    },
+    "10": {
+      "sha256": "51cf8d7da9239ae3d1bd2fedc44a1ff6254c28c62e6787a6a8dd4bad69cae739",
+      "bytes": 47666281,
+      "etag": "\"f0cad52737510aec09b472b04c294ac4\"",
+      "seconds": 2977.671813,
+      "bitrate": 128000,
+      "timing_sha256": "58777131253c82f2f8118ebf8175303aedda94c73a98d2744a9172c7db6d4df5",
+      "timing_bytes": 27272,
+      "timing_rejected": "Last timing does not fit recording length: gap=189.432s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=3",
+      "verified_utc": "2026-10-26T19:47:51.795848+00:00"
+    },
+    "11": {
+      "sha256": "f923af5cc28ab11bf39640b711349d916f516f4ac8b20f0187f9f771ecf3d5ba",
+      "bytes": 45558889,
+      "etag": "\"aab054745957c1e053a9f6d2ff436fe9\"",
+      "seconds": 2845.962438,
+      "bitrate": 128000,
+      "timing_sha256": "1806ae284664acfc981b500c0f1d528bf3a987718bb36c1df0854b17915d24e7",
+      "timing_bytes": 30715,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.8852459016393442,
+        "control": 0.22745901639344263,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=3",
+      "verified_utc": "2026-10-26T19:47:58.632151+00:00"
+    },
+    "12": {
+      "sha256": "f9f6f07dc471801d3980d66d6ff9c525a2b5848b6b9b9918f5165322934e91cb",
+      "bytes": 40636010,
+      "etag": "\"98580915ae4787d2c7ae499bce4a7612\"",
+      "seconds": 2538.266067,
+      "bitrate": 128000,
+      "timing_sha256": "00806e447418a78dca241ccd016f6f1b142f10d4f72c756912bd9d936e81d225",
+      "timing_bytes": 27802,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9454545454545454,
+        "control": 0.32045454545454544,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=3",
+      "verified_utc": "2026-10-26T19:48:04.851217+00:00"
+    },
+    "13": {
+      "sha256": "73367f863b3b35006fc434fafbc3d0b8a10207c44b8beba7feffa398a0ae0567",
+      "bytes": 21799993,
+      "etag": "\"fd2ff54aa18f89822c2659b392378353\"",
+      "seconds": 1361.005689,
+      "bitrate": 128000,
+      "timing_sha256": "c7aa11dabd2b5e23c407acf3ef2f1cf7fe839e76624730132e1a38a9689c52dc",
+      "timing_bytes": 10758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9761904761904762,
+        "control": 0.25595238095238093,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=3",
+      "verified_utc": "2026-10-26T19:48:08.850205+00:00"
+    },
+    "14": {
+      "sha256": "753155721d81366b7147c9066a86911927ae8e10cbfdab971b07711289d2944c",
+      "bytes": 13687297,
+      "etag": "\"a904bac19541c6a52f066621ae9dca2b\"",
+      "seconds": 1138.625333,
+      "bitrate": 96000,
+      "timing_sha256": "3c57b6fa58992d8fbdd8a497bbfd85a2b6bb8f3f040e86ec72a043fdf33ae368",
+      "timing_bytes": 13156,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.0,
+        "control": 0.0,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=3",
+      "verified_utc": "2026-10-26T19:48:23.090698+00:00"
+    },
+    "15": {
+      "sha256": "1ef41f05c1629b82273a68e236984e6e4db1c300832b5f29e47e1f9bffd4f76a",
+      "bytes": 18009165,
+      "etag": "\"f90eb9341358edf3a449c55ab8feca11\"",
+      "seconds": 1124.101189,
+      "bitrate": 128000,
+      "timing_sha256": "9fa6245db1ff6d405be68fd326bf2d53419b1efd81e38076ac426213d2718a13",
+      "timing_bytes": 24027,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.826530612244898,
+        "control": 0.26785714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=3",
+      "verified_utc": "2026-10-26T19:48:26.266856+00:00"
+    },
+    "16": {
+      "sha256": "62a47cdfb85fb6fa460e8efe6f1c20224b5ba31671f81e72dfb67e3e42ad0668",
+      "bytes": 39113553,
+      "etag": "\"2e8bf19432bb66011e07c80b8050fe78\"",
+      "seconds": 2443.128125,
+      "bitrate": 128000,
+      "timing_sha256": "e2f9254cc62a549991b69aeb3e6d7a9f3ac076d597dbfb5830668d6283833931",
+      "timing_bytes": 31849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9763779527559056,
+        "control": 0.4389763779527559,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=3",
+      "verified_utc": "2026-10-26T19:48:32.232600+00:00"
+    },
+    "17": {
+      "sha256": "c2b7fdb3d80bf0b60126afc36c8d8e72b997a95402fbcdc9631ceffc0b14efdd",
+      "bytes": 32570236,
+      "etag": "\"292f7e1fc8d89c92b9a1802104b7a3d2\"",
+      "seconds": 2034.155067,
+      "bitrate": 128000,
+      "timing_sha256": "2ef6da5179f994f720ba9693be2f210d1c93e562c13c24c03d3bb5aa0b5fd523",
+      "timing_bytes": 27968,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9636363636363636,
+        "control": 0.37727272727272726,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=3",
+      "verified_utc": "2026-10-26T19:48:37.417170+00:00"
+    },
+    "18": {
+      "sha256": "237bd34eb4a6ff28294b5bc9dde4c9323bd2776acb61806226698a0c224ef39b",
+      "bytes": 36597420,
+      "etag": "\"280de142bd8c22d23120b405e4c07a65\"",
+      "seconds": 2285.844878,
+      "bitrate": 128000,
+      "timing_sha256": "06b27343e2253276a2cc8bd6cfebe776bc9b29c9addd73372239f11f737a95fa",
+      "timing_bytes": 27550,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.8807339449541285,
+        "control": 0.20412844036697247,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=3",
+      "verified_utc": "2026-10-26T19:48:43.038353+00:00"
+    },
+    "19": {
+      "sha256": "82853397e86c3d42c7e61fd4e8f02c7f46beca7b7fe0b75d1f8befc2e62b2f8d",
+      "bytes": 26183401,
+      "etag": "\"c541f9139d17c47f40087fcc201b7830\"",
+      "seconds": 1634.977938,
+      "bitrate": 128000,
+      "timing_sha256": "60c581c13732fda226f2cfb5d93ed0e9836e4a32c3ece92cdd218a309675fbbf",
+      "timing_bytes": 24478,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.979381443298969,
+        "control": 0.5335051546391752,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=3",
+      "verified_utc": "2026-10-26T19:48:47.376736+00:00"
+    },
+    "20": {
+      "sha256": "895f84b9529d7222ab75f8928ab3ae5020f73d6f1f8396c15efed740ac30d819",
+      "bytes": 29562323,
+      "etag": "\"db7b21ae1f2af1ba947d760ed5f6b2f7\"",
+      "seconds": 1846.151813,
+      "bitrate": 128000,
+      "timing_sha256": "de7a83b4ada6c2aeaf83d453bbc66b4b7c16ad2aa8a5597eaeb0be9f982507d8",
+      "timing_bytes": 33318,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9552238805970149,
+        "control": 0.45511165974638085,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=3",
+      "verified_utc": "2026-10-26T19:48:52.122455+00:00"
+    },
+    "21": {
+      "sha256": "ffb04b7f915da059e2c004f9e8dac7135ae2324e88242db919bfa8f543f75184",
+      "bytes": 32979421,
+      "etag": "\"293afd5de5420dbc3f8ff9a6779b12f6\"",
+      "seconds": 2059.728938,
+      "bitrate": 128000,
+      "timing_sha256": "920a7056339259759ee714e54c854cdd9a7c2877cfaa063682e70f3e5ccf93b6",
+      "timing_bytes": 27858,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.972972972972973,
+        "control": 0.5540540540540541,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=3",
+      "verified_utc": "2026-10-26T19:48:57.327859+00:00"
+    },
+    "22": {
+      "sha256": "3f0798bd56840ce779ac265500762d5062974684207a5c4e733993da813e7d19",
+      "bytes": 27743849,
+      "etag": "\"f8ab026addbcbebed7db9988b9d98601\"",
+      "seconds": 1732.519125,
+      "bitrate": 128000,
+      "timing_sha256": "3d1fa02165b5d91cfe0a08ccb7b63c72469c13b9bf928983fa86f638522aeac1",
+      "timing_bytes": 19487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.3538961038961039,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=3",
+      "verified_utc": "2026-10-26T19:49:01.855647+00:00"
+    },
+    "23": {
+      "sha256": "6d34c0e52635bdd2fc06fba3c8b89985c8c9d45022d2fb7c682495e4d60c78d8",
+      "bytes": 21524022,
+      "etag": "\"8ab37068ceb9e840f2f6aa98b07cc735\"",
+      "seconds": 1791.6865,
+      "bitrate": 96000,
+      "timing_sha256": "d82b010324442394dd6d33017d6be2d075be948d90358b4f51bef2002027464c",
+      "timing_bytes": 28864,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9572649572649573,
+        "control": 0.2136752136752137,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=3",
+      "verified_utc": "2026-10-26T19:49:05.534821+00:00"
+    },
+    "24": {
+      "sha256": "154c0115aca51851e9ba2896604b672d28810f1c973d9d319899c6fd9d9cdd96",
+      "bytes": 28298274,
+      "etag": "\"5bd2780acd5e78f44eae13d94136d19b\"",
+      "seconds": 1767.1575,
+      "bitrate": 128000,
+      "timing_sha256": "330c5babf1340eccae7b77787872de8af097c363f1efd91d05f235bd7460f867",
+      "timing_bytes": 16007,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.9841269841269841,
+        "control": 0.45634920634920634,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=3",
+      "verified_utc": "2026-10-26T19:49:10.183212+00:00"
+    },
+    "25": {
+      "sha256": "5c1a3b4d358188c60bfb93fab654a10661ac8282d0a9b10fb2d429efde5ca75e",
+      "bytes": 19838123,
+      "etag": "\"3f0c46528ee129fc3d64175d3d0b602f\"",
+      "seconds": 1238.413067,
+      "bitrate": 128000,
+      "timing_sha256": "c664db8ac0efc130d3c69a918430ce26b2ad4e0df46e51887049beab2b3070f6",
+      "timing_bytes": 19249,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.881578947368421,
+        "control": 0.2565789473684211,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=3",
+      "verified_utc": "2026-10-26T19:49:13.690301+00:00"
+    },
+    "26": {
+      "sha256": "e25ad4c58b983ed1e5215b3d4db520f481b252763a785d9c2db15b23f35d005f",
+      "bytes": 26505440,
+      "etag": "\"4004bbbe688eb58cc2e137cd7576e791\"",
+      "seconds": 1655.118313,
+      "bitrate": 128000,
+      "timing_sha256": "3f053ef8613853b961871a6c9f39ab2c574e0df9a73185bb1de0bcf874b0ba56",
+      "timing_bytes": 54498,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9513274336283186,
+        "control": 0.5055309734513275,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=3",
+      "verified_utc": "2026-10-26T19:49:18.052664+00:00"
+    },
+    "27": {
+      "sha256": "54a3b7920d59b1c6f33046d07e6cbb18fee4019efc1e54e52421377fd2ccdaf9",
+      "bytes": 22635581,
+      "etag": "\"2462350742c45e6db5c41f17286617f8\"",
+      "seconds": 1884.316756,
+      "bitrate": 96000,
+      "timing_sha256": "472706077a842efc37f50e4fc50136e7b0db28e5c39d658801192af32eb36bae",
+      "timing_bytes": 23323,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9347826086956522,
+        "control": 0.28532608695652173,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=3",
+      "verified_utc": "2026-10-26T19:49:21.753990+00:00"
+    },
+    "28": {
+      "sha256": "b7f33591176af3f1516a1f04c52223c84ed8256f5b393809fdfe54b6ad249712",
+      "bytes": 29001071,
+      "etag": "\"eb2d60086b735dfa723f0ca25018795d\"",
+      "seconds": 1811.0955,
+      "bitrate": 128000,
+      "timing_sha256": "5cb1ff7e2d61291c3afecb3709af00eb341b770df639e04ab2e3c7bd7907448c",
+      "timing_bytes": 21993,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.4396551724137931,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=3",
+      "verified_utc": "2026-10-26T19:49:26.429561+00:00"
+    },
+    "29": {
+      "sha256": "66806bb9f10b80727f4882c92c25ca13e6ac4791bcff636552a1a933e1ddaf35",
+      "bytes": 21817196,
+      "etag": "\"ba39ee6b21447d9e14fa9b5bb3796b86\"",
+      "seconds": 1362.102813,
+      "bitrate": 128000,
+      "timing_sha256": "49f7829974256dac706d339b0f96e522162a345bece046337195bd5822f08c41",
+      "timing_bytes": 17123,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9705882352941176,
+        "control": 0.35661764705882354,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=3",
+      "verified_utc": "2026-10-26T19:49:30.182617+00:00"
+    },
+    "30": {
+      "sha256": "df83b55cdf336ddb9129ba8af93a05b20aacac45866d1e57318334f3bf6d25d6",
+      "bytes": 17327851,
+      "etag": "\"7687664371578725e236bda93bb97010\"",
+      "seconds": 1081.521625,
+      "bitrate": 128000,
+      "timing_sha256": "2449224360c9b580295c666b06d4e165225db02b78d9b93c47cd8575fe8f215a",
+      "timing_bytes": 14822,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.4703389830508474,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=3",
+      "verified_utc": "2026-10-26T19:49:33.339877+00:00"
+    },
+    "31": {
+      "sha256": "678d134861990e09ef269bb11ed54dcc970528a68e3b3d86eb339f4ae754c41b",
+      "bytes": 11515741,
+      "etag": "\"da4c5cd600c4036442b573916875de2c\"",
+      "seconds": 718.262813,
+      "bitrate": 128000,
+      "timing_sha256": "2472c98233bd1394fc75653b173259c64ca658bf24d9cb3c538b94837daa3c78",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.9696969696969697,
+        "control": 0.49242424242424243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=3",
+      "verified_utc": "2026-10-26T19:49:35.738824+00:00"
+    },
+    "32": {
+      "sha256": "e75bd0f659aa40ec89aae067d6c87b01f123ecb79977d04e47c93d1f3c853e5d",
+      "bytes": 8689933,
+      "etag": "\"514dfe0ab54dea9415404438ba93a5b6\"",
+      "seconds": 541.648938,
+      "bitrate": 128000,
+      "timing_sha256": "cf487ff4a3ef74e92f27440c126ffa914ee30704051c1e68c239ca14fe0900eb",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.896551724137931,
+        "control": 0.4224137931034483,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=3",
+      "verified_utc": "2026-10-26T19:49:37.760199+00:00"
+    },
+    "33": {
+      "sha256": "6edd56bccca8e795eaba2108fa7f8e7795251fd7cfbb097c9e28dc4e98f6d1bb",
+      "bytes": 27553233,
+      "etag": "\"e958beeb6e8f04f930854fa8db1a28ff\"",
+      "seconds": 1720.607313,
+      "bitrate": 128000,
+      "timing_sha256": "67323930a9ef7cbb7b732806ed3d7340f293d4699521abd52a55679166d9c5fa",
+      "timing_bytes": 18283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9722222222222222,
+        "control": 0.4131944444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=3",
+      "verified_utc": "2026-10-26T19:49:42.239361+00:00"
+    },
+    "34": {
+      "sha256": "f854e161814cd0abadfdd079634f3a98b9435dcebf5badfc183b98b0ceeed297",
+      "bytes": 17771278,
+      "etag": "\"f96999eb4b6c5bf98a93673397df3c85\"",
+      "seconds": 1109.211378,
+      "bitrate": 128000,
+      "timing_sha256": "1fe589124e4eb645743737b7f2eca7dd6b10b1aee135b13937c17a2675a88d36",
+      "timing_bytes": 13406,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9433962264150944,
+        "control": 0.25943396226415094,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=3",
+      "verified_utc": "2026-10-26T19:49:45.360951+00:00"
+    },
+    "35": {
+      "sha256": "7dcd0a26e083fc4bcd61ddb2bf5ef9f70f16feb74699088c7f5aaeda32d6116d",
+      "bytes": 17476225,
+      "etag": "\"11ad4c4d4c56fc089fa9c36ce56abd9b\"",
+      "seconds": 1090.795067,
+      "bitrate": 128000,
+      "timing_sha256": "447eeb57baa113402dda147d9dc3fdd6fa60c3148e71fc4854986ee67544b4b3",
+      "timing_bytes": 11089,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.4090909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=3",
+      "verified_utc": "2026-10-26T19:49:48.517160+00:00"
+    },
+    "36": {
+      "sha256": "7ccb1ae9a4e04dca20590e33c721034bb186984daf995553a80edbc390f5f09f",
+      "bytes": 18449065,
+      "etag": "\"7bf75e1b89d793d3ffbe8416eabb1419\"",
+      "seconds": 1151.582,
+      "bitrate": 128000,
+      "timing_sha256": "48827343f7ea44fa2533f843c23210640170a7c961b205934f30cdacb005e380",
+      "timing_bytes": 20609,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.7560975609756098,
+        "control": 0.18597560975609756,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=3",
+      "verified_utc": "2026-10-26T19:49:51.843159+00:00"
+    },
+    "37": {
+      "sha256": "af8209ab6ef75687bc8a7866749010016584a40907eaf3ee821c5f0845ba1f1e",
+      "bytes": 19969825,
+      "etag": "\"270aba683e2c0f0f4865aedb10142662\"",
+      "seconds": 1246.641625,
+      "bitrate": 128000,
+      "timing_sha256": "d5c6986a9425fb6cdec867057220f8f9120b4b31ee8008db99818aa258944549",
+      "timing_bytes": 43036,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.988950276243094,
+        "control": 0.4731046654389196,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=3",
+      "verified_utc": "2026-10-26T19:49:55.295566+00:00"
+    },
+    "38": {
+      "sha256": "7a7631307aad2d83c61011244e23f2fc596027b1e42020411b5270495d4acdcf",
+      "bytes": 17069380,
+      "etag": "\"019e47a36d138fc8f53e14a707adcc9a\"",
+      "seconds": 1065.351813,
+      "bitrate": 128000,
+      "timing_sha256": "340cf1204bc1af120e70579dbd9c19cf64378618bb078fa95178344c9765a934",
+      "timing_bytes": 21371,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.8045977011494253,
+        "control": 0.1810344827586207,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=3",
+      "verified_utc": "2026-10-26T19:49:58.482829+00:00"
+    },
+    "39": {
+      "sha256": "c3e881488b84cd55c737bdeee8a47555b8c6a0def12bc26587cfd378b5f6359d",
+      "bytes": 23670418,
+      "etag": "\"142c8e9e29c6a1fa25b97e0bfa4446cb\"",
+      "seconds": 1477.929756,
+      "bitrate": 128000,
+      "timing_sha256": "31ca9dc3a63843890e94b1263d4033aa25ed5d38b9baad868584bd6b2f3128d0",
+      "timing_bytes": 18587,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.972972972972973,
+        "control": 0.4560810810810811,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=3",
+      "verified_utc": "2026-10-26T19:50:02.515277+00:00"
+    },
+    "40": {
+      "sha256": "aac039b35781fc231de7781385a56c078b773fc999f1284e3705ec73ecc9acde",
+      "bytes": 24787203,
+      "etag": "\"96fb2ff269c5bbea0405a24b73b8a969\"",
+      "seconds": 1547.728938,
+      "bitrate": 128000,
+      "timing_sha256": "a480f9abfc61c07972c1073b6a143f5291876f98c3da31c9375b350b1e6396e8",
+      "timing_bytes": 21508,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.3973752151462995,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=3",
+      "verified_utc": "2026-10-26T19:50:06.652418+00:00"
+    },
+    "41": {
+      "sha256": "f5b5f1907b951e3d8fa06a519a15a8fda5b7a8cd27a0dbbe602bf2c04fd391f8",
+      "bytes": 18078931,
+      "etag": "\"5a45ac741d4ae46c26a856b582e84fe9\"",
+      "seconds": 1128.463625,
+      "bitrate": 128000,
+      "timing_sha256": "a24ef62abc95cfe349f0117466d48059092f31bfc4bbfce7075f9b08baac455d",
+      "timing_bytes": 13568,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.4044811320754717,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=3",
+      "verified_utc": "2026-10-26T19:50:09.975916+00:00"
+    },
+    "42": {
+      "sha256": "53af0bb5b86c95c523f4b41a5ccd15c12fc938c9686d9e47d6e08de054474e6c",
+      "bytes": 16575148,
+      "etag": "\"566e52cc40fc846d5efab532b5df4d75\"",
+      "seconds": 1034.475067,
+      "bitrate": 128000,
+      "timing_sha256": "c7d89fb1e15fb488884ef51e098804ac8c88717b14f331025abcd834288a9a54",
+      "timing_bytes": 13224,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.3860294117647059,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=3",
+      "verified_utc": "2026-10-26T19:50:12.893900+00:00"
+    },
+    "43": {
+      "sha256": "c7464bb791ce9ad06568fe88a1e9dac9d0c08b3b958b2e12bf42bf26d2403d00",
+      "bytes": 19433542,
+      "etag": "\"ecb02e49ecf8d9e4dbf36df3e2f2f9b0\"",
+      "seconds": 1213.1265,
+      "bitrate": 128000,
+      "timing_sha256": "34a7fdb10cfe0f4fd257d2dada0464fc3178f080c7e32f4bd8962edc8687b0ff",
+      "timing_bytes": 22264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9659090909090909,
+        "control": 0.437271421107628,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=3",
+      "verified_utc": "2026-10-26T19:50:16.335942+00:00"
+    },
+    "44": {
+      "sha256": "73e8436aed68ed3b007d30c4e9714dee1ca825826de5ba8c4469b577a8ca2ccb",
+      "bytes": 7733183,
+      "etag": "\"8be86cccb7540e0956c84536ae5c2850\"",
+      "seconds": 481.854689,
+      "bitrate": 128000,
+      "timing_sha256": "0afe01b8c11643d998515f6736440ad325a436eb6cf8cea49e53097cddfccf15",
+      "timing_bytes": 14234,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9649122807017544,
+        "control": 0.42854172068101287,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=3",
+      "verified_utc": "2026-10-26T19:50:18.257645+00:00"
+    },
+    "45": {
+      "sha256": "d1540380c7c4da903021d31e7d39ea2799e1d43062d0a0f2b83f6eea892aeb75",
+      "bytes": 9450584,
+      "etag": "\"569fbca778cc8c28de18db65a2c058c7\"",
+      "seconds": 589.191813,
+      "bitrate": 128000,
+      "timing_sha256": "8f970cbc7149b6f8437ad5881cc50e5141d33d3ff4233803868a069964e1f6d1",
+      "timing_bytes": 9131,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.7222222222222222,
+        "control": 0.5484126984126984,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=3",
+      "verified_utc": "2026-10-26T19:50:20.379523+00:00"
+    },
+    "46": {
+      "sha256": "2ea14d131bc6a8e3808165d15e4d7ef182b7de069da99363e53f24021ba4576a",
+      "bytes": 13365196,
+      "etag": "\"0b37aa4361d84fd128d23073290d847a\"",
+      "seconds": 833.854689,
+      "bitrate": 128000,
+      "timing_sha256": "51af2a39cbfda6d58bfe4cf285840e829bcdb5a65d726c574a5d0cc2513ebd04",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.6470588235294118,
+        "control": 0.44006238859180036,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=3",
+      "verified_utc": "2026-10-26T19:50:23.013220+00:00"
+    },
+    "47": {
+      "sha256": "7bb67033183d47d4bb8ec0f82138b249efad881c57509dfd785526719bc73768",
+      "bytes": 11290427,
+      "etag": "\"6ed3b0fa8a33468061426940ea2b319c\"",
+      "seconds": 704.182813,
+      "bitrate": 128000,
+      "timing_sha256": "c833939d15507362a24abf43cc89e93bfb1b671f7f59d2b16c8a41bcf7d7a63d",
+      "timing_bytes": 9529,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.762012012012012,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=3",
+      "verified_utc": "2026-10-26T19:50:25.325116+00:00"
+    },
+    "48": {
+      "sha256": "8123710a8fcf299270c032dd094dd08e492a611b77a5db5d60dc8dca976807e1",
+      "bytes": 11526160,
+      "etag": "\"626e7221cccd80770191ebb801528b58\"",
+      "seconds": 718.106122,
+      "bitrate": 128000,
+      "timing_sha256": "9dc83c81f9ea43ac3e2dcc077a98e4414fb25c1b82c56a9767e75de159d69610",
+      "timing_bytes": 7250,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8214285714285714,
+        "control": 0.7301587301587302,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=3",
+      "verified_utc": "2026-10-26T19:50:27.715403+00:00"
+    },
+    "49": {
+      "sha256": "743081b151be707129115e94593958007bca518b0056b4f1115db1c6c3c06592",
+      "bytes": 7790868,
+      "etag": "\"f0362bd9b4cefe5169fc2dfe5dc9a9b2\"",
+      "seconds": 485.459567,
+      "bitrate": 128000,
+      "timing_sha256": "c7803dab07af41be979c19a80617810510569e9da15269595f9a64d5151a3b21",
+      "timing_bytes": 4483,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.5294117647058824,
+        "control": 0.4411764705882353,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=3",
+      "verified_utc": "2026-10-26T19:50:29.534535+00:00"
+    },
+    "50": {
+      "sha256": "fb572beb3b200e0af4eaa6c2eab44658be7fb06b3031b3db060f9b811288ffd2",
+      "bytes": 10101328,
+      "etag": "\"e47fda60b6dfbd11e7d643e2aa30a5ff\"",
+      "seconds": 629.864438,
+      "bitrate": 128000,
+      "timing_sha256": "3cac6b41f9fc54487fc457b9913171a7a514edfc30ed9e07eb4b2a4af25dc675",
+      "timing_bytes": 11009,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.26136363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=3",
+      "verified_utc": "2026-10-26T19:50:31.704295+00:00"
+    },
+    "51": {
+      "sha256": "ade2b50381daaef25567130095141a2688aec251384dfcbd7b26cf0aa4686e31",
+      "bytes": 8833919,
+      "etag": "\"94c23b58c9b0d2c583152a2778967910\"",
+      "seconds": 550.635067,
+      "bitrate": 128000,
+      "timing_sha256": "a95754b4e7268e479fe6e986c38d545c6203e073ee642a96b007a4d8fe42504a",
+      "timing_bytes": 14176,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.847457627118644,
+        "control": 0.2542372881355932,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=3",
+      "verified_utc": "2026-10-26T19:50:33.738353+00:00"
+    },
+    "52": {
+      "sha256": "4faf7f5c13942060d9248996245c5ace6d1d9c337b60d4cb8b40460a1206f3cc",
+      "bytes": 8019480,
+      "etag": "\"661f9ccebf2d842d6bfc865f53d7986a\"",
+      "seconds": 499.748567,
+      "bitrate": 128000,
+      "timing_sha256": "aba4861790caf4a48e847eabd599078cd6fa3bffd7082f3e39d4cb95dcdf3eec",
+      "timing_bytes": 11770,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.875,
+        "control": 0.21238532994141227,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=3",
+      "verified_utc": "2026-10-26T19:50:35.676363+00:00"
+    },
+    "53": {
+      "sha256": "698a78c252b607879bba77cb5a111d3d5967c334ffafac95df8c6931b002936c",
+      "bytes": 6005416,
+      "etag": "\"33db9aeb511d86faa16d5cf16f5eaf14\"",
+      "seconds": 498.468589,
+      "bitrate": 96000,
+      "timing_sha256": "a77bc7443fc8808e75f0d90c2f7d455bd0dade76c4b1c04c993edd45ef086d25",
+      "timing_bytes": 14479,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.6885245901639344,
+        "control": 0.18995901639344262,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=3",
+      "verified_utc": "2026-10-26T19:50:37.311049+00:00"
+    },
+    "54": {
+      "sha256": "622876942cac1e1b34498238f447488dcf0009f95eb92b2471e86f2e33f9357a",
+      "bytes": 6899432,
+      "etag": "\"50bd57257ad3f0c3c32361fda3ac9280\"",
+      "seconds": 572.969833,
+      "bitrate": 96000,
+      "timing_sha256": "42f5e15ec09060547180b25530250c0753ba8d21eddc1e929c54b3224050b133",
+      "timing_bytes": 13143,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.7777777777777778,
+        "control": 0.10185185185185185,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=3",
+      "verified_utc": "2026-10-26T19:50:39.005924+00:00"
+    },
+    "55": {
+      "sha256": "5f0240cf51f9f68f2d19eaa6a953897f00b14971982ddaa3701e96f2aa97ce01",
+      "bytes": 9898256,
+      "etag": "\"e6ed61abec36974762cbf5531844780d\"",
+      "seconds": 617.168938,
+      "bitrate": 128000,
+      "timing_sha256": "46c465fde137be9cef665bea4f5f69f15ab57edb0b3db4b803a9728f24c9e96d",
+      "timing_bytes": 18276,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.4473684210526316,
+        "control": 0.33413818637502846,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=3",
+      "verified_utc": "2026-10-26T19:50:41.168029+00:00"
+    },
+    "56": {
+      "sha256": "a170b092b030c6292f285497361d5ce5dabfe2a83550924a68e9fa394cc2753f",
+      "bytes": 9405935,
+      "etag": "\"de437e4121ae2f879857a632ad5b8d36\"",
+      "seconds": 781.844922,
+      "bitrate": 96000,
+      "timing_sha256": "7822b773928bedac7715ae1d98b1b8febb2ab2cc25a51efa16175a423956a234",
+      "timing_bytes": 22479,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.4105263157894737,
+        "control": 0.06598544232922733,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=3",
+      "verified_utc": "2026-10-26T19:50:43.222430+00:00"
+    },
+    "57": {
+      "sha256": "774274a637ac6bb6c8d9878b7ffbc5da0aca22537cc3b88af25960360df082ef",
+      "bytes": 12091387,
+      "etag": "\"97889309850b0b05eada72ec56315891\"",
+      "seconds": 753.397551,
+      "bitrate": 128000,
+      "timing_sha256": "c041050a4cd7c40057c1a2d4c685c29788d49e985656f7cbb07b3c0fdaa2d04b",
+      "timing_bytes": 7260,
+      "timing_rejected": "Last timing does not fit recording length: gap=105.558s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=3",
+      "verified_utc": "2026-10-26T19:50:45.780188+00:00"
+    },
+    "58": {
+      "sha256": "3d62e9acadebf36af2ed8e21c8b04b6e8ccbf68d979f7af3eeaa95b2642b3c73",
+      "bytes": 10105571,
+      "etag": "\"1bf9bda13e162313766f7baeed58d326\"",
+      "seconds": 630.125689,
+      "bitrate": 128000,
+      "timing_sha256": "1a50c04d23107005c2c461bf0dca35a774324410a4d71c6f9ecee6a06d0bce4d",
+      "timing_bytes": 5588,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.2857142857142857,
+        "control": 0.17857142857142855,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=3",
+      "verified_utc": "2026-10-26T19:50:47.932031+00:00"
+    },
+    "59": {
+      "sha256": "27e581e6665250bf5b0a340c4ef35826e89ec4dedf87f2b317bb0fb83430cc0a",
+      "bytes": 9626993,
+      "etag": "\"9b4c9c68bf525ece0c29ab0f36da8702\"",
+      "seconds": 600.2155,
+      "bitrate": 128000,
+      "timing_sha256": "5adc32c656fc0e1e921878cbc18fc272cdf842205b4b880d2379492ee0aecf68",
+      "timing_bytes": 6003,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 0.6956521739130435,
+        "control": 0.3695652173913043,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=3",
+      "verified_utc": "2026-10-26T19:50:50.011409+00:00"
+    },
+    "60": {
+      "sha256": "1528cd05f3535f638f423e2d82b121d47ae8be8888de7348e1b3ffe10914fbd4",
+      "bytes": 7458224,
+      "etag": "\"0c0283c075b03a8705268e20877bdff1\"",
+      "seconds": 464.666067,
+      "bitrate": 128000,
+      "timing_sha256": "454562c6c68035c39a3c1eb9efbbd4ab40085bb3c82b92adbf5e2d24eb1d4458",
+      "timing_bytes": 3180,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 0.75,
+        "control": 0.375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=3",
+      "verified_utc": "2026-10-26T19:50:51.848974+00:00"
+    },
+    "61": {
+      "sha256": "6e2126be402cb9ca6ba12e80ef414bcbb94c920b3df70550156405cb5a467591",
+      "bytes": 4763193,
+      "etag": "\"6bb9feba52a43ecd9c2bf0782e00975e\"",
+      "seconds": 296.228567,
+      "bitrate": 128000,
+      "timing_sha256": "22e448681b5d6bea2e76e973fb7518ec9f28aa537d2f4317cf00e71c941e21e1",
+      "timing_bytes": 3449,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 0.38461538461538464,
+        "control": 0.34615384615384615,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=3",
+      "verified_utc": "2026-10-26T19:50:53.359823+00:00"
+    },
+    "62": {
+      "sha256": "6560c170bcbcfaa3d1170bc8c483421170efcdfdd528b85d5ec1b0ed9fd46fe2",
+      "bytes": 3405249,
+      "etag": "\"b80a732862ff776739b0c4d2148b817c\"",
+      "seconds": 211.356689,
+      "bitrate": 128000,
+      "timing_sha256": "986c5f1204fba8c2bd18c3d539106dc5f4ef621da98604628ba6d2082c6a5d75",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.5,
+        "control": 0.25,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=3",
+      "verified_utc": "2026-10-26T19:50:54.784059+00:00"
+    },
+    "63": {
+      "sha256": "3ab0e3dbec4d89c4fd7f8ec01fda388fd0cdd2fcc0ef438475afd19a85fa2675",
+      "bytes": 3791879,
+      "etag": "\"e25df0a76c968d977f1e97e3db39ece9\"",
+      "seconds": 235.52,
+      "bitrate": 128000,
+      "timing_sha256": "9d0490ed4832632de80f6f246339de1a96a452361e780f61452c69d28200d72b",
+      "timing_bytes": 2725,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.4,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=3",
+      "verified_utc": "2026-10-26T19:50:56.194187+00:00"
+    },
+    "64": {
+      "sha256": "da651197a4a6469895d0a953cc29589ac180ce8580b0a032b7aa12870ad67c3a",
+      "bytes": 5632987,
+      "etag": "\"16a10aec2371d5a1bdc0129be4fef901\"",
+      "seconds": 350.589378,
+      "bitrate": 128000,
+      "timing_sha256": "aaac5d7d934b9eeb1510397bda714f93860f42ab56078800a3817411a8a8efdb",
+      "timing_bytes": 4488,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.7647058823529411,
+        "control": 0.3088235294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=3",
+      "verified_utc": "2026-10-26T19:50:57.814208+00:00"
+    },
+    "65": {
+      "sha256": "f0451e43e8a69038861b41c966e2fd9978307010461661092be916318bbab8d6",
+      "bytes": 5359211,
+      "etag": "\"7d8cf282f16b6d5d0d0466e799a5f6f7\"",
+      "seconds": 333.479125,
+      "bitrate": 128000,
+      "timing_sha256": "b80fe8909c33d4c7dfcc4187421656bf0cf579388357c37ac0562cd5f8564a4e",
+      "timing_bytes": 2989,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.7272727272727273,
+        "control": 0.40909090909090906,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=3",
+      "verified_utc": "2026-10-26T19:50:59.410340+00:00"
+    },
+    "66": {
+      "sha256": "bbd16d3ea26da01442b1971e47e817b4ce0bb2fe35195bf05969387182b0f496",
+      "bytes": 5803927,
+      "etag": "\"8a4d5ec345ffe860e935a9f3ba29be58\"",
+      "seconds": 361.273438,
+      "bitrate": 128000,
+      "timing_sha256": "518770bde9c668afad7b35465fb154ac175c826548287d55e4ed85774c516897",
+      "timing_bytes": 2985,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.36363636363636365,
+        "control": 0.22727272727272727,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=3",
+      "verified_utc": "2026-10-26T19:51:01.064478+00:00"
+    },
+    "67": {
+      "sha256": "c8669e9dc023b9cbcb07a5ad9775b32aa9bf91b18cae88fc2cd2af7d7e03a0d8",
+      "bytes": 7676316,
+      "etag": "\"bdec376ba03663178ad29f45135a0726\"",
+      "seconds": 478.275878,
+      "bitrate": 128000,
+      "timing_sha256": "0322bbea1cca68ba38599a2584461383f0eaf06d704324af75eb3ad7ae863659",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9310344827586207,
+        "control": 0.28448275862068967,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=3",
+      "verified_utc": "2026-10-26T19:51:02.935361+00:00"
+    },
+    "68": {
+      "sha256": "888305f9fcb1b014f38552ec60e20301d77f70bbba83a6cf612089c40564d8d8",
+      "bytes": 6452169,
+      "etag": "\"0b4b13916b7a7e0f429fafab5b61a446\"",
+      "seconds": 401.789378,
+      "bitrate": 128000,
+      "timing_sha256": "6b61fdd8ef1f7502bfccc1dac615c53c859772c1b6cf04499d878e0ebac0e94b",
+      "timing_bytes": 12267,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.49019607843137253,
+        "control": 0.43637254901960787,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=3",
+      "verified_utc": "2026-10-26T19:51:04.687334+00:00"
+    },
+    "69": {
+      "sha256": "d5ef6da86b1598b3aeadc2111d331c2e762ed6bfba1b50cc962a3442eac42f9a",
+      "bytes": 5684074,
+      "etag": "\"afd88d384f1ff4515ce79648bdf472ea\"",
+      "seconds": 471.693089,
+      "bitrate": 96000,
+      "timing_sha256": "6ac9060a764e35733225405da51c11a29646b402153a01ebdbac06b51a290cbf",
+      "timing_bytes": 12082,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8823529411764706,
+        "control": 0.14215686274509803,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=3",
+      "verified_utc": "2026-10-26T19:51:06.339250+00:00"
+    },
+    "70": {
+      "sha256": "823138dcbcde55f78e0980efa96a9e6dc99d4f78f1076e9b8eeb76b2943d88f6",
+      "bytes": 3785115,
+      "etag": "\"c02e4ef70501b7079dade36aad9ab8dd\"",
+      "seconds": 313.443256,
+      "bitrate": 96000,
+      "timing_sha256": "7f9419ce3d518b0f8a87d895de8295b6699f8fc08697c512fa4a9aa28996942c",
+      "timing_bytes": 10315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9069767441860465,
+        "control": 0.4593023255813954,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=3",
+      "verified_utc": "2026-10-26T19:51:07.757683+00:00"
+    },
+    "71": {
+      "sha256": "e2388bf193fdc97f48030b296d9114f769b542a6cf0300d72304280637489c4e",
+      "bytes": 4435087,
+      "etag": "\"46e9431fed51f25bbb4bf808d2601412\"",
+      "seconds": 275.722438,
+      "bitrate": 128000,
+      "timing_sha256": "068f5adcf10d2b5e66fdd2b25b893bbef2dc63d22d6363ee8287a9d6084c1ba8",
+      "timing_bytes": 6822,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.7407407407407407,
+        "control": 0.45370370370370366,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=3",
+      "verified_utc": "2026-10-26T19:51:09.208757+00:00"
+    },
+    "72": {
+      "sha256": "8b7e023b30d913c4c29013d382328a5cdd18ecc7fa5735706e3a35f3158d232c",
+      "bytes": 4952947,
+      "etag": "\"0e6af0836f335654f6e65d6ea4962694\"",
+      "seconds": 308.088125,
+      "bitrate": 128000,
+      "timing_sha256": "cb2144db5c2826c54db53e56c40ba329e9be28b7bd2d107971709e8efb5ff8b0",
+      "timing_bytes": 7090,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.42592592592592593,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=3",
+      "verified_utc": "2026-10-26T19:51:10.757484+00:00"
+    },
+    "73": {
+      "sha256": "22f1e69b3711e8523c42572155b68fd1a95027d0b6c8c5c7d4e65a656662d67b",
+      "bytes": 4222382,
+      "etag": "\"59524e7f46d9de5b6dabb91713afdc59\"",
+      "seconds": 262.426067,
+      "bitrate": 128000,
+      "timing_sha256": "e588f9ee8c447784840abb342a5181fc4bfc87789f2da0c347423943e5d5afd4",
+      "timing_bytes": 4759,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.47368421052631576,
+        "control": 0.39680082559339525,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=3",
+      "verified_utc": "2026-10-26T19:51:15.348198+00:00"
+    },
+    "74": {
+      "sha256": "819b169a97d1dd8a9adc3474fb24decf3ecd630598cbb2c38f80a80575449f54",
+      "bytes": 4838446,
+      "etag": "\"893d493fee5ddba60674c023c5da95cc\"",
+      "seconds": 300.930567,
+      "bitrate": 128000,
+      "timing_sha256": "db5fcc95d80f72d89010253821f8084ec30c2b8d11cb0c019b75ab29a8b3ea8f",
+      "timing_bytes": 12720,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.6909090909090909,
+        "control": 0.3967934057556699,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=3",
+      "verified_utc": "2026-10-26T19:51:16.886073+00:00"
+    },
+    "75": {
+      "sha256": "29763039343a67eb258154d74f9e5f61dade2ce01f520f7caee9158ce3e200f2",
+      "bytes": 3431508,
+      "etag": "\"b1b961d83c2356a981797f1e7c11a1c4\"",
+      "seconds": 283.977167,
+      "bitrate": 96000,
+      "timing_sha256": "3b389ed2cf45c40eecd17b2b76861b5c931ee707c6ccbbaabd9a15bc767f42d2",
+      "timing_bytes": 9286,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8461538461538461,
+        "control": 0.19230769230769232,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=3",
+      "verified_utc": "2026-10-26T19:51:18.204599+00:00"
+    },
+    "76": {
+      "sha256": "deeb59ca8142076199a2d331966470383448f467760bdd79793baa315b2114f0",
+      "bytes": 6895991,
+      "etag": "\"b6329cbd9a5954721c24a0dbe54f7fdd\"",
+      "seconds": 429.505256,
+      "bitrate": 128000,
+      "timing_sha256": "96ed7e27d4e37b9ca85e91e80b59d4107abced5599d3d4fc94cd61c60a3bd538",
+      "timing_bytes": 7440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9,
+        "control": 0.13333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=3",
+      "verified_utc": "2026-10-26T19:51:19.947770+00:00"
+    },
+    "77": {
+      "sha256": "fac88c314e3f21300cff40459f26987373a67584716b6a744a4999c38269ac8e",
+      "bytes": 4724761,
+      "etag": "\"4083ade274af793db20ee34f551000a2\"",
+      "seconds": 293.825256,
+      "bitrate": 128000,
+      "timing_sha256": "2a2e279842387051d509cb6d87a4a5cfd4cd93f986d86eac812d69b24202b449",
+      "timing_bytes": 11566,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.5510204081632653,
+        "control": 0.19079506802721088,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=3",
+      "verified_utc": "2026-10-26T19:51:21.508908+00:00"
+    },
+    "78": {
+      "sha256": "c2dc6fb29b7c017cbd9022a318b2f96b57eeebb123b7d6474b654c4cb65a8ddc",
+      "bytes": 5974866,
+      "etag": "\"7bee29c5cd54129745c82446ac985c5a\"",
+      "seconds": 371.9575,
+      "bitrate": 128000,
+      "timing_sha256": "7debda037fd70ec12759d18bc1cdfffc799cae5f4811fbd945c723ddb6917c68",
+      "timing_bytes": 9370,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8974358974358975,
+        "control": 0.29116059379217274,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=3",
+      "verified_utc": "2026-10-26T19:51:23.123845+00:00"
+    },
+    "79": {
+      "sha256": "902f20ae0df1ec09c7de09eba31373e22dc519431e2876bf06b60477b79006a6",
+      "bytes": 4165533,
+      "etag": "\"392fcfc8d2165e1cd66ebcd2c65ea684\"",
+      "seconds": 258.873438,
+      "bitrate": 128000,
+      "timing_sha256": "65e62ccd718777109814d2b8f6baee5305d798b025cd07707ced371d3bc7be08",
+      "timing_bytes": 10590,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.7111111111111111,
+        "control": 0.3905273666901574,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=3",
+      "verified_utc": "2026-10-26T19:51:24.526154+00:00"
+    },
+    "80": {
+      "sha256": "5b7aa072ae14be2d8b74480694bc156f5058335118400568208c990ddd19417c",
+      "bytes": 2831384,
+      "etag": "\"22706493fd343991abe474c6505848d1\"",
+      "seconds": 175.490567,
+      "bitrate": 128000,
+      "timing_sha256": "32636af8bfb36cf7c1faa4d0efeb521e0fc6675f06ca29f0d03fa4c9ef0a63f5",
+      "timing_bytes": 9568,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.5853658536585366,
+        "control": 0.45975609756097563,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=3",
+      "verified_utc": "2026-10-26T19:51:25.788869+00:00"
+    },
+    "81": {
+      "sha256": "5e96f0539a028621a9599b4236654cabb2c605d1e8d680568f5c0e93221b010d",
+      "bytes": 2512511,
+      "etag": "\"8241fe9c6ca4c051bec1788114b9acc4\"",
+      "seconds": 155.559125,
+      "bitrate": 128000,
+      "timing_sha256": "9ce05aeb237315ed2cae8ea59388910efcbb6d5902649d9e8c6651bb5008362b",
+      "timing_bytes": 6658,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.35714285714285715,
+        "control": 0.2482702482702483,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=3",
+      "verified_utc": "2026-10-26T19:51:27.021214+00:00"
+    },
+    "82": {
+      "sha256": "de982136d032ec8ee013309d55123157869b186de213c400b702714930104f24",
+      "bytes": 1665713,
+      "etag": "\"c0d3f8f6ebcaf57fe6f3d9355121fd9f\"",
+      "seconds": 102.635067,
+      "bitrate": 128000,
+      "timing_sha256": "6c1a4a6ad1177c5eb5b72cd7eb8df3d3de4fc1bedadbf3ffdab8467728d848e5",
+      "timing_bytes": 4453,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.3300653594771242,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=3",
+      "verified_utc": "2026-10-26T19:51:28.144834+00:00"
+    },
+    "83": {
+      "sha256": "ace70db44b4e55f0d53c8c8e2e202d6676b6ae78f832181f2641a489d2aa6841",
+      "bytes": 3782272,
+      "etag": "\"af9e44bd723de2150f92006d2c9af820\"",
+      "seconds": 234.919125,
+      "bitrate": 128000,
+      "timing_sha256": "97c43fc4bb6f05793997a0eb7fcfc64dab9d92fb433ccb66df520106efd7e6f3",
+      "timing_bytes": 8278,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.5428571428571428,
+        "control": 0.2903361344537815,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=3",
+      "verified_utc": "2026-10-26T19:51:29.552960+00:00"
+    },
+    "84": {
+      "sha256": "3375c58e7ae66f71ee4a721ae48c9950d17bf95e33cf594c0733fce25e41eb66",
+      "bytes": 2066964,
+      "etag": "\"c878560fc64bd17623d4d3c2f9146039\"",
+      "seconds": 127.712625,
+      "bitrate": 128000,
+      "timing_sha256": "c8ca2511925b3c82afb822f69d6f68436e63527c1426c33ffbd52006f8735e25",
+      "timing_bytes": 5750,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.625,
+        "control": 0.4157608695652174,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=3",
+      "verified_utc": "2026-10-26T19:51:30.751328+00:00"
+    },
+    "85": {
+      "sha256": "031486646ed15d5e377a2ecb43399d4cfb19d4cc71ec6c13225013e2e68103a5",
+      "bytes": 2160573,
+      "etag": "\"3c09d2ea8708b611e9c7c8dd343d44b8\"",
+      "seconds": 133.564067,
+      "bitrate": 128000,
+      "timing_sha256": "a4709257d44d1103108f253819d27bc9307f26c18e633b7c76974b3c05cb35b2",
+      "timing_bytes": 5158,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.5714285714285714,
+        "control": 0.3049812030075188,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=3",
+      "verified_utc": "2026-10-26T19:51:31.933979+00:00"
+    },
+    "86": {
+      "sha256": "135531cd1a8e695ddef88a61aee43e024e33128c38de894e79331b4ae26f558d",
+      "bytes": 1294562,
+      "etag": "\"4e0b3b83a861886c1ba7da2264d319b3\"",
+      "seconds": 79.438313,
+      "bitrate": 128000,
+      "timing_sha256": "4c7b75a396ee3046a85ec1daca5530414adf99f741f30f9058c587ea7c4da2a1",
+      "timing_bytes": 3846,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.625,
+        "control": 0.44375,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=3",
+      "verified_utc": "2026-10-26T19:51:33.052979+00:00"
+    },
+    "87": {
+      "sha256": "06007add4efbf540d553ec57240826d4e378d6f18510f647a3d9308e3e4dc39d",
+      "bytes": 1485149,
+      "etag": "\"e3bd0d984f92fa42d8ca96b70dc65d57\"",
+      "seconds": 91.350189,
+      "bitrate": 128000,
+      "timing_sha256": "178c33a109c03432b1db6cd05bb4e53c60351d5f97d1278fb0ec6d1d5d17786b",
+      "timing_bytes": 4225,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.6111111111111112,
+        "control": 0.3544730392156863,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=3",
+      "verified_utc": "2026-10-26T19:51:34.170074+00:00"
+    },
+    "88": {
+      "sha256": "39f957638f2bcabd6998e69ea4bfa7c40bd2dffa620f55296772668d99b12309",
+      "bytes": 1733426,
+      "etag": "\"4f970cc946af9b90da06abfc3c52b921\"",
+      "seconds": 106.866938,
+      "bitrate": 128000,
+      "timing_sha256": "6021733a59ec490601ca79eea9cf9e57a2fc6b26f05a4e0eea549e887aeede3f",
+      "timing_bytes": 5941,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.92,
+        "control": 0.5091485507246377,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=3",
+      "verified_utc": "2026-10-26T19:51:35.262229+00:00"
+    },
+    "89": {
+      "sha256": "fed046ca9432919d48467945e2e8eba5a97567511cc6955a0328f391f4fcb9b1",
+      "bytes": 2837240,
+      "etag": "\"2c42e02977156a9ba9bbf6f31c39d527\"",
+      "seconds": 175.856313,
+      "bitrate": 128000,
+      "timing_sha256": "1ebecfe91ff3cc2c8aa09ac0ff0eb7b71c58c7c0fc80333c13caea1d5bcdd1fa",
+      "timing_bytes": 7030,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.5714285714285714,
+        "control": 0.30380240130240127,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=3",
+      "verified_utc": "2026-10-26T19:51:36.584921+00:00"
+    },
+    "90": {
+      "sha256": "1b40df9acc95dc87c290f19d802c263f8b97721467cf26c32908b4a37b92c202",
+      "bytes": 1458393,
+      "etag": "\"038f8166b4e69135c0de69523adc0bbf\"",
+      "seconds": 89.678313,
+      "bitrate": 128000,
+      "timing_sha256": "58aaf0d67a3ed978f63678f1cf7414035f141565b68c6eb11410ab78dec0b058",
+      "timing_bytes": 4539,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.631578947368421,
+        "control": 0.36915204678362573,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=3",
+      "verified_utc": "2026-10-26T19:51:37.697132+00:00"
+    },
+    "91": {
+      "sha256": "e92bdda1cb259468433315766bbf7d0706596d07585c6ac021d28d1d0ecc8863",
+      "bytes": 1164986,
+      "etag": "\"e235f4ef2943eaaa129f40e82fe42ee2\"",
+      "seconds": 71.340378,
+      "bitrate": 128000,
+      "timing_sha256": "77788f91cc0cd4aa529fde30bb65c89e10985a129fed7f7e9f27554cc68911ec",
+      "timing_bytes": 3451,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.7692307692307693,
+        "control": 0.4860347985347986,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=3",
+      "verified_utc": "2026-10-26T19:51:38.757363+00:00"
+    },
+    "92": {
+      "sha256": "5ae07a55eef06b2e901c13665fac0192b783c61684f5b70f91aabbfa1e1f50b5",
+      "bytes": 1475112,
+      "etag": "\"266772965a366c559fdab582ac23c2f8\"",
+      "seconds": 90.723256,
+      "bitrate": 128000,
+      "timing_sha256": "0bbd6964ea2535c2c4c0072bb9f718b43e524578a8da53d8d00e0233728c0e71",
+      "timing_bytes": 4699,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.7,
+        "control": 0.48026315789473684,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=3",
+      "verified_utc": "2026-10-26T19:51:39.820824+00:00"
+    },
+    "93": {
+      "sha256": "668c9b6ac4ad83127a50b64bf17866f08f9b5972b75becc69bce0ce5784ead25",
+      "bytes": 814322,
+      "etag": "\"96f8daeef626bcdb8be604b0205e7f8f\"",
+      "seconds": 49.423625,
+      "bitrate": 128000,
+      "timing_sha256": "34fc26e24a3e9344ffa838bff7093209c2bed6cf1891da22f783f733e24afdeb",
+      "timing_bytes": 2489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.6666666666666666,
+        "control": 0.4409722222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=3",
+      "verified_utc": "2026-10-26T19:51:40.810914+00:00"
+    },
+    "94": {
+      "sha256": "19ac5e492beee2c846918b7e81b8032bba68ce6e3c75857fb93e80142eae1477",
+      "bytes": 396264,
+      "etag": "\"bf822c8838db6f8657534aaa2d6e339a\"",
+      "seconds": 31.059589,
+      "bitrate": 96000,
+      "timing_sha256": "e651f6cde0f6c8e918a11c859d0f3814b1d4b54a754a04982a06f1ee1e8dfb89",
+      "timing_bytes": 1690,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8333333333333334,
+        "control": 0.525,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=3",
+      "verified_utc": "2026-10-26T19:51:41.823407+00:00"
+    },
+    "95": {
+      "sha256": "52c6dc5a6c8ab2e5ac5e9f1722653b9cf73e69f4c39495e56e508b7ab7981d6f",
+      "bytes": 513490,
+      "etag": "\"18074083c4ac096f825fd84f6814d81d\"",
+      "seconds": 40.829422,
+      "bitrate": 96000,
+      "timing_sha256": "cca9b77366231e8b97b838f0283c3a091bc54ac959f9eca2a89baeddfe31f325",
+      "timing_bytes": 1786,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5,
+        "control": 0.46726190476190477,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=3",
+      "verified_utc": "2026-10-26T19:51:42.817372+00:00"
+    },
+    "96": {
+      "sha256": "ad293bd4b834b31d8af118eeda4c16f643227a23f8d7ff37db89c2b388762c03",
+      "bytes": 979935,
+      "etag": "\"8e74346a3dfcbf07a600febd3b6e4850\"",
+      "seconds": 79.699589,
+      "bitrate": 96000,
+      "timing_sha256": "deb3693ac8d4a9611efc10ae3e8e0c2d4aa65483ff43693ebb1441fe7e1f5c19",
+      "timing_bytes": 4253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.3553921568627451,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=3",
+      "verified_utc": "2026-10-26T19:51:43.850976+00:00"
+    },
+    "97": {
+      "sha256": "036d21d2f9487110bcb5eee24c3de2977f191798bb115010d39e47e8cb6c2358",
+      "bytes": 452063,
+      "etag": "\"8ed72afb157ff4018a4f7df93d2167a4\"",
+      "seconds": 35.709422,
+      "bitrate": 96000,
+      "timing_sha256": "fcf8a73ba8be05e348a50ae9689b253eede356b7bb56bd1ba66878f459c30430",
+      "timing_bytes": 1136,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=3",
+      "verified_utc": "2026-10-26T19:51:44.858092+00:00"
+    },
+    "98": {
+      "sha256": "114c632acb47eef99f3921909c38da08da868ac8152d66584810d03354f93c06",
+      "bytes": 1600932,
+      "etag": "\"a63bdd458186748222a3156b68b4f9ba\"",
+      "seconds": 98.586067,
+      "bitrate": 128000,
+      "timing_sha256": "f053452c4717e30835a5d9a48bcdce2500584a3740dbd399d04ba96f73b66ce8",
+      "timing_bytes": 1969,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.5714285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=3",
+      "verified_utc": "2026-10-26T19:51:45.986279+00:00"
+    },
+    "99": {
+      "sha256": "e9ac8f6914c534cd5f7eaeb6068d6b2d470588e5ff545da845c9dc1f898188e6",
+      "bytes": 739517,
+      "etag": "\"3ec77d53c880dcc6404b05b2ee4954a1\"",
+      "seconds": 44.747756,
+      "bitrate": 128000,
+      "timing_sha256": "658f3db62f54b13075d5add899d00936694c0b67ddba4308d530c4e6b08bbbb7",
+      "timing_bytes": 1828,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.4357142857142857,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=3",
+      "verified_utc": "2026-10-26T19:51:46.986041+00:00"
+    },
+    "100": {
+      "sha256": "5157a110c2af1c6d8aac4f0bc1a309be03ddf7db7cc1eb6c78acc5e933a6b371",
+      "bytes": 896252,
+      "etag": "\"b13548122baebf17973af874a7885ff8\"",
+      "seconds": 54.543625,
+      "bitrate": 128000,
+      "timing_sha256": "d6df244a30ff2113ee5c3d33a3c9bfa4c7b7edf6176e1dca7af8895592472417",
+      "timing_bytes": 2408,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.5291666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=3",
+      "verified_utc": "2026-10-26T19:51:48.049119+00:00"
+    },
+    "101": {
+      "sha256": "01483678a89eacf0d54ea1a5b4799a6b4dcd83f9f7253d91052d4a4970f7f773",
+      "bytes": 707336,
+      "etag": "\"fce5c42db6e1ebe6898096f51492ae08\"",
+      "seconds": 42.736313,
+      "bitrate": 128000,
+      "timing_sha256": "ede5618b8c0de3adc1c50db6df2166af0d16f74bf9c4260d6fa137a28b46edb4",
+      "timing_bytes": 2519,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.4444444444444444,
+        "control": 0.3189484126984127,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=3",
+      "verified_utc": "2026-10-26T19:51:49.108629+00:00"
+    },
+    "102": {
+      "sha256": "62c8c3e66eef3d4adb76c9afa1a776f5f2f6870103084efd5c8ec3415a9dee9a",
+      "bytes": 588214,
+      "etag": "\"31f579bc6cc3b61557289a5613b9c556\"",
+      "seconds": 35.291378,
+      "bitrate": 128000,
+      "timing_sha256": "bf3ea8ae3d2adf02a199e5d3c281ad8b358443c2c622faedfd10ef6d0800303c",
+      "timing_bytes": 1792,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.6666666666666666,
+        "control": 0.28809523809523807,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=3",
+      "verified_utc": "2026-10-26T19:51:50.078719+00:00"
+    },
+    "103": {
+      "sha256": "d06f1a565b8c354cb2dc723404db72cfa63312d074d8e46cb1c8a1c494998b15",
+      "bytes": 278075,
+      "etag": "\"19540b1f45bc45328124b513458e8613\"",
+      "seconds": 15.908567,
+      "bitrate": 128000,
+      "timing_sha256": "dfe86b1adcaeedfbcdde3aff031e679d0e08b7a61de9950832286d4adca9cac0",
+      "timing_bytes": 662,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=3",
+      "verified_utc": "2026-10-26T19:51:51.036288+00:00"
+    },
+    "104": {
+      "sha256": "47254a8493c1d8c19f835bd7609682e47886966e347862ac4f2a2637aa4f9d22",
+      "bytes": 596153,
+      "etag": "\"919decb8ace58c70169d25789fc4f24d\"",
+      "seconds": 35.787756,
+      "bitrate": 128000,
+      "timing_sha256": "e987ae6a25a90db46af2be6dcfa76a63297745d1a3c154a270045f14a05fa5e6",
+      "timing_bytes": 2030,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 0.75,
+        "control": 0.4226190476190476,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=3",
+      "verified_utc": "2026-10-26T19:51:52.097422+00:00"
+    },
+    "105": {
+      "sha256": "6cdadc72cd5de9ec79aca89dedcb1daf58b982f872acd727e642b3cf27b683d4",
+      "bytes": 500433,
+      "etag": "\"b49ae54354a0beae0428bdd4088e7840\"",
+      "seconds": 29.805689,
+      "bitrate": 128000,
+      "timing_sha256": "19c57c524a693d9c80651d018af230e033e8f3bc231f599d3fa36b958156410c",
+      "timing_bytes": 1125,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.2708333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=3",
+      "verified_utc": "2026-10-26T19:51:53.146163+00:00"
+    },
+    "106": {
+      "sha256": "4d5ebc7547560b08903922e02bb02cb5e5e7945d8ad256a2bf415b510d1603ff",
+      "bytes": 405132,
+      "etag": "\"4f2c18483bd506db49a5d60b4c4efa63\"",
+      "seconds": 23.849756,
+      "bitrate": 128000,
+      "timing_sha256": "1209e378b972187efbe0fbe94e212f2556124e001c317518d9caa3248ad72e78",
+      "timing_bytes": 916,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.0,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=3",
+      "verified_utc": "2026-10-26T19:51:54.121677+00:00"
+    },
+    "107": {
+      "sha256": "de5240837864c6a6f3bbd28fff56680356ab03fae82a7a7661b827818b2d06a2",
+      "bytes": 541403,
+      "etag": "\"da08f82f1136817ba336d2baea2c1877\"",
+      "seconds": 32.365689,
+      "bitrate": 128000,
+      "timing_sha256": "83b40bf80b90b62d5a20952cbb719141fba75cc1fc6fea7f062b9f3e224296bb",
+      "timing_bytes": 1625,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.3333333333333333,
+        "control": 0.30000000000000004,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=3",
+      "verified_utc": "2026-10-26T19:51:55.132918+00:00"
+    },
+    "108": {
+      "sha256": "653c3088e539715e4debc0601839a76338511b37b15c6e8fbc0af5ed903d52b9",
+      "bytes": 234206,
+      "etag": "\"de7e22ac3f83550771900a83a033d0ef\"",
+      "seconds": 13.165689,
+      "bitrate": 128000,
+      "timing_sha256": "cfdf16b10121a00d38de50f19906f084a2fd34e7adceea5a1ac172b065261860",
+      "timing_bytes": 651,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=3",
+      "verified_utc": "2026-10-26T19:51:56.100985+00:00"
+    },
+    "109": {
+      "sha256": "04f2a1911013078b139e32ea49bf6e96d156cae1822612098e5e2055502c9b5d",
+      "bytes": 522600,
+      "etag": "\"c6a0f70c2de90c2349af8d6b6a5fceab\"",
+      "seconds": 31.190189,
+      "bitrate": 128000,
+      "timing_sha256": "5d71ce0ef67ff0c7b733b7e12331f38fe015d43e7baaf3f27aeb6b80fe828a5d",
+      "timing_bytes": 1312,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=3",
+      "verified_utc": "2026-10-26T19:51:57.101352+00:00"
+    },
+    "110": {
+      "sha256": "cb00df3978a779efbfd44dbabd427a00d2cf8ded8af011fa2f86c63ed8fb00d3",
+      "bytes": 377968,
+      "etag": "\"b700756c1340ac75a709c51916870171\"",
+      "seconds": 22.151813,
+      "bitrate": 128000,
+      "timing_sha256": "94066d28666aec495f963caae7b6fda6bf24b080982980034237bd77ea470f1a",
+      "timing_bytes": 711,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=3",
+      "verified_utc": "2026-10-26T19:51:58.084521+00:00"
+    },
+    "111": {
+      "sha256": "55c5e3103cdada5940f89411ca4cfc06fcbe7a8322fb956f80843263739c1b31",
+      "bytes": 464075,
+      "etag": "\"f5e8271c2e0b904c8aaee578097bef1f\"",
+      "seconds": 27.533067,
+      "bitrate": 128000,
+      "timing_sha256": "2b5eab74157853e499ccb3ef470295fae59a9eda79b7a2f28f9eed664b11935b",
+      "timing_bytes": 1123,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=3",
+      "verified_utc": "2026-10-26T19:51:59.079360+00:00"
+    },
+    "112": {
+      "sha256": "3468352dd077d16c3c231479e5a7fc93b9bdadeb90529df567450ea526ed043c",
+      "bytes": 253009,
+      "etag": "\"bf31a8a949a618f2b106c341dcf7502d\"",
+      "seconds": 14.341189,
+      "bitrate": 128000,
+      "timing_sha256": "373f038127b859387422e92184d32cc32b1f2916b88b07cef3956faf20f757a6",
+      "timing_bytes": 867,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=3",
+      "verified_utc": "2026-10-26T19:52:00.108780+00:00"
+    },
+    "113": {
+      "sha256": "9d674fb852b3e89ee4ef429dbf7ba3481627fbc777175e43b5d21bd62bffe57d",
+      "bytes": 398453,
+      "etag": "\"23b9d8e5c455de4204280971e939c1d0\"",
+      "seconds": 23.431813,
+      "bitrate": 128000,
+      "timing_sha256": "a1913689759b5b932081bba2d7e4319a77b0e98adb5aa1df7bf39fbe843e145d",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=3",
+      "verified_utc": "2026-10-26T19:52:01.198095+00:00"
+    },
+    "114": {
+      "sha256": "fbb5fd5dac5851b562b6e4339717fd7788d0b1ea995b50f0c7c0ed1b0f4f9c01",
+      "bytes": 538880,
+      "etag": "\"7296b790fb46af179364ecda1dec1ca3\"",
+      "seconds": 32.208938,
+      "bitrate": 128000,
+      "timing_sha256": "d3ca3562e24a982c2b45895d32ab5a218333b242eaa532300e8bb18bf5f1699c",
+      "timing_bytes": 1413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.6,
+        "control": 0.4708333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=3",
+      "verified_utc": "2026-10-26T19:52:02.275648+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

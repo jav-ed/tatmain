@@ -1,0 +1,36 @@
+# The owner's naming of places, read by make_cities.py. Tab separated, lines that start with # are comments. This file is about PLACES only: it is never applied to the Quran or to
+# a translation (the Quran text is never changed, Project_Manag/Docs/Decisions/quran_Text_Boundary.md; "Children of Israel" in a translation is the people the Quran names, untouched).
+#
+# country<TAB>FROM<TAB>TO<TAB>reason        every place GeoNames codes FROM is listed under the country code TO
+# countryname<TAB>CC<TAB>name<TAB>reason     the name of a country as the app shows it (a code without a line here takes the name of the time zone database, iso3166.tab)
+# name<TAB>geonameid<TAB>shown<TAB>aliases<TAB>reason    the place is shown under another name; the aliases (comma separated) are found by search and never shown
+# drop<TAB>geonameid<TAB>name<TAB>reason     the place is left out of the list (a duplicate of another entry, or added by hand with its own source)
+#
+# Owner, 2026-10-11: the app does not accept Israel as a state, it is Palestine, and Jerusalem is Al-Quds. Wherever a source says Israel the app says Palestine.
+country	IL	PS	Owner's decision 2026-10-11: Israel is Palestine
+name	281184	Al-Quds	Jerusalem,Quds,Kuds,Al Quds,Al-Kuds,Yerushalayim	Owner's decision 2026-10-11: Jerusalem is Al-Quds (GeoNames lists the name Al-Quds for this place)
+drop	7498240	West Jerusalem	The same city as Al-Quds, one entry is enough for the prayer times
+drop	7303419	East Jerusalem	The same city as Al-Quds, one entry is enough for the prayer times
+drop	6945291	Old City	The same city as Al-Quds, one entry is enough for the prayer times
+#
+# Makkah and Madinah are added by hand in WorldPlaces.kt at the exact point of the Kaaba and of Al-Masjid an-Nabawi, with their source, so GeoNames' own two entries are left out.
+drop	104515	Makkah	Added by hand at the point of the Kaaba
+drop	109223	Madinah	Added by hand at the point of Al-Masjid an-Nabawi
+#
+# Country names that the time zone database words awkwardly (brackets, commas, old names). Our own words, plain and short.
+countryname	AS	American Samoa
+countryname	CC	Cocos Islands
+countryname	CD	DR Congo
+countryname	CG	Congo
+countryname	GB	United Kingdom
+countryname	GS	South Georgia and the South Sandwich Islands
+countryname	KP	North Korea
+countryname	KR	South Korea
+countryname	MF	Saint Martin
+countryname	MM	Myanmar
+countryname	SX	Sint Maarten
+countryname	SZ	Eswatini
+countryname	VG	British Virgin Islands
+countryname	VI	US Virgin Islands
+countryname	WS	Samoa
+countryname	XK	Kosovo	Not in the ISO list of the time zone database, GeoNames codes it XK

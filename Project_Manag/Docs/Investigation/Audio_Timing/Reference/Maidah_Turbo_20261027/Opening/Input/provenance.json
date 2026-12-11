@@ -1,0 +1,695 @@
+{
+  "format": "speech-timing-window/v1",
+  "created_utc": "2026-10-27T21:32:23.352363+00:00",
+  "recording": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1/005.mp3",
+    "sha256": "52f106b9090db0e3aaadcb0275e2ef25b1b66f2bb4c2b9c881823ac1c924a086",
+    "bytes": 67164895
+  },
+  "recording_duration_seconds": 4196.336313,
+  "published_ayah_timing": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1-timings/005.json",
+    "sha256": "cfabd17057ed7116434741788a1afad84db5c1a8cb5a0e7efc1e29f2f661b019",
+    "bytes": 30296
+  },
+  "reference": {
+    "source": {
+      "path": "Text/Tanzil/quran-simple-clean.txt",
+      "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+      "bytes": 781176
+    },
+    "surah": 5,
+    "words": [
+      {
+        "reference_index": 0,
+        "surah": 5,
+        "ayah": 1,
+        "word": 1,
+        "byte_start": 132658,
+        "byte_end": 132664
+      },
+      {
+        "reference_index": 1,
+        "surah": 5,
+        "ayah": 1,
+        "word": 2,
+        "byte_start": 132665,
+        "byte_end": 132673
+      },
+      {
+        "reference_index": 2,
+        "surah": 5,
+        "ayah": 1,
+        "word": 3,
+        "byte_start": 132674,
+        "byte_end": 132686
+      },
+      {
+        "reference_index": 3,
+        "surah": 5,
+        "ayah": 1,
+        "word": 4,
+        "byte_start": 132687,
+        "byte_end": 132699
+      },
+      {
+        "reference_index": 4,
+        "surah": 5,
+        "ayah": 1,
+        "word": 5,
+        "byte_start": 132700,
+        "byte_end": 132704
+      },
+      {
+        "reference_index": 5,
+        "surah": 5,
+        "ayah": 1,
+        "word": 6,
+        "byte_start": 132705,
+        "byte_end": 132713
+      },
+      {
+        "reference_index": 6,
+        "surah": 5,
+        "ayah": 1,
+        "word": 7,
+        "byte_start": 132714,
+        "byte_end": 132724
+      },
+      {
+        "reference_index": 7,
+        "surah": 5,
+        "ayah": 1,
+        "word": 8,
+        "byte_start": 132725,
+        "byte_end": 132735
+      },
+      {
+        "reference_index": 8,
+        "surah": 5,
+        "ayah": 1,
+        "word": 9,
+        "byte_start": 132736,
+        "byte_end": 132746
+      },
+      {
+        "reference_index": 9,
+        "surah": 5,
+        "ayah": 1,
+        "word": 10,
+        "byte_start": 132747,
+        "byte_end": 132761
+      },
+      {
+        "reference_index": 10,
+        "surah": 5,
+        "ayah": 1,
+        "word": 11,
+        "byte_start": 132762,
+        "byte_end": 132770
+      },
+      {
+        "reference_index": 11,
+        "surah": 5,
+        "ayah": 1,
+        "word": 12,
+        "byte_start": 132771,
+        "byte_end": 132777
+      },
+      {
+        "reference_index": 12,
+        "surah": 5,
+        "ayah": 1,
+        "word": 13,
+        "byte_start": 132778,
+        "byte_end": 132788
+      },
+      {
+        "reference_index": 13,
+        "surah": 5,
+        "ayah": 1,
+        "word": 14,
+        "byte_start": 132789,
+        "byte_end": 132803
+      },
+      {
+        "reference_index": 14,
+        "surah": 5,
+        "ayah": 1,
+        "word": 15,
+        "byte_start": 132804,
+        "byte_end": 132810
+      },
+      {
+        "reference_index": 15,
+        "surah": 5,
+        "ayah": 1,
+        "word": 16,
+        "byte_start": 132811,
+        "byte_end": 132815
+      },
+      {
+        "reference_index": 16,
+        "surah": 5,
+        "ayah": 1,
+        "word": 17,
+        "byte_start": 132816,
+        "byte_end": 132824
+      },
+      {
+        "reference_index": 17,
+        "surah": 5,
+        "ayah": 1,
+        "word": 18,
+        "byte_start": 132825,
+        "byte_end": 132835
+      },
+      {
+        "reference_index": 18,
+        "surah": 5,
+        "ayah": 1,
+        "word": 19,
+        "byte_start": 132836,
+        "byte_end": 132842
+      },
+      {
+        "reference_index": 19,
+        "surah": 5,
+        "ayah": 1,
+        "word": 20,
+        "byte_start": 132843,
+        "byte_end": 132851
+      },
+      {
+        "reference_index": 20,
+        "surah": 5,
+        "ayah": 1,
+        "word": 21,
+        "byte_start": 132852,
+        "byte_end": 132862
+      },
+      {
+        "reference_index": 21,
+        "surah": 5,
+        "ayah": 1,
+        "word": 22,
+        "byte_start": 132863,
+        "byte_end": 132873
+      },
+      {
+        "reference_index": 22,
+        "surah": 5,
+        "ayah": 1,
+        "word": 23,
+        "byte_start": 132874,
+        "byte_end": 132880
+      },
+      {
+        "reference_index": 23,
+        "surah": 5,
+        "ayah": 1,
+        "word": 24,
+        "byte_start": 132881,
+        "byte_end": 132885
+      },
+      {
+        "reference_index": 24,
+        "surah": 5,
+        "ayah": 1,
+        "word": 25,
+        "byte_start": 132886,
+        "byte_end": 132894
+      },
+      {
+        "reference_index": 25,
+        "surah": 5,
+        "ayah": 1,
+        "word": 26,
+        "byte_start": 132895,
+        "byte_end": 132903
+      },
+      {
+        "reference_index": 26,
+        "surah": 5,
+        "ayah": 1,
+        "word": 27,
+        "byte_start": 132904,
+        "byte_end": 132908
+      },
+      {
+        "reference_index": 27,
+        "surah": 5,
+        "ayah": 1,
+        "word": 28,
+        "byte_start": 132909,
+        "byte_end": 132917
+      },
+      {
+        "reference_index": 28,
+        "surah": 5,
+        "ayah": 2,
+        "word": 1,
+        "byte_start": 132922,
+        "byte_end": 132926
+      },
+      {
+        "reference_index": 29,
+        "surah": 5,
+        "ayah": 2,
+        "word": 2,
+        "byte_start": 132927,
+        "byte_end": 132935
+      },
+      {
+        "reference_index": 30,
+        "surah": 5,
+        "ayah": 2,
+        "word": 3,
+        "byte_start": 132936,
+        "byte_end": 132946
+      },
+      {
+        "reference_index": 31,
+        "surah": 5,
+        "ayah": 2,
+        "word": 4,
+        "byte_start": 132947,
+        "byte_end": 132957
+      },
+      {
+        "reference_index": 32,
+        "surah": 5,
+        "ayah": 2,
+        "word": 5,
+        "byte_start": 132958,
+        "byte_end": 132962
+      },
+      {
+        "reference_index": 33,
+        "surah": 5,
+        "ayah": 2,
+        "word": 6,
+        "byte_start": 132963,
+        "byte_end": 132973
+      },
+      {
+        "reference_index": 34,
+        "surah": 5,
+        "ayah": 2,
+        "word": 7,
+        "byte_start": 132974,
+        "byte_end": 132984
+      },
+      {
+        "reference_index": 35,
+        "surah": 5,
+        "ayah": 2,
+        "word": 8,
+        "byte_start": 132985,
+        "byte_end": 132993
+      },
+      {
+        "reference_index": 36,
+        "surah": 5,
+        "ayah": 2,
+        "word": 9,
+        "byte_start": 132994,
+        "byte_end": 133000
+      },
+      {
+        "reference_index": 37,
+        "surah": 5,
+        "ayah": 2,
+        "word": 10,
+        "byte_start": 133001,
+        "byte_end": 133011
+      },
+      {
+        "reference_index": 38,
+        "surah": 5,
+        "ayah": 2,
+        "word": 11,
+        "byte_start": 133012,
+        "byte_end": 133024
+      },
+      {
+        "reference_index": 39,
+        "surah": 5,
+        "ayah": 2,
+        "word": 12,
+        "byte_start": 133025,
+        "byte_end": 133031
+      },
+      {
+        "reference_index": 40,
+        "surah": 5,
+        "ayah": 2,
+        "word": 13,
+        "byte_start": 133032,
+        "byte_end": 133042
+      },
+      {
+        "reference_index": 41,
+        "surah": 5,
+        "ayah": 2,
+        "word": 14,
+        "byte_start": 133043,
+        "byte_end": 133049
+      },
+      {
+        "reference_index": 42,
+        "surah": 5,
+        "ayah": 2,
+        "word": 15,
+        "byte_start": 133050,
+        "byte_end": 133064
+      },
+      {
+        "reference_index": 43,
+        "surah": 5,
+        "ayah": 2,
+        "word": 16,
+        "byte_start": 133065,
+        "byte_end": 133071
+      },
+      {
+        "reference_index": 44,
+        "surah": 5,
+        "ayah": 2,
+        "word": 17,
+        "byte_start": 133072,
+        "byte_end": 133080
+      },
+      {
+        "reference_index": 45,
+        "surah": 5,
+        "ayah": 2,
+        "word": 18,
+        "byte_start": 133081,
+        "byte_end": 133091
+      },
+      {
+        "reference_index": 46,
+        "surah": 5,
+        "ayah": 2,
+        "word": 19,
+        "byte_start": 133092,
+        "byte_end": 133104
+      },
+      {
+        "reference_index": 47,
+        "surah": 5,
+        "ayah": 2,
+        "word": 20,
+        "byte_start": 133105,
+        "byte_end": 133117
+      },
+      {
+        "reference_index": 48,
+        "surah": 5,
+        "ayah": 2,
+        "word": 21,
+        "byte_start": 133118,
+        "byte_end": 133126
+      },
+      {
+        "reference_index": 49,
+        "surah": 5,
+        "ayah": 2,
+        "word": 22,
+        "byte_start": 133127,
+        "byte_end": 133131
+      },
+      {
+        "reference_index": 50,
+        "surah": 5,
+        "ayah": 2,
+        "word": 23,
+        "byte_start": 133132,
+        "byte_end": 133140
+      },
+      {
+        "reference_index": 51,
+        "surah": 5,
+        "ayah": 2,
+        "word": 24,
+        "byte_start": 133141,
+        "byte_end": 133155
+      },
+      {
+        "reference_index": 52,
+        "surah": 5,
+        "ayah": 2,
+        "word": 25,
+        "byte_start": 133156,
+        "byte_end": 133164
+      },
+      {
+        "reference_index": 53,
+        "surah": 5,
+        "ayah": 2,
+        "word": 26,
+        "byte_start": 133165,
+        "byte_end": 133175
+      },
+      {
+        "reference_index": 54,
+        "surah": 5,
+        "ayah": 2,
+        "word": 27,
+        "byte_start": 133176,
+        "byte_end": 133192
+      },
+      {
+        "reference_index": 55,
+        "surah": 5,
+        "ayah": 2,
+        "word": 28,
+        "byte_start": 133193,
+        "byte_end": 133199
+      },
+      {
+        "reference_index": 56,
+        "surah": 5,
+        "ayah": 2,
+        "word": 29,
+        "byte_start": 133200,
+        "byte_end": 133214
+      },
+      {
+        "reference_index": 57,
+        "surah": 5,
+        "ayah": 2,
+        "word": 30,
+        "byte_start": 133215,
+        "byte_end": 133223
+      },
+      {
+        "reference_index": 58,
+        "surah": 5,
+        "ayah": 2,
+        "word": 31,
+        "byte_start": 133224,
+        "byte_end": 133230
+      },
+      {
+        "reference_index": 59,
+        "surah": 5,
+        "ayah": 2,
+        "word": 32,
+        "byte_start": 133231,
+        "byte_end": 133235
+      },
+      {
+        "reference_index": 60,
+        "surah": 5,
+        "ayah": 2,
+        "word": 33,
+        "byte_start": 133236,
+        "byte_end": 133246
+      },
+      {
+        "reference_index": 61,
+        "surah": 5,
+        "ayah": 2,
+        "word": 34,
+        "byte_start": 133247,
+        "byte_end": 133251
+      },
+      {
+        "reference_index": 62,
+        "surah": 5,
+        "ayah": 2,
+        "word": 35,
+        "byte_start": 133252,
+        "byte_end": 133264
+      },
+      {
+        "reference_index": 63,
+        "surah": 5,
+        "ayah": 2,
+        "word": 36,
+        "byte_start": 133265,
+        "byte_end": 133277
+      },
+      {
+        "reference_index": 64,
+        "surah": 5,
+        "ayah": 2,
+        "word": 37,
+        "byte_start": 133278,
+        "byte_end": 133282
+      },
+      {
+        "reference_index": 65,
+        "surah": 5,
+        "ayah": 2,
+        "word": 38,
+        "byte_start": 133283,
+        "byte_end": 133295
+      },
+      {
+        "reference_index": 66,
+        "surah": 5,
+        "ayah": 2,
+        "word": 39,
+        "byte_start": 133296,
+        "byte_end": 133312
+      },
+      {
+        "reference_index": 67,
+        "surah": 5,
+        "ayah": 2,
+        "word": 40,
+        "byte_start": 133313,
+        "byte_end": 133319
+      },
+      {
+        "reference_index": 68,
+        "surah": 5,
+        "ayah": 2,
+        "word": 41,
+        "byte_start": 133320,
+        "byte_end": 133328
+      },
+      {
+        "reference_index": 69,
+        "surah": 5,
+        "ayah": 2,
+        "word": 42,
+        "byte_start": 133329,
+        "byte_end": 133343
+      },
+      {
+        "reference_index": 70,
+        "surah": 5,
+        "ayah": 2,
+        "word": 43,
+        "byte_start": 133344,
+        "byte_end": 133350
+      },
+      {
+        "reference_index": 71,
+        "surah": 5,
+        "ayah": 2,
+        "word": 44,
+        "byte_start": 133351,
+        "byte_end": 133365
+      },
+      {
+        "reference_index": 72,
+        "surah": 5,
+        "ayah": 2,
+        "word": 45,
+        "byte_start": 133366,
+        "byte_end": 133372
+      },
+      {
+        "reference_index": 73,
+        "surah": 5,
+        "ayah": 2,
+        "word": 46,
+        "byte_start": 133373,
+        "byte_end": 133383
+      },
+      {
+        "reference_index": 74,
+        "surah": 5,
+        "ayah": 2,
+        "word": 47,
+        "byte_start": 133384,
+        "byte_end": 133400
+      },
+      {
+        "reference_index": 75,
+        "surah": 5,
+        "ayah": 2,
+        "word": 48,
+        "byte_start": 133401,
+        "byte_end": 133413
+      },
+      {
+        "reference_index": 76,
+        "surah": 5,
+        "ayah": 2,
+        "word": 49,
+        "byte_start": 133414,
+        "byte_end": 133422
+      },
+      {
+        "reference_index": 77,
+        "surah": 5,
+        "ayah": 2,
+        "word": 50,
+        "byte_start": 133423,
+        "byte_end": 133427
+      },
+      {
+        "reference_index": 78,
+        "surah": 5,
+        "ayah": 2,
+        "word": 51,
+        "byte_start": 133428,
+        "byte_end": 133436
+      },
+      {
+        "reference_index": 79,
+        "surah": 5,
+        "ayah": 2,
+        "word": 52,
+        "byte_start": 133437,
+        "byte_end": 133445
+      },
+      {
+        "reference_index": 80,
+        "surah": 5,
+        "ayah": 2,
+        "word": 53,
+        "byte_start": 133446,
+        "byte_end": 133458
+      }
+    ],
+    "ayah_range": [
+      1,
+      2
+    ],
+    "complete_ayahs": [
+      1
+    ],
+    "edge_ayahs": [
+      2
+    ]
+  },
+  "clip": {
+    "sha256": "ab636c59ca4202c43f6dea09324684c769d5f2687b5f68c71397ec649301da27",
+    "bytes": 1920330,
+    "frames": 960000,
+    "sample_rate": 16000,
+    "duration_seconds": 60.0
+  },
+  "original_offset_seconds": 16,
+  "decoded_start_sample": 256000,
+  "decoded_end_sample": 1216000,
+  "method": "resample original playback clock; exact sample window; no VAD or silence removal",
+  "ffmpeg": "ffmpeg version n7.1.1 Copyright (c) 2000-2025 the FFmpeg developers"
+}

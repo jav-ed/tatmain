@@ -1,0 +1,2172 @@
+{
+  "source": {
+    "person_id": 55,
+    "id": "mp3quran.55",
+    "name": "Abdul Aziz Al-Ahmad",
+    "moshaf_id": 55,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/",
+    "timing_id": 55,
+    "folder": "mp3quran-55"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "b51e0806f0b7781ca1b744c7993956f9260748f32228aecfa1b7f43ee2d5b769",
+      "bytes": 709011,
+      "etag": "\"4280f9efa340ddda17af905bfe7f8b1c\"",
+      "seconds": 29.257125,
+      "bitrate": 192000,
+      "timing_sha256": "9c9af930bc7dfd20a0ee1eb00a74431a4a05c2d90db748ab9db8eac600022c4f",
+      "timing_bytes": 1592,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.16666666666666666,
+        "control": 0.32916666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=55",
+      "verified_utc": "2026-10-26T15:57:32.800340+00:00"
+    },
+    "2": {
+      "sha256": "d83cf2f804660800eddc0bed257dd0769a3e7647243f92cd518ac9dc0538935a",
+      "bytes": 118743401,
+      "etag": "\"112286d97b85c6dc57b9ab40ed649e6a\"",
+      "seconds": 4947.356711,
+      "bitrate": 192000,
+      "timing_sha256": "bb426266f9224b87b77eec41849fa6cff7b653b5f4d336289937bd0203f6d5bf",
+      "timing_bytes": 72005,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.37543859649122807,
+        "control": 0.051809982703236966,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=55",
+      "verified_utc": "2026-10-26T15:57:47.835800+00:00"
+    },
+    "3": {
+      "sha256": "676a361a89330ca7b25c105be889fbeed194509b9d6bebedd90a301f0665b3a8",
+      "bytes": 69193293,
+      "etag": "\"288582adc06bee8f1b542c0115090460\"",
+      "seconds": 2882.768958,
+      "bitrate": 192000,
+      "timing_sha256": "bad6ce0a8c75eb8b3eece73d25da9da736c22e19abdc8e98af392976d2b2270a",
+      "timing_bytes": 50176,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.5376884422110553,
+        "control": 0.10822420181716663,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=55",
+      "verified_utc": "2026-10-26T15:57:56.707226+00:00"
+    },
+    "4": {
+      "sha256": "d04c4c22e6b3c787076a421a7372435e2a86dbfca86a077e801d030e6fb7abd8",
+      "bytes": 69840921,
+      "etag": "\"acb9a640b85140ceada7c228dfaf7b90\"",
+      "seconds": 2909.753458,
+      "bitrate": 192000,
+      "timing_sha256": "7054fdca0a0bef8f1bb59bd128725509db7916d48658d9f673434e91523d2d15",
+      "timing_bytes": 44295,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.3028571428571429,
+        "control": 0.06857142857142857,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=55",
+      "verified_utc": "2026-10-26T15:58:05.643470+00:00"
+    },
+    "5": {
+      "sha256": "f5017d2d11e61b3fd498c8ee25a66302a6f9bc7be95495d21dad6256d115689d",
+      "bytes": 53207610,
+      "etag": "\"a9e3f43f79ec8584a4fb8f5bd6a7b57c\"",
+      "seconds": 2216.698756,
+      "bitrate": 192000,
+      "timing_sha256": "350f9942b3454dcadd438c52bad1709ddb7f7c5f1c17b3124139c7d42d0bbec5",
+      "timing_bytes": 30239,
+      "timing_rejected": "Last timing does not fit recording length: gap=66.659s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=55",
+      "verified_utc": "2026-10-26T15:58:12.653619+00:00"
+    },
+    "6": {
+      "sha256": "ca4ba2aa3e04bd234be85db5fc2b1c374e5452c3ac35d173e48b670a3406e911",
+      "bytes": 58399288,
+      "etag": "\"c0ce86691be24aa187480ad7c5771e24\"",
+      "seconds": 2433.018756,
+      "bitrate": 192000,
+      "timing_sha256": "d0bedecf229d3aa5eb1c7bf05a9ce2472e7f2fce76841f5f852e3d200b4c2154",
+      "timing_bytes": 41440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.5,
+        "control": 0.057926829268292686,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=55",
+      "verified_utc": "2026-10-26T15:58:20.319023+00:00"
+    },
+    "7": {
+      "sha256": "c91b45686bed1c47444f7a7c0ec611e01b021d8400b229b08976670c7d031bac",
+      "bytes": 66313763,
+      "etag": "\"658c31d29689eeb683ded25976b31d72\"",
+      "seconds": 2762.788544,
+      "bitrate": 192000,
+      "timing_sha256": "7ce92ccd74f81d9be76dbdab22683e9c2be25610f3317e3a193ecd123c14c383",
+      "timing_bytes": 51349,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.4926829268292683,
+        "control": 0.07195121951219513,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=55",
+      "verified_utc": "2026-10-26T15:58:29.169559+00:00"
+    },
+    "8": {
+      "sha256": "6f2d46edf8506abe0eec3dce68cfcfcdff6034cf03f7622b947250777486ae37",
+      "bytes": 25351464,
+      "etag": "\"ee3961f737e795769e82d5afdab0e055\"",
+      "seconds": 1056.026089,
+      "bitrate": 192000,
+      "timing_sha256": "b7950073b46147b51932a90bfb81f5cc94babdf4d5b30de72a0d355a6607a792",
+      "timing_bytes": 18998,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.3108108108108108,
+        "control": 0.02702702702702703,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=55",
+      "verified_utc": "2026-10-26T15:58:33.042564+00:00"
+    },
+    "9": {
+      "sha256": "6107bb8178e48b44b37c7e84e28aaeef0be2c67645e5a636c542a0a6160ee91b",
+      "bytes": 49561333,
+      "etag": "\"75c05559f8aa5354431c09721160eac5\"",
+      "seconds": 2064.770589,
+      "bitrate": 192000,
+      "timing_sha256": "0b881f9bf17adbd29d92d32eed8ac85471a15da41c968574880d6e91e7a63623",
+      "timing_bytes": 32495,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.4609375,
+        "control": 0.08615280511811024,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=55",
+      "verified_utc": "2026-10-26T15:58:40.125573+00:00"
+    },
+    "10": {
+      "sha256": "4d93bcc609bec4bd9eaa9babeb7112c8055067ef00610ebb22c9104a0d1212cd",
+      "bytes": 33558717,
+      "etag": "\"c5bf903ebb8d58a6777d2e21e777d6af\"",
+      "seconds": 1397.995089,
+      "bitrate": 192000,
+      "timing_sha256": "563367e6254cbbbf6c949e64e4f1c9e4fdb4f25d1dbcccc777527060ad9f2471",
+      "timing_bytes": 27182,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.39814814814814814,
+        "control": 0.12268518518518517,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=55",
+      "verified_utc": "2026-10-26T15:58:45.364728+00:00"
+    },
+    "11": {
+      "sha256": "841665c50912dbe576c8e91d7edce57b4a5d2b9430f2f35a10213fda8dcca641",
+      "bytes": 38255114,
+      "etag": "\"aec8fb1244b7430509de66a0ca33080f\"",
+      "seconds": 1593.678333,
+      "bitrate": 192000,
+      "timing_sha256": "c08fcee9dca1330d52c3c1d1bc137bba75b106434eb9b2496a44668f7a225221",
+      "timing_bytes": 30638,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.4426229508196721,
+        "control": 0.07991803278688525,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=55",
+      "verified_utc": "2026-10-26T15:58:50.900745+00:00"
+    },
+    "12": {
+      "sha256": "2ccd4b49a406a5c3d55749fbb6ac217beed001ee782bc975cf8d622efdee43fc",
+      "bytes": 38045718,
+      "etag": "\"4b21bf891f78e5de9866ddaf97a3eab6\"",
+      "seconds": 1584.953458,
+      "bitrate": 192000,
+      "timing_sha256": "da6549550cdd18e0a70a1b9d25dc4db07eeca712cffb56f5c79b3c122cbb1434",
+      "timing_bytes": 27730,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.5545454545454546,
+        "control": 0.12272727272727273,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=55",
+      "verified_utc": "2026-10-26T15:58:57.180008+00:00"
+    },
+    "13": {
+      "sha256": "f07bf72523d57067ad192bfc8456bc8fbdbbdda2cc172574393bdf6d387bf09e",
+      "bytes": 19553534,
+      "etag": "\"7d62500ba671d4854b1ff241b01cb338\"",
+      "seconds": 814.445711,
+      "bitrate": 192000,
+      "timing_sha256": "c569a68affc69f7449dc480a1b8a556423a4badfddd60c95b555bf8716191909",
+      "timing_bytes": 10729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.5238095238095238,
+        "control": 0.09523809523809523,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=55",
+      "verified_utc": "2026-10-26T15:59:00.417458+00:00"
+    },
+    "14": {
+      "sha256": "2e28658c65e0270b03a218c7f44a939f06337c4c5169564f41b7ff4188158f92",
+      "bytes": 19394918,
+      "etag": "\"e95b0f491b53038da7c67e8b92994171\"",
+      "seconds": 807.836711,
+      "bitrate": 192000,
+      "timing_sha256": "15c7c3f4a5b1a94e7abc34da8a4d8f00db5f40b7ec7aad659fd3ac8a25684ce6",
+      "timing_bytes": 13135,
+      "timing_rejected": "Last timing does not fit recording length: gap=62.817s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=55",
+      "verified_utc": "2026-10-26T15:59:03.534597+00:00"
+    },
+    "15": {
+      "sha256": "6e26587430e4e8f4472d26e13385f7fd5359a5af9f37bc2f25d7bf9e2fe224eb",
+      "bytes": 13944312,
+      "etag": "\"8dae1373744b143c2296a8bb1e85a570\"",
+      "seconds": 580.728125,
+      "bitrate": 192000,
+      "timing_sha256": "4bbee3fb24f7b9125599d027e6d312b17296672dce4ec862dd02b17ef0b80a69",
+      "timing_bytes": 23987,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.14285714285714285,
+        "control": 0.05120450241952451,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=55",
+      "verified_utc": "2026-10-26T15:59:06.121750+00:00"
+    },
+    "16": {
+      "sha256": "f090963a99f03d10049b16c27ff210a387dc5357c0251474a7801830aec39561",
+      "bytes": 36715983,
+      "etag": "\"8412fffb7d7c1b301c1ed8963d3207aa\"",
+      "seconds": 1529.547756,
+      "bitrate": 192000,
+      "timing_sha256": "0a6e3f69c699c15bb29d5b6a57a1ae9e4d01d553025b492235fca3925e31d157",
+      "timing_bytes": 31801,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.2755905511811024,
+        "control": 0.03937007874015748,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=55",
+      "verified_utc": "2026-10-26T15:59:11.305563+00:00"
+    },
+    "17": {
+      "sha256": "6579a7ba937960a610d4b2a5388a310ea0429219a4ade63ea3c944d55488566f",
+      "bytes": 32199516,
+      "etag": "\"55b30d96eb67e0fd4f3814424bf53414\"",
+      "seconds": 1341.361625,
+      "bitrate": 192000,
+      "timing_sha256": "78ea2f1ae2bf49de01dade3216e700a37ad8d39a31681cb25732a0565eb30971",
+      "timing_bytes": 27910,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.17272727272727273,
+        "control": 0.10909090909090909,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=55",
+      "verified_utc": "2026-10-26T15:59:16.248527+00:00"
+    },
+    "18": {
+      "sha256": "4e6d9e8200366ff7526a11a78795efff2c86d7d389c80aed26f4a7a9288ab405",
+      "bytes": 29035983,
+      "etag": "\"c13f3f9ce0cdceafb4feb18db9ae0090\"",
+      "seconds": 1209.547756,
+      "bitrate": 192000,
+      "timing_sha256": "e8e11e53219578a3be0d42e55efd753c848d9d0be03f6d40464ec49af14997d4",
+      "timing_bytes": 27452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.3577981651376147,
+        "control": 0.1261467889908257,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=55",
+      "verified_utc": "2026-10-26T15:59:20.613183+00:00"
+    },
+    "19": {
+      "sha256": "dbdf2f331856d49357f85dfce7e81757f1440834ee97bba7405714b28f77b4e3",
+      "bytes": 20593624,
+      "etag": "\"e6d441f46c18f04fe9d56079b9dfdc3e\"",
+      "seconds": 857.782833,
+      "bitrate": 192000,
+      "timing_sha256": "5d0f27273b7c46b3f3871b39d97d4be4d92beadae7df26d3641019fce2ea02f6",
+      "timing_bytes": 24391,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.14432989690721648,
+        "control": 0.05154639175257732,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=55",
+      "verified_utc": "2026-10-26T15:59:23.928406+00:00"
+    },
+    "20": {
+      "sha256": "cfba721fc2dc65690cb34bc50c7ff3f078fc27c36a2ace329de2df1a4210067b",
+      "bytes": 25966489,
+      "etag": "\"8a6db25dcde1ee4e07d0b4b99733fce0\"",
+      "seconds": 1081.652211,
+      "bitrate": 192000,
+      "timing_sha256": "e7015feed21c2a83fe7d900039530fe54883a0148a07579cbc6e4d5608876eb1",
+      "timing_bytes": 33208,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.1865671641791045,
+        "control": 0.1051407351485906,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=55",
+      "verified_utc": "2026-10-26T15:59:28.168910+00:00"
+    },
+    "21": {
+      "sha256": "8a36c38352d89f1c42aaa4512a46b82b0136c2755a36d92a276e91e93362eff4",
+      "bytes": 26214134,
+      "etag": "\"53db8d405ac8e0272a1c5766bcf95976\"",
+      "seconds": 1091.970589,
+      "bitrate": 192000,
+      "timing_sha256": "6e1bd6afc8d23a331fa672cf7034ae42b9a849824b635b4e82d81c93b4c93b43",
+      "timing_bytes": 27744,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.2972972972972973,
+        "control": 0.10853808353808354,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=55",
+      "verified_utc": "2026-10-26T15:59:32.349112+00:00"
+    },
+    "22": {
+      "sha256": "b3c9deb6acb9a9db5e0d60d3323a42067760ff56f592e4c319d7a21ed5186075",
+      "bytes": 27181498,
+      "etag": "\"d7339186c7e9eda2efbefbf3fcd80fa7\"",
+      "seconds": 1132.277544,
+      "bitrate": 192000,
+      "timing_sha256": "f6da048fa5b000a10059e0e3ebb9b58ea8874f4f476ef81f6e459c8cb9873a71",
+      "timing_bytes": 19424,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.12987012987012986,
+        "control": 0.06493506493506493,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=55",
+      "verified_utc": "2026-10-26T15:59:36.432750+00:00"
+    },
+    "23": {
+      "sha256": "706b69c834dc7713186b6e800b8d815584be794ecd151c2e7d056686d2d58735",
+      "bytes": 24937061,
+      "etag": "\"710d135872d675899f8c16e1db83382b\"",
+      "seconds": 1038.759167,
+      "bitrate": 192000,
+      "timing_sha256": "1c5bfada4d59ad2321b125559540f0328574a5bcb74a3f9acb217e76ef88dec7",
+      "timing_bytes": 28758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.27350427350427353,
+        "control": 0.05783966990863543,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=55",
+      "verified_utc": "2026-10-26T15:59:40.268448+00:00"
+    },
+    "24": {
+      "sha256": "52c3202a5f3409838a23338a5944d405d55ce62970e646bdcdf8a5f5056b5cec",
+      "bytes": 29176416,
+      "etag": "\"6761ca0f3c95d3a591a21ec094850019\"",
+      "seconds": 1215.399167,
+      "bitrate": 192000,
+      "timing_sha256": "7a75253fc74e92eba6f6697a5e8fdee72eae61e822aca9d7eec6a359e792eb68",
+      "timing_bytes": 15955,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.09523809523809523,
+        "control": 0.003968253968253968,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=55",
+      "verified_utc": "2026-10-26T15:59:44.643250+00:00"
+    },
+    "25": {
+      "sha256": "c3b19f4dbb5735fbacaf52e9151808961aa7598b50a77891da735428d4d69ee5",
+      "bytes": 22899508,
+      "etag": "\"ada95bbf40656e8b1e34344ac9a21aef\"",
+      "seconds": 953.861211,
+      "bitrate": 192000,
+      "timing_sha256": "2f2d508bfc9cf999e807a35d62c45a476947533d5fe6a4a3e1cf1920432fdbd0",
+      "timing_bytes": 19211,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.013157894736842105,
+        "control": 0.01644736842105263,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=55",
+      "verified_utc": "2026-10-26T15:59:48.266849+00:00"
+    },
+    "26": {
+      "sha256": "a3991be6f2117f368815de92d53f727b9bcb7b823087d92c9c6cf022c9feec8e",
+      "bytes": 30598319,
+      "etag": "\"74adf32de596f485e5ddc548f61c919c\"",
+      "seconds": 1274.644878,
+      "bitrate": 192000,
+      "timing_sha256": "9c47928808bb2ba38cd20713273e6c5c8aec0f91fc047d1cac02b67fa6b5250d",
+      "timing_bytes": 54386,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.13716814159292035,
+        "control": 0.06415929203539823,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=55",
+      "verified_utc": "2026-10-26T15:59:52.810908+00:00"
+    },
+    "27": {
+      "sha256": "6abad2bd7897412e1c0a67ea8887a7da3f92dd9c3b79f5476122d33a2f10ae0d",
+      "bytes": 29157609,
+      "etag": "\"7827463a2c773b8f2bd4bd6aba7909cb\"",
+      "seconds": 1214.6155,
+      "bitrate": 192000,
+      "timing_sha256": "76de86998166ca911b55666b74d58a7f7d4d27cab43ca7bfbc473ba64e4d3c29",
+      "timing_bytes": 23253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.391304347826087,
+        "control": 0.09239130434782608,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=55",
+      "verified_utc": "2026-10-26T15:59:57.257339+00:00"
+    },
+    "28": {
+      "sha256": "e7b82485857746ed05c34e9f574020a88ff2696d46705eacadd7bdd55f11243c",
+      "bytes": 31459729,
+      "etag": "\"035da76edf99530d28d14df77e5992c7\"",
+      "seconds": 1310.537125,
+      "bitrate": 192000,
+      "timing_sha256": "b332b7fb3b4daaf04f9b4ba5457626a9a0ef0da983431fae6c462c7299654c77",
+      "timing_bytes": 21945,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.7471264367816092,
+        "control": 0.10973001871157445,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=55",
+      "verified_utc": "2026-10-26T16:00:01.763142+00:00"
+    },
+    "29": {
+      "sha256": "e252916fccbf067ea0f6e596d70865d288a13a54792ceb52d295ddd2d3a62797",
+      "bytes": 21446266,
+      "etag": "\"97c40ee86074219d8c462e8654489870\"",
+      "seconds": 893.309378,
+      "bitrate": 192000,
+      "timing_sha256": "8867a49fefee1f7cd76e4325d698967f71e37a8808a1f27a7eaaf7b953fc5fd5",
+      "timing_bytes": 17076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.7205882352941176,
+        "control": 0.12911545215100967,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=55",
+      "verified_utc": "2026-10-26T16:00:05.516055+00:00"
+    },
+    "30": {
+      "sha256": "3a716f1975beebd17a6bc9a7e90fb0fb87169fd2d2d288c342f0dc8459c198bd",
+      "bytes": 16770553,
+      "etag": "\"aca3ea2ad39853729116f673b2f4f258\"",
+      "seconds": 698.488125,
+      "bitrate": 192000,
+      "timing_sha256": "5aca048a3e698d5bbe26160e03b3f6258a098dbb65b1dfaa22a97433dade1398",
+      "timing_bytes": 14811,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.8305084745762712,
+        "control": 0.4067796610169492,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=55",
+      "verified_utc": "2026-10-26T16:00:08.556158+00:00"
+    },
+    "31": {
+      "sha256": "e5135a9e68fdc463e9b0d7fe9ed18be5017457ec0984f8771ecbf96231bfaaa1",
+      "bytes": 12601409,
+      "etag": "\"109e8d3662d298fff3d9b8bbb3edff2f\"",
+      "seconds": 524.773878,
+      "bitrate": 192000,
+      "timing_sha256": "c0c5d4297176ae20d378cba42b58c56c76f100fe008beb5c2965d64a980ae1e9",
+      "timing_bytes": 8471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.8787878787878788,
+        "control": 0.45075757575757575,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=55",
+      "verified_utc": "2026-10-26T16:00:10.970178+00:00"
+    },
+    "32": {
+      "sha256": "158e0e249b77c98416dfedf0870affe773d441aa5990b550bbc867c66a2c7be9",
+      "bytes": 9704955,
+      "etag": "\"407d4b5669276f7b0d14383d27b00555\"",
+      "seconds": 404.088125,
+      "bitrate": 192000,
+      "timing_sha256": "66317cf4bd6c023d6520a88544d6422f7d183e0559c7ac8992dc1a88495305a8",
+      "timing_bytes": 7313,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9310344827586207,
+        "control": 0.4304187192118227,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=55",
+      "verified_utc": "2026-10-26T16:00:12.963423+00:00"
+    },
+    "33": {
+      "sha256": "00d2085882e8623eb795b8b8c6c0c4d2b9b928e2718cb60835f09918fd2d74f1",
+      "bytes": 29895518,
+      "etag": "\"fec482b46fffeb98588b53be6805dea1\"",
+      "seconds": 1245.361625,
+      "bitrate": 192000,
+      "timing_sha256": "ac0906eaaa0146fd5f976ebc08379adfe07c7590fc589aa97a63a2fec17bbe25",
+      "timing_bytes": 18244,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.7916666666666666,
+        "control": 0.5625,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=55",
+      "verified_utc": "2026-10-26T16:00:17.513262+00:00"
+    },
+    "34": {
+      "sha256": "b751643f7f15ba3e79a48e2b23d127791806fe838b8461e0ba2258563602dc95",
+      "bytes": 19680173,
+      "etag": "\"8cc7f710fb2b31341fe75d00de6634c1\"",
+      "seconds": 819.722422,
+      "bitrate": 192000,
+      "timing_sha256": "27f915d01ef1bf9944a329917e84be1f31c768f839b70163f44cd9947183f302",
+      "timing_bytes": 13389,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.5094339622641509,
+        "control": 0.0849056603773585,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=55",
+      "verified_utc": "2026-10-26T16:00:20.837971+00:00"
+    },
+    "35": {
+      "sha256": "cfe0ad2967c79ec3ce6b22b91fbf55428f8b7b905431c8bab97169324885a330",
+      "bytes": 18984271,
+      "etag": "\"88a9decd62908eaacc18d3df547f6f4b\"",
+      "seconds": 790.7265,
+      "bitrate": 192000,
+      "timing_sha256": "6878f799b9e52748fe94f2a5fbc781a27f4175d1caaac95ef73f849164550d32",
+      "timing_bytes": 11076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.5681818181818182,
+        "control": 0.09659090909090909,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=55",
+      "verified_utc": "2026-10-26T16:00:24.156840+00:00"
+    },
+    "36": {
+      "sha256": "3d46b226bcc069d24d5e92b50f6ee7e53eb546acd5659a48cf9eef2534b513d3",
+      "bytes": 19252603,
+      "etag": "\"c2c94e68e25296323bbff553f1c161a9\"",
+      "seconds": 801.906922,
+      "bitrate": 192000,
+      "timing_sha256": "430ce4ff9155adb89221727591b0c89cece79e9d5ee9d77180f0737d7c27cc92",
+      "timing_bytes": 20580,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.35365853658536583,
+        "control": 0.10483664558867811,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=55",
+      "verified_utc": "2026-10-26T16:00:27.372289+00:00"
+    },
+    "37": {
+      "sha256": "246bdfdb371183675056d9cfdb80709782dcbb869684f38aba2c9a8d4afdc662",
+      "bytes": 22831799,
+      "etag": "\"6d8557c5a64934c7b6d2827c18e36a75\"",
+      "seconds": 951.04,
+      "bitrate": 192000,
+      "timing_sha256": "a43cb08259c3ae0371f01dbf89d380d03ba89a0bc37f8898189b4bff20ef0862",
+      "timing_bytes": 42953,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.20994475138121546,
+        "control": 0.07209177409453653,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=55",
+      "verified_utc": "2026-10-26T16:00:31.200262+00:00"
+    },
+    "38": {
+      "sha256": "17180ad3caf4b4ed5ec5e74baf5512c4369949cc42e771a8625a39000a844fd9",
+      "bytes": 17499678,
+      "etag": "\"a12aae44b07b3583415a6ebce7693cb4\"",
+      "seconds": 728.868544,
+      "bitrate": 192000,
+      "timing_sha256": "d1c594ffe1d5c7b087fedd03606acf5df693a2e932834f04ccd7208ebebc9b38",
+      "timing_bytes": 21344,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.42528735632183906,
+        "control": 0.25427693130179096,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=55",
+      "verified_utc": "2026-10-26T16:00:34.271424+00:00"
+    },
+    "39": {
+      "sha256": "2de22f55a3f6f613b5a3aab155f8b704957f5f46eb067b86d16b59f5c3ee3916",
+      "bytes": 29704300,
+      "etag": "\"8df998295eabd830bad118111492f6d1\"",
+      "seconds": 1237.394256,
+      "bitrate": 192000,
+      "timing_sha256": "8e4836fef596b36287fb1228b57b283dc6c70b1c79711c9b99d1c792c97818ac",
+      "timing_bytes": 18557,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.581081081081081,
+        "control": 0.12902628656053314,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=55",
+      "verified_utc": "2026-10-26T16:00:38.798749+00:00"
+    },
+    "40": {
+      "sha256": "ff20b6bb3c61a24fbdd36c287df722acd8b618f27b0e0e82821624d40b9ef2a9",
+      "bytes": 31561291,
+      "etag": "\"fcfaafcd32968cdf1a92b82604667ecf\"",
+      "seconds": 1314.768958,
+      "bitrate": 192000,
+      "timing_sha256": "22b6d8019a52be4d8431ff42103bb1000549843b88507c0b48b6c23fbcfb2258",
+      "timing_bytes": 21478,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.6309523809523809,
+        "control": 0.1852768215720023,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=55",
+      "verified_utc": "2026-10-26T16:00:44.200721+00:00"
+    },
+    "41": {
+      "sha256": "d20bf87f66684064cb39b52ba88960eaf3d59a42790c360bc18cf234cd7172b2",
+      "bytes": 19785502,
+      "etag": "\"7372e5f5fc1ecf6bb4939b372afe200b\"",
+      "seconds": 824.111,
+      "bitrate": 192000,
+      "timing_sha256": "1dc1abac0f747b6a5a87fb474beef7164056cc825c6b8f30dfa16281e3cfe332",
+      "timing_bytes": 13553,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.6792452830188679,
+        "control": 0.12345791001451378,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=55",
+      "verified_utc": "2026-10-26T16:00:47.547647+00:00"
+    },
+    "42": {
+      "sha256": "ad23e854ae3962d4073fd9ff9a54bd542bb72926c365ad796b3ae7616be12aa5",
+      "bytes": 18045748,
+      "etag": "\"2256b0ed03facd3ff925c370356c4de3\"",
+      "seconds": 751.621211,
+      "bitrate": 192000,
+      "timing_sha256": "9b4660e183bcac641c5045ddfc1a93694e92111f8f1556e6f82856bbb76f41d0",
+      "timing_bytes": 13219,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.6346153846153846,
+        "control": 0.14545625942684764,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=55",
+      "verified_utc": "2026-10-26T16:00:50.776146+00:00"
+    },
+    "43": {
+      "sha256": "4499dd6c250c2997bb847ed3ab937aa8808699abc8da8e052cdad4394e936828",
+      "bytes": 22804214,
+      "etag": "\"129fd89ec4ce62ad2ea920b9088cb429\"",
+      "seconds": 949.890589,
+      "bitrate": 192000,
+      "timing_sha256": "f7bff6974b594f49a88be99cbf2a067f62fbe785a9a686776a0ee389d9ba3827",
+      "timing_bytes": 22231,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.4090909090909091,
+        "control": 0.11175077762387306,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=55",
+      "verified_utc": "2026-10-26T16:00:54.340746+00:00"
+    },
+    "44": {
+      "sha256": "00920d8013f87803cb08df357cce93f41cd423c03fb25c60694c1ebcd1fe82c8",
+      "bytes": 9336941,
+      "etag": "\"d89fce6049d96b8c1540586912839464\"",
+      "seconds": 388.754256,
+      "bitrate": 192000,
+      "timing_sha256": "95d60fafddf6618682385dd2bcc3d0bb83dd1ec659c792afc56b3295fe3d167e",
+      "timing_bytes": 14229,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.5,
+        "control": 0.19415726817042606,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=55",
+      "verified_utc": "2026-10-26T16:00:56.431652+00:00"
+    },
+    "45": {
+      "sha256": "4696c9e63b894f04ac99185ece091bbe99b18f52a83f134b5d500b1c68c8cd78",
+      "bytes": 12235907,
+      "etag": "\"dfecab19dadb1b3e95c52507bc748c4b\"",
+      "seconds": 509.544458,
+      "bitrate": 192000,
+      "timing_sha256": "adc6f17acb9bc5734b4480c57e1dd8b6f718b06f936943841d85674653174ed1",
+      "timing_bytes": 9128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.5,
+        "control": 0.07063492063492063,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=55",
+      "verified_utc": "2026-10-26T16:00:58.850360+00:00"
+    },
+    "46": {
+      "sha256": "97102ed2deb9770261f109581d00baf34ee26b6bcc20cf4f460be08248784b05",
+      "bytes": 13306717,
+      "etag": "\"ad0ba2fd83dc28114bc5ceda48c68442\"",
+      "seconds": 554.161625,
+      "bitrate": 192000,
+      "timing_sha256": "9f18f74f42fa79addeba82fde0223932c3263f65368e89d834a9eddef39caf79",
+      "timing_bytes": 8678,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.7058823529411765,
+        "control": 0.08979500891265597,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=55",
+      "verified_utc": "2026-10-26T16:01:01.284037+00:00"
+    },
+    "47": {
+      "sha256": "b260728551f56226846e933e7c9c663b4acbb355a3ae2a1e3ef73a7e70ad54f6",
+      "bytes": 15102896,
+      "etag": "\"4b2b7881bcac895d4389641b0887b7bd\"",
+      "seconds": 629.002422,
+      "bitrate": 192000,
+      "timing_sha256": "f86865d9aa691497b4ea044272f29c94b5c09c2af15fb124e89726245046d5d3",
+      "timing_bytes": 9526,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.7837837837837838,
+        "control": 0.09553303303303304,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=55",
+      "verified_utc": "2026-10-26T16:01:03.967048+00:00"
+    },
+    "48": {
+      "sha256": "da86bce5d5e239dcb6133e591398d992c807ff7d7f7eeefee5d3c933a9ffad55",
+      "bytes": 11551914,
+      "etag": "\"4b19fac6651eddf3917e9dd43d8dc8c7\"",
+      "seconds": 481.044878,
+      "bitrate": 192000,
+      "timing_sha256": "14f2e368f854c335db2d9cae685a1321ba1b561da59e2c7077217969da967a72",
+      "timing_bytes": 7243,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.32142857142857145,
+        "control": 0.10912698412698413,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=55",
+      "verified_utc": "2026-10-26T16:01:06.229346+00:00"
+    },
+    "49": {
+      "sha256": "d3ea7ef2e0f42f93a99edd5a99334b13ed48033df98d09eb2ff09346507024a3",
+      "bytes": 8634144,
+      "etag": "\"c52c03d166ac4a6f17d99ee618167dea\"",
+      "seconds": 359.471,
+      "bitrate": 192000,
+      "timing_sha256": "61879c56a0fc2a0c810f948d89ad6da6e489b033c0c73695f8a5ce9266bfd026",
+      "timing_bytes": 4482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.8823529411764706,
+        "control": 0.14705882352941177,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=55",
+      "verified_utc": "2026-10-26T16:01:08.168251+00:00"
+    },
+    "50": {
+      "sha256": "18219183cc7ad2fcfc07cbad84984d258d2c6ac42585acaed37cb52a213e5eb9",
+      "bytes": 10846604,
+      "etag": "\"6008f948cd019a3e58554c376b5f3aab\"",
+      "seconds": 451.657125,
+      "bitrate": 192000,
+      "timing_sha256": "9adf5306d9eacd6cefec6b3a16e8c5786dd96b1d4eaeea5b9534d18110e8d94e",
+      "timing_bytes": 11000,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.7272727272727273,
+        "control": 0.24616807610993657,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=55",
+      "verified_utc": "2026-10-26T16:01:10.401532+00:00"
+    },
+    "51": {
+      "sha256": "1bc06716e983d713e39e918a4706b4b5ab07c7d94c0bd29667921c253b773783",
+      "bytes": 8369576,
+      "etag": "\"ea8eacaff76cda69c2f51ef461120e61\"",
+      "seconds": 348.447333,
+      "bitrate": 192000,
+      "timing_sha256": "e65417707757cbaf12da4a2dc8c4ec14c966d680636363e240a0bc5e6afe97a3",
+      "timing_bytes": 14162,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.6610169491525424,
+        "control": 0.29652045074697264,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=55",
+      "verified_utc": "2026-10-26T16:01:12.484374+00:00"
+    },
+    "52": {
+      "sha256": "70797908e9909b286905a054ddd732fd1b46c9c870a6430628c437d66bfe333f",
+      "bytes": 9536305,
+      "etag": "\"7d86052f53f9b40bcab7d500477f9169\"",
+      "seconds": 397.061211,
+      "bitrate": 192000,
+      "timing_sha256": "0e2143bb6042f1067338eb64969950999c92896410cc1d4706d28512cafda023",
+      "timing_bytes": 11761,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.22916666666666666,
+        "control": 0.14377119950662967,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=55",
+      "verified_utc": "2026-10-26T16:01:14.685966+00:00"
+    },
+    "53": {
+      "sha256": "58eb9bf99170f05a95a76dc8bd9cd27c5244e5b52cc8b021122f26c10b5a6f52",
+      "bytes": 7142027,
+      "etag": "\"85366efa43a9675518251b64535ef939\"",
+      "seconds": 297.299589,
+      "bitrate": 192000,
+      "timing_sha256": "aba189146c7c73ab9377810fb2ff8e79c3064c67a88e17b47641ea46d55ca22a",
+      "timing_bytes": 14463,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.21311475409836064,
+        "control": 0.15,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=55",
+      "verified_utc": "2026-10-26T16:01:16.438872+00:00"
+    },
+    "54": {
+      "sha256": "4a49ce5845d2c9834346cfc3b91a4690912e724276edf6b4526527833ac9af81",
+      "bytes": 8807804,
+      "etag": "\"f7caf57bab4ed4c629f105689d3e72f6\"",
+      "seconds": 366.706922,
+      "bitrate": 192000,
+      "timing_sha256": "61192d9dff7c5ed040aa9abea514cd5b9faae41785577fe21b073208558200f7",
+      "timing_bytes": 13123,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.7222222222222222,
+        "control": 0.2910552061495458,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=55",
+      "verified_utc": "2026-10-26T16:01:18.548071+00:00"
+    },
+    "55": {
+      "sha256": "e4dff788bd9c09ba9768cfc1a1cb0661084fd8835fd50fc004402c5c8f8a5ba5",
+      "bytes": 12055348,
+      "etag": "\"8a91cac6233923e0e224f6f6f482013e\"",
+      "seconds": 502.021211,
+      "bitrate": 192000,
+      "timing_sha256": "9a689afcbcf9ebdb646e087537371ea2e6cf82a89eb9459aed6edcf1e02abb74",
+      "timing_bytes": 18273,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.45454545454545453,
+        "control": 0.3782393483709273,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=55",
+      "verified_utc": "2026-10-26T16:01:21.115313+00:00"
+    },
+    "56": {
+      "sha256": "25aeeb7e86bbf6f12d66c6b5f9ba5fe8d64522810b45764ea5e214c1fefa03d9",
+      "bytes": 11024035,
+      "etag": "\"de4c16029da01945bb27d2796df952fb\"",
+      "seconds": 459.049792,
+      "bitrate": 192000,
+      "timing_sha256": "1b6c30577b74af16ed75c28b60305ba3461d6ad3658e79a53bd37e1151a4c4d2",
+      "timing_bytes": 22455,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.5157894736842106,
+        "control": 0.239262363183181,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=55",
+      "verified_utc": "2026-10-26T16:01:23.505239+00:00"
+    },
+    "57": {
+      "sha256": "05aeb9670db98e7c05c6571b1edc7919a087dd5f2cb0cd32ef4eb24d60b7e045",
+      "bytes": 12568810,
+      "etag": "\"09c0b6d351446cd3a963cd5ab52bf271\"",
+      "seconds": 523.4155,
+      "bitrate": 192000,
+      "timing_sha256": "e378e7042041be15ce8ee7a4b5467978bda2f4912dadd464a418ce08b9a089b6",
+      "timing_bytes": 7255,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.42857142857142855,
+        "control": 0.10846560846560846,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=55",
+      "verified_utc": "2026-10-26T16:01:26.082840+00:00"
+    },
+    "58": {
+      "sha256": "cf8c919cee314b1a77c6b41bff93e318214c7d07626926be2636a463074ee130",
+      "bytes": 12203308,
+      "etag": "\"c50a4497a2cc21be403e868abad84fce\"",
+      "seconds": 508.186089,
+      "bitrate": 192000,
+      "timing_sha256": "99ab84ffaf0007d947972b99092609f778bc8d24e24d12db72dd3040c6a27bcb",
+      "timing_bytes": 5587,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.9047619047619048,
+        "control": 0.09523809523809523,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=55",
+      "verified_utc": "2026-10-26T16:01:28.480650+00:00"
+    },
+    "59": {
+      "sha256": "7b6ec8cfd2a49b048a6d299fc1bff11340bb01e12d61a0ccdcb7c08c4d244e37",
+      "bytes": 13210430,
+      "etag": "\"94d680fd3747f8d125dc3fb8b6c2874c\"",
+      "seconds": 550.426083,
+      "bitrate": 192000,
+      "timing_sha256": "bef2fd6a1696b463825a4a653fdc2c97459f3bd219fca162df9394d6fb61beaa",
+      "timing_bytes": 6002,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 0.2608695652173913,
+        "control": 0.10869565217391304,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=55",
+      "verified_utc": "2026-10-26T16:01:31.019387+00:00"
+    },
+    "60": {
+      "sha256": "54a0a38b6258c7e7fbe61438fa3b7943cbdaabba71cc52d6a0d3c2377c9bb2cf",
+      "bytes": 9009683,
+      "etag": "\"6a1cf74276df6070ac53e51845ccdfcc\"",
+      "seconds": 375.118333,
+      "bitrate": 192000,
+      "timing_sha256": "02bfe582f8f0d920c36c082e0b5d1234dd70afc5385c34e0d6a02b83d446cdc8",
+      "timing_bytes": 3181,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 0.4166666666666667,
+        "control": 0.0625,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=55",
+      "verified_utc": "2026-10-26T16:01:38.935268+00:00"
+    },
+    "61": {
+      "sha256": "413354169346ceceb328dae282d7d09f92da92fac71ab60fb41235782bfa5b3b",
+      "bytes": 6866801,
+      "etag": "\"6aaaf40ffdbfe21ce1c97d0639ed24bf\"",
+      "seconds": 285.831833,
+      "bitrate": 192000,
+      "timing_sha256": "d1af209fd72b42eef9666ecc3bf2a90d5e4d2bc9638dcd12742a455129533ae0",
+      "timing_bytes": 3450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 0.23076923076923078,
+        "control": 0.038461538461538464,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=55",
+      "verified_utc": "2026-10-26T16:01:40.723669+00:00"
+    },
+    "62": {
+      "sha256": "2556e6afe6ec263f949d97fdf9efbb80af11443efa97c8c6b0516c0ea88aa289",
+      "bytes": 4613586,
+      "etag": "\"9910f730ad5564f3ee06e49200d31349\"",
+      "seconds": 191.947756,
+      "bitrate": 192000,
+      "timing_sha256": "837b35f49a3e91383dcbce6a10b2a05fb1e1d1a5be8f460766e917a9049575a2",
+      "timing_bytes": 2725,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.6,
+        "control": 0.07500000000000001,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=55",
+      "verified_utc": "2026-10-26T16:01:42.345566+00:00"
+    },
+    "63": {
+      "sha256": "2980e2ce47a4cc536b8df6910d601fcb94661f6a50ccf16f98fa28716b5b220b",
+      "bytes": 5719508,
+      "etag": "\"6c93454c2c2abea84fae282e298b16dc\"",
+      "seconds": 238.027756,
+      "bitrate": 192000,
+      "timing_sha256": "103e508b1621faf08f4bcfdc60bafca24d9574ad263aaa46725c901c1772a2b7",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.225,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=55",
+      "verified_utc": "2026-10-26T16:01:44.062101+00:00"
+    },
+    "64": {
+      "sha256": "5c045610d3845b60c4a0ab3e56b18c8cd41c8a01367cd166f3a66535767aa1fd",
+      "bytes": 5241779,
+      "etag": "\"59d5dbb40637699047ca0df95d99c69c\"",
+      "seconds": 218.122422,
+      "bitrate": 192000,
+      "timing_sha256": "69809e9d5fbb0c5a2baccce2acc5b1bedb877fd0efee9f733f2e82fac29be695",
+      "timing_bytes": 4485,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.35294117647058826,
+        "control": 0.044117647058823525,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=55",
+      "verified_utc": "2026-10-26T16:01:45.576523+00:00"
+    },
+    "65": {
+      "sha256": "4257fe24d4a4a94d9aabb6a98e2d9b229640fb07f824478e56f280e62dc69002",
+      "bytes": 6177796,
+      "etag": "\"4e888a705697f3a8383f9cd734f6d128\"",
+      "seconds": 257.123256,
+      "bitrate": 192000,
+      "timing_sha256": "a91a06368a1f3df55e20611cdaeaafc3b6f8d4e425857e9860bdce33c82107b8",
+      "timing_bytes": 2988,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.2727272727272727,
+        "control": 0.1590909090909091,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=55",
+      "verified_utc": "2026-10-26T16:01:47.358288+00:00"
+    },
+    "66": {
+      "sha256": "373fc4d6e27def2842ad0be2715a5c654806c5cc38aebde4bbda25e99ce8a1e3",
+      "bytes": 8486185,
+      "etag": "\"0075c5c797da183d26fdcd3d314e6d5d\"",
+      "seconds": 353.306089,
+      "bitrate": 192000,
+      "timing_sha256": "567e6b4f04319427e55a82b84c0d035de31b9f9930ca813f94b3a1f2c5b3f379",
+      "timing_bytes": 2982,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.18181818181818182,
+        "control": 0.09090909090909091,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=55",
+      "verified_utc": "2026-10-26T16:01:49.351237+00:00"
+    },
+    "67": {
+      "sha256": "6a2ff9782d4066b49bc7917575263646c7ed928f81bb3b309e30ba4d12356aaa",
+      "bytes": 8131336,
+      "etag": "\"8d9081ee8a3ecdde9f8627d367165451\"",
+      "seconds": 338.520792,
+      "bitrate": 192000,
+      "timing_sha256": "5526133ff3e89180d608b3222a38bb70e6ed0890d43f4c31b8de1d5df905768f",
+      "timing_bytes": 7288,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.3103448275862069,
+        "control": 0.034482758620689655,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=55",
+      "verified_utc": "2026-10-26T16:01:51.307182+00:00"
+    },
+    "68": {
+      "sha256": "adbd124f992121d72e88f9fe2cc73b86a7bc1743838a5df2fb6f48f1eca83a3a",
+      "bytes": 9265469,
+      "etag": "\"7d40d56d84a0350352a50fea06a72cfd\"",
+      "seconds": 385.776292,
+      "bitrate": 192000,
+      "timing_sha256": "9b3994457013a58e0600c4da956d5e2527b304a31d3c00cb8cd2fd22a4f4c866",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.6666666666666666,
+        "control": 0.14294117647058824,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=55",
+      "verified_utc": "2026-10-26T16:01:53.391455+00:00"
+    },
+    "69": {
+      "sha256": "9cb8d2c5f88611e49c6e84adef3d9d19073dc310b30a63902ab88e7bb8d3a803",
+      "bytes": 9702447,
+      "etag": "\"a3672676392806ef0444f7d4a3aed2d3\"",
+      "seconds": 403.983667,
+      "bitrate": 192000,
+      "timing_sha256": "fb0bfd8bac0604b82f734b9dad2cb428921b6648a717d48233de33f367eba34f",
+      "timing_bytes": 12072,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.3333333333333333,
+        "control": 0.0996078431372549,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=55",
+      "verified_utc": "2026-10-26T16:01:55.355360+00:00"
+    },
+    "70": {
+      "sha256": "7c02f5dffa74c0128514f74897c5ab12f2a13be34b11b9ebf72c71dd52a6ce37",
+      "bytes": 5880629,
+      "etag": "\"9247907d4c24c94b104efd56c9e66092\"",
+      "seconds": 244.741211,
+      "bitrate": 192000,
+      "timing_sha256": "b5dd28cd7cad3007cb05d5961a1f2587160b03124c11d9bf9446b8b91c404344",
+      "timing_bytes": 10295,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.16279069767441862,
+        "control": 0.0755813953488372,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=55",
+      "verified_utc": "2026-10-26T16:01:56.958396+00:00"
+    },
+    "71": {
+      "sha256": "549503048924d2075509a41670e9b52d335fcfa9f2a9a27308fe13f1429edcb8",
+      "bytes": 6065570,
+      "etag": "\"c07612c0f22d22cbd81e0a1d268b32c7\"",
+      "seconds": 252.447333,
+      "bitrate": 192000,
+      "timing_sha256": "4830f6b64045de93508ee2837a07031cbebd2a0ab386a5a6ea52d6a47044ca32",
+      "timing_bytes": 6819,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.1111111111111111,
+        "control": 0.046296296296296294,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=55",
+      "verified_utc": "2026-10-26T16:01:58.673455+00:00"
+    },
+    "72": {
+      "sha256": "54da6df46b426cf469104ebdfcca318ab4eb7e65eec57e9b0096914658d6f471",
+      "bytes": 5560260,
+      "etag": "\"5489ade656701790660b2a3a64045bf3\"",
+      "seconds": 231.392625,
+      "bitrate": 192000,
+      "timing_sha256": "1c8570d3eecc79bde737a956fd1590282c12754d974cc2381fc1927dfb49dfcd",
+      "timing_bytes": 7085,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.0,
+        "control": 0.0,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=55",
+      "verified_utc": "2026-10-26T16:02:00.339251+00:00"
+    },
+    "73": {
+      "sha256": "00afcfeb03da09c66649007242ef98f8200cc76ca27aa6f4fbe26989edd6307e",
+      "bytes": 5169055,
+      "etag": "\"af2329316e2dded4370cf44eaf1bac16\"",
+      "seconds": 215.092211,
+      "bitrate": 192000,
+      "timing_sha256": "f995cff84f62db3a4b332f7ce6761b3468bd7038ac1e4fdc153d7782e917b94f",
+      "timing_bytes": 4752,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.10526315789473684,
+        "control": 0.0533625730994152,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=55",
+      "verified_utc": "2026-10-26T16:02:02.145759+00:00"
+    },
+    "74": {
+      "sha256": "16ef65f42fafb5ac204945a88cd3c1ddad7c3a0eca81dd31653394af93fcdee7",
+      "bytes": 6676218,
+      "etag": "\"15e7ee03aa924848d0445387b965b9e0\"",
+      "seconds": 277.890589,
+      "bitrate": 192000,
+      "timing_sha256": "e1d7a705d10fa344b6006e2d20e5f89254ab62f8eb99dfaf3c31cd23444c8689",
+      "timing_bytes": 12717,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.01818181818181818,
+        "control": 0.02281144781144781,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=55",
+      "verified_utc": "2026-10-26T16:02:04.329240+00:00"
+    },
+    "75": {
+      "sha256": "9c58f7da20b3fdf7efafcc5686138e91a1f064d6f61282325d9909f5d68f3ff3",
+      "bytes": 4895081,
+      "etag": "\"127b8a3a71e789a47d95d47808890b56\"",
+      "seconds": 203.676711,
+      "bitrate": 192000,
+      "timing_sha256": "f52b095ca781be39b5423534207c764e03e51fa2451407b0b9f65be051d8fd5f",
+      "timing_bytes": 9262,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.1282051282051282,
+        "control": 0.039473684210526314,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=55",
+      "verified_utc": "2026-10-26T16:02:07.077056+00:00"
+    },
+    "76": {
+      "sha256": "8e16bb824ff53e58700b9e1509c716dbbd4c2e6cca33aedbab21872c2012d90e",
+      "bytes": 6803481,
+      "etag": "\"03f78fd29a9fa8f0f268e18b5e8ea09d\"",
+      "seconds": 283.193458,
+      "bitrate": 192000,
+      "timing_sha256": "6f3d255b6ee3f7808e720f243632023f1eab538501b8bfdbc9515686a7456dce",
+      "timing_bytes": 7430,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.0,
+        "control": 0.041666666666666664,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=55",
+      "verified_utc": "2026-10-26T16:02:09.010446+00:00"
+    },
+    "77": {
+      "sha256": "4ca27d7391db3e62eb5b6c79c62a2d2a6bde85767589ac93cd9f0e6f18296841",
+      "bytes": 5354001,
+      "etag": "\"d486aba36af19c5fa8b317acce078d3b\"",
+      "seconds": 222.798333,
+      "bitrate": 192000,
+      "timing_sha256": "a31b2eaaeedb0f0c26c8048d0533270b391334eeb7537cd1fb1f77dc6be2d131",
+      "timing_bytes": 11554,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.10204081632653061,
+        "control": 0.02593989723548994,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=55",
+      "verified_utc": "2026-10-26T16:02:10.694746+00:00"
+    },
+    "78": {
+      "sha256": "7e2cf09776ecccbac96380d5fc8fa59db561668fecbbeaf9bf9a34cbf9de708d",
+      "bytes": 4536470,
+      "etag": "\"fa5306a5eabf31ec822009d72da14adf\"",
+      "seconds": 188.734667,
+      "bitrate": 192000,
+      "timing_sha256": "e285ec78e2e6976448cbbb64f3804ace344857588ea8eb1b1b1a7cc1425b45a7",
+      "timing_bytes": 9350,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.20512820512820512,
+        "control": 0.15384615384615385,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=55",
+      "verified_utc": "2026-10-26T16:02:12.354831+00:00"
+    },
+    "79": {
+      "sha256": "9962e11ed731e42e84f6ff7d6e3a2f1a66d093f1bc39ac5bc2e469d4edd5c596",
+      "bytes": 4245573,
+      "etag": "\"43abae48fa5c9c293290c4cb9a098bd5\"",
+      "seconds": 176.613878,
+      "bitrate": 192000,
+      "timing_sha256": "15a6d8df34073164f0c0c8466c9388ba08b8664d3836a51911b4f395a9a063b1",
+      "timing_bytes": 10563,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.06666666666666667,
+        "control": 0.028162438336856943,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=55",
+      "verified_utc": "2026-10-26T16:02:13.987637+00:00"
+    },
+    "80": {
+      "sha256": "1602174d4cf7f438223cb5427c45f7a9eaa1fc506230875918008057a99fea73",
+      "bytes": 3271306,
+      "etag": "\"3d4fa7027f361e9c76ed0aad08396f27\"",
+      "seconds": 136.019589,
+      "bitrate": 192000,
+      "timing_sha256": "22fae665427a6b959ef9022402310401de4f5f5f3623ec4a2b310c117c7e2094",
+      "timing_bytes": 9552,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.07317073170731707,
+        "control": 0.06955128205128205,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=55",
+      "verified_utc": "2026-10-26T16:02:15.477206+00:00"
+    },
+    "81": {
+      "sha256": "c7fc86fb668b14adee878b845d97a7d24da424378917e394dd6e2fe38d011135",
+      "bytes": 2289523,
+      "etag": "\"c20a0590bce97bf3ed6308d0e47d336d\"",
+      "seconds": 95.111833,
+      "bitrate": 192000,
+      "timing_sha256": "417d25fa2ee8706a1015da56164dc93bbac23be7c57de72b3358a7ee85748de2",
+      "timing_bytes": 6644,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.32142857142857145,
+        "control": 0.19429181929181927,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=55",
+      "verified_utc": "2026-10-26T16:02:16.841227+00:00"
+    },
+    "82": {
+      "sha256": "17870951fcaa461cc592b4b9a1e96feba101a62265b2bc98d1a0900652c101fd",
+      "bytes": 1875117,
+      "etag": "\"c5b9e0a79be43ed297498839992b97d3\"",
+      "seconds": 77.844878,
+      "bitrate": 192000,
+      "timing_sha256": "4aa75688d306fade94bd4f4f2b6929503cb2166e5225ddf9b9e4dfa99792261b",
+      "timing_bytes": 4454,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.2777777777777778,
+        "control": 0.16911764705882354,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=55",
+      "verified_utc": "2026-10-26T16:02:18.976353+00:00"
+    },
+    "83": {
+      "sha256": "ecfdee87aea04b42e2477ec491f1c47b1ab25a7c217dcef372ba9ca8d3239b73",
+      "bytes": 4237425,
+      "etag": "\"0134353a135b26d2f1a633640302311c\"",
+      "seconds": 176.274256,
+      "bitrate": 192000,
+      "timing_sha256": "c82dcedf7e07d146df58d98ef5c8c9339eab0a21bda89e793a45ce2c2d93277e",
+      "timing_bytes": 8265,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.14285714285714285,
+        "control": 0.022058823529411763,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=55",
+      "verified_utc": "2026-10-26T16:02:20.427644+00:00"
+    },
+    "84": {
+      "sha256": "43b6bbc2301cabd279d8786babff388e2309cfd1608bcb65772f4bab6ca3be6f",
+      "bytes": 2890132,
+      "etag": "\"965ddac67f064003c0c396c5dc004a1a\"",
+      "seconds": 120.137125,
+      "bitrate": 192000,
+      "timing_sha256": "30ff232f96ac7f8e037acc51edf5b14db90431aba67a20e184f57bb13f9c945d",
+      "timing_bytes": 5745,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.20833333333333334,
+        "control": 0.07427536231884058,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=55",
+      "verified_utc": "2026-10-26T16:02:21.786766+00:00"
+    },
+    "85": {
+      "sha256": "3e5c78553c34fe86f904c893b047bccce80a9bfb7dfc1c570c40ea8c0c4d6060",
+      "bytes": 3123350,
+      "etag": "\"c37a3adf7ad68b6d54d267a1dc10d692\"",
+      "seconds": 129.854667,
+      "bitrate": 192000,
+      "timing_sha256": "79f9309b44cad1274291420d173b0092ea1154d3caf477906fd8ca870acee09d",
+      "timing_bytes": 5159,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.0,
+        "control": 0.011904761904761904,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=55",
+      "verified_utc": "2026-10-26T16:02:23.486492+00:00"
+    },
+    "86": {
+      "sha256": "613c6613f501b55f8466568bca13acc51b08fa8e07ec9ddb646e14b85d863f43",
+      "bytes": 1385476,
+      "etag": "\"f6073ebaac5272f35b583c9b98a51c92\"",
+      "seconds": 57.443256,
+      "bitrate": 192000,
+      "timing_sha256": "882e0a2524baa93308f084efe95f135d3ae85f6d53e0239a02c11208f983cff5",
+      "timing_bytes": 3845,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.125,
+        "control": 0.06904761904761905,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=55",
+      "verified_utc": "2026-10-26T16:02:24.595248+00:00"
+    },
+    "87": {
+      "sha256": "39ac8c072dac3dcf24ed79bdd17087d657f19be47f257a598fc01f5de19ac9de",
+      "bytes": 1394252,
+      "etag": "\"f079cf3583e000a271b418eea96ff595\"",
+      "seconds": 57.808958,
+      "bitrate": 192000,
+      "timing_sha256": "b2eb73567efe9477f40d8e3c6b522c97a757c53b40d18c796de5564cb35033be",
+      "timing_bytes": 4224,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.16666666666666666,
+        "control": 0.1213235294117647,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=55",
+      "verified_utc": "2026-10-26T16:02:25.958203+00:00"
+    },
+    "88": {
+      "sha256": "ae9cbe58a2613253c33c27f8f1e5fb7d389131fc017f8b3c6b00ca39b1592d7b",
+      "bytes": 2627446,
+      "etag": "\"17a6fad291a9f32c19cad0fb9a805f68\"",
+      "seconds": 109.191833,
+      "bitrate": 192000,
+      "timing_sha256": "f751510be60ed7ca9a2671d0933e0ada6adac5cd8271310c7a2c69f5e9e15fe0",
+      "timing_bytes": 5942,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.12,
+        "control": 0.11458333333333333,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=55",
+      "verified_utc": "2026-10-26T16:02:27.565933+00:00"
+    },
+    "89": {
+      "sha256": "927ff4086484f3e642e2ea50623e73a307b1a8a686b57d4db59636fd37767651",
+      "bytes": 3710164,
+      "etag": "\"213604a294a63b6cea33f22450bf5718\"",
+      "seconds": 154.305292,
+      "bitrate": 192000,
+      "timing_sha256": "f80b4eabcefd66c3797e3342f6db2a3ce87ca81c3590068eee5a806f4c0890e0",
+      "timing_bytes": 7023,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.06896551724137931,
+        "control": 0.14786833536833535,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=55",
+      "verified_utc": "2026-10-26T16:02:29.092936+00:00"
+    },
+    "90": {
+      "sha256": "543a033b600450066946cdcba35a1420f74273211ba31e9ff819b3c512670a37",
+      "bytes": 1577946,
+      "etag": "\"bf9dcfa59574f63caa691f0453bd1b73\"",
+      "seconds": 65.462833,
+      "bitrate": 192000,
+      "timing_sha256": "f63e4a1de4abd8feeb8d2014e9d2b81f458481bb0ec6112731d86bd1ece6f84f",
+      "timing_bytes": 4538,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.05263157894736842,
+        "control": 0.028594771241830064,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=55",
+      "verified_utc": "2026-10-26T16:02:30.296126+00:00"
+    },
+    "91": {
+      "sha256": "935e1e24d963960f60810b0cb60a65d814b55bc90e2c490dfb05c1538e3da516",
+      "bytes": 1176079,
+      "etag": "\"35d67e7986e14ed1bd99857458d39690\"",
+      "seconds": 48.718333,
+      "bitrate": 192000,
+      "timing_sha256": "41f7b24874f4c9899573116820bb01f417e9884a7b44246d8e0c41fe971b45b9",
+      "timing_bytes": 3452,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.07692307692307693,
+        "control": 0.057692307692307696,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=55",
+      "verified_utc": "2026-10-26T16:02:31.344327+00:00"
+    },
+    "92": {
+      "sha256": "f7c069281c90a5cf418ca3b389ab2f4f6b5b4a638fe82e5e66cd1438bdd96068",
+      "bytes": 1974170,
+      "etag": "\"d7b4b83187ac8defca6db8d450fefa0a\"",
+      "seconds": 81.972211,
+      "bitrate": 192000,
+      "timing_sha256": "7ced993f1d7220b1ccf568407e26436d96c4fb9c008a0decda725e303a94aa0d",
+      "timing_bytes": 4698,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.05,
+        "control": 0.02631578947368421,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=55",
+      "verified_utc": "2026-10-26T16:02:32.586502+00:00"
+    },
+    "93": {
+      "sha256": "8b95ef9effb5dbdfc5400b2d200bb0c387607381882f882917a70a515ae9edf0",
+      "bytes": 992384,
+      "etag": "\"74e1630e0c1b04ab45eaf2853a5d8043\"",
+      "seconds": 41.064458,
+      "bitrate": 192000,
+      "timing_sha256": "178d4419ad51d0615d5e16283aa91803e2cc3ac7bcfe032b79fad7ec1b6a85ed",
+      "timing_bytes": 2490,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.2,
+        "control": 0.21180555555555555,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=55",
+      "verified_utc": "2026-10-26T16:02:33.651000+00:00"
+    },
+    "94": {
+      "sha256": "e16c1f4e9fe95e7fe1314b506f8f9aa2a2f0215ad8c13b05ae2c3bb1ee9348bb",
+      "bytes": 601803,
+      "etag": "\"355ac1ba8ceea72597953c4a75d32f40\"",
+      "seconds": 24.790167,
+      "bitrate": 192000,
+      "timing_sha256": "d0c378327c0828624eef3a6e81983e9b9c8f4bba21678f888f102e21d9ba7110",
+      "timing_bytes": 1691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.0,
+        "control": 0.15476190476190477,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=55",
+      "verified_utc": "2026-10-26T16:02:35.040767+00:00"
+    },
+    "95": {
+      "sha256": "1c81c4ae9e03a2d4e472d4b412fcfc9a460ddd38efedfaf654581c7e738df03c",
+      "bytes": 806809,
+      "etag": "\"fef1a5c2606e6c39cd2f6bc024d0bb9e\"",
+      "seconds": 33.332211,
+      "bitrate": 192000,
+      "timing_sha256": "b0b2fb6723195dbf9bdc740212d7cc704d3a7f91ef519f42c97e0008370a5336",
+      "timing_bytes": 1787,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.42857142857142855,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=55",
+      "verified_utc": "2026-10-26T16:02:36.078779+00:00"
+    },
+    "96": {
+      "sha256": "fed975932c2844d7de9653a876437e9d57d63d454776222ec3a1bcfbbb297f92",
+      "bytes": 1666344,
+      "etag": "\"aef28f9718c4aa315fccd1a2f7cbece6\"",
+      "seconds": 69.146089,
+      "bitrate": 192000,
+      "timing_sha256": "344df9030d060b4dfc4aeef1f319920b07d9e46f1effa6f413eb5917abd756e3",
+      "timing_bytes": 4254,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.16666666666666666,
+        "control": 0.14981617647058823,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=55",
+      "verified_utc": "2026-10-26T16:02:37.341499+00:00"
+    },
+    "97": {
+      "sha256": "006b54fe7cb224efea019aa6e2ad3b31bd5020b54845d1fc3a4177ea0059f8db",
+      "bytes": 655718,
+      "etag": "\"3fe01a38952c0538229ace49a6d8af42\"",
+      "seconds": 27.036711,
+      "bitrate": 192000,
+      "timing_sha256": "7bb2333a625449201e040887937e6bf55ad77f8c335278eac879513f98c64fc2",
+      "timing_bytes": 1135,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=55",
+      "verified_utc": "2026-10-26T16:02:38.549133+00:00"
+    },
+    "98": {
+      "sha256": "9e36976bae5c0fc8fedfdd8152423d51391c9bf8c9ae0db3d2f5ccd970cdf818",
+      "bytes": 1861952,
+      "etag": "\"fe7bca4847ba78abe8df567e91eead43\"",
+      "seconds": 77.296292,
+      "bitrate": 192000,
+      "timing_sha256": "24c48a3240f8b97687a584a0b570363f5b835e119143eb4a4f4520adb423a4b7",
+      "timing_bytes": 1969,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.2857142857142857,
+        "control": 0.14285714285714285,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=55",
+      "verified_utc": "2026-10-26T16:02:39.825563+00:00"
+    },
+    "99": {
+      "sha256": "3b3ba3305d2f4884ed3113085db87a21773787899849ecafc374666d9b114553",
+      "bytes": 804934,
+      "etag": "\"9eac09ab0d2e19baf5c137f4320fa0d3\"",
+      "seconds": 33.253878,
+      "bitrate": 192000,
+      "timing_sha256": "c16820d893bfe87f0e17afcc026f254e40b1196195c2d851d46ed6930c098132",
+      "timing_bytes": 1829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.0,
+        "control": 0.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=55",
+      "verified_utc": "2026-10-26T16:02:40.927370+00:00"
+    },
+    "100": {
+      "sha256": "a725f94d6ec5a12c1aac5fcd06053e2e6d5868dc311c45045500e8ddd8b6f90f",
+      "bytes": 1097086,
+      "etag": "\"40f91b3280701c57333d635342c4e275\"",
+      "seconds": 45.426922,
+      "bitrate": 192000,
+      "timing_sha256": "2dca491e166b9acbbbd09e0905ab61088e1ed8816b47d17b6945800d829d51c0",
+      "timing_bytes": 2409,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.4,
+        "control": 0.21944444444444444,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=55",
+      "verified_utc": "2026-10-26T16:02:42.161789+00:00"
+    },
+    "101": {
+      "sha256": "001628a8b8df1440578f6178b32c3b1f3d3806bc78a4eeca4b7e7faf1cc94b9c",
+      "bytes": 806186,
+      "etag": "\"808187b17f65a35b93fb090e69afab64\"",
+      "seconds": 33.306089,
+      "bitrate": 192000,
+      "timing_sha256": "a887ea31fffc46c55892c354eb8676448f484d82e157c39315053e8fd71f682d",
+      "timing_bytes": 2520,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.2222222222222222,
+        "control": 0.03571428571428571,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=55",
+      "verified_utc": "2026-10-26T16:02:43.324960+00:00"
+    },
+    "102": {
+      "sha256": "3be680e25a714f8c1e82f385689afd9428f24d3545a60cd2a0065b541a0a3aca",
+      "bytes": 967311,
+      "etag": "\"3da958ca941e0fffba141ca7b74a65f9\"",
+      "seconds": 40.019589,
+      "bitrate": 192000,
+      "timing_sha256": "6d4666911e807afa8c8642fc1a9766865ad93d4918b34808a33ec811e62b6176",
+      "timing_bytes": 1793,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.2857142857142857,
+        "control": 0.12738095238095237,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=55",
+      "verified_utc": "2026-10-26T16:02:44.501165+00:00"
+    },
+    "103": {
+      "sha256": "2b0d14ef59fd574f0a36a4a2500ffba14018f9def7847112f5ca7083b4f830cf",
+      "bytes": 408077,
+      "etag": "\"ba5fb801d8bb9300a2b8f7ba18858d5f\"",
+      "seconds": 16.718333,
+      "bitrate": 192000,
+      "timing_sha256": "4054481dcf38b2be1a4568dc5dd3503c568512d88450d40b7a9f5f1f8626ba79",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.16666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=55",
+      "verified_utc": "2026-10-26T16:02:45.667130+00:00"
+    },
+    "104": {
+      "sha256": "a13077886367cf8b5467ca6cf38a0bfd9d12bb0f4f30d433591b7c1012cb7a23",
+      "bytes": 719042,
+      "etag": "\"3ae6b5d040b4d1645db8e3ee559228c3\"",
+      "seconds": 29.675089,
+      "bitrate": 192000,
+      "timing_sha256": "445cb0811cd3ff4be05ea1b5dfed737ab78d380ee00d6706d9f376201f482643",
+      "timing_bytes": 2031,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 0.2857142857142857,
+        "control": 0.15476190476190477,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=55",
+      "verified_utc": "2026-10-26T16:02:47.439878+00:00"
+    },
+    "105": {
+      "sha256": "cf03c7b774f9f906f93c6192098d4255a415b88fd3dcf674d87814e18ae2fb96",
+      "bytes": 601174,
+      "etag": "\"8237b95abe405f22be3da6efade20945\"",
+      "seconds": 24.764089,
+      "bitrate": 192000,
+      "timing_sha256": "161f2c7be214ae3344ab54419fddacdafcf82a81891f31d4a4c752b9fbd43d38",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=55",
+      "verified_utc": "2026-10-26T16:02:48.513409+00:00"
+    },
+    "106": {
+      "sha256": "22b8675d7ff52aa6a404fcfaab4e1978ad93fc30578e805f56133635a010b180",
+      "bytes": 495849,
+      "etag": "\"487f4085d3af431a1bdb2deb81a15366\"",
+      "seconds": 20.3755,
+      "bitrate": 192000,
+      "timing_sha256": "2ac1d1e94f111907e8e4b5bc0eef81f00285756d1dcec4d37c0b0cab91092472",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.0,
+        "control": 0.20833333333333331,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=55",
+      "verified_utc": "2026-10-26T16:02:49.651577+00:00"
+    },
+    "107": {
+      "sha256": "718f2416f58ac54b1aecaa9826673e042e840204880c1ca80dfab6a08965d59a",
+      "bytes": 733460,
+      "etag": "\"90a519ab0b9f40ee962564ea6e00c4b0\"",
+      "seconds": 30.275922,
+      "bitrate": 192000,
+      "timing_sha256": "3529116c32de859044607cc0ae822530eae174c76ceb68016d9611cd5848dff8",
+      "timing_bytes": 1626,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.3333333333333333,
+        "control": 0.3833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=55",
+      "verified_utc": "2026-10-26T16:02:50.843567+00:00"
+    },
+    "108": {
+      "sha256": "c1ca4a37ee39bd592a0f0d7669c8aef739d51e06af55e48bb5c72d02abe40546",
+      "bytes": 295231,
+      "etag": "\"8e34426aadf8d7f786257d3a853ee66a\"",
+      "seconds": 12.016292,
+      "bitrate": 192000,
+      "timing_sha256": "e9f4fe88e765a13a5caeb174a1ecdbbb7c21f914fbf7286580f414b50629f241",
+      "timing_bytes": 652,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=55",
+      "verified_utc": "2026-10-26T16:02:51.795525+00:00"
+    },
+    "109": {
+      "sha256": "0d91b47364d5a36a0107cb073acf8fc00338311165e92a93feca7ec792e58c78",
+      "bytes": 537230,
+      "etag": "\"269110201d18f18937a416b45e84d3e3\"",
+      "seconds": 22.099589,
+      "bitrate": 192000,
+      "timing_sha256": "806f026148b3747e1f56246862d53747becb7ad4bb1e16a1d06b52a94aca3dc7",
+      "timing_bytes": 1313,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.2,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=55",
+      "verified_utc": "2026-10-26T16:02:52.774833+00:00"
+    },
+    "110": {
+      "sha256": "02294a5f12f57ae05512d696082849e05c6fdb94d66d5bd303750422039d549b",
+      "bytes": 515911,
+      "etag": "\"32f5e4e771535397adf17956a4a12d6c\"",
+      "seconds": 21.211422,
+      "bitrate": 192000,
+      "timing_sha256": "0c8d82d28ce03bbbbe8be3dc104343686815e0ba4a871752c33ed741e8915b96",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=55",
+      "verified_utc": "2026-10-26T16:02:53.789122+00:00"
+    },
+    "111": {
+      "sha256": "f57ec80ee961f4c071bc4480530cbe57cfa56163e280b3e6f0063a37baf0efc6",
+      "bytes": 537855,
+      "etag": "\"57c42627a832693154906496420d31ed\"",
+      "seconds": 22.125711,
+      "bitrate": 192000,
+      "timing_sha256": "4ddced84367a1529584945bb17c90bf48b98390d26e565434502ca917bfb1f2d",
+      "timing_bytes": 1122,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=55",
+      "verified_utc": "2026-10-26T16:02:54.842255+00:00"
+    },
+    "112": {
+      "sha256": "896e70d635bd99e23dcbaaed16be6c518276448266ea5ede5cf2d6e80729ca76",
+      "bytes": 313412,
+      "etag": "\"907e780869e1902567daff0eef08de07\"",
+      "seconds": 12.773878,
+      "bitrate": 192000,
+      "timing_sha256": "da163f91ad8fa5de4fe0326e19d1873a07e4e911ee583f135c8c8e253b32d93e",
+      "timing_bytes": 868,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=55",
+      "verified_utc": "2026-10-26T16:02:55.986017+00:00"
+    },
+    "113": {
+      "sha256": "0a6f2881587d3af0a5dba774d37d7879cabffa11f16c97fa844e2c80ff23b1d6",
+      "bytes": 482684,
+      "etag": "\"3a18d82a37e30039753072d31f509d7d\"",
+      "seconds": 19.826922,
+      "bitrate": 192000,
+      "timing_sha256": "1b69afab66489c5ec6467b5555210dd72759c7f638bb2cc0bd764d15eb8cb0da",
+      "timing_bytes": 1138,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=55",
+      "verified_utc": "2026-10-26T16:02:56.967960+00:00"
+    },
+    "114": {
+      "sha256": "74c95ea36ae1d4bc2c96276fc01aba6ce899a0ccd4073e0e28a27cba6c72753a",
+      "bytes": 675779,
+      "etag": "\"7e0d85aeeb98feeca25f788326eae962\"",
+      "seconds": 27.872625,
+      "bitrate": 192000,
+      "timing_sha256": "39b449692f14144106ff66945c773f4c5a50c7a2ec458cceddd412aa2ed383ef",
+      "timing_bytes": 1414,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.2,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=55",
+      "verified_utc": "2026-10-26T16:02:58.021932+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

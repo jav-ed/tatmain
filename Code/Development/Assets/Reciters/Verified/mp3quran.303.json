@@ -1,0 +1,2162 @@
+{
+  "source": {
+    "person_id": 288,
+    "id": "mp3quran.303",
+    "name": "Issa Omar Sanankoua",
+    "moshaf_id": 303,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/",
+    "timing_id": 303,
+    "folder": "mp3quran-303"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "b3fb8742f436ecc1cdcaf368df6c5365faf0e74cc3bcf7400971cd6356aaa743",
+      "bytes": 562197,
+      "etag": "\"af73154686e3af1ee394260d2ae81d8b\"",
+      "seconds": 44.878333,
+      "bitrate": 96000,
+      "timing_sha256": "828f311510e2fed24ac6f7e69e925d38ae9447ec936f1db34913b47b8a3c27e9",
+      "timing_bytes": 1594,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.16666666666666666,
+        "control": 0.041666666666666664,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=303",
+      "verified_utc": "2026-10-26T20:04:21.210753+00:00"
+    },
+    "2": {
+      "sha256": "4ce15445d58009824fa9a2da8b7c0ed302b29e7baf33f6d52ad927661cf6a8f3",
+      "bytes": 137140270,
+      "etag": "\"cdcbf236a874c57f005d4e90e7be1b94\"",
+      "seconds": 6855.836756,
+      "bitrate": 160000,
+      "timing_sha256": "caa4e58d49a13a1690eb4ac74c85d35b32f2b4c129469464f04570f7ccf0e560",
+      "timing_bytes": 72064,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.38245614035087716,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=303",
+      "verified_utc": "2026-10-26T20:04:39.560899+00:00"
+    },
+    "3": {
+      "sha256": "cd22c067a3f0fe849e353bd2fbcea300263093cd05e7a5c188c2909a0f448bf1",
+      "bytes": 74756284,
+      "etag": "\"0f8f62fde4a8327e7b7de0550a89e006\"",
+      "seconds": 4670.798313,
+      "bitrate": 128000,
+      "timing_sha256": "a263aaf0e125147f0e7a5cf7ea045d47fc79499e42a6b65322ffaf42f3d738b9",
+      "timing_bytes": 50227,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9899497487437185,
+        "control": 0.3756281407035176,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=303",
+      "verified_utc": "2026-10-26T20:04:52.254484+00:00"
+    },
+    "4": {
+      "sha256": "9067084b2b8aa03d5fd2dd906f8f5eea26aba26361ed49e3f2b69347f0a7c49e",
+      "bytes": 50608366,
+      "etag": "\"f7679afea8f48620d530ea6208d0c544\"",
+      "seconds": 4215.405756,
+      "bitrate": 96000,
+      "timing_sha256": "d8430e4d5c676dd1ef703b5b24028ac669fb9d8066b2238af9d4979be3585260",
+      "timing_bytes": 44342,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9885714285714285,
+        "control": 0.6442857142857142,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=303",
+      "verified_utc": "2026-10-26T20:05:00.693762+00:00"
+    },
+    "5": {
+      "sha256": "fd2d90721f6ea8c17c20bab520229b486ec77eb67cc87c776cd1683b65bc1a4d",
+      "bytes": 48747945,
+      "etag": "\"a038b451ddd904d3d0d7972515a51883\"",
+      "seconds": 3045.276689,
+      "bitrate": 128000,
+      "timing_sha256": "92cff5c72b313b4c599220ea963c2abc99e767636a1b6540948d26ba4af1ba96",
+      "timing_bytes": 30268,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9915966386554622,
+        "control": 0.5819327731092437,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=303",
+      "verified_utc": "2026-10-26T20:05:08.402506+00:00"
+    },
+    "6": {
+      "sha256": "057525f3d94fdd2b622a56892a1e892f0840d1ed0ef3aef49848ebbaa59bc35f",
+      "bytes": 61859762,
+      "etag": "\"d10e108a2ec8a3598ef0d2a64304dca0\"",
+      "seconds": 3864.764067,
+      "bitrate": 128000,
+      "timing_sha256": "9db19b88d9e96ec9aaab5acb9be3bbdd549019786df97cdc88b03393b5ce1def",
+      "timing_bytes": 41487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.37347560975609756,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=303",
+      "verified_utc": "2026-10-26T20:05:17.875573+00:00"
+    },
+    "7": {
+      "sha256": "c870aa481d45686103340bee3e257a6feb2fe8512c7cbdde9ae3581d2c03943f",
+      "bytes": 64121758,
+      "etag": "\"904e889512129948265b1694bb9a9a3f\"",
+      "seconds": 4006.138756,
+      "bitrate": 128000,
+      "timing_sha256": "0a57cbb6e3f24fa275224833730ccea9b29a9f3c58246c95a1b6029d36e44b72",
+      "timing_bytes": 51395,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.526829268292683,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=303",
+      "verified_utc": "2026-10-26T20:05:28.550462+00:00"
+    },
+    "8": {
+      "sha256": "56b98da815988d71edd528cada7c0c2b73c21c0b87042728b9c52c8fc4c89726",
+      "bytes": 26597352,
+      "etag": "\"61efa2be58691d07f7bf8d5bf4260c61\"",
+      "seconds": 1660.865256,
+      "bitrate": 128000,
+      "timing_sha256": "7eb992caf47b56614460cbb5a57f0d041e79528edf53c99fbef3c77c8921e6c3",
+      "timing_bytes": 19052,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5371621621621622,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=303",
+      "verified_utc": "2026-10-26T20:05:33.101511+00:00"
+    },
+    "9": {
+      "sha256": "e4ca686554e810af22b19df74f657fb67e92e1653eb1d90a6c3d6e5d69434669",
+      "bytes": 130188532,
+      "etag": "\"23b242c4e7bdf056c17e3e067fc2e99b\"",
+      "seconds": 3254.1257,
+      "bitrate": 320000,
+      "timing_sha256": "28be3dc11532b038e477111b1fb9bad800c51f6e42e3182993a1816ce6312a05",
+      "timing_bytes": 32557,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.5234375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=303",
+      "verified_utc": "2026-10-26T20:05:48.976687+00:00"
+    },
+    "10": {
+      "sha256": "03c988dcdcc8cc1eb6044cf54b105da9c983b7ab229b0edd5b7ddc9eb1852dfd",
+      "bytes": 34970344,
+      "etag": "\"020042c5228deac3a5654680ff232bcb\"",
+      "seconds": 2184.176313,
+      "bitrate": 128000,
+      "timing_sha256": "a0661f764f7d00a121a9c156aa7f38e9cdf47ea6a6fa033db7c5dda6a651028f",
+      "timing_bytes": 27254,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.5648148148148148,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=303",
+      "verified_utc": "2026-10-26T20:05:54.750655+00:00"
+    },
+    "11": {
+      "sha256": "236b8e83def2189afe2648c2d3903a12dea82c19ccaf74804f2b011f875f334e",
+      "bytes": 36152290,
+      "etag": "\"a77f37b04f7650fa66d0a57ccd9a7a8f\"",
+      "seconds": 2258.050567,
+      "bitrate": 128000,
+      "timing_sha256": "78f1183c3b0fa90fec02d2439589b664a3b5db504480cf8c0aac75cbd6a78bf5",
+      "timing_bytes": 30698,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.5860655737704918,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=303",
+      "verified_utc": "2026-10-26T20:06:00.528434+00:00"
+    },
+    "12": {
+      "sha256": "dd82c93ec248cfed9917a902d9c50c3f3d790e964f82b4e644c6d91b5d13335e",
+      "bytes": 38056519,
+      "etag": "\"dab84e316c54a1260b614cfbc9d58b68\"",
+      "seconds": 2377.064438,
+      "bitrate": 128000,
+      "timing_sha256": "740170191ff9561b054e77c6cbf84dd3fe03e3624b91b59e541a41e106d9606f",
+      "timing_bytes": 27789,
+      "timing_rejected": "Last timing does not fit recording length: gap=124.984s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=303",
+      "verified_utc": "2026-10-26T20:06:09.388332+00:00"
+    },
+    "13": {
+      "sha256": "4c527a7e694737184ef41c06912a3ea4dafa1a0a70abae8e9750322ee542f1a7",
+      "bytes": 18431709,
+      "etag": "\"b34d34c89b82b624784561ebc848a948\"",
+      "seconds": 1150.511,
+      "bitrate": 128000,
+      "timing_sha256": "474009ceda24c7152ba7382b0f681eaa8e280ae3a7e36be25a8e1e531848109f",
+      "timing_bytes": 10748,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.5297619047619048,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=303",
+      "verified_utc": "2026-10-26T20:06:12.915288+00:00"
+    },
+    "14": {
+      "sha256": "1e5856321f457986a0f19f465e7bf7a29dbc1eaf70d57dee78f9c59bf292edd7",
+      "bytes": 19611743,
+      "etag": "\"96bc39f3afd945228a77f10274f79cb8\"",
+      "seconds": 979.409,
+      "bitrate": 160000,
+      "timing_sha256": "dda63af0f49745e3fb35fe21b0f5360411ec8846bf33af65fc80d566ec3a4174",
+      "timing_bytes": 13139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.7303921568627451,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=303",
+      "verified_utc": "2026-10-26T20:06:16.478252+00:00"
+    },
+    "15": {
+      "sha256": "c22e8bb69fedc6aff7e8ca204d6d33baba68135296bdb19c29c7931f6713bd3b",
+      "bytes": 14749074,
+      "etag": "\"2ebf991f9fee240deabfb4575f481e06\"",
+      "seconds": 920.346067,
+      "bitrate": 128000,
+      "timing_sha256": "be2341ba1824bb9c0a73c1503efe30b3a63e46ebc0010d497d79f0bd45df8f7a",
+      "timing_bytes": 24001,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9897959183673469,
+        "control": 0.5025510204081632,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=303",
+      "verified_utc": "2026-10-26T20:06:19.412025+00:00"
+    },
+    "16": {
+      "sha256": "3146cd364eb1bc414521dd2dc98884399339a095b3e7b6f458d7311e1f096bbf",
+      "bytes": 85599592,
+      "etag": "\"b364d485695b905eb7ac902b0f90dee0\"",
+      "seconds": 2139.402456,
+      "bitrate": 320000,
+      "timing_sha256": "2fbfba18eb3b110ee66d7717e317829344eafabccff06361c29c4e8831fe3e9b",
+      "timing_bytes": 31839,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.5964566929133859,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=303",
+      "verified_utc": "2026-10-26T20:06:29.718291+00:00"
+    },
+    "17": {
+      "sha256": "3d9260b3b7781b42a45f558b9ec5f358a5a1c6109e3e4150677908a1ba9091fd",
+      "bytes": 80607082,
+      "etag": "\"a1336a586c4492d8617bd6cb0bac3e0c\"",
+      "seconds": 2014.589378,
+      "bitrate": 320000,
+      "timing_sha256": "ba8832192fdb44218776ab6a373b0e22776403822c48d4055ba0e0a637c564fa",
+      "timing_bytes": 27976,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.5204545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=303",
+      "verified_utc": "2026-10-26T20:06:40.754195+00:00"
+    },
+    "18": {
+      "sha256": "a287cecfccf422153f8b8ce12562b00aff767f6c46fd2bb0922e5565b2125907",
+      "bytes": 35415791,
+      "etag": "\"c034e898880219b5df4e477871f3b112\"",
+      "seconds": 1769.613056,
+      "bitrate": 160000,
+      "timing_sha256": "3598167d179baaa87d8135f554cac82268bf5d62c152e008d3a2f3f07a993ecb",
+      "timing_bytes": 27529,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.7706422018348624,
+        "control": 0.14220183486238533,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=303",
+      "verified_utc": "2026-10-26T20:06:47.322896+00:00"
+    },
+    "19": {
+      "sha256": "19d314119b62aceace22aa1497a309eb30ca6e4a3af2d2aacfebfc343dc50f04",
+      "bytes": 17065390,
+      "etag": "\"11db23d644a74eac1183d1dd83b4b15c\"",
+      "seconds": 1065.116689,
+      "bitrate": 128000,
+      "timing_sha256": "e926a198a973b5c3330e01e226b81a097826e2d2a8a8e65602a3cd63a80946f7",
+      "timing_bytes": 24414,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.979381443298969,
+        "control": 0.5283505154639175,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=303",
+      "verified_utc": "2026-10-26T20:06:51.732738+00:00"
+    },
+    "20": {
+      "sha256": "53674676032fc2a77b72e6d83602c6535c38b5b93265a8f11292da3039608594",
+      "bytes": 25609688,
+      "etag": "\"f249796d50d0b19f94d0a12d861744e5\"",
+      "seconds": 1599.137938,
+      "bitrate": 128000,
+      "timing_sha256": "15a360141668859a1bba38dc53a9343474c99567f03926cf0ebe19bb0ecad9f5",
+      "timing_bytes": 33308,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.8805970149253731,
+        "control": 0.372040175064527,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=303",
+      "verified_utc": "2026-10-26T20:06:57.624269+00:00"
+    },
+    "21": {
+      "sha256": "dec719563babb37406ad6f67bbc20263672b5e578060f5429ad298320275b8ed",
+      "bytes": 57752064,
+      "etag": "\"8a347793ca02f941c005d099c74bf99d\"",
+      "seconds": 1443.213056,
+      "bitrate": 320000,
+      "timing_sha256": "8f3b0502982ebb01d9a786b4a5745a6c0dc2edf2fe74746ce9c99f5f8307f067",
+      "timing_bytes": 27808,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.5608108108108109,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=303",
+      "verified_utc": "2026-10-26T20:07:05.846898+00:00"
+    },
+    "22": {
+      "sha256": "f380b7505980938996909f2d7f05c98c318224be687964c5c760f2f9e2c40bb4",
+      "bytes": 22562818,
+      "etag": "\"c5a6ebe44f357ada4f8f51a6c83bb96c\"",
+      "seconds": 1408.705256,
+      "bitrate": 128000,
+      "timing_sha256": "8454e75eb437cd4fcc8bc1ad9e45c791befc232a90e930c330131a73523b494e",
+      "timing_bytes": 19463,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.922077922077922,
+        "control": 0.3474025974025974,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=303",
+      "verified_utc": "2026-10-26T20:07:10.329126+00:00"
+    },
+    "23": {
+      "sha256": "5937939e55aea54a8baeded59821b61bef2d0f1b4f0eb9443aae30d6286b4386",
+      "bytes": 21307398,
+      "etag": "\"8884b67c9684dd48ddd2221f0b5c7c77\"",
+      "seconds": 1330.233438,
+      "bitrate": 128000,
+      "timing_sha256": "0313a4a940c1cae2fc7f30b6715b12e638285b3468c3325e3e6ef63d5f3cc7c8",
+      "timing_bytes": 28816,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.5384615384615384,
+        "control": 0.2639257294429708,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=303",
+      "verified_utc": "2026-10-26T20:07:14.804916+00:00"
+    },
+    "24": {
+      "sha256": "1d976953109b4defdc9a89205479901f0780bc8f7b4c87723690e2cd1a606fba",
+      "bytes": 59494112,
+      "etag": "\"70d74890e2a3f8f36e2385728d8004d7\"",
+      "seconds": 1486.759178,
+      "bitrate": 320000,
+      "timing_sha256": "269027495ec9f4eb970e3c3b350a1c2f3c206ebaec851551901a88e966ae933d",
+      "timing_bytes": 15987,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.5714285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=303",
+      "verified_utc": "2026-10-26T20:07:24.139128+00:00"
+    },
+    "25": {
+      "sha256": "9e6f38bfb5264f83bf7363db96a6b272605ea55ac8b31088fd0e0ff46c38aa5f",
+      "bytes": 17508827,
+      "etag": "\"3fddfc7c5348e05fe120537b2ae8b416\"",
+      "seconds": 1092.832625,
+      "bitrate": 128000,
+      "timing_sha256": "8d3e3f1346c82be07eed67fd5f061debc91e3f0a8976fb2c64f42d72ae696a8d",
+      "timing_bytes": 19238,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.5921052631578947,
+        "control": 0.11513157894736842,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=303",
+      "verified_utc": "2026-10-26T20:07:28.031606+00:00"
+    },
+    "26": {
+      "sha256": "c5a65dd75eb043f950dc7204367851059131aea481fba6cbc78a919ac3a3e091",
+      "bytes": 25997611,
+      "etag": "\"da164c0d221377805888c4cce13aa2f2\"",
+      "seconds": 1623.379567,
+      "bitrate": 128000,
+      "timing_sha256": "6fe913cd88a0d608ad41fd770cfab2c6fc0c0fffd992369ed2f827685d66f70c",
+      "timing_bytes": 54490,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.3672566371681416,
+        "control": 0.1836283185840708,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=303",
+      "verified_utc": "2026-10-26T20:07:33.518818+00:00"
+    },
+    "27": {
+      "sha256": "49f29611051e0bb4c24e4c30b1ca8fdae3009afb4ecd47cbc2e24aaed4615ff7",
+      "bytes": 24601165,
+      "etag": "\"0cc34c2d777cb544961b7ff6c2ef9cf2\"",
+      "seconds": 1536.104438,
+      "bitrate": 128000,
+      "timing_sha256": "80eaf358cbe21b7de7c9496e4b4412bd37f3c1bfcfcb5e0f9e764e31e8de5e49",
+      "timing_bytes": 23304,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9021739130434783,
+        "control": 0.3016304347826087,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=303",
+      "verified_utc": "2026-10-26T20:07:38.462599+00:00"
+    },
+    "28": {
+      "sha256": "320bce69fb0bd15819a6b640a860f04f640e0983a16f10ac1c38f6c73b0838bd",
+      "bytes": 64551207,
+      "etag": "\"03c7d51de029e00eb56d1136e60c614f\"",
+      "seconds": 1613.191825,
+      "bitrate": 320000,
+      "timing_sha256": "6094c10a3792f1e49dba2173cd8c5b603ec1c8afa95537594f292efb1d5515d0",
+      "timing_bytes": 21987,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6379310344827587,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=303",
+      "verified_utc": "2026-10-26T20:07:46.428491+00:00"
+    },
+    "29": {
+      "sha256": "865fb5d94ecc4a5300e2ea0ee29c91d17dcdc84f9f924197553559a4121f2012",
+      "bytes": 46597778,
+      "etag": "\"50efbb816dc6e7e4df744e8a287557cd\"",
+      "seconds": 1164.3559,
+      "bitrate": 320000,
+      "timing_sha256": "e6cd80fc0d9909c66c23e2512dfce29d27169b6ba5fa378ea1d55029b91ca9b5",
+      "timing_bytes": 17101,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.5992647058823529,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=303",
+      "verified_utc": "2026-10-26T20:07:52.668708+00:00"
+    },
+    "30": {
+      "sha256": "bee8fda0e6d7c87b00b9aa2f1845b909862f561f266e1708e68254ed14a1be0b",
+      "bytes": 37793422,
+      "etag": "\"7e10e07bab2c3b4f560cd81f547e122e\"",
+      "seconds": 944.248156,
+      "bitrate": 320000,
+      "timing_sha256": "df40a5aefbcd2e396ebb6f43c0e58f18659164118e465acd6ef6af37f8290538",
+      "timing_bytes": 14817,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.652542372881356,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=303",
+      "verified_utc": "2026-10-26T20:07:58.479552+00:00"
+    },
+    "31": {
+      "sha256": "4a4363f608f61843d506fe35f2391663e3e28da89014a3480f4bbeccc35d2673",
+      "bytes": 9760722,
+      "etag": "\"543eda16ac1fcd50ca74af54bc861da9\"",
+      "seconds": 608.574689,
+      "bitrate": 128000,
+      "timing_sha256": "f0186d1e05197675d271eed2d91796f48316e0f8dd466c2e2226a319aaf6e0f1",
+      "timing_bytes": 8472,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.7272727272727273,
+        "control": 0.11505681818181818,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=303",
+      "verified_utc": "2026-10-26T20:08:01.209691+00:00"
+    },
+    "32": {
+      "sha256": "4a54668d6161cf64a67b3aa42d09788998304a45ae32da12b36ba9b184308ed9",
+      "bytes": 7640847,
+      "etag": "\"272067d21f3e814b4c951fabc80dbc25\"",
+      "seconds": 476.081625,
+      "bitrate": 128000,
+      "timing_sha256": "081219f2e311ea5cc766be0dc687bb570704d9dccc3698b78c5070154886f5de",
+      "timing_bytes": 7320,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.3017241379310345,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=303",
+      "verified_utc": "2026-10-26T20:08:03.709973+00:00"
+    },
+    "33": {
+      "sha256": "df0488ce2580500d227508670ff74b1a399f0c8dfd42f9c5937c0e35280af2ee",
+      "bytes": 24017289,
+      "etag": "\"4672db36f5f8e07b3453126867ae5ec0\"",
+      "seconds": 1499.611378,
+      "bitrate": 128000,
+      "timing_sha256": "1fc9161704478bc4ead202f4b9b06423c30504a18b4b684d6e9c41d151d9b8c0",
+      "timing_bytes": 18267,
+      "timing_rejected": "Last timing does not fit recording length: gap=59.591s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=303",
+      "verified_utc": "2026-10-26T20:08:09.721140+00:00"
+    },
+    "34": {
+      "sha256": "e56c172b9b94066fa05a75ffe957bd23b122d877e192dec0e74c1085a9dadb2e",
+      "bytes": 15687794,
+      "etag": "\"f9c366dffbf4efc0c877957c6de5951e\"",
+      "seconds": 979.017125,
+      "bitrate": 128000,
+      "timing_sha256": "b365c337d2bee88aa42202ac01499106d8beebcb36e29fa6b28d36051e70ba07",
+      "timing_bytes": 13392,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.2169811320754717,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=303",
+      "verified_utc": "2026-10-26T20:08:15.665322+00:00"
+    },
+    "35": {
+      "sha256": "9eddf132da05ba171fb350764666212b00046a2931f16b89b3e4b73d77c0be33",
+      "bytes": 20021275,
+      "etag": "\"730b293663eacff132ff9d386ed05005\"",
+      "seconds": 999.889,
+      "bitrate": 160000,
+      "timing_sha256": "6421476dba3464078e6d197b059f3c284cbb56f5b2ad211c6667dd7cd76ae545",
+      "timing_bytes": 11083,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6079545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=303",
+      "verified_utc": "2026-10-26T20:08:19.507091+00:00"
+    },
+    "36": {
+      "sha256": "c3792c2d96d122c4adc3a2f643d10414e757b023a40f459fa370e5d17f711663",
+      "bytes": 14966817,
+      "etag": "\"2b42f7118b7ec5f985ae4e256a48a46c\"",
+      "seconds": 933.955878,
+      "bitrate": 128000,
+      "timing_sha256": "f11444f8f1494180af8ebb08b6b4d7d7b46fd6441e30c5e777b643f3cb8f74d6",
+      "timing_bytes": 20597,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 1.0,
+        "control": 0.6829268292682927,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=303",
+      "verified_utc": "2026-10-26T20:08:22.433766+00:00"
+    },
+    "37": {
+      "sha256": "fa0a754390576c7be6c10363ac752d89100c8ba491b76fce304f86b4b39529e3",
+      "bytes": 19732833,
+      "etag": "\"6186bffc825f989dc36d1e9d32d53e6f\"",
+      "seconds": 1231.830189,
+      "bitrate": 128000,
+      "timing_sha256": "096e32a26e43cb431fd41d3a88c8f97c9d5ccfef0f922a812832ff135b0854dd",
+      "timing_bytes": 43051,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.6574585635359116,
+        "control": 0.3425414364640884,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=303",
+      "verified_utc": "2026-10-26T20:08:26.236669+00:00"
+    },
+    "38": {
+      "sha256": "89b5c53ba36b4a0521d3a80e17694665d104cbc12b9317a2dfb2f7b538413e65",
+      "bytes": 38059863,
+      "etag": "\"6e116bdca398251ea00989a2a3bdb0fd\"",
+      "seconds": 950.909378,
+      "bitrate": 320000,
+      "timing_sha256": "d548640c3406dae1dd68c23e0ba0d703dd3bc8c3a891525166831365e7ea9214",
+      "timing_bytes": 21354,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.5201149425287357,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=303",
+      "verified_utc": "2026-10-26T20:08:31.396637+00:00"
+    },
+    "39": {
+      "sha256": "69a4548fc90d11bfc6af58d7288f9ffd99dff4a01ca300280d928db328ae3355",
+      "bytes": 53605900,
+      "etag": "\"026659ed04ac9bb8220417a59204a52c\"",
+      "seconds": 1339.559178,
+      "bitrate": 320000,
+      "timing_sha256": "790ac127657b6c92ad55db140b58d80748fcdd6291fd7bbbf9048dcaed6bcb58",
+      "timing_bytes": 18581,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.6182432432432432,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=303",
+      "verified_utc": "2026-10-26T20:08:38.061913+00:00"
+    },
+    "40": {
+      "sha256": "2aa4c93796ad0fcd70672c78f28cc0750689287f48c10e327291ffc385a21473",
+      "bytes": 17877493,
+      "etag": "\"2f62c9485aed7ee8150ff0ce067d4b5a\"",
+      "seconds": 1487.830167,
+      "bitrate": 96000,
+      "timing_sha256": "604c19217cccf7e824d9c6138cb2b0e812596ff70caf8485b29ccf713b863650",
+      "timing_bytes": 21501,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9642857142857143,
+        "control": 0.18154761904761904,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=303",
+      "verified_utc": "2026-10-26T20:08:41.821989+00:00"
+    },
+    "41": {
+      "sha256": "39eee9c950d33e53e379568a8b43b6033701e72ea9a343e0f8c7c264099cc7dc",
+      "bytes": 35713038,
+      "etag": "\"2541c8160006553e517f93acff05577a\"",
+      "seconds": 892.238356,
+      "bitrate": 320000,
+      "timing_sha256": "8c7f7c0fb4bb4c5ce485fd082cd64b9debaaf0a9910a17dd857e51446acc420c",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6256349782293178,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=303",
+      "verified_utc": "2026-10-26T20:08:46.720911+00:00"
+    },
+    "42": {
+      "sha256": "9de82e828c4fdf25ffc044823784c6b1460aab16a7875032c45b9f354bffa992",
+      "bytes": 41563456,
+      "etag": "\"cbc4184399fd16daa622341eb51d232e\"",
+      "seconds": 1038.497956,
+      "bitrate": 320000,
+      "timing_sha256": "267ea1443ac402e69ddeb6a833b52573aaf6530c273db57bb0f6a9dd8b53e2a2",
+      "timing_bytes": 13228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.4903846153846154,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=303",
+      "verified_utc": "2026-10-26T20:08:52.196483+00:00"
+    },
+    "43": {
+      "sha256": "3873478656c53f666f01f14a76bf85186de46a377db7ee5611c2c51756fe9e8f",
+      "bytes": 42680423,
+      "etag": "\"9af8bca4ec996e3066497ab1df97caf6\"",
+      "seconds": 1066.422856,
+      "bitrate": 320000,
+      "timing_sha256": "88b45ac4029599148e2acd04d1384c517e2bfcd1f19c83defe93083346042e46",
+      "timing_bytes": 22248,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.5639041274817137,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=303",
+      "verified_utc": "2026-10-26T20:08:57.933791+00:00"
+    },
+    "44": {
+      "sha256": "c75d2939770ddaee21b2fe0cb2522df6ed49492cf81a68b52ef298a3a07cc987",
+      "bytes": 19413670,
+      "etag": "\"b8e63cb271afae5b023db201b4e33655\"",
+      "seconds": 484.754278,
+      "bitrate": 320000,
+      "timing_sha256": "48ce1dc8d2c1a5ea933bb0a592a74bf3d09e8fe730c830547521f6a5869d3044",
+      "timing_bytes": 14241,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.6293103448275862,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=303",
+      "verified_utc": "2026-10-26T20:09:00.974066+00:00"
+    },
+    "45": {
+      "sha256": "9c0b12dcb25d3655bef526b142b72c36ad2392f32067a5df965e388151326715",
+      "bytes": 23662232,
+      "etag": "\"ed13ee00ef3b59ebb5782f7344f32c18\"",
+      "seconds": 590.968156,
+      "bitrate": 320000,
+      "timing_sha256": "58c9fe259e3efb81bf9e134f0a93958a4ed9be73f3defe74c204f1f557cf91e9",
+      "timing_bytes": 9132,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.6736111111111112,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=303",
+      "verified_utc": "2026-10-26T20:09:04.545992+00:00"
+    },
+    "46": {
+      "sha256": "602e24e38ff2d93465385b61dd7cbd920ef126b75c8f039979ba84b2aecd9e1d",
+      "bytes": 33210516,
+      "etag": "\"ed29e2850ea26e0b2eda2b7a3d89e214\"",
+      "seconds": 829.6751,
+      "bitrate": 320000,
+      "timing_sha256": "dd97283c1a11201099a4a212ba9b9c50046027b31be1173aa6f540e8c314fc85",
+      "timing_bytes": 8686,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.5367647058823529,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=303",
+      "verified_utc": "2026-10-26T20:09:09.139504+00:00"
+    },
+    "47": {
+      "sha256": "a4f747f195052a7db502779af5c338218e0bbd50948f91ababf6b150294b1ec3",
+      "bytes": 25254644,
+      "etag": "\"7d418cad2e1bf9af4ef6769a9c428c03\"",
+      "seconds": 630.778778,
+      "bitrate": 320000,
+      "timing_sha256": "5bec5468166c4427e50ecfa0da53d4afb0a48f222a2ef9f51234d2ff6deef5a3",
+      "timing_bytes": 9534,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.6148648648648649,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=303",
+      "verified_utc": "2026-10-26T20:09:12.801022+00:00"
+    },
+    "48": {
+      "sha256": "95c4d101124c4ae55b425b290086e591d352b5a7c372ca8cefdff77562bd23af",
+      "bytes": 26427059,
+      "etag": "\"0ed5c7e568dd634b620be48523e7bb4c\"",
+      "seconds": 660.088156,
+      "bitrate": 320000,
+      "timing_sha256": "9b17784ce89affd9acedfe5154002180ed2c5ea155930a2ee28c845b12cc4d38",
+      "timing_bytes": 7253,
+      "timing_rejected": "Last timing does not fit recording length: gap=35.848s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=303",
+      "verified_utc": "2026-10-26T20:09:16.581810+00:00"
+    },
+    "49": {
+      "sha256": "bacb184697b7e34ae31a30100c4bf6f0df12270e55b4fc1b869d7a3421981a3a",
+      "bytes": 16483783,
+      "etag": "\"4925358bc2b250af6aacba2001319557\"",
+      "seconds": 411.506925,
+      "bitrate": 320000,
+      "timing_sha256": "eb7d622e809cc866a74d5ebb223baed15d62de88d83f1910d7eefc0a2be08731",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7058823529411765,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=303",
+      "verified_utc": "2026-10-26T20:09:19.331277+00:00"
+    },
+    "50": {
+      "sha256": "4fee03e05509beb49bcbae2d8ba0ebdb42edc357f6ddfb9981b54c24ee22b39b",
+      "bytes": 8891015,
+      "etag": "\"221d823e867f0f92a505fc2bdbbd2d26\"",
+      "seconds": 443.376356,
+      "bitrate": 160000,
+      "timing_sha256": "0e312f76a9c71e9945d34a88271f3d65aa8f0f65d8f47be2687df050863f4f9b",
+      "timing_bytes": 11009,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.7727272727272727,
+        "control": 0.1477272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=303",
+      "verified_utc": "2026-10-26T20:09:21.566168+00:00"
+    },
+    "51": {
+      "sha256": "521400a792b48eda2fb681a7c316e5a292bdbcd419441a3bdd126c1a29fba36c",
+      "bytes": 20710407,
+      "etag": "\"619ab95f952f4a83d1ddcf8a6271aa2c\"",
+      "seconds": 517.172225,
+      "bitrate": 320000,
+      "timing_sha256": "47227b06437ef2205fca32c3af4b2d250eb6a2d1dafc14ede45433a27222d27a",
+      "timing_bytes": 14178,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6355932203389831,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=303",
+      "verified_utc": "2026-10-26T20:09:24.753864+00:00"
+    },
+    "52": {
+      "sha256": "c4e9e2767da5e6ae536cff4dc33ed679c3dbfa0adefa43da0da7e94f59d6ae70",
+      "bytes": 16957110,
+      "etag": "\"01097856daa927a2201bc38fa6932761\"",
+      "seconds": 423.3404,
+      "bitrate": 320000,
+      "timing_sha256": "6ccb7a626cae2191fa98a33afda8178da1c1d8b415bc862e93dd1591c12a9413",
+      "timing_bytes": 11771,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.6653368794326241,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=303",
+      "verified_utc": "2026-10-26T20:09:27.577951+00:00"
+    },
+    "53": {
+      "sha256": "32940aaca3878d32a08259c1c178a9feed236f74986156b5af1add99ed9a8412",
+      "bytes": 17398057,
+      "etag": "\"b16e5499fc395c9688ff3fbe4bfdf791\"",
+      "seconds": 434.364078,
+      "bitrate": 320000,
+      "timing_sha256": "6b7f6dae928a04d466bb5e4f52dc26f347eaa6cf22d1bc3aa52536ad4854ef1b",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.9672131147540983,
+        "control": 0.680327868852459,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=303",
+      "verified_utc": "2026-10-26T20:09:30.480130+00:00"
+    },
+    "54": {
+      "sha256": "7e9ca35c2aa97fcc318faf4972d6603f9933d7a3bd6b6700ec67bc16b8aabf20",
+      "bytes": 17267482,
+      "etag": "\"eda70c866a8e7570fb9ec6ca9dd40d31\"",
+      "seconds": 431.098778,
+      "bitrate": 320000,
+      "timing_sha256": "f611afc785411aa96a6fc82e3ec179981cf51721b80226ebd535612cf6e24bf0",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=303",
+      "verified_utc": "2026-10-26T20:09:33.363281+00:00"
+    },
+    "55": {
+      "sha256": "594a21875e93ff88af4e672542721e94105a885b706108cdb544149f33538fb7",
+      "bytes": 22696784,
+      "etag": "\"6eef80bbe7678bb2ccd256aae4759cab\"",
+      "seconds": 566.831,
+      "bitrate": 320000,
+      "timing_sha256": "39f6dfb244b1da47b73baee7c94fd27d2de6b4bdfc3f84000b918ddbccc7e62b",
+      "timing_bytes": 18285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.5876623376623377,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=303",
+      "verified_utc": "2026-10-26T20:09:43.352165+00:00"
+    },
+    "56": {
+      "sha256": "9ccf09c70dd59d408520a9b2562df84ea5ba14169a8c427d4e9d949de7f06a12",
+      "bytes": 7555580,
+      "etag": "\"e7c820201dd5506c92366e68047c3685\"",
+      "seconds": 470.752625,
+      "bitrate": 128000,
+      "timing_sha256": "74024b9d079efc3d2cc28630f6f4d9307e5e1520a1358079bf4c6ccc744d629f",
+      "timing_bytes": 22470,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8105263157894737,
+        "control": 0.6246640537513998,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=303",
+      "verified_utc": "2026-10-26T20:09:45.419966+00:00"
+    },
+    "57": {
+      "sha256": "4da40999295ce92a99e7e6a0f710ccc0121c105d77185fe1e8a28e9871e8bfac",
+      "bytes": 11277084,
+      "etag": "\"51ee31eb44c0eb111af3c8322058d25f\"",
+      "seconds": 703.346938,
+      "bitrate": 128000,
+      "timing_sha256": "1fd7111357102f9c89a982a2f815985fa2bfb290385a22934a4e9d1efa786bbe",
+      "timing_bytes": 7264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.35714285714285715,
+        "control": 0.1607142857142857,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=303",
+      "verified_utc": "2026-10-26T20:09:47.958819+00:00"
+    },
+    "58": {
+      "sha256": "86d593460963d88c3824221aa3c260b537944a44f7963a1e62002357c247db44",
+      "bytes": 9309350,
+      "etag": "\"1f428029b62fd02ef23695d88a2e4621\"",
+      "seconds": 580.362438,
+      "bitrate": 128000,
+      "timing_sha256": "2d956ea298a192e29683d1f263045bcd6afb14bf6bc5576c78e1130b02b8f239",
+      "timing_bytes": 5590,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.19047619047619047,
+        "control": 0.19047619047619047,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=303",
+      "verified_utc": "2026-10-26T20:09:50.091711+00:00"
+    },
+    "59": {
+      "sha256": "5e52e7e25319a3d6117dbd1e845e421ea92dd0762c253fe258cc1a3715d4e844",
+      "bytes": 20333217,
+      "etag": "\"eb8a063b51ae20974732ba2c19d1ad9a\"",
+      "seconds": 507.742025,
+      "bitrate": 320000,
+      "timing_sha256": "c3bd218bb13b636aeac22591d3dbf183a816ea3dc2b0631a05660e3e7b9c563e",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.5978260869565217,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=303",
+      "verified_utc": "2026-10-26T20:09:53.281117+00:00"
+    },
+    "60": {
+      "sha256": "1dc1f3a7e77f0a938562ad56f8d0d8450f1bdcec55aa2179fb11bc3a2e6a1e21",
+      "bytes": 17199590,
+      "etag": "\"0f4adbba1addba72541db270edd21811\"",
+      "seconds": 429.4008,
+      "bitrate": 320000,
+      "timing_sha256": "92dfd797393437a13c346b89da2bf47f1f1da981cb7eac8dcf544089a40558d3",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.5416666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=303",
+      "verified_utc": "2026-10-26T20:09:56.130394+00:00"
+    },
+    "61": {
+      "sha256": "abf22e7f9f1d1532a8e951413f5066f213b4e2a66297bd5411b9d06f8a00f63a",
+      "bytes": 10000212,
+      "etag": "\"4c3e8807ec97d3d267a3e4fc9022cf74\"",
+      "seconds": 249.417125,
+      "bitrate": 320000,
+      "timing_sha256": "208af20dffbbf4007e0edb990fd8c99c482a761d5b6a02b8334186339bbfbbc4",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.6153846153846154,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=303",
+      "verified_utc": "2026-10-26T20:09:58.194699+00:00"
+    },
+    "62": {
+      "sha256": "57b315af58dfdfafec63d2338a7e2b8e73ef108eaff3d2233e1b271011c4c820",
+      "bytes": 8209263,
+      "etag": "\"9f64f1abff38aedbb7b29dc3dbd7a8ea\"",
+      "seconds": 204.643256,
+      "bitrate": 320000,
+      "timing_sha256": "f59a98998c77f3a3355495f142a69cc56a750cd3043a575a699953a8fd848920",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.575,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=303",
+      "verified_utc": "2026-10-26T20:10:00.106761+00:00"
+    },
+    "63": {
+      "sha256": "98958f534d64435c4022fd14324f4c410cf4a8f419f39e0db0a555c68c690d48",
+      "bytes": 6935550,
+      "etag": "\"6695240bda7204940d055a3541dd3349\"",
+      "seconds": 288.0,
+      "bitrate": 192000,
+      "timing_sha256": "64c7b019c41c6e662df7224376d71096125d6aef849a0c73e36419db6d571553",
+      "timing_bytes": 2731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.4,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=303",
+      "verified_utc": "2026-10-26T20:10:02.283291+00:00"
+    },
+    "64": {
+      "sha256": "2cd44a630e659eb3a910521bd00ba4cdd8d0ab589b7af443e4cbd78e4c4c243c",
+      "bytes": 12565458,
+      "etag": "\"f3114e71aa8326a675ccf01bbaa5b65a\"",
+      "seconds": 313.547756,
+      "bitrate": 320000,
+      "timing_sha256": "263f0314cb65646d06e9ae0d0e8f00503c6d00100fed1d076686f455fdc7ac9b",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7205882352941176,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=303",
+      "verified_utc": "2026-10-26T20:10:06.424362+00:00"
+    },
+    "65": {
+      "sha256": "97abfb51be84d0d0be3f37b2072206e2d510214832230885977d70a8f05601fe",
+      "bytes": 14282213,
+      "etag": "\"45562c636eea6843cfcc77b451382a21\"",
+      "seconds": 356.466925,
+      "bitrate": 320000,
+      "timing_sha256": "eff5ff71c8528688f32dfb8c30d3d42314acf929595331ca4c395f0dd069f9d5",
+      "timing_bytes": 2990,
+      "timing_rejected": "Last timing does not fit recording length: gap=30.707s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=303",
+      "verified_utc": "2026-10-26T20:10:09.277942+00:00"
+    },
+    "66": {
+      "sha256": "3bc2bfd8f9cfa73392edae05c99b0c14a530ff392b7dbc4856e4d714f679ec01",
+      "bytes": 12574857,
+      "etag": "\"191bd34bfca3648b15252b1c6c2fff51\"",
+      "seconds": 313.782856,
+      "bitrate": 320000,
+      "timing_sha256": "dea41e86a9575b10b6828131c34bf57959910dddb447400197defb919c7ff27e",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5227272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=303",
+      "verified_utc": "2026-10-26T20:10:11.891127+00:00"
+    },
+    "67": {
+      "sha256": "c846363f5ec8f09e4d73d0ef2566b44eb9f1061555078e4b4434819f9e8af02b",
+      "bytes": 6187592,
+      "etag": "\"cf7eff87f09f062e54cf6692c12e9a63\"",
+      "seconds": 385.253878,
+      "bitrate": 128000,
+      "timing_sha256": "5049601a10e806a30f1177e15d8042f9a345ecd957c7e23838ed42d85df79d61",
+      "timing_bytes": 7295,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.5172413793103449,
+        "control": 0.034482758620689655,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=303",
+      "verified_utc": "2026-10-26T20:10:13.919829+00:00"
+    },
+    "68": {
+      "sha256": "2760155407e8ea5ff49b92dc76515bec449f917883a016636014648f035b8e73",
+      "bytes": 15826566,
+      "etag": "\"9fe5bc09a51ce5a4f04dd56b0770e0d1\"",
+      "seconds": 395.0759,
+      "bitrate": 320000,
+      "timing_sha256": "9d1ae092f13960dbfb8bc74635fab921b4813b16031edef8896b06e6b51c0c75",
+      "timing_bytes": 12271,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9411764705882353,
+        "control": 0.6617647058823529,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=303",
+      "verified_utc": "2026-10-26T20:10:16.868987+00:00"
+    },
+    "69": {
+      "sha256": "6495526c831521861138d187a4d34c461fe5bf5f499f8588de1ddd989b118d7a",
+      "bytes": 14023083,
+      "etag": "\"881eef79fd8d3abed490bfe8fe36c1da\"",
+      "seconds": 349.988556,
+      "bitrate": 320000,
+      "timing_sha256": "7b50d6b46a5ce3e00b3fbd6892a4a73a29ded640d8e97b9f18ba60363e643417",
+      "timing_bytes": 12078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.6519607843137255,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=303",
+      "verified_utc": "2026-10-26T20:10:19.804314+00:00"
+    },
+    "70": {
+      "sha256": "2473c8ab18ee7098155f660c6b2d4bf61adc828462a55c4c01d575971eb7b664",
+      "bytes": 11032591,
+      "etag": "\"af3ce833035e7092868411b31c6a00d4\"",
+      "seconds": 275.2261,
+      "bitrate": 320000,
+      "timing_sha256": "c277c433861d510a3776430e61b158676780fa4474d67f45298d90eeaeb204c3",
+      "timing_bytes": 10303,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9767441860465116,
+        "control": 0.6337209302325582,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=303",
+      "verified_utc": "2026-10-26T20:10:23.098331+00:00"
+    },
+    "71": {
+      "sha256": "5f94892384c01c0938c3917e7af19cd4f9903f77a4462ec2af0cf4075a12cc93",
+      "bytes": 5306001,
+      "etag": "\"440f6da1efed24e547954bf77dde0cf8\"",
+      "seconds": 264.1241,
+      "bitrate": 160000,
+      "timing_sha256": "153775c073a687ed16021ff8236ab0f28d9b90f4b9e817adee702e04ddac9fc8",
+      "timing_bytes": 6824,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9629629629629629,
+        "control": 0.4537037037037037,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=303",
+      "verified_utc": "2026-10-26T20:10:26.219063+00:00"
+    },
+    "72": {
+      "sha256": "5d5a25a3ef3e2836e17fddac271cd97173e10de3cddbabc8d9bdd1d0faee74a0",
+      "bytes": 12330336,
+      "etag": "\"14f94d12a5c9050edf5a6614d7e8807d\"",
+      "seconds": 307.6702,
+      "bitrate": 320000,
+      "timing_sha256": "7b07956290b09589cacb4b30025717763e097e81d4fdb7e70b2afa561740bfb7",
+      "timing_bytes": 7093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5740740740740741,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=303",
+      "verified_utc": "2026-10-26T20:10:31.693556+00:00"
+    },
+    "73": {
+      "sha256": "be19dde7870a3e769444ffbf8345cb8209e40dea2f037742639ee76817958b69",
+      "bytes": 9588552,
+      "etag": "\"46c3795172554d364454ce006f22aa2d\"",
+      "seconds": 239.1249,
+      "bitrate": 320000,
+      "timing_sha256": "8e892fdc67bbfe02d69f0364bf6815dd0197d7d54fdb38bce320091c4a071125",
+      "timing_bytes": 4760,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.5921052631578947,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=303",
+      "verified_utc": "2026-10-26T20:10:34.555137+00:00"
+    },
+    "74": {
+      "sha256": "636ef2af6a714e6a703b641720c05df4039a9d7d8ae36050863bff4cb0795b3b",
+      "bytes": 12348119,
+      "etag": "\"fb537e533bf58f138599c045ed0086b5\"",
+      "seconds": 308.114278,
+      "bitrate": 320000,
+      "timing_sha256": "b1c89f4d891ca54e47216ae713e81e3eb8855311ede180ecbb3df2eaa809edd6",
+      "timing_bytes": 12723,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9818181818181818,
+        "control": 0.716919191919192,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=303",
+      "verified_utc": "2026-10-26T20:10:38.216402+00:00"
+    },
+    "75": {
+      "sha256": "9eccfda40ebc2538232cca41e659a5f4e9e14751730003200480debf94119468",
+      "bytes": 7874908,
+      "etag": "\"933f97903065ff77ab7e959eca517dbd\"",
+      "seconds": 196.284078,
+      "bitrate": 320000,
+      "timing_sha256": "1e3f2ef9877d54ecadefda9b5d4a07c6b29cd618f4017045a79757cc9aa1313b",
+      "timing_bytes": 9272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9230769230769231,
+        "control": 0.7243589743589743,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=303",
+      "verified_utc": "2026-10-26T20:10:41.908934+00:00"
+    },
+    "76": {
+      "sha256": "72edc8207076a1047d6a6869b7aa81032b69c054e932285c35cfd9ebddbf961f",
+      "bytes": 12588428,
+      "etag": "\"a11b3e09c478c198f365b753211664b4\"",
+      "seconds": 314.122456,
+      "bitrate": 320000,
+      "timing_sha256": "b1ff5a3c19098424c36f52245db53b09dee43625f0488e2c3664b6358f554f0c",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.6833333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=303",
+      "verified_utc": "2026-10-26T20:10:46.264884+00:00"
+    },
+    "77": {
+      "sha256": "76ec24ac1c18559326926c5309cb12b32cafe86884821514d800399033206df5",
+      "bytes": 9882160,
+      "etag": "\"dd91cc57da9a4e7d7fe9e56307230e44\"",
+      "seconds": 246.4653,
+      "bitrate": 320000,
+      "timing_sha256": "6e4855a678b4bacf05ecb38c17d4bef2216bf0a6536474f85ea7465d776762a1",
+      "timing_bytes": 11566,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.7082270408163265,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=303",
+      "verified_utc": "2026-10-26T20:10:49.783322+00:00"
+    },
+    "78": {
+      "sha256": "75c422090978650b551cdcb813d1425dfab9e49c51c9bf1250c37107093df0fa",
+      "bytes": 5689496,
+      "etag": "\"7b3b06fa42a691ee593e2c6f76c086dc\"",
+      "seconds": 283.297956,
+      "bitrate": 160000,
+      "timing_sha256": "f4d522dc054f77227b1cf6f2fe376ddf8dfdfb995707e4e3e657e2722aba16dd",
+      "timing_bytes": 9373,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.3076923076923077,
+        "control": 0.20512820512820512,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=303",
+      "verified_utc": "2026-10-26T20:10:52.415328+00:00"
+    },
+    "79": {
+      "sha256": "df5b91106206f090d4102aec4571da3be4d58034324ad8297aae098a54ae7d28",
+      "bytes": 9665867,
+      "etag": "\"8422b7d5e6ddf17cb44323d9cdd5d239\"",
+      "seconds": 241.057956,
+      "bitrate": 320000,
+      "timing_sha256": "863fac45c7381ea43c1ac639e8d0dfce18ee20ec7ec040870a4ae50782713e02",
+      "timing_bytes": 10583,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9333333333333333,
+        "control": 0.6555555555555556,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=303",
+      "verified_utc": "2026-10-26T20:10:55.872185+00:00"
+    },
+    "80": {
+      "sha256": "4fc4879865df75e8d7bab31c7c8123c12bc660baadde4e5ba2fdec9cd1b8e4c3",
+      "bytes": 7819509,
+      "etag": "\"49a611ab304ecbe90804f42e3b4f1664\"",
+      "seconds": 194.899578,
+      "bitrate": 320000,
+      "timing_sha256": "7467aed785e1f626d5c9662f78e21116927fb408ab1048a826b0963c8a550157",
+      "timing_bytes": 9576,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.8536585365853658,
+        "control": 0.6074695121951219,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=303",
+      "verified_utc": "2026-10-26T20:10:58.584696+00:00"
+    },
+    "81": {
+      "sha256": "3ee8bed0052373ee2cbd34f4734390449ba32ddd49231350b14d75b814db4319",
+      "bytes": 5705711,
+      "etag": "\"5e504b9dac8660abbdc36d22c438de68\"",
+      "seconds": 142.053878,
+      "bitrate": 320000,
+      "timing_sha256": "71659d215d0a4b0270def5ad72365b8b3190cb7a74eb624769cf11b7093178e5",
+      "timing_bytes": 6657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6388888888888888,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=303",
+      "verified_utc": "2026-10-26T20:11:00.859479+00:00"
+    },
+    "82": {
+      "sha256": "8f96cf7ca6477a234caff21fca490b3c8d94b79d9504a3da5ad6153de081698f",
+      "bytes": 4601241,
+      "etag": "\"16c390be68a9f7c7d1241e00e7b08c45\"",
+      "seconds": 114.442456,
+      "bitrate": 320000,
+      "timing_sha256": "32dd4516642b121fc3831be5b5f131b06cc7227a781e77cd8bd2acd24c9feaa9",
+      "timing_bytes": 4459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.6111111111111112,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=303",
+      "verified_utc": "2026-10-26T20:11:03.270109+00:00"
+    },
+    "83": {
+      "sha256": "cc7d2b726521ad4b7959f17e33cf6fa9a5a113fff146e3a0a569934632ed561a",
+      "bytes": 9697222,
+      "etag": "\"b22abe1fd45148e3b626229baa82f472\"",
+      "seconds": 241.841625,
+      "bitrate": 320000,
+      "timing_sha256": "936c0dd48237d6dc45b60b941f952626e239103c7fcfa3bbea216e68e93de11f",
+      "timing_bytes": 8279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9428571428571428,
+        "control": 0.6189075630252101,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=303",
+      "verified_utc": "2026-10-26T20:11:05.804450+00:00"
+    },
+    "84": {
+      "sha256": "cfb5c4a4429c6f053ce81815c829ccd89de116892dbec1511670309b4d2e5424",
+      "bytes": 5741234,
+      "etag": "\"175ba7c873c1cf9535834730866e5fcf\"",
+      "seconds": 142.942025,
+      "bitrate": 320000,
+      "timing_sha256": "53e2cc967104d86d0aabdeca8302dee7226eae9edd731c182e4de70b16b6c57c",
+      "timing_bytes": 5759,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.7291666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=303",
+      "verified_utc": "2026-10-26T20:11:07.738491+00:00"
+    },
+    "85": {
+      "sha256": "ce378388c35402ce0df67e0fa698d88e1213c9432e5c0e6f8e53da364a6b0610",
+      "bytes": 5560453,
+      "etag": "\"aba2f3e5777577f10e2db3f208107894\"",
+      "seconds": 138.422856,
+      "bitrate": 320000,
+      "timing_sha256": "74e50f7b746086ac7dad0bc40ec3f2df7d09d4abd6b974ce4cd8afbe44a4e3ba",
+      "timing_bytes": 5169,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.46964285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=303",
+      "verified_utc": "2026-10-26T20:11:09.625418+00:00"
+    },
+    "86": {
+      "sha256": "fa16b051a8cb65bb6135a0925f0e86c20d6f22de00f7371780a9e8233ca6e752",
+      "bytes": 3426772,
+      "etag": "\"b2a01a1f247a2fde721edb3799521148\"",
+      "seconds": 85.0808,
+      "bitrate": 320000,
+      "timing_sha256": "080a41e4f5876d1831d391aeec22ce3b5988b129e34ffce26454156fd2032240",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.875,
+        "control": 0.6375,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=303",
+      "verified_utc": "2026-10-26T20:11:12.141027+00:00"
+    },
+    "87": {
+      "sha256": "0cfe6e4071c46574845f6bcfd558b9d3bc2fd5bb7c5c77703961ce7b5b2b4c11",
+      "bytes": 1976451,
+      "etag": "\"04db9b2260787bd8efe39743bd7f6a7d\"",
+      "seconds": 97.6457,
+      "bitrate": 160000,
+      "timing_sha256": "1351e0098271aaf64769fefeca2d0bd5efa50cb1269357a959fe50d0bbf246a8",
+      "timing_bytes": 4231,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.701797385620915,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=303",
+      "verified_utc": "2026-10-26T20:11:13.975996+00:00"
+    },
+    "88": {
+      "sha256": "06a8e81a2718d52747fb7897e00d4eb24486ceecc8f09f57acdd5f35775904e3",
+      "bytes": 2567873,
+      "etag": "\"d42ce3d1f45e112697596eb8dcad4f3b\"",
+      "seconds": 127.216356,
+      "bitrate": 160000,
+      "timing_sha256": "b2a9c1aaf3908490b72032a7098746a6c127384d1d655482f05f3393618f3cef",
+      "timing_bytes": 5955,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.36,
+        "control": 0.18291666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=303",
+      "verified_utc": "2026-10-26T20:11:16.308356+00:00"
+    },
+    "89": {
+      "sha256": "6da0e78d71b4e83a5149513cbb6b65e46339e3f59c42aa29f545b857b1a40deb",
+      "bytes": 7438126,
+      "etag": "\"078241ddf65d76c63e44d5391d7cdb13\"",
+      "seconds": 185.3649,
+      "bitrate": 320000,
+      "timing_sha256": "c735bbbebc39f3cbd7ce0550dd299786f0f5af6c48644cc389630f2def886001",
+      "timing_bytes": 7039,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.7814039408866995,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=303",
+      "verified_utc": "2026-10-26T20:11:19.234611+00:00"
+    },
+    "90": {
+      "sha256": "7ab6ea13b4e12c9f1cc34dae46af2cead7677563e5e61a2ba9c697f74298b74c",
+      "bytes": 4127890,
+      "etag": "\"b78813f828921b65eb89e9929505f542\"",
+      "seconds": 102.608978,
+      "bitrate": 320000,
+      "timing_sha256": "173ad570f512bedb19b61fe0291d4cfc68bbd16f8d0765789efd8ba44af2ebf2",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.5789473684210527,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=303",
+      "verified_utc": "2026-10-26T20:11:21.450307+00:00"
+    },
+    "91": {
+      "sha256": "7e7838979f0ec9bb553c006449c13903db28f8d1684c880f2a62e96e7e3dc93a",
+      "bytes": 1094656,
+      "etag": "\"fc4e8d5ab6125d166863e4afa35de585\"",
+      "seconds": 89.260422,
+      "bitrate": 96000,
+      "timing_sha256": "0d8f63cb99c1c2bccceb8a49c13e0f17e2c4a1078936bf6b2db9ed25d019d897",
+      "timing_bytes": 3459,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.9285714285714286,
+        "control": 0.5728021978021978,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=303",
+      "verified_utc": "2026-10-26T20:11:23.558617+00:00"
+    },
+    "92": {
+      "sha256": "2c5b63f940fad2020b34268cd085868675357bd2f51e6ea1003f7fd0122232eb",
+      "bytes": 3961751,
+      "etag": "\"56245b8ccaa7cfa5d49b258088527818\"",
+      "seconds": 98.4555,
+      "bitrate": 320000,
+      "timing_sha256": "d54c2d4ff3959e874960ad3cf998b36da1abb12d0781226ad5dc47664fecee01",
+      "timing_bytes": 4702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.95,
+        "control": 0.6684210526315789,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=303",
+      "verified_utc": "2026-10-26T20:11:26.415709+00:00"
+    },
+    "93": {
+      "sha256": "f10acafa7d1f9a3cc9419a6f3f01ef0c8bc3996e01fddcebe6ae0c728d504bc1",
+      "bytes": 2515616,
+      "etag": "\"af2cbef078c1969a32712641843020a2\"",
+      "seconds": 62.302025,
+      "bitrate": 320000,
+      "timing_sha256": "779d128f83b4badf8119edc0ae67db89d9ed5310a65695d14878a3a7b09190ba",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6444444444444445,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=303",
+      "verified_utc": "2026-10-26T20:11:28.746772+00:00"
+    },
+    "94": {
+      "sha256": "5f81f0080da357e1df5e537a6e3ae6c659700872bdef4b7780a8774693df99e2",
+      "bytes": 1553270,
+      "etag": "\"f5ccf90babbaf1a9f0b83bac2794268b\"",
+      "seconds": 38.243256,
+      "bitrate": 320000,
+      "timing_sha256": "dbf565b4b1ba6e533d24c023272ff98d844ba0eebcea67993a38cf711ed27dd6",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.613095238095238,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=303",
+      "verified_utc": "2026-10-26T20:11:30.474287+00:00"
+    },
+    "95": {
+      "sha256": "61c36541fe3a88a93efbf5948b9a082a0aae83b0135c3a6534f6d4e4ed3eb302",
+      "bytes": 2095560,
+      "etag": "\"8b72269edb8d9b97230fdf9ec5a46ad7\"",
+      "seconds": 51.8008,
+      "bitrate": 320000,
+      "timing_sha256": "9c12abce2afa7476a925ca2b4b6da8b3f837628e65f9b9a6f817ec86bb8e2ed9",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=303",
+      "verified_utc": "2026-10-26T20:11:32.258835+00:00"
+    },
+    "96": {
+      "sha256": "626c10b2fc5778f26769aadb823b9403e42eb369783b821a11f171582a856ef6",
+      "bytes": 3657686,
+      "etag": "\"a34f887c2ce240220fc405d2f54abc93\"",
+      "seconds": 90.853878,
+      "bitrate": 320000,
+      "timing_sha256": "b4b8a247f9a867013f1bce125b80696706bfc7df510f9304f2597cbecb8b5b0a",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8316993464052287,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=303",
+      "verified_utc": "2026-10-26T20:11:34.415240+00:00"
+    },
+    "97": {
+      "sha256": "b8d574fd2a1bb97aa477fa23e38c3da1a512e502d53c318e51e5928c4092a8c7",
+      "bytes": 1743443,
+      "etag": "\"8848fa5d9ef1b6b1b1eccc2d5cc114f2\"",
+      "seconds": 42.997556,
+      "bitrate": 320000,
+      "timing_sha256": "e72276ace6eaf25df526cfa07da644764b1d6b7ae3a005b12f9253dd7b6165ec",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=303",
+      "verified_utc": "2026-10-26T20:11:35.978122+00:00"
+    },
+    "98": {
+      "sha256": "f0f20536276e19828647aad79c1927566962399b379812cbd2f70602ffe74779",
+      "bytes": 4281505,
+      "etag": "\"eca301712bd4813aa421d4b23b56a6f1\"",
+      "seconds": 106.448978,
+      "bitrate": 320000,
+      "timing_sha256": "d61bf1175fd8bc816a32c0df6d5536713a10305013ba9420e8be2ad0e3a4e784",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6785714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=303",
+      "verified_utc": "2026-10-26T20:11:38.178036+00:00"
+    },
+    "99": {
+      "sha256": "5ddb5bbec7d664105b75fcfa9eb0b2412c0e666492dc3354d6ec8d7f19ac051a",
+      "bytes": 2106025,
+      "etag": "\"ceb4a1092f536921656201f16447df37\"",
+      "seconds": 52.062025,
+      "bitrate": 320000,
+      "timing_sha256": "5a7b947f1ae6c88b60825cbea88625e035e3c8dc18b9cfa55473bcba64ee39e0",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5654761904761905,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=303",
+      "verified_utc": "2026-10-26T20:11:39.930842+00:00"
+    },
+    "100": {
+      "sha256": "c6a33bad0c41a84d428671bdacf04f627e24a822a4b468943a249319ec7510df",
+      "bytes": 2186483,
+      "etag": "\"7c3d84b5b5e4b02ae1418ac90a3f0240\"",
+      "seconds": 54.073456,
+      "bitrate": 320000,
+      "timing_sha256": "e6bd8d5f5272bcaab9986ff820e78cb1cb8e00e44e7bafe1858f1a59211baee8",
+      "timing_bytes": 2411,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7444444444444445,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=303",
+      "verified_utc": "2026-10-26T20:11:41.353273+00:00"
+    },
+    "101": {
+      "sha256": "40ee6a2b23318babd506e06faa5e164a1f215aa118037849046df2a1d0d4bb8d",
+      "bytes": 2093488,
+      "etag": "\"f42dd11853589b019fa4a79f4041cc6b\"",
+      "seconds": 51.748556,
+      "bitrate": 320000,
+      "timing_sha256": "550ac2075dd557ae7209a7b25a168124daad312208e3b4c368ee914d80dd7087",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8111111111111111,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=303",
+      "verified_utc": "2026-10-26T20:11:42.847093+00:00"
+    },
+    "102": {
+      "sha256": "81786771f45cb876a7b8b1e646bf9e8544618b421a07ebd2e5a4a011825d1ffc",
+      "bytes": 1930481,
+      "etag": "\"4292bee650922100ec81181420589dc5\"",
+      "seconds": 47.673456,
+      "bitrate": 320000,
+      "timing_sha256": "35663313a52d756f57bf2769f78a69c05860f83039b3e6e516481f82a07b5f1d",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=303",
+      "verified_utc": "2026-10-26T20:11:44.230277+00:00"
+    },
+    "103": {
+      "sha256": "f17c7905a6c4704dc000d99331a977eb442b66854aad67d928535eb14f89203a",
+      "bytes": 1037080,
+      "etag": "\"666f2f4067933d65f73443c557ed468d\"",
+      "seconds": 25.338778,
+      "bitrate": 320000,
+      "timing_sha256": "05ac2d09409493269b68fdf3478aeb5f1e3c2d5c10c85ebee830eab44700e55f",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=303",
+      "verified_utc": "2026-10-26T20:11:46.098992+00:00"
+    },
+    "104": {
+      "sha256": "e94c97822cc3ead69b5961c0fd955b4f32d1c647d7e4af17f761b7f9f3534617",
+      "bytes": 1980633,
+      "etag": "\"b8bb1cee0081898144092339820d5da4\"",
+      "seconds": 48.927325,
+      "bitrate": 320000,
+      "timing_sha256": "5abfebedd8549859ed140b3b0b3d53ac74d06eb7e94e47b0f1e700d466647354",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.5491071428571428,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=303",
+      "verified_utc": "2026-10-26T20:11:47.912585+00:00"
+    },
+    "105": {
+      "sha256": "3c9470df5fec660a520323bf51c408765f59a0e1b9b746f5fde6304fe060a3de",
+      "bytes": 1444594,
+      "etag": "\"15c24b9efc50ce91722950e58bc5d29d\"",
+      "seconds": 35.526525,
+      "bitrate": 320000,
+      "timing_sha256": "c5ff8ff0f9f542e208e251ac113564a0f35f33a0511642ae7e3f5a90547614d9",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=303",
+      "verified_utc": "2026-10-26T20:11:50.185817+00:00"
+    },
+    "106": {
+      "sha256": "86d8dd4584fe29332a21a2eaa270a99c760af54be1724378db09950d41d5951a",
+      "bytes": 1359951,
+      "etag": "\"970814158b16cd65474c17dc1d7b5c09\"",
+      "seconds": 33.4106,
+      "bitrate": 320000,
+      "timing_sha256": "906f8a03fbf90908a3eeb8469ef08f312aacd3fc4956312acf289c9f3e113f71",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.4583333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=303",
+      "verified_utc": "2026-10-26T20:11:51.965833+00:00"
+    },
+    "107": {
+      "sha256": "6a4705fbc088278afa4c90366498835bf51fd1ff005ab7f9afcd96fa008fece5",
+      "bytes": 1499983,
+      "etag": "\"8d98e53b3665e6e73ce4de8d8bb95643\"",
+      "seconds": 36.911,
+      "bitrate": 320000,
+      "timing_sha256": "5c4851ffedc48601e3e6dbcc73bcc1c60c18375135b74b241b400d0b286f922e",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.6416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=303",
+      "verified_utc": "2026-10-26T20:11:54.244670+00:00"
+    },
+    "108": {
+      "sha256": "c8c14de2ee2664616245a78aa705efc22e38c45c53b80578bc293c4797e85b64",
+      "bytes": 849015,
+      "etag": "\"b2598f16fd14e3f91b35da9be02bc2c7\"",
+      "seconds": 20.636725,
+      "bitrate": 320000,
+      "timing_sha256": "09f547a30e0ae94492ef4b5e7c5b613163bc33bdeeb7caf6ed8f580b5ddf1c07",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=303",
+      "verified_utc": "2026-10-26T20:11:55.975495+00:00"
+    },
+    "109": {
+      "sha256": "0600ca165cbd28e4be2b5f51da73bbf613e76deb048f2462be54c35e45082405",
+      "bytes": 1609703,
+      "etag": "\"a6a8973e148ccecf0270625d86eadc87\"",
+      "seconds": 39.653878,
+      "bitrate": 320000,
+      "timing_sha256": "6e0a808a93d85d74dfdbae8a6bcc8affdcd58dc7789bc69e00ce58923ce09222",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.425,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=303",
+      "verified_utc": "2026-10-26T20:11:57.651789+00:00"
+    },
+    "110": {
+      "sha256": "49e9081b708366a7e103c391f589aa994db37fe6a0e03f4f9abc153d61b2f3d1",
+      "bytes": 1238746,
+      "etag": "\"8a89fb48837cba3070304213a64169de\"",
+      "seconds": 30.3804,
+      "bitrate": 320000,
+      "timing_sha256": "8ad3b9fe8d28fd457c506ac6b931c93c109b285dd07799b4fc0ad7b52f177aec",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=303",
+      "verified_utc": "2026-10-26T20:11:59.404131+00:00"
+    },
+    "111": {
+      "sha256": "b79f4c4bf871ee0d2f63c86bbebf947bf4ab589839a6ab722bb748ad9ac398fe",
+      "bytes": 1338018,
+      "etag": "\"e60d2709a6b6179c3b0fcfc94968f940\"",
+      "seconds": 32.862025,
+      "bitrate": 320000,
+      "timing_sha256": "0aa712cc380bc2924fd56c7e349954acfe6dedb83d9b386f6e54097818e6f232",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.4583333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=303",
+      "verified_utc": "2026-10-26T20:12:01.091803+00:00"
+    },
+    "112": {
+      "sha256": "c85569c51a22fccbc37c8b725760cf0450544e99569b1b5e5d231ebe3db4694d",
+      "bytes": 279669,
+      "etag": "\"950111f3d7fa8c6db4b83ab7e1a92384\"",
+      "seconds": 16.008,
+      "bitrate": 128000,
+      "timing_sha256": "519f58454f3a3f97c60af6bd297db3710d695863b83ca74469b673db40ebcd4c",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=303",
+      "verified_utc": "2026-10-26T20:12:02.329247+00:00"
+    },
+    "113": {
+      "sha256": "4b2609b673a7f91a9cbf4454a3b5601967b93074f406faf7c5eca17b0a8a7b81",
+      "bytes": 506607,
+      "etag": "\"20258b52947d7eb0eee7105170691fdc\"",
+      "seconds": 30.192,
+      "bitrate": 128000,
+      "timing_sha256": "d9838ddb0d09d3f697ecd9aa034f69977f498c2e04f00b4245ec508936867938",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.7708333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=303",
+      "verified_utc": "2026-10-26T20:12:03.920575+00:00"
+    },
+    "114": {
+      "sha256": "2eaecd53f3265b47a3cec5eb6928a33aee8e00a3c6075087b810b37205f82e8a",
+      "bytes": 567710,
+      "etag": "\"e80757334f08a0e4d94c1b3d38136d26\"",
+      "seconds": 34.011378,
+      "bitrate": 128000,
+      "timing_sha256": "48eac339b8cb36d2eebe40a374d775ffb7b7d6f02cbb8dc1e9e06e006601d091",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.65,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=303",
+      "verified_utc": "2026-10-26T20:12:05.596100+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 24,
+    "id": "mp3quran.24",
+    "name": "Khalifa Altunaiji",
+    "moshaf_id": 24,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/",
+    "timing_id": 24,
+    "folder": "mp3quran-24"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "0ab1d083efd75020966e9faa936615548b28a466fcfc65455112d82ed69a3837",
+      "bytes": 637816,
+      "etag": "\"495bfa7a9245cc4bfcf32fff4096853e\"",
+      "seconds": 52.636756,
+      "bitrate": 96000,
+      "timing_sha256": "1cac38fbf6dedf8192ef6eb33653d4347119f87481128d161024882ed574c952",
+      "timing_bytes": 1598,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.4166666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=24",
+      "verified_utc": "2026-10-26T20:45:12.730665+00:00"
+    },
+    "2": {
+      "sha256": "f9930032f2378249880cd7169972e560a41a563c630fe29c902733ab39f1fb10",
+      "bytes": 87437803,
+      "etag": "\"2cd415fbcd6bc94036da45f8e5437bd5\"",
+      "seconds": 7285.969,
+      "bitrate": 96000,
+      "timing_sha256": "907a645b4e9121f3a874ec02f3018a70d3b305f1f8151e59a10f6ccdc79b8521",
+      "timing_bytes": 72067,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.2649122807017544,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=24",
+      "verified_utc": "2026-10-26T20:45:25.597345+00:00"
+    },
+    "3": {
+      "sha256": "e11b841b37def11897b7d74e231d75e3c59752dddccf92f6d091b6c80164f67e",
+      "bytes": 52511355,
+      "etag": "\"dc9d428061c59fddb8d22cfa207831c6\"",
+      "seconds": 4375.431833,
+      "bitrate": 96000,
+      "timing_sha256": "fdead8e8b85a9fab66d4cfea7c16686d26a9351137cd456a0fabbdf766d313ee",
+      "timing_bytes": 50220,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.22738693467336685,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=24",
+      "verified_utc": "2026-10-26T20:45:33.745886+00:00"
+    },
+    "4": {
+      "sha256": "09a48d7102342b54e4220efd01bb4ad3446e4aa30726b50c55da578030446566",
+      "bytes": 54958924,
+      "etag": "\"27232cee3a977dfb7a1b70639cf5e1c4\"",
+      "seconds": 4579.395922,
+      "bitrate": 96000,
+      "timing_sha256": "f78195cec40e4f0cb4ceb765094dc7f9e58a44f2b233a66e3af80e42996d20f2",
+      "timing_bytes": 44351,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.30428571428571427,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=24",
+      "verified_utc": "2026-10-26T20:45:42.168312+00:00"
+    },
+    "5": {
+      "sha256": "0429173b6b0cf2353da0ad20ec47cc0608729f86d80af6c3a32a8964eab27c5c",
+      "bytes": 41449963,
+      "etag": "\"ee8d229e0850df49b6f539db76556703\"",
+      "seconds": 3453.649,
+      "bitrate": 96000,
+      "timing_sha256": "8d4977d24bb8ca90f4d9223845fe8ce19040c57e2c02bff0b0515865be51915a",
+      "timing_bytes": 30279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.23949579831932774,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=24",
+      "verified_utc": "2026-10-26T20:45:48.455910+00:00"
+    },
+    "6": {
+      "sha256": "7e1fecccdce14061c7224a02cd29c1c76898eb6803f06d11a7ca6faae341c73d",
+      "bytes": 44844207,
+      "etag": "\"9083d33ca07cbd579b16834626267d2d\"",
+      "seconds": 3736.502833,
+      "bitrate": 96000,
+      "timing_sha256": "0657d997c612f9152891667a0c358b6ffc24c6a1544669ad6332f47a12df7275",
+      "timing_bytes": 41498,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.2652439024390244,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=24",
+      "verified_utc": "2026-10-26T20:45:55.566809+00:00"
+    },
+    "7": {
+      "sha256": "96248bca6729cc60d1449d19900c6709e6607a04f14ffe838a5e120b0abaa4dd",
+      "bytes": 49957520,
+      "etag": "\"25ca94cd3846db91b20ce6799683d097\"",
+      "seconds": 4162.612256,
+      "bitrate": 96000,
+      "timing_sha256": "878152ce229075e7027307fcee56b8106bbbe46408362a03258bb092f8c70022",
+      "timing_bytes": 51403,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.25365853658536586,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=24",
+      "verified_utc": "2026-10-26T20:46:03.066917+00:00"
+    },
+    "8": {
+      "sha256": "ac71e27337dec7794e5f89ab66d6a68f27e1e801b2c445b241713eb1fd036a6e",
+      "bytes": 19456322,
+      "etag": "\"bd62ef8bfc219d9f9e6a4f0886cc38b0\"",
+      "seconds": 1620.845756,
+      "bitrate": 96000,
+      "timing_sha256": "0308939c1d90ec8b55a3f92c18a8b20b1c41c71c0e69eb55cebedd9f53a7a225",
+      "timing_bytes": 19048,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.24324324324324326,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=24",
+      "verified_utc": "2026-10-26T20:46:06.512512+00:00"
+    },
+    "9": {
+      "sha256": "d55d4398eb31933cf962e270eedbc05f41039b8191a0a161757923e12f51d1d1",
+      "bytes": 38592061,
+      "etag": "\"eb7b1efc787bcc4de7302982cef2a8ce\"",
+      "seconds": 3215.490589,
+      "bitrate": 96000,
+      "timing_sha256": "6ce4a0f66bb0cc9552e8a81dc2a379c8041bf1928778bd8a1fd2426deb30e8cf",
+      "timing_bytes": 32560,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.30078125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=24",
+      "verified_utc": "2026-10-26T20:46:12.543950+00:00"
+    },
+    "10": {
+      "sha256": "eda0219bf7ec3532c212b7a57d3d7dba4d28c2b312718fd1170054e985f61107",
+      "bytes": 37461164,
+      "etag": "\"85f5867a139824d28b8ff1e4e85210f6\"",
+      "seconds": 2340.937125,
+      "bitrate": 128000,
+      "timing_sha256": "9207d103597d9166e17bde9d3c7b5b5577a1df0d9b4a3c3cb0ed916d2a89f19a",
+      "timing_bytes": 27258,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.34953703703703703,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=24",
+      "verified_utc": "2026-10-26T20:46:18.542011+00:00"
+    },
+    "11": {
+      "sha256": "fbcfd103031eee10520aa4fd5144fe11171d8e342e5a0fab37a7379d2e755faa",
+      "bytes": 28597085,
+      "etag": "\"5e4697f9eac0b8a932d5abe416e61beb\"",
+      "seconds": 2382.576333,
+      "bitrate": 96000,
+      "timing_sha256": "d869760dc1741845915008311b46bd8cc18df156df2e1b40b944d52a86a2dd82",
+      "timing_bytes": 30698,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.23155737704918034,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=24",
+      "verified_utc": "2026-10-26T20:46:23.224600+00:00"
+    },
+    "12": {
+      "sha256": "3a9a404ec54232632e71f01164f86a4f58352afb88d9698ae718de5705b35430",
+      "bytes": 29145030,
+      "etag": "\"ad2605070c54789986a3bca90790d988\"",
+      "seconds": 2428.238333,
+      "bitrate": 96000,
+      "timing_sha256": "5c74b2687f95ed9357431d0eaf326aa4a9c3d31f098630d88c59848666a399f8",
+      "timing_bytes": 27798,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.1659090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=24",
+      "verified_utc": "2026-10-26T20:46:28.031390+00:00"
+    },
+    "13": {
+      "sha256": "63dae7e61f1354c577748ea8e7ee6c38a7f84744448f384b4235f42156c6038a",
+      "bytes": 12892899,
+      "etag": "\"e9f924c7551a3302abc4ea597e07edec\"",
+      "seconds": 1073.893922,
+      "bitrate": 96000,
+      "timing_sha256": "5b184014d99736527ee0cac1dbdc5b53c783da38746fdd46d0d92e79a1e9e989",
+      "timing_bytes": 10740,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.2738095238095238,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=24",
+      "verified_utc": "2026-10-26T20:46:30.638470+00:00"
+    },
+    "14": {
+      "sha256": "ce4b24b9639c8d29f0035a4c71f9414124db1eba37971aa4968a39e12907fa58",
+      "bytes": 12689770,
+      "etag": "\"9c95cdd7aaea16ac7825a832b02adfb4\"",
+      "seconds": 1056.9665,
+      "bitrate": 96000,
+      "timing_sha256": "5d4609892f6a41cf9580c64ac1c4fb589c211af048cd378c040b7f813754604e",
+      "timing_bytes": 13148,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.2107843137254902,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=24",
+      "verified_utc": "2026-10-26T20:46:33.208402+00:00"
+    },
+    "15": {
+      "sha256": "de0ec7626a9b1554d8bd08db448f733d6ac7ded2ef8ba46d5075966db6b58eff",
+      "bytes": 11533068,
+      "etag": "\"afb1b2f08e4186b3abd3d3fb6f4001b4\"",
+      "seconds": 960.574667,
+      "bitrate": 96000,
+      "timing_sha256": "894de13989928119f262aa82bce0bf8c3ad9cb82f01f77b9f38551c696e2de9a",
+      "timing_bytes": 24001,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.2456080370292447,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=24",
+      "verified_utc": "2026-10-26T20:46:35.886679+00:00"
+    },
+    "16": {
+      "sha256": "63aee95cbeb324b70d4d8258134a2f7eaf5224722a4d240a9dfd964d725657b5",
+      "bytes": 27910590,
+      "etag": "\"ba96041060afa900ba149f4e82942bc7\"",
+      "seconds": 2325.368167,
+      "bitrate": 96000,
+      "timing_sha256": "d4b4b1554567bb38a03bf5f15889e19267a469d3426e6c4a77469c50ffcd73c6",
+      "timing_bytes": 31847,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.234251968503937,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=24",
+      "verified_utc": "2026-10-26T20:46:41.619416+00:00"
+    },
+    "17": {
+      "sha256": "4186ee4ed61858ad73bc398a1e2c779b1c507260211094797974a4cb831ae1c9",
+      "bytes": 22059997,
+      "etag": "\"c999360625c9b2bbb4e1f3145cce157e\"",
+      "seconds": 1837.818756,
+      "bitrate": 96000,
+      "timing_sha256": "c151f0cd6eb08b13e1637a15d8239281960b96a3ec548cae03f837b3628cead3",
+      "timing_bytes": 27964,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.27045454545454545,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=24",
+      "verified_utc": "2026-10-26T20:46:45.659790+00:00"
+    },
+    "18": {
+      "sha256": "cc68c38cbb03aadaf791734230c4f45e458b1b5b442eb8bea281861bdbe35780",
+      "bytes": 21400144,
+      "etag": "\"df1321cb5aa566ee002ff0d23482b9a2\"",
+      "seconds": 1782.831,
+      "bitrate": 96000,
+      "timing_sha256": "5fc28a8d71e6a3eff86b35dd9568c79366a5a4cb9d01d09709b3e716eeb5c44a",
+      "timing_bytes": 27532,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.981651376146789,
+        "control": 0.27064220183486243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=24",
+      "verified_utc": "2026-10-26T20:46:49.657169+00:00"
+    },
+    "19": {
+      "sha256": "03352127293ef0772d14a3e998033b1c5006bd6ca295c5bc2e4156173b22507f",
+      "bytes": 13549616,
+      "etag": "\"f9a4911583f45f3bed5bae5be11e8908\"",
+      "seconds": 1128.620422,
+      "bitrate": 96000,
+      "timing_sha256": "55f9b16f51d54db1b3f6f37b77b3784ecea6d824868c72373a6212db10827e24",
+      "timing_bytes": 24432,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.21649484536082475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=24",
+      "verified_utc": "2026-10-26T20:46:52.614580+00:00"
+    },
+    "20": {
+      "sha256": "3f056ae12c61d3554d7846c871b203d97095832332fa484fd137444e9c896fe9",
+      "bytes": 18187394,
+      "etag": "\"2676ae650ae2bfacb11269fd1d407136\"",
+      "seconds": 1515.102089,
+      "bitrate": 96000,
+      "timing_sha256": "3ed5afd8db039bc47e612dbd43b2baae2ddd318b584d8feeb325bc79a84bd4df",
+      "timing_bytes": 33294,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 1.0,
+        "control": 0.2748849736281001,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=24",
+      "verified_utc": "2026-10-26T20:46:56.079829+00:00"
+    },
+    "21": {
+      "sha256": "8badc0830a3c1c9f49d2d9c01dcacb6a8b07a565ac3751f46e71da73ad669aaa",
+      "bytes": 21030567,
+      "etag": "\"187810295d5602de163d1600c28958e7\"",
+      "seconds": 1752.032667,
+      "bitrate": 96000,
+      "timing_sha256": "7695b27e8fd2999c3ecdedc5309c0198f3924ed66427f2775eaaf1b6b4378c62",
+      "timing_bytes": 27838,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.240990990990991,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=24",
+      "verified_utc": "2026-10-26T20:47:00.390251+00:00"
+    },
+    "22": {
+      "sha256": "cef16ab02d3823f0ad032d8497869cb434173dadaa906a65fea5bdf3b2635c00",
+      "bytes": 19292690,
+      "etag": "\"0b134587103accf7486cba68dc98db48\"",
+      "seconds": 1607.209833,
+      "bitrate": 96000,
+      "timing_sha256": "6d8af853a1a393400c130e0f79efa27a6865eec2c8cf42af72b72ef05b83dc0f",
+      "timing_bytes": 19474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.14285714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=24",
+      "verified_utc": "2026-10-26T20:47:04.379317+00:00"
+    },
+    "23": {
+      "sha256": "18505e8e880414ce4e505fbd8abe1b5477e3efbbbaa0b0850c4e8efc7bc5a26f",
+      "bytes": 17052014,
+      "etag": "\"7b3477eddf5a02b0b3803c6f94dc232e\"",
+      "seconds": 1420.4865,
+      "bitrate": 96000,
+      "timing_sha256": "bef24f129a34dbee3c4e8c94574a78d1f6b53670cc7dd8301e35d7e1f3107ada",
+      "timing_bytes": 28830,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.20512820512820512,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=24",
+      "verified_utc": "2026-10-26T20:47:08.372780+00:00"
+    },
+    "24": {
+      "sha256": "495764ca68f13b2eeee804c0561bcfa76233c3ee587843328b10c9a89c208156",
+      "bytes": 21216450,
+      "etag": "\"990810f781ceec9374256fc9ec3142a7\"",
+      "seconds": 1767.523256,
+      "bitrate": 96000,
+      "timing_sha256": "f3e46fe88e7a3ecadd8a7e0c7f0ee42411dd41932be21bdc79e0fdf4d08f856e",
+      "timing_bytes": 16001,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.28174603174603174,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=24",
+      "verified_utc": "2026-10-26T20:47:13.204106+00:00"
+    },
+    "25": {
+      "sha256": "18a264fada850533e306ba2c2bc91c5e752bc005106208d6ba163479f44fb41b",
+      "bytes": 13105119,
+      "etag": "\"fc416a7be17982f9a58f3b107d51fe72\"",
+      "seconds": 1091.578756,
+      "bitrate": 96000,
+      "timing_sha256": "d78ec70b367ae00c1783ec0e5932977ac899b3a9d4013918fd66cd4c946db0b8",
+      "timing_bytes": 19238,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.17105263157894737,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=24",
+      "verified_utc": "2026-10-26T20:47:16.553123+00:00"
+    },
+    "26": {
+      "sha256": "8ac92103cadf710e03326541288293c92dd602618b5e363a05ee74dad37a550e",
+      "bytes": 21286987,
+      "etag": "\"9ec1da550daba2f8c8f0e237e017533e\"",
+      "seconds": 1773.400833,
+      "bitrate": 96000,
+      "timing_sha256": "0ffb25d9329551fda321756599c0f6ec88e8adcf9024b1a71d16705f27b3fa11",
+      "timing_bytes": 54516,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.31526548672566373,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=24",
+      "verified_utc": "2026-10-26T20:47:21.786039+00:00"
+    },
+    "27": {
+      "sha256": "1704912aba3408daed88b5430fb22497871a03c303b2fe9bf5d01b1572e19ebf",
+      "bytes": 16958597,
+      "etag": "\"9ee3c95d9fc395f77337dba54eaa86af\"",
+      "seconds": 1412.702089,
+      "bitrate": 96000,
+      "timing_sha256": "f5054001307063072cfa633d9702173e7312b679542ee017f4f18a76ea6ad602",
+      "timing_bytes": 23293,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.2391304347826087,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=24",
+      "verified_utc": "2026-10-26T20:47:25.807637+00:00"
+    },
+    "28": {
+      "sha256": "5617d6fe88186dc6407ee83accdf1be6b784e6c9413b8664a65f86fc351eea74",
+      "bytes": 21585406,
+      "etag": "\"e8e229400349a863292cbe06c8646119\"",
+      "seconds": 1798.269422,
+      "bitrate": 96000,
+      "timing_sha256": "0733bda96dc7e3ec4b5d5900bee71c93d6b657b31958f24544776e8ffa70e524",
+      "timing_bytes": 21999,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.22126436781609196,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=24",
+      "verified_utc": "2026-10-26T20:47:30.266199+00:00"
+    },
+    "29": {
+      "sha256": "325f1914af584802331ef42a36e575189dc778ed5e2601ef1193d8737dce7b22",
+      "bytes": 14619492,
+      "etag": "\"223e732c4173f70e9f9891b17585d2b8\"",
+      "seconds": 1217.776333,
+      "bitrate": 96000,
+      "timing_sha256": "d2316c40b60d8cc9fb1bc10fb3ebf0620fcf1241f2bbfb97c53437373494896f",
+      "timing_bytes": 17109,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.23529411764705882,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=24",
+      "verified_utc": "2026-10-26T20:47:33.290220+00:00"
+    },
+    "30": {
+      "sha256": "88783705c5e2b3814c1e5caa3a3fd8fe6b94340df247191a0246868c44b4aae0",
+      "bytes": 12392916,
+      "etag": "\"90a7ecbd069fe84b472d0f25d026fe97\"",
+      "seconds": 1032.228589,
+      "bitrate": 96000,
+      "timing_sha256": "b318c3357a630a9b98486041dbbd547e5acc592c270afaad2267998b9b8c0339",
+      "timing_bytes": 14822,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.0847457627118644,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=24",
+      "verified_utc": "2026-10-26T20:47:35.932469+00:00"
+    },
+    "31": {
+      "sha256": "5eb39a50761e4d19f54e9b45de92f4b9a1a50c08ffb9eef39d4f96805123f546",
+      "bytes": 7733818,
+      "etag": "\"a39ea6ea29cdc13e485116d4c2140a38\"",
+      "seconds": 643.970589,
+      "bitrate": 96000,
+      "timing_sha256": "28e710c12e3e4c0d5c82a948cd5e1aeedf91b48887bf493001e37ae13343babc",
+      "timing_bytes": 8479,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.18181818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=24",
+      "verified_utc": "2026-10-26T20:47:38.005270+00:00"
+    },
+    "32": {
+      "sha256": "baae00d8e03096b73a6595556064403d88c35a9c716f8c0f1d95816856e5f987",
+      "bytes": 5819463,
+      "etag": "\"fda1288dfd1fadb009cf44101fa4f952\"",
+      "seconds": 484.440833,
+      "bitrate": 96000,
+      "timing_sha256": "1c9f275232efb40a4ca40f12b07f19385d78ddefba326ca10251d74dfbda306e",
+      "timing_bytes": 7319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.24137931034482757,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=24",
+      "verified_utc": "2026-10-26T20:47:39.721353+00:00"
+    },
+    "33": {
+      "sha256": "783750882b902aa292213572b0e26da1eb8ffa3ccdaaf45bd5ce2dd5a8d12187",
+      "bytes": 19517449,
+      "etag": "\"83f56e643d96bfcc91e6ab88170df29e\"",
+      "seconds": 1625.939589,
+      "bitrate": 96000,
+      "timing_sha256": "8f7f31215d282881d8cbe6573159f1e52eaac940908d89210bfb4d05b830628b",
+      "timing_bytes": 18268,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.2152777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=24",
+      "verified_utc": "2026-10-26T20:47:43.711714+00:00"
+    },
+    "34": {
+      "sha256": "a1785c8fc8db7585e99cacece3c689449a48e1ed20e40dd46b3a2183c5ae3781",
+      "bytes": 12744312,
+      "etag": "\"3d792afe78cf285de0a596655dc23817\"",
+      "seconds": 1061.511833,
+      "bitrate": 96000,
+      "timing_sha256": "8d995e4ba5c5198dc54f3aa869b73d5ebbcf47b9fd6c976257eaebe355e35341",
+      "timing_bytes": 13402,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.22641509433962265,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=24",
+      "verified_utc": "2026-10-26T20:47:46.391279+00:00"
+    },
+    "35": {
+      "sha256": "dfa407040be970427eb521ae8aa1bde571f5bf7f7acce14d60449a8dbabbec3b",
+      "bytes": 11485419,
+      "etag": "\"49cbdae9269819903eb285dfffca6e04\"",
+      "seconds": 956.604089,
+      "bitrate": 96000,
+      "timing_sha256": "4939b7c0da255ca7bdbff1598ddb187df5dfa048c4777fa6fb517676da4d66cc",
+      "timing_bytes": 11080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.29545454545454547,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=24",
+      "verified_utc": "2026-10-26T20:47:49.092793+00:00"
+    },
+    "36": {
+      "sha256": "026a4defd0762ef45523c6ecca74d336c6feea2281af8e05bbe2f1e772e84813",
+      "bytes": 11363166,
+      "etag": "\"6ac10659bf798c7c9416d44ddc7295a0\"",
+      "seconds": 946.416333,
+      "bitrate": 96000,
+      "timing_sha256": "df7acb4de4171a84951e57650a8c2d8c00c4632ee8a2672c8dd6124187cdb076",
+      "timing_bytes": 20588,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9878048780487805,
+        "control": 0.2378048780487805,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=24",
+      "verified_utc": "2026-10-26T20:47:51.603470+00:00"
+    },
+    "37": {
+      "sha256": "d4f4990fa13d1f92147ccacf28c0faf8c109ab6d589ef5607c868af25ffbfc2a",
+      "bytes": 15265864,
+      "etag": "\"3cfddd4eb3a82fbd35439b42e2531ee7\"",
+      "seconds": 1271.640833,
+      "bitrate": 96000,
+      "timing_sha256": "2280d2b2c0a52bcb929bc8f6199317f8827ded2a29e0a4acf5f40da24e0d63e4",
+      "timing_bytes": 43038,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 1.0,
+        "control": 0.31972836095764273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=24",
+      "verified_utc": "2026-10-26T20:47:54.748750+00:00"
+    },
+    "38": {
+      "sha256": "57af07320197c74b2abfb77f1042ddb656d4433da3a7ced083fe8ada832c72de",
+      "bytes": 11513002,
+      "etag": "\"a9320b67db0707b86084b6fe7877f2ac\"",
+      "seconds": 958.902833,
+      "bitrate": 96000,
+      "timing_sha256": "0d65da64fa63cbd620f5af9ba136c4ae71f5cab3d81b3c30b1fa733445513ff6",
+      "timing_bytes": 21352,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.3103448275862069,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=24",
+      "verified_utc": "2026-10-26T20:47:57.361187+00:00"
+    },
+    "39": {
+      "sha256": "dfd298b6ee3a86f95b93db72563483abcbb6f21c691d528499232ecc1a3ad445",
+      "bytes": 16975211,
+      "etag": "\"b849cd97e96eac73eabcb99977f4835b\"",
+      "seconds": 1414.0865,
+      "bitrate": 96000,
+      "timing_sha256": "69261cf1dadbfd4bb1a955604938a2af9d3292218f615514a4519e7667327941",
+      "timing_bytes": 18587,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.2702702702702703,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=24",
+      "verified_utc": "2026-10-26T20:48:00.598924+00:00"
+    },
+    "40": {
+      "sha256": "602b17e8c0d261bda4685f1cedb2b3d75024946cef63fbc3d87787c08e66d681",
+      "bytes": 18119059,
+      "etag": "\"809e3c39357e1cd5ef2b0ce48f86db23\"",
+      "seconds": 1509.407333,
+      "bitrate": 96000,
+      "timing_sha256": "0b77a30f218df33e90f80692aaba4f744758aa8e9c4f00b15a3f44fdba2a3a26",
+      "timing_bytes": 21498,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.18154761904761904,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=24",
+      "verified_utc": "2026-10-26T20:48:04.063349+00:00"
+    },
+    "41": {
+      "sha256": "109967d6b307c78241ff253295f792919cd93cefcae6f3b099da2b65f6357c1b",
+      "bytes": 12339626,
+      "etag": "\"aed844b4911bc8ed52d258a4ad661aba\"",
+      "seconds": 1027.787756,
+      "bitrate": 96000,
+      "timing_sha256": "8b5718bdb72aa1af735f7bc39698bd969fe7b193819b910dcf40bcea3063093c",
+      "timing_bytes": 13562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.1839622641509434,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=24",
+      "verified_utc": "2026-10-26T20:48:06.642218+00:00"
+    },
+    "42": {
+      "sha256": "1f2db603f2fa82039efc84a1d1b55386b4bef9f86094cee5f0987c7a32129574",
+      "bytes": 12885064,
+      "etag": "\"fbcb44e608111c9fbd3f2f4d0e5b839e\"",
+      "seconds": 1073.240833,
+      "bitrate": 96000,
+      "timing_sha256": "36cf41979f3a94e4cf94b4625ef16eaee9b00c66cd6947d92578734931f97a1a",
+      "timing_bytes": 13228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9615384615384616,
+        "control": 0.16826923076923078,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=24",
+      "verified_utc": "2026-10-26T20:48:09.387157+00:00"
+    },
+    "43": {
+      "sha256": "45018e1c1720260ea84cf62aade662ac331afb7a52d88ef7422a1da54f7de132",
+      "bytes": 13702280,
+      "etag": "\"3920c8dd1a74dfad5e384df3ce5dc5d7\"",
+      "seconds": 1141.342089,
+      "bitrate": 96000,
+      "timing_sha256": "752ecdb48dc4c882f70fcb7ce6e2da353375d30fa7026dea92ffbd6038a5533d",
+      "timing_bytes": 22262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.2165948275862069,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=24",
+      "verified_utc": "2026-10-26T20:48:12.254343+00:00"
+    },
+    "44": {
+      "sha256": "b42967c0953a6c5b2eb769e0d3b788f89e4212639e6d5ed06e367d0c7750a728",
+      "bytes": 6356123,
+      "etag": "\"b7d400029bd957f2979663d3c8149630\"",
+      "seconds": 529.162422,
+      "bitrate": 96000,
+      "timing_sha256": "d852533723a220ea378e00bebb8c905646bc83572815cc803408d305bbd1a067",
+      "timing_bytes": 14243,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9827586206896551,
+        "control": 0.235178463399879,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=24",
+      "verified_utc": "2026-10-26T20:48:13.874681+00:00"
+    },
+    "45": {
+      "sha256": "81fe7825acf1d2eea0d9aed5b211b3c5b6efd07d84324c87c45aa309a9f411e0",
+      "bytes": 7207194,
+      "etag": "\"59c954e31632d95e5febc89e3a584ddb\"",
+      "seconds": 600.084922,
+      "bitrate": 96000,
+      "timing_sha256": "79e793550e05ea0a2c056bb87059d1a58b75235de0015acc8ac9048f86ec0b39",
+      "timing_bytes": 9134,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.2777777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=24",
+      "verified_utc": "2026-10-26T20:48:15.873121+00:00"
+    },
+    "46": {
+      "sha256": "436db442f423b02582eccedfcf657e6b6821d48d8d039822e47389d178b0fef4",
+      "bytes": 9549122,
+      "etag": "\"70874a03909acf0ab860dc63454b0813\"",
+      "seconds": 795.245756,
+      "bitrate": 96000,
+      "timing_sha256": "fb138d45fc07f5e61b1f5c1a0cf44485ad2259e0807d7dc568b625810990bfaf",
+      "timing_bytes": 8686,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.18471479500891266,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=24",
+      "verified_utc": "2026-10-26T20:48:18.176591+00:00"
+    },
+    "47": {
+      "sha256": "c6ccb2c5fc1ce86c9fe0f424b20389ec9680d81a47e94048cb2a1ca737b7f238",
+      "bytes": 27363691,
+      "etag": "\"eb19286801a7a481da7f89bbebd89aff\"",
+      "seconds": 683.937956,
+      "bitrate": 320000,
+      "timing_sha256": "e55c2d5220da88b80d5539893c9fba629e64eeec55ee61c2369661e27d57a534",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=24",
+      "verified_utc": "2026-10-26T20:48:21.689743+00:00"
+    },
+    "48": {
+      "sha256": "b6e69c4c792cfd3fa667a94d0b51ca8bd12756829c6358a9e09842984d62f22f",
+      "bytes": 7855759,
+      "etag": "\"37d24545e30075b0016e7aa16eef1c65\"",
+      "seconds": 654.132256,
+      "bitrate": 96000,
+      "timing_sha256": "2c86975b4736a89a0d54ea25ac37e043aa322bd4bab99b87348cf72b6b1807c6",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.29464285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=24",
+      "verified_utc": "2026-10-26T20:48:23.676484+00:00"
+    },
+    "49": {
+      "sha256": "cbff749d04637fb4a2440a7cfb51ed170e84bb9308610c0889459b4407153ff8",
+      "bytes": 5693137,
+      "etag": "\"4554868d55619568bf3698ef6f53126a\"",
+      "seconds": 473.9135,
+      "bitrate": 96000,
+      "timing_sha256": "3ef96eb6feefc968d01f03d6ecb487e3a36daa81e9473d654daa89aa9681ec14",
+      "timing_bytes": 4486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.27941176470588236,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=24",
+      "verified_utc": "2026-10-26T20:48:25.340583+00:00"
+    },
+    "50": {
+      "sha256": "bb75fe736afe7659888a4c078a76442fecaebc71bebb998312f750a696e2cf1c",
+      "bytes": 5859895,
+      "etag": "\"e34ad4ec7b9d4b14473de07abeb992fb\"",
+      "seconds": 487.810589,
+      "bitrate": 96000,
+      "timing_sha256": "5b4a6c6d550c556322340b10d4d251b4c031051539d01ad5199db0c79a0e05e1",
+      "timing_bytes": 11010,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.13068181818181818,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=24",
+      "verified_utc": "2026-10-26T20:48:26.858547+00:00"
+    },
+    "51": {
+      "sha256": "2dd27dc72f07f4ab127d8f226a8f8b9d99a4f8f5ba10fc8c785d933131a50e9f",
+      "bytes": 5896265,
+      "etag": "\"f2740c085a9e01a8c3cdf2f13f89de31\"",
+      "seconds": 490.840833,
+      "bitrate": 96000,
+      "timing_sha256": "96f2e92f58e395468973900eccd3f6ef8d62a975bf2eaee0590da3d8b957d6ee",
+      "timing_bytes": 14176,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.28082992402104034,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=24",
+      "verified_utc": "2026-10-26T20:48:28.573736+00:00"
+    },
+    "52": {
+      "sha256": "bf6b7eb43724dcb719bb71b4e52a0e1e6ae2f7775aa1710465a7809d9240475c",
+      "bytes": 5127007,
+      "etag": "\"d8033b0c79adf95e48a015d1505118c2\"",
+      "seconds": 426.736333,
+      "bitrate": 96000,
+      "timing_sha256": "13bf0cfee678a3b00f20f3ee8e59ca673c4e56ca2a27ef5f4c89c57eb560874a",
+      "timing_bytes": 11771,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=24",
+      "verified_utc": "2026-10-26T20:48:30.194538+00:00"
+    },
+    "53": {
+      "sha256": "897084724d136bb2ff6d4a25d380d4766288b3bb2dd2c617be8bbb7e0046d311",
+      "bytes": 5167132,
+      "etag": "\"534a6a61a5e6a8675d50394437739fe4\"",
+      "seconds": 430.08,
+      "bitrate": 96000,
+      "timing_sha256": "1856d721b2315483d440e99672879ae6a6d0026cc38faaaa5115c30f05fa4301",
+      "timing_bytes": 14473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.3715846994535519,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=24",
+      "verified_utc": "2026-10-26T20:48:32.004141+00:00"
+    },
+    "54": {
+      "sha256": "f93f1077ed9c3238d855ec95b17e5192c5e71dbc91096ae2fb6c0e0f9395174b",
+      "bytes": 5223558,
+      "etag": "\"be0934cabac5707f31dfbe28c8eeb10e\"",
+      "seconds": 434.782089,
+      "bitrate": 96000,
+      "timing_sha256": "1384f9d2579ab254d60ab0d0c1fbde79d431da51098a327af3221a78476e4f19",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.3168238993710692,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=24",
+      "verified_utc": "2026-10-26T20:48:33.821505+00:00"
+    },
+    "55": {
+      "sha256": "fe3013f0046bbd9c3cdf24d73327c2aea62571d8047092c5df5a96feeaa6b5be",
+      "bytes": 7708430,
+      "etag": "\"39072dc2fd0aabdddd1498c639fbd5dc\"",
+      "seconds": 641.854667,
+      "bitrate": 96000,
+      "timing_sha256": "76cfd923b2feac0a1c3510e45d037bf100676ba633100634353b68cdfbcef63a",
+      "timing_bytes": 18287,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.41776315789473684,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=24",
+      "verified_utc": "2026-10-26T20:48:35.901282+00:00"
+    },
+    "56": {
+      "sha256": "12adf9f2c42da2e89826b4e6ec20d104837bc3dca987b8db112d3dd3c04a15b8",
+      "bytes": 7601225,
+      "etag": "\"3030a076480b9510fcba36ded86382d8\"",
+      "seconds": 632.920833,
+      "bitrate": 96000,
+      "timing_sha256": "4be1611ebe07b54582466c287fbc1f881e7eb5781c19a0d69a46d513254ffc1c",
+      "timing_bytes": 22475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 1.0,
+        "control": 0.31805711086226207,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=24",
+      "verified_utc": "2026-10-26T20:48:37.889677+00:00"
+    },
+    "57": {
+      "sha256": "53ebcd8c87a971dbd823fb9a174201e4f84561b26ceb523af4290a3ef38370d6",
+      "bytes": 8571097,
+      "etag": "\"ea1539201bb88e532f16a7d3fe6dd317\"",
+      "seconds": 713.743667,
+      "bitrate": 96000,
+      "timing_sha256": "11426b19a18cb7c9ce0d211b780b5b3e24cd7781dccd5f30f516763e0b81ab1b",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.23214285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=24",
+      "verified_utc": "2026-10-26T20:48:40.014917+00:00"
+    },
+    "58": {
+      "sha256": "f311c94021aac0e43294d352679b9baf2410e43031361af21228d30c507c0e1e",
+      "bytes": 7444806,
+      "etag": "\"2bb3b14b156837f967a719c6bc77924f\"",
+      "seconds": 619.885756,
+      "bitrate": 96000,
+      "timing_sha256": "c21cc44f7f1f042eaab08fee8d4f4cb0caf2dccc2dee428768f85c4ab2d2cb5d",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.26190476190476186,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=24",
+      "verified_utc": "2026-10-26T20:48:41.871441+00:00"
+    },
+    "59": {
+      "sha256": "7299aeb32df2a8656bbebcf23dbc7eea607fab9879a4c99516c4338222e76191",
+      "bytes": 7243241,
+      "etag": "\"55b2f60c66d06799f0c1b7ec95651a1c\"",
+      "seconds": 603.089,
+      "bitrate": 96000,
+      "timing_sha256": "eb9b56c75f8df20cebcb3edb5c3b290e44cbf982f58e34e7fe246b2311672574",
+      "timing_bytes": 6008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.1956521739130435,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=24",
+      "verified_utc": "2026-10-26T20:48:43.718664+00:00"
+    },
+    "60": {
+      "sha256": "caacb32c449d0b69995ec4f75225553fbc15aacc5321df8a0dfcfcd8d6031df8",
+      "bytes": 5912882,
+      "etag": "\"0aee52c3d3d5ef3f839129279bb71a20\"",
+      "seconds": 492.225333,
+      "bitrate": 96000,
+      "timing_sha256": "e1ad06278a0d23d85fa3924cf1669aa9c010b0e0e4a6b0509bf4ec9890229ce6",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.22916666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=24",
+      "verified_utc": "2026-10-26T20:48:45.509313+00:00"
+    },
+    "61": {
+      "sha256": "ae0022e281803edb2495826690b72a723ccc31e6b644c36543e438652836b1ea",
+      "bytes": 3475965,
+      "etag": "\"3187cb0e11282cb7634586878f8244a7\"",
+      "seconds": 289.149422,
+      "bitrate": 96000,
+      "timing_sha256": "6ae82eea561a49309c916ccf315879f8faca2706ed81952ded3ab1c38d5ae725",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.21153846153846156,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=24",
+      "verified_utc": "2026-10-26T20:48:46.850226+00:00"
+    },
+    "62": {
+      "sha256": "0c258e95ad0ff88636a9c09a7554efe02aa725f147f117f22a63a65a6cfc5719",
+      "bytes": 2652797,
+      "etag": "\"645a4f87956d2ff0167d9969bdfc59f8\"",
+      "seconds": 220.551833,
+      "bitrate": 96000,
+      "timing_sha256": "224c97ffd01da92276532512ceadc61f2b28bd6f4fb45b862aa7fd57886bf75d",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.275,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=24",
+      "verified_utc": "2026-10-26T20:48:48.088961+00:00"
+    },
+    "63": {
+      "sha256": "042411c3e9090b35460169a54e9bf1f6aab3f1a8cc30a001a9ca6e0502896033",
+      "bytes": 2938056,
+      "etag": "\"0b059da6a49bcaf0f3103070cf74d440\"",
+      "seconds": 244.323256,
+      "bitrate": 96000,
+      "timing_sha256": "4fb2f744bd3863f94c0f940bbefc7c332f3319cfa1c3227330accd5de1212364",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.2,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=24",
+      "verified_utc": "2026-10-26T20:48:49.428786+00:00"
+    },
+    "64": {
+      "sha256": "6db0807b82b72a717e915f79660f4fbafe6c73723540121f9b5569831f93ffbe",
+      "bytes": 3794140,
+      "etag": "\"d83f73d9c1fb3a5512277be2533a90ad\"",
+      "seconds": 315.663667,
+      "bitrate": 96000,
+      "timing_sha256": "774c6c321ef597abb6035628f3a89561075917f9a3625c77ebb883d4cdb7031f",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.24080882352941177,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=24",
+      "verified_utc": "2026-10-26T20:48:50.857260+00:00"
+    },
+    "65": {
+      "sha256": "004af2658be8e91fab420935bb8b330b4b89a3b3f5fdf901c05f5bec9bb134fb",
+      "bytes": 4292553,
+      "etag": "\"9f2c0c39e518335a8a2fc0b0ee7f1ac8\"",
+      "seconds": 357.198333,
+      "bitrate": 96000,
+      "timing_sha256": "6cb77e1ed83e9fdc0aac96613adadd57906164251ce1fb0a56bb57b260d6ee0e",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.20454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=24",
+      "verified_utc": "2026-10-26T20:48:52.341485+00:00"
+    },
+    "66": {
+      "sha256": "787249856f4873a50cffbaa69cba285bfe69940cb7d4dde7587ad244d13ce216",
+      "bytes": 4162486,
+      "etag": "\"f91345e08265ec5757abb380eedf7983\"",
+      "seconds": 346.853917,
+      "bitrate": 96000,
+      "timing_sha256": "dc973f341728d2565f7f81230b1b7429723982b9b6d12f5c841003da20e24f60",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.1590909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=24",
+      "verified_utc": "2026-10-26T20:48:53.806777+00:00"
+    },
+    "67": {
+      "sha256": "04c365e5490292e04353ff92f541649aee621e876851c6ed93dc496d62a49cd7",
+      "bytes": 5000993,
+      "etag": "\"b114c3105b76e7a69eabc662e984d6b1\"",
+      "seconds": 416.235089,
+      "bitrate": 96000,
+      "timing_sha256": "87938756eebbbf57fd8f6ff73ec096531848391ae5bcb1e20a7980b8ac56bac1",
+      "timing_bytes": 7293,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.28448275862068967,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=24",
+      "verified_utc": "2026-10-26T20:48:55.361098+00:00"
+    },
+    "68": {
+      "sha256": "87f8686da3339465c928e2f973137844d4f61e5ebe62887817dfe2b424ce22ed",
+      "bytes": 5334526,
+      "etag": "\"23d9804df234d5eb2eac643aee807aee\"",
+      "seconds": 444.029422,
+      "bitrate": 96000,
+      "timing_sha256": "e96ba26fe2835b3b57c798e4baff6adb0ea5e516859dc775598c9140002cb697",
+      "timing_bytes": 12276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.30637254901960786,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=24",
+      "verified_utc": "2026-10-26T20:48:56.986349+00:00"
+    },
+    "69": {
+      "sha256": "6a34f7bebf49c8bc3006e2a27cef56edfa7906ba3d6633e9edb63ca43a3dc5a5",
+      "bytes": 4489413,
+      "etag": "\"d15d9f6463e1caf10f608eeda18dbf96\"",
+      "seconds": 373.603256,
+      "bitrate": 96000,
+      "timing_sha256": "b68e6ed458c9e194825ccbd07432c6d5d2b8d12527b7b9fdd60a00c0c5f5eeef",
+      "timing_bytes": 12080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.34990196078431374,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=24",
+      "verified_utc": "2026-10-26T20:48:58.517317+00:00"
+    },
+    "70": {
+      "sha256": "7113610ed63a4e15b68d61b8d0931cf2ed3c90f99ac3e61d87434e2f8540a23d",
+      "bytes": 3854012,
+      "etag": "\"857f8d7e77c35da065846befbf154afa\"",
+      "seconds": 320.653089,
+      "bitrate": 96000,
+      "timing_sha256": "019e90bc9705852e6b5b580ea3b86f8df590fb02fd2286e758885a5e21352f49",
+      "timing_bytes": 10309,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.24418604651162792,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=24",
+      "verified_utc": "2026-10-26T20:49:00.017707+00:00"
+    },
+    "71": {
+      "sha256": "086cb565d117c7dc9cda0d0c7bdc615556dd2381345a0d7fe54ddbe58f5fbe18",
+      "bytes": 3305748,
+      "etag": "\"5bee68ae041a862d2d4988f6706e35bb\"",
+      "seconds": 274.964922,
+      "bitrate": 96000,
+      "timing_sha256": "27fdef02b21b09baac33aa29e016f5759f0c487fa0e40b861d3801637455ff1e",
+      "timing_bytes": 6825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.24074074074074073,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=24",
+      "verified_utc": "2026-10-26T20:49:01.384197+00:00"
+    },
+    "72": {
+      "sha256": "9ae54da8ac81ada50700e3e84afbbb6a045cb545cdc5e0ea8ea0c4ddea5169cf",
+      "bytes": 4013565,
+      "etag": "\"0f84364884886e27f6ee449b13bd582d\"",
+      "seconds": 333.949422,
+      "bitrate": 96000,
+      "timing_sha256": "6343afa338cf2f6a54385cda5539a8026c221cfabc88115eb202313bb532ae47",
+      "timing_bytes": 7093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9629629629629629,
+        "control": 0.15740740740740738,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=24",
+      "verified_utc": "2026-10-26T20:49:02.774640+00:00"
+    },
+    "73": {
+      "sha256": "cf7c1fd70d31ec2e90e0940fd6118791c106da20d55ae4ffdc03fe9bf7367fcf",
+      "bytes": 3001064,
+      "etag": "\"2df9af0b56e9b499b6c884e4e6fb66c8\"",
+      "seconds": 249.573922,
+      "bitrate": 96000,
+      "timing_sha256": "e6f6c929a60497aaa5b732cf9d8be4ba5ccf58fae26b96def042afbc13c48a69",
+      "timing_bytes": 4762,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.21052631578947367,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=24",
+      "verified_utc": "2026-10-26T20:49:04.084277+00:00"
+    },
+    "74": {
+      "sha256": "698fa438d50055034cbb4eee6f879de436e337367d81de23ccbcd866cb442d08",
+      "bytes": 4287544,
+      "etag": "\"73bc1301ad80aba15cffc28d2582a85f\"",
+      "seconds": 356.780422,
+      "bitrate": 96000,
+      "timing_sha256": "55e25a705cedf42035d793aa8ea46b955092a29dad554d336e1cb9e649a6089c",
+      "timing_bytes": 12733,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.45454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=24",
+      "verified_utc": "2026-10-26T20:49:05.596191+00:00"
+    },
+    "75": {
+      "sha256": "025d76313270d676c067099badd617451bd62d6283d041f7ee590be696972b5b",
+      "bytes": 2549666,
+      "etag": "\"29c1fe2df94ae7cb68de47bba125d00e\"",
+      "seconds": 211.957589,
+      "bitrate": 96000,
+      "timing_sha256": "d46c3b6a14412d18536091525c0de9c823ad5729f881511af8fea0060859f41d",
+      "timing_bytes": 9280,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.4358974358974359,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=24",
+      "verified_utc": "2026-10-26T20:49:06.871730+00:00"
+    },
+    "76": {
+      "sha256": "5b5268f1eb60c3289f722c9f7d1d4c3704883dd442fd4a4711f4bec4d4ba2051",
+      "bytes": 3966545,
+      "etag": "\"1f208c9d39267905e4f381767beb7fba\"",
+      "seconds": 330.031,
+      "bitrate": 96000,
+      "timing_sha256": "baba9fd2a01fbbb508f626303656a85c8dc3dbe5ba524fce8c4e76c004b5aac9",
+      "timing_bytes": 7438,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9666666666666667,
+        "control": 0.23333333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=24",
+      "verified_utc": "2026-10-26T20:49:08.382039+00:00"
+    },
+    "77": {
+      "sha256": "7103e8375af0ce928f5d02cd283b8cd43433b0b5ef74d04cbc73030f51744485",
+      "bytes": 3580354,
+      "etag": "\"9ed1a0a59e874cc1ca8129a1f2f06e56\"",
+      "seconds": 297.848167,
+      "bitrate": 96000,
+      "timing_sha256": "bae0549aba313e68f4072e0d646fdf4efadc663d410864053286df46e1011894",
+      "timing_bytes": 11574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.42176870748299317,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=24",
+      "verified_utc": "2026-10-26T20:49:09.799182+00:00"
+    },
+    "78": {
+      "sha256": "e4e99525ad8bc7bca653359855a349d18c6df1ee81f566d42524e2f09be2aed7",
+      "bytes": 3115476,
+      "etag": "\"ec1a5a51706c12861880d0f8275cabb4\"",
+      "seconds": 259.108589,
+      "bitrate": 96000,
+      "timing_sha256": "11c5b72c96f1e2adfea55ef9daf21ec96b05f8a23748e5bb1df6c55de7c020ec",
+      "timing_bytes": 9373,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.46153846153846156,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=24",
+      "verified_utc": "2026-10-26T20:49:11.103291+00:00"
+    },
+    "79": {
+      "sha256": "4660cd6e05be1d256a502c32c7dc7a7f1a62f0e7bd4304e4e44b27c09c090558",
+      "bytes": 2845894,
+      "etag": "\"9c0c5ae1cfa7ed1d92f493112127b24c\"",
+      "seconds": 236.643256,
+      "bitrate": 96000,
+      "timing_sha256": "4dd5421d925219e766b773be9d37aac5097012cbeffc44317051b20c85c47016",
+      "timing_bytes": 10583,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.4222222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=24",
+      "verified_utc": "2026-10-26T20:49:12.438968+00:00"
+    },
+    "80": {
+      "sha256": "ca806c8d98e72193a5c0822e30624aa2f7c5d51418e9a1eb3bc6c0d4730c2fb0",
+      "bytes": 2435559,
+      "etag": "\"d5a67cad1f9c8cd81668960842beef2b\"",
+      "seconds": 202.449,
+      "bitrate": 96000,
+      "timing_sha256": "194e3187938259b85b38e62caa74a23672faa5b5a041a4b37fd62f50f4dac0d9",
+      "timing_bytes": 9578,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.3955792682926829,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=24",
+      "verified_utc": "2026-10-26T20:49:13.703975+00:00"
+    },
+    "81": {
+      "sha256": "839527ebdf330dc0bbd46b15fdd8581bde7eafe1c523c952c01f4d72982ee2c5",
+      "bytes": 1854076,
+      "etag": "\"7056403f480755b10bc65d715f288ec3\"",
+      "seconds": 153.991833,
+      "bitrate": 96000,
+      "timing_sha256": "e992d15add9d53f7993840c269094c657096c3355347076b5501b7827959f95d",
+      "timing_bytes": 6663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=24",
+      "verified_utc": "2026-10-26T20:49:14.924968+00:00"
+    },
+    "82": {
+      "sha256": "061990b16e612f6226c23e8c325dba112acb8dab15220932a03e81778e354c0e",
+      "bytes": 1482616,
+      "etag": "\"ec63dabf5d0f9b11779e3278a2935b42\"",
+      "seconds": 123.036756,
+      "bitrate": 96000,
+      "timing_sha256": "ad774807173a6686810d51ddfb121c720f9a4755d7c2da8f52637237d9576782",
+      "timing_bytes": 4463,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=24",
+      "verified_utc": "2026-10-26T20:49:16.157994+00:00"
+    },
+    "83": {
+      "sha256": "394e76c6c61361e7075c422163651b997c4657e5c4723b272af061c0a7192c10",
+      "bytes": 3399484,
+      "etag": "\"3f1f93d1c0eedcb581f2a9c49aecddfc\"",
+      "seconds": 282.7755,
+      "bitrate": 96000,
+      "timing_sha256": "c8077ed6415df88418b0016ec54475576e1e355fc29a36a1d70d820da87d3410",
+      "timing_bytes": 8285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.23067226890756304,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=24",
+      "verified_utc": "2026-10-26T20:49:17.623189+00:00"
+    },
+    "84": {
+      "sha256": "1c5ea43e7b77721957597b99097a7cf30297a08e94b09a09b52f1eb304d6c904",
+      "bytes": 1787623,
+      "etag": "\"bcf1a54e296fb84032e2b1de90dde736\"",
+      "seconds": 148.453922,
+      "bitrate": 96000,
+      "timing_sha256": "a1e705804797e6d2ab4239be6c1046d760d2683840accb4a3de650f43b1233e0",
+      "timing_bytes": 5763,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=24",
+      "verified_utc": "2026-10-26T20:49:18.772088+00:00"
+    },
+    "85": {
+      "sha256": "f68ecf2933abece3616a16a6c32bab343db5145eb5e83c68d5e9d90c4345294a",
+      "bytes": 1965670,
+      "etag": "\"264d2029357c99b3081997eff69173c6\"",
+      "seconds": 163.291422,
+      "bitrate": 96000,
+      "timing_sha256": "866602b5d4be43b08aa30c657ff326cb8a101ef05536c838e76903b703e2a1cb",
+      "timing_bytes": 5175,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.4023809523809524,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=24",
+      "verified_utc": "2026-10-26T20:49:19.967480+00:00"
+    },
+    "86": {
+      "sha256": "3d42fc4623b3fa1aa0c4463504fcef4b0a1d67808a9f545ed32d7e058495a32a",
+      "bytes": 1084508,
+      "etag": "\"1067b7ce0e7f0c7d294f1dbf8129124e\"",
+      "seconds": 89.861256,
+      "bitrate": 96000,
+      "timing_sha256": "4fc22101ee640bae999546ae2bd80758b7d19afcf2d7ff2689a56d919fbbc120",
+      "timing_bytes": 3851,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.4614583333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=24",
+      "verified_utc": "2026-10-26T20:49:20.979190+00:00"
+    },
+    "87": {
+      "sha256": "dd956d75da1f033c76b3d08d44034f53fe5099f2c4d5eb021dd09ec8e417c52d",
+      "bytes": 1168830,
+      "etag": "\"7684ea009fc46dccb82cdcaa5c9e3d4a\"",
+      "seconds": 96.888167,
+      "bitrate": 96000,
+      "timing_sha256": "42775131541af73313019f4cd65bc5ba75645266a6795891f7778fc638555771",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.47058823529411764,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=24",
+      "verified_utc": "2026-10-26T20:49:22.014421+00:00"
+    },
+    "88": {
+      "sha256": "1853a8d93cbf081c1164ab07a4cb7b1d12831f5ee9ffbb54b9f077c4faa9bf7d",
+      "bytes": 1478856,
+      "etag": "\"dad7018679fc7f673562423b10910fee\"",
+      "seconds": 122.723256,
+      "bitrate": 96000,
+      "timing_sha256": "765bffb28aff005982b55eb5db6dc5896b891fbdb8f9ef1778e6a5a2bc30f5b9",
+      "timing_bytes": 5950,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.49375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=24",
+      "verified_utc": "2026-10-26T20:49:23.121330+00:00"
+    },
+    "89": {
+      "sha256": "e6eacc5d76c4c0d9649b2603ffbd44bdcfb381661a7fa6ce13b4741330c4fe43",
+      "bytes": 2337757,
+      "etag": "\"9adf421a0e06cf16faebdfb0fdc2a95f\"",
+      "seconds": 194.298756,
+      "bitrate": 96000,
+      "timing_sha256": "9807b86d5838bc20f2ca1f815a8b6fc72a3a49029b5e2c1b7d5ceecc2ccdd6cc",
+      "timing_bytes": 7039,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5472541507024266,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=24",
+      "verified_utc": "2026-10-26T20:49:24.321159+00:00"
+    },
+    "90": {
+      "sha256": "712cba5a1aa9403c2b15f412d6b0030159c1f5c82b43e46c33fb3414383b3ad4",
+      "bytes": 1254722,
+      "etag": "\"50c72303817dbc8811f81c3b902a0849\"",
+      "seconds": 104.045756,
+      "bitrate": 96000,
+      "timing_sha256": "c80657c58f584376fa03b6909eb49486b17da00d9cf32ed3f93e0cf1e34658a5",
+      "timing_bytes": 4545,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.4861111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=24",
+      "verified_utc": "2026-10-26T20:49:25.431762+00:00"
+    },
+    "91": {
+      "sha256": "0db08a0e3c3ea6ed430076185abbccc820272d4019ae5e09816da5f3c1eacd34",
+      "bytes": 925266,
+      "etag": "\"099baff914682999100e57f344e119f8\"",
+      "seconds": 76.591,
+      "bitrate": 96000,
+      "timing_sha256": "004146d6b39c39d43d8aed1877a2d8c205ecebaa4deb6242956cdc0b6bb396c0",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.3543956043956044,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=24",
+      "verified_utc": "2026-10-26T20:49:26.485321+00:00"
+    },
+    "92": {
+      "sha256": "dc93bf5aba01ef7dc542a22741e15e6abb0fe8c0619cd8d3008ff394931ad585",
+      "bytes": 1229016,
+      "etag": "\"a8e18bd55d713ab438efee7c0f587463\"",
+      "seconds": 101.903667,
+      "bitrate": 96000,
+      "timing_sha256": "76a949521bf29559ee50ea3a72da07f2c0d3021b7b927210d9a507c342f3a334",
+      "timing_bytes": 4703,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.4881578947368421,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=24",
+      "verified_utc": "2026-10-26T20:49:27.497855+00:00"
+    },
+    "93": {
+      "sha256": "49747c0332b726e4094c18c8a085cdd88924712881152d646170707b8c91e8bc",
+      "bytes": 704895,
+      "etag": "\"767351c729eb4be5835fb769a550e061\"",
+      "seconds": 58.226922,
+      "bitrate": 96000,
+      "timing_sha256": "4240d1240e5a079e41c80055b75da3c6662481169949baa5e06dc7e972da7855",
+      "timing_bytes": 2494,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.41388888888888886,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=24",
+      "verified_utc": "2026-10-26T20:49:28.453442+00:00"
+    },
+    "94": {
+      "sha256": "f98880ca733deb0028924364386cd8497642c0f2529b86c44308a5ac521f675d",
+      "bytes": 449420,
+      "etag": "\"2fcf6005e58af3f99f8670950f2c8586\"",
+      "seconds": 36.937167,
+      "bitrate": 96000,
+      "timing_sha256": "828f5514ed17762977824b29c2ce9c346295f7d094eb1a6831494ca7ad650125",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.28214285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=24",
+      "verified_utc": "2026-10-26T20:49:29.381687+00:00"
+    },
+    "95": {
+      "sha256": "40e228b2275497926b63d8c0b55067e3e270a2b24f1abf9bf11cbdc4197a4610",
+      "bytes": 691415,
+      "etag": "\"04170091e30fc93a616da134dede6ec8\"",
+      "seconds": 57.103667,
+      "bitrate": 96000,
+      "timing_sha256": "4ad641a86042161a09600d57cd6aad5009e4e46cb3730523dc12accae9e7b994",
+      "timing_bytes": 1793,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.26785714285714285,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=24",
+      "verified_utc": "2026-10-26T20:49:30.356500+00:00"
+    },
+    "96": {
+      "sha256": "7849b822c55a01208ba650892c3159d13f1b71e8edc8807f5240b9d7db905e3e",
+      "bytes": 1039995,
+      "etag": "\"b9e5a704a73a573dc289f0f96580d387\"",
+      "seconds": 86.151833,
+      "bitrate": 96000,
+      "timing_sha256": "134a91305dc1ca51735b45d2807cc195368f9ae676e7f9a1bcdf63ff0c85bc08",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.4162581699346405,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=24",
+      "verified_utc": "2026-10-26T20:49:31.357330+00:00"
+    },
+    "97": {
+      "sha256": "d7abdee2e5650256bdc4860123319f82aeb5c8f3b2c409044d5a2ccb20f03b83",
+      "bytes": 487348,
+      "etag": "\"1790ed68ed3d032149dc9a9ce88581ce\"",
+      "seconds": 40.098,
+      "bitrate": 96000,
+      "timing_sha256": "98a861908ba2e73cfba5f4daa639ffd577a161470ad23d6950483c2d587bd96b",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=24",
+      "verified_utc": "2026-10-26T20:49:32.304607+00:00"
+    },
+    "98": {
+      "sha256": "d818e29ea88e7f9b800f1a384d157d0f9d13b6b4866ed3286da0b711a371194b",
+      "bytes": 1324942,
+      "etag": "\"67ebee02e04ea1d53a35b2de9c8c5674\"",
+      "seconds": 109.897167,
+      "bitrate": 96000,
+      "timing_sha256": "3b977c28d1c1ff94e46dc27cd9a012d537a8aa38d8ce9a8c4fa75b26f4f4937f",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.42857142857142855,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=24",
+      "verified_utc": "2026-10-26T20:49:33.472620+00:00"
+    },
+    "99": {
+      "sha256": "662c9cd77fac50ffb116b74a3580efe39613fdeb95982c243e6997f99d1e0d6e",
+      "bytes": 597693,
+      "etag": "\"196ee3da788ac479c4e93088cb84aa6d\"",
+      "seconds": 49.293089,
+      "bitrate": 96000,
+      "timing_sha256": "fcf8a76ea78c4b6b7df8670e72c608d2a983fc5dca6be34166ef91df5538b804",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.369047619047619,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=24",
+      "verified_utc": "2026-10-26T20:49:34.437045+00:00"
+    },
+    "100": {
+      "sha256": "aae8bcd752a90d8f0be9d54f71a67336311a4a3984195d1d88beec031fde14d5",
+      "bytes": 732170,
+      "etag": "\"99f7c188d6c58aee9a0d3fe5d0a1b29d\"",
+      "seconds": 60.499589,
+      "bitrate": 96000,
+      "timing_sha256": "472c9fb1286c5b43aca6df34e3168492ea8ca8b42d938f2969ad9a753c55caa2",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.4388888888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=24",
+      "verified_utc": "2026-10-26T20:49:35.418560+00:00"
+    },
+    "101": {
+      "sha256": "08d7ff569350dca553a3020814aa8fedac2df9bccc80f272f54fa3f9e1b5f8c9",
+      "bytes": 635308,
+      "etag": "\"7943522424115866895aa15b7751cc9f\"",
+      "seconds": 52.427756,
+      "bitrate": 96000,
+      "timing_sha256": "6ac26a924ca95ddf511a5206a8e6409794b152314c898212ce208eb2c602c457",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.38541666666666663,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=24",
+      "verified_utc": "2026-10-26T20:49:36.357144+00:00"
+    },
+    "102": {
+      "sha256": "ffb59511fa82ded2feafcd3e1fab3ea6dad03f03157632220f7989f7ffa13638",
+      "bytes": 590169,
+      "etag": "\"4f1da095baad3ac5b38a6db052d93f19\"",
+      "seconds": 48.666089,
+      "bitrate": 96000,
+      "timing_sha256": "dd9281060fe424a9f6088d1c729d43199934fa528b81fa3832b8bf0649ac6e1e",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=24",
+      "verified_utc": "2026-10-26T20:49:37.457389+00:00"
+    },
+    "103": {
+      "sha256": "30f7e3d76134be03cd8690178f2bdf8a00224ae1c179f3aabd90d3255d629455",
+      "bytes": 269486,
+      "etag": "\"9e16e304e207c98b2373f228125de32a\"",
+      "seconds": 21.942833,
+      "bitrate": 96000,
+      "timing_sha256": "1ccef36d660f45da453b00133e70df7641740621260ecc32d15d2b3f0a54410a",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=24",
+      "verified_utc": "2026-10-26T20:49:38.383228+00:00"
+    },
+    "104": {
+      "sha256": "04394746c3cc2df45ef42db44edc472d0a868c2e692dd9c2e8654bc772f2ff58",
+      "bytes": 566972,
+      "etag": "\"4ab22280772630be13f39660706f9ec4\"",
+      "seconds": 46.733089,
+      "bitrate": 96000,
+      "timing_sha256": "2e688b042ac2a5a5ac72265fb485e1d50c0d102c701b5221cab3dad19fb98783",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=24",
+      "verified_utc": "2026-10-26T20:49:39.346145+00:00"
+    },
+    "105": {
+      "sha256": "0b91b29cf7fffbe4af9f1dbd16d7815d50ee4c0a6910a5cdfc48a30c71d3d286",
+      "bytes": 468538,
+      "etag": "\"c756bacb4d27d6acd1d31ae566e8debd\"",
+      "seconds": 38.530589,
+      "bitrate": 96000,
+      "timing_sha256": "db5efb8b2bff4904a8cbddaf81338e51ae1f4fb5850a1ddf258839b28ce2099a",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=24",
+      "verified_utc": "2026-10-26T20:49:40.335711+00:00"
+    },
+    "106": {
+      "sha256": "d119a6e7816057c2095a2dc61c813d2f01d8942094282ab60a852cc6e3937954",
+      "bytes": 415877,
+      "etag": "\"cfcb8637a56e3bc04cf439b921983281\"",
+      "seconds": 34.142089,
+      "bitrate": 96000,
+      "timing_sha256": "25b2d100fa1bdd0adf162d66acf67e2b86ba99d9b607a54ef65e3954cf0fac50",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=24",
+      "verified_utc": "2026-10-26T20:49:41.310170+00:00"
+    },
+    "107": {
+      "sha256": "d4abab8f098549bd287a508f11b96eabe62e30b8dc3206a377e2536f81cfb233",
+      "bytes": 556939,
+      "etag": "\"d86e093f9c44f475e48e3ec6b435c30f\"",
+      "seconds": 45.897167,
+      "bitrate": 96000,
+      "timing_sha256": "38ae37f869477c19fae3e8efe97d9354aa014b7b69c83efd298074b0d994496f",
+      "timing_bytes": 1630,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.5416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=24",
+      "verified_utc": "2026-10-26T20:49:42.243232+00:00"
+    },
+    "108": {
+      "sha256": "cb320666801284a3b7ecd88d3db3ceae65e1c9fb6ff9b7bdff6ed6d17487763b",
+      "bytes": 233440,
+      "etag": "\"b550fb6c5871321cf66ac9f0ea7fed05\"",
+      "seconds": 18.938756,
+      "bitrate": 96000,
+      "timing_sha256": "f4d9fcbe59e9a6fcbc57840bc1ba6bbf16b51b362ecedae21f2605bd91f069d2",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=24",
+      "verified_utc": "2026-10-26T20:49:43.167068+00:00"
+    },
+    "109": {
+      "sha256": "bf0823103e7725658e5032cf027ae7abe8d0c9b0aa7a08680bca3181200ebb59",
+      "bytes": 558195,
+      "etag": "\"530ca2c734b0dfab1e5e306c9fd874e8\"",
+      "seconds": 46.001667,
+      "bitrate": 96000,
+      "timing_sha256": "70c14577b0d247b3938bd34c0272fff01b0bb722b069ac6a4802387b71fd7d20",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.2875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=24",
+      "verified_utc": "2026-10-26T20:49:44.149358+00:00"
+    },
+    "110": {
+      "sha256": "56fff2247926b65af2f7ff05a973d42ff1c8d1409e6215404ef2910556aba1aa",
+      "bytes": 334061,
+      "etag": "\"8b23f5a16ca66cd226339b0686139082\"",
+      "seconds": 27.324089,
+      "bitrate": 96000,
+      "timing_sha256": "d869cffe2f7b48c550af1a5a7b4e2a8730daac15b3c3e4cb988061433a28f0e8",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=24",
+      "verified_utc": "2026-10-26T20:49:45.128708+00:00"
+    },
+    "111": {
+      "sha256": "241981fa53d1fbf296446a03e72743dbc6009609912ef763d36919b2a45aeeda",
+      "bytes": 388292,
+      "etag": "\"c2eb91cb6490534d8b3c420294399ec8\"",
+      "seconds": 31.843256,
+      "bitrate": 96000,
+      "timing_sha256": "7f2cd7dfd8dd9cebd3d046ad439aa97d3cc5cb266846df5cf33372026d7dd6e9",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.20833333333333331,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=24",
+      "verified_utc": "2026-10-26T20:49:46.037199+00:00"
+    },
+    "112": {
+      "sha256": "77ab9742f6c1b563e1a69a01924bf512046279ab6d173d6976d8da7b41c11bd5",
+      "bytes": 227170,
+      "etag": "\"09b69d58d6805f33af440e1b7fbc425c\"",
+      "seconds": 18.416333,
+      "bitrate": 96000,
+      "timing_sha256": "5019360ffc044c32286b8de3ac7b8830a3af670441129eaf0c94bb63c7b3a042",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.7083333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=24",
+      "verified_utc": "2026-10-26T20:49:47.157245+00:00"
+    },
+    "113": {
+      "sha256": "1ce62743528aed488009f145ba25c30226328d9678ec9c8fa117c67b9b2148c9",
+      "bytes": 340331,
+      "etag": "\"ce09eb0cee590ea59fb4649171fa7c07\"",
+      "seconds": 27.8465,
+      "bitrate": 96000,
+      "timing_sha256": "a9cafcb81124aca8b6b2aae3237613db4bdbfb51983d82522f84f46300fdd0d0",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.14583333333333331,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=24",
+      "verified_utc": "2026-10-26T20:49:48.094937+00:00"
+    },
+    "114": {
+      "sha256": "c71bdb44116bad428a2de2a0bff5fd92a82403559878b527c13baf0ae914a264",
+      "bytes": 482018,
+      "etag": "\"b5ce763a907345d25963cfa933cf7a8f\"",
+      "seconds": 39.653922,
+      "bitrate": 96000,
+      "timing_sha256": "d7ffdc6735e0a8e55b4ccdf95280e21856b51d2e16c442ff04ef1aa4b62950d9",
+      "timing_bytes": 1418,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.275,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=24",
+      "verified_utc": "2026-10-26T20:49:49.089779+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

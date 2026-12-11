@@ -1,0 +1,29 @@
+-- The places the reader saved (feature P1): an ayah, or a run of ayahs inside one surah.
+--
+-- Every table of the reader's own data carries updated_at (milliseconds since 1970, when the row was last written) and deleted (0 or 1).
+-- A place taken out stays as a row marked deleted. That is what a restore that merges two copies needs (feature P10), and a sync
+-- across phones (feature P11) would need the same. Only SQL that the oldest system SQLite we support knows is written in these files
+-- (Android 7 has SQLite 3.9): no UPSERT, no RETURNING, no window functions. INSERT OR REPLACE writes a whole row.
+CREATE TABLE saved_passage (
+    surah INTEGER NOT NULL,
+    first_ayah INTEGER NOT NULL,
+    last_ayah INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+    PRIMARY KEY (surah, first_ayah, last_ayah),
+    CHECK (surah BETWEEN 1 AND 114),
+    CHECK (first_ayah >= 1),
+    CHECK (last_ayah >= first_ayah)
+);
+
+selectAll:
+SELECT * FROM saved_passage ORDER BY surah, first_ayah, last_ayah;
+
+selectLive:
+SELECT surah, first_ayah, last_ayah FROM saved_passage WHERE deleted = 0 ORDER BY surah, first_ayah, last_ayah;
+
+selectOne:
+SELECT * FROM saved_passage WHERE surah = ? AND first_ayah = ? AND last_ayah = ?;
+
+write:
+INSERT OR REPLACE INTO saved_passage (surah, first_ayah, last_ayah, updated_at, deleted) VALUES (?, ?, ?, ?, ?);

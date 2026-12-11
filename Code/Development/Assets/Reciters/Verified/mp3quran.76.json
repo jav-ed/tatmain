@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 76,
+    "id": "mp3quran.76",
+    "name": "Ali Jaber",
+    "moshaf_id": 76,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/ali-jaber/r1/",
+    "timing_id": 76,
+    "folder": "mp3quran-76"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "ce5b4c59b19917da98e4a5656a806431054d705bd971be422280be7474bce44d",
+      "bytes": 1379102,
+      "etag": "\"348bcb47fcefdc0fb163da1d1dec007d\"",
+      "seconds": 57.025292,
+      "bitrate": 192000,
+      "timing_sha256": "e1613807198d657c300d533371d38fab2a2066e7f380f8bc672e332032df2073",
+      "timing_bytes": 1595,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.525,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=76",
+      "verified_utc": "2026-10-26T18:46:23.802726+00:00"
+    },
+    "2": {
+      "sha256": "512e2fc22621fed81128cd675166153eedad6ce73a7daf72f149398e57ba40ee",
+      "bytes": 249129842,
+      "etag": "\"e616a1fe5f08c15dca0a6ec74e61370d-48\"",
+      "seconds": 6227.983678,
+      "bitrate": 320000,
+      "timing_sha256": "e1922ad1df3d83458c3a046f478920ab0b4fdc62d0993bfe21ae55a17bcdc50f",
+      "timing_bytes": 72049,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.968421052631579,
+        "control": 0.11754385964912281,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=76",
+      "verified_utc": "2026-10-26T18:46:51.421886+00:00"
+    },
+    "3": {
+      "sha256": "31696e25d6ae695f1ed7899a0a9b4df23a2232f163a00688b043399157d72057",
+      "bytes": 106186963,
+      "etag": "\"f2facf10f67fac0f951172bf6d86efff\"",
+      "seconds": 4424.019589,
+      "bitrate": 192000,
+      "timing_sha256": "570938c4f475d5eabfec16397c01c9dec67663f854f8c5272b919f213179a95d",
+      "timing_bytes": 50227,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9949748743718593,
+        "control": 0.5301507537688442,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=76",
+      "verified_utc": "2026-10-26T18:47:05.646249+00:00"
+    },
+    "4": {
+      "sha256": "cd959960c87ca48a21acd0c04952d188d8b0eec6b6b91b8829a13a02dcc7cb0e",
+      "bytes": 111106551,
+      "etag": "\"d5418a607fe3e491a7356d7603dfc7db\"",
+      "seconds": 4629.002422,
+      "bitrate": 192000,
+      "timing_sha256": "562f08366e9d923b8d482d6536e280e2f552937c751cafc20fb2691414c02462",
+      "timing_bytes": 44356,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9828571428571429,
+        "control": 0.6542857142857142,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=76",
+      "verified_utc": "2026-10-26T18:47:20.476515+00:00"
+    },
+    "5": {
+      "sha256": "6bb23e981271a053e0a003b60f550a110d9ae16ddcf56bbc4cfa1a18018d7b49",
+      "bytes": 78298847,
+      "etag": "\"08eb06298d8b1a19c2362c2dd20ef0a8\"",
+      "seconds": 3262.014667,
+      "bitrate": 192000,
+      "timing_sha256": "7dda6300120e3f2a3e3b4795f6e6ee5d0bac167c2476420051d9113e070d9627",
+      "timing_bytes": 30276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.6407563025210085,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=76",
+      "verified_utc": "2026-10-26T18:47:30.824602+00:00"
+    },
+    "6": {
+      "sha256": "f9889cd9e4fb1daa8cd94e5244a0b546e394c70573235d61b48e3164636af4e4",
+      "bytes": 85859100,
+      "etag": "\"c236996a9f2e2b1c9c07bd6c0024fa46\"",
+      "seconds": 3577.025292,
+      "bitrate": 192000,
+      "timing_sha256": "285e69c30a7b751e812abfe134b2bc596b480d9f60d9d91895fc7d9aadf5c19a",
+      "timing_bytes": 41493,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9939024390243902,
+        "control": 0.6935975609756098,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=76",
+      "verified_utc": "2026-10-26T18:47:42.322802+00:00"
+    },
+    "7": {
+      "sha256": "3c75aee3be1434fe3d9fab1ba96837d72271648a92f8d089a4b4970da49aa303",
+      "bytes": 78162591,
+      "etag": "\"3578b5e800deec4f329ca8df63c18b62\"",
+      "seconds": 3907.6049,
+      "bitrate": 160000,
+      "timing_sha256": "9e492cc55ddc5c53d49fd448ba3482f1086d9430986cb37f56607742ed142432",
+      "timing_bytes": 51406,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 1.0,
+        "control": 0.7731707317073171,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=76",
+      "verified_utc": "2026-10-26T18:47:53.005029+00:00"
+    },
+    "8": {
+      "sha256": "f88106749216e4177a6503af60ec1661634231f653ef5f1c337f09d7cfc9d6fb",
+      "bytes": 36442532,
+      "etag": "\"60b665e224491195223c9684cdbeeb8b\"",
+      "seconds": 1518.001625,
+      "bitrate": 192000,
+      "timing_sha256": "73688031a17a10b029927fb521eab7a4f6b6e019e11a6a66756bbad7e9e13d8a",
+      "timing_bytes": 19047,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.6351351351351351,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=76",
+      "verified_utc": "2026-10-26T18:47:58.294194+00:00"
+    },
+    "9": {
+      "sha256": "0c1f66a4f948f0cf48b6414de4af983a1fe56b2db629940b6d5183171134a108",
+      "bytes": 72082748,
+      "etag": "\"3435b10b49a76b8a088afe00351d687b\"",
+      "seconds": 3003.010589,
+      "bitrate": 192000,
+      "timing_sha256": "dd0764547d2734615f187b0fec501285f8a845e550d0d703579cbd8b6a643550",
+      "timing_bytes": 32551,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.572265625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=76",
+      "verified_utc": "2026-10-26T18:48:09.424266+00:00"
+    },
+    "10": {
+      "sha256": "0c868ff35ceeda5f0f4511eda52ece892df6d1e19b93e3ad65d29429e81c35be",
+      "bytes": 53962960,
+      "etag": "\"517754f5c7d0b3a2e25ffb9c92cf01c9\"",
+      "seconds": 2248.019589,
+      "bitrate": 192000,
+      "timing_sha256": "92336e51130da712e91cce9425571bc2a6e2541706e43355ed2453b14fac2bb4",
+      "timing_bytes": 27259,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.6157407407407407,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=76",
+      "verified_utc": "2026-10-26T18:48:16.733981+00:00"
+    },
+    "11": {
+      "sha256": "aeeb16d7e7070571c9fbd4c628a8b0803e38364542a2b485f58512b4897c17a9",
+      "bytes": 53626920,
+      "etag": "\"5f6cfecbb56f98315ce0092255aedb6a\"",
+      "seconds": 2234.017958,
+      "bitrate": 192000,
+      "timing_sha256": "752604deb046499f098d4e26394d39cf4e3afc03c750e2b0ae1760903f848dc3",
+      "timing_bytes": 30688,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.6331967213114754,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=76",
+      "verified_utc": "2026-10-26T18:48:24.107813+00:00"
+    },
+    "12": {
+      "sha256": "9685cea7cade03040193c6f69b51503106b3574a542197ece8a62fed90ed4e90",
+      "bytes": 50674666,
+      "etag": "\"a954946f253c59f2c84932e259ae6371\"",
+      "seconds": 2111.007333,
+      "bitrate": 192000,
+      "timing_sha256": "eaeacbbcfcf7a0aafc0e5921b0b2a704c4b88df8d3d5f0dbf1a4e1f252f901fe",
+      "timing_bytes": 27787,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=76",
+      "verified_utc": "2026-10-26T18:48:31.198428+00:00"
+    },
+    "13": {
+      "sha256": "460517089c4f3fd1b6e4de85e14fd8984685e70073d0f4b160becf72020e5f2c",
+      "bytes": 24442923,
+      "etag": "\"c0c8c53dd8a26831655601bb3ca12649\"",
+      "seconds": 1018.017958,
+      "bitrate": 192000,
+      "timing_sha256": "924ec6ea51747ef66b30d3cdc1b7987e47c1403cf240a62d752e60324dee2a0d",
+      "timing_bytes": 10734,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.6130952380952381,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=76",
+      "verified_utc": "2026-10-26T18:48:35.229375+00:00"
+    },
+    "14": {
+      "sha256": "79b0a6efcba6b4659d327c7834449aca27a0c150e0d99eccae5661cb8d4c67bd",
+      "bytes": 24058609,
+      "etag": "\"1572b7bf3f3cefe5b56ac7a76002391b\"",
+      "seconds": 1002.004878,
+      "bitrate": 192000,
+      "timing_sha256": "7e41d0b9e7edf8f91fa0becda918d30a2d23000c8a3c537893de8ecf4b89b199",
+      "timing_bytes": 13139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6029411764705883,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=76",
+      "verified_utc": "2026-10-26T18:48:39.002282+00:00"
+    },
+    "15": {
+      "sha256": "f54179dfdc9825d30cde69ea90d46a5e4beeca24bfd80d1ce8050f1db9506332",
+      "bytes": 20314531,
+      "etag": "\"347bfbc8775296702066a7936cc51fa5\"",
+      "seconds": 846.001625,
+      "bitrate": 192000,
+      "timing_sha256": "4aac24177b364ce32783f32344633cdd64070b0cc8b58aec674e67d8a8366a1d",
+      "timing_bytes": 24000,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9183673469387755,
+        "control": 0.6164790658531454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=76",
+      "verified_utc": "2026-10-26T18:48:42.366806+00:00"
+    },
+    "16": {
+      "sha256": "08b447356e7b502e9dc8bfdfea098c8509af0f617676953e753486c768fe582d",
+      "bytes": 51754883,
+      "etag": "\"4c4c2d9afefd7562671eccfd06c9a163\"",
+      "seconds": 2156.016292,
+      "bitrate": 192000,
+      "timing_sha256": "8557d13e440b6e5d7c82e636d253670b83de6c9ccb43c3e6a80b91ae4b016be8",
+      "timing_bytes": 31839,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9921259842519685,
+        "control": 0.5846456692913385,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=76",
+      "verified_utc": "2026-10-26T18:48:49.669013+00:00"
+    },
+    "17": {
+      "sha256": "5a956c0df4fb8e27ef2a3ba0c860ead89ab80cf5fd268458577d94f7c5a280dc",
+      "bytes": 41890629,
+      "etag": "\"c3be9e82f257332f9add0825429c8404\"",
+      "seconds": 1745.005711,
+      "bitrate": 192000,
+      "timing_sha256": "8eb11934e5e575282eff63bfd7509ee02c335243d8c4bc36380ef45c5e658ded",
+      "timing_bytes": 27956,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.990909090909091,
+        "control": 0.6931818181818182,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=76",
+      "verified_utc": "2026-10-26T18:48:55.574710+00:00"
+    },
+    "18": {
+      "sha256": "b97f333b701cc0239efce08422309560272c2bbb2dfa678b95579881b069e2c0",
+      "bytes": 41770883,
+      "etag": "\"9e828b7edcba52ad5d93040deff3f955\"",
+      "seconds": 1740.016292,
+      "bitrate": 192000,
+      "timing_sha256": "e817a0b9f1bebcb492b4ebbfc815523a05a2177a13942e7ff1d494a43fd83f4c",
+      "timing_bytes": 27533,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9908256880733946,
+        "control": 0.6376146788990826,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=76",
+      "verified_utc": "2026-10-26T18:49:01.558191+00:00"
+    },
+    "19": {
+      "sha256": "35ef3ca61d247c500f18716542a684ea9b0c2786940f9528c599194635ea65e5",
+      "bytes": 26410882,
+      "etag": "\"67f2888763a7bd097014eb3157b80be2\"",
+      "seconds": 1100.016292,
+      "bitrate": 192000,
+      "timing_sha256": "1eb4e4d5d8c7dc216d823a9e98f3a6a99c8378bae8d633997fa288eeab176ef8",
+      "timing_bytes": 24423,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.770618556701031,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=76",
+      "verified_utc": "2026-10-26T18:49:05.476025+00:00"
+    },
+    "20": {
+      "sha256": "2285c4712d6b5da5e24bd412e7e3ad2efebc1e63e4f97cfffcefc800183e11ef",
+      "bytes": 34403098,
+      "etag": "\"57ec742fedeeab6b3b95ca66996a1d58\"",
+      "seconds": 1433.025292,
+      "bitrate": 192000,
+      "timing_sha256": "8d955fb40ca4d8f8d0697514412d33490f9233a16f9b8a50a9b8eaf0b588d333",
+      "timing_bytes": 33289,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9850746268656716,
+        "control": 0.832089552238806,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=76",
+      "verified_utc": "2026-10-26T18:49:10.302042+00:00"
+    },
+    "21": {
+      "sha256": "6034c832cbac02b97178f4df4da5a0b880bdf9982ebbfe574256a480591adacc",
+      "bytes": 33970514,
+      "etag": "\"484ab7d5b9ab34153e50d7b9dce038bf\"",
+      "seconds": 1415.000792,
+      "bitrate": 192000,
+      "timing_sha256": "bcd7f0dcfdeb140366eccfa02732164227d992230b7a009f4f5491b933ed0dd0",
+      "timing_bytes": 27813,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.5788288288288288,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=76",
+      "verified_utc": "2026-10-26T18:49:15.048420+00:00"
+    },
+    "22": {
+      "sha256": "1a0a9c8e166997a875577f127fd9c8f5cba0bd6238d3a449d05414c803782897",
+      "bytes": 34667040,
+      "etag": "\"e7cafc5b97e574fba8c87baecf218749\"",
+      "seconds": 1444.022833,
+      "bitrate": 192000,
+      "timing_sha256": "c021f5ebe822c45776352670da97511c38994569c20f94233d1d7e54fa45b14c",
+      "timing_bytes": 19462,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.5811688311688311,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=76",
+      "verified_utc": "2026-10-26T18:49:20.267789+00:00"
+    },
+    "23": {
+      "sha256": "53bfa8fde02e281a1fa86f1060bb8c49ddd2fe2b2756a9d6b062d1a330ffb109",
+      "bytes": 33370535,
+      "etag": "\"2454c1f06a46867b7c1aef30e841bb5d\"",
+      "seconds": 1390.001625,
+      "bitrate": 192000,
+      "timing_sha256": "247d00a61569efc7cf3b83ba41de3e65827fb290f34b63a88eafadafefcc8611",
+      "timing_bytes": 28830,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9829059829059829,
+        "control": 0.5854700854700855,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=76",
+      "verified_utc": "2026-10-26T18:49:24.915706+00:00"
+    },
+    "24": {
+      "sha256": "8fff16d4c6aced6f82fecec829ded678e64f526145c44d7379e554449e865c7d",
+      "bytes": 37656641,
+      "etag": "\"2c370e9933743772ccee602f603a29e6\"",
+      "seconds": 1569.01875,
+      "bitrate": 192000,
+      "timing_sha256": "54dd5640643c7cbd39cc8b831eb9c1e1d8ccaf7b481b0c7b43db52ca970dd5b1",
+      "timing_bytes": 15994,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.5952380952380952,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=76",
+      "verified_utc": "2026-10-26T18:49:30.441199+00:00"
+    },
+    "25": {
+      "sha256": "fcd343e8307f6f95d2da40d526d4134546606ed25679c7932c565101d68b2461",
+      "bytes": 25258572,
+      "etag": "\"535201a7f7926bbce6402a77ce569717\"",
+      "seconds": 1052.003256,
+      "bitrate": 192000,
+      "timing_sha256": "4bd2cc176a37442df93d097b8e4719fd63c179b75e56af842386f79a108ee8b8",
+      "timing_bytes": 19228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.6644736842105263,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=76",
+      "verified_utc": "2026-10-26T18:49:34.314858+00:00"
+    },
+    "26": {
+      "sha256": "e3c4839aa3a5876972aef498ae3c60ddd1f0543927f31e4985331d83249924d2",
+      "bytes": 37522751,
+      "etag": "\"69aff0c7b461e015a074d9dac54948e8\"",
+      "seconds": 1563.010589,
+      "bitrate": 192000,
+      "timing_sha256": "4b6d623b359915d541a4f92b9708a76547770d1a67f4a4f138f9ed7fc143f4e3",
+      "timing_bytes": 54466,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.8539823008849557,
+        "control": 0.6714601769911505,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=76",
+      "verified_utc": "2026-10-26T18:49:39.820881+00:00"
+    },
+    "27": {
+      "sha256": "f8e86a4da438c7ff45852e0954278c9b38edb89ca2d47c907235a846c4fd947e",
+      "bytes": 33874590,
+      "etag": "\"2b816159bbd2dedb1c7c66e87e7d4a2c\"",
+      "seconds": 1411.004089,
+      "bitrate": 192000,
+      "timing_sha256": "77d9c6dd2c32fed8e04458b96419cdff50af800108167c393a4295465e4ba3d7",
+      "timing_bytes": 23294,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.6440217391304348,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=76",
+      "verified_utc": "2026-10-26T18:49:44.933337+00:00"
+    },
+    "28": {
+      "sha256": "bebdc45f12dd09ae1e9895bb01a18368b128dac763554b380a9f3c6b071dfae4",
+      "bytes": 38794806,
+      "etag": "\"df086676961d98662a06d84e1351519e\"",
+      "seconds": 1616.013044,
+      "bitrate": 192000,
+      "timing_sha256": "ae04dcbabf850dd2122d4d66d647b0a441be6cea781c6a0083d4e2d9bc16ef9f",
+      "timing_bytes": 21987,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.6551724137931034,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=76",
+      "verified_utc": "2026-10-26T18:49:50.435903+00:00"
+    },
+    "29": {
+      "sha256": "3d4bf9999d32e08584339d1fee3c7a0665ef7a861cda0dbe78a2361c5e5dc7b8",
+      "bytes": 26794574,
+      "etag": "\"e92b5a6607cbb01c181ffc75714afbed\"",
+      "seconds": 1116.003256,
+      "bitrate": 192000,
+      "timing_sha256": "d96e191e9011686c4ebfc2aba612dd9f8c61fc420c5369720b1ca3c58679c9bd",
+      "timing_bytes": 17095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.6470588235294117,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=76",
+      "verified_utc": "2026-10-26T18:49:54.799941+00:00"
+    },
+    "30": {
+      "sha256": "370b0b0d91c085dd1b3e8a55eaad77c3cf0ff080cbfce27eb83dfcfc9d65a881",
+      "bytes": 22547061,
+      "etag": "\"0db497cbdff869a9a17075de69decfe2\"",
+      "seconds": 939.023667,
+      "bitrate": 192000,
+      "timing_sha256": "fd86f1a5f043675b3e509c68126ba9273c3220e3e0dc45851b2c590650079307",
+      "timing_bytes": 14816,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.673728813559322,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=76",
+      "verified_utc": "2026-10-26T18:49:58.314597+00:00"
+    },
+    "31": {
+      "sha256": "38c4c8866df6ca21b70659dd49629c787c3c78f9592d073e376940f3a4b4245f",
+      "bytes": 14531020,
+      "etag": "\"749f7c1ac8f506f708a0384d9085f5b6\"",
+      "seconds": 605.022044,
+      "bitrate": 192000,
+      "timing_sha256": "07d6909c481e1a5c81e3754c2a524a7a1e53f0c3a3f885159ae15cc303b4de44",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.9696969696969697,
+        "control": 0.5833333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=76",
+      "verified_utc": "2026-10-26T18:50:00.763277+00:00"
+    },
+    "32": {
+      "sha256": "31e49918d7c1be0803a07fce5afea70cc0a3d17cb2890b313199f6a68fdee144",
+      "bytes": 9491063,
+      "etag": "\"4a52ab5bb21eb03ab3aadda0e6b0a7f5\"",
+      "seconds": 395.023667,
+      "bitrate": 192000,
+      "timing_sha256": "cba53c3166cc7e769685735bdf3d09330389b167f85aaea98b393655a819e195",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.5689655172413793,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=76",
+      "verified_utc": "2026-10-26T18:50:02.857143+00:00"
+    },
+    "33": {
+      "sha256": "5ef61408a37df4cd16e5f0a16938f03bfcaec1cfbdea0572360e8c5b5525a8eb",
+      "bytes": 34690866,
+      "etag": "\"8afa8f6d04492866b6b5df98bbae883a\"",
+      "seconds": 1445.0155,
+      "bitrate": 192000,
+      "timing_sha256": "281aea5c1a1f5addc0151eaae7d2c1adac955221aa419725aa808587f4153fdf",
+      "timing_bytes": 18264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9861111111111112,
+        "control": 0.6076388888888888,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=76",
+      "verified_utc": "2026-10-26T18:50:08.030706+00:00"
+    },
+    "34": {
+      "sha256": "bf2635bdf0a1ef14045d9a1991627760866f30f224a7e88e33be2b30f3d21f2e",
+      "bytes": 22306940,
+      "etag": "\"ceb2b568a8c36e171357a2f7e32d58a6\"",
+      "seconds": 929.018756,
+      "bitrate": 192000,
+      "timing_sha256": "0793b79c37ec285f0b7e6d219a6190ed519a5f6bb31ef35fb2a055f0468201dc",
+      "timing_bytes": 13389,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.5801886792452831,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=76",
+      "verified_utc": "2026-10-26T18:50:11.633883+00:00"
+    },
+    "35": {
+      "sha256": "dce70fe73b5832bb4be0289bf4f47465c4dfce764e09f1ff20f0993415833582",
+      "bytes": 21179077,
+      "etag": "\"390c9f1bfb043e18ae4b9ad1e1a62b08\"",
+      "seconds": 882.024458,
+      "bitrate": 192000,
+      "timing_sha256": "eac72ea19f59640a0ee617d04b7319b911fede1bdf15a88ad7bcc4816024f53d",
+      "timing_bytes": 11081,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9545454545454546,
+        "control": 0.6193181818181819,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=76",
+      "verified_utc": "2026-10-26T18:50:15.025762+00:00"
+    },
+    "36": {
+      "sha256": "acf103695dad4c28d2101ea97e243223514e68fbc29bcbe70fd6c4232faec23c",
+      "bytes": 18715210,
+      "etag": "\"c3be664609d2e7dce68591aca27f0419\"",
+      "seconds": 779.363256,
+      "bitrate": 192000,
+      "timing_sha256": "70d9b709cffc0709de5a98f8c608525a45ee93485772472af72491994762c3d8",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9512195121951219,
+        "control": 0.6057286961758507,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=76",
+      "verified_utc": "2026-10-26T18:50:18.126905+00:00"
+    },
+    "37": {
+      "sha256": "14134a7bd5a0da70aee2b267d144b9e490e5d72afdf6f1aaf85ce4ffd3e4021c",
+      "bytes": 24315029,
+      "etag": "\"ff7e2bc31e67ceb8409d8f5edd0d4d47\"",
+      "seconds": 1012.688958,
+      "bitrate": 192000,
+      "timing_sha256": "bac2ea3413356adcf0bceb81e8a84909bdaf38f51b9bec1b422d42edd9635bbe",
+      "timing_bytes": 42962,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.8453038674033149,
+        "control": 0.6693984039287907,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=76",
+      "verified_utc": "2026-10-26T18:50:22.378636+00:00"
+    },
+    "38": {
+      "sha256": "a161b62d7b8aec328f3bc0b22ff9e739c0e7f7a9ca167b980e6506330007374a",
+      "bytes": 18178546,
+      "etag": "\"a72e62d7ddae04aa5289da831f179d06\"",
+      "seconds": 757.002422,
+      "bitrate": 192000,
+      "timing_sha256": "9869a438d83281fbb56d4c80d9b5b82350d5c67f980471939f0f35ae7ae597d2",
+      "timing_bytes": 21350,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9425287356321839,
+        "control": 0.6659649826249666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=76",
+      "verified_utc": "2026-10-26T18:50:25.462800+00:00"
+    },
+    "39": {
+      "sha256": "5d27027b4c02dc541e2fb0c5d3d5e83d921e69c0a75dc4ff235e4f39dae1ed4b",
+      "bytes": 30298532,
+      "etag": "\"4d27604775398896bb38ed6dba2bf952\"",
+      "seconds": 1262.001625,
+      "bitrate": 192000,
+      "timing_sha256": "5f42f5e3dc1350df42534009313dd244369f7adc1ae63bf8ad404edb3f2bdb9b",
+      "timing_bytes": 18567,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.6182432432432432,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=76",
+      "verified_utc": "2026-10-26T18:50:29.873256+00:00"
+    },
+    "40": {
+      "sha256": "07475ec5bacce793a52ffbf19c3b2eacfca1770b51a257e4828bcf4add34aced",
+      "bytes": 30898510,
+      "etag": "\"16bf4e1b467ce74f3ee4c48382936dde\"",
+      "seconds": 1287.000792,
+      "bitrate": 192000,
+      "timing_sha256": "f6f8e5c4fea1b27a57d001594bc361a7a56bc84370c218d2792ce2a7da1ec8af",
+      "timing_bytes": 21485,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9642857142857143,
+        "control": 0.6547619047619048,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=76",
+      "verified_utc": "2026-10-26T18:50:34.607996+00:00"
+    },
+    "41": {
+      "sha256": "ac3b8ee33d138212c0a62467e8a0e12ece649358026be316683822e9281bf631",
+      "bytes": 20818591,
+      "etag": "\"f103b58c1e9764ecaf4e4948b303310a\"",
+      "seconds": 867.004089,
+      "bitrate": 192000,
+      "timing_sha256": "a7420c3353868b4e8c8740b06d1e54ea28497556df6968db0394648bd7c445e8",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.6367924528301887,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=76",
+      "verified_utc": "2026-10-26T18:50:40.187848+00:00"
+    },
+    "42": {
+      "sha256": "60a64bfdb75e625221d5a6031f9afae0a0b3b55128858f181ebc3cf7b4114f21",
+      "bytes": 21970905,
+      "etag": "\"96e51acb92eb348463080d3f4c60cd87\"",
+      "seconds": 915.017125,
+      "bitrate": 192000,
+      "timing_sha256": "d48740aec41134ffd0b0b3471c743dea9aa03bdb8856c97abe637c670a3e973e",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.5217760180995475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=76",
+      "verified_utc": "2026-10-26T18:50:43.764564+00:00"
+    },
+    "43": {
+      "sha256": "9b191e512c8a7ac34f2e3b6408d6d285e27452593646be65cb0c7942c5441314",
+      "bytes": 23242965,
+      "etag": "\"275ff982a99569024d08105584c6a616\"",
+      "seconds": 968.019589,
+      "bitrate": 192000,
+      "timing_sha256": "840649137f3ae893b2d8663a9d6b8d7ffad3e686d7455ad5036cbc3d7b0a56aa",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.5984195402298851,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=76",
+      "verified_utc": "2026-10-26T18:50:47.501094+00:00"
+    },
+    "44": {
+      "sha256": "3a227bf287f67142307d614fc11773dbf37a0eae8235d2d862ac034028b43bdd",
+      "bytes": 9634631,
+      "etag": "\"ba08b8780b0c4c36ea0c3b016df47a6e\"",
+      "seconds": 401.005711,
+      "bitrate": 192000,
+      "timing_sha256": "74f0caa2f6dfa2fa85ebf4f75d49328ce1e6eb7cda7c2084892206a7afcf6880",
+      "timing_bytes": 14235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9137931034482759,
+        "control": 0.7198275862068966,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=76",
+      "verified_utc": "2026-10-26T18:50:49.560531+00:00"
+    },
+    "45": {
+      "sha256": "2595d5754c11b8a6eef510bc02e624287361bc8cafe3b02057159c1226020b77",
+      "bytes": 11866534,
+      "etag": "\"febdc26fe0e7138e75a19aa64216ff37\"",
+      "seconds": 494.001625,
+      "bitrate": 192000,
+      "timing_sha256": "779f2d863dfdd4b28f7b272836db4611a06a1f1c8907f5c750382d2ffcabae7f",
+      "timing_bytes": 9133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.7083333333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=76",
+      "verified_utc": "2026-10-26T18:50:52.018730+00:00"
+    },
+    "46": {
+      "sha256": "79748dd5bd60440b5e2612203dd206682670f20a255170f129dd0cda8c1c1239",
+      "bytes": 10477820,
+      "etag": "\"3e3935a9f0e76e17d1c4725a9f2177fe\"",
+      "seconds": 654.210567,
+      "bitrate": 128000,
+      "timing_sha256": "ec37d1aa90983bc0c4986bc75697596e5404f4dacc866873c8d7b4e0e3299cc4",
+      "timing_bytes": 8689,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.7573529411764706,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=76",
+      "verified_utc": "2026-10-26T18:50:54.280364+00:00"
+    },
+    "47": {
+      "sha256": "c2b5eca43793c75655584703bddb0f61139653c1ed458a8895a6beed13a61e23",
+      "bytes": 14267080,
+      "etag": "\"565f4186721e89d3351b838d9ad416f5\"",
+      "seconds": 594.024458,
+      "bitrate": 192000,
+      "timing_sha256": "b277c586e97d2fc29c7ff035a77f1781e2b6761c48f9e307d41ffa24df58bf09",
+      "timing_bytes": 9537,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.7432432432432432,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=76",
+      "verified_utc": "2026-10-26T18:50:56.919494+00:00"
+    },
+    "48": {
+      "sha256": "8e71594f87298af43099934129898fa4b602348938f0f62fa85bc4fa12fdd3d7",
+      "bytes": 14435099,
+      "etag": "\"4137a286fc63cb1f79e8b3aede8df735\"",
+      "seconds": 601.025292,
+      "bitrate": 192000,
+      "timing_sha256": "b7e9db870abe87fadceb794316a13088c7277e88ad6e77ce5b097609e3eef338",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6160714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=76",
+      "verified_utc": "2026-10-26T18:50:59.719593+00:00"
+    },
+    "49": {
+      "sha256": "7762f62519538ee1993374e7cab454dbbd7599146b8d68a9ec473efd65af9e39",
+      "bytes": 9586984,
+      "etag": "\"8a9d2391e640a141de337a5e16fcad65\"",
+      "seconds": 399.020378,
+      "bitrate": 192000,
+      "timing_sha256": "348d0c5aa15c2f453bc80d4c5e746335bbc9d3c3c674f17edb69b3485b335d2f",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6764705882352942,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=76",
+      "verified_utc": "2026-10-26T18:51:01.932348+00:00"
+    },
+    "50": {
+      "sha256": "3d62e7bfec04f222c540ffee18ec8045c0756bd5352b616f366809f1f32970ed",
+      "bytes": 9227114,
+      "etag": "\"d8b46f51d840afae0b6bb951c3b56062\"",
+      "seconds": 384.026089,
+      "bitrate": 192000,
+      "timing_sha256": "63fd1c5e690bc541eec8af479b4fcddf962b9ebe45561ec12ca28c5e185bcb91",
+      "timing_bytes": 11006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9318181818181818,
+        "control": 0.6761363636363636,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=76",
+      "verified_utc": "2026-10-26T18:51:03.933700+00:00"
+    },
+    "51": {
+      "sha256": "6d019c3f4c3f836cda56531ad6f38f4a245a694bb07fad12860c48f4dc834cf0",
+      "bytes": 10186965,
+      "etag": "\"f2c05b3c3d88bbeab6e19b4aaec823d1\"",
+      "seconds": 424.019589,
+      "bitrate": 192000,
+      "timing_sha256": "b7f2284aed898a588f68c53563629cc317e9ca4cb862baa94abb97224f55c286",
+      "timing_bytes": 14171,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9491525423728814,
+        "control": 0.7288135593220338,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=76",
+      "verified_utc": "2026-10-26T18:51:06.085151+00:00"
+    },
+    "52": {
+      "sha256": "c0ef7864333195396a4a7b157924a521a4744a1e3eb484fd80c0d776ebb4e89a",
+      "bytes": 8866628,
+      "etag": "\"dc369e480c7f8c97db5a3ed6a36f047d\"",
+      "seconds": 369.005711,
+      "bitrate": 192000,
+      "timing_sha256": "72d1af27ff16abaf6c520e41ea10eb476695108b5c790602aac1f6c5d06f5275",
+      "timing_bytes": 11767,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9583333333333334,
+        "control": 0.615802304964539,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=76",
+      "verified_utc": "2026-10-26T18:51:08.064106+00:00"
+    },
+    "53": {
+      "sha256": "900c2dec2a385132e16238cfc4c14d114533236407eb172e0ebc683ef95fb728",
+      "bytes": 9480760,
+      "etag": "\"1c1a8009791e611d475d2c646ef935f6\"",
+      "seconds": 395.023667,
+      "bitrate": 192000,
+      "timing_sha256": "2eb122e84c3b3b2e207f703f0dfb7bd67a96d0672b12f5a11974617b87a34085",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.8360655737704918,
+        "control": 0.6268442622950819,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=76",
+      "verified_utc": "2026-10-26T18:51:10.119147+00:00"
+    },
+    "54": {
+      "sha256": "ad3c94a99ad1ff689abb6e41d804ed92e916a2e6d19d5828187196087ed46361",
+      "bytes": 9730551,
+      "etag": "\"85ae3939f2243a6a353af32e225d76bb\"",
+      "seconds": 405.002422,
+      "bitrate": 192000,
+      "timing_sha256": "f4526e340de976ac7aa1798c5810135aeee3134baf650795550496cbb78c27ec",
+      "timing_bytes": 13133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.6609014675052411,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=76",
+      "verified_utc": "2026-10-26T18:51:12.172784+00:00"
+    },
+    "55": {
+      "sha256": "c0a9e6fb07f000b58f89f6789f854c42fb273d0b2160e77518e897690118f33d",
+      "bytes": 12874650,
+      "etag": "\"2e3715e26d4936619f8728eddd03a513\"",
+      "seconds": 536.0065,
+      "bitrate": 192000,
+      "timing_sha256": "03146e98d8e8864df41b9fdabafdd08d32f67505107eca1eced257c3bd2ac0b6",
+      "timing_bytes": 18279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.8961038961038961,
+        "control": 0.6371753246753247,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=76",
+      "verified_utc": "2026-10-26T18:51:14.622712+00:00"
+    },
+    "56": {
+      "sha256": "b804b0b007a8abcac2a33797cc903fb67d12bc7ad8946555ae06471d5901f2f6",
+      "bytes": 12250847,
+      "etag": "\"6c1ca7c20fe1a0398f48ede9fee192ac\"",
+      "seconds": 510.014667,
+      "bitrate": 192000,
+      "timing_sha256": "9e50346b29206c172928534ec802cfc5191445134ca487a45824662354d9b65a",
+      "timing_bytes": 22469,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8210526315789474,
+        "control": 0.6819988801791713,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=76",
+      "verified_utc": "2026-10-26T18:51:16.831500+00:00"
+    },
+    "57": {
+      "sha256": "4a7ab1de62e1a656c187c495c2f7f579c35de70bbd304fb5e2ecf117d023fcbd",
+      "bytes": 16186767,
+      "etag": "\"f12330f0fb9c7cc2a744c416b4316cd6\"",
+      "seconds": 674.011422,
+      "bitrate": 192000,
+      "timing_sha256": "1f1430e998c362328030cbcf6be93a9ab1ae95e2d20f807f18008f3e5098a046",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6160714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=76",
+      "verified_utc": "2026-10-26T18:51:19.719082+00:00"
+    },
+    "58": {
+      "sha256": "92712ceb065f52c0d20e25c15fc0e2958b461549ce40c142a401f180ecaf9c38",
+      "bytes": 12418869,
+      "etag": "\"564cfd60128f8cb39944f8bfd597984b\"",
+      "seconds": 517.0155,
+      "bitrate": 192000,
+      "timing_sha256": "1b9ee2fb78e1fc4b334c183fe39f3314cae3ec48f5666c0e3e6043cb88e24eb5",
+      "timing_bytes": 5590,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.5476190476190477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=76",
+      "verified_utc": "2026-10-26T18:51:22.056474+00:00"
+    },
+    "59": {
+      "sha256": "b4dd12585fac1cbd5d5a8081308b95606c28c31a1f9185689eceeff98581c138",
+      "bytes": 11578767,
+      "etag": "\"09aca58b59e5feda6043a8440ab71d8e\"",
+      "seconds": 482.011422,
+      "bitrate": 192000,
+      "timing_sha256": "6960691ca9e0e7f767a5f460e43d86b82b89147f293c6716cb939de3d966aac8",
+      "timing_bytes": 6004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.5217391304347826,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=76",
+      "verified_utc": "2026-10-26T18:51:24.259384+00:00"
+    },
+    "60": {
+      "sha256": "b8e7b8c5d745619ab0c7742fc6cbd3498c5cc3bf627889f69e254986c7245f84",
+      "bytes": 9466615,
+      "etag": "\"38e58df0276efa60e3e6fc63b52304d3\"",
+      "seconds": 394.004878,
+      "bitrate": 192000,
+      "timing_sha256": "b0a71c66dbc969ce3ffb60e6b90e354456b0900da9562e179ad07c40b952ff2c",
+      "timing_bytes": 3181,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.5416666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=76",
+      "verified_utc": "2026-10-26T18:51:26.287877+00:00"
+    },
+    "61": {
+      "sha256": "b93b3b077f2ad96dc9302c3f297e06a20647e7973a6cc96898738b3af90c38ee",
+      "bytes": 6034746,
+      "etag": "\"47607c802521f0ea46cdc15fd35869c8\"",
+      "seconds": 251.010589,
+      "bitrate": 192000,
+      "timing_sha256": "ae38b3a61eed5b4069af7628d0bff27122abc8948bd989616bfdac7aa6bc2717",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.5961538461538461,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=76",
+      "verified_utc": "2026-10-26T18:51:27.756757+00:00"
+    },
+    "62": {
+      "sha256": "d0f1f555b4689902a4b1eed09cb22e5747758e87df10488b67437996f8240a4f",
+      "bytes": 5026632,
+      "etag": "\"793cd88db446da9c250d161d763c9b41\"",
+      "seconds": 209.005711,
+      "bitrate": 192000,
+      "timing_sha256": "d1b155e1a3de30dccee01d9b4480cb435cee93b4ea368699143b559007540957",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.55,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=76",
+      "verified_utc": "2026-10-26T18:51:29.261218+00:00"
+    },
+    "63": {
+      "sha256": "d9600f61e20cae5a32d588c8fe358f0b0544e1d79f5f657bd69ade96463e2380",
+      "bytes": 5602790,
+      "etag": "\"000b76aafe848f091f91745811356a41\"",
+      "seconds": 233.012211,
+      "bitrate": 192000,
+      "timing_sha256": "cb8149bf794698f83c36dffc6428a33a392fe0071e869b3626eaca17ae8268a5",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=76",
+      "verified_utc": "2026-10-26T18:51:30.757301+00:00"
+    },
+    "64": {
+      "sha256": "3631e506306c95b1295b60217beafa0d359fdd86abbb81092e48e74761ed3707",
+      "bytes": 6610907,
+      "etag": "\"8c7e9eca8d2921cdb9505ebf999dfccf\"",
+      "seconds": 275.017125,
+      "bitrate": 192000,
+      "timing_sha256": "261aa28522ae2b21a8c6e2a40dec862eb6c4673ea5535aa934b6863ba74cfc19",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.5689338235294118,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=76",
+      "verified_utc": "2026-10-26T18:51:32.326871+00:00"
+    },
+    "65": {
+      "sha256": "44ebacd0184a7c3d9e467034d512b901043640f0e499672d134e18608c0cae99",
+      "bytes": 8123080,
+      "etag": "\"64641016e5e5f3d9b3eeaa2661adc7b5\"",
+      "seconds": 338.024458,
+      "bitrate": 192000,
+      "timing_sha256": "bc93accaa8ed7e671a77981e7831f0622e455b0663e742a54b5b0e8dd7d61e77",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.9090909090909091,
+        "control": 0.6590909090909091,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=76",
+      "verified_utc": "2026-10-26T18:51:34.196126+00:00"
+    },
+    "66": {
+      "sha256": "40859c86ce057f2292311962199dd29c692c33d3b02d882cc0123d883ade8918",
+      "bytes": 7210885,
+      "etag": "\"41e26fef8d3b81d82acff626f6010fdf\"",
+      "seconds": 300.016292,
+      "bitrate": 192000,
+      "timing_sha256": "ba8e8d1e35700494d3e599ba886288642ac32a72fb1c46fb938f161b7b848106",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.6136363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=76",
+      "verified_utc": "2026-10-26T18:51:35.818379+00:00"
+    },
+    "67": {
+      "sha256": "1bdc7be681e985048aea8c7ba99332570f45947607546c03ecf93eaabaf76255",
+      "bytes": 8962550,
+      "etag": "\"db5d4c96cb74432097971d47c00e35a9\"",
+      "seconds": 373.002422,
+      "bitrate": 192000,
+      "timing_sha256": "70764e036304706b8460e829a8bd2adc55758bf98c579a6706ae0007f977a436",
+      "timing_bytes": 7293,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6379310344827587,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=76",
+      "verified_utc": "2026-10-26T18:51:37.810503+00:00"
+    },
+    "68": {
+      "sha256": "430fa42ca849ab9b31526781fb80c3a886f091769f4e690016f55c63258e0538",
+      "bytes": 8219002,
+      "etag": "\"736917d6c05ce0d1974891cff1b650f9\"",
+      "seconds": 342.021211,
+      "bitrate": 192000,
+      "timing_sha256": "166b1ad35230abd86f5beec1212f6572edd20d82a3578ce7ef3efafb10c3b088",
+      "timing_bytes": 12267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8627450980392157,
+        "control": 0.6834313725490196,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=76",
+      "verified_utc": "2026-10-26T18:51:39.546363+00:00"
+    },
+    "69": {
+      "sha256": "c3eda457c31b165d03323895a192f661064872ff91091757164c5e6bc767ad34",
+      "bytes": 7691120,
+      "etag": "\"8a015eb772f303e19d4a0ad834d61666\"",
+      "seconds": 320.026089,
+      "bitrate": 192000,
+      "timing_sha256": "17b46bd02bf950fb1c59ea8aa09c5829faa92fa8429864493f2412a8e87c6248",
+      "timing_bytes": 12076,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8235294117647058,
+        "control": 0.691704681872749,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=76",
+      "verified_utc": "2026-10-26T18:51:41.222158+00:00"
+    },
+    "70": {
+      "sha256": "6d9501ff6b882622716ceb797aa6d6c3a1d9597d89f91563bc9342b5438481e2",
+      "bytes": 6178945,
+      "etag": "\"fb66c41df5be9eb0f0814a3cd3496be3\"",
+      "seconds": 257.018756,
+      "bitrate": 192000,
+      "timing_sha256": "7744dcf3489ccee6d8998375f25db2c9a9a45f2bd424ea64ba8504b4c6a32c76",
+      "timing_bytes": 10301,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.7674418604651163,
+        "control": 0.5988372093023255,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=76",
+      "verified_utc": "2026-10-26T18:51:42.752988+00:00"
+    },
+    "71": {
+      "sha256": "2a64a04e965dd26f4d1cd2713467fcf19127be0f3c5a824e73d02c958ac2d991",
+      "bytes": 5794626,
+      "etag": "\"39ed2f97025d7da0222776ab0953ec32\"",
+      "seconds": 241.005711,
+      "bitrate": 192000,
+      "timing_sha256": "104e4948d99a42ee845da797c3420ad25eb864814cc011d4893ca58e74e1180d",
+      "timing_bytes": 6819,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.5277777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=76",
+      "verified_utc": "2026-10-26T18:51:44.231763+00:00"
+    },
+    "72": {
+      "sha256": "39f0efd3157a93648c6a7f01214019d50fb34f0e45ebe7bba7b34d09983a62cc",
+      "bytes": 6802746,
+      "etag": "\"375fad49dcd92640e19b1bf302517cfb\"",
+      "seconds": 283.010589,
+      "bitrate": 192000,
+      "timing_sha256": "991b32b89e723c50ead5ffb9ca689aa46a6a4bb9e3dc892923eac2a60f7e96b4",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5462962962962963,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=76",
+      "verified_utc": "2026-10-26T18:51:45.819226+00:00"
+    },
+    "73": {
+      "sha256": "e75cb6cace0f643348f54c01feb28e01b55bc12ca1a308aca80c35e678c598dc",
+      "bytes": 5170830,
+      "etag": "\"d4d28ab475fe1b869595d1bfc5d48d6e\"",
+      "seconds": 215.013878,
+      "bitrate": 192000,
+      "timing_sha256": "c32331b00eca2a20ac76e27e8708fac5c5046cdfe050bab4e1dea282d7d98892",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8947368421052632,
+        "control": 0.5599415204678363,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=76",
+      "verified_utc": "2026-10-26T18:51:47.193326+00:00"
+    },
+    "74": {
+      "sha256": "1d0d61b3c4b590c95af5f509a6427c5e2bf753b9ce1c084d93addf9e9afb96b4",
+      "bytes": 6442890,
+      "etag": "\"44727c79cd036f6d0b21f83c2bfb6ee5\"",
+      "seconds": 268.016292,
+      "bitrate": 192000,
+      "timing_sha256": "3b045e9e9ac97aebba90593958ebbfe8922f48849503e50a2cfbd63a55f6406f",
+      "timing_bytes": 12715,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.7454545454545455,
+        "control": 0.6259259259259259,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=76",
+      "verified_utc": "2026-10-26T18:51:48.749235+00:00"
+    },
+    "75": {
+      "sha256": "e766ec7b4133d2d25c966bbc70537a734c23d9cf086d766dfc2b3dfad62873f6",
+      "bytes": 4488449,
+      "etag": "\"3ac9aecf2fe0591a44c1e79ebd391ca9\"",
+      "seconds": 187.010583,
+      "bitrate": 192000,
+      "timing_sha256": "aad5568a315877c36d37e8e89f0e7182805736d6b9763693cf8454bd609c7eef",
+      "timing_bytes": 9272,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.7692307692307693,
+        "control": 0.6516531713900136,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=76",
+      "verified_utc": "2026-10-26T18:51:50.036816+00:00"
+    },
+    "76": {
+      "sha256": "3abd4754bf544fa15d2a4d43c1ce16fdaf0e2eecc3e48c4db0f23268c10e6f48",
+      "bytes": 7008741,
+      "etag": "\"e12d063a24361ede0e27d889a3f81b97\"",
+      "seconds": 292.022833,
+      "bitrate": 192000,
+      "timing_sha256": "cc14db38465d9e55144bf9c3b714d00264fc7b91cd53ad8a43d347d2b80f55c5",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.6416666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=76",
+      "verified_utc": "2026-10-26T18:51:51.739418+00:00"
+    },
+    "77": {
+      "sha256": "180fb38eaff068daddb4978098a832b97f9f36b07612e34637cebce5a1d9a3b7",
+      "bytes": 5890554,
+      "etag": "\"95ddf834c4f8ea7d607d8228948f1fab\"",
+      "seconds": 245.002422,
+      "bitrate": 192000,
+      "timing_sha256": "50ab6987eb76e6941e1ac36722aa0b3bf958fdf9e72103bffe184626f4947777",
+      "timing_bytes": 11564,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.8775510204081632,
+        "control": 0.6772959183673469,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=76",
+      "verified_utc": "2026-10-26T18:51:53.478484+00:00"
+    },
+    "78": {
+      "sha256": "96c40c22eadf8a524ca1c71a8012575cb86a28b76743411ea259cb1f909a9b87",
+      "bytes": 6442884,
+      "etag": "\"752c0352c2814b1588e3784041d2235c\"",
+      "seconds": 268.016292,
+      "bitrate": 192000,
+      "timing_sha256": "3a7408dfb7a79a0f7fdbad1ee4590f650e62b21bc8ee7449764b14bd18bcae53",
+      "timing_bytes": 9375,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8205128205128205,
+        "control": 0.6538461538461539,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=76",
+      "verified_utc": "2026-10-26T18:51:55.099612+00:00"
+    },
+    "79": {
+      "sha256": "e52c89a7e78545285d06fffaf7cd4dd6e49a704d7371847eb829d15135443a55",
+      "bytes": 5842906,
+      "etag": "\"70840dfdaef9ec9333ed0b8a3e981f58\"",
+      "seconds": 243.017125,
+      "bitrate": 192000,
+      "timing_sha256": "b67994aca5f43e4f0096e3b1aae978963b66671ce58218d309c3b7acccbecb86",
+      "timing_bytes": 10585,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9333333333333333,
+        "control": 0.6944444444444444,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=76",
+      "verified_utc": "2026-10-26T18:51:56.674068+00:00"
+    },
+    "80": {
+      "sha256": "d72148f88618a50bb575e9b168f3495101df8fd415d0c4ce0e23e8e3029b1782",
+      "bytes": 4522569,
+      "etag": "\"f0663e2b9237f56ea2b11e28c227d164\"",
+      "seconds": 188.003256,
+      "bitrate": 192000,
+      "timing_sha256": "0f936fbd1f55217d2876f333cbb0e967ecf225c11dacd23f21756d617c7eb3fe",
+      "timing_bytes": 9576,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.8780487804878049,
+        "control": 0.6748905565978737,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=76",
+      "verified_utc": "2026-10-26T18:51:58.086373+00:00"
+    },
+    "81": {
+      "sha256": "3d64f63bbd16e01e40dd7dfc784d27af97ee9a1a07b805d8ff20388bf73af6a8",
+      "bytes": 3058670,
+      "etag": "\"46b6dabfc3cc36d0340f00c5a85a8c17\"",
+      "seconds": 127.007333,
+      "bitrate": 192000,
+      "timing_sha256": "c7bc3540a61962b8e2450da123c9bcb9f7117250dcfc61bcf62aed4bc4ea7a0c",
+      "timing_bytes": 6657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9285714285714286,
+        "control": 0.7212301587301587,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=76",
+      "verified_utc": "2026-10-26T18:51:59.311493+00:00"
+    },
+    "82": {
+      "sha256": "36483131fab020c7d9955d9149fddac10ebc25ac36bbe4d5b2cd06c65fdc8bfa",
+      "bytes": 2315121,
+      "etag": "\"d1aa01de84cf303d9ce3bb863746e6d1\"",
+      "seconds": 96.026089,
+      "bitrate": 192000,
+      "timing_sha256": "fa2d9362d3b1290dc6493166c61f83fed002a26a8cea835416f699b025c281e9",
+      "timing_bytes": 4456,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.6666666666666666,
+        "control": 0.5833333333333334,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=76",
+      "verified_utc": "2026-10-26T18:52:00.478553+00:00"
+    },
+    "83": {
+      "sha256": "977a3d567ce8c036aa30e414142b4b991933455d937bc870a6c924902fd47be5",
+      "bytes": 5122556,
+      "etag": "\"27437604fc6389e55277c4c7168daa42\"",
+      "seconds": 213.002422,
+      "bitrate": 192000,
+      "timing_sha256": "cbbbad5fa6044db6db53f64c8c7798e669da907cac4c408c4eaa1e85bdd23813",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.7428571428571429,
+        "control": 0.5661764705882353,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=76",
+      "verified_utc": "2026-10-26T18:52:02.016485+00:00"
+    },
+    "84": {
+      "sha256": "0138a0508c678d1fd4592769e6908bf1437d8bab23ac2600ac7bc65db4929a7f",
+      "bytes": 3083122,
+      "etag": "\"0779984e4bd098de8459c2e650f9db23\"",
+      "seconds": 128.026089,
+      "bitrate": 192000,
+      "timing_sha256": "8d64f18dc8bcd6bda57df30269d75343189905bfa1e394726ff5f4dc0abe2a2d",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9166666666666666,
+        "control": 0.6875,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=76",
+      "verified_utc": "2026-10-26T18:52:03.364329+00:00"
+    },
+    "85": {
+      "sha256": "53d4e58f49011a9838fc491ffeea4c08f3781e2d7a1e05a26553add2a72e1f3a",
+      "bytes": 3011022,
+      "etag": "\"05e63e7be3bbe1c506f247fa96c82e9b\"",
+      "seconds": 125.022044,
+      "bitrate": 192000,
+      "timing_sha256": "9178b108d87c96b290e0dc9044a4028f3297d16a4aecd55fb854132f6dcd518d",
+      "timing_bytes": 5163,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.6666666666666666,
+        "control": 0.48587092731829573,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=76",
+      "verified_utc": "2026-10-26T18:52:04.619652+00:00"
+    },
+    "86": {
+      "sha256": "837c33e56e8ed9601301519bda0b85e468c01b33cc2acbc84447de014dfb4141",
+      "bytes": 1762786,
+      "etag": "\"2b65fa970894275c4ac7babc622ac04f\"",
+      "seconds": 73.012211,
+      "bitrate": 192000,
+      "timing_sha256": "f9b80dcbb08f9800aea256c2b9774a732259eb57b5713de9c80848c1a5de2693",
+      "timing_bytes": 3849,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.625,
+        "control": 0.5270833333333333,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=76",
+      "verified_utc": "2026-10-26T18:52:05.784600+00:00"
+    },
+    "87": {
+      "sha256": "8b77b05509b969a64af75fe25c122ca69418237c941cda1e992c864132deeecd",
+      "bytes": 1979079,
+      "etag": "\"f69177680c71420072cfa032452157a6\"",
+      "seconds": 82.024458,
+      "bitrate": 192000,
+      "timing_sha256": "a0e6f8c988a6644acedfb5804285caedbd1246d04b775304a8083b21f45df0b9",
+      "timing_bytes": 4228,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.7099673202614379,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=76",
+      "verified_utc": "2026-10-26T18:52:06.917727+00:00"
+    },
+    "88": {
+      "sha256": "0e931fed1defbeae86092b0049f6255e9631dcab0534ed45c9ef9190c3818758",
+      "bytes": 2818555,
+      "etag": "\"fcf02c11ea725fa5468d4012d32f7b4d\"",
+      "seconds": 117.002422,
+      "bitrate": 192000,
+      "timing_sha256": "5f8fa769cf78f99b0742b97aeef52ada358cc7c939a291a0d5ef9a15420aecb6",
+      "timing_bytes": 5948,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.96,
+        "control": 0.54125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=76",
+      "verified_utc": "2026-10-26T18:52:08.239275+00:00"
+    },
+    "89": {
+      "sha256": "03f4f0fd8808df96e6094cd17de76b893652f34a4e2ba5fbf1a813acc130d9d1",
+      "bytes": 3994687,
+      "etag": "\"9eeb9478df8c0bed6cd450a84ba128a6\"",
+      "seconds": 166.008125,
+      "bitrate": 192000,
+      "timing_sha256": "fe1baa9a153b4f04332ccd31f1ce623c1e309163ae3cbe2e181be1b1cf0d5313",
+      "timing_bytes": 7033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.896551724137931,
+        "control": 0.7051975004561211,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=76",
+      "verified_utc": "2026-10-26T18:52:09.712535+00:00"
+    },
+    "90": {
+      "sha256": "8c1b2b0785775a1edcb2ec55a6d5f1876f90b04417e235383f9f4bf779eff038",
+      "bytes": 2362767,
+      "etag": "\"5c7a6677e26cfccedb991e582a42acfe\"",
+      "seconds": 98.011422,
+      "bitrate": 192000,
+      "timing_sha256": "b254814b0a235923f8d0a0867dba90dde42839ea6b26f9d25073c95e7cbd2d87",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.7894736842105263,
+        "control": 0.6081871345029239,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=76",
+      "verified_utc": "2026-10-26T18:52:10.938012+00:00"
+    },
+    "91": {
+      "sha256": "20663dbe28490c903fa2b76283ba97048d6ad3aa337c58b411de9324880b88cc",
+      "bytes": 1834885,
+      "etag": "\"27dd42cc3542efe64c2bc04b83765c1b\"",
+      "seconds": 76.016292,
+      "bitrate": 192000,
+      "timing_sha256": "80b644ad4e578da420529c31459c8f15455558c97a17f7aa95e1d60962b4fb11",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.7857142857142857,
+        "control": 0.5851648351648351,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=76",
+      "verified_utc": "2026-10-26T18:52:12.073864+00:00"
+    },
+    "92": {
+      "sha256": "bef33ee067a491e778988d6e7678feb16e8af5eb864fe4e1c44e0149a6555493",
+      "bytes": 2170923,
+      "etag": "\"3d0b3a1d8e4ac8e77c05720771dc9ae0\"",
+      "seconds": 90.017958,
+      "bitrate": 192000,
+      "timing_sha256": "ab8d0fb53eab24abb9778018aab4b493d06f27093d2a9cd449503143f27f83b9",
+      "timing_bytes": 4702,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.75,
+        "control": 0.7401315789473684,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=76",
+      "verified_utc": "2026-10-26T18:52:13.250533+00:00"
+    },
+    "93": {
+      "sha256": "a505de02e1b3994f9d8f843595d49c07de98b11a85e9fa6c1774bcae1a162ef7",
+      "bytes": 1307001,
+      "etag": "\"bc6c408cc896319368a83f207b2f582e\"",
+      "seconds": 54.021211,
+      "bitrate": 192000,
+      "timing_sha256": "535d10fa5b74d7f617384c38fb0a1b6eef5eb476c755f7dba0b3ecde45d91ef3",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.6361111111111111,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=76",
+      "verified_utc": "2026-10-26T18:52:14.384141+00:00"
+    },
+    "94": {
+      "sha256": "cfb5a8c76efeb36889887b719e48cb60e16cac34a0440b0bb309aed9192579aa",
+      "bytes": 779120,
+      "etag": "\"3391f3464a5dc2177e542a7145f5958c\"",
+      "seconds": 32.026089,
+      "bitrate": 192000,
+      "timing_sha256": "eefdf766dfea4159b3f2864449aa011553ef20134357b60de4cced63b63ec73e",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.6845238095238095,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=76",
+      "verified_utc": "2026-10-26T18:52:15.474620+00:00"
+    },
+    "95": {
+      "sha256": "c3a3a57b7e9906bed93d9141c8b7359962140402e6257b0250472892c3aca34d",
+      "bytes": 1018608,
+      "etag": "\"0341bbc7ae17a0fd5674ffccd685fc08\"",
+      "seconds": 42.004878,
+      "bitrate": 192000,
+      "timing_sha256": "81e6493d93b4ac794ce1f949121da8e1f568fee47161b573c84cbda46fb6866c",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.6488095238095238,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=76",
+      "verified_utc": "2026-10-26T18:52:16.528740+00:00"
+    },
+    "96": {
+      "sha256": "b3e95985f18ac6f054c31bd9717157068aed174bc9f1cffee5ea41a66cc34269",
+      "bytes": 1906982,
+      "etag": "\"655a15a290422300bf50eb9efc500cda\"",
+      "seconds": 79.020378,
+      "bitrate": 192000,
+      "timing_sha256": "bccbeede68599c7848c50c439dbf305d2eabde1b5f366abc5997e39f8330e004",
+      "timing_bytes": 4256,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.6666666666666666,
+        "control": 0.6669730392156863,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=76",
+      "verified_utc": "2026-10-26T18:52:17.631279+00:00"
+    },
+    "97": {
+      "sha256": "42f426d36924d9f1aaaa3ec9f670ebd0de71593e259bb2827fda20d7939d867e",
+      "bytes": 826766,
+      "etag": "\"28841548a810dc4dcf46374241187ff0\"",
+      "seconds": 34.011422,
+      "bitrate": 192000,
+      "timing_sha256": "1eb2cd5b2c39e6f9eeda493f0945fb55a8f70f71d902df1678202386d984635f",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=76",
+      "verified_utc": "2026-10-26T18:52:18.669324+00:00"
+    },
+    "98": {
+      "sha256": "fa2e6fa9e46d0b17ec341f0a5ea91ecf98b5addf89063ed00a5152d56ba74bac",
+      "bytes": 2362770,
+      "etag": "\"954b43fb7ba7692dd8cfa709f6a590c4\"",
+      "seconds": 98.011422,
+      "bitrate": 192000,
+      "timing_sha256": "fb1ec9ed844a46de400861e2ebfcc3be29f86dc86ede9e53a658875fa51b570a",
+      "timing_bytes": 1969,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.6071428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=76",
+      "verified_utc": "2026-10-26T18:52:19.875180+00:00"
+    },
+    "99": {
+      "sha256": "c798bb4e0aeb9a1f712bf67e13b86676f004c8b32c83dc9577b71e4984a62e02",
+      "bytes": 1066887,
+      "etag": "\"aa1c9808ee134b0e905f9cf9bcb66cbf\"",
+      "seconds": 44.016292,
+      "bitrate": 192000,
+      "timing_sha256": "e8506d380794725953721f15d87bcef83cf911d45974a9f3ad75fc7e46535668",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.8452380952380952,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=76",
+      "verified_utc": "2026-10-26T18:52:20.897430+00:00"
+    },
+    "100": {
+      "sha256": "0e69fbd5b4ca6d47bd8053dc2525a82a6b9018a01170f44bbe414bd4f5601301",
+      "bytes": 1186632,
+      "etag": "\"5e3e50310d0f152b058eb7d630e3a9e9\"",
+      "seconds": 49.005711,
+      "bitrate": 192000,
+      "timing_sha256": "e400280df86f3dc4429e71bc1e49f768f1a40763d1d73e729ff34a0a3a49e346",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7944444444444445,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=76",
+      "verified_utc": "2026-10-26T18:52:21.873695+00:00"
+    },
+    "101": {
+      "sha256": "cd62d38c218fd415a9ac3884a70084abd2f0c7bb0927faeace894564b32f5cc2",
+      "bytes": 1114534,
+      "etag": "\"6f7cd330916d7b1428d1c947739d558d\"",
+      "seconds": 46.001625,
+      "bitrate": 192000,
+      "timing_sha256": "054f5114a8b5ff809396e9589ba81cabbfc968eb78bd3a5d6d5647d78cc7e3fe",
+      "timing_bytes": 2522,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.6666666666666666,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=76",
+      "verified_utc": "2026-10-26T18:52:22.814104+00:00"
+    },
+    "102": {
+      "sha256": "2cc83a9081774a2991e6c62b1fd9f04ed9c720ec2a0e48487e5b5b4dd28f43a5",
+      "bytes": 875044,
+      "etag": "\"72b50d3b281c32381e68c57d6b2625d9\"",
+      "seconds": 36.022833,
+      "bitrate": 192000,
+      "timing_sha256": "fa35c7d5e7f6553fab34def2d1b97bb03a21943a0c1cfc865d90a21115acd298",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.6547619047619048,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=76",
+      "verified_utc": "2026-10-26T18:52:23.706879+00:00"
+    },
+    "103": {
+      "sha256": "58029f405b02e5da4600f17e712d301a27a5f81e6276c62eca8059c40df5542b",
+      "bytes": 539001,
+      "etag": "\"92b1903c907b4a17bcb8a9b7d8a4e9be\"",
+      "seconds": 22.021211,
+      "bitrate": 192000,
+      "timing_sha256": "c60e3af822f088855b7c618147c41875743a2577080a5c003b2252a65cf4a127",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=76",
+      "verified_utc": "2026-10-26T18:52:24.562265+00:00"
+    },
+    "104": {
+      "sha256": "9778b37c88cdc3e49f60c7d8aa1a2f49c318fd9e89ed5532283cc7d1b360d76b",
+      "bytes": 970965,
+      "etag": "\"5e20b55a457b2273e44122d3282c1654\"",
+      "seconds": 40.019589,
+      "bitrate": 192000,
+      "timing_sha256": "ca471766c052bdd373e387c6141b573843954c3e07b8d89fb6bac0cddf0bf1ee",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.5758928571428571,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=76",
+      "verified_utc": "2026-10-26T18:52:25.487309+00:00"
+    },
+    "105": {
+      "sha256": "6655170d721cc7518537fcfcf3c0f7f537dfb2c77f28e50a18d0e58d76506414",
+      "bytes": 730843,
+      "etag": "\"5b162f7c180b7f5431653129b21e34fa\"",
+      "seconds": 30.014667,
+      "bitrate": 192000,
+      "timing_sha256": "5292c672b7a65b3389bd054af106d74709e078c2ad68bb382b233450a91af8b9",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6041666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=76",
+      "verified_utc": "2026-10-26T18:52:26.406487+00:00"
+    },
+    "106": {
+      "sha256": "6ba472742adf8074690a3e7209a870daf5a8df0720a0f58d76e2865fcc8e2105",
+      "bytes": 658746,
+      "etag": "\"acca75f0adb1416ffba3ed72d35d6939\"",
+      "seconds": 27.010589,
+      "bitrate": 192000,
+      "timing_sha256": "e3fbf0f023d160592796ab60ee801bd1b0b7dcf645a1420da6c5aa1f27861326",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=76",
+      "verified_utc": "2026-10-26T18:52:27.385357+00:00"
+    },
+    "107": {
+      "sha256": "f6e24ff7b0d47c10f9ae3d09bc115bd92e2111b2c1251bfe70b5568b15a67c38",
+      "bytes": 875041,
+      "etag": "\"ac15e32c230b6af35b45a3155c8a8aef\"",
+      "seconds": 36.022833,
+      "bitrate": 192000,
+      "timing_sha256": "05ad5f31ea88f761a618cdded71269b456a8c75f3e5baf19c0c1c6b716af27b6",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.6333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=76",
+      "verified_utc": "2026-10-26T18:52:28.399185+00:00"
+    },
+    "108": {
+      "sha256": "e1c530dc68f993bfde8912054d9071915441faf749c15d8221235631dfa744fb",
+      "bytes": 443082,
+      "etag": "\"cbc16fa3533914b5afc2e8949e912114\"",
+      "seconds": 18.024458,
+      "bitrate": 192000,
+      "timing_sha256": "b8294bf2fa2cbb1242b5117fc309c05759f85f03f2742a30468a4758d65b6671",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=76",
+      "verified_utc": "2026-10-26T18:52:29.376529+00:00"
+    },
+    "109": {
+      "sha256": "038093ee59727a9bfacc331d3d13c9ba38b757a361a0e9a880ed476b9fe438c4",
+      "bytes": 922690,
+      "etag": "\"91abf8ba41b573048d3abc4a9d72205b\"",
+      "seconds": 38.008125,
+      "bitrate": 192000,
+      "timing_sha256": "12e8a02cc0b71ab0956a8173f390b8f9b64c6b769abd862d64d20f9799bbfb4b",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.4,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=76",
+      "verified_utc": "2026-10-26T18:52:30.362610+00:00"
+    },
+    "110": {
+      "sha256": "be8cd56f9d4c0a3ed0cad8853b4a052a6ca9ae9ce36cab75e3a5aacfc78a2c68",
+      "bytes": 682570,
+      "etag": "\"42cb07943433aa0ae99d46b4cbbff2e2\"",
+      "seconds": 28.003256,
+      "bitrate": 192000,
+      "timing_sha256": "6d7343820b75a020dbc865a54a6d30181272de3df69c5d9e317c0fc6f30f5921",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=76",
+      "verified_utc": "2026-10-26T18:52:31.354315+00:00"
+    },
+    "111": {
+      "sha256": "66df2bae13b3e921512d6f29ab28ee0bfc4521d0e10c0652d6b8039565e94a1b",
+      "bytes": 730845,
+      "etag": "\"df96376a1c84c867d94c09eef2babc43\"",
+      "seconds": 30.014667,
+      "bitrate": 192000,
+      "timing_sha256": "9b2be3d27e9e97055be9b1c47a11407825a6f7bafd6caf1911b460f9e10d3362",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.5416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=76",
+      "verified_utc": "2026-10-26T18:52:32.333399+00:00"
+    },
+    "112": {
+      "sha256": "d4f0c332175d26845be08fb7c9b952723b05386859227812b053df70a4e71922",
+      "bytes": 390837,
+      "etag": "\"082eb6c92deb88e77385264f8a811123\"",
+      "seconds": 19.017156,
+      "bitrate": 160000,
+      "timing_sha256": "946180e58bdbc253342933a7080f02e9c68b4993e13409f5f4b1f9c603481225",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=76",
+      "verified_utc": "2026-10-26T18:52:33.556798+00:00"
+    },
+    "113": {
+      "sha256": "de47a74385da7f82c8949f2ee62b9670d680a9b86b0d8b3d2d0ed022234c7439",
+      "bytes": 707022,
+      "etag": "\"73afed32416fb63592d151f1f0661e31\"",
+      "seconds": 29.022044,
+      "bitrate": 192000,
+      "timing_sha256": "25ea351e91357a80a97e5285349227c747fb605e38263507d007b3c445d8fa64",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6041666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=76",
+      "verified_utc": "2026-10-26T18:52:34.711051+00:00"
+    },
+    "114": {
+      "sha256": "3a59c3928cbf65e20f690d695f1ac5762bd52b276b49e31897cfc1cfaa2aa8f0",
+      "bytes": 910671,
+      "etag": "\"d75528e77401a6bec0ddcdcdc5d4dac7\"",
+      "seconds": 45.009,
+      "bitrate": 160000,
+      "timing_sha256": "7ed2317d5951e2abe77ed02fb6835fb019faf8663aa577db8ef3e31a7626211c",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.6,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=76",
+      "verified_utc": "2026-10-26T18:52:35.776076+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

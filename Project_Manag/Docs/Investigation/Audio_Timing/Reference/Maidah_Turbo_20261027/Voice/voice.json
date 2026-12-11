@@ -1,0 +1,178 @@
+{
+  "format": "speech-vad-review/v1",
+  "review_required": true,
+  "app_adoption": false,
+  "source": {
+    "sha256": "b40c2f195b78d0cd08abb60c5a48dece8eb9067b6efd6f5dc132e8566fa73cef",
+    "bytes": 9600330,
+    "frames": 4800000,
+    "sample_rate": 16000,
+    "duration_seconds": 300.0
+  },
+  "recording": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1/005.mp3",
+    "sha256": "52f106b9090db0e3aaadcb0275e2ef25b1b66f2bb4c2b9c881823ac1c924a086",
+    "bytes": 67164895
+  },
+  "model_sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
+  "upstream_commit": "066409f3d9db45a30d21dfcbf9147826ffdd7052",
+  "model_bytes": 2327524,
+  "licence": "MIT",
+  "onnxruntime": "1.31.1",
+  "numpy": "2.5.4",
+  "provider": "CPUExecutionProvider",
+  "threads": 1,
+  "frame_seconds": 0.032,
+  "padded_tail_samples": 0,
+  "inference_elapsed_seconds": 2.278189789998578,
+  "low_probability_intervals": {
+    "0.2": [
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 16.672,
+        "duration_seconds": 16.672
+      },
+      {
+        "start_seconds": 21.536,
+        "end_seconds": 23.712,
+        "duration_seconds": 2.176
+      },
+      {
+        "start_seconds": 205.536,
+        "end_seconds": 206.4,
+        "duration_seconds": 0.864
+      }
+    ],
+    "0.35": [
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 16.672,
+        "duration_seconds": 16.672
+      },
+      {
+        "start_seconds": 21.472,
+        "end_seconds": 23.712,
+        "duration_seconds": 2.24
+      },
+      {
+        "start_seconds": 30.112,
+        "end_seconds": 30.784,
+        "duration_seconds": 0.672
+      },
+      {
+        "start_seconds": 67.296,
+        "end_seconds": 68.224,
+        "duration_seconds": 0.928
+      },
+      {
+        "start_seconds": 113.856,
+        "end_seconds": 114.368,
+        "duration_seconds": 0.512
+      },
+      {
+        "start_seconds": 205.472,
+        "end_seconds": 206.4,
+        "duration_seconds": 0.928
+      },
+      {
+        "start_seconds": 218.016,
+        "end_seconds": 218.496,
+        "duration_seconds": 0.48
+      }
+    ],
+    "0.5": [
+      {
+        "start_seconds": 0.0,
+        "end_seconds": 16.672,
+        "duration_seconds": 16.672
+      },
+      {
+        "start_seconds": 21.088,
+        "end_seconds": 23.712,
+        "duration_seconds": 2.624
+      },
+      {
+        "start_seconds": 24.8,
+        "end_seconds": 25.248,
+        "duration_seconds": 0.448
+      },
+      {
+        "start_seconds": 27.776,
+        "end_seconds": 28.192,
+        "duration_seconds": 0.416
+      },
+      {
+        "start_seconds": 29.76,
+        "end_seconds": 30.912,
+        "duration_seconds": 1.152
+      },
+      {
+        "start_seconds": 30.976,
+        "end_seconds": 31.424,
+        "duration_seconds": 0.448
+      },
+      {
+        "start_seconds": 41.824,
+        "end_seconds": 42.24,
+        "duration_seconds": 0.416
+      },
+      {
+        "start_seconds": 55.392,
+        "end_seconds": 55.84,
+        "duration_seconds": 0.448
+      },
+      {
+        "start_seconds": 66.144,
+        "end_seconds": 66.624,
+        "duration_seconds": 0.48
+      },
+      {
+        "start_seconds": 66.784,
+        "end_seconds": 69.12,
+        "duration_seconds": 2.336
+      },
+      {
+        "start_seconds": 113.824,
+        "end_seconds": 114.368,
+        "duration_seconds": 0.544
+      },
+      {
+        "start_seconds": 123.552,
+        "end_seconds": 123.968,
+        "duration_seconds": 0.416
+      },
+      {
+        "start_seconds": 196.16,
+        "end_seconds": 196.576,
+        "duration_seconds": 0.416
+      },
+      {
+        "start_seconds": 198.592,
+        "end_seconds": 199.072,
+        "duration_seconds": 0.48
+      },
+      {
+        "start_seconds": 199.104,
+        "end_seconds": 199.552,
+        "duration_seconds": 0.448
+      },
+      {
+        "start_seconds": 205.376,
+        "end_seconds": 206.4,
+        "duration_seconds": 1.024
+      },
+      {
+        "start_seconds": 217.76,
+        "end_seconds": 218.496,
+        "duration_seconds": 0.736
+      },
+      {
+        "start_seconds": 267.296,
+        "end_seconds": 267.744,
+        "duration_seconds": 0.448
+      }
+    ]
+  },
+  "cut_candidates_60_to_180_seconds": [],
+  "limitation": "VAD is not phonetic truth. Sustained vowels, breaths and Quran recitation need reviewed checks."
+}

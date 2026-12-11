@@ -1,0 +1,2157 @@
+{
+  "source": {
+    "person_id": 245,
+    "id": "mp3quran.245",
+    "name": "Mansour Al-Salemi",
+    "moshaf_id": 245,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/",
+    "timing_id": 245,
+    "folder": "mp3quran-245"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "df12ea6552f85d07433dcb1065106402f0701985f893014a31908bea7ae61f10",
+      "bytes": 1749835,
+      "etag": "\"57eb6707d942aced1c1ff149537f7dec\"",
+      "seconds": 53.942844,
+      "bitrate": 256000,
+      "timing_sha256": "aec679ed3f62704ff077544de15156ee8b7c6ce29b41b0b709a84a114ed4d52f",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.6166666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=245",
+      "verified_utc": "2026-10-26T15:36:03.409215+00:00"
+    },
+    "2": {
+      "sha256": "bab7efc45277856a1659a27b387dcfc3295e439c1a1ed670e84d2c667969d8ba",
+      "bytes": 268523645,
+      "etag": "\"7f2e38181d169e67d88dfa6d29eb55c8-52\"",
+      "seconds": 8390.504469,
+      "bitrate": 256000,
+      "timing_sha256": "d2e715a19e46c2face5d4fdb639a5cdc7d93ef5013e4c9d389551fba5e5551b4",
+      "timing_bytes": 72085,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9964912280701754,
+        "control": 0.6491228070175439,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=245",
+      "verified_utc": "2026-10-26T15:36:34.361386+00:00"
+    },
+    "3": {
+      "sha256": "6f5c27b8a759ab991b81e8fd95bdac5d6b54ae10f3a0c3f2960c23d7b0990d68",
+      "bytes": 154364758,
+      "etag": "\"2bf5001eb32d8fc52fc29db8d40a942b\"",
+      "seconds": 4823.04,
+      "bitrate": 256000,
+      "timing_sha256": "53b0bc6bed74f4239928e916b04b799314cbe7eb679c2b25d525d0c9ca14bdc8",
+      "timing_bytes": 50234,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9899497487437185,
+        "control": 0.6067839195979899,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=245",
+      "verified_utc": "2026-10-26T15:36:54.510836+00:00"
+    },
+    "4": {
+      "sha256": "80c99c2dc6f583b2572a167c57ed1e7a645277237c311f159740e4223e634673",
+      "bytes": 153896629,
+      "etag": "\"ff994e6939f5f487be5fb44b38af7392\"",
+      "seconds": 4808.411411,
+      "bitrate": 256000,
+      "timing_sha256": "fd09352777effa4a13aca517bcdcccc5743f5a3b5bb7bc0ae57e3bb06119963d",
+      "timing_bytes": 44351,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9942857142857143,
+        "control": 0.6414285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=245",
+      "verified_utc": "2026-10-26T15:37:15.207505+00:00"
+    },
+    "5": {
+      "sha256": "9249b6602e84c27c4af5f42f6245dd11ddd8974b01c4e07a825690b6945397f4",
+      "bytes": 127922159,
+      "etag": "\"05167cdcdf7e6db8d10f02244f5cb4f9\"",
+      "seconds": 3996.708567,
+      "bitrate": 256000,
+      "timing_sha256": "eff9c9c5fd5bb539283c2a96153fe9ae78cd125e6a47467d7bae4c4cd83160ce",
+      "timing_bytes": 30293,
+      "timing_rejected": "Last timing does not fit recording length: gap=50.569s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=245",
+      "verified_utc": "2026-10-26T15:37:32.422047+00:00"
+    },
+    "6": {
+      "sha256": "954ee6386c68caffcdd1861dc33a277dea23db00501cf05bf58941998d12c65c",
+      "bytes": 132060810,
+      "etag": "\"b0e21c7d7bb7f61edabf57427b33c9b3\"",
+      "seconds": 4126.040813,
+      "bitrate": 256000,
+      "timing_sha256": "44045ff42d5a55b88718b1adf24b47511d300105c839f2101c80d93bddc8f90b",
+      "timing_bytes": 41500,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.6783536585365854,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=245",
+      "verified_utc": "2026-10-26T15:37:47.977827+00:00"
+    },
+    "7": {
+      "sha256": "d4814efefe2d454edbc05ab7aed4ed3232996b3609fc1e61041859e61fa712f3",
+      "bytes": 144628843,
+      "etag": "\"b07989f0a943c05d4e4813036214193a\"",
+      "seconds": 4518.791813,
+      "bitrate": 256000,
+      "timing_sha256": "2899c644bfb3f39d46ef89dc01f4edd5f24f1cedda21d6b6646818b694aa8b83",
+      "timing_bytes": 51413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 1.0,
+        "control": 0.65,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=245",
+      "verified_utc": "2026-10-26T15:38:05.292798+00:00"
+    },
+    "8": {
+      "sha256": "c263eb1d14db2bb2a6df9d6c85a85326e40603c9fd91f986035de68410679489",
+      "bytes": 54833626,
+      "etag": "\"ef7cdb0aa8059463ddf7611d400e98b8\"",
+      "seconds": 1712.692222,
+      "bitrate": 256000,
+      "timing_sha256": "f5b29add66de418f5ca4af598c316f4e027981e6c980a7fb0915e62d3502b8d6",
+      "timing_bytes": 19050,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.5878378378378378,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=245",
+      "verified_utc": "2026-10-26T15:38:12.421300+00:00"
+    },
+    "9": {
+      "sha256": "7cb80dc7b879fc16ace717e691396081f9083cecdd272c536bd4e04ddf404c65",
+      "bytes": 105603124,
+      "etag": "\"1098fb0756c112bb14c78eebf95352d2\"",
+      "seconds": 3299.239156,
+      "bitrate": 256000,
+      "timing_sha256": "b2c5436b331fa568d6a0ac74e1b5da7a72cba1d386ae002b6c4e58f1f344ea37",
+      "timing_bytes": 32558,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.61328125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=245",
+      "verified_utc": "2026-10-26T15:38:28.394834+00:00"
+    },
+    "10": {
+      "sha256": "ef7b7511b6e87cc64efb59e389c73bb350969f58a5fcc3e54c1ced426adc82b9",
+      "bytes": 80126023,
+      "etag": "\"fb8af75c08ef8d6e204639443f8c82bd\"",
+      "seconds": 2503.079156,
+      "bitrate": 256000,
+      "timing_sha256": "63d7ab4cb75260c831679b54f269660a0744a5b19663e780f848400eee143982",
+      "timing_bytes": 27264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=245",
+      "verified_utc": "2026-10-26T15:38:38.061885+00:00"
+    },
+    "11": {
+      "sha256": "8d06d7d28ea53729a89f4c851873d252574d31bbd3b96b52c3ff294be097fe63",
+      "bytes": 76825776,
+      "etag": "\"896b778ec46e5685e4aa4113766f715c\"",
+      "seconds": 2399.947756,
+      "bitrate": 256000,
+      "timing_sha256": "5355d893d060dd825f2d368701ee6cc47c2f460d0e6d2888de10d0b6e0720b9d",
+      "timing_bytes": 30700,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.6557377049180328,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=245",
+      "verified_utc": "2026-10-26T15:38:47.770165+00:00"
+    },
+    "12": {
+      "sha256": "ef61916cd051b52a41f5c0fc430596c2104a9b3cfa6161de01967864b01a3721",
+      "bytes": 72400650,
+      "etag": "\"8aecd91c037c833b77fb83643c4d1167\"",
+      "seconds": 2261.786094,
+      "bitrate": 256000,
+      "timing_sha256": "227878d3a800bf8e5f88a9e59dfb1f4ca06586add0c5059460dc5ca20d5fa4e6",
+      "timing_bytes": 27790,
+      "timing_rejected": "Last timing does not fit recording length: gap=31.386s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=245",
+      "verified_utc": "2026-10-26T15:38:56.789729+00:00"
+    },
+    "13": {
+      "sha256": "535c401d362ac4f3254bf5248d1ca8df128546175df61dfa0510b0ffc4316647",
+      "bytes": 36997045,
+      "etag": "\"84625036b3e325023c628c4acfd62ea9\"",
+      "seconds": 1155.422033,
+      "bitrate": 256000,
+      "timing_sha256": "f4d4cddb0b26a8528873fd3b8fd1c9a0d1f628742ecf7736e9200581412c66f4",
+      "timing_bytes": 10746,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9761904761904762,
+        "control": 0.5595238095238095,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=245",
+      "verified_utc": "2026-10-26T15:39:01.788355+00:00"
+    },
+    "14": {
+      "sha256": "9c7fe780c0ddafbb00c3d4c44dec7864f1a18a18952c63ec5831428b3e05856a",
+      "bytes": 36556480,
+      "etag": "\"f056340a1fc2e6606120b89c736d730e\"",
+      "seconds": 1141.6555,
+      "bitrate": 256000,
+      "timing_sha256": "f1f872d0cdec1033563f54b4f28d102f0b2064519c9cc2fe7e781cb4333d7572",
+      "timing_bytes": 13156,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.5735294117647058,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=245",
+      "verified_utc": "2026-10-26T15:39:06.720471+00:00"
+    },
+    "15": {
+      "sha256": "12c8cdfcb2adfa108a188aab0282ba46f4d2b0eb04b42291195b15ec900afed3",
+      "bytes": 30077097,
+      "etag": "\"ae331be6975acb4c3c29c6241321937b\"",
+      "seconds": 939.049781,
+      "bitrate": 256000,
+      "timing_sha256": "406123704c7677c91e172ce8bde128664e7969100009f12a094875adb49ca2ba",
+      "timing_bytes": 23999,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9795918367346939,
+        "control": 0.6301020408163265,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=245",
+      "verified_utc": "2026-10-26T15:39:11.312099+00:00"
+    },
+    "16": {
+      "sha256": "3fb1b4923559e9f27469fafdf8096ab71950523548100ed4929c0514c1817c9a",
+      "bytes": 73907598,
+      "etag": "\"4bb67fb101051dd23210489321f3d43a\"",
+      "seconds": 2308.754281,
+      "bitrate": 256000,
+      "timing_sha256": "536f7b2a19cbf07fe8467124ae42e539f693e2561e6ae645f56d4a1486547638",
+      "timing_bytes": 31845,
+      "timing_rejected": "Last timing does not fit recording length: gap=41.194s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=245",
+      "verified_utc": "2026-10-26T15:39:23.845300+00:00"
+    },
+    "17": {
+      "sha256": "02f46e1f7f6394e4d944b488d00f41b86213efe93c857973534f2dd1bbbd87ba",
+      "bytes": 63111945,
+      "etag": "\"c5d9055ec3174d72402eabeb25f78736\"",
+      "seconds": 1971.513469,
+      "bitrate": 256000,
+      "timing_sha256": "00eb2789f38a4fd383cca113be822a78b7ad49eeee7cda40dd35a0104ba1df28",
+      "timing_bytes": 27966,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6454545454545455,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=245",
+      "verified_utc": "2026-10-26T15:39:32.143650+00:00"
+    },
+    "18": {
+      "sha256": "9d23095778b7d86e8c7b24f39d2f8f33c4dbad90bf1d637be1ead6d439df36f5",
+      "bytes": 59377920,
+      "etag": "\"5d13621c55007741cc4123f8665eb65a\"",
+      "seconds": 1854.824469,
+      "bitrate": 256000,
+      "timing_sha256": "3c4664c9116d4e177325275b6fb38ccf2d8c8b5ffdaf8af552c2412c86d2a986",
+      "timing_bytes": 27530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.6422018348623854,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=245",
+      "verified_utc": "2026-10-26T15:39:39.461167+00:00"
+    },
+    "19": {
+      "sha256": "cd8bedfbba47fab99735d06fb3cd34ba42474184ddc8a273b2b2655d786a1f54",
+      "bytes": 37854687,
+      "etag": "\"efa5effe1e2192dd30b2d9366f183d0c\"",
+      "seconds": 1182.223656,
+      "bitrate": 256000,
+      "timing_sha256": "0e7602c12b23612f683453d4d08f5b65dc3011da71958ab7cc4520d990e963d3",
+      "timing_bytes": 24440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.634020618556701,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=245",
+      "verified_utc": "2026-10-26T15:39:44.539405+00:00"
+    },
+    "20": {
+      "sha256": "80a656339c1cc9d668850d0aae7e5fa8d528283ce59a6c872d925073f9ef488d",
+      "bytes": 51146583,
+      "etag": "\"2e9deccf6a02ed335894ff84ace44978\"",
+      "seconds": 1597.596722,
+      "bitrate": 256000,
+      "timing_sha256": "a4ceb6348c5be02d70ff3a50f372020483d800f62259e7a0345f013324a858c8",
+      "timing_bytes": 33300,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9925373134328358,
+        "control": 0.7027690494893951,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=245",
+      "verified_utc": "2026-10-26T15:39:51.217430+00:00"
+    },
+    "21": {
+      "sha256": "e27d70749ea457fa955adab3039a7a66c7f90bb0c92d66b53c34d70b7eeea211",
+      "bytes": 50879767,
+      "etag": "\"f0132fcffa9730517e4289a3321fff89\"",
+      "seconds": 1589.133067,
+      "bitrate": 256000,
+      "timing_sha256": "cb64f3f48c1f1f22cd4e80992475247b31fa6b23eb0543d8f3da55da06ea1ad5",
+      "timing_bytes": 27818,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.5968468468468469,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=245",
+      "verified_utc": "2026-10-26T15:39:58.687862+00:00"
+    },
+    "22": {
+      "sha256": "240602baf5309f439b25e6eafa84e050c61986bb41d4f09d1fa4da2cd52cca67",
+      "bytes": 54660001,
+      "etag": "\"ee638b665e4a1d63bef1429825a4a0d8\"",
+      "seconds": 1707.389378,
+      "bitrate": 256000,
+      "timing_sha256": "72daeba47b1cecbea00851adca46180101916d6bf62b6c39bf47e9f9b9ad97d0",
+      "timing_bytes": 19478,
+      "timing_rejected": "Last timing does not fit recording length: gap=31.109s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=245",
+      "verified_utc": "2026-10-26T15:40:07.282032+00:00"
+    },
+    "23": {
+      "sha256": "c170300c412605645e20dd096c47e3a9aa6dc2e038e0d94a958a8530666b5ee6",
+      "bytes": 46332711,
+      "etag": "\"a468ae0a64e19f7cdc0d14d5d4d0b3dd\"",
+      "seconds": 1447.157533,
+      "bitrate": 256000,
+      "timing_sha256": "7dafdbfa453a9ffaa679c3caf6d582d863f07a3b1962628d8d08126aef0615f5",
+      "timing_bytes": 28826,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9914529914529915,
+        "control": 0.6645299145299146,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=245",
+      "verified_utc": "2026-10-26T15:40:15.606070+00:00"
+    },
+    "24": {
+      "sha256": "8ff09abf499b505b1bfba6970305a94a90128ecf925eb0c385145e5cf9fc822d",
+      "bytes": 58680760,
+      "etag": "\"4a50dd729a000044090041a89846e0b5\"",
+      "seconds": 1832.907756,
+      "bitrate": 256000,
+      "timing_sha256": "2c00d403c4b46f5abc3888473b88b05170d5cd4c0d36ef7c502442712aea79a3",
+      "timing_bytes": 15999,
+      "timing_rejected": "Last timing does not fit recording length: gap=32.528s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=245",
+      "verified_utc": "2026-10-26T15:40:27.653476+00:00"
+    },
+    "25": {
+      "sha256": "6a5e98fb6da2b2461b7a24a03c093c8fa0c94a2a1b72b84a1ac0b520e836c3b1",
+      "bytes": 38746374,
+      "etag": "\"0c2957b75d752743d6df4987f33ac2c2\"",
+      "seconds": 1209.965689,
+      "bitrate": 256000,
+      "timing_sha256": "35a87e34f2a9c9ed28318a8270fd93f5e3d21b879fc2035c18b3b1701b18285e",
+      "timing_bytes": 19252,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9868421052631579,
+        "control": 0.6085526315789473,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=245",
+      "verified_utc": "2026-10-26T15:40:35.203258+00:00"
+    },
+    "26": {
+      "sha256": "03fde4c2dfc2c83498fc95944a451991d51b55dfba8e3f2d2ad16c5f01db79d1",
+      "bytes": 58306897,
+      "etag": "\"21507ec43cc3177b77c7dc2ede797f8d\"",
+      "seconds": 1821.231,
+      "bitrate": 256000,
+      "timing_sha256": "1617f77fa17cace20037f1ee31ce26444f8e772046c4e7619b0b7846dfe27d17",
+      "timing_bytes": 54532,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.995575221238938,
+        "control": 0.6327433628318584,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=245",
+      "verified_utc": "2026-10-26T15:40:44.724459+00:00"
+    },
+    "27": {
+      "sha256": "abb64387d8a592be46f76d25875bbd94971aba54ddd21497de53648c01ff1b66",
+      "bytes": 55643617,
+      "etag": "\"ca5dab1fb74dc3f4b416f48f1876ada4\"",
+      "seconds": 1738.004878,
+      "bitrate": 256000,
+      "timing_sha256": "1d7bda1e7f61b8590d8137c4f2e48a08bb73aff7a70ed25193443b0651563510",
+      "timing_bytes": 23313,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9891304347826086,
+        "control": 0.6413043478260869,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=245",
+      "verified_utc": "2026-10-26T15:40:54.386979+00:00"
+    },
+    "28": {
+      "sha256": "8c515d68274e9c9c46f296bc162aa096eadfed84548158270582d3b7ce8a3223",
+      "bytes": 66237470,
+      "etag": "\"05d51e4b7f7e6da840124f0392919fe2\"",
+      "seconds": 2069.185281,
+      "bitrate": 256000,
+      "timing_sha256": "71d63aa018eb5980f4302941a034ac242d778bcd303dd70dc44ad29ae9464a86",
+      "timing_bytes": 22009,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.6206896551724138,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=245",
+      "verified_utc": "2026-10-26T15:41:06.220680+00:00"
+    },
+    "29": {
+      "sha256": "b4b0b94e7bcc874c81c8e790be3f56aa1e000cc37c2d69e514ad0bc38e3c449e",
+      "bytes": 45661348,
+      "etag": "\"c9e638b79c47dd647990d47d62c900a8\"",
+      "seconds": 1426.181222,
+      "bitrate": 256000,
+      "timing_sha256": "fc5b202df9701c65eea99e11a101aa841f9a574644384afbc43c3b25c97c513c",
+      "timing_bytes": 17127,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9852941176470589,
+        "control": 0.5992647058823529,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=245",
+      "verified_utc": "2026-10-26T15:41:14.465743+00:00"
+    },
+    "30": {
+      "sha256": "173a6f0d7d2e7a3edf2c9ea45e5b955c19f51d42b344a0f6a12c26d4809086cd",
+      "bytes": 39043952,
+      "etag": "\"2908a7f2f23914847a3432c6990a44e7\"",
+      "seconds": 1219.265281,
+      "bitrate": 256000,
+      "timing_sha256": "4b85d797e48c3f5c0a43d5fe8d3172a7540694e88b0cb4813d683d402c20d35d",
+      "timing_bytes": 14838,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6949152542372881,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=245",
+      "verified_utc": "2026-10-26T15:41:22.959377+00:00"
+    },
+    "31": {
+      "sha256": "0ec1cf66f27eee65ef87611564b48e44b359789572dcf11aed9fdfcfeaa05e53",
+      "bytes": 23545441,
+      "etag": "\"b618ec9a6edb28e9c83a371850160eeb\"",
+      "seconds": 735.059594,
+      "bitrate": 256000,
+      "timing_sha256": "8fccc31ab19f548f65fdfdffcfe115eaf19eea16117d035622930f50af4827c2",
+      "timing_bytes": 8479,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.5606060606060606,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=245",
+      "verified_utc": "2026-10-26T15:41:27.242271+00:00"
+    },
+    "32": {
+      "sha256": "6e31d27c2323fe3d432fc48ffb3c24abd5bff7a5dfda5031309e22ded55b5f41",
+      "bytes": 16834482,
+      "etag": "\"73c6c7bf89c97996a05ea0e6417454b9\"",
+      "seconds": 525.217938,
+      "bitrate": 256000,
+      "timing_sha256": "d528a458f8a21cf849f51ce261a12e1b7c6febadd0b9b55b05c2f1208cb2fae2",
+      "timing_bytes": 7321,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6637931034482758,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=245",
+      "verified_utc": "2026-10-26T15:41:30.389178+00:00"
+    },
+    "33": {
+      "sha256": "b93cf46367e69bb50433514145e276bda579d6020a189dadf72f71e6b228e0da",
+      "bytes": 59170370,
+      "etag": "\"209ae3c3c33a65923a8e5982dc52135c\"",
+      "seconds": 1848.2155,
+      "bitrate": 256000,
+      "timing_sha256": "987be6a10e79a5fecdcdb3f6afe167aa2aaa199758df16b882895d46f4973bcb",
+      "timing_bytes": 18284,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9861111111111112,
+        "control": 0.5902777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=245",
+      "verified_utc": "2026-10-26T15:41:38.659937+00:00"
+    },
+    "34": {
+      "sha256": "86ab0ca4a06ac3facd8d1312652ff5ccb4f84f49e8d0e834571447c5063d6f89",
+      "bytes": 35429986,
+      "etag": "\"5233ae3431fa8a3e36df4e66e0d71cb4\"",
+      "seconds": 1106.311813,
+      "bitrate": 256000,
+      "timing_sha256": "ab91572695827c1018c476e8cedf39d6d47eef75e5c7cde6d5a03b5c139a7db8",
+      "timing_bytes": 13408,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6037735849056604,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=245",
+      "verified_utc": "2026-10-26T15:41:43.961241+00:00"
+    },
+    "35": {
+      "sha256": "6b03655a9b2733f5e9cd61114ab26cf2b8effb36fb246fedc91efbe4ddbdf96e",
+      "bytes": 35888579,
+      "etag": "\"d9df31e9ca48cc20c3af2eaf96594117\"",
+      "seconds": 1120.783656,
+      "bitrate": 256000,
+      "timing_sha256": "33d05f3638249e77dc22d872c4f5e1e6e769b1533c03117cc98f207af0895a9d",
+      "timing_bytes": 11087,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6363636363636364,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=245",
+      "verified_utc": "2026-10-26T15:41:49.720564+00:00"
+    },
+    "36": {
+      "sha256": "b564e9025e76605a629fbdbe505505fb678308146e285025c78a6c87842c396f",
+      "bytes": 34993119,
+      "etag": "\"db926b5039151855dd64cdbd62578fdf\"",
+      "seconds": 1092.675911,
+      "bitrate": 256000,
+      "timing_sha256": "5934fef49e5985940a8adf4a18db780d17a1520d6c09e4771a44a793b1d129cc",
+      "timing_bytes": 20601,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=245",
+      "verified_utc": "2026-10-26T15:41:55.158798+00:00"
+    },
+    "37": {
+      "sha256": "aa797f7efc3168d2bc0acf754756c8bd703870acd1fcb3c3c7b498b8db1141c6",
+      "bytes": 45376924,
+      "etag": "\"1f58ebe59023c4b46b3c9ea92e4506a9\"",
+      "seconds": 1417.168969,
+      "bitrate": 256000,
+      "timing_sha256": "657520b722b24a22be2826b41db710faae641c6ff87c47b22b0dc6983a04d515",
+      "timing_bytes": 43072,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.994475138121547,
+        "control": 0.6395027624309393,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=245",
+      "verified_utc": "2026-10-26T15:42:01.619287+00:00"
+    },
+    "38": {
+      "sha256": "5c2a3e75f81d7207c5a829631264726b36f230c8aedb15a198406d3486c398a5",
+      "bytes": 33153228,
+      "etag": "\"2a87a3212d18764b2616eb3bafcb791a\"",
+      "seconds": 1035.180411,
+      "bitrate": 256000,
+      "timing_sha256": "4f1b1eb57a62bf86cf820776f774ad68bc106b97614d31745044c75228a523ad",
+      "timing_bytes": 21361,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.632183908045977,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=245",
+      "verified_utc": "2026-10-26T15:42:06.453108+00:00"
+    },
+    "39": {
+      "sha256": "db5505daaa7d287b0e974801921180f57385c5eed3ec904be0313730e9556b39",
+      "bytes": 51237750,
+      "etag": "\"9dcde50eca7012a40b8eadd59b3b2e12\"",
+      "seconds": 1600.444067,
+      "bitrate": 256000,
+      "timing_sha256": "e7e58937779acfb1666d8de1dfd03eb724b9966fc4f18e3899164fc90ade6b4e",
+      "timing_bytes": 18597,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.6148648648648648,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=245",
+      "verified_utc": "2026-10-26T15:42:13.327588+00:00"
+    },
+    "40": {
+      "sha256": "ac9e050b1bc9a0d24bcd9965ee53500faa51566d038f7ea21b65f9bed59065f8",
+      "bytes": 52624317,
+      "etag": "\"535dbb16fd3d247937d83c21956abb5f\"",
+      "seconds": 1643.650594,
+      "bitrate": 256000,
+      "timing_sha256": "b5c551f0d0e88c25ebe9f4004b08b43f7dd3ecc38f36f65829d3b3e089f66c9b",
+      "timing_bytes": 21508,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.6755952380952381,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=245",
+      "verified_utc": "2026-10-26T15:42:20.440361+00:00"
+    },
+    "41": {
+      "sha256": "1e9769c468d0fd3900be6f9f92fd96ce3ad9402c5e0c2ff4f122eec2de30aa24",
+      "bytes": 37164816,
+      "etag": "\"bf448b8e04a42ad68b5e9c4e5d6fa57c\"",
+      "seconds": 1160.542033,
+      "bitrate": 256000,
+      "timing_sha256": "416dbdfba9638dd210b1aa1a2082a5cea4c9df3043fd00a4ac5794d844dc26e7",
+      "timing_bytes": 13570,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.5311139332365747,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=245",
+      "verified_utc": "2026-10-26T15:42:25.551397+00:00"
+    },
+    "42": {
+      "sha256": "2c8734c9ec08651743e4a45cca994ea0a8e93fbde1ce2e964e6e4185b044aa2f",
+      "bytes": 36633425,
+      "etag": "\"7295ac132bd2fe7ac2a2b1255b4e3f15\"",
+      "seconds": 1144.058756,
+      "bitrate": 256000,
+      "timing_sha256": "3cb8d0e1336e24ca213edc23024dfefcf087279b2a35066900b8d4e915d90647",
+      "timing_bytes": 13234,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.5336538461538461,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=245",
+      "verified_utc": "2026-10-26T15:42:30.424037+00:00"
+    },
+    "43": {
+      "sha256": "9233c41007c168a7c3a8dca3af0200ee973888f397688ddf78f6542f1b0a4eaf",
+      "bytes": 38800097,
+      "etag": "\"5830fb5726d8d34336e321035a75b62f\"",
+      "seconds": 1211.768156,
+      "bitrate": 256000,
+      "timing_sha256": "7f51ce2e37ea3d41945865ba7afa36a184996e82c8f4a40df9cbed16897a79c6",
+      "timing_bytes": 22270,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.6096199059561128,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=245",
+      "verified_utc": "2026-10-26T15:42:35.615262+00:00"
+    },
+    "44": {
+      "sha256": "838134fa42b9cf954dbd1b73c6a38d2769d929db7d3a095fe461961e8f06f7f8",
+      "bytes": 17058466,
+      "etag": "\"ea81fe374565da662c87427b18a066d8\"",
+      "seconds": 532.218756,
+      "bitrate": 256000,
+      "timing_sha256": "541b60a1c3d306f6122d80c5e6f7f357a17b7ead956996e8ed32377b9e437907",
+      "timing_bytes": 14243,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.632183908045977,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=245",
+      "verified_utc": "2026-10-26T15:42:38.576367+00:00"
+    },
+    "45": {
+      "sha256": "ac7dc09778528dadfe6f5b1225dfc5f036ea96699176785c81352054ddec779c",
+      "bytes": 21934605,
+      "etag": "\"4342e744f3f01507c9cd8e4592556abb\"",
+      "seconds": 684.721625,
+      "bitrate": 256000,
+      "timing_sha256": "2d40ff8f6bc42b877e698a19686336eff701ec2bc684cf2fef6cc2b8dfb8a284",
+      "timing_bytes": 9134,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9722222222222222,
+        "control": 0.685515873015873,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=245",
+      "verified_utc": "2026-10-26T15:42:41.870574+00:00"
+    },
+    "46": {
+      "sha256": "8bd5f6e31e4160b5c82888f6c2824b6ea985629152e089d9640c83010de62359",
+      "bytes": 28643692,
+      "etag": "\"01eeca7a127bb17dd33feef48bea4aba\"",
+      "seconds": 894.380411,
+      "bitrate": 256000,
+      "timing_sha256": "b301127ca8ab64698ef315f5225bd5c8720b8c53e4f5daca0b18be603bda4f77",
+      "timing_bytes": 8686,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.6176470588235294,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=245",
+      "verified_utc": "2026-10-26T15:42:46.330260+00:00"
+    },
+    "47": {
+      "sha256": "d5315335f2080943f6858d6d5d00b8927d4814111d1c8749a3446f4fbc07a749",
+      "bytes": 23370480,
+      "etag": "\"83c0bf4d7599b64651ca777795860b0e\"",
+      "seconds": 729.469378,
+      "bitrate": 256000,
+      "timing_sha256": "e2bd39912c6f884b63f10b56925b381b7dd18b97d4db20dc865caa50c5d25846",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.972972972972973,
+        "control": 0.6418918918918919,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=245",
+      "verified_utc": "2026-10-26T15:42:49.754368+00:00"
+    },
+    "48": {
+      "sha256": "a8a7d789243f4f978b07fa9794f23110240c34449cf235f8058e8effcc6580ba",
+      "bytes": 23445972,
+      "etag": "\"0e53b3ce4f1fa943c18f8350dc72d1cd\"",
+      "seconds": 731.951,
+      "bitrate": 256000,
+      "timing_sha256": "11a305157aab6379fc9ce4b7dd9243724f4e015fd3a595f15907967b52e6ad41",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6964285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=245",
+      "verified_utc": "2026-10-26T15:42:53.170244+00:00"
+    },
+    "49": {
+      "sha256": "5238027dc000b3b2fc10ac5d6782af0d1dab4aa9addb3620bbc4faa8a8141343",
+      "bytes": 15899891,
+      "etag": "\"92f37e32deb369ebdb2fc7ef98ace307\"",
+      "seconds": 496.013067,
+      "bitrate": 256000,
+      "timing_sha256": "aa7035d4aa6c46c04d8929081f4827753625fe96de716d06f6ede727f17aec77",
+      "timing_bytes": 4486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6470588235294118,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=245",
+      "verified_utc": "2026-10-26T15:42:55.775928+00:00"
+    },
+    "50": {
+      "sha256": "03ac6037aa4bd133d325017807e24d59aeb0d0b8e839c7fbd70d5f7abb4f9b8f",
+      "bytes": 15868108,
+      "etag": "\"1df88ba08bd5121b5ad7ffcbbd036af7\"",
+      "seconds": 495.020411,
+      "bitrate": 256000,
+      "timing_sha256": "d3675a05bca5e528cf28f451d382413a939392d0323afe5d543ae8ae95ff2edd",
+      "timing_bytes": 11010,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6818181818181819,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=245",
+      "verified_utc": "2026-10-26T15:42:58.408428+00:00"
+    },
+    "51": {
+      "sha256": "91feda6e2ba9fa98fffb5aab6a2da11fdb6d122342c461e5a1e39ccfb04a5665",
+      "bytes": 15692814,
+      "etag": "\"7607c980b278a5fb81078a7ad278c2b1\"",
+      "seconds": 489.665281,
+      "bitrate": 256000,
+      "timing_sha256": "becfeb2279cf34ddac89115aa361b484906029b225ddd5c7a7084ff018018a21",
+      "timing_bytes": 14176,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.6984950321449445,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=245",
+      "verified_utc": "2026-10-26T15:43:01.026412+00:00"
+    },
+    "52": {
+      "sha256": "a50c477332e3ef1eac6fc559978a16e95cd6f08822ede123dfcf5bb086ffa0b8",
+      "bytes": 13783333,
+      "etag": "\"0fc826bf22a27adc5d3e88fb423eb3e6\"",
+      "seconds": 429.871,
+      "bitrate": 256000,
+      "timing_sha256": "d02032bd7489c1473180eb9487ba86230e83e8572363cd0de94350ff8ba81019",
+      "timing_bytes": 11771,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9791666666666666,
+        "control": 0.7335992907801419,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=245",
+      "verified_utc": "2026-10-26T15:43:03.519504+00:00"
+    },
+    "53": {
+      "sha256": "7f3ec0ce49b8f49222d74dcebda078cde791933ef103ac49f67a0136312329ae",
+      "bytes": 14675258,
+      "etag": "\"6b5282d57aa16162621af27e621acf17\"",
+      "seconds": 457.743656,
+      "bitrate": 256000,
+      "timing_sha256": "1caee8fe795381bfbdb9e32349e055667328d1584cb2c329ace04463887b5b45",
+      "timing_bytes": 14473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.6915983606557377,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=245",
+      "verified_utc": "2026-10-26T15:43:05.984562+00:00"
+    },
+    "54": {
+      "sha256": "c8a91fb87ac90ae0d780e124523287e8f83943fbeebb3269eb0aa5d79c17e668",
+      "bytes": 14346779,
+      "etag": "\"803beb435beef15aa0381ee763a1e594\"",
+      "seconds": 447.477533,
+      "bitrate": 256000,
+      "timing_sha256": "b14a013155ca143570028202e63b300be8f0ad7788d504ad0ab601b332b4843d",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.7222222222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=245",
+      "verified_utc": "2026-10-26T15:43:08.439436+00:00"
+    },
+    "55": {
+      "sha256": "2db2f395c0e6ad233ee1925b9e308ba6d05dd30c35e2af2aa625f332e9afdc7d",
+      "bytes": 19199298,
+      "etag": "\"4b0be23f1afab17ae9e88114cf4df2bb\"",
+      "seconds": 599.118344,
+      "bitrate": 256000,
+      "timing_sha256": "c4d420b352abbcbbd24650ec8272d7b8547c37bfc831ce614a6b8b6df81a323a",
+      "timing_bytes": 18285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.6085953520164047,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=245",
+      "verified_utc": "2026-10-26T15:43:11.383500+00:00"
+    },
+    "56": {
+      "sha256": "353a6369f7177bfb2b201728f01cef5d3d92c71cac28ff1c034c71742e4411f8",
+      "bytes": 20182552,
+      "etag": "\"3309ce192059ff570bf115d86c1faf8d\"",
+      "seconds": 629.968969,
+      "bitrate": 256000,
+      "timing_sha256": "3c119c46cdb562de8fdf6656d98e1b523d36bde0d29fd6c70d31c2fb3fb1ff8e",
+      "timing_bytes": 22477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9894736842105263,
+        "control": 0.6491601343784994,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=245",
+      "verified_utc": "2026-10-26T15:43:14.526542+00:00"
+    },
+    "57": {
+      "sha256": "b2e44808fc4f94aef1a8b38bdb2b4568c6bc91400d4e0585eb80187d761d9d27",
+      "bytes": 23924953,
+      "etag": "\"d4265af8e8cf762b591362ce22ff74d8\"",
+      "seconds": 746.919156,
+      "bitrate": 256000,
+      "timing_sha256": "f785c738980f95053799fbb4d80b01db2cb0cc046afaa8072f086938e5f00ed1",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5803571428571428,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=245",
+      "verified_utc": "2026-10-26T15:43:17.999795+00:00"
+    },
+    "58": {
+      "sha256": "ef1fb50fc88e2b16a4f52c09397c68f5b4e45f9f3ad75f5324128df96b0835c4",
+      "bytes": 19944109,
+      "etag": "\"19a6f137fb3fcca236a17082ce7cfa72\"",
+      "seconds": 622.393469,
+      "bitrate": 256000,
+      "timing_sha256": "ea6ed8248e46e37e19dae80c0218554dd7575967d3a6d8b749cc8cd256a6be2a",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.5952380952380952,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=245",
+      "verified_utc": "2026-10-26T15:43:21.094991+00:00"
+    },
+    "59": {
+      "sha256": "c0eff407c96134dafb08fe0adc929f936726d982ded4be221ec79cd6a3198c0f",
+      "bytes": 20140534,
+      "etag": "\"35b6b13173479bc868a7528cf8833955\"",
+      "seconds": 628.532222,
+      "bitrate": 256000,
+      "timing_sha256": "594d07484affbd1436055f38c8579056ef0d0dbc69a57e978e3a64632798ee29",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.6521739130434783,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=245",
+      "verified_utc": "2026-10-26T15:43:24.246730+00:00"
+    },
+    "60": {
+      "sha256": "f4626c8c701b0c006814cc5cfc98d3e728af36a849b3e12c8c4c20dd72a2c77b",
+      "bytes": 15685947,
+      "etag": "\"bf6ea96a93b56253d548bcbf25eab051\"",
+      "seconds": 489.325689,
+      "bitrate": 256000,
+      "timing_sha256": "1dce6307d182963623cf9c70c85fbef84160ce9c8dfd743b511dca5e1b767681",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.8125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=245",
+      "verified_utc": "2026-10-26T15:43:26.882570+00:00"
+    },
+    "61": {
+      "sha256": "b522dfdc22918de7a0ccf6ec400fa662923d3f9fc5c145a2988c03740832897a",
+      "bytes": 9308695,
+      "etag": "\"373f3ebf1714a21729d8577e1812594a\"",
+      "seconds": 290.037533,
+      "bitrate": 256000,
+      "timing_sha256": "2ed21229f07f70502d17488b92548b84f53f08e62abb1675f4595842db41a747",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.7115384615384616,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=245",
+      "verified_utc": "2026-10-26T15:43:28.842398+00:00"
+    },
+    "62": {
+      "sha256": "83451d836dd5096bc182162dd137291579d1b8f1bcd75dabc59d8a9392cce3d4",
+      "bytes": 7629561,
+      "etag": "\"72cb259fee7a458ed90b4cfd3e8c506b\"",
+      "seconds": 237.688156,
+      "bitrate": 256000,
+      "timing_sha256": "69a4284dfdecb3f442820621a26068383a6224fc9b3c3d2a157d1a5944eca033",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=245",
+      "verified_utc": "2026-10-26T15:43:30.591756+00:00"
+    },
+    "63": {
+      "sha256": "931ac80728362ab3521df265aa8815ded15312734760f994d778eeff601e39b7",
+      "bytes": 7931344,
+      "etag": "\"8a1586fd5152fb89c6c96dc619dbae9c\"",
+      "seconds": 247.118344,
+      "bitrate": 256000,
+      "timing_sha256": "1417d21c8128dc15ef81ab61a9f9485726857763182fb9b3cbe69c7a87b5a7a6",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=245",
+      "verified_utc": "2026-10-26T15:43:32.333985+00:00"
+    },
+    "64": {
+      "sha256": "9d487c78abedaf1d46dc2f883bd24022d39af4fc802f38d0ef2a259f8059fef5",
+      "bytes": 10392066,
+      "etag": "\"1063ef5d7bd2312491821116e00aeca3\"",
+      "seconds": 323.892222,
+      "bitrate": 256000,
+      "timing_sha256": "9ffe2e77b6aa77f72836365475179cdf1ffd01cb68432fff3085836f8643178c",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7352941176470589,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=245",
+      "verified_utc": "2026-10-26T15:43:34.316105+00:00"
+    },
+    "65": {
+      "sha256": "8810687e4cbd7fef8febd8a08b333c5ab8077ea0e613c77baeb29fdb728a5641",
+      "bytes": 12252809,
+      "etag": "\"2325c4b939f9616eba164d841c27d196\"",
+      "seconds": 382.040813,
+      "bitrate": 256000,
+      "timing_sha256": "2926e65d5d2635df47e8d56e3959b90c9b28f7ea05136e298f970f4c1782cc75",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.6818181818181819,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=245",
+      "verified_utc": "2026-10-26T15:43:36.499545+00:00"
+    },
+    "66": {
+      "sha256": "b45fba78800fd49d0b3573f77e3c7d81b8befa3d75012aab968a0db273df2043",
+      "bytes": 11329126,
+      "etag": "\"10946305cbd7112833d1de967ac477ae\"",
+      "seconds": 353.1755,
+      "bitrate": 256000,
+      "timing_sha256": "638f7d94e284cc2d8aa3467269f967b0d1d3e6ad4b1fd6ee6b2091f523413231",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5681818181818181,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=245",
+      "verified_utc": "2026-10-26T15:43:38.707342+00:00"
+    },
+    "67": {
+      "sha256": "7f9fef2c67262e70fb7a425775abbfdeb876df9a8dfd2056fac535bc0f5f7466",
+      "bytes": 13897054,
+      "etag": "\"b52783dddb3128c62fd8ba545ad11f3e\"",
+      "seconds": 433.423656,
+      "bitrate": 256000,
+      "timing_sha256": "5efc985a421ca3fdca958284db65518ebd6b5706720b0c475b3675cb4fb883a5",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6637931034482758,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=245",
+      "verified_utc": "2026-10-26T15:43:41.227539+00:00"
+    },
+    "68": {
+      "sha256": "04b520c0d81543b6e52f9ac2afbc10695965860c69f4078891d2621111dcb22e",
+      "bytes": 14500807,
+      "etag": "\"771fc77e33a50898f37b7ce5e1d7c1c5\"",
+      "seconds": 452.414689,
+      "bitrate": 256000,
+      "timing_sha256": "0b4669b941d6376dd2d0457aa21969e4412a6f645c1ab87d11b0a50641dfb322",
+      "timing_bytes": 12273,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.7254901960784313,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=245",
+      "verified_utc": "2026-10-26T15:43:43.758390+00:00"
+    },
+    "69": {
+      "sha256": "7f6ff87521e2e3a02c2a3da767f6586d6f11ca671eec6003b828874e0adf42d4",
+      "bytes": 12628977,
+      "etag": "\"5b54a572ba32202b96555e145bb4a636\"",
+      "seconds": 393.795911,
+      "bitrate": 256000,
+      "timing_sha256": "6de4f9f09c323fe737047d10d6079d2a396b300f14ac73d4705e19515de32c34",
+      "timing_bytes": 12082,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.6715686274509804,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=245",
+      "verified_utc": "2026-10-26T15:43:45.951832+00:00"
+    },
+    "70": {
+      "sha256": "2de50fe867428c553bf3be911225d4f0d7d3b446cd7d83e8ac35556f98ab513d",
+      "bytes": 10372223,
+      "etag": "\"bd0b7f6f5f5f0f10039bf83ef89d4f18\"",
+      "seconds": 323.395911,
+      "bitrate": 256000,
+      "timing_sha256": "9dc472fb5cc25e045d76930392e00fdc59dc5c047ecd3a83e1ceefbb957263d7",
+      "timing_bytes": 10309,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.622093023255814,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=245",
+      "verified_utc": "2026-10-26T15:43:47.970950+00:00"
+    },
+    "71": {
+      "sha256": "6e43a6f908d24e4c34f70a2e5b13a1a302d872542bd1015ece7642e96e90ff53",
+      "bytes": 9865409,
+      "etag": "\"ef5e569e34cfeb932584665d94dcb49b\"",
+      "seconds": 307.435094,
+      "bitrate": 256000,
+      "timing_sha256": "58693b8378b0dac2c1a167181d932546558dd1892ec657b7333f4f487060d09f",
+      "timing_bytes": 6829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6481481481481481,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=245",
+      "verified_utc": "2026-10-26T15:43:50.053023+00:00"
+    },
+    "72": {
+      "sha256": "f8a70af681d17b02a356ca37c45cedf9b9a6f46112d92c05d26a784f9a43c55d",
+      "bytes": 11520536,
+      "etag": "\"eaa8fd7088a8f80edade0d78df3bfd94\"",
+      "seconds": 359.157533,
+      "bitrate": 256000,
+      "timing_sha256": "2e9a782c9a57e30844c7034df4f704edd7ac86e771741e62f5301725eb5013fc",
+      "timing_bytes": 7095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5925925925925926,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=245",
+      "verified_utc": "2026-10-26T15:43:52.263210+00:00"
+    },
+    "73": {
+      "sha256": "8f9730c4562726212d81185a1d9ae87def8386f743aaf8ee19c76472a2aecb8d",
+      "bytes": 8573952,
+      "etag": "\"02bbc32272c2179c31e4ca20a0824a50\"",
+      "seconds": 267.075911,
+      "bitrate": 256000,
+      "timing_sha256": "a1a034df77664ff94fb9b36cfeef7b9a0b7c2d179b4efb1d964f13d309d8684e",
+      "timing_bytes": 4762,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.631578947368421,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=245",
+      "verified_utc": "2026-10-26T15:43:54.306503+00:00"
+    },
+    "74": {
+      "sha256": "1be1216af9fa67ab7376423b4d83915f9aaa4dadfd01d869bde37e61e6e2b531",
+      "bytes": 11412723,
+      "etag": "\"671fd79b1c8b84370f811c33c73e1043\"",
+      "seconds": 355.787756,
+      "bitrate": 256000,
+      "timing_sha256": "8e097a0687e89ab779143d06808694b537ca405fe41118edd6c273cbb7558f78",
+      "timing_bytes": 12731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.790909090909091,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=245",
+      "verified_utc": "2026-10-26T15:43:56.575568+00:00"
+    },
+    "75": {
+      "sha256": "8287d1a482f86a60695fb819bb7d109c6fd36b8193a49fdeb8e7823a5e13235b",
+      "bytes": 7292478,
+      "etag": "\"f785e8da189b3fb8d811f08aada4b97a\"",
+      "seconds": 227.030189,
+      "bitrate": 256000,
+      "timing_sha256": "db44e6314a2e8c946cf67314b467f70706b3b8bc4446dc426b534b81f16ff675",
+      "timing_bytes": 9282,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7564102564102564,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=245",
+      "verified_utc": "2026-10-26T15:43:58.270033+00:00"
+    },
+    "76": {
+      "sha256": "921f3d0ecb4153c9d970d915e3a90e2ec284a5400646419b23bed92a7cdc1ac6",
+      "bytes": 11960451,
+      "etag": "\"670fc53b20be962512fb2f11755175d7\"",
+      "seconds": 373.028567,
+      "bitrate": 256000,
+      "timing_sha256": "62a6d762c638780213cdef34cd9bce5395c26b5b34b2b65c3a19e24b83b3da83",
+      "timing_bytes": 7440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.6416666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=245",
+      "verified_utc": "2026-10-26T15:44:00.403359+00:00"
+    },
+    "77": {
+      "sha256": "c1bddc5a0117b3a22a55d9173e583ce6601dde576f7e827ac7ec78bedd688bb7",
+      "bytes": 9403395,
+      "etag": "\"2c8ff8a729fee18821a57bc4bb483c0c\"",
+      "seconds": 293.12,
+      "bitrate": 256000,
+      "timing_sha256": "4705f801f841f73b54ce6f8ba7ddf56ffb462d349b1534b9e7587631490f2bbc",
+      "timing_bytes": 11570,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.7587159863945578,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=245",
+      "verified_utc": "2026-10-26T15:44:02.333562+00:00"
+    },
+    "78": {
+      "sha256": "e3d6db23ad47f38456c378b8797aef9a9e37c8f58a3118ebc4c2dc298239110b",
+      "bytes": 8838303,
+      "etag": "\"373dfb1e20f26804525b4fd07e586f84\"",
+      "seconds": 275.461222,
+      "bitrate": 256000,
+      "timing_sha256": "252f6cd09c1de3d2df6ba4f45b03e4face211556eb93e24b0f5c80a59c1260b5",
+      "timing_bytes": 9368,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.6923076923076923,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=245",
+      "verified_utc": "2026-10-26T15:44:04.184193+00:00"
+    },
+    "79": {
+      "sha256": "7ebb12ff1f3313bc054bba87e467ebe79ba7fef4687936a20fafb236504d6d45",
+      "bytes": 8009920,
+      "etag": "\"6698fe964ba3d009bf842c6ae6ab7138\"",
+      "seconds": 249.573878,
+      "bitrate": 256000,
+      "timing_sha256": "6cd4ff17b44cdef1b4db488be941156cc63877b8052e26f8bd074fb4e0d497b5",
+      "timing_bytes": 10583,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.7042929292929293,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=245",
+      "verified_utc": "2026-10-26T15:44:05.915379+00:00"
+    },
+    "80": {
+      "sha256": "b98c6d01f70e643fe9961c8d1a9204e15fce5549f9f72d4a6efe642ced626f18",
+      "bytes": 7202400,
+      "etag": "\"530c689be141f5a2aa839b85f99e2a1c\"",
+      "seconds": 224.339594,
+      "bitrate": 256000,
+      "timing_sha256": "8cc78d3c66827b2832f3a98c3a037bf9584a18c87db8a6f8b787671a35303ee0",
+      "timing_bytes": 9578,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.6873475609756098,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=245",
+      "verified_utc": "2026-10-26T15:44:07.556716+00:00"
+    },
+    "81": {
+      "sha256": "53d440b0ad993f8fb3d3158d348dd2f9cc804198a8dbfbe6845232edde493e1a",
+      "bytes": 4810647,
+      "etag": "\"43710a0ae61313b240d3ab4477bbbbbe\"",
+      "seconds": 149.472625,
+      "bitrate": 256000,
+      "timing_sha256": "33efc47e4f2b8d41aad34683781899432d0e932be07562abbf997b53f6dfa58a",
+      "timing_bytes": 6661,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.783068783068783,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=245",
+      "verified_utc": "2026-10-26T15:44:08.943587+00:00"
+    },
+    "82": {
+      "sha256": "da8ec65bdb135cad3624371992d48dd722aaab834eb54d1a190184c6bee4348b",
+      "bytes": 4227383,
+      "etag": "\"8debaf8646bf99c92d72aa5d6ef33946\"",
+      "seconds": 131.369781,
+      "bitrate": 256000,
+      "timing_sha256": "b1511e75f3e1e505dd876e235a5587acde9c25131e0b676009595afd9360b8ac",
+      "timing_bytes": 4463,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.6527777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=245",
+      "verified_utc": "2026-10-26T15:44:10.362739+00:00"
+    },
+    "83": {
+      "sha256": "4bf70fd33019f5410603cb6dd9e3e7d9e85cd8eab2c995496d31eee5c036ffca",
+      "bytes": 8503119,
+      "etag": "\"9abebe58246054f183e82821ee1ed141\"",
+      "seconds": 264.986094,
+      "bitrate": 256000,
+      "timing_sha256": "2a594783092eceda5f672df5d1cc7ee624b43fb60754368f34f04ecb93a512cd",
+      "timing_bytes": 8281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.6909663865546218,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=245",
+      "verified_utc": "2026-10-26T15:44:12.116315+00:00"
+    },
+    "84": {
+      "sha256": "8634eefbf1284152fc60ede1d1dfb6771fa0ba6620fa13f25cfe595774edaf5a",
+      "bytes": 4812536,
+      "etag": "\"b08e974ebd0ac515deefaa5dbf49f7c1\"",
+      "seconds": 149.6555,
+      "bitrate": 256000,
+      "timing_sha256": "3aa13affbe989aa437bc8ead2a1d538e94b3ec5f2f473f9c8d7c5e7632a4522c",
+      "timing_bytes": 5761,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.8020833333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=245",
+      "verified_utc": "2026-10-26T15:44:13.529270+00:00"
+    },
+    "85": {
+      "sha256": "827745d4e9496d705ecb5840ce9e8f3d653d79f1f6c32c299cfa9481d350882a",
+      "bytes": 5106765,
+      "etag": "\"b73e8188175212bb30afb80c758ea4b1\"",
+      "seconds": 158.850594,
+      "bitrate": 256000,
+      "timing_sha256": "f9fdba3cdb46623b621aa608b968fcd8696b78b12fa94df72fd87bba75170e36",
+      "timing_bytes": 5175,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.6190476190476191,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=245",
+      "verified_utc": "2026-10-26T15:44:15.092611+00:00"
+    },
+    "86": {
+      "sha256": "82fa22cc6a65d0b64b7bd31bb31f2a0156a0e08a6d9bef622568555e6172a3b4",
+      "bytes": 3015298,
+      "etag": "\"a1b520befcf61e893c7b25e331f8afd6\"",
+      "seconds": 93.492222,
+      "bitrate": 256000,
+      "timing_sha256": "e474141d3d1bcd3089c49b4329ec2710ebd7b0ba6eb04d0bc2d0cf4e6f4bbb15",
+      "timing_bytes": 3851,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.796875,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=245",
+      "verified_utc": "2026-10-26T15:44:16.400085+00:00"
+    },
+    "87": {
+      "sha256": "03083607e33dcffb554fb841aba041ac637f880ae9ca30ab976db04af2e47065",
+      "bytes": 3066286,
+      "etag": "\"4ceeb89444172b24a40871ffd2ff614a\"",
+      "seconds": 95.085689,
+      "bitrate": 256000,
+      "timing_sha256": "950c10a5ef8861e4597fd534f1a08a6daf990f335116370be98bcba2dea534bb",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8006535947712419,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=245",
+      "verified_utc": "2026-10-26T15:44:17.652660+00:00"
+    },
+    "88": {
+      "sha256": "1344a264baa2d480b95c2e5110c250ef46fbde93d0411512b8ac2eaefa9477cf",
+      "bytes": 4092803,
+      "etag": "\"4a0482c54868ab414074d614e520aeca\"",
+      "seconds": 127.164067,
+      "bitrate": 256000,
+      "timing_sha256": "3680b6c1e30c04eb818ee851062c22566cdf74fc877ec05d141c3a91191c7585",
+      "timing_bytes": 5950,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.96,
+        "control": 0.5862499999999999,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=245",
+      "verified_utc": "2026-10-26T15:44:19.112032+00:00"
+    },
+    "89": {
+      "sha256": "5c70878ed3ab0af29e6ac0689105aecf425425e5ee2858c7c464bde3291d7ac0",
+      "bytes": 6151654,
+      "etag": "\"cbc6fc755a109ae41795d76099d81a7a\"",
+      "seconds": 191.503656,
+      "bitrate": 256000,
+      "timing_sha256": "4d0fc1c3cf95a41bf793b281f8c75c37b2819db8b90ed694f354f672d1ba4b64",
+      "timing_bytes": 7037,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9310344827586207,
+        "control": 0.7812899106002554,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=245",
+      "verified_utc": "2026-10-26T15:44:20.673634+00:00"
+    },
+    "90": {
+      "sha256": "043fffeeecf297354b3813ed897dade434ab00c8da0fd6f1c8265e8e2f26ce90",
+      "bytes": 3505138,
+      "etag": "\"179543dfeea0c5cd3a03455b122f257e\"",
+      "seconds": 108.8,
+      "bitrate": 256000,
+      "timing_sha256": "d8588bf1d7013371b11a804cae9ab26e634294c0603647877d61620df81eb0ca",
+      "timing_bytes": 4545,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.6842105263157895,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=245",
+      "verified_utc": "2026-10-26T15:44:22.109319+00:00"
+    },
+    "91": {
+      "sha256": "a4f5f58528437c348848c644eecfcf26840e48e5ff3f9f6666ab7b9fe98207d5",
+      "bytes": 2537144,
+      "etag": "\"df4f1672059379dbef9cdd749013fc49\"",
+      "seconds": 78.550189,
+      "bitrate": 256000,
+      "timing_sha256": "3c82507d0864b3654732b506c5dcb3af03b3ee0eecb9535a8a7b96d60bb60238",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.6483516483516484,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=245",
+      "verified_utc": "2026-10-26T15:44:23.349626+00:00"
+    },
+    "92": {
+      "sha256": "87b9fb0e8bda7c5065466c60577183754e09e6f242cd21b58bf65dc33bda0b67",
+      "bytes": 3333774,
+      "etag": "\"9dcc5b42ca3ba0d87e63e7f38c969e07\"",
+      "seconds": 103.444878,
+      "bitrate": 256000,
+      "timing_sha256": "1c373bc9101aa11cfbc11c6be3cfef9c54491507b45737920cc02e5076a2f7fd",
+      "timing_bytes": 4702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.756578947368421,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=245",
+      "verified_utc": "2026-10-26T15:44:24.719280+00:00"
+    },
+    "93": {
+      "sha256": "ec8fc42262bab466b33b2a86d8646fdb9ebb6673554d1cc36ea3e76a4cd9d50c",
+      "bytes": 2013863,
+      "etag": "\"169b5b970d82d68f05a369cec9cf608e\"",
+      "seconds": 62.197533,
+      "bitrate": 256000,
+      "timing_sha256": "f09d778e3d2a78c660e2c13133cf8445a0811abdd8c56a3c608c0cecd1b471f7",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8222222222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=245",
+      "verified_utc": "2026-10-26T15:44:25.840626+00:00"
+    },
+    "94": {
+      "sha256": "65d8ec576f8848f52e0bca321574d2fc6944fe4aca79b30a79f4407648661a28",
+      "bytes": 1190489,
+      "etag": "\"3e0e71dd0effdc6ae17b499c3effa374\"",
+      "seconds": 36.466938,
+      "bitrate": 256000,
+      "timing_sha256": "0818556ecab5e03d57b22098a5203ddb3e44e107cd188e25063aead5137f9c21",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8869047619047619,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=245",
+      "verified_utc": "2026-10-26T15:44:26.990830+00:00"
+    },
+    "95": {
+      "sha256": "596f6f568d16137a79dedb56da310022e241f4d9f70ae9b957f1db03374870cb",
+      "bytes": 1834970,
+      "etag": "\"2a4341a07f836151f1f7d5bc1334621e\"",
+      "seconds": 56.607344,
+      "bitrate": 256000,
+      "timing_sha256": "7bb83d75a25e098b0d6527b2ff3460065a2d8f677981d53a25e6d5d4433ed742",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=245",
+      "verified_utc": "2026-10-26T15:44:28.221925+00:00"
+    },
+    "96": {
+      "sha256": "dd5dd9e7e473ba490d0a3642fe03ef2e374496333bb620edf83463bf4fa96767",
+      "bytes": 2887394,
+      "etag": "\"e776021a24771b895ca5092d9cf55f50\"",
+      "seconds": 89.4955,
+      "bitrate": 256000,
+      "timing_sha256": "af2f504b884f1c4b0b3d7c5320ab03ed17334d5982e5e20537a831a346159688",
+      "timing_bytes": 4256,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8611111111111112,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=245",
+      "verified_utc": "2026-10-26T15:44:29.489109+00:00"
+    },
+    "97": {
+      "sha256": "8453f2189ffa6af38d920eff67bdb9f105aacbb35fe1b13bcfc2f90ecc45c264",
+      "bytes": 1427890,
+      "etag": "\"a6f441cd309db6a79bac2edf1cad093d\"",
+      "seconds": 43.885689,
+      "bitrate": 256000,
+      "timing_sha256": "4f47cc14d291b00524a9030490052bc8285fe5f3d484928b9876ffe0187416c0",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=245",
+      "verified_utc": "2026-10-26T15:44:30.661351+00:00"
+    },
+    "98": {
+      "sha256": "7e84cdb24b4be8eb3ac564c087c6859f297b864b6627cb98d370ba76f9ee0e38",
+      "bytes": 3594596,
+      "etag": "\"619ecbcb5a85cb58a4216cbe033ebea9\"",
+      "seconds": 111.595094,
+      "bitrate": 256000,
+      "timing_sha256": "8cea55a466007f0d30acab58269dcc8cd1f54c302224a453610a4e7c4a0af0b3",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7142857142857142,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=245",
+      "verified_utc": "2026-10-26T15:44:31.986785+00:00"
+    },
+    "99": {
+      "sha256": "58517dec4b19359857d976435d00db03628164f920be6b80ea684a40ed9e1589",
+      "bytes": 1865079,
+      "etag": "\"505344d696fdca138ac265ab82d5e6a7\"",
+      "seconds": 57.547756,
+      "bitrate": 256000,
+      "timing_sha256": "c03fcb3a6f380377c1d0d44139f37b48eb1ddd757ce5b7b3308fd495506795c2",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=245",
+      "verified_utc": "2026-10-26T15:44:33.172480+00:00"
+    },
+    "100": {
+      "sha256": "1efee90d7f4059a48c4e3600f0efada59f55b87fc1060f34a46c275b7e9a4961",
+      "bytes": 2017217,
+      "etag": "\"480556303482ecc1ed66fa8c613c19e6\"",
+      "seconds": 62.302033,
+      "bitrate": 256000,
+      "timing_sha256": "f8fdda0d8af014a537d8f78912513bd40df46cc8fb15a9423f5bbdc707a10c6b",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7638888888888888,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=245",
+      "verified_utc": "2026-10-26T15:44:34.429387+00:00"
+    },
+    "101": {
+      "sha256": "69f4bbde37f949c6508208b20cda68208db135f5f0ecd78ffc41b42c2d44c0d3",
+      "bytes": 1889322,
+      "etag": "\"86faa144ed10b38dd725c723eefb9576\"",
+      "seconds": 58.305281,
+      "bitrate": 256000,
+      "timing_sha256": "416703c602ae8a632ba4a0feabd9c8e53ae2e742cd88230f20d209fbf0e54344",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7666666666666666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=245",
+      "verified_utc": "2026-10-26T15:44:35.778583+00:00"
+    },
+    "102": {
+      "sha256": "21e1d51159de0986db5fd05e4414aebb18c0e543dd64b1cb30229f5fe303ad37",
+      "bytes": 1580865,
+      "etag": "\"eccd4b86ba754414146282c02fbe9dc3\"",
+      "seconds": 48.666094,
+      "bitrate": 256000,
+      "timing_sha256": "d67d51b35e5439ab707e40a3b2b33e49a56a19a2522a0371d0656b0b00a35a9b",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=245",
+      "verified_utc": "2026-10-26T15:44:36.944407+00:00"
+    },
+    "103": {
+      "sha256": "6ea176c7231491e394bb28d1e60464e8f6f87c0aa2957cd718390153bd6238a3",
+      "bytes": 1003232,
+      "etag": "\"9308c171c442deaea1d35c537c30f1de\"",
+      "seconds": 30.6155,
+      "bitrate": 256000,
+      "timing_sha256": "7c73d2cbd82013904bff0c7e18330864e1fedba5ecbd03ec57059b9c21c1e143",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=245",
+      "verified_utc": "2026-10-26T15:44:38.002020+00:00"
+    },
+    "104": {
+      "sha256": "8d0fab76fa10b2ce13c5ee568bd6465d1ddfd8ee5276f8a0e8cd92dd1af60eea",
+      "bytes": 1619315,
+      "etag": "\"d22788ba700e94486efabe50d969846b\"",
+      "seconds": 49.867756,
+      "bitrate": 256000,
+      "timing_sha256": "3dd77cb4e8176b0facaa4d2d9ba3255134081c6fc74cae2b5b46fcdc32f0271b",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.6830357142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=245",
+      "verified_utc": "2026-10-26T15:44:39.152311+00:00"
+    },
+    "105": {
+      "sha256": "1c088a94adb04cfbdbf137db5efd7783ea5e32671d87ac81f432b63f78c2bdb1",
+      "bytes": 1196333,
+      "etag": "\"ce35fc747f013013994b037b8158bbc8\"",
+      "seconds": 36.649781,
+      "bitrate": 256000,
+      "timing_sha256": "32a0afb1b50b13f2ba6713eb67f6eb803a31125f53204879c843c8b7dd25bf8d",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.9375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=245",
+      "verified_utc": "2026-10-26T15:44:40.283475+00:00"
+    },
+    "106": {
+      "sha256": "64aa8dc48463f769e5aa486f0f90e3e2db08e577011e9bf33bf0eeab7981706b",
+      "bytes": 1128618,
+      "etag": "\"19654c7947928a52e0194270515e9ebe\"",
+      "seconds": 34.533878,
+      "bitrate": 256000,
+      "timing_sha256": "b1baf8960128a35952e7085148832c6f2ac065f3df209a810183ef6e9177ed29",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=245",
+      "verified_utc": "2026-10-26T15:44:41.460796+00:00"
+    },
+    "107": {
+      "sha256": "ae0e7f86b873c9b14d0b7199033818e4a27fab45528b0828837f45523b2394d3",
+      "bytes": 1525695,
+      "etag": "\"ceb99b8a0773fe5eca9e0816ca9c1a09\"",
+      "seconds": 46.942033,
+      "bitrate": 256000,
+      "timing_sha256": "2fca75476af878203d0732528c1235283505f58c97d26cfe9f78f6250ef026ff",
+      "timing_bytes": 1630,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.7083333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=245",
+      "verified_utc": "2026-10-26T15:44:42.555505+00:00"
+    },
+    "108": {
+      "sha256": "0e4a122b32d34f7c0e4426417e3a209969fb659548effe1b22e8106421d0b8c7",
+      "bytes": 703154,
+      "etag": "\"7b6afde753e392e0621d2b6d831c4438\"",
+      "seconds": 21.237533,
+      "bitrate": 256000,
+      "timing_sha256": "954fe2d7c113c8b048ff4650d250b5eb683d26e38690069b479742b12e53b573",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=245",
+      "verified_utc": "2026-10-26T15:44:43.609843+00:00"
+    },
+    "109": {
+      "sha256": "0e5a923b6066c826623b0fafabe29438a49dd93bab936735f0f9276bc6fb6a0e",
+      "bytes": 1463842,
+      "etag": "\"c52c4e0451e6e4a7c103b4f98c8d85e5\"",
+      "seconds": 45.008969,
+      "bitrate": 256000,
+      "timing_sha256": "42f0e2d2e4b533167e2ca4e198b548f4890e46d77231c826ccb5255dd37c2b66",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.6375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=245",
+      "verified_utc": "2026-10-26T15:44:44.803210+00:00"
+    },
+    "110": {
+      "sha256": "ddac18bcbcb078ffca6a00357a94fbcb51b676b578386f8a302ae585701770d0",
+      "bytes": 1011592,
+      "etag": "\"0f4d037a72ce7c61a97764d43a4f801e\"",
+      "seconds": 30.876722,
+      "bitrate": 256000,
+      "timing_sha256": "34265056cf64d1544414c6a615441bddf61a443a5a3268c3a8d99fb672a27935",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=245",
+      "verified_utc": "2026-10-26T15:44:45.824935+00:00"
+    },
+    "111": {
+      "sha256": "bb2394da32c881f41b4cc4c51ca1612e369c6834a6e2a93f99b378197ff1b8c5",
+      "bytes": 1224758,
+      "etag": "\"66de1c0d9982d06a2229f0601cb7f06b\"",
+      "seconds": 37.537938,
+      "bitrate": 256000,
+      "timing_sha256": "c693337f24f722feb586f5596cbeb21ec8f2a65b5d76fe6cdc4a23c3d97cee12",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=245",
+      "verified_utc": "2026-10-26T15:44:46.872349+00:00"
+    },
+    "112": {
+      "sha256": "48ca54e595cc1e7240fd2de2eb5ee1ebf1e7576a5e2247808342fac36d0170f9",
+      "bytes": 617050,
+      "etag": "\"e62367b907a5e50c0200bcca8b7090db\"",
+      "seconds": 18.546938,
+      "bitrate": 256000,
+      "timing_sha256": "67b40ebbc35ee9c486bcaba3a3c42254cc43ac73bab4cdb8573cdb16a416c2ec",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=245",
+      "verified_utc": "2026-10-26T15:44:47.866564+00:00"
+    },
+    "113": {
+      "sha256": "413e406682d4c2ff117ef069d52eb2bc4f02217ad6e2dfaf4c766c83fcdd6349",
+      "bytes": 945560,
+      "etag": "\"12c78017a822be119e0b21bf7bb1498b\"",
+      "seconds": 28.813067,
+      "bitrate": 256000,
+      "timing_sha256": "1630cb9bd111adf953c040e0776ef03ec4abe59fe1b416b47bd1f55772ac34c0",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.6875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=245",
+      "verified_utc": "2026-10-26T15:44:48.871547+00:00"
+    },
+    "114": {
+      "sha256": "1b586359a84073d67f5f16074fd51baabd2a3ac37cde6246ca60c7330011d481",
+      "bytes": 1485556,
+      "etag": "\"0516d3eec8d18864ac6bd5b75a0120e1\"",
+      "seconds": 45.688156,
+      "bitrate": 256000,
+      "timing_sha256": "e99c61e112eb887685422a98d6700e16a99da7969ca43ccf7496a29713d5c03b",
+      "timing_bytes": 1419,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.6,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=245",
+      "verified_utc": "2026-10-26T15:44:49.934312+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

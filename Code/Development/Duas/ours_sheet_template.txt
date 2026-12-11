@@ -1,0 +1,88 @@
+# Short duas: the paste sheet
+#
+# For the owner. Under each "arabic:" line, paste the phrase exactly as the hadith named in that block gives it: open the link,
+# copy from the first word of the phrase to its last, one line, nothing else on it (no number, no translation, no space at either end).
+# Where the phrase stands inside a longer sentence of the hadith, paste only the phrase. Save the sheet.
+# An agent never types the Arabic and never changes what you paste.
+#
+# Please also read the other lines of each block (our name, the plain meaning, the line on the worth, the count) and check the hadith
+# number at the link. They are the first drafts of the agent, found on sunnah.com, and stay drafts until you say they are right.
+# A block you leave empty is skipped by the import and stays waiting.
+#
+# How the sheet is read: Code/Development/Duas/ours_import.py. The rules: Project_Manag/Docs/Dua/Short_Duas/marking_Ours.md
+
+# ---- subhanallah ----
+title: Subhanallah
+meaning: Glory be to Allah, who is far above every fault.
+virtue: One of the four sayings the Prophet, peace be upon him, named as the dearest to Allah.
+count: none
+hadith: Muslim 2137
+link: https://sunnah.com/muslim:2137
+arabic:
+
+# ---- alhamdulillah ----
+title: Alhamdulillah
+meaning: All praise belongs to Allah.
+virtue: One of the four sayings the Prophet, peace be upon him, named as the dearest to Allah.
+count: none
+hadith: Muslim 2137
+link: https://sunnah.com/muslim:2137
+arabic:
+
+# ---- la-ilaha-illallah ----
+title: La ilaha illallah
+meaning: There is none worthy of worship except Allah.
+virtue: One of the four sayings the Prophet, peace be upon him, named as the dearest to Allah.
+count: none
+hadith: Muslim 2137
+link: https://sunnah.com/muslim:2137
+arabic:
+
+# ---- allahu-akbar ----
+title: Allahu akbar
+meaning: Allah is the Greatest.
+virtue: One of the four sayings the Prophet, peace be upon him, named as the dearest to Allah.
+count: none
+hadith: Muslim 2137
+link: https://sunnah.com/muslim:2137
+arabic:
+
+# ---- astaghfirullah ----
+title: Astaghfirullah
+meaning: I ask Allah for forgiveness.
+virtue: The Prophet, peace be upon him, said that he asked Allah for forgiveness and turned to Him in repentance more than seventy times a day.
+count: none
+hadith: Bukhari 6307
+link: https://sunnah.com/bukhari:6307
+arabic:
+
+# ---- subhanallahi-wa-bihamdihi ----
+title: Subhanallahi wa bihamdihi
+meaning: Glory be to Allah, and all praise is His.
+virtue: The Prophet, peace be upon him, said that whoever says it a hundred times in a day has their sins forgiven, even if they are like the foam of the sea.
+count: 100
+hadith: Bukhari 6405
+link: https://sunnah.com/bukhari:6405
+arabic:
+
+# ---- subhanallahil-azim ----
+title: Subhanallahil Azim
+meaning: Glory be to Allah, the Magnificent.
+virtue: With "Subhanallahi wa bihamdihi", one of two phrases the Prophet, peace be upon him, called light on the tongue, heavy in the scale and dear to Ar-Rahman.
+count: none
+hadith: Bukhari 6406
+link: https://sunnah.com/bukhari:6406
+arabic:
+
+# ---- la-hawla-wa-la-quwwata-illa-billah ----
+title: La hawla wa la quwwata illa billah
+meaning: There is no power and no strength except with Allah.
+virtue: The Prophet, peace be upon him, called it a treasure from the treasures of Paradise.
+count: none
+hadith: Bukhari 7386
+link: https://sunnah.com/bukhari:7386
+arabic:
+
+# Waiting for the owner's word before a block is added above:
+#   - Blessings on the Prophet, peace be upon him: which hadith gives the wording, and the wording itself (Muslim 408 names only the reward).
+#   - JazakAllahu khairan: Tirmidhi 2035, which lies outside the Bukhari and Muslim rule of the first batch.

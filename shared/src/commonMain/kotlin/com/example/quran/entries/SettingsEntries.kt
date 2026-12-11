@@ -1,0 +1,208 @@
+package com.example.quran.entries
+
+import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import com.example.quran.navigation.BackupPage
+import com.example.quran.navigation.CalendarSettingsPage
+import com.example.quran.navigation.Contact
+import com.example.quran.navigation.Credits
+import com.example.quran.navigation.HomeSettingsPage
+import com.example.quran.navigation.DownloadKindPage
+import com.example.quran.navigation.DownloadsPage
+import com.example.quran.navigation.PrayerCallPage
+import com.example.quran.navigation.Privacy
+import com.example.quran.navigation.Reader
+import com.example.quran.navigation.ReadingSettingsPage
+import com.example.quran.navigation.ReciterPage
+import com.example.quran.navigation.ReciterJuzPage
+import com.example.quran.navigation.RecitersPage
+import com.example.quran.navigation.SettingsPage
+import com.example.quran.navigation.SettingsTopicPage
+import com.example.quran.navigation.TextCheckPage
+import com.example.quran.core.audio.Reciters
+import com.example.quran.core.audio.juzSpan
+import com.example.quran.core.calendar.CalendarNames
+import com.example.quran.core.download.model.AssetKind
+import com.example.quran.core.model.BrandName
+import com.example.quran.core.app.AppState
+import com.example.quran.core.model.AyahRef
+import com.example.quran.core.model.QuranTextState
+import com.example.quran.feature.downloads.kind.DownloadKindScreen
+import com.example.quran.feature.home.HomeWords
+import com.example.quran.feature.prayer.call.callRowLine
+import com.example.quran.feature.downloads.hub.DownloadsScreen
+import com.example.quran.core.design.marks.ReciterPortrait
+import com.example.quran.feature.reciters.ReciterScreen
+import com.example.quran.feature.reciters.JuzDownloadsScreen
+import com.example.quran.feature.reciters.RecitersScreen
+import com.example.quran.feature.settings.SettingsLinks
+import com.example.quran.feature.settings.SettingsScreen
+import com.example.quran.feature.settings.SettingsTopic
+import com.example.quran.feature.settings.SettingsTopicScreen
+import com.example.quran.feature.settings.about.PrivacyScreen
+import com.example.quran.feature.settings.about.contact.ContactScreen
+import com.example.quran.feature.settings.about.credits.CreditsScreen
+import com.example.quran.feature.settings.reading.ReadingSettingsScreen
+import com.example.quran.feature.settings.reading.TextSample
+import com.example.quran.feature.textcheck.TextCheckScreen
+
+/** Settings and everything behind it: the topics and the page of all the reading choices, the downloads, the reciters, the proof of the text, the credits and the privacy page. */
+internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiring>) {
+    entry<SettingsPage> {
+        with(wiring.value) {
+            SettingsScreen(
+                settings = state.settings,
+                translations = state.translationChoices,
+                calendarSummary = "${calendar.settings.lead.label} first · ${CalendarNames.countLine(calendar.settings)}",
+                homeSummary = HomeWords.summaryOf(home.settings),
+                // Only a phone that can make a call has the line, and it says what the page of the call says about itself.
+                callSummary = prayer.call?.let { callRowLine(it) },
+                links = SettingsLinks(
+                    // The reciter has a page of its own with every voice on it, the other topics are one choice each.
+                    openTopic = { open(if (it == SettingsTopic.Reciter) RecitersPage else SettingsTopicPage(it)) },
+                    openAllReading = { open(ReadingSettingsPage) },
+                    openDownloads = state.downloads?.let { { open(DownloadsPage) } },
+                    openCall = prayer.call?.let { { open(PrayerCallPage) } },
+                    openBackup = { open(BackupPage) },
+                    openCalendar = { open(CalendarSettingsPage) },
+                    openHome = { open(HomeSettingsPage) },
+                    openCredits = { open(Credits) },
+                    openTextCheck = { open(TextCheckPage) },
+                    openPrivacy = { open(Privacy) },
+                    openContact = { open(Contact) },
+                ),
+                onBack = { back() },
+                reciterPreview = { ReciterPortrait(state.settings.reciter, 36.dp) },
+            )
+        }
+    }
+    entry<SettingsTopicPage> { route ->
+        with(wiring.value) {
+            SettingsTopicScreen(route.topic, state.settings, state.translationChoices, actions.changeSettings, sample = textSample(state), onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onGetMoreTranslations = getMoreTranslations)
+        }
+    }
+    entry<ReadingSettingsPage> {
+        with(wiring.value) {
+            ReadingSettingsScreen(state.settings, state.translationChoices, actions.changeSettings, onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onGetMoreTranslations = getMoreTranslations)
+        }
+    }
+    entry<DownloadsPage> {
+        with(wiring.value) {
+            val center = state.downloads ?: error("The downloads page was opened on a platform that cannot download")
+            // The recitations are listed by reciter on the page of the reciters, the other kinds as a list of packs.
+            DownloadsScreen(center, platform.downloads, onOpenKind = { open(if (it == AssetKind.Recitation) RecitersPage else DownloadKindPage(it)) }, onUse = useDownloaded, onBack = { back() }, onBeforeAudioRemoval = player::stop)
+        }
+    }
+    entry<DownloadKindPage> { route ->
+        with(wiring.value) {
+            val center = state.downloads ?: error("A download page was opened on a platform that cannot download")
+            DownloadKindScreen(route.kind, center, onUse = useDownloaded, onBack = { back() })
+        }
+    }
+    entry<RecitersPage> {
+        with(wiring.value) {
+            RecitersScreen(
+                chosenId = state.settings.reciterId,
+                center = state.downloads,
+                player = player,
+                playerState = playerState,
+                metadata = state.metadata,
+                onOpen = { open(ReciterPage(it.id)) },
+                onBack = { back() },
+                needs = needs,
+                onDeclineNeed = declineNeed,
+                needsTestPassword = platform.downloads?.testAccess?.isSaved?.collectAsState()?.value == false,
+                onOpenDownloads = { open(DownloadsPage) },
+            )
+        }
+    }
+    entry<ReciterPage> { route ->
+        with(wiring.value) {
+            val reciter = Reciters.byId(route.reciterId)
+            ReciterScreen(
+                reciter = reciter,
+                chosen = state.settings.reciterId == reciter.id,
+                center = state.downloads,
+                player = player,
+                playerState = playerState,
+                metadata = state.metadata,
+                onChoose = { actions.changeSettings { it.copy(reciterId = reciter.id) } },
+                onOpenJuz = { open(ReciterJuzPage(reciter.id)) },
+                onOpenPictures = { open(com.example.quran.navigation.ReciterPortraitsPage(reciter.id)) },
+                onBack = { back() },
+            )
+        }
+    }
+    entry<ReciterJuzPage> { route ->
+        with(wiring.value) {
+            val reciter = Reciters.byId(route.reciterId)
+            val center = state.downloads ?: error("Juz downloads were opened on a platform that cannot download")
+            JuzDownloadsScreen(reciter, center, onListen = { juz ->
+                actions.changeSettings { it.copy(reciterId = reciter.id) }
+                player.playSpan(reciter, state.metadata.juzSpan(juz))
+            }, onBack = { back() })
+        }
+    }
+    entry<TextCheckPage> {
+        with(wiring.value) {
+            TextCheckScreen(state.translationChoices, check = actions.checkText, onBack = { back() })
+        }
+    }
+    entry<Privacy> {
+        with(wiring.value) {
+            PrivacyScreen(onBack = { back() })
+        }
+    }
+    entry<Contact> {
+        with(wiring.value) {
+            ContactScreen(onBack = { back() })
+        }
+    }
+    entry<Credits> {
+        with(wiring.value) {
+            CreditsScreen(
+                state.translationChoices,
+                arabicName = (state.text as? QuranTextState.Available)?.quran?.let { BrandName.arabic(it.arabic) },
+                onOpenAyah = { open(Reader(it.surah, it.ayah)) },
+                onBack = { back() },
+                onOpenCategory = { open(com.example.quran.navigation.CreditCategoryPage(it)) },
+            )
+        }
+    }
+    entry<com.example.quran.navigation.CreditCategoryPage> { route ->
+        with(wiring.value) {
+            com.example.quran.feature.settings.about.credits.CreditCategoryScreen(state.translationChoices, route.categoryId,
+                onReciter = { open(com.example.quran.navigation.CreditReciterPage(it)) }, onBack = { back() })
+        }
+    }
+    entry<com.example.quran.navigation.CreditReciterPage> { route ->
+        with(wiring.value) {
+            com.example.quran.feature.settings.about.credits.CreditReciterScreen(state.translationChoices, route.reciterId,
+                onPhotograph = { open(com.example.quran.navigation.PhotoCreditPage(it.reciterId, it.file)) }, onBack = { back() })
+        }
+    }
+    entry<com.example.quran.navigation.ReciterPortraitsPage> { route ->
+        with(wiring.value) {
+            com.example.quran.feature.reciters.portraits.PortraitsScreen(Reciters.byId(route.reciterId), state.downloads,
+                onCredits = { open(com.example.quran.navigation.PhotoCreditPage(it.reciterId, it.file)) }, onBack = { back() })
+        }
+    }
+    entry<com.example.quran.navigation.PhotoCreditPage> { route ->
+        with(wiring.value) {
+            com.example.quran.feature.settings.about.credits.PhotoCreditScreen(route.reciterId, route.file,
+                onGallery = { open(com.example.quran.navigation.ReciterPortraitsPage(route.reciterId)) }, onBack = { back() })
+        }
+    }
+}
+
+// The words of the preview on the text size page: the first ayah in the script the reader chose and its line of the chosen translation, exactly as imported, and the name of the place.
+// Null while the text is on its way: the page then has no preview.
+private fun textSample(state: AppState.Ready): TextSample? {
+    val quran = (state.text as? QuranTextState.Available)?.quran ?: return null
+    val first = AyahRef(1, 1)
+    val surah = state.metadata.surah(first.surah)
+    return TextSample(quran.arabicIn(state.settings.arabicFont.script).ayah(first), state.translation?.plain?.ayah(first), "${surah.transliteratedName} ${first.surah}:${first.ayah}")
+}

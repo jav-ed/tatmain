@@ -1,0 +1,22 @@
+-- The duas the reader saved (block Z-D14 of the duas redesign): the id of the dua in the duas file. An id never changes after a reader has saved a dua, so a saved dua and a backup that holds it keep meaning the
+-- same dua (Project_Manag/Docs/Dua/Short_Duas/marking_Ours.md). A row of a dua that this build does not hold stays where it is: it came in a backup made with another list, and it is the reader's own.
+-- Like the other lists of the reader it carries updated_at and deleted, see SavedPassage.sq. Only SQL that Android 7 (SQLite 3.9) knows is written here.
+CREATE TABLE saved_dua (
+    id TEXT NOT NULL PRIMARY KEY,
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+    CHECK (length(id) > 0)
+);
+
+selectAll:
+SELECT * FROM saved_dua ORDER BY id;
+
+-- The newest first: "Your duas" shows them in this order.
+selectLive:
+SELECT id FROM saved_dua WHERE deleted = 0 ORDER BY updated_at DESC, id;
+
+selectOne:
+SELECT * FROM saved_dua WHERE id = ?;
+
+write:
+INSERT OR REPLACE INTO saved_dua (id, updated_at, deleted) VALUES (?, ?, ?);

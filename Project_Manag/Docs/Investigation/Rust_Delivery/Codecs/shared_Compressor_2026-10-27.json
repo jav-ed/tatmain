@@ -1,0 +1,123 @@
+{
+  "date": "2026-10-27",
+  "complete": true,
+  "build": {
+    "project": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/07_Infrastruc/02_Web_Tools/02_Workfl_Comp/Compressor",
+    "binary": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/03_Apps/02_Quran/01_Quran_Code/Scratch/Investigation/Milli_Delivery/Codecs/Compressor_Target/release/compressor",
+    "sha256": "1a384bc80096746ff58f95c979785d20b5ff63a9b827276658c439059dea00f5",
+    "host_limits": {
+      "memory_max_bytes": 1610612736,
+      "memory_peak_bytes": 1211912192,
+      "swap_max": "0",
+      "cpu_quota": 100000,
+      "cpu_period": 100000,
+      "nice": 19,
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/tatmain-compressor-build-81677.scope"
+    },
+    "rust_toolchain": "1.98.1",
+    "base_revision": "f6f6757ae8381d045504d1103f42e9973e7265ef",
+    "source_sha256": {
+      "Cargo.toml": "71af5c58244849720515ef63647fe402c6faddd65eae49d5f9a441963634d0de",
+      "Cargo.lock": "29a0d2b2e5e485f4577ab261e551d535e3114667061182007d9555db5d53a4ca",
+      "src/Cache/cache_Hash.rs": "6e75851e94b2593872553b68ee3950d011cdd971a2b4db7f52c8e7165f4ede72",
+      "src/Cache/cache_Index.rs": "214e10c0c120177e5c49900894395ab722a32949e9fdaceec079a2b0d532afa9",
+      "src/Cache/cache_Manager.rs": "4a9aeae8096d10b8dbe58404155db2289a57febb81a98378efcc8f27f5249391",
+      "src/Cache/cache_Phase_Brotli.rs": "3036b7043ec16af8cd91c1498ce20ce71e6aa6793595d74e4024ea0276a74a2c",
+      "src/Cache/cache_Phase_Gzip.rs": "2e183c0a8081d943a80aa1f435f6de4fc263e5827c9810c3893de0e86021d078",
+      "src/Cache/cache_Phase_Zstd.rs": "4f4f0dff9eb934cf25c83bfac0c0dff952635f364f998834fb0b4555b09f98f5",
+      "src/Cache/cache_Summary.rs": "1480521cef4ced0eb55eaef15083196c1ac602ee6346b64a356c63cd58e2ff4a",
+      "src/Cli/cli_Config.rs": "d751422aad7038b6921e3fd8bf1c03d413238e03b7a0abc1e78fabf48e9a6bdd",
+      "src/Cli/level_Config.rs": "b03484f07b59f33fe4325d94c05653567273aada7a56ff3ae0485eadbd557f3b",
+      "src/Cli/thread_Config.rs": "5006543b2e76bf71f5edb0bcabcca8131130346e2a6290c0e640e8093b2d6f2e",
+      "src/Codecs/brotli_Compressor.rs": "94962dc8650bfbc1351da4c029612781e858a77c12842cb9ea38c32ad9f764ba",
+      "src/Codecs/gzip_Compressor.rs": "238e83160f6046ba8d2a0b4018dcd7c1b458a92b75bfadd143d1f8fedca877f9",
+      "src/Codecs/zstd_Compressor.rs": "85200be2d2178fe162fb1262d64790744083efa8606486c81087fc27391c7327",
+      "src/File_System/file_Discovery.rs": "eedce0ed52515604836edba7450ece0d09794be62b6e66d115e63e8f90a24194",
+      "src/Observability/artifact_Report.rs": "12fcf91dc2f114d28429be3730f22a4e4f5eb2ef7bc93c26bb98ba1dbab1ea6c",
+      "src/Observability/log_Styles.rs": "cfdef3ccd1a99e0449e6a2ebeed904ab62c93e3338e8e05d3af0eecdadcff43a",
+      "src/Observability/metrics.rs": "d563825b5b1482fad855a2391571f1c08fde1e468c45ca7a32e439f67d893d14",
+      "src/lib.rs": "d65446fb14eac0ec341ac5cc06c4fb273c6ce473c40a45bb0c8838f5f1cb71a9",
+      "src/main.rs": "6f9b4eaf5ab46760bc204a96c04538cccfc62ece87f82dc7ff01d24d93d01d9d"
+    }
+  },
+  "host_limits": {
+    "memory_max_bytes": 1610612736,
+    "memory_peak_bytes": 148910080,
+    "swap_max": "0",
+    "cpu_quota": 100000,
+    "cpu_period": 100000,
+    "nice": 19,
+    "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/tatmain-compressor-verify-89510.scope"
+  },
+  "before_binary_sha256": "6ca3a7583781325acb84a9e3df91280ca769a7ed1cc507f51283281b938610cb",
+  "report": {
+    "complete": true,
+    "files": [
+      {
+        "input": {
+          "bytes": 7411171,
+          "path": "documents.jsonl",
+          "sha256": "4a961f4eb2fd256630a1d55b397b1d7e121cb3eff7724d544ae28f4a4670879f"
+        },
+        "outputs": [
+          {
+            "bytes": 1838667,
+            "codec": "brotli",
+            "path": "documents.jsonl.br",
+            "sha256": "ab27564f6fb6e2864ffdbcedd0f99f5813a2e36c5626a7cc4d7dbef2c3063eaa"
+          }
+        ]
+      },
+      {
+        "input": {
+          "bytes": 1337488,
+          "path": "libc++_shared.so",
+          "sha256": "e26313f4d85ce75b4b1c09a5281acc88395f8ca87894b532346dc884efd780bf"
+        },
+        "outputs": [
+          {
+            "bytes": 370544,
+            "codec": "brotli",
+            "path": "libc++_shared.so.br",
+            "sha256": "f846970588c33dd599b987cf4532668410d33c19db272f38e2a7f1739d9d947d"
+          }
+        ]
+      },
+      {
+        "input": {
+          "bytes": 25678048,
+          "path": "libtatmain_milli_delivery.so",
+          "sha256": "0ec26a6eb9333479bb77d97d1cab0ebe9e313695271ba412a889c58374d850b1"
+        },
+        "outputs": [
+          {
+            "bytes": 6987913,
+            "codec": "brotli",
+            "path": "libtatmain_milli_delivery.so.br",
+            "sha256": "b12b88878a3edeb8dbdca9710394efd13c2e0799a10a607a0442baf0e254b903"
+          }
+        ]
+      }
+    ],
+    "schema": 1,
+    "settings": {
+      "brotli_level": 11,
+      "brotli_lgwin": 22,
+      "gzip_level": 12,
+      "zstd_level": 19
+    }
+  },
+  "lossless_round_trips": 3,
+  "identical_cached_outputs": 3,
+  "identical_web_outputs": 6,
+  "compressed_extension_rejected": true,
+  "existing_report_rejected": true,
+  "payload_bytes": 9197124,
+  "tool_source_sha256": "988584399bd276c97e09d5aa72afaab346ea1f076df58be1c05c47a9aa59dd96",
+  "installed": {
+    "link": "/home/jav/.local/bin/compressor",
+    "target": "/home/jav/Schreibtisch/Javed/0_Right_Sirat/1_Code/01_Projects/07_Infrastruc/02_Web_Tools/02_Workfl_Comp/Compressor/target/release/compressor",
+    "sha256": "1a384bc80096746ff58f95c979785d20b5ff63a9b827276658c439059dea00f5",
+    "source_revision": "d06d1a87c39c8a13c0ea12dd227b4e66a0c79cdb"
+  }
+}

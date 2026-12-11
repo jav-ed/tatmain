@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Timing review</title>
+  <link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div><h1 id="surah-title">Timing review</h1><p id="reciter-line">Original recording and verified Arabic</p></div>
+    <div class="completion"><strong id="progress">Loading</strong><button id="export" disabled>Export reviewed timings</button><small id="export-help">Complete every listening review to export.</small></div>
+  </header>
+  <p id="loading" role="status">Bismillah, loading the verified originals…</p>
+  <div id="fatal" role="alert" hidden><p id="fatal-text"></p><button id="reload">Reload the review</button></div>
+  <main id="workspace" hidden>
+    <aside aria-label="Ayah navigation">
+      <label for="filter">Show ayahs</label><select id="filter"><option value="all">All ayahs</option><option value="pending">Not approved</option><option value="unresolved">Needs attention</option><option value="approved">Approved</option></select>
+      <label for="jump">Go to ayah</label><select id="jump"></select>
+      <nav id="ayah-list" aria-label="Ayahs"></nav>
+    </aside>
+    <article>
+      <div class="section-heading"><h2 id="ayah-heading">Ayah</h2><span id="review-status">Not reviewed</span></div>
+      <div class="notice">The older Whisper run did not retain its recognized words. Review against the original recording and the verified text below.</div>
+      <p id="verse" lang="ar" dir="rtl" translate="no"></p>
+      <details id="recognition" hidden><summary id="recognition-title">Whisper recognition for review</summary>
+        <p class="hint">Unverified machine output. Compare with the unchanged source above. Choose a word to hear its returned interval; a disabled word has invalid model bounds.</p>
+        <p id="recognition-scope" class="hint"></p><div id="recognized-words" lang="ar" dir="rtl" translate="no"></div>
+      </details>
+      <section aria-labelledby="listen-heading">
+        <h3 id="listen-heading">Listen and locate the boundaries</h3>
+        <audio id="audio" controls preload="metadata" src="/audio"></audio>
+        <div class="playback-line"><span id="position">0:00.000</span><label>Playback speed <select id="speed"><option value="1">1×</option><option value="0.75">0.75×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label></div>
+        <div class="actions"><button id="play-selection">Play selection</button><button id="play-context">Play with 2 s context</button><button id="play-reference">Play published reference</button><button id="play-opening">Hear the opening</button></div>
+        <p id="waveform-label" class="hint">Waveform for locating this passage</p>
+        <canvas id="waveform" height="150" role="img" aria-label="Original recording waveform with selection and play position"></canvas>
+        <div class="waveform-labels"><span id="wave-start"></span><span>Selection: green · Position: blue</span><span id="wave-end"></span></div>
+      </section>
+      <section aria-labelledby="boundaries-heading">
+        <h3 id="boundaries-heading">Set the ayah start and end</h3>
+        <p id="candidate-info" class="hint"></p>
+        <div class="boundaries">
+          <div><label for="start">Start, in seconds</label><input id="start" type="number" min="0" step="0.001" inputmode="decimal"><button id="set-start">Use current position as start</button></div>
+          <div><label for="end">End, in seconds</label><input id="end" type="number" min="0" step="0.001" inputmode="decimal"><button id="set-end">Use current position as end</button></div>
+        </div>
+        <div class="actions"><button id="use-inspection" hidden>Use inspected draft</button><button id="use-whisper">Use Whisper draft</button><button id="use-reference">Use reference as draft</button></div>
+        <p class="hint">Published values help locate the passage. They are separate from Whisper candidates and do not count as a review.</p>
+      </section>
+      <section aria-labelledby="decision-heading">
+        <h3 id="decision-heading">Record your review</h3>
+        <p id="coverage">Listen to the selection before approval.</p>
+        <div class="review-fields"><div><label for="reviewer">Your name</label><input id="reviewer" autocomplete="name" maxlength="100"></div><div><label for="reason">Review note or correction</label><textarea id="reason" rows="2" maxlength="2000" placeholder="Describe what you checked or adjusted."></textarea></div></div>
+        <fieldset><legend>Confirm after listening</legend>
+          <label><input type="checkbox" id="heard"> I listened to the complete ayah.</label>
+          <label><input type="checkbox" id="text"> The spoken passage matches the verified text.</label>
+          <label><input type="checkbox" id="edges"> I checked the opening, ending, pauses and repetitions.</label>
+          <label id="opening-check"><input type="checkbox" id="opening"> I also reviewed the opening before ayah 1.</label>
+        </fieldset>
+        <p id="decision-help" class="hint">Listen, add your name and note, and confirm all three checks to approve.</p>
+        <div class="actions"><button id="approve" class="primary" disabled>Approve and next</button><button id="save-draft">Save draft</button><button id="unresolved">Mark unresolved</button></div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+      </section>
+      <div class="page-navigation"><button id="previous">Previous ayah</button><button id="next">Next ayah</button></div>
+    </article>
+  </main>
+</body>
+</html>

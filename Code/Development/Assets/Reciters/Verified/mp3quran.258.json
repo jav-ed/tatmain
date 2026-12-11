@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 64,
+    "id": "mp3quran.258",
+    "name": "Abdulrasheed Soufi",
+    "moshaf_id": 258,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/",
+    "timing_id": 258,
+    "folder": "mp3quran-258"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "df74724933bb0084465017e63101f0957e1617ea14c84febd41eda74669c493c",
+      "bytes": 691829,
+      "etag": "\"9646ab26a0743ddc372771d7c96bd746\"",
+      "seconds": 41.769756,
+      "bitrate": 128000,
+      "timing_sha256": "686a6b7ba62e8564d307f693eecd5414314400d24a64e98cd9480b63d48b98a1",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=258",
+      "verified_utc": "2026-10-26T17:14:04.485487+00:00"
+    },
+    "2": {
+      "sha256": "61b710513c689368e9f4675a70b9aa8b7319e2403ef6c9b00c2f30360bfc17a8",
+      "bytes": 114925920,
+      "etag": "\"f38f48b5e1a225e3ed5ec1c43980b380\"",
+      "seconds": 7181.400813,
+      "bitrate": 128000,
+      "timing_sha256": "7bbd32e66177b9a2d3ddde4befeed60c3f147833c10c5033104b93fe47033397",
+      "timing_bytes": 72057,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.7140350877192982,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=258",
+      "verified_utc": "2026-10-26T17:14:28.585527+00:00"
+    },
+    "3": {
+      "sha256": "1d85a1ec2587cdc36f0bdbeb674b8bbd4afac144b245df91f952c1df2a582a13",
+      "bytes": 64127173,
+      "etag": "\"c624932de3b12e36be10192afbbb628e\"",
+      "seconds": 4006.478313,
+      "bitrate": 128000,
+      "timing_sha256": "537dea8bffefc5755d59f98abec83e1fd054ecb5551f02a362e325f0ac89e0f6",
+      "timing_bytes": 50218,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.6520100502512564,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=258",
+      "verified_utc": "2026-10-26T17:14:42.657816+00:00"
+    },
+    "4": {
+      "sha256": "2d977422051b1f45eb6335b521d215a4de304ea3e56f802d4ef738f025645f77",
+      "bytes": 70423297,
+      "etag": "\"44f295fa19b59920ff2a716fd9b35b86\"",
+      "seconds": 4399.986938,
+      "bitrate": 128000,
+      "timing_sha256": "9acd6a78ff27fe74be9e20e8915a84a2f356ea352fe4ad994b9d7296170e9102",
+      "timing_bytes": 44347,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.7185714285714286,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=258",
+      "verified_utc": "2026-10-26T17:14:58.015343+00:00"
+    },
+    "5": {
+      "sha256": "1a0c77ce910cf7b5a463b837ed4a8f24e6920e273c57c4eaa15643b9c0ee023c",
+      "bytes": 52788784,
+      "etag": "\"8ceceadb4f836eacf029d4e87296ec51\"",
+      "seconds": 3297.828567,
+      "bitrate": 128000,
+      "timing_sha256": "24a0354212840e8490834b161b29139f8decf1b642d00909490bcb0f805bcbed",
+      "timing_bytes": 30277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.957983193277311,
+        "control": 0.6617647058823529,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=258",
+      "verified_utc": "2026-10-26T17:15:08.575690+00:00"
+    },
+    "6": {
+      "sha256": "09b2662f8dd3dfcd8b9f1f835e13db4ec0c3b8c0c5fe0b498da041c723090eb9",
+      "bytes": 55750007,
+      "etag": "\"c7a8700a16239b2834881b412cbc3d4e\"",
+      "seconds": 3482.906067,
+      "bitrate": 128000,
+      "timing_sha256": "543d69e09ae84c99b25483f45dcce12ed07e382995ee5c88d03d42fbdc12e8c0",
+      "timing_bytes": 41490,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.6204268292682926,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=258",
+      "verified_utc": "2026-10-26T17:15:20.273929+00:00"
+    },
+    "7": {
+      "sha256": "59cf0ee3fba9ae8ed323bfafcf3439778aece0806996d667bcbd8b69821cba61",
+      "bytes": 59624071,
+      "etag": "\"29c760932f58722933af287e321550c0\"",
+      "seconds": 3725.035067,
+      "bitrate": 128000,
+      "timing_sha256": "3529c02cab1a5e762e39e0f65e0abc02de4e4e5ccd744c1777c38804d9fab6a1",
+      "timing_bytes": 51395,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.6792682926829268,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=258",
+      "verified_utc": "2026-10-26T17:15:35.521536+00:00"
+    },
+    "8": {
+      "sha256": "4f194fcf2c09ae197f22f74a683685d61dca6895cae7c849f785d4c28257ac94",
+      "bytes": 21693446,
+      "etag": "\"e04c28b8ec94897bd0920f392ed3b2a1\"",
+      "seconds": 1354.370567,
+      "bitrate": 128000,
+      "timing_sha256": "f92ad59fe2b45644150fb27e0f89853f77113f8437302a1ec5289e6ac812acfe",
+      "timing_bytes": 19026,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.6858108108108107,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=258",
+      "verified_utc": "2026-10-26T17:15:39.318559+00:00"
+    },
+    "9": {
+      "sha256": "761aaabcd27ef75346b7c6695882507d3e00533a3fb7ed5ec817c38de467fdeb",
+      "bytes": 43919676,
+      "etag": "\"6bb992190a5df3746343b88249f0894b\"",
+      "seconds": 2743.510189,
+      "bitrate": 128000,
+      "timing_sha256": "990ccad132f7025101c2bf3bc8f4bfea976a1a2117f6dc908e063852e369eb24",
+      "timing_bytes": 32543,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.66796875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=258",
+      "verified_utc": "2026-10-26T17:15:46.013034+00:00"
+    },
+    "10": {
+      "sha256": "f78d335ada588a45880648f5124cb642911b3c000ddffbc9ac256b2ee72f1e88",
+      "bytes": 31823920,
+      "etag": "\"f94d2cd32961b6d947d99c46ff7912a2\"",
+      "seconds": 1987.5265,
+      "bitrate": 128000,
+      "timing_sha256": "705df23e46bb1ff71211e08571b4dcb444e4d1a59db8361ff8f176c852deb480",
+      "timing_bytes": 27236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.7013888888888888,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=258",
+      "verified_utc": "2026-10-26T17:15:51.128271+00:00"
+    },
+    "11": {
+      "sha256": "026798e8fe8d596e4a470cf28de9ad508818041826e17ab67224408498ac6bd0",
+      "bytes": 32504352,
+      "etag": "\"75575a3559a0492f01bedc7e1a7ca9a5\"",
+      "seconds": 2030.053878,
+      "bitrate": 128000,
+      "timing_sha256": "f8a4031e1348c03f02f67dcbcbc497f0812c76884a080b8b3c8af659e91d73f0",
+      "timing_bytes": 30682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.7028688524590164,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=258",
+      "verified_utc": "2026-10-26T17:15:56.285371+00:00"
+    },
+    "12": {
+      "sha256": "98ad6244d2fd70ad37ad63d428bda6ed02cd69c16cfa6d7b5e1b8adc3bbe3ab8",
+      "bytes": 30643185,
+      "etag": "\"271d05d4aa3187e6545fa94306079ab0\"",
+      "seconds": 1913.730567,
+      "bitrate": 128000,
+      "timing_sha256": "e2a98050f0216dd688b2fd42683857efe8b1e058d0a535e25799bdf1e871ff2c",
+      "timing_bytes": 27774,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6659090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=258",
+      "verified_utc": "2026-10-26T17:16:01.144447+00:00"
+    },
+    "13": {
+      "sha256": "2522ec384efd0fee28644dd00ac4dfca924eb6a6081471b215e004200fe2efbb",
+      "bytes": 14177693,
+      "etag": "\"22d9486aae691da0ca5f673771efc6a2\"",
+      "seconds": 884.636689,
+      "bitrate": 128000,
+      "timing_sha256": "76a4e6703b9e979954bf06ae9b566ff6e6ecd16ccb2a96152cfea0cad187f7d9",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.7380952380952381,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=258",
+      "verified_utc": "2026-10-26T17:16:03.920865+00:00"
+    },
+    "14": {
+      "sha256": "44e0f9b20910cbb00c2f9815d511025aa59b6609f4e78a24d8b2d4e581c7deae",
+      "bytes": 14953426,
+      "etag": "\"ff6bb1f2d8a76b00b5a1b4d54099ed48\"",
+      "seconds": 933.12,
+      "bitrate": 128000,
+      "timing_sha256": "dcf58f8eaacaad5055ccb19426ea1e6b0884c69fb2974733cc2c248d2ba2003f",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.7794117647058824,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=258",
+      "verified_utc": "2026-10-26T17:16:07.106077+00:00"
+    },
+    "15": {
+      "sha256": "585b75ec20c88923243802a56bfc29b8e68d2f8e1a7102002523209d54a3d193",
+      "bytes": 12423105,
+      "etag": "\"06f5d0dc138aeee8ffef7302f836a633\"",
+      "seconds": 774.974689,
+      "bitrate": 128000,
+      "timing_sha256": "21a185ba9cfa9d8e3d430f61793050c576f00e3c9be14ba0cd46003c2a35bec9",
+      "timing_bytes": 23995,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.6932989690721649,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=258",
+      "verified_utc": "2026-10-26T17:16:09.617976+00:00"
+    },
+    "16": {
+      "sha256": "3d07141f89c6493ec487f260832d4232f59f407bfb1f55ad5dfd74ea792999cc",
+      "bytes": 32147427,
+      "etag": "\"477442c8f7ee1ea8f487a291a1188230\"",
+      "seconds": 2007.745256,
+      "bitrate": 128000,
+      "timing_sha256": "c52f0621a8babbe0cd96f8e943a4c00dd61d8dda9df6971936eff058312f0201",
+      "timing_bytes": 31825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.7165354330708661,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=258",
+      "verified_utc": "2026-10-26T17:16:14.727213+00:00"
+    },
+    "17": {
+      "sha256": "c8dcc243c8bd669390a09ee5954a259e6cd00fe595762ca5ae85da9b93268943",
+      "bytes": 27349269,
+      "etag": "\"715972f84e020c9680c9a43abd92321a\"",
+      "seconds": 1707.859567,
+      "bitrate": 128000,
+      "timing_sha256": "01bb7b30327aed4b9572bd7c1d323ae348199f5ff2263c410577e44731bce670",
+      "timing_bytes": 27948,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.7295454545454546,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=258",
+      "verified_utc": "2026-10-26T17:16:19.198598+00:00"
+    },
+    "18": {
+      "sha256": "90ea9b98acfbf0b5f630fb06271731b2b62973038618f84656d7d8a35c4cf9f2",
+      "bytes": 26893263,
+      "etag": "\"22947310935e5c03a0d64ed874a7156f\"",
+      "seconds": 1679.36,
+      "bitrate": 128000,
+      "timing_sha256": "717972dc3d27c6828afa7c843c07912133a7a31200e25fa96bf83bbe7b682a8a",
+      "timing_bytes": 27526,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.6536697247706422,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=258",
+      "verified_utc": "2026-10-26T17:16:23.724600+00:00"
+    },
+    "19": {
+      "sha256": "62d3eb86e7fc2f8ecf7876473dc163870f15e9c7ba7b452616f2e54b740a8c39",
+      "bytes": 16341458,
+      "etag": "\"b6d7919bccfa33e64286b3a958dde147\"",
+      "seconds": 1019.872625,
+      "bitrate": 128000,
+      "timing_sha256": "6e1fa8a25785e86898ca0febf5777baeb217d591741d78337468fb277c843b86",
+      "timing_bytes": 24400,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.7809278350515464,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=258",
+      "verified_utc": "2026-10-26T17:16:26.850561+00:00"
+    },
+    "20": {
+      "sha256": "34f1df486b04d0c3142a10bcd63c1f928cbc968b96fcacaed053ea4dd2545a36",
+      "bytes": 23043002,
+      "etag": "\"7411772db7612cb9a6ea5e7cafae267b\"",
+      "seconds": 1438.72,
+      "bitrate": 128000,
+      "timing_sha256": "938741f49d308cbafc718faefcdfaf278a57fc1774f553e4989d922b89faf0f9",
+      "timing_bytes": 33290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 1.0,
+        "control": 0.7344433845808551,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=258",
+      "verified_utc": "2026-10-26T17:16:31.203889+00:00"
+    },
+    "21": {
+      "sha256": "a94e4b2ff7b42ce47470783fdb80010e8dc43f4de7f885328e9b512db2ab7658",
+      "bytes": 21658009,
+      "etag": "\"e5e7eaf0b8823bdee241af544f4d92b4\"",
+      "seconds": 1352.150189,
+      "bitrate": 128000,
+      "timing_sha256": "002a2d028a84dccd1ffcea1b47be3367e6640b4f63f53f3623d89cd5f096a671",
+      "timing_bytes": 27796,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.6621621621621622,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=258",
+      "verified_utc": "2026-10-26T17:16:34.925843+00:00"
+    },
+    "22": {
+      "sha256": "a341bf70a85303d52534fa0e1e4d115a3906bbf04e61efb962f66e8116fa2c79",
+      "bytes": 21467738,
+      "etag": "\"31f534cbc1b44492edd080dfe6c490c1\"",
+      "seconds": 1340.264438,
+      "bitrate": 128000,
+      "timing_sha256": "d749909dcc1b9cc6327f70194cc56fb3d11882310fbb1fac1eaa871087c814ca",
+      "timing_bytes": 19454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.6558441558441559,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=258",
+      "verified_utc": "2026-10-26T17:16:39.235376+00:00"
+    },
+    "23": {
+      "sha256": "948948ad70802552c06a5dfb0d495bd46cf45d4cb8c70e47d7176317d51762f6",
+      "bytes": 19848994,
+      "etag": "\"1ebfde0a6d7e74b88c5cbe7660c151d5\"",
+      "seconds": 1239.092189,
+      "bitrate": 128000,
+      "timing_sha256": "45ca81cd442b1d0f06c83e1a58046ce48d7393a8f82d2741d29f459ca122aac7",
+      "timing_bytes": 28800,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.6724506336575302,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=258",
+      "verified_utc": "2026-10-26T17:16:43.494510+00:00"
+    },
+    "24": {
+      "sha256": "f6d961eb6e782e69b6d95167c7cbc86d5c43f047752b12872dce31f8518de069",
+      "bytes": 23265796,
+      "etag": "\"623a5ec545d0f550be96d9fd7fb5b9c7\"",
+      "seconds": 1452.643256,
+      "bitrate": 128000,
+      "timing_sha256": "e15b631fe4b41624ef1f71e7d63d7b24d5f0357b76a29c144ea53773e7436925",
+      "timing_bytes": 15981,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.6944444444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=258",
+      "verified_utc": "2026-10-26T17:16:49.920850+00:00"
+    },
+    "25": {
+      "sha256": "85def8aa006fbdab0f3f898577e20ff62773daacb32f8690e6c554c20d88d8fa",
+      "bytes": 16189756,
+      "etag": "\"ef339ba00a8c2d1361f23216192dfe61\"",
+      "seconds": 1010.390189,
+      "bitrate": 128000,
+      "timing_sha256": "bd981fcb4877b13869043149eaf21356ea382e1a0ecf8a0eac4f0654b9f60d3e",
+      "timing_bytes": 19222,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.7203947368421053,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=258",
+      "verified_utc": "2026-10-26T17:16:58.338449+00:00"
+    },
+    "26": {
+      "sha256": "eea3888ba8c4eaedfc56eef4ea67d5ddefd94bab829d5e7a5eb5e75bccca3960",
+      "bytes": 22340441,
+      "etag": "\"69e5100f6454ce288c88df6a5c340946\"",
+      "seconds": 1394.808125,
+      "bitrate": 128000,
+      "timing_sha256": "845d5a3d8681df9195f5d6d8339ed4ae46b4465b55c65e80f642d401ab3dcbd5",
+      "timing_bytes": 54438,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.7566371681415929,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=258",
+      "verified_utc": "2026-10-26T17:17:05.621471+00:00"
+    },
+    "27": {
+      "sha256": "b188528327861dc78d10cce80551f96d8e7f747d232826332cf5a6118bebde5c",
+      "bytes": 20562852,
+      "etag": "\"a3942bcb42c320e5e0f12c3b69989eef\"",
+      "seconds": 1283.709378,
+      "bitrate": 128000,
+      "timing_sha256": "ffa58eae354b107903ff3998b391bfffd0230b67ffc4d0e3253dea97a0d3697f",
+      "timing_bytes": 23273,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.6603260869565217,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=258",
+      "verified_utc": "2026-10-26T17:17:11.843409+00:00"
+    },
+    "28": {
+      "sha256": "ea9e3f18f5fd36550c2c35dedfbf2029292339dceb691567f25a0770d5d796b2",
+      "bytes": 24556039,
+      "etag": "\"f5cfe9bd1576e1ae4642bbe593b649ac\"",
+      "seconds": 1533.283256,
+      "bitrate": 128000,
+      "timing_sha256": "5f8a05790cba23f277ee797717b4808a24bd4872d241e51d0118bcbb1cd59bf5",
+      "timing_bytes": 21977,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6925287356321839,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=258",
+      "verified_utc": "2026-10-26T17:17:17.781114+00:00"
+    },
+    "29": {
+      "sha256": "c2a9b54313d4073785113e821f576348efc85adb39ba69dd02ed6391f0c2f624",
+      "bytes": 17002270,
+      "etag": "\"5755a3ae6dacf103bcd2cb7259569f4c\"",
+      "seconds": 1061.172189,
+      "bitrate": 128000,
+      "timing_sha256": "2d909f524712f4fd9052058e631eefb46614dadbc6acad83e9150832c209140d",
+      "timing_bytes": 17091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.6838235294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=258",
+      "verified_utc": "2026-10-26T17:17:22.956608+00:00"
+    },
+    "30": {
+      "sha256": "220220fe716e5d9f5fa5c66a6bbf4ba0c7f59225bf53a24eb4a385dde41c2fa5",
+      "bytes": 14260448,
+      "etag": "\"e1ea9f203543efcf2fa4663e9e8f93d7\"",
+      "seconds": 889.808938,
+      "bitrate": 128000,
+      "timing_sha256": "815a1a9e2365377722af06f20db848197d145ef6d8be7ce962d885a61dae8719",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.771186440677966,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=258",
+      "verified_utc": "2026-10-26T17:17:26.265993+00:00"
+    },
+    "31": {
+      "sha256": "6496e9940fc5c1bfd7b8dcdd73d6f468cf1fe8ae938cb52ce677c783dc241f0d",
+      "bytes": 8963635,
+      "etag": "\"a97a5093624d6597f64bb1ad0a2c7272\"",
+      "seconds": 558.759125,
+      "bitrate": 128000,
+      "timing_sha256": "3e294501a3be52a81e825e8d6fe3be3a52221156c5fe06ac6937a035b591561d",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.696969696969697,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=258",
+      "verified_utc": "2026-10-26T17:17:28.369904+00:00"
+    },
+    "32": {
+      "sha256": "a728c7e8feabda8796f1fe64cc19802b589551fc0cc9f7538c439cd0e59d364e",
+      "bytes": 6666975,
+      "etag": "\"b17b44a57add5d7c837bf76550d4f972\"",
+      "seconds": 415.216313,
+      "bitrate": 128000,
+      "timing_sha256": "7961375756639d1a8e215013dd2ae9c7b785bf845255480450143173cc484233",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.7241379310344828,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=258",
+      "verified_utc": "2026-10-26T17:17:30.348864+00:00"
+    },
+    "33": {
+      "sha256": "9ced08d14b4cb13e4b4e5cf9919a5a3cdec895109989b995787e85c3d695cd20",
+      "bytes": 23757746,
+      "etag": "\"2bdfef0a1026ded41bdd0e71e5b43a9b\"",
+      "seconds": 1483.389378,
+      "bitrate": 128000,
+      "timing_sha256": "dd13d6034f91aac12cf5636d76a5632ffc369e84b10e6f819da7a704b317a8ec",
+      "timing_bytes": 18266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.6805555555555556,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=258",
+      "verified_utc": "2026-10-26T17:17:34.626217+00:00"
+    },
+    "34": {
+      "sha256": "002cd5b8a5170ba92ebbb4ca3d841b63e7441f00a86d7a4ab88b2a45a8fd75f7",
+      "bytes": 15388926,
+      "etag": "\"c39790879bfc805ff01bd6e47a0a8a93\"",
+      "seconds": 960.339567,
+      "bitrate": 128000,
+      "timing_sha256": "99daba668c2b39670f3d61a717f06b128676edb1879b1d0ccf24039eb82c8580",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6367924528301887,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=258",
+      "verified_utc": "2026-10-26T17:17:37.620436+00:00"
+    },
+    "35": {
+      "sha256": "3e554b8aedc86d39fdaa3c3e28f52967c1812d3086f718bc2bf9344c0f74d07d",
+      "bytes": 13700800,
+      "etag": "\"c140ca10304d45c1e3f88f70a1ce5629\"",
+      "seconds": 854.831,
+      "bitrate": 128000,
+      "timing_sha256": "d1013b15d240d04191abb6c6260e52ebfa0c91e3876bc576992379f3b3db9773",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.7159090909090908,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=258",
+      "verified_utc": "2026-10-26T17:17:40.908866+00:00"
+    },
+    "36": {
+      "sha256": "c220b229fda4a1939d699d12ce4c5d3f18c28ee783c0e3c9f14744e5c1b3c89c",
+      "bytes": 13414896,
+      "etag": "\"a80085963af728034af37a52c539c5ce\"",
+      "seconds": 836.963256,
+      "bitrate": 128000,
+      "timing_sha256": "6a5eccac167ae6dea9be3cde941a90cb98ba64d30f13b9a1ca8ff3015de15524",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 1.0,
+        "control": 0.6511592893706715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=258",
+      "verified_utc": "2026-10-26T17:17:43.610558+00:00"
+    },
+    "37": {
+      "sha256": "0c2eb3de3654755e23a6e67b5b4d402578c74bccbd651d4762bbb67f1159f855",
+      "bytes": 17760456,
+      "etag": "\"85de416614cc31d12259214dcd2dd67d\"",
+      "seconds": 1108.558313,
+      "bitrate": 128000,
+      "timing_sha256": "8b93c3a83a5ee43b129d06ae136c2ef440257f1f5c054fb6698352ea353a62b2",
+      "timing_bytes": 42996,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.994475138121547,
+        "control": 0.735865561694291,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=258",
+      "verified_utc": "2026-10-26T17:17:46.852569+00:00"
+    },
+    "38": {
+      "sha256": "7bf173839a24f216fd17af0a80c684370441c2f67940199286ed6525f76c03a8",
+      "bytes": 13330063,
+      "etag": "\"aba8b2dd2979b661cd96d81ca662e985\"",
+      "seconds": 831.660378,
+      "bitrate": 128000,
+      "timing_sha256": "67042fc440aa1fabfd5cb61e83118aaec651626c8c9fc2a9f5101f6ffac63784",
+      "timing_bytes": 21348,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6629577653033948,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=258",
+      "verified_utc": "2026-10-26T17:17:49.479011+00:00"
+    },
+    "39": {
+      "sha256": "960a0b85fdc62d678231555296ba5c4d1e4d03264032ea97e145357d9b271efe",
+      "bytes": 20208426,
+      "etag": "\"5a164823b571873480529cd03e2f0129\"",
+      "seconds": 1261.5575,
+      "bitrate": 128000,
+      "timing_sha256": "62dc8590c0269a2052460082750712853b2b2e47315a94d6e354824f21476513",
+      "timing_bytes": 18567,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.6554054054054055,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=258",
+      "verified_utc": "2026-10-26T17:17:53.052448+00:00"
+    },
+    "40": {
+      "sha256": "b77961f298581aac8da1f8187b52632c7365492b323734ee17fe9d05134edacf",
+      "bytes": 21555089,
+      "etag": "\"2662417f23baf1309da696f641acf17d\"",
+      "seconds": 1345.724067,
+      "bitrate": 128000,
+      "timing_sha256": "b1e9e1a5f47cbd327ed4eea4b91d70ccba119ee64883585e3f16f4d83bf95955",
+      "timing_bytes": 21482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.7194492254733219,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=258",
+      "verified_utc": "2026-10-26T17:17:56.830406+00:00"
+    },
+    "41": {
+      "sha256": "78196392ccd9c5e841943922c8934455316bf7db33768e6759a14cf3f1fcbf57",
+      "bytes": 13898504,
+      "etag": "\"10954baab67defd803f423cdb1ebe9e6\"",
+      "seconds": 867.186938,
+      "bitrate": 128000,
+      "timing_sha256": "c6792b450e9257757b5daa1de680cc984e095a427b667fcf0588f4857b8344e4",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6207365747460087,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=258",
+      "verified_utc": "2026-10-26T17:17:59.524837+00:00"
+    },
+    "42": {
+      "sha256": "2495d695c44a68e81e907a33fd358951f87b8da5d90cba1b3d27fa0120f29e23",
+      "bytes": 14833058,
+      "etag": "\"c9ab888ffd980224b8887821411ff96b\"",
+      "seconds": 925.596689,
+      "bitrate": 128000,
+      "timing_sha256": "07021b1c3cf52c475b0b7b33cecd97e3f8d73e450c7d007469f9257708342231",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.6090686274509804,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=258",
+      "verified_utc": "2026-10-26T17:18:02.397593+00:00"
+    },
+    "43": {
+      "sha256": "68932339b992d05bd897117f4f9429090606c3d5ed03b9d1b30136876ff21509",
+      "bytes": 15962391,
+      "etag": "\"410fa601e98da1c4807d2133043568d3\"",
+      "seconds": 996.179567,
+      "bitrate": 128000,
+      "timing_sha256": "9d516eba155de4d15b24101e4ce8abbfd29f4de39ad88ed7357a4c8f2c8b87f1",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.6656217345872518,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=258",
+      "verified_utc": "2026-10-26T17:18:05.451624+00:00"
+    },
+    "44": {
+      "sha256": "981b637586f5c89cccddd0120df001d6b1578de443fd9e6653c156f60a946118",
+      "bytes": 6696226,
+      "etag": "\"4811f57ae0e04c41bd3d558647e62cea\"",
+      "seconds": 417.044878,
+      "bitrate": 128000,
+      "timing_sha256": "a9420f6b26de0ebe562ba401792ff3592f2239eef50d10b9d689994b74ec8226",
+      "timing_bytes": 14237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9827586206896551,
+        "control": 0.8044464609800364,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=258",
+      "verified_utc": "2026-10-26T17:18:08.501365+00:00"
+    },
+    "45": {
+      "sha256": "6e8a34d4d277f97e87ee8f63817fd9f6d89404f43003fd4b3f2814666871ce85",
+      "bytes": 8358875,
+      "etag": "\"ae38544a34c7a36a56ebaf5d940919f1\"",
+      "seconds": 520.96,
+      "bitrate": 128000,
+      "timing_sha256": "0f30a62e81e5754c21af0c4c0f45fd45eccc97c1914bc380ea05491574a89b7e",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.6779761904761905,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=258",
+      "verified_utc": "2026-10-26T17:18:10.918085+00:00"
+    },
+    "46": {
+      "sha256": "bb3f7e4416473b082d2e1eacff68adb6779ac478dd94b5630e0065691c5b9130",
+      "bytes": 10804778,
+      "etag": "\"92e159e0857ba5574a7583396bf0e286\"",
+      "seconds": 673.828567,
+      "bitrate": 128000,
+      "timing_sha256": "a8c312f7a42b8dbf81eab8f497b10affed32064c8cee714f80b8af864a8bce23",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.7032085561497325,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=258",
+      "verified_utc": "2026-10-26T17:18:13.480569+00:00"
+    },
+    "47": {
+      "sha256": "852dc08a8c73678385a0d5a32462541c7f9665aba4ef49c8a43a32c3bd0cad23",
+      "bytes": 9165092,
+      "etag": "\"e5314b8617af499b79b68a13b90936ed\"",
+      "seconds": 571.350189,
+      "bitrate": 128000,
+      "timing_sha256": "d385aed03a721627c23ca600e6313e0db367095dd6db8254186fa37327d8b5fc",
+      "timing_bytes": 9530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.6891891891891891,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=258",
+      "verified_utc": "2026-10-26T17:18:15.867295+00:00"
+    },
+    "48": {
+      "sha256": "6b62649f3523436d99f6e2010dbc42369e3eba92e5029edb1465efc7b5097b9b",
+      "bytes": 9103669,
+      "etag": "\"fee30e241d358130cca7a210a4e4d40d\"",
+      "seconds": 567.510189,
+      "bitrate": 128000,
+      "timing_sha256": "5719401113a442aa47875b06ec4f2bc05e7bc2cf9171abf7f2b81882bf168e14",
+      "timing_bytes": 7249,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7232142857142857,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=258",
+      "verified_utc": "2026-10-26T17:18:18.177166+00:00"
+    },
+    "49": {
+      "sha256": "4f102095cef9dfa0b6eb0f47ae9468ba13548d574fd97766d9647aef0f6ca116",
+      "bytes": 6019975,
+      "etag": "\"3924cf49f2519552e8567c70624c3001\"",
+      "seconds": 374.778756,
+      "bitrate": 128000,
+      "timing_sha256": "c540363b798e40068541b073a6ab85e1926d8bcd8bb822c180202232074656cf",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7794117647058824,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=258",
+      "verified_utc": "2026-10-26T17:18:20.092019+00:00"
+    },
+    "50": {
+      "sha256": "6281a6c47b31fa52f28d65a75e3645b8a45bde5ada219213f2a4e2cfc43b0946",
+      "bytes": 6409913,
+      "etag": "\"707e52d178da034de3c132abb89e53ac\"",
+      "seconds": 399.151,
+      "bitrate": 128000,
+      "timing_sha256": "b38ddc7a632b51ee46361b886419c77d7f046bb4c3f70c866050bdeb89141183",
+      "timing_bytes": 11004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.8068181818181819,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=258",
+      "verified_utc": "2026-10-26T17:18:21.876884+00:00"
+    },
+    "51": {
+      "sha256": "dd944333440581a4480e8c830575b81e600a5da7d9837949f386081db3cb0292",
+      "bytes": 6682034,
+      "etag": "\"3822a6da559d5276c647e78cdf2221aa\"",
+      "seconds": 416.156689,
+      "bitrate": 128000,
+      "timing_sha256": "d043770f9892b7fc78110d63afca235830c0c9851da025e8d730594356e14677",
+      "timing_bytes": 14168,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.7960257159555815,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=258",
+      "verified_utc": "2026-10-26T17:18:23.728167+00:00"
+    },
+    "52": {
+      "sha256": "b6d3ec5e6adea5a8501e2f0551246f6efd1864f0321f40c15340051630b1754c",
+      "bytes": 6070118,
+      "etag": "\"e2d14f1895aa4c58bc1e32ec39167864\"",
+      "seconds": 377.913438,
+      "bitrate": 128000,
+      "timing_sha256": "41d95b259c65fc12739b810a95ed2e3436a3759210bf7d6e62e3f7d2eaec76d2",
+      "timing_bytes": 11765,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.804188829787234,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=258",
+      "verified_utc": "2026-10-26T17:18:25.460910+00:00"
+    },
+    "53": {
+      "sha256": "d960ed6b75481c0c52834b2f4e08439d1466456b1a08e121723f3df471d80c01",
+      "bytes": 5913383,
+      "etag": "\"9c9cc09c11e3c8215092c32db90553e4\"",
+      "seconds": 368.1175,
+      "bitrate": 128000,
+      "timing_sha256": "a4607fd4a8d621ace7dd073bbf03c759681e5d58657f94dcbcf6e533669edf0d",
+      "timing_bytes": 14469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.7374560062980458,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=258",
+      "verified_utc": "2026-10-26T17:18:27.205619+00:00"
+    },
+    "54": {
+      "sha256": "d737ccdea048b46cdd312a46db5404f9906bfd4b0ac296b5cf21f2ac76a1be74",
+      "bytes": 6163324,
+      "etag": "\"31fa7bf036f97dd387ab91742094a60c\"",
+      "seconds": 383.738756,
+      "bitrate": 128000,
+      "timing_sha256": "b8b75d7bbc636403d67e433f235a4591a5d553473c5186a30a7a58bb55ec45ba",
+      "timing_bytes": 13131,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.6966282320055904,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=258",
+      "verified_utc": "2026-10-26T17:18:29.098500+00:00"
+    },
+    "55": {
+      "sha256": "800172e53970c5d49cdfb8dba96eb378f946845e7e9e9bc9bfcd8cc872dfbf82",
+      "bytes": 8879236,
+      "etag": "\"b56b780f624ab65298b292588e39df7a\"",
+      "seconds": 553.482438,
+      "bitrate": 128000,
+      "timing_sha256": "995a236593078ab00f447be21eb646b16df1a1060328476e1956d40e65a031d0",
+      "timing_bytes": 18279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.6670796308954203,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=258",
+      "verified_utc": "2026-10-26T17:18:32.631055+00:00"
+    },
+    "56": {
+      "sha256": "ac502d52f9bf0af68f8a020c9ca9e825b2bcdfd0bd418c2a1a59454983261706",
+      "bytes": 8648098,
+      "etag": "\"f0ea64d0219e78625a570740ab474fb0\"",
+      "seconds": 539.036689,
+      "bitrate": 128000,
+      "timing_sha256": "fe532ae101ab266fa72809710055151ec14f583fafc89c021f396be14633869f",
+      "timing_bytes": 22471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 1.0,
+        "control": 0.7137737961926092,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=258",
+      "verified_utc": "2026-10-26T17:18:37.416117+00:00"
+    },
+    "57": {
+      "sha256": "d345d14531d04b9b5ca7dcea4df0299d6b62b1d94062addcb3464a5c0fc0ad4c",
+      "bytes": 10741651,
+      "etag": "\"137791965e3664a29dd6ef281c956f5d\"",
+      "seconds": 669.884067,
+      "bitrate": 128000,
+      "timing_sha256": "ce23d6b8cc9b262b1d83f2d50b6685c1daae4fcc86ff836e3aefde7d866e8b3f",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7678571428571428,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=258",
+      "verified_utc": "2026-10-26T17:18:40.286692+00:00"
+    },
+    "58": {
+      "sha256": "0e7349effcd4552adb026854f3c787d6b9f710f547b862f8ddd13980bb60a49c",
+      "bytes": 8897215,
+      "etag": "\"a1f15a85ed8213d4c67c66a229f9ebf5\"",
+      "seconds": 554.605689,
+      "bitrate": 128000,
+      "timing_sha256": "2d12a3f2fe0218a03dfc7795884bbe8df01e91900c5a1e937b74f655f55685d2",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.6071428571428571,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=258",
+      "verified_utc": "2026-10-26T17:18:42.619377+00:00"
+    },
+    "59": {
+      "sha256": "ac534e00c6143a66bd2e7c55d86f74b24d7be80689509dc706caabc51b372aa6",
+      "bytes": 8724165,
+      "etag": "\"d503c7abe0d75fe110591ee3d6d963fd\"",
+      "seconds": 543.791,
+      "bitrate": 128000,
+      "timing_sha256": "5105dac03f8a8307bafa0dc8594827cfb652d8051b2ab7e438d679f3972bc310",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.6630434782608695,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=258",
+      "verified_utc": "2026-10-26T17:18:44.883548+00:00"
+    },
+    "60": {
+      "sha256": "93165e6251227ad8a818e15266bb961f81a16dcc1b3da8f7b6e7986e86d51699",
+      "bytes": 7478668,
+      "etag": "\"9c99f0782b62ce44851afa34a5204822\"",
+      "seconds": 465.946067,
+      "bitrate": 128000,
+      "timing_sha256": "afa75a74fb993e357cec360475633b3f079504841f647b39d7d77b4665f3fb8e",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.7291666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=258",
+      "verified_utc": "2026-10-26T17:18:46.725381+00:00"
+    },
+    "61": {
+      "sha256": "67c64c4abb5ca0709c03ad82bc90e00e1a8a5c1eac7829caf841b976b91d4118",
+      "bytes": 3921805,
+      "etag": "\"bbb19767b9d7ab012ad384e286f8f517\"",
+      "seconds": 243.644067,
+      "bitrate": 128000,
+      "timing_sha256": "c99d16e4d22850f6374b560447ed93e25cf5c579b9fb674f98a9167f921ffb12",
+      "timing_bytes": 3450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.7692307692307693,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=258",
+      "verified_utc": "2026-10-26T17:18:48.202188+00:00"
+    },
+    "62": {
+      "sha256": "9ccb474c5cdba48d30269182ab3ff6f90081f9f33511d1eb1515f63ba33d818b",
+      "bytes": 3085892,
+      "etag": "\"95c2340fbbd90e893303e893748c0ed1\"",
+      "seconds": 191.399125,
+      "bitrate": 128000,
+      "timing_sha256": "e795ac3889212f39b2951b7bc43565a49f0beaa7ce5c4001f9b1a8262e97bece",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=258",
+      "verified_utc": "2026-10-26T17:18:49.496036+00:00"
+    },
+    "63": {
+      "sha256": "24b366f694262c9e58700384c2b63f327b22634c5f84f1816f60ec82fba611b8",
+      "bytes": 3715774,
+      "etag": "\"71666cda3f5c967e4f6b6201a164c352\"",
+      "seconds": 230.765689,
+      "bitrate": 128000,
+      "timing_sha256": "e02b75ddd9f1b274bf58bbd9d4071f34178f6f624dcfa12c73ecf94273c01ad3",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.725,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=258",
+      "verified_utc": "2026-10-26T17:18:50.888005+00:00"
+    },
+    "64": {
+      "sha256": "edceeadb4b939ca288703db715277e1e920296eb9a2674999679b0fd5e1de23e",
+      "bytes": 4654926,
+      "etag": "\"c0993c9157cbd0a3319f892142e3b019\"",
+      "seconds": 289.462813,
+      "bitrate": 128000,
+      "timing_sha256": "9db5a1c7023810a22a8c766da6ccc6030d7dd3a451cea0a8aadc4cc3f9c29a40",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.703125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=258",
+      "verified_utc": "2026-10-26T17:18:52.356715+00:00"
+    },
+    "65": {
+      "sha256": "f33614191a50fcba7ff25431360b46883937daccf4dda90dd0665f7918fca1c7",
+      "bytes": 5432736,
+      "etag": "\"7dc8eee49fd8f6be1619695a86ff06a8\"",
+      "seconds": 338.076689,
+      "bitrate": 128000,
+      "timing_sha256": "6b31bf46ec1c68eaf31f3208ab19b828b85fbfb7b9b30cac6d2f789c38277a77",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.7045454545454546,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=258",
+      "verified_utc": "2026-10-26T17:18:53.971755+00:00"
+    },
+    "66": {
+      "sha256": "43475e862b304663c4efd0b6e63dd76be9388c00a7fab5714f858bad643fac4a",
+      "bytes": 5007261,
+      "etag": "\"f2027d9c9c160aeeb8047bc25bae00b2\"",
+      "seconds": 311.484067,
+      "bitrate": 128000,
+      "timing_sha256": "b7ab4b7e484b702efc27cc8fc8abfa834f63ec1221e8ba2c8b112d436b1dbb59",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5909090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=258",
+      "verified_utc": "2026-10-26T17:18:55.570256+00:00"
+    },
+    "67": {
+      "sha256": "cb4e10f1ede7acf8b849eb650acd259d021dc91e1b792cd567de507bcc89e46b",
+      "bytes": 5727392,
+      "etag": "\"1400fc8e1aaee875c65359fa12c4810c\"",
+      "seconds": 356.493067,
+      "bitrate": 128000,
+      "timing_sha256": "ff2e7c239590ba2202ac29189cabdd0c0b4050c786357d6b8f95df385de8cfbc",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6637931034482759,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=258",
+      "verified_utc": "2026-10-26T17:18:57.245968+00:00"
+    },
+    "68": {
+      "sha256": "23897898c9feab1ecda73e72f2fb2115c797d491971a9aa3d45abed6f2a4ffed",
+      "bytes": 6107734,
+      "etag": "\"bba35beb2b984c900d46c8a1e8f7d609\"",
+      "seconds": 380.264438,
+      "bitrate": 128000,
+      "timing_sha256": "c31c9ce63240f31ddb827c5d4d05b3c6252a021a2f2775c89d2bcbbc9aeb7c48",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6950000000000001,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=258",
+      "verified_utc": "2026-10-26T17:18:58.941800+00:00"
+    },
+    "69": {
+      "sha256": "8532aee12178e053fbb2aab200a110c307bb6a801df5a54a9a964ed60fe03abc",
+      "bytes": 5831892,
+      "etag": "\"38a253e9bdb657d4fab0e5eabf9aecc6\"",
+      "seconds": 363.023625,
+      "bitrate": 128000,
+      "timing_sha256": "19a095f5441c4c3809dba47eb442b9a3e499da11650561ad916657a75cc80f6c",
+      "timing_bytes": 12080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.7232352941176471,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=258",
+      "verified_utc": "2026-10-26T17:19:01.459446+00:00"
+    },
+    "70": {
+      "sha256": "5dc6bcdeb9468c9d521f311dfaeb61d1c7cee1542b2bac069a7cf25cb969c638",
+      "bytes": 4495264,
+      "etag": "\"3da908a7d2a848fa3fc40823d8323bd4\"",
+      "seconds": 279.484067,
+      "bitrate": 128000,
+      "timing_sha256": "67067655cbd43e518f8d263de75605280bfc07342f9611425dcd0409da68b5bf",
+      "timing_bytes": 10299,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.7093023255813954,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=258",
+      "verified_utc": "2026-10-26T17:19:03.975508+00:00"
+    },
+    "71": {
+      "sha256": "743f22df683c806e1af24e59c1d4103039e95eb02d88e22b1b6133d9d9236d74",
+      "bytes": 4251140,
+      "etag": "\"e96bfb2c52f1e5f02cb97d2f85b01ddb\"",
+      "seconds": 264.228567,
+      "bitrate": 128000,
+      "timing_sha256": "ef3c94ff1778f5140fc871a4fd21d90ca8aabe865c16370d5c25a935220943c0",
+      "timing_bytes": 6823,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.787037037037037,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=258",
+      "verified_utc": "2026-10-26T17:19:05.927901+00:00"
+    },
+    "72": {
+      "sha256": "a4e8538599eadc7a23f5df0bb172740273d8bbcef4ac30a348dba41ee5577164",
+      "bytes": 5363347,
+      "etag": "\"1fcc5b0f6ed345aadfb6c87aa96b2af7\"",
+      "seconds": 333.740378,
+      "bitrate": 128000,
+      "timing_sha256": "74d408a58feaa74d927b47a5a7ae25eedaa879d4f66f07559a983ead363d03c5",
+      "timing_bytes": 7093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6759259259259259,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=258",
+      "verified_utc": "2026-10-26T17:19:09.482183+00:00"
+    },
+    "73": {
+      "sha256": "d4a623a397bbf78f1897a93c00b50440f687abf2a34686cac7a9f219e8293ebf",
+      "bytes": 3941476,
+      "etag": "\"8f034dff16ec1bd18204737c18a4b71c\"",
+      "seconds": 244.871813,
+      "bitrate": 128000,
+      "timing_sha256": "76a0e00df03ed2b7af61e85faee9d68e39e1b972fa5783fe5029f6796776917a",
+      "timing_bytes": 4760,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.6447368421052632,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=258",
+      "verified_utc": "2026-10-26T17:19:11.875848+00:00"
+    },
+    "74": {
+      "sha256": "b763ff3eca2722b32591dac59f2542bcb32d0403f553c9ddaf0cbb675e80b36d",
+      "bytes": 5263893,
+      "etag": "\"bceea1336b8561e652308bcfaf2ec70d\"",
+      "seconds": 327.523256,
+      "bitrate": 128000,
+      "timing_sha256": "f31b84313316fcca0310a6f00a867a8474a3990fdc1df9d1cd559029939ae171",
+      "timing_bytes": 12729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.7761784511784512,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=258",
+      "verified_utc": "2026-10-26T17:19:15.481771+00:00"
+    },
+    "75": {
+      "sha256": "15f23a8a9944702e29b83f2a3509ef2e6b6556878a2f694952d2de227fddf7f3",
+      "bytes": 3418600,
+      "etag": "\"091cd18053c71e865a77ee1a9fd64991\"",
+      "seconds": 212.192625,
+      "bitrate": 128000,
+      "timing_sha256": "b719938022fb38a454a797c849c557d5fa7a2cc353fb08bfaf22582b7f5ba0bc",
+      "timing_bytes": 9276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7756410256410257,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=258",
+      "verified_utc": "2026-10-26T17:19:18.218978+00:00"
+    },
+    "76": {
+      "sha256": "2b8037e44a9287efbea73b0d656b0e3e3aa0162273e30e798631ed5c77ac57fc",
+      "bytes": 5213302,
+      "etag": "\"12553e02418cf1e9b9715f1228de5267\"",
+      "seconds": 324.362438,
+      "bitrate": 128000,
+      "timing_sha256": "47b4c302fce8b73c9a5400a5950b8029a5a134b8b1ec2b7732cfb0f2fa77b15e",
+      "timing_bytes": 7438,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.825,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=258",
+      "verified_utc": "2026-10-26T17:19:20.747480+00:00"
+    },
+    "77": {
+      "sha256": "ed68960df52788648ae2565daf5a5eede99f71c9583c865df2491fe928beb345",
+      "bytes": 4177199,
+      "etag": "\"feb8f41e81099600a94a05500bd2eea9\"",
+      "seconds": 259.604878,
+      "bitrate": 128000,
+      "timing_sha256": "d3e0c97c0eb158cdb7ad732903c591ddc4658860f491403d3295b8cc317a408a",
+      "timing_bytes": 11564,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.7802933673469388,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=258",
+      "verified_utc": "2026-10-26T17:19:22.329420+00:00"
+    },
+    "78": {
+      "sha256": "98d3b3812466db3bc009524224184a642d09dd61d284e2fd86afc318e190132c",
+      "bytes": 3708656,
+      "etag": "\"5a60d0c1565eaed9669c1b083ed7fe41\"",
+      "seconds": 230.321625,
+      "bitrate": 128000,
+      "timing_sha256": "17fdc977106632662b11efec11aded2683371edbfe0d9fe72f0d07377722fbbb",
+      "timing_bytes": 9360,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7677125506072875,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=258",
+      "verified_utc": "2026-10-26T17:19:24.095080+00:00"
+    },
+    "79": {
+      "sha256": "53790773e183a8302c14a558268241bb5fc5e36e74b4e64c0ed7457635a67dec",
+      "bytes": 3599580,
+      "etag": "\"d449d7ffdc423181098c8ca97ec4de77\"",
+      "seconds": 223.503625,
+      "bitrate": 128000,
+      "timing_sha256": "0a300f8616b2563d2061c7ee17cff9a478d37a9b2dc0e0c4dd3404bf6d1d5d1b",
+      "timing_bytes": 10577,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.7599747474747475,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=258",
+      "verified_utc": "2026-10-26T17:19:25.523587+00:00"
+    },
+    "80": {
+      "sha256": "264ef98f5280f23d463779dc78271d74925dcff8831e833db824d9465873067c",
+      "bytes": 2964677,
+      "etag": "\"7c97e000af4fe629ca0906a217f06079\"",
+      "seconds": 183.823625,
+      "bitrate": 128000,
+      "timing_sha256": "b2bace77608ef5b0873c272cef5e0652a52cbcfb900e7a6b87cd1cb0a7c813b4",
+      "timing_bytes": 9572,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.7946646341463415,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=258",
+      "verified_utc": "2026-10-26T17:19:27.295656+00:00"
+    },
+    "81": {
+      "sha256": "33d86f0da99c8a71ceca9b273b20132e0e42e8dddbe0862c3f9e7845ef36805e",
+      "bytes": 2121265,
+      "etag": "\"27469245c8c50a844d07b42aa02222ad\"",
+      "seconds": 131.108567,
+      "bitrate": 128000,
+      "timing_sha256": "06bd56b32d2ff9ac1d09b479781e72837a0c75b30d07d45784be4b8e335d4678",
+      "timing_bytes": 6657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7291666666666666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=258",
+      "verified_utc": "2026-10-26T17:19:28.437372+00:00"
+    },
+    "82": {
+      "sha256": "9535c1fba88def2db396564236c6a3d7ca529cdc56d3d6d3b4af3ddc50dba9dd",
+      "bytes": 1734222,
+      "etag": "\"9244a1208d871f273fa6553263147bcd\"",
+      "seconds": 106.919125,
+      "bitrate": 128000,
+      "timing_sha256": "db4489860fa78cb0b93f6250f77a1e075114d73598999cd30a349b322c684225",
+      "timing_bytes": 4457,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.7483660130718954,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=258",
+      "verified_utc": "2026-10-26T17:19:29.682780+00:00"
+    },
+    "83": {
+      "sha256": "61fd00fae25da5439c8845839bc2d304f4f49b5063d942cf4a4319f6e3835e68",
+      "bytes": 3702822,
+      "etag": "\"d017148df5cd8bd611a1aee39db9ab73\"",
+      "seconds": 229.955878,
+      "bitrate": 128000,
+      "timing_sha256": "49c600a79f8de77476045a4d52e2b1df851eb48db9d2010a13a965c0bd307e40",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.717436974789916,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=258",
+      "verified_utc": "2026-10-26T17:19:31.052643+00:00"
+    },
+    "84": {
+      "sha256": "3b9d86fb2a289393ac6649aa11821171715874b7132869a39d7e351366a63d86",
+      "bytes": 2081973,
+      "etag": "\"075a5c3255969d03ed77af5b46f16b9c\"",
+      "seconds": 128.653067,
+      "bitrate": 128000,
+      "timing_sha256": "184a8238dd0110bf51db2185c51bfd5a823c85bae578efc52d327af19748a4ab",
+      "timing_bytes": 5755,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.7160326086956521,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=258",
+      "verified_utc": "2026-10-26T17:19:32.274638+00:00"
+    },
+    "85": {
+      "sha256": "0e9d44658a2bdd3983516f9c26580583e3d19d3e2a24f2d3a741a046a66d82c2",
+      "bytes": 2052703,
+      "etag": "\"e405cc68950048ad9880c3d37aa57d85\"",
+      "seconds": 126.824438,
+      "bitrate": 128000,
+      "timing_sha256": "4d5f4f950d6693a307feb294466ba7a94779807119c8ee8deb7f9050c2694798",
+      "timing_bytes": 5163,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.5928571428571429,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=258",
+      "verified_utc": "2026-10-26T17:19:33.621836+00:00"
+    },
+    "86": {
+      "sha256": "cae25d89a6ec682edf9e283810d93b5638991f7b5f38460e3e14644a59cf3c0b",
+      "bytes": 1301632,
+      "etag": "\"419f79fc4b9a784ea9b239e404ad4481\"",
+      "seconds": 79.882438,
+      "bitrate": 128000,
+      "timing_sha256": "c5dca5f9c505808eab0bc1c659624746d7b9abe4228601edd5dce5f3a4bdfe51",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.74375,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=258",
+      "verified_utc": "2026-10-26T17:19:34.867379+00:00"
+    },
+    "87": {
+      "sha256": "df7d1a568b4e333cf38da8a9e60c37c983d847b91a1f36b67d3315c0450be28b",
+      "bytes": 1392744,
+      "etag": "\"7185ceb7c6cdd8b98d6857e0c2fa07c1\"",
+      "seconds": 85.577125,
+      "bitrate": 128000,
+      "timing_sha256": "c888845a6ddb03dec6e12ac419ea3123fd8e80a8933d8750710b9d4376a381d3",
+      "timing_bytes": 4226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8398692810457516,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=258",
+      "verified_utc": "2026-10-26T17:19:36.144271+00:00"
+    },
+    "88": {
+      "sha256": "d77b5e5640f344438e8a50a3f5564dc939fda52cbe2bb638f5af6d58fc023546",
+      "bytes": 1842059,
+      "etag": "\"34a888e87c6af4c9f02de70b888f6d79\"",
+      "seconds": 113.658756,
+      "bitrate": 128000,
+      "timing_sha256": "d287ae3f9b2efd71a5e452f0d3ed2c130118690295f1ffe4ac4263b0449afb65",
+      "timing_bytes": 5946,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.6845833333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=258",
+      "verified_utc": "2026-10-26T17:19:37.379653+00:00"
+    },
+    "89": {
+      "sha256": "894ed1fb60935651f0359ab5341d5b24ff3b2dad783b064af9b857c431b12168",
+      "bytes": 2720593,
+      "etag": "\"14189319a43a2778aeea3ab5aed0f8ab\"",
+      "seconds": 168.568125,
+      "bitrate": 128000,
+      "timing_sha256": "f9b274b22510211e994a8e9d92e8de45eefc1a181f08d4708f071e95268accfb",
+      "timing_bytes": 7031,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8624338624338624,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=258",
+      "verified_utc": "2026-10-26T17:19:38.962900+00:00"
+    },
+    "90": {
+      "sha256": "7b17f57490abd8dba2e97862dc2c0df929682b58cfa678e69a187121b82a645a",
+      "bytes": 1495974,
+      "etag": "\"1cd29a1f9f06ba4057b93ba99d22cad8\"",
+      "seconds": 92.029378,
+      "bitrate": 128000,
+      "timing_sha256": "8f811d6421497bdf0e10ea87ebf25966be071b2d256768b441ce9e27a989b4ca",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.685672514619883,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=258",
+      "verified_utc": "2026-10-26T17:19:40.283142+00:00"
+    },
+    "91": {
+      "sha256": "5d2e93c4f001b667faab69208c78ac22e7d056cc1c3a9c25ab67b656d3c31b5d",
+      "bytes": 1137783,
+      "etag": "\"abffd9bf111db060d93ce0c82494c12f\"",
+      "seconds": 69.642438,
+      "bitrate": 128000,
+      "timing_sha256": "6c263b7ac81f867dce384a6a63a57071c09186c8b03106a2b4b177651fea56ae",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.8118131868131868,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=258",
+      "verified_utc": "2026-10-26T17:19:41.555246+00:00"
+    },
+    "92": {
+      "sha256": "643262071b27cdf44bcc9ed39ba77edf33dbe87035ba0fcc6b83e54ed4b3a1bf",
+      "bytes": 1512692,
+      "etag": "\"a490849cbe2434e01a0bd2b7227393e0\"",
+      "seconds": 93.074256,
+      "bitrate": 128000,
+      "timing_sha256": "cc83c290368243f2f8044436203153edea8ac3c59d1e073e6deb3e416178fb49",
+      "timing_bytes": 4700,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.675,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=258",
+      "verified_utc": "2026-10-26T17:19:42.671834+00:00"
+    },
+    "93": {
+      "sha256": "8eae66459ebd681bfe1ff1f9bc12ece10fa0f632afb84840e8dc5a8ebf6ab5e3",
+      "bytes": 822645,
+      "etag": "\"9b70f113648a9e4dad737ad472ed101d\"",
+      "seconds": 49.946067,
+      "bitrate": 128000,
+      "timing_sha256": "f6b5334c4ec8c57868cd463e13c596ea785d2c9894ade95fb2a0787f9423d41c",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7708333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=258",
+      "verified_utc": "2026-10-26T17:19:44.055261+00:00"
+    },
+    "94": {
+      "sha256": "9efc8324413d5d1f02c2aefa35999ac1c2a6c0d09468194f375c7f74021ff68e",
+      "bytes": 534258,
+      "etag": "\"2bfa1caa5b8935e0d707f1347367725e\"",
+      "seconds": 31.921625,
+      "bitrate": 128000,
+      "timing_sha256": "84d762cb37d7d6b461d7b2e7a592fa108fc3254296ac3109b9f2582d40bab2d1",
+      "timing_bytes": 1691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7238095238095238,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=258",
+      "verified_utc": "2026-10-26T17:19:45.196093+00:00"
+    },
+    "95": {
+      "sha256": "bee961476aabea0f37e97c05d1aa277fb31da6e0c8c957bbc188e5b345058ee5",
+      "bytes": 690981,
+      "etag": "\"d7cd2a158b7849b7a2ac8e750e84427e\"",
+      "seconds": 41.7175,
+      "bitrate": 128000,
+      "timing_sha256": "6945ab00f366345ecc05fe0ff07f1f0383d7ad76c67a375317f6edd7598b4f6f",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.9583333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=258",
+      "verified_utc": "2026-10-26T17:19:46.206272+00:00"
+    },
+    "96": {
+      "sha256": "f5a8b89f15274f3f950be310e0ce7b7e1612f98addfd01367f2e9992b18e863e",
+      "bytes": 1286994,
+      "etag": "\"aab0895a29027edd68e19681582e7e88\"",
+      "seconds": 78.968125,
+      "bitrate": 128000,
+      "timing_sha256": "587db6dc27fc802c99f950c46b090bc0c8e74ac7b6e246cf9dba2ede15a0b460",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8066789215686274,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=258",
+      "verified_utc": "2026-10-26T17:19:47.288681+00:00"
+    },
+    "97": {
+      "sha256": "82a966a5a9d880600a2f8ebe32346b083b03c483050ea92d1243e91d1da65102",
+      "bytes": 578145,
+      "etag": "\"0019867c5882be59e522e438bf7c2a61\"",
+      "seconds": 34.664438,
+      "bitrate": 128000,
+      "timing_sha256": "c5973632797cd2033ea701d1b94e8ada365fb55a0eefdd41de4eab142b56c0c3",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=258",
+      "verified_utc": "2026-10-26T17:19:48.361286+00:00"
+    },
+    "98": {
+      "sha256": "a9d848217ebb40f822efdff9e336f427aa832873f094301ea90b63f970cd02ce",
+      "bytes": 1581252,
+      "etag": "\"c81bfe3861cec0b1689ba2b0f0c4dcea\"",
+      "seconds": 97.358313,
+      "bitrate": 128000,
+      "timing_sha256": "81f8b9832aef1328cbc9c07a4b7d767d2522d05b78a497faa9aec298c9d50673",
+      "timing_bytes": 1969,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=258",
+      "verified_utc": "2026-10-26T17:19:49.651493+00:00"
+    },
+    "99": {
+      "sha256": "0a3cf5aa336ab2c9cef3bb45baaf4ae19a585abee4b63d424bfac2ed8f2a314a",
+      "bytes": 744078,
+      "etag": "\"6612c70736b0e5497b90d948bd61c6f9\"",
+      "seconds": 45.035067,
+      "bitrate": 128000,
+      "timing_sha256": "837bd4822fe7da0f5501dbda351f6c6c0c6b4033662c12b8d1656d481a2097bf",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7559523809523809,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=258",
+      "verified_utc": "2026-10-26T17:19:50.806003+00:00"
+    },
+    "100": {
+      "sha256": "2e798d4fcc6e15f462154ee521deb198c6492f30e4f32f9528a4151be2f6600e",
+      "bytes": 804683,
+      "etag": "\"c0d1d1c4e330b0e8d6a032f05dc5cd9c\"",
+      "seconds": 48.822813,
+      "bitrate": 128000,
+      "timing_sha256": "6a056b621f0c6bdd4a9225de7e5c91c4cca0f07c729bae6313d364b5d78542c9",
+      "timing_bytes": 2411,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.9194444444444445,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=258",
+      "verified_utc": "2026-10-26T17:19:51.928068+00:00"
+    },
+    "101": {
+      "sha256": "1c97c8ffcf4763e00bf2d8fd92c4b48e82fe008c1432e7c3fe7ce0d4636f5c0e",
+      "bytes": 753693,
+      "etag": "\"b116bfc12ff0f8f4903f1d562df958e8\"",
+      "seconds": 45.635878,
+      "bitrate": 128000,
+      "timing_sha256": "ee96a7f14cda4fb3bcaf552798aa33a95b9d666a3c1d05aa4b2268e7177def69",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7986111111111112,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=258",
+      "verified_utc": "2026-10-26T17:19:53.002286+00:00"
+    },
+    "102": {
+      "sha256": "6f7b97bb2b0829ac66c8aec936cfe84264a7088c7f3074a8837f3fe516f0c7d7",
+      "bytes": 632064,
+      "etag": "\"235d50d78bafb46477b2848d9668cb12\"",
+      "seconds": 38.034256,
+      "bitrate": 128000,
+      "timing_sha256": "df480545b4d2bae10df31da0af841c472f1f0376037ff0d46f3b8d389623c3ca",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6964285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=258",
+      "verified_utc": "2026-10-26T17:19:54.116305+00:00"
+    },
+    "103": {
+      "sha256": "0763b216acbfcac2ceb0f5d1da418b5a290370927c3c016fc7197a46244edc02",
+      "bytes": 368736,
+      "etag": "\"8a2a5a2f33a140a9de710f5f8ba8af13\"",
+      "seconds": 21.577125,
+      "bitrate": 128000,
+      "timing_sha256": "d33e768eb9cd9944be361055787233f99dff999cc8686158f7480c64ad8d2139",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=258",
+      "verified_utc": "2026-10-26T17:19:55.167462+00:00"
+    },
+    "104": {
+      "sha256": "14f677df3a45a9a62aeaa1de7d785abbdd62dc1a9990496839ea5dbdc95d2e9d",
+      "bytes": 685142,
+      "etag": "\"b97ec1968a4e5eba47e63b7269d09700\"",
+      "seconds": 41.351813,
+      "bitrate": 128000,
+      "timing_sha256": "643a56b9d432cfdb15ceed1494e777edbf7a00848ef40f88af5fb4cf58239b6f",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.59375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=258",
+      "verified_utc": "2026-10-26T17:19:56.340007+00:00"
+    },
+    "105": {
+      "sha256": "544784657528d2d29cf239e5525aee9d65cd70a6846c1d27f5fecae76e3e2bcc",
+      "bytes": 510428,
+      "etag": "\"732055da651752771b4359b93d47172d\"",
+      "seconds": 30.432625,
+      "bitrate": 128000,
+      "timing_sha256": "d60f34d72db4b11fd474b0d586a22a8766863d09abb826bb40b58b39557d9f7d",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=258",
+      "verified_utc": "2026-10-26T17:19:57.574742+00:00"
+    },
+    "106": {
+      "sha256": "0e60af5f20e2343d40167fd705eb5d5b4c2118411700952518395e527eff2a92",
+      "bytes": 435595,
+      "etag": "\"e0ed0add93374d824520a45be3fd4b23\"",
+      "seconds": 25.756689,
+      "bitrate": 128000,
+      "timing_sha256": "c083b2d2346bc7f0381927f76e873ec90d3b6875389b18a8c28291359224e5b1",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=258",
+      "verified_utc": "2026-10-26T17:19:58.749302+00:00"
+    },
+    "107": {
+      "sha256": "1baa59877742fe2252990ced144997e6ef2a131e7cad3e44c77846aeb0e9919a",
+      "bytes": 566445,
+      "etag": "\"df01be9be53ef0872e190be9d02299f3\"",
+      "seconds": 33.933067,
+      "bitrate": 128000,
+      "timing_sha256": "0094829064e6f65299661a47ce75cb74224059c2b90ee17555e3e38be83cf161",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.9083333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=258",
+      "verified_utc": "2026-10-26T17:19:59.815140+00:00"
+    },
+    "108": {
+      "sha256": "92db34782bd6f3ce615b358b5727ca747e9e3f7d6b2fe8234e55f131282267b6",
+      "bytes": 275547,
+      "etag": "\"7018ade9cbd518efb5367755e66b346c\"",
+      "seconds": 15.751813,
+      "bitrate": 128000,
+      "timing_sha256": "2f7e7a318e2e58346cb31a0a380f3ee06f44bc8a62a67325cd542c5666baa3d1",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=258",
+      "verified_utc": "2026-10-26T17:20:01.041475+00:00"
+    },
+    "109": {
+      "sha256": "b939b05d1cbe67585f1221ada1faab82e8749fad9c06159621ac38747817d037",
+      "bytes": 565614,
+      "etag": "\"6478667a807b8d2d736309808e2b1ffd\"",
+      "seconds": 33.880813,
+      "bitrate": 128000,
+      "timing_sha256": "8a2ccc6a8f73a7609f748951c3c1e8d729725de0346fbe581dfa79c7f16e5c0a",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.65,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=258",
+      "verified_utc": "2026-10-26T17:20:02.180913+00:00"
+    },
+    "110": {
+      "sha256": "8262d8f5b4aa681a43f4b8f3fa39b5d2588b15f6eeba14d3333c4659cbe73d22",
+      "bytes": 403427,
+      "etag": "\"9b5eb1c8518bf7eea74058446f16dc94\"",
+      "seconds": 23.745256,
+      "bitrate": 128000,
+      "timing_sha256": "1dd8d9a7e8b37bccd1cd4c2cff61699ba817a250f19c6799cf2250c4e3f1784a",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=258",
+      "verified_utc": "2026-10-26T17:20:03.284462+00:00"
+    },
+    "111": {
+      "sha256": "9c8342d0beeecdae2dbce584c994069ff7554233c0719075425d9ff4bee7c58c",
+      "bytes": 488698,
+      "etag": "\"6b854fbb27cc2982e674974ce816ffc2\"",
+      "seconds": 29.074256,
+      "bitrate": 128000,
+      "timing_sha256": "57863e8ef209f4d147a546dc389a407ee675e21521e352ca40fb648a91f73e67",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=258",
+      "verified_utc": "2026-10-26T17:20:04.356904+00:00"
+    },
+    "112": {
+      "sha256": "59e0808daf2c7b853ec9a265c34298a7a24b1baf945cbfa38e809e0fe72375ee",
+      "bytes": 266348,
+      "etag": "\"6753a53646cb9efc5b8522b52d24b7f2\"",
+      "seconds": 15.177125,
+      "bitrate": 128000,
+      "timing_sha256": "3d762ce6c3402e98ef2d684083752860fc5fcc45b081b173f0636eaf5d2ed126",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=258",
+      "verified_utc": "2026-10-26T17:20:05.343814+00:00"
+    },
+    "113": {
+      "sha256": "a2b4e7060a0a734bf387c1cf5cdc6cbdd6c5fcec57076b8f3c23248d2b0c6b2f",
+      "bytes": 403014,
+      "etag": "\"5f7c15cfc349374a2415248301fc7976\"",
+      "seconds": 23.719125,
+      "bitrate": 128000,
+      "timing_sha256": "b6423c9d4b60bce288805fbbe52f29652bd8208c4f9fa0e61cf96dc9d056d0fe",
+      "timing_bytes": 1138,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=258",
+      "verified_utc": "2026-10-26T17:20:06.543622+00:00"
+    },
+    "114": {
+      "sha256": "967a8c6fcb30239304c3ad83e7b3a7ec9429704df9d503861a97eaa76b0f93b7",
+      "bytes": 517528,
+      "etag": "\"d18855ec5b5bdf9e9c65400975cd4b84\"",
+      "seconds": 30.876689,
+      "bitrate": 128000,
+      "timing_sha256": "83cf6a2069908c401bc7fe534c85adbeac5d6634b293d6ac689ccbd499991c55",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.9,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=258",
+      "verified_utc": "2026-10-26T17:20:07.604787+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

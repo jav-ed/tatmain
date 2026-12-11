@@ -1,0 +1,12 @@
+Tatmain
+Copyright (c) 2026 Javed Arshad Butt
+Licensed under the Islamic Software License, Copyleft (ISL-C), version 1.2: LICENSE.
+
+Parts of this project started from JetBrains' KMP-App-Template
+(https://github.com/Kotlin/KMP-App-Template), licensed under the Apache License,
+version 2.0 (LICENSES/Apache-2.0.txt): the iosApp/ project and the first module
+layout (androidApp/, desktopApp/, shared/). They have been changed since.
+
+The Quran text, its translations, the fonts, the recitations and the other content the app
+shows are not part of this repository and not under its licence. Each keeps its own source
+and terms, named in the app's credits and in the Quran_Assets repository.

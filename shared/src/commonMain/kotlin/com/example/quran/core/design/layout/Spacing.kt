@@ -1,0 +1,31 @@
+package com.example.quran.core.design.layout
+
+import androidx.compose.ui.unit.dp
+
+/** The spacing scale, on a 4dp grid. Layouts use these steps and nothing in between. */
+object Spacing {
+    val xs = 4.dp
+    val s = 8.dp
+    val m = 12.dp
+    val l = 16.dp
+    val xl = 24.dp
+    val xxl = 32.dp
+
+    /** The margin at the sides of a page that is laid out in the calm way of the main menu: a wide margin, so nothing sits near the edge. */
+    val pageSide = xl
+
+    /** The size of the star that numbers a surah in the list. */
+    val badge = 46.dp
+
+    /** The width that reading text never exceeds, so lines stay comfortable on tablets and desktop windows. */
+    val readingColumn = 640.dp
+
+    /** From this window width on a screen counts as wide, and the side by side view is offered. */
+    val wideScreenFrom = 600.dp
+
+    /** Below this window width a screen counts as narrow: the phones of 320 dp, the narrowest the app is checked on (the bar of the reader, with three tools and a name, has no room for the name in one row there). */
+    val narrowScreenBelow = 360.dp
+
+    /** The reading column when Arabic and translation sit side by side: each half is as wide as a phone screen. */
+    val sideBySideColumn = 960.dp
+}

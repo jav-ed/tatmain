@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 109,
+    "id": "mp3quran.109",
+    "name": "Mohammed Ayyub",
+    "moshaf_id": 109,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/",
+    "timing_id": 109,
+    "folder": "mp3quran-109"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "cdb2c5ef857691ad790ab7e448f33569f240e72ba2dfa2817a26027f3edb67fa",
+      "bytes": 715271,
+      "etag": "\"f054b98416ca21400a8e0caa35c57a77\"",
+      "seconds": 59.036756,
+      "bitrate": 96000,
+      "timing_sha256": "6aebe00629f640a8e33ff277513eb37e1291a8d9cdb3a0249013c45046167874",
+      "timing_bytes": 1598,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.7916666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=109",
+      "verified_utc": "2026-10-26T15:21:28.969856+00:00"
+    },
+    "2": {
+      "sha256": "fb071081985438d396cdda1c478c83863558b4505eb94a10a669618a4f9e8377",
+      "bytes": 103500943,
+      "etag": "\"fa0c02ee1765e614b6c9edb2902ee172\"",
+      "seconds": 8624.509422,
+      "bitrate": 96000,
+      "timing_sha256": "d22ab6f113cb483a0849af83396164dd69f0d46bd1142237b61d9fcbdb077923",
+      "timing_bytes": 72095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9438596491228071,
+        "control": 0.7403508771929825,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=109",
+      "verified_utc": "2026-10-26T15:21:55.329603+00:00"
+    },
+    "3": {
+      "sha256": "521637d10c47792e81c0cd23ae10111cded28e764daa77a6d18aaa3aa6fd9b75",
+      "bytes": 66699635,
+      "etag": "\"463c65e6774d763be01954287587e479\"",
+      "seconds": 5557.733922,
+      "bitrate": 96000,
+      "timing_sha256": "9eb64f6b230b121fac664727ba806d74e8d901630f8c64e6d6f75f1054588ed6",
+      "timing_bytes": 50242,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9597989949748744,
+        "control": 0.6909547738693467,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=109",
+      "verified_utc": "2026-10-26T15:22:11.579078+00:00"
+    },
+    "4": {
+      "sha256": "80eef03ef5e7295910d00f1edf632dabd4fc7621b1b75c2419b38f6d921a630e",
+      "bytes": 60496389,
+      "etag": "\"81bb12b5e356d172b745df27563ff152\"",
+      "seconds": 5040.796756,
+      "bitrate": 96000,
+      "timing_sha256": "b07ac647b7ce44a4f263eb83a4244fec3933541284a642681fe6e12d116067c2",
+      "timing_bytes": 44363,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9428571428571428,
+        "control": 0.7642857142857142,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=109",
+      "verified_utc": "2026-10-26T15:22:29.743939+00:00"
+    },
+    "5": {
+      "sha256": "5f02bd1360582c36e76e549777f82b8160deb29ad5cbd1ea118d39480c6dc7b5",
+      "bytes": 49004917,
+      "etag": "\"7b62f61c45f21e39265fb320a0306aac\"",
+      "seconds": 4083.173922,
+      "bitrate": 96000,
+      "timing_sha256": "c54892e49fbde5ac8ce8f993ba41c1b682b9d42dac08a0239912e282f30a0a2c",
+      "timing_bytes": 30299,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9411764705882353,
+        "control": 0.7394957983193278,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=109",
+      "verified_utc": "2026-10-26T15:22:43.371951+00:00"
+    },
+    "6": {
+      "sha256": "e82b9e2d7ffd445adf60e2070f71aed373a2493973f4747ed95017a6d2d838bf",
+      "bytes": 58652562,
+      "etag": "\"b46c8c05968148d7e53bbfe15b3e2f15\"",
+      "seconds": 4887.1445,
+      "bitrate": 96000,
+      "timing_sha256": "a57d92fa4ee493a8377a0d256988001463b8db5536ff8d75c1699065244d4046",
+      "timing_bytes": 41522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9512195121951219,
+        "control": 0.7439024390243902,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=109",
+      "verified_utc": "2026-10-26T15:23:03.667430+00:00"
+    },
+    "7": {
+      "sha256": "732886155cc3b0008b57165066b4583807c204776680aabc35aef238abcbc589",
+      "bytes": 61499804,
+      "etag": "\"705814152b3793d4bec602edce33e802\"",
+      "seconds": 5124.414667,
+      "bitrate": 96000,
+      "timing_sha256": "23ea4a75ee62ab478ac5802b286b0ee7e452c94b4c7002d18910186b2349e0d5",
+      "timing_bytes": 51419,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9658536585365853,
+        "control": 0.7207317073170731,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=109",
+      "verified_utc": "2026-10-26T15:23:29.343464+00:00"
+    },
+    "8": {
+      "sha256": "e4db7ae415e593571821842f1c6aa15824f5eac7645ff544fa8bb5604456039c",
+      "bytes": 26422580,
+      "etag": "\"4a73a6b9da402c987d65188118bc738b\"",
+      "seconds": 2201.312667,
+      "bitrate": 96000,
+      "timing_sha256": "a0fe45d9d3eb5c69e7d31aa227c77fd4905e0cb6779ca005e60817502fd3c45f",
+      "timing_bytes": 19074,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.972972972972973,
+        "control": 0.6182432432432432,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=109",
+      "verified_utc": "2026-10-26T15:23:45.586098+00:00"
+    },
+    "9": {
+      "sha256": "97cc3c8f1df0b1b56ff390e3f7c497df4d48336ca78d3a7258075c7d750525b6",
+      "bytes": 45435126,
+      "etag": "\"d30a757488744ffbc021326904182eca\"",
+      "seconds": 3785.691422,
+      "bitrate": 96000,
+      "timing_sha256": "dda651efa22d56c10fc79418fdb5d10363ad2c396129109abad96b96f72974c3",
+      "timing_bytes": 32574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.953125,
+        "control": 0.703125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=109",
+      "verified_utc": "2026-10-26T15:23:59.856566+00:00"
+    },
+    "10": {
+      "sha256": "7231bb91191e58a8a31ac68dd5c9240ed9eae095a2b477faf9bc78d4c620ff72",
+      "bytes": 31320536,
+      "etag": "\"6af95271a1b91f689f8840749bf02462\"",
+      "seconds": 2609.475922,
+      "bitrate": 96000,
+      "timing_sha256": "97aa12e15f003952e73ad864c07000f62822847f222772361a42406ddf3e98f3",
+      "timing_bytes": 27266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9629629629629629,
+        "control": 0.7384259259259259,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=109",
+      "verified_utc": "2026-10-26T15:24:08.213323+00:00"
+    },
+    "11": {
+      "sha256": "7d19db4d96a901327aaf5f8070751e174a4c6d8abc8e118d14901e868c2aa942",
+      "bytes": 35015712,
+      "etag": "\"4da29c6642bf5dbb51714fa8d189515d\"",
+      "seconds": 2917.407333,
+      "bitrate": 96000,
+      "timing_sha256": "07ffedb529b39fe2da0d15f03525e4ecd06df2ddc24cb74d32c2ffa8e0af5232",
+      "timing_bytes": 30718,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9590163934426229,
+        "control": 0.6311475409836066,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=109",
+      "verified_utc": "2026-10-26T15:24:17.330194+00:00"
+    },
+    "12": {
+      "sha256": "c9b1f1061709fe1cb41bbb83336897a038ca1b13a80a4132d70ef681872820ad",
+      "bytes": 32501689,
+      "etag": "\"cb62343434876bbcddc499ba1756717c\"",
+      "seconds": 2707.905333,
+      "bitrate": 96000,
+      "timing_sha256": "e4f70167b1580457f7ed35a324f2f33d47e081dff15c8bdec712d38e5520d448",
+      "timing_bytes": 27807,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9545454545454546,
+        "control": 0.5727272727272728,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=109",
+      "verified_utc": "2026-10-26T15:24:25.851801+00:00"
+    },
+    "13": {
+      "sha256": "54c34d93b2b1ae6f7a39db7337d5e08f2659b259540b53caea15c354a2fae9d9",
+      "bytes": 15139875,
+      "etag": "\"833d71caa127173df9a1c1910eb9aaac\"",
+      "seconds": 1261.087333,
+      "bitrate": 96000,
+      "timing_sha256": "ffa4c8019f727c74eda99f42d527a41f5c8e5a4300e77bb090e93d1c2adf416d",
+      "timing_bytes": 10754,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9285714285714286,
+        "control": 0.6845238095238095,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=109",
+      "verified_utc": "2026-10-26T15:24:30.284430+00:00"
+    },
+    "14": {
+      "sha256": "e82e76a2af793acdfe4cdcb9e297b3b876154a6b4a6f117e857bcb1eeb99f817",
+      "bytes": 16872420,
+      "etag": "\"ab6c49a37d676f6a1d60cbccd4303ae2\"",
+      "seconds": 1405.466089,
+      "bitrate": 96000,
+      "timing_sha256": "8498b7e75601e9b075797caa9a2b2bf7d27c1b8417ce453d3aae2dbc933c6820",
+      "timing_bytes": 13176,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.5980392156862745,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=109",
+      "verified_utc": "2026-10-26T15:24:34.936243+00:00"
+    },
+    "15": {
+      "sha256": "ff4f47cf4f19de9c1f390bcd4d589bab87380787ccbfba5967cb4616412c54cf",
+      "bytes": 14573436,
+      "etag": "\"b6ce569c6de431f6bb2b80d8ada9abd6\"",
+      "seconds": 1213.884089,
+      "bitrate": 96000,
+      "timing_sha256": "ba29654ae5757b0697b5ad1187ab682e40e6f510dd7495193b8d90a4c84a1f74",
+      "timing_bytes": 24042,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9897959183673469,
+        "control": 0.5816326530612245,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=109",
+      "verified_utc": "2026-10-26T15:24:39.389254+00:00"
+    },
+    "16": {
+      "sha256": "256a586d4b7fa4ffac945a04ffac391cb4d25e6a757d7f293583534750c75492",
+      "bytes": 36836032,
+      "etag": "\"8eab4e1be2cf0c091874d03cbc4d651b\"",
+      "seconds": 3069.100422,
+      "bitrate": 96000,
+      "timing_sha256": "2e5d342994cf9b94cebfe10578068e2c8313ee026b4af6d9e0abfa226f15948b",
+      "timing_bytes": 31883,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.968503937007874,
+        "control": 0.5413385826771654,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=109",
+      "verified_utc": "2026-10-26T15:24:49.358218+00:00"
+    },
+    "17": {
+      "sha256": "d444b0e8d4abbc2be4bf0bf23a9ee85463f8b497a46249c288007e40d4459b8d",
+      "bytes": 23282243,
+      "etag": "\"8ddfd6265a6625241ffbd0e6835090cb\"",
+      "seconds": 1939.618,
+      "bitrate": 96000,
+      "timing_sha256": "f8f5e47ae54635174bfc74dd1d159f99d290a3ddf5ff305476658e4f7bf2acb1",
+      "timing_bytes": 27968,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9727272727272728,
+        "control": 0.7568181818181818,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=109",
+      "verified_utc": "2026-10-26T15:24:55.246459+00:00"
+    },
+    "18": {
+      "sha256": "1cae2517a134568eb1142c3ffa442d11cb05d279eee8f4e3fbc7ba3d17b31908",
+      "bytes": 23724548,
+      "etag": "\"eb7555ef50ab9384ff0f785612d3c57e\"",
+      "seconds": 1976.476756,
+      "bitrate": 96000,
+      "timing_sha256": "8aa672254751b1484324a3ede704bbb2e80c09acd68ba2a64b8e067db3e35c2e",
+      "timing_bytes": 27544,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9724770642201835,
+        "control": 0.7431192660550459,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=109",
+      "verified_utc": "2026-10-26T15:25:01.628317+00:00"
+    },
+    "19": {
+      "sha256": "26bd6a5448bf62e33d4ef55f3043e615803cdb840e2df51b9b3e764d99aac938",
+      "bytes": 14222663,
+      "etag": "\"26c7a3fe5e2fe5eb8c5221984ca28e26\"",
+      "seconds": 1184.653089,
+      "bitrate": 96000,
+      "timing_sha256": "6550eaae10291476fac0048239be7970c9f1b738e76b4ea75d30ab18c3cc9e6e",
+      "timing_bytes": 24444,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.979381443298969,
+        "control": 0.7706185567010309,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=109",
+      "verified_utc": "2026-10-26T15:25:05.856457+00:00"
+    },
+    "20": {
+      "sha256": "d20c23fa64e0f2b5fabb684a32637b1d19500301049c664d4bc6e87e8db8cd6a",
+      "bytes": 21555652,
+      "etag": "\"e4cd1ebffb106d3533bafcd0dddd5264\"",
+      "seconds": 1795.7355,
+      "bitrate": 96000,
+      "timing_sha256": "d618c645939c2f87f99994614cb547a27e5bd892f9fb0ea30110715d07ddf1ff",
+      "timing_bytes": 33312,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9776119402985075,
+        "control": 0.7214678487262933,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=109",
+      "verified_utc": "2026-10-26T15:25:12.081823+00:00"
+    },
+    "21": {
+      "sha256": "1259f2cbe6ac8fa724c2381a3065178b963f2d87fb99ef039f5ef95d7d991bab",
+      "bytes": 23415783,
+      "etag": "\"55d0c03772d563135f03c19d115b2779\"",
+      "seconds": 1950.746089,
+      "bitrate": 96000,
+      "timing_sha256": "9d6787db36682ef8ad0c6d2af4e50580a55e1d7545cab6a99d093db1f627b67c",
+      "timing_bytes": 27860,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.972972972972973,
+        "control": 0.6193693693693694,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=109",
+      "verified_utc": "2026-10-26T15:25:19.187151+00:00"
+    },
+    "22": {
+      "sha256": "bed2153679b54805907ffeaa3b5172e5bad039ebf11f50208337ea396d9a03ad",
+      "bytes": 21855643,
+      "etag": "\"390657fa9a4bd062323c69647e93cd8b\"",
+      "seconds": 1820.734667,
+      "bitrate": 96000,
+      "timing_sha256": "bd3ac56b7bbe26ddbdf00190e6edc32bc24c976560ccc48c8cbb47a376fcd0b7",
+      "timing_bytes": 19490,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.961038961038961,
+        "control": 0.5974025974025974,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=109",
+      "verified_utc": "2026-10-26T15:25:25.098046+00:00"
+    },
+    "23": {
+      "sha256": "05514762bb967aeb85ffc9500425bb4bedbfa7d4e4a1c12af4c6b8fac60f04ec",
+      "bytes": 18741329,
+      "etag": "\"6f7e8a663c21033bbf27ba1557a3c736\"",
+      "seconds": 1561.208167,
+      "bitrate": 96000,
+      "timing_sha256": "75ed5272d2d4b5996a9fe41976cd5f201f08afea3431795e05e4c9af34a7e2c5",
+      "timing_bytes": 28846,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.7094017094017094,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=109",
+      "verified_utc": "2026-10-26T15:25:30.433861+00:00"
+    },
+    "24": {
+      "sha256": "309e3cbbbd8880a3e3fc3ac7eba8b3ffe9b2c0309738935e9f74f466cb89c4eb",
+      "bytes": 25842659,
+      "etag": "\"5b5476da79f3f97f34fd3f10d2bff7d8\"",
+      "seconds": 2152.986089,
+      "bitrate": 96000,
+      "timing_sha256": "0d5c05c3a7b8ac9c65434c398bbddf984d0029f10d6f37fa5d1a1962f1844cd8",
+      "timing_bytes": 16011,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.9523809523809523,
+        "control": 0.6349206349206349,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=109",
+      "verified_utc": "2026-10-26T15:25:37.556077+00:00"
+    },
+    "25": {
+      "sha256": "b7cd387449e5a76309db79d6eec9cc13c758507198c48809f9b6195c7f5d5a4f",
+      "bytes": 13301066,
+      "etag": "\"d717cfbbc277d6fc51f725c072031ed9\"",
+      "seconds": 1107.853089,
+      "bitrate": 96000,
+      "timing_sha256": "a59b8ca63d1a2f563091263efead44c32503b1bbd16034d38b82a2c571e5826b",
+      "timing_bytes": 19240,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9736842105263158,
+        "control": 0.7302631578947368,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=109",
+      "verified_utc": "2026-10-26T15:25:42.012866+00:00"
+    },
+    "26": {
+      "sha256": "e8ce90aecd3883ff6a55164aca112a45dc227db24db09c93a651040a5e386cdf",
+      "bytes": 27550133,
+      "etag": "\"a15fa9eb7de599bf3f0469ae973bed52\"",
+      "seconds": 2295.275089,
+      "bitrate": 96000,
+      "timing_sha256": "5d5841434b18a48e06d9b67e31cadd34bbb5a43d5902ece4f8fccaa7a49bfcc9",
+      "timing_bytes": 54584,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9867256637168141,
+        "control": 0.5995575221238938,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=109",
+      "verified_utc": "2026-10-26T15:25:50.118456+00:00"
+    },
+    "27": {
+      "sha256": "8fb39ac8d46ad47c2790e3410512bebf349b54ef6c389598c0a1b0832aa2103e",
+      "bytes": 21939653,
+      "etag": "\"cc2e7755665a8163cfedb29039a6dbf2\"",
+      "seconds": 1827.7355,
+      "bitrate": 96000,
+      "timing_sha256": "4c21297459ed8db1ffef6ea3c905fe3146a989d934102c1a554b07147c07a97d",
+      "timing_bytes": 23319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9782608695652174,
+        "control": 0.6875,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=109",
+      "verified_utc": "2026-10-26T15:25:56.360322+00:00"
+    },
+    "28": {
+      "sha256": "cd8a4ca1215a990ec3c5513fd57021d536e4d7787ee13a3fd69afdfd3c4118c1",
+      "bytes": 26260203,
+      "etag": "\"ae8d8df5c6707275c204f4f4defd6e0d\"",
+      "seconds": 2187.781256,
+      "bitrate": 96000,
+      "timing_sha256": "b1950cd62fa3cec4f529527b2b0ddb523f97592863065b7257533a8f141cc304",
+      "timing_bytes": 22021,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.7212643678160919,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=109",
+      "verified_utc": "2026-10-26T15:26:03.760518+00:00"
+    },
+    "29": {
+      "sha256": "4a9399d32b59905631a853fc2f6d3c7449e6dd6a0e7bce22365e38a87861b803",
+      "bytes": 17714403,
+      "etag": "\"f8405421a1687235899578944c9a69be\"",
+      "seconds": 1475.631,
+      "bitrate": 96000,
+      "timing_sha256": "ff0f89ee58daa92a55406b82da81908e1026a9ee21b760f2b21eaf452d908697",
+      "timing_bytes": 17134,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9705882352941176,
+        "control": 0.6691176470588235,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=109",
+      "verified_utc": "2026-10-26T15:26:09.318480+00:00"
+    },
+    "30": {
+      "sha256": "eb2578e20fb88b2ba2bed690b36c4ec086cc0525aff0b821b37b921df3c41bb1",
+      "bytes": 14958064,
+      "etag": "\"88bdab96c5261cc3acc7d1d00e35a103\"",
+      "seconds": 1245.936333,
+      "bitrate": 96000,
+      "timing_sha256": "2446d4b4d4da01143bdb9f3afc0b2b47743d96d7d709b5465bec4b4b647632b2",
+      "timing_bytes": 14842,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.788135593220339,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=109",
+      "verified_utc": "2026-10-26T15:26:13.853112+00:00"
+    },
+    "31": {
+      "sha256": "233dd37183ed155d159b9731476501d1f18987dd69e994dc8f1368705008278d",
+      "bytes": 9292103,
+      "etag": "\"0b57a0f7183b50f9aceba9b68a7a21d6\"",
+      "seconds": 773.773089,
+      "bitrate": 96000,
+      "timing_sha256": "799dc798c2938e49308df3db8b3dc5539a8653ec5020a0684378e482cb8cb602",
+      "timing_bytes": 8479,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.9696969696969697,
+        "control": 0.7424242424242424,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=109",
+      "verified_utc": "2026-10-26T15:26:17.062853+00:00"
+    },
+    "32": {
+      "sha256": "c497fa3fb11ce48abe40c9cd1fa17bc736e3862a8b42df121a89e8f9847fa19b",
+      "bytes": 8031333,
+      "etag": "\"25fe11cc27bdaae36081514089497bb5\"",
+      "seconds": 668.708589,
+      "bitrate": 96000,
+      "timing_sha256": "53fa4d49882532acce91dffdb76823805050c6495285eec16bca0e39e779a6e2",
+      "timing_bytes": 7325,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.6982758620689655,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=109",
+      "verified_utc": "2026-10-26T15:26:20.378143+00:00"
+    },
+    "33": {
+      "sha256": "39141c81c6fee7860d2a67fd3f09f3732f32c940326037a1bd8e9b0add866463",
+      "bytes": 24624207,
+      "etag": "\"99e4103ca6d9778a8f768ab80b4b55ec\"",
+      "seconds": 2051.448167,
+      "bitrate": 96000,
+      "timing_sha256": "5ef50e737ecdc6ec3390e02e4e1170507b5b4d6b15a835441f228f8aac0d10b4",
+      "timing_bytes": 18296,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9444444444444444,
+        "control": 0.7326388888888888,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=109",
+      "verified_utc": "2026-10-26T15:26:27.079354+00:00"
+    },
+    "34": {
+      "sha256": "d8373d7b2d7d56123b980dad72548b00e04aec90f4efbdc6959a72714ecdca15",
+      "bytes": 16188428,
+      "etag": "\"f719793ff17cc3dc5fe0fad661335a2d\"",
+      "seconds": 1348.466922,
+      "bitrate": 96000,
+      "timing_sha256": "b041082192ce22e07cbecc7b1715778c700270bf49334abaf1baa6effba4a1a9",
+      "timing_bytes": 13424,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9433962264150944,
+        "control": 0.7358490566037735,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=109",
+      "verified_utc": "2026-10-26T15:26:32.173715+00:00"
+    },
+    "35": {
+      "sha256": "2724c3ac3487e1e53cc0460a19bbeeb03daedfd1959b94744507614fb6227e93",
+      "bytes": 12437140,
+      "etag": "\"0b49f338068ec2571c1b26f045029cef\"",
+      "seconds": 1035.859589,
+      "bitrate": 96000,
+      "timing_sha256": "51e528457b0e27d0fae25dc49bebd1b8f05817b4fa5ee1c1629fb097c5972112",
+      "timing_bytes": 11083,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.7784090909090908,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=109",
+      "verified_utc": "2026-10-26T15:26:36.077615+00:00"
+    },
+    "36": {
+      "sha256": "bdddad249e2b25646ff7801275470fc6a6c4ef6df514e86eb529ab1511e69ae2",
+      "bytes": 12791989,
+      "etag": "\"3837c0ae05e6c10a2beff1e11137444b\"",
+      "seconds": 1065.430167,
+      "bitrate": 96000,
+      "timing_sha256": "20f7c88d19f6fd943e31c743190eb9c2ddde4616ce270b81b669d8db7b24623d",
+      "timing_bytes": 20599,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.975609756097561,
+        "control": 0.7682926829268293,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=109",
+      "verified_utc": "2026-10-26T15:26:40.602889+00:00"
+    },
+    "37": {
+      "sha256": "9b50da414f4bf2ab310b795a991cd24a26376ea428aa427700c774b0f3702a67",
+      "bytes": 17448266,
+      "etag": "\"0b98a8db2d8ef24e1aff0191a45252fb\"",
+      "seconds": 1453.453089,
+      "bitrate": 96000,
+      "timing_sha256": "ae0ef2bcf80f0662749e47294ae6c5b471c250f3d059b7f5d8c58abe813ed9e9",
+      "timing_bytes": 43084,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 1.0,
+        "control": 0.7205570902394107,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=109",
+      "verified_utc": "2026-10-26T15:26:49.098488+00:00"
+    },
+    "38": {
+      "sha256": "259f953996e943eedee1f536ca2c2e57ee055d543f7ee2d18e04e4acfb2d80c8",
+      "bytes": 13018937,
+      "etag": "\"906c2d02b6560b54ba5231acddf4aa16\"",
+      "seconds": 1084.342833,
+      "bitrate": 96000,
+      "timing_sha256": "434554ec2fac210e9a0f555abcde5525389c971ac2e7427f932bcc8a3562b4c0",
+      "timing_bytes": 21373,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.7377706495589414,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=109",
+      "verified_utc": "2026-10-26T15:26:55.229562+00:00"
+    },
+    "39": {
+      "sha256": "7842edda66aec35e98c95d5f8d08ef0de3d18686067af3672b54f0b7ce341493",
+      "bytes": 18759194,
+      "etag": "\"f65e11749e03f77f18cedd6e63373cdd\"",
+      "seconds": 1562.697167,
+      "bitrate": 96000,
+      "timing_sha256": "f34bfe083e7ba9676c95713a27ac1004041738fa64cd5b04763c227dbc05a849",
+      "timing_bytes": 18599,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.972972972972973,
+        "control": 0.7905405405405406,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=109",
+      "verified_utc": "2026-10-26T15:27:03.393008+00:00"
+    },
+    "40": {
+      "sha256": "64e08e4a6a0a1ab0f4982cfc39fd95df7495e0a809595fb4665c1958e86d50b8",
+      "bytes": 19953197,
+      "etag": "\"6184cdae274b2248115f8ee849920104\"",
+      "seconds": 1662.197589,
+      "bitrate": 96000,
+      "timing_sha256": "24b8c65ce6fd189f4d4ec9d9b5a74b8551d25b4b0523fe87ff795f4a4ac4af0d",
+      "timing_bytes": 21518,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.7916666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=109",
+      "verified_utc": "2026-10-26T15:27:10.919452+00:00"
+    },
+    "41": {
+      "sha256": "12192593cb5462c4b65a7a547ef834148c8a7df4b25dd0e61583a5e1afea3255",
+      "bytes": 15218870,
+      "etag": "\"70e686aaae0411dcf1dd9da997a53389\"",
+      "seconds": 1267.670167,
+      "bitrate": 96000,
+      "timing_sha256": "195f473e3bd2c4213edb336b9244033ea4e747c12caef05122450771e179475e",
+      "timing_bytes": 13584,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6839622641509434,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=109",
+      "verified_utc": "2026-10-26T15:27:17.753633+00:00"
+    },
+    "42": {
+      "sha256": "d519f39a867047c15a6701eab3b38d62943b36e2b0083a7c0a96b922680ba420",
+      "bytes": 16353317,
+      "etag": "\"4ff2e4281b50d41390b8130fd675134c\"",
+      "seconds": 1362.207333,
+      "bitrate": 96000,
+      "timing_sha256": "81d900161786027abb7ef34d5d2b0e53d8d0053d493dcbf39124f9cf70721df1",
+      "timing_bytes": 13254,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9038461538461539,
+        "control": 0.6971153846153846,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=109",
+      "verified_utc": "2026-10-26T15:27:25.288621+00:00"
+    },
+    "43": {
+      "sha256": "8c9248fe116cf448f2d1c373eb4c4106d9a69ece9458bb90c0dd21cdbbb8e24b",
+      "bytes": 15006967,
+      "etag": "\"1f398939309714a70d01c737b0387d5e\"",
+      "seconds": 1250.011422,
+      "bitrate": 96000,
+      "timing_sha256": "6fcbdc6af12c37a3b5d0fa91f1ef2c10451ecb663250b5a2fdb9a83ef4f85a60",
+      "timing_bytes": 22286,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9772727272727273,
+        "control": 0.7926136363636364,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=109",
+      "verified_utc": "2026-10-26T15:27:31.286725+00:00"
+    },
+    "44": {
+      "sha256": "3f1a5db545be1d3830b23d4791dea9843b22bff03f3f09e74672442294fec437",
+      "bytes": 7096253,
+      "etag": "\"ddac619c0c29b1f6abf6ab23ecfcb3b5\"",
+      "seconds": 590.785333,
+      "bitrate": 96000,
+      "timing_sha256": "3571a7be41f3ca07eedf4e096f1d19f0b06038f920c933b26ece35ab2d17226f",
+      "timing_bytes": 14247,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.6751361161524501,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=109",
+      "verified_utc": "2026-10-26T15:27:34.527925+00:00"
+    },
+    "45": {
+      "sha256": "f14bd9af062c34b88cadf7962985b578f8582cc44885b8ac70c43765ebd6e549",
+      "bytes": 7833220,
+      "etag": "\"535df4ff74e29a2759f679f6e457b442\"",
+      "seconds": 652.199167,
+      "bitrate": 96000,
+      "timing_sha256": "83337001c84654f1be21c393d69f5767440574da3b169c75814ac70b45975dd7",
+      "timing_bytes": 9136,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=109",
+      "verified_utc": "2026-10-26T15:27:38.799787+00:00"
+    },
+    "46": {
+      "sha256": "22a2449e7dab6c00ccfdf3336a751b0dde34bfc1359184df762b1e4fb0942043",
+      "bytes": 10814626,
+      "etag": "\"45f217361952d3490c91abc4959ae9a8\"",
+      "seconds": 900.649833,
+      "bitrate": 96000,
+      "timing_sha256": "1ed95f1497eb396c8ee259fa87155f77a330a60cffc005c2d53c17abc6da42ba",
+      "timing_bytes": 8690,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.7352941176470589,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=109",
+      "verified_utc": "2026-10-26T15:27:43.587773+00:00"
+    },
+    "47": {
+      "sha256": "27cfd9ace0db0b84272a257f54db7380e4ca5ceeb4faf5b0192bc3cff7551575",
+      "bytes": 9208722,
+      "etag": "\"7e114af03faff1756cff942b5310e4c9\"",
+      "seconds": 766.8245,
+      "bitrate": 96000,
+      "timing_sha256": "4f5672de463f13f2ff454305d1c374e7ea2f1c23852f393cfadc05f25d30d5ce",
+      "timing_bytes": 9536,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.9459459459459459,
+        "control": 0.8040540540540541,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=109",
+      "verified_utc": "2026-10-26T15:27:47.433301+00:00"
+    },
+    "48": {
+      "sha256": "c2aedb246645575f46c1f92a8acf9e3c09834bbe272eecab625c4217218dd888",
+      "bytes": 9093051,
+      "etag": "\"b7e4660889c55ace90b6f5302d216926\"",
+      "seconds": 757.185333,
+      "bitrate": 96000,
+      "timing_sha256": "57e3f88b35743e0c495d83537b9f5c2af68efa35c083f9526d5800d17fdcf135",
+      "timing_bytes": 7253,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.8928571428571429,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=109",
+      "verified_utc": "2026-10-26T15:27:52.115822+00:00"
+    },
+    "49": {
+      "sha256": "1d72b1257d506183779714a62679080d222f124e8f77a7d2f01367eee2ee2435",
+      "bytes": 6946729,
+      "etag": "\"b3a6796039fa62890083dd11fa1b39a5\"",
+      "seconds": 578.324922,
+      "bitrate": 96000,
+      "timing_sha256": "93d97a57378f31ed932ebc68b5ad4194283e51219cd40bea231f99a56594097e",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6176470588235294,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=109",
+      "verified_utc": "2026-10-26T15:27:55.664973+00:00"
+    },
+    "50": {
+      "sha256": "521fa09521c1328538236be71cadb5515fa40f85a7f3b52f79733d1ce3a63a9a",
+      "bytes": 6055528,
+      "etag": "\"71c654322bcdb9cd95b394766a54b36b\"",
+      "seconds": 504.058756,
+      "bitrate": 96000,
+      "timing_sha256": "92193241daf87011835c5b6d1a468b52e14f6d0fd24377dec8d47e420986efa6",
+      "timing_bytes": 11010,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6761363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=109",
+      "verified_utc": "2026-10-26T15:27:59.196389+00:00"
+    },
+    "51": {
+      "sha256": "77d64eb875f034679b21b0df982e4a67d0c605e4004d780ed8c45d279786b684",
+      "bytes": 6472136,
+      "etag": "\"22bb746012eab8719852e8887bf11cb9\"",
+      "seconds": 538.7755,
+      "bitrate": 96000,
+      "timing_sha256": "87f120f22c5cef15229c69700780e0c59565f578ea88ee9fe44819e43ba65c63",
+      "timing_bytes": 14180,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.8177966101694916,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=109",
+      "verified_utc": "2026-10-26T15:28:02.317517+00:00"
+    },
+    "52": {
+      "sha256": "d970513bc42c22359a94da73b7f517d86d5ebafe94ff3ced179d5aef56bc5af8",
+      "bytes": 6440158,
+      "etag": "\"2d4452aaf48f2e79fb1df874959ec73c\"",
+      "seconds": 536.111,
+      "bitrate": 96000,
+      "timing_sha256": "f891ff87d47c9fc8c0646cde8330d9451e65b833e465088ac8192ba768d29595",
+      "timing_bytes": 11777,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.7083333333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=109",
+      "verified_utc": "2026-10-26T15:28:06.039254+00:00"
+    },
+    "53": {
+      "sha256": "fdd0d6e0b3c17c74662d676b3b32736e518393f880edbb2016ce622520a64172",
+      "bytes": 6363986,
+      "etag": "\"01286e15e0662589cb80a3a568e830d3\"",
+      "seconds": 529.763256,
+      "bitrate": 96000,
+      "timing_sha256": "a8487e2eb1ca58ea63c92f11fb54e727df6635d2d97763b7291abeefbccbfb9f",
+      "timing_bytes": 14483,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.7564890710382514,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=109",
+      "verified_utc": "2026-10-26T15:28:08.822831+00:00"
+    },
+    "54": {
+      "sha256": "99bf27bda22621b4729ec221bb578116e316499343a8bddbc2c7288a2d32c102",
+      "bytes": 6410694,
+      "etag": "\"f7371071f4b5a9b78de65842907fb66f\"",
+      "seconds": 533.6555,
+      "bitrate": 96000,
+      "timing_sha256": "e4ed182e7b28cafd3274d73afd2517fedc8a1c9d07946189ef2e5527e361adad",
+      "timing_bytes": 13141,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.6342592592592593,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=109",
+      "verified_utc": "2026-10-26T15:28:12.510840+00:00"
+    },
+    "55": {
+      "sha256": "c5ada00a62328b35036adf1e55a240ef6c56831dc7712af50e3a82156611b0cf",
+      "bytes": 9157000,
+      "etag": "\"07f61a9cf47816a86cc4d4893f427e2e\"",
+      "seconds": 762.514256,
+      "bitrate": 96000,
+      "timing_sha256": "a8910329bdf613656c3d6471ec57084ab54e2fe5a0e2e21f6150f57a460123c6",
+      "timing_bytes": 18295,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.724025974025974,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=109",
+      "verified_utc": "2026-10-26T15:28:16.410804+00:00"
+    },
+    "56": {
+      "sha256": "1b9373022d40d94658e55b335e723c5a2d0c0aa927856da6f7f1737543f6a6b4",
+      "bytes": 9399940,
+      "etag": "\"8ce6e36cb85ab67532334796806ed221\"",
+      "seconds": 782.759167,
+      "bitrate": 96000,
+      "timing_sha256": "446b1005444dca23b2c1ec503e64e480eac414a45359d3b2fe6570a32ac9d721",
+      "timing_bytes": 22483,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 1.0,
+        "control": 0.6789473684210526,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=109",
+      "verified_utc": "2026-10-26T15:28:20.391825+00:00"
+    },
+    "57": {
+      "sha256": "aa2d272d4a75183799d3041bab0a3effb9569ddfc5d6a610d6669fe0d688a1cd",
+      "bytes": 10880141,
+      "etag": "\"9a50186ad3a719f6256381d90c732886\"",
+      "seconds": 906.109422,
+      "bitrate": 96000,
+      "timing_sha256": "b02babe3a8f98d36654f6e05784de67c74f7cdae67ce7c4e703ebbdbc375a349",
+      "timing_bytes": 7265,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7857142857142857,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=109",
+      "verified_utc": "2026-10-26T15:28:24.941802+00:00"
+    },
+    "58": {
+      "sha256": "320b5a912c692e558541523f507fa31df941d8b4c276649ef0cedb27a25ed677",
+      "bytes": 8041052,
+      "etag": "\"d1ffa72178c41cf1c29e8f958572077e\"",
+      "seconds": 669.518333,
+      "bitrate": 96000,
+      "timing_sha256": "fb337d7c9b5c6f4b9f98e1f2c78d61ed8219be825c0b2be2bfdef9827ad0b220",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.5714285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=109",
+      "verified_utc": "2026-10-26T15:28:28.983242+00:00"
+    },
+    "59": {
+      "sha256": "475779184045092b2d36b24e2aa95887b41fd32d73df5d2b8346d80dad50323b",
+      "bytes": 8384611,
+      "etag": "\"e32a0688c2735f2564ecdb25c3b37612\"",
+      "seconds": 698.148589,
+      "bitrate": 96000,
+      "timing_sha256": "9f1b1b139ed275ef6af086972a2639dbc0d3dacf33ac6017666c7adc2dd2008c",
+      "timing_bytes": 6008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.717391304347826,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=109",
+      "verified_utc": "2026-10-26T15:28:34.123775+00:00"
+    },
+    "60": {
+      "sha256": "489cbb4f1074e751770be34012e5fd6e36fbb00a18e8cfbc8805f88274951519",
+      "bytes": 6690627,
+      "etag": "\"c4a13b6dcf1d6f1cb0e5af163c202cdc\"",
+      "seconds": 556.982833,
+      "bitrate": 96000,
+      "timing_sha256": "dd246c0ad9c2718b366ee4a1f00a1fd92ec322ff22045eac2eef480b8826f3e8",
+      "timing_bytes": 3185,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.7083333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=109",
+      "verified_utc": "2026-10-26T15:28:37.649584+00:00"
+    },
+    "61": {
+      "sha256": "31d57d0101ab4be188391f5291795a717343c8c178f023b54eae98cc883fa710",
+      "bytes": 3901998,
+      "etag": "\"d13d7e60641bb721b5574800626a85be\"",
+      "seconds": 324.597589,
+      "bitrate": 96000,
+      "timing_sha256": "13dee4ffa948397f7e0bdbc5216963941896b8a24cc7e5874681b8dbd529ea7e",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.7884615384615384,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=109",
+      "verified_utc": "2026-10-26T15:28:40.342811+00:00"
+    },
+    "62": {
+      "sha256": "7f65c4f9e6963cf9442e39aa364128ce5ac1856f9be52680b9e55847129b55d9",
+      "bytes": 3078203,
+      "etag": "\"66578627ba94434bf28de0cabda49398\"",
+      "seconds": 255.947756,
+      "bitrate": 96000,
+      "timing_sha256": "a89c3430472cfec26d0a5cd3cd0f3c4e1b7c8dbef4c1661961f393cc3cd5463e",
+      "timing_bytes": 2729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.675,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=109",
+      "verified_utc": "2026-10-26T15:28:42.781831+00:00"
+    },
+    "63": {
+      "sha256": "2db61d827fe86e7d1a8d508e49589b9fe6ebd8ee4bf2dc3f2d64bcd93c545748",
+      "bytes": 3170679,
+      "etag": "\"da776e3fe4b9515f595e2f3c2922cccc\"",
+      "seconds": 263.653922,
+      "bitrate": 96000,
+      "timing_sha256": "e5107850a0a4a00f4b8b043a425794e8885b3774c59ecb06aec7cabdbd255926",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.775,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=109",
+      "verified_utc": "2026-10-26T15:28:45.422744+00:00"
+    },
+    "64": {
+      "sha256": "7abab7078d1dd4b1a045e23ffdc6a92699ca4f9c0aa84dabe751047ff26c4d37",
+      "bytes": 4134596,
+      "etag": "\"aa5f73e1049adbea956c75623231e6c1\"",
+      "seconds": 343.980422,
+      "bitrate": 96000,
+      "timing_sha256": "f2945e186c7e2b8038c7e764d7d5dbba5c6456e213a1eccf90656c4a24695239",
+      "timing_bytes": 4491,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7205882352941176,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=109",
+      "verified_utc": "2026-10-26T15:28:48.261934+00:00"
+    },
+    "65": {
+      "sha256": "8dae6773a621e596848e09f41e0d14f778db51771f7629fbb7e22ab94ec784ad",
+      "bytes": 4554642,
+      "etag": "\"b0af0cbfc3b710088dbaef9a121ed3f6\"",
+      "seconds": 378.9845,
+      "bitrate": 96000,
+      "timing_sha256": "c6310c286bb1e925eb3a5d787a7a130d3fc4b729c41675f68ff84d1d7d923274",
+      "timing_bytes": 2990,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.8863636363636364,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=109",
+      "verified_utc": "2026-10-26T15:28:51.093558+00:00"
+    },
+    "66": {
+      "sha256": "471db52a0d6706f62703e8c30aab2e7232178bcaeee2f3c90f1808198585e554",
+      "bytes": 4339289,
+      "etag": "\"511badcacfe34b2702c034db1cafb9e0\"",
+      "seconds": 361.038333,
+      "bitrate": 96000,
+      "timing_sha256": "c8fbf55fcd985335bed2475551aec15be69609bcaf40e0af85a493f5ea64e0c3",
+      "timing_bytes": 2986,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.7727272727272727,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=109",
+      "verified_utc": "2026-10-26T15:28:53.959915+00:00"
+    },
+    "67": {
+      "sha256": "355f1fa89c6078a74bb5475d1459117cf630f30383223104468e8d261c1089ac",
+      "bytes": 5358063,
+      "etag": "\"d928e23b9b63238cfde251b230f55406\"",
+      "seconds": 445.936333,
+      "bitrate": 96000,
+      "timing_sha256": "3828ada9dc7c9224efab1b93babda5012ce30c1132b66592866c4c2265c51869",
+      "timing_bytes": 7294,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8017241379310345,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=109",
+      "verified_utc": "2026-10-26T15:28:57.095274+00:00"
+    },
+    "68": {
+      "sha256": "f40cc74e195e7e208972ff5fa158a339cbafbedfd004173c98316964bbe1867c",
+      "bytes": 5764320,
+      "etag": "\"ad6228708e850978037e2834038bee21\"",
+      "seconds": 479.791,
+      "bitrate": 96000,
+      "timing_sha256": "8a4dc71834014a96e057ba5ba37bac412160a0a884cea2a81e0a3e8f04a65203",
+      "timing_bytes": 12280,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.7584313725490196,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=109",
+      "verified_utc": "2026-10-26T15:29:00.332141+00:00"
+    },
+    "69": {
+      "sha256": "9736088346d389c849052ea28a08d3e3417c9867d741028066bcf2e4b7ec23ea",
+      "bytes": 4768429,
+      "etag": "\"4729ff08e8c1256f053ce899b4c5e5d4\"",
+      "seconds": 396.8,
+      "bitrate": 96000,
+      "timing_sha256": "43ddbc59420d08c88204ab05b4b2b64161a5805a2d7703a2dfba1d55baa6008d",
+      "timing_bytes": 12082,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.807843137254902,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=109",
+      "verified_utc": "2026-10-26T15:29:03.907687+00:00"
+    },
+    "70": {
+      "sha256": "c03dbda4dc0a963a8c1bd1025cbc66cd6d441e3749e345a9b648bcbbf62797d5",
+      "bytes": 3988205,
+      "etag": "\"639cd79441fbb69b10bd2dd1998902b6\"",
+      "seconds": 331.781256,
+      "bitrate": 96000,
+      "timing_sha256": "9968cfd14bbd8b556e10046f0b8423a6ad8410070aa0a2fdba43c6ad92051877",
+      "timing_bytes": 10311,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.8023255813953488,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=109",
+      "verified_utc": "2026-10-26T15:29:07.269044+00:00"
+    },
+    "71": {
+      "sha256": "c953047f9e7270cfc231181e0d3619776341dad05fefffde8472594e8795abea",
+      "bytes": 3646517,
+      "etag": "\"62dde3709c07d03457376998a69bbd03\"",
+      "seconds": 303.307756,
+      "bitrate": 96000,
+      "timing_sha256": "f07adf35cec03d37992d7ea642ad619137e35fc60920ec754fcd928917b241b5",
+      "timing_bytes": 6829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=109",
+      "verified_utc": "2026-10-26T15:29:10.433732+00:00"
+    },
+    "72": {
+      "sha256": "68afa4864dde24f5a1036ee084d4f6fe8380074035cf82bb1c1081ded3d7edbd",
+      "bytes": 4245874,
+      "etag": "\"c1e2cd72c41b2cf5437a298cd72eef8e\"",
+      "seconds": 353.253922,
+      "bitrate": 96000,
+      "timing_sha256": "dbeab4b63164b3b8e17d4d7565e0e0626476d5531fc0429f8874b5ac50171358",
+      "timing_bytes": 7095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6851851851851852,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=109",
+      "verified_utc": "2026-10-26T15:29:13.782582+00:00"
+    },
+    "73": {
+      "sha256": "d2af84a1e5131a17b38a19bda046dd127626afaaf7a89d7e3a74290633096a2e",
+      "bytes": 3304843,
+      "etag": "\"31bd2fc85bc6ecc4b4b0e323724d3074\"",
+      "seconds": 274.834256,
+      "bitrate": 96000,
+      "timing_sha256": "f8e5298869dd85885b40f0fe52fd84e0fcfbcda232d964f7212c0629ec2d025e",
+      "timing_bytes": 4764,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.7763157894736842,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=109",
+      "verified_utc": "2026-10-26T15:29:16.530069+00:00"
+    },
+    "74": {
+      "sha256": "0aa1c46292445de9cd97a6a9c7db26ff52b57618c94c1cd9a850c424ccb65b37",
+      "bytes": 4992251,
+      "etag": "\"ad66cc42ba2675d9dd022b68b0a6983c\"",
+      "seconds": 415.451422,
+      "bitrate": 96000,
+      "timing_sha256": "e214b928051454c3d1920c4b60e04d0c2ef38f8ddb3028e5e98ec87829e7f78b",
+      "timing_bytes": 12741,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.8227272727272728,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=109",
+      "verified_utc": "2026-10-26T15:29:19.286323+00:00"
+    },
+    "75": {
+      "sha256": "564c4f2fe2e21f60652a5c3cd604a2b6b5ac8c1b29e3b2d392045b301bd71bed",
+      "bytes": 3067859,
+      "etag": "\"ebb0f06e7561462e0a24a929198d5f37\"",
+      "seconds": 255.085756,
+      "bitrate": 96000,
+      "timing_sha256": "b4df905085d9d1660dc68c34e3bbd86a4c950d3ad5e56786bd2e429a80490637",
+      "timing_bytes": 9286,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.858974358974359,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=109",
+      "verified_utc": "2026-10-26T15:29:21.330052+00:00"
+    },
+    "76": {
+      "sha256": "f617667c03438caef773a4c3038b6e5b4395c8191242cc468fca14877ed0db6a",
+      "bytes": 4736768,
+      "etag": "\"6dee447f3466d93c87d2386a84d53024\"",
+      "seconds": 394.161667,
+      "bitrate": 96000,
+      "timing_sha256": "f4baea099474dcf3a9a5d318db6371c3ccaa2aafa53e5c1591b7f50871c0a9a3",
+      "timing_bytes": 7442,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.775,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=109",
+      "verified_utc": "2026-10-26T15:29:24.218378+00:00"
+    },
+    "77": {
+      "sha256": "5f6003913a9bc68c64cfef5324c926c166f73143e0daf61af5fe01fa36947840",
+      "bytes": 4203873,
+      "etag": "\"fc241e9d46063bee6f0e3abe161aa46b\"",
+      "seconds": 349.7535,
+      "bitrate": 96000,
+      "timing_sha256": "dc0655f96c0352c0cb32b286fee88798b1e6934b60f4cc2ae1c4fb6f17d1cb05",
+      "timing_bytes": 11576,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.7755102040816326,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=109",
+      "verified_utc": "2026-10-26T15:29:26.916152+00:00"
+    },
+    "78": {
+      "sha256": "a9696923317d340a86f40b9eacac618485beb275b322de223ba7c1ed25b7e5bf",
+      "bytes": 3714230,
+      "etag": "\"c9b3238208cf658ad0e01685d1cc78b6\"",
+      "seconds": 308.950167,
+      "bitrate": 96000,
+      "timing_sha256": "0b3bc5053eb325d2352e3aacdaf2d61b41578c5157dd4d0548c4fab42cfd016c",
+      "timing_bytes": 9376,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.8012820512820513,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=109",
+      "verified_utc": "2026-10-26T15:29:29.313498+00:00"
+    },
+    "79": {
+      "sha256": "77867c3d59bf29d8325f1cdde48bf25ea97ff434950ddd582f6e4fb5046c8c38",
+      "bytes": 3458441,
+      "etag": "\"5563ab2e01a4e003d24191d7f52cc967\"",
+      "seconds": 287.634256,
+      "bitrate": 96000,
+      "timing_sha256": "a49f5487c13faebdbcd97e6115513e87cc2c2a0c3c309739552a5e2dddd23922",
+      "timing_bytes": 10593,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.8333333333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=109",
+      "verified_utc": "2026-10-26T15:29:31.750923+00:00"
+    },
+    "80": {
+      "sha256": "3c753c66f934bb3bae1c0e3706ecd2b11bad6c66e472a00129ec25d53b72c928",
+      "bytes": 2935571,
+      "etag": "\"aec6a6e0ffbd1fdf3980a718bd1adf39\"",
+      "seconds": 244.062089,
+      "bitrate": 96000,
+      "timing_sha256": "039b17bb8c9094ecd685fdf74fe2e9fe1655da0488353d362c7250a9ce51a32e",
+      "timing_bytes": 9586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.8106707317073171,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=109",
+      "verified_utc": "2026-10-26T15:29:33.955282+00:00"
+    },
+    "81": {
+      "sha256": "6f82ef718c60733ee5d0500e5ba4bf956b615e4f5f918615720308f6cd8f2621",
+      "bytes": 2227446,
+      "etag": "\"d0c491d768fd9653b6bd215dda360be8\"",
+      "seconds": 185.051422,
+      "bitrate": 96000,
+      "timing_sha256": "95c137a669ec2e7c029a9f1ea9d9f4b5f6abaddd375feee286f9cefe38e88ead",
+      "timing_bytes": 6671,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7410714285714286,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=109",
+      "verified_utc": "2026-10-26T15:29:35.740859+00:00"
+    },
+    "82": {
+      "sha256": "a847345bc1638151eeb770d999148e0368e7ee4c5dd45627702cad5dd91b729b",
+      "bytes": 1692355,
+      "etag": "\"38e1a8714dbb6a610118ebb7692d288f\"",
+      "seconds": 140.460422,
+      "bitrate": 96000,
+      "timing_sha256": "1d3bf0d96be1ab4ee7c11f69e4c577848058ebb65a466a3d3f33f2546605f5ba",
+      "timing_bytes": 4467,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.7777777777777778,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=109",
+      "verified_utc": "2026-10-26T15:29:37.414741+00:00"
+    },
+    "83": {
+      "sha256": "e88dd09ab3def271f223e8fbd05548ca6b616c87b74f35ddec1f963f10524e40",
+      "bytes": 3776616,
+      "etag": "\"aa83f948939fa65a06bf636d1bd713ca\"",
+      "seconds": 314.148589,
+      "bitrate": 96000,
+      "timing_sha256": "2b21c799334ff9c8ed167d152a400df67ae136616cd676205119fa217bba7bf3",
+      "timing_bytes": 8287,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.7142857142857143,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=109",
+      "verified_utc": "2026-10-26T15:29:39.544893+00:00"
+    },
+    "84": {
+      "sha256": "addeb53edc29823a842bc6b26e741c9fbfe1156b2797e908fe183fcc9afe9f69",
+      "bytes": 1998616,
+      "etag": "\"1b289997b0aebd971cb13b59adfdcd7e\"",
+      "seconds": 165.982089,
+      "bitrate": 96000,
+      "timing_sha256": "296b1f0a194735571bff2878189a366ba32a06895543678e1044877d117c4851",
+      "timing_bytes": 5767,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.8541666666666667,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=109",
+      "verified_utc": "2026-10-26T15:29:41.451929+00:00"
+    },
+    "85": {
+      "sha256": "48fbb468f4e1f8d532532da7a4f2fc203dfb957425dcd949b73e5fefd8edfffe",
+      "bytes": 2159736,
+      "etag": "\"47bea6dbbeee8c70875eae4fade3c533\"",
+      "seconds": 179.409,
+      "bitrate": 96000,
+      "timing_sha256": "d299149d76533561898cff6fdee7d15767a57d4cf68ae82eb2de9cd98de83468",
+      "timing_bytes": 5175,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.7726190476190476,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=109",
+      "verified_utc": "2026-10-26T15:29:43.310752+00:00"
+    },
+    "86": {
+      "sha256": "f754b9f28da9495592cdfa89b1797668382a5cc90f1c463e584d9d301525c790",
+      "bytes": 1190488,
+      "etag": "\"7d36f01f06352111fa50788e3cd024e2\"",
+      "seconds": 98.638333,
+      "bitrate": 96000,
+      "timing_sha256": "d6284914419ae6cba55967b32724aaa6d6bce1f48f8013fc8e2a0da4a638fe68",
+      "timing_bytes": 3851,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.8270833333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=109",
+      "verified_utc": "2026-10-26T15:29:44.846051+00:00"
+    },
+    "87": {
+      "sha256": "1f7ab2eda095ba7f45ece4dfcfc7c7195677b7b82d94c720e9db0d21831a2a09",
+      "bytes": 1327787,
+      "etag": "\"78bff5cca4870ba141ad8664ec417c3b\"",
+      "seconds": 110.08,
+      "bitrate": 96000,
+      "timing_sha256": "e8c697a9afdad36e9510c5808202e7305d2e20ae9474a7d1e4ed17fc89a5e68e",
+      "timing_bytes": 4233,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8986928104575163,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=109",
+      "verified_utc": "2026-10-26T15:29:46.731928+00:00"
+    },
+    "88": {
+      "sha256": "5e46ed810bb7376e912e2b400b0d7c5e993e56483e57415cf2404fe81cf1ae1e",
+      "bytes": 1704896,
+      "etag": "\"d7b245a83bfa3b537af1929bbf4838f6\"",
+      "seconds": 141.505333,
+      "bitrate": 96000,
+      "timing_sha256": "a0bdb73b114301dd6ac0110b6fe3bdd4403340e2080d7cad5e8521a8a9021aa4",
+      "timing_bytes": 5958,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.7870833333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=109",
+      "verified_utc": "2026-10-26T15:29:48.632892+00:00"
+    },
+    "89": {
+      "sha256": "84c34c674799f6e298d68974b9aff5170c7cd20d02b489ef9f474c5afaf48a23",
+      "bytes": 2596084,
+      "etag": "\"6df7c36ad898857404607e97ea946a5f\"",
+      "seconds": 215.771422,
+      "bitrate": 96000,
+      "timing_sha256": "933bce954613e444f9df145359caefe2e8bb720bdec48939d1358852d7b72cd5",
+      "timing_bytes": 7045,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8411330049261083,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=109",
+      "verified_utc": "2026-10-26T15:29:50.819776+00:00"
+    },
+    "90": {
+      "sha256": "1a1ab2d82df3bb07e21c49cc4cbf21efbd5a165509aad3dd76a65eba25206dfd",
+      "bytes": 1429666,
+      "etag": "\"4c2992f6f8f2f67646a2b9d763a1dda1\"",
+      "seconds": 118.569833,
+      "bitrate": 96000,
+      "timing_sha256": "9d181a782e9134a55ffa6d5de672392942451df00b6fb34c2b1178b1559cc765",
+      "timing_bytes": 4549,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.8384502923976608,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=109",
+      "verified_utc": "2026-10-26T15:29:52.555511+00:00"
+    },
+    "91": {
+      "sha256": "8e86eb03c760c399fb2771126e0c07dcbce6e80e8fa73fae54c13d8881de4b2a",
+      "bytes": 1048801,
+      "etag": "\"1def09ea075b8eda5a861b30dd9a1f24\"",
+      "seconds": 86.831,
+      "bitrate": 96000,
+      "timing_sha256": "4bb22dadf643478ede004dde596e6227d881f1bcb4de7cd52df0f8465d9d8699",
+      "timing_bytes": 3458,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.853021978021978,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=109",
+      "verified_utc": "2026-10-26T15:29:54.164087+00:00"
+    },
+    "92": {
+      "sha256": "aee2aa83fe0e0c7aab9b6b840cb40c5438918c6862572b79187ad57f9e790f64",
+      "bytes": 1402393,
+      "etag": "\"c705385bf6caea4d617b5e96aa0bf12d\"",
+      "seconds": 116.297167,
+      "bitrate": 96000,
+      "timing_sha256": "cf426d7978f6826818eef57aa4d2f5a3ecd39e61ca58643335c162da7b5bc663",
+      "timing_bytes": 4709,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.8585526315789473,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=109",
+      "verified_utc": "2026-10-26T15:29:56.026245+00:00"
+    },
+    "93": {
+      "sha256": "2cbd8846c12ce32a3d5056a438a3378cf996bbff54b0fa20a9c475a01b5fde86",
+      "bytes": 854448,
+      "etag": "\"b548b07a44d0015182748d42c8908858\"",
+      "seconds": 70.635089,
+      "bitrate": 96000,
+      "timing_sha256": "0a1031c557732596e9a2eb67fea8454b23ba9dc1cefcf9bddc1ec75b3b56d8f0",
+      "timing_bytes": 2496,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8472222222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=109",
+      "verified_utc": "2026-10-26T15:29:57.413577+00:00"
+    },
+    "94": {
+      "sha256": "71c952c5aa12e712902ac290a1b408dd08521abf700362ed9f8d6185476ef9cc",
+      "bytes": 584867,
+      "etag": "\"5650ba8a72394f9fdae8102c0eac7699\"",
+      "seconds": 48.169833,
+      "bitrate": 96000,
+      "timing_sha256": "c2c746ac3856e511295550201a5c1cb0a31c04cd38ff8daf30e9a0ef1c0a5827",
+      "timing_bytes": 1695,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7440476190476191,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=109",
+      "verified_utc": "2026-10-26T15:29:58.744699+00:00"
+    },
+    "95": {
+      "sha256": "769f3b32bb02d12bebfd8e03f3f4dfbc78885f110186a129c8c51629aa3cdd91",
+      "bytes": 837206,
+      "etag": "\"320f5ca9558ac49bbdb18c3ed71f330a\"",
+      "seconds": 69.198333,
+      "bitrate": 96000,
+      "timing_sha256": "a54640dfed060597cc11b0a2406c8e276b9d2cdf23a356dacdcbb321509f1b1f",
+      "timing_bytes": 1793,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6785714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=109",
+      "verified_utc": "2026-10-26T15:30:00.131777+00:00"
+    },
+    "96": {
+      "sha256": "b4941ba30a6ca113d53cc90c06447b6b8debbc2a60e2082cbb40465fd8517264",
+      "bytes": 1305845,
+      "etag": "\"430d4f133a9f1c5062cf09ec3b598a68\"",
+      "seconds": 108.251422,
+      "bitrate": 96000,
+      "timing_sha256": "ad8bbef66756f25bbd3d37eb780824c3b28741de6b0c45aeff76783eace17eb3",
+      "timing_bytes": 4261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8423202614379085,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=109",
+      "verified_utc": "2026-10-26T15:30:01.925318+00:00"
+    },
+    "97": {
+      "sha256": "bdcda80a2fa12441b66a39275137da66c9cfee4852cfdec12e7b937f3da7420f",
+      "bytes": 603046,
+      "etag": "\"d63b8b0561dd844be188c0c3354126c3\"",
+      "seconds": 49.684922,
+      "bitrate": 96000,
+      "timing_sha256": "d5c4a6c2326b4c1e397af8a42244a5b41a06b1b4284413414c621225d933c823",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=109",
+      "verified_utc": "2026-10-26T15:30:03.423596+00:00"
+    },
+    "98": {
+      "sha256": "81b6c553d7eb87455d61a4e887f6291349426867b066af393e482939c31e5b94",
+      "bytes": 1725897,
+      "etag": "\"9a4c74e637d372ce769747fed78b375f\"",
+      "seconds": 143.2555,
+      "bitrate": 96000,
+      "timing_sha256": "e9362246a8929315240b7c375715bbd6340fcf4d38a417b232f64e63e2833b19",
+      "timing_bytes": 1972,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8571428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=109",
+      "verified_utc": "2026-10-26T15:30:05.201796+00:00"
+    },
+    "99": {
+      "sha256": "08f7b01b5325b1c3e9f541a1f898f6e1a978bf3c65255f045bf2c45fd77a7de5",
+      "bytes": 786116,
+      "etag": "\"1e1771b078d28cd0e3f772c0abb6c1ba\"",
+      "seconds": 64.940422,
+      "bitrate": 96000,
+      "timing_sha256": "fc90ab2dad03213b4edf4507e9790eff0229c6fbd6aba78c2fec1be934eeabe2",
+      "timing_bytes": 1833,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.9642857142857143,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=109",
+      "verified_utc": "2026-10-26T15:30:06.817199+00:00"
+    },
+    "100": {
+      "sha256": "ba8a11613da6f4d1f55a01ba30db4e2fec8cf84e416d36c2f84b41b0f7ecb0a5",
+      "bytes": 899277,
+      "etag": "\"b97d56010c6767e74f019cd26385a97b\"",
+      "seconds": 74.370589,
+      "bitrate": 96000,
+      "timing_sha256": "f5c53da2dd6bdafe5d038cab2d10b45fa923146ed0a232eb9b1a757705739295",
+      "timing_bytes": 2415,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=109",
+      "verified_utc": "2026-10-26T15:30:08.233086+00:00"
+    },
+    "101": {
+      "sha256": "cf627e3dab24b792641362ad2f6439afa9109b844c262711ea5177f01c42440d",
+      "bytes": 834076,
+      "etag": "\"ccdb9d49adef53cf69044dd67613c061\"",
+      "seconds": 68.937167,
+      "bitrate": 96000,
+      "timing_sha256": "2b317770ca27c98f1983eb4a667e9b6d4365645cbea969fabedb4443e97d36b4",
+      "timing_bytes": 2526,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8138888888888889,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=109",
+      "verified_utc": "2026-10-26T15:30:09.765487+00:00"
+    },
+    "102": {
+      "sha256": "1fcc2c69948af7c16ec3b73aef56592a6993f13abc47ca66e51fb06178cb1c6f",
+      "bytes": 747246,
+      "etag": "\"c0b4b9bed42d1e37d89a87ea74bac988\"",
+      "seconds": 61.701256,
+      "bitrate": 96000,
+      "timing_sha256": "cc7630023dd914844782ca219f623a68a0359802a89d6005b271aa615153b875",
+      "timing_bytes": 1799,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8214285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=109",
+      "verified_utc": "2026-10-26T15:30:11.228432+00:00"
+    },
+    "103": {
+      "sha256": "45b4dc27331c8405d4710b931e34f4248b078b4c99e1eef8aff438d820508348",
+      "bytes": 364182,
+      "etag": "\"932c15659a444b8e856083b80a09ad29\"",
+      "seconds": 29.779589,
+      "bitrate": 96000,
+      "timing_sha256": "21055046d2c14a4b9160accec3a18ca764ca1787f39c8f179899387bcc0ecdfc",
+      "timing_bytes": 668,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=109",
+      "verified_utc": "2026-10-26T15:30:12.738210+00:00"
+    },
+    "104": {
+      "sha256": "86766ed66cc0775e89d2d570bf1e2202271cd69413ad05759af08d7333ed687f",
+      "bytes": 726869,
+      "etag": "\"0eee76d7a4da9074df7b58cab386fa1d\"",
+      "seconds": 60.003256,
+      "bitrate": 96000,
+      "timing_sha256": "fdbeb3f38363c9f443b499bdee224a94cc112f9437f20e65c7344e4fd2d9c8a3",
+      "timing_bytes": 2035,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=109",
+      "verified_utc": "2026-10-26T15:30:14.401201+00:00"
+    },
+    "105": {
+      "sha256": "e07506b2c6679370a2ebc81ee9fd4f97ad175abbe6c9bef3fa2f2653d2f76e03",
+      "bytes": 600851,
+      "etag": "\"e49d083b04d904c6a4617d62b5dbf0d7\"",
+      "seconds": 49.502089,
+      "bitrate": 96000,
+      "timing_sha256": "83448fa7c42081e9a06479fd314513dbe8fd45bce12208b3d0046a4b4b39f694",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=109",
+      "verified_utc": "2026-10-26T15:30:15.801833+00:00"
+    },
+    "106": {
+      "sha256": "2c1530b05621e87dffe060b5b553ada486a1687ace2d13b971a2b255af2e2a6f",
+      "bytes": 555398,
+      "etag": "\"b6f187d2c7bbd7ef75252e4fcc9c4a2a\"",
+      "seconds": 45.714256,
+      "bitrate": 96000,
+      "timing_sha256": "0f5dc4602c9eea60f617865b164619da843bac0190ab53ca2c6b503c4ba19c2f",
+      "timing_bytes": 921,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.8333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=109",
+      "verified_utc": "2026-10-26T15:30:17.097931+00:00"
+    },
+    "107": {
+      "sha256": "6aa6fc4cc5a46165ced207c09a1c2d22407f6ffc950880b6cccf16f2a8ed0d57",
+      "bytes": 708373,
+      "etag": "\"1643a1935f707d1854d08c6f84e193d5\"",
+      "seconds": 58.462089,
+      "bitrate": 96000,
+      "timing_sha256": "95e6a80cf71c6e28a59d75d406d2b63dfbbd82f07cb8196740fbe0593f1a1a2d",
+      "timing_bytes": 1630,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.55,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=109",
+      "verified_utc": "2026-10-26T15:30:19.062792+00:00"
+    },
+    "108": {
+      "sha256": "8d8d1a68498b295e0f96ece66a355bc4b45e358cf00f0aed65bcee3325183f3f",
+      "bytes": 322331,
+      "etag": "\"7e8217aca00a2cba19bc86c231ca152c\"",
+      "seconds": 26.279167,
+      "bitrate": 96000,
+      "timing_sha256": "5c194baad1f3e73361f931b38edffa57fb464432162489b300c654a45b61c857",
+      "timing_bytes": 657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=109",
+      "verified_utc": "2026-10-26T15:30:20.728801+00:00"
+    },
+    "109": {
+      "sha256": "9dbcd99476ee059108c2cc84a7459645b6ea2a22a559706e15158726e9794fb4",
+      "bytes": 685178,
+      "etag": "\"03e7753cda58a0e6fd03e705ac448ba7\"",
+      "seconds": 56.529,
+      "bitrate": 96000,
+      "timing_sha256": "5d5361664d8c478032408d2432cc6e49354251ec92ac800d988b8230ed7591f6",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.6375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=109",
+      "verified_utc": "2026-10-26T15:30:22.660197+00:00"
+    },
+    "110": {
+      "sha256": "f8552b3a1769710df4499c0b9cae1ead8e4eb54993a1d7a5557e80a102d2b6c0",
+      "bytes": 430011,
+      "etag": "\"628f8fbb7d8e96d655b1a56f7303baa5\"",
+      "seconds": 35.265333,
+      "bitrate": 96000,
+      "timing_sha256": "2e833f5ee94a728e2149e6b9774993fe079b90137b7e4e2fcb9bf22c2d0d0f5e",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=109",
+      "verified_utc": "2026-10-26T15:30:24.144478+00:00"
+    },
+    "111": {
+      "sha256": "7cd9d810186f343e3a8b36aea5e0ffda72543645917b20819eee256dbc6c7d86",
+      "bytes": 509319,
+      "etag": "\"eff7880c104ddd1ef8236a66d49628c3\"",
+      "seconds": 41.874256,
+      "bitrate": 96000,
+      "timing_sha256": "b53b2bee4042d46caeb31888d8f2df2cf6a791177cfb8828c4f5bc73e952e187",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=109",
+      "verified_utc": "2026-10-26T15:30:25.620779+00:00"
+    },
+    "112": {
+      "sha256": "322db825a6051bd31d8cc11b76e84098f8baf867556fac7bbe85e1db9406add6",
+      "bytes": 300550,
+      "etag": "\"28765d547bc89fe93bcecc197de1fab2\"",
+      "seconds": 24.476756,
+      "bitrate": 96000,
+      "timing_sha256": "5836a9d5ff9fc528704a49968bf5a142edc779e0bf2a773c75d425e76069b64e",
+      "timing_bytes": 875,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.8333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=109",
+      "verified_utc": "2026-10-26T15:30:27.149835+00:00"
+    },
+    "113": {
+      "sha256": "1a9f0c1fea95812acbf156298609f8661ded7e9458965f9e7b239719c070c72f",
+      "bytes": 430325,
+      "etag": "\"a5835cc0c6482da9651bcc3070f6a7d8\"",
+      "seconds": 35.291422,
+      "bitrate": 96000,
+      "timing_sha256": "d20f7028cee126e6bfde770c48c3155302730aa63b18452dfca43dd71f723521",
+      "timing_bytes": 1142,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=109",
+      "verified_utc": "2026-10-26T15:30:28.767759+00:00"
+    },
+    "114": {
+      "sha256": "0663471dc4e1ed64db09f6d35c84700db3ab17e8cfaafbac7efb9ad144601f9b",
+      "bytes": 634078,
+      "etag": "\"0ac7bc228612acd0595443f1aba7b3d1\"",
+      "seconds": 52.271,
+      "bitrate": 96000,
+      "timing_sha256": "17b2a3909e4435e3d58aabb223d617c4c8bb159c349353648ebfe394cc4cfb7f",
+      "timing_bytes": 1418,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.55,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=109",
+      "verified_utc": "2026-10-26T15:30:30.391156+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 59,
+    "id": "mp3quran.59",
+    "name": "Abdullah Al-Mattrod",
+    "moshaf_id": 59,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/",
+    "timing_id": 59,
+    "folder": "mp3quran-59"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "66f92d77c0519303069c4162620dbed240e311824e09b39c3698f5a3f7ac7ccf",
+      "bytes": 808487,
+      "etag": "\"3b26311b9c4290871317b82e02a7f598\"",
+      "seconds": 50.102813,
+      "bitrate": 128000,
+      "timing_sha256": "bdd56e3c55be828571fd66fbf20ebe08034e4f9dcfcf0881c24714e3cc7e8f3d",
+      "timing_bytes": 1598,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.5,
+        "control": 0.16666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=59",
+      "verified_utc": "2026-10-26T16:32:43.900647+00:00"
+    },
+    "2": {
+      "sha256": "ccde8db79de05ec483c0efec1587ed32e339bde246d2b9fa4fb09029a0948212",
+      "bytes": 134139139,
+      "etag": "\"fa7d172e6541041532ad72c1709426c5\"",
+      "seconds": 8383.268567,
+      "bitrate": 128000,
+      "timing_sha256": "9160331e6dc47f7c15f8131cfb029f763dc5e8fb78f792b68f1dd9f538cf87ec",
+      "timing_bytes": 72074,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.1993451939708426,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=59",
+      "verified_utc": "2026-10-26T16:33:09.208617+00:00"
+    },
+    "3": {
+      "sha256": "27a1d19047b12304bf857c8f37fc1cf579a2023429fb2d3f1dd8894ecc7c260b",
+      "bytes": 74671486,
+      "etag": "\"7afc5eeacd506c80cefa4c264489172f\"",
+      "seconds": 4666.540378,
+      "bitrate": 128000,
+      "timing_sha256": "dcd4815ae41c5a35bcb498e425c6891562bce9cde1645f3122016afac150106d",
+      "timing_bytes": 50225,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9949748743718593,
+        "control": 0.24623115577889448,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=59",
+      "verified_utc": "2026-10-26T16:33:25.319952+00:00"
+    },
+    "4": {
+      "sha256": "c89e6f4ebae950c23e8028ee8c37a1a3189656a4a0083de1a47a14abbd858b9b",
+      "bytes": 65204962,
+      "etag": "\"0c8fbeb5cf2fd65dc6ceea12de87128e\"",
+      "seconds": 5433.208167,
+      "bitrate": 96000,
+      "timing_sha256": "55f57112022ee4d1cad78ce997454b58faa10b17b03152abaa1dd2bb8906352f",
+      "timing_bytes": 44363,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9828571428571429,
+        "control": 0.2985714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=59",
+      "verified_utc": "2026-10-26T16:33:35.585752+00:00"
+    },
+    "5": {
+      "sha256": "d0432f26e78c94909bfc28df18eea566762e484ec4076ef1f315916fb2f2a58b",
+      "bytes": 62910117,
+      "etag": "\"a736b32010a586b0b38f7bd89e3e1f99\"",
+      "seconds": 3931.454689,
+      "bitrate": 128000,
+      "timing_sha256": "36dfe26df953b286055f3d7d62affb407f9475bb7ce2aafdd166dcc7a78ff2c2",
+      "timing_bytes": 30292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9915966386554622,
+        "control": 0.07983193277310924,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=59",
+      "verified_utc": "2026-10-26T16:33:45.420114+00:00"
+    },
+    "6": {
+      "sha256": "cf144f5f4548587d777c6d49cefebf4a1e57365fc07c36731f27e3804ed9e3b7",
+      "bytes": 52691240,
+      "etag": "\"ce3a63c576a3595890fde1a8e871135d\"",
+      "seconds": 4390.4,
+      "bitrate": 96000,
+      "timing_sha256": "88834f3ea2b53e3eafe2ab64876b95562037bf64bb17df006623d51e460b065c",
+      "timing_bytes": 41508,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9939024390243902,
+        "control": 0.28658536585365857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=59",
+      "verified_utc": "2026-10-26T16:33:53.316310+00:00"
+    },
+    "7": {
+      "sha256": "a1b6fbf2a8aff15ae1fb88f778d024c11312e45cf9b78c64ecf4fda9cd1e362e",
+      "bytes": 74330013,
+      "etag": "\"8fbfbfe44cbe012014d39cf2c30aebc7\"",
+      "seconds": 4645.198313,
+      "bitrate": 128000,
+      "timing_sha256": "aad81f38c64ee848715c836b231761c1e2ec088bb9494f4bf6cf0aaf3d914425",
+      "timing_bytes": 51416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 1.0,
+        "control": 0.16463414634146342,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=59",
+      "verified_utc": "2026-10-26T16:34:04.640052+00:00"
+    },
+    "8": {
+      "sha256": "36bd8f729845eb7130e4a6f45f8d4d7a4312a5621ee69faa767fe03bfce7f327",
+      "bytes": 19802683,
+      "etag": "\"588b7064e5bbe754840caf041cf3a5c6\"",
+      "seconds": 1649.684922,
+      "bitrate": 96000,
+      "timing_sha256": "4f4f520384516a6b4c7cbfe4e2242e70344db30f45819bee415911cb878c0509",
+      "timing_bytes": 19048,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.24324324324324326,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=59",
+      "verified_utc": "2026-10-26T16:34:08.100235+00:00"
+    },
+    "9": {
+      "sha256": "2b4f64765a528504528235e472c08bad2120c514f927f73643552586d1563b3a",
+      "bytes": 42765546,
+      "etag": "\"7c19217f170ed00057b040a09d57c614\"",
+      "seconds": 3563.258756,
+      "bitrate": 96000,
+      "timing_sha256": "0bd4d171059c4a31dfde0f8477ae33bfe7d255db7e244d8184ae4a75710c4afc",
+      "timing_bytes": 32563,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.2265625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=59",
+      "verified_utc": "2026-10-26T16:34:14.560437+00:00"
+    },
+    "10": {
+      "sha256": "25c7a328a692db951776f78b24191a05f817c77bbe906870c83e7e5768b99918",
+      "bytes": 29040599,
+      "etag": "\"9ae9bd1835f57307aca8eb9fbcbb68c5\"",
+      "seconds": 2419.5135,
+      "bitrate": 96000,
+      "timing_sha256": "64e9ffb609099f87be50d30d7edd94c593d4a8cf3abdeac8abff2a52edf3fbe6",
+      "timing_bytes": 27262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.2986111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=59",
+      "verified_utc": "2026-10-26T16:34:19.121190+00:00"
+    },
+    "11": {
+      "sha256": "e00bf6bf5ce86755797a8ea6c5a11b4d30a0b22d2a991171766be651e0dd36d6",
+      "bytes": 31862449,
+      "etag": "\"0e7edff9b3ca9cb366d37ef8a6c1ceb1\"",
+      "seconds": 2654.667756,
+      "bitrate": 96000,
+      "timing_sha256": "807cacea47972f72734dfb37b54b7ac49ab1420033bda05d18a3dae85810a080",
+      "timing_bytes": 30712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9836065573770492,
+        "control": 0.29918032786885246,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=59",
+      "verified_utc": "2026-10-26T16:34:24.042419+00:00"
+    },
+    "12": {
+      "sha256": "ca5404472b4ecf1825e9ce8ee6c7657c3ecf03158b5f927bc344c23e26331acb",
+      "bytes": 32327097,
+      "etag": "\"34a5333f342096931ba3f6b8c6da304a\"",
+      "seconds": 2020.022813,
+      "bitrate": 128000,
+      "timing_sha256": "02deb4d16ba5c89b5693972a92c81956dae848b59230279b0c3b8953ce94807c",
+      "timing_bytes": 27781,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.7363636363636363,
+        "control": 0.031818181818181815,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=59",
+      "verified_utc": "2026-10-26T16:34:29.342790+00:00"
+    },
+    "13": {
+      "sha256": "8361111c412dbf37faebef176becca883d2f8151529aa974f6e633fd1d686f7e",
+      "bytes": 14553072,
+      "etag": "\"dd59f2439baecff09a85aed2b30d3a06\"",
+      "seconds": 909.139567,
+      "bitrate": 128000,
+      "timing_sha256": "16bb6f25faaa625b98a54ed9162d574dc16dbe4f6d3c9ea6a280cd35191a617f",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.35714285714285715,
+        "control": 0.011904761904761904,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=59",
+      "verified_utc": "2026-10-26T16:34:32.222815+00:00"
+    },
+    "14": {
+      "sha256": "ab0f5a5170037cbdf8462b4073260ffd6559b0d29cea616e620833fa317554af",
+      "bytes": 15685741,
+      "etag": "\"2d409c080883f5b038a44a322fe73ded\"",
+      "seconds": 979.931378,
+      "bitrate": 128000,
+      "timing_sha256": "4e52e69910605973fd0cd2e2d6d949db6695638a01605855cf6b18c82f1d1887",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.6470588235294118,
+        "control": 0.029411764705882353,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=59",
+      "verified_utc": "2026-10-26T16:34:35.211315+00:00"
+    },
+    "15": {
+      "sha256": "7754f9ed2938909c3c9f007f6c29f69418c398083a2ddd837944b9ba40dad05a",
+      "bytes": 12097144,
+      "etag": "\"8ad1f356aab376eeb3ee49e54e495a9d\"",
+      "seconds": 755.644067,
+      "bitrate": 128000,
+      "timing_sha256": "3090531a5071d3377938881a06a9a325e6b946306b59d20a1ffc10e9213566cc",
+      "timing_bytes": 23995,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.4489795918367347,
+        "control": 0.051230801598990114,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=59",
+      "verified_utc": "2026-10-26T16:34:37.738495+00:00"
+    },
+    "16": {
+      "sha256": "c3bcd52fc01c70d7bfaee930d46382a6756e1646b6cd53ef7e0977bdc9771b6f",
+      "bytes": 38919674,
+      "etag": "\"e673a5ad0428c631b3d00918f7c2b36a\"",
+      "seconds": 2432.052189,
+      "bitrate": 128000,
+      "timing_sha256": "4184b3572f03b5099b3d7ba1c9660b92e041815efd86ee764eae53d856db1898",
+      "timing_bytes": 31850,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9921259842519685,
+        "control": 0.3641732283464567,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=59",
+      "verified_utc": "2026-10-26T16:34:44.200177+00:00"
+    },
+    "17": {
+      "sha256": "6195dc4ed997100fa7e710c9a4901dfc4986876d5159d787df07aeb54429e541",
+      "bytes": 31467462,
+      "etag": "\"64e22fae22953751a46eb92a47ebe1d0\"",
+      "seconds": 1966.288938,
+      "bitrate": 128000,
+      "timing_sha256": "3dfbd67d000a11c4e3e57ed2cd6d1992733e2b18e1250bc70197b8fa736bade2",
+      "timing_bytes": 27964,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9545454545454546,
+        "control": 0.39545454545454545,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=59",
+      "verified_utc": "2026-10-26T16:34:49.776699+00:00"
+    },
+    "18": {
+      "sha256": "659d94691ab99964bdc303b9e3abe00aae0aa23526f21e5ae5e605a44bd4ed6a",
+      "bytes": 30005023,
+      "etag": "\"43b03357980f6aef536194f35b1f74a3\"",
+      "seconds": 1874.8865,
+      "bitrate": 128000,
+      "timing_sha256": "51ce0fdf165eaaf5ed0147cdc66c940fc59b00091d250e467c645a5c76d7e413",
+      "timing_bytes": 27547,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9357798165137615,
+        "control": 0.21788990825688076,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=59",
+      "verified_utc": "2026-10-26T16:34:54.874349+00:00"
+    },
+    "19": {
+      "sha256": "f40610ab0aaef88ea07f714facb1f6a4cf85c3088e0a6b3ca95d2b1e3c779141",
+      "bytes": 18326824,
+      "etag": "\"61f4f128c28ae16490546183f7b35599\"",
+      "seconds": 1144.999125,
+      "bitrate": 128000,
+      "timing_sha256": "a5b87ce95335e9296bf370c2c74d6af2ce942536cca3365ac011d1b9ad23b385",
+      "timing_bytes": 24432,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9690721649484536,
+        "control": 0.2345360824742268,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=59",
+      "verified_utc": "2026-10-26T16:34:59.483546+00:00"
+    },
+    "20": {
+      "sha256": "99f4659be5abe499046d56b5fcce094815d858282538dc6946a745ae34ce8d35",
+      "bytes": 25389499,
+      "etag": "\"aacf4b7af7f8edf926f1405715e7d0d1\"",
+      "seconds": 1586.416313,
+      "bitrate": 128000,
+      "timing_sha256": "7be88c6de495ed8f1d81b8c1f3fc84c7979e126d7f06e5baa76b23aa10611606",
+      "timing_bytes": 33300,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9029850746268657,
+        "control": 0.23374200426439232,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=59",
+      "verified_utc": "2026-10-26T16:35:03.927374+00:00"
+    },
+    "21": {
+      "sha256": "2d7fb1b86f0da2b97bd48a2ba9755ca645647b3a0418c4018b6109417e5708ca",
+      "bytes": 24999965,
+      "etag": "\"594ae38214f229eecde290440b08393d\"",
+      "seconds": 1562.070189,
+      "bitrate": 128000,
+      "timing_sha256": "7f545b2faf6d363397e5716d1ce87115b295c8a3babdf1ecac070b835ac1809e",
+      "timing_bytes": 27821,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.38063063063063063,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=59",
+      "verified_utc": "2026-10-26T16:35:08.889069+00:00"
+    },
+    "22": {
+      "sha256": "62e9e0f25a527d5694d55835a8403149acf2090d4589ad2d77fd2d3ac1236c71",
+      "bytes": 25490228,
+      "etag": "\"50d68793a139a0930366a67506f864e0\"",
+      "seconds": 1592.711813,
+      "bitrate": 128000,
+      "timing_sha256": "117a792816bbbdc8f41dd6607dda7dfddd50a0896647b6e69f7fc1d78a47de01",
+      "timing_bytes": 19470,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.36363636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=59",
+      "verified_utc": "2026-10-26T16:35:13.174814+00:00"
+    },
+    "23": {
+      "sha256": "fb9b439fb8943c06dfeaad500edcaad0b02df321c935e67b4d223fde08cbd77f",
+      "bytes": 22025350,
+      "etag": "\"7509b1a0e0098b3c84ba3febbb723a6d\"",
+      "seconds": 1376.156689,
+      "bitrate": 128000,
+      "timing_sha256": "b16d35596b6d9424b245eccf58abe6fdbf5dcfd08b88306b4aaab1597d3b5822",
+      "timing_bytes": 28824,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9829059829059829,
+        "control": 0.37606837606837606,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=59",
+      "verified_utc": "2026-10-26T16:35:17.386175+00:00"
+    },
+    "24": {
+      "sha256": "8a33e4f296928ee9deb1fc1b0877ad3a29494c6fad3d3fbe70c2524ad3920981",
+      "bytes": 21250885,
+      "etag": "\"fd57584e7ddfeac3b8c0e7c7a5adf39c\"",
+      "seconds": 1770.370589,
+      "bitrate": 96000,
+      "timing_sha256": "945ca400fea6242931088e011086818427b25143c61efe30cc27e89b7ecb4518",
+      "timing_bytes": 15999,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.3412698412698413,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=59",
+      "verified_utc": "2026-10-26T16:35:21.103938+00:00"
+    },
+    "25": {
+      "sha256": "789d91c6c8df8edc80219f7d6d6bb14079d9f4c5632a6b90a80e2f155da9c93c",
+      "bytes": 13589697,
+      "etag": "\"5ae2b07b8165b995f2d7019444e10b08\"",
+      "seconds": 1131.938,
+      "bitrate": 96000,
+      "timing_sha256": "6142c8e586fe6e624a9912107df605cf83eb1eb4f90722018845cd96bbd03d5d",
+      "timing_bytes": 19240,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.40789473684210525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=59",
+      "verified_utc": "2026-10-26T16:35:23.806645+00:00"
+    },
+    "26": {
+      "sha256": "eb1301196d325ee7cd74852235e1601e2043e8babff8095b7aed7dc2943489dc",
+      "bytes": 20060962,
+      "etag": "\"213cc1909fcf10ce1e2a01a2112b412a\"",
+      "seconds": 1671.209833,
+      "bitrate": 96000,
+      "timing_sha256": "dc4f0fa67a19a961c7d6b2bdfe4217798ac0420bcbead5d28dae1c3653e51190",
+      "timing_bytes": 54492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9778761061946902,
+        "control": 0.4745575221238938,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=59",
+      "verified_utc": "2026-10-26T16:35:27.403306+00:00"
+    },
+    "27": {
+      "sha256": "ca4d0b6a4d26bfa78218c69f6ab7eb75449412fd0affc37270b1b040e9dda36d",
+      "bytes": 18398942,
+      "etag": "\"b9de601c572e7c8dcbb6dd92bc04fa51\"",
+      "seconds": 1532.708589,
+      "bitrate": 96000,
+      "timing_sha256": "10650e6fcc79d4ae8dbdcb32dc6829f56ce7754c93da6c509eb70d8d85baa0ad",
+      "timing_bytes": 23299,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9891304347826086,
+        "control": 0.34510869565217395,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=59",
+      "verified_utc": "2026-10-26T16:35:30.675813+00:00"
+    },
+    "28": {
+      "sha256": "588cc7ac0194e29710a96e88142a3f3b439c8b1fd4c66dd55b51a093392f5807",
+      "bytes": 21920458,
+      "etag": "\"b46fb85c7dee84b72beca5ccdde09b3e\"",
+      "seconds": 1826.168167,
+      "bitrate": 96000,
+      "timing_sha256": "cf48f55aa3df33b00c060736a9779e9b3eb40e0dd0205150657f81364a0c7dfd",
+      "timing_bytes": 21997,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.3045977011494253,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=59",
+      "verified_utc": "2026-10-26T16:35:34.551022+00:00"
+    },
+    "29": {
+      "sha256": "bf0f2b165a0a16d824db60338e6fb49e05bb3e1a09cfd71b54f1baa2ea63e0ea",
+      "bytes": 15221620,
+      "etag": "\"07ec01443bcb8c7b6a3575749702ebb1\"",
+      "seconds": 1267.931422,
+      "bitrate": 96000,
+      "timing_sha256": "c9d11f70e3597856c2c682d54ae770d65288327f24ba6438cf742048dd4f69f2",
+      "timing_bytes": 17115,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.2867647058823529,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=59",
+      "verified_utc": "2026-10-26T16:35:37.518047+00:00"
+    },
+    "30": {
+      "sha256": "0ff43be477b30e198428d5a22ac477f12cac6d90bd8cfe4273a2323927d5cd93",
+      "bytes": 12282528,
+      "etag": "\"4b0e3adcbfb32d7bebd78787a099bfab\"",
+      "seconds": 1023.007333,
+      "bitrate": 96000,
+      "timing_sha256": "0380daa61840d4c9a50b62683c576dc51be65ec55814136001957554a3685f84",
+      "timing_bytes": 14818,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.3516949152542373,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=59",
+      "verified_utc": "2026-10-26T16:35:40.055425+00:00"
+    },
+    "31": {
+      "sha256": "23699dd344b0243ca2b53669c57c95f685f40f89a71eb0c1bcf5808be1dfb2df",
+      "bytes": 8463842,
+      "etag": "\"87e873a56122745a5b8d6df779019453\"",
+      "seconds": 704.783667,
+      "bitrate": 96000,
+      "timing_sha256": "42cdbbfee4843dc58577dd093d1c1ea29e774b1665cd20a95ce1f8145c87115d",
+      "timing_bytes": 8479,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=59",
+      "verified_utc": "2026-10-26T16:35:43.025009+00:00"
+    },
+    "32": {
+      "sha256": "37626900970a52ef202a6d97b22dbf212a6128f9f31636b94e02ae7b4ad2cad4",
+      "bytes": 5857035,
+      "etag": "\"09ab98e89b7abd36e9a7da61dda1893e\"",
+      "seconds": 487.549422,
+      "bitrate": 96000,
+      "timing_sha256": "99cc38a520b8b22a9c7d2cd92ca770e8f2679b6fc96b264f3b640deb15715583",
+      "timing_bytes": 7321,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.3793103448275862,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=59",
+      "verified_utc": "2026-10-26T16:35:44.685322+00:00"
+    },
+    "33": {
+      "sha256": "95deb1f9fa758e61ba8a5479976f01ab053e1ef012b402c97b6c4220021a5a87",
+      "bytes": 21985661,
+      "etag": "\"e434d5289f8a505f597591b49d04f45e\"",
+      "seconds": 1831.601667,
+      "bitrate": 96000,
+      "timing_sha256": "0fcbaf807b706fe60211d9156f227bc0d2e90a540a535c79b89c9d7dc6774e43",
+      "timing_bytes": 18288,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.3229166666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=59",
+      "verified_utc": "2026-10-26T16:35:48.253989+00:00"
+    },
+    "34": {
+      "sha256": "2a2858ee517a9265a16c127d5401ac07f18550a8f5361d44680dbf5cd47e7eec",
+      "bytes": 13465559,
+      "etag": "\"994cd0d0dfdb6f64492abd7e1bb3f2cc\"",
+      "seconds": 1121.5935,
+      "bitrate": 96000,
+      "timing_sha256": "91b07b31ae7512864970065ef5285af6d513db5e940d9aeac1c06a61caf85239",
+      "timing_bytes": 13410,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.2971698113207547,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=59",
+      "verified_utc": "2026-10-26T16:35:50.886358+00:00"
+    },
+    "35": {
+      "sha256": "705073e858d6a32515e795a55e43788a4ce23d0274ce4b048a978ce378b2d5b9",
+      "bytes": 12831724,
+      "etag": "\"fa629f37120081fdd026d53d31822ad4\"",
+      "seconds": 1068.773922,
+      "bitrate": 96000,
+      "timing_sha256": "6652d4eb4a4473bada960b1425d2ef3984711560025d037d3832df32d434478b",
+      "timing_bytes": 11083,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9545454545454546,
+        "control": 0.29545454545454547,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=59",
+      "verified_utc": "2026-10-26T16:35:53.379798+00:00"
+    },
+    "36": {
+      "sha256": "c6888eef8482cea79eedc6e9df2dfc8938a6443e1f7a842b72e3cd873db708a1",
+      "bytes": 10839314,
+      "etag": "\"98641ba2a60f2e85dbda719fbfb34dbb\"",
+      "seconds": 902.739589,
+      "bitrate": 96000,
+      "timing_sha256": "ad3db6a1175f64d80395ddd0725998d53abedd2eb4be35efa96ad4a57d9d3d14",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9634146341463414,
+        "control": 0.25609756097560976,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=59",
+      "verified_utc": "2026-10-26T16:35:55.718792+00:00"
+    },
+    "37": {
+      "sha256": "dcdea0c33e9c4a14215308bf45236d77993d923a5c8b10ace200e20aea55a18c",
+      "bytes": 15011597,
+      "etag": "\"4cf7544ac52b814b0bc3ca6ef9f91bc7\"",
+      "seconds": 1250.429422,
+      "bitrate": 96000,
+      "timing_sha256": "a2f65cfaf0bcf68895536bb8d2826186a14ebec06d97d523f162cad3fa4bb021",
+      "timing_bytes": 43046,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9502762430939227,
+        "control": 0.35290055248618785,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=59",
+      "verified_utc": "2026-10-26T16:35:58.605640+00:00"
+    },
+    "38": {
+      "sha256": "ecf6d4811ca8c96a3ad1deed065e8d66197f47caf79265b8e84a247ebe7a21c0",
+      "bytes": 11123313,
+      "etag": "\"f2c40e6508a46905a7273f7ad6ea45ef\"",
+      "seconds": 926.4065,
+      "bitrate": 96000,
+      "timing_sha256": "6bb837feb52433cb22219acb37a5d09201a44c19301ffdbace7c1b53361c2614",
+      "timing_bytes": 21352,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9655172413793104,
+        "control": 0.3017241379310345,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=59",
+      "verified_utc": "2026-10-26T16:36:00.959515+00:00"
+    },
+    "39": {
+      "sha256": "c4a9396d71b4e6e37a3140444c2f49bd3999e1a1b5aaa9c40e9b27a1119dcbd4",
+      "bytes": 18934349,
+      "etag": "\"98472b2761f33c27bcc6367f07e5de9e\"",
+      "seconds": 1577.325756,
+      "bitrate": 96000,
+      "timing_sha256": "bca70f1901a93e4d8631319c0b6b33605d58f1f134330c422cee444433e47fe7",
+      "timing_bytes": 18595,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.972972972972973,
+        "control": 0.27364864864864863,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=59",
+      "verified_utc": "2026-10-26T16:36:04.779025+00:00"
+    },
+    "40": {
+      "sha256": "b735284ba09a633addcfb749a0d07c64f7ac52c89e5bd42a357b4bd605de23e2",
+      "bytes": 19027760,
+      "etag": "\"7b9c15a001873a79127ea7fa1fac225e\"",
+      "seconds": 1585.110167,
+      "bitrate": 96000,
+      "timing_sha256": "4a65282102994bbebe6f853e87f1f2681136198e12b49e3dddc8b4e15261fc10",
+      "timing_bytes": 21510,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9761904761904762,
+        "control": 0.19940476190476192,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=59",
+      "verified_utc": "2026-10-26T16:36:08.197826+00:00"
+    },
+    "41": {
+      "sha256": "002ab0b0b1e446edfed0452ea66f9b829033849c12d34c7ffad1dbe51799fab2",
+      "bytes": 13013563,
+      "etag": "\"18c2577f4d883327fad19a033c95b203\"",
+      "seconds": 1083.924922,
+      "bitrate": 96000,
+      "timing_sha256": "78c2d9adc6e7b5a17251bb4bd624d97c03fc76388564f5da3964e9546b082eaf",
+      "timing_bytes": 13566,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.22169811320754718,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=59",
+      "verified_utc": "2026-10-26T16:36:10.886431+00:00"
+    },
+    "42": {
+      "sha256": "a2ade58b55d10c39f0cba6142d757cc82850a4d515d88cfe88031dbaa7f78481",
+      "bytes": 13584054,
+      "etag": "\"b1e5a8a4181e4a5fe0e777bff3519fef\"",
+      "seconds": 1131.467756,
+      "bitrate": 96000,
+      "timing_sha256": "6cc5736ac054d6735ddcbe9ef9c063be58792c0ee7f3556815d0fa5148ba476d",
+      "timing_bytes": 13232,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.23076923076923075,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=59",
+      "verified_utc": "2026-10-26T16:36:13.568489+00:00"
+    },
+    "43": {
+      "sha256": "5d39a55bb2baba087c8ad328a2edfa1cd60fc1ca61c90ca64a867c552e23a12d",
+      "bytes": 14308820,
+      "etag": "\"3d5dbf2daed352383008d940ff487d9b\"",
+      "seconds": 1191.862833,
+      "bitrate": 96000,
+      "timing_sha256": "734aeca6631660b4f9145600640f7d3805bb905587f5cf1ad01b42bb4d9e9e9e",
+      "timing_bytes": 22264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.20738636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=59",
+      "verified_utc": "2026-10-26T16:36:16.286821+00:00"
+    },
+    "44": {
+      "sha256": "e6a24be2d95ec6eb124e45f4bd32d7eb606ed27e3f5e356e094a9dc6181b6d34",
+      "bytes": 5780547,
+      "etag": "\"28e6c0cb8bb0ed14712b80716ab80912\"",
+      "seconds": 481.1755,
+      "bitrate": 96000,
+      "timing_sha256": "960fe8dff2246443bccfd98798506f1ce9e8af575424c941f9731a4b5da5f443",
+      "timing_bytes": 14241,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9482758620689655,
+        "control": 0.28448275862068967,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=59",
+      "verified_utc": "2026-10-26T16:36:17.930653+00:00"
+    },
+    "45": {
+      "sha256": "dc717c6d8b6a085f1f12f50916aa9cf1a69d10f5d3e9377d04e1f4b51b96cf75",
+      "bytes": 7897720,
+      "etag": "\"e93c500f584fe4e58a0c2043514d2ba8\"",
+      "seconds": 657.6065,
+      "bitrate": 96000,
+      "timing_sha256": "223288006c7eae143a2994f9667bf8eb90ef32665aa9dd49024c441a38167609",
+      "timing_bytes": 9134,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.2986111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=59",
+      "verified_utc": "2026-10-26T16:36:19.870577+00:00"
+    },
+    "46": {
+      "sha256": "f427fae3d4821c786bc3bee9b7e4883c3b1d8fc3c3ac79f43475781365dd2847",
+      "bytes": 10100154,
+      "etag": "\"e29072c00ce464ec6fd38671ec36bf97\"",
+      "seconds": 841.142833,
+      "bitrate": 96000,
+      "timing_sha256": "2b1794a9c8ea756425762a0e049bb3d2be80d809a01ca8ce3094bdfb5124e98d",
+      "timing_bytes": 8690,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.15441176470588236,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=59",
+      "verified_utc": "2026-10-26T16:36:22.143209+00:00"
+    },
+    "47": {
+      "sha256": "749adaccbfe7bb0e7089e9915f5ad19245e33ee11873d58d2eb51fed58c23c27",
+      "bytes": 8470113,
+      "etag": "\"b5ba5339c8130c27761e61019ea799c7\"",
+      "seconds": 705.306089,
+      "bitrate": 96000,
+      "timing_sha256": "13035cad32051f41cfe07b7a4eb5da7708d6f661a3fc295e591d72828c4b94f0",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.972972972972973,
+        "control": 0.22972972972972974,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=59",
+      "verified_utc": "2026-10-26T16:36:24.083030+00:00"
+    },
+    "48": {
+      "sha256": "6aee309902fa7a4a0b7f666242df9b5661bc22262739a955f1c8a65b45658704",
+      "bytes": 7808065,
+      "etag": "\"4e2d6660041fed38a46bd76a9d411457\"",
+      "seconds": 650.1355,
+      "bitrate": 96000,
+      "timing_sha256": "a0b3fd0a1647a1cfe91b641b525d1ea3dee7ad1bf49ef9843e6f0535bdfd1672",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.19642857142857142,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=59",
+      "verified_utc": "2026-10-26T16:36:26.052108+00:00"
+    },
+    "49": {
+      "sha256": "3d6217e47f7ae3010a9e6ec8e79fe266294aef32a1786c6ce5e97e6aa9eef30a",
+      "bytes": 5470213,
+      "etag": "\"3dc7656bce3bc4976c166b29a77f9635\"",
+      "seconds": 455.314256,
+      "bitrate": 96000,
+      "timing_sha256": "1c748c2eded441aa6e34350696dc52363cf44878474774971d9f4db5653da289",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.23529411764705882,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=59",
+      "verified_utc": "2026-10-26T16:36:28.081315+00:00"
+    },
+    "50": {
+      "sha256": "849ec298bb69ea1077abd0835cdcb96699b7759bb877eecefdd5f5bb538cad8e",
+      "bytes": 6196828,
+      "etag": "\"ba4f8ded237c98403b6437892825826c\"",
+      "seconds": 515.866089,
+      "bitrate": 96000,
+      "timing_sha256": "cfd0d323d97ce85d5f8a360a543a26cf35a5ff888ee3755f81008ec653f3b8a8",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.28977272727272724,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=59",
+      "verified_utc": "2026-10-26T16:36:30.638072+00:00"
+    },
+    "51": {
+      "sha256": "ec239c88185482205274182beb573ef488917c714525c4f3761b7b8324f3b7a2",
+      "bytes": 5349214,
+      "etag": "\"19cda78251260d8cbc796da5889e1247\"",
+      "seconds": 445.231,
+      "bitrate": 96000,
+      "timing_sha256": "79abf2d5a4698c5748121592f81d41e43b04abfd3265aa3ce8511ec06216db2e",
+      "timing_bytes": 14174,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.3432203389830508,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=59",
+      "verified_utc": "2026-10-26T16:36:32.809233+00:00"
+    },
+    "52": {
+      "sha256": "2baac182de7247ca15ba775aa3e3a9ff1a5e65ab11c6db804e339b5ac03b8cfa",
+      "bytes": 4850167,
+      "etag": "\"2df0cf9fdb8f63b5bf7b82286046e34f\"",
+      "seconds": 403.644089,
+      "bitrate": 96000,
+      "timing_sha256": "79b9c0978016bfb78e494c9a3c8b2aa4fd1b8e6cef0f643ac0bf2cd059ea3394",
+      "timing_bytes": 11769,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9375,
+        "control": 0.2780363475177305,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=59",
+      "verified_utc": "2026-10-26T16:36:34.736926+00:00"
+    },
+    "53": {
+      "sha256": "655d97f1623727ccd0f30c754978e514b2bc10366ef4a80074daeb79f06d7764",
+      "bytes": 5417548,
+      "etag": "\"9c8f6cebedbcc28b1f8e6cdbd1e74e92\"",
+      "seconds": 450.925756,
+      "bitrate": 96000,
+      "timing_sha256": "0566a0c0b03c6a1af8b36ddf4f8b9637e4ee36b722b5d760a498173a2c13d75d",
+      "timing_bytes": 14477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.8032786885245902,
+        "control": 0.42841530054644805,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=59",
+      "verified_utc": "2026-10-26T16:36:36.617955+00:00"
+    },
+    "54": {
+      "sha256": "85c12aa0fbdb861ed7cd595e4b0c5885909be08fcce43909a1ea1c3672a19870",
+      "bytes": 5687759,
+      "etag": "\"c06e567d3b63ba1dbfd763569e7b3ee1\"",
+      "seconds": 473.443256,
+      "bitrate": 96000,
+      "timing_sha256": "04673af99980a67618d03eca1be3493489ae8e646dd2e16343984fc99a98f94f",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.3148148148148148,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=59",
+      "verified_utc": "2026-10-26T16:36:39.372318+00:00"
+    },
+    "55": {
+      "sha256": "65e9e9326e196a22bd410f5585b474912594fe194f514bd23fde13f22bc87850",
+      "bytes": 6727225,
+      "etag": "\"582e9e62359d1c8d57fdfd98f0b80347\"",
+      "seconds": 560.065333,
+      "bitrate": 96000,
+      "timing_sha256": "7e9e9e5810efb85eb2410e69eab199afb68413a9a4f0760fd6f92cb007877708",
+      "timing_bytes": 18287,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.8571428571428571,
+        "control": 0.37012987012987014,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=59",
+      "verified_utc": "2026-10-26T16:36:41.734373+00:00"
+    },
+    "56": {
+      "sha256": "3e83ccd6b65cb34451a160b1a3e00d49f25c633bf35eee5f622d6cfaf8726e7b",
+      "bytes": 7067027,
+      "etag": "\"5791685c9cd0e1138f0d91d50165cf18\"",
+      "seconds": 588.382089,
+      "bitrate": 96000,
+      "timing_sha256": "ed389e5ae849c27dc0b01be07664a314be81932557077b845eb1a10632aa6af8",
+      "timing_bytes": 22475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.8,
+        "control": 0.26405375139977605,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=59",
+      "verified_utc": "2026-10-26T16:36:43.661975+00:00"
+    },
+    "57": {
+      "sha256": "f512268554edfbcf37294ceae0c4e3aebd5bc88b2db2322e867c0ae322421655",
+      "bytes": 9020566,
+      "etag": "\"3b7e1f9835866af9bc1a2c531e5e2521\"",
+      "seconds": 751.177167,
+      "bitrate": 96000,
+      "timing_sha256": "7b2a43d51c6ad02dba1058d38c40e6145fe74d11b259a74eabc67256d331220c",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.20535714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=59",
+      "verified_utc": "2026-10-26T16:36:45.713745+00:00"
+    },
+    "58": {
+      "sha256": "b8fa1f981e62c346d613c8375c89120af53aacc799486bf3bd286c83b61cfdae",
+      "bytes": 7020032,
+      "etag": "\"29498542f6b226dddac9a3575254fc7a\"",
+      "seconds": 584.463667,
+      "bitrate": 96000,
+      "timing_sha256": "582d2a0b39305107910381dafbeb3424c6bd9241ddd87da34d9827e13684225b",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.23809523809523808,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=59",
+      "verified_utc": "2026-10-26T16:36:47.591197+00:00"
+    },
+    "59": {
+      "sha256": "3af318904503d548b80ddf4e761cf902f64fbc770ea6bf88fb35054d34d97db4",
+      "bytes": 7656974,
+      "etag": "\"3b6573168480c8810883a3cf626d4daa\"",
+      "seconds": 637.5445,
+      "bitrate": 96000,
+      "timing_sha256": "44c17aa466c6acb5e26924da376b7257d4cb9f88a01a40769d26d90d2401e122",
+      "timing_bytes": 6008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.14130434782608695,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=59",
+      "verified_utc": "2026-10-26T16:36:49.614521+00:00"
+    },
+    "60": {
+      "sha256": "f72741a367b9fe9639fcfb08d1ff5cc8aeeb4d1c88adfcef0556fa15d075b9a9",
+      "bytes": 5808763,
+      "etag": "\"c424b64c6d0aaedbbdad52209f425ef0\"",
+      "seconds": 483.5265,
+      "bitrate": 96000,
+      "timing_sha256": "c4b9214119682ca6c4ef6ba0c8e2ceb4b6f7b498440384be4e59341cfe442ea0",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=59",
+      "verified_utc": "2026-10-26T16:36:51.298292+00:00"
+    },
+    "61": {
+      "sha256": "43a26dce030a8c67fb8ea237c1365c7eee9358488122b4014f7a25cb3d9b8223",
+      "bytes": 3286583,
+      "etag": "\"d089669ce219820cc8a03ecedefbfbf9\"",
+      "seconds": 273.345333,
+      "bitrate": 96000,
+      "timing_sha256": "df26aa503eab479445f2bee84278c06462b398abec0a6d1dd9e0fd023b64e277",
+      "timing_bytes": 3453,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.21153846153846156,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=59",
+      "verified_utc": "2026-10-26T16:36:52.671287+00:00"
+    },
+    "62": {
+      "sha256": "d769319ce3cb9f606f3dd73201df052fc21dffad57f3fa9856982d8e2ef85e5a",
+      "bytes": 2573756,
+      "etag": "\"a5f5d2eba1aab427eda480dd2ee1caaa\"",
+      "seconds": 213.942833,
+      "bitrate": 96000,
+      "timing_sha256": "6565c18cc6604b34401e9b2d28496de76e778bfb7ad2475572a15f42273214cd",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.175,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=59",
+      "verified_utc": "2026-10-26T16:36:53.905748+00:00"
+    },
+    "63": {
+      "sha256": "417dc00e0444f650f8673b84bfc9822adc978f7ce86f101a90a3eb195aa5be35",
+      "bytes": 2875316,
+      "etag": "\"2335a5a24a8a06eef7cf29b557e2f29d\"",
+      "seconds": 239.072667,
+      "bitrate": 96000,
+      "timing_sha256": "e1ba41ef93cd54f1ad97d6663f038b426f33b745179526ec9a962c9b724408eb",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.2,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=59",
+      "verified_utc": "2026-10-26T16:36:55.292737+00:00"
+    },
+    "64": {
+      "sha256": "844fce647201e467f89e3f35d105d0534851318fe694872dfa2ed66570c708d4",
+      "bytes": 3633284,
+      "etag": "\"9b83e7d583e4e37ce161713f45fb85e1\"",
+      "seconds": 302.236756,
+      "bitrate": 96000,
+      "timing_sha256": "457e23ca06febb3cbe3f712d5798dc1633079f7396c76a692ee8a4036d85b3a3",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.20863970588235292,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=59",
+      "verified_utc": "2026-10-26T16:36:56.637832+00:00"
+    },
+    "65": {
+      "sha256": "9633bc58ee1c9f88478f75672c73621bf379ebe02e996be37e9791dd90743c38",
+      "bytes": 4286551,
+      "etag": "\"b3f60ac4d6943f3f090b7a1788cbe597\"",
+      "seconds": 356.675922,
+      "bitrate": 96000,
+      "timing_sha256": "801049ccacf2230b3425eb5b325134e63ea68b003c44507fbe501ff68e687a87",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.9090909090909091,
+        "control": 0.18181818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=59",
+      "verified_utc": "2026-10-26T16:36:58.107222+00:00"
+    },
+    "66": {
+      "sha256": "bd129b438dfc57fe91411ec8b5f618fa215acb1e17e1947efe67422f3428013b",
+      "bytes": 4146118,
+      "etag": "\"5a31fa40856a9a6201c6b7a6f84b4812\"",
+      "seconds": 344.973089,
+      "bitrate": 96000,
+      "timing_sha256": "e3043b853d7e264ee9aacbb3fc050b6d7fb4e82bfbb265460640ae26e548216b",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.13636363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=59",
+      "verified_utc": "2026-10-26T16:36:59.598937+00:00"
+    },
+    "67": {
+      "sha256": "bd5313ea856e8738863a08b351d314d1dd2924cad751be5ebad1186e854cb07b",
+      "bytes": 6596801,
+      "etag": "\"d65d48c7e6db055dffc5a24c46d13de6\"",
+      "seconds": 411.872625,
+      "bitrate": 128000,
+      "timing_sha256": "2b2fe301af3743778c6cbdddc1e2a9df76712c6b9adbfacce9e84bb1f3a10498",
+      "timing_bytes": 7295,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.33620689655172414,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=59",
+      "verified_utc": "2026-10-26T16:37:01.616878+00:00"
+    },
+    "68": {
+      "sha256": "b5101d861442028ef3e87944e00244d3383d839fc681f3cf879b0b5c9eef0d31",
+      "bytes": 6084802,
+      "etag": "\"763ad6002325038515b50189f15944d2\"",
+      "seconds": 379.872625,
+      "bitrate": 128000,
+      "timing_sha256": "988e3393501fb5f1c5279ae14e81f7e7cea5b2252874ee3d6f14d1e807826fc8",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.35000000000000003,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=59",
+      "verified_utc": "2026-10-26T16:37:03.665304+00:00"
+    },
+    "69": {
+      "sha256": "3f2a1cc2ff4f79a90a57a00a93fd779d4971ddb10de79acc9166c83952416d2d",
+      "bytes": 6075190,
+      "etag": "\"549fee427e84f224f6ebedb1eea91e54\"",
+      "seconds": 379.271813,
+      "bitrate": 128000,
+      "timing_sha256": "fa7ec4810a37f5a7ef7a86260ca2dfffa2f6a7442f634082824577fa49413e63",
+      "timing_bytes": 12080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.5050980392156863,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=59",
+      "verified_utc": "2026-10-26T16:37:05.389454+00:00"
+    },
+    "70": {
+      "sha256": "44d6685c5b2f2fd158a34e82a34d76c8cc11f734e7ce73890cab80013cb385b1",
+      "bytes": 4295103,
+      "etag": "\"25744dc69349728e54b55502244a33b7\"",
+      "seconds": 268.016313,
+      "bitrate": 128000,
+      "timing_sha256": "8a2151cc04a663220caf2dc16088dc9642def6dfcea57a95ae35455e6288bc69",
+      "timing_bytes": 10301,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.8372093023255814,
+        "control": 0.4069767441860465,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=59",
+      "verified_utc": "2026-10-26T16:37:06.927302+00:00"
+    },
+    "71": {
+      "sha256": "2b6963a236e70e55fd7ac243b0ff86a5939d178704de5c10baadd076a7d0fbfd",
+      "bytes": 5006045,
+      "etag": "\"bafb226eb2b32fadfe5fce9f91d3a6e4\"",
+      "seconds": 312.450567,
+      "bitrate": 128000,
+      "timing_sha256": "c2b546730bf1a77daf9626bf1a82d329d5887e15a9507aa0f89279d6e5f88170",
+      "timing_bytes": 6827,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5185185185185185,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=59",
+      "verified_utc": "2026-10-26T16:37:08.674903+00:00"
+    },
+    "72": {
+      "sha256": "d03df672bf3e5eea69b145fb52d126750c529480d2baf11405d034d831c0189c",
+      "bytes": 6143315,
+      "etag": "\"28dc23c73a711b638140bb1743e61af8\"",
+      "seconds": 383.529756,
+      "bitrate": 128000,
+      "timing_sha256": "22461a14a9019e5eb946c223b2f4a14452ad19057f682672063192b9696dfe43",
+      "timing_bytes": 7095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=59",
+      "verified_utc": "2026-10-26T16:37:10.933918+00:00"
+    },
+    "73": {
+      "sha256": "d0f6450f46954a45f2540b9d411b444d50af44a7376202f899278ff4d7aed4f7",
+      "bytes": 4089469,
+      "etag": "\"52fb024071b735428c285f96ca0815c8\"",
+      "seconds": 255.164067,
+      "bitrate": 128000,
+      "timing_sha256": "8927fb8995c4aee71838553196e4b86b4d434befd2beca4860d47e7a4d775e25",
+      "timing_bytes": 4760,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.40789473684210525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=59",
+      "verified_utc": "2026-10-26T16:37:12.758929+00:00"
+    },
+    "74": {
+      "sha256": "eade8f5a66f30ab932cecfec5c8e0b60a1b62e51ca63db0c53647ad007836b3c",
+      "bytes": 5850751,
+      "etag": "\"cab7741b4ff690aa17ffd616f5ba8552\"",
+      "seconds": 365.244067,
+      "bitrate": 128000,
+      "timing_sha256": "e75379488cd2bf8a0697fa32ed7e2fa3386261f07c8f886d5395ba8376fc287c",
+      "timing_bytes": 12729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.8727272727272727,
+        "control": 0.5454545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=59",
+      "verified_utc": "2026-10-26T16:37:14.491696+00:00"
+    },
+    "75": {
+      "sha256": "94fea0761cce711297c6232fd02cc5d7e3f8762d2e289e3f4b0df35e359ddf76",
+      "bytes": 4032206,
+      "etag": "\"f11e5e0d7f1b33b40c3dc27210bbbbd7\"",
+      "seconds": 251.585256,
+      "bitrate": 128000,
+      "timing_sha256": "62f95d3dbfe77b0c4093361f41364fbaeea04d0b51a635a3743131139f40ca37",
+      "timing_bytes": 9284,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9230769230769231,
+        "control": 0.532051282051282,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=59",
+      "verified_utc": "2026-10-26T16:37:15.980364+00:00"
+    },
+    "76": {
+      "sha256": "51d22c0daac561960705a1debbd3c362df50139d92cb347dfee724c0f8cce74e",
+      "bytes": 5464518,
+      "etag": "\"819c52dc9962615fc25b19fc70dc4406\"",
+      "seconds": 340.062,
+      "bitrate": 128000,
+      "timing_sha256": "1b2a69840639e236041105dc02cac0dd283e5da12230536f0f7fb2e3305dbf2d",
+      "timing_bytes": 7440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=59",
+      "verified_utc": "2026-10-26T16:37:17.647545+00:00"
+    },
+    "77": {
+      "sha256": "83df0361617b7e18fa29e9952aa9eb31f941e9d9e09709588c65dc717e92b1dd",
+      "bytes": 4713899,
+      "etag": "\"dc5e47623ccd5d99afb4052a6d9c8850\"",
+      "seconds": 294.191,
+      "bitrate": 128000,
+      "timing_sha256": "ef966c647d38f4b4bef338697f343ccb2b06a41bc087a74f38bb84adbb8220dd",
+      "timing_bytes": 11570,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9795918367346939,
+        "control": 0.5255102040816326,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=59",
+      "verified_utc": "2026-10-26T16:37:19.167749+00:00"
+    },
+    "78": {
+      "sha256": "8d62ca4f0b0aac782297b3b4a7bc880bf5977ec59cc2e4d36a4f40d520d12cc6",
+      "bytes": 3299395,
+      "etag": "\"d844267df1ab0ba74c30e534c19234e4\"",
+      "seconds": 272.988,
+      "bitrate": 96000,
+      "timing_sha256": "dbbf4cf41d117aea6be7ce3bad91b4393fa3ce20980e9e6954c5792ae229bd38",
+      "timing_bytes": 9368,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.358974358974359,
+        "control": 0.08333333333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=59",
+      "verified_utc": "2026-10-26T16:37:20.393829+00:00"
+    },
+    "79": {
+      "sha256": "7a471ba59aa1e6a7c5a70e415e53582c3f696749a6518cdabb7601564793da49",
+      "bytes": 3105007,
+      "etag": "\"43f0eae162526bfecce5217328fb5abb\"",
+      "seconds": 256.788,
+      "bitrate": 96000,
+      "timing_sha256": "12c9d520c56c84c03daa9c05e1e7b19aefc7a43693bf8806407b0dca36cee420",
+      "timing_bytes": 10583,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.6,
+        "control": 0.21818181818181817,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=59",
+      "verified_utc": "2026-10-26T16:37:21.645699+00:00"
+    },
+    "80": {
+      "sha256": "d3bf8b1c2f2c78f674c207b2f263b753354b6f6dad14a6fcb0859a2db323baf5",
+      "bytes": 2373176,
+      "etag": "\"86497a1a6a067fb72ebb92355f2c4867\"",
+      "seconds": 195.804,
+      "bitrate": 96000,
+      "timing_sha256": "26a887b5a4d661ea7f2a4a1f750ebbdc49da311c6d4141bb45ee19eafbe0af67",
+      "timing_bytes": 9574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.5853658536585366,
+        "control": 0.22896341463414632,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=59",
+      "verified_utc": "2026-10-26T16:37:22.911961+00:00"
+    },
+    "81": {
+      "sha256": "150a0633dd9a851a5f9ab5f2abf22fd5a5707217e79464c817fe6854e602763d",
+      "bytes": 1741621,
+      "etag": "\"415b61423c8a3a8bef2a91eaf008556c\"",
+      "seconds": 143.172,
+      "bitrate": 96000,
+      "timing_sha256": "5d71e37a9b0e30c719c502561e66060a51da85232550269c91f1a412a724ab48",
+      "timing_bytes": 6659,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.6785714285714286,
+        "control": 0.2622354497354497,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=59",
+      "verified_utc": "2026-10-26T16:37:24.271822+00:00"
+    },
+    "82": {
+      "sha256": "ed7ac14717546f1e59a12684a5ec56259dc10de39950e8e669158b64ae2c2fd0",
+      "bytes": 1282825,
+      "etag": "\"f334c90b4f48f4244187497296bd140c\"",
+      "seconds": 104.94,
+      "bitrate": 96000,
+      "timing_sha256": "c7055032f13548d7d9b5ba411fb5669f1f63f74b9c27c134620c18fb83e57ce9",
+      "timing_bytes": 4457,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.6111111111111112,
+        "control": 0.16666666666666666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=59",
+      "verified_utc": "2026-10-26T16:37:25.369131+00:00"
+    },
+    "83": {
+      "sha256": "ef6639090ae1e9528785be02913d2e1108f6dbf7c245d52df9fc830cf51d5979",
+      "bytes": 2817301,
+      "etag": "\"206d77b460caf4c0e2cd60a8c87b3b3d\"",
+      "seconds": 232.812,
+      "bitrate": 96000,
+      "timing_sha256": "b6317b969459a6844587da5ca90363640b2ee87de77fe49d73aee6752775cdc5",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.8,
+        "control": 0.22373949579831934,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=59",
+      "verified_utc": "2026-10-26T16:37:26.628370+00:00"
+    },
+    "84": {
+      "sha256": "c9d1a2637c3573d17b7bc48ae3dd92fcdd1511949dbb4c7bff8763c5aaacff3b",
+      "bytes": 1628865,
+      "etag": "\"294a0ea02591f7c37767b8ef9581a326\"",
+      "seconds": 133.776,
+      "bitrate": 96000,
+      "timing_sha256": "9cdaafd491d75a742474b0b627bb94804d3f28b31e9a4c41b955c4c5d3af82d5",
+      "timing_bytes": 5755,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.875,
+        "control": 0.4270833333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=59",
+      "verified_utc": "2026-10-26T16:37:27.775316+00:00"
+    },
+    "85": {
+      "sha256": "91dec3aba21a6149f0db7f4fba60a260ebc3fdaa4a1711830c47f495a4b86622",
+      "bytes": 1652181,
+      "etag": "\"bed45ea9d04e8fa726bc732e01a8156c\"",
+      "seconds": 135.72,
+      "bitrate": 96000,
+      "timing_sha256": "9fb4ffb11b4f8bde78ab482196d72ef9594d966e9eeb892954db4a6d30e9edc4",
+      "timing_bytes": 5167,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.7142857142857143,
+        "control": 0.2589285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=59",
+      "verified_utc": "2026-10-26T16:37:28.937633+00:00"
+    },
+    "86": {
+      "sha256": "eab4947b5b35418a7ee2ac3fdadd84a947ceb5944a989f4201a36c1198fb681f",
+      "bytes": 1008934,
+      "etag": "\"d275fdb6e8861f40b0296dcd3758a1a1\"",
+      "seconds": 82.116,
+      "bitrate": 96000,
+      "timing_sha256": "23c8748b2a57cefc7ed7abe6b991120fddb3219b693b4ced4292e6268aa95c5a",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.5625,
+        "control": 0.2916666666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=59",
+      "verified_utc": "2026-10-26T16:37:29.986893+00:00"
+    },
+    "87": {
+      "sha256": "839359eb894c3326323abffe8c416afed9bf9a48974a8894a9059435a3691c08",
+      "bytes": 1476783,
+      "etag": "\"ce8e15d407d51b1b9c333ed5b26bbdb2\"",
+      "seconds": 90.827756,
+      "bitrate": 128000,
+      "timing_sha256": "e1a252f07c5071cbe05c54a6054ca8a11a3a1e430cdcc653ee05322c0e57af7f",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.6111111111111112,
+        "control": 0.21405228758169936,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=59",
+      "verified_utc": "2026-10-26T16:37:31.144834+00:00"
+    },
+    "88": {
+      "sha256": "5bc1603db73b57da64002e955889a117d1b582a31c3f8831a75e9a73d1870061",
+      "bytes": 1497532,
+      "etag": "\"bf598195132be9275681bd6787bb1572\"",
+      "seconds": 122.832,
+      "bitrate": 96000,
+      "timing_sha256": "42ceadc864f9b6e5f0c09d7822754e23c2737e8285e2c951fd905f02a4926927",
+      "timing_bytes": 5950,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.8,
+        "control": 0.2733333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=59",
+      "verified_utc": "2026-10-26T16:37:32.243251+00:00"
+    },
+    "89": {
+      "sha256": "3a4f2459b4d63efeb75e54e52ffcb4697e17c91d7d5e6457603aff545aede8d0",
+      "bytes": 2693873,
+      "etag": "\"b49f020d1f632db1d05e4eb3c78e27f7\"",
+      "seconds": 166.896313,
+      "bitrate": 128000,
+      "timing_sha256": "5498d23408060504d974516d1e57991ce195bb0b43159b9828d0584909b0c381",
+      "timing_bytes": 7035,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.7241379310344828,
+        "control": 0.5013227513227513,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=59",
+      "verified_utc": "2026-10-26T16:37:33.509192+00:00"
+    },
+    "90": {
+      "sha256": "1ebae225b09a43ea4f76a28cbe542bf3da804792237063a0513c8df10437b0ad",
+      "bytes": 1321693,
+      "etag": "\"2107d6dc2622cd498b79f47fb063e227\"",
+      "seconds": 108.18,
+      "bitrate": 96000,
+      "timing_sha256": "ed6123b3b2e934228fa4209f4b2fc214b3e05be7c9cc67761074c7a7b8aff53e",
+      "timing_bytes": 4545,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.7368421052631579,
+        "control": 0.1871345029239766,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=59",
+      "verified_utc": "2026-10-26T16:37:34.836985+00:00"
+    },
+    "91": {
+      "sha256": "18d44c602efbc16602a9aa5640ff06ba5f162e68843b0194a5ae681b9920c548",
+      "bytes": 924253,
+      "etag": "\"96747648603c2c6a3c34b4265f5ed9fa\"",
+      "seconds": 75.06,
+      "bitrate": 96000,
+      "timing_sha256": "c02fd97e8ac416978e6ae52b9b223a77c4f903aab863be7cbbcb00409c8536c5",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.42857142857142855,
+        "control": 0.18681318681318682,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=59",
+      "verified_utc": "2026-10-26T16:37:35.831826+00:00"
+    },
+    "92": {
+      "sha256": "4520644c1c043766e98967b9ff46e5ba2191cfcb38affad210654ae6886c5f27",
+      "bytes": 1388653,
+      "etag": "\"1a9c86d2493fa3c30dd9049cdcff5ed1\"",
+      "seconds": 113.76,
+      "bitrate": 96000,
+      "timing_sha256": "9cfa2d2c1e088be399318083057f9616ef5989f7927bccaad9d03a62335a5d8d",
+      "timing_bytes": 4707,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.55,
+        "control": 0.19605263157894737,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=59",
+      "verified_utc": "2026-10-26T16:37:36.888688+00:00"
+    },
+    "93": {
+      "sha256": "173cda875b65be55125472402a52bf8009da80aa8c70ade145ddac2ea143de3e",
+      "bytes": 700913,
+      "etag": "\"1d1f5e1c57127e1e6179f325ae747330\"",
+      "seconds": 56.448,
+      "bitrate": 96000,
+      "timing_sha256": "41d614a43534e5e3ff6da66236ddd54e22a0a5cb16b5a57493c0849b5fb77b20",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.5,
+        "control": 0.2777777777777778,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=59",
+      "verified_utc": "2026-10-26T16:37:37.844030+00:00"
+    },
+    "94": {
+      "sha256": "45329a37f6856ac5351429aa057861f216cc26b005ca4682ac862d3550067fbc",
+      "bytes": 419253,
+      "etag": "\"d87ddf9bfbb33c85a523056352ceefc6\"",
+      "seconds": 32.976,
+      "bitrate": 96000,
+      "timing_sha256": "6eef487653ed2a732fad01f802e7f1b1ca487002da7ab5dc4528aa2585e4ec31",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.26785714285714285,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=59",
+      "verified_utc": "2026-10-26T16:37:38.763599+00:00"
+    },
+    "95": {
+      "sha256": "a40289001bad83bd07d4780e5ab5508254699e40cab2e75747d960bbb7e17fe0",
+      "bytes": 589450,
+      "etag": "\"10e2a0be401cbf125c2f759d7d99b1b9\"",
+      "seconds": 47.16,
+      "bitrate": 96000,
+      "timing_sha256": "bf80e170ed3bdda234022de6b862a7d02e8a83099ed5a01272657ff841549bef",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.3630952380952381,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=59",
+      "verified_utc": "2026-10-26T16:37:39.838440+00:00"
+    },
+    "96": {
+      "sha256": "d5de6af750d59fc008a5d2c8dacf8d57de6addaeeb92a70ef1b37361d3baa54b",
+      "bytes": 1095757,
+      "etag": "\"e440cd7f36bac45d4494dd75c3d51fea\"",
+      "seconds": 89.352,
+      "bitrate": 96000,
+      "timing_sha256": "c28b3836fd45d1ece439fb5d87a81bd295800f574c857056ec51423608c9dc96",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.5555555555555556,
+        "control": 0.32598039215686275,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=59",
+      "verified_utc": "2026-10-26T16:37:41.090016+00:00"
+    },
+    "97": {
+      "sha256": "9d928ddb26ead467078f0ae9be1aef607384b087b6c0c3470f79a521932a2ec8",
+      "bytes": 498311,
+      "etag": "\"155a2687c8071774e3280e1c6a70b34c\"",
+      "seconds": 39.564,
+      "bitrate": 96000,
+      "timing_sha256": "25c9227272761cdd286105fa6c68ffcc7add77ca46543eb84da0655432afc643",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=59",
+      "verified_utc": "2026-10-26T16:37:42.344234+00:00"
+    },
+    "98": {
+      "sha256": "a333ebc3ca5180f04a57af5aa8ca0e6ddffb92f149b977ce4a18c000d76cdeb4",
+      "bytes": 1338124,
+      "etag": "\"8189884f60e27b6cdc6efa8a90cab02d\"",
+      "seconds": 109.548,
+      "bitrate": 96000,
+      "timing_sha256": "855de46d3092580f4381221a32d8e2a269a598a57d458124c36f00b27f8c2250",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.07142857142857142,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=59",
+      "verified_utc": "2026-10-26T16:37:43.769734+00:00"
+    },
+    "99": {
+      "sha256": "983682f7aa5738747add6500bd799d2ba986aab684689bbfafe90309e37bf0d5",
+      "bytes": 598538,
+      "etag": "\"f1526db3780e71b0c3623450766b76d1\"",
+      "seconds": 47.916,
+      "bitrate": 96000,
+      "timing_sha256": "739cd1d9161dc0eba1fcd06f7be70caeffc13386e0aaea968949e6bfecd0e69f",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.42857142857142855,
+        "control": 0.14285714285714285,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=59",
+      "verified_utc": "2026-10-26T16:37:44.916110+00:00"
+    },
+    "100": {
+      "sha256": "4f9ad0935d4e84b092799fbd2a9a0923358e7c0ef44e92a41708fad4089fb028",
+      "bytes": 688827,
+      "etag": "\"494c194e063909f1c9e79744c38f925c\"",
+      "seconds": 55.44,
+      "bitrate": 96000,
+      "timing_sha256": "f97efca94ca8f037ffffc1f6cad2686795ae4d80a277b04cfc037c4100d0dbbd",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.5,
+        "control": 0.13333333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=59",
+      "verified_utc": "2026-10-26T16:37:46.377525+00:00"
+    },
+    "101": {
+      "sha256": "cf3690791f3f4017672d02ee52bddc0b9da7bbb244902fb19264b142dac73e51",
+      "bytes": 616684,
+      "etag": "\"9c37024a1c3d611423e1a476aee88007\"",
+      "seconds": 49.428,
+      "bitrate": 96000,
+      "timing_sha256": "1d49a25572849f2be9cc2cbf4aceb645f8a8cb4a1e3d450bb7223ec07363458c",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.7,
+        "control": 0.3298611111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=59",
+      "verified_utc": "2026-10-26T16:37:47.547044+00:00"
+    },
+    "102": {
+      "sha256": "66bac17711ba9ccfbbde3f97e11ef9a5ccce548dfc50e269bc68b406899e620b",
+      "bytes": 512137,
+      "etag": "\"c55363bd95c0c1ad0e61555052f149d7\"",
+      "seconds": 40.716,
+      "bitrate": 96000,
+      "timing_sha256": "8947f1a72dca89e5d6814106abae5be72ab8a2d38c17f3eafc33af6219211ad3",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.369047619047619,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=59",
+      "verified_utc": "2026-10-26T16:37:48.792026+00:00"
+    },
+    "103": {
+      "sha256": "b3ea74bcda2beb71c0b2b5c259db7d97ac30395da3179f0ef24e8ded0b804bb5",
+      "bytes": 288779,
+      "etag": "\"170ae81a8ece4ecfc22370fae74683b9\"",
+      "seconds": 22.104,
+      "bitrate": 96000,
+      "timing_sha256": "e22ad24fa4327fb1e8160c776365a0925aac54dd62068a0143da27c1ab491e54",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=59",
+      "verified_utc": "2026-10-26T16:37:49.839852+00:00"
+    },
+    "104": {
+      "sha256": "acde5e0329be4b38546e412f4695084bc33ad985f73d1c60812af35a4607b9a7",
+      "bytes": 573910,
+      "etag": "\"089db1a42b181ff06abd92fd7d4f704c\"",
+      "seconds": 45.864,
+      "bitrate": 96000,
+      "timing_sha256": "675217a9d1eddc854c1939ce865525a1def76c967e0ced6cff197e31773ce3f1",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.26339285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=59",
+      "verified_utc": "2026-10-26T16:37:50.825322+00:00"
+    },
+    "105": {
+      "sha256": "a1d831a222dc4860d91f6798ce92fa5765a3beb2f1fd58bece18709ab48cc357",
+      "bytes": 423999,
+      "etag": "\"0878705467dd9b0a71c8817c4bc318cd\"",
+      "seconds": 33.372,
+      "bitrate": 96000,
+      "timing_sha256": "bfc88b91c9b66c0303c425d46a6b1373596a0a80e6e8b9c504126e1f1adccd88",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.20833333333333331,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=59",
+      "verified_utc": "2026-10-26T16:37:51.779244+00:00"
+    },
+    "106": {
+      "sha256": "9c860550a0d913cbc26b3dfe8cf7f8c92a881357ed280683b3d3f1b88c99bc50",
+      "bytes": 394605,
+      "etag": "\"62721340d02c5e0c75c2a6669376c042\"",
+      "seconds": 30.924,
+      "bitrate": 96000,
+      "timing_sha256": "867dab47735e5cad3eacc1e8aabca5bfde2c8d5002b65fa701a459835aaad941",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=59",
+      "verified_utc": "2026-10-26T16:37:52.834279+00:00"
+    },
+    "107": {
+      "sha256": "17f26358b59e2ea795a499a6064da44d211f705f4829f2bee7dee822809a6e35",
+      "bytes": 472393,
+      "etag": "\"b00f95c8e21a8a646d17cb837b3e7ec3\"",
+      "seconds": 37.404,
+      "bitrate": 96000,
+      "timing_sha256": "0ba04ed294866deee2d166584cca5a66924aa612fe5e9a31cf7f8e9b1b9303d2",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.35833333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=59",
+      "verified_utc": "2026-10-26T16:37:53.807430+00:00"
+    },
+    "108": {
+      "sha256": "1c298ff88c192e06c5ab2d8a2e1515d452382f5cfeca62f3982c21c151ec14b5",
+      "bytes": 237387,
+      "etag": "\"648bfdbcc8d9805a32a4c18bc27a5c08\"",
+      "seconds": 17.82,
+      "bitrate": 96000,
+      "timing_sha256": "c896965e5fccff8641b16808cb91f1780e826988b8c610bc4d986abecff1288a",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=59",
+      "verified_utc": "2026-10-26T16:37:54.779588+00:00"
+    },
+    "109": {
+      "sha256": "199addad0f19f8e56fdeac468a92dc52dd9a562d58b8c1ea7fe9069e2ef8940c",
+      "bytes": 415374,
+      "etag": "\"9693ca586d067ba46881103318dc776c\"",
+      "seconds": 32.652,
+      "bitrate": 96000,
+      "timing_sha256": "903ca0d034375e371e16619cb1a700e649d80ab286a537c20cbce022b2f80665",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.4,
+        "control": 0.1875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=59",
+      "verified_utc": "2026-10-26T16:37:55.886856+00:00"
+    },
+    "110": {
+      "sha256": "6b95fa170eb92473be3e9c27e0cf902da0eb2aef8be1406ea69a9695affac2a5",
+      "bytes": 334572,
+      "etag": "\"c7ce55379a1db9f2f46df811b7c7a86b\"",
+      "seconds": 25.92,
+      "bitrate": 96000,
+      "timing_sha256": "045536cef21a3ddaeec0d8df3a7680dd52301b47cf614840126814b6a406d10b",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=59",
+      "verified_utc": "2026-10-26T16:37:56.839906+00:00"
+    },
+    "111": {
+      "sha256": "0ea279d63c09db585c8452c2f107fdfd04a9459191bc6569055e91c0d77fb460",
+      "bytes": 396787,
+      "etag": "\"3b281f6986557e611e06843860bf758a\"",
+      "seconds": 31.104,
+      "bitrate": 96000,
+      "timing_sha256": "57c4faa652d033f87fc693c5c03c82904742c7324159b976c3ebe823ec30073c",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.2708333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=59",
+      "verified_utc": "2026-10-26T16:37:57.819952+00:00"
+    },
+    "112": {
+      "sha256": "4253f972626394194de05f4497a497c86d19a6a05c461613e6562182e45d23a4",
+      "bytes": 238679,
+      "etag": "\"aad85c74f6c319c05c3f2c78b6ccaad4\"",
+      "seconds": 17.928,
+      "bitrate": 96000,
+      "timing_sha256": "aa772ed375e8a78d9ed7753a364a666d4c807d8305f45d475f26118fc88856c3",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=59",
+      "verified_utc": "2026-10-26T16:37:58.772219+00:00"
+    },
+    "113": {
+      "sha256": "370177eaa289512fff8ece2745d8eb8d7813d47202786c7158859e52c1848f75",
+      "bytes": 348833,
+      "etag": "\"0641db6ddee03f688ee3805501730379\"",
+      "seconds": 27.108,
+      "bitrate": 96000,
+      "timing_sha256": "8d66986370f571cd523a2b404f71daf60ae70d722d77ce5dd4d67afac486cad1",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.25,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=59",
+      "verified_utc": "2026-10-26T16:37:59.766216+00:00"
+    },
+    "114": {
+      "sha256": "79520f4a6346b0d2c97b27b6ae642f14084f8e8706756da16b56b8c55d5a8839",
+      "bytes": 413626,
+      "etag": "\"4e3d9ed84bbefd2ad2830de92f725db2\"",
+      "seconds": 32.508,
+      "bitrate": 96000,
+      "timing_sha256": "aa1d4ec6ed5f3f2073cf946dba15c4bafa8bbacc7122cb0e05d8d6b50ce18016",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.5875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=59",
+      "verified_utc": "2026-10-26T16:38:00.719448+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

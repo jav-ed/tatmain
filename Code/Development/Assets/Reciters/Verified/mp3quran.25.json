@@ -1,0 +1,2177 @@
+{
+  "source": {
+    "person_id": 25,
+    "id": "mp3quran.25",
+    "name": "Dawood Hamza",
+    "moshaf_id": 25,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/",
+    "timing_id": 25,
+    "folder": "mp3quran-25"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "462410767e34045ce794853b9d4e4747f4521b07e259ec3de25da0bb7cc3e1a0",
+      "bytes": 621540,
+      "etag": "\"068a87e39e983d5b9393b3da9a27881c\"",
+      "seconds": 49.824,
+      "bitrate": 96000,
+      "timing_sha256": "59f6ba4c28e9be8804cf1ff514c39041fa583538ce63e41176ac536964faa76f",
+      "timing_bytes": 1598,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=25",
+      "verified_utc": "2026-10-26T19:11:05.154338+00:00"
+    },
+    "2": {
+      "sha256": "3852e7f702def9aa239a779509cfdf2f93e8657b77c62111cb02beecf44fe62a",
+      "bytes": 97734586,
+      "etag": "\"80f4367e0995c1400aa7b52086c50ef9\"",
+      "seconds": 8142.588,
+      "bitrate": 96000,
+      "timing_sha256": "3da8bbb76d796faa7e2f050fa4715acfc9b84ace4c49de9c1efd4a30caf5f532",
+      "timing_bytes": 72083,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9789473684210527,
+        "control": 0.22543859649122808,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=25",
+      "verified_utc": "2026-10-26T19:11:22.964510+00:00"
+    },
+    "3": {
+      "sha256": "144d80e17f1f66b07ef53a3fef6da817d0b6d5accd92aced939ec52141b5937d",
+      "bytes": 72126998,
+      "etag": "\"813e5e68d921566e62e63b2e438a507e\"",
+      "seconds": 4506.462,
+      "bitrate": 128000,
+      "timing_sha256": "05ed4ba680a397447dd54fa691b7bbe50788c1f0bf6a38e8817fd0dbd4b2d381",
+      "timing_bytes": 50222,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9748743718592965,
+        "control": 0.23618090452261306,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=25",
+      "verified_utc": "2026-10-26T19:11:33.672494+00:00"
+    },
+    "4": {
+      "sha256": "3ea8b53c6fc46dacac964fbd037a351e7adf9a5e7d9ffce505004b19a174d2c9",
+      "bytes": 78615801,
+      "etag": "\"3725ad95dcf138f2eade03762487a4e9\"",
+      "seconds": 4912.013067,
+      "bitrate": 128000,
+      "timing_sha256": "88b63a2f49cbb3354a43fb8a1624b3e8f3d0db6556fafef41c1c3d0dbc9f50c6",
+      "timing_bytes": 44361,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9714285714285714,
+        "control": 0.24,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=25",
+      "verified_utc": "2026-10-26T19:11:46.059556+00:00"
+    },
+    "5": {
+      "sha256": "d5766123b80b49c5ea2570759814b7a57bc4327403990abe9e25ea6af935c47b",
+      "bytes": 57297541,
+      "etag": "\"dd05bafc021a4b7bf285d07200c97801\"",
+      "seconds": 3575.980378,
+      "bitrate": 128000,
+      "timing_sha256": "6cb02d2030ae0ac5e5206aefbbe01ca5494565c5870a9ef20a61da65084db14c",
+      "timing_bytes": 30259,
+      "timing_rejected": "Last timing does not fit recording length: gap=263.320s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=25",
+      "verified_utc": "2026-10-26T19:11:55.267425+00:00"
+    },
+    "6": {
+      "sha256": "3fe5ca4db8eddb21db15b1a1e7ea99bc9e1126ac1f91bb559ed0415a3e7defd1",
+      "bytes": 60256147,
+      "etag": "\"c84d91ccdb9b05db33560c8ec5f93068\"",
+      "seconds": 3764.532189,
+      "bitrate": 128000,
+      "timing_sha256": "98ad7d2c644ccdd888655fe501ae5c94aae968c35b2459ef4bc64c01e7adaeb0",
+      "timing_bytes": 41496,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9939024390243902,
+        "control": 0.20884146341463414,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=25",
+      "verified_utc": "2026-10-26T19:12:06.098579+00:00"
+    },
+    "7": {
+      "sha256": "c7d880c2ff04d759b47fbe7ee078b4f835b0a7bb488fb06c82bb7b5fdfe2d80a",
+      "bytes": 65590979,
+      "etag": "\"3f42d97fbe5cdc0616a892b315bf9d7a\"",
+      "seconds": 4097.959125,
+      "bitrate": 128000,
+      "timing_sha256": "abec79c2f05b28071fd0d48456e23fb5e11839e9a83e9c15c3055a9b9a99ec4e",
+      "timing_bytes": 51403,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9853658536585366,
+        "control": 0.20609756097560977,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=25",
+      "verified_utc": "2026-10-26T19:12:15.982174+00:00"
+    },
+    "8": {
+      "sha256": "38d408947958dc2c1e0a77a7ebca82250dc47575f00eac5277619bdaa3219c56",
+      "bytes": 25076507,
+      "etag": "\"1351132c58d6c73a9bdf90353f707985\"",
+      "seconds": 1565.805689,
+      "bitrate": 128000,
+      "timing_sha256": "3d56186bd2c68b54f2db788a3f8c3979f60627a60c4652cf1849ca43a8895856",
+      "timing_bytes": 19048,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.19594594594594594,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=25",
+      "verified_utc": "2026-10-26T19:12:20.276374+00:00"
+    },
+    "9": {
+      "sha256": "783dfe41675b2ef486b5fcbea4cd3856e35d6525590313af3c9035795abd52ae",
+      "bytes": 33801291,
+      "etag": "\"c66453ee4651636af61c56bbc48d7dca\"",
+      "seconds": 2814.816,
+      "bitrate": 96000,
+      "timing_sha256": "cb96909031626e0ac5314f7f6a839bd696f23cad8ddf7f868e6493e116d180e2",
+      "timing_bytes": 32549,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.9921875,
+        "control": 0.234375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=25",
+      "verified_utc": "2026-10-26T19:12:25.920314+00:00"
+    },
+    "10": {
+      "sha256": "3320b925e9741979cbcb94a39b456dfc3005152db94671e8556b98bd20f7ba93",
+      "bytes": 33234136,
+      "etag": "\"f408edbeb6dada0679a51f28a3b2682f\"",
+      "seconds": 2075.663625,
+      "bitrate": 128000,
+      "timing_sha256": "16ced0915e8a72a0a7f8d6e562e2743d237d0af9c0ad74bb6019a427a6223555",
+      "timing_bytes": 27236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9814814814814815,
+        "control": 0.2523148148148148,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=25",
+      "verified_utc": "2026-10-26T19:12:31.381527+00:00"
+    },
+    "11": {
+      "sha256": "bf566ec0b0dc49e60554c2fa91d7dfb3139944d72efef4e8fcfaa72269f1092a",
+      "bytes": 26228596,
+      "etag": "\"92e102ab167a8710447af99b0853f00b\"",
+      "seconds": 2183.76,
+      "bitrate": 96000,
+      "timing_sha256": "3bd9f23fec10bc1ca09e0aa504cb22d3f87ab7d2b54cfb333ee576bfd1204b52",
+      "timing_bytes": 30692,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9754098360655737,
+        "control": 0.2540983606557377,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=25",
+      "verified_utc": "2026-10-26T19:12:35.824222+00:00"
+    },
+    "12": {
+      "sha256": "99ca79094f5b88655edff1d02938fbdb7d0a341a5f910b1b626479d5f48caddd",
+      "bytes": 33768366,
+      "etag": "\"68613565d0bf202b71db4c55f801f97b\"",
+      "seconds": 2109.048125,
+      "bitrate": 128000,
+      "timing_sha256": "57e68ff34d00fb5602636334054305b8ac2a4297ff9eff1528b65c3528574bb2",
+      "timing_bytes": 27784,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.20681818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=25",
+      "verified_utc": "2026-10-26T19:12:41.183974+00:00"
+    },
+    "13": {
+      "sha256": "085bfb78f4b49c0901696b90b634fb44ec6491a56657d8fce8196790d407e123",
+      "bytes": 11507528,
+      "etag": "\"36fe2bce6bdefdc44c00b4c49149e1c5\"",
+      "seconds": 957.0,
+      "bitrate": 96000,
+      "timing_sha256": "bd84ae778e08d5b0558ea95b050a6191696029c7ef1bd558ae1981afb8be696f",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.24404761904761904,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=25",
+      "verified_utc": "2026-10-26T19:12:43.839736+00:00"
+    },
+    "14": {
+      "sha256": "f4824bf40c9b5132d92d03f59cfca5048d5da9fd3a75105ddfda31538fbeeb48",
+      "bytes": 16091514,
+      "etag": "\"a804bde33fc11ce3edc7a0e642363aab\"",
+      "seconds": 1004.251378,
+      "bitrate": 128000,
+      "timing_sha256": "56610b6108e35a127f220bdb1cf155208fac609a57fb6097a7605c91e2e4de71",
+      "timing_bytes": 13140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.27450980392156865,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=25",
+      "verified_utc": "2026-10-26T19:12:46.799603+00:00"
+    },
+    "15": {
+      "sha256": "5b309be4ceee82dcf72be6254d911f4cfac039b35d70163be295110ecb2e3e00",
+      "bytes": 9914604,
+      "etag": "\"b22607d39f33e6348eefde3886d2ec74\"",
+      "seconds": 824.256,
+      "bitrate": 96000,
+      "timing_sha256": "d334081da7bdb5fde9fab5a2cf7b0365365f5311ffe0f0a2041bb2ad16a32585",
+      "timing_bytes": 23997,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.8367346938775511,
+        "control": 0.2738796549547654,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=25",
+      "verified_utc": "2026-10-26T19:12:48.975003+00:00"
+    },
+    "16": {
+      "sha256": "bbfd52dcccdb8908a0deeb2f02e3b2302f6b7099792982da9e4417d3940163c8",
+      "bytes": 32779481,
+      "etag": "\"0793f04ad145fec3d1dc8727b0306335\"",
+      "seconds": 2047.242438,
+      "bitrate": 128000,
+      "timing_sha256": "5b8a68e1642d51ce6feb854abf95748d24b80f52008c7ad7004945a36bdbe43c",
+      "timing_bytes": 31829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9763779527559056,
+        "control": 0.24803149606299213,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=25",
+      "verified_utc": "2026-10-26T19:12:54.808835+00:00"
+    },
+    "17": {
+      "sha256": "1cc2d6a60239c4c053cb89c712533bd6f5bae2d8a3293551387668f528e6a279",
+      "bytes": 29308761,
+      "etag": "\"5cee0bb5b92e57c803a6ec968a8082fd\"",
+      "seconds": 1830.321625,
+      "bitrate": 128000,
+      "timing_sha256": "73451f17b028e0ae3ca48cf83cc4425e8e87b5bae91182f67e463db1727a695e",
+      "timing_bytes": 27960,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9818181818181818,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=25",
+      "verified_utc": "2026-10-26T19:13:00.514525+00:00"
+    },
+    "18": {
+      "sha256": "8e92e0ad41aa04c20982a9eca7817864446fdc821c83be1501923189509f9fa1",
+      "bytes": 29921145,
+      "etag": "\"6c43b5c9fcbe2fc0928ccb12c767f5ba\"",
+      "seconds": 1868.591,
+      "bitrate": 128000,
+      "timing_sha256": "92f5b802d29a6073afe8d747e0bb5f0cf6cb29c2c4c9d95b194d0043e1b2e9f8",
+      "timing_bytes": 27532,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9908256880733946,
+        "control": 0.2821100917431193,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=25",
+      "verified_utc": "2026-10-26T19:13:06.139401+00:00"
+    },
+    "19": {
+      "sha256": "7ade3157cbfc2732d422a4df4314ccbe83b4efb4d8fdccd4d7c3fff6c3a73ce3",
+      "bytes": 18289752,
+      "etag": "\"c96cbe1299953cb8909f1fa2aff30903\"",
+      "seconds": 1141.629378,
+      "bitrate": 128000,
+      "timing_sha256": "818bdab5b98f3f8bbb8b30454cf847ecb342b3a84323dc984aaaafef9d6569de",
+      "timing_bytes": 24434,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 1.0,
+        "control": 0.25773195876288657,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=25",
+      "verified_utc": "2026-10-26T19:13:10.113698+00:00"
+    },
+    "20": {
+      "sha256": "2dd89846df72601f9900dcd72ea4d73a56169da867e1675d7ffa82ce705ced96",
+      "bytes": 24286537,
+      "etag": "\"b5e56099a849fa767ef763662f5a216f\"",
+      "seconds": 1516.434256,
+      "bitrate": 128000,
+      "timing_sha256": "87b2da3da6fef2e22cd7f958a06e04646fdee620ef5c6d7b7789198b1f518b8d",
+      "timing_bytes": 33292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9328358208955224,
+        "control": 0.2936539108966446,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=25",
+      "verified_utc": "2026-10-26T19:13:15.925238+00:00"
+    },
+    "21": {
+      "sha256": "cd01a18397f6e915d8d1b1833c3f83948a9df321d8e5c8d7894cf9b1963ff1e5",
+      "bytes": 22972952,
+      "etag": "\"5924b79bb793501e8b594567bbff4c33\"",
+      "seconds": 1434.331378,
+      "bitrate": 128000,
+      "timing_sha256": "1e626dc3e64e272b5d900287fa1a44a618779e1c8f0c4efcead202d17bcc3c08",
+      "timing_bytes": 27806,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.23648648648648649,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=25",
+      "verified_utc": "2026-10-26T19:13:21.626072+00:00"
+    },
+    "22": {
+      "sha256": "8160b5cfaf7545896be2b62e26c596fb3ec43ea65be2382f250ee2a6e492caa1",
+      "bytes": 17855913,
+      "etag": "\"6d0bde9f1263076cd21981aa97c2a5a3\"",
+      "seconds": 1486.032,
+      "bitrate": 96000,
+      "timing_sha256": "66ed1e2d1cd06d20e7db408034015ee7a0e000ddc747fcfa2fc755a1d1b1eb8a",
+      "timing_bytes": 19466,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.2305194805194805,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=25",
+      "verified_utc": "2026-10-26T19:13:26.323896+00:00"
+    },
+    "23": {
+      "sha256": "c7d5368c28608d6c89e86c95ae4d9f72d465f2f0cc05bb6500d2c2d3f7eb5aae",
+      "bytes": 19769416,
+      "etag": "\"b041a7102f29a677997e83a63a4097e6\"",
+      "seconds": 1234.102813,
+      "bitrate": 128000,
+      "timing_sha256": "72bb880e6cd72713ee59ff8535366fa2c0efa51350f7a0322cb67cb8a6adadd9",
+      "timing_bytes": 28796,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9658119658119658,
+        "control": 0.27510683760683763,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=25",
+      "verified_utc": "2026-10-26T19:13:31.003781+00:00"
+    },
+    "24": {
+      "sha256": "0152173464a2a0679f7b0ebf1e2fffa636d29aecf1ad76827bbc2b5f68b3d018",
+      "bytes": 24715096,
+      "etag": "\"7087fae3f9c492129b0a3de25e934329\"",
+      "seconds": 1543.209756,
+      "bitrate": 128000,
+      "timing_sha256": "64db5d563e094fbdb4c4c994b45a4615aa1de3b32a058c3d2290f2419b46316d",
+      "timing_bytes": 15989,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.20634920634920634,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=25",
+      "verified_utc": "2026-10-26T19:13:36.742860+00:00"
+    },
+    "25": {
+      "sha256": "252b686a9ec3c69229a953500fc3670b091066504c43ac4ded3b304e88fa87f9",
+      "bytes": 16810107,
+      "etag": "\"65db859d67a3cbaab6f7766bf4cc7d97\"",
+      "seconds": 1049.155878,
+      "bitrate": 128000,
+      "timing_sha256": "14883e6b2a9e18a2c131d63c692dd93e328fbd914d42382e687cb11147d1bc10",
+      "timing_bytes": 19228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9736842105263158,
+        "control": 0.2467105263157895,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=25",
+      "verified_utc": "2026-10-26T19:13:40.697961+00:00"
+    },
+    "26": {
+      "sha256": "c0d6617e867d2911971b245bd638ebd15837bbd9ab44458c5849a9c73169aa28",
+      "bytes": 18071341,
+      "etag": "\"a1a6ee6bf5e758a7c63871e5d95736cf\"",
+      "seconds": 1503.984,
+      "bitrate": 96000,
+      "timing_sha256": "652be5299f1d4146ce031b3ca9a0d3dfd228d674adebfbaa395c659c69c923cd",
+      "timing_bytes": 54462,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9601769911504425,
+        "control": 0.3495575221238938,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=25",
+      "verified_utc": "2026-10-26T19:13:45.738446+00:00"
+    },
+    "27": {
+      "sha256": "64961449e4a5c3df5a3a71f82fdbc420bd35e943644ed9126523bbccf54242ff",
+      "bytes": 21639197,
+      "etag": "\"e2ce360c5fa99342dcfcba5ca54c0036\"",
+      "seconds": 1350.974689,
+      "bitrate": 128000,
+      "timing_sha256": "94cdcc353dba787245f8cb2d6a6d8a948ff056ee8d6a755ed1c3cad80292c924",
+      "timing_bytes": 23289,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.23641304347826086,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=25",
+      "verified_utc": "2026-10-26T19:13:50.580997+00:00"
+    },
+    "28": {
+      "sha256": "b6992b9465234970fb7432e3e781127d2baa954694758a73665b315857f37f4b",
+      "bytes": 26107220,
+      "etag": "\"ba2fdc74b82290791eb0fd144807c0a3\"",
+      "seconds": 1630.223625,
+      "bitrate": 128000,
+      "timing_sha256": "027cfa0893e66efe1ea8f30fe8ef90977f36380c5c91ef58347e139870e7a96b",
+      "timing_bytes": 21989,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.22701149425287356,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=25",
+      "verified_utc": "2026-10-26T19:13:57.136623+00:00"
+    },
+    "29": {
+      "sha256": "8268618f385ad39952d6deb298607b92e39a7aab6c800cf9170e28cc29d23fc0",
+      "bytes": 17486402,
+      "etag": "\"9ab74ded81cd381c4c833a6df0ebf503\"",
+      "seconds": 1091.422,
+      "bitrate": 128000,
+      "timing_sha256": "730f3af8befc15c2f3bf8790d00f23acfae6eff5cc4eb137f5ab7514a558b5b2",
+      "timing_bytes": 17095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.2426470588235294,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=25",
+      "verified_utc": "2026-10-26T19:14:01.806565+00:00"
+    },
+    "30": {
+      "sha256": "6e1d07418b019590209b7b2a326c145276a2d7fa76b0818d70487c3162e41140",
+      "bytes": 10823491,
+      "etag": "\"5707c6aa5e2f6a8ea506d03678580dea\"",
+      "seconds": 900.0,
+      "bitrate": 96000,
+      "timing_sha256": "1637341f6a90dd3db630626e15278825a01f302e0695a5d53c5ff6e249c6f0f8",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9322033898305084,
+        "control": 0.23728813559322035,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=25",
+      "verified_utc": "2026-10-26T19:14:05.111258+00:00"
+    },
+    "31": {
+      "sha256": "ee68348d969ed6d02fb5cdc58d11ef09c7d7d711ec54f83357a1d2eb2ec168aa",
+      "bytes": 9023855,
+      "etag": "\"85d286449e9a21f7e8b21b76ac9df58a\"",
+      "seconds": 562.520813,
+      "bitrate": 128000,
+      "timing_sha256": "60f3550be82d2d395e3d0545acb0004a8cd464e52d70e99a83ea1348167e876d",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.28030303030303033,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=25",
+      "verified_utc": "2026-10-26T19:14:07.936562+00:00"
+    },
+    "32": {
+      "sha256": "e6f0e97afc9434ef37143becb001a4296a5fd919a53ea012144546304903db5c",
+      "bytes": 5076208,
+      "etag": "\"a187ab7d65d767c07dec26db292a6547\"",
+      "seconds": 421.056,
+      "bitrate": 96000,
+      "timing_sha256": "e08148825f216f16e115e341862e199924546dcb2f76f8bb6336aa8673b5dd8f",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.25862068965517243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=25",
+      "verified_utc": "2026-10-26T19:14:10.348438+00:00"
+    },
+    "33": {
+      "sha256": "b1a53d1e88835e6dc5aca5044002662cebaea54ccad180a307732f605c370b90",
+      "bytes": 25486411,
+      "etag": "\"a5645554c80d2615bbe51b825d2f1354\"",
+      "seconds": 1591.431813,
+      "bitrate": 128000,
+      "timing_sha256": "bd629cba6e9d4d20fdb3d10c18d5176c9aabe8a222801512b823678c7056e12b",
+      "timing_bytes": 18266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9722222222222222,
+        "control": 0.2222222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=25",
+      "verified_utc": "2026-10-26T19:14:16.255527+00:00"
+    },
+    "34": {
+      "sha256": "a271ce2e6013d61938d5b8a51f561b71842db0f2d8f2d4ea9795c939a735b0d3",
+      "bytes": 16056124,
+      "etag": "\"c6ead799c322d9dd724c9caefbfff8eb\"",
+      "seconds": 1002.031,
+      "bitrate": 128000,
+      "timing_sha256": "cd0dd36c72ee69c6e02931624e9763ae4b937b9853a151aada928b5714ffc4b5",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.1981132075471698,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=25",
+      "verified_utc": "2026-10-26T19:14:20.504792+00:00"
+    },
+    "35": {
+      "sha256": "70cedb46c7939905a5f291136cca3aef095315880caa5ae71da8b39cc512f58c",
+      "bytes": 13713020,
+      "etag": "\"d4e7b9fbde66ac86954e41070254528c\"",
+      "seconds": 855.588567,
+      "bitrate": 128000,
+      "timing_sha256": "ee3b4f2409baba557c1b119eb3a0afc7d1b2cc72d12705fdd938f86b40fce80c",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.2727272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=25",
+      "verified_utc": "2026-10-26T19:14:24.305849+00:00"
+    },
+    "36": {
+      "sha256": "e796c094d2d17451a988b3550492e57356da333c3707afd5c0ddcaac0afdf708",
+      "bytes": 12873368,
+      "etag": "\"a6adc085ebfda702d0385076f9357344\"",
+      "seconds": 803.108567,
+      "bitrate": 128000,
+      "timing_sha256": "07d7c7e0ea2bfa7f4da83ca265c7c376afaaa58ebb2a9050dd8e3e26eacb8331",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9390243902439024,
+        "control": 0.24796747967479674,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=25",
+      "verified_utc": "2026-10-26T19:14:27.987783+00:00"
+    },
+    "37": {
+      "sha256": "8dfb3010193d1d383c3010fb5129e6fc66a279233b0b6da508fccf11072996d9",
+      "bytes": 16255938,
+      "etag": "\"2548f171445b86011c063f1cf26591b2\"",
+      "seconds": 1014.5175,
+      "bitrate": 128000,
+      "timing_sha256": "b9ad490e1c517d99e70a8601fc78025cb2c38b7a57f4ef08a643907d4ab81b88",
+      "timing_bytes": 42960,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9171270718232044,
+        "control": 0.4094459791282996,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=25",
+      "verified_utc": "2026-10-26T19:14:32.612241+00:00"
+    },
+    "38": {
+      "sha256": "296f98fbac9a32efab4368a6cdf795ee47384e80a81eea6c14f98b79461c0a60",
+      "bytes": 12913039,
+      "etag": "\"f46d1b7fc815b09d280dd1c1ca4ce716\"",
+      "seconds": 805.590189,
+      "bitrate": 128000,
+      "timing_sha256": "cccfdd0f0f528b5bfb50ebb22b213f6895eaf51cc1234547b7abd1c54585eac8",
+      "timing_bytes": 21348,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9655172413793104,
+        "control": 0.29490777866880513,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=25",
+      "verified_utc": "2026-10-26T19:14:36.372810+00:00"
+    },
+    "39": {
+      "sha256": "3710688ee4bd69768e3e1fd10beb641f4f23689bd37929c290a8675784439c0a",
+      "bytes": 14784392,
+      "etag": "\"34fe39da0cdc272a1aa2982a4f719d72\"",
+      "seconds": 1230.072,
+      "bitrate": 96000,
+      "timing_sha256": "9b196ae848932b81f045bbd6d62b44a15bf235eb4301e91e0dbb293adf1231db",
+      "timing_bytes": 18565,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.2533783783783784,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=25",
+      "verified_utc": "2026-10-26T19:14:40.311751+00:00"
+    },
+    "40": {
+      "sha256": "e10d9bfee52faa55c76fe21bbe8e472c219e516b880ec95cfd6af8f3968869c2",
+      "bytes": 21769219,
+      "etag": "\"0c2b6f3568a6f530bdd3df5b8f479ff3\"",
+      "seconds": 1359.098756,
+      "bitrate": 128000,
+      "timing_sha256": "ef1dabc9c1fa50e4360d60f4a3ad8b6f2fac733251fe8b60c406bc344bb25cd3",
+      "timing_bytes": 21486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9523809523809523,
+        "control": 0.23615892139988526,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=25",
+      "verified_utc": "2026-10-26T19:14:45.863668+00:00"
+    },
+    "41": {
+      "sha256": "08143840c62da11b8653583cb30ba1a51a8aa94290ae650ecc04467c4a1c45dc",
+      "bytes": 15390717,
+      "etag": "\"eefec3af3c873c8ba4036ed1691e061f\"",
+      "seconds": 960.444067,
+      "bitrate": 128000,
+      "timing_sha256": "046a767d689a9891a28ba7a0d5c05a02eef60da008e1dadee952721da95f1d87",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.2281386066763425,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=25",
+      "verified_utc": "2026-10-26T19:14:50.441601+00:00"
+    },
+    "42": {
+      "sha256": "1a18f354b35981cb702ed3d4f979dd3f55e818088d8d8398f5fbb970bec3e353",
+      "bytes": 15350514,
+      "etag": "\"6311c3cb280cca1d689a9fcb62089a23\"",
+      "seconds": 957.936313,
+      "bitrate": 128000,
+      "timing_sha256": "10c0781f38e9ccaa9db875d1499e4e301922e3e8eac2c9761709136e2cfa6112",
+      "timing_bytes": 13223,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.23076923076923078,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=25",
+      "verified_utc": "2026-10-26T19:14:54.633031+00:00"
+    },
+    "43": {
+      "sha256": "84d716b1ce78da9ccf365674d29993dd5974bc9b80c1b47c1063da3f48d2fc3f",
+      "bytes": 11554160,
+      "etag": "\"cefc618d56c6f0a507d28801846fe56a\"",
+      "seconds": 960.888,
+      "bitrate": 96000,
+      "timing_sha256": "6ceda1a71ebc9ad4252d51421ae9cccfcfa814d05bcb8876f66662853f0da71a",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.1937042842215256,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=25",
+      "verified_utc": "2026-10-26T19:14:57.858955+00:00"
+    },
+    "44": {
+      "sha256": "46911b8fc0125459600aa67000273a221650438c8a504bd4f2e30f5e1963ebe3",
+      "bytes": 5094886,
+      "etag": "\"02d22c2266c8ac74b08e7c9a643423c6\"",
+      "seconds": 422.616,
+      "bitrate": 96000,
+      "timing_sha256": "88721ba0f38cc1f5f55c22fa92a00531898b9405c12182c9c4539f3010feb0e1",
+      "timing_bytes": 14237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.896551724137931,
+        "control": 0.34853297035692676,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=25",
+      "verified_utc": "2026-10-26T19:15:00.009143+00:00"
+    },
+    "45": {
+      "sha256": "28dc64dca5be100d0198b79eaa6bb63bcde9d2b2420aa946ca4d925c0e9f0f5f",
+      "bytes": 6575501,
+      "etag": "\"778d7066fce09891ad9b0b7c1a6d892f\"",
+      "seconds": 546.0,
+      "bitrate": 96000,
+      "timing_sha256": "a2cc3bc275e691715bcc2cea4fb6c2b72fa72764fffc508919de75c3db8c8cc7",
+      "timing_bytes": 9132,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.251984126984127,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=25",
+      "verified_utc": "2026-10-26T19:15:02.638130+00:00"
+    },
+    "46": {
+      "sha256": "8fbe4bfd667eb2498077f356bf9cc0a3c53147a625aad54485a8c18ee75ae923",
+      "bytes": 11956823,
+      "etag": "\"1296f4db4935fdf7d85f0faa97b3e18d\"",
+      "seconds": 745.822,
+      "bitrate": 128000,
+      "timing_sha256": "9ac61aa5f2e40520e22ea9b9f07500413d8bcf9e95831b41dbdcad4c9b79e96f",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.2303921568627451,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=25",
+      "verified_utc": "2026-10-26T19:15:06.152827+00:00"
+    },
+    "47": {
+      "sha256": "b231819543b0dc97f56010675a848afb1a1acf240d072e6df8a8505bd304e1e0",
+      "bytes": 10383137,
+      "etag": "\"81383529ef8e6e87afb88b119ea678de\"",
+      "seconds": 647.471,
+      "bitrate": 128000,
+      "timing_sha256": "8adc6010248b53fd90a006622f1d25a15a2bde01bc50adcf57803d382f4b53e3",
+      "timing_bytes": 9530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.2364864864864865,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=25",
+      "verified_utc": "2026-10-26T19:15:09.570388+00:00"
+    },
+    "48": {
+      "sha256": "e1947b7560d86bb085082e7dc176e381b5aa10569214025648eecbb1715b9494",
+      "bytes": 10221009,
+      "etag": "\"a77128f6eae97c8aa50679ec27f94f92\"",
+      "seconds": 637.3355,
+      "bitrate": 128000,
+      "timing_sha256": "cbb8773e9e89f8f5651131cb059d311cb9e7ff4f0ce68082a22ac0d53a3d8f93",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.20535714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=25",
+      "verified_utc": "2026-10-26T19:15:12.542178+00:00"
+    },
+    "49": {
+      "sha256": "81ab2179552f49ed252ad0cb70edb0b08f715678b115c3e59e4ea00c0ef3be56",
+      "bytes": 5010509,
+      "etag": "\"5b592a0a6cde1f53c50da20bf5704b6d\"",
+      "seconds": 415.584,
+      "bitrate": 96000,
+      "timing_sha256": "12cb4710801ff92d3e76e0fbbb68f02e92e4a784c7c45eba968c11c4be765cb2",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=25",
+      "verified_utc": "2026-10-26T19:15:14.825020+00:00"
+    },
+    "50": {
+      "sha256": "645331f9d529e34661d251be5e5728e2fc3714121e702cbd9f4ddf96c5cd7ed6",
+      "bytes": 6456405,
+      "etag": "\"c95c08cec65626c83de407210065ae97\"",
+      "seconds": 402.050567,
+      "bitrate": 128000,
+      "timing_sha256": "8ab4f4784224828e5e955c9c40d910ec2c67199c655e7e219fa06198e902d41f",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9545454545454546,
+        "control": 0.3352272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=25",
+      "verified_utc": "2026-10-26T19:15:17.211967+00:00"
+    },
+    "51": {
+      "sha256": "b0d63bf19929f5c7ba48def1840c9f06f92578b2977c0ac764d44bc527652fbb",
+      "bytes": 5034137,
+      "etag": "\"42bf7242442895b1a647b7bd45cd9aee\"",
+      "seconds": 417.552,
+      "bitrate": 96000,
+      "timing_sha256": "3029ae0cd63087f441593b9bb6fc6dd8777272d124562c0be6c336eb398cb900",
+      "timing_bytes": 14170,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9491525423728814,
+        "control": 0.3729544126241964,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=25",
+      "verified_utc": "2026-10-26T19:15:19.274025+00:00"
+    },
+    "52": {
+      "sha256": "abb57d99bd2b88c985441b487bd50a48535b04a624dea4b55118b90c52544b07",
+      "bytes": 5571479,
+      "etag": "\"888bdbd23f0fa309d1a10f7f213249a4\"",
+      "seconds": 346.749378,
+      "bitrate": 128000,
+      "timing_sha256": "834477847cc8d0abb7ef385798394b02302dbe356baaa512643caaa8602b211b",
+      "timing_bytes": 11765,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.9791666666666666,
+        "control": 0.40757978723404253,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=25",
+      "verified_utc": "2026-10-26T19:15:21.331067+00:00"
+    },
+    "53": {
+      "sha256": "e5895fcee215d59067a07a1ae3c076723ffe22ae0288ca7e453e5e2519952fa7",
+      "bytes": 6615236,
+      "etag": "\"ed84eb3edc774fd9f0f431c4de7ed949\"",
+      "seconds": 411.977125,
+      "bitrate": 128000,
+      "timing_sha256": "ce331b09ca27d81546f3410c8dd850dcd55b13fd525a6b9b289db28a8c38e05d",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.3538668148559785,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=25",
+      "verified_utc": "2026-10-26T19:15:23.851213+00:00"
+    },
+    "54": {
+      "sha256": "21b14815f77921667071ac333c18c204ff19735bb6fb8200e6045f8a408498df",
+      "bytes": 6854763,
+      "etag": "\"287cb84e50de341cfc29539153a75ae2\"",
+      "seconds": 426.945256,
+      "bitrate": 128000,
+      "timing_sha256": "fed24bf09d058fb8d1919920f8ff9fff903a80f2f85dea38fe649ab53545ccb8",
+      "timing_bytes": 13133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.27009084556254365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=25",
+      "verified_utc": "2026-10-26T19:15:26.266553+00:00"
+    },
+    "55": {
+      "sha256": "253890def40a1f3fa27285f00af3f7d158ffa6696a130fa37fee2890fd55c8da",
+      "bytes": 6294739,
+      "etag": "\"594dcd5e85457f6676620d8ef2686691\"",
+      "seconds": 522.6,
+      "bitrate": 96000,
+      "timing_sha256": "50c2ef1e9f622346391d7b6bd37de634f6480b41e4ea5760b7539b3da730457f",
+      "timing_bytes": 18279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.2913961038961039,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=25",
+      "verified_utc": "2026-10-26T19:15:28.502588+00:00"
+    },
+    "56": {
+      "sha256": "7bce1104d1ffe8c05ce2f5953282037eccd2ce026a6e9dc34a63a6b675916eac",
+      "bytes": 7922656,
+      "etag": "\"03ad3ca113e044136d6699901b052aba\"",
+      "seconds": 493.688125,
+      "bitrate": 128000,
+      "timing_sha256": "ac5e352d8ba6fc4c6ed1dc8cddbcb4297fbf487fb98adb64d35ad4eaef7e90d5",
+      "timing_bytes": 22463,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.7368421052631579,
+        "control": 0.3956047032474804,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=25",
+      "verified_utc": "2026-10-26T19:15:31.578108+00:00"
+    },
+    "57": {
+      "sha256": "8a9b4942ffdd1609040c948748776e6885739694e1683a2a336f35c8412c8812",
+      "bytes": 7599656,
+      "etag": "\"ac8f0b71d81ba70fe2bb7cc90032113c\"",
+      "seconds": 631.344,
+      "bitrate": 96000,
+      "timing_sha256": "031d65dd67d8cc01d453fb32f208ab39b205c12444bf991cc1d0f8904908969b",
+      "timing_bytes": 7261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.20535714285714285,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=25",
+      "verified_utc": "2026-10-26T19:15:34.152782+00:00"
+    },
+    "58": {
+      "sha256": "8ca300df5c6c920b168a2e28a41f3053ba90d00d399f673274f43b33ff284038",
+      "bytes": 8847500,
+      "etag": "\"0ba00f30da0ceb138fb47d271f164b0d\"",
+      "seconds": 551.497125,
+      "bitrate": 128000,
+      "timing_sha256": "29fca8b689a751f6cab5d87aac5ae4779c7b83f8f28c6ff96b5fedf959aff88b",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.2142857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=25",
+      "verified_utc": "2026-10-26T19:15:36.903782+00:00"
+    },
+    "59": {
+      "sha256": "d9b1a50311a1849efc99953c9df39468f8521489a24e330aab0cf0f32d3529c1",
+      "bytes": 6484811,
+      "etag": "\"960d16c70ca568a2bdb2d3f779b11884\"",
+      "seconds": 538.44,
+      "bitrate": 96000,
+      "timing_sha256": "884cff6a65c2ef46a45e03ab5519b36c40b1f5f99aa2ade5483e942c3ab52ed4",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.17391304347826086,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=25",
+      "verified_utc": "2026-10-26T19:15:39.009393+00:00"
+    },
+    "60": {
+      "sha256": "ebd937f51df59409b261b6fd35436f7495ce89153dc1b9d1a7bb4188f887b8a1",
+      "bytes": 7054931,
+      "etag": "\"7f89ec1ba6fa198ba82a054a51d84b06\"",
+      "seconds": 439.457938,
+      "bitrate": 128000,
+      "timing_sha256": "cd7648d2f7b123387e1a4cf9efd7af0d3e2c463f6bdb794d90af4ba704e664df",
+      "timing_bytes": 3183,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.22916666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=25",
+      "verified_utc": "2026-10-26T19:15:42.216106+00:00"
+    },
+    "61": {
+      "sha256": "4f4b1abd17ca48d7b8a175ee2350f08066ce959fb57acb693895c390e116e33e",
+      "bytes": 4119522,
+      "etag": "\"8279b53eb09b6e986b55c8d999c1ebc0\"",
+      "seconds": 256.0,
+      "bitrate": 128000,
+      "timing_sha256": "4210a8b7976c2090101703568d7b50e151bc2ddf52262dc037c5763c6b8b167f",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.2692307692307693,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=25",
+      "verified_utc": "2026-10-26T19:15:44.005005+00:00"
+    },
+    "62": {
+      "sha256": "b51313d345971afeadab33b047123c19f359d3b32c0c189ed7107fd3348f04e9",
+      "bytes": 2394056,
+      "etag": "\"12ed11abeb9b451c44b81a5817fbee59\"",
+      "seconds": 197.544,
+      "bitrate": 96000,
+      "timing_sha256": "64b31d224cf469f22970f8099d319c694cfce95a31b73ed38e475a0e46dc5ba0",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=25",
+      "verified_utc": "2026-10-26T19:15:45.384903+00:00"
+    },
+    "63": {
+      "sha256": "3b13394fb4be6c5addcf2990d91d30e8b12c9f5125fc1cafbd39a40dd93ed9c3",
+      "bytes": 3469200,
+      "etag": "\"ccdd0e36e0c7ae4c136b2c25b7595ef4\"",
+      "seconds": 215.353438,
+      "bitrate": 128000,
+      "timing_sha256": "9d091baf66598207b8377b6ee129b15c93c5d2c267cb3b9a7191b51153139008",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.1,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=25",
+      "verified_utc": "2026-10-26T19:15:47.011245+00:00"
+    },
+    "64": {
+      "sha256": "369b7f3a7246e7d8f7165e9f1ba3f05143a45118ea8fe2a91183c9a9e05c18f4",
+      "bytes": 3172823,
+      "etag": "\"3d5dfbd32c8504aeddd7ab707e875630\"",
+      "seconds": 262.44,
+      "bitrate": 96000,
+      "timing_sha256": "2b6cc53e4b80dac58a3854c44cd824ba4b18ec35ac98ef78fb4c3ec3f766c389",
+      "timing_bytes": 4487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.3161764705882353,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=25",
+      "verified_utc": "2026-10-26T19:15:48.586706+00:00"
+    },
+    "65": {
+      "sha256": "6e093998a8a9c4d1f7f2c62de770b47969d38bf51bb8f29309ed38831eb89bd4",
+      "bytes": 5232138,
+      "etag": "\"9b63c71cf321a231af0705f93d41ed31\"",
+      "seconds": 325.537938,
+      "bitrate": 128000,
+      "timing_sha256": "5f94a6fe07e004f02e1af430e16f5797bc8f6dabd6d45b4b3f64f93825f5e9ed",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.9090909090909091,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=25",
+      "verified_utc": "2026-10-26T19:15:50.361086+00:00"
+    },
+    "66": {
+      "sha256": "6646f4521e0b498c3812acef6f0b728ebd6f8369c6ab0712f3bb297ba8e0d960",
+      "bytes": 4078002,
+      "etag": "\"ba4f4c1f853e1b36d8bff1b153a0b266\"",
+      "seconds": 337.872,
+      "bitrate": 96000,
+      "timing_sha256": "34e0b24b729cd6cee3d927b9c316a883edbbd23317c29b75fca1d39c9d23e607",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=25",
+      "verified_utc": "2026-10-26T19:15:52.235860+00:00"
+    },
+    "67": {
+      "sha256": "c3801512f5b00d3380a0a18d7e2617b18a68e0ad47d885234f5c5ff3f755bd0c",
+      "bytes": 5712785,
+      "etag": "\"ddae4602edd6843ceed412d3ec82254e\"",
+      "seconds": 355.578756,
+      "bitrate": 128000,
+      "timing_sha256": "af7cb84bcb76f8cfe9f597209e125a460b2979e2675bc7c8057d17d9f3d82d0b",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.31896551724137934,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=25",
+      "verified_utc": "2026-10-26T19:15:54.282806+00:00"
+    },
+    "68": {
+      "sha256": "4909d6ac990add0aff049959bd9a06f11586c7acf4b877f9cd86602969bf3c26",
+      "bytes": 5617490,
+      "etag": "\"e5a7589a0f4f87ccbd4190ea4456f386\"",
+      "seconds": 349.622813,
+      "bitrate": 128000,
+      "timing_sha256": "c70b1f54412aaa84246befd226aeafaac5197a6acb6f2886ab4275f693148cec",
+      "timing_bytes": 12267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9215686274509803,
+        "control": 0.33509803921568626,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=25",
+      "verified_utc": "2026-10-26T19:15:56.488161+00:00"
+    },
+    "69": {
+      "sha256": "9c6a865409133be69669d110075f5c9080b4cc10a47e45173529b76036d157f4",
+      "bytes": 4982621,
+      "etag": "\"6cbd2d3cf1f2c4312803c721efe8e39b\"",
+      "seconds": 309.942813,
+      "bitrate": 128000,
+      "timing_sha256": "1f7cd1c189e80bbecb8bb936ce390c6ca8c2d8461ca72585f483c8bd1cf45d97",
+      "timing_bytes": 12076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9215686274509803,
+        "control": 0.35536614645858344,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=25",
+      "verified_utc": "2026-10-26T19:15:58.653377+00:00"
+    },
+    "70": {
+      "sha256": "3f63517d62db14fcf44679352e5fcfa27f6685d0be52bb2e5124ca8e853a6d41",
+      "bytes": 4145873,
+      "etag": "\"de1d083f1d85e22ef094206ff051ecc3\"",
+      "seconds": 257.645689,
+      "bitrate": 128000,
+      "timing_sha256": "eb8ae5d79c22d4a0add41401919732dcca843c8c822924828b74c09998dd5be0",
+      "timing_bytes": 10297,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.813953488372093,
+        "control": 0.32558139534883723,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=25",
+      "verified_utc": "2026-10-26T19:16:00.483409+00:00"
+    },
+    "71": {
+      "sha256": "5c795613001c8d605b00e868c9f6798e40b6917e36df674453e466c32806b518",
+      "bytes": 4172176,
+      "etag": "\"06a28e2de65eeeaf56cbefa755b9e845\"",
+      "seconds": 259.291378,
+      "bitrate": 128000,
+      "timing_sha256": "1f5004d709be1e8108aa196ccd04119967da49d7a059f483bde7ace827a4addf",
+      "timing_bytes": 6825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9629629629629629,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=25",
+      "verified_utc": "2026-10-26T19:16:02.480466+00:00"
+    },
+    "72": {
+      "sha256": "3a6aec872dc4ce850ddf1aa8ea502214c0eb93540558afa82d470dd8b0300152",
+      "bytes": 5034853,
+      "etag": "\"df497a5d84a704e376560b7f7203f14d\"",
+      "seconds": 313.208125,
+      "bitrate": 128000,
+      "timing_sha256": "b153ce852df079dd2015ac75b6d6cdec5710381e5941bb39ad17662b6bed730c",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.17592592592592593,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=25",
+      "verified_utc": "2026-10-26T19:16:04.395611+00:00"
+    },
+    "73": {
+      "sha256": "76f2fbff0ccba13d82251088a3297ae9eb89000002e9c4eea8e85ea32cb54c9a",
+      "bytes": 3775988,
+      "etag": "\"54a4759570a8bee2c8b8b26b1826689e\"",
+      "seconds": 234.527313,
+      "bitrate": 128000,
+      "timing_sha256": "e49b634096c8f4d3de915b5d6978aafda3122049d418b9106df52fa9574a50ae",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.9473684210526315,
+        "control": 0.22368421052631576,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=25",
+      "verified_utc": "2026-10-26T19:16:06.072886+00:00"
+    },
+    "74": {
+      "sha256": "5eaaa33b551816ef1f2004ed350e168f1ae718b20ff97994f808a04ae9944f20",
+      "bytes": 4802070,
+      "etag": "\"18a671abec0a67b2b04e3852ed62c3fd\"",
+      "seconds": 298.657938,
+      "bitrate": 128000,
+      "timing_sha256": "87f2bb337f5760f71ccfacb2e2e764ed401558ce4b7ade789e27abaf94dadb64",
+      "timing_bytes": 12723,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.7818181818181819,
+        "control": 0.43846801346801345,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=25",
+      "verified_utc": "2026-10-26T19:16:07.872215+00:00"
+    },
+    "75": {
+      "sha256": "04a941944caa48d355398e9ce51bccd69aedd2b1b3e9f9502b99ba44b745dd15",
+      "bytes": 3034517,
+      "etag": "\"bfd5533294ada053f8f267b384471837\"",
+      "seconds": 188.186067,
+      "bitrate": 128000,
+      "timing_sha256": "cfcaf27040f2f11f29c72e0e8818c2b930eca0c7af9c6f52213c79db0c0891ef",
+      "timing_bytes": 9270,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.4718286099865047,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=25",
+      "verified_utc": "2026-10-26T19:16:09.593231+00:00"
+    },
+    "76": {
+      "sha256": "10ad7ab1ee46e54f3398fd9d926352b6cc9f4c8ba5f31402f63ed2e660610410",
+      "bytes": 4922006,
+      "etag": "\"2484e0f6463233b9109a860fdbbcd672\"",
+      "seconds": 306.155067,
+      "bitrate": 128000,
+      "timing_sha256": "721be48fc50f5216187a66e7a0b3023c46c660ecc516dc44b008b5ede9befb41",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.21666666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=25",
+      "verified_utc": "2026-10-26T19:16:12.003168+00:00"
+    },
+    "77": {
+      "sha256": "45b98a0db6d2b6334a87787ab441a746ad6bb1ea242c5a77f5f5f1bf45fadbae",
+      "bytes": 3717884,
+      "etag": "\"07fb0498024bb96e8120ebf84d7d1052\"",
+      "seconds": 230.896313,
+      "bitrate": 128000,
+      "timing_sha256": "9879f90ba54b74218ef6257dec3d1f542f27e01e43924d714637a92e2b075bff",
+      "timing_bytes": 11564,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9591836734693877,
+        "control": 0.40476190476190477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=25",
+      "verified_utc": "2026-10-26T19:16:13.555306+00:00"
+    },
+    "78": {
+      "sha256": "dfc615583070092039ff10bfdd2027f00ca5908b1ea7c0660407b6477a8a0da3",
+      "bytes": 3384341,
+      "etag": "\"4d3507580342efb172307680be36f827\"",
+      "seconds": 210.050567,
+      "bitrate": 128000,
+      "timing_sha256": "fc476d1c183b2b4583f65b5d86c5a821f98de7624c619a6a9fc209434c686ca1",
+      "timing_bytes": 9360,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9230769230769231,
+        "control": 0.4900472334682861,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=25",
+      "verified_utc": "2026-10-26T19:16:15.282779+00:00"
+    },
+    "79": {
+      "sha256": "ba8e3aa78620ec289e635a5a457b395fb0606d619d96ffd0682fe8c0aabc2dda",
+      "bytes": 3487171,
+      "etag": "\"d7d1d5b9458ee5e8e1764ad87a4a582e\"",
+      "seconds": 216.476689,
+      "bitrate": 128000,
+      "timing_sha256": "a2a42d5801dd774d1c71c01409b79bfb5c8dad875f1693b55bf1e0feaabfa83c",
+      "timing_bytes": 10577,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9333333333333333,
+        "control": 0.49191919191919187,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=25",
+      "verified_utc": "2026-10-26T19:16:16.924222+00:00"
+    },
+    "80": {
+      "sha256": "bc49277b8e523b99e86e067fa89b732a5554b245c2c2d6683da7fea5a3886e38",
+      "bytes": 2763243,
+      "etag": "\"9e8c93c49c0e51758c3edfb8ceeb77f9\"",
+      "seconds": 171.232625,
+      "bitrate": 128000,
+      "timing_sha256": "cd2b13cfc726fba3e9a05e6aaefb2a1b4a37e61a178c606a58ff0e1c28301629",
+      "timing_bytes": 9570,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.8780487804878049,
+        "control": 0.4315548780487805,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=25",
+      "verified_utc": "2026-10-26T19:16:18.610394+00:00"
+    },
+    "81": {
+      "sha256": "62a18bc59e633651978273a58beff7d195db9269188719b0e00648704ce47394",
+      "bytes": 1932370,
+      "etag": "\"f021152956e6b87225e987782671e20f\"",
+      "seconds": 119.301189,
+      "bitrate": 128000,
+      "timing_sha256": "d6301875f4f72019cdfd75a26bbac3b265c00fbccf4781b1bc619d8505f2e8f0",
+      "timing_bytes": 6653,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5026455026455027,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=25",
+      "verified_utc": "2026-10-26T19:16:20.174429+00:00"
+    },
+    "82": {
+      "sha256": "a0856cb001724d14994975a3ed233c015eebe53569a1abcb06b875f470c4412b",
+      "bytes": 1511054,
+      "etag": "\"fe2f5c2cd69adec83c998633d6e9fd44\"",
+      "seconds": 92.969756,
+      "bitrate": 128000,
+      "timing_sha256": "409a5a0df071d7a40ffe281ab22c59a4eb63ed9eb06e370fbbb4b68d91108b08",
+      "timing_bytes": 4456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7777777777777778,
+        "control": 0.3227124183006536,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=25",
+      "verified_utc": "2026-10-26T19:16:21.513699+00:00"
+    },
+    "83": {
+      "sha256": "5ff1d866b6b30ce82fcba4f0546f59f7ddb62186e4bf1553f5e96a43dc74b951",
+      "bytes": 3468371,
+      "etag": "\"8c9b167026fe558d4ef397f656e423a3\"",
+      "seconds": 215.301189,
+      "bitrate": 128000,
+      "timing_sha256": "3144a0f1c180808d8d4750d0cdf5cbd20c96d9ec4a3bcc902e0e00b6c3ecbb92",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9142857142857143,
+        "control": 0.3130252100840336,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=25",
+      "verified_utc": "2026-10-26T19:16:23.289065+00:00"
+    },
+    "84": {
+      "sha256": "277b1d17a7426c41b03bfaaabe09b63a0437321875a2d50c810fb442388368ff",
+      "bytes": 2048560,
+      "etag": "\"9aafc4a8c2b0dfbbdb6f5e24db53020e\"",
+      "seconds": 126.563256,
+      "bitrate": 128000,
+      "timing_sha256": "d01ca7a6b22f10247f4ac668209f422d56a8f239c496dd6055e35adcbe6a9cdb",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.875,
+        "control": 0.4375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=25",
+      "verified_utc": "2026-10-26T19:16:24.730609+00:00"
+    },
+    "85": {
+      "sha256": "42421a592a5f907bb1f85e45f30e47aeff9cc3bb12ccab135d8014e193f10e10",
+      "bytes": 1929427,
+      "etag": "\"614ea0853b82212c188c7d63258c881d\"",
+      "seconds": 119.118313,
+      "bitrate": 128000,
+      "timing_sha256": "e2e084e4d714f5f108fdd6edf29acbae38b50dac61a2cf88f6b357cf1b067c0d",
+      "timing_bytes": 5159,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.4701441102756892,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=25",
+      "verified_utc": "2026-10-26T19:16:26.208114+00:00"
+    },
+    "86": {
+      "sha256": "68c38eeab4fa52d5cd9d3a9b3a35955a6f97571912377f9fc377c3116d1066bc",
+      "bytes": 1255678,
+      "etag": "\"822db2d675c767c18699d5e667052bb1\"",
+      "seconds": 77.008938,
+      "bitrate": 128000,
+      "timing_sha256": "b013e7f9fd54a597d68fe516b340185015f8c72cde9c55683d169e25a06be819",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.4543154761904762,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=25",
+      "verified_utc": "2026-10-26T19:16:27.590661+00:00"
+    },
+    "87": {
+      "sha256": "5a562b5d1749d148832c59c831d67ebd3f0719daff4d54cf534bdb47f3a001ff",
+      "bytes": 1385661,
+      "etag": "\"2ae743352cd88ddbe2d1ea2dea204e1f\"",
+      "seconds": 85.133067,
+      "bitrate": 128000,
+      "timing_sha256": "054eb37af0c47de8a8ea1f56bb624ed8a78c550b2e04f2106739e101b2d7cc09",
+      "timing_bytes": 4226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.3619281045751634,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=25",
+      "verified_utc": "2026-10-26T19:16:28.944819+00:00"
+    },
+    "88": {
+      "sha256": "682d264ea57150827c72c66b7385ff745d578bf2f38628f4db06e7c7cb5fdb72",
+      "bytes": 1768520,
+      "etag": "\"e3c7efb8dbea368122f504d19fb15bc5\"",
+      "seconds": 109.061189,
+      "bitrate": 128000,
+      "timing_sha256": "c6bf2bb44b52771cf257789313eb91de2328b00a19f6d201dd20ff916c33dc54",
+      "timing_bytes": 5944,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.5154166666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=25",
+      "verified_utc": "2026-10-26T19:16:30.280847+00:00"
+    },
+    "89": {
+      "sha256": "4263a4374434cda58d4b8c0ee47b5d6890036df299bae125ab03551b1e5c3a7b",
+      "bytes": 2669624,
+      "etag": "\"ed4180b1a89c667b4bb27c8120db502f\"",
+      "seconds": 165.381189,
+      "bitrate": 128000,
+      "timing_sha256": "91a591a1a9e96212ef5fbeaae7700949f4da885f75a49cc52531ceb2cd1116c7",
+      "timing_bytes": 7029,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.7586206896551724,
+        "control": 0.40145502645502645,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=25",
+      "verified_utc": "2026-10-26T19:16:32.121338+00:00"
+    },
+    "90": {
+      "sha256": "03ffea71b1c0b9f95e38fdc6a4b60aa945d8de830b8b5c0ada3915d0401de65a",
+      "bytes": 1659000,
+      "etag": "\"45e6a1140840829d111355a0438d48e6\"",
+      "seconds": 102.217125,
+      "bitrate": 128000,
+      "timing_sha256": "bc68889ae7db1cc8dfd1559b8a434907984dea971358f69f5529b7ec53e69ad1",
+      "timing_bytes": 4545,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.41812865497076024,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=25",
+      "verified_utc": "2026-10-26T19:16:33.476269+00:00"
+    },
+    "91": {
+      "sha256": "c8a212da01508e12624fcdd49091158658b7bcafce5d00120284ed1941ed7e70",
+      "bytes": 935622,
+      "etag": "\"3e20ddd9f3c2693ce57df06ff63130c5\"",
+      "seconds": 76.008,
+      "bitrate": 96000,
+      "timing_sha256": "18feb2563fe8ea2fe3fdfdc76bd70a49e9187be5e4c2218fb374d80537e1cd4b",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.26373626373626374,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=25",
+      "verified_utc": "2026-10-26T19:16:34.755297+00:00"
+    },
+    "92": {
+      "sha256": "409d3cf895730bb6be0d377a6c4d0743c3bebb7aec9e32bc1a74077c399b3404",
+      "bytes": 1523163,
+      "etag": "\"b4f4ee77a08846b611af68f5923fdd12\"",
+      "seconds": 93.727313,
+      "bitrate": 128000,
+      "timing_sha256": "211a828e96dddd3138f893e881b5004103c992ed59c2f53abcff309c7eaffad7",
+      "timing_bytes": 4702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.35,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=25",
+      "verified_utc": "2026-10-26T19:16:36.085666+00:00"
+    },
+    "93": {
+      "sha256": "974a83d87e97686e23e643b8bf11b977ebd551b2b39b89e938b28fe0bd3b1638",
+      "bytes": 929665,
+      "etag": "\"72073e7d295d57704eac4c6385d80bc4\"",
+      "seconds": 56.633438,
+      "bitrate": 128000,
+      "timing_sha256": "364868b129e973f487a0215cde36b91e54d94f84ba90813b682ebaa2fc9617c8",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.46597222222222223,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=25",
+      "verified_utc": "2026-10-26T19:16:37.202201+00:00"
+    },
+    "94": {
+      "sha256": "34d0e1ed1adeabd512ef90dfd99fb623685dcae72fe6231ab5d83791fc8e4093",
+      "bytes": 476271,
+      "etag": "\"99bcb1e48e92956640bc7093161763e5\"",
+      "seconds": 37.728,
+      "bitrate": 96000,
+      "timing_sha256": "cc31ecc22d25cfeda07d560556bf4c05cdbe78e9d1fe28cf9ce1c55d2eac1170",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.37142857142857144,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=25",
+      "verified_utc": "2026-10-26T19:16:38.273441+00:00"
+    },
+    "95": {
+      "sha256": "8599ff5efbe2ccee1768d75efc9602cd8919a1f2e7bf283bf14987a58a53cd9d",
+      "bytes": 581379,
+      "etag": "\"d274f8f60033e4d40df5a4e3582bd633\"",
+      "seconds": 46.488,
+      "bitrate": 96000,
+      "timing_sha256": "e1be432c4cf29e0f290803673c9a0999c6749afc83a5c44f8699e565495a2e1c",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.27976190476190477,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=25",
+      "verified_utc": "2026-10-26T19:16:39.517545+00:00"
+    },
+    "96": {
+      "sha256": "e49c31b7c5c2d8f7b6ac787fc9a12f985a53a801a6ce70cd69d52f0565ff241f",
+      "bytes": 1516476,
+      "etag": "\"dc5f4359e86b4e343531f048abd13e24\"",
+      "seconds": 93.309378,
+      "bitrate": 128000,
+      "timing_sha256": "ad3bf28263c51fbd80d0ed75a1048cecfcdf167fc20d7168597deccebed4f4cf",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7777777777777778,
+        "control": 0.3856209150326797,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=25",
+      "verified_utc": "2026-10-26T19:16:40.888678+00:00"
+    },
+    "97": {
+      "sha256": "f10d0a46a9b0e57217b198d561359054a558f2c33943044b1e67de851a98d537",
+      "bytes": 680149,
+      "etag": "\"4e4dc92dc23814c59683e9758a6c9365\"",
+      "seconds": 41.038313,
+      "bitrate": 128000,
+      "timing_sha256": "f99b671d6b7247fc40edb1b90d0d691863de7ed055c75c4f6cfe03f0f62c7a9b",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=25",
+      "verified_utc": "2026-10-26T19:16:42.019352+00:00"
+    },
+    "98": {
+      "sha256": "b2661d465610b739e8f28908e8bfe59654f4e7102922582dfade160e6d04fd10",
+      "bytes": 1832468,
+      "etag": "\"2fee0dfd18bbdd5080e2d07ddec1554b\"",
+      "seconds": 113.057938,
+      "bitrate": 128000,
+      "timing_sha256": "82f561b92174b2d401389104059c87c384f2f0663d360d4da95b5e3d236b89a3",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.2857142857142857,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=25",
+      "verified_utc": "2026-10-26T19:16:43.351129+00:00"
+    },
+    "99": {
+      "sha256": "93d76ad51232141f08c4c24d7b34424fc8d8ac6c29c8154155f934efcf7d8560",
+      "bytes": 646771,
+      "etag": "\"88ccb2c504496738df5621e5afd65a76\"",
+      "seconds": 51.936,
+      "bitrate": 96000,
+      "timing_sha256": "a44d7e9b4fbd89ee01e52e6510bc3d4f9ec1812d33fb2a65af6f9364c200130c",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.26190476190476186,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=25",
+      "verified_utc": "2026-10-26T19:16:44.258352+00:00"
+    },
+    "100": {
+      "sha256": "2d96ea8955c2914d53d252e742410045f5d0665f0424235666b09fe4e979c7b1",
+      "bytes": 666932,
+      "etag": "\"f0cf7260be02decd0d2f8563fb0f3964\"",
+      "seconds": 53.616,
+      "bitrate": 96000,
+      "timing_sha256": "774d19637b347440f2d79fcddbac6998f3187ccb675eb3537667458c590abd79",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.44166666666666665,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=25",
+      "verified_utc": "2026-10-26T19:16:45.302078+00:00"
+    },
+    "101": {
+      "sha256": "a5485ca4667690713328278286797ccb642fbf5c32254d7d7fa5b2ec93ac454b",
+      "bytes": 843576,
+      "etag": "\"9981e3742bc888ed0a0437ce85813b99\"",
+      "seconds": 51.252189,
+      "bitrate": 128000,
+      "timing_sha256": "a18585357a76539b5cb150e61ab2db68ba331bfbcebb3308eea51dc2c327f596",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.7,
+        "control": 0.4375,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=25",
+      "verified_utc": "2026-10-26T19:16:46.357820+00:00"
+    },
+    "102": {
+      "sha256": "cfe2f25913e6a38499bf0afe36770bcb8bb9c1eeed6b25670e04e15128c71bf2",
+      "bytes": 529266,
+      "etag": "\"77707c386d07148811804d48efe95a11\"",
+      "seconds": 42.144,
+      "bitrate": 96000,
+      "timing_sha256": "813c20e964af42afef97d3b3e2c890d187f2e385efd2844e94082fbde027793e",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5238095238095237,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=25",
+      "verified_utc": "2026-10-26T19:16:47.311401+00:00"
+    },
+    "103": {
+      "sha256": "073d502d500eb073aebe50b4fbb1569dda63140d12dbc38cf95c9b754472f579",
+      "bytes": 333231,
+      "etag": "\"ec92121c1b53cd3878fb4ba18567b2d1\"",
+      "seconds": 19.356689,
+      "bitrate": 128000,
+      "timing_sha256": "81c911e373d23155eb28a2faa74687c95e68e96841ec5ab81f47b52cfcc13dd7",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=25",
+      "verified_utc": "2026-10-26T19:16:48.299262+00:00"
+    },
+    "104": {
+      "sha256": "3e0135be56b24aa4fb88fcd4a67559bd4d8d55ec651c8828ca9d45f683a4e2e2",
+      "bytes": 765412,
+      "etag": "\"eaef614e1ba572f815a5831785b72863\"",
+      "seconds": 46.367313,
+      "bitrate": 128000,
+      "timing_sha256": "5a49941ad9f188954804695c4d320200d7a4d07efa6c8a718bb8c72663f4a843",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.4955357142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=25",
+      "verified_utc": "2026-10-26T19:16:49.419526+00:00"
+    },
+    "105": {
+      "sha256": "28eb279ba24c599542eb34b54a899bf24fcf4399c12eb00ff0af0472b887a4a0",
+      "bytes": 547230,
+      "etag": "\"793ad7c29adc401976e1c59f0113dfe4\"",
+      "seconds": 32.731378,
+      "bitrate": 128000,
+      "timing_sha256": "1d06c5a37d5db8f366e8e882b54c5b319a5a8c2148a998c5135807b0e878c7d2",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=25",
+      "verified_utc": "2026-10-26T19:16:50.516832+00:00"
+    },
+    "106": {
+      "sha256": "4fe0f89150a0063b42f65131c9010c6595127fd12aaee509cba968da33e3a2eb",
+      "bytes": 548896,
+      "etag": "\"5ee7a3dd26a90b13def20c65f4f19cfb\"",
+      "seconds": 32.835878,
+      "bitrate": 128000,
+      "timing_sha256": "ac22a46747aa99acb3d3212a3b70615c06a7d78a07b6f31a253b7efffebae25f",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=25",
+      "verified_utc": "2026-10-26T19:16:51.624329+00:00"
+    },
+    "107": {
+      "sha256": "4aaec0ce1ace66049134b2e544386c87f31ca7761688fe69a718dd4bfbed53f4",
+      "bytes": 570228,
+      "etag": "\"a9fb2a02a88aa55e74c8d978c6b4fa8f\"",
+      "seconds": 34.168125,
+      "bitrate": 128000,
+      "timing_sha256": "87731b851cb82cdac7b592aeb714a1e8b463e7d0a6a08bd656fd248921c2d439",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.35833333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=25",
+      "verified_utc": "2026-10-26T19:16:52.663449+00:00"
+    },
+    "108": {
+      "sha256": "3d083f4956e854c34069e07bf6502b4038a3fb41a17b5d5ceb30166da564bab0",
+      "bytes": 334553,
+      "etag": "\"8f99aa479756fcfcadb20ca2daf0c725\"",
+      "seconds": 19.435067,
+      "bitrate": 128000,
+      "timing_sha256": "603dd9297e5fcbf7df6813d0c878258b74dd89b2b920dec91457aee3e90e4d87",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=25",
+      "verified_utc": "2026-10-26T19:16:53.637665+00:00"
+    },
+    "109": {
+      "sha256": "04b2ad70849f55ce9a60719781cc2f1001e3933803b01996c0eca29e6c7e7a44",
+      "bytes": 666364,
+      "etag": "\"9a505f6ff8cf65d8f2363380e4f09d07\"",
+      "seconds": 40.176313,
+      "bitrate": 128000,
+      "timing_sha256": "cbeb8d40b7fd7d7062742a31b5407dca8bd8dfc8ecd1253845e4372270afad4f",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.275,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=25",
+      "verified_utc": "2026-10-26T19:16:54.714220+00:00"
+    },
+    "110": {
+      "sha256": "8c765edfc2c5dc8dba69f1612c147e93437d1d784f320591834f6a6871999c62",
+      "bytes": 461964,
+      "etag": "\"ebd93ce82551421bc753dbf3d6bfa2bc\"",
+      "seconds": 27.402438,
+      "bitrate": 128000,
+      "timing_sha256": "704f4b8d4987c36fbd56339ec171b1a25e8d65dca481a5b285f0464c0a28d14d",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=25",
+      "verified_utc": "2026-10-26T19:16:56.014323+00:00"
+    },
+    "111": {
+      "sha256": "9165a9711fe3de77cddb8bd7cfc456704c0e115fc03f2699ea3adc34f2d41920",
+      "bytes": 553504,
+      "etag": "\"4ff3a864c3d5f2868b12de1bea3beae6\"",
+      "seconds": 33.123256,
+      "bitrate": 128000,
+      "timing_sha256": "fdfc7678ecdd627648be240118e5980c0009431e6cafd4de5331ffdd55b5bc57",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=25",
+      "verified_utc": "2026-10-26T19:16:57.225520+00:00"
+    },
+    "112": {
+      "sha256": "4b656e88a6bae18816aeb8ac2b84d6ed6a69aa6db1c04f889b35f846f1205025",
+      "bytes": 299807,
+      "etag": "\"1595ab8d0e30f0e2dbf761733b8953c2\"",
+      "seconds": 17.266938,
+      "bitrate": 128000,
+      "timing_sha256": "7f8d0b98b02b164740580356877f34d5d9ab330d1efe4941416b1307cd250832",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.7916666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=25",
+      "verified_utc": "2026-10-26T19:16:58.265500+00:00"
+    },
+    "113": {
+      "sha256": "f2bbd02b50872faceb0ad2a03513c75c4f304bf5cae98192327e6105d27396d7",
+      "bytes": 484539,
+      "etag": "\"a22548e615471d321d2d4a66d56359c1\"",
+      "seconds": 28.813067,
+      "bitrate": 128000,
+      "timing_sha256": "59df34f70b5fb522192a5d4aca14e67741c36d23c6fd0a8b1b68a59f68e69bbc",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.3958333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=25",
+      "verified_utc": "2026-10-26T19:16:59.333153+00:00"
+    },
+    "114": {
+      "sha256": "13e8c1304de287afeccc909ba62e8df3ccd0005b6fdb8ef03ff5b9c38eb54b75",
+      "bytes": 563526,
+      "etag": "\"ca9f2f2af45177be609f8db1fb183e0a\"",
+      "seconds": 33.750189,
+      "bitrate": 128000,
+      "timing_sha256": "4b4e10e6412f79460c655e2662ff62f12daa14775d33f960780456fd9d1f0076",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.675,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=25",
+      "verified_utc": "2026-10-26T19:17:00.375177+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

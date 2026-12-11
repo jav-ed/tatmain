@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 92,
+    "id": "mp3quran.92",
+    "name": "Yasser Al-Dosari",
+    "moshaf_id": 92,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/",
+    "timing_id": 92,
+    "folder": "mp3quran-92"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "08237b30a2fcdabe9df6633208442395b5bbb0cd0e612f15bb43de5d0ed72a33",
+      "bytes": 774896,
+      "etag": "\"034a3d4dd3c3ce5df287d7d5673908a1\"",
+      "seconds": 48.013067,
+      "bitrate": 128000,
+      "timing_sha256": "3e05f1277d82e9276547ab12cad793088f99f94ea6a94ad00f4a1485670fb1fa",
+      "timing_bytes": 1593,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.5333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=92",
+      "verified_utc": "2026-10-26T15:13:18.687214+00:00"
+    },
+    "2": {
+      "sha256": "d390ae18bf320e6073e4736a72e8dd4a24ea363a80ab4696281e2b990d2aeb25",
+      "bytes": 115965282,
+      "etag": "\"35d7ee2e4a61e0a3682c222d2be844e0\"",
+      "seconds": 7247.412189,
+      "bitrate": 128000,
+      "timing_sha256": "e8c62e05ee5c7da1a3e80dc568cd67260022a7bc0292f499c1850ab9011dd6a4",
+      "timing_bytes": 72073,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9859649122807017,
+        "control": 0.6745614035087719,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=92",
+      "verified_utc": "2026-10-26T15:13:47.223213+00:00"
+    },
+    "3": {
+      "sha256": "c11f9be3807af64503f84ab3ed85a68513cd253aa346522faeb7787c550469d4",
+      "bytes": 69994368,
+      "etag": "\"097eceeec93f338b2fbd9f5153e3e24d\"",
+      "seconds": 4374.230189,
+      "bitrate": 128000,
+      "timing_sha256": "1aac7deb088845ca6d2da16fd30e3f0707e88b0b6899287d74930d92f45fa4ac",
+      "timing_bytes": 50224,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.949748743718593,
+        "control": 0.7047738693467336,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=92",
+      "verified_utc": "2026-10-26T15:14:02.679342+00:00"
+    },
+    "4": {
+      "sha256": "1c7f63838cf665b7fcc8a2533c75de126b4c6cd4ae7838fbef6791c0f9592449",
+      "bytes": 15037694,
+      "etag": "\"092a662875cfbfeaac7aa540b0d4117a\"",
+      "seconds": 4421.736,
+      "bitrate": 27141,
+      "timing_sha256": "ed2fa5fed7a9577e5bcbadb283d3589dd48397ab1622ec7261fcb0e5aa297210",
+      "timing_bytes": 44343,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9314285714285714,
+        "control": 0.7328571428571429,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=92",
+      "verified_utc": "2026-10-26T15:14:08.778784+00:00"
+    },
+    "5": {
+      "sha256": "48332d99dea45700384c918707361c33162fdb5f31941fd6e3950935cb7139c3",
+      "bytes": 54726739,
+      "etag": "\"19d1fde7c9fc45b8f37f39863142aa71\"",
+      "seconds": 3420.003256,
+      "bitrate": 128000,
+      "timing_sha256": "338c207fd6da7020d14785f5d29730052f8a4d3196dcd63a85d1162e354a00e2",
+      "timing_bytes": 30275,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9915966386554622,
+        "control": 0.6911764705882353,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=92",
+      "verified_utc": "2026-10-26T15:14:20.985268+00:00"
+    },
+    "6": {
+      "sha256": "e0922de8edaa959c56be5488f515219007559bd030308cf7fae991a793a0bf35",
+      "bytes": 57970100,
+      "etag": "\"00e41d16a6419ebff652175a1536f5d4\"",
+      "seconds": 3622.713438,
+      "bitrate": 128000,
+      "timing_sha256": "5b0f9ddb36ffeae8ca4650c36dc809391c75e1efe6988534d54de0e0b334f01a",
+      "timing_bytes": 41494,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9939024390243902,
+        "control": 0.7103658536585366,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=92",
+      "verified_utc": "2026-10-26T15:14:35.171912+00:00"
+    },
+    "7": {
+      "sha256": "137b9939e8c2f4fbefcf19a5bf21c486fa2bb05d2dc4c21f82e7a246d14cbaad",
+      "bytes": 68172066,
+      "etag": "\"af7758209437aea5e9cde01307455e16\"",
+      "seconds": 4260.336313,
+      "bitrate": 128000,
+      "timing_sha256": "ca6caa4f64238eba7cbf4b6d40c671786a2f089d3d7430004e24ffc50757a57d",
+      "timing_bytes": 51409,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9707317073170731,
+        "control": 0.7451219512195122,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=92",
+      "verified_utc": "2026-10-26T15:14:51.116941+00:00"
+    },
+    "8": {
+      "sha256": "4c04049fddd82c71800e53589f4a459e2bea3e92acf9ee29f737bfb0383877e3",
+      "bytes": 31253149,
+      "etag": "\"ae08fcf4422603ff0d2c0a6a385adaab\"",
+      "seconds": 1302.204083,
+      "bitrate": 192000,
+      "timing_sha256": "cc1da8a42be132e76823a744a8ea50ea694554d0f2d9180361546bc44faf897d",
+      "timing_bytes": 19028,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.7972972972972973,
+        "control": 0.42905405405405406,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=92",
+      "verified_utc": "2026-10-26T15:14:57.877277+00:00"
+    },
+    "9": {
+      "sha256": "0a5a17ad52805b5afe97ba5306ad422f571e3bd44a2fce25a7e7d09ba9bc207b",
+      "bytes": 49953644,
+      "etag": "\"cc703e426f78fa461d73b5b2d757cd19\"",
+      "seconds": 3121.684878,
+      "bitrate": 128000,
+      "timing_sha256": "790ae1cd323d08cf7c1e3fe655c8f2e0c3b2529054d6a0948863693f8b4442dd",
+      "timing_bytes": 32558,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.96875,
+        "control": 0.67578125,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=92",
+      "verified_utc": "2026-10-26T15:15:17.008414+00:00"
+    },
+    "10": {
+      "sha256": "485ef78c4733891fb9dd8ec9b6d0d14ba58c862b184ae278c449aa9579e5c2f5",
+      "bytes": 34865731,
+      "etag": "\"4d0c9254506f3b132950d93173aceed1\"",
+      "seconds": 2178.690567,
+      "bitrate": 128000,
+      "timing_sha256": "d3357dee6aaa1539757a1b9a34a534c55e1052843bb592d0c26d381abaed333a",
+      "timing_bytes": 27250,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9907407407407407,
+        "control": 0.7615740740740741,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=92",
+      "verified_utc": "2026-10-26T15:15:26.921779+00:00"
+    },
+    "11": {
+      "sha256": "007fd1605f7b2b315c8526aa050c756f4225d9ccc3bcb458da59fcb927136cde",
+      "bytes": 37805237,
+      "etag": "\"3677e19144c241b9f1bcb1760d25ac1e\"",
+      "seconds": 2362.409756,
+      "bitrate": 128000,
+      "timing_sha256": "9abbc9687d401e5f4a812cbd8439891d095b12f34fc6ff932baff61be4274a58",
+      "timing_bytes": 30702,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9836065573770492,
+        "control": 0.7172131147540983,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=92",
+      "verified_utc": "2026-10-26T15:15:48.329501+00:00"
+    },
+    "12": {
+      "sha256": "c5d01848e28e11042c8342b7e45317255b99327084b7bdd8649f605646a4bb01",
+      "bytes": 34117584,
+      "etag": "\"7e575b984b2ea417029e30a308c3f378\"",
+      "seconds": 2131.931378,
+      "bitrate": 128000,
+      "timing_sha256": "6578687e15a923ab67357664faadbd83925ffb8618dbf4e4df0b6f9674dae7fd",
+      "timing_bytes": 27784,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.990909090909091,
+        "control": 0.6545454545454545,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=92",
+      "verified_utc": "2026-10-26T15:16:00.260825+00:00"
+    },
+    "13": {
+      "sha256": "002028305f6af4e8190d8d86471e2671d50d9689b7f6f9f0eeefa33df34c0d91",
+      "bytes": 15491653,
+      "etag": "\"dd06dee0a9b450d9cf8f05009da25512\"",
+      "seconds": 967.810567,
+      "bitrate": 128000,
+      "timing_sha256": "cc81788fea10c7ca56397db15c2079e8d5f79e0d0b0b30aa053f932427f99666",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.7321428571428572,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=92",
+      "verified_utc": "2026-10-26T15:16:05.433304+00:00"
+    },
+    "14": {
+      "sha256": "1a1a5ad541b90ca59f18f06577a85daa89b1eecab3aa58ca6f0711deba47dd5e",
+      "bytes": 17369544,
+      "etag": "\"779e29bb9dc35479ba282d6fcfcfbabb\"",
+      "seconds": 1085.178756,
+      "bitrate": 128000,
+      "timing_sha256": "b6f23e66e0b7a12edfea7c61cccb33b4651f27e41a4de4a55072a1302e752929",
+      "timing_bytes": 13150,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9411764705882353,
+        "control": 0.7794117647058824,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=92",
+      "verified_utc": "2026-10-26T15:16:17.871336+00:00"
+    },
+    "15": {
+      "sha256": "cb060bb9aecab5168b35da70dbde4065e89b7f75cc26905b26847349c70b43d8",
+      "bytes": 13077521,
+      "etag": "\"0b8f2de9229725e304f0915c2e6e9fc2\"",
+      "seconds": 816.927313,
+      "bitrate": 128000,
+      "timing_sha256": "ba6abed46c62019035084d884fe518385c3195a12d0e8011d3c7b86b8c6f2e23",
+      "timing_bytes": 23997,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9693877551020408,
+        "control": 0.7882653061224489,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=92",
+      "verified_utc": "2026-10-26T15:16:23.339315+00:00"
+    },
+    "16": {
+      "sha256": "79d5b2a398aafe7a131d41bcf67702811d0009a3ed1389e5a4ad3425b8ab9d0e",
+      "bytes": 33612692,
+      "etag": "\"4e3a09e629371469d7e61fca72548940\"",
+      "seconds": 2100.3755,
+      "bitrate": 128000,
+      "timing_sha256": "fe65b56838cf356b10d8e3c29b8a1d5fa34c49fb675569f080ec0ba4decfc504",
+      "timing_bytes": 31833,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9606299212598425,
+        "control": 0.7263779527559056,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=92",
+      "verified_utc": "2026-10-26T15:16:36.602431+00:00"
+    },
+    "17": {
+      "sha256": "dc0738346941c3c3544dd223bb56e79fdcc7c272913f2834f6fe874a935da17b",
+      "bytes": 28832075,
+      "etag": "\"7731f512a212841b106f4b214e531aeb\"",
+      "seconds": 1801.586938,
+      "bitrate": 128000,
+      "timing_sha256": "67187d8091a49d481b3329674e6d8fdc3899c7f1fe91e43a10df77c520d41830",
+      "timing_bytes": 27959,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.7863636363636364,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=92",
+      "verified_utc": "2026-10-26T15:16:50.068693+00:00"
+    },
+    "18": {
+      "sha256": "1da146d6f2abbdfc8dcadc0404ad66aa217da41c127b93c6b9f7687526105b92",
+      "bytes": 27902951,
+      "etag": "\"0ace221f786f6cb35feceec58eaff60e\"",
+      "seconds": 1743.516689,
+      "bitrate": 128000,
+      "timing_sha256": "4b91697222d23760194566415f35ce3f4de7707ca390586127ad3aead8aa637f",
+      "timing_bytes": 27530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.981651376146789,
+        "control": 0.7293577981651376,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=92",
+      "verified_utc": "2026-10-26T15:17:06.261448+00:00"
+    },
+    "19": {
+      "sha256": "1091400f1548e2b91356daddc1e25b2035090fe96655a4a5184a87539bc71ac2",
+      "bytes": 18222180,
+      "etag": "\"10e7d60d5a415ed587ceb624f0c94b00\"",
+      "seconds": 1138.468567,
+      "bitrate": 128000,
+      "timing_sha256": "15083ada346eeddb86a0541c5cbf86b2657f011fbff9adb247786612c38c490a",
+      "timing_bytes": 24426,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.979381443298969,
+        "control": 0.7474226804123711,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=92",
+      "verified_utc": "2026-10-26T15:17:13.208798+00:00"
+    },
+    "20": {
+      "sha256": "d199b1e9c70c0869df0768367f954bbf449724270187d6aa7f8b6e45ffcb2821",
+      "bytes": 23291699,
+      "etag": "\"f9858085cc5c7355483ca1f228e35a1c\"",
+      "seconds": 1455.312,
+      "bitrate": 128000,
+      "timing_sha256": "15640e742dcc91566e1fea94572c89470c118b4eccd3b8e574c8d6deb51f3fe2",
+      "timing_bytes": 33282,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 1.0,
+        "control": 0.7585428122545169,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=92",
+      "verified_utc": "2026-10-26T15:17:19.848712+00:00"
+    },
+    "21": {
+      "sha256": "1125338d1deb1c461e2879d684ed474a579bd93fd873fc55fd9792d7f378bb39",
+      "bytes": 22697273,
+      "etag": "\"84b214a76035fa39f0af051884dbe8ef\"",
+      "seconds": 1418.161625,
+      "bitrate": 128000,
+      "timing_sha256": "8fdc45b2b5538cc8d3379a496e4e0d88cf8cba08bfb4fc8c4a9458f7e4e3adb5",
+      "timing_bytes": 27800,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.990990990990991,
+        "control": 0.7117117117117118,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=92",
+      "verified_utc": "2026-10-26T15:17:25.320213+00:00"
+    },
+    "22": {
+      "sha256": "5deeed0999dadf6a11e86a758b75a8e7f4fd39a31b5cf366df84af46603c0c0d",
+      "bytes": 23438729,
+      "etag": "\"df6266c8eceb64654d8cc534ed1a8491\"",
+      "seconds": 1464.502813,
+      "bitrate": 128000,
+      "timing_sha256": "b16169169ad218f25610f8037430d7dd0385841d75c9e5b3d0bb039983baecf5",
+      "timing_bytes": 19464,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.7012987012987013,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=92",
+      "verified_utc": "2026-10-26T15:17:31.213048+00:00"
+    },
+    "23": {
+      "sha256": "e660249183bde43366f1e9c125bea6356a9487dc3c9b5812783863cc04f01f44",
+      "bytes": 20097568,
+      "etag": "\"03293cfc9d59581a78d3fbc21dadd68e\"",
+      "seconds": 1255.68,
+      "bitrate": 128000,
+      "timing_sha256": "76e3013148df18d5bcab3644232f3310d1201a6d7fec32a430a46a6a6c4e1227",
+      "timing_bytes": 28792,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9914529914529915,
+        "control": 0.7430555555555556,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=92",
+      "verified_utc": "2026-10-26T15:17:35.849860+00:00"
+    },
+    "24": {
+      "sha256": "aa3b7e4192581c92bd811bb5a5ed04fb5d5e64985828a532cb7b5a0e63b4271a",
+      "bytes": 25006075,
+      "etag": "\"668eddac5b6fc3c0cbe64a7212d8992f\"",
+      "seconds": 1562.462,
+      "bitrate": 128000,
+      "timing_sha256": "c9e5fd17e9ce9b5e97827aef96a608258fda28db8cb65b2989695f13d7d1f797",
+      "timing_bytes": 15987,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.9682539682539683,
+        "control": 0.6904761904761905,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=92",
+      "verified_utc": "2026-10-26T15:17:41.769598+00:00"
+    },
+    "25": {
+      "sha256": "b0819779bd9e02181859fdabab550c775890406f790d7a2c432b527e3eb71885",
+      "bytes": 16688272,
+      "etag": "\"d5b58441016b31a27669e9c038b33c08\"",
+      "seconds": 1042.599125,
+      "bitrate": 128000,
+      "timing_sha256": "d8cc2c6b01e483eda3d459792d689b768e1685db572998f546613330224bf9b6",
+      "timing_bytes": 19226,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9868421052631579,
+        "control": 0.6973684210526316,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=92",
+      "verified_utc": "2026-10-26T15:17:45.851136+00:00"
+    },
+    "26": {
+      "sha256": "140b8e188fbeb7ee902e68737a1745845915e5d6c7f648bdcd7a0d0ae04b9827",
+      "bytes": 24725213,
+      "etag": "\"46e6da9f9cd0f8215445cbafad281a84\"",
+      "seconds": 1544.907756,
+      "bitrate": 128000,
+      "timing_sha256": "c8128aaaff82624161364c1a19ecbea5c181c6672adf151b35ca6a0b02010d33",
+      "timing_bytes": 54474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9557522123893806,
+        "control": 0.6858407079646017,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=92",
+      "verified_utc": "2026-10-26T15:17:51.311946+00:00"
+    },
+    "27": {
+      "sha256": "ce07fd4ab6b93e4c4b5caf9895266aee7398d375c5af7ed4e60fca8ad8c6a5b9",
+      "bytes": 22334899,
+      "etag": "\"3773de980fc07611f063b5c8a04f52ef\"",
+      "seconds": 1395.513438,
+      "bitrate": 128000,
+      "timing_sha256": "20463200b41e085fe6ac622c86485beae006b3209a34ba8f699c1ae1815e3dbe",
+      "timing_bytes": 23291,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9782608695652174,
+        "control": 0.7282608695652174,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=92",
+      "verified_utc": "2026-10-26T15:17:56.299055+00:00"
+    },
+    "28": {
+      "sha256": "60cdff0c9bbe65eddc36938c3c4ca9612b4630a6968ef6fdf64117077de528d9",
+      "bytes": 25647227,
+      "etag": "\"83e36ffac3953f44f9fe8b4d94928473\"",
+      "seconds": 1602.533878,
+      "bitrate": 128000,
+      "timing_sha256": "8fbd22e27672acc6725c4adda9f3f48683b3987d97ab01b4dc8aa2b6aa80dd69",
+      "timing_bytes": 21981,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.6666666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=92",
+      "verified_utc": "2026-10-26T15:18:02.272390+00:00"
+    },
+    "29": {
+      "sha256": "2d28e128daaead4f380cbbdb33d2063ce161faab253293cfb4571b472af43eb7",
+      "bytes": 18826972,
+      "etag": "\"8fa3905b31093bf58245b6f2e2fd3b64\"",
+      "seconds": 1176.267756,
+      "bitrate": 128000,
+      "timing_sha256": "95805ff1a43f43774644db0a46cd262addf411c79ccd6b84b22dfcaeb098cedd",
+      "timing_bytes": 17103,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.7058823529411765,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=92",
+      "verified_utc": "2026-10-26T15:18:07.205079+00:00"
+    },
+    "30": {
+      "sha256": "5af5247bbe5a2118d740c98d6ff59312efeb78f02a1f87825a85e5526734be7d",
+      "bytes": 15321543,
+      "etag": "\"8872a77df12515f64a374900935d7a9e\"",
+      "seconds": 957.178756,
+      "bitrate": 128000,
+      "timing_sha256": "8613df17539d32199c466167b0cf7c2d0eb075569e32294cb11fcc2f0f4884b4",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.7584745762711864,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=92",
+      "verified_utc": "2026-10-26T15:18:10.556085+00:00"
+    },
+    "31": {
+      "sha256": "149da07184798a7fb0f5f017d1787b1133cc90e95476c9b59cef2fd89db93250",
+      "bytes": 9871773,
+      "etag": "\"290de0ef622581f69a6c2d84d39c03db\"",
+      "seconds": 616.568125,
+      "bitrate": 128000,
+      "timing_sha256": "d88ec70508c4e5e68548089964662dedc952eef0b29b1323c8e09cfd74e1edec",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.6742424242424243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=92",
+      "verified_utc": "2026-10-26T15:18:13.427990+00:00"
+    },
+    "32": {
+      "sha256": "43373a3f14481b1216c53ec2f0eeedac3a3f1c1427939fd427a73ed92d482385",
+      "bytes": 7921996,
+      "etag": "\"1cc694df717912ad9e51eeeceecb0aa5\"",
+      "seconds": 494.706938,
+      "bitrate": 128000,
+      "timing_sha256": "50be4bf281eb53e4ecc73a33d0ede443e706f0ed224e465fb56fcfa6e599e3e3",
+      "timing_bytes": 7319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.7586206896551724,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=92",
+      "verified_utc": "2026-10-26T15:18:15.976532+00:00"
+    },
+    "33": {
+      "sha256": "3d8fd4af5452ae213f0776a91b0cbc9a1a11a56b8b5436a63d9bd218d1d19bf2",
+      "bytes": 24446011,
+      "etag": "\"c8391b28c6be527690102c967df87a3f\"",
+      "seconds": 1527.457938,
+      "bitrate": 128000,
+      "timing_sha256": "a6af4772690c6b84aa52350ef851806ae7ece577527ea929034ddf8913a1b53f",
+      "timing_bytes": 18264,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.6597222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=92",
+      "verified_utc": "2026-10-26T15:18:21.305435+00:00"
+    },
+    "34": {
+      "sha256": "7ea9c7a6f647cfb4cdfb474f32ca1ca98a975796b1ab03098885cf1540f04512",
+      "bytes": 16766009,
+      "etag": "\"20646ea75dbc1ff36d00b6a6ab34b72e\"",
+      "seconds": 1047.457938,
+      "bitrate": 128000,
+      "timing_sha256": "0448c4c56ee6dfa5cd0f5326ebc6834e73527c84996656b17412878d10b70a9b",
+      "timing_bytes": 13400,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=92",
+      "verified_utc": "2026-10-26T15:18:26.097523+00:00"
+    },
+    "35": {
+      "sha256": "7ec9a9db9646d9d5f934d0b2253d36124cf9708ade34f1a6ec4cbb15443683e2",
+      "bytes": 15822257,
+      "etag": "\"5bc3b62eb18cbf8c273565b4d8e9524c\"",
+      "seconds": 988.473438,
+      "bitrate": 128000,
+      "timing_sha256": "4a31f582652f3980ad97351fcff45f7942d3deed79a992b51f0b5aad36c4ea26",
+      "timing_bytes": 11080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.7329545454545454,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=92",
+      "verified_utc": "2026-10-26T15:18:31.928978+00:00"
+    },
+    "36": {
+      "sha256": "6765bb5fbaef1330842f446a6d7209aa31d3abbc453ce91d4117f4906c42233e",
+      "bytes": 14662002,
+      "etag": "\"8b95a3f67dfd742c761be5cb7342e58b\"",
+      "seconds": 915.9575,
+      "bitrate": 128000,
+      "timing_sha256": "bcfe008ad36921e5cd35745fd79063ceaa46caf65a368b9525e134ea8c40367b",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9878048780487805,
+        "control": 0.770701595904848,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=92",
+      "verified_utc": "2026-10-26T15:18:35.110810+00:00"
+    },
+    "37": {
+      "sha256": "dcec1540bc53a93a679cbda3d347954d2a3e62703f08012fb932d3fd5a8ac696",
+      "bytes": 16395283,
+      "etag": "\"0d6748a6bfc7442a0fb1c2d251dbeff2\"",
+      "seconds": 1024.287313,
+      "bitrate": 128000,
+      "timing_sha256": "d90df748e198613edf1c8b03d79cc0449a2025ca7e3489ada4e70ca657d9d4b7",
+      "timing_bytes": 42960,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9779005524861878,
+        "control": 0.8259668508287293,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=92",
+      "verified_utc": "2026-10-26T15:18:38.425013+00:00"
+    },
+    "38": {
+      "sha256": "3c43dcd9c1c4891e6e5a88a1547aa24009cf8a306779d1b98dbc753f2567f1ab",
+      "bytes": 13594951,
+      "etag": "\"98146309481f455e9bf2988bd650dcc9\"",
+      "seconds": 849.266938,
+      "bitrate": 128000,
+      "timing_sha256": "4a5a834f905db2e10d7f79b357c9798115d3ddb547616b0f2d3bb776b928c4d8",
+      "timing_bytes": 21348,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.7471264367816092,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=92",
+      "verified_utc": "2026-10-26T15:18:41.103500+00:00"
+    },
+    "39": {
+      "sha256": "894ca114abffe89c5f76c443a543aa085ca119747cb929527681425cd5a025fe",
+      "bytes": 22162359,
+      "etag": "\"f4143f6d9a89db83d7ed01f2efa65699\"",
+      "seconds": 1384.728,
+      "bitrate": 128000,
+      "timing_sha256": "c6794cce71f68ae1e243fac69ec647412847e85fc0798ac50c6bdc744827d949",
+      "timing_bytes": 18579,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.7466216216216216,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=92",
+      "verified_utc": "2026-10-26T15:18:45.173990+00:00"
+    },
+    "40": {
+      "sha256": "4ba1e4ffc7971f5af2c04320fbb99d0207416cb3228f51a6512005fdb31abdfd",
+      "bytes": 23020769,
+      "etag": "\"dd4827170aee315c2d72b9aebf21a75d\"",
+      "seconds": 1438.380378,
+      "bitrate": 128000,
+      "timing_sha256": "b229a3b2fa9ac72e2390cdcd251e11a5ef199beae8982dfa54790f8a4a677885",
+      "timing_bytes": 21492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9761904761904762,
+        "control": 0.7881167527251864,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=92",
+      "verified_utc": "2026-10-26T15:18:49.267996+00:00"
+    },
+    "41": {
+      "sha256": "7bb4f580fec11bf3ba9dca27df22d254e40622d470a517316a1cb4f6c6c5441c",
+      "bytes": 15298139,
+      "etag": "\"34f45f75c5828d2c3a8ddae5b331088f\"",
+      "seconds": 955.715878,
+      "bitrate": 128000,
+      "timing_sha256": "434d2381706f8f698ac31dac8040eeb70599d7a82099c21d66dcfc0ee23fa52d",
+      "timing_bytes": 13557,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.7730406386066764,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=92",
+      "verified_utc": "2026-10-26T15:18:52.407045+00:00"
+    },
+    "42": {
+      "sha256": "14b97ffe652fdf1b163ba73bccfe1a57176a36b04c3dd1139ecaaab779423969",
+      "bytes": 15571486,
+      "etag": "\"e069f6b470e6f77efc863eccc4d4c8d1\"",
+      "seconds": 972.8,
+      "bitrate": 128000,
+      "timing_sha256": "9703c3915629702be1088dec11b6f94f8fcdcd41877e301258f81c5d3153db36",
+      "timing_bytes": 13225,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.6826923076923077,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=92",
+      "verified_utc": "2026-10-26T15:18:55.413579+00:00"
+    },
+    "43": {
+      "sha256": "ceeba0b9c7ff763ac58847334ac48bffac585e1e3de988726ac78e4a186193e7",
+      "bytes": 15776287,
+      "etag": "\"275007451107f7d5c7783eb228ab3a36\"",
+      "seconds": 985.6,
+      "bitrate": 128000,
+      "timing_sha256": "0130cf70b009eedba0147de136c54cd7fadd9d6c66779c0e683531c50788aef6",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.8118469174503657,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=92",
+      "verified_utc": "2026-10-26T15:18:58.714968+00:00"
+    },
+    "44": {
+      "sha256": "6156908d549b198dcb95c9425a4744b381f3f1e1f9dd2a0c82acd747fbe55ec1",
+      "bytes": 6830705,
+      "etag": "\"8d5f2c83d490540fa1721b779cc45f0c\"",
+      "seconds": 426.501189,
+      "bitrate": 128000,
+      "timing_sha256": "221bc7fd6378403f85e91bda320d968e06af9b66d06ed123ace0daaaa4e76d71",
+      "timing_bytes": 14237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9827586206896551,
+        "control": 0.7484119782214156,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=92",
+      "verified_utc": "2026-10-26T15:19:03.887948+00:00"
+    },
+    "45": {
+      "sha256": "1243263e2ce2e49ddd60525f5a6089d2acbc58a19f619bb4a9a0208234ba3e76",
+      "bytes": 9868433,
+      "etag": "\"d255c13bdaf17ff5ad297f09c4337eea\"",
+      "seconds": 616.359125,
+      "bitrate": 128000,
+      "timing_sha256": "fe0e767d720d4239c7d7028d2d2c5acc56f48f153cf7c19cee16dc1ec59deb3e",
+      "timing_bytes": 9132,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9722222222222222,
+        "control": 0.8178571428571428,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=92",
+      "verified_utc": "2026-10-26T15:19:10.919191+00:00"
+    },
+    "46": {
+      "sha256": "1fb67b05287136e0cd8503394f73637bc15a5be983ed814bec90229b5c8d0ffc",
+      "bytes": 12084869,
+      "etag": "\"4be4548ce22ad2433cf6d97c25e16d76\"",
+      "seconds": 754.8865,
+      "bitrate": 128000,
+      "timing_sha256": "1395623e6576234afe424744bd03d067d4bf53bdb1f776a0f616373261ea95b8",
+      "timing_bytes": 8684,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.7794117647058824,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=92",
+      "verified_utc": "2026-10-26T15:19:14.528251+00:00"
+    },
+    "47": {
+      "sha256": "a478252c1fb35b96d5ffc3201f7b8eface368e5bb445833d2f760566cb88f2c2",
+      "bytes": 10697245,
+      "etag": "\"a0de772248866db740119de702680903\"",
+      "seconds": 668.16,
+      "bitrate": 128000,
+      "timing_sha256": "ce1e0189b129898e8f9f2222e6b3d810a4f004521578a536d746a5d7719791c3",
+      "timing_bytes": 9534,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.7635135135135135,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=92",
+      "verified_utc": "2026-10-26T15:19:17.303396+00:00"
+    },
+    "48": {
+      "sha256": "8333c27f04b5556ab98d7107f88cfb62a99669b79ad6ce6442f1f92e1b256fc2",
+      "bytes": 10499549,
+      "etag": "\"d9361f7b98167a983fc07abd234c6ab8\"",
+      "seconds": 655.804067,
+      "bitrate": 128000,
+      "timing_sha256": "c7f427ba926a7738c7ec623d4435b1fa20262059e8551ac60b4f4c1aaa4c5186",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.8482142857142857,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=92",
+      "verified_utc": "2026-10-26T15:19:19.921202+00:00"
+    },
+    "49": {
+      "sha256": "705cf213d6215cd8118f65b47d1d6e01e9d0a3c0d908071862601577cdef33e3",
+      "bytes": 5167556,
+      "etag": "\"ebbea257e6eb64779321e61156a927d6\"",
+      "seconds": 321.504,
+      "bitrate": 128000,
+      "timing_sha256": "7f3a524064d568db323498d44df2dae40b35b787a695fc3d164711156696fafc",
+      "timing_bytes": 4482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.6470588235294118,
+        "control": 0.4411764705882353,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=92",
+      "verified_utc": "2026-10-26T15:19:21.705321+00:00"
+    },
+    "50": {
+      "sha256": "a9f52ac0bdac1ca11c92e3837afedde5423c755fc8b75dd686353cf326fe56e3",
+      "bytes": 7745714,
+      "etag": "\"700c0c7b6b9678a57037450c0c186cc1\"",
+      "seconds": 482.64,
+      "bitrate": 128000,
+      "timing_sha256": "8ded36cf7dd44089f03b180e53690871e399cf1b3edd56498d4fde4e9bba6b0f",
+      "timing_bytes": 11008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.7954545454545454,
+        "control": 0.39204545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=92",
+      "verified_utc": "2026-10-26T15:19:26.089353+00:00"
+    },
+    "51": {
+      "sha256": "209ba9cf7dd751a8cef7ab0b0108ea84837899cf6a56c22d47a15ccf33d7fd9c",
+      "bytes": 6569482,
+      "etag": "\"49fdea668b6acbae58187be8a247ea76\"",
+      "seconds": 410.174689,
+      "bitrate": 128000,
+      "timing_sha256": "81c6ecf0622613b9aa108cb9f7b62bc6fa3a016f3d48618722ec8a41e0cc8190",
+      "timing_bytes": 14168,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.8347457627118644,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=92",
+      "verified_utc": "2026-10-26T15:19:29.112895+00:00"
+    },
+    "52": {
+      "sha256": "b04bc86e3951f3925715c51664f3f39fb8a37d722afaf1681ff563897ae7d6c1",
+      "bytes": 5774937,
+      "etag": "\"3aa1900ad794817e0f0c543dd2afff66\"",
+      "seconds": 360.515878,
+      "bitrate": 128000,
+      "timing_sha256": "9032a7f3b3f386b56e355981158a8861dfeab040bca299169549d82e3d3b66d9",
+      "timing_bytes": 11767,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.79510195035461,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=92",
+      "verified_utc": "2026-10-26T15:19:32.008010+00:00"
+    },
+    "53": {
+      "sha256": "930b8f3b97e69d9126999036453b52c4b5128a82eecadcf46e817c6b023a96be",
+      "bytes": 6191644,
+      "etag": "\"634da74aa3eec5bd2a051b89a8dffb7f\"",
+      "seconds": 386.56,
+      "bitrate": 128000,
+      "timing_sha256": "b724c7eb6ec298104dc44ad9eb0101d6fc43c1d8d46ae57af0fda23fb1ccc13b",
+      "timing_bytes": 14469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.8136612021857924,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=92",
+      "verified_utc": "2026-10-26T15:19:35.228306+00:00"
+    },
+    "54": {
+      "sha256": "81fccd39d40444969d987adc5c1303f90b5a686d0b379f9a8cc0595e8a88f99d",
+      "bytes": 6451197,
+      "etag": "\"01c4c68def1428f75e145a18bd9036a1\"",
+      "seconds": 402.782,
+      "bitrate": 128000,
+      "timing_sha256": "706ba12f8064c4f49bf2ae8e7715940320a5a8cb17338117f528ac80f0e65fa0",
+      "timing_bytes": 13133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.8084381551362684,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=92",
+      "verified_utc": "2026-10-26T15:19:38.013923+00:00"
+    },
+    "55": {
+      "sha256": "897ed216746b3ce5ee6ab7f30a140ebd6b74342f3abacbfc40c59e011648ac3e",
+      "bytes": 8487077,
+      "etag": "\"3e996cf14dd139958b8a7b93624d4c32\"",
+      "seconds": 530.024438,
+      "bitrate": 128000,
+      "timing_sha256": "1c766a5c455754617c2761153cf51ded4df1acbb322f3a610ec0f424f1474cf4",
+      "timing_bytes": 18283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.7257775119617225,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=92",
+      "verified_utc": "2026-10-26T15:19:42.100503+00:00"
+    },
+    "56": {
+      "sha256": "3d27ee425f4b73dbe8af60ef947fb6eb360d64d61f94253cf796f2dcff3510a8",
+      "bytes": 8528456,
+      "etag": "\"c25aa3d07667341e64eeb3220f56e9b5\"",
+      "seconds": 532.610567,
+      "bitrate": 128000,
+      "timing_sha256": "ce04fc5d12636d48343589882da25aff4d12437ea7236e8ad6e6af46d06b8348",
+      "timing_bytes": 22467,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9789473684210527,
+        "control": 0.7611702127659574,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=92",
+      "verified_utc": "2026-10-26T15:19:45.801766+00:00"
+    },
+    "57": {
+      "sha256": "690e6a2bd2a1b5f3587a7b7ad2ec013dea05cdaa2ecb468d93beaa4871af340f",
+      "bytes": 11567018,
+      "etag": "\"cd1a73e85b04e559a4ecf4b802587dfe\"",
+      "seconds": 722.520813,
+      "bitrate": 128000,
+      "timing_sha256": "773bca105d0a26f42375913009e32e0ef27f23a705680cdc849898bd8686f2a2",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.7232142857142857,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=92",
+      "verified_utc": "2026-10-26T15:19:50.322783+00:00"
+    },
+    "58": {
+      "sha256": "4abf525a26695b0d3848e4c9cf4b481c05ab65cd59aa04dfc88e8134f39fe574",
+      "bytes": 8675998,
+      "etag": "\"6658c07d5658b880efe4efbfda52c2a8\"",
+      "seconds": 541.831813,
+      "bitrate": 128000,
+      "timing_sha256": "7531a958cd248ddcba9aab225e1656ff86589e7982f02bc277e09a1a5b090e79",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.8214285714285714,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=92",
+      "verified_utc": "2026-10-26T15:19:55.180226+00:00"
+    },
+    "59": {
+      "sha256": "583e663d569778b9ecdf66592f2efbf4c6f65407313bdde526799d1f8163469e",
+      "bytes": 9009943,
+      "etag": "\"ad2ddb52fae6fcb96b550a10d10756c6\"",
+      "seconds": 562.703625,
+      "bitrate": 128000,
+      "timing_sha256": "90e050aac68009ad1f01ac96b612eeaf77757a819b02321598c2e1f573914b8d",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.7717391304347826,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=92",
+      "verified_utc": "2026-10-26T15:20:00.051884+00:00"
+    },
+    "60": {
+      "sha256": "89ffb4d2d2487cf1141b9cc492cd81a3aa318775887b787955c60fe71f410dfe",
+      "bytes": 6934363,
+      "etag": "\"d37d9cbc3e285b7382bea829381930e9\"",
+      "seconds": 432.979567,
+      "bitrate": 128000,
+      "timing_sha256": "7200524892144c1aa81fef4c70ae95fbdcd1b6847d91ea8c603409b1334a7ba4",
+      "timing_bytes": 3181,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.8333333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=92",
+      "verified_utc": "2026-10-26T15:20:04.465341+00:00"
+    },
+    "61": {
+      "sha256": "5adbe20f3f319a3e47121f032486b81b1e36640be1de8946e2783f0d6789cab6",
+      "bytes": 4064649,
+      "etag": "\"71855f39599f0984327c0769c63216f6\"",
+      "seconds": 253.622813,
+      "bitrate": 128000,
+      "timing_sha256": "7f22ed8e05f4de16ffd612114ecb94436977cf53f458895b5bd0857acae2866f",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.8461538461538461,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=92",
+      "verified_utc": "2026-10-26T15:20:08.955393+00:00"
+    },
+    "62": {
+      "sha256": "a2c921c1fd40dcd7c29953a2a22d846022c287e7ce77096a0c83dd40a57f1171",
+      "bytes": 3151829,
+      "etag": "\"245b365dd43a9e9d24fc3fa985137d29\"",
+      "seconds": 196.571378,
+      "bitrate": 128000,
+      "timing_sha256": "a50d1415f5c507bb32ed778c9ca67c5647c85529d0d92215befc9339c0de25e5",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=92",
+      "verified_utc": "2026-10-26T15:20:11.713598+00:00"
+    },
+    "63": {
+      "sha256": "ad8cb1c7643c7a162637a5782a9cc93c361d33f4d083fbb551766065fcdf001c",
+      "bytes": 3385889,
+      "etag": "\"a5fab09cd289f8961feb49faaf5ec06a\"",
+      "seconds": 211.2,
+      "bitrate": 128000,
+      "timing_sha256": "1af707930ae8005dce9e515b869bd12b20090aa433231e1ceef565733066ff71",
+      "timing_bytes": 2724,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8500000000000001,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=92",
+      "verified_utc": "2026-10-26T15:20:14.439350+00:00"
+    },
+    "64": {
+      "sha256": "2516f774ebc9ccd33a6887c4722075cce6f32adbe32a10d6d92864b2159e51bf",
+      "bytes": 4717923,
+      "etag": "\"cea22cdb2f384778c0a93a31c3db29d5\"",
+      "seconds": 294.452189,
+      "bitrate": 128000,
+      "timing_sha256": "46c76cd668f69e2e6e86b4c5b1eb4ae8d18d1183921251d41cf479e4e2eadde4",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.8042279411764706,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=92",
+      "verified_utc": "2026-10-26T15:20:17.781049+00:00"
+    },
+    "65": {
+      "sha256": "38a6544d684e0a8ef44320405d4d76dbf9b8b9948f6f477129dfc89b629e720f",
+      "bytes": 5602740,
+      "etag": "\"747db7225ce9a3f060654d79a42cb158\"",
+      "seconds": 349.753438,
+      "bitrate": 128000,
+      "timing_sha256": "3238c6846c83c7b0964ddda40e55ba51ea34464de5ff32faffa462ca3406b17f",
+      "timing_bytes": 2990,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.8863636363636364,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=92",
+      "verified_utc": "2026-10-26T15:20:21.417124+00:00"
+    },
+    "66": {
+      "sha256": "4fc7a4cd0381a5aca9dc660a09c7b4f5c4022c51858b3b1dd31a53639ab6c35e",
+      "bytes": 4918960,
+      "etag": "\"3101acde0a663988bb5e782185e37ea4\"",
+      "seconds": 307.017125,
+      "bitrate": 128000,
+      "timing_sha256": "816e402bbfa1a167baa4c7966ebb3217d9545f80591bcbc537b36a0aa7a5f9d0",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.8181818181818182,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=92",
+      "verified_utc": "2026-10-26T15:20:24.562126+00:00"
+    },
+    "67": {
+      "sha256": "a5f4312a63c77c9f831a9a1afb741c6a1d6197fdbb32908e2135ef3408fe9911",
+      "bytes": 6131875,
+      "etag": "\"2c9017ce23bc42477e70e5256ec38a74\"",
+      "seconds": 382.824438,
+      "bitrate": 128000,
+      "timing_sha256": "561dfe5a8de1861c4ed80f5a7f86428b8c75dbd8330a4e853c3b42e611b7e767",
+      "timing_bytes": 7292,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8706896551724137,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=92",
+      "verified_utc": "2026-10-26T15:20:26.695608+00:00"
+    },
+    "68": {
+      "sha256": "895680814bb75515220a4c85f0214fd4984419c4eee84ee1bc7d4b90b5840a2f",
+      "bytes": 5458126,
+      "etag": "\"52d2e61287f378dca79644f8dc3ff4d3\"",
+      "seconds": 340.715067,
+      "bitrate": 128000,
+      "timing_sha256": "1e68a251b24a92f4e3ddf0603a64f273012572c72ff89b0b2767937b5c37348f",
+      "timing_bytes": 12269,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.881764705882353,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=92",
+      "verified_utc": "2026-10-26T15:20:28.540077+00:00"
+    },
+    "69": {
+      "sha256": "df7798279ac52e4e6ca664eb96f3787355016e01bcef8d5006e0accd63eb4164",
+      "bytes": 6637608,
+      "etag": "\"db94dc90996e2d6a5d2eb5d46ee53a70\"",
+      "seconds": 414.432625,
+      "bitrate": 128000,
+      "timing_sha256": "81bb7c9459a8065d66ebedecdd037bc704c5f5a27a7db6d0a97c4781f4a4fa91",
+      "timing_bytes": 12078,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9215686274509803,
+        "control": 0.7724509803921569,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=92",
+      "verified_utc": "2026-10-26T15:20:30.520110+00:00"
+    },
+    "70": {
+      "sha256": "a5e305a8a8fb5426b703678cb4d8c80a64ec7d6bf2d2b6b85b6aa66d9611aa2b",
+      "bytes": 4735477,
+      "etag": "\"f3c3f2e234791b90cc861e9cd0d9a4cb\"",
+      "seconds": 295.549378,
+      "bitrate": 128000,
+      "timing_sha256": "d3f6b7e5672f7165ffe55247d7c0a8e76ab1ec0e21f0872508bbb10b13385c84",
+      "timing_bytes": 10305,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.7674418604651163,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=92",
+      "verified_utc": "2026-10-26T15:20:32.121227+00:00"
+    },
+    "71": {
+      "sha256": "c8b01f1fd605139f0b9b96995309ce484d9357b1d3942148cecc7e0970467a3c",
+      "bytes": 4254400,
+      "etag": "\"dc5edb8dfe731234ef411e94d485dc31\"",
+      "seconds": 265.482438,
+      "bitrate": 128000,
+      "timing_sha256": "b0571114b7776cbde105d6ef97f6e82366e814e87daa9be09dde218f886cd879",
+      "timing_bytes": 6825,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.8518518518518519,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=92",
+      "verified_utc": "2026-10-26T15:20:33.572481+00:00"
+    },
+    "72": {
+      "sha256": "d24efd97feba6a47c6845e1f1a968a0721a1bd611f7a6c3798bd4da76f2362d6",
+      "bytes": 4829933,
+      "etag": "\"8310f18b2172e4abe354b94557a24649\"",
+      "seconds": 301.453067,
+      "bitrate": 128000,
+      "timing_sha256": "6032f44e01f75d8ebbfa7709d21c832bcef2334ab1c6aab347750a8dae27444e",
+      "timing_bytes": 7093,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.8703703703703703,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=92",
+      "verified_utc": "2026-10-26T15:20:35.352600+00:00"
+    },
+    "73": {
+      "sha256": "81b20d4e8d9cb7e918d1d28d9d655099a589ca593de5a40a453c54edf4b74ed5",
+      "bytes": 3596958,
+      "etag": "\"b34a52218bd0af72f934d194a0ba970b\"",
+      "seconds": 224.391813,
+      "bitrate": 128000,
+      "timing_sha256": "2ed3d69d6977bbdf12b7073664c00b8402d12c6d82ce39b32413c21127e45d8b",
+      "timing_bytes": 4758,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.8947368421052632,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=92",
+      "verified_utc": "2026-10-26T15:20:36.793855+00:00"
+    },
+    "74": {
+      "sha256": "4730dbbe850136c07a71a6e89a90277e9bea1ae272205e3473ff427767fb0935",
+      "bytes": 4639768,
+      "etag": "\"7c631b2b80f11bdb8528048eaca10abf\"",
+      "seconds": 289.567313,
+      "bitrate": 128000,
+      "timing_sha256": "7b275d46157bb3380bd64a4d1df6aaea2e8220b604cb2f51ceaa48b8eee2af56",
+      "timing_bytes": 12717,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.8493265993265993,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=92",
+      "verified_utc": "2026-10-26T15:20:38.675484+00:00"
+    },
+    "75": {
+      "sha256": "743e3aabd8c35ea53109f8030d6b9ad78827b6da87858b2fd635fc382c5d3c1c",
+      "bytes": 3186520,
+      "etag": "\"4ec43e1b7ef4de6359069893f3222236\"",
+      "seconds": 198.739567,
+      "bitrate": 128000,
+      "timing_sha256": "320d8b19fcd6740711697db33abafb43794e3058cdc2616e128756c834c31a14",
+      "timing_bytes": 9272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.8397435897435898,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=92",
+      "verified_utc": "2026-10-26T15:20:40.023041+00:00"
+    },
+    "76": {
+      "sha256": "04772b0eae737ef4aa5305a8b5567529adc6b6c96c43d37babc1fd9bc3ec93e3",
+      "bytes": 5508699,
+      "etag": "\"8e6d3677f17fb53155344a449929287d\"",
+      "seconds": 343.875878,
+      "bitrate": 128000,
+      "timing_sha256": "156ebafc5f973484958e21b8f9a3e5c6cdb750feabbe846bc9c1158f46c819dc",
+      "timing_bytes": 7440,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9666666666666667,
+        "control": 0.875,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=92",
+      "verified_utc": "2026-10-26T15:20:41.677933+00:00"
+    },
+    "77": {
+      "sha256": "459f1c9f3eba68cc12af7c7b9efad1af761e2faa78ab0abc65dba601f86ea6fe",
+      "bytes": 3839373,
+      "etag": "\"7fa0b182e2492178a35ae302c59115bf\"",
+      "seconds": 239.542813,
+      "bitrate": 128000,
+      "timing_sha256": "86853d87a2a4e112e02eccc4a8c1d39443947cd39644337d92febf7a00ea33b0",
+      "timing_bytes": 11562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.8350340136054422,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=92",
+      "verified_utc": "2026-10-26T15:20:43.272873+00:00"
+    },
+    "78": {
+      "sha256": "9e3bf062dcc9be3d20fa8a3e1dab611c6e38352303ff9950b4adafdef49804d0",
+      "bytes": 4085130,
+      "etag": "\"79c12fd69c69a1ce1f8b010fc6a46edb\"",
+      "seconds": 254.902813,
+      "bitrate": 128000,
+      "timing_sha256": "189078113c201fa3704fed13ca0ed671ee03244440d3731712cd7f13e385ba8e",
+      "timing_bytes": 9366,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7884615384615384,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=92",
+      "verified_utc": "2026-10-26T15:20:44.738113+00:00"
+    },
+    "79": {
+      "sha256": "ca8e654aeabd7f279a85bbf150c8e729be23a25bc756b550ebd4b9b372b82517",
+      "bytes": 3546383,
+      "etag": "\"56a869f869c6932165f4c9efa9f438d6\"",
+      "seconds": 221.231,
+      "bitrate": 128000,
+      "timing_sha256": "42c3e9379f9006ec93f3d831eea50e0e0ca71ebd78c3a15d59e03dd55e7e04cc",
+      "timing_bytes": 10570,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.8529950669485553,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=92",
+      "verified_utc": "2026-10-26T15:20:46.117665+00:00"
+    },
+    "80": {
+      "sha256": "59ff0f7a2af63262e6fbeac35ff0bf6255c83b7940dab95d7fa747f3cc9b9f08",
+      "bytes": 2940338,
+      "etag": "\"5a6ba08a5fd8e836cfa3aa89bceb1f8d\"",
+      "seconds": 183.353438,
+      "bitrate": 128000,
+      "timing_sha256": "c374d40346fb834bdbe19c410f702941e367f9a32e679f96008457610e3b40b2",
+      "timing_bytes": 9567,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.762597717323327,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=92",
+      "verified_utc": "2026-10-26T15:20:47.554829+00:00"
+    },
+    "81": {
+      "sha256": "371c23081a2e05441203398f55087ffcba701cb251d4273784d7c7930f38718f",
+      "bytes": 1989484,
+      "etag": "\"af2b7ec2c1ad006dda044b564850769a\"",
+      "seconds": 123.924878,
+      "bitrate": 128000,
+      "timing_sha256": "57ff245874d10e7399844f08810e307ac38a151ef4cab16a0ae44911d717dc11",
+      "timing_bytes": 6648,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.8530728530728531,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=92",
+      "verified_utc": "2026-10-26T15:20:48.742055+00:00"
+    },
+    "82": {
+      "sha256": "febaeccf573146bb58029c2d652565e5c09fcf200bb3b77ae65a4882d6d802af",
+      "bytes": 2030863,
+      "etag": "\"ee0403cf2284300fce69e38205170761\"",
+      "seconds": 126.511,
+      "bitrate": 128000,
+      "timing_sha256": "7340ffdb2938ab8c03a29407c6c5e16b6a70901116926abee430f0f5b9c66fd4",
+      "timing_bytes": 4456,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.8031045751633987,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=92",
+      "verified_utc": "2026-10-26T15:20:49.994552+00:00"
+    },
+    "83": {
+      "sha256": "3f0d828cf629970bff3d4cb0b64c11f732538cf3420540864d421b0cabd7f4e7",
+      "bytes": 3131770,
+      "etag": "\"eef42385c2e0439d4727cde881c89103\"",
+      "seconds": 195.3175,
+      "bitrate": 128000,
+      "timing_sha256": "fba03e25401948ef413d2891d47ccfc8f7d31e97c112cdf1103daba8371d22a4",
+      "timing_bytes": 8270,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9411764705882353,
+        "control": 0.844658772599949,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=92",
+      "verified_utc": "2026-10-26T15:20:51.535957+00:00"
+    },
+    "84": {
+      "sha256": "c1c4d61c45392bcffd08f82b3fdb09d3c71fee91e9df0d2af7687b2038d40596",
+      "bytes": 1910492,
+      "etag": "\"0cb4eb7f699961ae71cf8b689de014ff\"",
+      "seconds": 118.987756,
+      "bitrate": 128000,
+      "timing_sha256": "44d6f9e68334b2b6222464586f7ab288315b5b005a5dac66e39a643db136f668",
+      "timing_bytes": 5744,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.7425477602108037,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=92",
+      "verified_utc": "2026-10-26T15:20:52.734205+00:00"
+    },
+    "85": {
+      "sha256": "5c647eac0d7ad40831e81247a7e54fa99ebc6fa9a1f92feda289a9a500bb497d",
+      "bytes": 2036712,
+      "etag": "\"778d7108eb0d7c061be68ce06f8cf053\"",
+      "seconds": 126.876689,
+      "bitrate": 128000,
+      "timing_sha256": "5385a441436209b393732686d77c369dc7b0e7f5f16019ae031242c4108798f6",
+      "timing_bytes": 5158,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.8498120300751879,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=92",
+      "verified_utc": "2026-10-26T15:20:53.960175+00:00"
+    },
+    "86": {
+      "sha256": "46f3bdeef6026c40d265528811263ce0b816cae1ab5a4552a8ce6f48c31d86f1",
+      "bytes": 1137682,
+      "etag": "\"09177768ad9ee570e78cf44a3870b97c\"",
+      "seconds": 70.687313,
+      "bitrate": 128000,
+      "timing_sha256": "b955ccaf7b14cf70f83ef8f2b4349ce21b3619e042daf5ad7f02afaf07a4da24",
+      "timing_bytes": 3846,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.7794642857142857,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=92",
+      "verified_utc": "2026-10-26T15:20:55.032717+00:00"
+    },
+    "87": {
+      "sha256": "a5ce42ee588f6b7f1bd20961e31c4f33950501ad3b22a7821bd105b53eeff19e",
+      "bytes": 1235901,
+      "etag": "\"ff3c0dabcea0e1a59f2b0672bb91aaa7\"",
+      "seconds": 76.826067,
+      "bitrate": 128000,
+      "timing_sha256": "9f12b2e015a3a54e38aec4973e7b5fcc0c8f5ef2aa37e5c9c16d73f98390fc37",
+      "timing_bytes": 4223,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9411764705882353,
+        "control": 0.8754493464052288,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=92",
+      "verified_utc": "2026-10-26T15:20:56.082865+00:00"
+    },
+    "88": {
+      "sha256": "73222551481a0d788fb03551e865f59a9a97136516f7481e8cf6751c5b6b0e92",
+      "bytes": 1710290,
+      "etag": "\"3df59eb3a99754fc3044d45bb5448ad8\"",
+      "seconds": 106.475067,
+      "bitrate": 128000,
+      "timing_sha256": "d19ad26152c72d548eed36ee8571f618c7162a7d20a3ab7030fa8514535c8aaa",
+      "timing_bytes": 5940,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.96,
+        "control": 0.8032608695652174,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=92",
+      "verified_utc": "2026-10-26T15:20:57.249100+00:00"
+    },
+    "89": {
+      "sha256": "1929b4e8ecfb510ab47810021e39486faa29295889d5762e05d99209c6e70bfc",
+      "bytes": 2729688,
+      "etag": "\"ed334fc23665d331492a7e2338c0714f\"",
+      "seconds": 170.187756,
+      "bitrate": 128000,
+      "timing_sha256": "fe362e767dabd01c1e0004147ecc3ed2f01ba5be7721f99b002d1cdc17c41142",
+      "timing_bytes": 7024,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8486792836792837,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=92",
+      "verified_utc": "2026-10-26T15:20:58.725540+00:00"
+    },
+    "90": {
+      "sha256": "cc2f385b9975347a0cd83468c53e0b4fea16238fa63ca2c6f4832e7d2a270634",
+      "bytes": 1418133,
+      "etag": "\"2545a65139e85d40931ffeef23e83611\"",
+      "seconds": 88.2155,
+      "bitrate": 128000,
+      "timing_sha256": "c42364f4e7685220ad8bfc61e9fd97fde055adc8b7c61faf1cd8fc74cec42870",
+      "timing_bytes": 4539,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.7916666666666666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=92",
+      "verified_utc": "2026-10-26T15:20:59.835172+00:00"
+    },
+    "91": {
+      "sha256": "1c8f72894595478345ad3d7063d332e9301d6a1594d82b65f2c44d21bd5656b6",
+      "bytes": 969246,
+      "etag": "\"a943be0fe82d0c7cdc96846d321ea2cd\"",
+      "seconds": 60.16,
+      "bitrate": 128000,
+      "timing_sha256": "f6b2a5b6a7ad9aeabb686d838d247397824b9c1ff54671ff7a39dfc07219bdbb",
+      "timing_bytes": 3451,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.8532925407925408,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=92",
+      "verified_utc": "2026-10-26T15:21:00.918902+00:00"
+    },
+    "92": {
+      "sha256": "4777f08b7fd17268b3f3e88e1342ce3eec4a4a3c8b57ae12b7d5ba3a30ea7448",
+      "bytes": 1422311,
+      "etag": "\"42b0ff91279aac7c8f6f5056909c9104\"",
+      "seconds": 88.476689,
+      "bitrate": 128000,
+      "timing_sha256": "489751cffb22e6f7cd1cb13659733ccb1dde404713a1f77e5f4456b8d2c36967",
+      "timing_bytes": 4697,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.9473684210526315,
+        "control": 0.8230994152046783,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=92",
+      "verified_utc": "2026-10-26T15:21:02.105974+00:00"
+    },
+    "93": {
+      "sha256": "32b63adda307ac850d98cbd6a092583da4ae1e556992e642dec8f06e479d0455",
+      "bytes": 759846,
+      "etag": "\"5632eed3e01294cede18cc1aee9bc301\"",
+      "seconds": 47.072625,
+      "bitrate": 128000,
+      "timing_sha256": "a0fda84bae3b848e5de37b3777082e403f8e24f165813c1e5f7d97787bcc3130",
+      "timing_bytes": 2489,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8506944444444444,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=92",
+      "verified_utc": "2026-10-26T15:21:03.046009+00:00"
+    },
+    "94": {
+      "sha256": "61d5339edd0a57e755ed2fb779a05f801057bddbfae8a19691b911e23b1dafae",
+      "bytes": 434676,
+      "etag": "\"1a29a3d5500fba7fd33c78e9603f6df0\"",
+      "seconds": 26.749378,
+      "bitrate": 128000,
+      "timing_sha256": "50b338f2923c6a35a206a5b933142b1e318250c4e61fc4bf174940a4ecbe5246",
+      "timing_bytes": 1690,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.6,
+        "control": 0.825,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=92",
+      "verified_utc": "2026-10-26T15:21:04.084338+00:00"
+    },
+    "95": {
+      "sha256": "067a7380a80595c37d140efa4d5375add298776d73c076a83b8c4d0a89b25b9f",
+      "bytes": 590989,
+      "etag": "\"86370bf86fd6136757b920e9df8a929c\"",
+      "seconds": 36.519125,
+      "bitrate": 128000,
+      "timing_sha256": "3d7850b1863a819e9e5d7b6b776ae287b5f137f73ea3cd1edecfb0f6e0d7f10f",
+      "timing_bytes": 1786,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8601190476190477,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=92",
+      "verified_utc": "2026-10-26T15:21:04.990586+00:00"
+    },
+    "96": {
+      "sha256": "62d1d3795e03f9a12c7f3c241696f502dfb407945e9a764ba53c27b96b6a1f76",
+      "bytes": 1118038,
+      "etag": "\"e06628801de61bcb59f8a8e8cb48ab0a\"",
+      "seconds": 69.459567,
+      "bitrate": 128000,
+      "timing_sha256": "95913cad37d2155e35833d1bf40d10695faa4c5778f83e4cf3b0b9c5ef4d6888",
+      "timing_bytes": 4251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8033088235294117,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=92",
+      "verified_utc": "2026-10-26T15:21:05.994170+00:00"
+    },
+    "97": {
+      "sha256": "b172d26d9f9ca68998e772424134b841446bc58d33f0112613e1c6905570939c",
+      "bytes": 774893,
+      "etag": "\"e317178b512b25d10aca77d1acfb650e\"",
+      "seconds": 48.013067,
+      "bitrate": 128000,
+      "timing_sha256": "0a41b7c3b8609f8540ac607978e41113688ad23a975ef9e1816377ea009f84c5",
+      "timing_bytes": 1136,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.9375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=92",
+      "verified_utc": "2026-10-26T15:21:07.048615+00:00"
+    },
+    "98": {
+      "sha256": "5796f7d590509b3455e1224131ebbaa78b80578280ac777ab242a2757d4ccec1",
+      "bytes": 1951452,
+      "etag": "\"a4e42613a9532cca2e0fb95510cd641a\"",
+      "seconds": 121.547756,
+      "bitrate": 128000,
+      "timing_sha256": "f39613b1bb44a292658390d3b6f03de10aee19b08a1e5b3e079361a8cd914679",
+      "timing_bytes": 1968,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7857142857142857,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=92",
+      "verified_utc": "2026-10-26T15:21:08.133743+00:00"
+    },
+    "99": {
+      "sha256": "d65adad13aecfc991641691f3a19cd8fa281a35a278b2368c59879d291e89613",
+      "bytes": 914495,
+      "etag": "\"3518c26e58e98622f72839b0356ff67e\"",
+      "seconds": 56.737938,
+      "bitrate": 128000,
+      "timing_sha256": "24982aa9009f31627edd9c1496f2f54a22764c1d157cd058a55dc99fe744f4c0",
+      "timing_bytes": 1828,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6440476190476191,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=92",
+      "verified_utc": "2026-10-26T15:21:09.581399+00:00"
+    },
+    "100": {
+      "sha256": "c055365788b292a452d568dbb337796c882260949e9ba3c6b8cc338491e09329",
+      "bytes": 779493,
+      "etag": "\"019a4343a94bd2b6c535d072b455d4f0\"",
+      "seconds": 48.300378,
+      "bitrate": 128000,
+      "timing_sha256": "91a5b96ff7035509275aa936d25ff805bbacdb81e1bdf8966afce04e46f678a3",
+      "timing_bytes": 2408,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8830357142857143,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=92",
+      "verified_utc": "2026-10-26T15:21:10.497907+00:00"
+    },
+    "101": {
+      "sha256": "3780240867f72cafa507b1947b84b782643aaf439be16c88796d108c6da7d6d6",
+      "bytes": 794540,
+      "etag": "\"e22b46bbb40f3cef2227d985ecae4124\"",
+      "seconds": 49.240813,
+      "bitrate": 128000,
+      "timing_sha256": "98ed094a9aac3725a55ab4d2283234844ad93e94c446ce477974dacff97e90d1",
+      "timing_bytes": 2518,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7430555555555556,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=92",
+      "verified_utc": "2026-10-26T15:21:11.477603+00:00"
+    },
+    "102": {
+      "sha256": "21491f83158f5519ed3f58606f7d86f97e76f45cc832b577bc926a03a1d4a140",
+      "bytes": 677512,
+      "etag": "\"c302478380ecba6c88483a37d04e29b8\"",
+      "seconds": 41.9265,
+      "bitrate": 128000,
+      "timing_sha256": "33c9acc6512870a909de7d677ed4b99e28d17a396d599658ed7c5a14324396c5",
+      "timing_bytes": 1794,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8571428571428572,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=92",
+      "verified_utc": "2026-10-26T15:21:12.500307+00:00"
+    },
+    "103": {
+      "sha256": "fdbfa7dd04bed3af630ef4aa2644373c2fcbd2f447cd45a517a06875aebf069f",
+      "bytes": 280447,
+      "etag": "\"1ca6609038e645fe2c53f282c3349d6f\"",
+      "seconds": 17.110189,
+      "bitrate": 128000,
+      "timing_sha256": "e34f9d8ec30f79bab0714cb96d6fb0d8752f16a0f78493782926c676807f5cf6",
+      "timing_bytes": 660,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=92",
+      "verified_utc": "2026-10-26T15:21:13.497456+00:00"
+    },
+    "104": {
+      "sha256": "dea9ba5129f43bb96f671afddb01d91dff0172154d6c9b76984557992bdd24eb",
+      "bytes": 669988,
+      "etag": "\"5b49a8098d554ad2ffaeef6633d4ad35\"",
+      "seconds": 41.456313,
+      "bitrate": 128000,
+      "timing_sha256": "67d00875f4341a4b6cc588a57599d40c72e927ebc83dda27dc3be6b4833e9253",
+      "timing_bytes": 2030,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.6071428571428571,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=92",
+      "verified_utc": "2026-10-26T15:21:14.490188+00:00"
+    },
+    "105": {
+      "sha256": "d2b3e3417189c9aa0da0578753531a0dcaeabf49ca28f70b4d48c48d95c910df",
+      "bytes": 397056,
+      "etag": "\"58c77a3a85b8b78d75ba570b60bb1b13\"",
+      "seconds": 24.398313,
+      "bitrate": 128000,
+      "timing_sha256": "cbeeabdde0daaa9fd2d98708ac5b51eb6cb3e18d525d2f8bd027c70a63ba13e0",
+      "timing_bytes": 1125,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.8333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=92",
+      "verified_utc": "2026-10-26T15:21:15.438529+00:00"
+    },
+    "106": {
+      "sha256": "8dfee9377184dc3f84e2ab54baabaa0a1bf632f3f28d4c5133cfb17895a3e575",
+      "bytes": 329766,
+      "etag": "\"7abe24aae2626d11bca7dd244b7db881\"",
+      "seconds": 20.192625,
+      "bitrate": 128000,
+      "timing_sha256": "ec35e8fc55eb542be90776dc235cca415fb62a34347325f4f6c2d76ca1b1871d",
+      "timing_bytes": 915,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.5,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=92",
+      "verified_utc": "2026-10-26T15:21:16.512703+00:00"
+    },
+    "107": {
+      "sha256": "8e7dc95dbdfe747f405df3dc1045a745d76615d6d0b19d389cc6d3de8a180bc4",
+      "bytes": 433003,
+      "etag": "\"dc64d20388a4fcf9f15ea7fa4f4c4367\"",
+      "seconds": 26.644878,
+      "bitrate": 128000,
+      "timing_sha256": "cd4032d5686d953b70366159a0e95cf7cd76d795a5b034f78a06c4c89ff5b15e",
+      "timing_bytes": 1624,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6,
+        "control": 0.775,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=92",
+      "verified_utc": "2026-10-26T15:21:17.372809+00:00"
+    },
+    "108": {
+      "sha256": "7741cad0f127bb3625cdb5543664b3ac2a951746f4607ef5cd108010c7d9d69c",
+      "bytes": 208561,
+      "etag": "\"06e24acbaed45308267c2da84ac3ac40\"",
+      "seconds": 12.617125,
+      "bitrate": 128000,
+      "timing_sha256": "2586b7a5beb48bfa5d42cdb2a5758d6b13bdc1a49ca9ab867494010bf5ae98fc",
+      "timing_bytes": 651,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=92",
+      "verified_utc": "2026-10-26T15:21:18.239243+00:00"
+    },
+    "109": {
+      "sha256": "6483378b7c7b4b5cd894e839ac9efe4c42c6cec8588a6e31e8a2e72b666cad68",
+      "bytes": 576783,
+      "etag": "\"6db1d07031931b24035a7d2e14faecbc\"",
+      "seconds": 35.631,
+      "bitrate": 128000,
+      "timing_sha256": "40076fae1aa0c1c55b07e4f8603bf9bbb7185cdb3799717eadb8f84009d78540",
+      "timing_bytes": 1313,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.6875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=92",
+      "verified_utc": "2026-10-26T15:21:19.330123+00:00"
+    },
+    "110": {
+      "sha256": "dd2e475e65157e80b810b4fda4b9dcb19fe20a7c2184bb24c9073ae5ddd111a7",
+      "bytes": 330184,
+      "etag": "\"e00bc749c922a3cf48f96d3bbab3b66d\"",
+      "seconds": 20.218756,
+      "bitrate": 128000,
+      "timing_sha256": "32bb6d50f21dececfb9f6cc60f8683cd9297ac179992ef44d00b15caeecc04dd",
+      "timing_bytes": 711,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=92",
+      "verified_utc": "2026-10-26T15:21:20.272835+00:00"
+    },
+    "111": {
+      "sha256": "e0c27dbee23dde8c457aa49a7ef9ddc4727401909f3af99c1d73271fa8f409c4",
+      "bytes": 395805,
+      "etag": "\"75fb803e3053a87ad2bbe5de6036a31a\"",
+      "seconds": 24.32,
+      "bitrate": 128000,
+      "timing_sha256": "c021fec6e2d95b01d0e4cdee947860fd9233a378bda53fd7e48272cc00892779",
+      "timing_bytes": 1122,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6458333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=92",
+      "verified_utc": "2026-10-26T15:21:21.255845+00:00"
+    },
+    "112": {
+      "sha256": "34888ed503996c7a6d97a95f3c35e793aaf3e856f482682e66bd98c7b661eddd",
+      "bytes": 189334,
+      "etag": "\"434a582625bf9209aabdfee0e1e9b8b4\"",
+      "seconds": 11.4155,
+      "bitrate": 128000,
+      "timing_sha256": "5554fa3590018ec72e22a8a2b0c1bca0ea7c0a5a7cf76f3a6691ea13582164d0",
+      "timing_bytes": 866,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=92",
+      "verified_utc": "2026-10-26T15:21:22.255668+00:00"
+    },
+    "113": {
+      "sha256": "5ee252c2dde473f0bf48972ddb12157b8b04ac073a94d571a9b3dad396f8ede5",
+      "bytes": 338962,
+      "etag": "\"0811ebb2f74c7098491898204e1104f7\"",
+      "seconds": 20.767313,
+      "bitrate": 128000,
+      "timing_sha256": "c184f2470bde01cfce76a41ceba71f1370d17a0c247f766964b0959313db53fc",
+      "timing_bytes": 1136,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.6666666666666666,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=92",
+      "verified_utc": "2026-10-26T15:21:23.635203+00:00"
+    },
+    "114": {
+      "sha256": "8525777ffaa33a8be1ce9a2d0a11c6893766f5d6a6d94f2790c731366b941df3",
+      "bytes": 578451,
+      "etag": "\"17fd9de085a6039a4f04026feda7484b\"",
+      "seconds": 35.7355,
+      "bitrate": 128000,
+      "timing_sha256": "913b14344507d35a0e722be56a73c84439d26f9aa03e5cbdb977ca6f6d5142bb",
+      "timing_bytes": 1414,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.4125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=92",
+      "verified_utc": "2026-10-26T15:21:27.614345+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

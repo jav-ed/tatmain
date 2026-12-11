@@ -1,0 +1,39 @@
+-- The reader's reading goal (feature P6): at most one, so its id is always 1. A goal is a portion of ayahs a day, walked in the order of the
+-- Quran from the ayah at start_index (0 is 1:1, 6235 is 114:6), and it began on the day started_on (days since 1970, in the reader's own time zone).
+CREATE TABLE reading_goal (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+    ayahs_per_day INTEGER NOT NULL CHECK (ayahs_per_day >= 1),
+    start_index INTEGER NOT NULL CHECK (start_index >= 0),
+    started_on INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1))
+);
+
+-- How many ayahs the reader marked as read on a day of the goal. Their sum is how far the reader is along the plan.
+CREATE TABLE reading_day (
+    day INTEGER NOT NULL PRIMARY KEY,
+    ayahs INTEGER NOT NULL CHECK (ayahs >= 1),
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1))
+);
+
+selectGoal:
+SELECT * FROM reading_goal WHERE id = 1;
+
+selectLiveGoal:
+SELECT ayahs_per_day, start_index, started_on FROM reading_goal WHERE id = 1 AND deleted = 0;
+
+writeGoal:
+INSERT OR REPLACE INTO reading_goal (id, ayahs_per_day, start_index, started_on, updated_at, deleted) VALUES (1, ?, ?, ?, ?, ?);
+
+selectAllDays:
+SELECT * FROM reading_day ORDER BY day;
+
+selectLiveDays:
+SELECT day, ayahs FROM reading_day WHERE deleted = 0 ORDER BY day;
+
+selectDay:
+SELECT * FROM reading_day WHERE day = ?;
+
+writeDay:
+INSERT OR REPLACE INTO reading_day (day, ayahs, updated_at, deleted) VALUES (?, ?, ?, ?);

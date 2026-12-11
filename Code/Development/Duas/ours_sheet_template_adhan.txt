@@ -1,0 +1,64 @@
+# Words of the adhan: our lines for each phrase
+#
+# The Arabic is imported from the published hadith text by Code/Development/Duas/adhan_source.py, which reads our lines (the title is our
+# transliteration, the meaning our plain meaning) from this file. The arabic: lines stay empty here: the owner chose the import (2026-12-03).
+# As a paste sheet (ours_import.py --kind adhan --new-sheet) it still works the old way, if the owner ever wants to paste instead.
+#
+# The lines are the agent's first drafts (2026-12-03) and stay drafts until the owner says they are right.
+# The rules: Project_Manag/Docs/Azan/Adhan/Words/linker_Words.md
+
+# ---- allahu-akbar ----
+title: Allahu Akbar
+meaning: Allah is the Greatest.
+count: none
+hadith: Abu Dawud 499
+link: https://sunnah.com/abudawud:499
+arabic:
+
+# ---- shahada-tawhid ----
+title: Ash-hadu an la ilaha illallah
+meaning: I bear witness that there is no god but Allah.
+count: none
+hadith: Abu Dawud 499
+link: https://sunnah.com/abudawud:499
+arabic:
+
+# ---- shahada-risalah ----
+title: Ash-hadu anna Muhammadan rasulullah
+meaning: I bear witness that Muhammad is the Messenger of Allah.
+count: none
+hadith: Abu Dawud 499
+link: https://sunnah.com/abudawud:499
+arabic:
+
+# ---- hayya-salah ----
+title: Hayya 'ala-s-salah
+meaning: Come to the prayer.
+count: none
+hadith: Abu Dawud 499
+link: https://sunnah.com/abudawud:499
+arabic:
+
+# ---- hayya-falah ----
+title: Hayya 'ala-l-falah
+meaning: Come to success.
+count: none
+hadith: Abu Dawud 499
+link: https://sunnah.com/abudawud:499
+arabic:
+
+# ---- salatu-khayr ----
+title: As-salatu khayrun mina-n-nawm
+meaning: Prayer is better than sleep. (Said at Fajr only.)
+count: none
+hadith: Abu Dawud 501
+link: https://sunnah.com/abudawud:501
+arabic:
+
+# ---- la-ilaha ----
+title: La ilaha illallah
+meaning: There is no god but Allah.
+count: none
+hadith: Abu Dawud 499
+link: https://sunnah.com/abudawud:499
+arabic:

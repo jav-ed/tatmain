@@ -1,0 +1,50 @@
+# Rust UI frameworks for Tatmain
+
+The owner asked on 2026-10-27 to investigate Dioxus and Leptos, including coexistence with Compose Multiplatform. This is a source-backed architecture assessment, not a UI performance comparison or migration decision. Neither framework was installed or added to the application. The separate [milli prototype](../Investigation/Search/milli_Prototype.md) evaluates an engine and JNI boundary; its results cannot establish a better UI renderer.
+
+## Different decisions
+
+Core language, bindings and UI rendering can be chosen independently. A reusable Rust core can serve the present Kotlin/Compose UI, Dioxus, or a Leptos/Tauri frontend. Rust can reduce particular computation/allocation costs, but the UI still performs layout, shaping, accessibility, input handling and graphics work. Having more Rust source is not itself evidence of a smaller, faster or more reliable app.
+
+The current checkout pins Kotlin 2.4.21 and Compose Multiplatform 1.12.1 in `gradle/libs.versions.toml`. Compose shares UI APIs across platforms and uses Jetpack Compose on Android; its platform APIs remain available through adapters. This is the existing working baseline, with its own remaining iOS/phone checks. [JetBrains' framework comparison](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-and-jetpack-compose.html) explains the relationship; its [native entry points](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-entry-points.html) explain Android activities and iOS view controllers.
+
+## Candidate comparison
+
+| Arrangement | How the UI runs | Potential benefit for this app | Cost or evidence gap |
+| --- | --- | --- | --- |
+| Existing Compose plus a Rust core | Current Compose UI; native Rust library behind platform bindings | Reuse a proven crate or share selected non-UI work while retaining current screens and platform adapters | FFI ownership, conversion, cancellation, ABI packaging and iOS bindings remain work. It does not change UI rendering. |
+| Dioxus mobile | Native Rust application logic drives HTML/CSS through the system WebView | Rust throughout much of the app; shared web/mobile UI and direct use of compatible native crates | Existing Compose screens require reimplementation. WebView lifecycle, input, reader behavior and device integrations need app-specific proof. |
+| Dioxus Native / Blitz | Custom WGPU renderer for HTML/CSS | Could reduce dependence on a system WebView while keeping Rust UI code | Documented as experimental. Do not assume parity in text selection, shaping, accessibility or platform integration. |
+| Leptos with Tauri 2 | Leptos UI compiles to Wasm in a WebView; native Rust commands run in the host | Rust web UI, fine-grained DOM updates and a reusable native backend | Two Rust execution environments plus the JS/IPC bridge. Mobile services require Tauri plugins or our platform adapters; it is a separate shell, not a drop-in Compose replacement. |
+
+Dioxus explicitly supports Android/iOS mobile applications. Its [mobile guide](https://dioxuslabs.com/learn/0.7/guides/platforms/mobile/) identifies WebView rendering and experimental WGPU support; native Android widgets/animations are not the normal rendering path. The [renderer overview](https://dioxuslabs.com/learn/0.7/beyond/project_structure/) distinguishes native-compiled application logic from WebView-rendered UI and experimental Blitz. A WebView can run bundled local assets offline; it does not inherently require a remote website.
+
+Dioxus's [0.7.4 release](https://github.com/DioxusLabs/dioxus/releases/tag/v0.7.4) added Kotlin/Java/Swift FFI generation, mobile build customization and iOS widget bundling. This is more relevant than inferring missing platform access from the older 0.7.0 guide alone. The release list checked today shows [0.7.10](https://github.com/DioxusLabs/dioxus/releases/tag/v0.7.10) as the latest stable 0.7 release and a separate [0.8 alpha line](https://github.com/DioxusLabs/dioxus/releases). A prototype must pin the CLI, crates and renderer together; release support is not proof that our background audio or sensors work.
+
+Leptos describes itself as a [Rust web framework](https://leptos.dev/). Its [getting-started guide](https://book.leptos.dev/getting_started/index.html) distinguishes browser/Wasm CSR from server rendering. For an offline mobile comparison, bundle a client UI and call local native functions; do not make its server functions a required online search path. The [Tauri Leptos guide](https://v2.tauri.app/start/frontend/leptos/) documents frontend integration but explicitly targets Leptos 0.6, so its exact configuration needs revalidation against the selected release. [Leptos 0.8.22](https://github.com/leptos-rs/leptos/releases/tag/v0.8.22) is a stable version available today; the [0.9 release candidate](https://github.com/leptos-rs/leptos/releases) is a separate line, regardless of GitHub's Latest badge.
+
+Tauri uses the [system WebView](https://v2.tauri.app/reference/webview-versions/), with device-dependent versions. Its [mobile plugin guide](https://v2.tauri.app/develop/plugins/develop-mobile/) documents Kotlin/Java Android plugins and Swift iOS plugins. Native adapters and FFI therefore still exist in a Rust-first design. Inference for milli: keep LMDB-backed milli in the native host, outside Leptos's browser/Wasm UI, and expose bounded requests/results across the local boundary.
+
+## How they could work together
+
+The cleanest reusable part is a UI-independent Rust core. A narrow API can be called from Kotlin today and from another Rust frontend later. Keep source identity, cancellation, error contracts and result semantics owned by that core or its explicit adapter; do not couple the core to Compose or a DOM.
+
+An embedded web screen is another possible arrangement. Android's [AndroidView](https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/views-in-compose) can host platform Views, and Compose's [UIKit integration](https://kotlinlang.org/docs/multiplatform/compose-uikit-integration.html) can host UIKit components. Those primitives make a WebView island technically plausible. They do not establish a supported drop-in Dioxus runtime inside a composable. That integration needs explicit ownership of navigation, lifecycle, focus, insets, messages and accessibility. Sharing one Rust core across separate screens/apps is simpler to reason about than mixing two stateful UI frameworks within a reader row.
+
+Existing Kotlin core code cannot simply become a Dioxus or Leptos component. A migration would either retain a bounded Kotlin service and bridge to it, or reimplement the relevant behavior. Inference: a period with both stacks can enable gradual evaluation, but also adds build/runtime and debugging work. No language bridge disappears merely because both frameworks are described as multiplatform.
+
+## What matters specifically here
+
+The reader needs exact imported text, Arabic/Urdu fonts, combining clusters, bidirectional selection/copy, highlight offsets and long-list scrolling. Browser text layout may be attractive for this workload, but no candidate has yet demonstrated our reader's complete behavior. Never retype or generate source text for a demo: import the selected verified bytes, retain attribution and compare identity/ranges. The [Quran boundary](../Decisions/quran_Text_Boundary.md) remains absolute.
+
+The [AudioEngine interface](../../../shared/src/commonMain/kotlin/com/example/quran/core/audio/engine/AudioEngine.kt) already separates playback from shared control. Android uses ExoPlayer; iOS uses AVQueuePlayer. A Rust stream/cache core could be reusable, while audio focus, lock-screen controls, background lifetime and interruptions still require platform integration. Qibla bearing arithmetic and cache policy are different from collecting/calibrating sensor events or scheduling work while suspended. A framework's mobile target does not establish those capabilities. Existing feature scope remains in [Listening](../Descr/Features/Open/listening.md) and [Prayer/calendar](../Descr/Features/Open/prayer_And_Calendar.md).
+
+Accessibility is a behavior to inspect on each candidate, not a consequence of native compilation. Compose documents [iOS semantics and VoiceOver integration](https://kotlinlang.org/docs/multiplatform/compose-ios-accessibility.html); that is a baseline to compare with a WebView or Blitz screen using TalkBack/VoiceOver, large text, keyboard focus and RTL. The project's [mobile quality rules](../Decisions/Mobile_App_Quality/linker_Mobile_App_Quality.md), [PRODUCT](../../../PRODUCT.md) and [DESIGN](../../../DESIGN.md) own acceptance criteria for any future screen experiment.
+
+## Assessment and next evidence
+
+**Dioxus is the first Rust UI candidate to examine for this app; Leptos/Tauri is a credible web-oriented comparison. Keeping Compose with a Rust core remains a strong option.** This is an engineering inference from documented architecture and our existing app, not a measured ranking. Neither candidate currently justifies a full migration, and there is no evidence here that Kotlin itself limits the required features.
+
+A meaningful later comparison is the same bounded reader/search screen and the same native core behind each UI, using exact imported assets. Compare signed release startup, frame pacing and scrolling, query-to-visible-result latency, resident memory, installed/download size and idle/playback energy on a physical Android phone and iPhone. Include airplane-mode restart, process recreation, background playback, selection/highlights, screen readers and large text. Record development/build effort and platform glue alongside runtime numbers. A search-only benchmark or blank counter screen cannot decide this.
+
+Keep the current application operational through that investigation, inshallah. This page records the options and evidence requirements; it does not create a second feature backlog or authorise implementation of a replacement UI.

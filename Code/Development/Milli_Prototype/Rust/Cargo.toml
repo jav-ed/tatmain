@@ -1,0 +1,39 @@
+[package]
+name = "tatmain-milli-prototype"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+anyhow = "1.0.104"
+bumpalo = "3.20.3"
+charabia = { version = "0.10.0", default-features = false }
+heed = { version = "0.22.1", default-features = false }
+http-client = { path = "../../../../Repos/meilisearch/crates/http-client" }
+jni = "=0.21.1"
+libc = "0.2.190"
+memmap2 = "0.9.11"
+milli = { path = "../../../../Repos/meilisearch/crates/milli", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+sha2 = "0.10.9"
+time = "0.3.55"
+
+# Android's bionic has no named POSIX semaphores. Keep LMDB's default pthread locks there.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+milli = { path = "../../../../Repos/meilisearch/crates/milli", default-features = false, features = ["lmdb-posix-sem"] }
+
+# Match the pinned upstream workspace; the lock file pins this branch's exact commit.
+[patch.crates-io]
+heed = { git = "https://github.com/meilisearch/heed", branch = "mutexify-open-dbi", version = "0.22.1" }
+
+[profile.release]
+codegen-units = 8
+lto = false
+debug = false
+strip = true
+
+[workspace]

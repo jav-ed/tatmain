@@ -1,0 +1,2177 @@
+{
+  "source": {
+    "person_id": 81,
+    "id": "mp3quran.81",
+    "name": "Fares Abbad",
+    "moshaf_id": 81,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/fares-abbad/r1/",
+    "timing_id": 81,
+    "folder": "mp3quran-81"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "e922a579fcb12a757ae171bd3ae233abc5569779c50f323e06639587eaf3d6cc",
+      "bytes": 889291,
+      "etag": "\"1f84ccd2824f38aaddffb9d1c68326d4\"",
+      "seconds": 44.1208,
+      "bitrate": 160000,
+      "timing_sha256": "db1c8750ab7733da63b159d1abf9d721eab549c91460a3eb54a6946e863d9df6",
+      "timing_bytes": 1595,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.225,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=81",
+      "verified_utc": "2026-10-26T19:21:05.206221+00:00"
+    },
+    "2": {
+      "sha256": "317f84fbda4524f14c72faec7a394342334758e0934bcc132d75cbc98a78deb2",
+      "bytes": 108583769,
+      "etag": "\"66ecbbd39688db425e7590f869f7a05a\"",
+      "seconds": 6785.016,
+      "bitrate": 128000,
+      "timing_sha256": "7aee1c84e2b9f0620b6fe809cf72a497d9403830e1782c9207822c8a15472ca9",
+      "timing_bytes": 72059,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9473684210526315,
+        "control": 0.2912280701754386,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=81",
+      "verified_utc": "2026-10-26T19:21:21.485915+00:00"
+    },
+    "3": {
+      "sha256": "b7691f0248a116c6aa68168f22ff094db4030e4a8368d3ae35ca2151f71e42f1",
+      "bytes": 74384226,
+      "etag": "\"c3f988f23890a7b34016b0eefbf461e6\"",
+      "seconds": 3718.8702,
+      "bitrate": 160000,
+      "timing_sha256": "dcb0b02b5990bb0167146c1982107d4939c3e88f46eac456526b88f2412ebecb",
+      "timing_bytes": 50212,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.3442211055276382,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=81",
+      "verified_utc": "2026-10-26T19:21:31.697485+00:00"
+    },
+    "4": {
+      "sha256": "d411fabdd83a6aaf39f1c60a26e60dd54e1cee660f1d695b8d2f87abea1de3c3",
+      "bytes": 76239442,
+      "etag": "\"2de11ed933ada0844539818b9d72553a\"",
+      "seconds": 3811.631,
+      "bitrate": 160000,
+      "timing_sha256": "d1d0db0766bf32551176af5171b2edc2d4823aaf65aa916322d2f3ce28635289",
+      "timing_bytes": 44331,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.8685714285714285,
+        "control": 0.44,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=81",
+      "verified_utc": "2026-10-26T19:21:42.583902+00:00"
+    },
+    "5": {
+      "sha256": "170f49695eaaa82ed3f30e177f4687a632f9983aa8c1b1e4b56db936ac4cb035",
+      "bytes": 59152228,
+      "etag": "\"29c7f71bd64817bfc385c58ec7bd8777\"",
+      "seconds": 2957.2702,
+      "bitrate": 160000,
+      "timing_sha256": "7390d4053a0b0f6b736ba3e72a3f811a4fb2869269aacd3b9cdbbff2ec9234d6",
+      "timing_bytes": 30267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.27521008403361347,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=81",
+      "verified_utc": "2026-10-26T19:21:51.188794+00:00"
+    },
+    "6": {
+      "sha256": "2fcadc21e54285ded2f96c81db5f4217dd9dc440f115a001424ab02261fdafe0",
+      "bytes": 62113467,
+      "etag": "\"b29bf9cf4faccc9813c9b377c810ab97\"",
+      "seconds": 3105.332256,
+      "bitrate": 160000,
+      "timing_sha256": "b3ed4c4deae0833c5af975b5ecc726dd98a19a60869d0fde79ac238ef589de04",
+      "timing_bytes": 41480,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.9939024390243902,
+        "control": 0.3048780487804878,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=81",
+      "verified_utc": "2026-10-26T19:21:59.911890+00:00"
+    },
+    "7": {
+      "sha256": "ce9b6a589f7e2b574fa03fd7330fe0b4c232150be8053509edea1a051d693190",
+      "bytes": 69741222,
+      "etag": "\"5e6ff8dd1aa815857639843d2698f0c8\"",
+      "seconds": 3486.72,
+      "bitrate": 160000,
+      "timing_sha256": "4402292392c16c5f7aa952643803358b7100c4c2e5c652d5c2224fd285c659f4",
+      "timing_bytes": 51387,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.44999999999999996,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=81",
+      "verified_utc": "2026-10-26T19:22:09.674431+00:00"
+    },
+    "8": {
+      "sha256": "45526aad450da7e761f3ec6166aac274aae1f61202bb131cf9542a1cf9e59a54",
+      "bytes": 26251002,
+      "etag": "\"d4e9531389b533de25164b47bb2ed9f6\"",
+      "seconds": 1312.209,
+      "bitrate": 160000,
+      "timing_sha256": "95bbbcff91226934ff27a4ffdf7012f7be65d773a5cb392f287820de89b06c7c",
+      "timing_bytes": 19022,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.5945945945945946,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=81",
+      "verified_utc": "2026-10-26T19:22:13.808684+00:00"
+    },
+    "9": {
+      "sha256": "8282ba625665b9d6ec7ea67bb97823f93e3cf2202605687e5c07445d4b6c2a66",
+      "bytes": 52558399,
+      "etag": "\"97a8fb79d9f918615a547b6bb9b59774\"",
+      "seconds": 2627.5788,
+      "bitrate": 160000,
+      "timing_sha256": "79669f6888f83baa2ca308fc73ba343a5a69158821b8363441a3a09c9bf4ae2f",
+      "timing_bytes": 32535,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.55078125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=81",
+      "verified_utc": "2026-10-26T19:22:21.361448+00:00"
+    },
+    "10": {
+      "sha256": "3809bf55719305b50342747da6372a7ea3d93251b23ca2239e062b4c7acbc997",
+      "bytes": 45168353,
+      "etag": "\"72691e65c1d001128bf5ba6078fbcd3e\"",
+      "seconds": 1881.730589,
+      "bitrate": 192000,
+      "timing_sha256": "94c50a2b3f15b44e34f27f9227eee5271eff309ba75329c19fbd11d5ca128c38",
+      "timing_bytes": 27228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9907407407407407,
+        "control": 0.2939814814814815,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=81",
+      "verified_utc": "2026-10-26T19:22:30.684771+00:00"
+    },
+    "11": {
+      "sha256": "c8d94ae60ea4e6ef80504a74e92f8f1796b4873b615fc97358f55d36615c2a05",
+      "bytes": 47312483,
+      "etag": "\"b5cac748fe39d2f4a450d8f9b51f7934\"",
+      "seconds": 1971.069378,
+      "bitrate": 192000,
+      "timing_sha256": "4e0dcc216d94d5ad77d73c5cd48adf541ea7b918c6550171f8b9932d556b9068",
+      "timing_bytes": 30676,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.29508196721311475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=81",
+      "verified_utc": "2026-10-26T19:22:37.412625+00:00"
+    },
+    "12": {
+      "sha256": "e190d1b88b6efcd40f4cfbe0d6bc0735c7e209387f054d5887de4938f77e69f9",
+      "bytes": 38881203,
+      "etag": "\"c016a96eb756c4b45cc3e0ba6796ec00\"",
+      "seconds": 1943.7192,
+      "bitrate": 160000,
+      "timing_sha256": "97dcc427fa71446d51246bbe87f50a11f8354d78c37601f48c0d9efca70c8a6a",
+      "timing_bytes": 27772,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.28863636363636364,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=81",
+      "verified_utc": "2026-10-26T19:22:43.142614+00:00"
+    },
+    "13": {
+      "sha256": "90ab235af0e580cf83cfb60e69a454524f9664cadcbc2fa9c0d64ff69c849a71",
+      "bytes": 17958690,
+      "etag": "\"451a4791dc54919483a1024abfd99005\"",
+      "seconds": 897.593456,
+      "bitrate": 160000,
+      "timing_sha256": "52d7783337a20b70f4c67d9ed03ed59aae8c72bbae9e534a1612462e67972bd4",
+      "timing_bytes": 10732,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9761904761904762,
+        "control": 0.38095238095238093,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=81",
+      "verified_utc": "2026-10-26T19:22:46.262922+00:00"
+    },
+    "14": {
+      "sha256": "8bf8042cc068dda6933fd9f99b658057e6f6727cda7bc08953e40bdbfbf12005",
+      "bytes": 18795654,
+      "etag": "\"f84f242b364040d27500d4b02a664d29\"",
+      "seconds": 939.441656,
+      "bitrate": 160000,
+      "timing_sha256": "81239c499596fd535796c59612f4b780d2ac71664318144c5705d059ae3d1513",
+      "timing_bytes": 13139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.35784313725490197,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=81",
+      "verified_utc": "2026-10-26T19:22:49.497486+00:00"
+    },
+    "15": {
+      "sha256": "663ab515b0e17b994a7bf66dca36d09c8462c85df324ad929e473a5c8d765d50",
+      "bytes": 15901809,
+      "etag": "\"4e3499c377f8c7aef2408814e4461abc\"",
+      "seconds": 794.7494,
+      "bitrate": 160000,
+      "timing_sha256": "9a296f0d03c2afed55efa951e3cee00dcd21fae3d19d9c2aa0617a0ccb606a94",
+      "timing_bytes": 23997,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.2919471912476331,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=81",
+      "verified_utc": "2026-10-26T19:22:52.421331+00:00"
+    },
+    "16": {
+      "sha256": "23d2c588d51f15da35c025b704002701ac3866eda39721566a948370d8017e36",
+      "bytes": 39329466,
+      "etag": "\"10d3fc9ee285553fc6435c9f04930a90\"",
+      "seconds": 1966.132256,
+      "bitrate": 160000,
+      "timing_sha256": "64f8cf525311a49524f0ceb43faba68cee1c55ea4c2c321862ad3b596f4ef9b6",
+      "timing_bytes": 31825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9606299212598425,
+        "control": 0.2952755905511811,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=81",
+      "verified_utc": "2026-10-26T19:22:58.308639+00:00"
+    },
+    "17": {
+      "sha256": "a6a3d2ea299010c8cc1a11a7bb3c5ad82eda940add70e1327b34c03d02413339",
+      "bytes": 32579425,
+      "etag": "\"381228246d55cfe471790f064a8c1e21\"",
+      "seconds": 1628.6302,
+      "bitrate": 160000,
+      "timing_sha256": "620549702c868e367ca04323a7f5ed7d48f70454f3736336725a6834e22647d0",
+      "timing_bytes": 27948,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.6,
+        "control": 0.2909090909090909,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=81",
+      "verified_utc": "2026-10-26T19:23:03.546156+00:00"
+    },
+    "18": {
+      "sha256": "0b1d2bd3912c767e456a2631247c2f5bc4054f4cb0274f113e6e567ad327937b",
+      "bytes": 32583605,
+      "etag": "\"de6cd5e4508e5311542256589b5eda9a\"",
+      "seconds": 1628.8392,
+      "bitrate": 160000,
+      "timing_sha256": "7313338091df37f722cbe3637ab24d12dc84396956f94cf41e3a7c053d3e220b",
+      "timing_bytes": 27522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.5963302752293578,
+        "control": 0.3211009174311927,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=81",
+      "verified_utc": "2026-10-26T19:23:08.822621+00:00"
+    },
+    "19": {
+      "sha256": "19d7ad5b939cd9a28a3972ec73187aa3cae1245fc218c5c128e5c34499ab955e",
+      "bytes": 21837873,
+      "etag": "\"0af5e1db857a08e468331249410261ab\"",
+      "seconds": 1091.552656,
+      "bitrate": 160000,
+      "timing_sha256": "86c86bf45d67b851cbf18aec7496a6a4adcadecc4a2a2924672edc27d6512218",
+      "timing_bytes": 24420,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.8556701030927835,
+        "control": 0.2912371134020618,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=81",
+      "verified_utc": "2026-10-26T19:23:12.503148+00:00"
+    },
+    "20": {
+      "sha256": "dcebf09323b7581af1df747bedb8e796222f8c8ddefb94d2c2196202c4f01dd0",
+      "bytes": 28724796,
+      "etag": "\"716127aa695e0eb2a91c94112b650918\"",
+      "seconds": 1435.8988,
+      "bitrate": 160000,
+      "timing_sha256": "a18d24d062a6cac3b3d5c43d6cd6e574d3b4c64233145ee7c51857d766688296",
+      "timing_bytes": 33286,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.6268656716417911,
+        "control": 0.34768825047693863,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=81",
+      "verified_utc": "2026-10-26T19:23:17.073696+00:00"
+    },
+    "21": {
+      "sha256": "5d3f2d3554d8f8d902b250599934a59ccabe8dd260c7a6c527877e0aafdf21a8",
+      "bytes": 27224326,
+      "etag": "\"85d7feb83fca34e0da7f0bad63704f84\"",
+      "seconds": 1360.8751,
+      "bitrate": 160000,
+      "timing_sha256": "0e3e19c4782611cf32c3e8c1c044ccf667c2294d37285879d5e1ad49248bd87f",
+      "timing_bytes": 27798,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.990990990990991,
+        "control": 0.2725225225225225,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=81",
+      "verified_utc": "2026-10-26T19:23:21.351898+00:00"
+    },
+    "22": {
+      "sha256": "4f059d310c1fd6832d362a21ccf9ba2a1636cd9ce5d925d1cb41e02921bb43dd",
+      "bytes": 29176715,
+      "etag": "\"da85d992cebae62b30f478ea017ff47e\"",
+      "seconds": 1458.4947,
+      "bitrate": 160000,
+      "timing_sha256": "50e0e79c22dfe8337e033dc12f9b1f0d560ddc9cb5f3cf1a69ab08e5db108827",
+      "timing_bytes": 19466,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.974025974025974,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=81",
+      "verified_utc": "2026-10-26T19:23:25.946624+00:00"
+    },
+    "23": {
+      "sha256": "3d9feeb37eebe901f97d581624dbde05c2b82645dcab62282fc100eb09c901ff",
+      "bytes": 25185209,
+      "etag": "\"cd38f137224abb0cd149512cc72b3929\"",
+      "seconds": 1258.9192,
+      "bitrate": 160000,
+      "timing_sha256": "3a8ecdd70a7b7c6be1dae5d6d5dd4a255d9f4b6b878030d8ebefd83b48b16107",
+      "timing_bytes": 28802,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.27429634541703507,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=81",
+      "verified_utc": "2026-10-26T19:23:30.007262+00:00"
+    },
+    "24": {
+      "sha256": "ae4c87d2a3d3150af439ec43c265d3e08d1688b69d781c24ea9207adb3891442",
+      "bytes": 29660502,
+      "etag": "\"4774f0011f190e329bb988466b58bde6\"",
+      "seconds": 1482.6841,
+      "bitrate": 160000,
+      "timing_sha256": "fe15434c24dd85e2dd6bd3af1cf4cee64b84c3640c5c58a2473323c1dc4ee0b5",
+      "timing_bytes": 15987,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.23015873015873015,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=81",
+      "verified_utc": "2026-10-26T19:23:34.625093+00:00"
+    },
+    "25": {
+      "sha256": "125e1c2ef37f627768f1ebab34a6566822045d6eb4d1b0bd8c4d938ea8e5a97a",
+      "bytes": 19771068,
+      "etag": "\"33a6a258ce481c57e21db3e302b4b1b4\"",
+      "seconds": 988.212256,
+      "bitrate": 160000,
+      "timing_sha256": "e8602e1e439ffcb2f905bfbde0b23a46a58e509b5dfaca032bf3b4793583d3f9",
+      "timing_bytes": 19219,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.5657894736842105,
+        "control": 0.26973684210526316,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=81",
+      "verified_utc": "2026-10-26T19:23:37.986217+00:00"
+    },
+    "26": {
+      "sha256": "2ce459d3fece0c99a343716ed39c6bb0d1cf710c8d5c8ce799753f2d6bb28517",
+      "bytes": 32887153,
+      "etag": "\"2445d23ad156f6b20ab4b3ecb5fea9a2\"",
+      "seconds": 1644.016356,
+      "bitrate": 160000,
+      "timing_sha256": "be0ac381fb98a70742d2abe36be93daae5254cae3030288a798e1abd66388c8f",
+      "timing_bytes": 54492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.2997787610619469,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=81",
+      "verified_utc": "2026-10-26T19:23:43.156463+00:00"
+    },
+    "27": {
+      "sha256": "c7d9d5f5ec67e010a61ddbb26ef42b1190f9862bceec3bb12ef9c3a3cb386442",
+      "bytes": 27077515,
+      "etag": "\"5c3c86f7c4bb00eaf9b8cf0b0e21c5fd\"",
+      "seconds": 1353.5347,
+      "bitrate": 160000,
+      "timing_sha256": "54baec231a1f4094a1745e593433d070b7b8ee944a58c1f75fc5afb73b9e6d1a",
+      "timing_bytes": 23285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9891304347826086,
+        "control": 0.2608695652173913,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=81",
+      "verified_utc": "2026-10-26T19:23:47.372912+00:00"
+    },
+    "28": {
+      "sha256": "e3510b5b9786da74898b8190690db762589947005b1cd4a415cf79eedb9f55df",
+      "bytes": 31743508,
+      "etag": "\"5cc94350b051c25d21390a572ba35812\"",
+      "seconds": 1586.8343,
+      "bitrate": 160000,
+      "timing_sha256": "c5515bb44073fc3d71e07d980cc824abfff11b670526bf609adb10b0434e3099",
+      "timing_bytes": 21981,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.25862068965517243,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=81",
+      "verified_utc": "2026-10-26T19:23:52.223058+00:00"
+    },
+    "29": {
+      "sha256": "f1c14084f3298c57a7e2c7f5c828e27a3147e06bf02c4351d8a6b3456b7ff855",
+      "bytes": 22140376,
+      "etag": "\"ceccde60ee30aa765f7c465c5e0cf353\"",
+      "seconds": 1106.677556,
+      "bitrate": 160000,
+      "timing_sha256": "567c1b738a63fca758ac8634348deffdc589fd1622193a76a6fb4abe05e93899",
+      "timing_bytes": 17095,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.23161764705882354,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=81",
+      "verified_utc": "2026-10-26T19:23:55.839969+00:00"
+    },
+    "30": {
+      "sha256": "849ebfc5432b6e6dc209ceaca268fad34979dbaae0c24cdf4e283e406dd5e33a",
+      "bytes": 19015083,
+      "etag": "\"6b58db07ed3378df73d288f424cc2d54\"",
+      "seconds": 950.413056,
+      "bitrate": 160000,
+      "timing_sha256": "75082c5e722b5cfb0b75d3af44541d5eb8de62f18bd7a4fb5dfe96696236255b",
+      "timing_bytes": 14817,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9661016949152542,
+        "control": 0.3559322033898305,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=81",
+      "verified_utc": "2026-10-26T19:23:59.184492+00:00"
+    },
+    "31": {
+      "sha256": "89242467fe1681439d11695b6afe4a97116062541d4f8df4254ac132629dba9b",
+      "bytes": 11972991,
+      "etag": "\"2b9f01d6d15e1b4a1145748df726adcb\"",
+      "seconds": 598.308556,
+      "bitrate": 160000,
+      "timing_sha256": "e66ff0580a691026dbbc10da0beab319856d3c7048f08d7b6d94e65e40e67dd7",
+      "timing_bytes": 8477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.3712121212121212,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=81",
+      "verified_utc": "2026-10-26T19:24:01.576549+00:00"
+    },
+    "32": {
+      "sha256": "3cc5c37483b479f3433dfea9dcf936800db375f488e4d667ced514d3fb4322b9",
+      "bytes": 8755232,
+      "etag": "\"f4b48b32801f5338a2026166b3820fb4\"",
+      "seconds": 437.4204,
+      "bitrate": 160000,
+      "timing_sha256": "d6503532026a20fe20a525947011a0bcf6c805cce8939a8b51afa97ded930dcf",
+      "timing_bytes": 7319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.3275862068965517,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=81",
+      "verified_utc": "2026-10-26T19:24:03.613059+00:00"
+    },
+    "33": {
+      "sha256": "5679dd261b39d8db51f4d4adedda15766e22ded3bbe0698405909844a7ad70ef",
+      "bytes": 30915950,
+      "etag": "\"aef227f9bd8336645318bfb741dab95c\"",
+      "seconds": 1545.456356,
+      "bitrate": 160000,
+      "timing_sha256": "f8185a645b72c24a7f954d38f92dd165227f41df5dd6d2cebf2ed30d5a8a091e",
+      "timing_bytes": 18266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.7638888888888888,
+        "control": 0.2986111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=81",
+      "verified_utc": "2026-10-26T19:24:08.618614+00:00"
+    },
+    "34": {
+      "sha256": "026b9cb158acb7bddb81287c44f552d2270af2b5980553149ecdfe656e1a8cac",
+      "bytes": 19628958,
+      "etag": "\"8f3496acac0fc7116c0bef69b7c9a41a\"",
+      "seconds": 981.106956,
+      "bitrate": 160000,
+      "timing_sha256": "f253865f47d3261affac315eb25f2d75bb1dd3fabaf6e1b37d1b2e561857fb79",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.32547169811320753,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=81",
+      "verified_utc": "2026-10-26T19:24:11.937404+00:00"
+    },
+    "35": {
+      "sha256": "b09012dd7498bb9d78c96c4ec6fc2327686ab22a6fc69e5cc9efc32506007be8",
+      "bytes": 20181708,
+      "etag": "\"628bd067f9e4cd055a9683d7d6fe6d2d\"",
+      "seconds": 840.620378,
+      "bitrate": 192000,
+      "timing_sha256": "83aa97c3a6df37c7360814115963de22281faf00100c73f8c78273f4fd704b9c",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.3125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=81",
+      "verified_utc": "2026-10-26T19:24:15.212178+00:00"
+    },
+    "36": {
+      "sha256": "e7ca84139def8799c76e701acc565f0a50f41dded9426fab4b8ce3ceb4a46cf3",
+      "bytes": 16419556,
+      "etag": "\"202af300dd7826ed0f388e45e84cb765\"",
+      "seconds": 820.636756,
+      "bitrate": 160000,
+      "timing_sha256": "4214d1930e3f5a214c8b7ffcdde2df33b00e18521977dd375fd739e734dbd689",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9878048780487805,
+        "control": 0.3334086118638964,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=81",
+      "verified_utc": "2026-10-26T19:24:18.128377+00:00"
+    },
+    "37": {
+      "sha256": "991de82c2e39b1e50ffa6e443a6ae1e2a870f1c9c8970e785f96ca3dbfb09968",
+      "bytes": 20737076,
+      "etag": "\"ab4f6afac60f63dac33dda06dffcb326\"",
+      "seconds": 1036.512656,
+      "bitrate": 160000,
+      "timing_sha256": "5ea0e06460ab3012e3c70e773a03d6f72f944dfc183915f6992925be9778146a",
+      "timing_bytes": 42968,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 1.0,
+        "control": 0.40124309392265195,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=81",
+      "verified_utc": "2026-10-26T19:24:21.653095+00:00"
+    },
+    "38": {
+      "sha256": "1db5c2d839895686a4d5266b9bc9c84e76b3c5f68924d47f123ee93b2c85807c",
+      "bytes": 15817691,
+      "etag": "\"b2e9e9bd71bd7dfe9a1a840081de6ca8\"",
+      "seconds": 790.5437,
+      "bitrate": 160000,
+      "timing_sha256": "fe915646cc5366578c2d196bd15e9dc3e75ef0f8dfb60190f0e3ce9787de542b",
+      "timing_bytes": 21350,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9425287356321839,
+        "control": 0.36317161186848435,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=81",
+      "verified_utc": "2026-10-26T19:24:24.540240+00:00"
+    },
+    "39": {
+      "sha256": "da6876715c19093e48cd579b94625c1c811bac21949e037182c5eadeeefbe1b2",
+      "bytes": 14728912,
+      "etag": "\"00de02b7c18d111cb93aadec4833e1e6\"",
+      "seconds": 1226.840833,
+      "bitrate": 96000,
+      "timing_sha256": "ea8cf1a05008f219468a488f7c933fa29f7ac3d58d9487679cdd31d87c2dd148",
+      "timing_bytes": 18565,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.40540540540540543,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=81",
+      "verified_utc": "2026-10-26T19:24:27.583381+00:00"
+    },
+    "40": {
+      "sha256": "11f0129ca40f037178a161e04878ed7ae65a41a4de3f71eace7e594bad3bf004",
+      "bytes": 24663800,
+      "etag": "\"d4ee7b48cbe809ad200c217bf5596316\"",
+      "seconds": 1232.849,
+      "bitrate": 160000,
+      "timing_sha256": "8b131f7c777c19b4ae711604a4a3903a4f80ca1932c03c440474fcc029aadf92",
+      "timing_bytes": 21474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.28108864027538727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=81",
+      "verified_utc": "2026-10-26T19:24:31.516704+00:00"
+    },
+    "41": {
+      "sha256": "9d3bb76c0f29dca43a509c0b10fdae1e83e1ae88b8b809299e919c91b8d1c4a0",
+      "bytes": 17091426,
+      "etag": "\"9ffd2ce5c4a624910f89e1508c176c42\"",
+      "seconds": 854.2302,
+      "bitrate": 160000,
+      "timing_sha256": "bf6b1c960e084673846bc62e7453502cb2d41aa93be07dd7fe38cf53e3a144af",
+      "timing_bytes": 13555,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.3084179970972424,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=81",
+      "verified_utc": "2026-10-26T19:24:34.506981+00:00"
+    },
+    "42": {
+      "sha256": "debe669613be8aa498ce5e13e8cb0a555731f3837042a52b348e4b642da6e24d",
+      "bytes": 17356831,
+      "etag": "\"ce3849ba94fe1a40fb32a36c509ee93c\"",
+      "seconds": 867.5004,
+      "bitrate": 160000,
+      "timing_sha256": "950706cc292a7999d2c8a403cc8190daed85547d1a0ab56ea8ea8f2a26ee518b",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.2692307692307692,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=81",
+      "verified_utc": "2026-10-26T19:24:37.608598+00:00"
+    },
+    "43": {
+      "sha256": "a26f14e4bf38d8b4a08b90a9c50b33fd3c436600e6985fe35c99b8dca6d34638",
+      "bytes": 18070498,
+      "etag": "\"58ad0a0681b70bdc832cc8102b4c8d8f\"",
+      "seconds": 903.1837,
+      "bitrate": 160000,
+      "timing_sha256": "04887dc7af1dc30d82063bc074ec10fbd69ae1ce47a6a29ed802f93dffef64b6",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9659090909090909,
+        "control": 0.2592737722048067,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=81",
+      "verified_utc": "2026-10-26T19:24:40.713579+00:00"
+    },
+    "44": {
+      "sha256": "e9cce0f75ffb480133c7895e7b37b2a39773efb3a4aa9d856659e3e98f2b9eb1",
+      "bytes": 7715558,
+      "etag": "\"1ee5eff9a0bc3aeb90b7b735e8f6ef37\"",
+      "seconds": 385.436756,
+      "bitrate": 160000,
+      "timing_sha256": "de8ac71ba81673ffe6e08154710f960594dd8e41e65d9b14040d2d65d49d90ec",
+      "timing_bytes": 14235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9655172413793104,
+        "control": 0.3364337568058076,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=81",
+      "verified_utc": "2026-10-26T19:24:42.708660+00:00"
+    },
+    "45": {
+      "sha256": "42b2aec8703815a6b79fd98ad8823589d9df13982dbc7fddaab1461201e7a34c",
+      "bytes": 9682057,
+      "etag": "\"0fc3e77eec48c217e201fca5e320c137\"",
+      "seconds": 483.761656,
+      "bitrate": 160000,
+      "timing_sha256": "afee3bb69da1fcfdecb555d08a44af3d4c2939cbd53546ace738d8470fb9d739",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.29365079365079366,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=81",
+      "verified_utc": "2026-10-26T19:24:44.758261+00:00"
+    },
+    "46": {
+      "sha256": "9d4a4bf12f56276ee4426156cc20b3c91e19ba63ef49731c400290fea323365a",
+      "bytes": 12584259,
+      "etag": "\"14ca1ac770e56b4dcf93905a5090fe66\"",
+      "seconds": 628.871856,
+      "bitrate": 160000,
+      "timing_sha256": "ceac8e6d715377e907eff41072c6a50ed2829b4550258ae7234ae485f1e374b6",
+      "timing_bytes": 8682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.25980392156862747,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=81",
+      "verified_utc": "2026-10-26T19:24:47.302425+00:00"
+    },
+    "47": {
+      "sha256": "ffd3259da187d1f7ad300681b0d3ecc8142b19b41742d9f5a0962471b29c3251",
+      "bytes": 11035198,
+      "etag": "\"d9a331ee99b106939169a7b753cfd495\"",
+      "seconds": 551.4188,
+      "bitrate": 160000,
+      "timing_sha256": "0904758cb806d6897fa09988678b57c062cb94bcb5f71c29aece75800dc879aa",
+      "timing_bytes": 9530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.972972972972973,
+        "control": 0.3445945945945946,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=81",
+      "verified_utc": "2026-10-26T19:24:49.545528+00:00"
+    },
+    "48": {
+      "sha256": "a0f800100f120dce1d2e22c7aff7b0268621196394e3bb7b7feb65617e24870b",
+      "bytes": 10868013,
+      "etag": "\"dbb9b793a89642ce2249aa8d2c6b3eca\"",
+      "seconds": 543.0596,
+      "bitrate": 160000,
+      "timing_sha256": "cd6d5138b050b23c3791f2a1e2fb2322fbc01ce8c66cc94af083bece804bd7ff",
+      "timing_bytes": 7249,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.5714285714285714,
+        "control": 0.2767857142857143,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=81",
+      "verified_utc": "2026-10-26T19:24:52.055186+00:00"
+    },
+    "49": {
+      "sha256": "0d7aa3ac4d62f5eda93099621fb56a905339f906dac240b9cd6e30b35c4dd2d8",
+      "bytes": 7020702,
+      "etag": "\"39448a3f25e87dacce8407f48d0482ca\"",
+      "seconds": 350.6939,
+      "bitrate": 160000,
+      "timing_sha256": "b40d695bc1841de7b99faafadaec74015f3c705c7fe4f1365a500a9f6be01b18",
+      "timing_bytes": 4482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.27941176470588236,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=81",
+      "verified_utc": "2026-10-26T19:24:53.817197+00:00"
+    },
+    "50": {
+      "sha256": "d64f84ca449cd0f89d9512d01c2250d81800b0d3943c391fd32c7c278592ae2c",
+      "bytes": 7614197,
+      "etag": "\"09e5dfabc2b62ce65a08f60f344d9e7b\"",
+      "seconds": 380.369,
+      "bitrate": 160000,
+      "timing_sha256": "a898edc04f0b76dd44f2a8f56906174337ef633cb8159a7695c3b9e5088134ff",
+      "timing_bytes": 11004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.3352272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=81",
+      "verified_utc": "2026-10-26T19:24:55.643259+00:00"
+    },
+    "51": {
+      "sha256": "62a06dc6cb5a3da65834f29268217799eade892fb0f30382c2d79e646c446d76",
+      "bytes": 8139265,
+      "etag": "\"b2b9340b5133a67549978e7b745202b6\"",
+      "seconds": 406.622056,
+      "bitrate": 160000,
+      "timing_sha256": "20beaa6778679e5fcf7c88a5d4bfe382f94b223e038b90851831406f7e788987",
+      "timing_bytes": 14168,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.864406779661017,
+        "control": 0.3490648743424898,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=81",
+      "verified_utc": "2026-10-26T19:24:57.567005+00:00"
+    },
+    "52": {
+      "sha256": "539a7eb8f4fb964c05f8ef25ab38139aea1147a23763eda95c2e0dbbaa400350",
+      "bytes": 6941285,
+      "etag": "\"c1fe06660cfb262c5722b3cdb45f8d1e\"",
+      "seconds": 346.723256,
+      "bitrate": 160000,
+      "timing_sha256": "d26f5e11a7f5fed092df2e9b8e62b39442ca7a8ef8085ce37c241f4e046d460e",
+      "timing_bytes": 11765,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.8333333333333334,
+        "control": 0.38486258865248224,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=81",
+      "verified_utc": "2026-10-26T19:24:59.333816+00:00"
+    },
+    "53": {
+      "sha256": "09549f0f195197670f286362cce157e29e0bd75d779b7a3de53f67afbc6d942a",
+      "bytes": 7346184,
+      "etag": "\"3c657c9540c57b67804b9ec92fa64aa5\"",
+      "seconds": 366.968156,
+      "bitrate": 160000,
+      "timing_sha256": "a866bb340840c7b19a7e340bc9b83df92696fcdf6c20edf321c0ec2062f6d4ac",
+      "timing_bytes": 14471,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.5245901639344263,
+        "control": 0.3955357969806428,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=81",
+      "verified_utc": "2026-10-26T19:25:01.141026+00:00"
+    },
+    "54": {
+      "sha256": "be836cd41d274295feab1d7cda67a80a09fbabdebc9a1e397e938804a697a913",
+      "bytes": 7699361,
+      "etag": "\"6c817ddb33456d4421923737d71ec9ae\"",
+      "seconds": 384.626956,
+      "bitrate": 160000,
+      "timing_sha256": "faa91e1000eb96ae7ceb48fb4fecc2679f43bb57cdc777b5db00a2200179f32c",
+      "timing_bytes": 13131,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 0.9444444444444444,
+        "control": 0.4190251572327044,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=81",
+      "verified_utc": "2026-10-26T19:25:03.110517+00:00"
+    },
+    "55": {
+      "sha256": "938b357190c6be137a830d094734cac40eb66a2e0b62c34decab318449246f87",
+      "bytes": 9771917,
+      "etag": "\"cba28ddcf327ff8a8bef554a17e40b06\"",
+      "seconds": 488.2547,
+      "bitrate": 160000,
+      "timing_sha256": "f8fc4a9a7e0e6185960cf0f838646b9fea7f78e8f07238d07d3cf1c2a4cb3a64",
+      "timing_bytes": 18279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.8831168831168831,
+        "control": 0.4837235133287765,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=81",
+      "verified_utc": "2026-10-26T19:25:05.256651+00:00"
+    },
+    "56": {
+      "sha256": "5bb44ae63ddefd2ee4f1f4951d473ee3d145b80c29e18d9daa07610f7ab68226",
+      "bytes": 9587493,
+      "etag": "\"c24045f8665189bb86320bff9448e8cb\"",
+      "seconds": 479.033456,
+      "bitrate": 160000,
+      "timing_sha256": "89bc5acb2c9a1cc12daf43daa94b649d606dc6e1509623f7edf58456be033ba6",
+      "timing_bytes": 22465,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.7578947368421053,
+        "control": 0.38664613661814107,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=81",
+      "verified_utc": "2026-10-26T19:25:07.321021+00:00"
+    },
+    "57": {
+      "sha256": "1441367a350af1dc02d0198b44d42d52764df50f86f73b3e1fb0d5997e42b351",
+      "bytes": 11734757,
+      "etag": "\"48021036efcc924d4ed4a61ed44bf4df\"",
+      "seconds": 586.396756,
+      "bitrate": 160000,
+      "timing_sha256": "5ee8ca8a82e5d47a7914fcae9222e115852de7da7446ae90dceceaee4f5e138d",
+      "timing_bytes": 7261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.3214285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=81",
+      "verified_utc": "2026-10-26T19:25:09.683004+00:00"
+    },
+    "58": {
+      "sha256": "acd4846f9cdcaa8536cea594ea450d69326082ff2b4267ad21ead55723fa5c0e",
+      "bytes": 9815806,
+      "etag": "\"3414ce99c7e2a9e4ebc15d50c0e769aa\"",
+      "seconds": 490.449,
+      "bitrate": 160000,
+      "timing_sha256": "af0a8e37b0251391dda09259b1e2423b04b8486c0a5ccd01b282aee025bae737",
+      "timing_bytes": 5587,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.4523809523809524,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=81",
+      "verified_utc": "2026-10-26T19:25:11.802358+00:00"
+    },
+    "59": {
+      "sha256": "1c1141d68b04f8bd575593cb228e6384a8133650a176eaeaaf36a84c4c8b078c",
+      "bytes": 9659589,
+      "etag": "\"cdf27aa2f8a5827d7d2afd6c00f3646d\"",
+      "seconds": 482.638356,
+      "bitrate": 160000,
+      "timing_sha256": "a78193a4e3eae97d9fbba7d62ffeb3f51c1b51418bf6c2690533aa21b62bf750",
+      "timing_bytes": 6004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.3804347826086957,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=81",
+      "verified_utc": "2026-10-26T19:25:13.943815+00:00"
+    },
+    "60": {
+      "sha256": "d51cd9aa0d0baebcdc768aeaff41b4a496b52d7992ffde2b017401f4b3ca3e0f",
+      "bytes": 7360296,
+      "etag": "\"ae7130c93345e017f4af6b84f4a622c9\"",
+      "seconds": 367.673456,
+      "bitrate": 160000,
+      "timing_sha256": "810c0cee865a05d63310c51206001ab4da1b88d360bc1c1f18b882d2477731f7",
+      "timing_bytes": 3181,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.5416666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=81",
+      "verified_utc": "2026-10-26T19:25:15.814502+00:00"
+    },
+    "61": {
+      "sha256": "619888e1eb0c17b4c7e86f62288bbed5c64b1e051dd57ad7d89070379cfaf1cd",
+      "bytes": 4621090,
+      "etag": "\"7e93c06a14de11abb2b07ca5209a1911\"",
+      "seconds": 230.713456,
+      "bitrate": 160000,
+      "timing_sha256": "9dee230048166c87ce2ddad00714225e0bf78549b0572b1653439e0ea3c201a9",
+      "timing_bytes": 3450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.3846153846153846,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=81",
+      "verified_utc": "2026-10-26T19:25:17.281099+00:00"
+    },
+    "62": {
+      "sha256": "409a90a2c8727a676862119d149c6a1fa72ff5b69196f406484448dbaa6875da",
+      "bytes": 3939298,
+      "etag": "\"06df16848027749597caa24793c1d1cf\"",
+      "seconds": 196.6237,
+      "bitrate": 160000,
+      "timing_sha256": "3ea5a5481a40e5c4932baa72e232d5aefaa05186f294c63a3d1e8c3d53ff45e6",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.45,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=81",
+      "verified_utc": "2026-10-26T19:25:18.675512+00:00"
+    },
+    "63": {
+      "sha256": "4ac14d9ae52b3bf8fb102f0b4742747e8e96f91c66454db949750c465f0815e2",
+      "bytes": 4214630,
+      "etag": "\"34c8acc096bc4bf7871e5d5637257191\"",
+      "seconds": 210.3902,
+      "bitrate": 160000,
+      "timing_sha256": "862d3fce85f0235c049dbac66bef14817b810c2085a21ef6688b024b195ac92c",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.55,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=81",
+      "verified_utc": "2026-10-26T19:25:20.118338+00:00"
+    },
+    "64": {
+      "sha256": "cb1bb79681ac03ceaea8fd15baa89066a875cb5d849eb2aeff078a885f7a8240",
+      "bytes": 5395886,
+      "etag": "\"1d2f52665ad8e07fa9ffdbd2bebe1b67\"",
+      "seconds": 269.453056,
+      "bitrate": 160000,
+      "timing_sha256": "6d0b7ef81e8e0f5dc81157e49124b1158120eb82d9a340de88992a81045b124c",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.4494485294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=81",
+      "verified_utc": "2026-10-26T19:25:21.687083+00:00"
+    },
+    "65": {
+      "sha256": "125ad11f093ab9d5f3748a44dc3262458c626de15ea3c8319698d08cef77b094",
+      "bytes": 6020732,
+      "etag": "\"ad95530046c578dd70d86361d9550151\"",
+      "seconds": 300.6955,
+      "bitrate": 160000,
+      "timing_sha256": "392f0aa81de5465dae6d11ebfd73fbf44bf5257a397f4a0e0a907e5e180397dd",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.8181818181818182,
+        "control": 0.6590909090909091,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=81",
+      "verified_utc": "2026-10-26T19:25:23.310366+00:00"
+    },
+    "66": {
+      "sha256": "5fafb998a9881f82290bf2d6dcc5a2db370bcf605dd4883c09d58264c2a572b8",
+      "bytes": 6125223,
+      "etag": "\"b970d32c6bb4ee8c2fb535c4d17a9507\"",
+      "seconds": 305.92,
+      "bitrate": 160000,
+      "timing_sha256": "87ff85722c789f532e590b67121d795f5933600bdb14cb208c6b89fa55c713c9",
+      "timing_bytes": 2984,
+      "timing_rejected": "Last timing does not fit recording length: gap=34.140s",
+      "timing_fit": null,
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=81",
+      "verified_utc": "2026-10-26T19:25:24.950301+00:00"
+    },
+    "67": {
+      "sha256": "463531b0db1c2ca90fd80cf4d9eb9c4fb3238a308fdf349c3cc6bb1bf0455508",
+      "bytes": 6898968,
+      "etag": "\"690acc00434b8a71d72a43be25de6a98\"",
+      "seconds": 344.607356,
+      "bitrate": 160000,
+      "timing_sha256": "6eafe79081c1136f44a4f45123132551a977de89d8c9759bc30f01cf3e02da92",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.4224137931034483,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=81",
+      "verified_utc": "2026-10-26T19:25:26.705827+00:00"
+    },
+    "68": {
+      "sha256": "25779896fc8d70a4081450a22457b45022bed34212e72430dfacad8f20e37e22",
+      "bytes": 6779851,
+      "etag": "\"24339fe55bb72c9b4bab8e8e27452445\"",
+      "seconds": 338.651456,
+      "bitrate": 160000,
+      "timing_sha256": "d5998b4d7b6da9928d5f9a05672d0b7374fc8a97fa45663eeb15d65bf6afcf3f",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9411764705882353,
+        "control": 0.4238235294117647,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=81",
+      "verified_utc": "2026-10-26T19:25:28.401003+00:00"
+    },
+    "69": {
+      "sha256": "8881fc3f5a80da51a4bab4ed365fa1968de7daacfb0ad8425596db3292b3fd2e",
+      "bytes": 6000358,
+      "etag": "\"4b4173274839bc80274f59ff57288181\"",
+      "seconds": 299.676756,
+      "bitrate": 160000,
+      "timing_sha256": "f8f874ed31e87cbf60a2834fb35ca23925fd88f5a351b3acc06573cdf9057fcb",
+      "timing_bytes": 12074,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9019607843137255,
+        "control": 0.42911764705882355,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=81",
+      "verified_utc": "2026-10-26T19:25:30.003646+00:00"
+    },
+    "70": {
+      "sha256": "b061f112a7a062fc4639dd2e074676ab84e22e8161ca5d1fcbc47b90c093aac7",
+      "bytes": 4969044,
+      "etag": "\"d14c181f87b284e61949773785270d18\"",
+      "seconds": 248.111,
+      "bitrate": 160000,
+      "timing_sha256": "ee47703afa95d8787cf43c794974ad24733d4875aefd7a9589bb160f6f75fc0b",
+      "timing_bytes": 10297,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.7441860465116279,
+        "control": 0.3546511627906977,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=81",
+      "verified_utc": "2026-10-26T19:25:31.601031+00:00"
+    },
+    "71": {
+      "sha256": "c244df19dbdccd5d28dac11f704989f419102d724ecca6c85d461ee28cf0712f",
+      "bytes": 4758492,
+      "etag": "\"8190e347d0cbd0ba5da41cfcd6b58a22\"",
+      "seconds": 237.5837,
+      "bitrate": 160000,
+      "timing_sha256": "fd9bb48a1ce988151abe7a8b7a4341560605a88f7b719458dc2b6216c6775d2d",
+      "timing_bytes": 6819,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.8888888888888888,
+        "control": 0.37037037037037035,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=81",
+      "verified_utc": "2026-10-26T19:25:33.028702+00:00"
+    },
+    "72": {
+      "sha256": "1730f43638987bddaa3d58a0cdf7073e249c101b841b5ed82974ac324a2459e9",
+      "bytes": 5586576,
+      "etag": "\"58cdc360513b38247eb01e5fc81109c4\"",
+      "seconds": 278.987756,
+      "bitrate": 160000,
+      "timing_sha256": "b6ea7c32d057725c7bd062f3f71d8a4ea905996a46b68fce128b26058a8ca253",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.37037037037037035,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=81",
+      "verified_utc": "2026-10-26T19:25:34.705592+00:00"
+    },
+    "73": {
+      "sha256": "73585942a2e8dd307c64ead46c62c84343318fba422d4e2ba9215f10b98b4ec3",
+      "bytes": 4329569,
+      "etag": "\"8d1ea6b3379c3ea9ba064fff1b9689b0\"",
+      "seconds": 216.137156,
+      "bitrate": 160000,
+      "timing_sha256": "4e7f52eee7b250d7b9cf9b267f8cbfcd5594f57b9ab310735f3cf3d0d152682d",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8947368421052632,
+        "control": 0.40789473684210525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=81",
+      "verified_utc": "2026-10-26T19:25:36.194275+00:00"
+    },
+    "74": {
+      "sha256": "ef617b82b94fe044a8e821461beedd91bb9de3ff309fb2634f5266a86f569738",
+      "bytes": 5457538,
+      "etag": "\"25410cca8d50cb4a0ea921fea98431f8\"",
+      "seconds": 272.5355,
+      "bitrate": 160000,
+      "timing_sha256": "2b4cc22037d1666d01d0d5fea648ea3dd62e4946ee5c2f30ad240f4d331ce36a",
+      "timing_bytes": 12721,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.7272727272727273,
+        "control": 0.46818181818181814,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=81",
+      "verified_utc": "2026-10-26T19:25:37.801034+00:00"
+    },
+    "75": {
+      "sha256": "14c7503e5b1278047d90de4f48872da6ae460b37ca28af5dbf61b529eabbfbe3",
+      "bytes": 3588734,
+      "etag": "\"6ba8077a2568ad9d6b9ce1c0eee8e770\"",
+      "seconds": 179.0955,
+      "bitrate": 160000,
+      "timing_sha256": "c00f27b691edaa111edb13b08154ec208a054094139077f6e6c107450b61166c",
+      "timing_bytes": 9268,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.6410256410256411,
+        "control": 0.4838056680161943,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=81",
+      "verified_utc": "2026-10-26T19:25:39.137632+00:00"
+    },
+    "76": {
+      "sha256": "39afb70a91b73ebcf0fba3509ee41142b0ea03ad3ec11e23c95173746efac569",
+      "bytes": 5571426,
+      "etag": "\"7896caad8a16b0e6a6724f080147f38f\"",
+      "seconds": 278.2302,
+      "bitrate": 160000,
+      "timing_sha256": "e11daaf401953873170aa683e70c2665bb35c3b487e040d49fcddd6d27097142",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.8333333333333334,
+        "control": 0.43333333333333335,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=81",
+      "verified_utc": "2026-10-26T19:25:40.692807+00:00"
+    },
+    "77": {
+      "sha256": "4cdcccde608ccef6aab2615fec64bc6f9d6969be9ae0611ad33db4cd8e81e4e4",
+      "bytes": 4380245,
+      "etag": "\"c74dfffa53c0b7fa08a3caad45e81619\"",
+      "seconds": 218.671,
+      "bitrate": 160000,
+      "timing_sha256": "7ce94b13f6d84882d7148be886804fd302ce889f982c95e60bee8d623bfd85e8",
+      "timing_bytes": 11562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.673469387755102,
+        "control": 0.46960034013605445,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=81",
+      "verified_utc": "2026-10-26T19:25:42.160407+00:00"
+    },
+    "78": {
+      "sha256": "9b58eaa8252b5997dbab7025f6871c98f755851ba5ee7ac11b7d401e97d5695f",
+      "bytes": 4272096,
+      "etag": "\"d3faea2f7f320be223c805e333b881e9\"",
+      "seconds": 213.2637,
+      "bitrate": 160000,
+      "timing_sha256": "7c733ba17404889d01824e73c1f42cdb4668be0575713b0b2464373756f29a16",
+      "timing_bytes": 9360,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.717948717948718,
+        "control": 0.5104588394062078,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=81",
+      "verified_utc": "2026-10-26T19:25:43.604074+00:00"
+    },
+    "79": {
+      "sha256": "6de877ca91db9ed82a132760733eed2ccdf68f5847b7e7c75336bab954990586",
+      "bytes": 4149844,
+      "etag": "\"94c5495ca923acd6035e97c5d9248e4e\"",
+      "seconds": 207.151,
+      "bitrate": 160000,
+      "timing_sha256": "d63d54521da4e7fa5f3929f760a1cf226484a69a9622abe1f697e187a8cafdcc",
+      "timing_bytes": 10575,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.7777777777777778,
+        "control": 0.47525252525252526,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=81",
+      "verified_utc": "2026-10-26T19:25:44.983394+00:00"
+    },
+    "80": {
+      "sha256": "3411dcd17a25b752560b49b169cbc607f25cef459141f34cc4f3750f8bce0103",
+      "bytes": 3509318,
+      "etag": "\"24fcd1a1c878e7621a9ca799edcdc04a\"",
+      "seconds": 175.1249,
+      "bitrate": 160000,
+      "timing_sha256": "ebd961295130a44eca7f13cf2f0c5c46a655726790ebb74a0c2fb9c06d0246a6",
+      "timing_bytes": 9572,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.6829268292682927,
+        "control": 0.47225609756097564,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=81",
+      "verified_utc": "2026-10-26T19:25:46.269903+00:00"
+    },
+    "81": {
+      "sha256": "5700074035f9184d46b12cd5906d09778613627f1e46ae6d9bd88f53fb9d15c9",
+      "bytes": 2422627,
+      "etag": "\"229296c5a71ccb59aff0b42fbc092cdd\"",
+      "seconds": 120.7902,
+      "bitrate": 160000,
+      "timing_sha256": "05b45e87484787be6bf2adb30d7453b447b2a461453e0caf5fdfb4a36579f2de",
+      "timing_bytes": 6653,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.6785714285714286,
+        "control": 0.4957010582010582,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=81",
+      "verified_utc": "2026-10-26T19:25:47.518287+00:00"
+    },
+    "82": {
+      "sha256": "e172e9aced523cc1be3773fb0debe0d9a4c3aa78b72beb169a592626eca381b5",
+      "bytes": 2048555,
+      "etag": "\"b792f17b3dff93d6b866c509de1ce1dd\"",
+      "seconds": 102.086556,
+      "bitrate": 160000,
+      "timing_sha256": "f45fa28fef6f04efc42e1789e88457df3b6363ab75bded89f3879778928c3adb",
+      "timing_bytes": 4456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8333333333333334,
+        "control": 0.4305555555555555,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=81",
+      "verified_utc": "2026-10-26T19:25:48.724282+00:00"
+    },
+    "83": {
+      "sha256": "245767fa06745bd7373f4a34be5a3597cadc373723a81f73122fc6d072ee940f",
+      "bytes": 4161864,
+      "etag": "\"e35b1cf2174bc1d99d4934fd831e6925\"",
+      "seconds": 207.751856,
+      "bitrate": 160000,
+      "timing_sha256": "5422ae9e08ba1af55acde44f93673d9cabc657a637bfa028ad26fb1c742aa71b",
+      "timing_bytes": 8275,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.8571428571428571,
+        "control": 0.36365546218487393,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=81",
+      "verified_utc": "2026-10-26T19:25:50.132265+00:00"
+    },
+    "84": {
+      "sha256": "17c5a2480bc0f38f3a13c5d2ba161c77553c56c3010cf1d9806c8a6ed9262730",
+      "bytes": 2483756,
+      "etag": "\"970103170b3ddecc831f4b4128d8f92f\"",
+      "seconds": 123.846556,
+      "bitrate": 160000,
+      "timing_sha256": "6816d74e8ba976327e1fba2204054c5e416c4b2e603f4e89b4110908e7967f71",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.7083333333333334,
+        "control": 0.40625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=81",
+      "verified_utc": "2026-10-26T19:25:51.375003+00:00"
+    },
+    "85": {
+      "sha256": "9755929eaaa09f7cfb60a5a543ca9772fedd1e4ded6787ec404286f4298d09d3",
+      "bytes": 2485320,
+      "etag": "\"527a31d5cebc340dc70967eebb738c3e\"",
+      "seconds": 123.9249,
+      "bitrate": 160000,
+      "timing_sha256": "ccbc6a742de94403cc971337fe5d234b5b2f9f91f42bf82fe9606f4059d300bc",
+      "timing_bytes": 5161,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.6190476190476191,
+        "control": 0.3458333333333333,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=81",
+      "verified_utc": "2026-10-26T19:25:52.623636+00:00"
+    },
+    "86": {
+      "sha256": "337f3868d5a8964ebc4c4bd9fd8cbca7c356e5111df1492b93a5f560cbf3a6f5",
+      "bytes": 1599769,
+      "etag": "\"5c6bbb4b843116cef00d7ae04cd26e1a\"",
+      "seconds": 79.647356,
+      "bitrate": 160000,
+      "timing_sha256": "905ef833c18728dfacb4994fc5d59565fa5dd7a1f7110bcc862d968702df8517",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.625,
+        "control": 0.43645833333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=81",
+      "verified_utc": "2026-10-26T19:25:53.757186+00:00"
+    },
+    "87": {
+      "sha256": "1f6c226620f0717406a13bf43608bae687de18c75af25de38c6abcddd57d869e",
+      "bytes": 1660372,
+      "etag": "\"cee3889b4b4557884514560d6adb6594\"",
+      "seconds": 82.677556,
+      "bitrate": 160000,
+      "timing_sha256": "02920cd09206ba9d45fc743e516210a1f467200755d3a2e82af63dcc48060382",
+      "timing_bytes": 4226,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.5555555555555556,
+        "control": 0.5204248366013072,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=81",
+      "verified_utc": "2026-10-26T19:25:54.921356+00:00"
+    },
+    "88": {
+      "sha256": "311ecf64711d5d30f670a5aebee46e7833ae4a40fbbd54b798ffa5f2715764b4",
+      "bytes": 2228802,
+      "etag": "\"7ac54193d2375418987cb86c778712c7\"",
+      "seconds": 111.0988,
+      "bitrate": 160000,
+      "timing_sha256": "5c934b0eb0ed1b4ad5aaaf3858f310d6b33c8a6ae81e4b8d07845662a5cf69d8",
+      "timing_bytes": 5946,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.84,
+        "control": 0.44916666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=81",
+      "verified_utc": "2026-10-26T19:25:56.138136+00:00"
+    },
+    "89": {
+      "sha256": "b92cb809b4463845d319d1a4d9df3c0ca215abe70bd4711ca25762a277d1d947",
+      "bytes": 3379752,
+      "etag": "\"a2436f59f53b3b5d56cbc7e259e0e554\"",
+      "seconds": 168.646556,
+      "bitrate": 160000,
+      "timing_sha256": "0c204110b7439108dd9e6ec285f1690e543225c3663188a7e3fff9575fbbbe8f",
+      "timing_bytes": 7033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.8275862068965517,
+        "control": 0.5102513227513228,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=81",
+      "verified_utc": "2026-10-26T19:25:57.471838+00:00"
+    },
+    "90": {
+      "sha256": "5b93709ebb87338d83987d78ed3ee44aae94d38a1744c3162c58e483c359faf0",
+      "bytes": 1804569,
+      "etag": "\"9ac5f47ba2556a07cc3405147cd0ebc8\"",
+      "seconds": 89.887356,
+      "bitrate": 160000,
+      "timing_sha256": "265e1dc22bde6b72c8f11dde7d5e194e94d1253beb020191b843cb7667f07b40",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8421052631578947,
+        "control": 0.45175438596491224,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=81",
+      "verified_utc": "2026-10-26T19:25:58.656098+00:00"
+    },
+    "91": {
+      "sha256": "612242fd9e496df38cb3468e8a45eb61d2e55dca1a9df4b9d409b348f1a4e2fa",
+      "bytes": 1352129,
+      "etag": "\"c5a075282475bbcfd64340b4371254d9\"",
+      "seconds": 67.2653,
+      "bitrate": 160000,
+      "timing_sha256": "57c66da0ccbc4fcb51e47ce7a7df1e95560bef9334ee995813858569fd20f51d",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.7142857142857143,
+        "control": 0.5480769230769231,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=81",
+      "verified_utc": "2026-10-26T19:25:59.757961+00:00"
+    },
+    "92": {
+      "sha256": "cf488573f10dfa554d07d995e46ab732c24c90b100dbd0cd278fa014b47270dc",
+      "bytes": 1743964,
+      "etag": "\"c1c6dd86209b39312ddb26658c423d52\"",
+      "seconds": 86.857156,
+      "bitrate": 160000,
+      "timing_sha256": "2d8baeac681bdfdd46a027f4d93367f5a14dfe6b7ecd859b08c341e8af5690ee",
+      "timing_bytes": 4702,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.65,
+        "control": 0.6111842105263158,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=81",
+      "verified_utc": "2026-10-26T19:26:00.887467+00:00"
+    },
+    "93": {
+      "sha256": "b410bf47a7d7c541eb6d1fc14ea78a5c4b827e2f1e5fc67feda1a6fd4b3837e2",
+      "bytes": 1007311,
+      "etag": "\"a1cf554b8ccc84d3038ad2e64cee276b\"",
+      "seconds": 50.0245,
+      "bitrate": 160000,
+      "timing_sha256": "6f92e839a7238e169b15d05571d64ef3a4b749574b8c4a507759b4901f5a9fe5",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.6319444444444444,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=81",
+      "verified_utc": "2026-10-26T19:26:01.899456+00:00"
+    },
+    "94": {
+      "sha256": "775c67187260af9a6d9f06dce9aedb39586bcd49680f3b24f20ae3a705d77d6b",
+      "bytes": 632194,
+      "etag": "\"651e81e1bb950ce1b337f063c5af2725\"",
+      "seconds": 31.268556,
+      "bitrate": 160000,
+      "timing_sha256": "92e5393512cea7f9fb4cf6f2252a45e3d8d8b356275f357c5bf6333a82f5cc8c",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.42857142857142855,
+        "control": 0.5571428571428572,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=81",
+      "verified_utc": "2026-10-26T19:26:02.927268+00:00"
+    },
+    "95": {
+      "sha256": "f3b2d1ca8f78841084c8a529ce0ed226a2a14d37f28f3441e6d35bafda40a3f8",
+      "bytes": 894461,
+      "etag": "\"6a1cf69ad5f4d7d638634069040917b0\"",
+      "seconds": 44.382056,
+      "bitrate": 160000,
+      "timing_sha256": "52db4fa9eb6440e0d32f381980954845d901567050e6f3cc72700465ab91f54f",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.6190476190476191,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=81",
+      "verified_utc": "2026-10-26T19:26:04.000086+00:00"
+    },
+    "96": {
+      "sha256": "c84869f6bf73f40da4fb00d690ede9f44f86321d92438c0c77a3c7501ae9c1d9",
+      "bytes": 1589320,
+      "etag": "\"4c37233587a1a71ba74a86fe9843b327\"",
+      "seconds": 79.1249,
+      "bitrate": 160000,
+      "timing_sha256": "c262fafa5503b71af19798552d6c493d3ee11f4924b8d7be172902e4242e9d64",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7222222222222222,
+        "control": 0.5447303921568627,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=81",
+      "verified_utc": "2026-10-26T19:26:05.105036+00:00"
+    },
+    "97": {
+      "sha256": "ed566c7f2dbd02e1ea0090aa6da68b7166f40fc5854ab7551198a404ac267c58",
+      "bytes": 722576,
+      "etag": "\"3bba5ddcdbe9f4d53dc94bd31c527fd0\"",
+      "seconds": 35.787756,
+      "bitrate": 160000,
+      "timing_sha256": "bc8d61f15264e9958ef51b33abe5b5a981586c1e525d94dbed9587745977bf95",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=81",
+      "verified_utc": "2026-10-26T19:26:06.176113+00:00"
+    },
+    "98": {
+      "sha256": "01282141ef9a907291c59e17bdbe497b5ed8bb4d0b3b0addd20e9e8974b60774",
+      "bytes": 1917943,
+      "etag": "\"3cacc7b06cfac26e2eab67b22374a093\"",
+      "seconds": 95.5559,
+      "bitrate": 160000,
+      "timing_sha256": "5975a07e9c1fd5218dbc2ce6f6f4b1a7f8dfe691d03b47190fa9a9bd823c6007",
+      "timing_bytes": 1969,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6785714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=81",
+      "verified_utc": "2026-10-26T19:26:07.444039+00:00"
+    },
+    "99": {
+      "sha256": "f4d343d7fae43b32d9497b9cde172610da4879b23c8d7ad8f15837a84e0e0eb3",
+      "bytes": 934172,
+      "etag": "\"df471a8e8b89ee76fd5905ea905f80e8\"",
+      "seconds": 46.367356,
+      "bitrate": 160000,
+      "timing_sha256": "f26b3fe1d85de93df1023d144c7a773743317c064067af5c5e1a9569f934cd5b",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.369047619047619,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=81",
+      "verified_utc": "2026-10-26T19:26:08.506270+00:00"
+    },
+    "100": {
+      "sha256": "13d79699db3f6d7fbf012591770cbbcf545f1976cfa7bc9aa2dd6f6c4506897e",
+      "bytes": 1080979,
+      "etag": "\"496a789e345f1d803130996cd88d1378\"",
+      "seconds": 53.707756,
+      "bitrate": 160000,
+      "timing_sha256": "8264ab5ca8d85238dbc44893b59a148ae188749c63d2ca838daf31e6cf856ecd",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.7,
+        "control": 0.4472222222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=81",
+      "verified_utc": "2026-10-26T19:26:09.544195+00:00"
+    },
+    "101": {
+      "sha256": "275551b0fac09aafe7f0c9b312da89e10b0dd009042d3781862d3e7655cf7c6a",
+      "bytes": 983281,
+      "etag": "\"4579bf7051781143d5ec3053c4675a04\"",
+      "seconds": 48.822856,
+      "bitrate": 160000,
+      "timing_sha256": "f08a90ec0b1dc0f91169cc2ae2e18f714074eb77239c744862e20b3b82abddd6",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.6,
+        "control": 0.3861111111111111,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=81",
+      "verified_utc": "2026-10-26T19:26:10.667347+00:00"
+    },
+    "102": {
+      "sha256": "8ce4915570f10afd75c4bf7337bc961fae3c495bcd34b7eb0adcd8a9f7220447",
+      "bytes": 808784,
+      "etag": "\"5cd0f1fc76859103630b26350cf6ebe4\"",
+      "seconds": 40.097956,
+      "bitrate": 160000,
+      "timing_sha256": "b9c271cbd78211867dbb662bedd7bd0723e4230389240fcda4bbcb0270c04e43",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.5714285714285714,
+        "control": 0.47619047619047616,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=81",
+      "verified_utc": "2026-10-26T19:26:11.806784+00:00"
+    },
+    "103": {
+      "sha256": "222d816e1cd66b1fe35e4ac42e4ae397b4b7ac22f7e1ac9a70589380639780f9",
+      "bytes": 401270,
+      "etag": "\"02be57db8f8a0dc4a0d142edc33cb9a8\"",
+      "seconds": 19.722456,
+      "bitrate": 160000,
+      "timing_sha256": "32e5270b42cf7a6df233fdca1dd82dfdf9898e4d0ff802f2f4ff3d020771464c",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=81",
+      "verified_utc": "2026-10-26T19:26:12.800137+00:00"
+    },
+    "104": {
+      "sha256": "49ea1861496471693bd6591d16bfe3a3104430a997c957d7023a4096485588bc",
+      "bytes": 806171,
+      "etag": "\"e17f08bbc3d9bc8a83cd54db5317092b\"",
+      "seconds": 39.967356,
+      "bitrate": 160000,
+      "timing_sha256": "54659c39b63cb76e5badc15c747946e42f512f90e28f10bb594ffe7ecf654ac2",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 0.75,
+        "control": 0.3125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=81",
+      "verified_utc": "2026-10-26T19:26:13.824716+00:00"
+    },
+    "105": {
+      "sha256": "416295ded41dc5e7422aa558d306d27b15f4448cfe0f6b8d735e13cb16424bb9",
+      "bytes": 652045,
+      "etag": "\"e76be306938bd2866f704cdb46b3aeba\"",
+      "seconds": 32.261256,
+      "bitrate": 160000,
+      "timing_sha256": "3e75d3e31c6bbd38872560768a5bbe1c05cbfd4b5ad43148febe5b2772a5374f",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=81",
+      "verified_utc": "2026-10-26T19:26:14.854348+00:00"
+    },
+    "106": {
+      "sha256": "8049cd6757bd41b8f3d6ccf57d29b1251ed48957c57105940db40df331a0283b",
+      "bytes": 547556,
+      "etag": "\"550c7d5f973e70347b7682aa3a24a1b0\"",
+      "seconds": 27.036756,
+      "bitrate": 160000,
+      "timing_sha256": "cd61e744ee71920b5ae562e434a201485f54e538b30330552383db4ca6ed0fc9",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.5416666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=81",
+      "verified_utc": "2026-10-26T19:26:15.869605+00:00"
+    },
+    "107": {
+      "sha256": "8c21d659c51e74c9844cde6586a1f6a273c80e370bb3d65727ffae77d13a1794",
+      "bytes": 672422,
+      "etag": "\"fbebb7b0dc6f7c1b81642438c087d423\"",
+      "seconds": 33.28,
+      "bitrate": 160000,
+      "timing_sha256": "81250f5f74320b106bb8c625e29862ce778a2a6877713a922d02c4bc3fab8dc9",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.5208333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=81",
+      "verified_utc": "2026-10-26T19:26:16.837729+00:00"
+    },
+    "108": {
+      "sha256": "9193fad5a0b6beb0324a04911b2e43460e4b3a5ea8827cafaa313e0ee19e24b4",
+      "bytes": 353208,
+      "etag": "\"cb7db8556df4e5d4c57396f0ce817aa3\"",
+      "seconds": 17.3192,
+      "bitrate": 160000,
+      "timing_sha256": "33c7cc649aabd27b0e301187ba14b39bc3d68689300a36df4bdba83695f908bf",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=81",
+      "verified_utc": "2026-10-26T19:26:17.800717+00:00"
+    },
+    "109": {
+      "sha256": "7c498ed39fd8fe4a9a0bfbfcf7d67ad21a0490d20e7cdba29de1768df42c7cb4",
+      "bytes": 738775,
+      "etag": "\"d326e8b671db98b565d5535a6e4c5ff5\"",
+      "seconds": 36.597556,
+      "bitrate": 160000,
+      "timing_sha256": "e5c75a450bea8fda53b9fd5a582b7fbf7a1f87a96fec58113e70de069f801007",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.4,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=81",
+      "verified_utc": "2026-10-26T19:26:18.822682+00:00"
+    },
+    "110": {
+      "sha256": "fbb2fc563c7298327248c36f890d21004a96b84044d8282294d582cbdd6c58ad",
+      "bytes": 514119,
+      "etag": "\"781b22c4434a26070fc451f5b486efed\"",
+      "seconds": 25.3649,
+      "bitrate": 160000,
+      "timing_sha256": "8f2fba7a3c5086ff31233f4ce28739b6c40a422b998fb362a37a266c62f70b20",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=81",
+      "verified_utc": "2026-10-26T19:26:19.961723+00:00"
+    },
+    "111": {
+      "sha256": "edbf68dac67553e148b59f7b3a6581c95b7ac997b9b67756327cd0911eaef00a",
+      "bytes": 590398,
+      "etag": "\"122c4c5903cff538970ece51f36429b3\"",
+      "seconds": 29.1788,
+      "bitrate": 160000,
+      "timing_sha256": "a1df226b42f6cb9b56f5d7b9dd80271dbc84c648e8cb4d20c648f7bd6cad115c",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=81",
+      "verified_utc": "2026-10-26T19:26:20.972561+00:00"
+    },
+    "112": {
+      "sha256": "a0cedac7d9800d7d2f63c15d8cec6671459ae0cfcb365f9092cd9ded33225ca5",
+      "bytes": 323427,
+      "etag": "\"cc0e65172bef28eda9101d91083521de\"",
+      "seconds": 15.8302,
+      "bitrate": 160000,
+      "timing_sha256": "5a638018f261005c1caffcb4b8767bdc934ab2a776fb6d369afbe7c90117810d",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.3333333333333333,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=81",
+      "verified_utc": "2026-10-26T19:26:22.019896+00:00"
+    },
+    "113": {
+      "sha256": "73d8b02d53ffd853b9b2015abf2fc8a49ca3e5aee0b3b1be6dd83923627c9201",
+      "bytes": 502626,
+      "etag": "\"fa34cc1b10b876b5763fc3779d10ea35\"",
+      "seconds": 24.7902,
+      "bitrate": 160000,
+      "timing_sha256": "ceb26a8ab3f3f2eda174446b9784c195879bf97419927f158e1be2b546e7f723",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6041666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=81",
+      "verified_utc": "2026-10-26T19:26:23.065744+00:00"
+    },
+    "114": {
+      "sha256": "813c75979b6e4e010dbbd64cc57c6d6ecc90f9eddec802ff8f2097a011f197b8",
+      "bytes": 598232,
+      "etag": "\"47dbd8a8720a12895e4737953c2a3d86\"",
+      "seconds": 29.5706,
+      "bitrate": 160000,
+      "timing_sha256": "1c3be3fa53bbc6a8736299d629eed191db8f4dc18d7968182d7e0ad021517eef",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.4,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=81",
+      "verified_utc": "2026-10-26T19:26:24.192198+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

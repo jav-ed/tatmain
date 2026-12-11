@@ -1,0 +1,48 @@
+# Decision: Local database
+
+**Status (2026-10-10): decided and built. SQLDelight on SQLite holds the reader's own data.** The owner's rule when we weighed typed documents now against a database later: if we know we are going to need something later, we start with it right away, so there is no stepping stone to move off. Everything the reader owns (saved ayat, highlights, notes, collections, and the backup built on them) lives in one database from the first version, and the Quran text and the translations never move into it (below). The comparison with the other options (typed DataStore documents, Room, plain `androidx.sqlite`, Realm and Exposed ruled out) and the reasons for SQLDelight are in [Where the reader's own data is stored](../Investigation/database_Options.md). The questions about backup, sync and goals that went with it are in Needs from the owner (Quran_Assets, `Project_Manag/Live_Working/needs_Owner.md`), item 12.
+
+## How it is built
+
+- **Library:** SQLDelight `2.4.1` (Apache-2.0, 2026-10-06), checked on 2026-10-10 against our toolchain: its Gradle plugin generates the code with AGP 9.3.3, Kotlin 2.4.21 and the Android KMP library plugin. Drivers: the system's SQLite on Android (`android-driver`, in `:androidApp`), `native-driver` on iOS (in `iosMain`, unbuilt), and `sqlite-driver` (JDBC) on the JVM for the desktop tool, the offscreen tool and the tests (`shared/src/jvmMain`, `createJvmPersonalData`). One database file, `personal.db`.
+- **Where:** `core/personal/`. The tables are in `shared/src/commonMain/sqldelight/.../core/personal/db/*.sq`, the rest of the app only sees the `PersonalData` interface (so a feature never imports SQLDelight and a test can use a real in-memory database). `SqlPersonalData` is the implementation, `PersonalSnapshot` the backup format (versioned JSON text).
+- **Every row carries `updated_at` and `deleted`.** What the reader takes away stays as a marked row, and `merge` keeps the newer change of each row, which is what a restore onto a phone that has data needs, and what a later sync would need too. Notes and collections have ids made on the phone (random UUIDs).
+- **Settings stay in DataStore** (they are one small record that is read whole), and so do the last place, the history of places and the recent searches: they belong to this phone and are not worth backing up or merging. Saved ayat moved from the settings file into the database; what an older version left in the file is moved over once and taken out of the file (`legacyFavorites`).
+- **SQL for the oldest SQLite we support.** Android 7 (our minSdk 24) has SQLite 3.9 and the driver uses the system one, so the `.sq` files use no UPSERT, no RETURNING and no window functions, and write whole rows with `INSERT OR REPLACE`. Columns are plain `INTEGER` and `TEXT` (a flag is 0 or 1), mapped in Kotlin: SQLDelight's `AS Int` and `AS Boolean` need adapters in 2.4.1 and the generated code did not compile without them.
+- **Schema changes.** Version 1 is not released, so until the first release the tables may change and the snapshot `shared/src/commonMain/sqldelight/databases/1.db` is made again (`./gradlew :shared:generateCommonMainPersonalDatabaseSchema`). From the first release on, every change of a table is a numbered migration file (`1.sqm`, `2.sqm`) next to the `.sq` files, the build checks that the migrations lead to the schema the `.sq` files say (`./gradlew :shared:verifySqlDelightMigration`), and each migration has a test. A phone that already has an older development database needs its app data cleared when the tables change before the first release.
+- **Android verified on 2026-10-10** on the emulator (Pixel 8a image), debug build and the shrunk `releaseCheck` build (R8 on, no keep rules): the database file `personal.db` is made on first launch, a highlight, a note and a collection made through the screens are there after the app is stopped and started again (also after the debug build was replaced by the shrunk one, the same file), the notes sheet rises above the keyboard, the backup text goes to the system share sheet, and copying the backup, pasting it and restoring it says "Everything in this backup was here already." in the shrunk build, so the serialization and the SQLite driver survive R8. No crash in `logcat`.
+- **iOS is unverified.** The iOS driver is written and cannot be built on this machine. An iOS check item is in Deferred in [Open issues](../../Live_Working/open_Issues.md), with the SQLDelight issue to watch (native driver pool crash, `sqldelight/sqldelight#6155`).
+
+## Where we are
+
+- **Saved duas (block Z-D14 of the [duas redesign](../Dua/Redesign/blocks_And_Decisions.md)):** the table `saved_dua` (the id of the dua in the duas file, `updated_at`, `deleted`) is schema 3. Migration `2.sqm` takes version 2 to 3 without clearing anything (snapshots 1, 2 and 3 are kept; `SavedDuaMigrationTest` runs the step on a copy of the version 2 snapshot that holds a saved place). Saved duas travel in the backup as `savedDuas`: `SNAPSHOT_FORMAT` is 2, and a backup of format 1 is still read and holds none. A dua that was taken out stays as a row marked deleted, as everywhere else here, and saving what is saved changes nothing, so the order (the newest saved first) does not move. An id that the build's list of duas does not hold stays saved and is not shown: it came in a backup made with another list, and it is the reader's own. The ids of the duas never change after a reader has saved one ([short duas of ours](../Dua/Short_Duas/marking_Ours.md)).
+- **Saved prayer places (2026-10-25):** location profiles and their minute adjustments now also live in `personal.db`, but are excluded from `PersonalSnapshot` export/merge. DataStore holds only the active place ID and shared prayer choices. Migration `1.sqm` upgrades the existing schema to version 2 without clearing personal data; snapshots 1 and 2 are retained. The [saved-place decision](saved_Prayer_Places.md) owns migration and verification details. This supersedes the pre-release clear-data advice below for this schema change.
+- Settings, the last place, the history of places and the recent searches live in a key-value file (DataStore preferences), see `core/settings/SettingsStore.kt`. The saved ayat, highlights, notes and collections live in the SQLite database, see `core/personal/`.
+- The Arabic text and the translations are plain files, read into memory when a screen needs them. A search over one translation takes milliseconds.
+- Downloads do not exist yet: audio is put on a device by `install_audio.py`, and the player looks at the folder.
+
+## Reasons for a database, in the order they arrive
+
+1. **Personal data** (notes P4, highlights P5, collections and tags P2, history P7, reading goals P6): many small records that are queried by ayah or surah, sorted, edited and joined (one ayah in several collections). A key-value file is the wrong shape for them.
+2. **Backup, restore and sync** (P10, P11): records with ids, timestamps and a deleted mark can be exported, imported and merged without losing the newer side.
+3. **Downloads** (A6, A7): the state of every file and reciter (size, progress, resumable, on the device) is a table.
+4. **Search** (N4 and the notes): an index that forgives typing, across several translations, tafsir and the reader's own notes, is faster and simpler inside the database than as a scan.
+5. **Large derived data** (word by word S5, roots and grammar S6 and S7, root search N6, tafsir S8): about 77,000 words with several fields each, and a commentary per ayah. They are too big to read at every launch and are read by key when a screen needs them.
+
+## What stays out
+
+- **The Quran text and the translations stay as the verified imported files**, proven by the manifest ([Quran text boundary](quran_Text_Boundary.md)). The database holds personal data and derived data that can be rebuilt from the files, never the text as its only copy. A copy step into a database would be a new place where the text could change.
+
+## Why it was not built earlier
+
+Nothing built needed it, and a database adds a driver per platform, migrations, and iOS parts that cannot be built on this Linux machine. It came with the first features that need it for real (notes, highlights, collections and the backup), together with the move of the saved ayat.
+
+## The phone's own backup (Android)
+
+`android:allowBackup` stays on, so the settings file and the database are backed up to the reader's own Google account when the phone's backup is switched on. The audio folder (`getExternalFilesDir`, the `external` domain) is left out by `androidApp/src/main/res/xml/backup_rules.xml` (Android 11 and older) and `data_extraction_rules.xml` (Android 12 and newer), because it alone would exceed the 25 MB quota and no backup would be made at all. Decided 2026-10-10 by the agent under the owner's delegation; the privacy page says it. `BackupRulesTest` checks that both rules files exist, are named in the manifest and exclude the external domain. On iOS the audio folder must still be marked as excluded from the iCloud backup when a Mac exists.
+
+## What stays to do
+
+- The downloads state (A6, A7) stays the folder itself, see the investigation. The large read-only study data (S5 to S8) comes as a read-only SQLite file when it exists.
+- On a phone or emulator that has an older build of the app, the old database has no new tables and the app stops at start with `no such table`. Until the first release clear the app's data once (`adb shell pm clear com.example.quran`).
+- The first release: make the snapshot of version 1 and keep to migrations from then on (see above).

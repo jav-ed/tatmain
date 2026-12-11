@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 236,
+    "id": "mp3quran.236",
+    "name": "Abdulrahman Al-Majed",
+    "moshaf_id": 236,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/",
+    "timing_id": 236,
+    "folder": "mp3quran-236"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "52293e216f38f6a203a14fea6e2e1f8bf3ba60da8f1b4bbb8b005569bfbddf86",
+      "bytes": 761155,
+      "etag": "\"d01db3e0564bbd669cced8ae9cc0fae5\"",
+      "seconds": 46.106067,
+      "bitrate": 128000,
+      "timing_sha256": "64ac9fa7aacb255c7c20fc3d3b0520b99129b0e46e07a9b9060c8963cbb2039b",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8333333333333334,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=236",
+      "verified_utc": "2026-10-26T17:03:06.912614+00:00"
+    },
+    "2": {
+      "sha256": "79ce8798cc2928c0384030dcebfecfecf8b1dbc6c03840a8071c787ffa68ed74",
+      "bytes": 108144481,
+      "etag": "\"c292f19e0c546b3e0561b8d82b919fa3\"",
+      "seconds": 6757.564067,
+      "bitrate": 128000,
+      "timing_sha256": "d91b0c7a9c9886817d3b790ea91a0b16f5e4869b19cae2e401ad8a0d1813629d",
+      "timing_bytes": 72048,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.5210526315789473,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=236",
+      "verified_utc": "2026-10-26T17:03:22.329585+00:00"
+    },
+    "3": {
+      "sha256": "b7fb991315e68061a84f326ca38e02c68138bcec18896cb017ed87065f05892b",
+      "bytes": 61872223,
+      "etag": "\"6dcc82271c1cdf22e8209a8615d77634\"",
+      "seconds": 3865.547756,
+      "bitrate": 128000,
+      "timing_sha256": "50be7be8396d39b25674889d826563dd76dc5385b1e54232502492e62b3b8d37",
+      "timing_bytes": 50212,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9949748743718593,
+        "control": 0.5087939698492462,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=236",
+      "verified_utc": "2026-10-26T17:03:31.843852+00:00"
+    },
+    "4": {
+      "sha256": "6943d0f69983789779bce46b124c8b1908b4301015949aa445928386d2ae557a",
+      "bytes": 64708073,
+      "etag": "\"3c75094ec6f93535b98091b047a36b8b\"",
+      "seconds": 4042.788567,
+      "bitrate": 128000,
+      "timing_sha256": "2e9e0effd91749754243603ecbc4d4e15585c7f12572b2f3fda0f5054423566f",
+      "timing_bytes": 44335,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9885714285714285,
+        "control": 0.46142857142857147,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=236",
+      "verified_utc": "2026-10-26T17:03:41.253725+00:00"
+    },
+    "5": {
+      "sha256": "7095ceef77f2128dd1693948f772bdc78ac46d8ae167c9b36415a90223ad0c6c",
+      "bytes": 47092767,
+      "etag": "\"34742b2902b00e61a0c13ab1bcdca24c\"",
+      "seconds": 2941.831813,
+      "bitrate": 128000,
+      "timing_sha256": "bdeaeafdb03db1684b61a286db1573e45438d1cd6c0bddd655a209b98c3565c2",
+      "timing_bytes": 30265,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.9831932773109243,
+        "control": 0.4789915966386554,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=236",
+      "verified_utc": "2026-10-26T17:03:49.842817+00:00"
+    },
+    "6": {
+      "sha256": "eec499308d0cd0c7b75b018aee9e3a68a121bdb5215e34932b509acb76b9a261",
+      "bytes": 52496143,
+      "etag": "\"e9add4519f54b1940771c38e9069bd5f\"",
+      "seconds": 3279.542813,
+      "bitrate": 128000,
+      "timing_sha256": "56446cac4f77802220dc12518b6d7fe1af5844549ff6df3ce0dd23ae506ff9d3",
+      "timing_bytes": 41482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.5060975609756098,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=236",
+      "verified_utc": "2026-10-26T17:03:57.707897+00:00"
+    },
+    "7": {
+      "sha256": "b707a3ecc5485e30c874f189812ab6a56f197b9b688e316f6370b7821d072ae8",
+      "bytes": 58524787,
+      "etag": "\"f30af29bad7c82cfb1cd683a1bdd7791\"",
+      "seconds": 3656.333067,
+      "bitrate": 128000,
+      "timing_sha256": "93cfbfc6108c5785a5f2426bebb14fac5bba6be67a8716b6d217c8d95294a4db",
+      "timing_bytes": 51393,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.4975609756097561,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=236",
+      "verified_utc": "2026-10-26T17:04:06.687528+00:00"
+    },
+    "8": {
+      "sha256": "6005af81bd0aef150824d06d670abc8e3156136b32fcb67dd1fb5923aadafee5",
+      "bytes": 22611644,
+      "etag": "\"4438d11922c955d31db69b3ab8de490c\"",
+      "seconds": 1411.761625,
+      "bitrate": 128000,
+      "timing_sha256": "06365aac74516ebbe44e5a56ef9ef905860551b127b93b220604e116f73c2d3c",
+      "timing_bytes": 19030,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.48986486486486486,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=236",
+      "verified_utc": "2026-10-26T17:04:10.779161+00:00"
+    },
+    "9": {
+      "sha256": "dcac9f7338e07096f3f002bed1ad58304d005a64631733d181e74daea27a3e16",
+      "bytes": 44014913,
+      "etag": "\"4400f110fb9304664c00cf0861b05370\"",
+      "seconds": 2749.466067,
+      "bitrate": 128000,
+      "timing_sha256": "f7127ce14b59b87b004293fbcba8274e05d9e25500c8dba238779ef3d3e7273a",
+      "timing_bytes": 32544,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=236",
+      "verified_utc": "2026-10-26T17:04:17.633231+00:00"
+    },
+    "10": {
+      "sha256": "faa9d95c597dd2091eabaaf41082e3da5940edf1c320413765d726817e7d9d2a",
+      "bytes": 31185652,
+      "etag": "\"bd44ee387c4ee8d2c18d0086012b0510\"",
+      "seconds": 1947.6375,
+      "bitrate": 128000,
+      "timing_sha256": "1185397b9f179349411f37d3edf09f62beafdf8e565f46d7881843ce8f576247",
+      "timing_bytes": 27232,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9814814814814815,
+        "control": 0.5694444444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=236",
+      "verified_utc": "2026-10-26T17:04:22.754499+00:00"
+    },
+    "11": {
+      "sha256": "50f122caa1540d600cadd942196f8fa9c4bdf3c6e93358d1a947e67be358406f",
+      "bytes": 33542104,
+      "etag": "\"73631ea8a40e2af6b1edbb45a56fe67c\"",
+      "seconds": 2094.915878,
+      "bitrate": 128000,
+      "timing_sha256": "de8d4ee32d22a33e128fdb135648c871be4f2336e06997eb65b78232393cf31c",
+      "timing_bytes": 30680,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.48770491803278687,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=236",
+      "verified_utc": "2026-10-26T17:04:29.262473+00:00"
+    },
+    "12": {
+      "sha256": "938635a38f9a50a06b6fd69f6e69b297b90a760f88a6c98fcf259bcd7ef0b6b6",
+      "bytes": 32198785,
+      "etag": "\"1c2431b0cf29f561e8251738377d6620\"",
+      "seconds": 2010.958313,
+      "bitrate": 128000,
+      "timing_sha256": "756cee863b0f7d817c4f3d1cae3d34d073e032c230782467b5eeb00e730d9f2b",
+      "timing_bytes": 27774,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.49318181818181817,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=236",
+      "verified_utc": "2026-10-26T17:04:36.435878+00:00"
+    },
+    "13": {
+      "sha256": "fdbc6e640f2833455da4651031a20332b2050dcd22ca13907e6ac145c5acd74e",
+      "bytes": 16248629,
+      "etag": "\"6a69dc12b6ab79ef0e2fff3ffaf01f40\"",
+      "seconds": 1014.073438,
+      "bitrate": 128000,
+      "timing_sha256": "b141b1f7fb5effc1b76b62aaf8c3b7dc81ef8164250b52d30a0b3290e62bf76e",
+      "timing_bytes": 10732,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.5178571428571429,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=236",
+      "verified_utc": "2026-10-26T17:04:41.845083+00:00"
+    },
+    "14": {
+      "sha256": "53913e39e12c1d2f124de5287c56fc8f0c7d6d839354f15daae7558f593df4bb",
+      "bytes": 16330135,
+      "etag": "\"1c822ee54f4aa24cde5db823eee53534\"",
+      "seconds": 1019.167313,
+      "bitrate": 128000,
+      "timing_sha256": "20b9ea9c2f41c8531680b61b0cb4be0fbea55cfce7a274d1a81c4ef1a6982a1e",
+      "timing_bytes": 13140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.47549019607843135,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=236",
+      "verified_utc": "2026-10-26T17:04:51.417969+00:00"
+    },
+    "15": {
+      "sha256": "ef8158d187badfbd48f8316d9de78a53ef65a4b49dc4278a2a82d4a22b3383b5",
+      "bytes": 12953857,
+      "etag": "\"f50a0d61adfc45b3c1c04394998a340f\"",
+      "seconds": 808.150189,
+      "bitrate": 128000,
+      "timing_sha256": "899db99c165557ab88c8647573ca37a69316207ea82accd18d3d515b04c06c33",
+      "timing_bytes": 23993,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.4744897959183673,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=236",
+      "verified_utc": "2026-10-26T17:04:55.010515+00:00"
+    },
+    "16": {
+      "sha256": "7f3209630de4becb551adca0f4f9e2d12e0983d554b2f83e506ffa3031070fb6",
+      "bytes": 33776165,
+      "etag": "\"93c94e3dacef15ad1ab48fc75a22c252\"",
+      "seconds": 2109.544438,
+      "bitrate": 128000,
+      "timing_sha256": "655a21fe7e84fdd52883f679bca074aa0071459d429ad77e388b51eecd198914",
+      "timing_bytes": 31831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.9921259842519685,
+        "control": 0.4822834645669291,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=236",
+      "verified_utc": "2026-10-26T17:05:05.007246+00:00"
+    },
+    "17": {
+      "sha256": "4c3fe92d1141c75a2347094d085d9e32cddcf3b9a71fd2eca0b2a8f31352b0a6",
+      "bytes": 28233195,
+      "etag": "\"2f4805d7a333d6c5c2e788e0a7fd28e8\"",
+      "seconds": 1763.108567,
+      "bitrate": 128000,
+      "timing_sha256": "ab7727e12bf7a7e2ad629d8f47fd36f180bb454f8c4abbe3620962835261dfda",
+      "timing_bytes": 27952,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.5522727272727272,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=236",
+      "verified_utc": "2026-10-26T17:05:11.572686+00:00"
+    },
+    "18": {
+      "sha256": "8f45737c5005695f38001a357b068a62e1a8768f7172d813b5bf6925390070d7",
+      "bytes": 26367421,
+      "etag": "\"31e30eb951e43fa392f0487be5a66637\"",
+      "seconds": 1646.497938,
+      "bitrate": 128000,
+      "timing_sha256": "4c3b2a2b656d2831d503848ec4e6b1cdbe00542e2e8140fea51aa73860ecc86b",
+      "timing_bytes": 27522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9908256880733946,
+        "control": 0.5252293577981652,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=236",
+      "verified_utc": "2026-10-26T17:05:17.630027+00:00"
+    },
+    "19": {
+      "sha256": "28efaa7521e8904c5383fbca94cebae1cf453fa75566fffd502bbe59124b01ef",
+      "bytes": 17693930,
+      "etag": "\"4a812c9e6c34ba418e485011a7faff23\"",
+      "seconds": 1104.404878,
+      "bitrate": 128000,
+      "timing_sha256": "a1f2d9fff5a057ce8c0ff32db42575ae116939d9c3ab533f0f9eb6c2dfcb226d",
+      "timing_bytes": 24420,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 1.0,
+        "control": 0.5283505154639175,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=236",
+      "verified_utc": "2026-10-26T17:05:22.046468+00:00"
+    },
+    "20": {
+      "sha256": "a53a1939c45525073f6fa2df49cdfd0bdbe4cd42ed75e930b2e1599e0916606f",
+      "bytes": 22346648,
+      "etag": "\"51225d266c18bb3eab53bc9b44ae95e3\"",
+      "seconds": 1395.2,
+      "bitrate": 128000,
+      "timing_sha256": "b7ea354f2d69fb3ecc0c0128ab7c5d5b4e683bef0e3f70ffa9737530bf63bfe1",
+      "timing_bytes": 33280,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9925373134328358,
+        "control": 0.5599539894512401,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=236",
+      "verified_utc": "2026-10-26T17:05:27.467012+00:00"
+    },
+    "21": {
+      "sha256": "63beff7cb6231cae41aaaf3ad68dcd7f6c69199f072132a8aad9621b31ea4915",
+      "bytes": 21266235,
+      "etag": "\"eb36167ab908ad7a5f2abe3830061462\"",
+      "seconds": 1327.673438,
+      "bitrate": 128000,
+      "timing_sha256": "b7ed51a59ce149bd9e148e7278811aae1ab9549a29b95b451fa2e25cc03f5935",
+      "timing_bytes": 27786,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.47072072072072074,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=236",
+      "verified_utc": "2026-10-26T17:05:32.509262+00:00"
+    },
+    "22": {
+      "sha256": "0cf474c8a8d7c372b4fc6a2851bfd9c685f1cf481d6aeb78ac72aea8fb4e21bc",
+      "bytes": 22247595,
+      "etag": "\"f7eb11bfee29c3a83b9a8452556d9001\"",
+      "seconds": 1389.008938,
+      "bitrate": 128000,
+      "timing_sha256": "44eb854c140b1d5b57e8fc08a9d557185ba2a3ef2b0fd17a0040cc4020507668",
+      "timing_bytes": 19458,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.474025974025974,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=236",
+      "verified_utc": "2026-10-26T17:05:37.167776+00:00"
+    },
+    "23": {
+      "sha256": "d75e32c2197904453cfe6feadcdba81348e1553a145517d2073bc042d9adc962",
+      "bytes": 19907868,
+      "etag": "\"68d86162f243c26093848446bcaa60c9\"",
+      "seconds": 1242.7755,
+      "bitrate": 128000,
+      "timing_sha256": "bacdb3ce7a8d22317e3ca3b846ab236b13aee6d2ade158b841577f566f1eb6f9",
+      "timing_bytes": 28794,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.4946581196581197,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=236",
+      "verified_utc": "2026-10-26T17:05:40.929250+00:00"
+    },
+    "24": {
+      "sha256": "a496c43b01106ce91d717811b9271a7c0dc76e40e25595e0d38db574d64c6359",
+      "bytes": 23434601,
+      "etag": "\"0017d1bec4bb67ee88db9a6982c2b18c\"",
+      "seconds": 1463.196689,
+      "bitrate": 128000,
+      "timing_sha256": "310ec82782c08e11808a2b4e9fe70ac35dc8380fdb866617d2f8edf6da4e7b9c",
+      "timing_bytes": 15983,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.48412698412698413,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=236",
+      "verified_utc": "2026-10-26T17:05:45.349992+00:00"
+    },
+    "25": {
+      "sha256": "ded4278867814d5b1ca46c8b9b081e75811c59efb5d2b0ab745cde23226a2e55",
+      "bytes": 15513025,
+      "etag": "\"670f26d9f22943bb3a4652463837bf4b\"",
+      "seconds": 968.097938,
+      "bitrate": 128000,
+      "timing_sha256": "93246c3ecaf6b4961b36011b7295005c45b364c8aa0aac8ca4def19c7a4cac6f",
+      "timing_bytes": 19219,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9868421052631579,
+        "control": 0.40789473684210525,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=236",
+      "verified_utc": "2026-10-26T17:05:48.544084+00:00"
+    },
+    "26": {
+      "sha256": "7c9cf88ab45a36682c8749e036be1d23c219700f274633bdcab12a91620222ba",
+      "bytes": 22627108,
+      "etag": "\"ba729cc2c7c3729b67c0ef515658bf3a\"",
+      "seconds": 1412.728125,
+      "bitrate": 128000,
+      "timing_sha256": "d4aa52ba4a89172a1165ea5827ecdd0b1b1f12226e5ef3665ff2a97d50ca9638",
+      "timing_bytes": 54436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9911504424778761,
+        "control": 0.4446902654867257,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=236",
+      "verified_utc": "2026-10-26T17:05:55.699989+00:00"
+    },
+    "27": {
+      "sha256": "aa13355f8e4a9db51ac80d4e7d793d581b4477f0da45e8e996b493643561d9da",
+      "bytes": 20727062,
+      "etag": "\"55d469d7b814536d7921352d19f743aa\"",
+      "seconds": 1293.9755,
+      "bitrate": 128000,
+      "timing_sha256": "de4772dbbbeea2aae04396ae240739f5ea3817019d541687a68e0e022229707a",
+      "timing_bytes": 23279,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9891304347826086,
+        "control": 0.4320652173913043,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=236",
+      "verified_utc": "2026-10-26T17:06:02.120708+00:00"
+    },
+    "28": {
+      "sha256": "bc250b5ec281f4fa783161c29e5ec035e2c7641a7519e2bdd05afbb2ab4750ba",
+      "bytes": 23870533,
+      "etag": "\"d787f9eae6b4dfe2bd978928c6cda3f4\"",
+      "seconds": 1490.442438,
+      "bitrate": 128000,
+      "timing_sha256": "4f96aea6b0fd7884e99a77592c4e3fa2115058fc5b0e637aef337f340b404496",
+      "timing_bytes": 21973,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.47701149425287354,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=236",
+      "verified_utc": "2026-10-26T17:06:07.123889+00:00"
+    },
+    "29": {
+      "sha256": "aa4e17a4d5af01fd1cead60fc88b8f7f7f4665e0618c22fd957f344fc32aa63c",
+      "bytes": 17135544,
+      "etag": "\"0932e91f802a85ffe3a3323cdc4aaa7d\"",
+      "seconds": 1069.505256,
+      "bitrate": 128000,
+      "timing_sha256": "076b40f19ba2b3182e44e2fa5efce64591040a64a50a94a515163287659fcd1a",
+      "timing_bytes": 17091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9705882352941176,
+        "control": 0.43014705882352944,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=236",
+      "verified_utc": "2026-10-26T17:06:10.353376+00:00"
+    },
+    "30": {
+      "sha256": "fe3cd5c3602cfada0fa69f823db49c29bb322553c6a1a3a33b692bebd21ff2c0",
+      "bytes": 13613396,
+      "etag": "\"348f46feeb069c783ad87f68b0c157b1\"",
+      "seconds": 849.371378,
+      "bitrate": 128000,
+      "timing_sha256": "1123fe150087741f4e4f4c159d92eb04c5291972c51bf20b5b0c9ed0b849e75a",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.44491525423728817,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=236",
+      "verified_utc": "2026-10-26T17:06:13.084298+00:00"
+    },
+    "31": {
+      "sha256": "c7b7af6cf6463265d182fd06a8c859523811768482e8893e13edf4660a2e9998",
+      "bytes": 9410817,
+      "etag": "\"ca78aff9d9ea8a803d7b6d63e5689338\"",
+      "seconds": 586.710189,
+      "bitrate": 128000,
+      "timing_sha256": "5fe5cbdc9df899b120982e95c12f93a0fdb9f3a8d104129982980796a8cec67c",
+      "timing_bytes": 8477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.3712121212121212,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=236",
+      "verified_utc": "2026-10-26T17:06:15.335552+00:00"
+    },
+    "32": {
+      "sha256": "c6daae40001847bfe9676745d6a80662f4176814e1097e5eaeb3798c82a73a74",
+      "bytes": 6437457,
+      "etag": "\"238a932200a7ebf0ae3612451efa08df\"",
+      "seconds": 400.875067,
+      "bitrate": 128000,
+      "timing_sha256": "c235b56735d5dd31c3852440ccb940d40048b16ffdf4ee53c618161aaf6c15e6",
+      "timing_bytes": 7315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.4224137931034483,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=236",
+      "verified_utc": "2026-10-26T17:06:17.158774+00:00"
+    },
+    "33": {
+      "sha256": "f2385798a4a6c04c29c40a55b342d0f3f1dba39c4b24faa20cd72f33e6115f25",
+      "bytes": 22935144,
+      "etag": "\"86d909116bef22447d9b47f2da26e16f\"",
+      "seconds": 1431.980378,
+      "bitrate": 128000,
+      "timing_sha256": "192fac1c28a699d8b9cd0a39bcc3a4a316e631aaf9c2e41e749a9c6d3f577faf",
+      "timing_bytes": 18262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9861111111111112,
+        "control": 0.4236111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=236",
+      "verified_utc": "2026-10-26T17:06:21.053449+00:00"
+    },
+    "34": {
+      "sha256": "22ed757c5decf810a368814ed5261367558fef9352967a30200eda1f3ed8cf96",
+      "bytes": 13488841,
+      "etag": "\"f3ce85f516169d6b20d09e102080abe5\"",
+      "seconds": 841.586938,
+      "bitrate": 128000,
+      "timing_sha256": "e37f5eaa979cc9f457faa22f88771786cf7ace892c5e370272f1808e4e6885c3",
+      "timing_bytes": 13389,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.44339622641509435,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=236",
+      "verified_utc": "2026-10-26T17:06:24.125220+00:00"
+    },
+    "35": {
+      "sha256": "4a5539705cd76ef87446db1dfc94df2a3d7bf5efcfa757bdf521e8a2553f1122",
+      "bytes": 12441019,
+      "etag": "\"9a51e63b2b2f321d218478575fd18206\"",
+      "seconds": 776.097938,
+      "bitrate": 128000,
+      "timing_sha256": "1f991cb074b0135ed2a6333c6145704e458f4d65725a23e17628c9ebba409cf9",
+      "timing_bytes": 11076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.48863636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=236",
+      "verified_utc": "2026-10-26T17:06:28.638485+00:00"
+    },
+    "36": {
+      "sha256": "e318e8f05ebc090579e7bdc04ccd1baeb5970248015205be0017bdf18809f4ed",
+      "bytes": 12219079,
+      "etag": "\"cede5d7acd1654fcf09984691a7d739c\"",
+      "seconds": 762.226938,
+      "bitrate": 128000,
+      "timing_sha256": "fb8408740d64da4cd9676bba779f1437789510d201cd39907600a77025e940a2",
+      "timing_bytes": 20582,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9878048780487805,
+        "control": 0.44978922011442335,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=236",
+      "verified_utc": "2026-10-26T17:06:34.727570+00:00"
+    },
+    "37": {
+      "sha256": "49089c96a0602c86a0d3273861ae4a05dfbfaa5551ad4018a7d199fa727ab119",
+      "bytes": 17053204,
+      "etag": "\"dc1b63d479a285048e0b3a1c2dec06b8\"",
+      "seconds": 1064.359125,
+      "bitrate": 128000,
+      "timing_sha256": "f039bda3fd86d44b66c7cbef3f23da894d7cadb5f90cb5124e364452fa0ba422",
+      "timing_bytes": 42976,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 1.0,
+        "control": 0.4185082872928177,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=236",
+      "verified_utc": "2026-10-26T17:06:38.885210+00:00"
+    },
+    "38": {
+      "sha256": "81d1391df7a3cfe2e6ea171dd0ed4edc4eea1f43f3436abef929f04293bbed34",
+      "bytes": 13188742,
+      "etag": "\"6bb601310de3f746764b17c4ce9aac5a\"",
+      "seconds": 822.831,
+      "bitrate": 128000,
+      "timing_sha256": "2293ad5a581bedbe5c1ff4a72dcf91505dd1fc15859df59c45cc42438358c50f",
+      "timing_bytes": 21348,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9770114942528736,
+        "control": 0.45977011494252873,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=236",
+      "verified_utc": "2026-10-26T17:06:42.006655+00:00"
+    },
+    "39": {
+      "sha256": "1bfa18df624339b80628997b912186739d2a4bdfe1dfdaa7469d13ff2eda983c",
+      "bytes": 20440342,
+      "etag": "\"413292c7e969c419abaa2a674d46e167\"",
+      "seconds": 1276.0555,
+      "bitrate": 128000,
+      "timing_sha256": "e0505ac2f0bd58595aaf4d028fdcb71a2b0ef297eb81e61a912468853bc9e42f",
+      "timing_bytes": 18565,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.44256756756756754,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=236",
+      "verified_utc": "2026-10-26T17:06:45.613008+00:00"
+    },
+    "40": {
+      "sha256": "3cd8cbd2b60a85fc1b4e1664fe379062a0e2c8adf613af5b838c7d906cdeeb02",
+      "bytes": 21140421,
+      "etag": "\"352401eb7175d4068976c8e070815e8f\"",
+      "seconds": 1319.810567,
+      "bitrate": 128000,
+      "timing_sha256": "43f51277d23c4c0e99f14ef65072795c39eadfce11917ca0bb2389c6aabfde3b",
+      "timing_bytes": 21482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9880952380952381,
+        "control": 0.45119764773379234,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=236",
+      "verified_utc": "2026-10-26T17:06:49.677529+00:00"
+    },
+    "41": {
+      "sha256": "0c21747a4208b8f3b11a73e8349b5015ea9de33523617d50dc14dc2be50a21d2",
+      "bytes": 13356349,
+      "etag": "\"92ee266b43941ebc6e4221653414e6e9\"",
+      "seconds": 833.306067,
+      "bitrate": 128000,
+      "timing_sha256": "2cdb8ce21eae6072c01c47c330ababd7f9458723efedbf7e4553a47dbd49de81",
+      "timing_bytes": 13553,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.38896952104499277,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=236",
+      "verified_utc": "2026-10-26T17:06:52.317301+00:00"
+    },
+    "42": {
+      "sha256": "69feee51a9d61061340a3728ae90dce7a7ff0af12e585dfd48bd8d6e7959316c",
+      "bytes": 14014221,
+      "etag": "\"fb8db5a25ddb1ea3504ab54d4e41e10a\"",
+      "seconds": 874.422813,
+      "bitrate": 128000,
+      "timing_sha256": "42ebe65dae29ece99f5245b6f6423a957fd171fc98f4549abbb09a1bdfb830b7",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.36717571644042235,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=236",
+      "verified_utc": "2026-10-26T17:06:55.197664+00:00"
+    },
+    "43": {
+      "sha256": "63dc303bebaa21216c3fec8353696bae7b7babd9cb83b0666047ac2011214d5e",
+      "bytes": 14712213,
+      "etag": "\"795a8a3bd8d8df99656068aa4516dd7d\"",
+      "seconds": 918.047313,
+      "bitrate": 128000,
+      "timing_sha256": "3e43093bb5a7b5cd8afe462af6fcc31d577d3d2fabe9b3e00d3aee5d2e755eb5",
+      "timing_bytes": 22235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 1.0,
+        "control": 0.4473288923719958,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=236",
+      "verified_utc": "2026-10-26T17:06:58.021054+00:00"
+    },
+    "44": {
+      "sha256": "fa581041bd8bf9daef3aa4613f25386aa31f878bc782acd4b38a30acebb63ad3",
+      "bytes": 6560755,
+      "etag": "\"f045a4dd83fb96f43dad3165ab413439\"",
+      "seconds": 408.581189,
+      "bitrate": 128000,
+      "timing_sha256": "c0d0a56e0a5a769a49405e0b08f85a90444e07cbdbd5dd94d028088a35e3edde",
+      "timing_bytes": 14235,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9827586206896551,
+        "control": 0.4562159709618875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=236",
+      "verified_utc": "2026-10-26T17:06:59.738842+00:00"
+    },
+    "45": {
+      "sha256": "6f48ed0846bd6b83f0a1530a9a92d89882d377c26dfdc3aefae0b921c0370cab",
+      "bytes": 8404793,
+      "etag": "\"c0228fde4fa0e83c20cb568d00315b9e\"",
+      "seconds": 523.833438,
+      "bitrate": 128000,
+      "timing_sha256": "f487b6cc8b9e3b4eca545fdf26c033b21948c6917d7f32e6546f09004125f8cf",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9722222222222222,
+        "control": 0.44126984126984126,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=236",
+      "verified_utc": "2026-10-26T17:07:01.760496+00:00"
+    },
+    "46": {
+      "sha256": "2e4f59765f115eb6b6d3c48c14e18307920943c00a86dd0c2fc5f460a3da2c42",
+      "bytes": 10574837,
+      "etag": "\"a513b68f0ce96da379ac9e0fd7ea8817\"",
+      "seconds": 659.461189,
+      "bitrate": 128000,
+      "timing_sha256": "0ebdb1d1e24495043af277768d7e18d578f026e3338b4b8f861c31eacec81554",
+      "timing_bytes": 8682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.4904188948306596,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=236",
+      "verified_utc": "2026-10-26T17:07:03.983679+00:00"
+    },
+    "47": {
+      "sha256": "6b2a2ed6e9547bb4ae76b41a2729f2f119c4ae14d9e09626b92611183f2ea1c8",
+      "bytes": 9568803,
+      "etag": "\"26eec67c13aa1e1828a8c3a02c4314a0\"",
+      "seconds": 596.584438,
+      "bitrate": 128000,
+      "timing_sha256": "424ee8b37fea809039997e264e7174a09eb53cc9780d861370719d1f5feafa64",
+      "timing_bytes": 9530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.4256756756756757,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=236",
+      "verified_utc": "2026-10-26T17:07:06.103329+00:00"
+    },
+    "48": {
+      "sha256": "e45a3d4e54f3dde17899899bc16f6b87b94781353ca420ca8558f70173a9132a",
+      "bytes": 9193060,
+      "etag": "\"d52417d6131d97570fa4bbbb6f6f8800\"",
+      "seconds": 573.100378,
+      "bitrate": 128000,
+      "timing_sha256": "806c62a51bcd23a695c4aef736f205de58980f283f2248aa994e0920dd97c09d",
+      "timing_bytes": 7247,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.4642857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=236",
+      "verified_utc": "2026-10-26T17:07:08.220541+00:00"
+    },
+    "49": {
+      "sha256": "38c4e7f4666dc2f1095c3ae9d1095377284e745709a2168617a389bf6e0ebf07",
+      "bytes": 5887425,
+      "etag": "\"7132133a762ae1bb3e30bdd6e9078d27\"",
+      "seconds": 366.497938,
+      "bitrate": 128000,
+      "timing_sha256": "ae8f57d2a5bfba0e9ae1d099ec7cc7cfa0bb2df636692ebc2b766e3c33d826c0",
+      "timing_bytes": 4482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.47058823529411764,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=236",
+      "verified_utc": "2026-10-26T17:07:09.858766+00:00"
+    },
+    "50": {
+      "sha256": "260684841a9ea7c325a05dc00071906227768390d2963c6fb4623fa55b3d32d6",
+      "bytes": 6951537,
+      "etag": "\"bc303aa087d52027ad308b199153ff4d\"",
+      "seconds": 433.005689,
+      "bitrate": 128000,
+      "timing_sha256": "9ba44fcc38430ede35cad6e4351a675cf3ca5944667cb78026721299ca7d09c6",
+      "timing_bytes": 11004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.5227272727272727,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=236",
+      "verified_utc": "2026-10-26T17:07:11.630309+00:00"
+    },
+    "51": {
+      "sha256": "e4c202c0c5cad02c1bd6334507ecf9f42e9301df622fc06293dc34c6b2f5bf1f",
+      "bytes": 6075509,
+      "etag": "\"558ea063c69fe8e7add20e5dd05b7b6c\"",
+      "seconds": 378.253067,
+      "bitrate": 128000,
+      "timing_sha256": "593a24b954e0f2cda846b682c12ab9410b23719fa03932201b9a06f32a57d1d0",
+      "timing_bytes": 14166,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9491525423728814,
+        "control": 0.558545325909748,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=236",
+      "verified_utc": "2026-10-26T17:07:13.347175+00:00"
+    },
+    "52": {
+      "sha256": "aa3a3fb51f32068a0acbed2a90ae53685fec9819869191e41b9806a1991049cc",
+      "bytes": 5590670,
+      "etag": "\"bafe8d456420078ccad16aa29f569fa8\"",
+      "seconds": 347.951,
+      "bitrate": 128000,
+      "timing_sha256": "485becf6f024dca5952d2121446543e146fd01fec1617e08dad510ef8ea3e0cf",
+      "timing_bytes": 11765,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.5470966312056738,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=236",
+      "verified_utc": "2026-10-26T17:07:14.935374+00:00"
+    },
+    "53": {
+      "sha256": "b17c4ed0bd937fda245b2f9f07db0d88d435aa6ef360f663111c524eac4b9b75",
+      "bytes": 6209249,
+      "etag": "\"229fd41c098fddae3d9e71942dc15895\"",
+      "seconds": 386.612189,
+      "bitrate": 128000,
+      "timing_sha256": "df2e81c03a0183e70c82a62ff97e62393026fb757baadd07d8ebd65aa3a3dc6d",
+      "timing_bytes": 14469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.7868852459016393,
+        "control": 0.4174180327868853,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=236",
+      "verified_utc": "2026-10-26T17:07:16.614990+00:00"
+    },
+    "54": {
+      "sha256": "50cee62f048f555cae631c01602259c8bd0564457d179fef6ad070c164c77c05",
+      "bytes": 6360133,
+      "etag": "\"af7572173280c4832d2fd1687b1644cf\"",
+      "seconds": 396.042438,
+      "bitrate": 128000,
+      "timing_sha256": "3d317e61a7481721e7617edb5aa75505d686babed05edb673a83a8b06acdcb00",
+      "timing_bytes": 13131,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.5027952480782669,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=236",
+      "verified_utc": "2026-10-26T17:07:18.303920+00:00"
+    },
+    "55": {
+      "sha256": "2741622551e836953e458cc6e6b730318c3430fed8ffa0d629c39fb91f2e80d4",
+      "bytes": 8768416,
+      "etag": "\"c01e3fe00bcd0ac0e7a3aa9b35df8b17\"",
+      "seconds": 546.56,
+      "bitrate": 128000,
+      "timing_sha256": "c6281bda4059d4ccd51d959bc6f9dfd7f46ee65ce5dd1b6110ed4dfdf6bbdd12",
+      "timing_bytes": 18281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.48504784688995217,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=236",
+      "verified_utc": "2026-10-26T17:07:20.303567+00:00"
+    },
+    "56": {
+      "sha256": "69a2f7644e9e403c7ce24ef4c065123b80ed3f0726a778fb2eace225e43b4423",
+      "bytes": 8071680,
+      "etag": "\"9b4b44e3f6b225101ac3f2ae247fe804\"",
+      "seconds": 503.013878,
+      "bitrate": 128000,
+      "timing_sha256": "a670ea153de476f3c8f9c190d8e4c33d7167398fafa777c3f77eaaaed9a8505d",
+      "timing_bytes": 22463,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 1.0,
+        "control": 0.5701007838745801,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=236",
+      "verified_utc": "2026-10-26T17:07:22.239860+00:00"
+    },
+    "57": {
+      "sha256": "72db482059f5c2bf509c9c9a3db8d65aa86ba417f62fafbd8af6c2e8b2e04500",
+      "bytes": 9289193,
+      "etag": "\"35895f5edfa01a75642b42927ba2e5ed\"",
+      "seconds": 579.108567,
+      "bitrate": 128000,
+      "timing_sha256": "d4c606c81efd14910143c9a92d529580a96dff19a1ff224f68f5c96b7bc464f1",
+      "timing_bytes": 7261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.41964285714285715,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=236",
+      "verified_utc": "2026-10-26T17:07:24.394876+00:00"
+    },
+    "58": {
+      "sha256": "dd0755fff07d7fb8d880a85ca8a1b77e83818dd0702a3df92e5f2279670b9edc",
+      "bytes": 8026124,
+      "etag": "\"fc752697454cb9d71828301fe6ad1846\"",
+      "seconds": 500.1665,
+      "bitrate": 128000,
+      "timing_sha256": "c06796eae8506320f1e75eecaee067d90d075eb35f3b0628e4335e3169b65ef8",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.45238095238095233,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=236",
+      "verified_utc": "2026-10-26T17:07:26.309298+00:00"
+    },
+    "59": {
+      "sha256": "998682ac2294d6d69b9ce4eed8c489e2e206caee47b3755aeee1a70e485a7c42",
+      "bytes": 7885684,
+      "etag": "\"deb160c5e1f98f605e1292824b3e1c12\"",
+      "seconds": 491.389378,
+      "bitrate": 128000,
+      "timing_sha256": "933b5d079e7f3b6baebc8ae749a7f11e65ea7739066e9d4c8bea13b6b361b054",
+      "timing_bytes": 6004,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.4565217391304348,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=236",
+      "verified_utc": "2026-10-26T17:07:28.229133+00:00"
+    },
+    "60": {
+      "sha256": "aafdd5cf6cf884dba095e2b0843111a1230ee6f3ed482a71c643879942bf5f42",
+      "bytes": 5824315,
+      "etag": "\"1d595ee4850374d1d753d941ba798d44\"",
+      "seconds": 362.553438,
+      "bitrate": 128000,
+      "timing_sha256": "e1377e81d3ff5ea9e42759d5c2dbe0d62590f7a137c504a8925e029826e1dd6e",
+      "timing_bytes": 3181,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.5833333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=236",
+      "verified_utc": "2026-10-26T17:07:29.961609+00:00"
+    },
+    "61": {
+      "sha256": "5dd60dfbef536157a9a388907dc7943bafe7f93d5dd0170ca479b777bd174360",
+      "bytes": 3709852,
+      "etag": "\"4b664ae81c00cd6e835cd5f2ee2c9580\"",
+      "seconds": 230.4,
+      "bitrate": 128000,
+      "timing_sha256": "530d7ed01b0ca57858216684a0a4d0af4e682bc7031beaaf941a8912df351431",
+      "timing_bytes": 3450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.5961538461538461,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=236",
+      "verified_utc": "2026-10-26T17:07:31.337536+00:00"
+    },
+    "62": {
+      "sha256": "fc3e8423b9e5ee6c43d1df0fe63e6283c17fa5d627c8429a381870aec51ec4cb",
+      "bytes": 2966306,
+      "etag": "\"f44fa9aa10639dd1f1d78ab035717b30\"",
+      "seconds": 183.928125,
+      "bitrate": 128000,
+      "timing_sha256": "5a70c90838921f643d75d275cb5091128e1b0d1bb3ca91355d1206756ccad3b7",
+      "timing_bytes": 2725,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=236",
+      "verified_utc": "2026-10-26T17:07:32.702607+00:00"
+    },
+    "63": {
+      "sha256": "c246615f003dd09c02c86397403913b14bf8fea46fc3fb7a8460bbc465471a46",
+      "bytes": 3344147,
+      "etag": "\"141d240a65ba8cde899fe5774833a150\"",
+      "seconds": 207.542813,
+      "bitrate": 128000,
+      "timing_sha256": "8e2cab796581d0bfcbaf93daf0bb273228e0d3a7c6981ffabe6e3e85c5f19138",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=236",
+      "verified_utc": "2026-10-26T17:07:33.982182+00:00"
+    },
+    "64": {
+      "sha256": "4118966e2a810b71680e825645b7b6089168dcd70432bfdf42f6f62466a3a5c7",
+      "bytes": 4144953,
+      "etag": "\"864d62783062efcf23e8282b938e2f89\"",
+      "seconds": 257.593438,
+      "bitrate": 128000,
+      "timing_sha256": "e2f4ef6162ba771a507e346541a1d3b5f69526f5382b2751e4db7f03baeacded",
+      "timing_bytes": 4487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.4852941176470588,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=236",
+      "verified_utc": "2026-10-26T17:07:35.363018+00:00"
+    },
+    "65": {
+      "sha256": "62e39d592f75c026145adb8eb9e722fcd2e0a400df324fe5737ffd1eba236397",
+      "bytes": 4802819,
+      "etag": "\"4f239c4cff4422d862e90d7ece25d3b0\"",
+      "seconds": 298.710189,
+      "bitrate": 128000,
+      "timing_sha256": "238589074a0a956d5c0caee25cc2bdb2f02520e90fda4d732e69e4a0f98646b6",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.6590909090909091,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=236",
+      "verified_utc": "2026-10-26T17:07:36.881733+00:00"
+    },
+    "66": {
+      "sha256": "e112aecbb1ec6f438fd1409177a875c6d742db347640e33c0567e42beec72139",
+      "bytes": 4477231,
+      "etag": "\"ce26264e413565acbc7c9f58856a8e9e\"",
+      "seconds": 278.360813,
+      "bitrate": 128000,
+      "timing_sha256": "98db668a9e671797741e84776b2562984f94e96cc21c675c83f14c5124649ad1",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.6363636363636364,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=236",
+      "verified_utc": "2026-10-26T17:07:38.324907+00:00"
+    },
+    "67": {
+      "sha256": "0da8036ea40211344f73b6eb7534231930df7163bb4ba5b8c8dc82dae0769bbd",
+      "bytes": 5824309,
+      "etag": "\"9a5c026f2360197af9882cceafe5e835\"",
+      "seconds": 362.553438,
+      "bitrate": 128000,
+      "timing_sha256": "5f57a43024ca14adacb497fcc5da67965ebbaa89bc6bc61fdd8b50f7170d4660",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.5431034482758621,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=236",
+      "verified_utc": "2026-10-26T17:07:39.969450+00:00"
+    },
+    "68": {
+      "sha256": "9f2a434d2b5dc2260c7830e8965538b9bfae29a97abc30676cc2cd295838c87e",
+      "bytes": 5835176,
+      "etag": "\"b9a48050972bf30553fdc07ff7ae2aef\"",
+      "seconds": 363.232625,
+      "bitrate": 128000,
+      "timing_sha256": "326a1518e3847af21af6b7938853c7e8c75745e53c9186067a8a697a374727d4",
+      "timing_bytes": 12267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.6029411764705883,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=236",
+      "verified_utc": "2026-10-26T17:07:41.897040+00:00"
+    },
+    "69": {
+      "sha256": "a3ffb2d39292684fff7318b0b65e4d7503a585068661ea85e87e809532ff5f2c",
+      "bytes": 5810100,
+      "etag": "\"19bb3260a7c99fb4c714940b784a27fb\"",
+      "seconds": 361.665256,
+      "bitrate": 128000,
+      "timing_sha256": "ace3295e1fc3416eb21ce22dd3558e9b6a30e4d5f4787db43b9e04c7cfe4131a",
+      "timing_bytes": 12080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.5735294117647058,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=236",
+      "verified_utc": "2026-10-26T17:07:43.997815+00:00"
+    },
+    "70": {
+      "sha256": "f14e675616d3a1a7aa4eae1775aacbadacb910cf4a861641b08aa3a20c2ecace",
+      "bytes": 4324675,
+      "etag": "\"aa8da99f084e25149fc68cfca7fcbe4f\"",
+      "seconds": 268.826067,
+      "bitrate": 128000,
+      "timing_sha256": "38262dbeac0f026f659721f660cc924935274534df907554f4b1fced641291b7",
+      "timing_bytes": 10299,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9534883720930233,
+        "control": 0.4825581395348837,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=236",
+      "verified_utc": "2026-10-26T17:07:46.115866+00:00"
+    },
+    "71": {
+      "sha256": "c26f8560455a3a0bc64367e5320d5f9ac817708ef989e1eea0c35403e8d0ed01",
+      "bytes": 3958535,
+      "etag": "\"b38520720e8948e18f557c3497ce72bf\"",
+      "seconds": 245.942813,
+      "bitrate": 128000,
+      "timing_sha256": "20f095b41be5184f01bdf49047c3dce89686b8aef2d4d034b2c9df897b9a5f3e",
+      "timing_bytes": 6819,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.5648148148148148,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=236",
+      "verified_utc": "2026-10-26T17:07:47.499132+00:00"
+    },
+    "72": {
+      "sha256": "74a804bf5892ca8d509a2095400caf2980df9c6c14c8925f6d6447d9443a9576",
+      "bytes": 4994658,
+      "etag": "\"93bacfded29021fedecbffcea90e74d7\"",
+      "seconds": 310.700378,
+      "bitrate": 128000,
+      "timing_sha256": "480153b001ab0dfc6eff4e57a675b79848a9a303f12d577d9a0447db31c52327",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.42592592592592593,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=236",
+      "verified_utc": "2026-10-26T17:07:49.009305+00:00"
+    },
+    "73": {
+      "sha256": "9b6dcf8b057233ca81644f1f581cc4b25145f8e10701c42a8cf6ea6fa169895f",
+      "bytes": 3362113,
+      "etag": "\"0d79177306e3b40cfc0b713d74a8feb5\"",
+      "seconds": 208.666067,
+      "bitrate": 128000,
+      "timing_sha256": "bd5447cbb26c7b052f5d95fad0ef8d5bcf0460bc650a51be2782caca3b4c5f51",
+      "timing_bytes": 4754,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.6922514619883041,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=236",
+      "verified_utc": "2026-10-26T17:07:50.367681+00:00"
+    },
+    "74": {
+      "sha256": "d939dd3f8d3b90fb1568fb88ff3af0fdedd2bfc12c1789777a0de43d4237c700",
+      "bytes": 4475557,
+      "etag": "\"3398e56c1d0cb1c88daa27f7b9e7e0bc\"",
+      "seconds": 278.256313,
+      "bitrate": 128000,
+      "timing_sha256": "0328461c51a02fe036fed95ab65eb40ff770ae136ca2fffe047f67710c7e9de3",
+      "timing_bytes": 12715,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.6839622641509434,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=236",
+      "verified_utc": "2026-10-26T17:07:51.797646+00:00"
+    },
+    "75": {
+      "sha256": "322f8900380632b0ae14f712858a16dc6ab542c47d525a6b4b826881d26c22a3",
+      "bytes": 2867252,
+      "etag": "\"72a5174d9292511d350bd988ce3e1e8d\"",
+      "seconds": 177.737125,
+      "bitrate": 128000,
+      "timing_sha256": "143cdd9f9cdad4e83ad40d16e805c3d829e5ca13e73d3468328a1c60e1e8307a",
+      "timing_bytes": 9266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.6779689608636977,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=236",
+      "verified_utc": "2026-10-26T17:07:53.043431+00:00"
+    },
+    "76": {
+      "sha256": "b4022468d4a70aed17446655481ffd1e28f2e502c2a0de6e6d5c5d13ca629d26",
+      "bytes": 4576705,
+      "etag": "\"760488868bfe6a28b4266d23ba61c9f3\"",
+      "seconds": 284.577938,
+      "bitrate": 128000,
+      "timing_sha256": "cc2e44f0724f9816f14a380978eed15b9c793d9c1055afd32567f770d2795cb0",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.5166666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=236",
+      "verified_utc": "2026-10-26T17:07:54.555513+00:00"
+    },
+    "77": {
+      "sha256": "4cba89e4c93ea03aacff6bde0ad5dd2301655cc61de1f304f3d350143465d199",
+      "bytes": 3837755,
+      "etag": "\"260a015e4e4876e061a67ea54c21735b\"",
+      "seconds": 238.393438,
+      "bitrate": 128000,
+      "timing_sha256": "f07a2266276e304e2dc6e70cc6195ee80158d535c012f4abf7b7c24550994361",
+      "timing_bytes": 11560,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.9795918367346939,
+        "control": 0.668747286148502,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=236",
+      "verified_utc": "2026-10-26T17:07:56.017843+00:00"
+    },
+    "78": {
+      "sha256": "f5718f7bae5fe728a074c492312218b2a69b2a5e86137aed770b33112981877f",
+      "bytes": 3719053,
+      "etag": "\"e177fce71ff62e6ef316ec9e927a8091\"",
+      "seconds": 230.974689,
+      "bitrate": 128000,
+      "timing_sha256": "2545c624352e05faf6963fb0bfc25a86e920746ffcde96f97288bdd30a6bad07",
+      "timing_bytes": 9360,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.6923076923076923,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=236",
+      "verified_utc": "2026-10-26T17:07:57.427157+00:00"
+    },
+    "79": {
+      "sha256": "cde81ca34a68b6ec2eb1dc0ba3a4f763056f7c1aa49250f110b95d14e24637ce",
+      "bytes": 3624596,
+      "etag": "\"1ee98cefcf572ac6fc72d35bb2c9b75f\"",
+      "seconds": 225.071,
+      "bitrate": 128000,
+      "timing_sha256": "99d4368a9e74b6447c313daa357deb054ac33423a7411de730d3266f9875d913",
+      "timing_bytes": 10573,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.6039141414141413,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=236",
+      "verified_utc": "2026-10-26T17:07:58.704133+00:00"
+    },
+    "80": {
+      "sha256": "1f201124d8561382ae8019fd6884447dd0e64b792d19f111c022b879632a8a4b",
+      "bytes": 3149784,
+      "etag": "\"b347ae5f65a48143076a12f301827de5\"",
+      "seconds": 195.395878,
+      "bitrate": 128000,
+      "timing_sha256": "a4813b3f8751d7d92eae2f44a7ef1e2b89d851eb468ddf198baeae7cf6813b5b",
+      "timing_bytes": 9574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.5989329268292682,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=236",
+      "verified_utc": "2026-10-26T17:07:59.975089+00:00"
+    },
+    "81": {
+      "sha256": "d85d0e133f22857c950971a5a4fd7143c99bc2bc7274a1e87b1885f216bfecc2",
+      "bytes": 2223595,
+      "etag": "\"5c15143af70737e8d6238f3c107eaa0a\"",
+      "seconds": 137.508567,
+      "bitrate": 128000,
+      "timing_sha256": "e55fa37378f9e5648a727785cdf85cc89c260f4915c2955daa8a1e2284cf2a88",
+      "timing_bytes": 6657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6362433862433863,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=236",
+      "verified_utc": "2026-10-26T17:08:01.188770+00:00"
+    },
+    "82": {
+      "sha256": "52b5953df4b36510285110b2e78cd4bc296d00d0c905114a7a30caf696822048",
+      "bytes": 1678578,
+      "etag": "\"a84c214b8b1aaec8d25ae2302b7954d9\"",
+      "seconds": 103.444878,
+      "bitrate": 128000,
+      "timing_sha256": "4f37c0320b120a190afd821f4c814d5f02e5c86c8e71b0553c33156cd06a071b",
+      "timing_bytes": 4456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.4803921568627451,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=236",
+      "verified_utc": "2026-10-26T17:08:02.349126+00:00"
+    },
+    "83": {
+      "sha256": "0180f98b93d841cb1fcbe5d2b8900d0e795f9a04e8a7a50228e873865ef8c6b8",
+      "bytes": 3543094,
+      "etag": "\"80804313004b026bdbc2804304a9d299\"",
+      "seconds": 219.977125,
+      "bitrate": 128000,
+      "timing_sha256": "8a287c76074bef09154b81bd005fbb8668bf860580dc02c6ee40b7108995f539",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.4752100840336134,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=236",
+      "verified_utc": "2026-10-26T17:08:03.674850+00:00"
+    },
+    "84": {
+      "sha256": "249f6d9333626a9ec39ae9216ecf97bcd80fabb07219c47237290b33c5951264",
+      "bytes": 2016707,
+      "etag": "\"464df0e3e81daf4c0a501280459485ff\"",
+      "seconds": 124.577938,
+      "bitrate": 128000,
+      "timing_sha256": "b286bf8c213f27f659afe5f4fabb2f38f374215d0312522dc77693124ddca607",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.5797101449275363,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=236",
+      "verified_utc": "2026-10-26T17:08:04.862774+00:00"
+    },
+    "85": {
+      "sha256": "3b4a0e9ba503d967166119153ea5b096572df11bc91946e35ca759e2ab65cc51",
+      "bytes": 2373640,
+      "etag": "\"edacf10b2bdf6c5850f458f06e521896\"",
+      "seconds": 146.8865,
+      "bitrate": 128000,
+      "timing_sha256": "3780c96f81feba55788b6307082ab5ac0f7ab0d8ff9b6fb81e8f515cd62dc880",
+      "timing_bytes": 5171,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.45714285714285713,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=236",
+      "verified_utc": "2026-10-26T17:08:06.162014+00:00"
+    },
+    "86": {
+      "sha256": "f127376f9ffac0b868f9c241c2d0931e2c980f6030ed5a1e14848b15aa94d9fa",
+      "bytes": 1318293,
+      "etag": "\"3fcd1d829db6681ab262b32f50496188\"",
+      "seconds": 80.927313,
+      "bitrate": 128000,
+      "timing_sha256": "38bb293a73b28a6ab8075b914add2b0dfafb56694880edc09e6663a053352390",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.6041666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=236",
+      "verified_utc": "2026-10-26T17:08:07.284497+00:00"
+    },
+    "87": {
+      "sha256": "ce2ad0eda81dacdb0b78a3787040a9e5b19b789f244ff3891c96dc436206657a",
+      "bytes": 1470012,
+      "etag": "\"726b631f0773cfb0ec6a8f9aeab84fed\"",
+      "seconds": 90.409756,
+      "bitrate": 128000,
+      "timing_sha256": "c4e90dc66942d3a4af1f86f174356f8af482154c21f87e2019512e22984bb4cb",
+      "timing_bytes": 4228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.9444444444444444,
+        "control": 0.7295751633986928,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=236",
+      "verified_utc": "2026-10-26T17:08:08.424742+00:00"
+    },
+    "88": {
+      "sha256": "7d71b6bc15a1e33d1b90b8c3f30bea54a218740e4a8edb4ef9002bc4dcb1f569",
+      "bytes": 1874181,
+      "etag": "\"2107ed5bc1a61cfa17726eb7be94bb43\"",
+      "seconds": 115.670189,
+      "bitrate": 128000,
+      "timing_sha256": "8d2e95d854c5d0e9f45e3eb16b92b8ec4573b673b567918eee5b98285ffbb611",
+      "timing_bytes": 5946,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.585,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=236",
+      "verified_utc": "2026-10-26T17:08:09.599249+00:00"
+    },
+    "89": {
+      "sha256": "0b32b63dec71cba672aac9d6a3a6188ccf8ae4a9e348c7fadb09a6524955b697",
+      "bytes": 2836319,
+      "etag": "\"d57ce65014eb38812126e05d86fb92e5\"",
+      "seconds": 175.804067,
+      "bitrate": 128000,
+      "timing_sha256": "aa7e8558b9c070e9bee6e1e3595964c959caba2f7c9a2b0263419c7b02830342",
+      "timing_bytes": 7035,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.7335454296661194,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=236",
+      "verified_utc": "2026-10-26T17:08:10.944252+00:00"
+    },
+    "90": {
+      "sha256": "aa18cecf3bcdc892ac5f159fedd93baf6e01bd2e289cb692fda97f575e51954f",
+      "bytes": 1567395,
+      "etag": "\"f10fbe3b25d4652f9b7f8185235c6435\"",
+      "seconds": 96.496313,
+      "bitrate": 128000,
+      "timing_sha256": "a9d9c92f214652336d27fe467152cc2f2f4562a765a68cd0552a3093f383f571",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.5453216374269005,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=236",
+      "verified_utc": "2026-10-26T17:08:12.082113+00:00"
+    },
+    "91": {
+      "sha256": "985be9f985f86e0ce69ce0fc9625e9d73e3a37e3f30fb41d5216faf0e9e0eec2",
+      "bytes": 1215891,
+      "etag": "\"cd6432dddbf330d88056ff41f222a368\"",
+      "seconds": 74.527313,
+      "bitrate": 128000,
+      "timing_sha256": "7794e931d259a2bbdc3313582b01912fa140d886b7cac9943259bc942064a018",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.5521978021978022,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=236",
+      "verified_utc": "2026-10-26T17:08:13.148923+00:00"
+    },
+    "92": {
+      "sha256": "1270be4cef19c6d028d1a37008ef33e45ec1ea651f4d2a94e977641f2f4a8bf2",
+      "bytes": 1634686,
+      "etag": "\"00c8f7b625f53e1dda563a904abad6eb\"",
+      "seconds": 100.702,
+      "bitrate": 128000,
+      "timing_sha256": "71ebf2c9851a4e9fb3b1d57171290097c72ed5581a36584745347871a3acd803",
+      "timing_bytes": 4702,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.7,
+        "control": 0.6013157894736842,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=236",
+      "verified_utc": "2026-10-26T17:08:14.385813+00:00"
+    },
+    "93": {
+      "sha256": "9189acc3355634793286f27388dae405e5cd0c0c70372fb14685beb492c71da5",
+      "bytes": 911617,
+      "etag": "\"a69130753089edc3452c35141c851bcf\"",
+      "seconds": 55.510189,
+      "bitrate": 128000,
+      "timing_sha256": "6f7f2e049eec08204610349620a669e8af23a20bc86f1b1576eac32f087c25d3",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6111111111111112,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=236",
+      "verified_utc": "2026-10-26T17:08:15.401527+00:00"
+    },
+    "94": {
+      "sha256": "081ccd38616da9de73d11f7ff22e5c7250160753e28d0d45b7ff7d199333a286",
+      "bytes": 593968,
+      "etag": "\"871704ef86fa5535f7b00740dca17eee\"",
+      "seconds": 35.657125,
+      "bitrate": 128000,
+      "timing_sha256": "d551addecd92b52654534942ed3647c2c7932ab7335d735fd27d647889d43db6",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7261904761904762,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=236",
+      "verified_utc": "2026-10-26T17:08:16.355002+00:00"
+    },
+    "95": {
+      "sha256": "32f6070d3d76a3f394632d8c404304c8d5d409a37e9d4aa524a9f172622ef044",
+      "bytes": 885285,
+      "etag": "\"2541590db1a89d23d21ada87d2079942\"",
+      "seconds": 53.864438,
+      "bitrate": 128000,
+      "timing_sha256": "e109dfa16a82a7a494fec9d8c2004d453e7a44ccd5d00eb29317317b7947a43a",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6785714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=236",
+      "verified_utc": "2026-10-26T17:08:17.382275+00:00"
+    },
+    "96": {
+      "sha256": "0f30bbf8fe55ac2b8824a0e6d81adb161a83158698edf0e6b6011088ea977dd3",
+      "bytes": 1429468,
+      "etag": "\"30b527e6a7aa8c2e2f4f4036473b7a13\"",
+      "seconds": 87.875878,
+      "bitrate": 128000,
+      "timing_sha256": "5280ebce2d88f8b6172501f8fd90d1ca70ce8c3b01c96fa158b7c1a587919f22",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8333333333333334,
+        "control": 0.625,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=236",
+      "verified_utc": "2026-10-26T17:08:18.471276+00:00"
+    },
+    "97": {
+      "sha256": "9ee8e1db1291dce7483bb1ee6b84c289189df1bd331cf4710a0ea0cb43870b2f",
+      "bytes": 610268,
+      "etag": "\"be4a1972210b8a06ef4acab28606a133\"",
+      "seconds": 36.675878,
+      "bitrate": 128000,
+      "timing_sha256": "909289a1ac3a69909c3993bc6c414dfb2b146c768d27acea194fb827d5b7cab9",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.6041666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=236",
+      "verified_utc": "2026-10-26T17:08:19.417885+00:00"
+    },
+    "98": {
+      "sha256": "482e14ff7e4b8254f1f2f601e2117b60d9bf590fc0baeb68182f8409a57e3dde",
+      "bytes": 1721206,
+      "etag": "\"a1fd914f37e5971b1b23cb25fdcf00ee\"",
+      "seconds": 106.109378,
+      "bitrate": 128000,
+      "timing_sha256": "63d8e73ad345d3a2c8f3370db51f29467aefe86ec2a0bae1ed23acba28835737",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6428571428571428,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=236",
+      "verified_utc": "2026-10-26T17:08:20.562046+00:00"
+    },
+    "99": {
+      "sha256": "d5e09231985529ebdc6eb43a52641ab670ee843a1288bd2ab9d2b4901f9c365f",
+      "bytes": 807131,
+      "etag": "\"cda03e53ccf30f1c53a90029e23bc7d7\"",
+      "seconds": 48.979567,
+      "bitrate": 128000,
+      "timing_sha256": "7bd4a4332a2074a5b5f11e2286427606c7ae4fc0c10b8d276ed024fd643a9c47",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5595238095238095,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=236",
+      "verified_utc": "2026-10-26T17:08:21.528302+00:00"
+    },
+    "100": {
+      "sha256": "ea9c776d5065afaf128e60db3de30055da69fc1651d45529de2656491ac51c31",
+      "bytes": 935029,
+      "etag": "\"64d34a2f0ec89ee3e2dad9d1d8f16962\"",
+      "seconds": 56.973067,
+      "bitrate": 128000,
+      "timing_sha256": "1d28ca8f00000a56bdf996aca1ac0a949951948fc6c9e7190df4cabb6cb5d8fb",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.825,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=236",
+      "verified_utc": "2026-10-26T17:08:22.534961+00:00"
+    },
+    "101": {
+      "sha256": "1af2ede9bf5db75166c305789ad6a4c9b000ea68202ccc0b8ce39f503456f5d1",
+      "bytes": 790831,
+      "etag": "\"f5838fcb531005491cd3824fb070cdfe\"",
+      "seconds": 47.960813,
+      "bitrate": 128000,
+      "timing_sha256": "8c394ed8a5368a3b7223375f4c6e406df397ca21a439fb53d88bfaede9f20ae0",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8298611111111112,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=236",
+      "verified_utc": "2026-10-26T17:08:23.507585+00:00"
+    },
+    "102": {
+      "sha256": "b8e24c928d86bff797ce90f1f4f6f829c419855fea341be69f7f7950d47d6d53",
+      "bytes": 728137,
+      "etag": "\"8e9cd5ca2511c700c35bb5a604bea340\"",
+      "seconds": 44.042438,
+      "bitrate": 128000,
+      "timing_sha256": "658971f1b91862bafb8588ef065aef236a01a027c58a0b54b05241859773a723",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5654761904761905,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=236",
+      "verified_utc": "2026-10-26T17:08:24.517588+00:00"
+    },
+    "103": {
+      "sha256": "580de45f3ea2f9d5d32499b04c155136e0083537b06c7bb3c4059d4f361c27a0",
+      "bytes": 367016,
+      "etag": "\"6c5617dd3bf77c4de7a5e6d07444bf04\"",
+      "seconds": 21.472625,
+      "bitrate": 128000,
+      "timing_sha256": "7ef4cef05aa4befe4aefe06894671e55da5804a0b25cde07dd149c4996cc2791",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=236",
+      "verified_utc": "2026-10-26T17:08:25.739260+00:00"
+    },
+    "104": {
+      "sha256": "e4b798b99ef6424c2a1c828c8236ebdbdeb9510df3e90d28230465d5bd6157c9",
+      "bytes": 706819,
+      "etag": "\"66891e4895912090b24758d40b2cd613\"",
+      "seconds": 42.710189,
+      "bitrate": 128000,
+      "timing_sha256": "3998040a3c7618039f70cc60176320b0769ebb6ef02741b882fc25817dfbd4c2",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.625,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=236",
+      "verified_utc": "2026-10-26T17:08:26.773468+00:00"
+    },
+    "105": {
+      "sha256": "7dfe06a0d57ada8ab58b84177d01be532f61da9b501f5452efc7dd886312c3a5",
+      "bytes": 621971,
+      "etag": "\"bd14659a063f16fd809630f4cde2b7a8\"",
+      "seconds": 37.407313,
+      "bitrate": 128000,
+      "timing_sha256": "79f7cd7506e1f3e3085e42bd542bed14f32b305bbf752eeed1710ea9d6536552",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=236",
+      "verified_utc": "2026-10-26T17:08:27.756689+00:00"
+    },
+    "106": {
+      "sha256": "9469b18e1c6d54b7d3c46ad4cff29de3869f073ddb1385bb7d69e8f2ebdd858e",
+      "bytes": 532944,
+      "etag": "\"014d6edc500f04776a1a890eb4df619e\"",
+      "seconds": 31.843256,
+      "bitrate": 128000,
+      "timing_sha256": "1378aaca62d8d8c5ace4eb9104169b4ab2cb3cd3be4fca6f36e9dbe8156d4097",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=236",
+      "verified_utc": "2026-10-26T17:08:28.739677+00:00"
+    },
+    "107": {
+      "sha256": "103d54def570a629f3fe1c247832a8d91dd87aea84bdf2475d34d780e4764f66",
+      "bytes": 730227,
+      "etag": "\"fc31f4c3db615fa8a649374da2593387\"",
+      "seconds": 44.173067,
+      "bitrate": 128000,
+      "timing_sha256": "63b54862fa90b567ccdf95cf2075cb3407e7dbf85a861f4dd63634ed9972e0c7",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.7,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=236",
+      "verified_utc": "2026-10-26T17:08:29.812214+00:00"
+    },
+    "108": {
+      "sha256": "765307e53891840d07e90b80b1f59d4067f6152f7a9fb0e4eec7ae047eadea44",
+      "bytes": 318535,
+      "etag": "\"0f387944fc87af37767c7e1f28ecf5e3\"",
+      "seconds": 18.442438,
+      "bitrate": 128000,
+      "timing_sha256": "70e173c7abd946119e3c9f8e115ddcf33b7d61243b266295147474dbf2ca3b00",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=236",
+      "verified_utc": "2026-10-26T17:08:30.801824+00:00"
+    },
+    "109": {
+      "sha256": "58c18d03c2249bbc3455571f4bb73502847d3658d4deaba828054ac226b2cb7d",
+      "bytes": 549668,
+      "etag": "\"de3b26e47dc604b00d2071a81e4ee441\"",
+      "seconds": 32.888125,
+      "bitrate": 128000,
+      "timing_sha256": "c9306a0e101d09e8a52d154779867ec156fb95dbaeba95c273bd85951f5027ad",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.55,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=236",
+      "verified_utc": "2026-10-26T17:08:31.760788+00:00"
+    },
+    "110": {
+      "sha256": "d78ffc521251b85b026921fcdf1c37316a8cc951679e64c6ce48c9ea03ed4e29",
+      "bytes": 488224,
+      "etag": "\"a07fd7c652fac4b78ec0dc6dec17387c\"",
+      "seconds": 29.048125,
+      "bitrate": 128000,
+      "timing_sha256": "0ee18a8642ddbf0f0e9847fc2d73d1751a73f1c14d035de2f0175b7b25d01f5f",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=236",
+      "verified_utc": "2026-10-26T17:08:32.783288+00:00"
+    },
+    "111": {
+      "sha256": "23302dff0093134ca167aeb6a085aa16502dbe1f6b9142bedcbfd3a8eee61ef3",
+      "bytes": 554680,
+      "etag": "\"a037ac3c105418fe969541e142fa3dc7\"",
+      "seconds": 33.201625,
+      "bitrate": 128000,
+      "timing_sha256": "7bc7893007f5a9ed40d4b662523093515a9cc85cf49b7bb1e106d36ec693cd76",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.5625,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=236",
+      "verified_utc": "2026-10-26T17:08:33.940181+00:00"
+    },
+    "112": {
+      "sha256": "bf177a787d21179d6fff619e873c4782c74ac9db78818cbeffb294fd6a64bb75",
+      "bytes": 327732,
+      "etag": "\"f1f2354e4750c18bbec5b2c41dd2f666\"",
+      "seconds": 19.017125,
+      "bitrate": 128000,
+      "timing_sha256": "e9eca0a89e79a4e0b41d4430e5e6c21aadcf93eda81fee1282cb2b643713921a",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.7083333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=236",
+      "verified_utc": "2026-10-26T17:08:34.892916+00:00"
+    },
+    "113": {
+      "sha256": "2b8483505d0a6da50abed1e67ce302379e526aaea14d24da92f50740396126ca",
+      "bytes": 458967,
+      "etag": "\"13f7437ec101df3c96aabbf63f6d0e12\"",
+      "seconds": 27.219567,
+      "bitrate": 128000,
+      "timing_sha256": "b1dbdac7274c3ce377cfc8c214484f11c63a047625e5fd871c5fc7bae5f1830c",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.6041666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=236",
+      "verified_utc": "2026-10-26T17:08:35.846830+00:00"
+    },
+    "114": {
+      "sha256": "8b1f800ca230568bbb641ad2f3f04ab0463df4b22a28728a98b8307204bc6773",
+      "bytes": 724371,
+      "etag": "\"7d1353c2524c0292903ea250f6dc2283\"",
+      "seconds": 43.807313,
+      "bitrate": 128000,
+      "timing_sha256": "81a13332008dfd568270419c91cd2671edd3078e086a74b3a3e34b720f01e1c0",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.4,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=236",
+      "verified_utc": "2026-10-26T17:08:36.847820+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

@@ -1,0 +1,160 @@
+package com.example.quran.entries
+
+import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import com.example.quran.core.app.AppState
+import com.example.quran.core.design.components.loading.QuranTextPage
+import com.example.quran.navigation.Reader
+import com.example.quran.navigation.RecitersPage
+import com.example.quran.navigation.SettingsPage
+import com.example.quran.navigation.SurahFactsPage
+import com.example.quran.navigation.SurahList
+import com.example.quran.navigation.Welcome
+import com.example.quran.core.audio.PlayerState
+import com.example.quran.core.audio.juzSpanOf
+import com.example.quran.core.audio.pageSpanOf
+import com.example.quran.core.settings.withChosenTranslation
+import com.example.quran.feature.reader.ReaderAudio
+import com.example.quran.feature.reader.ReaderDevice
+import com.example.quran.feature.reader.ReaderPersonal
+import com.example.quran.feature.reader.ReaderScreen
+import com.example.quran.feature.settings.reading.ReadingSheet
+import com.example.quran.feature.surahfacts.SurahFactsScreen
+import com.example.quran.feature.surahlist.search.SearchControl
+import com.example.quran.feature.surahlist.search.match.SearchSource
+import com.example.quran.feature.surahlist.SurahListScreen
+import com.example.quran.feature.surahsheet.SurahDoor
+import com.example.quran.feature.surahsheet.SurahSheet
+import com.example.quran.feature.welcome.WelcomeScreen
+
+/** The Quran: the list of surahs and its search, the facts of a surah, the first-run page and the reader, with what the reader needs from the other features (the player, the quick sheet, the personal data) handed in here. */
+internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>) {
+    entry<SurahList> {
+        with(wiring.value) {
+            SurahListScreen(
+                metadata = state.metadata,
+                text = state.text,
+                continueFrom = position,
+                recentPlaces = recentPlaces,
+                onClearRecentPlaces = actions.clearRecentPlaces,
+                search = SearchControl(
+                    source = searchSourceOf(state),
+                    translations = actions.searchTranslations,
+                    onOpenTranslation = { hit ->
+                        actions.changeSettings { it.withChosenTranslation(hit.source.id) }
+                        open(Reader(hit.ref.surah, hit.ref.ayah))
+                    },
+                    recent = state.recentSearches,
+                    onSearched = actions.rememberSearch,
+                    onClearRecent = actions.clearRecentSearches,
+                ),
+                onOpen = { surah, ayah -> open(Reader(surah, ayah)) },
+                onBack = { back() },
+                onOpenFacts = { open(SurahFactsPage(it)) },
+                // The play buttons of the rows: what plays shows on its row, see ListenFromLists.kt.
+                onListen = { browseBy, index -> listenFromList(player, playerState, state.settings.reciter, state.metadata, browseBy, index) },
+                audioOf = { browseBy, index -> rowAudio(playerState, browseBy, index) },
+            )
+        }
+    }
+    entry<SurahFactsPage> { route ->
+        with(wiring.value) {
+            // The words of a surah are counted from the text, so the page waits for it.
+            QuranTextPage(state.text, state.metadata.surah(route.surah).transliteratedName, onBack = { back() }) { quran ->
+                SurahFactsScreen(quran, route.surah, onBack = { back() })
+            }
+        }
+    }
+    entry<Welcome> {
+        with(wiring.value) {
+            WelcomeScreen(
+                text = state.text,
+                settings = state.settings,
+                translations = state.translationChoices,
+                onChange = actions.changeSettings,
+                onOpenReciters = { open(RecitersPage) },
+                onShown = actions.markWelcomed,
+                // "Start reading" does what it says: the Quran opens at its first ayah with the home under it. "Skip" goes to the home.
+                onStart = { replaceTop(Reader(surah = 1, ayah = 1)) },
+                onSkip = { back() },
+            )
+        }
+    }
+    entry<Reader> { route ->
+        with(wiring.value) {
+            // The word recited now changes several times a second; only the ayah that plays reads it (ReaderAudio.word).
+            val litWord = player.word.collectAsState()
+            // The reader is drawn from the text: until it is here the page keeps the surah's name and the way back, and opens by itself when the text arrives.
+            QuranTextPage(state.text, state.metadata.surah(route.surah).transliteratedName, onBack = { back() }) { quran ->
+                ReaderScreen(
+                    state = state,
+                    quran = quran,
+                    surah = route.surah,
+                    startAyah = route.ayah,
+                    lastStartAyah = route.lastAyah,
+                    onBack = { back() },
+                    onPositionChange = actions.savePosition,
+                    onZoomText = actions::zoomText,
+                    onOpenFacts = { open(SurahFactsPage(it)) },
+                    device = ReaderDevice(platform.shareText, platform.shareImage, platform.keepScreenOn),
+                    loadTranslation = actions.loadTranslation,
+                    // The reader follows the player into the next surah by itself (R12), so the app only says what the player holds.
+                    audio = ReaderAudio(
+                        held = (playerState as? PlayerState.Playing)?.ayah,
+                        following = (playerState as? PlayerState.Playing)?.following == true,
+                        isPlaying = (playerState as? PlayerState.Playing)?.isPlaying == true,
+                        onPlayFrom = { place ->
+                            val surah = state.metadata.surah(place.surah)
+                            player.playFrom(state.settings.reciter, place.surah, surah.transliteratedName, place.ayah, surah.ayahCount)
+                        },
+                        startsAtAyah = state.settings.reciter::startsAtAyah,
+                        onChooseReciter = { open(RecitersPage) },
+                        onPlayRange = { first, last ->
+                            val surah = state.metadata.surah(first.surah)
+                            player.playRange(state.settings.reciter, first.surah, surah.transliteratedName, first.ayah, last.ayah, surah.ayahCount)
+                        },
+                        onPlayPage = { place -> player.playSpan(state.settings.reciter, state.metadata.pageSpanOf(place)) },
+                        onPlayJuz = { place -> player.playSpan(state.settings.reciter, state.metadata.juzSpanOf(place)) },
+                        onGoToAyah = player::goToAyah,
+                        onToggle = player::toggle,
+                        onShowHeld = {
+                            val held = checkNotNull((playerState as? PlayerState.Playing)?.ayah) { "The way to the playing ayah was asked for with nothing playing" }
+                            replaceTop(Reader(held.surah, held.ayah))
+                        },
+                        word = { litWord.value },
+                    ),
+                    personal = ReaderPersonal(
+                        personal.highlights, actions.setHighlight, personal.notes, actions.addNote, actions.editNote, actions.deleteNote, personal.collections, actions.addCollection, actions.addToCollection, actions.removeFromCollection,
+                        favorites = state.favorites, onToggleFavorite = actions.toggleFavorite, onSavePassage = actions.savePassage,
+                    ),
+                    // The quick sheet belongs to the settings feature, features do not import each other, so it is handed in here.
+                    sheet = { onClose -> ReadingSheet(state.settings, state.translationChoices, actions.changeSettings, onOpenSettings = { onClose(); open(SettingsPage) }, onClose = onClose) },
+                    // "Go to a surah" from the name on the top bar: it opens a surah to read and plays nothing. The reader gives way to the new one, so Back does not walk back through every surah.
+                    surahSheet = { current, onClose ->
+                        SurahSheet(
+                            metadata = state.metadata,
+                            current = current,
+                            door = SurahDoor.Reader,
+                            onChoose = { chosen ->
+                                onClose()
+                                replaceTop(Reader(chosen.number, 1))
+                            },
+                            onAllSurahs = {
+                                onClose()
+                                showAllSurahs()
+                            },
+                        )
+                    },
+                )
+            }
+        }
+    }
+}
+
+// Installed sources are searchable independently of which translation the reader has chosen to display.
+private fun searchSourceOf(state: AppState.Ready): SearchSource {
+    return if (state.translationChoices.isEmpty()) SearchSource.NoneInstalled
+    else SearchSource.Ready(state.translationChoices, state.translation?.plain)
+}

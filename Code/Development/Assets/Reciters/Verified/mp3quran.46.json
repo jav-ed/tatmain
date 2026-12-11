@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 46,
+    "id": "mp3quran.46",
+    "name": "Slaah Bukhatir",
+    "moshaf_id": 46,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/",
+    "timing_id": 46,
+    "folder": "mp3quran-46"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "3792da2f9c47284efd332f6dd3a4c590f14c783c064cab85ccf28fcc94e6c1b0",
+      "bytes": 838984,
+      "etag": "\"00d5352e358d4d1887402e4d522dcf0b\"",
+      "seconds": 52.009756,
+      "bitrate": 128000,
+      "timing_sha256": "bcaa5fa47b5f9f1a7f2365ca749752d7820474510d385d9159483be6b0622e99",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.44166666666666665,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=46",
+      "verified_utc": "2026-10-26T23:00:31.939488+00:00"
+    },
+    "2": {
+      "sha256": "b2b1213b97d3e5b2425939d074bce92db3154a705a6fab4526d2355b32fc0e70",
+      "bytes": 109142897,
+      "etag": "\"4f85c710bf3ab050ae51379e39587601\"",
+      "seconds": 6819.96,
+      "bitrate": 128000,
+      "timing_sha256": "af7f730d6b97f3a15bddc9979df438357f9e26fea9fc74a1711037a87c839cb0",
+      "timing_bytes": 72051,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.9929824561403509,
+        "control": 0.40438596491228074,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=46",
+      "verified_utc": "2026-10-26T23:00:56.475821+00:00"
+    },
+    "3": {
+      "sha256": "dcf863e7fee9b672d725d2ac3114f4610de7a15bffd15034e0465ae97e79a273",
+      "bytes": 62311165,
+      "etag": "\"10b408a8958ab5648004a745fccad1fe\"",
+      "seconds": 3894.021189,
+      "bitrate": 128000,
+      "timing_sha256": "73e13f03265bfdcfa8f83eb53a71bb8ffef1a7f8b9ff6959b0911f3e9cd7ff92",
+      "timing_bytes": 50212,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.9949748743718593,
+        "control": 0.385678391959799,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=46",
+      "verified_utc": "2026-10-26T23:01:10.281766+00:00"
+    },
+    "4": {
+      "sha256": "303608cbede3f968d27134a9fc507184aef54f08c697974a77b9684bdf196c85",
+      "bytes": 64572742,
+      "etag": "\"4a873c8e43ffae1fbace3078d2760c77\"",
+      "seconds": 4035.369756,
+      "bitrate": 128000,
+      "timing_sha256": "b7d0cf02a94d95593d6e09d38d4242b5a5e558037f74b0f4b4830d9fd10861e4",
+      "timing_bytes": 44337,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.9885714285714285,
+        "control": 0.5585714285714286,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=46",
+      "verified_utc": "2026-10-26T23:01:24.195334+00:00"
+    },
+    "5": {
+      "sha256": "0e9b767436a3d46eb79a8bf3571e4a75d66c5eeedd8e9c7cc21db5c80c6ddab3",
+      "bytes": 47311448,
+      "etag": "\"7f445d8ed160b7763c8ad6d1e8d9c651\"",
+      "seconds": 2956.538756,
+      "bitrate": 128000,
+      "timing_sha256": "829fc6aa42467a79872a2bc02b718b3a09be89ee5781c324ac64ffaa39d1e646",
+      "timing_bytes": 30267,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.4894957983193277,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=46",
+      "verified_utc": "2026-10-26T23:01:35.292290+00:00"
+    },
+    "6": {
+      "sha256": "0475588c5698d6c1f187135f5ef9ad21636dbc446b79d8c7246436f19e8828b1",
+      "bytes": 50234235,
+      "etag": "\"1ff2d947129a9d9e41e01d9131bea322\"",
+      "seconds": 3139.213067,
+      "bitrate": 128000,
+      "timing_sha256": "f986dd6e996c1796e603a6e15f7dec22e11d404517f745e85160a1bccdeea035",
+      "timing_bytes": 41476,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.975609756097561,
+        "control": 0.475609756097561,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=46",
+      "verified_utc": "2026-10-26T23:01:46.686828+00:00"
+    },
+    "7": {
+      "sha256": "4c05a8f0cf222b2b7038208c5ad7ae1f504c27b69a9aa576fd5a4f6b25a45f0b",
+      "bytes": 60403181,
+      "etag": "\"efae5fb59c081758d42299975344d9aa\"",
+      "seconds": 3774.772189,
+      "bitrate": 128000,
+      "timing_sha256": "f8215a78684ffa7a9f6ec4b36274dcd0ac0a25b316ebae85ca487b104f115311",
+      "timing_bytes": 51405,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9707317073170731,
+        "control": 0.39390243902439026,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=46",
+      "verified_utc": "2026-10-26T23:01:58.870228+00:00"
+    },
+    "8": {
+      "sha256": "84a1505e18f26b4c9a581903cc14bb36b825075bc95241daf9d8dff6651eb633",
+      "bytes": 22076742,
+      "etag": "\"4942210df95e0e2aee7ee746da2570ee\"",
+      "seconds": 1379.369756,
+      "bitrate": 128000,
+      "timing_sha256": "c55c321e3cb0a203822691cc7d14eea65929fdffabfe809ba3a31fc3098b6c9f",
+      "timing_bytes": 19028,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9864864864864865,
+        "control": 0.4189189189189189,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=46",
+      "verified_utc": "2026-10-26T23:02:03.653994+00:00"
+    },
+    "9": {
+      "sha256": "92da4ac4c3373bd4212742c380bdc746cfe8fda0e0cc149bc3aec750ccdf3812",
+      "bytes": 42568864,
+      "etag": "\"99e1c8b2571a6a58c274cf3c0985049d\"",
+      "seconds": 2660.127313,
+      "bitrate": 128000,
+      "timing_sha256": "2133ca81e27e605ca09803afe106a7030076511ed92f5767a2acff4b831c404b",
+      "timing_bytes": 32540,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.9921875,
+        "control": 0.3984375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=46",
+      "verified_utc": "2026-10-26T23:02:12.191085+00:00"
+    },
+    "10": {
+      "sha256": "ad76fd8dafbdd6f3b8d8cf037586d1a4caffff108e06199f6b1d824817edea21",
+      "bytes": 29568658,
+      "etag": "\"9a0c13e20914cae052a01ceeaa57f5b7\"",
+      "seconds": 1847.614689,
+      "bitrate": 128000,
+      "timing_sha256": "e8d92f890db53dbdd8a7148ebd512eeced6ddde6c0dc0c417f8c279a4dc3baba",
+      "timing_bytes": 27232,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9814814814814815,
+        "control": 0.36342592592592593,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=46",
+      "verified_utc": "2026-10-26T23:02:18.412624+00:00"
+    },
+    "11": {
+      "sha256": "88d6e5043551f7648cb197883020075d676af189ac362bdff876630fb6bcd06b",
+      "bytes": 32900627,
+      "etag": "\"f74f12e6f2d0186b661bbcfd41b7392c\"",
+      "seconds": 2055.862813,
+      "bitrate": 128000,
+      "timing_sha256": "3c5b48b8f778c736f089cce7d6b2387f2a10bb57d72ce1f688fa9f91e980e193",
+      "timing_bytes": 30682,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.9918032786885246,
+        "control": 0.39344262295081966,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=46",
+      "verified_utc": "2026-10-26T23:02:24.829547+00:00"
+    },
+    "12": {
+      "sha256": "d8392c40de37aa48efa00828818e369cf25e898faef66711c048bfcf16c1128e",
+      "bytes": 29480468,
+      "etag": "\"8c0eded678acec1c7b77fad14a0c40ad\"",
+      "seconds": 1842.102813,
+      "bitrate": 128000,
+      "timing_sha256": "9ca4cdf772a4894185b54c14f351e129c7140e9eb5bff0f38645c05edcb63dcd",
+      "timing_bytes": 27758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.4,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=46",
+      "verified_utc": "2026-10-26T23:02:30.884287+00:00"
+    },
+    "13": {
+      "sha256": "688cacbe37f94bd49eae9f657206ded0e027258e6127c7c71b7dfbbdb4f742ec",
+      "bytes": 14381277,
+      "etag": "\"9576d9c303c94a205262e147ff127cff\"",
+      "seconds": 898.403256,
+      "bitrate": 128000,
+      "timing_sha256": "17351a1674a0e396376a09f37aa72fb72380f12c7ae0e8e02bfdca790f6434bd",
+      "timing_bytes": 10731,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.4464285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=46",
+      "verified_utc": "2026-10-26T23:02:35.095154+00:00"
+    },
+    "14": {
+      "sha256": "c77c014fc6ac29222e8d0bbe8e51dab5d97ae9a4a7127e11b47a23663280b6c1",
+      "bytes": 15720000,
+      "etag": "\"b66c704b7e7de9227bcb017e8801e10d\"",
+      "seconds": 982.073438,
+      "bitrate": 128000,
+      "timing_sha256": "e07338ee4603bb319270016f8ac1e54d0d727038b4f1969728cc52df5b38c831",
+      "timing_bytes": 13137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9411764705882353,
+        "control": 0.4411764705882353,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=46",
+      "verified_utc": "2026-10-26T23:02:38.632577+00:00"
+    },
+    "15": {
+      "sha256": "378c2d6ea50de98646afe16fc61fb47d3d993c97bf6c495454f48e534d6bea69",
+      "bytes": 12202874,
+      "etag": "\"9e55f8740689052af807de4d70ea0a35\"",
+      "seconds": 762.253067,
+      "bitrate": 128000,
+      "timing_sha256": "167df516ff2a5d894a977c28a4e2db603da5211d564373bb6cdf0cd275408e53",
+      "timing_bytes": 23995,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9285714285714286,
+        "control": 0.4300441826215022,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=46",
+      "verified_utc": "2026-10-26T23:02:41.780246+00:00"
+    },
+    "16": {
+      "sha256": "3b63f375a3966989fd6c1689341e01c291771a4f4f3a01faf5de4406f5315b15",
+      "bytes": 31172369,
+      "etag": "\"4d3f7481fa062b25abb1873e11ee2475\"",
+      "seconds": 1947.8465,
+      "bitrate": 128000,
+      "timing_sha256": "b2bb89f11ed2019f9d55ed74525ab4e257fc6204fecb7a85caf8a5b4ef46f616",
+      "timing_bytes": 31825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.984251968503937,
+        "control": 0.43503937007874016,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=46",
+      "verified_utc": "2026-10-26T23:02:48.359863+00:00"
+    },
+    "17": {
+      "sha256": "a4a72fcb09c4e7a0e26e3dfa0e39a8b5adfd89324da055c7a352caefaf8a9784",
+      "bytes": 25320940,
+      "etag": "\"e4f03c1be053600df64517b2762bb46d\"",
+      "seconds": 1582.132189,
+      "bitrate": 128000,
+      "timing_sha256": "0ba856ffeaddf09131195ca4d2acc1d0ff14362459dd7d072caa30a7475eacf7",
+      "timing_bytes": 27940,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.990909090909091,
+        "control": 0.425,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=46",
+      "verified_utc": "2026-10-26T23:02:54.446517+00:00"
+    },
+    "18": {
+      "sha256": "acc19578fa1d7062e469d960d7767027c133ff487857f42e94a62add32032d87",
+      "bytes": 24925969,
+      "etag": "\"7f912ca56ea2bff6765275a0c7a23351\"",
+      "seconds": 1557.4465,
+      "bitrate": 128000,
+      "timing_sha256": "8ca2efa0b277517c214a3f45313a96ba4fe41eea8f5f6b4ccfa8891843ca5930",
+      "timing_bytes": 27516,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.9724770642201835,
+        "control": 0.40825688073394495,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=46",
+      "verified_utc": "2026-10-26T23:02:59.542977+00:00"
+    },
+    "19": {
+      "sha256": "1ba768afc002660967f6b46baaf6818b815372bd0f45321abb31e4a0efe45e09",
+      "bytes": 15673606,
+      "etag": "\"c05943e0b8e470af8426a0a248335458\"",
+      "seconds": 979.173878,
+      "bitrate": 128000,
+      "timing_sha256": "b310e3e7612ab0c270277eddee59ba21736b49d1a7a22bdcf4ba2f5d2cfdc8ed",
+      "timing_bytes": 24395,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9278350515463918,
+        "control": 0.36855670103092786,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=46",
+      "verified_utc": "2026-10-26T23:03:02.480371+00:00"
+    },
+    "20": {
+      "sha256": "45c0d35c8358c98367028391c5cdadb7c90f52276ad67e0a8b432a7d3f227a20",
+      "bytes": 20581700,
+      "etag": "\"40ca62e13318301008dfabb4f892a449\"",
+      "seconds": 1285.929756,
+      "bitrate": 128000,
+      "timing_sha256": "9e4cca5cbf4542c69c5424c35f3abe4f61fbaa4410352b9038b887adc0c1524b",
+      "timing_bytes": 33250,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9552238805970149,
+        "control": 0.5282095163281337,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=46",
+      "verified_utc": "2026-10-26T23:03:06.085550+00:00"
+    },
+    "21": {
+      "sha256": "9a72f98d323115ba939c0006f4da0dbc874f95067d07c3c46f2b9024fd554a8a",
+      "bytes": 20066779,
+      "etag": "\"3ff63e6c56452a20220b1baeb4e0a524\"",
+      "seconds": 1253.746938,
+      "bitrate": 128000,
+      "timing_sha256": "b84c52e38ca32bf45a9a26cccb955bc1511f557085d1ec0ed5c1f93701459469",
+      "timing_bytes": 27784,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.990990990990991,
+        "control": 0.36936936936936937,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=46",
+      "verified_utc": "2026-10-26T23:03:09.483594+00:00"
+    },
+    "22": {
+      "sha256": "efdd73587e3c488648325c199c893f21c8281f881e6601bc9353343b4c17afc9",
+      "bytes": 20841672,
+      "etag": "\"4a23961d39cce7a616467f09c175ebb2\"",
+      "seconds": 1302.177938,
+      "bitrate": 128000,
+      "timing_sha256": "0f976c59397c533f9e2246ec6e5cce3145131155d167803e4f2b8ea873a03d03",
+      "timing_bytes": 19448,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.40259740259740256,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=46",
+      "verified_utc": "2026-10-26T23:03:13.073157+00:00"
+    },
+    "23": {
+      "sha256": "665b9bfc5c8f1816d9383572f2c0225298494b86edd190e46edde0dee166ebce",
+      "bytes": 18124941,
+      "etag": "\"c4bd623424d981bfeac38093b500c398\"",
+      "seconds": 1132.382,
+      "bitrate": 128000,
+      "timing_sha256": "efbe171da9b7946b7d91d321efd19737645b4501cb2e06cb38bff99e9fc72f42",
+      "timing_bytes": 28782,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9829059829059829,
+        "control": 0.45085470085470086,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=46",
+      "verified_utc": "2026-10-26T23:03:16.371351+00:00"
+    },
+    "24": {
+      "sha256": "d898d8d38e156715979a52c5f6c10a8ebd39ab6a1efa93adcff289169b6069b8",
+      "bytes": 22004851,
+      "etag": "\"40894758fb38f7fda3038f6c310a2e0e\"",
+      "seconds": 1374.876689,
+      "bitrate": 128000,
+      "timing_sha256": "2b3a1c02abf427066e4ab145aa4ec050ca225e8d75eacf24cf4f0503e3d8c2ef",
+      "timing_bytes": 15973,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.36507936507936506,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=46",
+      "verified_utc": "2026-10-26T23:03:20.139877+00:00"
+    },
+    "25": {
+      "sha256": "4d89e2b5cf9e285a29e78414d3299bc749c6875f47f279a4f87d5502298a0db3",
+      "bytes": 14949285,
+      "etag": "\"1d436bd4558ee309fd35011c699b5d9e\"",
+      "seconds": 933.903625,
+      "bitrate": 128000,
+      "timing_sha256": "36e08c46bd23418f0d0b7f179dd6027a45cecc7e23d78df0d080d1a4c2bc348b",
+      "timing_bytes": 19219,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9736842105263158,
+        "control": 0.35855263157894735,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=46",
+      "verified_utc": "2026-10-26T23:03:22.970808+00:00"
+    },
+    "26": {
+      "sha256": "0d479155bc06fb4fdf89fdaf240880c427b76608912ee2c83dd22765cb36897b",
+      "bytes": 23917439,
+      "etag": "\"a1fc0d95e79a828609a11d1a57fa88ea\"",
+      "seconds": 1494.413067,
+      "bitrate": 128000,
+      "timing_sha256": "f4bebc3827f65df0a0a9cbf77fff159776f0e963d09c0f3a9229314a19a5a680",
+      "timing_bytes": 54456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9867256637168141,
+        "control": 0.4657079646017699,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=46",
+      "verified_utc": "2026-10-26T23:03:26.969504+00:00"
+    },
+    "27": {
+      "sha256": "1bd3646bf6ae786f2382d0960f5de599d338149a74e4a2021c885af93816d86f",
+      "bytes": 20274501,
+      "etag": "\"6442dc4714d231a1cbb717da998f5907\"",
+      "seconds": 1266.729756,
+      "bitrate": 128000,
+      "timing_sha256": "f90af0a4eb1467e7f53987c9873dd7d1251aee0eb84e8c3e357bd03007929b90",
+      "timing_bytes": 23269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.9782608695652174,
+        "control": 0.41304347826086957,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=46",
+      "verified_utc": "2026-10-26T23:03:30.485449+00:00"
+    },
+    "28": {
+      "sha256": "8bfcd5f913080b0dbe23c0802f2a8b35724f4fb58522e5237257626e1faa6f08",
+      "bytes": 23647433,
+      "etag": "\"d9addb8d15aa8682042b3211c6ebe121\"",
+      "seconds": 1477.537938,
+      "bitrate": 128000,
+      "timing_sha256": "53582f675417d2a609ef58f4bb6446f3276e9021373a4a8f84bebb5c25d704ec",
+      "timing_bytes": 21973,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.4568965517241379,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=46",
+      "verified_utc": "2026-10-26T23:03:34.490894+00:00"
+    },
+    "29": {
+      "sha256": "40e7bdd0dd124a4822ec3052b7c4460bc49426bcbd808aa9f4e5c7fc753278d9",
+      "bytes": 16433878,
+      "etag": "\"af4a46e503a44432cb8b8f0a83dfec6c\"",
+      "seconds": 1026.690567,
+      "bitrate": 128000,
+      "timing_sha256": "a9f748d7e06fd02e76ed5f9d49b53800d5b85a83596761f5aaec58c8da8fa4e7",
+      "timing_bytes": 17085,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.9852941176470589,
+        "control": 0.5073529411764706,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=46",
+      "verified_utc": "2026-10-26T23:03:37.548388+00:00"
+    },
+    "30": {
+      "sha256": "5fe6bd656f2855cd432a8d8e40404bcec87749fba31b7550816cf721a3c6f36a",
+      "bytes": 13847126,
+      "etag": "\"214571da44479659addd9176c205eb90\"",
+      "seconds": 865.018756,
+      "bitrate": 128000,
+      "timing_sha256": "d15fdd7bad050813a481d0d62b1cccc8eb272ad731d16210ddf89af986125abf",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.3813559322033898,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=46",
+      "verified_utc": "2026-10-26T23:03:40.209966+00:00"
+    },
+    "31": {
+      "sha256": "71ee69e73ff6e04f9364cde7d651927b0b1ed19b73075ab7a59cd39a378124af",
+      "bytes": 8872574,
+      "etag": "\"01a97f609539856d08711c718c3ac214\"",
+      "seconds": 554.109378,
+      "bitrate": 128000,
+      "timing_sha256": "7e64d0fad74fc0b51c704c3ffc1a337d92dff8e6d6a611a98d385fd18e83f9da",
+      "timing_bytes": 8475,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.45454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=46",
+      "verified_utc": "2026-10-26T23:03:42.256805+00:00"
+    },
+    "32": {
+      "sha256": "b92372a4fd7a5e9e6c9602393cf8ef7a8b5b7f986c570abcaa2ccf2e57df0991",
+      "bytes": 7136793,
+      "etag": "\"ccc694a5768c85a5f050fe34333170cd\"",
+      "seconds": 445.622813,
+      "bitrate": 128000,
+      "timing_sha256": "e0a2ef65bf43c249ae35991dc458e770fbad91da0e3eca9111f9d737cde0ee05",
+      "timing_bytes": 7317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.28448275862068967,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=46",
+      "verified_utc": "2026-10-26T23:03:44.072240+00:00"
+    },
+    "33": {
+      "sha256": "0ae100236782868288cbafb1c1d582f5e6c76a07fcd5fa0ac94aff8eef47be47",
+      "bytes": 22952368,
+      "etag": "\"c1c929c887174c155c0ff5759ae7b703\"",
+      "seconds": 1434.096313,
+      "bitrate": 128000,
+      "timing_sha256": "42e9dce4d8aae752a5deba07392ca730000a8321caef32ba01c80fdf1e2b2e62",
+      "timing_bytes": 18262,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9861111111111112,
+        "control": 0.3472222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=46",
+      "verified_utc": "2026-10-26T23:03:47.936387+00:00"
+    },
+    "34": {
+      "sha256": "8f124b1fa4934849d66f8b5e63ec8310c7b1814142d60464b50fe8d9ebbbfe57",
+      "bytes": 14939668,
+      "etag": "\"1f25526e52e601455066fbb2c0b08762\"",
+      "seconds": 933.302813,
+      "bitrate": 128000,
+      "timing_sha256": "8097193ecfaf206776068c60b9b45cec77b7d33c8113d21b41c4c3a3f172059d",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.40094339622641506,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=46",
+      "verified_utc": "2026-10-26T23:03:50.897591+00:00"
+    },
+    "35": {
+      "sha256": "852ed19ada24169e36b58775c2d613af93b1c7b9e2419483f5e0343ab157feaf",
+      "bytes": 14644589,
+      "etag": "\"2838e4f864a5ca3687a6630e0d2462e3\"",
+      "seconds": 914.860378,
+      "bitrate": 128000,
+      "timing_sha256": "551e45296522339fce870ea84e27e5657eb47d8f7488789506a4515fccae9589",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.5056818181818181,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=46",
+      "verified_utc": "2026-10-26T23:03:54.202434+00:00"
+    },
+    "36": {
+      "sha256": "bba1f007d7ecef9f1adc348aab4e442bd8654f5a47fd061222dde07a5fcda085",
+      "bytes": 12482488,
+      "etag": "\"bb3e63f81d0b4d09ec23ef258e9bd9bc\"",
+      "seconds": 779.728938,
+      "bitrate": 128000,
+      "timing_sha256": "9398027187d6dd58b3a500ccfc2d2c7492e8d30b8f9b6095c99ab8380d211c62",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.975609756097561,
+        "control": 0.47858325805480273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=46",
+      "verified_utc": "2026-10-26T23:03:57.107879+00:00"
+    },
+    "37": {
+      "sha256": "5cda535ed94909d56db6a7688045af8d63898af17957d7935a0cbb9912f72b07",
+      "bytes": 17914288,
+      "etag": "\"538d03ac56a14a187f590598eb66bf89\"",
+      "seconds": 1119.216313,
+      "bitrate": 128000,
+      "timing_sha256": "52d4fcbbacc3234e1bda8b16b0a514a827771069ce878ec0a4c2dfc49657a5eb",
+      "timing_bytes": 43000,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9779005524861878,
+        "control": 0.48703959484346226,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=46",
+      "verified_utc": "2026-10-26T23:04:01.322637+00:00"
+    },
+    "38": {
+      "sha256": "709844d579ff00e1836ef096feb1f1c3a326b5da27d2ac4a934ec22fbb58563d",
+      "bytes": 14150559,
+      "etag": "\"d5ddadc918f8aeb9a5acff45e1bd306e\"",
+      "seconds": 883.983625,
+      "bitrate": 128000,
+      "timing_sha256": "421cb5e00ed624067e68d1e4e7e8177bea6f37db5a7e8151de7b4db8d11efe60",
+      "timing_bytes": 21350,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.4613405506549051,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=46",
+      "verified_utc": "2026-10-26T23:04:09.165194+00:00"
+    },
+    "39": {
+      "sha256": "0fc2e80e8f353b68a1882d5fd35ae4b010a5b4202f749078c2ed789231f63845",
+      "bytes": 22509330,
+      "etag": "\"c41906b90fef370e57fab3d8b7be54ea\"",
+      "seconds": 1406.4065,
+      "bitrate": 128000,
+      "timing_sha256": "b75e9c5371c22333928753c99265a1f8842874fbf68f17249674f2b41a5a192c",
+      "timing_bytes": 18583,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.9459459459459459,
+        "control": 0.4560810810810811,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=46",
+      "verified_utc": "2026-10-26T23:04:16.308568+00:00"
+    },
+    "40": {
+      "sha256": "738fc116481d978814521ec18868e9b66a0ee2f412f5338f66c2fd567bcc46cc",
+      "bytes": 22821544,
+      "etag": "\"c252db34bbd610d9d2164fa45bf51fc8\"",
+      "seconds": 1425.92,
+      "bitrate": 128000,
+      "timing_sha256": "cfe433e56a76310164a779c267bf9d8f9675bbc2235facd6f3afce06d3554829",
+      "timing_bytes": 21494,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.9404761904761905,
+        "control": 0.38339070567986233,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=46",
+      "verified_utc": "2026-10-26T23:04:24.589226+00:00"
+    },
+    "41": {
+      "sha256": "66c364517929044d471848fed4ac50e0866fbfce95a62b648cf8818597b23166",
+      "bytes": 13951198,
+      "etag": "\"6f17db1fb074b194a834566cfe257d78\"",
+      "seconds": 871.523256,
+      "bitrate": 128000,
+      "timing_sha256": "8310c941cc59747c7bdc6234e37d1c683e07b8d2830bd0a6aeb3561634f67171",
+      "timing_bytes": 13557,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.4481132075471698,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=46",
+      "verified_utc": "2026-10-26T23:04:29.342326+00:00"
+    },
+    "42": {
+      "sha256": "ff67487f634015f441f3d3fb631bde11d1cab35ef3f3103a25c1b35f2cef2213",
+      "bytes": 14969765,
+      "etag": "\"4c055dd0b5889c8628ff1ec22b216279\"",
+      "seconds": 935.183625,
+      "bitrate": 128000,
+      "timing_sha256": "36b5b55db0057ee101bcca41d7ffa6853848121ab35e79a3b6ef21d54ba777bd",
+      "timing_bytes": 13221,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9807692307692307,
+        "control": 0.34615384615384615,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=46",
+      "verified_utc": "2026-10-26T23:04:35.295439+00:00"
+    },
+    "43": {
+      "sha256": "9010a27d9bb8b83c0a4dd57d551087769d40a65370f1ffeafbc1fbc18e778462",
+      "bytes": 16665009,
+      "etag": "\"18166b2972c68beebeed0f7a51d46fc1\"",
+      "seconds": 1041.136313,
+      "bitrate": 128000,
+      "timing_sha256": "3ab3ac1908580cf5f17e272e59995860a487e658a38076a2375b2fdcd715cb15",
+      "timing_bytes": 22244,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.3944618599791014,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=46",
+      "verified_utc": "2026-10-26T23:04:42.324840+00:00"
+    },
+    "44": {
+      "sha256": "1e269f7e3d32c5b12c638f62f8dee9a5a2f53de58675ddc168cc21d2b74eacbd",
+      "bytes": 7256329,
+      "etag": "\"6b933c1392b5af62277f8e3b1d443488\"",
+      "seconds": 453.093878,
+      "bitrate": 128000,
+      "timing_sha256": "8ec7a2b52e94a389608586224282ee8f4a90eb50cc2b5502380d9b3b1a367dc3",
+      "timing_bytes": 14239,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.8620689655172413,
+        "control": 0.38324258923169996,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=46",
+      "verified_utc": "2026-10-26T23:04:45.741213+00:00"
+    },
+    "45": {
+      "sha256": "74866e4d085aae540ea7d9b7763df336bb37f270429cb10e07b2b6986020c7d7",
+      "bytes": 8776447,
+      "etag": "\"d2d759ad5c545c0f63bc505174ecbbf7\"",
+      "seconds": 548.101189,
+      "bitrate": 128000,
+      "timing_sha256": "e229497579d420b9799a3d5f2392b59c5efa3176b17c30b4c61cc9d5830052b1",
+      "timing_bytes": 9130,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 1.0,
+        "control": 0.385515873015873,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=46",
+      "verified_utc": "2026-10-26T23:04:48.777090+00:00"
+    },
+    "46": {
+      "sha256": "2fad56d43b1f2f8e9499ad3c9c65976ddaab615b82c3cb21c6f883ed4371fbee",
+      "bytes": 10435743,
+      "etag": "\"1136c7a8fe006bfd40defa57b2c7d2c2\"",
+      "seconds": 651.807313,
+      "bitrate": 128000,
+      "timing_sha256": "287de31decc355599ea3714284bbd631540a83d80446cf681d393341b5fde537",
+      "timing_bytes": 8686,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 1.0,
+        "control": 0.36764705882352944,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=46",
+      "verified_utc": "2026-10-26T23:04:52.148498+00:00"
+    },
+    "47": {
+      "sha256": "46e288108f40627eab8158d112f3261c2f31815b0b70adbd0a020bb7ae526688",
+      "bytes": 9851436,
+      "etag": "\"af83bd73f96aa1464d64313be3099840\"",
+      "seconds": 615.288125,
+      "bitrate": 128000,
+      "timing_sha256": "64397f7917541b69497a941eb872eaf0d1cd18bcc7bb27903120d2f5d6dd94e8",
+      "timing_bytes": 9530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.3310810810810811,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=46",
+      "verified_utc": "2026-10-26T23:04:56.269440+00:00"
+    },
+    "48": {
+      "sha256": "dea5e23963e801650a3c543e24e199329fc7149cff14413f34766c4c068e1019",
+      "bytes": 9618214,
+      "etag": "\"eb0982e6ce4d2fe3321341031b57e196\"",
+      "seconds": 600.711813,
+      "bitrate": 128000,
+      "timing_sha256": "9773a254d6d907da5853d34948c03f76ec27de65ab34ba44b47d1d10966e5fda",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.2589285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=46",
+      "verified_utc": "2026-10-26T23:05:01.170553+00:00"
+    },
+    "49": {
+      "sha256": "9444df901640f411f1c5006e98e36a1885c7a9da7039c1e4e1291340b2e9fbb6",
+      "bytes": 6048010,
+      "etag": "\"568da4d8fd1733724189dc57389bb884\"",
+      "seconds": 377.573878,
+      "bitrate": 128000,
+      "timing_sha256": "a01a5c3a439f75797ad5addbb1afa4db747dd5873ea0d6bd8b881f50dc3050c6",
+      "timing_bytes": 4482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.4117647058823529,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=46",
+      "verified_utc": "2026-10-26T23:05:03.482710+00:00"
+    },
+    "50": {
+      "sha256": "d44c9d6f1e84ed2240ef48f7c8d3147d64cc6bf30ac342d8d3a980d162c5c297",
+      "bytes": 7496649,
+      "etag": "\"61c7ac815b0fd8b60f2e946b182deb43\"",
+      "seconds": 468.114256,
+      "bitrate": 128000,
+      "timing_sha256": "b8e9c8d432c90cccb3aea6257d063c62c49dd2d9f75d2f76a3f9c4755d5a70a5",
+      "timing_bytes": 11006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9545454545454546,
+        "control": 0.4431818181818182,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=46",
+      "verified_utc": "2026-10-26T23:05:06.856323+00:00"
+    },
+    "51": {
+      "sha256": "4c48e0c394fa734c622932acab6d7fe9f1487789b5ebd21b2b733e0656329856",
+      "bytes": 7001792,
+      "etag": "\"ad6240f375d241fd3e72fc08cf88156c\"",
+      "seconds": 437.185256,
+      "bitrate": 128000,
+      "timing_sha256": "e30745086f2bad5b23baaa04aee424fae27260cf575b6c7aa0a0b46afab129e8",
+      "timing_bytes": 14174,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.4279661016949152,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=46",
+      "verified_utc": "2026-10-26T23:05:10.873746+00:00"
+    },
+    "52": {
+      "sha256": "4d24c640923c7090f99ea030425b8f565e3307e58bca51fde5ac8fc8917bfe64",
+      "bytes": 5914259,
+      "etag": "\"1efcf19f9ff3e209acf1b00c3029221b\"",
+      "seconds": 369.214689,
+      "bitrate": 128000,
+      "timing_sha256": "cd58c20aa5a9850da2f94382b218e72dc80b77c45c38804889aaa68243128561",
+      "timing_bytes": 11769,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.40879875886524825,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=46",
+      "verified_utc": "2026-10-26T23:05:14.665655+00:00"
+    },
+    "53": {
+      "sha256": "f57f727125e935c25154af99032799c8d95dce9f2141f0a378148226beb3b732",
+      "bytes": 6435037,
+      "etag": "\"e4f4724e6913f62f2e582bcb8a531f63\"",
+      "seconds": 401.763256,
+      "bitrate": 128000,
+      "timing_sha256": "2ffdc48edfeb05fd25919cf0ff84ccded71f640b5accdc3cb7aa44ff8c6fd241",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.8360655737704918,
+        "control": 0.3221994535519126,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=46",
+      "verified_utc": "2026-10-26T23:05:18.646555+00:00"
+    },
+    "54": {
+      "sha256": "37950f06d9f9270cc70a7e45922235150f1ac35c6465deb147a5bf6866e6e3f6",
+      "bytes": 6222297,
+      "etag": "\"e0c729d2efd093d132b10367056d1f24\"",
+      "seconds": 388.466938,
+      "bitrate": 128000,
+      "timing_sha256": "7c6ab59c9048ce48e71259a14a8d24b6518ba1842454f557b4c6ec5e25feedd4",
+      "timing_bytes": 13131,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.4053109713487072,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=46",
+      "verified_utc": "2026-10-26T23:05:22.188399+00:00"
+    },
+    "55": {
+      "sha256": "8cd7f1f85ed5adcf4d7067865212c9e228d18576a69aa94ca425e85265c19380",
+      "bytes": 8692854,
+      "etag": "\"c2a4539a4dfe07a85e72abf82e001e74\"",
+      "seconds": 542.876689,
+      "bitrate": 128000,
+      "timing_sha256": "2bdb229bed9e8a5d1a93ccadeb5532257e458831f268dc028514cfffcd56d5ea",
+      "timing_bytes": 18281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.34859876965140124,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=46",
+      "verified_utc": "2026-10-26T23:05:26.918326+00:00"
+    },
+    "56": {
+      "sha256": "2b90faa484f3fc984bedee8ca5d933b3448bf23001e34db047c59c8ba2d4ee8e",
+      "bytes": 8708738,
+      "etag": "\"98f74b0fe754e3e703bb80c534190498\"",
+      "seconds": 543.869378,
+      "bitrate": 128000,
+      "timing_sha256": "749b0d71c91de910f31b9f86f59f6084ee5df6385d61f503e065d059f6385f13",
+      "timing_bytes": 22473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9368421052631579,
+        "control": 0.5610862262038074,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=46",
+      "verified_utc": "2026-10-26T23:05:31.895416+00:00"
+    },
+    "57": {
+      "sha256": "37c284371fd8a3cb9c30c3a55c27f1706ffdb920156ba17e22a043037f5f5bad",
+      "bytes": 10191655,
+      "etag": "\"1388c0fe8da2ec99c8baf845cf324cc0\"",
+      "seconds": 636.551813,
+      "bitrate": 128000,
+      "timing_sha256": "ba0ba1c87801631d8b4313acfc73d0fe4a198c40899f191411b68ed1cdbf104f",
+      "timing_bytes": 7261,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.4732142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=46",
+      "verified_utc": "2026-10-26T23:05:34.735822+00:00"
+    },
+    "58": {
+      "sha256": "ced4826f5a9d4fb9913ed3872b41909f6b32a6cf8214ac170019f85ee4ab0c7e",
+      "bytes": 8546154,
+      "etag": "\"051a2713a854e14c60f75dc37de4d801\"",
+      "seconds": 533.707756,
+      "bitrate": 128000,
+      "timing_sha256": "efa984d21e0a3111590fd5d92301864622c5f6851318984dc81fd423158cbf38",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.4642857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=46",
+      "verified_utc": "2026-10-26T23:05:37.181742+00:00"
+    },
+    "59": {
+      "sha256": "eab0335c23729c695b3a23ed02560076fad2d0b088015003ed74e2b17a8b80f6",
+      "bytes": 7865712,
+      "etag": "\"32b4cd3913eb0e56b0e550f08f94ce0a\"",
+      "seconds": 491.180378,
+      "bitrate": 128000,
+      "timing_sha256": "2a98436407233dcc623c16df679b039f3e5dffa8e28c5aade5b2706a06ec5004",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.42391304347826086,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=46",
+      "verified_utc": "2026-10-26T23:05:39.553693+00:00"
+    },
+    "60": {
+      "sha256": "8a852e91142b4e4fc8fc887a953c54d0def0481d933978d02918d0ff0ca30fca",
+      "bytes": 6147487,
+      "etag": "\"ae6c80788732b757e48ed47755d29bd1\"",
+      "seconds": 383.791,
+      "bitrate": 128000,
+      "timing_sha256": "70904b676cd3347e489d1d6b02000e596067591d05ee6c75921ae124627c91b4",
+      "timing_bytes": 3181,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.39583333333333337,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=46",
+      "verified_utc": "2026-10-26T23:05:42.029334+00:00"
+    },
+    "61": {
+      "sha256": "af45b7cc7ae68705e56d0025ed26fcc7d4171316f0c9c9d2220e5d2ae68271ab",
+      "bytes": 3793953,
+      "etag": "\"e008b7c8d2e76f22ea20a0c7331b748c\"",
+      "seconds": 236.6955,
+      "bitrate": 128000,
+      "timing_sha256": "83ad0f584c60bc32faf540dcbbffa947b820f45354b2ada40360f02855f08b00",
+      "timing_bytes": 3450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=46",
+      "verified_utc": "2026-10-26T23:05:43.735437+00:00"
+    },
+    "62": {
+      "sha256": "c1425133e5b3fc37d1491e7196360de4fa231a4ec09a70305d43a7dba6ae8dda",
+      "bytes": 2922093,
+      "etag": "\"71404bda7f19916055b5204c5b22e821\"",
+      "seconds": 182.204067,
+      "bitrate": 128000,
+      "timing_sha256": "794e4a9138859043c8582ee544313367f4161facf4129a510ae7d2c6eca571a7",
+      "timing_bytes": 2725,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.575,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=46",
+      "verified_utc": "2026-10-26T23:05:45.190789+00:00"
+    },
+    "63": {
+      "sha256": "3500525a46881e5619d61a915932b19b455cf82062e31aeb226dfc4ba72522fb",
+      "bytes": 3146121,
+      "etag": "\"ea21b9fdd4be3364b6d73ff6774f7ae2\"",
+      "seconds": 196.205689,
+      "bitrate": 128000,
+      "timing_sha256": "aa9d9052fc3de0d5b1085b33269a42cf4eda669cc648f3dfe8f8f67b5b24c176",
+      "timing_bytes": 2726,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.575,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=46",
+      "verified_utc": "2026-10-26T23:05:46.976047+00:00"
+    },
+    "64": {
+      "sha256": "cf7105e7ce3332e7f7d6da3fdbead2d4fa93cd97f55451e8b66cf04d9ed39bae",
+      "bytes": 4099485,
+      "etag": "\"4069077e74b448ab10eecec83f5e5089\"",
+      "seconds": 255.791,
+      "bitrate": 128000,
+      "timing_sha256": "597e690390f5ff9cd876f0d2c6dc749d3ef25480cc8ab05d381ab9d6b912de1f",
+      "timing_bytes": 4487,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.6001838235294118,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=46",
+      "verified_utc": "2026-10-26T23:05:49.705244+00:00"
+    },
+    "65": {
+      "sha256": "7cd308b40511667e52ac9d59915a79bea0a852b9d3d77844f7bef82831995ff0",
+      "bytes": 4731436,
+      "etag": "\"ec0366764ca7e4ff8c078188396a21cc\"",
+      "seconds": 295.288125,
+      "bitrate": 128000,
+      "timing_sha256": "64fa9e9a19a4a096a02abc469f6941ad902a6869e9aaebf2e3eb44c61e7d3502",
+      "timing_bytes": 2988,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.7045454545454546,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=46",
+      "verified_utc": "2026-10-26T23:05:51.526596+00:00"
+    },
+    "66": {
+      "sha256": "1f89301c8294832b08898ed8932a039058f5721566c262ca6c827d91550631c5",
+      "bytes": 4358200,
+      "etag": "\"21044fd4db6641ea7d3fb7e85405fcba\"",
+      "seconds": 271.960813,
+      "bitrate": 128000,
+      "timing_sha256": "c7b3c81ec0b0bbc9a69bfa98ba7c715aa1ca268b957e1c4c7628ee1df900f7b8",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5909090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=46",
+      "verified_utc": "2026-10-26T23:05:53.280662+00:00"
+    },
+    "67": {
+      "sha256": "07a388157810e7bf8691f4530aaf0808f8f675ed66d597ffad156a8f6233da9e",
+      "bytes": 5551053,
+      "etag": "\"1c5597b0795c9d34d689b1d52dbd5785\"",
+      "seconds": 346.514256,
+      "bitrate": 128000,
+      "timing_sha256": "1c4a924aad444bfc793524cfdacd70f75daa22d66fc725b469059be72dc4a9c7",
+      "timing_bytes": 7290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.4827586206896552,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=46",
+      "verified_utc": "2026-10-26T23:05:55.072157+00:00"
+    },
+    "68": {
+      "sha256": "c5b2e019a85e3edd7511c3ee617d018839e452cd00dd37f11daf676f11c50e53",
+      "bytes": 5960654,
+      "etag": "\"4ac396c2549ac32314a31f38e3e785cb\"",
+      "seconds": 372.114256,
+      "bitrate": 128000,
+      "timing_sha256": "16cf169813ac2917d2b9e191c6e94f48e17b8d56cc1886ff31ded19fddd22256",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9803921568627451,
+        "control": 0.5294117647058824,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=46",
+      "verified_utc": "2026-10-26T23:05:56.789423+00:00"
+    },
+    "69": {
+      "sha256": "efb30faa33a0615d4ae555bebd141fc13be9881649088afcc603baa45c510579",
+      "bytes": 5092136,
+      "etag": "\"2aa8a815dbb9e1876a2ce2c39867036d\"",
+      "seconds": 317.831813,
+      "bitrate": 128000,
+      "timing_sha256": "b3805cfb33eae3472dd64db58d1e96f201b091e897ddf102893da04b27378592",
+      "timing_bytes": 12074,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9215686274509803,
+        "control": 0.5126470588235295,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=46",
+      "verified_utc": "2026-10-26T23:05:58.579713+00:00"
+    },
+    "70": {
+      "sha256": "b5f6b6391b692c63ae880ef57d565adc461934faa1ee3ef55338fa784a372fc3",
+      "bytes": 4115784,
+      "etag": "\"e71d992942ed98b82eb89872d2f31da3\"",
+      "seconds": 256.809756,
+      "bitrate": 128000,
+      "timing_sha256": "4793cadcdebbd4b1e124446f0d1301f6d1dbad339720b140da5fa88c81ba78f0",
+      "timing_bytes": 10297,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9069767441860465,
+        "control": 0.43023255813953487,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=46",
+      "verified_utc": "2026-10-26T23:06:00.322260+00:00"
+    },
+    "71": {
+      "sha256": "b34e0acb2539c203acb06ac49179ebdebf69a7bc2fef952d205bfc61a77334f9",
+      "bytes": 3786008,
+      "etag": "\"824674c59394df7ba4141e9bd243f9eb\"",
+      "seconds": 236.199125,
+      "bitrate": 128000,
+      "timing_sha256": "1b9176cf6bb0156d7fa640fc153ea945f3533b6c551f9fac5e590f5e72acea14",
+      "timing_bytes": 6819,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9629629629629629,
+        "control": 0.34259259259259256,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=46",
+      "verified_utc": "2026-10-26T23:06:01.905830+00:00"
+    },
+    "72": {
+      "sha256": "315f1f93d0a4524aa3bcbf88fbf941ba046132d75002b465f0da4b882931d1ac",
+      "bytes": 4416294,
+      "etag": "\"461da50a7514ecceb84663d0766ca68a\"",
+      "seconds": 275.591813,
+      "bitrate": 128000,
+      "timing_sha256": "0cbe4788065940c4638dd49459ad2717b8f79e76b824fd1b042cd53f75b57603",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.35185185185185186,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=46",
+      "verified_utc": "2026-10-26T23:06:04.834933+00:00"
+    },
+    "73": {
+      "sha256": "0d2cdbcec67635e77859dfd05242604f4ba8168e0e6f7854a77f9e6c34ad98d9",
+      "bytes": 3319992,
+      "etag": "\"35e062ebe483932fa9b09064adbb9515\"",
+      "seconds": 207.072625,
+      "bitrate": 128000,
+      "timing_sha256": "98dddd41fb06d860ec45d4a58c74d9f288d933dbfd6440fe201f3ee6b2f00d35",
+      "timing_bytes": 4754,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8947368421052632,
+        "control": 0.46710526315789475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=46",
+      "verified_utc": "2026-10-26T23:06:06.803475+00:00"
+    },
+    "74": {
+      "sha256": "b91ed9207fecb152be5d55d59b3c4169e9ccb80a85f8a46d5388e0115918762c",
+      "bytes": 4291749,
+      "etag": "\"0af2c15a3ae604e2eb58e37627eddfa4\"",
+      "seconds": 267.807313,
+      "bitrate": 128000,
+      "timing_sha256": "6edbb51a6bbba9c45e0a310b23415e3e9d93e6bbba26d51894e8e7f0928c5c2a",
+      "timing_bytes": 12717,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9272727272727272,
+        "control": 0.676010101010101,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=46",
+      "verified_utc": "2026-10-26T23:06:09.136348+00:00"
+    },
+    "75": {
+      "sha256": "7c937017c2685c3f6bf862622436a3d35de12dedf556a16318ae032ac8666a42",
+      "bytes": 3170361,
+      "etag": "\"f015dc8b9b15a24eb6e5820285194911\"",
+      "seconds": 197.720813,
+      "bitrate": 128000,
+      "timing_sha256": "78e34d2761f224faf32c18303ff1c96366c4a9527cdb3a09e1b91ab37b39355e",
+      "timing_bytes": 9272,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9230769230769231,
+        "control": 0.5300269905533064,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=46",
+      "verified_utc": "2026-10-26T23:06:11.632053+00:00"
+    },
+    "76": {
+      "sha256": "131043d5f4fb59bf28450bc313317e75fab1f3aa4d02c70887f01bbfcd0d3ad6",
+      "bytes": 4310551,
+      "etag": "\"f7ccaa46acf50e4b4c6993f8116c994c\"",
+      "seconds": 268.982813,
+      "bitrate": 128000,
+      "timing_sha256": "6a9a4cbccaa721ad15caecd4df5550ff37c0ce88ea4939fa75bde1f865e8d2bb",
+      "timing_bytes": 7434,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.5583333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=46",
+      "verified_utc": "2026-10-26T23:06:14.680670+00:00"
+    },
+    "77": {
+      "sha256": "d7649912ba41db1c783b9135743a4700e1d3a65d69228086a3806cff574b8a5d",
+      "bytes": 4038881,
+      "etag": "\"5c0ad31d278b6f5c45b08dbb453ee79f\"",
+      "seconds": 252.003256,
+      "bitrate": 128000,
+      "timing_sha256": "4a421efc56ed83bcd310a257de05f21ea7d5ef1d3ae0f75b2efa5d59888a7424",
+      "timing_bytes": 11562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.8979591836734694,
+        "control": 0.5011692176870748,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=46",
+      "verified_utc": "2026-10-26T23:06:17.568182+00:00"
+    },
+    "78": {
+      "sha256": "67cd1fe8b7f70f173e3a847da6eba3aee9c42dc75e8c2f19dcaeac0d3a762ff4",
+      "bytes": 3648504,
+      "etag": "\"bec01060c76d1104d7a8dceb9a28573c\"",
+      "seconds": 227.604878,
+      "bitrate": 128000,
+      "timing_sha256": "04c637de38c3bf302f67400df93b2c9033931d053d57af7d2cef87ab64184b62",
+      "timing_bytes": 9364,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8717948717948718,
+        "control": 0.5128205128205128,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=46",
+      "verified_utc": "2026-10-26T23:06:19.339712+00:00"
+    },
+    "79": {
+      "sha256": "2cb842e83ce57e2e0d81ab14c061bdb587401668d01c94069eb573f06bfbe483",
+      "bytes": 3631370,
+      "etag": "\"2e394af5b8aba39034ab028574c96f0e\"",
+      "seconds": 226.533878,
+      "bitrate": 128000,
+      "timing_sha256": "3c00e64d785db3bc8c92a18322cef8787e1ba9bd26123010e94908e8ffe67c9c",
+      "timing_bytes": 10575,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.8666666666666667,
+        "control": 0.4693181818181818,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=46",
+      "verified_utc": "2026-10-26T23:06:20.904146+00:00"
+    },
+    "80": {
+      "sha256": "7f34abfbc33fd9aa379d7ffede6e7fda14bf34d54007e306ba56a370f8c2a136",
+      "bytes": 2632025,
+      "etag": "\"c0d4713e56fe958df15b263a039cda5a\"",
+      "seconds": 164.075067,
+      "bitrate": 128000,
+      "timing_sha256": "d5cc8439590938a645a25a2597b19298e11fa48a319fa102be4da193890b8898",
+      "timing_bytes": 9566,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.8536585365853658,
+        "control": 0.5371951219512195,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=46",
+      "verified_utc": "2026-10-26T23:06:22.212935+00:00"
+    },
+    "81": {
+      "sha256": "d083e399427028a8d91eacec60f5e458e9824e773dda0996aa17cfa27dc146f4",
+      "bytes": 1901018,
+      "etag": "\"c5f71188405f9d634378c56af9a0ff1f\"",
+      "seconds": 118.386938,
+      "bitrate": 128000,
+      "timing_sha256": "49c16b38e3b064c5fe8a8496a53971d722d0eab690963124cc16f619bac1de0d",
+      "timing_bytes": 6651,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8571428571428571,
+        "control": 0.6216931216931216,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=46",
+      "verified_utc": "2026-10-26T23:06:23.448033+00:00"
+    },
+    "82": {
+      "sha256": "8e845469dda83b6b90afc036403777a51db90ac742688467ea9d10623928b927",
+      "bytes": 1549097,
+      "etag": "\"a17c79e1b15b9f84e1124bdb37bd0ca1\"",
+      "seconds": 96.391813,
+      "bitrate": 128000,
+      "timing_sha256": "389ac97624102250c5773cba15fc4b52d3f62cf9c69075ba238bc8778cac5258",
+      "timing_bytes": 4456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.4722222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=46",
+      "verified_utc": "2026-10-26T23:06:24.628012+00:00"
+    },
+    "83": {
+      "sha256": "9fa5bfd904fc90989eb0f0c6365b62dea8cba90571a48af8967096e6ae1ba07c",
+      "bytes": 3646419,
+      "etag": "\"091dc4d5da67ec3551ab45cd319fe0bc\"",
+      "seconds": 227.474256,
+      "bitrate": 128000,
+      "timing_sha256": "eff1b7890ce31741d083a389b8682d6e0dff95ae4381b5eee3d0b725cd011367",
+      "timing_bytes": 8281,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.9714285714285714,
+        "control": 0.376890756302521,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=46",
+      "verified_utc": "2026-10-26T23:06:26.154734+00:00"
+    },
+    "84": {
+      "sha256": "667e309d0ffc5a302e368cdc8b2610fabc34aeec4649cb8909f73460302b72fd",
+      "bytes": 2068203,
+      "etag": "\"12171f768bb06b876c056af2c2b90e71\"",
+      "seconds": 128.835878,
+      "bitrate": 128000,
+      "timing_sha256": "6aecf3d6d897f3de1c3423ccee17f47b76ddf7c5119010a05a28696b66c41b04",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.5833333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=46",
+      "verified_utc": "2026-10-26T23:06:27.361212+00:00"
+    },
+    "85": {
+      "sha256": "643e384be8faad9e23fd62dd42c46f96c4d2ff13777044a93960fabb0ce3df4a",
+      "bytes": 2240817,
+      "etag": "\"7b2c53247dcf06b882f94bf21ba65f55\"",
+      "seconds": 139.624438,
+      "bitrate": 128000,
+      "timing_sha256": "f73e3026e9f337b00515b262db085bdf585951deb8b93ef2f31aaa9045ca1687",
+      "timing_bytes": 5167,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.8571428571428571,
+        "control": 0.34226190476190477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=46",
+      "verified_utc": "2026-10-26T23:06:28.663106+00:00"
+    },
+    "86": {
+      "sha256": "25de3f92f8808877e16dec0507c68b7b18258fc20e8f171eaf9d19375262cb9e",
+      "bytes": 1274914,
+      "etag": "\"8180586c66c99cfb000521be1a4f5093\"",
+      "seconds": 79.2555,
+      "bitrate": 128000,
+      "timing_sha256": "1145a4a710bf09524947a6e85154a2b61e59b0d97122aceb73bf9551b947794a",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.8125,
+        "control": 0.40729166666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=46",
+      "verified_utc": "2026-10-26T23:06:29.730550+00:00"
+    },
+    "87": {
+      "sha256": "ee53766b272fd1e4f39e523bb9190c0eca54ac3cb29edbd744c20d726484c66b",
+      "bytes": 1234371,
+      "etag": "\"b0cd473912ccf76c30fd6fe2686e13c4\"",
+      "seconds": 76.721625,
+      "bitrate": 128000,
+      "timing_sha256": "db42c9f964388b14701642b577e825de994d576fd742bafcb3cbcbdaff16ac17",
+      "timing_bytes": 4226,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7777777777777778,
+        "control": 0.6380718954248366,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=46",
+      "verified_utc": "2026-10-26T23:06:30.743581+00:00"
+    },
+    "88": {
+      "sha256": "cd919a4c551cd9904316f68e4904f1ee5e60a3bd49157c268f04747b04ebd138",
+      "bytes": 1685772,
+      "etag": "\"e1e900c08950adbd5de9fcb905c175d9\"",
+      "seconds": 104.933878,
+      "bitrate": 128000,
+      "timing_sha256": "7d6e02550c6926bfc400fa5952e20ed349904f23d96ed3d331e2446b1e2278a2",
+      "timing_bytes": 5942,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.96,
+        "control": 0.5495833333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=46",
+      "verified_utc": "2026-10-26T23:06:31.826320+00:00"
+    },
+    "89": {
+      "sha256": "ece65bca087e34d58213f06b8c29f0dc9bac55c8c668537bd6080a9d80ce1ab7",
+      "bytes": 2745711,
+      "etag": "\"6e96698c51c731ede2d7cfff23e21e5e\"",
+      "seconds": 171.180378,
+      "bitrate": 128000,
+      "timing_sha256": "e3ebf1050dd45b3a5276bf9f62f530470f79d4a13fd15c259b53f0e84bbc3393",
+      "timing_bytes": 7031,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.896551724137931,
+        "control": 0.5932539682539683,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=46",
+      "verified_utc": "2026-10-26T23:06:33.047555+00:00"
+    },
+    "90": {
+      "sha256": "91f29bb058b1874992cd848ce55ed687df993290a511a8b9c42f41c5fc33c999",
+      "bytes": 1446695,
+      "etag": "\"a3be4fde96f6f7ecad863d18bdccfa90\"",
+      "seconds": 89.991813,
+      "bitrate": 128000,
+      "timing_sha256": "21ff5631648fe6516bd8c36e4f763abdaad6bad7bdb5b5cd14a3868e6374e73f",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.9473684210526315,
+        "control": 0.4232456140350877,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=46",
+      "verified_utc": "2026-10-26T23:06:34.085937+00:00"
+    },
+    "91": {
+      "sha256": "e12f366b209d9ec99daff9ad96d0582cbdeec3c92972aefa4a5e929188ced7cd",
+      "bytes": 1025393,
+      "etag": "\"fc4fe7df41802ba7d28b96e9064f86a9\"",
+      "seconds": 63.660378,
+      "bitrate": 128000,
+      "timing_sha256": "ee00442770b2fff2616fd43d8c5154af8ac0da1761ae16ae56027cf7b52ffe6d",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.5714285714285714,
+        "control": 0.37774725274725274,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=46",
+      "verified_utc": "2026-10-26T23:06:35.104000+00:00"
+    },
+    "92": {
+      "sha256": "734aa982f48eef1eb7ed497b85c1e5dc9e4756b6253f7efcd6e8bec58e9de61f",
+      "bytes": 1448366,
+      "etag": "\"8d0fb759a919b972e8f05308c8b8de4c\"",
+      "seconds": 90.096313,
+      "bitrate": 128000,
+      "timing_sha256": "3663e4551c29a1a06d5fcd053eadfd88966a43eab512ec39d067cf895babccb3",
+      "timing_bytes": 4700,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.75,
+        "control": 0.4671052631578947,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=46",
+      "verified_utc": "2026-10-26T23:06:36.212202+00:00"
+    },
+    "93": {
+      "sha256": "6b4a512eab75b5480a766cda321768bae6f8df0900e918f927fbf80cdc127dcc",
+      "bytes": 858625,
+      "etag": "\"a7d575b3da93efc859570787e290cac3\"",
+      "seconds": 53.2375,
+      "bitrate": 128000,
+      "timing_sha256": "a7e9afb6506f29b2f68e6359266856d55e95cb00ba0175626f75ce947005f7a4",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.4527777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=46",
+      "verified_utc": "2026-10-26T23:06:37.278075+00:00"
+    },
+    "94": {
+      "sha256": "bb201a6b479fb428dfac964e6fe4381251a1d7742cc475853cc8c6fa702d3ee6",
+      "bytes": 463656,
+      "etag": "\"c43fb68b6ea42590be3d11fcb8b279b5\"",
+      "seconds": 28.551813,
+      "bitrate": 128000,
+      "timing_sha256": "46696e3fcd0205e2b1387993fb1b8780a76fc17ebefacf0c1299d1dbaa91f2c3",
+      "timing_bytes": 1688,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.3333333333333333,
+        "control": 0.65,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=46",
+      "verified_utc": "2026-10-26T23:06:38.227732+00:00"
+    },
+    "95": {
+      "sha256": "1595a4ed113222459cd5e8ad094c9879cbb8ce9d12529d5de4d3f77b0f9ae9a9",
+      "bytes": 671379,
+      "etag": "\"24e4b771cb6914330cf08f4405b38812\"",
+      "seconds": 41.534689,
+      "bitrate": 128000,
+      "timing_sha256": "1c6dfc9fc8bf978428e162da61878eac6715c9ddf1926dd644ac21ae38307d03",
+      "timing_bytes": 1786,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8333333333333334,
+        "control": 0.5910714285714286,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=46",
+      "verified_utc": "2026-10-26T23:06:39.240887+00:00"
+    },
+    "96": {
+      "sha256": "f4fd55de22ee516621cc2ea3880ecfe9b3ca81bce300ba10d422c2fa3a9493b3",
+      "bytes": 1220161,
+      "etag": "\"345602ccec4f3bc6945037cafa7c353d\"",
+      "seconds": 75.833438,
+      "bitrate": 128000,
+      "timing_sha256": "cc1501c826e2c34cc017f62ddd49f635167bad95b51e8bfe70d74d84e46a04c5",
+      "timing_bytes": 4253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.46885212418300654,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=46",
+      "verified_utc": "2026-10-26T23:06:40.354044+00:00"
+    },
+    "97": {
+      "sha256": "0462a6a378624eadcb48b04c3d2e8d437699b66979974000182133c3ef86b4fa",
+      "bytes": 623414,
+      "etag": "\"72e5144a4b68466dbe016b679223f5b6\"",
+      "seconds": 38.530567,
+      "bitrate": 128000,
+      "timing_sha256": "52c2c5f1fa4122720e5c1ad6865ee9e8585a95a465feb2f54e22b68f91559e95",
+      "timing_bytes": 1134,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=46",
+      "verified_utc": "2026-10-26T23:06:41.214954+00:00"
+    },
+    "98": {
+      "sha256": "489805065c16da0f0649c551b46329eaddf12143a57942a6601ca01484564aea",
+      "bytes": 1713774,
+      "etag": "\"79a56e8538a08882069c82678f95e96b\"",
+      "seconds": 106.684067,
+      "bitrate": 128000,
+      "timing_sha256": "00c5a926de8b369475a7a083c5fa6bfec660207775b1b75d4e413b682594f81d",
+      "timing_bytes": 1969,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=46",
+      "verified_utc": "2026-10-26T23:06:42.356271+00:00"
+    },
+    "99": {
+      "sha256": "e86098b2f04d3c7d4658577ed0bd1aadb0db39b400cfa4d30b8a765f546c47fd",
+      "bytes": 701895,
+      "etag": "\"1061c41c799aa5b97bd1e4e72c2deca0\"",
+      "seconds": 43.441625,
+      "bitrate": 128000,
+      "timing_sha256": "ca7631befd8a06ee1e999f680da30f416614d73bbab9a606f9de5195ebcd6850",
+      "timing_bytes": 1828,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.31785714285714284,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=46",
+      "verified_utc": "2026-10-26T23:06:43.322255+00:00"
+    },
+    "100": {
+      "sha256": "9a74b334a82ca86a0c744073b2a77e94a9dab122cd196ce171925453c2b049ff",
+      "bytes": 976044,
+      "etag": "\"5c5dd5571b838e26312ae700a327ea64\"",
+      "seconds": 60.576,
+      "bitrate": 128000,
+      "timing_sha256": "5971cae8fafac77f07e89201dc4686fa320b56064250143fa2504d414c82d569",
+      "timing_bytes": 2411,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.8,
+        "control": 0.6694444444444445,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=46",
+      "verified_utc": "2026-10-26T23:06:44.260538+00:00"
+    },
+    "101": {
+      "sha256": "44ff414d65b9c5493178c627b5f844e243848544b78ed17f4fbbf5388a6d95b1",
+      "bytes": 756012,
+      "etag": "\"1be705e15f348f73d84dce08ba2648c6\"",
+      "seconds": 46.824,
+      "bitrate": 128000,
+      "timing_sha256": "87ecabff0e0930000998b5e40ff107c642da0054bc555aaf333bc2c133a1ed8e",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.5520833333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=46",
+      "verified_utc": "2026-10-26T23:06:45.131212+00:00"
+    },
+    "102": {
+      "sha256": "4253928ec9bfc9ad690711845ac76c0d65f3fe48aeb127c74883da670e6a98de",
+      "bytes": 643501,
+      "etag": "\"ce41dbbf18b4d050b44e37d9340e4726\"",
+      "seconds": 39.792,
+      "bitrate": 128000,
+      "timing_sha256": "0e667acdf22935429e0a7052c8b9ac91926769c792bb2e29a654a5015b4b4bfd",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.8571428571428571,
+        "control": 0.5476190476190477,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=46",
+      "verified_utc": "2026-10-26T23:06:46.129065+00:00"
+    },
+    "103": {
+      "sha256": "55661fb1635cc9c0986943e53915f671c3a7146d9cda6ec8c5ce977d3316b23f",
+      "bytes": 274318,
+      "etag": "\"4669d2ffa4ac92caaf8abc47cd8c0693\"",
+      "seconds": 16.718313,
+      "bitrate": 128000,
+      "timing_sha256": "571195f4a005b09271bad217b01e01117af98bfac660dfeeaeed9141834d3a69",
+      "timing_bytes": 660,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=46",
+      "verified_utc": "2026-10-26T23:06:46.919146+00:00"
+    },
+    "104": {
+      "sha256": "7fcf5c121841ef9b41017d0d85eaf55f9650253c9e1b0f16c6df63e03f995fea",
+      "bytes": 585701,
+      "etag": "\"8816043ab88b46c9f12fe04624e1044a\"",
+      "seconds": 36.179567,
+      "bitrate": 128000,
+      "timing_sha256": "a3525cc4d81f5835264c8874cb258844f82f98cddc0b7277f4132ab1a14dd045",
+      "timing_bytes": 2030,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 0.875,
+        "control": 0.21428571428571427,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=46",
+      "verified_utc": "2026-10-26T23:06:47.729654+00:00"
+    },
+    "105": {
+      "sha256": "8f72c3026ba2f363945b95c97747a2a475f8fffe045add319f1dc6fc91d9d5cc",
+      "bytes": 502941,
+      "etag": "\"943380e71b749f6f9859d939f38abffb\"",
+      "seconds": 31.007313,
+      "bitrate": 128000,
+      "timing_sha256": "26542400d727e0bd40b1537e82e9deddf409ca8aa6cad328cfacd4250874d31a",
+      "timing_bytes": 1125,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=46",
+      "verified_utc": "2026-10-26T23:06:48.577582+00:00"
+    },
+    "106": {
+      "sha256": "3972fee7b75985714c51e61fd9e7637f62e9d76f25652865218182bd82daa4c9",
+      "bytes": 432725,
+      "etag": "\"6b3edc6cf0e588c6ea6f6849199b3340\"",
+      "seconds": 26.618756,
+      "bitrate": 128000,
+      "timing_sha256": "f457274509ad4930b4ef0e72aa2e0bee52972456dd2d78bb729909bf8697e37c",
+      "timing_bytes": 918,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.41666666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=46",
+      "verified_utc": "2026-10-26T23:06:49.427585+00:00"
+    },
+    "107": {
+      "sha256": "7c445fa46b542bd53730c9df30266b4cc66b620e9b2ce45b377aa746b62fa80d",
+      "bytes": 540141,
+      "etag": "\"766020dcf80b29e67d93d0cdcfd02644\"",
+      "seconds": 33.332189,
+      "bitrate": 128000,
+      "timing_sha256": "50a3f9b9ce5429fd65b0d1f5f3bcbdae3e9b6710f95a8ecff9aacc24f738fdef",
+      "timing_bytes": 1625,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.8333333333333334,
+        "control": 0.37083333333333335,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=46",
+      "verified_utc": "2026-10-26T23:06:50.407721+00:00"
+    },
+    "108": {
+      "sha256": "c8664d42cfe2042e73181428c1ff19dd787b55cf16775d2ec2e3aafe2983147c",
+      "bytes": 228764,
+      "etag": "\"d753d34c7755ec5eefb9d5fa61e0a0de\"",
+      "seconds": 13.871,
+      "bitrate": 128000,
+      "timing_sha256": "b8258180f32082aa6cd845f5b495d328bdc129a7f36e8ce3efd0390b7ed3f012",
+      "timing_bytes": 651,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=46",
+      "verified_utc": "2026-10-26T23:06:51.212431+00:00"
+    },
+    "109": {
+      "sha256": "2617b88f1d3fd6bea0bf6dfce4065daa878597ebfa12755c4c3bc9edc3d18c52",
+      "bytes": 470762,
+      "etag": "\"92bcf0d247b56bb4a70d43f5e9808cff\"",
+      "seconds": 28.995878,
+      "bitrate": 128000,
+      "timing_sha256": "efe8008a25dad1675fe8a80dabcc7f39bf4c8e78845d3e8a6b63799e015960e3",
+      "timing_bytes": 1311,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.6,
+        "control": 0.4,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=46",
+      "verified_utc": "2026-10-26T23:06:52.059533+00:00"
+    },
+    "110": {
+      "sha256": "e91a60621be7498c4055418d8a1949d091dc22a28a0665bfad12dacbd39160e8",
+      "bytes": 336594,
+      "etag": "\"ac6221563be7445bbdbd02eb1f5f72f3\"",
+      "seconds": 20.610567,
+      "bitrate": 128000,
+      "timing_sha256": "843bb61d4f32e83fbdc587f24bdf0cda50a6ab9b30234e297114070280328446",
+      "timing_bytes": 711,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=46",
+      "verified_utc": "2026-10-26T23:06:52.869124+00:00"
+    },
+    "111": {
+      "sha256": "b95105c2d3c873c2f2599764db556b182029c33e01a23ab78396af7fcaf0831d",
+      "bytes": 413918,
+      "etag": "\"9c7f5037e4326f68c0840ab20db548f4\"",
+      "seconds": 25.443256,
+      "bitrate": 128000,
+      "timing_sha256": "ed50747e6cd1ef7cae04ba0b464442a9109bcd1e93360fa10485627399f1d841",
+      "timing_bytes": 1122,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.3125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=46",
+      "verified_utc": "2026-10-26T23:06:53.671499+00:00"
+    },
+    "112": {
+      "sha256": "05608ae29a4023a0368154989011765bb0678cf6b852128d313a7bf47acc1296",
+      "bytes": 231740,
+      "etag": "\"6d2d7b0347f7d455dfa60e67f8c80f3b\"",
+      "seconds": 14.053878,
+      "bitrate": 128000,
+      "timing_sha256": "4d9ccaf72ee7901bbd66c4800afb04d8ca96bb1999ac1df4adce2a874441bfb5",
+      "timing_bytes": 866,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.6666666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=46",
+      "verified_utc": "2026-10-26T23:06:54.464571+00:00"
+    },
+    "113": {
+      "sha256": "45177210a8272f98623fd1716834f2bdebc22399b1f53f29f539ba2937eae211",
+      "bytes": 378809,
+      "etag": "\"176d0fe29a79b94a3700c80c8e7c97bc\"",
+      "seconds": 23.248938,
+      "bitrate": 128000,
+      "timing_sha256": "23a2f5b60ee259f09a16aa2ccd20c4982b9d3cf081a5ac8d0a74878a85955f6d",
+      "timing_bytes": 1136,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.47916666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=46",
+      "verified_utc": "2026-10-26T23:06:55.306747+00:00"
+    },
+    "114": {
+      "sha256": "9d7076ccb9a3a0adc22402821baad851f83448d6a79b41f5bca60321affc3079",
+      "bytes": 520077,
+      "etag": "\"2992262c7bacc472dfd616d494751e67\"",
+      "seconds": 32.078313,
+      "bitrate": 128000,
+      "timing_sha256": "768d2ed2b6bd772eafe18c894e15c9033d19aabef6fb001cee583102fabd80c7",
+      "timing_bytes": 1412,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.43333333333333335,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=46",
+      "verified_utc": "2026-10-26T23:06:56.152993+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

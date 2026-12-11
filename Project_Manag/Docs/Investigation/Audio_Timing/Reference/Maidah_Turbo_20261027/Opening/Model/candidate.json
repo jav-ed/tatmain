@@ -1,0 +1,360 @@
+{
+  "format": "speech-timing-observations/v1",
+  "review_required": true,
+  "model": "@cf/openai/whisper-large-v3-turbo",
+  "source": {
+    "sha256": "ab636c59ca4202c43f6dea09324684c769d5f2687b5f68c71397ec649301da27",
+    "bytes": 1920330,
+    "frames": 960000,
+    "sample_rate": 16000,
+    "duration_seconds": 60.0
+  },
+  "rights_reference": "https://www.mp3quran.net/eng/privacy",
+  "created_utc": "2026-10-27T21:32:25.883685+00:00",
+  "hosted_weight_version": "not exposed/pinned by this probe",
+  "maximum_audio_seconds": 180,
+  "comparison_mode": "anchors",
+  "estimated_model_cost_usd": 0.000513,
+  "rate_checked": "2026-10-27",
+  "network_requested": true,
+  "settings": {
+    "task": "transcribe",
+    "language": "ar",
+    "vad_filter": false,
+    "condition_on_previous_text": false,
+    "beam_size": 5
+  },
+  "scope": "unreviewed observations and optional exact reference matching; no app import",
+  "prepared_recording": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1/005.mp3",
+    "sha256": "52f106b9090db0e3aaadcb0275e2ef25b1b66f2bb4c2b9c881823ac1c924a086",
+    "bytes": 67164895
+  },
+  "reference_source": {
+    "path": "Text/Tanzil/quran-simple-clean.txt",
+    "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+    "bytes": 781176
+  },
+  "observations": [
+    {
+      "observation_index": 0,
+      "start_seconds": 0,
+      "end_seconds": 0.92,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 1,
+      "start_seconds": 0.92,
+      "end_seconds": 1.52,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 2,
+      "start_seconds": 1.52,
+      "end_seconds": 2.7,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 3,
+      "start_seconds": 2.7,
+      "end_seconds": 4.94,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 4,
+      "start_seconds": 7.059999999999999,
+      "end_seconds": 8.459999999999999,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 5,
+      "start_seconds": 8.459999999999999,
+      "end_seconds": 9.86,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 6,
+      "start_seconds": 9.86,
+      "end_seconds": 10.74,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 7,
+      "start_seconds": 10.74,
+      "end_seconds": 12,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 8,
+      "start_seconds": 12,
+      "end_seconds": 12.84,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 9,
+      "start_seconds": 12.84,
+      "end_seconds": 14.86,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 10,
+      "start_seconds": 14.86,
+      "end_seconds": 16.24,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 11,
+      "start_seconds": 16.24,
+      "end_seconds": 16.92,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 12,
+      "start_seconds": 16.92,
+      "end_seconds": 18.08,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 13,
+      "start_seconds": 18.08,
+      "end_seconds": 19.1,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 14,
+      "start_seconds": 19.1,
+      "end_seconds": 19.68,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 15,
+      "start_seconds": 19.68,
+      "end_seconds": 20.08,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 16,
+      "start_seconds": 20.08,
+      "end_seconds": 20.78,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 17,
+      "start_seconds": 20.78,
+      "end_seconds": 21.58,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 18,
+      "start_seconds": 21.58,
+      "end_seconds": 22.26,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 19,
+      "start_seconds": 22.26,
+      "end_seconds": 23,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 20,
+      "start_seconds": 23,
+      "end_seconds": 23.7,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 21,
+      "start_seconds": 23.7,
+      "end_seconds": 25.02,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 22,
+      "start_seconds": 25.02,
+      "end_seconds": 25.64,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 23,
+      "start_seconds": 25.64,
+      "end_seconds": 26.64,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 24,
+      "start_seconds": 26.64,
+      "end_seconds": 27.48,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 25,
+      "start_seconds": 27.48,
+      "end_seconds": 28.44,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 26,
+      "start_seconds": 28.44,
+      "end_seconds": 28.78,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 27,
+      "start_seconds": 28.78,
+      "end_seconds": 30.98,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 28,
+      "start_seconds": 30.98,
+      "end_seconds": 31.8,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 29,
+      "start_seconds": 31.8,
+      "end_seconds": 33.26,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 30,
+      "start_seconds": 33.26,
+      "end_seconds": 34.12,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 31,
+      "start_seconds": 34.12,
+      "end_seconds": 35.06,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 32,
+      "start_seconds": 35.06,
+      "end_seconds": 35.32,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 33,
+      "start_seconds": 35.32,
+      "end_seconds": 36.34,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 34,
+      "start_seconds": 36.34,
+      "end_seconds": 37.96,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 35,
+      "start_seconds": 37.96,
+      "end_seconds": 38.54,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 36,
+      "start_seconds": 38.54,
+      "end_seconds": 43.46,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 37,
+      "start_seconds": 43.46,
+      "end_seconds": 44.16,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 38,
+      "start_seconds": 44.16,
+      "end_seconds": 45.02,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 39,
+      "start_seconds": 45.02,
+      "end_seconds": 45.4,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 40,
+      "start_seconds": 45.4,
+      "end_seconds": 46.04,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 41,
+      "start_seconds": 46.04,
+      "end_seconds": 46.4,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 42,
+      "start_seconds": 46.4,
+      "end_seconds": 48.46,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 43,
+      "start_seconds": 48.46,
+      "end_seconds": 49.64,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 44,
+      "start_seconds": 49.64,
+      "end_seconds": 52.88,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 45,
+      "start_seconds": 52.88,
+      "end_seconds": 53.6,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 46,
+      "start_seconds": 53.6,
+      "end_seconds": 54.46,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 47,
+      "start_seconds": 54.46,
+      "end_seconds": 55.56,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 48,
+      "start_seconds": 55.56,
+      "end_seconds": 56.32,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 49,
+      "start_seconds": 56.32,
+      "end_seconds": 56.86,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 50,
+      "start_seconds": 56.86,
+      "end_seconds": 57.8,
+      "overlaps_previous": false
+    },
+    {
+      "observation_index": 51,
+      "start_seconds": 57.8,
+      "end_seconds": 59.38,
+      "overlaps_previous": false
+    }
+  ],
+  "response_info": {
+    "language": "ar",
+    "segment_count": 6,
+    "language_probability": 1,
+    "duration": 60,
+    "duration_after_vad": 60
+  },
+  "request_elapsed_seconds": 5.482833332000155
+}

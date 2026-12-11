@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The recitation plays on in a foreground service with a media notification. None of these reaches the network. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Held by MediaPlayer only while the explicitly chosen adhan plays, released on stop/completion. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- The network is used by the downloads only: when the reader asks for a file on the Downloads page, the app asks the place that publishes it for that one file.
+         Nothing else reaches it, see the privacy page and PrivacyClaimTest. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- The Wi-Fi-only download choice observes the default connection; no SSID, nearby network or location is read. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Only the approximate place, only when the reader taps "Use my place" on the place page of the prayer times, and the reading stays on the phone. Never the exact place and never
+         the background: PrivacyClaimTest fails the day another location permission is added. The two features below are not required, so the app also installs on a device without them. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
+
+    <!-- The call to prayer (Z12): a notice at the minute of each prayer the reader turns on, even when the app is closed. Notices need their permission from Android 13 (asked on the page of the
+         call, when the first prayer is turned on, or when a calendar date is chosen), the alarm at the exact minute needs its own on Android 12 and newer (the reader allows it in the phone's settings, the page says how),
+         and the receiver after a restart sets the alarms again that the system dropped. Nothing here reaches the network: PrivacyClaimTest and the privacy page account for each one. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- The icon is drawn by Code/Development/Brand/make_icons.py, which writes the files under res. -->
+    <application
+        android:name=".QuranApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- A link like quran://read/2:34 (or quran://read/2:34-40) opens the reader there, see ReaderLink.kt. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="quran" android:host="read" />
+            </intent-filter>
+        </activity>
+
+        <!-- The alarm of a call to prayer comes here and shows its notice, see CallReceiver. Not exported: only the system's alarm manager reaches it, through the intent the app set. -->
+        <receiver
+            android:name=".call.CallReceiver"
+            android:exported="false" />
+
+        <!-- Sets the calls that are still to come again after a restart, an update of the app, or when the reader allows exact alarms again, see CallRestoreReceiver.
+             The system's own broadcasts reach it though it is not exported. -->
+        <receiver
+            android:name=".call.CallRestoreReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Calendar notices are approximate, non-wakeup reminders; no exact-alarm permission is used for them. -->
+        <receiver android:name=".calendar.notices.CalendarNoticeReceiver" android:exported="false" />
+        <receiver android:name=".calendar.notices.CalendarNoticeRestoreReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Gives the app that is chosen to receive the picture of an ayah the right to read that one file, see ShareImage.kt. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Holds the player while the app is closed and gives the system its media session (notification, lock screen, headset buttons).
+             Not exported: only the app starts it, and the notification and the headset reach the session through its token, so no other app can connect to the player. -->
+        <service
+            android:name=".audio.PlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <service android:name=".adhan.AdhanPlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+    </application>
+
+</manifest>

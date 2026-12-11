@@ -1,0 +1,187 @@
+{
+  "format": "speech-timing-input/v1",
+  "created_utc": "2026-10-27T20:33:36.508086+00:00",
+  "recording": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1/112.mp3",
+    "sha256": "a50aac7fb924f2ef03494f14b7ff3e26784ee282c29785ca7123bcbc6a3f9559",
+    "bytes": 324452
+  },
+  "published_ayah_timing": {
+    "path": "Audio/MP3Quran/raad-kurdi-r1-timings/112.json",
+    "sha256": "7a4726c47061db821e924299195be3b5f3c4e21ad39abe0419de93d776a6242f",
+    "bytes": 870
+  },
+  "reference": {
+    "source": {
+      "path": "Text/Tanzil/quran-simple-clean.txt",
+      "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+      "bytes": 781176
+    },
+    "surah": 112,
+    "words": [
+      {
+        "reference_index": 0,
+        "surah": 112,
+        "ayah": 1,
+        "word": 1,
+        "byte_start": 779395,
+        "byte_end": 779401
+      },
+      {
+        "reference_index": 1,
+        "surah": 112,
+        "ayah": 1,
+        "word": 2,
+        "byte_start": 779402,
+        "byte_end": 779410
+      },
+      {
+        "reference_index": 2,
+        "surah": 112,
+        "ayah": 1,
+        "word": 3,
+        "byte_start": 779411,
+        "byte_end": 779423
+      },
+      {
+        "reference_index": 3,
+        "surah": 112,
+        "ayah": 1,
+        "word": 4,
+        "byte_start": 779424,
+        "byte_end": 779436
+      },
+      {
+        "reference_index": 4,
+        "surah": 112,
+        "ayah": 1,
+        "word": 5,
+        "byte_start": 779437,
+        "byte_end": 779441
+      },
+      {
+        "reference_index": 5,
+        "surah": 112,
+        "ayah": 1,
+        "word": 6,
+        "byte_start": 779442,
+        "byte_end": 779446
+      },
+      {
+        "reference_index": 6,
+        "surah": 112,
+        "ayah": 1,
+        "word": 7,
+        "byte_start": 779447,
+        "byte_end": 779455
+      },
+      {
+        "reference_index": 7,
+        "surah": 112,
+        "ayah": 1,
+        "word": 8,
+        "byte_start": 779456,
+        "byte_end": 779462
+      },
+      {
+        "reference_index": 8,
+        "surah": 112,
+        "ayah": 2,
+        "word": 1,
+        "byte_start": 779469,
+        "byte_end": 779477
+      },
+      {
+        "reference_index": 9,
+        "surah": 112,
+        "ayah": 2,
+        "word": 2,
+        "byte_start": 779478,
+        "byte_end": 779488
+      },
+      {
+        "reference_index": 10,
+        "surah": 112,
+        "ayah": 3,
+        "word": 1,
+        "byte_start": 779495,
+        "byte_end": 779499
+      },
+      {
+        "reference_index": 11,
+        "surah": 112,
+        "ayah": 3,
+        "word": 2,
+        "byte_start": 779500,
+        "byte_end": 779506
+      },
+      {
+        "reference_index": 12,
+        "surah": 112,
+        "ayah": 3,
+        "word": 3,
+        "byte_start": 779507,
+        "byte_end": 779513
+      },
+      {
+        "reference_index": 13,
+        "surah": 112,
+        "ayah": 3,
+        "word": 4,
+        "byte_start": 779514,
+        "byte_end": 779522
+      },
+      {
+        "reference_index": 14,
+        "surah": 112,
+        "ayah": 4,
+        "word": 1,
+        "byte_start": 779529,
+        "byte_end": 779535
+      },
+      {
+        "reference_index": 15,
+        "surah": 112,
+        "ayah": 4,
+        "word": 2,
+        "byte_start": 779536,
+        "byte_end": 779542
+      },
+      {
+        "reference_index": 16,
+        "surah": 112,
+        "ayah": 4,
+        "word": 3,
+        "byte_start": 779543,
+        "byte_end": 779547
+      },
+      {
+        "reference_index": 17,
+        "surah": 112,
+        "ayah": 4,
+        "word": 4,
+        "byte_start": 779548,
+        "byte_end": 779556
+      },
+      {
+        "reference_index": 18,
+        "surah": 112,
+        "ayah": 4,
+        "word": 5,
+        "byte_start": 779557,
+        "byte_end": 779563
+      }
+    ]
+  },
+  "clip": {
+    "sha256": "98d06e302126905393a77dcdb5a47f6df9362d95e0aa9193189f72d3d81d2c9c",
+    "bytes": 602172,
+    "frames": 300931,
+    "sample_rate": 16000,
+    "duration_seconds": 18.8081875
+  },
+  "original_offset_seconds": 0,
+  "method": "whole-recording decode; no cut, silence removal or VAD",
+  "ffmpeg": "ffmpeg version n7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+  "published_bounds_are_not_word_ground_truth": true
+}

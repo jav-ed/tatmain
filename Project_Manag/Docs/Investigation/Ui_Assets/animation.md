@@ -1,0 +1,88 @@
+# Animation: Lucide animated, Motion JS and what we use instead
+
+*Checked 2026-10-09 with `gh`, the Compottie and Rive repositories, and the Compose 1.12.1 jars (`javap` and `unzip -l`). The owner asked about animated Lucide icons, whether Motion JS has something comparable in our world, and whether JavaScript can be used directly. This page lists every option, compares them and ends in the choice.*
+
+## The short answer
+
+- **JavaScript directly: no.** Our screens are Compose, not a web page. The only way to run Motion JS would be a WebView per animation, which is heavy, cannot be drawn into a Compose layout cleanly, and is hard to make accessible. Dropped.
+- **Something comparable to Motion JS: yes, it is built in.** Compose's animation library covers the same ground with a spring, keyframe and transition model, and it is shared across Android, iOS and desktop. No dependency.
+- **Lucide animated: we can recreate the few moments we want.** The project behind it only exists as React and Motion code, but its animations are small sets of numbers that we can write down in Compose.
+
+## The options side by side
+
+| # | Option | Android + iOS | Dependency | State | Verdict |
+|---|---|---|---|---|---|
+| A | Compose animation APIs | yes | none, ships with Compose | part of Compose 1.12.1 | **Chosen** |
+| B | Animated vector icons by hand (trim path, rotate) | yes | none | in the 1.12.1 jars | **Chosen for icon moments** |
+| C | Lottie with Compottie | yes | one library | v2.3.3, 2026-10-05; iOS issues open | **Shelve** |
+| D | dotLottie for Android (asked again 2026-10-10) | **Android only** | library plus native `.so` | v0.16.0, 2026-08-13; no KMP module | Drop |
+| E | Airbnb Lottie | **Android library** | library | v6.7.1, 2025-10 | Drop |
+| F | Rive | no Compose Multiplatform runtime | native runtimes | active | Drop |
+| G | Animated vector drawables | **Android only** | none | listed in KMP docs as Android-only | Drop |
+| H | WebView with Motion JS | yes, clumsily | a JS runtime page | n/a | Drop |
+
+## What Motion JS gives and what carries it over
+
+| Motion JS idea | Compose equivalent (all present in the 1.12.1 jars) |
+|---|---|
+| animate a value to a target with a spring | `animateFloatAsState`, `Animatable` with `spring(dampingRatio, stiffness)` |
+| keyframes `x: [0, -1, 2, 0]` with `times` | `keyframes { }` spec |
+| variants and states (normal, animate) | `updateTransition` with an enum state |
+| repeat forever | `rememberInfiniteTransition` |
+| `AnimatePresence` (enter and exit) | `AnimatedVisibility`, `AnimatedContent`, `Crossfade` |
+| shared layout between two screens | `SharedTransitionLayout` and `SharedTransitionScope` (marked experimental) |
+| path draws itself (`pathLength`) | `trimPathEnd` on a vector `Path` |
+| rotate or move one part of an icon | `Group` with `rotate` and `translationX` in a vector painter |
+| press and hover feedback (`whileTap`) | the pressed state of the interaction source, plus `graphicsLayer` scale |
+
+Compose also tests animation without waiting: the test clock moves time by hand, so a motion can be checked in `jvmTest` with the offscreen driver.
+
+## Each option with its evidence
+
+### A and B. Compose itself and animated vectors: chosen
+
+- Nothing to install, nothing to update, one behaviour on all targets. The app already animates the player sheet and the reader backgrounds this way.
+- The icon pipeline in [SVG handling](svg_Handling.md) produces vector code. A vector painter can be built from composable code (`rememberVectorPainter` with a content lambda, and `Path` and `Group` composables) so one small animation per icon is a few lines, for example the draw-on of a check mark, a bookmark that fills, a play arrow that nudges forward.
+- Cost to keep in mind: each animated icon is hand-made. We do this for a handful of moments, not for the whole set.
+
+### What "Lucide animated" really is
+
+The project is `pqoqubbw/icons` (MIT, 8,171 stars, pushed 2026-10-07, no releases, 6 open issues, 471 icon files). Each icon is a React component that wraps the Lucide SVG in `motion` elements. As one example, its `play` icon moves the shape by `x: [0, -1, 2, 0]` and turns it by `rotate: [0, -10, 0, 0]` over half a second. These are numbers, so the effect can be rebuilt in Compose without taking any of their code. Their licence allows reuse, and a thank-you line on the credits page is only courtesy.
+
+### C. Compottie (Lottie): shelved
+
+- Repo `alexzhirkevich/compottie`: MIT, 696 stars, v2.3.3 on 2026-10-05, 3 open issues, a pure Kotlin rendering engine for Android, iOS, desktop, macOS and web. It lists Compose 1.12 as supported.
+- Pros: designers' animations (illustrations, onboarding) can be played without code, and the engine is Compose-native.
+- Cons we found in the issues:
+  - [#15](https://github.com/alexzhirkevich/compottie/issues/15), open since 2024-08 with 35 comments: an iOS app that hangs often while scrolling lists with Lottie animations in them. The maintainer asked for a reproducer on 2025-09-26, no fix is recorded.
+  - [#44](https://github.com/alexzhirkevich/compottie/issues/44): animations are not smooth on the first seconds on an iPhone. The maintainer's answer is that Skia shader start-up causes it in any Compose app and nothing can be done in the library.
+  - [#87](https://github.com/alexzhirkevich/compottie/issues/87), 2026-09-17: broken edges on multi-contour paths on Android.
+  - iOS is half our audience and cannot be built or watched on this machine.
+  - Every animation file carries its own licence that must be checked per file, and the files weigh more than the code they replace.
+- When to look again: a design that truly needs an illustration animation, and a Mac to test it.
+
+### D and E. dotLottie for Android and Airbnb Lottie: dropped
+
+The owner asked again on 2026-10-10 whether LottieFiles' animations (there are a great many) could be used, and pointed at `LottieFiles/dotlottie-android`. Read live with `gh` the same day:
+
+- `LottieFiles/dotlottie-android`: MIT, 156 stars, 0.16.0 on 2026-08-13, 11 open issues. It is the official LottieFiles player for **Android only** (Views and Jetpack Compose), a thin Kotlin layer over the Rust core `dotlottie-rs` through JNI, which ships native `.so` files for every Android ABI. There is no Kotlin Multiplatform or Compose Multiplatform module in it. The same company keeps separate players for iOS (`dotlottie-ios`, Swift, 162 stars), the web, Flutter and React Native, all on the one Rust core, so the engine is shared but there is no shared Kotlin API. Open issues worth knowing: `UnsatisfiedLinkError` for the native library (#127), missing stack protection in the native libraries (#142, #52) and `.lottie` files that do not render from assets (#81).
+- Using it for us would mean two players behind an `expect`/`actual` (this one on Android, `dotlottie-ios` wrapped in a UIKit view on iOS), the native libraries in the APK, and iOS code that cannot be built or watched on this machine. Compottie (C above) is the one player that is pure Kotlin on both platforms, and it is shelved for its iOS issues.
+- The animations on LottieFiles carry their own licence file by file (not read for this note: the page did not load). Most of them are generic illustrations, drawn in a style that is not ours, and some show people or faces, which the app avoids.
+- `airbnb/lottie-android` (35.7k stars, v6.7.1) is an Android library whose Compose API is Android-only.
+
+**Verdict (2026-10-10, after the owner's second message the same day):** the owner said we may use Compottie if it helps, and that iOS can wait because the app is Android-first (a solution for iOS comes once Android is done, inshallah). That lifts the iOS blocker, so the question is only whether a Lottie file adds value. Read from Compottie's own pages that day:
+
+- **Good:** MIT, 695 stars, 2.3.3 on 2026-10-05, pure Kotlin on Android, iOS, desktop and web, a `compottie-lite` build without expressions, and dynamic properties that recolour a layer by name at runtime, so a file can be painted in our theme colours (this needs the layer and shape names of each file). Weight: the engine `compottie-core` is a 1.76 MB library before shrinking (`compottie-lite` and `compottie-dot` add 8 KB and 169 KB), so the cost in the app is some hundred kilobytes after R8, which we have not measured because nothing uses it yet.
+- **What it cannot do:** luma mattes, a few layer effects (stroke, tint, tritone), text paths and some blend modes are not supported, so some animations from the web will not play right. Each file must be tried.
+- **Value for us today: none.** Every moment on the [animation plan](../../Design/Polish/Animations/gaps_And_Plan.md) is either ours to draw (the download star, the Bismillah banner, the celebration, the muezzin, whose brief is a head and a nose turning and nothing else) or small enough for a Lucide icon with our own motion. A library the app carries without using it is what the owner's rule says not to do ([UI helpers](../../Decisions/ui_Helpers.md)).
+- **So:** Compottie is approved to use, and it goes in the first time a moment really wants an illustration (a welcome picture, an empty state, a prayer time scene) and a file exists that fits our calm, dignified look. Before it goes in: read the licence of that one file (LottieFiles licences file by file, and downloads there may need an account, which only the owner creates), recolour it with dynamic properties to our theme tokens, make it stop at once with less motion, measure the size after R8, and read the open iOS issues again when iOS work starts. Until then Lottie files are a source of ideas, nothing more. If the owner finds a file they like, the first step is to render it in the offscreen driver next to our screens and judge it there.
+
+## Decision
+
+**A and B.** Compose's own animation is the Motion JS equivalent, with the same ideas and no dependency. Animated icon moments are few and made by hand. C (Compottie) is approved by the owner but not added until a moment needs it, see the verdict above. The rule and the checklist for new animation helpers are in [UI helpers](../../Decisions/ui_Helpers.md).
+
+## What is not known yet
+
+- Frame times of the animations on the owner's phone (see Q13 in [Feature queue](../../../Live_Working/feature_Queue.md)).
+- `SharedTransitionLayout` is marked experimental in this version. A screen transition that depends on it needs a check on iOS before we ship it.
+- Compottie on iOS: not tried, and the open issue asks for a reproducer.

@@ -1,0 +1,34 @@
+-- Saved prayer places are private device data, outside personal-data exports.
+CREATE TABLE prayer_place (
+    id TEXT NOT NULL PRIMARY KEY,
+    label TEXT,
+    name TEXT,
+    country TEXT,
+    latitude REAL,
+    longitude REAL,
+    zone_id TEXT,
+    fajr INTEGER NOT NULL,
+    sunrise INTEGER NOT NULL,
+    dhuhr INTEGER NOT NULL,
+    asr INTEGER NOT NULL,
+    maghrib INTEGER NOT NULL,
+    isha INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+    CHECK (deleted = 1 OR (label IS NOT NULL AND name IS NOT NULL AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180 AND zone_id IS NOT NULL))
+);
+
+selectLive:
+SELECT * FROM prayer_place WHERE deleted = 0 ORDER BY created_at, id;
+
+selectOne:
+SELECT * FROM prayer_place WHERE id = ?;
+
+write:
+INSERT OR REPLACE INTO prayer_place (id, label, name, country, latitude, longitude, zone_id, fajr, sunrise, dhuhr, asr, maghrib, isha, created_at, updated_at, deleted)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+redact:
+UPDATE prayer_place SET label = NULL, name = NULL, country = NULL, latitude = NULL, longitude = NULL, zone_id = NULL,
+    fajr = 0, sunrise = 0, dhuhr = 0, asr = 0, maghrib = 0, isha = 0, updated_at = ?, deleted = 1 WHERE id = ?;

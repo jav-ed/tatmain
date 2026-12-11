@@ -1,0 +1,682 @@
+{
+ "version": 1,
+ "origin": "ours",
+ "notice": "Our own measure: when each phrase of the adhan begins and ends in each voice, cut at the muezzin's breaths by Code/Development/Assets/Adhan/phrase_times.py. Milliseconds from the start of the file. A voice is a draft until the owner has heard it. Rules: Project_Manag/Docs/Azan/Adhan/Words/linker_Words.md",
+ "voices": {
+  "adam-synagda": {
+   "status": "draft",
+   "phrases": [
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 880,
+     "end_ms": 15860
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 18000,
+     "end_ms": 30660
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 31820,
+     "end_ms": 42660
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 43740,
+     "end_ms": 57360
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 58580,
+     "end_ms": 68920
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 69980,
+     "end_ms": 81340
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 82780,
+     "end_ms": 90860
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 91940,
+     "end_ms": 101300
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 102400,
+     "end_ms": 111520
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 112600,
+     "end_ms": 122340
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 123380,
+     "end_ms": 137420
+    },
+    {
+     "phrase": "la-ilaha",
+     "start_ms": 138380,
+     "end_ms": 151820
+    }
+   ]
+  },
+  "andrewler": {
+   "status": "draft",
+   "phrases": [
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 880,
+     "end_ms": 16700
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 18360,
+     "end_ms": 30920
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 33020,
+     "end_ms": 43760
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 45400,
+     "end_ms": 59020
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 60720,
+     "end_ms": 71300
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 72760,
+     "end_ms": 84480
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 86180,
+     "end_ms": 94160
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 96180,
+     "end_ms": 105120
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 106880,
+     "end_ms": 115240
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 117480,
+     "end_ms": 126460
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 128300,
+     "end_ms": 143320
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 144640,
+     "end_ms": 158160
+    },
+    {
+     "phrase": "la-ilaha",
+     "start_ms": 159840,
+     "end_ms": 182440
+    }
+   ]
+  },
+  "atcovi": {
+   "status": "draft",
+   "phrases": [
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 620,
+     "end_ms": 4860
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 6100,
+     "end_ms": 10580
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 11480,
+     "end_ms": 18040
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 19160,
+     "end_ms": 26220
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 28820,
+     "end_ms": 36380
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 37600,
+     "end_ms": 45160
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 47880,
+     "end_ms": 52200
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 53720,
+     "end_ms": 58560
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 60240,
+     "end_ms": 64060
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 65720,
+     "end_ms": 69820
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 71980,
+     "end_ms": 76340
+    },
+    {
+     "phrase": "la-ilaha",
+     "start_ms": 77640,
+     "end_ms": 83600
+    }
+   ]
+  },
+  "ejaz215": {
+   "status": "draft",
+   "phrases": [
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 1040,
+     "end_ms": 17520
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 20440,
+     "end_ms": 34540
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 38420,
+     "end_ms": 50420
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 53080,
+     "end_ms": 69760
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 72280,
+     "end_ms": 83900
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 86600,
+     "end_ms": 103440
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 107680,
+     "end_ms": 116740
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 119140,
+     "end_ms": 131760
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 134340,
+     "end_ms": 142880
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 145940,
+     "end_ms": 158700
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 161380,
+     "end_ms": 174320
+    },
+    {
+     "phrase": "la-ilaha",
+     "start_ms": 177100,
+     "end_ms": 186560
+    }
+   ]
+  },
+  "shalqar-2014": {
+   "status": "draft",
+   "phrases": [
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 3360,
+     "end_ms": 9960
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 13100,
+     "end_ms": 23680
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 26220,
+     "end_ms": 35140
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 37280,
+     "end_ms": 47220
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 50640,
+     "end_ms": 59440
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 62120,
+     "end_ms": 72020
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 74220,
+     "end_ms": 78640
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 81920,
+     "end_ms": 89000
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 91520,
+     "end_ms": 96380
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 99280,
+     "end_ms": 107060
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 110300,
+     "end_ms": 120920
+    },
+    {
+     "phrase": "la-ilaha",
+     "start_ms": 123640,
+     "end_ms": 132640
+    }
+   ]
+  },
+  "aladhan-a1": {
+   "status": "draft",
+   "phrases": [
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 10140,
+     "end_ms": 24140
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 27260,
+     "end_ms": 43880
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 46940,
+     "end_ms": 61680
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 64240,
+     "end_ms": 78920
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 82320,
+     "end_ms": 95820
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 98540,
+     "end_ms": 111180
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 114240,
+     "end_ms": 126340
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 128960,
+     "end_ms": 142640
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 145620,
+     "end_ms": 156580
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 158020,
+     "end_ms": 171700
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 174320,
+     "end_ms": 187720
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 190360,
+     "end_ms": 202800
+    },
+    {
+     "phrase": "la-ilaha",
+     "start_ms": 203720,
+     "end_ms": 207180
+    }
+   ]
+  },
+  "aladhan-a11": {
+   "status": "draft",
+   "phrases": [
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 60,
+     "end_ms": 12480
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 13840,
+     "end_ms": 25800
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 27060,
+     "end_ms": 37260
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 38040,
+     "end_ms": 47380
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 48340,
+     "end_ms": 58260
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 59160,
+     "end_ms": 67420
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 68200,
+     "end_ms": 77460
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 78340,
+     "end_ms": 88860
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 89780,
+     "end_ms": 97980
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 98900,
+     "end_ms": 109540
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 110540,
+     "end_ms": 119260
+    },
+    {
+     "phrase": "la-ilaha",
+     "start_ms": 120260,
+     "end_ms": 131500
+    }
+   ]
+  },
+  "aladhan-a4": {
+   "status": "draft",
+   "phrases": [
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 480,
+     "end_ms": 22740
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 24160,
+     "end_ms": 38840
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 39540,
+     "end_ms": 56840
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 58800,
+     "end_ms": 68400
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 69300,
+     "end_ms": 91300
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 93140,
+     "end_ms": 102460
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 103220,
+     "end_ms": 127080
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 129300,
+     "end_ms": 139480
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 140940,
+     "end_ms": 163360
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 164720,
+     "end_ms": 184260
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 185260,
+     "end_ms": 193600
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 194560,
+     "end_ms": 199860
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 200820,
+     "end_ms": 207040
+    },
+    {
+     "phrase": "la-ilaha",
+     "start_ms": 208480,
+     "end_ms": 212340
+    }
+   ]
+  },
+  "aladhan-a7": {
+   "status": "draft",
+   "phrases": [
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 5040,
+     "end_ms": 21420
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 23580,
+     "end_ms": 40620
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 43580,
+     "end_ms": 63720
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 66080,
+     "end_ms": 84440
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 85520,
+     "end_ms": 104200
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 106020,
+     "end_ms": 127840
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 129960,
+     "end_ms": 146680
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 148020,
+     "end_ms": 165700
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 167720,
+     "end_ms": 178480
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 179620,
+     "end_ms": 198120
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 200000,
+     "end_ms": 219660
+    },
+    {
+     "phrase": "la-ilaha",
+     "start_ms": 221020,
+     "end_ms": 239140
+    }
+   ]
+  },
+  "aladhan-a9": {
+   "status": "draft",
+   "phrases": [
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 1060,
+     "end_ms": 20020
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 21320,
+     "end_ms": 39220
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 40780,
+     "end_ms": 62820
+    },
+    {
+     "phrase": "shahada-tawhid",
+     "start_ms": 64140,
+     "end_ms": 80420
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 81720,
+     "end_ms": 101940
+    },
+    {
+     "phrase": "shahada-risalah",
+     "start_ms": 103140,
+     "end_ms": 122040
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 123740,
+     "end_ms": 140900
+    },
+    {
+     "phrase": "hayya-salah",
+     "start_ms": 142360,
+     "end_ms": 161100
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 162660,
+     "end_ms": 180660
+    },
+    {
+     "phrase": "hayya-falah",
+     "start_ms": 182260,
+     "end_ms": 197080
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 198340,
+     "end_ms": 214880
+    },
+    {
+     "phrase": "allahu-akbar",
+     "start_ms": 216400,
+     "end_ms": 230940
+    },
+    {
+     "phrase": "la-ilaha",
+     "start_ms": 235720,
+     "end_ms": 252580
+    }
+   ]
+  }
+ }
+}

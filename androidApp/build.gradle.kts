@@ -1,0 +1,127 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.net.URI
+
+plugins {
+    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.composeCompiler)
+}
+
+dependencies {
+    implementation(projects.shared)
+    implementation(libs.kotlinx.serialization.json)
+    // Reuse the existing engine version; Wi-Fi-only transfers bind its sockets/DNS to the selected Android network.
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.androidx.activity.compose)
+    // Plays the recitations. The shared module only knows the AudioEngine interface.
+    implementation(libs.androidx.media3.exoplayer)
+    // The media session service: the notification, the lock screen and the headset buttons control the player, and it plays on with the app closed.
+    implementation(libs.androidx.media3.session)
+    implementation(libs.compose.foundation)
+    // The SQLite driver of the reader's own data (the system's SQLite), see core/personal in the shared module.
+    implementation(libs.sqldelight.android.driver)
+}
+
+android {
+    // PLACEHOLDER id: Google Play rejects com.example.*, the owner has not chosen the real one yet.
+    // Keep in sync with iosApp/Configuration/Config.xcconfig and the Kotlin package com.example.quran.
+    namespace = "com.example.quran"
+    compileSdk = libs.versions.android.compileSdk.get().toInt()
+
+    defaultConfig {
+        applicationId = "com.example.quran"
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        targetSdk = libs.versions.android.targetSdk.get().toInt()
+        versionCode = 1
+        versionName = "1.0"
+        // Whether this build has the "Test access" row for the password of the hosted files in the testing phase (Quran_Hosting: Decisions/object_Access.md). Only a release build
+        // is without it: it is never given a TestAccess, so it has neither the row nor any code path that sends a password.
+        buildConfigField("boolean", "TEST_ACCESS", "false")
+        // Whether this build holds the duas file of the held assets (see localDuas below). Only the builds for our own phones do.
+        buildConfigField("boolean", "LOCAL_DUAS", "false")
+    }
+    buildFeatures {
+        buildConfig = true
+    }
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+    buildTypes {
+        getByName("debug") {
+            buildConfigField("boolean", "TEST_ACCESS", "true")
+            buildConfigField("boolean", "LOCAL_DUAS", "true")
+        }
+        // The shrunk build that goes to the store. Its signing is the owner's, so it is not set here.
+        getByName("release") {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        // The same shrunk build signed with the debug key, only to install it on a phone or emulator and see that
+        // shrinking broke nothing. Never given to anyone: `assembleReleaseCheck`.
+        create("releaseCheck") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+            // A test build like the debug one: it is for trying on a phone, so the tester can reach the hosted files from it.
+            buildConfigField("boolean", "TEST_ACCESS", "true")
+            buildConfigField("boolean", "LOCAL_DUAS", "true")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_11
+    }
+}
+
+// The duas file (Project_Manag/Docs/Dua/plan.md) is copied from the held assets into the debug and releaseCheck builds only. The list of duas is not cleared by its provider yet, so a
+// release build has neither the file nor the flag until Project_Manag/Live_Working/open_Issues.md ("Duas need the providers' yes") is closed. Make the file with
+// Quran_Assets, Code/Duas/fetch_quran_com.py and import_duas.py.
+abstract class CopyLocalDuas : DefaultTask() {
+    // Optional on purpose: a missing file is reported by the action below with what to run, not with Gradle's general message.
+    @get:InputFiles
+    @get:Optional
+    abstract val source: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val file = source.singleFile
+        check(file.isFile) { "The debug and releaseCheck builds carry the duas file, but $file is missing: run fetch_quran_com.py and import_duas.py in Code/Duas of Quran_Assets first" }
+        file.copyTo(outputDir.get().file("duas.json").asFile, overwrite = true)
+    }
+}
+
+val duasFile = providers.gradleProperty("quran.assets.dir")
+    .orElse(rootDir.parentFile.resolve("02_Quran_Assets").path)
+    .map { file("$it/Duas/duas.json") }
+val copyLocalDuas = tasks.register<CopyLocalDuas>("copyLocalDuas") {
+    source.from(duasFile)
+    outputDir.set(layout.buildDirectory.dir("generated/localDuas/assets"))
+}
+androidComponents {
+    onVariants { variant ->
+        if (variant.buildType in setOf("debug", "releaseCheck")) variant.sources.assets?.addGeneratedSourceDirectory(copyLocalDuas, CopyLocalDuas::outputDir)
+    }
+}
+
+val releaseFontBase = providers.gradleProperty("quran.assets.fontBaseUrl")
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    doFirst {
+        val base = releaseFontBase.orNull
+        check(!base.isNullOrBlank()) { "A production release requires -Pquran.assets.fontBaseUrl with our own HTTPS asset service. Local Caddy defaults are for debug/releaseCheck only." }
+        val uri = URI(base)
+        check(uri.scheme == "https" && !uri.host.isNullOrBlank() && uri.host !in setOf("localhost", "127.0.0.1", "::1", "[::1]")) {
+            "A production release needs our deployed HTTPS font service, not a loopback simulation: $base"
+        }
+    }
+}

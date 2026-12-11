@@ -1,0 +1,286 @@
+package com.example.quran.core.settings
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.example.quran.core.audio.AfterSurah
+import com.example.quran.core.audio.PlaybackSpeed
+import com.example.quran.core.design.typography.LatinFont
+import com.example.quran.core.design.typography.LineSpacing
+import com.example.quran.core.design.typography.NumberDigits
+import com.example.quran.core.audio.Reciters
+import com.example.quran.core.audio.RepeatTimes
+import com.example.quran.core.settings.AutoScrollSpeed
+import com.example.quran.core.design.theme.AppTheme
+import com.example.quran.core.design.typography.ArabicFont
+import com.example.quran.core.design.backdrop.ReaderBackground
+import com.example.quran.core.model.AyahRef
+import com.example.quran.core.model.SavedPassage
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
+
+/** The saved choices: what is written comes back, a first launch gives the defaults, broken data stops the load. */
+class SettingsStoreTest {
+    private fun newDataStore(): DataStore<Preferences> {
+        val file = File.createTempFile("reading", ".preferences_pb").apply { delete(); deleteOnExit() }
+        return PreferenceDataStoreFactory.create(produceFile = { file })
+    }
+
+    @Test
+    fun aFirstLaunchGivesTheDefaultsAndNoPosition() = runBlocking {
+        val saved = SettingsStore(newDataStore()).load()
+        assertEquals(ReadingSettings(), saved.settings)
+        assertNull(saved.lastPosition)
+    }
+
+    @Test
+    fun theWelcomeIsNotSeenUntilItIsSavedAndStaysSeen() = runBlocking {
+        val dataStore = newDataStore()
+        assertEquals(false, SettingsStore(dataStore).load().welcomed)
+        SettingsStore(dataStore).saveWelcomed()
+        assertEquals(true, SettingsStore(dataStore).load().welcomed)
+    }
+
+    @Test
+    fun savedSettingsAndPositionComeBackUnchanged() = runBlocking {
+        val store = SettingsStore(newDataStore())
+        val chosen = ReadingSettings(
+            layout = ReaderLayout.SideBySide,
+            arabicFont = ArabicFont.UthmanicHafs,
+            interfaceFont = LatinFont.Figtree,
+            translationFont = LatinFont.Literata,
+            arabicSize = 40f,
+            translationSize = 20f,
+            theme = AppTheme.Black,
+            followSystem = true,
+            lightTheme = AppTheme.Olive,
+            darkTheme = AppTheme.Night,
+            translationId = "de.aburida",
+            background = ReaderBackground.OliveGrove,
+            animateBackground = false,
+            reciterId = Reciters.Husary.id,
+            afterSurah = AfterSurah.Repeat,
+            repeatEach = RepeatTimes.FiveTimes,
+            repeatRange = RepeatTimes.ThreeTimes,
+            speed = PlaybackSpeed.Brisk,
+            marks = setOf(ReaderMark.Manzil, ReaderMark.Page),
+            digits = NumberDigits.Western,
+            lineSpacing = LineSpacing.Roomy,
+            keepScreenOn = true,
+            autoScroll = AutoScrollSpeed.Medium,
+            focusMode = true,
+            touchFeedback = false,
+            celebration = true,
+        )
+        store.saveSettings(chosen)
+        store.savePosition(AyahRef(18, 10))
+
+        val saved = store.load()
+        assertEquals(chosen, saved.settings)
+        assertEquals(AyahRef(18, 10), saved.lastPosition)
+    }
+
+    @Test
+    fun aFileSavedBeforeBackgroundsExistedGivesTheDefaultBackground() {
+        val dataStore = newDataStore()
+        // The six settings of the first version of the file, and nothing about backgrounds.
+        runBlocking {
+            dataStore.edit {
+                it[stringPreferencesKey("layout")] = "SideBySide"
+                it[stringPreferencesKey("arabic_font")] = "UthmanicHafs"
+                it[floatPreferencesKey("arabic_size")] = 36f
+                it[floatPreferencesKey("translation_size")] = 18f
+                it[stringPreferencesKey("theme")] = "Night"
+                it[stringPreferencesKey("translation_id")] = "en.sahih"
+            }
+        }
+        val loaded = runBlocking { SettingsStore(dataStore).load() }.settings
+        assertEquals(ReaderLayout.SideBySide, loaded.layout)
+        assertEquals(AppTheme.Night, loaded.theme)
+        assertEquals(ReadingSettings().background, loaded.background)
+        assertEquals(ReadingSettings().animateBackground, loaded.animateBackground)
+        // Nor does it know about following the system: the reader keeps the one theme they chose.
+        assertEquals(false, loaded.followSystem)
+        assertEquals(ReadingSettings().lightTheme, loaded.lightTheme)
+        assertEquals(ReadingSettings().darkTheme, loaded.darkTheme)
+        // And not about audio either: the default voice is chosen.
+        assertEquals(ReadingSettings().reciterId, loaded.reciterId)
+        // Nor about how the player plays.
+        assertEquals(AfterSurah.Stop, loaded.afterSurah)
+        assertEquals(RepeatTimes.Once, loaded.repeatEach)
+        assertEquals(RepeatTimes.Once, loaded.repeatRange)
+        assertEquals(PlaybackSpeed.Normal, loaded.speed)
+        // Nor about the marks and the digits.
+        assertEquals(setOf(ReaderMark.Sajdah, ReaderMark.Juz), loaded.marks)
+        assertEquals(NumberDigits.ArabicIndic, loaded.digits)
+        assertEquals(LineSpacing.Normal, loaded.lineSpacing)
+        // Nor about the reading aids.
+        assertEquals(false, loaded.keepScreenOn)
+        assertEquals(AutoScrollSpeed.Off, loaded.autoScroll)
+        assertEquals(false, loaded.focusMode)
+        // The light vibration is on, as it is on a phone's own keys.
+        assertEquals(true, loaded.touchFeedback)
+        // The celebration is off.
+        assertEquals(false, loaded.celebration)
+        // The interface is in the face the app is drawn in, and a translation stays in the system font, as it always was.
+        assertEquals(LatinFont.Figtree, loaded.interfaceFont)
+        assertEquals(LatinFont.System, loaded.translationFont)
+        // Nor about several translations: one is shown.
+        assertEquals(emptyList(), loaded.extraTranslationIds)
+    }
+
+    @Test
+    fun translationsShownUnderTheChosenOneComeBackInOrder() = runBlocking {
+        val store = SettingsStore(newDataStore())
+        store.saveSettings(ReadingSettings(translationId = "en.sahih", extraTranslationIds = listOf("ur.jalandhry", "de.aburida")))
+        assertEquals(listOf("ur.jalandhry", "de.aburida"), store.load().settings.extraTranslationIds)
+        // Saving one translation again replaces the list, an empty list is the usual state.
+        store.saveSettings(ReadingSettings(translationId = "en.sahih"))
+        assertEquals(emptyList(), store.load().settings.extraTranslationIds)
+    }
+
+    @Test
+    fun aMoreTranslationSavedTwiceStopsTheLoad() {
+        val dataStore = newDataStore()
+        runBlocking {
+            SettingsStore(dataStore).saveSettings(ReadingSettings())
+            dataStore.edit { it[stringPreferencesKey("extra_translation_ids")] = "en.sahih" }
+        }
+        assertFailsWith<IllegalArgumentException> { runBlocking { SettingsStore(dataStore).load() } }
+    }
+
+    @Test
+    fun choosingNoMarksAtAllIsSavedAndIsNotTheDefault() = runBlocking {
+        val store = SettingsStore(newDataStore())
+        store.saveSettings(ReadingSettings(marks = emptySet()))
+
+        assertEquals(emptySet(), store.load().settings.marks)
+    }
+
+    @Test
+    fun aReciterThatIsNotInTheBuildStopsTheLoad() {
+        val dataStore = newDataStore()
+        runBlocking {
+            SettingsStore(dataStore).saveSettings(ReadingSettings())
+            dataStore.edit { it[stringPreferencesKey("reciter")] = "ar.nobody" }
+        }
+        assertFailsWith<IllegalArgumentException> { runBlocking { SettingsStore(dataStore).load() } }
+    }
+
+    @Test
+    fun aPlayerChoiceThatNoLongerExistsStopsTheLoad() {
+        val dataStore = newDataStore()
+        runBlocking {
+            SettingsStore(dataStore).saveSettings(ReadingSettings())
+            dataStore.edit { it[stringPreferencesKey("speed")] = "Warp" }
+        }
+        assertFailsWith<IllegalArgumentException> { runBlocking { SettingsStore(dataStore).load() } }
+    }
+
+    @Test
+    fun aDarkThemeSavedForLightModeStopsTheLoad() {
+        val dataStore = newDataStore()
+        runBlocking {
+            SettingsStore(dataStore).saveSettings(ReadingSettings())
+            dataStore.edit { it[stringPreferencesKey("light_theme")] = "Black" }
+        }
+        assertFailsWith<IllegalArgumentException> { runBlocking { SettingsStore(dataStore).load() } }
+    }
+
+    @Test
+    fun aBackgroundNameThatDoesNotExistStopsTheLoad() {
+        val dataStore = newDataStore()
+        runBlocking {
+            SettingsStore(dataStore).saveSettings(ReadingSettings())
+            dataStore.edit { it[stringPreferencesKey("background")] = "Desert" }
+        }
+        assertFailsWith<IllegalArgumentException> { runBlocking { SettingsStore(dataStore).load() } }
+    }
+
+    @Test
+    fun savedPlacesThatOlderVersionsKeptHereAreReadAndCanBeTakenOut() = runBlocking {
+        val dataStore = newDataStore()
+        val store = SettingsStore(dataStore)
+        assertEquals(emptySet(), store.load().legacyFavorites)
+        // What the first version wrote: one "surah:ayah" word per ayah. A later one wrote runs, "surah:first-last", next to them.
+        dataStore.edit { it[stringSetPreferencesKey("favorites")] = setOf("2:34", "18:10", "2:5-9") }
+        assertEquals(setOf(SavedPassage(AyahRef(2, 34)), SavedPassage(AyahRef(18, 10)), SavedPassage(AyahRef(2, 5), AyahRef(2, 9))), store.load().legacyFavorites)
+
+        store.clearLegacyFavorites()
+        assertEquals(emptySet(), store.load().legacyFavorites)
+    }
+
+    @Test
+    fun aSavedRunThatRunsBackwardsStopsTheLoad() {
+        val dataStore = newDataStore()
+        runBlocking { dataStore.edit { it[stringSetPreferencesKey("favorites")] = setOf("2:9-5") } }
+        assertFailsWith<IllegalArgumentException> { runBlocking { SettingsStore(dataStore).load() } }
+    }
+
+    @Test
+    fun recentPlacesComeBackNewestFirstAndSavingReplacesThem() = runBlocking {
+        val store = SettingsStore(newDataStore())
+        assertEquals(emptyList(), store.load().recentPlaces)
+        store.saveRecentPlaces(listOf(AyahRef(2, 34), AyahRef(18, 10)))
+        assertEquals(listOf(AyahRef(2, 34), AyahRef(18, 10)), store.load().recentPlaces)
+        store.saveRecentPlaces(emptyList())
+        assertEquals(emptyList(), store.load().recentPlaces)
+    }
+
+    @Test
+    fun aRecentPlaceThatIsNotWrittenAsSurahAndAyahStopsTheLoad() {
+        val dataStore = newDataStore()
+        runBlocking { dataStore.edit { it[stringPreferencesKey("recent_places")] = "2:34\nnonsense" } }
+        assertFailsWith<IllegalStateException> { runBlocking { SettingsStore(dataStore).load() } }
+    }
+
+    @Test
+    fun recentSearchesComeBackNewestFirstAndSavingReplacesThem() = runBlocking {
+        val store = SettingsStore(newDataStore())
+        assertEquals(emptyList(), store.load().recentSearches)
+        store.saveRecentSearches(listOf("baqara 34", "2:255", "mercy"))
+        assertEquals(listOf("baqara 34", "2:255", "mercy"), store.load().recentSearches)
+        store.saveRecentSearches(emptyList())
+        assertEquals(emptyList(), store.load().recentSearches)
+    }
+
+    @Test
+    fun aSavedAyahThatIsNotWrittenAsSurahAndAyahStopsTheLoad() {
+        val dataStore = newDataStore()
+        runBlocking { dataStore.edit { it[stringSetPreferencesKey("favorites")] = setOf("2-34") } }
+        assertFailsWith<IllegalStateException> { runBlocking { SettingsStore(dataStore).load() } }
+    }
+
+    @Test
+    fun noTranslationIsAChoiceThatIsSavedToo() = runBlocking {
+        val store = SettingsStore(newDataStore())
+        store.saveSettings(ReadingSettings(translationId = null))
+        assertNull(store.load().settings.translationId)
+    }
+
+    @Test
+    fun onlySomeSettingsSavedIsBrokenDataAndStopsTheLoad() {
+        val dataStore = newDataStore()
+        runBlocking { dataStore.edit { it[stringPreferencesKey("layout")] = "Stacked" } }
+        assertFailsWith<IllegalStateException> { runBlocking { SettingsStore(dataStore).load() } }
+    }
+
+    @Test
+    fun aNameThatNoLongerExistsStopsTheLoad() {
+        val dataStore = newDataStore()
+        runBlocking {
+            SettingsStore(dataStore).saveSettings(ReadingSettings())
+            dataStore.edit { it[stringPreferencesKey("theme")] = "Purple" }
+        }
+        assertFailsWith<IllegalArgumentException> { runBlocking { SettingsStore(dataStore).load() } }
+    }
+}

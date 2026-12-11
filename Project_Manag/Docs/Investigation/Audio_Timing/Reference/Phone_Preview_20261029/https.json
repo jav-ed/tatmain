@@ -1,0 +1,54 @@
+{
+  "format": "private-preview-https-proof/v1",
+  "checked_utc": "2026-10-29T01:33:13.572302+00:00",
+  "url": "https://tatmain.javedab.com/review/maidah/",
+  "revision": "350bbb6933890de5f6089c84ae4f9a65698e1397a90ffbb0513835ba89dfe3ba",
+  "files": {
+    "app.js": {
+      "bytes": 4642,
+      "sha256": "5e33133648fb277c7a6de9be8b339cc5ce13050e4f6bc7b66dae0d0ccc5d4f31"
+    },
+    "arabic.txt": {
+      "bytes": 781176,
+      "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610"
+    },
+    "base.css": {
+      "bytes": 5751,
+      "sha256": "b1ad7e3cace2bb6c87a9a82545c70b51bce803a2a1af7bd4c19f3022221e4d7c"
+    },
+    "data.json": {
+      "bytes": 509288,
+      "sha256": "fc9fa74913cb64d7019e4e3dee8b86d4302a24f7a95d4783313d95ff9659ad7f"
+    },
+    "index.html": {
+      "bytes": 3484,
+      "sha256": "4e906defc88007127b211938aaaae4f0bfe4243cdf528acdb14890cae108147f"
+    },
+    "manifest.json": {
+      "bytes": 1328,
+      "sha256": "350bbb6933890de5f6089c84ae4f9a65698e1397a90ffbb0513835ba89dfe3ba"
+    },
+    "playback.js": {
+      "bytes": 5086,
+      "sha256": "668a1bce6e17ed6bdd1ba2aba6076ae553520169df51c219d40189bb4151b863"
+    },
+    "player.js": {
+      "bytes": 1778,
+      "sha256": "0b70b9aedb93dcfa118a155f5b751add297bd45e2a66c25c7c137db10ef67ca4"
+    },
+    "recognition.js": {
+      "bytes": 1915,
+      "sha256": "71ae67572628d18b12004e2ca3d94f5d5c47078140b41e22b74d16b22c118090"
+    },
+    "style.css": {
+      "bytes": 604,
+      "sha256": "fb37987f61211f1ce4440a742bc176d1c4b10293a1f342d8037f79620c457a81"
+    }
+  },
+  "anonymous": 401,
+  "private_paths": 404,
+  "write": 405,
+  "same_origin_bytes_exact": true,
+  "credential_printed": false,
+  "manual_listening_approvals": 0
+}

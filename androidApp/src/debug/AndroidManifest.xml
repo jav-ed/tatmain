@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Debug builds only: the proof page of the emblems of the duas, see EmblemsPreviewActivity. It has no intent filter, so no other app can reach it by chance, but it is exported: the shell of an
+         emulator is refused a component that is not (checked on 2026-11-06, "not exported from uid"), and `adb shell am start -n` is the only way this page is opened. -->
+    <application>
+        <activity
+            android:name=".EmblemsPreviewActivity"
+            android:exported="true" />
+    </application>
+</manifest>

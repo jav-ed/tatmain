@@ -1,0 +1,92 @@
+package com.example.quran.feature.settings.reading.controls.typography
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDirection
+import com.example.quran.core.design.components.controls.HairlineDivider
+import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.components.pickers.TabsSection
+import com.example.quran.core.design.components.rows.ChoiceRow
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.design.typography.LatinFont
+import com.example.quran.core.design.typography.family
+import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.core.design.components.fonts.LocalFontDownloads
+import com.example.quran.core.design.components.rows.PackRow
+import com.example.quran.core.design.components.downloads.fraction
+import com.example.quran.core.design.components.downloads.mark
+import com.example.quran.core.download.actionWord
+import com.example.quran.core.download.formatBytes
+import com.example.quran.core.download.rowWords
+import com.example.quran.core.download.model.PackState
+import com.example.quran.core.fonts.LocalDownloadedFonts
+import com.example.quran.core.fonts.FontCatalog
+import androidx.compose.runtime.collectAsState
+
+/**
+ * The faces for Latin letters (feature R19): one list of the six faces for the two uses, with two tabs over it, "Interface" and "Translation". The same six names twice, as
+ * two blocks of chips, made the page as long as the Arabic list above it and set the reader to compare two blocks; one list with a tab says which of the two is being chosen
+ * (the page of Fonts is recorded in Project_Manag/Docs/Design/Navigation/settings_Pages.md). Each name is set in its own face, so the reader sees what they pick before picking it.
+ * The note under the list is the one of the tab chosen and sits below it, so nothing above it moves when the tab changes.
+ */
+@Composable
+fun LatinFontChoice(settings: ReadingSettings, onChange: ((ReadingSettings) -> ReadingSettings) -> Unit) {
+    val colors = QuranTheme.colors
+    val typography = QuranTheme.typography
+    // Where the reader is looking, not a setting: kept over a rotation and not saved.
+    var tab by rememberSaveable { mutableIntStateOf(INTERFACE) }
+    val forTranslation = tab == TRANSLATION
+    val chosen = if (forTranslation) settings.translationFont else settings.interfaceFont
+    val fonts = LocalDownloadedFonts.current
+    val downloads = LocalFontDownloads.current
+    val states = downloads?.center?.states?.collectAsState()?.value
+    val removing = downloads?.center?.removalState?.collectAsState()?.value?.ids.orEmpty()
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        TabsSection("Latin script", listOf("Interface", "Translation"), tab, { tab = it })
+        Column {
+            LatinFont.entries.forEachIndexed { index, font ->
+                if (index > 0) HairlineDivider()
+                if (!fonts.available(font) || FontCatalog.ID_PREFIX + font.name in removing) {
+                    val pack = downloads?.center?.pack(FontCatalog.ID_PREFIX + font.name)
+                    val state = pack?.let { states?.getValue(it.id) }
+                    if (pack != null && state != null) PackRow(
+                        title = font.displayName,
+                        line = if (state == PackState.NotYet) "${formatBytes(pack.bytes)} · Get to preview" else if (state == PackState.Ready) "Checking the installed font" else pack.rowWords(state, builtIn = false),
+                        mark = state.mark(pack), progress = state.fraction(pack), action = state.actionWord(),
+                        onClick = { downloads.open(font, forTranslation) }, onAction = { downloads.action(font, forTranslation) },
+                        lineStyle = typography.caption.copy(textDirection = TextDirection.ContentOrLtr),
+                    ) else QuranText("${font.displayName} · Download unavailable on this device", typography.body)
+                    return@forEachIndexed
+                }
+                // A translation is set a little larger in a face with small letters (Newsreader), so the name is too: what the reader sees is what the translation will be.
+                val size = if (forTranslation) typography.body.fontSize * font.translationScale else typography.body.fontSize
+                ChoiceRow(
+                    title = font.displayName,
+                    selected = font == chosen,
+                    onClick = {
+                        // A stale row can be tapped just as bulk cleanup starts. Reopen acquisition instead of saving a face being removed.
+                        if (downloads?.center?.removalState?.value?.ids?.contains(FontCatalog.ID_PREFIX + font.name) == true) downloads.open(font, forTranslation)
+                        else onChange { if (forTranslation) it.copy(translationFont = font) else it.copy(interfaceFont = font) }
+                    },
+                    titleStyle = typography.body.copy(fontFamily = font.family() ?: FontFamily.Default, fontSize = size),
+                )
+            }
+        }
+        QuranText(
+            if (forTranslation) "Used for translations in Latin script. Other scripts keep the font made for them."
+            else "Used for the buttons, notes and labels of the app. The titles keep the serif of the app.",
+            typography.caption.copy(textDirection = TextDirection.ContentOrLtr),
+            color = colors.textSecondary,
+        )
+    }
+}
+
+private const val INTERFACE = 0
+private const val TRANSLATION = 1

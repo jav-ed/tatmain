@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 38,
+    "id": "mp3quran.38",
+    "name": "Shirazad Taher",
+    "moshaf_id": 38,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/",
+    "timing_id": 38,
+    "folder": "mp3quran-38"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "6eee63cf4ac21401609466d7c6663393ded5f54222defdb8e8b6215fa8e4fba6",
+      "bytes": 891818,
+      "etag": "\"e45ad28fa4ff915f3533fc7665a976ba\"",
+      "seconds": 55.353438,
+      "bitrate": 128000,
+      "timing_sha256": "866f4a9661beaa12ec1a4d5edf4436de764ff3117c05cd5d21886533da1ec9d7",
+      "timing_bytes": 1596,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.525,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=38",
+      "verified_utc": "2026-10-26T22:54:38.796326+00:00"
+    },
+    "2": {
+      "sha256": "a213eb2bee9cb3343ba4c002d3b4157c2622fcd936e709dbe0f44aa4e32d2a4e",
+      "bytes": 140482244,
+      "etag": "\"55d78fd3e540e5b0422bf41458bee36d\"",
+      "seconds": 8779.755067,
+      "bitrate": 128000,
+      "timing_sha256": "b8632bf84b47e1c7ca65864295cace22d111365a93c34f7847948660724fea14",
+      "timing_bytes": 72093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.8771929824561403,
+        "control": 0.1,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=38",
+      "verified_utc": "2026-10-26T22:54:57.723039+00:00"
+    },
+    "3": {
+      "sha256": "3c7e83d4702762b26159edc50bce31d6695866a1b51df22a97158a78c59218cc",
+      "bytes": 74519088,
+      "etag": "\"798d1dc250a1f65fb638c0db79de3253\"",
+      "seconds": 4657.057938,
+      "bitrate": 128000,
+      "timing_sha256": "ca8bbce6abdaa8d456d285c8bb0b57ace2e485843b61910d3da49ce07220f576",
+      "timing_bytes": 50222,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.8341708542713567,
+        "control": 0.09296482412060302,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=38",
+      "verified_utc": "2026-10-26T22:55:07.986504+00:00"
+    },
+    "4": {
+      "sha256": "7ff9879f7752e0c317a1a6b77384d2e0fcbb10348d90676c9d4726ee39262b6d",
+      "bytes": 74963378,
+      "etag": "\"64f8e26877db76b143f4de4a703da401\"",
+      "seconds": 4684.826067,
+      "bitrate": 128000,
+      "timing_sha256": "d52bbb4b50e4125b505c83ae740fb7b3abc0261b0ca06e3678cdc7e4d51252b4",
+      "timing_bytes": 44353,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.8457142857142858,
+        "control": 0.12142857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=38",
+      "verified_utc": "2026-10-26T22:55:18.408833+00:00"
+    },
+    "5": {
+      "sha256": "fc6e5caae302b5f487cdacd947d7df958c539b480c5a1c649f0c72bc9f19f9f5",
+      "bytes": 60433447,
+      "etag": "\"a1af505f793ef43720723c9993766516\"",
+      "seconds": 3776.705256,
+      "bitrate": 128000,
+      "timing_sha256": "ef9ade6d70f0441d978f70c66ea0c53863497edc65116b5bf66ce6c5576f46d8",
+      "timing_bytes": 30283,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.6974789915966386,
+        "control": 0.0546218487394958,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=38",
+      "verified_utc": "2026-10-26T22:55:26.888059+00:00"
+    },
+    "6": {
+      "sha256": "27b641fd8701835159c606949c597f21ea91f27e9b5d360e4fbffb721db91753",
+      "bytes": 66908469,
+      "etag": "\"4eb62c2002216ac1ac2801b8ca02b6c5\"",
+      "seconds": 4181.394256,
+      "bitrate": 128000,
+      "timing_sha256": "89bd77ce3a4a9e69a3daedcdcd93eb9f5ca33ccf58fedc8532c5950cbbb5f206",
+      "timing_bytes": 41522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.8658536585365854,
+        "control": 0.11128048780487805,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=38",
+      "verified_utc": "2026-10-26T22:55:36.200120+00:00"
+    },
+    "7": {
+      "sha256": "6bb01b3941a7694f8adbbac308ea2bdbfe8c18c8ab4c22d9ad00588978e3e935",
+      "bytes": 70836867,
+      "etag": "\"11a016291a7cef6d913daf9483a199be\"",
+      "seconds": 4426.919125,
+      "bitrate": 128000,
+      "timing_sha256": "d5597655ab062cac691b1ee8c6a1b1ea154e7774457434d5fc9c5eb8fddc764d",
+      "timing_bytes": 51415,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9024390243902439,
+        "control": 0.12926829268292683,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=38",
+      "verified_utc": "2026-10-26T22:55:47.764447+00:00"
+    },
+    "8": {
+      "sha256": "455331225d32cd8cf2d01db70aaac7978e0fae5c7d81f97dcddcdecf5968cf25",
+      "bytes": 26384401,
+      "etag": "\"6e0369b42edb4c5b9ea02e70f2ddb080\"",
+      "seconds": 1648.64,
+      "bitrate": 128000,
+      "timing_sha256": "e5372d4df75266c0422fd5bfbfa747a5f636dc2f74d09dba7cdb1417cfc67c45",
+      "timing_bytes": 19048,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.8108108108108109,
+        "control": 0.10810810810810811,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=38",
+      "verified_utc": "2026-10-26T22:55:52.329556+00:00"
+    },
+    "9": {
+      "sha256": "b47ee3ade8070d0ec26c5b109aeccf9e055a6a4353509f17fcb83daaf524a7e4",
+      "bytes": 55300072,
+      "etag": "\"4967869c79888b875d3785f5d397abb1\"",
+      "seconds": 3455.869378,
+      "bitrate": 128000,
+      "timing_sha256": "4953468232d5c44cbb5fb77da00478527ac9d201435ed85d28b247b4e6888f22",
+      "timing_bytes": 32564,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.7890625,
+        "control": 0.091796875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=38",
+      "verified_utc": "2026-10-26T22:56:01.686678+00:00"
+    },
+    "10": {
+      "sha256": "b1afc639d7f1b7538fb668c0b4ac94a952889122fc04137fd5767f0a62b11c00",
+      "bytes": 39218670,
+      "etag": "\"d38a1489ce1ef532c0510a2b6c7ba1e4\"",
+      "seconds": 2450.782,
+      "bitrate": 128000,
+      "timing_sha256": "24d4a8bf7ffea5ac32b925411d8fa55b6f13f41f94663b1c9038568affe90c46",
+      "timing_bytes": 27256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.9722222222222222,
+        "control": 0.16203703703703703,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=38",
+      "verified_utc": "2026-10-26T22:56:08.782490+00:00"
+    },
+    "11": {
+      "sha256": "6e8631ba8cbbafa485c086aecbb852af68fe2f74847c66e45c95ce901438af26",
+      "bytes": 44893301,
+      "etag": "\"b2e716a511671a4e92c7554281c3baf8\"",
+      "seconds": 2805.4465,
+      "bitrate": 128000,
+      "timing_sha256": "6c24500b07f0a9714883416edda689a2c452dd0b046176ddb15bdee0741574e9",
+      "timing_bytes": 30728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.8934426229508197,
+        "control": 0.11065573770491803,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=38",
+      "verified_utc": "2026-10-26T22:56:17.781710+00:00"
+    },
+    "12": {
+      "sha256": "95f18c1eac06619ab8cb3780f7cc9c6e82467e92a2f182e03588b7ecd198ccd8",
+      "bytes": 41626533,
+      "etag": "\"fe0c7d5218a03cf103acff2a91a8e6f8\"",
+      "seconds": 2601.273438,
+      "bitrate": 128000,
+      "timing_sha256": "8865837bc789487771846e2a880e85c71ed2add01f505358dfb800633a6cd031",
+      "timing_bytes": 27800,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9545454545454546,
+        "control": 0.16136363636363635,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=38",
+      "verified_utc": "2026-10-26T22:56:26.838512+00:00"
+    },
+    "13": {
+      "sha256": "5a28261597aeeccc6d97d330fd1ab7a186b97bb01790083b1eeddc98c02fdd33",
+      "bytes": 18731985,
+      "etag": "\"8f2a2db4aaa0708da45897572a27d2c6\"",
+      "seconds": 1170.364067,
+      "bitrate": 128000,
+      "timing_sha256": "f0c95dabbb685db57c47bea9376c0ca62a924e0a6e59c00e0250a0371d9bee95",
+      "timing_bytes": 10746,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9047619047619048,
+        "control": 0.05357142857142857,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=38",
+      "verified_utc": "2026-10-26T22:56:31.682309+00:00"
+    },
+    "14": {
+      "sha256": "8bcce9ca0baaea7e7b2b231904a7ce7a21459cb0b86aa57106aa2a80830721ef",
+      "bytes": 17511962,
+      "etag": "\"f20e05f9ad2585cee0f937b81e3ec4a9\"",
+      "seconds": 1094.112625,
+      "bitrate": 128000,
+      "timing_sha256": "085614a615e377943d0f11a7ed57e3424a40fac2a60a408cf5a5a0daa1b0adb7",
+      "timing_bytes": 13152,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9019607843137255,
+        "control": 0.06372549019607843,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=38",
+      "verified_utc": "2026-10-26T22:56:36.062901+00:00"
+    },
+    "15": {
+      "sha256": "6a65824c1b93d572696e0faa167f1ca2a40a13998c7485720c6e7884f2281730",
+      "bytes": 14180827,
+      "etag": "\"870f8ee022960ddc2782583e9fedcab4\"",
+      "seconds": 885.916689,
+      "bitrate": 128000,
+      "timing_sha256": "8f219b10061ddc9ec5b3ac03aa629277b3f49a7000aec7752ba77c032c8af765",
+      "timing_bytes": 23999,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.6938775510204082,
+        "control": 0.08418367346938775,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=38",
+      "verified_utc": "2026-10-26T22:56:39.858065+00:00"
+    },
+    "16": {
+      "sha256": "f3749005f17f2a0bff5580d32880022ce5c65f08239d684d114844917709f1f3",
+      "bytes": 37833555,
+      "etag": "\"174af98555ee8e25a572d152be3ce7a8\"",
+      "seconds": 2364.212189,
+      "bitrate": 128000,
+      "timing_sha256": "923345be0e5621c81c97bbc2b33a3b7b0f2f018d8820da0569b9c5bef6969e94",
+      "timing_bytes": 31837,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 0.8740157480314961,
+        "control": 0.1377952755905512,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=38",
+      "verified_utc": "2026-10-26T22:56:48.577536+00:00"
+    },
+    "17": {
+      "sha256": "26477ef4107d493a6b864a5afd22cfe1277f26444a7e27e9e42c221668f5ff43",
+      "bytes": 30939737,
+      "etag": "\"ab4c9bca48f8b79d7f9a010ce3bc28bb\"",
+      "seconds": 1933.348567,
+      "bitrate": 128000,
+      "timing_sha256": "e63ba41f5f3dedf587bbf8513faf640caea4379f468534c060d7daa9d45cc3fc",
+      "timing_bytes": 27964,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9,
+        "control": 0.19318181818181818,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=38",
+      "verified_utc": "2026-10-26T22:56:55.914968+00:00"
+    },
+    "18": {
+      "sha256": "2f90e8f250834e0a47bc546f711eee872d51f454871127467b2cfe0adc5996bc",
+      "bytes": 29843430,
+      "etag": "\"4586d03c117a66710ed5640fb9caea60\"",
+      "seconds": 1864.829378,
+      "bitrate": 128000,
+      "timing_sha256": "86497d941449c75730d3bed36a365b5ca2fde55e640bd6a40396e884ec547399",
+      "timing_bytes": 27538,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.6697247706422018,
+        "control": 0.10779816513761468,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=38",
+      "verified_utc": "2026-10-26T22:57:02.652268+00:00"
+    },
+    "19": {
+      "sha256": "28faa71980e049bfa58443f83a973122d1845b9359989acec4f7fdb580ef04fe",
+      "bytes": 19587128,
+      "etag": "\"b7622e8c6ce3495f68455de4f289b2c7\"",
+      "seconds": 1223.810567,
+      "bitrate": 128000,
+      "timing_sha256": "671fbf72ec4a69f213fceedbc5997807a46c66754bca9768cfcdc73d27a04969",
+      "timing_bytes": 24450,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9175257731958762,
+        "control": 0.19329896907216493,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=38",
+      "verified_utc": "2026-10-26T22:57:07.022337+00:00"
+    },
+    "20": {
+      "sha256": "e5b7d31bf50d1aaaabac07f9413d91ab0a1234b40cfa1deb02a81dd6cede60a0",
+      "bytes": 27093673,
+      "etag": "\"70f81b26c4ecd77d4e63f967a495c18f\"",
+      "seconds": 1692.969756,
+      "bitrate": 128000,
+      "timing_sha256": "ed88fc211cea32daff80001c55cf5816ddf0a9dd4ea147bbf77e2b22ccbe86a4",
+      "timing_bytes": 33306,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9626865671641791,
+        "control": 0.23973179216698462,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=38",
+      "verified_utc": "2026-10-26T22:57:13.800895+00:00"
+    },
+    "21": {
+      "sha256": "8113f36484c41d83621436be7de91cc14c4161a0e23348a7db88661282c5d3d4",
+      "bytes": 24202656,
+      "etag": "\"5e36dbe2a3c250deafda85a675224b1c\"",
+      "seconds": 1512.280813,
+      "bitrate": 128000,
+      "timing_sha256": "90425ee50e5a4cfcc0bdee8d91b80a61d9348a048c5c5fb332a4fac8df4e2cac",
+      "timing_bytes": 27816,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 0.7747747747747747,
+        "control": 0.11711711711711711,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=38",
+      "verified_utc": "2026-10-26T22:57:19.646272+00:00"
+    },
+    "22": {
+      "sha256": "06b6cb4736c4526e34d82507a99cada4a6cf29e89222d9d8aab14f5ddec97040",
+      "bytes": 25282241,
+      "etag": "\"90bb81c3f788cd12210c4370cb23301d\"",
+      "seconds": 1579.755067,
+      "bitrate": 128000,
+      "timing_sha256": "3e31214f407ce800ae3af9635b7e9eeab8b6a69960ef116600913504997eba5d",
+      "timing_bytes": 19474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.7792207792207793,
+        "control": 0.12987012987012986,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=38",
+      "verified_utc": "2026-10-26T22:57:25.387271+00:00"
+    },
+    "23": {
+      "sha256": "40053e79acd88a26d461311e9931043edafb33f387c927b74199ded856d69beb",
+      "bytes": 24523752,
+      "etag": "\"544876bedcf62102e8f5627d32fd84bb\"",
+      "seconds": 1532.708563,
+      "bitrate": 128000,
+      "timing_sha256": "c80d31611ec8ae38ccb31437f0be1d3aad79a7e18c559e07f33d8a20e373c366",
+      "timing_bytes": 28844,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.8888888888888888,
+        "control": 0.16025641025641027,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=38",
+      "verified_utc": "2026-10-26T22:57:31.056977+00:00"
+    },
+    "24": {
+      "sha256": "b0b11eb2f3f72172839da6b5a75a0ac100dc5a3fc054cb37a3f86443b8ce753d",
+      "bytes": 26065914,
+      "etag": "\"e9c055c4c002f57bf664eea9180c186a\"",
+      "seconds": 1628.734689,
+      "bitrate": 128000,
+      "timing_sha256": "5b6813a0464c290b9047801862a30d29039a5de258584fc8ab32914726a423c3",
+      "timing_bytes": 15995,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.873015873015873,
+        "control": 0.12301587301587301,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=38",
+      "verified_utc": "2026-10-26T22:57:36.850953+00:00"
+    },
+    "25": {
+      "sha256": "c1775579bef10d6b144a8d8e96e7e4d4e898cff7b0fc46dd95459157ac9d8277",
+      "bytes": 17535370,
+      "etag": "\"5a87cd1b1bbae6ec6e74ff8f44d3f647\"",
+      "seconds": 1095.5755,
+      "bitrate": 128000,
+      "timing_sha256": "426a75ee1aaa6984b4714b7d065b7b5a118a0a3de546ac5dc672bb75c0bbe97e",
+      "timing_bytes": 19234,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.8552631578947368,
+        "control": 0.1118421052631579,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=38",
+      "verified_utc": "2026-10-26T22:57:40.135059+00:00"
+    },
+    "26": {
+      "sha256": "a72b8f4c9a21cb86833fddbaa5780ff95c69b0f874eb50fc91b221689d8927d6",
+      "bytes": 28379324,
+      "etag": "\"65729bd6c16ef2569592d1ba4221cf24\"",
+      "seconds": 1773.322438,
+      "bitrate": 128000,
+      "timing_sha256": "32efbc4c6703108f66ef0b980880864e1ca49068d801c4e9fd6ed4d9baf7292d",
+      "timing_bytes": 54490,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.7212389380530974,
+        "control": 0.15400196656833826,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=38",
+      "verified_utc": "2026-10-26T22:57:44.714825+00:00"
+    },
+    "27": {
+      "sha256": "5d376c661e7867df05177698684e41290e2d89688fa0fc18a9dc451615950f04",
+      "bytes": 26245219,
+      "etag": "\"eeaed1083a35d12db93f96afac9e1a10\"",
+      "seconds": 1639.941189,
+      "bitrate": 128000,
+      "timing_sha256": "bdfc1838aec6c9f6889e553ba50621b5560a071684b800b8018be3abc4ea79e0",
+      "timing_bytes": 23307,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.8804347826086957,
+        "control": 0.1467391304347826,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=38",
+      "verified_utc": "2026-10-26T22:57:48.820755+00:00"
+    },
+    "28": {
+      "sha256": "ca7825e5f5e7e2ff8377bf5b6d4bbb1383efd6b7a4cece10265ffa4b5830a6dc",
+      "bytes": 29340626,
+      "etag": "\"92fe0c0f557b8239a2914a7024d2691a\"",
+      "seconds": 1833.404067,
+      "bitrate": 128000,
+      "timing_sha256": "965c8f2e67546ad46e723e3e5edbdd60fe18b7e5527977b06e5ffa580dbfc516",
+      "timing_bytes": 21999,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9080459770114943,
+        "control": 0.14080459770114942,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=38",
+      "verified_utc": "2026-10-26T22:57:53.379610+00:00"
+    },
+    "29": {
+      "sha256": "1c5a3c98eef45ee8a0497c76a07ea49e8089fee23024353cdb36087d9fced993",
+      "bytes": 21197948,
+      "etag": "\"6d67d66ed585186a655ea4b71d220cd2\"",
+      "seconds": 1324.4865,
+      "bitrate": 128000,
+      "timing_sha256": "f49f06f195d61843a61e6183add91784af4c5d21961216f016ef296f274ae106",
+      "timing_bytes": 17123,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 0.8235294117647058,
+        "control": 0.11764705882352941,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=38",
+      "verified_utc": "2026-10-26T22:57:56.966604+00:00"
+    },
+    "30": {
+      "sha256": "a7b5a8b99dd236016efa41f61f0e07127842d9e75c283fefb573bd401253332b",
+      "bytes": 18118420,
+      "etag": "\"55a8575b48cc7961e1aff497bceb896b\"",
+      "seconds": 1132.016313,
+      "bitrate": 128000,
+      "timing_sha256": "c82fce095c2582b4d4c0bf49268a3fc8e3c001d8e70db6080b8fa5847c98f8ea",
+      "timing_bytes": 14826,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.8813559322033898,
+        "control": 0.11864406779661017,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=38",
+      "verified_utc": "2026-10-26T22:58:00.080098+00:00"
+    },
+    "31": {
+      "sha256": "02c54bd3113b501da1926188241987b6f7b7875235e6e759dfa1efc8703af31d",
+      "bytes": 11250514,
+      "etag": "\"86d7aaadfd50ea2c1d50ec857a941fe2\"",
+      "seconds": 702.772189,
+      "bitrate": 128000,
+      "timing_sha256": "c63d7521135eb572369ba3dafe8249a05ee759cce180006f4630f61ff83fd1e4",
+      "timing_bytes": 8479,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 0.9090909090909091,
+        "control": 0.12121212121212122,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=38",
+      "verified_utc": "2026-10-26T22:58:02.255294+00:00"
+    },
+    "32": {
+      "sha256": "588bc9c0b2f5086f4e5978909fe3a1fab539fe373250d6e78de509254a7f8d71",
+      "bytes": 9255179,
+      "etag": "\"37236befa082cb18cb61aa1fb1310dfa\"",
+      "seconds": 578.063625,
+      "bitrate": 128000,
+      "timing_sha256": "c32b1db4ee2300e583af2b585beaf26d510d07992df5e262c03968c845fc7174",
+      "timing_bytes": 7323,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.08620689655172414,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=38",
+      "verified_utc": "2026-10-26T22:58:04.223365+00:00"
+    },
+    "33": {
+      "sha256": "5ac62f233d165cacd1d0f14569c5708c2a91e7ce6da49f662e2bc28f3cfd9739",
+      "bytes": 25311082,
+      "etag": "\"94ae55edd478457ec0847be467dfcd35\"",
+      "seconds": 1581.5575,
+      "bitrate": 128000,
+      "timing_sha256": "f4c35c7eeb709f10b2f03165687276358717c84c7c0d93a2181d57ad4f92ca10",
+      "timing_bytes": 18266,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.8055555555555556,
+        "control": 0.10069444444444445,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=38",
+      "verified_utc": "2026-10-26T22:58:08.272063+00:00"
+    },
+    "34": {
+      "sha256": "d5ffa6e2e7f57b536c82aded52c64ca162aea28d21033edd48c901a6d6bcc542",
+      "bytes": 19164153,
+      "etag": "\"ec99665dbe445814d4bbb7d9bea5821e\"",
+      "seconds": 1197.374689,
+      "bitrate": 128000,
+      "timing_sha256": "5aa73dcc87c94d981887114b8e3152d32d8a50064d9c83661c3517f5c740d30d",
+      "timing_bytes": 13416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9433962264150944,
+        "control": 0.08018867924528301,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=38",
+      "verified_utc": "2026-10-26T22:58:11.506559+00:00"
+    },
+    "35": {
+      "sha256": "4042a783212f6a620f0ff3655c7c3bf92b2f8f36a451cd7ee5eeece66033562a",
+      "bytes": 15530415,
+      "etag": "\"89f58cb5f7068a2305938856819cb10e\"",
+      "seconds": 970.266067,
+      "bitrate": 128000,
+      "timing_sha256": "5df9e674a30f06ca66b0fc172159975f20073a666e49a5786c698b93200635d3",
+      "timing_bytes": 11078,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.7954545454545454,
+        "control": 0.09659090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=38",
+      "verified_utc": "2026-10-26T22:58:14.264489+00:00"
+    },
+    "36": {
+      "sha256": "eb76b1fb8ab23af4c3c04881ef72bb530df88754564757877b1e69393998943a",
+      "bytes": 16853256,
+      "etag": "\"c4772426be3c8efaed71be6e533eedae\"",
+      "seconds": 1052.943625,
+      "bitrate": 128000,
+      "timing_sha256": "35272a0aba78f4b98d3b0f54a1eafcd8de2d15d125135f4c9ec573682c84cc66",
+      "timing_bytes": 20593,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9146341463414634,
+        "control": 0.13192562481180367,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=38",
+      "verified_utc": "2026-10-26T22:58:17.188969+00:00"
+    },
+    "37": {
+      "sha256": "0d41ea19132fd08065c3447911c5f239a21264a66c32f503ac07d94bd40042e0",
+      "bytes": 17637770,
+      "etag": "\"6d1620268fea40597f5a84b66e07df5b\"",
+      "seconds": 1101.9755,
+      "bitrate": 128000,
+      "timing_sha256": "721591a9ce303c1d15c1781eb315b196d3b2d0727cd242019905b7a07a5d4545",
+      "timing_bytes": 42992,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.7458563535911602,
+        "control": 0.20899324739103745,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=38",
+      "verified_utc": "2026-10-26T22:58:20.215005+00:00"
+    },
+    "38": {
+      "sha256": "906e737a3f440a6f25e943905611bef7df2f216b2075c997636bee30f0327d5c",
+      "bytes": 14945689,
+      "etag": "\"0d445db497831f41118992e41e25f142\"",
+      "seconds": 933.720813,
+      "bitrate": 128000,
+      "timing_sha256": "7b12a8af7be350499862a1d184229904277bd9c69df779bf6cbb449e0dbe91e8",
+      "timing_bytes": 21350,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.7471264367816092,
+        "control": 0.08333333333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=38",
+      "verified_utc": "2026-10-26T22:58:22.849671+00:00"
+    },
+    "39": {
+      "sha256": "3391967c5838524a0250a3685671c38e5847a939043ac9fe0e44b6d39e9f06b8",
+      "bytes": 23983225,
+      "etag": "\"ed14a3d8972943bc65b5b2438c12cbc9\"",
+      "seconds": 1498.5665,
+      "bitrate": 128000,
+      "timing_sha256": "f26637937b0101dff4946ed281c316efe8e8064c8fe04f5ec34d5f24c25d6b5a",
+      "timing_bytes": 18589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.8648648648648649,
+        "control": 0.125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=38",
+      "verified_utc": "2026-10-26T22:58:26.705565+00:00"
+    },
+    "40": {
+      "sha256": "87fff2861f9899202fdc3002a7628b674a5d162419da11956e501e55fd6d5edf",
+      "bytes": 24814962,
+      "etag": "\"eff6efb72b379c4afa0c513b3aae29d9\"",
+      "seconds": 1550.550189,
+      "bitrate": 128000,
+      "timing_sha256": "6b073441b081682687219405b6d59e9e33255a1cd80a73d13b2485b26bcb98fe",
+      "timing_bytes": 21500,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 0.8571428571428571,
+        "control": 0.09584767641996557,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=38",
+      "verified_utc": "2026-10-26T22:58:30.661193+00:00"
+    },
+    "41": {
+      "sha256": "cf02c4dfce479dcf57cc62002ea5fc9729880377ad0caf412231650b02cdbb91",
+      "bytes": 16795581,
+      "etag": "\"76fbb684c9b3b7e476f53ae498b406ab\"",
+      "seconds": 1049.338756,
+      "bitrate": 128000,
+      "timing_sha256": "0df9c962f775f81b7f9d5dce2dfaf465e999045b3d3473b3b4e024ce323f1464",
+      "timing_bytes": 13562,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.8113207547169812,
+        "control": 0.1333454281567489,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=38",
+      "verified_utc": "2026-10-26T22:58:33.591016+00:00"
+    },
+    "42": {
+      "sha256": "1305b62c9a0f65e5ca25d76898eecdff72ac2cb7b8debfd2adb654b4b40bb37e",
+      "bytes": 18596568,
+      "etag": "\"b7f7a15c36d2a35dc2f6450951eb8307\"",
+      "seconds": 1161.900378,
+      "bitrate": 128000,
+      "timing_sha256": "1a3bf79ae9d2e6ab3c2e8f8ce7c326692d4e2f378acfb4c22c24adeeca21f043",
+      "timing_bytes": 13234,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9038461538461539,
+        "control": 0.06730769230769232,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=38",
+      "verified_utc": "2026-10-26T22:58:36.986106+00:00"
+    },
+    "43": {
+      "sha256": "d9525ad48126091f85e5755b33026d3c754a020bd414d73c650cdae3e868a08c",
+      "bytes": 19594238,
+      "etag": "\"45c22442269fe3e1bfe48aec8c79d93c\"",
+      "seconds": 1224.254689,
+      "bitrate": 128000,
+      "timing_sha256": "b27892f25e540383f1a7c512a0b67cc78a31a67ee0c774c222be3612d4b65228",
+      "timing_bytes": 22274,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.8522727272727273,
+        "control": 0.10870559038662488,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=38",
+      "verified_utc": "2026-10-26T22:58:40.242578+00:00"
+    },
+    "44": {
+      "sha256": "d95c17663f52f5139f270caa74f78ebf0f8466d72e8c6d1f7cd848066f27d3ce",
+      "bytes": 7911859,
+      "etag": "\"a623e107467284a1a2ff7db766190eeb\"",
+      "seconds": 494.106067,
+      "bitrate": 128000,
+      "timing_sha256": "214b08364fb5bda497c5a94fb5fe0add827426c162d38c8e5faa1dfd39efdcc8",
+      "timing_bytes": 14237,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.8103448275862069,
+        "control": 0.16538112522686024,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=38",
+      "verified_utc": "2026-10-26T22:58:41.987302+00:00"
+    },
+    "45": {
+      "sha256": "8244fcda3b6566ffe77444c60963bb02232e7dafe1a00351ee8317b136c8ae6d",
+      "bytes": 11654685,
+      "etag": "\"c9c2280ae598d1593bb2aa31adc58b25\"",
+      "seconds": 728.032625,
+      "bitrate": 128000,
+      "timing_sha256": "bb3caa13157245c1084bf415c1c64568a3ce23980209a55bf2656892ec787715",
+      "timing_bytes": 9134,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9166666666666666,
+        "control": 0.13412698412698412,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=38",
+      "verified_utc": "2026-10-26T22:58:44.263601+00:00"
+    },
+    "46": {
+      "sha256": "6908ac35bed3a207fc081413015d304d24ea0d953f495015e06065649084a8f1",
+      "bytes": 14836188,
+      "etag": "\"b01c5038794bc84c10fd0254326dc886\"",
+      "seconds": 926.876689,
+      "bitrate": 128000,
+      "timing_sha256": "04e084dfcb8bb6989474e1e5e66809c4fb659302b2cd30e9253f10e4fe35e764",
+      "timing_bytes": 8688,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.8823529411764706,
+        "control": 0.09692513368983957,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=38",
+      "verified_utc": "2026-10-26T22:58:46.888471+00:00"
+    },
+    "47": {
+      "sha256": "8cb3ae90d46ac9a811bb4ff7d5989a8b31c0568625fcf5a9e8e66d7f07c7c830",
+      "bytes": 11782996,
+      "etag": "\"fc3ff00505cbfd0e3b6f271dc0f5ae44\"",
+      "seconds": 736.052189,
+      "bitrate": 128000,
+      "timing_sha256": "c4fc75202ced1998078105f26ca8a09355ebc440397663506d1459b6e4499318",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 0.8378378378378378,
+        "control": 0.1283783783783784,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=38",
+      "verified_utc": "2026-10-26T22:58:49.224743+00:00"
+    },
+    "48": {
+      "sha256": "b5e06319ad200d50a40f3e1e715ba60ccdd5825672aeee38bba0af2fd5c8b44f",
+      "bytes": 12154561,
+      "etag": "\"c6fd004f41873ac78848b6b3f45a3671\"",
+      "seconds": 759.275067,
+      "bitrate": 128000,
+      "timing_sha256": "12e163aa42ffcba80828eead4f337ea5e770b17b9b6c5d0c877a028f4d90a37d",
+      "timing_bytes": 7251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.11607142857142858,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=38",
+      "verified_utc": "2026-10-26T22:58:51.591480+00:00"
+    },
+    "49": {
+      "sha256": "a817d4f88bb7e357898b6b05f0e47c89a35d7b33299cde720c7d3d5b1a228b1d",
+      "bytes": 7878842,
+      "etag": "\"be7f0a4d48ea46e06733d1b54540034b\"",
+      "seconds": 492.042438,
+      "bitrate": 128000,
+      "timing_sha256": "22ce975076516e307d11413ee5bbc69641b41082403ad73b91ad7d045e15fa02",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 0.9411764705882353,
+        "control": 0.16176470588235292,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=38",
+      "verified_utc": "2026-10-26T22:58:53.373755+00:00"
+    },
+    "50": {
+      "sha256": "e4fad2f90bd95329cec9791cfdce605a8049c2207548824c1923b6c4066383e9",
+      "bytes": 8859785,
+      "etag": "\"b7ae4b6870261da29eec58ef17273a9c\"",
+      "seconds": 553.351813,
+      "bitrate": 128000,
+      "timing_sha256": "c490971c779648874c3388042a4b7e4fd534be1d18209009f48375e027fda0b6",
+      "timing_bytes": 11012,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9090909090909091,
+        "control": 0.09659090909090909,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=38",
+      "verified_utc": "2026-10-26T22:58:55.246595+00:00"
+    },
+    "51": {
+      "sha256": "c57b5bd88ef84ec232c3bdfc7230b7a98e3915ce1590024598c80dcf0266d23e",
+      "bytes": 7666936,
+      "etag": "\"8ac14dd407f53dede015e2c7233bcead\"",
+      "seconds": 478.798313,
+      "bitrate": 128000,
+      "timing_sha256": "2955555cdf3b770212503aa78d4baeb473cf92e97d722288b74fbf85a1c7dfcb",
+      "timing_bytes": 14176,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.8135593220338984,
+        "control": 0.19162770309760374,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=38",
+      "verified_utc": "2026-10-26T22:58:56.920355+00:00"
+    },
+    "52": {
+      "sha256": "d831d43943552c1d182dfa31f066f796922914c327c16dd1f56b946321180994",
+      "bytes": 6662994,
+      "etag": "\"2d7e67426b67c8d15fdd1c9cd9834248\"",
+      "seconds": 416.052189,
+      "bitrate": 128000,
+      "timing_sha256": "6f479b07f7d743f0f4484b9fe990fcc58b7227f09d634b248660ecbb7261b79e",
+      "timing_bytes": 11767,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 0.7916666666666666,
+        "control": 0.2224695497995683,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=38",
+      "verified_utc": "2026-10-26T22:58:58.481024+00:00"
+    },
+    "53": {
+      "sha256": "f63ab51474fa2ae7ee0fd60a658897592ebac57cfacad1349cce2117724ce364",
+      "bytes": 7024530,
+      "etag": "\"30b2002180f944f33833d9af5cec9ac9\"",
+      "seconds": 438.648125,
+      "bitrate": 128000,
+      "timing_sha256": "989a0524ff71add74e386d3646bb6417300ed5fe8f7ce0e7535ccc75566e754e",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 0.7540983606557377,
+        "control": 0.20348360655737704,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=38",
+      "verified_utc": "2026-10-26T22:59:00.141892+00:00"
+    },
+    "54": {
+      "sha256": "8d7498e23b719e1bd43990b8973c9bbdc679d3e41bfacee0a843da8081120bbc",
+      "bytes": 7716254,
+      "etag": "\"8a4addb1204a6e51b53f3a4ba6f48ad1\"",
+      "seconds": 481.880813,
+      "bitrate": 128000,
+      "timing_sha256": "fcd377c859946159ef735e7529fab861e815d0183e6f5e96e0342b7882accac5",
+      "timing_bytes": 13135,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.1958420684835779,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=38",
+      "verified_utc": "2026-10-26T22:59:01.865802+00:00"
+    },
+    "55": {
+      "sha256": "93b89db5432ba7f2d7e7e6b4467cb56d19072d03552262bd13a7b71003b8e48a",
+      "bytes": 9853698,
+      "etag": "\"eece8dbe9a07e194a535593be8009c2c\"",
+      "seconds": 615.471,
+      "bitrate": 128000,
+      "timing_sha256": "051a561f1b614317355a86f03331f986969d4ccae5f10ad7f5bfb5fd25c31e2c",
+      "timing_bytes": 18285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.922077922077922,
+        "control": 0.14994873547505125,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=38",
+      "verified_utc": "2026-10-26T22:59:03.842813+00:00"
+    },
+    "56": {
+      "sha256": "46b6ac2db6967cbc22def4243d6e27f0a16547865927e963dfddbdc869d1ebb8",
+      "bytes": 10467681,
+      "etag": "\"03d04d4f17cdaca2c9bda615d27635d4\"",
+      "seconds": 653.844878,
+      "bitrate": 128000,
+      "timing_sha256": "344c478f9d732379729574d445a11060468dd0f4a29373b974c98c489cfcd2f0",
+      "timing_bytes": 22473,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.7578947368421053,
+        "control": 0.15369540873460247,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=38",
+      "verified_utc": "2026-10-26T22:59:06.254771+00:00"
+    },
+    "57": {
+      "sha256": "4ac2ca4c27788e314b3bc1116d9845277086120eea6df158d4ff45fa1b8fb424",
+      "bytes": 11986543,
+      "etag": "\"f8850fa945bf614e1f59d1015b3473ee\"",
+      "seconds": 748.773878,
+      "bitrate": 128000,
+      "timing_sha256": "6ba7b3f7f239f57fb573925adfc8ea1a66ba9d13102b72cdfb55f1e4f503fcf5",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.8928571428571429,
+        "control": 0.11607142857142858,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=38",
+      "verified_utc": "2026-10-26T22:59:08.764337+00:00"
+    },
+    "58": {
+      "sha256": "5259096426acc44232c9bfa7cafe21670a86e54b873a00ee11ea00f5f802bfb8",
+      "bytes": 9684427,
+      "etag": "\"e98e3ab103081a0b7b60f9418780c1b6\"",
+      "seconds": 604.891378,
+      "bitrate": 128000,
+      "timing_sha256": "3e218caf828c6bb1e9dda62ee51e5b81e08f11a2574f6a6e09e063bb29ea5174",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.11904761904761904,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=38",
+      "verified_utc": "2026-10-26T22:59:11.036068+00:00"
+    },
+    "59": {
+      "sha256": "3f561cf7c0a5fcac1b28e416dea945e927bda5baf8969637392db3bf87917334",
+      "bytes": 9547333,
+      "etag": "\"c9295fffea09a87c29f10fdd265b51c6\"",
+      "seconds": 596.323256,
+      "bitrate": 128000,
+      "timing_sha256": "1ecc0cfe1e99f08583ee6660c6e75167357f9e1c260df213c7522f56c164db7c",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.10869565217391305,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=38",
+      "verified_utc": "2026-10-26T22:59:13.307658+00:00"
+    },
+    "60": {
+      "sha256": "80e47d9faba1ff54e3089bda10b16cd0513eb2b6ad49cd1e8be22eaf6c52ee15",
+      "bytes": 8296804,
+      "etag": "\"30475335c12bcd51e7f6bff49ee0a700\"",
+      "seconds": 518.164878,
+      "bitrate": 128000,
+      "timing_sha256": "61dcfb1b890b8b0f9785d71bf0b05b6655938c17112edb0e8d8dd8f2c1bd4dad",
+      "timing_bytes": 3185,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.10416666666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=38",
+      "verified_utc": "2026-10-26T22:59:15.516355+00:00"
+    },
+    "61": {
+      "sha256": "d08a00cd2979a18e14eb9c1bfb10920a870d5d0102283ec9fd43e7b38ca9f2c2",
+      "bytes": 4852814,
+      "etag": "\"3ac17b613cc671841af6a074e6f74220\"",
+      "seconds": 302.915878,
+      "bitrate": 128000,
+      "timing_sha256": "3d3d9747194695d5dcd715ae063aa1776e730ee38124941ff4c64edd5b70005f",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.13461538461538464,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=38",
+      "verified_utc": "2026-10-26T22:59:17.293804+00:00"
+    },
+    "62": {
+      "sha256": "23d1ae5024016a64c4e3132df4d578784130ec52e9d41182e98f7f67d034ea5d",
+      "bytes": 3741882,
+      "etag": "\"c2b7cf854952de5a745b9f572a3cae07\"",
+      "seconds": 233.482438,
+      "bitrate": 128000,
+      "timing_sha256": "eb59adc393b18a0411ff67d48c6ec43662a23ad7031daa7eb8cbeb5803d795c9",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.07500000000000001,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=38",
+      "verified_utc": "2026-10-26T22:59:18.662878+00:00"
+    },
+    "63": {
+      "sha256": "98f741286ae6ebaa1fe0d53a1596470c628b5bb5c1e9f301aacf4044da3c3d80",
+      "bytes": 4451996,
+      "etag": "\"3459a7707813336a2c8e0b7a6fdbb187\"",
+      "seconds": 277.864438,
+      "bitrate": 128000,
+      "timing_sha256": "f4a220ed33a2a4b509dd698e9a0fcb04f4897bc9662d17facc87089b0ae8b5a5",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.15000000000000002,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=38",
+      "verified_utc": "2026-10-26T22:59:20.415029+00:00"
+    },
+    "64": {
+      "sha256": "d90611073f366641a04e762ce52dc9f19542158611ad64bed963de2221b98e60",
+      "bytes": 4892106,
+      "etag": "\"23c79d5604e3bafc944fa3286e1b4780\"",
+      "seconds": 305.371378,
+      "bitrate": 128000,
+      "timing_sha256": "bb6d86dd70abc059dfa4574d575ad9e43c884292c5708a0762d1364582143b28",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.16268382352941177,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=38",
+      "verified_utc": "2026-10-26T22:59:22.173122+00:00"
+    },
+    "65": {
+      "sha256": "bba57e0ee31a333dad27728d97162014fe197c1077736cbe2aae62ef543a0085",
+      "bytes": 6177328,
+      "etag": "\"9706fb4412cd55efb6eb6d520bcb7cd9\"",
+      "seconds": 385.697938,
+      "bitrate": 128000,
+      "timing_sha256": "8122811e9c4c2beda9f21d3cff58bb6d39cc00887ed7327a95c3955cd5bdc8c6",
+      "timing_bytes": 2990,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.45454545454545453,
+        "control": 0.1590909090909091,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=38",
+      "verified_utc": "2026-10-26T22:59:24.054114+00:00"
+    },
+    "66": {
+      "sha256": "0b21a31f95dd65d9fa29edc97412be233d4c4e744e82065b94a8ba0968583780",
+      "bytes": 5849231,
+      "etag": "\"2298d3d91a5ab416c2ef0583d365e36a\"",
+      "seconds": 365.191813,
+      "bitrate": 128000,
+      "timing_sha256": "2ebbb5d00d50c5dcd12c7360bc5daa49c3188b0d79b1bdd4166ba50246c8c82e",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.8181818181818182,
+        "control": 0.20454545454545453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=38",
+      "verified_utc": "2026-10-26T22:59:25.858808+00:00"
+    },
+    "67": {
+      "sha256": "d9a5b3b2ff27343e6fe1d3e52b6d82cf548b8c91b7fcf2956b5fc58442040e67",
+      "bytes": 7558264,
+      "etag": "\"b976593c74262313622a402492dcdc1c\"",
+      "seconds": 472.0065,
+      "bitrate": 128000,
+      "timing_sha256": "10468b001da140a4354afd2769ddb87c1f674532a62614b9ba212684864ddc8b",
+      "timing_bytes": 7294,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.9655172413793104,
+        "control": 0.16379310344827586,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=38",
+      "verified_utc": "2026-10-26T22:59:28.327357+00:00"
+    },
+    "68": {
+      "sha256": "f58001fb3c65ebd45073983fdeadfd34ec687299b9220fe0956042dd33200b6e",
+      "bytes": 6069494,
+      "etag": "\"0fd922c1d446b451a603577b5e271cc0\"",
+      "seconds": 378.958313,
+      "bitrate": 128000,
+      "timing_sha256": "5f11cc91df6a3bfd4ed10ff00e6d9a67495496c765c8fa8c0b591992c0574717",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.7647058823529411,
+        "control": 0.22549019607843138,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=38",
+      "verified_utc": "2026-10-26T22:59:30.216065+00:00"
+    },
+    "69": {
+      "sha256": "9b0fb5aca0628383d4c2982f748b5dbabb1163fdaa1ad92ecf85e659078bff30",
+      "bytes": 5538687,
+      "etag": "\"1b9cd250a110114d2bef12dabce35ba7\"",
+      "seconds": 345.782813,
+      "bitrate": 128000,
+      "timing_sha256": "51d84b07efd668d0283f5103e082a4c9875cfde733eccd624eef9b9c46ca115f",
+      "timing_bytes": 12076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9215686274509803,
+        "control": 0.29401960784313724,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=38",
+      "verified_utc": "2026-10-26T22:59:31.965237+00:00"
+    },
+    "70": {
+      "sha256": "4ab3a86eb28450b8cd79a72811f55a95dd63eea0fedb1e5fc5944843db1eb487",
+      "bytes": 4760866,
+      "etag": "\"4590ec6b5448b19dc299195ac67bcb1d\"",
+      "seconds": 297.168938,
+      "bitrate": 128000,
+      "timing_sha256": "19a02b4de2d620e396cfa02e79098310c81cbbc4df2943379e81817d9c923049",
+      "timing_bytes": 10303,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.9069767441860465,
+        "control": 0.2674418604651163,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=38",
+      "verified_utc": "2026-10-26T22:59:33.771131+00:00"
+    },
+    "71": {
+      "sha256": "19aba7473fd0f5abafe39bd1f6b2ab192df8335d54375666e2218c0653b48bff",
+      "bytes": 4706108,
+      "etag": "\"0f2a0bf91bed6db34ddc554606a40dae\"",
+      "seconds": 293.746938,
+      "bitrate": 128000,
+      "timing_sha256": "99e6712ed0d3f299557f1337a15631d8e31aedf65211bfcbb6dbfa2733f1bc32",
+      "timing_bytes": 6825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.23148148148148145,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=38",
+      "verified_utc": "2026-10-26T22:59:35.619744+00:00"
+    },
+    "72": {
+      "sha256": "fc8ae9cca9148b15559f684873d93d60bc41d8bca0d6c9a7bcb0aa9b26396cee",
+      "bytes": 5399087,
+      "etag": "\"11e358a195f31a03c29ae7e67b64c297\"",
+      "seconds": 337.057938,
+      "bitrate": 128000,
+      "timing_sha256": "b637baf6d71fd61cb9bdc2ae09dcf7e486926b1f6ad49738d892954bd0f1a521",
+      "timing_bytes": 7093,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.5185185185185185,
+        "control": 0.05555555555555555,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=38",
+      "verified_utc": "2026-10-26T22:59:37.378950+00:00"
+    },
+    "73": {
+      "sha256": "828f914e0d54150b670348dfaa41d672d52c0ccfd8f3ba4f1ac0d6696677da7e",
+      "bytes": 4103418,
+      "etag": "\"e657550616f1c7027b09b473314208c2\"",
+      "seconds": 256.078313,
+      "bitrate": 128000,
+      "timing_sha256": "d071f913ca1056b60d582aa25556cbf988075e118a91a80a0ab153eff66bd1ae",
+      "timing_bytes": 4758,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.3157894736842105,
+        "control": 0.08114035087719298,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=38",
+      "verified_utc": "2026-10-26T22:59:39.025053+00:00"
+    },
+    "74": {
+      "sha256": "098580bb5b5aa18c3f9a5f61994a07dad48883c4a8baadc9b449747fc437a751",
+      "bytes": 5050516,
+      "etag": "\"db26839bf3f73e04402aa2e2f58502de\"",
+      "seconds": 315.271813,
+      "bitrate": 128000,
+      "timing_sha256": "c08edf1ba35c4b45c7a9768c9f3b97828a0cdf12d359e4c23b52776f8ea8556b",
+      "timing_bytes": 12723,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.5272727272727272,
+        "control": 0.2468013468013468,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=38",
+      "verified_utc": "2026-10-26T22:59:40.875792+00:00"
+    },
+    "75": {
+      "sha256": "918e0b719453168647fbe7924ffe51849e8d5e2194c24036c3ab8cbb2194c5c5",
+      "bytes": 3536664,
+      "etag": "\"8812d4f6571c0b83341deda4e09c00c5\"",
+      "seconds": 220.656313,
+      "bitrate": 128000,
+      "timing_sha256": "d51baa6dc21da97384914dbae50fed18b9ebc697187c36dc6c58a919050e171e",
+      "timing_bytes": 9276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.6410256410256411,
+        "control": 0.16666666666666669,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=38",
+      "verified_utc": "2026-10-26T22:59:42.347434+00:00"
+    },
+    "76": {
+      "sha256": "d5886d9fb1ad59b00e3b84b004ed05c3bec0e1323112293c1b308a328ec2cd00",
+      "bytes": 6013488,
+      "etag": "\"f5f0617fb87f052ff69bd90fe018a2cf\"",
+      "seconds": 375.457938,
+      "bitrate": 128000,
+      "timing_sha256": "b77fc511444c34e9f5a644d440805b29a014102c7f84cbc906f6cbbf80a270d0",
+      "timing_bytes": 7440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.5,
+        "control": 0.05,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=38",
+      "verified_utc": "2026-10-26T22:59:44.546730+00:00"
+    },
+    "77": {
+      "sha256": "c0764ab2323e9e83e3c1497bcce925b875efb402ebe05b15f988a449f4dd2a4d",
+      "bytes": 4650526,
+      "etag": "\"f3379f29303fff0c146d32b1980b00d3\"",
+      "seconds": 290.272625,
+      "bitrate": 128000,
+      "timing_sha256": "61561ffac125b302ada7477a187dd11a4b21cf8434e713def9fdc16a1d85f79f",
+      "timing_bytes": 11568,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.6938775510204082,
+        "control": 0.23639455782312924,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=38",
+      "verified_utc": "2026-10-26T22:59:46.279721+00:00"
+    },
+    "78": {
+      "sha256": "4861c68eadc8a2dc055f539e579ea507093528505f18ea34efa8762c173d5e7a",
+      "bytes": 3985550,
+      "etag": "\"ce463702f6bfa41ea747f5c3ea73c8ef\"",
+      "seconds": 248.711813,
+      "bitrate": 128000,
+      "timing_sha256": "2ada0ab95a52fec0280716155162977fc75173e5dfe5653c86e11256ffc7bad4",
+      "timing_bytes": 9366,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.8461538461538461,
+        "control": 0.34615384615384615,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=38",
+      "verified_utc": "2026-10-26T22:59:47.927433+00:00"
+    },
+    "79": {
+      "sha256": "866e9d2423d3a5927b931a02c85a44a4744c974db28d2caac8ba31e44c0c5ba9",
+      "bytes": 3441787,
+      "etag": "\"d54eafec81465cb69a66d2644392712a\"",
+      "seconds": 214.7265,
+      "bitrate": 128000,
+      "timing_sha256": "98c391d02a8dea4a21780a1382157a564c3901727c15c3a0a89601a4f80160d2",
+      "timing_bytes": 10573,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.7333333333333333,
+        "control": 0.2995771670190275,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=38",
+      "verified_utc": "2026-10-26T22:59:49.471622+00:00"
+    },
+    "80": {
+      "sha256": "24d980faa9c612bc869b7762bb4419913431c94f28bc7216a8882e3ca1d8144b",
+      "bytes": 2716624,
+      "etag": "\"b170a98569c699a7937b0b36453106b0\"",
+      "seconds": 169.404067,
+      "bitrate": 128000,
+      "timing_sha256": "7685d0db039a6a2a5084f21cc9b45e01d85b0cf6f53abae015005c6035573345",
+      "timing_bytes": 9566,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.8780487804878049,
+        "control": 0.35365853658536583,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=38",
+      "verified_utc": "2026-10-26T22:59:50.876217+00:00"
+    },
+    "81": {
+      "sha256": "65957f54841250edffe4eea9ca7ae04c6cb53e9893e58fcae2d50fcc57b579b8",
+      "bytes": 1868588,
+      "etag": "\"8137a081ab641ca0c6451bd77f5d481c\"",
+      "seconds": 116.401625,
+      "bitrate": 128000,
+      "timing_sha256": "275f576ecacb82d41656ea812c11daae7c206ca874083e5053bd463bfa6b56e2",
+      "timing_bytes": 6647,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.75,
+        "control": 0.4593253968253968,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=38",
+      "verified_utc": "2026-10-26T22:59:52.358476+00:00"
+    },
+    "82": {
+      "sha256": "968b258cb6a786173876dbfd0854234542c5e3ad81b4beda072b2da705684b26",
+      "bytes": 1713526,
+      "etag": "\"eed80f10f62c01694d334845c2743f31\"",
+      "seconds": 106.710189,
+      "bitrate": 128000,
+      "timing_sha256": "d4dc8ee4f15bd9a195d0ba096eb4b71c0a4467118f07b16ac468dde6676ec8c5",
+      "timing_bytes": 4455,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8333333333333334,
+        "control": 0.2704248366013072,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=38",
+      "verified_utc": "2026-10-26T22:59:53.597052+00:00"
+    },
+    "83": {
+      "sha256": "cc9d9a85f5a236dff062b0acc41c0f92d65e640649af34ec4e7eafdfc1e24eaa",
+      "bytes": 3542100,
+      "etag": "\"f8c3529c361edad853d42f3efff1af73\"",
+      "seconds": 220.995878,
+      "bitrate": 128000,
+      "timing_sha256": "f690108f4cdfb92b3e0ea4c1c6a2e641353d5907fa62ce4f5e46dc37b29ebb5b",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 0.8285714285714286,
+        "control": 0.2846638655462185,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=38",
+      "verified_utc": "2026-10-26T22:59:55.055511+00:00"
+    },
+    "84": {
+      "sha256": "5c174791cf5f6fd4f253b3bf7cb432a2eebf64489deb4a8a86ed46f36542b38a",
+      "bytes": 2034519,
+      "etag": "\"afa71e1b6fad56e6b0b52a7f8091c2de\"",
+      "seconds": 126.772189,
+      "bitrate": 128000,
+      "timing_sha256": "bd995c673f21aec0a34f27e096c5af76e1c503dbc52082fe1c5902a8ce593aa0",
+      "timing_bytes": 5751,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.7916666666666666,
+        "control": 0.327445652173913,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=38",
+      "verified_utc": "2026-10-26T22:59:56.290812+00:00"
+    },
+    "85": {
+      "sha256": "515fc383798db82b47fad0919f4fed38b0f240bd3c104410dd24eab8b9a6ddb7",
+      "bytes": 2329596,
+      "etag": "\"ea51a473e8333071c384949493c79ac8\"",
+      "seconds": 145.214689,
+      "bitrate": 128000,
+      "timing_sha256": "5e4fddb7a01d425386af4f2b2f6cc850ca96307c23fd26272fb084a5aa1bee49",
+      "timing_bytes": 5167,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.7619047619047619,
+        "control": 0.2980263157894737,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=38",
+      "verified_utc": "2026-10-26T22:59:57.627881+00:00"
+    },
+    "86": {
+      "sha256": "86936ff9c470256849ceaa7a672cafd565e659c20facbe2f27306983ed8cca87",
+      "bytes": 1199852,
+      "etag": "\"76ce9f5e01d3c42e413c470c8c47cf20\"",
+      "seconds": 74.605689,
+      "bitrate": 128000,
+      "timing_sha256": "46397b081ca9c31b4aae4f00b63d4a185a809ca30e09053321209d59760fbbde",
+      "timing_bytes": 3847,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.75,
+        "control": 0.39375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=38",
+      "verified_utc": "2026-10-26T22:59:58.677474+00:00"
+    },
+    "87": {
+      "sha256": "76679df6ec2cbebc0add2615b8cf533c76bea638add0b73ec3381cad2f77de2e",
+      "bytes": 1229108,
+      "etag": "\"fc45fbc43c81ea059c63b5e0477ecd67\"",
+      "seconds": 76.434256,
+      "bitrate": 128000,
+      "timing_sha256": "c821009659684d9fa62d4491251302544fbca18f34b1a773ceffbf7da8b3ee78",
+      "timing_bytes": 4224,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.5,
+        "control": 0.3005514705882353,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=38",
+      "verified_utc": "2026-10-26T22:59:59.793920+00:00"
+    },
+    "88": {
+      "sha256": "59e3cbb18f04ff9cd13da907d3738ced317809351cd5948680140cebc8b74c26",
+      "bytes": 1623249,
+      "etag": "\"cd0c1caa7f7fe43c343f8a737c8f31e5\"",
+      "seconds": 101.067756,
+      "bitrate": 128000,
+      "timing_sha256": "dd34c42d3b52553fcee924bbf5c370e5c67ffa91445650a23ecdbb4bfceea314",
+      "timing_bytes": 5940,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 0.96,
+        "control": 0.5520833333333334,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=38",
+      "verified_utc": "2026-10-26T23:00:01.008764+00:00"
+    },
+    "89": {
+      "sha256": "2a6eaaf70f06cff45c8a04b22112c86691236d168b002f871acc3d224405ac78",
+      "bytes": 2974088,
+      "etag": "\"04653edbf53c98c7f1ac61ab688337e8\"",
+      "seconds": 185.4955,
+      "bitrate": 128000,
+      "timing_sha256": "ba95fe6b1a9e8031942c92e91198881d548da6936b84fae2ef86e31a5a0ee1e0",
+      "timing_bytes": 7033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.7931034482758621,
+        "control": 0.2618030118030118,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=38",
+      "verified_utc": "2026-10-26T23:00:02.426376+00:00"
+    },
+    "90": {
+      "sha256": "d92c080b5f6caa5ee7bb4306a7784c65569768aaf09794e6b70d120a731f8008",
+      "bytes": 1482392,
+      "etag": "\"00132ee0ef64c61f78e348a53e6d2765\"",
+      "seconds": 92.264438,
+      "bitrate": 128000,
+      "timing_sha256": "c234ace6a2edaab19e783c4b9b621c4b94c67d43da8eab390b2f58cddc2e6d2b",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 0.8947368421052632,
+        "control": 0.3428362573099415,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=38",
+      "verified_utc": "2026-10-26T23:00:03.622988+00:00"
+    },
+    "91": {
+      "sha256": "4c5f4acaac1ef4a388a10c5ef54437385fd2af0faaaaca273fef546bd4917b77",
+      "bytes": 1103304,
+      "etag": "\"64bcfb39800aee42682834753a1c8711\"",
+      "seconds": 68.571378,
+      "bitrate": 128000,
+      "timing_sha256": "0e6175d10745d0628b204ebf7eef991a50c25d3245dde1450134b962a8881099",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 0.6428571428571429,
+        "control": 0.27403846153846156,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=38",
+      "verified_utc": "2026-10-26T23:00:04.753952+00:00"
+    },
+    "92": {
+      "sha256": "7b3b8240de78003af84a71daa618b3ccf78b89b1450bae91196c9e2b5fd62eba",
+      "bytes": 1410084,
+      "etag": "\"c0ee1536db5a4eba9b30aee442d7a45d\"",
+      "seconds": 87.745256,
+      "bitrate": 128000,
+      "timing_sha256": "dc0a8e7154207fc1df364b00bc3b47fc00224587b7205771b0caa61a62aecb50",
+      "timing_bytes": 4700,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 0.5,
+        "control": 0.26535087719298245,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=38",
+      "verified_utc": "2026-10-26T23:00:06.049028+00:00"
+    },
+    "93": {
+      "sha256": "cfa8b03fa05014da4189853a85081a94c62935cc3e0cf38e5fcef6eba66a1505",
+      "bytes": 799028,
+      "etag": "\"ce0a7cb7ed0b92c33fd5f1a9c6eaf985\"",
+      "seconds": 49.554256,
+      "bitrate": 128000,
+      "timing_sha256": "72cd8e434c83ad0e62ceb7f5f1888d438719348ebf0d5adad7921fbfce55e6fa",
+      "timing_bytes": 2490,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.7,
+        "control": 0.2326388888888889,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=38",
+      "verified_utc": "2026-10-26T23:00:07.049065+00:00"
+    },
+    "94": {
+      "sha256": "b585a50b2eee7d9e5373bac9bf9717eb0f4eafa7a320f2b3b97dfca4379e7f38",
+      "bytes": 489322,
+      "etag": "\"ab5ba69844de15eb7a28f2620229247e\"",
+      "seconds": 30.1975,
+      "bitrate": 128000,
+      "timing_sha256": "3f9f6f20f115a1bb87138457f019726be4e0b6c07f0b946610dcde419147798d",
+      "timing_bytes": 1691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.3,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=38",
+      "verified_utc": "2026-10-26T23:00:08.021504+00:00"
+    },
+    "95": {
+      "sha256": "752eb957ebd678477242be3589e254e1446035dee4ace5826d575bce93b2c666",
+      "bytes": 734243,
+      "etag": "\"c2f8f3e03059047d05e6a814adf512d0\"",
+      "seconds": 45.505256,
+      "bitrate": 128000,
+      "timing_sha256": "b43b79b4a2f9f78cfc8f1b0bf06d3dba503e36e16263655d9978f3b2a0facc0d",
+      "timing_bytes": 1789,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.42857142857142855,
+        "control": 0.18333333333333335,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=38",
+      "verified_utc": "2026-10-26T23:00:09.088111+00:00"
+    },
+    "96": {
+      "sha256": "474a2669530d76417b96b2151be2eda4bf6da0b2a27cba5da348900c1ab9519f",
+      "bytes": 1313955,
+      "etag": "\"95adcf8bb5f090fdbffe507298adfdcb\"",
+      "seconds": 81.737125,
+      "bitrate": 128000,
+      "timing_sha256": "002eedd37f4affed51334554d8256d3346062fd7130fe123fa43a0201a96d0d0",
+      "timing_bytes": 4254,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.7777777777777778,
+        "control": 0.3658088235294118,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=38",
+      "verified_utc": "2026-10-26T23:00:10.194616+00:00"
+    },
+    "97": {
+      "sha256": "9b86999922f92600ecea05e2f595741d8355fe35d1db838c0bcff2f9f739f65b",
+      "bytes": 568733,
+      "etag": "\"a500c7b8e91eb7726afb48dc2cea93b1\"",
+      "seconds": 35.160813,
+      "bitrate": 128000,
+      "timing_sha256": "d4e0c222ea11a4c1a64e3337adf47c5648e28ff82301bef1e193b23e3d4d6d2f",
+      "timing_bytes": 1137,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.29166666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=38",
+      "verified_utc": "2026-10-26T23:00:11.080390+00:00"
+    },
+    "98": {
+      "sha256": "1ab9684872221fd65bda0b4b2f30cbdc56ec95f91c3e72cf966b026ece070ada",
+      "bytes": 1895757,
+      "etag": "\"63093fa47fca7dc54d7f60f0a2baa696\"",
+      "seconds": 118.099567,
+      "bitrate": 128000,
+      "timing_sha256": "15cf84de9cf0c9edf280cdf6faa5d80414ab8e0df7b5daf8d4a411fd5b75afa4",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.3571428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=38",
+      "verified_utc": "2026-10-26T23:00:12.403917+00:00"
+    },
+    "99": {
+      "sha256": "5b073521927daf34905d8561b24edd0f6eaadcb82fc79fae06231c33891f2287",
+      "bytes": 740518,
+      "etag": "\"e91492fbfabb0a3fd80a29001c31da94\"",
+      "seconds": 45.897125,
+      "bitrate": 128000,
+      "timing_sha256": "aab2347e3e6c09bd9a8b1e176016110d97e359c7cf82e5e942f43b2311d39ebf",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.7142857142857143,
+        "control": 0.11309523809523808,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=38",
+      "verified_utc": "2026-10-26T23:00:13.372711+00:00"
+    },
+    "100": {
+      "sha256": "b0755055f54637ea25f2b456ebfa8a78afba99f2231193be7071c832599c8533",
+      "bytes": 887638,
+      "etag": "\"aa1cccdefa5a40ce3c3d2b631f369b4f\"",
+      "seconds": 55.092189,
+      "bitrate": 128000,
+      "timing_sha256": "d697e1710c07094a0c1e36be13af199351afcbbaa7c9a04705344ebd382e6388",
+      "timing_bytes": 2411,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.3819444444444444,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=38",
+      "verified_utc": "2026-10-26T23:00:14.459923+00:00"
+    },
+    "101": {
+      "sha256": "7777da92c1ee3b4aceb91de8e85bcc50c976baaf303dbd949829587af3723a4e",
+      "bytes": 827452,
+      "etag": "\"d10f625e5f94649aa55e1f4e62d3df95\"",
+      "seconds": 51.330567,
+      "bitrate": 128000,
+      "timing_sha256": "c4fb1fdc94e53fb02c9285adc88ea0996ec69a9ef4ef6ca6fd7eeac787384241",
+      "timing_bytes": 2522,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.6,
+        "control": 0.4097222222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=38",
+      "verified_utc": "2026-10-26T23:00:15.545052+00:00"
+    },
+    "102": {
+      "sha256": "75c3eddc17a5c6f9422c1cd4e1ca6cb2bdb9ed439cc88c5ebdfcd0b3a8bc3c0a",
+      "bytes": 657344,
+      "etag": "\"a7e491942fd9bd2ab621ce3ac94354c1\"",
+      "seconds": 40.698756,
+      "bitrate": 128000,
+      "timing_sha256": "22f56e75ca82e78699a379945bc2ac9e02298f4f04ff7b5a808048270a388f08",
+      "timing_bytes": 1795,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 0.42857142857142855,
+        "control": 0.19642857142857142,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=38",
+      "verified_utc": "2026-10-26T23:00:18.398071+00:00"
+    },
+    "103": {
+      "sha256": "18da318be452c20b4045f19cd8a492c7a65e574153ed5fc32a615cf1e68445ce",
+      "bytes": 402803,
+      "etag": "\"67924180ee7f8e6ccdea0376c10cc234\"",
+      "seconds": 24.790189,
+      "bitrate": 128000,
+      "timing_sha256": "fa8138335d0987abbb60103dd50c03294832a92e697c03293f394dbf7460cf88",
+      "timing_bytes": 663,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=38",
+      "verified_utc": "2026-10-26T23:00:19.750309+00:00"
+    },
+    "104": {
+      "sha256": "b3f0a79a7eece74c69f3e5cab09eabcb5b33ba81d215904f270b66f6ae18a1d0",
+      "bytes": 651909,
+      "etag": "\"65f178b73f041c1af5f680969bd9f91a\"",
+      "seconds": 40.359125,
+      "bitrate": 128000,
+      "timing_sha256": "03d3e53adc41fc7532e1c1f209b4a8baff5acc17b88ffe38e8b4ef23a9430c42",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 0.875,
+        "control": 0.2916666666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=38",
+      "verified_utc": "2026-10-26T23:00:20.875767+00:00"
+    },
+    "105": {
+      "sha256": "764c1dd94e7b29e27285312f357fa4bac013aadf6ae23ba20c9b7be92eec7ac6",
+      "bytes": 554521,
+      "etag": "\"5d2983f4795fe4cac5615cd615efe525\"",
+      "seconds": 34.272625,
+      "bitrate": 128000,
+      "timing_sha256": "0d44c56c2c4526d976f047fe4b5f7630d75dab9f3c6f6447a14e4994f51276af",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.75,
+        "control": 0.2708333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=38",
+      "verified_utc": "2026-10-26T23:00:21.932319+00:00"
+    },
+    "106": {
+      "sha256": "b72961cab6c95a2f39b87210f18459b6bb4194d62d622a8d5cc3cbb735f64d72",
+      "bytes": 513980,
+      "etag": "\"a8b2e3dcfb811e4d2181f91e3284dde5\"",
+      "seconds": 31.738756,
+      "bitrate": 128000,
+      "timing_sha256": "9884e35bb87fe19a7e827463d4d9e65bcf46bcddc1bc8ad9a091f069bf42da8c",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=38",
+      "verified_utc": "2026-10-26T23:00:22.974198+00:00"
+    },
+    "107": {
+      "sha256": "18a72ae306ba43bb6946b6b9d7ca390bc0266768610f8ca084b708fe578b7f22",
+      "bytes": 625158,
+      "etag": "\"29c0c7fef0a415345cd3e102dfe93976\"",
+      "seconds": 38.687313,
+      "bitrate": 128000,
+      "timing_sha256": "02616b75ea861261fb977bf05cdaa25022020c8ec5d74c886a66ddcba4724381",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.6666666666666666,
+        "control": 0.39166666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=38",
+      "verified_utc": "2026-10-26T23:00:24.075316+00:00"
+    },
+    "108": {
+      "sha256": "32777599d12d98e8b99f8b0ff3a224a7b563c1d9f06eaf3147cc273500ecd0f1",
+      "bytes": 254430,
+      "etag": "\"bae1cb80d3cdd89b094d8a7eb7019783\"",
+      "seconds": 15.516689,
+      "bitrate": 128000,
+      "timing_sha256": "a9f86e112d9ffa64d28785f1b90eeb3df8e8058a2256ca0ff8fff6136c11f170",
+      "timing_bytes": 654,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=38",
+      "verified_utc": "2026-10-26T23:00:25.054509+00:00"
+    },
+    "109": {
+      "sha256": "dab2e2823b468de495f53f1f9106f0836737ca183a64a50be97ffc08ff8ef44e",
+      "bytes": 637699,
+      "etag": "\"8c670e70e41251ad457e90b84b3328f1\"",
+      "seconds": 39.471,
+      "bitrate": 128000,
+      "timing_sha256": "e23bd0d4a5d576bd06e94bee8c290566bd0da40fdcbecfb16c76d5e447ddd513",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 0.8,
+        "control": 0.1875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=38",
+      "verified_utc": "2026-10-26T23:00:26.040110+00:00"
+    },
+    "110": {
+      "sha256": "1bf664bedad7288fb04c01f3a649a4f6462e0c1f8f05f7717decbb0873c26991",
+      "bytes": 412416,
+      "etag": "\"6cd92a8c76d77e271cdd2462eb0fb286\"",
+      "seconds": 25.391,
+      "bitrate": 128000,
+      "timing_sha256": "9f9acd8f2d088eefaaf44c3789ee78d44d61640a0b52fbdfb10d74d23020000c",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=38",
+      "verified_utc": "2026-10-26T23:00:26.979972+00:00"
+    },
+    "111": {
+      "sha256": "ab53606e652b35497d4d279f3e5f082faefca53bb9d6ca05798b06dc02864d93",
+      "bytes": 492665,
+      "etag": "\"1ea5e96490a43ebf9d0d7019731b8fb6\"",
+      "seconds": 30.4065,
+      "bitrate": 128000,
+      "timing_sha256": "5f02a070521bf1734809f866538a3aa3cd105ebee8ee35cf1db76fbb93f7d4dc",
+      "timing_bytes": 1124,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.25,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=38",
+      "verified_utc": "2026-10-26T23:00:27.993111+00:00"
+    },
+    "112": {
+      "sha256": "4a8d5d33dee77ea4cc2c3edbcc38e64d09cc5964110e0660f8fc6665624d9f7d",
+      "bytes": 228516,
+      "etag": "\"c18aa521edac3c9535b985080d94005b\"",
+      "seconds": 13.897125,
+      "bitrate": 128000,
+      "timing_sha256": "e3c75c88cbd51e5602527101c701bc42dbbfd67be30812c46423b3a77ed6a289",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=38",
+      "verified_utc": "2026-10-26T23:00:28.953284+00:00"
+    },
+    "113": {
+      "sha256": "012441b5a57f874e132a3872bf65dc6b9c310bf76dab338432aff44053e4014f",
+      "bytes": 388593,
+      "etag": "\"ddf9ba6ce3812500ec3f2a7c45323775\"",
+      "seconds": 23.902,
+      "bitrate": 128000,
+      "timing_sha256": "ab800fe3a3f4c9161844c4b5dbeb30a57eed75040cdf41f18673b72a30c45e22",
+      "timing_bytes": 1138,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.0,
+        "control": 0.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=38",
+      "verified_utc": "2026-10-26T23:00:29.871427+00:00"
+    },
+    "114": {
+      "sha256": "34da9cbada5a740a07d0507a9aa2f2ed40a5321760642438471825558c1aa03d",
+      "bytes": 608856,
+      "etag": "\"e208754cbb4f36ff2171714cfb4b7038\"",
+      "seconds": 37.668567,
+      "bitrate": 128000,
+      "timing_sha256": "ed2b430e158f8dd8a9bcdefbd45bd2b07d63b1ba4e74534baaae2050bcbacbf3",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.1,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=38",
+      "verified_utc": "2026-10-26T23:00:30.858033+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

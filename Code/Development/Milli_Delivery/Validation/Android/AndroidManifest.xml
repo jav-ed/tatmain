@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.example.quran.millipacksprobe" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="37" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Release-like test host only. This instrumentation/input endpoint is never part of the Quran app. -->
+    <application android:label="Milli release validation" android:debuggable="false" android:allowBackup="false" android:usesCleartextTraffic="false" android:largeHeap="false">
+        <provider android:name="quran.delivery.ShellCredentialInput" android:authorities="com.example.quran.millipacksprobe.validation" android:exported="true" android:grantUriPermissions="false" />
+    </application>
+    <instrumentation android:name="quran.delivery.Probe" android:targetPackage="com.example.quran.millipacksprobe" android:functionalTest="true" />
+</manifest>

@@ -1,0 +1,40 @@
+package com.example.quran.feature.prayer.call
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import com.example.quran.core.prayer.PrayerSettings
+import com.example.quran.core.prayer.call.CallOutlook
+import com.example.quran.core.prayer.call.CallScheduler
+import com.example.quran.core.prayer.call.CallSettings
+import com.example.quran.core.prayer.call.callPlan
+import com.example.quran.core.time.ZonedClock
+import com.example.quran.feature.prayer.CallWords
+
+/**
+ * What the page of the call to prayer needs: the reader's choices as they are now, the way to change them (the app keeps and saves them) and the phone's own way of setting
+ * notices. There is none on a device that cannot (the desktop), and the prayer pages then offer no call.
+ */
+class CallControl(val settings: CallSettings, val change: ((CallSettings) -> CallSettings) -> Unit, val scheduler: CallScheduler,
+    val downloads: com.example.quran.core.download.install.DownloadCenter? = null, val audio: com.example.quran.core.prayer.adhan.AdhanPlayer? = null)
+
+/**
+ * Keeps the notices that are set on the phone equal to the plan of the reader's choices: the next seven days, made again whenever the place, the method, an adjustment, the calls
+ * or what the phone allows change, and whenever the app is opened (this runs again with the activity). With a call on and the phone not allowing it nothing is set, and the page of
+ * the call says what is missing; the app never sets an inexact alarm instead. With nothing on, or without a place, every call that was set is taken away.
+ */
+@Composable
+fun KeepCallsSet(prayer: PrayerSettings, calls: CallSettings, scheduler: CallScheduler, clock: ZonedClock, availableVoices: Set<String> = emptySet()) {
+    val permissions by scheduler.permissions.collectAsState()
+    LaunchedEffect(prayer, calls, permissions, clock, availableVoices) {
+        if (calls.voiceIds.isNotEmpty()) {
+            val catalogue = com.example.quran.core.prayer.adhan.AdhanVoices
+            catalogue.requireChoices(calls, catalogue.load())
+        }
+        when (val outlook = callPlan(prayer, calls, clock)) {
+            is CallOutlook.Planned -> scheduler.replace(if (permissions.all) outlook.calls.filter { it.voiceId == null || (permissions.adhanAllowed && it.voiceId in availableVoices) }.map { CallWords.notice(it, prayer.clock) } else emptyList())
+            is CallOutlook.NothingOn, is CallOutlook.NotSet -> scheduler.replace(emptyList())
+        }
+    }
+}

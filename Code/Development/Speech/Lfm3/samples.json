@@ -1,0 +1,23 @@
+{
+  "format": "lfm3-ordinary-speech-samples/v1",
+  "classification": "authored ordinary speech; never Quran text or a Quran translation",
+  "voice": "male",
+  "seed": 0,
+  "samples": [
+    {
+      "id": "Arabic",
+      "language": "Arabic",
+      "text": "صباح الخير. هذا اختبار قصير للصوت باللغة العربية. الطقس جميل، ويمكننا المشي في الحديقة."
+    },
+    {
+      "id": "German",
+      "language": "German",
+      "text": "Guten Morgen. Dies ist ein kurzer Sprachtest auf Deutsch. Das Wetter ist schön, und wir können im Park spazieren gehen."
+    },
+    {
+      "id": "English",
+      "language": "American English",
+      "text": "Good morning. This is a short speech test in English. The weather is nice, and we can take a walk in the park."
+    }
+  ]
+}

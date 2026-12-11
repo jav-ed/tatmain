@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 44,
+    "id": "mp3quran.44",
+    "name": "Salah Alhashim",
+    "moshaf_id": 44,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/salah-hashim/r1/",
+    "timing_id": 44,
+    "folder": "mp3quran-44"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "c73efe6c5d115499891f004b1a6687a9aead91f7b070c55caa547440dcd9298e",
+      "bytes": 862119,
+      "etag": "\"1622d9029f69915241631a0f6627761e\"",
+      "seconds": 52.401625,
+      "bitrate": 128000,
+      "timing_sha256": "c0320552e4bac557965a1ef1381a90baedb5408e3153df664bd10281a1349aed",
+      "timing_bytes": 1598,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.7916666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=44",
+      "verified_utc": "2026-10-26T21:57:56.875144+00:00"
+    },
+    "2": {
+      "sha256": "92a2d2cd132ed66769f4046b431f573a3fe7a4591fa2104b6b33e8d8dfc23812",
+      "bytes": 115489326,
+      "etag": "\"57b4022ec2e7ec8941ea5bffb5a38b86\"",
+      "seconds": 7216.613878,
+      "bitrate": 128000,
+      "timing_sha256": "0947bed5ade5dd53c0f6512b64004191d73bb500e027c3a0799f334f646fadda",
+      "timing_bytes": 72061,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 1.0,
+        "control": 0.7149122807017544,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=44",
+      "verified_utc": "2026-10-26T21:58:17.849641+00:00"
+    },
+    "3": {
+      "sha256": "693bce8c72940cec57221e44efa22b31253eaf7eadb2a0853ca5972be020fdc4",
+      "bytes": 66835582,
+      "etag": "\"03722b83ea654a461b7c5408b84009db\"",
+      "seconds": 4175.751813,
+      "bitrate": 128000,
+      "timing_sha256": "2e8d113b4b273549bb6a1e050af34273b56916d22c0af95c95c6b035397d0ef8",
+      "timing_bytes": 50218,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 1.0,
+        "control": 0.7085427135678392,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=44",
+      "verified_utc": "2026-10-26T21:58:29.067798+00:00"
+    },
+    "4": {
+      "sha256": "eb8260273c6a3fb619494f8c02110af228c8d33bac4a2052eeed1854b034d653",
+      "bytes": 69691079,
+      "etag": "\"6fcc935d01cad4d39d08f764e77497a0\"",
+      "seconds": 4354.220378,
+      "bitrate": 128000,
+      "timing_sha256": "12371dbb4258c1ae9c712b9e2f6230b478cde5b3dd6b0de8c0331bd583ffbc7c",
+      "timing_bytes": 44345,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 1.0,
+        "control": 0.6914285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=44",
+      "verified_utc": "2026-10-26T21:58:41.995735+00:00"
+    },
+    "5": {
+      "sha256": "75eb1df0925c93ac1a5f12e2856a36344640cf37bbb85641ccfc7c235679bcc1",
+      "bytes": 54739427,
+      "etag": "\"b0d4e8d7f446b9faac64495e1e8c29f1\"",
+      "seconds": 3419.742,
+      "bitrate": 128000,
+      "timing_sha256": "51db74dd41093ce60db542d3de035fc7d0450197838283c98916ae1fa5df8c0a",
+      "timing_bytes": 30277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 1.0,
+        "control": 0.657563025210084,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=44",
+      "verified_utc": "2026-10-26T21:58:52.823818+00:00"
+    },
+    "6": {
+      "sha256": "70c39ff0b1b70678c073da33cd813e2dcce1ab8383ee56e133c72b49e735e7a5",
+      "bytes": 58868444,
+      "etag": "\"3121679194c23cfe9ab9da5b5cd31e00\"",
+      "seconds": 3677.805689,
+      "bitrate": 128000,
+      "timing_sha256": "093d23b8d87fd9ac74262d768de700cdfe23a7d2bd92c27d8b652048e35e8b83",
+      "timing_bytes": 41492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 1.0,
+        "control": 0.6875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=44",
+      "verified_utc": "2026-10-26T21:59:02.026634+00:00"
+    },
+    "7": {
+      "sha256": "cb8eaf9a50b73fdce02d71d1e6c48601c4f28c6e8eac509df47e50601f9e26a8",
+      "bytes": 67940248,
+      "etag": "\"5cd8883a3051c6a6d65632b2a2421788\"",
+      "seconds": 4244.793438,
+      "bitrate": 128000,
+      "timing_sha256": "0a5babf66506f7759248f73d2b8f591d5f14f146a6d8b24d94541a56bf62c076",
+      "timing_bytes": 51405,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.9951219512195122,
+        "control": 0.7146341463414634,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=44",
+      "verified_utc": "2026-10-26T21:59:14.960428+00:00"
+    },
+    "8": {
+      "sha256": "ea4c1e2a7949bad85398fd347a0b2c737a3b383077eed513fe8fc6abcdfc9f24",
+      "bytes": 24308235,
+      "etag": "\"6722022e0112c552c3df5bd930f25e9a\"",
+      "seconds": 1517.792625,
+      "bitrate": 128000,
+      "timing_sha256": "7f0632296630d6966cc8419d7257f56c256e3495ba82ffbc4d9d230558c93377",
+      "timing_bytes": 19040,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.7128378378378378,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=44",
+      "verified_utc": "2026-10-26T21:59:19.072449+00:00"
+    },
+    "9": {
+      "sha256": "19ff82adac37c547cebc8d65cd528c0e99daadaa6c5a362027efb6869578cec9",
+      "bytes": 49671809,
+      "etag": "\"8ecd5e74b072df28808a5023cb67933d\"",
+      "seconds": 3103.007313,
+      "bitrate": 128000,
+      "timing_sha256": "4a1e428c7dddf02c1e5d0f656b5675bf939b89b387c5a3f87f2e3e952d94a2db",
+      "timing_bytes": 32553,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 1.0,
+        "control": 0.646484375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=44",
+      "verified_utc": "2026-10-26T21:59:26.642619+00:00"
+    },
+    "10": {
+      "sha256": "58d2da0f13714c808cfaa7d6c375d75b8318bb737fabc1cc18d1b1e01186376f",
+      "bytes": 38208719,
+      "etag": "\"a4ee7651df9db4979ebc807bb661a0d0\"",
+      "seconds": 2386.573067,
+      "bitrate": 128000,
+      "timing_sha256": "d7159a782b1f1107c55ec67498adf17ab7ff1349d46081bdb444a0c3b52c0b62",
+      "timing_bytes": 27258,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 1.0,
+        "control": 0.6851851851851852,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=44",
+      "verified_utc": "2026-10-26T21:59:33.030340+00:00"
+    },
+    "11": {
+      "sha256": "e2c3cf7cc11b63dd2cdc380794e77cfd6b722300f3abe1215471d96488146614",
+      "bytes": 38821446,
+      "etag": "\"271c50842689fe318386d7266ea8f2a7\"",
+      "seconds": 2424.868567,
+      "bitrate": 128000,
+      "timing_sha256": "c12fc3c3c2753e23343775c398ce3912e35459b13af59f5ee3d8828691b81829",
+      "timing_bytes": 30700,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 1.0,
+        "control": 0.6926229508196722,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=44",
+      "verified_utc": "2026-10-26T21:59:39.374250+00:00"
+    },
+    "12": {
+      "sha256": "42cd04806586a86f8a3a55e04700512e8dc4043a31f337c21e00e55a69d35ce9",
+      "bytes": 35324800,
+      "etag": "\"22e75ba7448ea9c6e8c9b1b178237f81\"",
+      "seconds": 2206.328125,
+      "bitrate": 128000,
+      "timing_sha256": "be21470c97e6bdf7647b53202715359d9c2da607534f2d80f54f1b6db9c5d773",
+      "timing_bytes": 27786,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6636363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=44",
+      "verified_utc": "2026-10-26T21:59:45.427465+00:00"
+    },
+    "13": {
+      "sha256": "5eb2eb19b0d8f670b544616e4620a108617417e4116204cd01fce9436d0c43ea",
+      "bytes": 17254057,
+      "etag": "\"2f8e169af634aade9b27f5fc0473e725\"",
+      "seconds": 1076.897938,
+      "bitrate": 128000,
+      "timing_sha256": "cf2ff3164555ff6d3de77ed9c21ee59ed5c1d1c1f11451e022bc96fa5e74ed29",
+      "timing_bytes": 10740,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 1.0,
+        "control": 0.6726190476190477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=44",
+      "verified_utc": "2026-10-26T21:59:48.799371+00:00"
+    },
+    "14": {
+      "sha256": "648379863a104d5c5c251c183cfd8744fac3154ec8ab8446bb943cae05ec9337",
+      "bytes": 17864277,
+      "etag": "\"5b98bd834c064afdc4cb13f9db72a252\"",
+      "seconds": 1115.036689,
+      "bitrate": 128000,
+      "timing_sha256": "2b3a832e54729b493d7e4afceb07b2ffb34b9d5659cad6beba84705367069ad2",
+      "timing_bytes": 13154,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.6225490196078431,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=44",
+      "verified_utc": "2026-10-26T21:59:52.032080+00:00"
+    },
+    "15": {
+      "sha256": "7f3ec7d372c20eeca954e192372eeea9b6ba581e9acdf52b56b56f379f0ae9e6",
+      "bytes": 13224094,
+      "etag": "\"5a0d3fdc7407c795b839196395b664a6\"",
+      "seconds": 825.025256,
+      "bitrate": 128000,
+      "timing_sha256": "547c6e369a04e178a2e21bcc216df890aa3a19e02f3aeadbe9811bf189eec3f5",
+      "timing_bytes": 23997,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 1.0,
+        "control": 0.6428571428571428,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=44",
+      "verified_utc": "2026-10-26T21:59:54.943887+00:00"
+    },
+    "16": {
+      "sha256": "0762c1c961f25c41803e7fd572c8a3642490fcb7d43eae8ef1da23e38abfce85",
+      "bytes": 36851327,
+      "etag": "\"868daf5a62897a2eac81a8324f483392\"",
+      "seconds": 2301.727313,
+      "bitrate": 128000,
+      "timing_sha256": "c639c18cd6eca4c40c545f245fca9199a7a65c3a2b1dc672ee2d0a14d919079e",
+      "timing_bytes": 31845,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.6988188976377953,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=44",
+      "verified_utc": "2026-10-26T22:13:59.195259+00:00"
+    },
+    "17": {
+      "sha256": "2c0caa289e5bdbab2c5d9ec4b4986e087f151eba8e45b7a33f45caae70343212",
+      "bytes": 30864342,
+      "etag": "\"7c043345761d7b7c686e83f915d4a38d\"",
+      "seconds": 1927.549378,
+      "bitrate": 128000,
+      "timing_sha256": "3be405b02eb88259bf45df6a4689dd9d6d1068d8995bf32f966e086ab9b29e96",
+      "timing_bytes": 27968,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 1.0,
+        "control": 0.6772727272727272,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=44",
+      "verified_utc": "2026-10-26T22:14:10.145287+00:00"
+    },
+    "18": {
+      "sha256": "cfc4ad3b945fe277291275005a7e079965e8c6b35583adf4c983556cc9b76ec3",
+      "bytes": 28626308,
+      "etag": "\"7f391991298653723b953b0d6fcd1afb\"",
+      "seconds": 1787.663625,
+      "bitrate": 128000,
+      "timing_sha256": "e7756257ffaafd8239d07c206c7880f611f43e798648c276f824c68619373ebc",
+      "timing_bytes": 27530,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 1.0,
+        "control": 0.6628440366972477,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=44",
+      "verified_utc": "2026-10-26T22:14:16.213736+00:00"
+    },
+    "19": {
+      "sha256": "48025a78391d3ce032ebcc89bbd1eb318e9caaa54dd8a80600a5c395b9dd6a52",
+      "bytes": 19008093,
+      "etag": "\"00b86d17cdead0a5ee64efa4a3c6c392\"",
+      "seconds": 1186.533878,
+      "bitrate": 128000,
+      "timing_sha256": "8ce531d0f889d0433b9832d0becdb9d5571b95a196c5df932d7d71577adae50c",
+      "timing_bytes": 24446,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.9896907216494846,
+        "control": 0.7087628865979381,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=44",
+      "verified_utc": "2026-10-26T22:14:22.024636+00:00"
+    },
+    "20": {
+      "sha256": "eb0e1239d3e6cdd732b6731c74810274d8340d2cc8f50474fb0c4e43eaed9fc8",
+      "bytes": 23646324,
+      "etag": "\"01a495091cfdaabd822494d6f54a01d6\"",
+      "seconds": 1476.414689,
+      "bitrate": 128000,
+      "timing_sha256": "92036291ebce4b8c3643374164dc9bc22e964e580dedfadb6b1f3fa553cebb0e",
+      "timing_bytes": 33290,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 1.0,
+        "control": 0.7827544607788127,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=44",
+      "verified_utc": "2026-10-26T22:14:31.168054+00:00"
+    },
+    "21": {
+      "sha256": "233802349d6f592898e7904d106e8f85ba995c1ddca2d5220232145c9694d66b",
+      "bytes": 24752666,
+      "etag": "\"0b034f988cdd0560ff10e8e6eada9b3a\"",
+      "seconds": 1545.560813,
+      "bitrate": 128000,
+      "timing_sha256": "f2766e779657bfa317d54cdf5f341c1fcd5a67d68503979448c34481ce19ed4e",
+      "timing_bytes": 27818,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.6689189189189189,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=44",
+      "verified_utc": "2026-10-26T22:14:40.612777+00:00"
+    },
+    "22": {
+      "sha256": "9ae26ba4a9662dfa3fff2c107a96561ec282fdec7fc51562f41a7a69e08bd54b",
+      "bytes": 25065158,
+      "etag": "\"21637ce9a64edc2f43196c794a9d6cab\"",
+      "seconds": 1565.100378,
+      "bitrate": 128000,
+      "timing_sha256": "4886226158725c4976af90c5400e15b22c1dbb779c11236af474a6c69759daa5",
+      "timing_bytes": 19474,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.6655844155844156,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=44",
+      "verified_utc": "2026-10-26T22:14:47.811535+00:00"
+    },
+    "23": {
+      "sha256": "701b2fa85bb74618c118e153df0143601ec280901a1389eb41301531c672e272",
+      "bytes": 21645558,
+      "etag": "\"ebb12bcf57a569cc24d41002c2034041\"",
+      "seconds": 1351.3665,
+      "bitrate": 128000,
+      "timing_sha256": "49c86c38dc9983c596982b106348401af2fbd4bfd9ecc537139958dd5fb38ffd",
+      "timing_bytes": 28816,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 1.0,
+        "control": 0.6858974358974359,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=44",
+      "verified_utc": "2026-10-26T22:14:53.751216+00:00"
+    },
+    "24": {
+      "sha256": "fc9c369524fe4bbdfb41e346750b16b1ac706de846d28cd52c3ffdd082538f96",
+      "bytes": 26563261,
+      "etag": "\"8792d2411130fbe70a9b1f64365d0604\"",
+      "seconds": 1658.723256,
+      "bitrate": 128000,
+      "timing_sha256": "3b6b5cbf86ef80198d58297d8d8c53b82c2b40424a391006b87526622af977ff",
+      "timing_bytes": 15991,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 1.0,
+        "control": 0.7103174603174603,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=44",
+      "verified_utc": "2026-10-26T22:15:00.499215+00:00"
+    },
+    "25": {
+      "sha256": "cf82b527cefc1663a82ab2f58d479b2e22665c0d2408bba10fb32c763545a623",
+      "bytes": 17349354,
+      "etag": "\"9679a80b39d3fbd0b4e41d35607451bf\"",
+      "seconds": 1082.853878,
+      "bitrate": 128000,
+      "timing_sha256": "01266c93b3546f4cf99f4338326c669e9b9c4efc16f0f777cc866a8dc79b7d53",
+      "timing_bytes": 19236,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 1.0,
+        "control": 0.618421052631579,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=44",
+      "verified_utc": "2026-10-26T22:15:05.284657+00:00"
+    },
+    "26": {
+      "sha256": "db51f44b7251713a1c55439633f621b645744c5e39a2f4f410697cd4edbdd346",
+      "bytes": 27782872,
+      "etag": "\"876c0a98abcb4c90bbfb3cce33e6db4b\"",
+      "seconds": 1734.948567,
+      "bitrate": 128000,
+      "timing_sha256": "6d8824616cdb26a3fe6beda9ff8a3072a7db461b2addd8515f4e59776ee6624a",
+      "timing_bytes": 54516,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 1.0,
+        "control": 0.6592920353982301,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=44",
+      "verified_utc": "2026-10-26T22:15:12.591290+00:00"
+    },
+    "27": {
+      "sha256": "72157c9dffc11a319ca25f12891860ea0d56055542d9f8d8815d4f97373dd88c",
+      "bytes": 22435079,
+      "etag": "\"60da0bf34ecb1f2db9c17c8ec014f1b6\"",
+      "seconds": 1400.711813,
+      "bitrate": 128000,
+      "timing_sha256": "ae6f1a2249abeb6a89422fcc433508736eb4c7525eb0cc29bf02d874579e9cc7",
+      "timing_bytes": 23291,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 1.0,
+        "control": 0.7445652173913043,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=44",
+      "verified_utc": "2026-10-26T22:15:18.311464+00:00"
+    },
+    "28": {
+      "sha256": "ae285d48aec915f78553b54cfb0630d8eb72995c92f8c7e0ac390b48c775c3b2",
+      "bytes": 28914981,
+      "etag": "\"579b29b21594e4b2f70f23497ca528e6\"",
+      "seconds": 1805.714256,
+      "bitrate": 128000,
+      "timing_sha256": "268c83e21456f986fc8ce04f40b72db081626fdcd3faf3674720947a48b9da9b",
+      "timing_bytes": 21999,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.7097701149425287,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=44",
+      "verified_utc": "2026-10-26T22:15:26.337133+00:00"
+    },
+    "29": {
+      "sha256": "eb0eb71be4038506b19a56e91a4def9ddb21cb33029d9fc595c5fe65174976e6",
+      "bytes": 19799014,
+      "etag": "\"fafe4ea3d683aeacc1f6285322b95a9d\"",
+      "seconds": 1235.9575,
+      "bitrate": 128000,
+      "timing_sha256": "5e56d287a66b6f840f423fe8db3c82793c3d182af8575775884066720a6431ab",
+      "timing_bytes": 17113,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.6691176470588235,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=44",
+      "verified_utc": "2026-10-26T22:15:32.136030+00:00"
+    },
+    "30": {
+      "sha256": "38f00c8258c1e873e29d733702512245c108fba76acdaeaad16719524bfa5661",
+      "bytes": 15991403,
+      "etag": "\"efeeee58da35743a6b35b0f33acc8bb5\"",
+      "seconds": 997.982,
+      "bitrate": 128000,
+      "timing_sha256": "2350e8bc8d481f2f498f917dd73f5e1cda59d9fb97a12d2feb45a00b58d1fed3",
+      "timing_bytes": 14815,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.7796610169491526,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=44",
+      "verified_utc": "2026-10-26T22:15:36.561990+00:00"
+    },
+    "31": {
+      "sha256": "1fd476fd0d32da0e99ed883b8a188cdd1982b4c4acfc5db4562e84d85c092f2a",
+      "bytes": 9648035,
+      "etag": "\"7fb361c7c53acd99408bcdff15518e7a\"",
+      "seconds": 601.521625,
+      "bitrate": 128000,
+      "timing_sha256": "2be4ca583ea0923bb6a4d02a0c070cf9bd6568e501748eeb7e930d393323c53b",
+      "timing_bytes": 8477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.6136363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=44",
+      "verified_utc": "2026-10-26T22:15:39.890730+00:00"
+    },
+    "32": {
+      "sha256": "1e0c86740bf9056b3d02b12d3b11b574565ce91c4650377509d3d0803e07a02e",
+      "bytes": 7967425,
+      "etag": "\"7a4bb722a37a204f9d07df7680c2c0a2\"",
+      "seconds": 496.483256,
+      "bitrate": 128000,
+      "timing_sha256": "dc1b7819ce48d248c32ca2c8a498fec3848874fd974eece9da094440c53e157a",
+      "timing_bytes": 7319,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.7068965517241379,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=44",
+      "verified_utc": "2026-10-26T22:15:41.979585+00:00"
+    },
+    "33": {
+      "sha256": "c8709eada0f1c73c1d56819e49388fd8dfb6c8a1f428a3320e106b645c9c91a8",
+      "bytes": 26110196,
+      "etag": "\"cddbb67f9dbd78679f6d250c8a91014d\"",
+      "seconds": 1630.4065,
+      "bitrate": 128000,
+      "timing_sha256": "d9dae4e432bc20660ac5eb91cfb86cdf5fd74b6a00cb1f96a3e8b0f8d439b6ba",
+      "timing_bytes": 18268,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 1.0,
+        "control": 0.6527777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=44",
+      "verified_utc": "2026-10-26T22:15:48.673995+00:00"
+    },
+    "34": {
+      "sha256": "1b7a5380df1029d4ab3d69cc9374e4c32fdf1e915c0e1218fd716a555ec8d133",
+      "bytes": 16070394,
+      "etag": "\"a62662ec1e614b2df5ef620262c4cdc4\"",
+      "seconds": 1002.919125,
+      "bitrate": 128000,
+      "timing_sha256": "1c21434f659c89ece4dbed123bd35d959f2328c956061bb8e75ac424f70049d6",
+      "timing_bytes": 13391,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.6839622641509433,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=44",
+      "verified_utc": "2026-10-26T22:16:02.718216+00:00"
+    },
+    "35": {
+      "sha256": "b8b442885d3670f0f08e616dd98327f0bc6c63aed44e7a6ae24ed2fe192f86ec",
+      "bytes": 14472119,
+      "etag": "\"2d4f2f3c57a817494e21f41ff89024e2\"",
+      "seconds": 903.026938,
+      "bitrate": 128000,
+      "timing_sha256": "8a3b897d1354f2569d14c4d39f6ebf169d299db189a123146bece3fc28a1b022",
+      "timing_bytes": 11080,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6647727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=44",
+      "verified_utc": "2026-10-26T22:16:09.113655+00:00"
+    },
+    "36": {
+      "sha256": "039811450b709008c3907d00e47edd96e745b77e77aab2025292dfcfc819c425",
+      "bytes": 14334056,
+      "etag": "\"8189626873f8e41e2b6417c93a8341dc\"",
+      "seconds": 894.4065,
+      "bitrate": 128000,
+      "timing_sha256": "d8104c65401f658d122cf15187c720047c4fc80cdc6a53b931f8f7842ef9235d",
+      "timing_bytes": 20586,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9878048780487805,
+        "control": 0.7493977717554954,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=44",
+      "verified_utc": "2026-10-26T22:16:13.035879+00:00"
+    },
+    "37": {
+      "sha256": "335b44625f44edd2b943a9bbd48ee347983630ffdd5ffa48d8050d95980015cf",
+      "bytes": 19203421,
+      "etag": "\"928b2be0bcfe23796bbae1c46ab4f6cc\"",
+      "seconds": 1198.733067,
+      "bitrate": 128000,
+      "timing_sha256": "4a74f7821653955366c75a6431831cbd3b250816d1718ecf782c2764af904d36",
+      "timing_bytes": 43022,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 1.0,
+        "control": 0.6975138121546961,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=44",
+      "verified_utc": "2026-10-26T22:16:17.479230+00:00"
+    },
+    "38": {
+      "sha256": "60108e592c07f9c8b1cdcf722cc32ce48b767614b243ac02a12e74e8bab653d2",
+      "bytes": 15223189,
+      "etag": "\"af9d8db66bc23fcda23bf1b5a0515b11\"",
+      "seconds": 949.968938,
+      "bitrate": 128000,
+      "timing_sha256": "efa667f94f6345d653f3200547ba877110df6184d41a8a7e846b3fd5d9ac0edf",
+      "timing_bytes": 21352,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.6839080459770115,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=44",
+      "verified_utc": "2026-10-26T22:16:20.734493+00:00"
+    },
+    "39": {
+      "sha256": "e919d3fe904c071580464816510a7eaa1d0ca2eb403f11beb7d4f751808a197a",
+      "bytes": 29772810,
+      "etag": "\"7096653c2bb87a7a01c4530a96bd4110\"",
+      "seconds": 1487.4645,
+      "bitrate": 160000,
+      "timing_sha256": "c5a0068c1818975bc9e91d333c945ea65c74691208325945e9f2cb52c8896131",
+      "timing_bytes": 18591,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.7094594594594594,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=44",
+      "verified_utc": "2026-10-26T22:16:26.200013+00:00"
+    },
+    "40": {
+      "sha256": "580f3a698c3cb235fe04ac5cd7e5fbd518d4e4209ef521fae025f6409ef213bb",
+      "bytes": 25217432,
+      "etag": "\"58b3b9e8b12197a08e177c5675e2d3e1\"",
+      "seconds": 1574.608938,
+      "bitrate": 128000,
+      "timing_sha256": "2c20116484b0eee58b7ec91c9c1d2522545ede0e655523280d7c12529a8b0062",
+      "timing_bytes": 21504,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.6994047619047619,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=44",
+      "verified_utc": "2026-10-26T22:16:30.983541+00:00"
+    },
+    "41": {
+      "sha256": "231990c38abd0a3410dbd410c50d96d7a9c134b6704e0518168e912e088e8b58",
+      "bytes": 16900046,
+      "etag": "\"21b5d5fd0e3f06852fb8e91608f27e8b\"",
+      "seconds": 1054.772189,
+      "bitrate": 128000,
+      "timing_sha256": "7379bc957e0e60c2f119a83ea5510151b66cd6cabfd31ca5c96609a5b0151e5c",
+      "timing_bytes": 13564,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.7156204644412192,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=44",
+      "verified_utc": "2026-10-26T22:16:34.908883+00:00"
+    },
+    "42": {
+      "sha256": "18e4405028fcbf447cf54f4504cf4fea3b503ce61676a30d7065d3bb74578471",
+      "bytes": 17219368,
+      "etag": "\"934643472eb2e55a7e7341c003a4e3e9\"",
+      "seconds": 1074.729756,
+      "bitrate": 128000,
+      "timing_sha256": "f9412f5dc27a016dbd352ecb17c24fec7b0aa50e9dda5d13d458660e456746ed",
+      "timing_bytes": 13228,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 0.9615384615384616,
+        "control": 0.6373491704374057,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=44",
+      "verified_utc": "2026-10-26T22:16:39.816834+00:00"
+    },
+    "43": {
+      "sha256": "18b4f7d691f7d6a592566ed3484bf7edef02403068e731b78e5842bae46ceb63",
+      "bytes": 16609985,
+      "etag": "\"a250f0f1c8e3d3466f3b65b8f2bb55fa\"",
+      "seconds": 1036.643256,
+      "bitrate": 128000,
+      "timing_sha256": "d3d84fe7f69c774d68b6f76425ffbb1af022f4242ebe67c13931bf984c3d8a3b",
+      "timing_bytes": 22242,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.726391065830721,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=44",
+      "verified_utc": "2026-10-26T22:16:44.717608+00:00"
+    },
+    "44": {
+      "sha256": "adba96c3567c17475911e5c9b4a1f5b8fe6b8f6187ac7868a7eba8f12aafc068",
+      "bytes": 7651447,
+      "etag": "\"3bd9b1c506ad7bf8d918fbacd307235a\"",
+      "seconds": 476.734689,
+      "bitrate": 128000,
+      "timing_sha256": "13397baa93018b6979d14f5aeaad6f556fabd3c8ecf14562f8e81616da13bb60",
+      "timing_bytes": 14239,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 1.0,
+        "control": 0.7059134906231095,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=44",
+      "verified_utc": "2026-10-26T22:16:47.739993+00:00"
+    },
+    "45": {
+      "sha256": "e104aa5ecc15c3bfc7933c72c9f885bc1c8b19600ded7c9450247eb927b58928",
+      "bytes": 9640933,
+      "etag": "\"da1566c9e2ce3b5b34efcba738750c1f\"",
+      "seconds": 601.0775,
+      "bitrate": 128000,
+      "timing_sha256": "803fd1731ae306dc66f5205867fbbdfabf08eedfdb5c2facf5edb902b5cc7d00",
+      "timing_bytes": 9132,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.9722222222222222,
+        "control": 0.7343253968253969,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=44",
+      "verified_utc": "2026-10-26T22:16:51.361528+00:00"
+    },
+    "46": {
+      "sha256": "97570346e617358c5abde4dfd8c6e7588bf472a509baa76475c60adb07130086",
+      "bytes": 13350737,
+      "etag": "\"d43151986ea514095645e6cb832983b6\"",
+      "seconds": 832.940378,
+      "bitrate": 128000,
+      "timing_sha256": "28d9d9b5de8b64a21a8e351074f27d8989fddfc89a0a890a2ba9488b7c1722c2",
+      "timing_bytes": 8686,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.7279411764705882,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=44",
+      "verified_utc": "2026-10-26T22:16:59.432004+00:00"
+    },
+    "47": {
+      "sha256": "a591325f947af58d6ffacb58309f54998b6c23aeee289c4b96d32409f8dcdd08",
+      "bytes": 10817486,
+      "etag": "\"c34c8a515436aab1aec242d4b7d5d9ca\"",
+      "seconds": 674.612189,
+      "bitrate": 128000,
+      "timing_sha256": "42e087e402ded453addd6f3dcd9115c70b33bd3ffc3ce02a1d812c1673aa00cc",
+      "timing_bytes": 9532,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.6959459459459459,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=44",
+      "verified_utc": "2026-10-26T22:17:06.416643+00:00"
+    },
+    "48": {
+      "sha256": "1f3e618bbab9b32a86a01020824c69ac049a5a92c164bda3d872e03f81d6698c",
+      "bytes": 10693770,
+      "etag": "\"61dc1986f99182aef988e724015c2c7c\"",
+      "seconds": 666.88,
+      "bitrate": 128000,
+      "timing_sha256": "b85735110f9e160adebf1b862ffd44d0bf490b487c8a21f4e2fb05f955d9f897",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6964285714285714,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=44",
+      "verified_utc": "2026-10-26T22:17:10.439264+00:00"
+    },
+    "49": {
+      "sha256": "2b7b12ae13dcb07baa65702a776e4e061aef7e827807803b1c0dac8fda7de537",
+      "bytes": 7132760,
+      "etag": "\"f4cf30591383e67377e1dd0e370bb840\"",
+      "seconds": 444.316689,
+      "bitrate": 128000,
+      "timing_sha256": "108e472db69f17aa084568f4673a382d5fbeef651ba7af3eefbdb0146b815766",
+      "timing_bytes": 4484,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.7941176470588235,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=44",
+      "verified_utc": "2026-10-26T22:17:14.152710+00:00"
+    },
+    "50": {
+      "sha256": "e69a3914552d19b557ca65773419c8c43dd8838155c2542f1e9c04ba9c88bafb",
+      "bytes": 7716224,
+      "etag": "\"dac5722eb7038ac2016a8503f34790ca\"",
+      "seconds": 480.783625,
+      "bitrate": 128000,
+      "timing_sha256": "ef2c5fcc0a58d6db89eb3e40d769053354f63d0fdbbcd6555f38dc1371b3e60e",
+      "timing_bytes": 11010,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.6647727272727273,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=44",
+      "verified_utc": "2026-10-26T22:17:17.634962+00:00"
+    },
+    "51": {
+      "sha256": "73c70a5c243075a1d10c0e488e957de8f0aade740450a966c1ce737b39e17c26",
+      "bytes": 7765550,
+      "etag": "\"2ff5dd351920be33acaeb0aae297f675\"",
+      "seconds": 483.866067,
+      "bitrate": 128000,
+      "timing_sha256": "f2e7481367ea4413b9e6d99116ecef466000c7f0c0830c32d57cc8c05b0b349e",
+      "timing_bytes": 14176,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 1.0,
+        "control": 0.7703828170660432,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=44",
+      "verified_utc": "2026-10-26T22:17:20.717811+00:00"
+    },
+    "52": {
+      "sha256": "191e271a81a1b35850b345e9ddf17027f00eb0536a6049fc6f4d4b42da5062bb",
+      "bytes": 6531175,
+      "etag": "\"489aeac48dba1c8eb4eb57fa0616f405\"",
+      "seconds": 406.7265,
+      "bitrate": 128000,
+      "timing_sha256": "bdedbac967d6907f5b1b0cbb9817fa93fed5105f28f96b7ca904df02f5e57cb7",
+      "timing_bytes": 11771,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.734375,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=44",
+      "verified_utc": "2026-10-26T22:17:23.348341+00:00"
+    },
+    "53": {
+      "sha256": "16e84ed73efcc87c1a68525cf85c04e84d95a2634333036ea681006598893279",
+      "bytes": 6489100,
+      "etag": "\"47ffa3e0c4b24aa4dded66d01bd9a0a5\"",
+      "seconds": 404.088125,
+      "bitrate": 128000,
+      "timing_sha256": "c9d6a91a395abd98a048e52ce191ff22cf63557bbb98213a773076662bae51ee",
+      "timing_bytes": 14471,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.7245901639344262,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=44",
+      "verified_utc": "2026-10-26T22:17:26.164551+00:00"
+    },
+    "54": {
+      "sha256": "00b03573b59ebe533b6e878e025fb94700e55063692e6137cb9ec7394c3f5fd4",
+      "bytes": 6547197,
+      "etag": "\"8852b7e562778112893c5d9b5f3bfcbf\"",
+      "seconds": 407.719125,
+      "bitrate": 128000,
+      "timing_sha256": "9d31106acc7cfdd7fc439a91890d26e455b7c1684d473cb52187bc866ed65005",
+      "timing_bytes": 13133,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.7824074074074074,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=44",
+      "verified_utc": "2026-10-26T22:17:28.921882+00:00"
+    },
+    "55": {
+      "sha256": "527216751d026da756dd0d0059118badf6bab4ecaf821014fdf5370ef41032fe",
+      "bytes": 9124335,
+      "etag": "\"4d78ec60d0aaf1c7c74df53aa51481c6\"",
+      "seconds": 568.790189,
+      "bitrate": 128000,
+      "timing_sha256": "64bbafab4e109fe6d0208481d4854f5b355c056e405762515dba09630bd28100",
+      "timing_bytes": 18285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 1.0,
+        "control": 0.6233766233766234,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=44",
+      "verified_utc": "2026-10-26T22:17:33.190621+00:00"
+    },
+    "56": {
+      "sha256": "c7c8fb0bdfd35bdfccc897f8cd37e8cddb7145de529a1d28a99742a98508a92c",
+      "bytes": 8708048,
+      "etag": "\"f0f18ad00763604031fda467d43ae1c7\"",
+      "seconds": 542.772189,
+      "bitrate": 128000,
+      "timing_sha256": "06f601ca72c295cd0e809710cdcf65ef03e48435ffea2e811efed5f76d0d1e98",
+      "timing_bytes": 22469,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 1.0,
+        "control": 0.6858902575587906,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=44",
+      "verified_utc": "2026-10-26T22:17:36.317144+00:00"
+    },
+    "57": {
+      "sha256": "877c28592340e2c1d4d63a1cd4382305b142cb0873ab356ad09b5d8836d14034",
+      "bytes": 11144331,
+      "etag": "\"2bbc37e495f9a4a7e58decc4a596c864\"",
+      "seconds": 695.04,
+      "bitrate": 128000,
+      "timing_sha256": "358d50390f8c3341dcc85d6c8e5e72d18addcacad31e5a2c512ec5135d77d6e7",
+      "timing_bytes": 7263,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.6517857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=44",
+      "verified_utc": "2026-10-26T22:17:40.089721+00:00"
+    },
+    "58": {
+      "sha256": "c63bda1d4e10d541f5d9775a35032847f047616223c3197e8272658e10d9a731",
+      "bytes": 9593986,
+      "etag": "\"9c252ec8f299f369a8d18ff726d9a0a2\"",
+      "seconds": 598.151813,
+      "bitrate": 128000,
+      "timing_sha256": "4bb9c5c42c48aaf364de221cadd7d8e86a09d3e78726690e644f883ed522a92f",
+      "timing_bytes": 5589,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.6190476190476191,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=44",
+      "verified_utc": "2026-10-26T22:17:43.589931+00:00"
+    },
+    "59": {
+      "sha256": "d4deb5d08ca624c89d308dbe24bab86655972b827e0e859b054a340a26f1ddbc",
+      "bytes": 9441565,
+      "etag": "\"b22b23f51715b21574d10fbca2aa4f37\"",
+      "seconds": 588.617125,
+      "bitrate": 128000,
+      "timing_sha256": "194d803b9f979ed4417bb09ff6e31ff8cb5193b93ab4ea7921667ff0d5d8d1f3",
+      "timing_bytes": 6006,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.6086956521739131,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=44",
+      "verified_utc": "2026-10-26T22:17:47.196511+00:00"
+    },
+    "60": {
+      "sha256": "c61a260ff149e1a5ca5cd6f5aaf7b13079577757938d63521ac47d0c1f3d98e9",
+      "bytes": 7682380,
+      "etag": "\"16fbadad51f23927dd93353946dee199\"",
+      "seconds": 478.667756,
+      "bitrate": 128000,
+      "timing_sha256": "2c69e812a344e671d11827a7e6084db54a9b6d5ca6a59663c0fc53fe67c74bc0",
+      "timing_bytes": 3185,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=44",
+      "verified_utc": "2026-10-26T22:17:51.039767+00:00"
+    },
+    "61": {
+      "sha256": "4b3917b744dde772801578492d299155f3e4bf5766948f2173e4b027cbd117fe",
+      "bytes": 4463670,
+      "etag": "\"af4a1f968fd41e354b8b4ba63e51c967\"",
+      "seconds": 277.498756,
+      "bitrate": 128000,
+      "timing_sha256": "2835b6a8efe9656a8ca5906214b990e26e78cb098d0f5b284f5ca6e8a631de48",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 1.0,
+        "control": 0.7692307692307693,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=44",
+      "verified_utc": "2026-10-26T22:17:53.521140+00:00"
+    },
+    "62": {
+      "sha256": "99ec8d6c44f72df6ddb3d167b3ac0c17d5ad69e561d18ada9d059c06d6d5d686",
+      "bytes": 3552940,
+      "etag": "\"554ebdcedf2d58e7c594c2707f1bbb38\"",
+      "seconds": 220.577938,
+      "bitrate": 128000,
+      "timing_sha256": "6390e34f4ef07b99c6414abcafca94981fc501980cb50dd2d9a20c531d35b132",
+      "timing_bytes": 2727,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=44",
+      "verified_utc": "2026-10-26T22:17:55.395236+00:00"
+    },
+    "63": {
+      "sha256": "4572b0895e8d93dabfe91dbdd4c2958824fb050afe93a1be63d996d45929902a",
+      "bytes": 3858052,
+      "etag": "\"a6236edaabc11f3f77d2ebc6c88eb09e\"",
+      "seconds": 239.647313,
+      "bitrate": 128000,
+      "timing_sha256": "80264e5bb9ae989046b6b1a2fd047855f8c0e736c6d744e5fb1ac1db075f7330",
+      "timing_bytes": 2728,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=44",
+      "verified_utc": "2026-10-26T22:17:57.563963+00:00"
+    },
+    "64": {
+      "sha256": "7a12a6e9a3eda42af47ebb929dba980a121fe67129667fda5ccac59a9fc11322",
+      "bytes": 4736183,
+      "etag": "\"17fbf472b6cdc08706d990d9b51975a9\"",
+      "seconds": 294.530567,
+      "bitrate": 128000,
+      "timing_sha256": "df88b2cab68a4107f439af96aa377e27f1b2b767b52e8e6e07274c40682d98f4",
+      "timing_bytes": 4489,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.8088235294117647,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=44",
+      "verified_utc": "2026-10-26T22:17:59.675348+00:00"
+    },
+    "65": {
+      "sha256": "69e0c84e4c118affe3a7477e911cc79e79d45be91a78b59bbe60f7e283449ad1",
+      "bytes": 5505225,
+      "etag": "\"3184dbcd5cb513b50e86ece39243886d\"",
+      "seconds": 342.595878,
+      "bitrate": 128000,
+      "timing_sha256": "4692d380b50a6aaf7bd1be313805aded0f31e16f5f561cd6e7b950bc5a9b6612",
+      "timing_bytes": 2990,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.8636363636363636,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=44",
+      "verified_utc": "2026-10-26T22:18:02.139944+00:00"
+    },
+    "66": {
+      "sha256": "cfa4440f71f9818284b7528dc8c710a8cac5619201be80771149e0d12f63e784",
+      "bytes": 5304886,
+      "etag": "\"27c877dd2d0ec1cd9f204dd39db46709\"",
+      "seconds": 330.083256,
+      "bitrate": 128000,
+      "timing_sha256": "6d241eba87cc8a4eb2d2db6f7c20a2d346cbb68ae2633123cfa5378add23a4e9",
+      "timing_bytes": 2984,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.7045454545454546,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=44",
+      "verified_utc": "2026-10-26T22:18:04.605074+00:00"
+    },
+    "67": {
+      "sha256": "36772e2e21d1c3f807fa5476deb186fa720cb20b7c24d6b1f871abb83b5aecad",
+      "bytes": 6120460,
+      "etag": "\"0380c3d11ab15c595ef048eef3f75342\"",
+      "seconds": 381.048125,
+      "bitrate": 128000,
+      "timing_sha256": "41ba0b9fd98f8c9cfdac080b64a10c3203310a8339b6a0a8e66b2013b630f0dd",
+      "timing_bytes": 7292,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=44",
+      "verified_utc": "2026-10-26T22:18:07.318785+00:00"
+    },
+    "68": {
+      "sha256": "e7d336978fd194f3909c521f8629101737f5e219c6e1c175d52c4b82bed34b1e",
+      "bytes": 6047318,
+      "etag": "\"24414ac226c711972093d679a8081055\"",
+      "seconds": 376.476689,
+      "bitrate": 128000,
+      "timing_sha256": "8b883039abc041e24622c50dfdbeb6cf17385120dd568415f8243ad778965b49",
+      "timing_bytes": 12269,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.7892156862745098,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=44",
+      "verified_utc": "2026-10-26T22:18:09.968349+00:00"
+    },
+    "69": {
+      "sha256": "6fa39eae64aa7f1e31221aee06d9e31a6b3458489bdbb68c5ef8401bf5d92eed",
+      "bytes": 5228955,
+      "etag": "\"f66e670e8e812f2da604f0ef2b939c4b\"",
+      "seconds": 325.328938,
+      "bitrate": 128000,
+      "timing_sha256": "cf1e40d4ca8b15e3432f1bf597c628ab945fbc175e2beb6b9ab2428442c4ff69",
+      "timing_bytes": 12076,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 1.0,
+        "control": 0.7892156862745098,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=44",
+      "verified_utc": "2026-10-26T22:18:12.348088+00:00"
+    },
+    "70": {
+      "sha256": "e59baffe986ae67863c1d5546e469999fe1ea2ff5b1f64cd7d638bed85893e07",
+      "bytes": 4280607,
+      "etag": "\"1aae0e6f789d965d42d08e71d4f0f897\"",
+      "seconds": 266.057125,
+      "bitrate": 128000,
+      "timing_sha256": "735fe106f533627d7edb9d0929029e0f71e7040721496066c2b10ec2ee317af0",
+      "timing_bytes": 10301,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 1.0,
+        "control": 0.686046511627907,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=44",
+      "verified_utc": "2026-10-26T22:18:14.384565+00:00"
+    },
+    "71": {
+      "sha256": "be178809847723148fed9f1f503268b83cc9e6e2ecd7e49f2d31190acde3eed5",
+      "bytes": 4258031,
+      "etag": "\"9a2b209f1d5f171802e391ecc08c88e8\"",
+      "seconds": 264.6465,
+      "bitrate": 128000,
+      "timing_sha256": "8d88829e121929d5b3ee2435fa7856e38e30d6e8693086990f88fa24971869bd",
+      "timing_bytes": 6825,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.787037037037037,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=44",
+      "verified_utc": "2026-10-26T22:18:16.383088+00:00"
+    },
+    "72": {
+      "sha256": "5468a4f8e03e102415a28ea8aa27bab4642d20b91a5860fdeafd21108ae1ab2c",
+      "bytes": 4748529,
+      "etag": "\"edc4733d7add917212df09d26bd68760\"",
+      "seconds": 295.314256,
+      "bitrate": 128000,
+      "timing_sha256": "923c1950f1dc82c9e9ceeafa1b0a2799ff121328c96cdab1063e1c19701eaaa0",
+      "timing_bytes": 7091,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 1.0,
+        "control": 0.6296296296296297,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=44",
+      "verified_utc": "2026-10-26T22:18:18.794020+00:00"
+    },
+    "73": {
+      "sha256": "ca5d693370966a1452e896846e5b8ca9f0833c927c12bb8cfa0b52135399ef2c",
+      "bytes": 3634862,
+      "etag": "\"8a1e5f3491c72d98366646b2b3254090\"",
+      "seconds": 225.697938,
+      "bitrate": 128000,
+      "timing_sha256": "2fe03c8d6572df724216536c65d1014dd911e09be780e84363d03ff04ba41db9",
+      "timing_bytes": 4760,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.8026315789473684,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=44",
+      "verified_utc": "2026-10-26T22:18:20.883723+00:00"
+    },
+    "74": {
+      "sha256": "a4a8ff97407ba418624576e5b3591f51411cf1c7051b1694f467c61902518623",
+      "bytes": 4650505,
+      "etag": "\"52cf76ab11cf62bb66863827cabf12c7\"",
+      "seconds": 289.1755,
+      "bitrate": 128000,
+      "timing_sha256": "7de759cac166fbb710933c19ee831023cb2296d1e370979c08243d64cf1b0a64",
+      "timing_bytes": 12721,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 1.0,
+        "control": 0.8318181818181818,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=44",
+      "verified_utc": "2026-10-26T22:18:23.265981+00:00"
+    },
+    "75": {
+      "sha256": "6845ecc25e6a1d68b4305e145aa554aeed7b5d922b290a8b3a882fef81550f63",
+      "bytes": 3067689,
+      "etag": "\"0b569391ad5b6b7b9b76893d8661c022\"",
+      "seconds": 190.249756,
+      "bitrate": 128000,
+      "timing_sha256": "d60659e5f3563ce460883cedfaa05d5dfbd42f29dc112ce61d6a6096c36d7917",
+      "timing_bytes": 9270,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.8205128205128205,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=44",
+      "verified_utc": "2026-10-26T22:18:25.068748+00:00"
+    },
+    "76": {
+      "sha256": "47c524ed0d6cbdd0fa1bda00e290c6853c5f108e4e9a8de13578ac4b021e574b",
+      "bytes": 4748301,
+      "etag": "\"b9282d859e29d7d913e940af083cf5a8\"",
+      "seconds": 295.288125,
+      "bitrate": 128000,
+      "timing_sha256": "4f65a005c07218d92e4b3fce6c1f7d440163575fd26613090b4fd1edac357e97",
+      "timing_bytes": 7436,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 1.0,
+        "control": 0.8333333333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=44",
+      "verified_utc": "2026-10-26T22:18:27.271826+00:00"
+    },
+    "77": {
+      "sha256": "b06bf3d27705cf7cde1f0742c3d23396a458ef38515fb918a718db2db250c10b",
+      "bytes": 3897757,
+      "etag": "\"408ee310de74d4e15b7192024c5a6fd0\"",
+      "seconds": 242.128938,
+      "bitrate": 128000,
+      "timing_sha256": "30cac7451e9124f098c61527a471d644fa48379ae4537da6e4449485ad0c0027",
+      "timing_bytes": 11562,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 1.0,
+        "control": 0.8721301020408163,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=44",
+      "verified_utc": "2026-10-26T22:18:29.183163+00:00"
+    },
+    "78": {
+      "sha256": "f88e6a8d5877be6f148a171ac3bfef53ff2290ae124b01f3cc337f1290acef06",
+      "bytes": 3927011,
+      "etag": "\"19d3303f3cc91d4e3f0e808036250da1\"",
+      "seconds": 243.9575,
+      "bitrate": 128000,
+      "timing_sha256": "6ad209bccdf5c84562220c8ced2f8d0e85b7441b5a721228f00e96f04f387512",
+      "timing_bytes": 9366,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 1.0,
+        "control": 0.7435897435897436,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=44",
+      "verified_utc": "2026-10-26T22:18:31.123994+00:00"
+    },
+    "79": {
+      "sha256": "6032df2cbdb29afe7ad35a2c35fd3c573ab8413798a8359b440ea5f1d3067f45",
+      "bytes": 3707585,
+      "etag": "\"9cc992bbf2c1958680152f914af2a38b\"",
+      "seconds": 230.243256,
+      "bitrate": 128000,
+      "timing_sha256": "afff78bc0e71ef202fd20643c9c5d9eefa19c3a1631fdc6e15f144e8c3b1a666",
+      "timing_bytes": 10579,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 1.0,
+        "control": 0.7156565656565657,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=44",
+      "verified_utc": "2026-10-26T22:18:32.951524+00:00"
+    },
+    "80": {
+      "sha256": "bb4fc7ceadf49e47337c647d71f4be4a7f2155c92f1c78b81dab6dd17c15ac50",
+      "bytes": 3076880,
+      "etag": "\"fa545835c9670d1ad6bdeadf684b3aad\"",
+      "seconds": 190.824438,
+      "bitrate": 128000,
+      "timing_sha256": "787e8d9304da5fc9612da2dfc9fd267a8734d59d9b6b457b8df6c173ae6e4c55",
+      "timing_bytes": 9574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 1.0,
+        "control": 0.7422256097560975,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=44",
+      "verified_utc": "2026-10-26T22:18:34.827058+00:00"
+    },
+    "81": {
+      "sha256": "068e95123b3d06538cfac3c2c85d196bb9190ee5c1b65eae3e277256ce953db6",
+      "bytes": 2217141,
+      "etag": "\"e38c70ff9049bec4266b997b0d5f0b6c\"",
+      "seconds": 137.090567,
+      "bitrate": 128000,
+      "timing_sha256": "4ee85ea2d670d680a36c0f346dfa3c745278b8d1a9d79ccb2a8d9aecf0916e5b",
+      "timing_bytes": 6657,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.8108465608465608,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=44",
+      "verified_utc": "2026-10-26T22:18:36.345034+00:00"
+    },
+    "82": {
+      "sha256": "c6e8a8965c90040ae7830d5751190ace8829a6c64074edc072631b6e7a4ddda5",
+      "bytes": 1807542,
+      "etag": "\"1ecdf1dcc0fa3c032503557d8a4b49cf\"",
+      "seconds": 111.490567,
+      "bitrate": 128000,
+      "timing_sha256": "f3158286fae6a3aafde806be35335ee7fc9ed4c5839178226becbfdedad733e3",
+      "timing_bytes": 4457,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8333333333333334,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=44",
+      "verified_utc": "2026-10-26T22:18:37.763232+00:00"
+    },
+    "83": {
+      "sha256": "a819b3323290e993dfdbf0e9ec8e23cf7d122f0a59f9821a17f0a6ebd1195c54",
+      "bytes": 3600172,
+      "etag": "\"5da68088ce152a2e10e4961a0f7784e9\"",
+      "seconds": 223.529756,
+      "bitrate": 128000,
+      "timing_sha256": "6affdb01966d1e6847a7ee61b473fcc8abdce99e26153354348dd507d2fea6fe",
+      "timing_bytes": 8277,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.8058823529411765,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=44",
+      "verified_utc": "2026-10-26T22:18:39.668500+00:00"
+    },
+    "84": {
+      "sha256": "a127e597911e856c7d3db360dc5b099e52acd3be4de3781fffb1d4d38dd613fa",
+      "bytes": 2120595,
+      "etag": "\"73746ed31df73ebc92fa02c76a86714d\"",
+      "seconds": 131.056313,
+      "bitrate": 128000,
+      "timing_sha256": "3a0a46723a25059a0136159f30d8572ac269faea37633e98086cb38497cd176c",
+      "timing_bytes": 5753,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 1.0,
+        "control": 0.7916666666666666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=44",
+      "verified_utc": "2026-10-26T22:18:41.078510+00:00"
+    },
+    "85": {
+      "sha256": "1cd3e472e0724003fe68215ff26721360bbc23ed6409d776d570d181283260a9",
+      "bytes": 2177434,
+      "etag": "\"aae8338f34ec9336c0bcb7ef020c6b0a\"",
+      "seconds": 134.608938,
+      "bitrate": 128000,
+      "timing_sha256": "7856a2ed21ceb25c956b0b628317f1c245b44b0688eba0d934bf8c7fc736f17d",
+      "timing_bytes": 5163,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.8178571428571428,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=44",
+      "verified_utc": "2026-10-26T22:18:42.612569+00:00"
+    },
+    "86": {
+      "sha256": "1d47bb580a630291379e6300dc38580c264bd42479fb58f5c2b1a924c83df3bd",
+      "bytes": 1278822,
+      "etag": "\"78aea1fa40cc05f97f55bc81e4ba2355\"",
+      "seconds": 78.445689,
+      "bitrate": 128000,
+      "timing_sha256": "249caa5366fb77e8b1fe59441f1d80cffed3947f76458a6d8448f4778da675b5",
+      "timing_bytes": 3849,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 1.0,
+        "control": 0.8229166666666666,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=44",
+      "verified_utc": "2026-10-26T22:18:44.019919+00:00"
+    },
+    "87": {
+      "sha256": "6f35bea852fc675623a81c2b5eca2633aa3dc4eaf9c79cbecf4e7d55ed6e1600",
+      "bytes": 1484457,
+      "etag": "\"d5cb32112418bee09ac67b8b98f23fc3\"",
+      "seconds": 91.297938,
+      "bitrate": 128000,
+      "timing_sha256": "7e39fcee2dc5224bb11f70ce07fad66c61163ca83c64a3bdb3db829406f16376",
+      "timing_bytes": 4228,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8733660130718954,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=44",
+      "verified_utc": "2026-10-26T22:18:45.553736+00:00"
+    },
+    "88": {
+      "sha256": "f0495d9e7941a098a28f91c01d324d7cd192df9b79d18ae9991f20101176adb6",
+      "bytes": 1850176,
+      "etag": "\"a5d93fedf3ae95bf09eccdc262c73c4a\"",
+      "seconds": 114.155067,
+      "bitrate": 128000,
+      "timing_sha256": "adbd4673b0b83f021c6d622dc0d505e2bcde3424a9a9b28ba8887ab3d04b9bf7",
+      "timing_bytes": 5944,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.7479166666666667,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=44",
+      "verified_utc": "2026-10-26T22:18:46.898863+00:00"
+    },
+    "89": {
+      "sha256": "d24483d9358fcb1a333e5e05768e952954bbdd525f24797824a3ca2c442f92f5",
+      "bytes": 2919729,
+      "etag": "\"49aceda3075cccb49e768512620a0a69\"",
+      "seconds": 181.002438,
+      "bitrate": 128000,
+      "timing_sha256": "3d523f0b810ca3e5762d1fb9b885b12c19d5d50ff273cd9f7b42a3b33f0697e5",
+      "timing_bytes": 7035,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.8135946907498631,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=44",
+      "verified_utc": "2026-10-26T22:18:48.644948+00:00"
+    },
+    "90": {
+      "sha256": "2341eba3f7918d7893c202c235c4b63022ed4f76db6551e911fa910e04e92312",
+      "bytes": 1591873,
+      "etag": "\"18a70181c402fbaec026506096775f87\"",
+      "seconds": 98.011378,
+      "bitrate": 128000,
+      "timing_sha256": "8bb4b87f9b1196320e9d315e46bf1b3f4d60a4a2638338bcf33ecb5938892eae",
+      "timing_bytes": 4542,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.7763157894736842,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=44",
+      "verified_utc": "2026-10-26T22:18:50.039987+00:00"
+    },
+    "91": {
+      "sha256": "5a5b54015879219ff35851b6f85819350214f50061af225deae1253522656c8a",
+      "bytes": 1235773,
+      "etag": "\"0d38f519a1befec6bf1787231fdb0149\"",
+      "seconds": 75.755067,
+      "bitrate": 128000,
+      "timing_sha256": "3451e6b604298a6e23f385a16e2c72597974f6aaf5f4b524118166907b57ef12",
+      "timing_bytes": 3454,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.7637362637362637,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=44",
+      "verified_utc": "2026-10-26T22:18:51.302040+00:00"
+    },
+    "92": {
+      "sha256": "634091e4fcfd352f2c4b62c5963191013250267aef8426b83ab38ad9c9992c5e",
+      "bytes": 1590619,
+      "etag": "\"6f50977d07a3484c2af352c2ce140a27\"",
+      "seconds": 97.933067,
+      "bitrate": 128000,
+      "timing_sha256": "d1e7cf5cba58bba14ab80be1cd6457fb9d2a4c7968a72cea00c5344f4b198b1a",
+      "timing_bytes": 4702,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.8605263157894737,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=44",
+      "verified_utc": "2026-10-26T22:18:52.599975+00:00"
+    },
+    "93": {
+      "sha256": "b450ae6c6be637fec34c8815ae358cca9821d4cc5c7c0bc0814bca5db262a2a8",
+      "bytes": 986250,
+      "etag": "\"a0daf9934ffd0fa1bff7a63adf98050e\"",
+      "seconds": 60.16,
+      "bitrate": 128000,
+      "timing_sha256": "7b5b683617b30695c93c970c900fcb11bac383599e6f654efd65f81bc8eaaf18",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8472222222222222,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=44",
+      "verified_utc": "2026-10-26T22:18:53.783637+00:00"
+    },
+    "94": {
+      "sha256": "acc1a40b0f210080e05a9428fb374b60838212aaa63365b4c56fbb7310227148",
+      "bytes": 662333,
+      "etag": "\"52acd8d15616edafe9f2d11ce0db1400\"",
+      "seconds": 39.915067,
+      "bitrate": 128000,
+      "timing_sha256": "a72f086ebcd01f4c75d372f492f35712744b2c88de5d79089551a6c21cef3d53",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8511904761904762,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=44",
+      "verified_utc": "2026-10-26T22:18:54.947733+00:00"
+    },
+    "95": {
+      "sha256": "77dd418ec0b0fd5f8ce54a03569622f362a07f0430451294d06db8353d28e49c",
+      "bytes": 844978,
+      "etag": "\"aafff894d06dfbc81c2daa5834293f82\"",
+      "seconds": 51.330567,
+      "bitrate": 128000,
+      "timing_sha256": "2a1878ad2e33f3f8aa822d99a1509fbfff850967587448945762bc549f91799c",
+      "timing_bytes": 1791,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=44",
+      "verified_utc": "2026-10-26T22:18:56.195501+00:00"
+    },
+    "96": {
+      "sha256": "c0837abcfa599557f089feea911abc0b8bbb89255f6dffcdc03c6f91cb0ab57f",
+      "bytes": 1405046,
+      "etag": "\"2d6a30594254e485043b7f9344fbde61\"",
+      "seconds": 86.334689,
+      "bitrate": 128000,
+      "timing_sha256": "240a606d5b48cfb27b6c1d34ea0dd65bfca6ff53384cc34236688a3d2e740b5f",
+      "timing_bytes": 4256,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.8880718954248366,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=44",
+      "verified_utc": "2026-10-26T22:18:57.713729+00:00"
+    },
+    "97": {
+      "sha256": "6ab4c54cecde8e3de7f6476f75e3b2ee9036d107310c8c7973f03c32313925a9",
+      "bytes": 684065,
+      "etag": "\"407e60f72992be44fb94aa9a7558abe2\"",
+      "seconds": 41.273438,
+      "bitrate": 128000,
+      "timing_sha256": "479bce9c78af0cee285125422468f4227a8a4917d5bf9249705754d957f6b57a",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.8125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=44",
+      "verified_utc": "2026-10-26T22:18:59.017553+00:00"
+    },
+    "98": {
+      "sha256": "661b194c8cccb22d908c7588cb68609c65b7d19d36efa8c38d3c8fbfdfb16d0e",
+      "bytes": 1710577,
+      "etag": "\"bd59d8d299987f6c379a0c1839438aa0\"",
+      "seconds": 105.430189,
+      "bitrate": 128000,
+      "timing_sha256": "b518d87c5ae71192043bd063ace9d668238ab9c03a64db5f0c1d5bc3fa022c20",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.7857142857142857,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=44",
+      "verified_utc": "2026-10-26T22:19:00.704088+00:00"
+    },
+    "99": {
+      "sha256": "ef1f74ec7e5a0d1623b1420941c15b3df27bfe1afd1af3432127be3585466f22",
+      "bytes": 853760,
+      "etag": "\"277de79fae6f6fff61a349d7ea12513a\"",
+      "seconds": 51.879125,
+      "bitrate": 128000,
+      "timing_sha256": "2312dac3cb457821f04dda609c8fc7f3b8f9905e112b5fe2681eaef10d57ca21",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.8214285714285714,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=44",
+      "verified_utc": "2026-10-26T22:19:01.996807+00:00"
+    },
+    "100": {
+      "sha256": "af52de3ad5dc4819f0dc5b108b4e6f1bd205e0342e061c572216a0fa6833ec67",
+      "bytes": 979147,
+      "etag": "\"405e4ffb0f303339ffd2980dc11ab643\"",
+      "seconds": 59.715878,
+      "bitrate": 128000,
+      "timing_sha256": "ae373db4fbf0accff393e169fa25fa40ab9a29ad8fb3651befeaaa2c4bcee1b9",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.7944444444444445,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=44",
+      "verified_utc": "2026-10-26T22:19:03.394800+00:00"
+    },
+    "101": {
+      "sha256": "dc60ca433b0682b33f3e52e93a3ff34191fc587b8f8892b5412c476e38e87217",
+      "bytes": 882599,
+      "etag": "\"02224a353670ed2b11eb29d1639e3a9c\"",
+      "seconds": 53.681625,
+      "bitrate": 128000,
+      "timing_sha256": "e550eefa8e763bf37b63bf0a937444d1e442435150be3345fb1e2d9530ec971b",
+      "timing_bytes": 2522,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.8659722222222223,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=44",
+      "verified_utc": "2026-10-26T22:19:04.598091+00:00"
+    },
+    "102": {
+      "sha256": "93b53f8c5273c1a738878dd5e7106ee1cbed67e1ad5af8e52b6e242ac7166183",
+      "bytes": 770169,
+      "etag": "\"2ba54de0cd8dd8ab49777fdaacecfb90\"",
+      "seconds": 46.654689,
+      "bitrate": 128000,
+      "timing_sha256": "105c09a26e7ef66dbab587defe4b1370d0a11e05ed9d49ae871f14b09e8c7c45",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.75,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=44",
+      "verified_utc": "2026-10-26T22:19:05.999791+00:00"
+    },
+    "103": {
+      "sha256": "b1696bf2391ca2f463413e0ee444e84e0df2440a7806daccd36c62074758bd1f",
+      "bytes": 437469,
+      "etag": "\"b48924ee81776c612062b0f7c72e228b\"",
+      "seconds": 25.861189,
+      "bitrate": 128000,
+      "timing_sha256": "305c6a6bf04ff2837e5bee2b4ed3f2e2965ac59f80ea1d1aeba86b7e22e2bd64",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=44",
+      "verified_utc": "2026-10-26T22:19:07.280267+00:00"
+    },
+    "104": {
+      "sha256": "fa8520509d0ac6f52c9bdd4ff6537a32fb50c1d427169ffd436c1e43c438fc58",
+      "bytes": 777273,
+      "etag": "\"827507973c0f7d8e35128a68ee63d587\"",
+      "seconds": 47.098756,
+      "bitrate": 128000,
+      "timing_sha256": "5651dadf4d29e8782defa22d1edcd097255c6a1f007a98f3f2c32f63dc38227f",
+      "timing_bytes": 2033,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.6517857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=44",
+      "verified_utc": "2026-10-26T22:19:08.505636+00:00"
+    },
+    "105": {
+      "sha256": "7d9f7eab92a3fea2cb4543c574e260a3184c46053d99fcedd1476ed4983ea5a9",
+      "bytes": 635163,
+      "etag": "\"eaa13357399d3a81f5b9e2136eacc1a0\"",
+      "seconds": 38.217125,
+      "bitrate": 128000,
+      "timing_sha256": "d9c7217c132272e8e7e1d3cb0e1bddd4e2a5d2058500a2589983f24fe353b919",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.8125,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=44",
+      "verified_utc": "2026-10-26T22:19:09.838358+00:00"
+    },
+    "106": {
+      "sha256": "fe55d120020220584260d430df47ecb94eb523a89e7b71782d0db140cd97a83d",
+      "bytes": 582501,
+      "etag": "\"cf082e5bf0d668f224453ab661005e99\"",
+      "seconds": 34.925689,
+      "bitrate": 128000,
+      "timing_sha256": "7a4fbef432c56837dec9619be176f7c54b97a0b74c96203e516ff0d1c0df7d66",
+      "timing_bytes": 919,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.5833333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=44",
+      "verified_utc": "2026-10-26T22:19:11.037452+00:00"
+    },
+    "107": {
+      "sha256": "60b68058ffe7f3f1e3ebbe4eabeefb4d680bb34c808c08f4e6f3edb50416e880",
+      "bytes": 727534,
+      "etag": "\"3f1f6552bcb88c63090895547919c55a\"",
+      "seconds": 43.990189,
+      "bitrate": 128000,
+      "timing_sha256": "ca9499148e081fbca05acc56db433abef82388d0e9729204bc2193e9a35281c3",
+      "timing_bytes": 1628,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.9166666666666667,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=44",
+      "verified_utc": "2026-10-26T22:19:12.378123+00:00"
+    },
+    "108": {
+      "sha256": "07f521d7b8dcc1b509cd50e57ab680fc4547a58f77b6ef3a2ac56e28ecc7e5f9",
+      "bytes": 399020,
+      "etag": "\"8894a2382403005e3f0610502bb8d714\"",
+      "seconds": 23.457938,
+      "bitrate": 128000,
+      "timing_sha256": "bd31676ce3f1244684f6e9d2c8a7b349c72c026a34739e94888f5fbb54e5927f",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=44",
+      "verified_utc": "2026-10-26T22:19:13.632967+00:00"
+    },
+    "109": {
+      "sha256": "d5dfa81f9510fa02176391a86c2530fe86246835f299ac79d5e1d39b20c53da9",
+      "bytes": 757211,
+      "etag": "\"9530fd1e5383992d21c3abaa329c596a\"",
+      "seconds": 45.844878,
+      "bitrate": 128000,
+      "timing_sha256": "982bbade28ac73d240432057c836b9375bd845acc2c267c646355a3dfb888f1d",
+      "timing_bytes": 1315,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.55,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=44",
+      "verified_utc": "2026-10-26T22:19:14.779785+00:00"
+    },
+    "110": {
+      "sha256": "438083d68ff72d8a1cf80859b6dc3f32f06f5a872fe0923cd78675ac0ff9e159",
+      "bytes": 528166,
+      "etag": "\"54ce2c7a84d5f8714ea90047018d64d5\"",
+      "seconds": 31.529756,
+      "bitrate": 128000,
+      "timing_sha256": "1d87edd0c66abe79c81679428469a9bacf065c231b0d3811fb05279c733aa456",
+      "timing_bytes": 712,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 1.0,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=44",
+      "verified_utc": "2026-10-26T22:19:15.822970+00:00"
+    },
+    "111": {
+      "sha256": "23fcd5372870d2f795725be0ea393e6633c9d4d5f2d26be9b14f1452ca240708",
+      "bytes": 602982,
+      "etag": "\"84414d2d3816e95f33a7b37c638e10e0\"",
+      "seconds": 36.205689,
+      "bitrate": 128000,
+      "timing_sha256": "b0fea6198abd9f349b4b0539ecead448e8edc77656280bbde63e699ad904a0aa",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=44",
+      "verified_utc": "2026-10-26T22:19:16.912899+00:00"
+    },
+    "112": {
+      "sha256": "00bc05e83cee3ab98dd5af632f5e0479583f9e5dae7de1f78b6a79e200e05d7d",
+      "bytes": 387734,
+      "etag": "\"5491d5ab094786f4747d0cebf20e79c9\"",
+      "seconds": 22.752625,
+      "bitrate": 128000,
+      "timing_sha256": "5e45827e4251dd74550959cc396f1762293139064696e23e2def5ef29e52a14d",
+      "timing_bytes": 870,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 0.6666666666666666,
+        "control": 0.9166666666666666,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=44",
+      "verified_utc": "2026-10-26T22:19:17.898323+00:00"
+    },
+    "113": {
+      "sha256": "151c394b04b17307e56aa9503f958788e6ee89cb8eb75017781a104ba8373172",
+      "bytes": 526495,
+      "etag": "\"4413676a150b1204f64caf0097430dfe\"",
+      "seconds": 31.425256,
+      "bitrate": 128000,
+      "timing_sha256": "8cdf2965d39592ff50d0ed40e93266d6f2737608db26e9694dd7c1e22e7524da",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.9375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=44",
+      "verified_utc": "2026-10-26T22:19:18.889088+00:00"
+    },
+    "114": {
+      "sha256": "40b2f716894932ec3be8b6ac8825e291bed9095f5020ddb0850475d6624c212e",
+      "bytes": 637253,
+      "etag": "\"d601bbec377801888b031f9d0c468610\"",
+      "seconds": 38.347756,
+      "bitrate": 128000,
+      "timing_sha256": "8d42b654cbaffaef0cd3c98daa32754ddeb3c6ec7dfd186aeedb6d68d28f60b1",
+      "timing_bytes": 1416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.65,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=44",
+      "verified_utc": "2026-10-26T22:19:19.951306+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}

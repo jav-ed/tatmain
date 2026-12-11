@@ -1,0 +1,2182 @@
+{
+  "source": {
+    "person_id": 88,
+    "id": "mp3quran.88",
+    "name": "Neamah Al-Hassan",
+    "moshaf_id": 88,
+    "style": "Rewayat Hafs A'n Assem - Murattal",
+    "server": "https://cdn.mp3quran.net/audio/neama-hassan/r1/",
+    "timing_id": 88,
+    "folder": "mp3quran-88"
+  },
+  "surahs": {
+    "1": {
+      "sha256": "fc6077237258114facadb4a3ea4d9a6257c4f204962b745a369c0e33b94e09ba",
+      "bytes": 595878,
+      "etag": "\"cdf7585baa31e10282787a882831d2d4\"",
+      "seconds": 47.699589,
+      "bitrate": 96000,
+      "timing_sha256": "90640c6ede15f30beee3f2ad730d1d423ab98591f80fc21ccd4ec7a94e187def",
+      "timing_bytes": 1598,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 0.16666666666666666,
+        "control": 0.08333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/001.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=1&read=88",
+      "verified_utc": "2026-10-26T21:33:00.288410+00:00"
+    },
+    "2": {
+      "sha256": "ddc9024686b622b701400cde413a57114ac7deaf0edc787b3931a7b94b4275c8",
+      "bytes": 101211399,
+      "etag": "\"cfd1eca387e0a5c45ce723ee7aff9f6b\"",
+      "seconds": 8432.3265,
+      "bitrate": 96000,
+      "timing_sha256": "a90c915411d50acbed4ea734c997dfd782bc362e89c08a3775b741bf13a91537",
+      "timing_bytes": 72081,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 285,
+        "actual": 0.010526315789473684,
+        "control": 0.0043859649122807015,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/002.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=2&read=88",
+      "verified_utc": "2026-10-26T21:33:15.000752+00:00"
+    },
+    "3": {
+      "sha256": "f0b387151184239250f07ac07f86a7014fe61f9d50615f942b3334d6acc36a51",
+      "bytes": 57697463,
+      "etag": "\"41657138d63ad873618b4b5ff4c3f84b\"",
+      "seconds": 4806.164922,
+      "bitrate": 96000,
+      "timing_sha256": "6f38f97a28c5aadf6c74b0908f564e45a6d45ef92a5ee26ee88c468bca53a37f",
+      "timing_bytes": 50234,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 199,
+        "actual": 0.0,
+        "control": 0.002512562814070352,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/003.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=3&read=88",
+      "verified_utc": "2026-10-26T21:33:23.554361+00:00"
+    },
+    "4": {
+      "sha256": "d1cb4a8a2a377e5efec8520202e9a7d2d0b12cec96e985cec230a5f1bb363ec6",
+      "bytes": 54672480,
+      "etag": "\"e2807b6ed8cb22218f48785e2afee41d\"",
+      "seconds": 4554.083256,
+      "bitrate": 96000,
+      "timing_sha256": "f342bab429f6769e8f56abc85c0c306cee74fa75fb0bce52b16c3158fe1b3c0f",
+      "timing_bytes": 44351,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 175,
+        "actual": 0.005714285714285714,
+        "control": 0.01,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/004.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=4&read=88",
+      "verified_utc": "2026-10-26T21:33:31.619561+00:00"
+    },
+    "5": {
+      "sha256": "c72113c05d5243b37323838d2209c63eef3245cb1dae668990bd3e9cb8b47fc7",
+      "bytes": 42408306,
+      "etag": "\"35b79cf548082f595e0a2f39f8b9b33c\"",
+      "seconds": 3532.068589,
+      "bitrate": 96000,
+      "timing_sha256": "a103d202cf332fa07217b6b422c1b99496d3e5e51d97170b854cc334ad9f66c2",
+      "timing_bytes": 30285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 119,
+        "actual": 0.3865546218487395,
+        "control": 0.1263886910696482,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/005.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=5&read=88",
+      "verified_utc": "2026-10-26T21:33:38.311792+00:00"
+    },
+    "6": {
+      "sha256": "5c0d3a830d447c21bc4b11a1447dce86ada8c98334d22f709464ad5680a587fe",
+      "bytes": 54072502,
+      "etag": "\"56df3ae24feacb2ce515b88ce7744f06\"",
+      "seconds": 4504.084922,
+      "bitrate": 96000,
+      "timing_sha256": "6fdd40da664a22bb533e7a0df1dc7962ab33fea259090a8d0c44be15f4d7d6c1",
+      "timing_bytes": 41520,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 164,
+        "actual": 0.7621951219512195,
+        "control": 0.2865853658536585,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/006.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=6&read=88",
+      "verified_utc": "2026-10-26T21:33:46.247876+00:00"
+    },
+    "7": {
+      "sha256": "4faeb021d47bafca7e968d3cc67351ae2bacd9ce203766a2594b7e9da9d4faae",
+      "bytes": 54564335,
+      "etag": "\"f07c46d20708441a088b1fdc4bf92559\"",
+      "seconds": 4545.071,
+      "bitrate": 96000,
+      "timing_sha256": "efd11f260031c1455ee634a5a9fd98369939afd30a10a030a58f7efc40456017",
+      "timing_bytes": 51411,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 205,
+        "actual": 0.6487804878048781,
+        "control": 0.14878048780487804,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/007.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=7&read=88",
+      "verified_utc": "2026-10-26T21:33:54.565062+00:00"
+    },
+    "8": {
+      "sha256": "3fb8c0d26e9e197f466e57dbc855c81b9c3e756233d0741614d030990efbc678",
+      "bytes": 21462028,
+      "etag": "\"58ff5f4f6f23c1dfa5506bde9867b461\"",
+      "seconds": 1781.838367,
+      "bitrate": 96000,
+      "timing_sha256": "0bec7cbabb6f58a65eac01ad388b69f1a75b94985f3bc1b0806e2d9da1e5e623",
+      "timing_bytes": 19058,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 0.47297297297297297,
+        "control": 0.16216216216216217,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/008.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=8&read=88",
+      "verified_utc": "2026-10-26T21:33:58.421688+00:00"
+    },
+    "9": {
+      "sha256": "8553537bd68844871f12d28ce4474f805fcfa28a91ba273fc7dbc0467225d90d",
+      "bytes": 45096304,
+      "etag": "\"02ec71c06a39cba72b544a0e185f72c9\"",
+      "seconds": 3756.068589,
+      "bitrate": 96000,
+      "timing_sha256": "641b016813afe81d57a4ab63f79e0094f899af6eb2cbe70df189c8e90ea7ff3f",
+      "timing_bytes": 32568,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 128,
+        "actual": 0.5703125,
+        "control": 0.208984375,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/009.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=9&read=88",
+      "verified_utc": "2026-10-26T21:34:05.528634+00:00"
+    },
+    "10": {
+      "sha256": "c7c1cb74494ffb84645721caf0e41bb251b3bd21713b53c7fe7a8873a890ca06",
+      "bytes": 30074220,
+      "etag": "\"c90075cf917c5bd22929dc44b280b1c7\"",
+      "seconds": 2504.228589,
+      "bitrate": 96000,
+      "timing_sha256": "7bba93066e00f0e2e5631c6dfef47e5ce063fbf08d437bd216d3824962432c57",
+      "timing_bytes": 27264,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 108,
+        "actual": 0.009259259259259259,
+        "control": 0.041666666666666664,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/010.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=10&read=88",
+      "verified_utc": "2026-10-26T21:34:10.897880+00:00"
+    },
+    "11": {
+      "sha256": "7c960a94ec5836a87ad8531759775da6f83fa82dfb8873cbf15bc6f79a8b7434",
+      "bytes": 33460628,
+      "etag": "\"64194831d203add3b197c9c7026b3b0d\"",
+      "seconds": 2786.429422,
+      "bitrate": 96000,
+      "timing_sha256": "3dde5d7fd327612d69530c5ab21ac68ba924db82b639cc32efaa59a7504a1d7c",
+      "timing_bytes": 30713,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 122,
+        "actual": 0.07377049180327869,
+        "control": 0.0020491803278688526,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/011.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=11&read=88",
+      "verified_utc": "2026-10-26T21:34:16.150539+00:00"
+    },
+    "12": {
+      "sha256": "df80938095453b6c4e8017b7031d794f78136b28da35b01be139fcbc6790940c",
+      "bytes": 36626984,
+      "etag": "\"0e8a48fee83a27290965e139191d8876\"",
+      "seconds": 3050.292256,
+      "bitrate": 96000,
+      "timing_sha256": "76642bd9cef947dac3443849c13dc16bc4b8031af82f91055e5e8f2b1b692bc7",
+      "timing_bytes": 27806,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.06363636363636363,
+        "control": 0.004545454545454545,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/012.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=12&read=88",
+      "verified_utc": "2026-10-26T21:34:21.768835+00:00"
+    },
+    "13": {
+      "sha256": "c3cc4d03b4ebeb7d3bb71a4cb721ed824db66bb28d3ca03a76ba5dc193274ebd",
+      "bytes": 13996690,
+      "etag": "\"6c2c9feb6c1c806c08e90dbd732e860f\"",
+      "seconds": 1164.434256,
+      "bitrate": 96000,
+      "timing_sha256": "fc46f5c206776cf1a765b51ca9a1480a8482a22d737ad53f7132c297249c7ba6",
+      "timing_bytes": 10749,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 42,
+        "actual": 0.9523809523809523,
+        "control": 0.26190476190476186,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/013.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=13&read=88",
+      "verified_utc": "2026-10-26T21:34:24.581762+00:00"
+    },
+    "14": {
+      "sha256": "977ea8f22c75e5b4cf6ebb99b816a13d93dd72165f7868d503f69bd505b0e961",
+      "bytes": 14791026,
+      "etag": "\"94f19f6ceae3ecc4597c932d3ca5a5eb\"",
+      "seconds": 1230.628589,
+      "bitrate": 96000,
+      "timing_sha256": "7a4179c12e4279c5723b41273dd544bb173b919ec822802b1949ea90fa7a1429",
+      "timing_bytes": 13164,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.9607843137254902,
+        "control": 0.303921568627451,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/014.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=14&read=88",
+      "verified_utc": "2026-10-26T21:34:27.427750+00:00"
+    },
+    "15": {
+      "sha256": "0b4fd092d096c698af26db66261694edc3657b9d420431dc7155961883a52b3a",
+      "bytes": 12347528,
+      "etag": "\"d76fcba274d0ef92908bf03ca6f02a69\"",
+      "seconds": 1027.004089,
+      "bitrate": 96000,
+      "timing_sha256": "1666724945de50fe10cce4b0353f3aeaebbc46a755a7a6838fd5bd5bc882a2bf",
+      "timing_bytes": 24010,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 98,
+        "actual": 0.9897959183673469,
+        "control": 0.22193877551020408,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/015.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=15&read=88",
+      "verified_utc": "2026-10-26T21:34:29.974434+00:00"
+    },
+    "16": {
+      "sha256": "d4327116b162ad07cbd88784f0d341b90d25919ca72e2ac16b6774bf00cab79e",
+      "bytes": 31283273,
+      "etag": "\"27238fb95bc6ba4054334b4869b927e9\"",
+      "seconds": 2604.982833,
+      "bitrate": 96000,
+      "timing_sha256": "605dec138464deb662a840da045042d0d5b1e42461a58ce4e95c9cf18da45237",
+      "timing_bytes": 31858,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 127,
+        "actual": 1.0,
+        "control": 0.3858267716535433,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/016.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=16&read=88",
+      "verified_utc": "2026-10-26T21:34:35.064249+00:00"
+    },
+    "17": {
+      "sha256": "6e58da6dd1ead8e46a6d614cde3c3d80e3d8efac47efad0182d50bcd4c2e4b9e",
+      "bytes": 24732081,
+      "etag": "\"8a8997fc1a2700e5203224f736633596\"",
+      "seconds": 2059.049833,
+      "bitrate": 96000,
+      "timing_sha256": "7a0eed65b57fa1e333c84caeae5164eb281b56ab7f9f86de71f4d52ea2b170e2",
+      "timing_bytes": 27977,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 110,
+        "actual": 0.9818181818181818,
+        "control": 0.3704545454545454,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/017.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=17&read=88",
+      "verified_utc": "2026-10-26T21:34:39.537107+00:00"
+    },
+    "18": {
+      "sha256": "92711f8dc4cc44fd6185db4ab2f44df08f502fb4b8bbfd53bfe2ea3bffd2af87",
+      "bytes": 28648877,
+      "etag": "\"86d57053255de9d7636c03fd8ef657dc\"",
+      "seconds": 2385.449833,
+      "bitrate": 96000,
+      "timing_sha256": "8a1058e2cf73c0ef0c0f63c43984015e1a8df2ca0b9dbf15092174072ae0e824",
+      "timing_bytes": 27552,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 109,
+        "actual": 0.981651376146789,
+        "control": 0.37155963302752293,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/018.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=18&read=88",
+      "verified_utc": "2026-10-26T21:34:44.378112+00:00"
+    },
+    "19": {
+      "sha256": "ac53526739a7a2d71cfd8ae90280f4735359643f9f9179898080dcef6bfcdbaa",
+      "bytes": 16583124,
+      "etag": "\"b7df0314c9152a9474aba0814287cf15\"",
+      "seconds": 1379.970589,
+      "bitrate": 96000,
+      "timing_sha256": "9e1aab450db5b20dec10ccc2297e3ac06406432c4068306d492a748acec4e52e",
+      "timing_bytes": 24472,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 97,
+        "actual": 0.5567010309278351,
+        "control": 0.23711340206185566,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/019.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=19&read=88",
+      "verified_utc": "2026-10-26T21:34:47.545811+00:00"
+    },
+    "20": {
+      "sha256": "c2447889c376e442c472d63423672881ac2ee1b62196352c3c07f990156af6ce",
+      "bytes": 20283626,
+      "etag": "\"bb171823bb2aaa92c20bacf11d4ea00f\"",
+      "seconds": 1688.346089,
+      "bitrate": 96000,
+      "timing_sha256": "9e6a2bb7318e93acbb32c32c1f865edbe100147ac3f314571a11e10d0fccd493",
+      "timing_bytes": 33314,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 134,
+        "actual": 0.9925373134328358,
+        "control": 0.4869402985074627,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/020.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=20&read=88",
+      "verified_utc": "2026-10-26T21:34:51.039954+00:00"
+    },
+    "21": {
+      "sha256": "a27b2ee8358ec16363269420ca223d020e70ab1e6336da6bc9202acdb0abbdb3",
+      "bytes": 21448804,
+      "etag": "\"50006e091aa49124d010a2a9f6649280\"",
+      "seconds": 1785.443256,
+      "bitrate": 96000,
+      "timing_sha256": "3309f2fbe86834f7689863e514f8727a83c39cf41b2cd60d066e4d7ca25c56d3",
+      "timing_bytes": 27836,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 111,
+        "actual": 1.0,
+        "control": 0.5653153153153153,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/021.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=21&read=88",
+      "verified_utc": "2026-10-26T21:34:54.622680+00:00"
+    },
+    "22": {
+      "sha256": "1b183321a98229b1976175252a3bbdf1604557ae59b5bcc79c487588a2f578ae",
+      "bytes": 21260715,
+      "etag": "\"3a6498f23a4ba102e9e8ee64c336b2ca\"",
+      "seconds": 1769.769833,
+      "bitrate": 96000,
+      "timing_sha256": "49e2edc556aad028c21873faeefd22870484d78e4868e3f800877cc0d158b0c2",
+      "timing_bytes": 19490,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.987012987012987,
+        "control": 0.4707792207792208,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/022.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=22&read=88",
+      "verified_utc": "2026-10-26T21:34:58.387370+00:00"
+    },
+    "23": {
+      "sha256": "ab662adcd32a2b48a631bcd480938ad5a7ee7d9ede48e93456fb92534c8e8f67",
+      "bytes": 19528804,
+      "etag": "\"077df2f8be28bb588ba02293ed53aa2a\"",
+      "seconds": 1625.443256,
+      "bitrate": 96000,
+      "timing_sha256": "6b71abe2ec086485b0114ad2b01a84b66869cebe61923294974e9bde504b7228",
+      "timing_bytes": 28848,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 117,
+        "actual": 0.9316239316239316,
+        "control": 0.3034188034188034,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/023.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=23&read=88",
+      "verified_utc": "2026-10-26T21:35:01.815660+00:00"
+    },
+    "24": {
+      "sha256": "eec597d8901569f0eaf2386f26f5a301c8f548125a8c7bcfb353d0fb199fded5",
+      "bytes": 21456635,
+      "etag": "\"0b46dc6007449b1780db45c3b1c374b1\"",
+      "seconds": 1786.096333,
+      "bitrate": 96000,
+      "timing_sha256": "cd9375b11224cbbc85af0f346bdab7c29383c6ca20564dd90d8711ecdfa7b2aa",
+      "timing_bytes": 16001,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 63,
+        "actual": 0.9841269841269841,
+        "control": 0.3849206349206349,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/024.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=24&read=88",
+      "verified_utc": "2026-10-26T21:35:05.608426+00:00"
+    },
+    "25": {
+      "sha256": "a33f5566be3febca108cd93a7f2b3fff04dd05a611b2020192615c61cfc63756",
+      "bytes": 14135248,
+      "etag": "\"7beeae915c01853c3b67c53b23130b63\"",
+      "seconds": 1175.980422,
+      "bitrate": 96000,
+      "timing_sha256": "c10bc7c8ee04a904507e68df0679279cb9cde48da6babd68b6378bdfb3ae0e10",
+      "timing_bytes": 19246,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 76,
+        "actual": 0.9736842105263158,
+        "control": 0.46710526315789475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/025.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=25&read=88",
+      "verified_utc": "2026-10-26T21:35:08.409172+00:00"
+    },
+    "26": {
+      "sha256": "e9d9678c5672008c52cd011588d6779c2781cb6f7a4a49b77caf588d3366deec",
+      "bytes": 23116459,
+      "etag": "\"ffb2a7e76c921c13612ec18f7b19a5c9\"",
+      "seconds": 1924.414667,
+      "bitrate": 96000,
+      "timing_sha256": "3b5128467802f6ec24b9e0df079204912db212a99575e16c6e98f5b3a1a60f60",
+      "timing_bytes": 54558,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 226,
+        "actual": 0.9823008849557522,
+        "control": 0.40154867256637167,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/026.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=26&read=88",
+      "verified_utc": "2026-10-26T21:35:12.860662+00:00"
+    },
+    "27": {
+      "sha256": "c3864fce76eaa94a41f4b2e7d0b9b38dcbcf190b8c32cceb0e82095acaf85e91",
+      "bytes": 19886467,
+      "etag": "\"2fc2157b628001b18d3329a5d80c7b7c\"",
+      "seconds": 1655.249,
+      "bitrate": 96000,
+      "timing_sha256": "cd12d2c65848b7ff338fb519b0c95811c226f1b1f4440091e13f412820c7a36a",
+      "timing_bytes": 23307,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 92,
+        "actual": 0.7934782608695652,
+        "control": 0.19293478260869565,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/027.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=27&read=88",
+      "verified_utc": "2026-10-26T21:35:16.485210+00:00"
+    },
+    "28": {
+      "sha256": "94eba1bd5155dc46fa3217b41dd4cc9eac2968be0fb7c9d1088b262cbc60afee",
+      "bytes": 23949970,
+      "etag": "\"d4fea148c776b93bc7ee83285aa16a6c\"",
+      "seconds": 1993.874256,
+      "bitrate": 96000,
+      "timing_sha256": "9d05d7398f72106ba036adfa2ad9811fbe8b1ef2a48ce95c6b08bc1818c4951b",
+      "timing_bytes": 22011,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 0.9885057471264368,
+        "control": 0.32471264367816094,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/028.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=28&read=88",
+      "verified_utc": "2026-10-26T21:35:20.942141+00:00"
+    },
+    "29": {
+      "sha256": "7069ee1baae53d30d4d9820f70ed946699d4372727292128999096c94f3ea685",
+      "bytes": 16427652,
+      "etag": "\"573e515a5f216358292dca4ed9f5dba0\"",
+      "seconds": 1367.013922,
+      "bitrate": 96000,
+      "timing_sha256": "8e893d133c313b2a9701b5ded0460760306eb0fcbf02c859fc14e2c67ca133fb",
+      "timing_bytes": 17121,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 68,
+        "actual": 1.0,
+        "control": 0.28308823529411764,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/029.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=29&read=88",
+      "verified_utc": "2026-10-26T21:35:24.314730+00:00"
+    },
+    "30": {
+      "sha256": "c161414c72511488da5d38027844114f4290df5e1e253a6963470a853dde0e02",
+      "bytes": 14591620,
+      "etag": "\"db3bb5f4e70e55b0cbfc392f3ae7e5a7\"",
+      "seconds": 1214.014667,
+      "bitrate": 96000,
+      "timing_sha256": "9e3647542858c2fe5411312aebacdb2d0372db28fe75cf283a44fbfb07d4c1b8",
+      "timing_bytes": 14843,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.11864406779661017,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/030.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=30&read=88",
+      "verified_utc": "2026-10-26T21:35:27.283046+00:00"
+    },
+    "31": {
+      "sha256": "901847ce0de403f5f01ce131a2aed0c951e387400e29385b519bef75ec5cbdb5",
+      "bytes": 8769553,
+      "etag": "\"af59b32524abaff1be0e4842dc9731e2\"",
+      "seconds": 728.842422,
+      "bitrate": 96000,
+      "timing_sha256": "226ba68c180838106f92f1301e4a97420725734c3e939620f2890489d3bcbf02",
+      "timing_bytes": 8482,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 33,
+        "actual": 1.0,
+        "control": 0.11363636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/031.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=31&read=88",
+      "verified_utc": "2026-10-26T21:35:29.571560+00:00"
+    },
+    "32": {
+      "sha256": "aaef0b85a688140180d8898aea18c454eac6da99fcb66f4c1fced152ac6364b8",
+      "bytes": 6656458,
+      "etag": "\"c77ffde39fcfa6d3878426ae6921fcb9\"",
+      "seconds": 552.751,
+      "bitrate": 96000,
+      "timing_sha256": "97bd3f247e3d7f0d07d4b059bc9713380b6f2b04f5170beaa1663073d62f6980",
+      "timing_bytes": 7324,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 0.0,
+        "control": 0.02586206896551724,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/032.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=32&read=88",
+      "verified_utc": "2026-10-26T21:35:31.388299+00:00"
+    },
+    "33": {
+      "sha256": "ed84d735825d229820b49dcfe50a6746ea47fc68c9a112d1135360ef8e830097",
+      "bytes": 22346275,
+      "etag": "\"2593de74c8ab85b202da573145a47d99\"",
+      "seconds": 1860.284089,
+      "bitrate": 96000,
+      "timing_sha256": "ed28110773e09bd8c98d9cde70432c12483f330a315dadc4839bee89f6c6bf98",
+      "timing_bytes": 18293,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 72,
+        "actual": 0.9861111111111112,
+        "control": 0.45138888888888884,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/033.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=33&read=88",
+      "verified_utc": "2026-10-26T21:35:36.020302+00:00"
+    },
+    "34": {
+      "sha256": "0b145cdec0ec959e87d41c73e8ff89d9fc4f02c95bd993700994e883a68e2ed0",
+      "bytes": 14194486,
+      "etag": "\"5d17046e2724a225a9158d816fb7ca6e\"",
+      "seconds": 1180.917589,
+      "bitrate": 96000,
+      "timing_sha256": "41950eed73d877387fe8d36000ded946bbf996172f8b6ffa5fd2c7128c3e994b",
+      "timing_bytes": 13416,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 1.0,
+        "control": 0.4528301886792453,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/034.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=34&read=88",
+      "verified_utc": "2026-10-26T21:35:39.483449+00:00"
+    },
+    "35": {
+      "sha256": "072afd2a1828d5f3837606e631137ce10535587663d03de4ed0c0034c22a8430",
+      "bytes": 12724943,
+      "etag": "\"e2456fcdd690caae229be8dd4992e220\"",
+      "seconds": 1058.4555,
+      "bitrate": 96000,
+      "timing_sha256": "7204ea852eb8679c22dabc97ee7a066604d7a864917201aadceff90e7fe58b7e",
+      "timing_bytes": 11085,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 0.9772727272727273,
+        "control": 0.48863636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/035.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=35&read=88",
+      "verified_utc": "2026-10-26T21:35:42.125321+00:00"
+    },
+    "36": {
+      "sha256": "6082288f0bcf04e668e100f893c5a892292b85d5d10961a69585dd380fc23f19",
+      "bytes": 12897663,
+      "etag": "\"125699fb0d09c42d4e411aa410d9df6a\"",
+      "seconds": 1072.849,
+      "bitrate": 96000,
+      "timing_sha256": "810414100301a5deffda8e089674ad07b0d8d81b4e80bafa780026973de928c7",
+      "timing_bytes": 20601,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 82,
+        "actual": 0.9634146341463414,
+        "control": 0.3902439024390244,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/036.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=36&read=88",
+      "verified_utc": "2026-10-26T21:35:44.715622+00:00"
+    },
+    "37": {
+      "sha256": "2f5956050192cb66231d8403b7301482b0e3a31aeba1a15ab17679c3fe60a5a8",
+      "bytes": 16379375,
+      "etag": "\"0a49c0efaf7b6634feab2065d250ccf1\"",
+      "seconds": 1362.991,
+      "bitrate": 96000,
+      "timing_sha256": "d75d2f0aa817e027a8a45b03e683aee901869a9ab76652c05388e14a7e52da70",
+      "timing_bytes": 43068,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 181,
+        "actual": 0.9392265193370166,
+        "control": 0.39158225905463473,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/037.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=37&read=88",
+      "verified_utc": "2026-10-26T21:35:47.750338+00:00"
+    },
+    "38": {
+      "sha256": "b7d7f51ed857149a75fef1da6bb168cf5352639ef8a5e05dd284c279bdfb8110",
+      "bytes": 12656287,
+      "etag": "\"347329a148b4c599c2cb587042b97642\"",
+      "seconds": 1052.734667,
+      "bitrate": 96000,
+      "timing_sha256": "2d64444a90666fff59b0e52bf691da3b912485bb0a414d3de8576d3ab7aff784",
+      "timing_bytes": 21367,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 87,
+        "actual": 1.0,
+        "control": 0.4786821705426357,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/038.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=38&read=88",
+      "verified_utc": "2026-10-26T21:35:50.959864+00:00"
+    },
+    "39": {
+      "sha256": "5e6d99e6e93e69fc02eb540530853b9619cf14078a82d1761aaad9d42fef9079",
+      "bytes": 19658888,
+      "etag": "\"a866ff1f96daec2d1a8320f95f595817\"",
+      "seconds": 1636.284089,
+      "bitrate": 96000,
+      "timing_sha256": "d06bc457f7836a5cb6f1a764ba4a1dbc79e30e7fb39c3e02b43b3e867aa773b5",
+      "timing_bytes": 18601,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 74,
+        "actual": 1.0,
+        "control": 0.4358108108108108,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/039.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=39&read=88",
+      "verified_utc": "2026-10-26T21:35:54.555717+00:00"
+    },
+    "40": {
+      "sha256": "d8b805899c61a22dcdd8d26a776678ab44e6b519adb05d890f95822d506bf532",
+      "bytes": 20516538,
+      "etag": "\"51dfa9373f16da0a6b3a1cc3d6c9e458\"",
+      "seconds": 1707.755089,
+      "bitrate": 96000,
+      "timing_sha256": "176f031178f5e5bcd0ac7d6fabf4efaf35b6843cd3de2bb6ce03d867c3cf205b",
+      "timing_bytes": 21516,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 84,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/040.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=40&read=88",
+      "verified_utc": "2026-10-26T21:35:58.161727+00:00"
+    },
+    "41": {
+      "sha256": "77acfb26b7349c23cf5f20528d963239c69a7271b0ff7d1291297ca946f13a05",
+      "bytes": 13833684,
+      "etag": "\"c371352bc37376e3f6cdfd782302ec8b\"",
+      "seconds": 1150.850589,
+      "bitrate": 96000,
+      "timing_sha256": "0ee042e1a0016b6770c90cb90f6f1c2d28df5f6eb3ad1dc9266f9015953a4c83",
+      "timing_bytes": 13574,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 53,
+        "actual": 0.9811320754716981,
+        "control": 0.47641509433962265,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/041.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=41&read=88",
+      "verified_utc": "2026-10-26T21:36:00.903138+00:00"
+    },
+    "42": {
+      "sha256": "c98cd5fb1cf94a64d0fab9178d84f9e035edccc66173275bf6fd9a323f733666",
+      "bytes": 14449342,
+      "etag": "\"42b5b8f5c39b64c57464d7c4835d8d28\"",
+      "seconds": 1202.155089,
+      "bitrate": 96000,
+      "timing_sha256": "571352272c51deedaccea2d0a208a8f05ce5f7178dd48a0d461e690d669f9c97",
+      "timing_bytes": 13241,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 52,
+        "actual": 1.0,
+        "control": 0.33653846153846156,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/042.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=42&read=88",
+      "verified_utc": "2026-10-26T21:36:03.696632+00:00"
+    },
+    "43": {
+      "sha256": "a6232e69a9bd069d5541ed34f7a0c76c6002c533691ee309f95550701e37646a",
+      "bytes": 14715164,
+      "etag": "\"054753216769c0a1b2854c3253db31b9\"",
+      "seconds": 1224.306922,
+      "bitrate": 96000,
+      "timing_sha256": "8932a0ceafdde53e11d6c6f7396daf343fe2047495479647ca09fc6bdfadba30",
+      "timing_bytes": 22276,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 88,
+        "actual": 0.9886363636363636,
+        "control": 0.45170454545454547,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/043.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=43&read=88",
+      "verified_utc": "2026-10-26T21:36:06.693902+00:00"
+    },
+    "44": {
+      "sha256": "887a500f29d888ae49b029484b677d285201d54b4153fb378d9c51d7758d1631",
+      "bytes": 7202243,
+      "etag": "\"b779d533e78e12e806b123fedd15b52b\"",
+      "seconds": 598.230167,
+      "bitrate": 96000,
+      "timing_sha256": "14cbbc41fcea3d7ec1400635b6ac3e4217d0e6bb1019e6e4701ed9388f0efabb",
+      "timing_bytes": 14251,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 58,
+        "actual": 0.9482758620689655,
+        "control": 0.3275862068965517,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/044.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=44&read=88",
+      "verified_utc": "2026-10-26T21:36:08.686968+00:00"
+    },
+    "45": {
+      "sha256": "e4fffbb4b676e66b75ad6f716cc6b949487b7e5c0c7f91612888d1125f22c4b0",
+      "bytes": 9219421,
+      "etag": "\"9e4ed26c3f58d08c5e4725cd1d05f36f\"",
+      "seconds": 766.328167,
+      "bitrate": 96000,
+      "timing_sha256": "b27a66e33fabc5128a778c223ebea493fc494470d74f7eac28c440a779e2a52d",
+      "timing_bytes": 9134,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 36,
+        "actual": 0.8055555555555556,
+        "control": 0.25,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/045.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=45&read=88",
+      "verified_utc": "2026-10-26T21:36:10.709221+00:00"
+    },
+    "46": {
+      "sha256": "f1dc921d776ff7120e8ad3edb6826a5d411837858e1cb0871673914b0ec2442a",
+      "bytes": 12444394,
+      "etag": "\"3085f8598b9a1a773bb01c6145888da4\"",
+      "seconds": 1035.075922,
+      "bitrate": 96000,
+      "timing_sha256": "ee1833fbeffc1e9a4ae7051fd1fe7e8e7aafb3a9f00c50049e42823849ac6d1d",
+      "timing_bytes": 8691,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 34,
+        "actual": 0.9705882352941176,
+        "control": 0.3529411764705882,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/046.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=46&read=88",
+      "verified_utc": "2026-10-26T21:36:13.372323+00:00"
+    },
+    "47": {
+      "sha256": "27969d0746fcda3397838ffe3bfce8e654f9c78bc34a06915a199f0b29db40b3",
+      "bytes": 8880555,
+      "etag": "\"b4d6138722a0fcc879596d146f6432c4\"",
+      "seconds": 738.089833,
+      "bitrate": 96000,
+      "timing_sha256": "aabf7687f8a9f1773e40f561d9f53b0d48a6027453c9c9f2c0e6df3e99f63c85",
+      "timing_bytes": 9536,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 37,
+        "actual": 1.0,
+        "control": 0.44594594594594594,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/047.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=47&read=88",
+      "verified_utc": "2026-10-26T21:36:15.498997+00:00"
+    },
+    "48": {
+      "sha256": "b3588867595103db5f0e0243df5fd63d7fbf1f50fa8ae839b8cc483c718b0022",
+      "bytes": 8352361,
+      "etag": "\"8fa487b07971517470e5a3aa01e644ca\"",
+      "seconds": 694.0735,
+      "bitrate": 96000,
+      "timing_sha256": "aa43eea954166f8a49b984087c70bea81e7f6419a0f02c6c6ddf316f56e660da",
+      "timing_bytes": 7253,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 0.9642857142857143,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/048.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=48&read=88",
+      "verified_utc": "2026-10-26T21:36:17.612485+00:00"
+    },
+    "49": {
+      "sha256": "4c93fd92c051638b9574f0530bd5ac113213b63ebcd14e4b4521f6eb0044dbe0",
+      "bytes": 6168423,
+      "etag": "\"774cfd7882f2796238c6cb7f87de2ff5\"",
+      "seconds": 512.078333,
+      "bitrate": 96000,
+      "timing_sha256": "9c4ff09cc87a0f7bf1f07483e9b4efbd80178eb16b0203ea3136f5ff3c5dae6a",
+      "timing_bytes": 4486,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.3235294117647059,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/049.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=49&read=88",
+      "verified_utc": "2026-10-26T21:36:19.560991+00:00"
+    },
+    "50": {
+      "sha256": "af61c756f07b838012655ca738435d4582a2cd24cb30d0c322a5a432d8db6dd3",
+      "bytes": 6432353,
+      "etag": "\"5e4a3e7f089f09c87e2ad5632df69665\"",
+      "seconds": 534.0735,
+      "bitrate": 96000,
+      "timing_sha256": "87b7b2f409eda3b81122bc7dad2b0c68360787ada58f5f155c10b4095c7e5bb5",
+      "timing_bytes": 11012,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 44,
+        "actual": 1.0,
+        "control": 0.30113636363636365,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/050.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=50&read=88",
+      "verified_utc": "2026-10-26T21:36:21.282002+00:00"
+    },
+    "51": {
+      "sha256": "51a1ca55b553a592c31dd8808774f34dd021a5269111ff46f8d2de609ac1ec7a",
+      "bytes": 6396318,
+      "etag": "\"b35bb8948e8a518720b1ce395753d7e7\"",
+      "seconds": 531.069422,
+      "bitrate": 96000,
+      "timing_sha256": "fed1068efe6b5ef731776af9a73353fc7eb40bcba553bd284886e4aa870bbe64",
+      "timing_bytes": 14180,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 59,
+        "actual": 0.9830508474576272,
+        "control": 0.3898305084745763,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/051.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=51&read=88",
+      "verified_utc": "2026-10-26T21:36:23.140495+00:00"
+    },
+    "52": {
+      "sha256": "2ecab9e709b56de193698ec1f32f9a328c3ba4238e90491a697018ca049f01ce",
+      "bytes": 5520478,
+      "etag": "\"afe79885d5f55a15625750e5388daec6\"",
+      "seconds": 458.083256,
+      "bitrate": 96000,
+      "timing_sha256": "9a41686d53cecc52fbc39b0889039a51d8d36d7ac9669cb4a0c1264042003674",
+      "timing_bytes": 11775,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 48,
+        "actual": 1.0,
+        "control": 0.3645833333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/052.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=52&read=88",
+      "verified_utc": "2026-10-26T21:36:24.836794+00:00"
+    },
+    "53": {
+      "sha256": "0af5015067eee1b1e359e74574765631b05efbf519409c6129dc1b96cf89dbdb",
+      "bytes": 5448380,
+      "etag": "\"a5281b429feb44a13e584dcbc37c1ccf\"",
+      "seconds": 452.075089,
+      "bitrate": 96000,
+      "timing_sha256": "3ef6e5a2274d01a5bdec4628c67ff03015d792cec391e68ed9abc3f4e752d62c",
+      "timing_bytes": 14477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 61,
+        "actual": 1.0,
+        "control": 0.5868852459016394,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/053.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=53&read=88",
+      "verified_utc": "2026-10-26T21:36:26.465846+00:00"
+    },
+    "54": {
+      "sha256": "5ff4031d7fd20d42a90051a71dc6808b39bdb9e9bb976b3398059c1783d04437",
+      "bytes": 5832380,
+      "etag": "\"53fd1039761c24996f8bf4a26d0bb328\"",
+      "seconds": 484.075089,
+      "bitrate": 96000,
+      "timing_sha256": "795ba07cefb185084135e14c0903db35c4bcb348aefcd072cb0d3f84d1f9e3f7",
+      "timing_bytes": 13139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 54,
+        "actual": 1.0,
+        "control": 0.5305730258560447,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/054.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=54&read=88",
+      "verified_utc": "2026-10-26T21:36:28.062622+00:00"
+    },
+    "55": {
+      "sha256": "8974349294fb17d1f630c35c60eb1e3aa3873189c151933a032f46e9b70f0904",
+      "bytes": 8304402,
+      "etag": "\"f99400ae1409b4fbb44f7df9e81a0bc6\"",
+      "seconds": 690.076756,
+      "bitrate": 96000,
+      "timing_sha256": "3f82eab874d57d808e5dcd3c2eda39dfda78a6bee5e4cb1ee9c42a801bfae5dc",
+      "timing_bytes": 18293,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 77,
+        "actual": 0.961038961038961,
+        "control": 0.6006493506493507,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/055.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=55&read=88",
+      "verified_utc": "2026-10-26T21:36:30.066759+00:00"
+    },
+    "56": {
+      "sha256": "1e104e808bdb96925d3c1257a75f769379b17c79fb2e5447075193edab49ff7d",
+      "bytes": 7956453,
+      "etag": "\"dad5583954402dd72ecc931194bdac45\"",
+      "seconds": 661.080833,
+      "bitrate": 96000,
+      "timing_sha256": "4d99b36c036b7f7e7240c0ae9dbf6b699b092ddf74b855d85f343ad3e28eeabc",
+      "timing_bytes": 22477,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 95,
+        "actual": 0.9578947368421052,
+        "control": 0.42488801791713326,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/056.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=56&read=88",
+      "verified_utc": "2026-10-26T21:36:31.956064+00:00"
+    },
+    "57": {
+      "sha256": "ac0cf547b64511f525c9a43ea81047505fb155ecb150572cde05306d23c66bfe",
+      "bytes": 9924412,
+      "etag": "\"ec879257258472cffac5d2952e7d3f0a\"",
+      "seconds": 825.077589,
+      "bitrate": 96000,
+      "timing_sha256": "5feadf06c864a4ff712558c521628a242485d81a4b377fdbdfcde898472d1ed9",
+      "timing_bytes": 7265,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.4642857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/057.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=57&read=88",
+      "verified_utc": "2026-10-26T21:36:34.046569+00:00"
+    },
+    "58": {
+      "sha256": "1211f877d1d58524d034a9e091d14908e5e4bf431bbfe2cfa104f467b2fae356",
+      "bytes": 8119459,
+      "etag": "\"5bb660135cf6b080a16431cc166bb440\"",
+      "seconds": 674.6645,
+      "bitrate": 96000,
+      "timing_sha256": "23d17485dfc3a68c7c4b4393417b57744bba8364f5add47d17a090fba94ac23d",
+      "timing_bytes": 5590,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 1.0,
+        "control": 0.23809523809523808,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/058.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=58&read=88",
+      "verified_utc": "2026-10-26T21:36:35.891667+00:00"
+    },
+    "59": {
+      "sha256": "df302fd2deaf72ce6c52bc35a99663d6c9e4f60215e5abcf72fc81a7988a6912",
+      "bytes": 7740468,
+      "etag": "\"5eb5a726f7d5e7cdfb6a48409a2a7b0e\"",
+      "seconds": 643.082422,
+      "bitrate": 96000,
+      "timing_sha256": "4c0378fc5d304d18fc90665f957d17fe1336b4b46e46e19d5e77e0e70f2ff5a7",
+      "timing_bytes": 6008,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 23,
+        "actual": 1.0,
+        "control": 0.5217391304347826,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/059.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=59&read=88",
+      "verified_utc": "2026-10-26T21:36:37.821714+00:00"
+    },
+    "60": {
+      "sha256": "306172a7d9e67613286dbc7814a69c89d9eff4cf87ffffdf43344ce91a70f09e",
+      "bytes": 6462146,
+      "etag": "\"66ca4e64fbf385eedd7ee6e3f31dc270\"",
+      "seconds": 536.555089,
+      "bitrate": 96000,
+      "timing_sha256": "037e09fa8dd76a0c9548e9bef68a5d83868a0676ec5acad88c29009cb51fb5bb",
+      "timing_bytes": 3185,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 12,
+        "actual": 0.0,
+        "control": 0.0625,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/060.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=60&read=88",
+      "verified_utc": "2026-10-26T21:36:39.754923+00:00"
+    },
+    "61": {
+      "sha256": "6dfb33203fa6ce3a691d960d94675801feb31991e672dc5a5f7e3eeb4d8840b1",
+      "bytes": 3841221,
+      "etag": "\"eb613d23be00d9578abc52691e2b7397\"",
+      "seconds": 318.145333,
+      "bitrate": 96000,
+      "timing_sha256": "bf436d29f5e5e40fcc5c0360818a82981813b7775b9fd8857e595045900c365e",
+      "timing_bytes": 3452,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 13,
+        "actual": 0.9230769230769231,
+        "control": 0.3269230769230769,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/061.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=61&read=88",
+      "verified_utc": "2026-10-26T21:36:41.172119+00:00"
+    },
+    "62": {
+      "sha256": "1e76dbd13da2e2c09eb8a529e673569995f5e0ed93b0cc587a26fb2dcf015068",
+      "bytes": 3085137,
+      "etag": "\"c1f890717d9c15b6ddd3301d87b52fc1\"",
+      "seconds": 255.138,
+      "bitrate": 96000,
+      "timing_sha256": "f9c13e7dc51d742e49f7844f82cf1df3675a1bd4a1c7dc22413f143b488dc8f0",
+      "timing_bytes": 2729,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.425,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/062.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=62&read=88",
+      "verified_utc": "2026-10-26T21:36:42.577839+00:00"
+    },
+    "63": {
+      "sha256": "2ceb6859b25cdd621e1e0d38ec873d78a9491df7fd9096f71769fcd7fb5abd2f",
+      "bytes": 3507072,
+      "etag": "\"281386127b96286f71eeb5360ab3ef6c\"",
+      "seconds": 290.298756,
+      "bitrate": 96000,
+      "timing_sha256": "0667fea1400f5f3b8f7d366e3cf0ad080a9dfe5aaa3ab215f3df78a36da4b7fe",
+      "timing_bytes": 2730,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.475,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/063.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=63&read=88",
+      "verified_utc": "2026-10-26T21:36:43.951761+00:00"
+    },
+    "64": {
+      "sha256": "02d3ec0ed9f6bb50c515856f74f8107891bf9ae0e2be94fa8ede5e3496615388",
+      "bytes": 4599196,
+      "etag": "\"f47560aeaab8c713b4f8592be1c1a2fd\"",
+      "seconds": 381.309422,
+      "bitrate": 96000,
+      "timing_sha256": "4606c67d18a57c1a0aa83ca56cda82628990fa622c32c2ce0c02a9e2eb919f8e",
+      "timing_bytes": 4491,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 17,
+        "actual": 1.0,
+        "control": 0.38235294117647056,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/064.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=64&read=88",
+      "verified_utc": "2026-10-26T21:36:45.639191+00:00"
+    },
+    "65": {
+      "sha256": "bf592b84e15ca4c9dd7c94fad67d8952854c813f350837c0283fe596b7bc1b1b",
+      "bytes": 5111716,
+      "etag": "\"a2a0eb31d1070b053492fcba798c4248\"",
+      "seconds": 424.019589,
+      "bitrate": 96000,
+      "timing_sha256": "cd46145b40b1fb81cf66e5e654bdd6a666cb9f8570522243bea2ff9275f7013d",
+      "timing_bytes": 2992,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 0.0,
+        "control": 0.0,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/065.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=65&read=88",
+      "verified_utc": "2026-10-26T21:36:47.438219+00:00"
+    },
+    "66": {
+      "sha256": "45a5ba7b5a0247873f1d48197097eaf40084743d1ac2993a93a9f92eb0a36c45",
+      "bytes": 4416443,
+      "etag": "\"4bce5b1bf219290710c02ec2b0fede12\"",
+      "seconds": 366.08,
+      "bitrate": 96000,
+      "timing_sha256": "88081a926efea24e96e918953da55c0b8cd47191e23f70116119cffc33e9705e",
+      "timing_bytes": 2986,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 11,
+        "actual": 1.0,
+        "control": 0.5,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/066.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=66&read=88",
+      "verified_utc": "2026-10-26T21:36:48.875079+00:00"
+    },
+    "67": {
+      "sha256": "4778bedde372eb91d9cb688734b70286bcb2c14e4f8e5620e1c8e409a2f2cf1e",
+      "bytes": 5501984,
+      "etag": "\"715fbb5813c6ed2f1c11a5fe8b6a3664\"",
+      "seconds": 456.542089,
+      "bitrate": 96000,
+      "timing_sha256": "f73f88b85e3663c60b628d31b648aa42cd4a539469eec7861aadd54016db3375",
+      "timing_bytes": 7295,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6120689655172414,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/067.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=67&read=88",
+      "verified_utc": "2026-10-26T21:36:50.511936+00:00"
+    },
+    "68": {
+      "sha256": "10658dc39e782c2a390f866affbb77627716af180ffcabc00624c0e5a1c7eced",
+      "bytes": 5933944,
+      "etag": "\"04ce595c9ac37f9b0b0dfc3e9ba4465c\"",
+      "seconds": 492.538756,
+      "bitrate": 96000,
+      "timing_sha256": "1d18fd80a39b54fc918f134e6ae2ba1a55dbe510c237f5442987e7aab1330533",
+      "timing_bytes": 12278,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.8823529411764706,
+        "control": 0.4068627450980392,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/068.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=68&read=88",
+      "verified_utc": "2026-10-26T21:36:52.824754+00:00"
+    },
+    "69": {
+      "sha256": "3a80e914b799db1826fe3ffd5c33991754895d99b7423dd12a5ce1600e54991d",
+      "bytes": 4646841,
+      "etag": "\"48068517673a93789c61e23bdf45faf3\"",
+      "seconds": 385.28,
+      "bitrate": 96000,
+      "timing_sha256": "ffbf7f9fa5d238896fafe83203f1b22606671269a8bf882bdaeafd9fb6f93ebf",
+      "timing_bytes": 12082,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 51,
+        "actual": 0.7647058823529411,
+        "control": 0.45098039215686275,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/069.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=69&read=88",
+      "verified_utc": "2026-10-26T21:36:54.417913+00:00"
+    },
+    "70": {
+      "sha256": "c0e4284df54f1260cae62ccb05a2d46e27d7b1a1070c2e9543c76d705ab5417d",
+      "bytes": 4204851,
+      "etag": "\"c2df6574d8b5d807efca5a90348a993a\"",
+      "seconds": 348.447333,
+      "bitrate": 96000,
+      "timing_sha256": "3e5d0dc9d35fd844a49873057023a17b7ce761fe31524fc5d106f9548d17ce4d",
+      "timing_bytes": 10313,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 43,
+        "actual": 0.8604651162790697,
+        "control": 0.35465116279069764,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/070.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=70&read=88",
+      "verified_utc": "2026-10-26T21:36:55.857282+00:00"
+    },
+    "71": {
+      "sha256": "25619295a0457d49320d7ad971904fdf0f07d312ed858681297b66b8d990d042",
+      "bytes": 3825859,
+      "etag": "\"8d7d7b520447d4365a306759439dc715\"",
+      "seconds": 316.865333,
+      "bitrate": 96000,
+      "timing_sha256": "11e90a33917e9151507071ad8d37fdde294edb0973294071dddba95cdde7bb4a",
+      "timing_bytes": 6829,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.5925925925925926,
+        "control": 0.15740740740740738,
+        "verdict": "weak"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/071.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=71&read=88",
+      "verified_utc": "2026-10-26T21:36:57.289109+00:00"
+    },
+    "72": {
+      "sha256": "143c09445472c8f22b9ff2ddd268d7fa3d6266813c317b31a48fef41bade7a22",
+      "bytes": 5033658,
+      "etag": "\"99a3d4891bfc3013542324de8c2bef89\"",
+      "seconds": 417.515089,
+      "bitrate": 96000,
+      "timing_sha256": "bca806fa73bf1876ba5e04ffafa458f736e4ed9c3c2a556f5f1ac3b46848b375",
+      "timing_bytes": 7097,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 27,
+        "actual": 0.9259259259259259,
+        "control": 0.4074074074074074,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/072.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=72&read=88",
+      "verified_utc": "2026-10-26T21:36:58.863385+00:00"
+    },
+    "73": {
+      "sha256": "5d75a44fee9e60258ddbe8723ddf50099f3e1fe7e7014a0e8628a0dd82267e69",
+      "bytes": 3317104,
+      "etag": "\"f06e46db286fc339c6ea6ddfa888b49c\"",
+      "seconds": 274.468589,
+      "bitrate": 96000,
+      "timing_sha256": "2a679c5949c4dcd7c47980194d9dcc26697743e7ad47163d0dcd221715b5a47b",
+      "timing_bytes": 4764,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.3026315789473684,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/073.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=73&read=88",
+      "verified_utc": "2026-10-26T21:37:00.209642+00:00"
+    },
+    "74": {
+      "sha256": "173e8151b1e15fbfea56a50c8d173dd2c616b9c2e945d71e696cca73b9a74042",
+      "bytes": 4543083,
+      "etag": "\"f859c19fde027171aa90ce5eaa3bc170\"",
+      "seconds": 376.6335,
+      "bitrate": 96000,
+      "timing_sha256": "47f9bcda2077d8982166119f4399e1edd428878f74538ea6935afaf3ac80632c",
+      "timing_bytes": 12737,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 55,
+        "actual": 0.9272727272727272,
+        "control": 0.4636363636363636,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/074.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=74&read=88",
+      "verified_utc": "2026-10-26T21:37:01.693622+00:00"
+    },
+    "75": {
+      "sha256": "9486c7f8394ccb8bfa522c4d81e6fcc5f6a155818eecb60b511a33c914315e34",
+      "bytes": 2800822,
+      "etag": "\"2f39b6da1b4a9311aad485eebf2f216b\"",
+      "seconds": 231.444922,
+      "bitrate": 96000,
+      "timing_sha256": "45ca41a41694d778290df4e2ecddce3b77943de726d3ad1a8d80a238d4a90dfc",
+      "timing_bytes": 9280,
+      "timing_rejected": "Published timing boundaries do not match this recording's pauses",
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.0,
+        "control": 0.0,
+        "verdict": "no match"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/075.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=75&read=88",
+      "verified_utc": "2026-10-26T21:37:02.975426+00:00"
+    },
+    "76": {
+      "sha256": "23701eac6ab86f6947344749c9123ac2cfb607eb0a917848da5247a7515f2863",
+      "bytes": 4086046,
+      "etag": "\"b47a5c481d12e0cd4e61906670545f1e\"",
+      "seconds": 338.546922,
+      "bitrate": 96000,
+      "timing_sha256": "cc2a1a87fed0365e5aa64332bff7e681358ebd09d054287a6b272bb48ba834c0",
+      "timing_bytes": 7440,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 30,
+        "actual": 0.9666666666666667,
+        "control": 0.6,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/076.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=76&read=88",
+      "verified_utc": "2026-10-26T21:37:04.431360+00:00"
+    },
+    "77": {
+      "sha256": "2576015c9764abe6bbde2c66b4c678e09054f232f35b87b89c6c4e4e3fab2203",
+      "bytes": 3606754,
+      "etag": "\"d84c12041ccc15e7eed3ee69aef6d937\"",
+      "seconds": 298.605756,
+      "bitrate": 96000,
+      "timing_sha256": "3a145efe584f4389a269f2982c66fe74411df11eff680c9be6088f242890becc",
+      "timing_bytes": 11572,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 49,
+        "actual": 0.7142857142857143,
+        "control": 0.37755102040816324,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/077.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=77&read=88",
+      "verified_utc": "2026-10-26T21:37:06.059718+00:00"
+    },
+    "78": {
+      "sha256": "0150d93f5834333d30beb13ce9ef39e5fb5d9e0eb5bb1f266e75652afdf61d77",
+      "bytes": 3048459,
+      "etag": "\"be6d092ed18f5bcb2a274291ed406200\"",
+      "seconds": 252.081667,
+      "bitrate": 96000,
+      "timing_sha256": "532d5db27759a9b34f21cc214f0fc1d355b820d48399ce5e79845ba2474c4a60",
+      "timing_bytes": 9371,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 39,
+        "actual": 0.9487179487179487,
+        "control": 0.5769230769230769,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/078.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=78&read=88",
+      "verified_utc": "2026-10-26T21:37:07.318591+00:00"
+    },
+    "79": {
+      "sha256": "1b86aedfbaa9c4567aacdfc78d0584f74b494181ab0ef15d0c1cdf1181b731ec",
+      "bytes": 2853800,
+      "etag": "\"8297ed85f0dc5bd6cd5be918947b1d74\"",
+      "seconds": 235.859589,
+      "bitrate": 96000,
+      "timing_sha256": "df0da456d780dc030f292dd35062f1399e7438c6dd3ac803e58a8f8e63f7e60c",
+      "timing_bytes": 10581,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 45,
+        "actual": 0.9555555555555556,
+        "control": 0.6277777777777778,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/079.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=79&read=88",
+      "verified_utc": "2026-10-26T21:37:08.681914+00:00"
+    },
+    "80": {
+      "sha256": "cb22f4754b4f770b00386c1c9bdf35ae8c6b55dfa17d659b79a1da1c024cb7d9",
+      "bytes": 2388288,
+      "etag": "\"a5b37ff9af45f9113fa9ce95c5cb8c9f\"",
+      "seconds": 197.067756,
+      "bitrate": 96000,
+      "timing_sha256": "1410b31eaf7eefbe848f92c854dff9c160bbcd2c8d94d0c57a021031ec1fbbc9",
+      "timing_bytes": 9578,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 41,
+        "actual": 0.975609756097561,
+        "control": 0.6095020325203252,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/080.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=80&read=88",
+      "verified_utc": "2026-10-26T21:37:09.827091+00:00"
+    },
+    "81": {
+      "sha256": "46d20e42ea5176f6de2562b18a00f999dad2564c54a3d4da7720bc03975c96ea",
+      "bytes": 1846308,
+      "etag": "\"228a3e71426b89aeff3397c1e0e5508f\"",
+      "seconds": 151.902089,
+      "bitrate": 96000,
+      "timing_sha256": "91d4ef4313783321513ab314ea3b0f3884484a8e29fc3ba75b5c9d40f5933d52",
+      "timing_bytes": 6659,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 28,
+        "actual": 1.0,
+        "control": 0.5892857142857143,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/081.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=81&read=88",
+      "verified_utc": "2026-10-26T21:37:11.026047+00:00"
+    },
+    "82": {
+      "sha256": "aaf2f6ceb4f5ebcf170ce6b7a46ee8e2fccfa49d5c093d33a4236d3eb7aab1ba",
+      "bytes": 1519361,
+      "etag": "\"23aa55e75cd18f94b8e01b1d8c1c0a3d\"",
+      "seconds": 124.656333,
+      "bitrate": 96000,
+      "timing_sha256": "1b68e2e749416c842c713eeedd1c1fedb4ebd5f3ea490624c2d9c374d1a15895",
+      "timing_bytes": 4463,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.5972222222222222,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/082.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=82&read=88",
+      "verified_utc": "2026-10-26T21:37:12.069845+00:00"
+    },
+    "83": {
+      "sha256": "e0aa70b78f802d07a6d43461b01e42c2e43463ce781c359c710456f9eefbf0df",
+      "bytes": 3299867,
+      "etag": "\"193fb102f40b74463fca65eccde021fe\"",
+      "seconds": 273.031833,
+      "bitrate": 96000,
+      "timing_sha256": "3568e0697b2b9a29e98a504fac00011bb1fd404ff067bb12d1690fe05ca2f248",
+      "timing_bytes": 8285,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 35,
+        "actual": 1.0,
+        "control": 0.4533613445378151,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/083.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=83&read=88",
+      "verified_utc": "2026-10-26T21:37:13.390606+00:00"
+    },
+    "84": {
+      "sha256": "221e99bcec3e854e149bf7edc7b32c2834156cdf0063dafb6574410cf73ea2ab",
+      "bytes": 1913078,
+      "etag": "\"f21ca8e87729070a3caeb2d6212718b7\"",
+      "seconds": 157.466089,
+      "bitrate": 96000,
+      "timing_sha256": "8a76fcf11f1f9fb00fab7a1efae19cc175022772e4cd082a51e31271119cff73",
+      "timing_bytes": 5767,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 24,
+        "actual": 0.9583333333333334,
+        "control": 0.4375,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/084.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=84&read=88",
+      "verified_utc": "2026-10-26T21:37:14.543831+00:00"
+    },
+    "85": {
+      "sha256": "0608b227023330f8efe3948c8e42e505efaeaeb395af20bad468fc667d95899b",
+      "bytes": 1880787,
+      "etag": "\"6a139b5fb971ef24bbc447ab264a927c\"",
+      "seconds": 154.7755,
+      "bitrate": 96000,
+      "timing_sha256": "37ca5c5d0d008ebf6c7b3ef810ac5741a11507a5fe5d6bdb972b2d7942d00d7b",
+      "timing_bytes": 5173,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 21,
+        "actual": 0.8571428571428571,
+        "control": 0.29047619047619044,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/085.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=85&read=88",
+      "verified_utc": "2026-10-26T21:37:15.843370+00:00"
+    },
+    "86": {
+      "sha256": "131d87c36fe8d19c44394b46db122ca8ac119d7bce273ad007e27ed2a8ea5f51",
+      "bytes": 1038808,
+      "etag": "\"f4583a13b89ee8b58c7fb66ad360ac55\"",
+      "seconds": 84.610589,
+      "bitrate": 96000,
+      "timing_sha256": "90a8fb33de2edeb134c0635ed09a160bda6f4f1900f1cc38aad19f3a23feafcc",
+      "timing_bytes": 3851,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 16,
+        "actual": 0.9375,
+        "control": 0.5104166666666666,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/086.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=86&read=88",
+      "verified_utc": "2026-10-26T21:37:16.928534+00:00"
+    },
+    "87": {
+      "sha256": "516b8652145c2da1d75d15699db3943aa35f4f3c83a345c35aff302d4832c8a8",
+      "bytes": 1064513,
+      "etag": "\"2aab1579b3f2ba107df72841f1f5880d\"",
+      "seconds": 86.752667,
+      "bitrate": 96000,
+      "timing_sha256": "916ee436816d6c9d584759f8381e1e5fc9687cefd497cac4263eb4c69556d5bf",
+      "timing_bytes": 4230,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 0.8888888888888888,
+        "control": 0.5065359477124183,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/087.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=87&read=88",
+      "verified_utc": "2026-10-26T21:37:18.035470+00:00"
+    },
+    "88": {
+      "sha256": "cb7f8ffded456cfc8bd30d3bea242c0c9a85f0c8951d1c6a5d51d07cd5bfc20c",
+      "bytes": 1476414,
+      "etag": "\"4dcdd87a68df3ee309af981464e6f86f\"",
+      "seconds": 121.077589,
+      "bitrate": 96000,
+      "timing_sha256": "c9aff0debabf4c13e5e42929fee1e7be216fa0a39bf0653604f70d2702f2681f",
+      "timing_bytes": 5952,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 25,
+        "actual": 1.0,
+        "control": 0.6054166666666667,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/088.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=88&read=88",
+      "verified_utc": "2026-10-26T21:37:19.180312+00:00"
+    },
+    "89": {
+      "sha256": "4b953997068456d2895ac4c20457cea07299d7add76efb4b5e51ec04e8f64414",
+      "bytes": 2434999,
+      "etag": "\"2e64714a2cbec35af2472b7e082c5913\"",
+      "seconds": 200.96,
+      "bitrate": 96000,
+      "timing_sha256": "f4844b4fe652e6a945976a783b35017dca0f79fd3766f08f20ea315ce5205226",
+      "timing_bytes": 7045,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 29,
+        "actual": 1.0,
+        "control": 0.6351600985221675,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/089.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=89&read=88",
+      "verified_utc": "2026-10-26T21:37:20.498640+00:00"
+    },
+    "90": {
+      "sha256": "5a0531c79c8f4d21a12b229107e4dffb55912052010a2ee445de1880495cd1ae",
+      "bytes": 1411835,
+      "etag": "\"f2cf2230c23ac10d76c5b4ebff54e97c\"",
+      "seconds": 115.696333,
+      "bitrate": 96000,
+      "timing_sha256": "279684e19c366958c2e2dca1cf49662d53e532393f1cff0db102aada5bfa03ea",
+      "timing_bytes": 4549,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 19,
+        "actual": 1.0,
+        "control": 0.5482456140350878,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/090.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=90&read=88",
+      "verified_utc": "2026-10-26T21:37:21.590068+00:00"
+    },
+    "91": {
+      "sha256": "1181e99b19258c109a4423e8b9db47571d7b67c75e0f8c72a3940c944b8c5f57",
+      "bytes": 1051032,
+      "etag": "\"6736f5b2c8ebaa37f03709511124c31c\"",
+      "seconds": 85.629422,
+      "bitrate": 96000,
+      "timing_sha256": "ee340d2584e0ecff7b25b7405b8ed8393f77e661ab9fa8c19f4f4ab7ad2d531c",
+      "timing_bytes": 3456,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 14,
+        "actual": 1.0,
+        "control": 0.5494505494505495,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/091.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=91&read=88",
+      "verified_utc": "2026-10-26T21:37:22.653822+00:00"
+    },
+    "92": {
+      "sha256": "d4872c0d4b80841c3b8b32d6c66f3f23e61ef306f278faa5b9d18575ccaee48f",
+      "bytes": 1270774,
+      "etag": "\"7948b414b794cc2cbb0fdb9dd5bb147e\"",
+      "seconds": 103.941256,
+      "bitrate": 96000,
+      "timing_sha256": "eb770588d6e7038aeddd915b0f29158364a4e8460dc548fe078516ee27e1df05",
+      "timing_bytes": 4705,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 20,
+        "actual": 1.0,
+        "control": 0.5513157894736842,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/092.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=92&read=88",
+      "verified_utc": "2026-10-26T21:37:23.804165+00:00"
+    },
+    "93": {
+      "sha256": "5177f2f2571cd469a6f3360a9fc3b35b107ac0e7f7a865fe9dbb421a9357b185",
+      "bytes": 754803,
+      "etag": "\"29ac4ebe7cbc3b16609e7be21d10022d\"",
+      "seconds": 60.943667,
+      "bitrate": 96000,
+      "timing_sha256": "45023f3f792346c63cdce24d878362fd83a6845667e8532376dd006ff70ca5b3",
+      "timing_bytes": 2492,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 0.9,
+        "control": 0.5861111111111111,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/093.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=93&read=88",
+      "verified_utc": "2026-10-26T21:37:24.909549+00:00"
+    },
+    "94": {
+      "sha256": "82916562af0d57bcb8214da430fea7295499df9c58cdb32894a3791208b38a51",
+      "bytes": 486160,
+      "etag": "\"564d4afd48b71f9752c76d942f3926bf\"",
+      "seconds": 38.556756,
+      "bitrate": 96000,
+      "timing_sha256": "fd6333fa65887a219cfc759001a2bedc9c749143b6aceeba5bdf883204ba0a8b",
+      "timing_bytes": 1693,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5880952380952381,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/094.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=94&read=88",
+      "verified_utc": "2026-10-26T21:37:25.950302+00:00"
+    },
+    "95": {
+      "sha256": "c08624a4f88934f0bc1261263266fefee6066e24a5c6057835ea6923e3376c22",
+      "bytes": 780194,
+      "etag": "\"1e0d3bae84abc22a733cbb3bebcea6ec\"",
+      "seconds": 63.059589,
+      "bitrate": 96000,
+      "timing_sha256": "20fd3aa1b6474eea2c400c5182c6875b03390d4ebf3feca4d0a48ff3d387bed4",
+      "timing_bytes": 1793,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6011904761904762,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/095.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=95&read=88",
+      "verified_utc": "2026-10-26T21:37:26.954487+00:00"
+    },
+    "96": {
+      "sha256": "a9d558ebacb47b5770a14ee4fa321ded37ce6aad7ae751a877a26d5dd5617b02",
+      "bytes": 1068272,
+      "etag": "\"42b7980bc7fe64a5c0397ce02cf4048b\"",
+      "seconds": 87.066089,
+      "bitrate": 96000,
+      "timing_sha256": "3a74a5f613c0341cd53c33da88ce6152c047d735547f6ec4b71a88f98207fc24",
+      "timing_bytes": 4256,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 18,
+        "actual": 1.0,
+        "control": 0.6357230392156863,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/096.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=96&read=88",
+      "verified_utc": "2026-10-26T21:37:28.022079+00:00"
+    },
+    "97": {
+      "sha256": "a1e711220c49fcfc80a73e2621d80b9cc680587f2b167ec9bbc0a80126403d2b",
+      "bytes": 513745,
+      "etag": "\"140ec32d41075fa6abb465579fae5a78\"",
+      "seconds": 40.8555,
+      "bitrate": 96000,
+      "timing_sha256": "6c9b56a7edeae196a34e0f0a25da0197390dc74bf7868d99b1f66ded8392907f",
+      "timing_bytes": 1139,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.5833333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/097.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=97&read=88",
+      "verified_utc": "2026-10-26T21:37:29.092304+00:00"
+    },
+    "98": {
+      "sha256": "4a6a91fa21365ff65d7b8e953aa637e885e5c1ef7f5e3349d7a41e84d9332ebd",
+      "bytes": 1531582,
+      "etag": "\"c81929e3467008282f7782c0824c446d\"",
+      "seconds": 125.675089,
+      "bitrate": 96000,
+      "timing_sha256": "9d5c616003c76603bbf6a3edf5633faa96c481d04acd133ee4001fd5efaf9b31",
+      "timing_bytes": 1970,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6428571428571428,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/098.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=98&read=88",
+      "verified_utc": "2026-10-26T21:37:30.248238+00:00"
+    },
+    "99": {
+      "sha256": "d7ea22514df0e200c5184fee50bf20a4fbeafdf81554aea6d86bb619683188d9",
+      "bytes": 672365,
+      "etag": "\"e76f2b6146ef711425b47745b6ad677c\"",
+      "seconds": 54.0735,
+      "bitrate": 96000,
+      "timing_sha256": "dd264250ba594babf8febe6d66357e8b8eaa4e4f58ae40be6a5a4fd7b05fadbd",
+      "timing_bytes": 1831,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.5952380952380952,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/099.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=99&read=88",
+      "verified_utc": "2026-10-26T21:37:31.272640+00:00"
+    },
+    "100": {
+      "sha256": "71c27a57a5234a545b70b09d33e0a1372ddbfc8c61a9282e88e0a64d3b1e2420",
+      "bytes": 777692,
+      "etag": "\"3101ba7283bd6ef20b231dd0545b5c47\"",
+      "seconds": 62.850589,
+      "bitrate": 96000,
+      "timing_sha256": "5c4512dc483e8b7dc4ac64fb995b22f96f77fae2978fb03bc785ff7e579e074a",
+      "timing_bytes": 2413,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.675,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/100.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=100&read=88",
+      "verified_utc": "2026-10-26T21:37:32.420045+00:00"
+    },
+    "101": {
+      "sha256": "16c85011698b1ef8412ab5c8abdf02ac22bbe70877ee0b84a6ed04406156f44e",
+      "bytes": 744463,
+      "etag": "\"aabe73ec90bdbe56d04b7cbaee51e725\"",
+      "seconds": 60.081667,
+      "bitrate": 96000,
+      "timing_sha256": "2f1f47e0483322c376dd6ab45d26199f3be984b6e3ff214f7a1554996a2c1585",
+      "timing_bytes": 2524,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 10,
+        "actual": 1.0,
+        "control": 0.6083333333333333,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/101.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=101&read=88",
+      "verified_utc": "2026-10-26T21:37:33.490847+00:00"
+    },
+    "102": {
+      "sha256": "27e6af0b6c34af47e2b503ecc0b3fb73bec138827d59b6da026427eaa675a912",
+      "bytes": 653870,
+      "etag": "\"e76bbe9afc4577509151af6f372f0565\"",
+      "seconds": 52.532256,
+      "bitrate": 96000,
+      "timing_sha256": "2e54c2062de56620626011e3e15e8e8fffbe4cfd7152cee0b9e2ca85084c18b9",
+      "timing_bytes": 1797,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 7,
+        "actual": 1.0,
+        "control": 0.6071428571428571,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/102.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=102&read=88",
+      "verified_utc": "2026-10-26T21:37:34.503206+00:00"
+    },
+    "103": {
+      "sha256": "0d9895991c28aac4c804c7b0b3893e0cd53628ba1013c95558ca9da0b9ca0bed",
+      "bytes": 290241,
+      "etag": "\"e0bf872503efc6460331a5f615b6b529\"",
+      "seconds": 22.230167,
+      "bitrate": 96000,
+      "timing_sha256": "18f14d65f42a22d83f111c97d696dd92fff40d3b7c9236c68c0207e639a0a0eb",
+      "timing_bytes": 665,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.5,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/103.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=103&read=88",
+      "verified_utc": "2026-10-26T21:37:35.550129+00:00"
+    },
+    "104": {
+      "sha256": "ef46e289bd95814d2fb43012fd26159f20feb56c5acce2a45a1b99ae9b811ef7",
+      "bytes": 642270,
+      "etag": "\"622314cdc07c584d6a2e406b77f14a5b\"",
+      "seconds": 51.565756,
+      "bitrate": 96000,
+      "timing_sha256": "e1120cff683d9cd69d48ae9d6410b00dd1919e1987f99f3965caa7d122d703a5",
+      "timing_bytes": 2035,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 8,
+        "actual": 1.0,
+        "control": 0.46875,
+        "verdict": "ok"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/104.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=104&read=88",
+      "verified_utc": "2026-10-26T21:37:36.570850+00:00"
+    },
+    "105": {
+      "sha256": "c5a64787919ce0d057c52a14c1792667e666daa9a390c5c15b735a16fce702b4",
+      "bytes": 557004,
+      "etag": "\"b3169d757ec2c982d61e8c1a37479e16\"",
+      "seconds": 44.460422,
+      "bitrate": 96000,
+      "timing_sha256": "45a14af95cb1f03f54b87b8db4a25d9ca6243bed97b679169f7505943f239947",
+      "timing_bytes": 1128,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.4375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/105.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=105&read=88",
+      "verified_utc": "2026-10-26T21:37:37.597875+00:00"
+    },
+    "106": {
+      "sha256": "f5dc3e1422f27b796eabbd924c5e317e81f599f00dd8bbbcce5d9978924cd7da",
+      "bytes": 516564,
+      "etag": "\"6a51c859cd7f357e73e5ddafe239b72c\"",
+      "seconds": 41.090589,
+      "bitrate": 96000,
+      "timing_sha256": "4e99c1c475fb7ad8739872d73d0b0823878b9df7a7c07af72e10c3865be849a5",
+      "timing_bytes": 921,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.3333333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/106.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=106&read=88",
+      "verified_utc": "2026-10-26T21:37:38.567474+00:00"
+    },
+    "107": {
+      "sha256": "c8da582eaca2a30a9d98880cb6aabd40daf940f22b4d129f0990854b4e495d8e",
+      "bytes": 633808,
+      "etag": "\"1b49920faa473d7f2cc0149e95fe2988\"",
+      "seconds": 50.860422,
+      "bitrate": 96000,
+      "timing_sha256": "aa407d21502ce730fd593f8f8951bbf481b9561a1df0c1795ab36a931c1fb0f3",
+      "timing_bytes": 1630,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 6,
+        "actual": 1.0,
+        "control": 0.5083333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/107.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=107&read=88",
+      "verified_utc": "2026-10-26T21:37:39.581689+00:00"
+    },
+    "108": {
+      "sha256": "9c6f1c5cd837fcd0008e96cf3d9440d1a8e27174186f56ecb02db343ad78f2d9",
+      "bytes": 257956,
+      "etag": "\"489c9a627b975f3a927e91eb365b5cd9\"",
+      "seconds": 19.539589,
+      "bitrate": 96000,
+      "timing_sha256": "e184d7298eb8cc3802c59ffd54dd29a74dfaad8358c853fa0955ec0c8dfc52ca",
+      "timing_bytes": 656,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 0.5,
+        "control": 0.8333333333333334,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/108.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=108&read=88",
+      "verified_utc": "2026-10-26T21:37:40.635221+00:00"
+    },
+    "109": {
+      "sha256": "b6e30384dc74ce3a499267bbd503bdde179959bc221e98bf279708521998c7b1",
+      "bytes": 700265,
+      "etag": "\"ec945afb40fd4305c0c7faeb003c47bd\"",
+      "seconds": 56.398333,
+      "bitrate": 96000,
+      "timing_sha256": "bbd079b2bf8893526ea9df243b108e4e11b1028736d1983db974722dfea4bc0a",
+      "timing_bytes": 1317,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.2,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/109.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=109&read=88",
+      "verified_utc": "2026-10-26T21:37:41.641270+00:00"
+    },
+    "110": {
+      "sha256": "1f90ab4544ea2509f6eb4bc1b0973eb510fdc6cf02b930f760b74871c85c49e4",
+      "bytes": 415943,
+      "etag": "\"c34d64c95dd8e03e96e3432f28f8a2a3\"",
+      "seconds": 32.705333,
+      "bitrate": 96000,
+      "timing_sha256": "52b94d04e3c40cca199f7c70141c26259bfa4350e5e594e61500682bd53b802d",
+      "timing_bytes": 714,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 2,
+        "actual": 1.0,
+        "control": 0.375,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/110.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=110&read=88",
+      "verified_utc": "2026-10-26T21:37:42.718148+00:00"
+    },
+    "111": {
+      "sha256": "dac26446884f806a74df51597cd5abbc49ebd06954d760b8c9a90b7428efe4c7",
+      "bytes": 464217,
+      "etag": "\"f7137c8bf87eac1d8e9ffc78fcdb9070\"",
+      "seconds": 36.728167,
+      "bitrate": 96000,
+      "timing_sha256": "cbad5cb1209e68f93774ec19f85e8d61bb9aa959f15b3e983ca2a2ea76cb52b0",
+      "timing_bytes": 1126,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 1.0,
+        "control": 0.35416666666666663,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/111.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=111&read=88",
+      "verified_utc": "2026-10-26T21:37:43.847860+00:00"
+    },
+    "112": {
+      "sha256": "8ad84d02903582b8046cee1797727622ac9963cb6805a7584ad33d2f899a3953",
+      "bytes": 226611,
+      "etag": "\"b19abce2c3ca04bc48e4c70bcc8abd64\"",
+      "seconds": 16.927333,
+      "bitrate": 96000,
+      "timing_sha256": "53b87f270164d5f46571e23068065437d45bbe6db9fa37505dab0e70583b81ac",
+      "timing_bytes": 872,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 3,
+        "actual": 1.0,
+        "control": 0.875,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/112.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=88",
+      "verified_utc": "2026-10-26T21:37:44.791291+00:00"
+    },
+    "113": {
+      "sha256": "5d49f1f7c03ad60dd7bf79985d0606c590214b9bca025f91c8d5905424f5f60c",
+      "bytes": 347920,
+      "etag": "\"7ae3e7a19f230d6f5b294f9bab1cc59c\"",
+      "seconds": 27.036756,
+      "bitrate": 96000,
+      "timing_sha256": "cc8dcefe8cfcadf085cddf7b6a59c918bf0a000a8cbb07e563dca7d746629614",
+      "timing_bytes": 1140,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 4,
+        "actual": 0.5,
+        "control": 0.7083333333333333,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/113.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=113&read=88",
+      "verified_utc": "2026-10-26T21:37:45.733062+00:00"
+    },
+    "114": {
+      "sha256": "3548ac980b9e065550faa61517d689eadc864c9be1262acd779bc09cb1815371",
+      "bytes": 632237,
+      "etag": "\"cea4871f45cebe73e5d076bc58808158\"",
+      "seconds": 50.729833,
+      "bitrate": 96000,
+      "timing_sha256": "7decceec057fda4b873a6110cac18574efa700f938d224f9a6e767224f382a02",
+      "timing_bytes": 1418,
+      "timing_rejected": null,
+      "timing_fit": {
+        "boundaries": 5,
+        "actual": 1.0,
+        "control": 0.30000000000000004,
+        "verdict": "too few"
+      },
+      "audio_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/114.mp3",
+      "timing_url": "https://www.mp3quran.net/api/v3/ayat_timing?surah=114&read=88",
+      "verified_utc": "2026-10-26T21:37:46.679860+00:00"
+    }
+  },
+  "status": "complete-remote-verification",
+  "retention": "Full audio decoded and hashed in disposable cache; originals not held or mirrored."
+}
