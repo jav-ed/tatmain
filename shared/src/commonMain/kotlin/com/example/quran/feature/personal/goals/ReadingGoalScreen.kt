@@ -1,17 +1,11 @@
 package com.example.quran.feature.personal.goals
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,22 +14,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.quran.core.calendar.WeekStart
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.RemoveWithConfirm
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.AyahNumbering
 import com.example.quran.core.model.AyahRef
@@ -84,7 +72,7 @@ fun ReadingGoalScreen(
         if (celebrating) DayCelebration()
         if (next == null) {
             GoalHero("Alhamdulillah, you read the whole Quran with this goal. May Allah put baraka in it.", primary = "Start a new goal", onPrimary = { changing = true })
-            Progress(plan)
+            GoalProgress(plan, numbering, metadata)
             return@PageScaffold
         }
         GoalHero(
@@ -97,7 +85,7 @@ fun ReadingGoalScreen(
             secondary = "Open in the reader",
             onSecondary = { onOpenReader(next.first) },
         )
-        Progress(plan)
+        GoalProgress(plan, numbering, metadata)
         plan.finishDay?.let { QuranText("At this pace you inshallah finish on ${dateText(it)}.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary) }
         WeekMarks(weekOf(today, weekStart, goal.ayahsPerDay, days), Modifier.padding(top = Spacing.xs))
         Column(Modifier.padding(top = Spacing.s)) {
@@ -126,29 +114,6 @@ private fun QuietAction(label: String, color: Color, onClick: () -> Unit) {
     }
 }
 
-/** How far the reader is: the number of ayat in the voice of the app, the rest in words beside it, and a thin bar under them. */
-@Composable
-private fun Progress(plan: ReadingPlan) {
-    val colors = QuranTheme.colors
-    val typography = QuranTheme.typography
-    // From large text the words after the number do not fit its line: they wrapped to a line of their own that kept the tall line height of the number ("ayat · 3 percent" far under "240 of 6,236").
-    // The number then keeps "of" and the total, and the rest is a line of its own in the normal line height.
-    val large = isLargeText()
-    Column(Modifier.padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        QuranText(
-            text = buildAnnotatedString {
-                withStyle(typography.figure.toSpanStyle().copy(fontSize = FIGURE_SIZE, color = colors.accent)) { append(withThousands(plan.doneAyahs)) }
-                withStyle(SpanStyle(color = colors.textSecondary)) { append(if (large) " of ${withThousands(plan.total)}" else " of ${withThousands(plan.total)} ayat · ${plan.percent} percent") }
-            },
-            style = typography.body.copy(lineHeight = FIGURE_LINE),
-        )
-        if (large) QuranText("ayat · ${plan.percent} percent", typography.body, color = colors.textSecondary)
-        Box(Modifier.fillMaxWidth().height(BAR_HEIGHT).clip(RoundedCornerShape(BAR_HEIGHT / 2)).background(colors.divider)) {
-            Box(Modifier.fillMaxWidth(plan.doneAyahs.toFloat() / plan.total).fillMaxHeight().background(colors.ornament))
-        }
-    }
-}
-
 /** The headline of a portion: the name of the surah when it is inside one ("Al-Baqara"), "Al-Baqara 2:255 to Aal-i-Imraan 3:20" across two. Which ayat is [portionLine]. */
 internal fun portionHeadline(portion: Portion, metadata: QuranMetadata): String {
     val first = metadata.surah(portion.first.surah).transliteratedName
@@ -167,6 +132,3 @@ internal fun portionLine(portion: Portion): String {
 }
 
 private val ACTION_HEIGHT = 56.dp
-private val BAR_HEIGHT = 6.dp
-private val FIGURE_SIZE = 44.sp
-private val FIGURE_LINE = 52.sp
