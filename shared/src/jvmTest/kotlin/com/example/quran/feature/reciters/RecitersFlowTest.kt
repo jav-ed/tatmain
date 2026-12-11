@@ -136,12 +136,13 @@ class RecitersFlowTest : FlowTest() {
     }
 
     @Test
-    fun theWholeRecitationIsAskedForWithItsSizeBeforeAnythingIsGotAndNotNowChangesNothing() = run("reciter:ar.husary", ready = "Use this reciter") {
+    fun theWholeRecitationIsAskedForWithItsSizeBeforeAnythingIsGotAndClosingChangesNothing() = run("reciter:ar.husary", ready = "Use this reciter") {
         assertShown("The recitation")
         onNodeWithText("All 114 surahs").performClick()
-        assertShown("114 surahs, up to 1.2 GB from cdn.islamic.network.")
+        assertShown("114 surahs from cdn.islamic.network.")
+        assertShown("up to 1.2 GB")
         assertShown("the app only fetches them from their source, unchanged", substring = true)
-        onNodeWithText("Not now").performClick()
+        onNodeWithContentDescription("Close").performClick()
         assertTrue(!File("$root/Audio").exists() || File("$root/Audio").walkTopDown().none { it.isFile })
     }
 

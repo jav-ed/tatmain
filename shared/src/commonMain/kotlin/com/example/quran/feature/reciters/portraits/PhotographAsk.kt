@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.downloads.NeedBanner
 import com.example.quran.core.design.components.downloads.PickSheetLayer
+import com.example.quran.core.design.components.downloads.isOffline
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.download.countWords
@@ -62,7 +63,7 @@ internal fun LazyListScope.photographAskItem(ask: PhotographAsk, onAction: () ->
 @Composable
 internal fun BoxScope.PhotographAskSheet(ask: PhotographAsk?, visible: Boolean, center: DownloadCenter?, onClose: () -> Unit) {
     PickSheetLayer(
-        visible = visible && ask != null, picked = ask?.missing.orEmpty(), onClose = onClose,
+        visible = visible && ask != null, picked = ask?.missing.orEmpty(), offline = center?.isOffline() == true, onClose = onClose,
         onGet = { ask?.missing?.forEach { center?.get(it.id) }; onClose() },
         heading = { "${it.size} ${if (it.size == 1) "reciter" else "reciters"}" },
         getWords = { "Get ${it.countWords()}" },

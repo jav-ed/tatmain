@@ -33,8 +33,8 @@ private const val EDGE_ROOM = 0.6f
 private const val VIEW_WIDTH = COVER_WIDTH + 2 * EDGE_ROOM
 private const val VIEW_HEIGHT = COVER_HEIGHT + 2 * EDGE_ROOM
 
-// The materials of the web book (ink_Piece.css of Rishta Web), in the colours of this app: the cloth is the deep green of the deep card (`heroDeep`), the gold of the fine lines and small shapes is the
-// gold of that card (`heroOrnament`), and the edge line is the cloth turned dark. The web book mixes its cloth from its own brand green the same way. The mark is a picture of a book and is never tinted.
+// The materials of the web book (ink_Piece.css of Rishta Web), in the colours of this app: the cloth is the theme's dark glass (`heroDeep`), the gold of the fine lines and small shapes is the
+// gold on it (`heroOrnament`), and the edge line is the cloth turned dark. The web book mixes its cloth from its own brand green the same way. The mark is a picture of a book and is never tinted.
 private const val EDGE_DARKNESS = 0.55f
 private const val CLOTH_SHAPE = "M3.2 0H50.8a3.2 3.2 0 0 1 3.2 3.2V76.8a3.2 3.2 0 0 1-3.2 3.2H3.2A3.2 3.2 0 0 1 0 76.8V3.2A3.2 3.2 0 0 1 3.2 0z"
 private const val CLOTH_EDGE_WIDTH = 0.9f
@@ -76,7 +76,7 @@ private fun rememberCover(): ImageVector {
 
 /**
  * The Quran mark (Project_Manag/Docs/Design/quran_Mark.md): the cover of the Quran of the Rishta Web book, green cloth with its gold frame, chain border and medallion, drawn from the paths of
- * that book's own generator (Code/Development/Icons/quran_book_to_kotlin.py). It is a picture whose colours come from the theme (the deep card's green and gold), so it is not tinted with the colour of a place, and it is never mirrored: a
+ * that book's own generator (Code/Development/Icons/quran_book_to_kotlin.py). It is a picture whose colours come from the theme (the dark glass and its gold), so it is not tinted with the colour of a place, and it is never mirrored: a
  * right-to-left layout leaves it as it is. It stands beside the name of the Quran section, never alone and never on a control that removes something, so it says nothing to a screen reader.
  */
 @Composable

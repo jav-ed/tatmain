@@ -29,7 +29,6 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.quran.core.design.components.cards.DeepCardSurface
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.text.rememberNumberTexts
 import com.example.quran.core.design.layout.AtMostTextScale
@@ -49,7 +48,7 @@ const val SCRUB_LENS_TAG = "Seek ruler"
 class SeekRuler(val caption: String, val total: String, val hint: String)
 
 /**
- * The lens of a seek bar with a ruler: while a finger is on the bar, a deep card stands over it (the deep green of the main menu: it is the one thing that matters at that moment) with the number
+ * The lens of a seek bar with a ruler: while a finger is on the bar, a piece of dark glass stands over it (it is the one thing that matters at that moment) with the number
  * the finger is at in large figures, and under it the ruler of the surah, the zoomed view of the bar, whose ticks stretch apart as the finger goes up (see [ScrubGear] and [Ruler]). It does not take
  * a touch and has no words for a screen reader (the bar says the step itself), it fades in and out at the pace of [motionSpec] and the last place of the finger stays on it while it fades out.
  * It takes no room: it stands over what is above the bar, so the page under it does not move under the finger.
@@ -80,7 +79,7 @@ private fun LensCard(scrub: ScrubState, min: Int, max: Int, coarseDpPerStep: Flo
     val shape = RoundedCornerShape(CORNER)
     // The lens is a drawing of a fixed size: its figures follow the text size of the phone up to a point (a card as tall as the page helps nobody).
     AtMostTextScale(MAX_TEXT_SCALE) {
-        DeepCardSurface(
+        LensSurface(
             Modifier.fillMaxWidth().height(HEIGHT)
                 // It floats over the page: a shadow under it, and a thin gold edge for the night, where the ayah card behind it is the same blue as the lens (measured 2026-11-06: tones 1.01 to 1),
                 // so that without the edge the lens is only its lattice. `shadow` also cuts the card to its shape.
@@ -156,7 +155,7 @@ private val NUMBER_HEIGHT = 38.dp
 private val BASELINE = 80.dp
 private val LABEL_TOP = 5.dp
 
-// The hint stands between the numbers of the ruler and the gold frame of the card, clear of both: the frame is a step of the spacing in from the edge and 1 dp thick (see DeepCardSurface), then 6 dp of air.
+// The hint stands between the numbers of the ruler and the gold frame of the card, clear of both: the frame is a step of the spacing in from the edge and 1 dp thick (see LensSurface), then 6 dp of air.
 private val HINT_BOTTOM = Spacing.s + 1.dp + 6.dp
 
 // The lens floats: its height above the page (the size of the shadow), the shadow, and the edge of the card.

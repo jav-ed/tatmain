@@ -22,6 +22,7 @@ import com.example.quran.core.design.components.downloads.PickSheetLayer
 import com.example.quran.core.design.components.downloads.TickWhenAPackArrives
 import com.example.quran.core.design.components.downloads.fraction
 import com.example.quran.core.design.components.downloads.mark
+import com.example.quran.core.design.components.downloads.isOffline
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.text.QuranText
@@ -152,8 +153,8 @@ fun DownloadKindScreen(kind: AssetKind, center: DownloadCenter, onUse: ((Downloa
             }
         }
         PackSheetLayer(center, openId, onClose = { openId = null }, onUse = onUse)
-        // The ticks stay when the ask is closed with "Not now": the reader may only want to look at the size again. They go when the packs are on their way.
-        PickSheetLayer(asking && picked.isNotEmpty(), picked, onClose = { asking = false }, onGet = {
+        // The ticks stay when the ask is closed: the reader may only want to look at the size again. They go when the packs are on their way.
+        PickSheetLayer(asking && picked.isNotEmpty(), picked, center.isOffline(), onClose = { asking = false }, onGet = {
             asking = false
             picked.forEach { center.get(it.id) }
             pick.stop()

@@ -22,7 +22,7 @@ class MenuLine(val mark: MenuMark, val name: String, val glance: Glance = Glance
 class MenuSection(val title: String, val lines: List<MenuLine>)
 
 /**
- * What the deep card on top of the main menu says: the surah the reader is in, by its Arabic name (a label of the app's surah list, never text of the Quran) and its
+ * What the card on top of the main menu says: the surah the reader is in, by its Arabic name (a label of the app's surah list, never text of the Quran) and its
  * name in Latin letters, a line that says where, how far through the surah that is (0 to 1), and the way back into the reader at that place.
  */
 class ReadingPlace(val arabicName: String, val name: String, val line: String, val progress: Float, val onOpen: () -> Unit) {

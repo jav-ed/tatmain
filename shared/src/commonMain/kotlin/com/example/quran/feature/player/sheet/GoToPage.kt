@@ -37,7 +37,7 @@ import kotlin.math.abs
 private val SkipSteps = listOf(-10, -5, 5, 10)
 
 /**
- * The second page of the sheet, the way out of it. First the two places a listener goes to most: the reader at the ayah that plays, and the other surahs. The reader is the one deep card ([ReaderDoor]).
+ * The second page of the sheet, the way out of it. First the two places a listener goes to most: the reader at the ayah that plays, and the other surahs. The reader is the one card ([ReaderDoor]).
  * Under it the skips by five and ten ayat, then the other surahs: the row that opens "Go to a surah" (next, by place of revelation, any surah and the way to all surahs, one sheet for the reader and the
  * player) as the first quiet row, and the surahs before and after this one. A step that has no surah (the ends of the Quran) is left out.
  */

@@ -47,7 +47,7 @@ import com.example.quran.feature.reciters.portraits.rememberPhotographAsk
 import com.example.quran.feature.reciters.sample.rememberReciterSamples
 
 /**
- * The reciters, one place to see them all: the reciter of now on the one deep card of the page, and under it every other voice as a row with a face, a name, where its recitation stands on the
+ * The reciters, one place to see them all: the reciter of now on the one card of the page, and under it every other voice as a row with a face, a name, where its recitation stands on the
  * phone and the quiet ring that lets the reader hear a short recitation before choosing it. A tap on a voice opens its page, where it is chosen and its recitation is got. The numbers come from the
  * downloads, so a reciter that is being downloaded shows it here too.
  */

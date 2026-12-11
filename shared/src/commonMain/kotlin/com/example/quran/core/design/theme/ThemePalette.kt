@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 
 /**
- * The few colors a design theme is made of. A new theme is these five colors and a flag, nothing else:
+ * The few colors a design theme is made of. A new theme is these five colors and a flag, plus tints and opacity steps where it differs:
  * secondary text, dividers, the highlight and the dim layer are derived from them with the opacity steps
  * below. That keeps every theme consistent, and a translucent color also works over a background picture
  * or an animated scene (feature R17), where a fixed hex color would not.
@@ -27,6 +27,11 @@ class ThemePalette(
      * otherwise: gold over a blue page turns grey-brown, so Night tints its highlight with its own blue accent.
      */
     val highlightTint: Color = gold,
+    /** The tint of dividers: the ornament color, or the ink in a look that is ink on paper. */
+    val lineTint: Color = gold,
+    /** The ground of a sheet's one action at its foot, and the words on it: the accent button of a classic palette, softened ink in a look that is ink on paper. */
+    val foot: Color = accent,
+    val onFoot: Color = paper,
     /** The opacity steps of this theme, or null for the set that suits its light or dark kind. High contrast themes set stronger ones. */
     val steps: OpacitySteps? = null,
 )
@@ -55,11 +60,11 @@ val HIGH_CONTRAST_STEPS = OpacitySteps(secondaryText = 0.80f, divider = 0.70f, h
 fun ThemePalette.toColors(): QuranColors {
     val steps = steps ?: if (isDark) DARK_STEPS else LIGHT_STEPS
     val highlighted = highlightTint.copy(alpha = steps.highlight).compositeOver(paper)
-    // The deep card is the accent itself on a light page (no lift to a lighter start: the paper text on a lifted terracotta of Sand was 4.56:1 at the title and 3.4:1 as a quiet line).
+    // The dark glass is the accent itself on a light page (no lift to a lighter start: the paper text on a lifted terracotta of Sand was 4.56:1 at the title and 3.4:1 as a quiet line).
     // On a dark page the accent is a light color made for text, so the card is the accent sunk into the page.
     val hero = if (isDark) lerp(accent, paper, HERO_SINK_TOP) else accent
     val onHero = if (isDark) ink else paper
-    // The gold of a light theme is dark enough to be read on paper, so on the deep card it is brightened; a dark theme's gold is bright already. Then it is brightened as far as the lighter
+    // The gold of a light theme is dark enough to be read on paper, so on the glass it is brightened; a dark theme's gold is bright already. Then it is brightened as far as the lighter
     // end of the card needs, because the small gold text of the card (its labels) sits on it too: on the terracotta card of Sand that is nearly cream.
     val heroGold = if (isDark) gold else lerp(gold, HERO_GOLD_LIGHT, HERO_GOLD_SHARE)
     // The lens is dark in every theme: the ink sunk toward black on a light page, the page lifted toward its ink on a dark one. Its text is the light one of the two base colors.
@@ -71,12 +76,14 @@ fun ThemePalette.toColors(): QuranColors {
         text = ink,
         textSecondary = ink.copy(alpha = steps.secondaryText),
         accent = accent,
+        foot = foot,
+        onFoot = onFoot,
         onAccent = paper,
         ornament = gold,
         // The gold as letters is darkened toward the ink only as far as its theme needs (Light 3.35:1 on its paper is 5.4:1 as text), and only where it is text; lines and rings keep the gold.
         ornamentText = readable(gold, toward = ink, on = listOf(paper, raised, highlighted)),
         edge = ink.copy(alpha = steps.edge),
-        divider = gold.copy(alpha = steps.divider),
+        divider = lineTint.copy(alpha = steps.divider),
         highlight = highlightTint.copy(alpha = steps.highlight),
         veil = paper.copy(alpha = steps.veil),
         scrim = Color.Black.copy(alpha = steps.scrim),
@@ -104,5 +111,5 @@ private const val LENS_LIFT = 0.07f
 private const val LENS_SINK = 0.35f
 private const val LENS_QUIET_FLOOR = 0.6f
 
-// The quiet lines of the deep card are the paper (or the ink) at this opacity at least, and more where the card is too light for it to read: the opacity this card had before it was measured.
+// The quiet words on the glass are the paper (or the ink) at this opacity at least, and more where it is too light for them to read.
 private const val HERO_QUIET_FLOOR = 0.78f

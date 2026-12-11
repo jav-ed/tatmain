@@ -4,6 +4,7 @@ import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.AutoScrollSpeed
 import com.example.quran.core.settings.ReaderMark
 import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.core.settings.look
 import kotlinx.serialization.Serializable
 
 /**
@@ -31,7 +32,7 @@ enum class SettingsTopic(val title: String) {
         // The three faces in the order of the page (Arabic, interface, translation), without their labels, so the line stays on one line.
         Fonts -> "${settings.arabicFont.displayName} · ${settings.interfaceFont.shortName} · ${settings.translationFont.shortName}"
         TextSize -> "Arabic ${settings.arabicSize.toInt()} · translation ${settings.translationSize.toInt()}"
-        Theme -> if (settings.followSystem) "Follows the system" else settings.theme.displayName
+        Theme -> if (settings.followSystem) "${settings.look.displayName} · follows the phone" else settings.theme.displayName
         Background -> settings.background.displayName
         ReadingAids -> readingAidsSummary(settings)
         Feedback -> "Light vibration ${if (settings.touchFeedback) "on" else "off"} · celebration ${if (settings.celebration) "on" else "off"}"

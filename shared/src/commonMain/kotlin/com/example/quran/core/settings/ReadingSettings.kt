@@ -34,11 +34,11 @@ data class ReadingSettings(
     /** The room between lines, for the Arabic and the translation alike. */
     val lineSpacing: LineSpacing = LineSpacing.Normal,
     /** The theme used when the reader chose one look for all times. */
-    val theme: AppTheme = AppTheme.Light,
-    /** When true the system's light or dark setting decides, and [lightTheme] and [darkTheme] say what each looks like. */
-    val followSystem: Boolean = false,
-    val lightTheme: AppTheme = AppTheme.Light,
-    val darkTheme: AppTheme = AppTheme.Dark,
+    val theme: AppTheme = AppTheme.Ink,
+    /** When true the phone's light or dark setting decides, and [lightTheme] and [darkTheme] say what each looks like. On for a new install (owner, 2026-12-11). */
+    val followSystem: Boolean = true,
+    val lightTheme: AppTheme = AppTheme.Ink,
+    val darkTheme: AppTheme = AppTheme.InkNight,
     /** The id of the chosen translation (such as en.sahih), or null for none. */
     val translationId: String? = "en.sahih",
     /** The ids of the translations shown under the chosen one, in the order they are shown (feature R7). Empty when only one is shown. */
@@ -46,6 +46,8 @@ data class ReadingSettings(
     val background: ReaderBackground = ReaderBackground.Plain,
     /** Whether a background that moves may move. Off keeps it still (the reduce-motion choice). */
     val animateBackground: Boolean = true,
+    /** A play glyph on every row of the All surahs page. Off by default (2026-12-11): the list reads as a table of contents, and holding a row offers to play it. */
+    val playOnSurahRows: Boolean = false,
     /** The id of the voice the Quran is played in, one of [Reciters.all]. */
     val reciterId: String = Reciters.Alafasy.id,
     /** What the player does when the surah that plays has ended. */

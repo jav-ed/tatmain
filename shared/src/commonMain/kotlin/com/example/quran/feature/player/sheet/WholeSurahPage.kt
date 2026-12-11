@@ -42,7 +42,7 @@ internal fun WholeSurahPage(actions: PlayerActions, scene: SceneView?) {
         // The names of the reciter and of the surah are on the sheet above (the face and the title), so the sentence is short: a listener who glances reads the why in two breaths.
         NoWidowText("The app does not know where each ayah begins in it, and it never guesses.", typography.body.copy(textDirection = ltr), color = QuranTheme.colors.textSecondary)
         RowGroup(null) {
-            // The same name as the deep card of the page "Go to": one verb for one way, back where it plays (here the first ayah, as nothing says where it is). The mark has the width of the icon of the row below,
+            // The same name as the card of the page "Go to": one verb for one way, back where it plays (here the first ayah, as nothing says where it is). The mark has the width of the icon of the row below,
             // so the two names start at the same place.
             row { MenuRow("Show in the reader", "Read the surah while it plays", actions.onShowInReader, mark = { Box(Modifier.width(22.dp), contentAlignment = Alignment.Center) { QuranMark() } }) }
             // A voice recorded ayah by ayah is "Ayah by ayah" on the page of the reciters, and its ayah is always marked as it is heard.

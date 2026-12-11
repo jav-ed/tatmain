@@ -16,7 +16,6 @@ fun PassageRow(surah: SurahInfo, passage: SavedPassage, onClick: () -> Unit, tra
         surah = surah,
         onClick = onClick,
         detail = "${which.replaceFirstChar { it.uppercase() }} of ${surah.ayahCount}",
-        note = null,
         showArabicName = false,
         trailing = trailing,
     )

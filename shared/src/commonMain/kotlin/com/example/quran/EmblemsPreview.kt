@@ -34,7 +34,7 @@ import com.example.quran.core.settings.ReadingSettings
  */
 @Composable
 fun EmblemsPreview(settings: ReadingSettings, platform: PlatformServices) {
-    QuranTheme(colors = settings.themeFor(platform.systemIsDark()).colors, typography = settings.typography()) {
+    QuranTheme(settings.themeFor(platform.systemIsDark()), settings.typography()) {
         CompositionLocalProvider(LocalSystemReducesMotion provides platform.systemReducesMotion()) {
             val colors = QuranTheme.colors
             Column(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {

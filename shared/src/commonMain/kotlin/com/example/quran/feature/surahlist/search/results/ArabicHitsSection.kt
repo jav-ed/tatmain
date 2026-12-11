@@ -14,7 +14,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.rows.places.RowDivider
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.Passages
@@ -40,14 +39,15 @@ fun LazyListScope.arabicHits(found: ArabicSearchFound, metadata: QuranMetadata, 
         val note = if (results.total > shown) "Showing the first $shown of ${results.total} ayat. Add a word to narrow it down." else "${results.total} ayat in the Arabic text"
         QuranText(note, QuranTheme.typography.caption, Modifier.fillMaxWidth().padding(horizontal = Spacing.pageSide, vertical = Spacing.s).padding(top = Spacing.s), color = QuranTheme.colors.textSecondary)
     }
-    items(results.hits, key = { "arabic:${it.ref.surah}:${it.ref.ayah}" }) { hit ->
-        ArabicHitRow(found, hit, metadata.surah(hit.ref.surah).transliteratedName, onClick = { onOpen(hit.ref.surah, hit.ref.ayah) })
-        RowDivider()
+    val complete = results.total == results.hits.size
+    for ((surah, hits) in results.hits.groupBy { it.ref.surah }) {
+        item(key = "arabic-surah:$surah") { SurahHeading(metadata.surah(surah).transliteratedName, count = hits.size.takeIf { complete }) }
+        items(hits, key = { "arabic:${it.ref.surah}:${it.ref.ayah}" }) { hit -> ArabicHitRow(found, hit, onClick = { onOpen(hit.ref.surah, hit.ref.ayah) }) }
     }
 }
 
 @Composable
-private fun ArabicHitRow(found: ArabicSearchFound, hit: ArabicHit, surahName: String, onClick: () -> Unit) {
+private fun ArabicHitRow(found: ArabicSearchFound, hit: ArabicHit, onClick: () -> Unit) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     val arabic = found.shown.ayah(hit.ref)
@@ -63,7 +63,7 @@ private fun ArabicHitRow(found: ArabicSearchFound, hit: ArabicHit, surahName: St
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = Spacing.pageSide, vertical = Spacing.m),
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        QuranText("$surahName ${hit.ref.surah}:${hit.ref.ayah}", typography.caption, color = colors.ornamentText)
+        QuranText("${hit.ref.surah}:${hit.ref.ayah}", typography.caption, color = colors.ornamentText)
         // A result is a line to recognise an ayah by, so the Arabic is smaller than in the reader (which follows the size the reader chose).
         QuranText(text = marked, style = typography.arabicMadani.copy(fontSize = 24.sp, lineHeight = 44.sp), modifier = Modifier.fillMaxWidth())
         found.translation?.let { QuranText(it.ayah(hit.ref), typography.caption, color = colors.textSecondary) }

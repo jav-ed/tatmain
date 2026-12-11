@@ -76,6 +76,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                 ),
                 onBack = { back() },
                 reciterPreview = { ReciterPortrait(state.settings.reciter, 36.dp) },
+                onChange = actions.changeSettings,
             )
         }
     }

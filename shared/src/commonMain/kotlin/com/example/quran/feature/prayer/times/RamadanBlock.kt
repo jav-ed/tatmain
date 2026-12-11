@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.times
 
+import com.example.quran.core.design.components.cards.PageCard
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
@@ -13,12 +14,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -31,7 +30,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.cards.DeepCardSurface
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
@@ -40,7 +38,7 @@ import com.example.quran.core.prayer.schedule.RamadanDay
 import com.example.quran.core.time.TimeText
 
 /**
- * The Ramadan card of the prayer times page (feature Z10), there only on a day of Ramadan by the reader's count: the deep green card of the app, with the day of the month as the small
+ * The Ramadan card of the prayer times page (feature Z10), there only on a day of Ramadan by the reader's count: the card of the app, with the day of the month as the small
  * gold line, the time to the next change of the fast in the voice of the app, a fine gold line that fills as the fast of the day goes, the times that bound it, and under them one dot for
  * each day of the month (the days that are over filled, today ringed). The headline gives way to the next with a short fade when the fast changes, and the line follows the day as it goes.
  */
@@ -51,17 +49,17 @@ fun RamadanBlock(day: RamadanDay, use24Hours: Boolean, modifier: Modifier = Modi
     val beginsTime = TimeText.clockText(day.fastBegins.secondOfDay, use24Hours)
     val iftarTime = TimeText.clockText(day.iftar.secondOfDay, use24Hours)
     val fade = motionSpec<Float>()
-    DeepCardSurface(modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).semantics(mergeDescendants = true) { contentDescription = RamadanWords.spoken(day, iftarTime, beginsTime) }) {
-        Column(Modifier.fillMaxWidth().padding(Spacing.xl).animateContentSize(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            QuranText(RamadanWords.label(day), typography.label, color = colors.heroOrnament)
+    PageCard(modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = RamadanWords.spoken(day, iftarTime, beginsTime) }) {
+        Column(Modifier.fillMaxWidth().padding(vertical = Spacing.l).animateContentSize(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            QuranText(RamadanWords.label(day), typography.label, color = colors.ornamentText)
             AnimatedContent(
                 targetState = RamadanWords.headline(day) to RamadanWords.caption(day, iftarTime, beginsTime),
                 transitionSpec = { fadeIn(fade) togetherWith fadeOut(fade) },
                 label = "ramadan headline",
             ) { (headline, caption) ->
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    QuranText(headline, typography.entry.copy(fontSize = 30.sp, lineHeight = 36.sp), color = colors.onHero)
-                    QuranText(caption, typography.caption, color = colors.heroQuiet)
+                    QuranText(headline, typography.title)
+                    QuranText(caption, typography.caption, color = colors.textSecondary)
                 }
             }
             FastLine(day.progress, Modifier.padding(top = Spacing.m))
@@ -71,13 +69,13 @@ fun RamadanBlock(day: RamadanDay, use24Hours: Boolean, modifier: Modifier = Modi
     }
 }
 
-// The fine line of the fast of the day: the track is quiet, the fill is the gold of the card and follows the day at the pace of the app.
+// The fine line of the fast of the day: the track is quiet, the fill is gold and follows the day at the pace of the app.
 @Composable
 private fun FastLine(progress: Float, modifier: Modifier) {
     val colors = QuranTheme.colors
     val shown by animateFloatAsState(progress, motionSpec<Float>(Motion.FOLLOW_MILLIS))
-    val track = colors.onHero.copy(alpha = TRACK_ALPHA)
-    val fill = colors.heroOrnament
+    val track = colors.divider
+    val fill = colors.ornament
     Canvas(modifier.fillMaxWidth().height(LINE_THICKNESS)) {
         val round = CornerRadius(size.height / 2)
         drawRoundRect(track, Offset.Zero, size, round)
@@ -101,8 +99,8 @@ private fun TimesRow(day: RamadanDay, use24Hours: Boolean, modifier: Modifier) {
                 else -> Alignment.CenterHorizontally
             }
             Column(horizontalAlignment = align, verticalArrangement = Arrangement.spacedBy(LABEL_GAP)) {
-                QuranText(label, QuranTheme.typography.caption, color = QuranTheme.colors.heroQuiet)
-                QuranText(clockFace(TimeText.clockText(secondOfDay, use24Hours), SUFFIX_SIZE), QuranTheme.typography.figure.copy(fontSize = 20.sp, lineHeight = 26.sp), color = QuranTheme.colors.onHero, textAlign = TextAlign.Center)
+                QuranText(label, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+                QuranText(clockFace(TimeText.clockText(secondOfDay, use24Hours), SUFFIX_SIZE), QuranTheme.typography.figure, textAlign = TextAlign.Center)
             }
         }
     }
@@ -112,8 +110,8 @@ private fun TimesRow(day: RamadanDay, use24Hours: Boolean, modifier: Modifier) {
 @Composable
 private fun DayDots(today: Int, days: Int, modifier: Modifier) {
     val colors = QuranTheme.colors
-    val gold = colors.heroOrnament
-    val quiet = colors.onHero.copy(alpha = DOT_QUIET_ALPHA)
+    val gold = colors.ornament
+    val quiet = colors.textSecondary
     Canvas(modifier.fillMaxWidth().height(DOT_AREA)) { drawDots(today, days, gold, quiet) }
 }
 
@@ -141,6 +139,4 @@ private val DOT_RADIUS = 2.6.dp
 private val TODAY_RADIUS = 5.5.dp
 private val SUFFIX_SIZE = 12.sp
 private val LABEL_GAP = 3.dp
-private const val TRACK_ALPHA = 0.18f
-private const val DOT_QUIET_ALPHA = 0.5f
 private const val FUTURE_SHARE = 1.1f

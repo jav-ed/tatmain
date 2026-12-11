@@ -26,7 +26,6 @@ private const val ARC_RIGHT = 366f
 private const val HORIZON = 118f
 private const val ARC_RISE = 312f
 private const val STEPS = 64
-private const val MAX_CROP_TOP = 24f
 
 /**
  * The day as one quiet arc from Fajr to Isha under the next prayer: a dot at every prayer, the next one in the accent, the way lived so far as a solid line and the way to come
@@ -41,20 +40,17 @@ fun SunArc(outlook: PrayerOutlook.Ready, modifier: Modifier = Modifier) {
 
 /**
  * The arc of a day drawn from [marks] in the colors it is given: the line and the dots in [line], the inside of a dot that is not the next in [hole] (the color of what lies behind the
- * arc, so the dot looks hollow) and the next prayer in [accent]. The page draws it in the colors of the theme, the empty page of the prayer times in the gold of its deep card.
- * [cropTop] leaves that much of the empty board above the arc out of the picture, in board units: the arc tops out at 40, and the sun's halo needs the rest, so no more than
- * [MAX_CROP_TOP] can go. A card that wants the arc close under its words crops, the home overview keeps the whole board.
+ * arc, so the dot looks hollow) and the next prayer in [accent]. The page draws it in the colors of the theme, the empty page of the prayer times on its card.
  */
 @Composable
-fun DayArc(marks: SunArcMarks, line: Color, hole: Color, accent: Color, modifier: Modifier = Modifier, cropTop: Float = 0f) {
-    require(cropTop in 0f..MAX_CROP_TOP) { "The arc can leave out at most $MAX_CROP_TOP board units above it, or the halo of the sun is cut, and $cropTop was asked" }
-    Canvas(modifier.fillMaxWidth().aspectRatio(BOARD_WIDTH / (BOARD_HEIGHT - cropTop))) {
+fun DayArc(marks: SunArcMarks, line: Color, hole: Color, accent: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier.fillMaxWidth().aspectRatio(BOARD_WIDTH / BOARD_HEIGHT)) {
         val scale = size.width / BOARD_WIDTH
         // The day is a line of time like a bar of progress, so it runs from the right in a mirrored layout: Fajr at the start side, Isha at the end side.
         val mirrored = layoutDirection == LayoutDirection.Rtl
         fun point(share: Float): Offset {
             val x = ARC_LEFT + (ARC_RIGHT - ARC_LEFT) * share
-            return Offset((if (mirrored) BOARD_WIDTH - x else x) * scale, (HORIZON - cropTop - ARC_RISE * share * (1 - share)) * scale)
+            return Offset((if (mirrored) BOARD_WIDTH - x else x) * scale, (HORIZON - ARC_RISE * share * (1 - share)) * scale)
         }
         fun arcUpTo(share: Float) = Path().apply {
             val steps = (STEPS * share).toInt().coerceAtLeast(1)
@@ -62,7 +58,7 @@ fun DayArc(marks: SunArcMarks, line: Color, hole: Color, accent: Color, modifier
             for (i in 1..steps) point(share * i / steps).let { lineTo(it.x, it.y) }
         }
 
-        drawLine(line.copy(alpha = .35f), Offset(2 * scale, (HORIZON - cropTop) * scale), Offset((BOARD_WIDTH - 2) * scale, (HORIZON - cropTop) * scale), strokeWidth = 1.dp.toPx())
+        drawLine(line.copy(alpha = .35f), Offset(2 * scale, HORIZON * scale), Offset((BOARD_WIDTH - 2) * scale, HORIZON * scale), strokeWidth = 1.dp.toPx())
         // The way to come: dots, drawn along the whole arc and covered by the solid line where it has been lived.
         drawPath(arcUpTo(1f), line.copy(alpha = .45f), style = Stroke(1.4.dp.toPx(), cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(1.dp.toPx(), 5.dp.toPx()))))
         val lived = if (marks.passed) 1f else marks.now

@@ -13,6 +13,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
@@ -31,12 +34,12 @@ import kotlin.math.roundToInt
 
 /**
  * The head of a sheet standing on the land of a scene (the player, owner 2026-12-05): the scene fills the band behind [content], its horizon at the foot of the band, so the sky stands behind
- * the words and the land rises under them, and the land melts into the paper of the sheet under the band. The band reaches out over the padding of the sheet by [sides] and [top], so it fills
- * the sheet to its edges and its corners are the sheet's own. [land] is the room under the words where the land shows. The words are written in the ink the band gives them, chosen for the
+ * the words and the land rises under them, and the band ends in a short step into the paper of the sheet. The band reaches out over the padding of the sheet by [sides] and [top], so it fills
+ * the sheet to its edges and its corners are the sheet's own. With [intoPaper] false the band is a card that ends at its own edge. [land] is the room under the words where the land shows. The words are written in the ink the band gives them, chosen for the
  * sky where they stand ([SceneInk.chooseOver]), with the veil it asks for laid under them.
  */
 @Composable
-fun SceneBand(view: SceneView, sides: Dp, top: Dp, land: Dp, modifier: Modifier = Modifier, content: @Composable (SceneInk) -> Unit) {
+fun SceneBand(view: SceneView, sides: Dp, top: Dp, land: Dp, modifier: Modifier = Modifier, intoPaper: Boolean = true, content: @Composable (SceneInk) -> Unit) {
     val drawn = view.scene.picture.skyScene()
     val tone = shownSky(view.scene, view.sky.moment).tone
     val density = LocalDensity.current
@@ -74,8 +77,11 @@ fun SceneBand(view: SceneView, sides: Dp, top: Dp, land: Dp, modifier: Modifier 
                 veiled = false,
             )
             if (ink.topVeil > 0f) Box(Modifier.fillMaxSize().background(ink.veil.copy(alpha = ink.topVeil)))
-            // The land melts into the paper of the sheet.
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(1f - FADE_SHARE to Color.Transparent, 1f to paper)))
+            // The land ends in a short step into the paper of the sheet: short enough that the picture has an edge and no haze lies over it. A band that is a card of its own ends at its edge.
+            if (intoPaper) Box(Modifier.fillMaxSize().drawBehind {
+                val fade = FADE.toPx()
+                drawRect(Brush.verticalGradient(listOf(Color.Transparent, paper), startY = size.height - fade, endY = size.height), topLeft = Offset(0f, size.height - fade), size = Size(size.width, fade))
+            })
         }
         Box(Modifier.padding(bottom = land).onSizeChanged { wordsHeight = it.height }) { content(ink) }
     }
@@ -90,5 +96,5 @@ private const val FOOT_UNDER_HORIZON = 0.01f
 // The lines are checked at this many places, evenly from the top of the words to their foot.
 private const val SPOTS = 4
 
-// The share of the band, from its foot, over which the land melts into the paper.
-private const val FADE_SHARE = 0.22f
+// The height of the step from the land into the paper at the foot of the band.
+private val FADE = 10.dp

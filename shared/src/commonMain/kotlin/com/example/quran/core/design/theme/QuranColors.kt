@@ -20,6 +20,9 @@ data class QuranColors(
     val accent: Color,
     /** Text or icons placed on the accent color. */
     val onAccent: Color,
+    /** The ground of a sheet's one action, at its foot, and the words on it (SheetFoot). */
+    val foot: Color,
+    val onFoot: Color,
     /** The gold of ornaments: frames, ayah markers, thin rules, rings, icons. It reads at 3:1 on the page, enough for a line and not for letters: for those use [ornamentText]. */
     val ornament: Color,
     /**
@@ -39,14 +42,14 @@ data class QuranColors(
     val scrim: Color,
     /** True for dark themes, so the system bars can pick light icons. */
     val isDark: Boolean,
-    /** The one deep card of a page (Continue reading on the main menu): its fill at the top, which runs into [heroDeep] at the bottom. */
+    /** The dark glass of the lens of a seek bar and the cloth of the Quran mark: its fill at the top, which runs into [heroDeep] at the bottom. */
     val hero: Color,
     val heroDeep: Color,
-    /** Text on the deep card. */
+    /** Text on that dark glass. */
     val onHero: Color,
-    /** The bright gold of the lines, the button and the small gold text on the deep card, brightened as far as the lighter end of the card needs to read at 4.5:1. */
+    /** The bright gold of the lines and the small text on that glass and of the Quran mark, brightened as far as the lighter end needs to read at 4.5:1. */
     val heroOrnament: Color,
-    /** The quiet lines under the title of the deep card: [onHero] at the opacity that reads at 4.5:1 on the lighter end of the card. Translucent. */
+    /** The quiet words on that glass: [onHero] at the opacity that reads at 4.5:1 on the lighter end of it. Translucent. */
     val heroQuiet: Color,
     /**
      * The dark glass of what floats under a finger for a moment (the lens of the reader's edge slider, owner 2026-12-05: "a dark modern version"): near black on a light page, a step lighter than

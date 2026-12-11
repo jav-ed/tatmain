@@ -33,7 +33,7 @@ class UnitJumpFlowTest : FlowTest() {
         runApp(newStore()) {
             searchSurahs("p605")
 
-            assertShown("Nothing found. Try a surah number, a place like 2:34, a page like p50 or a juz like j5.")
+            assertShown("Try a surah number, a place like 2:34, a page like p50 or a juz like j5.")
         }
     }
 

@@ -38,6 +38,10 @@ class SurahFactsFlowTest : FlowTest() {
     fun holdingASurahOfTheListOpensItsFacts() = runApp(newStore(), startRoutes = parseStartRoute("list")) {
         assertShown("Al-Baqara")
         onAllNodes(hasText("Al-Baqara"))[0].performTouchInput { longClick() }
+        // Holding a surah offers what can be done with it; its facts are the third line, after Open and Play.
+        assertShown("Open")
+        assertShown("Play")
+        onNodeWithText("Facts").performClick()
 
         assertShown("Mushaf pages")
         assertShown("286")

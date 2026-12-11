@@ -45,10 +45,12 @@ fun SurahListScreen(
     onBack: () -> Unit,
     /** Opens the facts of a surah, from a long press on its row. */
     onOpenFacts: (surah: Int) -> Unit,
-    /** Starts the recitation of a surah, a juz, a page and so on (the [BrowseBy] list and the index of the entry in it, counted from 0), from the small play button of its row. */
+    /** Starts the recitation of a surah, a juz, a page and so on (the [BrowseBy] list and the index of the entry in it, counted from 0), from the sheet of a held row or the play glyph on it. */
     onListen: (BrowseBy, index: Int) -> Unit,
-    /** What the player does with an entry, so its play button can show pause on the one that plays. */
+    /** What the player does with an entry, so its row shows the bars and its glyph pause on the one that plays. */
     audioOf: (BrowseBy, index: Int) -> RowAudio,
+    /** The reader's setting: a play glyph on every row. Off, a held row offers Play. */
+    playButtons: Boolean,
     modifier: Modifier = Modifier,
 ) {
     var browseBy by rememberSaveable { mutableStateOf(BrowseBy.Surah) }
@@ -57,47 +59,53 @@ fun SurahListScreen(
     var searching by rememberSaveable { mutableStateOf(false) }
     var typed by rememberSaveable { mutableStateOf("") }
     var takeKeyboard by remember { mutableStateOf(false) }
+    var held by remember { mutableStateOf<HeldPlace?>(null) }
 
-    Box(
-        modifier = modifier.fillMaxSize().background(QuranTheme.colors.background).safeDrawingPadding(),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        // Lines of text stay readable on wide screens when the content never grows past the reading column.
-        Crossfade(searching, Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize(), motionSpec(Motion.QUICK_MILLIS)) { open ->
-            if (open) {
-                SearchView(
-                    typed = typed,
-                    onTyped = { typed = it },
-                    metadata = metadata,
-                    text = text,
-                    search = search,
-                    places = recentPlaces.filter { it.surah != continueFrom?.surah },
-                    onClearPlaces = onClearRecentPlaces,
-                    onOpen = onOpen,
-                    onClose = { searching = false },
-                    takeKeyboard = takeKeyboard,
-                    onKeyboardTaken = { takeKeyboard = false },
-                )
-            } else {
-                BrowseList(
-                    metadata = metadata,
-                    browseBy = browseBy,
-                    onBrowseBy = { browseBy = it },
-                    listState = listState,
-                    onSearch = {
-                        // Emptied on the way in and not on the way out, so the fading search keeps what it showed.
-                        typed = ""
-                        takeKeyboard = true
-                        searching = true
-                    },
-                    onOpen = onOpen,
-                    onBack = onBack,
-                    onOpenFacts = onOpenFacts,
-                    onListen = onListen,
-                    audioOf = audioOf,
-                )
+    // The sheet of a held row stands outside the safe area, over the whole screen, as every sheet does.
+    Box(modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier.fillMaxSize().background(QuranTheme.colors.background).safeDrawingPadding(),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            // Lines of text stay readable on wide screens when the content never grows past the reading column.
+            Crossfade(searching, Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize(), motionSpec(Motion.QUICK_MILLIS)) { open ->
+                if (open) {
+                    SearchView(
+                        typed = typed,
+                        onTyped = { typed = it },
+                        metadata = metadata,
+                        text = text,
+                        search = search,
+                        places = recentPlaces.filter { it.surah != continueFrom?.surah },
+                        onClearPlaces = onClearRecentPlaces,
+                        onOpen = onOpen,
+                        onClose = { searching = false },
+                        takeKeyboard = takeKeyboard,
+                        onKeyboardTaken = { takeKeyboard = false },
+                    )
+                } else {
+                    BrowseList(
+                        metadata = metadata,
+                        browseBy = browseBy,
+                        onBrowseBy = { browseBy = it },
+                        listState = listState,
+                        onSearch = {
+                            // Emptied on the way in and not on the way out, so the fading search keeps what it showed.
+                            typed = ""
+                            takeKeyboard = true
+                            searching = true
+                        },
+                        onOpen = onOpen,
+                        onBack = onBack,
+                        onHold = { held = it },
+                        playButtons = playButtons,
+                        onListen = onListen,
+                        audioOf = audioOf,
+                    )
+                }
             }
         }
+        PlaceSheet(held, metadata, audioOf, onOpen = onOpen, onListen = onListen, onOpenFacts = onOpenFacts, onClose = { held = null })
     }
 }
 

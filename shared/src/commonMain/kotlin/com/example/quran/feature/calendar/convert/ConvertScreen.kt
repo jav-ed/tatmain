@@ -1,11 +1,11 @@
 package com.example.quran.feature.calendar.convert
 
+import com.example.quran.core.design.components.cards.PageCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -15,12 +15,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.quran.core.calendar.DateLead
 import com.example.quran.core.calendar.count.HijriDate
 import com.example.quran.core.design.components.controls.HairlineDivider
@@ -28,7 +26,6 @@ import com.example.quran.core.design.components.controls.IconSymbolButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.Stepper
 import com.example.quran.core.design.components.controls.TextButton
-import com.example.quran.core.design.components.cards.DeepCardSurface
 import com.example.quran.core.design.components.fields.ValueField
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pickers.TabsSection
@@ -41,7 +38,7 @@ import com.example.quran.feature.calendar.CalendarControl
 
 /**
  * The converter (feature C2): a date of one calendar and the same day in the other, in the reader's count and with the reader's adjustment. The date is set with steppers for the day
- * and the month and a field for the year, so a date that does not exist cannot be made: the day follows the length of the month. The answer is the deep card of the page. A switch of
+ * and the month and a field for the year, so a date that does not exist cannot be made: the day follows the length of the month. The answer is the card of the page. A switch of
  * the "from" choice carries the same day over, so the reader can go there and back. Project_Manag/Docs/Calendar/screens.md.
  */
 @Composable
@@ -134,18 +131,18 @@ private fun DateRow(label: String, value: String, decreaseLabel: String, increas
     }
 }
 
-// The answer on the deep card of the page: the calendar it is in as the small gold label, the date in the serif of the app, and under it the count (or the weekday) and, when the
+// The answer on the card of the page: the calendar it is in as the small gold label, the date in the serif of the app, and under it the count (or the weekday) and, when the
 // date is not backed by two sources, the line that says so.
 @Composable
 private fun AnswerCard(answer: Conversion.Shown) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
-    DeepCardSurface(Modifier.fillMaxWidth().padding(top = Spacing.s).clip(RoundedCornerShape(20.dp))) {
-        Column(Modifier.fillMaxWidth().padding(Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            QuranText(answer.label, typography.label, color = colors.heroOrnament)
-            QuranText(answer.date, typography.entry.copy(fontSize = 30.sp, lineHeight = 36.sp), color = colors.onHero)
-            QuranText(answer.detail, typography.caption, color = colors.heroQuiet)
-            answer.note?.let { QuranText(it, typography.caption, color = colors.heroQuiet, modifier = Modifier.padding(top = Spacing.s)) }
+    PageCard(Modifier.fillMaxWidth().padding(top = Spacing.s)) {
+        Column(Modifier.fillMaxWidth().padding(vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            QuranText(answer.label, typography.label, color = colors.ornamentText)
+            QuranText(answer.date, typography.title)
+            QuranText(answer.detail, typography.caption, color = colors.textSecondary)
+            answer.note?.let { QuranText(it, typography.caption, color = colors.textSecondary, modifier = Modifier.padding(top = Spacing.s)) }
         }
     }
 }

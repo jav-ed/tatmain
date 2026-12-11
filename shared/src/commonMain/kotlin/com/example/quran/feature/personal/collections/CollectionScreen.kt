@@ -25,7 +25,6 @@ import com.example.quran.core.design.components.controls.RemoveWithConfirm
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.fields.WritingField
 import com.example.quran.core.design.components.rows.places.PassageRow
-import com.example.quran.core.design.components.rows.places.RowDivider
 import com.example.quran.core.design.components.rows.places.placeWords
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -92,7 +91,6 @@ fun CollectionScreen(
                 PassageRow(surah, passage, onClick = { onOpen(passage) }) {
                     IconSymbolButton(LucideIcons.X, "Remove ${placeWords(surah, passage)} from ${collection.name}", { onRemove(passage) })
                 }
-                RowDivider()
             }
         }
     }

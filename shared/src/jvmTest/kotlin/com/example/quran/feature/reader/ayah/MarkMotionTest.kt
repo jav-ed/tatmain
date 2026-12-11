@@ -43,7 +43,7 @@ class MarkMotionTest {
     private fun SkikoComposeUiTest.theme(reduceMotion: Boolean, content: @androidx.compose.runtime.Composable () -> Unit) {
         mainClock.autoAdvance = false
         setContent {
-            QuranTheme(AppTheme.Light.colors, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
+            QuranTheme(AppTheme.Light, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
                 CompositionLocalProvider(LocalSystemReducesMotion provides reduceMotion) { content() }
             }
         }

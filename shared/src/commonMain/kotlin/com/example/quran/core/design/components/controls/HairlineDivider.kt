@@ -1,9 +1,5 @@
 package com.example.quran.core.design.components.controls
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -16,7 +12,7 @@ import com.example.quran.core.design.theme.QuranTheme
  */
 @Composable
 fun HairlineDivider(modifier: Modifier = Modifier, color: Color = QuranTheme.colors.divider) {
-    Box(modifier.fillMaxWidth().height(HAIRLINE).background(color))
+    QuranTheme.parts.divider(modifier, color)
 }
 
 /** The thickness of a divider line, across or down. The divider color is translucent, so one dp of it stays quiet. */

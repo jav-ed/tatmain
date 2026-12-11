@@ -46,7 +46,7 @@ class TicksTest {
     }
 
     private fun androidx.compose.ui.test.SkikoComposeUiTest.showRemove(haptics: RecordingHaptics, onConfirm: () -> Unit) = setContent {
-        QuranTheme(AppTheme.Light.colors, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
+        QuranTheme(AppTheme.Light, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
             CompositionLocalProvider(LocalHapticFeedback provides haptics) { RemoveWithConfirm("Delete this thing", "Delete it?", onConfirm) }
         }
     }

@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.layout.sidewaysScrollFade
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
@@ -46,7 +47,7 @@ import kotlin.math.roundToInt
 /**
  * A few names side by side, the chosen one in the ink and underlined in gold, over a hairline: the quiet way to switch between the views of one list (the All surahs page's surah, juz, hizb,
  * page and ruku), where chips would be boxes on boxes. The words stand on the margin of the page like the text under them. The gold line glides to the chosen name at the pace of the app
- * (at once with less motion); where the names do not fit the width, as at a large text size, the row scrolls sideways. [selected] is null where nothing is chosen (the sleep timer of the player while
+ * (at once with less motion); where the names do not fit the width, as at a large text size, the row scrolls sideways and fades at the side that has more. [selected] is null where nothing is chosen (the sleep timer of the player while
  * it is off): no name is then underlined.
  */
 @Composable
@@ -86,7 +87,7 @@ fun UnderlineTabs(labels: List<String>, selected: Int?, onSelect: (Int) -> Unit,
         HairlineDivider(Modifier.align(Alignment.BottomStart))
         // The row is a scroll container only where the names do not fit (the maximum is unknown until the first layout, so it starts as one). A row that fits would otherwise say "scrollable" to a
         // screen reader and be the container that a test's scroll-to-this-name acts on, instead of the page that has to move.
-        Box(Modifier.fillMaxWidth().horizontalScroll(scroll, enabled = scroll.maxValue > 0)) {
+        Box(Modifier.fillMaxWidth().sidewaysScrollFade(scroll).horizontalScroll(scroll, enabled = scroll.maxValue > 0)) {
             // The first name is pulled back by its room, so its letters and not its room stand on the margin. The positions are the ones in this row, where the letters of a name begin at its start.
             Row(Modifier.offset(x = -TAB_PAD)) {
                 labels.forEachIndexed { index, label ->

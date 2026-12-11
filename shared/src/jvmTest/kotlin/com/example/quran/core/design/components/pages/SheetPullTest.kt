@@ -47,7 +47,7 @@ class SheetPullTest {
         opened = 0
         mainClock.autoAdvance = false
         setContent {
-            QuranTheme(AppTheme.Light.colors, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
+            QuranTheme(AppTheme.Light, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
                 CompositionLocalProvider(LocalSystemReducesMotion provides reduceMotion) {
                     Box(Modifier.fillMaxSize()) { SheetHost(visible = true, onDismiss = { dismissed++ }, onPullUp = if (liftable) "Open" to { opened++ } else null, content = content) }
                 }

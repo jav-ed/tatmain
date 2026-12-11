@@ -12,7 +12,7 @@ import kotlin.math.sqrt
 
 /**
  * A field of overlapping circles in thin lines of [color]: the six-fold lattice of classical geometry, every circle through the centers of its six neighbours. It is the
- * ornament of the deep card on the main menu, faint enough to be felt more than seen, and it is not the eight-pointed star, which the app uses in many places already.
+ * ornament of the seek lens's glass, faint enough to be felt more than seen, and it is not the eight-pointed star, which the app uses in many places already.
  * It fills the box it is given and draws nothing outside it.
  */
 @Composable

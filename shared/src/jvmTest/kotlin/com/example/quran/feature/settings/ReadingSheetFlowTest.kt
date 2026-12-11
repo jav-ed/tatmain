@@ -5,11 +5,13 @@ import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.example.quran.FlowTest
 import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.settings.ReaderLayout
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
+import kotlin.test.assertEquals
 import kotlin.test.Test
 
 /**
@@ -45,12 +47,14 @@ class ReadingSheetFlowTest : FlowTest() {
         runSheet(store) {
             onNodeWithText("Theme").performClick()
 
-            assertShown("Fixed")
-            assertShown("Follow the system")
+            assertShown("Always light")
+            assertShown("Follow the phone")
             assertShown("Background")
             assertMissing("Arabic size")
-            onNodeWithText("Night").performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.theme == AppTheme.Night }
+            onNodeWithText("Night").performScrollTo().performClick()
+            // The app follows the phone from the start, so a palette for a dark phone is its dark face, and the light face stays one of the same look.
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.darkTheme == AppTheme.Night }
+            assertEquals(AppTheme.Light, runBlocking { store.load() }.settings.lightTheme)
         }
     }
 

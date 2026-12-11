@@ -37,7 +37,7 @@ import okio.Path.Companion.toPath
  * error instead of quietly choosing something else. A setting added in a later version has to say here
  * how readers who saved before it get its value: the background and its movement, and following the system
  * with its two themes, the reciter, how the player plays (and how a range repeats), the marks, the digits, the line spacing, the reading aids, the Latin fonts and the translations shown under the chosen one (all added after the first release of this file) take their defaults when the file does
- * not have them yet, and nothing else does.
+ * not have them yet (a file without following does not follow and holds Light and Dark), and nothing else does. A file still on the default before Ink moves to Ink once.
  *
  * One file must have one store in the whole process, so the platform apps create it once.
  */
@@ -86,6 +86,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             saved[EXTRA_TRANSLATION_IDS] = settings.extraTranslationIds.joinToString("\n")
             saved[BACKGROUND] = settings.background.name
             saved[ANIMATE_BACKGROUND] = settings.animateBackground
+            saved[PLAY_ON_SURAH_ROWS] = settings.playOnSurahRows
             saved[RECITER] = settings.reciterId
             saved[AFTER_SURAH] = settings.afterSurah.name
             saved[REPEAT_EACH] = settings.repeatEach.name
@@ -101,6 +102,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             saved[TOUCH_FEEDBACK] = settings.touchFeedback
             saved[PLAYER_SCENE] = settings.playerScene
             saved[CELEBRATION] = settings.celebration
+            saved[INK_IS_DEFAULT] = true
         }
     }
 
@@ -136,7 +138,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         if (present == 0) return ReadingSettings()
         check(present == SETTING_KEYS.size) { "The saved reading settings are incomplete ($present of ${SETTING_KEYS.size} values)" }
 
-        return ReadingSettings(
+        val read = ReadingSettings(
             layout = ReaderLayout.valueOf(saved[LAYOUT]!!),
             // A style taken out of the choice (King Fahd Indo-Pak, 2026-12-03) is read as the one that replaces it.
             arabicFont = ArabicFont.valueOf(saved[ARABIC_FONT]!!).stillChosen,
@@ -150,12 +152,14 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             // The migration for files saved before several translations could be shown, see the class comment.
             extraTranslationIds = saved[EXTRA_TRANSLATION_IDS]?.lines()?.filter { it.isNotBlank() } ?: ReadingSettings().extraTranslationIds,
             // The migration for files saved before following the system existed, see the class comment.
-            followSystem = saved[FOLLOW_SYSTEM] ?: ReadingSettings().followSystem,
-            lightTheme = saved[LIGHT_THEME]?.let(AppTheme::valueOf) ?: ReadingSettings().lightTheme,
-            darkTheme = saved[DARK_THEME]?.let(AppTheme::valueOf) ?: ReadingSettings().darkTheme,
+            // Such a file carried one theme and did not follow; Light and Dark were the two of that time.
+            followSystem = saved[FOLLOW_SYSTEM] ?: false,
+            lightTheme = saved[LIGHT_THEME]?.let(AppTheme::valueOf) ?: AppTheme.Light,
+            darkTheme = saved[DARK_THEME]?.let(AppTheme::valueOf) ?: AppTheme.Dark,
             // The migration for files saved before backgrounds existed, see the class comment.
             background = saved[BACKGROUND]?.let(ReaderBackground::valueOf) ?: ReadingSettings().background,
             animateBackground = saved[ANIMATE_BACKGROUND] ?: ReadingSettings().animateBackground,
+            playOnSurahRows = saved[PLAY_ON_SURAH_ROWS] ?: ReadingSettings().playOnSurahRows,
             // The migration for files saved before audio existed, see the class comment.
             reciterId = saved[RECITER]?.let(Reciters::currentId) ?: ReadingSettings().reciterId,
             // The migration for files saved before the player had a mode, see the class comment.
@@ -179,6 +183,12 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             // The migration for files saved before the celebration existed: it is off.
             celebration = saved[CELEBRATION] ?: ReadingSettings().celebration,
         )
+        // Ink became the default (owner, 2026-12-11): a file still on the default before it takes Ink once. The mark is written with every save, so a reader who picks Light afterwards keeps it.
+        // A reader who had picked Light on purpose looks the same and moves too.
+        val onOldDefault = saved[INK_IS_DEFAULT] != true && !read.followSystem && read.theme == AppTheme.Light && read.lightTheme == AppTheme.Light && read.darkTheme == AppTheme.Dark
+        if (!onOldDefault) return read
+        val now = ReadingSettings()
+        return read.copy(theme = now.theme, followSystem = now.followSystem, lightTheme = now.lightTheme, darkTheme = now.darkTheme)
     }
 
     // Saved places that older versions kept here, stored as "surah:ayah" or "surah:first-last" words in a set. None is the normal state.
@@ -214,6 +224,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         val DARK_THEME = stringPreferencesKey("dark_theme")
         val BACKGROUND = stringPreferencesKey("background")
         val ANIMATE_BACKGROUND = booleanPreferencesKey("animate_background")
+        val PLAY_ON_SURAH_ROWS = booleanPreferencesKey("play_on_surah_rows")
         val RECITER = stringPreferencesKey("reciter")
         val AFTER_SURAH = stringPreferencesKey("after_surah")
         val REPEAT_EACH = stringPreferencesKey("repeat_each")
@@ -228,6 +239,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         val TOUCH_FEEDBACK = booleanPreferencesKey("touch_feedback")
         val PLAYER_SCENE = booleanPreferencesKey("player_scene")
         val CELEBRATION = booleanPreferencesKey("celebration")
+        val INK_IS_DEFAULT = booleanPreferencesKey("ink_is_default")
         val FAVORITES = stringSetPreferencesKey("favorites")
         val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
         val WELCOMED = booleanPreferencesKey("welcomed")

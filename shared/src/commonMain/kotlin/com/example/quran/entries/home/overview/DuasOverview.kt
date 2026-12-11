@@ -19,7 +19,7 @@ import com.example.quran.feature.dua.emblemOfTopic
 import com.example.quran.feature.home.HomeWords
 
 /**
- * The duas over the home, for a reader who put them on a slide: today's dua on the deep card of the first page and the nine topics as a square of medallions with their names, a way into each
+ * The duas over the home, for a reader who put them on a slide: today's dua on the card of the first page and the nine topics as a square of medallions with their names, a way into each
  * topic's list. The button in the head leads to the whole section. It is the first page cut down to a glance (Project_Manag/Docs/Dua/Redesign/pages.md): one thing to read and nine ways in. Our own
  * words only (the names of the topics, the place of a dua), no text of the Quran. [epochDay] picks today's dua, the same dua as on the first page.
  */

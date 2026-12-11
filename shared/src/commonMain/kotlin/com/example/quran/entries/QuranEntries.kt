@@ -56,6 +56,7 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                 // The play buttons of the rows: what plays shows on its row, see ListenFromLists.kt.
                 onListen = { browseBy, index -> listenFromList(player, playerState, state.settings.reciter, state.metadata, browseBy, index) },
                 audioOf = { browseBy, index -> rowAudio(playerState, browseBy, index) },
+                playButtons = state.settings.playOnSurahRows,
             )
         }
     }

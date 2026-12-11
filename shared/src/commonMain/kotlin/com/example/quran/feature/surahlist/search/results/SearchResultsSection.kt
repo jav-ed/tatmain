@@ -1,24 +1,22 @@
 package com.example.quran.feature.surahlist.search.results
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.rows.places.PlaceRow
-import com.example.quran.core.design.components.rows.places.RowDivider
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.loading.LoadingBanner
+import com.example.quran.core.design.components.loading.LoadingLine
 import com.example.quran.core.design.components.loading.QuranTextComing
 import com.example.quran.core.design.components.rows.places.SurahRow
 import com.example.quran.core.model.QuranMetadata
@@ -30,8 +28,6 @@ import com.example.quran.feature.surahlist.search.match.isTranslationQuery
 
 /** How many ayat of a text search are listed. The count of all of them is told, and one more word narrows it down. */
 const val SEARCH_RESULT_LIMIT = 50
-
-private const val MATCH_FILL_ALPHA = 0.30f
 
 /**
  * Everything the home list shows while something is typed: the places it can mean, then the ayat of the installed
@@ -57,7 +53,6 @@ fun LazyListScope.typedResults(
                 surah = target.surah,
                 onClick = { onOpen(target.surah.number, target.ayah) },
                 detail = "${target.surah.englishName}\nAyah ${target.ayah} of ${target.surah.ayahCount}",
-                note = null,
             )
         } else {
             // A page or a juz is shown as the browse lists show it: where it begins.
@@ -69,38 +64,52 @@ fun LazyListScope.typedResults(
                 onClick = { onOpen(target.surah.number, target.ayah) },
             )
         }
-        RowDivider()
     }
     if (textComing && isTranslationQuery(typed)) {
         item(key = "coming") { QuranTextComing() }
         return
     }
     if (arabicFound != null) arabicHits(arabicFound, metadata, onOpen)
-    if (found != null && found.total > 0) {
-        item(key = "found-count") {
-            val shown = found.hits.size
-            val note = if (found.total > shown) "Showing the first $shown of ${found.total} matches. Add a word to narrow it down." else "${found.total} matches in installed translations"
-            Note(note, Modifier.padding(top = Spacing.m))
-        }
-        items(found.hits, key = { "hit:${it.source.id}:${it.ref.surah}:${it.ref.ayah}" }) { hit ->
-            SearchHitRow(hit, metadata.surah(hit.ref.surah).transliteratedName, onClick = { onOpenTranslation(hit) })
-            RowDivider()
-        }
-    }
-    // Existing loading treatment also covers a translation query while Arabic hits are already available.
+    if (found != null && found.total > 0) translationHits(typed, source, found, metadata, onOpenTranslation)
+    // The wait is one quiet line, also while Arabic hits are already listed.
     if (isTranslationQuery(typed) && source is SearchSource.Ready && found == null) {
-        item(key = "loading") { LoadingBanner("Looking in installed translations", Modifier.padding(horizontal = Spacing.pageSide, vertical = Spacing.l)) }
+        item(key = "loading") { LoadingLine("Looking in installed translations", Modifier.padding(horizontal = Spacing.pageSide, vertical = Spacing.m)) }
     } else if (targets.isEmpty() && (found == null || found.total == 0) && (arabicFound == null || arabicFound.results.total == 0)) {
-        item(key = "nothing") { Note(nothingFoundText(typed, source, arabic = arabicFound != null)) }
+        item(key = "nothing") { NothingFound(typed, nothingFoundAdvice(typed, source, arabic = arabicFound != null)) }
     }
 }
 
-// What to tell the reader when there is nothing to list, including why the text could not be searched.
-private fun nothingFoundText(typed: String, source: SearchSource, arabic: Boolean): String = when {
-    arabic && source is SearchSource.NoneInstalled -> "Nothing found in the Arabic text. Try fewer letters or another word."
-    !isTranslationQuery(typed) -> "Nothing found. Try a surah number, a place like 2:34, a page like p50 or a juz like j5."
-    source is SearchSource.NoneInstalled -> "Nothing found. Install a translation in Downloads to search its words."
-    else -> "Nothing found. Try another word, or a place like 2:34."
+// The translation results by surah, each under its heading. With one translation installed it is named once, in the count line, and a result is only its number; with several each says which it is from.
+private fun LazyListScope.translationHits(typed: String, source: SearchSource, found: TranslationResults, metadata: QuranMetadata, onOpen: (TranslationHit) -> Unit) {
+    val complete = found.total == found.hits.size
+    val single = (source as? SearchSource.Ready)?.choices?.size == 1
+    item(key = "found-count") {
+        val place = if (single) "in ${found.hits.first().source.name}" else "in installed translations"
+        val matches = if (single) "ayat" else "matches"
+        val note = if (!complete) "Showing the first ${found.hits.size} of ${found.total} $matches $place. Add a word to narrow it down." else "${found.total} $matches $place"
+        Note(note, Modifier.padding(top = Spacing.m))
+    }
+    for ((surah, hits) in found.hits.groupBy { it.ref.surah }) {
+        item(key = "surah:$surah") { SurahHeading(metadata.surah(surah).transliteratedName, count = hits.size.takeIf { complete }) }
+        items(hits, key = { "hit:${it.source.id}:${it.ref.surah}:${it.ref.ayah}" }) { hit -> SearchHitRow(hit, namesSource = !single, onClick = { onOpen(hit) }) }
+    }
+}
+
+// What to try when there is nothing to list, including why the text could not be searched.
+private fun nothingFoundAdvice(typed: String, source: SearchSource, arabic: Boolean): String = when {
+    arabic && source is SearchSource.NoneInstalled -> "Try fewer letters or another word."
+    !isTranslationQuery(typed) -> "Try a surah number, a place like 2:34, a page like p50 or a juz like j5."
+    source is SearchSource.NoneInstalled -> "Install a translation in Downloads to search its words."
+    else -> "Try another word, or a place like 2:34."
+}
+
+// Said as the page says a thing: what was looked for, in the voice of the app, and under it what to try.
+@Composable
+private fun NothingFound(typed: String, advice: String) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.pageSide, vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        QuranText("Nothing for “$typed”", QuranTheme.typography.entry, Modifier.semantics { heading() })
+        QuranText(advice, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
+    }
 }
 
 @Composable
@@ -108,25 +117,18 @@ private fun Note(text: String, modifier: Modifier = Modifier) {
     QuranText(text, QuranTheme.typography.caption, modifier.fillMaxWidth().padding(horizontal = Spacing.pageSide, vertical = Spacing.s), color = QuranTheme.colors.textSecondary)
 }
 
-/** One found ayah: where it is, then its translation with the typed words marked. */
+/** One found ayah: its number (and its translation's name where several are searched), then the translation with the typed words marked. */
 @Composable
-private fun SearchHitRow(hit: TranslationHit, surahName: String, onClick: () -> Unit) {
+private fun SearchHitRow(hit: TranslationHit, namesSource: Boolean, onClick: () -> Unit) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
-    val marked = remember(hit, colors.ornament) {
-        buildAnnotatedString {
-            append(hit.text)
-            for (range in hit.ranges) {
-                addStyle(SpanStyle(background = colors.ornament.copy(alpha = MATCH_FILL_ALPHA), fontWeight = FontWeight.SemiBold), range.first, range.last + 1)
-            }
-        }
-    }
     Column(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = Spacing.pageSide, vertical = Spacing.m),
-        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Spacing.xs),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        val sourceName = listOf(hit.source.language, hit.source.name, hit.source.translator).distinct().joinToString(" · ")
-        QuranText("$surahName ${hit.ref.surah}:${hit.ref.ayah} · $sourceName", typography.caption, color = colors.ornamentText)
-        QuranText(text = marked, style = typography.translation.copy(textDirection = TextDirection.Content))
+        val place = "${hit.ref.surah}:${hit.ref.ayah}"
+        // The translation is named by its own short name: the language shows in the text itself, and the translator's full name stands in the credits.
+        QuranText(if (namesSource) "$place · ${hit.source.name}" else place, typography.caption, color = colors.ornamentText)
+        MatchedText(hit.text, hit.ranges, typography.translation.copy(textDirection = TextDirection.Content))
     }
 }

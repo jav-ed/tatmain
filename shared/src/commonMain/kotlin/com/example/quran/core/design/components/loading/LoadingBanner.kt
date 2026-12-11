@@ -5,6 +5,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -19,6 +21,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
@@ -37,6 +40,8 @@ val LocalBismillah = staticCompositionLocalOf<String?> { null }
 /**
  * The one way the app shows that it waits (owner, 2026-10-10): the Bismillah, a soft light that crosses it, the words of what is happening
  * under it and, when the work has a size, a thin line that fills. Nothing else in the app is a spinner or a bare "Loading".
+ *
+ * A short wait inside a list has the same thing as one quiet line, [LoadingLine].
  *
  * [message] is our own words in the natural voice, a live region so a screen reader announces each change. [progress] is null when the
  * work has no size. With less motion asked for (`LocalSystemReducesMotion`) the light does not move and the line takes its length at once.
@@ -66,6 +71,21 @@ fun LoadingBanner(message: String, modifier: Modifier = Modifier, detail: String
                 Box(Modifier.fillMaxWidth(filled).height(3.dp).background(colors.accent))
             }
         }
+    }
+}
+
+/**
+ * [LoadingBanner] as one quiet line, for a short wait inside a list where the full banner would push everything else down (the search looking through the translations): "Bismillah" in the gold, crossed by
+ * the same light, then what is happening. The line still opens with the Bismillah, as every wait does (owner, 2026-10-10), and wraps at large text.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LoadingLine(message: String, modifier: Modifier = Modifier) {
+    val colors = QuranTheme.colors
+    val typography = QuranTheme.typography
+    FlowRow(modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        QuranText("Bismillah", typography.caption.copy(fontWeight = FontWeight.SemiBold), Modifier.loadingLight(), color = colors.ornamentText)
+        QuranText(message, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
     }
 }
 

@@ -31,8 +31,8 @@ class InstallWordsTest {
 
     @Test
     fun theAskSaysTheSizeFirstAndWhereItComesFrom() {
-        assertEquals("900 KB in total from Tanzil (tanzil.net). Delivered from files.test.", pack.askWords())
-        assertEquals("2.5 MB in total from Tanzil (tanzil.net). Delivered from files.test.", testPack("a.txt" to ByteArray(2_536_347)).askWords())
+        assertEquals("From Tanzil (tanzil.net). Delivered from files.test.", pack.askWords())
+        assertEquals("From Tanzil (tanzil.net). Delivered from files.test.", testPack("a.txt" to ByteArray(2_536_347)).askWords())
     }
 
     @Test

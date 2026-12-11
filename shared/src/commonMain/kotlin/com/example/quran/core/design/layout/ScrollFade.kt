@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -44,4 +45,38 @@ fun Modifier.scrollFade(state: ScrollState, length: Dp = SCROLL_FADE_LENGTH): Mo
         }
     }
 
+/**
+ * [scrollFade] for a row that scrolls sideways (names that no longer fit at large text): the side with more beyond it fades, so a name the edge cuts reads as "scroll on". Mirrored with the layout,
+ * where the row begins on the right. Put it before `horizontalScroll` in the chain.
+ */
+fun Modifier.sidewaysScrollFade(state: ScrollState, length: Dp = SIDEWAYS_FADE_LENGTH): Modifier = this
+    .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+    .drawWithContent {
+        drawContent()
+        val fade = length.toPx()
+        val scrolledPast = (state.value / fade).coerceIn(0f, 1f)
+        val ahead = ((state.maxValue - state.value) / fade).coerceIn(0f, 1f)
+        val rtl = layoutDirection == LayoutDirection.Rtl
+        val left = if (rtl) ahead else scrolledPast
+        val right = if (rtl) scrolledPast else ahead
+        if (left > 0f) {
+            drawRect(
+                brush = Brush.horizontalGradient(0f to Color.Black.copy(alpha = 1f - left), 1f to Color.Black, startX = 0f, endX = fade),
+                size = Size(fade, size.height),
+                blendMode = BlendMode.DstIn,
+            )
+        }
+        if (right > 0f) {
+            drawRect(
+                brush = Brush.horizontalGradient(0f to Color.Black, 1f to Color.Black.copy(alpha = 1f - right), startX = size.width - fade, endX = size.width),
+                topLeft = Offset(size.width - fade, 0f),
+                size = Size(fade, size.height),
+                blendMode = BlendMode.DstIn,
+            )
+        }
+    }
+
 private val SCROLL_FADE_LENGTH = 24.dp
+
+// Longer than the upright fade: a word cut sideways needs more of it faded to read as running on.
+private val SIDEWAYS_FADE_LENGTH = 40.dp

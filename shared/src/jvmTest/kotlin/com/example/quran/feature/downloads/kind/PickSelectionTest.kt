@@ -52,7 +52,7 @@ class PickSelectionTest {
         val packs = listOf(pack("a", 100), pack("b", 120), pack("c", 80, DataProvider.Commons))
 
         assertEquals(
-            "3 translations, 300 B in total from Tanzil (tanzil.net) and Wikimedia Commons (commons.wikimedia.org). Delivered from files.test.",
+            "3 translations from Tanzil (tanzil.net) and Wikimedia Commons (commons.wikimedia.org). Delivered from files.test.",
             packs.askWords(),
         )
     }

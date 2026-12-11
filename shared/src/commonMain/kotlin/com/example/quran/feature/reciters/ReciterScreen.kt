@@ -26,6 +26,7 @@ import com.example.quran.core.design.components.loading.MarkKind
 import com.example.quran.core.design.components.downloads.TickWhenAPackArrives
 import com.example.quran.core.design.components.downloads.fraction
 import com.example.quran.core.design.components.downloads.mark
+import com.example.quran.core.design.components.downloads.isOffline
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.rows.PackRow
 import com.example.quran.core.design.components.rows.MenuRow
@@ -42,7 +43,7 @@ import com.example.quran.core.model.QuranMetadata
 import com.example.quran.feature.reciters.sample.rememberReciterSamples
 
 /**
- * The page of one reciter: the voice on the deep card at the top (its face, its name, what the recording is, a hearing of the voice and the choice of it), whose recording it is, and the
+ * The page of one reciter: the voice on the card at the top (its face, its name, what the recording is, a hearing of the voice and the choice of it), whose recording it is, and the
  * recitation surah by surah with the whole of it in one go. The surahs are the packs of the downloads, so the page says nothing the sheet of a pack does not say as well.
  */
 @Composable
@@ -108,7 +109,7 @@ fun ReciterScreen(
         }
         if (center != null) {
             PackSheetLayer(center, openId, onClose = { openId = null }, onUse = { onChoose() })
-            WholeSheetLayer(asking, packs.filter { states[it.id] != PackState.Ready }, onClose = { asking = false }, onGet = { asking = false; packs.forEach { center.get(it.id) } })
+            WholeSheetLayer(asking, packs.filter { states[it.id] != PackState.Ready }, center.isOffline(), onClose = { asking = false }, onGet = { asking = false; packs.forEach { center.get(it.id) } })
         }
     }
 }

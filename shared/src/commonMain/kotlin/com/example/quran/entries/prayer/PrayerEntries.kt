@@ -29,12 +29,19 @@ import com.example.quran.feature.prayer.month.PrayerMonthScreen
 import com.example.quran.feature.prayer.place.PrayerPlaceScreen
 import com.example.quran.feature.prayer.settings.PrayerSettingsScreen
 import com.example.quran.feature.prayer.times.PrayerTimesScreen
+import com.example.quran.core.design.scene.window.SceneView
+import com.example.quran.core.scene.FINISHED_LOOKS
+import com.example.quran.entries.home.rememberHomeMoment
 
 /** The prayer times and the calendar with the pages of their choices. */
 internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<ScreenWiring>) {
     entry<PrayerTimesPage> {
         with(wiring.value) {
-            PrayerTimesScreen(prayer, onOpenSettings = { open(PrayerSettingsPage) }, onOpenPlace = { open(PrayerSettingsPage); open(PrayerPlacePage) }, onOpenMethod = { open(PrayerSettingsPage); open(PrayerMethodPage) }, onOpenCalendar = { open(CalendarPage) }, onOpenMonth = { open(PrayerMonthPage) }, onOpenCall = { open(PrayerCallPage) }, onBack = { back() })
+            // The window is the home's own picture at this hour; a picture of the theme's paper has no sky, and the calm dunes stand in then.
+            val moment = rememberHomeMoment(prayer, calendar)
+            val window = SceneView.of(home.settings.scene, moment.sky)
+                ?: checkNotNull(SceneView.of(FINISHED_LOOKS.first().scene, moment.sky)) { "The calm dunes have a sky, so a window can always be drawn on them" }
+            PrayerTimesScreen(prayer, window, onOpenSettings = { open(PrayerSettingsPage) }, onOpenPlace = { open(PrayerSettingsPage); open(PrayerPlacePage) }, onOpenMethod = { open(PrayerSettingsPage); open(PrayerMethodPage) }, onOpenCalendar = { open(CalendarPage) }, onOpenMonth = { open(PrayerMonthPage) }, onOpenCall = { open(PrayerCallPage) }, onBack = { back() })
         }
     }
     entry<PrayerSettingsPage> {

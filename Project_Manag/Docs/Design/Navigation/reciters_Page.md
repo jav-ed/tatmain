@@ -15,7 +15,7 @@ The list and the page in three versions each, light and Night, with the real pal
 | Page B. Compact | The face beside the name, the hearing under it, the button, the facts as two paragraphs | The surahs begin on the first screen. Still a plain block. |
 | Page C. Deep hero | The voice on the deep card of its page, with the hearing and the choice inside it | The page is about this voice, so it is the one deep thing of the page. The hearing and "Use this reciter" are in the same place as on the list's card. **Chosen**, with the facts of B under it. |
 
-**Direction: C for both, with the rows of B.** The rules that came out of it: **a person or a thing that is the subject of a page stands on its deep card** (the voice of now on the list, the voice of a page on its page); **the play ring of a row is the quiet ring of the All surahs page everywhere**; **a line that is the same on every row is said once, on the page of the thing, not down the list.**
+**Direction: C for both, with the rows of B.** The rules that came out of it: **a person or a thing that is the subject of a page stands on its card** (the voice of now on the list, the voice of a page on its page); **the play ring of a row is the quiet ring of the All surahs page everywhere**; **a line that is the same on every row is said once, on the page of the thing, not down the list.**
 
 ## Gotchas
 

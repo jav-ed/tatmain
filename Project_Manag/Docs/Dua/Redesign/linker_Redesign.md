@@ -6,7 +6,7 @@ The pages of Z-D2 are honest rows of text on paper. They say nothing of what the
 
 **The chosen mix**
 
-- **The first page:** a search of the names, "Today's dua" on the deep card, and nine tiles, each with an emblem drawn by us. With a large text size the tiles become rows.
+- **The first page:** a search of the names, "Today's dua" on the page's card, and nine tiles, each with an emblem drawn by us. With a large text size the tiles become rows.
 - **A topic:** a header with its emblem and size, rows with a second line that says how long each dua is, a search above eight duas, and the emblem resting where a short list ends.
 - **One dua:** one card for each passage with its own actions (listen, share, open in the reader), a position pill with a sheet to jump when there are more than three passages, the title moving into the bar as the page scrolls, "Next dua" at the foot, and a heart to save. The same page for one passage and for twenty-two.
 - **The home slide:** compact: today's dua and a strip of the nine emblems.

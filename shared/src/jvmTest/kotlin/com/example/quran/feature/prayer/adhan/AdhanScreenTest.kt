@@ -34,7 +34,7 @@ class AdhanScreenTest {
     private fun SkikoComposeUiTest.show(calling: Boolean, shown: AdhanShown?, showMeaning: Boolean = false) {
         stops = 0
         setContent {
-            QuranTheme(AppTheme.Light.colors, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
+            QuranTheme(AppTheme.Light, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
                 // The light of the call moves; a still screen keeps the test free of a clock that never rests.
                 CompositionLocalProvider(LocalSystemReducesMotion provides true) {
                     Box(Modifier.fillMaxSize()) {

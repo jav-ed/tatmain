@@ -141,7 +141,7 @@ fun ProgressRosette(mood: RosetteMood, fraction: Float, modifier: Modifier = Mod
         if (fill.value > 0f) {
             drawPath(rosette, colors.accent.copy(alpha = fill.value))
         }
-        // The finished seal: a fine keyline of the ornament gold inlaid near the edge (gold lines on the deep green, as on the deep cards), drawn once round after the fill, as a line is cut into a tile. The six circles the rosette is made of
+        // The finished seal: a fine keyline of the ornament gold inlaid near the edge (gold lines on the deep color), drawn once round after the fill, as a line is cut into a tile. The six circles the rosette is made of
         // were tried here first and read as the "seed of life" figure of esoteric geometry, a symbol we keep away from as we keep away from the single eye (design review of the install sheet, 2026-12-02).
         if (keyline.value > 0f) {
             val inlay = rosettePath(center, radius * KEYLINE_SHARE)

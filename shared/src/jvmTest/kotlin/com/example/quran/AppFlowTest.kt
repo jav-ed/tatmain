@@ -97,10 +97,11 @@ class AppFlowTest : FlowTest() {
         runApp(store) {
             openSettingsFromAllSurahs()
             onNodeWithText("All the reading choices on one page").performScrollTo().performClick()
+            // A new install follows the phone, so Night is the pick for a dark phone and Light stands beside it.
             onNodeWithText("Night").performScrollTo().performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.theme == AppTheme.Night }
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.darkTheme == AppTheme.Night }
         }
-        assertEquals(AppTheme.Night, runBlocking { store.load() }.settings.theme)
+        assertEquals(AppTheme.Light, runBlocking { store.load() }.settings.lightTheme)
     }
 
     @Test
@@ -195,9 +196,10 @@ class AppFlowTest : FlowTest() {
     fun aTypedWordFindsAyahsInTheInstalledTranslations() {
         runApp(newStore()) {
             searchSurahs("iblees")
-            // A word of the translations, not a place: each hit is listed with its reference and the translation it comes from, Al-Baqara 2:34 among them.
-            assertShown("Al-Baqara 2:34", substring = true)
-            assertMissing("Nothing found. Try another word, or a place like 2:34.")
+            // A word of the translations, not a place: each hit stands under its surah with its number, 2:34 under Al-Baqara among them.
+            assertShown("Al-Baqara")
+            assertShown("2:34", substring = true)
+            assertMissing("Nothing for “iblees”")
         }
     }
 
@@ -208,7 +210,7 @@ class AppFlowTest : FlowTest() {
         runBlocking { store.saveSettings(ReadingSettings(translationId = null)) }
         runApp(store) {
             searchSurahs("iblees")
-            assertShown("Al-Baqara 2:34", substring = true)
+            assertShown("2:34", substring = true)
         }
     }
 

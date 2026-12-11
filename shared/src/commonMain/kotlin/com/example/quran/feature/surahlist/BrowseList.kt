@@ -16,7 +16,6 @@ import com.example.quran.core.design.components.fields.SearchDoor
 import com.example.quran.core.design.components.pages.PageHeader
 import com.example.quran.core.design.components.rows.places.PlaceRow
 import com.example.quran.core.design.components.rows.places.RowAudio
-import com.example.quran.core.design.components.rows.places.RowDivider
 import com.example.quran.core.design.components.rows.places.SurahRow
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.model.PageNames
@@ -35,7 +34,10 @@ internal fun BrowseList(
     onSearch: () -> Unit,
     onOpen: (surah: Int, ayah: Int) -> Unit,
     onBack: () -> Unit,
-    onOpenFacts: (surah: Int) -> Unit,
+    /** A held row, which asks what to do with it ([PlaceSheet]). */
+    onHold: (HeldPlace) -> Unit,
+    /** Whether every row carries a play glyph (the reader's setting); the bars of the playing row show either way. */
+    playButtons: Boolean,
     onListen: (BrowseBy, index: Int) -> Unit,
     audioOf: (BrowseBy, index: Int) -> RowAudio,
 ) {
@@ -55,12 +57,11 @@ internal fun BrowseList(
                         SurahRow(
                             surah = surah,
                             onClick = { onOpen(surah.number, 1) },
-                            onLongClick = { onOpenFacts(surah.number) },
-                            longClickLabel = "Facts about this surah",
-                            onListen = { onListen(BrowseBy.Surah, surah.number - 1) },
+                            onLongClick = { onHold(HeldPlace(BrowseBy.Surah, surah.number - 1)) },
+                            longClickLabel = HOLD_LABEL,
+                            onListen = { onListen(BrowseBy.Surah, surah.number - 1) }.takeIf { playButtons },
                             audio = audioOf(BrowseBy.Surah, surah.number - 1),
                         )
-                        RowDivider()
                     }
                 } else {
                     itemsIndexed(browseBy.starts(metadata), key = { index, _ -> "${browseBy.name}:$index" }) { index, start ->
@@ -70,10 +71,11 @@ internal fun BrowseList(
                             detail = browseBy.detail(metadata, index),
                             arabicName = metadata.surah(start.surah).arabicName,
                             onClick = { onOpen(start.surah, start.ayah) },
-                            onListen = { onListen(browseBy, index) },
+                            onLongClick = { onHold(HeldPlace(browseBy, index)) },
+                            longClickLabel = HOLD_LABEL,
+                            onListen = { onListen(browseBy, index) }.takeIf { playButtons },
                             audio = audioOf(browseBy, index),
                         )
-                        RowDivider()
                     }
                 }
             }
@@ -84,6 +86,9 @@ internal fun BrowseList(
 }
 
 private const val LEADING_ITEMS = 2
+
+// What a screen reader says holding a row does.
+private const val HOLD_LABEL = "Open or play"
 
 private fun placeLabel(browseBy: BrowseBy, metadata: QuranMetadata, index: Int): String {
     val position = minOf(index, browseBy.starts(metadata).size - 1)

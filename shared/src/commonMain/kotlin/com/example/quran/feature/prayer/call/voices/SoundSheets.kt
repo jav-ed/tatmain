@@ -15,6 +15,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.downloads.PackSheetLayer
 import com.example.quran.core.design.components.downloads.PickSheetLayer
+import com.example.quran.core.design.components.downloads.isOffline
 import com.example.quran.core.design.components.pages.SheetHost
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
@@ -109,7 +110,7 @@ fun BoxScope.SoundSheetLayers(call: CallControl, sheets: SoundSheets) {
     // The ask for the voices that are missing is the one every list of downloads shows: the count, the size, where they come from and under which terms, before anything starts.
     val missing = voices?.let { voicesToGet(it, states, removing?.ids.orEmpty()) }.orEmpty().map { it.pack }
     PickSheetLayer(
-        sheets.asking && missing.isNotEmpty(), missing, onClose = sheets::stopAsking,
+        sheets.asking && missing.isNotEmpty(), missing, center.isOffline(), onClose = sheets::stopAsking,
         onGet = { missing.forEach { center.get(it.id) }; sheets.stopAsking() },
         heading = { "${it.size} voices" },
         getWords = { "Get ${it.size}" },

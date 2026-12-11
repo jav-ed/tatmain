@@ -1,29 +1,23 @@
 package com.example.quran.feature.settings
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.TextButton
-import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.theme.ThemePalette
-import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.components.pages.PageScaffold
-import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.rows.RowGroup
-import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.components.rows.SettingRow
+import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 
@@ -59,52 +53,61 @@ fun SettingsScreen(
     onBack: () -> Unit,
     /** The mark or picture of the chosen reciter, drawn by the reciters feature and handed in, as features do not import each other. */
     reciterPreview: @Composable () -> Unit,
+    /** Writes a choice made on this page itself, a switch. */
+    onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
 ) {
     PageScaffold(title = "Settings", onBack = onBack) {
         // The home is the first page of the app, so its choices come first; the calendar that comes first is a choice the reader looks for here, not only on the calendar page.
         RowGroup("Home and dates") {
-            row { MenuRow("Home", homeSummary, links.openHome, icon = LucideIcons.House) }
-            row { MenuRow("Calendar", calendarSummary, links.openCalendar, icon = LucideIcons.CalendarDays) }
+            row { SettingRow("Home", links.openHome, value = homeSummary) }
+            row { SettingRow("Calendar", links.openCalendar, value = calendarSummary) }
         }
         SettingsGroups.forEach { group ->
             RowGroup(group.title) {
                 group.topics.forEach { topic ->
-                    row { MenuRow(topic.title, topic.summary(settings, translations), { links.openTopic(topic) }, icon = topic.icon(), preview = topic.preview(settings, reciterPreview)) }
+                    row { SettingRow(topic.title, { links.openTopic(topic) }, value = topic.summary(settings, translations), preview = topic.preview(settings, reciterPreview)) }
+                    // The list of surahs stays a table of contents; a reader who wants to play from it with one tap turns the glyph on. It stands with the reciter, whose voice it plays.
+                    if (topic == SettingsTopic.Reciter) row {
+                        SwitchRow("Play button on surah rows", settings.playOnSurahRows, { on -> onChange { it.copy(playOnSurahRows = on) } }, description = "When this is off, hold a surah to play it.")
+                    }
                     if (topic == group.callAfter) links.openCall?.let { openCall ->
                         val summary = checkNotNull(callSummary) { "The settings page was given the way to the call to prayer but not the line that says what it holds" }
-                        row { MenuRow("Call to prayer", summary, openCall, icon = LucideIcons.Bell) }
+                        row { SettingRow("Call to prayer", openCall, value = summary) }
                     }
                 }
             }
         }
         TextButton("All the reading choices on one page", links.openAllReading, atStart = true)
         RowGroup("On this phone") {
-            links.openDownloads?.let { openDownloads -> row { MenuRow("Downloads", "Translations and recitations you got", openDownloads, icon = LucideIcons.Download) } }
-            row { MenuRow("Back up and restore", "Keep what you saved and wrote, or bring it back", links.openBackup, icon = LucideIcons.Archive) }
+            links.openDownloads?.let { openDownloads -> row { SettingRow("Downloads", openDownloads, note = "Translations and recitations you got") } }
+            row { SettingRow("Back up and restore", links.openBackup, note = "Keep what you saved and wrote, or bring it back") }
         }
         RowGroup("About") {
-            row { MenuRow("Sources and credits", "Where everything in the app comes from", links.openCredits, icon = LucideIcons.ScrollText) }
-            row { MenuRow("Check the text", "Proof that the Quran text was not changed", links.openTextCheck, icon = LucideIcons.FileCheck) }
-            row { MenuRow("Privacy", "What stays on your phone and what leaves it", links.openPrivacy, icon = LucideIcons.ShieldCheck) }
-            row { MenuRow("Contact us", "Questions, mistakes and anything about a source", links.openContact, icon = LucideIcons.Mail) }
+            row { SettingRow("Sources and credits", links.openCredits, note = "Where everything in the app comes from") }
+            row { SettingRow("Check the text", links.openTextCheck, note = "Proof that the Quran text was not changed") }
+            row { SettingRow("Privacy", links.openPrivacy, note = "What stays on your phone and what leaves it") }
+            row { SettingRow("Contact us", links.openContact, note = "Questions, mistakes and anything about a source") }
         }
     }
 }
 
 // What a row shows of its choice, at the end of the line: the colors of the theme, a small and a large letter for the text size, the face of the fonts, the reciter.
 private fun SettingsTopic.preview(settings: ReadingSettings, reciter: @Composable () -> Unit): (@Composable () -> Unit)? = when (this) {
-    SettingsTopic.Theme -> { { ThemeSwatches(settings.theme.palette) } }
+    SettingsTopic.Theme -> { { ThemeDisc((if (settings.followSystem) settings.lightTheme else settings.theme).palette) } }
     SettingsTopic.TextSize -> { { TextSizeSample() } }
     SettingsTopic.Fonts -> { { QuranText("Aa", QuranTheme.typography.entry) } }
     SettingsTopic.Reciter -> reciter
     else -> null
 }
 
-// The paper, the ink and the accent of the theme chosen: three small circles that say what the page looks like.
+// The theme chosen, as one disc: its accent on one half and its paper on the other, ringed in the ink of the page.
 @Composable
-private fun ThemeSwatches(palette: ThemePalette) {
-    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        listOf(palette.paper, palette.ink, palette.accent).forEach { Box(Modifier.size(16.dp).clip(CircleShape).background(it).border(HAIRLINE, QuranTheme.colors.divider, CircleShape)) }
+private fun ThemeDisc(palette: ThemePalette) {
+    val ring = QuranTheme.colors.text
+    Canvas(Modifier.size(DISC)) {
+        drawCircle(palette.paper)
+        drawArc(palette.accent, startAngle = 90f, sweepAngle = 180f, useCenter = true)
+        drawCircle(ring, radius = size.minDimension / 2 - DISC_RING.toPx() / 2, style = Stroke(DISC_RING.toPx()))
     }
 }
 
@@ -118,16 +121,5 @@ private fun TextSizeSample() {
     }
 }
 
-// The icon in front of each topic.
-private fun SettingsTopic.icon(): ImageVector = when (this) {
-    SettingsTopic.View -> LucideIcons.Columns2
-    SettingsTopic.Translation -> LucideIcons.Languages
-    SettingsTopic.Reciter -> LucideIcons.MicVocal
-    SettingsTopic.Fonts -> LucideIcons.ALargeSmall
-    SettingsTopic.TextSize -> LucideIcons.Type
-    SettingsTopic.Theme -> LucideIcons.Palette
-    SettingsTopic.Background -> LucideIcons.Image
-    SettingsTopic.Marks -> LucideIcons.Milestone
-    SettingsTopic.ReadingAids -> LucideIcons.ChevronsDown
-    SettingsTopic.Feedback -> LucideIcons.Vibrate
-}
+private val DISC = 15.dp
+private val DISC_RING = 1.5.dp

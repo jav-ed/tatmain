@@ -1,29 +1,26 @@
 package com.example.quran.feature.personal.goals
 
+import com.example.quran.core.design.components.cards.PageCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.Stepper
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.controls.UnderlineTabs
-import com.example.quran.core.design.components.cards.DeepCardSurface
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.AyahNumbering
@@ -49,15 +46,15 @@ internal fun ColumnScope.GoalSetup(
     var fromHere by rememberSaveable { mutableStateOf(false) }
     val perDay = if (days == OWN) AYAHS_PER_DAY_STEPS[stepIndex] else ayahsPerDayToFinishIn(days, numbering.total)
 
-    // The first thing a reader meets is the promise: gentle, with no reminder and no streak. It is on the deep card of the page, like today's portion once a goal exists.
-    DeepCardSurface(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))) {
-        Column(Modifier.fillMaxWidth().padding(Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            QuranText("A gentle goal", QuranTheme.typography.label, color = QuranTheme.colors.heroOrnament)
-            QuranText("A portion of ayat a day, in the order of the Quran.", QuranTheme.typography.entry, color = QuranTheme.colors.onHero)
+    // The first thing a reader meets is the promise: gentle, with no reminder and no streak. It is on the card of the page, like today's portion once a goal exists.
+    PageCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            QuranText("A gentle goal", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
+            QuranText("A portion of ayat a day, in the order of the Quran.", QuranTheme.typography.entry)
             QuranText(
                 "There is no reminder and no streak. You read when you can, and mark the portion as read when you have.",
                 QuranTheme.typography.caption,
-                color = QuranTheme.colors.heroQuiet,
+                color = QuranTheme.colors.textSecondary,
                 modifier = Modifier.padding(top = Spacing.xs),
             )
         }

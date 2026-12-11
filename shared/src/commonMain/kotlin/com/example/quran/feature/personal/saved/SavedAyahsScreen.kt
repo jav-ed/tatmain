@@ -13,7 +13,6 @@ import com.example.quran.feature.personal.EmptyState
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.rows.places.PassageRow
-import com.example.quran.core.design.components.rows.places.RowDivider
 import com.example.quran.core.design.components.rows.places.placeWords
 import com.example.quran.core.design.feedback.rememberTicks
 import com.example.quran.core.design.icons.LucideIcons
@@ -45,7 +44,6 @@ fun SavedAyahsScreen(metadata: QuranMetadata, favorites: Set<SavedPassage>, onOp
                         onRemove(passage)
                     }, tint = QuranTheme.colors.ornament)
                 }
-                RowDivider()
             }
         }
         if (favorites.isNotEmpty()) item(key = "hint") { QuranText("Hold an ayah while you read to save it.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, modifier = Modifier.padding(horizontal = Spacing.pageSide).padding(top = Spacing.m)) }

@@ -11,22 +11,21 @@ import com.example.quran.core.design.components.controls.PlayRingState
 
 /**
  * The round button that lets the reader hear a short recitation of a reciter before choosing the voice (feature A5): the shared [PlayRing], with the few files of the sample on their way
- * as its filling ring. A reciter that cannot be heard here has no button at all. [onDeep] is for the deep card of a page, where the accent is the card itself.
+ * as its filling ring. A reciter that cannot be heard here has no button at all.
  */
 @Composable
-fun SampleButton(state: SampleState, reciterName: String, onPress: () -> Unit, modifier: Modifier = Modifier, onDeep: Boolean = false) {
+fun SampleButton(state: SampleState, reciterName: String, onPress: () -> Unit, modifier: Modifier = Modifier) {
     if (state == SampleState.Unavailable) return
     SampleMark(
         state,
         modifier.semantics { contentDescription = sampleDescription(state, reciterName) }
             .clickable(enabled = state !is SampleState.Getting, role = Role.Button, onClick = onPress),
-        onDeep,
     )
 }
 
 /** The same ring without an action, for a complete labelled action that owns its one click target. */
 @Composable
-internal fun SampleMark(state: SampleState, modifier: Modifier = Modifier, onDeep: Boolean = false) {
+internal fun SampleMark(state: SampleState, modifier: Modifier = Modifier) {
     val ring = when (state) {
         SampleState.Unavailable -> return
         SampleState.Ready -> PlayRingState.Ready
@@ -34,7 +33,7 @@ internal fun SampleMark(state: SampleState, modifier: Modifier = Modifier, onDee
         is SampleState.Getting -> PlayRingState.Getting(state.fraction)
         is SampleState.Problem -> PlayRingState.Problem
     }
-    PlayRing(ring, modifier, onDeep)
+    PlayRing(ring, modifier)
 }
 
 internal fun sampleDescription(state: SampleState, reciterName: String): String = when (state) {

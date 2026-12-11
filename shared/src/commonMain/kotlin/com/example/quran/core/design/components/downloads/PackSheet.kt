@@ -47,6 +47,8 @@ internal class PackActions(
     val use: (() -> Unit)?,
     val useWords: String? = null,
     val waitingReason: String? = null,
+    /** The phone is known to have no network, so a transfer cannot start. */
+    val offline: Boolean = false,
 )
 
 /** Removal releases an explicit request; other downloads can still need some of its files. */
@@ -88,6 +90,7 @@ internal fun BoxScope.PackSheetLayer(center: DownloadCenter, openId: String?, on
                     use = onUse?.takeIf { (useWords ?: pack.kind.useWords) != null }?.let { use -> { use(pack); onClose() } },
                     useWords = useWords,
                     waitingReason = WIFI_VPN_WORDS.takeIf { policyState?.wifiOnly == true && policyState.network == DownloadNetwork.Vpn },
+                    offline = policyState?.network == DownloadNetwork.Offline,
                 ),
                 onClose = onClose,
             )
@@ -120,7 +123,7 @@ private fun PackSheet(pack: DownloadPack, state: PackState, builtIn: Boolean, ac
     val afterTheStar: FiniteAnimationSpec<Float> = if (reduced) snap() else tween(Motion.STANDARD_MILLIS, delayMillis = Motion.DONE_MILLIS / 2, easing = FastOutSlowInEasing)
     val phase = state.phase()
     // What stands in the sheet is centred, as the scene of a download is.
-    SheetSurface(verticalArrangement = Arrangement.spacedBy(Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
+    SheetSurface(verticalArrangement = Arrangement.spacedBy(Spacing.m), horizontalAlignment = Alignment.CenterHorizontally, foot = packFoot(pack, state, actions)) {
         DownloadSheetHeader(pack.title, pack.kind.label + " · " + pack.detail, onClose)
         // The question has no scene: the rosette opens when the work begins and stays for what follows.
         AnimatedVisibility(phase != SheetPhase.Ask, enter = expandVertically(motionSpec()) + fadeIn(fade), exit = shrinkVertically(motionSpec()) + fadeOut(fade)) {
@@ -135,7 +138,7 @@ private fun PackSheet(pack: DownloadPack, state: PackState, builtIn: Boolean, ac
         ) { shown ->
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
                 when (shown) {
-                    PackState.NotYet -> PackAsk(pack, actions, onClose)
+                    PackState.NotYet -> PackAsk(pack)
                     PackState.Waiting, PackState.WaitingForWifi, is PackState.Working -> PackRunning(pack, shown, actions)
                     is PackState.Paused -> PackPaused(shown, actions)
                     PackState.Ready -> if (sawWork) PackJustInstalled(pack, actions, onClose) else PackInstalled(pack, builtIn, actions, onClose)

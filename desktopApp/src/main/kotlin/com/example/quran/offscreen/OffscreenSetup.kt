@@ -140,7 +140,8 @@ fun parseSetup(values: Map<String, String>): Setup {
         arabicSize = values["arabicSize"]?.toFloat() ?: defaults.arabicSize,
         translationSize = values["translationSize"]?.toFloat() ?: defaults.translationSize,
         theme = values["theme"]?.let(AppTheme::valueOf) ?: defaults.theme,
-        followSystem = values["follow"]?.let { it == "on" } ?: defaults.followSystem,
+        // A line that names a theme means that theme: without a follow line the run does not follow the phone.
+        followSystem = values["follow"]?.let { it == "on" } ?: ("theme" !in values && defaults.followSystem),
         lightTheme = values["lightTheme"]?.let(AppTheme::valueOf) ?: defaults.lightTheme,
         darkTheme = values["darkTheme"]?.let(AppTheme::valueOf) ?: defaults.darkTheme,
         translationId = if (translation == null) defaults.translationId else translation.takeIf { it != "none" },

@@ -58,7 +58,7 @@ internal fun MainMenuEntry(
 // home shows the row in a panel where a longer line wraps.
 internal const val QURAN_LINE = "By juz, hizb or page"
 
-// What the deep card says: the place the reader stopped at, or, before the first reading, the start of the Quran, named as a start. The home shows the same card.
+// What the reading card says: the place the reader stopped at, or, before the first reading, the start of the Quran, named as a start. The home shows the same card.
 internal fun readingPlace(metadata: QuranMetadata, position: AyahRef?, open: (Route) -> Unit): ReadingPlace {
     val place = position ?: AyahRef(1, 1)
     val surah = metadata.surah(place.surah)

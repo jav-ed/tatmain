@@ -10,7 +10,7 @@ import com.example.quran.core.design.theme.QuranTheme
  * the day a feature uses the network for something new this page changes first. Today the Android app asks for the
  * internet permission for downloads, and the current connection for their Wi-Fi-only policy (PrivacyClaimTest keeps that so).
  *
- * The page opens with its answer, what leaves the phone, on a deep card, and "When you download" follows at once because the card says "as the next part says". Then what stays, then one part
+ * The page opens with its answer, what leaves the phone, on a card, and "When you download" follows at once because the card says "as the next part says". Then what stays, then one part
  * for each thing the reader can do. Every claim is a paragraph of its own (the layout is in PrivacySections.kt, the words are all here, where PrivacyClaimTest reads them).
  */
 @Composable

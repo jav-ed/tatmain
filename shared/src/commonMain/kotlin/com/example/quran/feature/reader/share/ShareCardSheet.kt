@@ -17,10 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.components.controls.IconSymbolButton
-import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.loading.LoadingBanner
+import com.example.quran.core.design.components.pages.FootAction
 import com.example.quran.core.design.components.pages.SheetSurface
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.icons.LucideIcons
@@ -61,7 +61,31 @@ fun ShareCardSheet(
     val tooTall = height > MAX_CARD_HEIGHT_PX
     val waiting = withTranslation && translationLoading
     val passage = content.passage
-    SheetSurface(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+    fun share() {
+        check(recorded && height in 1..MAX_CARD_HEIGHT_PX && !tooMany && !waiting) { "Image card $passage is not ready for export: recorded=$recorded, height=$height, ayat=${content.ayahs.size}, loading=$waiting" }
+        busy = true
+        scope.launch {
+            try {
+                val image = layer.toImageBitmap()
+                check(image.width == (CARD_WIDTH_DP * CARD_DENSITY).toInt() && image.height == height) {
+                    "Image card $passage exported ${image.width}x${image.height}, expected 1080x$height"
+                }
+                onShare(image, cardFileName(passage.surah, passage.first.ayah, passage.last.ayah))
+                onShared()
+                onClose()
+            } finally {
+                busy = false
+            }
+        }
+    }
+    // One action at the foot: the image, or the words where the image cannot hold them. Nothing is offered while the image is being written.
+    val foot = when {
+        busy -> null
+        tooMany || tooTall -> onShareText?.let { FootAction.Ready("Share as text", it) }
+        !recorded || waiting -> FootAction.Blocked("Share the image", "Drawing the card")
+        else -> FootAction.Ready("Share the image", { share() })
+    }
+    SheetSurface(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.m), foot = foot) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 QuranText("Share as an image", typography.title)
@@ -85,26 +109,7 @@ fun ShareCardSheet(
             if (!tooMany && !tooTall) LookChoices(look, onLook)
             // The card carries the translation the reader reads; an Arabic-only card can leave it off.
             if ((content.translation != null || translationLoading) && !tooMany) SwitchRow("With the translation", withTranslation, onTranslation)
-            if (tooMany || tooTall) {
-                if (onShareText != null) PrimaryButton("Share as text", onShareText, Modifier.fillMaxWidth())
-                TextButton(if (passage.isSingleAyah) "Back to the ayah" else "Choose a smaller range", onClose, Modifier.fillMaxWidth())
-            } else PrimaryButton("Share the image", enabled = recorded && !waiting, modifier = Modifier.fillMaxWidth(), onClick = {
-                check(recorded && height in 1..MAX_CARD_HEIGHT_PX && !tooMany && !waiting) { "Image card $passage is not ready for export: recorded=$recorded, height=$height, ayat=${content.ayahs.size}, loading=$waiting" }
-                busy = true
-                scope.launch {
-                    try {
-                        val image = layer.toImageBitmap()
-                        check(image.width == (CARD_WIDTH_DP * CARD_DENSITY).toInt() && image.height == height) {
-                            "Image card $passage exported ${image.width}x${image.height}, expected 1080x$height"
-                        }
-                        onShare(image, cardFileName(passage.surah, passage.first.ayah, passage.last.ayah))
-                        onShared()
-                        onClose()
-                    } finally {
-                        busy = false
-                    }
-                }
-            })
+            if (tooMany || tooTall) TextButton(if (passage.isSingleAyah) "Back to the ayah" else "Choose a smaller range", onClose, Modifier.fillMaxWidth())
         }
     }
 }

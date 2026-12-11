@@ -52,6 +52,8 @@ data class QuranTypography(
  */
 fun quranTypography(arabicFont: FontFamily, arabicSize: Float, translationSize: Float, translationFace: TranslationFace, lineSpacing: LineSpacing = LineSpacing.Normal, interfaceFont: FontFamily? = null, voiceFont: FontFamily? = null, wordsFont: FontFamily = arabicFont, madaniFont: FontFamily = arabicFont, arabicEndsAyah: Boolean = false): QuranTypography {
     val voice = voiceFont ?: interfaceFont
+    // The interface speaks in five sizes: 13, 16, 22, 32 and 80 (owner's pick of 2026-12-11, Docs/Design/Themes), all following the phone's text size. The reader's Arabic and translation sizes
+    // are their own and outside them.
     // Arabic reads right to left whatever the interface language is. Lines are broken at word boundaries.
     val arabic = TextStyle(
         fontFamily = arabicFont,
@@ -68,15 +70,15 @@ fun quranTypography(arabicFont: FontFamily, arabicSize: Float, translationSize: 
         arabicTitle = arabic.copy(fontFamily = wordsFont, fontSize = 34.sp, lineHeight = 52.sp),
         translation = translationStyle(translationFace, translationSize, lineSpacing),
         // A serif reads lighter than a sans of the same weight and size, so the title is a little larger and not bold.
-        title = TextStyle(fontFamily = voice, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = if (voiceFont == null) FontWeight.SemiBold else FontWeight.Normal, letterSpacing = VOICE_TRACKING),
+        title = TextStyle(fontFamily = voice, fontSize = 32.sp, lineHeight = 38.sp, fontWeight = if (voiceFont == null) FontWeight.SemiBold else FontWeight.Normal, letterSpacing = VOICE_TRACKING),
         body = TextStyle(fontFamily = interfaceFont, fontSize = 16.sp, lineHeight = 22.sp),
         caption = TextStyle(fontFamily = interfaceFont, fontSize = 13.sp, lineHeight = 18.sp),
-        label = TextStyle(fontFamily = interfaceFont, fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.02.em),
+        label = TextStyle(fontFamily = interfaceFont, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.02.em),
         display = TextStyle(fontFamily = voice, fontSize = 80.sp, lineHeight = 84.sp, fontWeight = FontWeight.Normal, letterSpacing = (-0.03).em, fontFeatureSettings = "lnum, tnum"),
-        brand = TextStyle(fontFamily = voice, fontSize = 38.sp, lineHeight = 42.sp, fontWeight = FontWeight.Normal, letterSpacing = (-0.02).em),
+        brand = TextStyle(fontFamily = voice, fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Normal, letterSpacing = (-0.02).em),
         entry = TextStyle(fontFamily = voice, fontSize = 22.sp, lineHeight = 27.sp, fontWeight = FontWeight.Normal, letterSpacing = VOICE_TRACKING),
         // lnum: figures as tall as capitals (the face's own are old-style and dip under the line), tnum: all of one width, so a clock does not jump.
-        figure = TextStyle(fontFamily = voice, fontSize = 23.sp, lineHeight = 26.sp, fontWeight = FontWeight.Normal, fontFeatureSettings = "lnum, tnum"),
+        figure = TextStyle(fontFamily = voice, fontSize = 22.sp, lineHeight = 26.sp, fontWeight = FontWeight.Normal, fontFeatureSettings = "lnum, tnum"),
     )
 }
 

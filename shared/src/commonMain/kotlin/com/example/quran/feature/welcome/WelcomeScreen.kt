@@ -30,7 +30,7 @@ import com.example.quran.core.settings.ReadingSettings
 private val BISMILLAH = AyahRef(1, 1)
 
 /**
- * The first-run page (feature SD5): the one deep card with the Bismillah, the greeting and the wish ([WelcomeCard]), the Quran opening under it ([QuranBook]), the two choices a reader makes first on the paper under it (the translation
+ * The first-run page (feature SD5): the one card with the Bismillah, the greeting and the wish ([WelcomeCard]), the Quran opening under it ([QuranBook]), the two choices a reader makes first on the paper under it (the translation
  * and the reciter, [WelcomeChoices]) and the bar at the foot with "Start reading" ([StartBar]); "Skip" is at the top end. Skipping and starting both leave the page and change nothing the reader
  * did not choose. Each choice applies at once, over the same settings as the menu, so the reader can change any of it there later. The page tells [onShown] when it appears, so a launch that
  * was cut short does not bring it back: seeing it once is enough. The look and why: Project_Manag/Docs/Design/Navigation/welcome_Page.md.

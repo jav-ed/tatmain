@@ -42,7 +42,7 @@ class PlayerBarMotionTest {
     private fun SkikoComposeUiTest.show(reduceMotion: Boolean) {
         mainClock.autoAdvance = false
         setContent {
-            QuranTheme(AppTheme.Light.colors, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
+            QuranTheme(AppTheme.Light, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
                 CompositionLocalProvider(LocalSystemReducesMotion provides reduceMotion) {
                     Box(Modifier.testTag(HOST)) { PlayerBarHost(state, { "Surah $it" }, {}, player, onOpen = {}) }
                 }

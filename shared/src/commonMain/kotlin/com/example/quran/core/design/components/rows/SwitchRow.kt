@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -36,8 +35,7 @@ import com.example.quran.core.design.theme.QuranTheme
 
 /**
  * One choice that is on or off: its [title] with the switch at its end, and a quieter [description] across the page under them where the choice needs a word of explanation (the words have the
- * whole width, not the part the switch leaves, so a long note is four lines and not six). The whole row is the target of the tap and a screen reader hears it as a switch. The page puts a hairline
- * between the rows, the row itself has no margin.
+ * whole width, not the part the switch leaves, so a long note is four lines and not six). The whole row is the target of the tap and a screen reader hears it as a switch. The row itself has no margin.
  */
 @Composable
 fun SwitchRow(title: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, description: String? = null) {
@@ -50,7 +48,7 @@ fun SwitchRow(title: String, checked: Boolean, onCheckedChange: (Boolean) -> Uni
         verticalArrangement = Arrangement.spacedBy(Spacing.xs, Alignment.CenterVertically),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
-            QuranText(title, QuranTheme.typography.body.copy(fontWeight = FontWeight.SemiBold, textDirection = TextDirection.ContentOrLtr), modifier = Modifier.weight(1f))
+            QuranText(title, QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), modifier = Modifier.weight(1f))
             SwitchTrack(checked)
         }
         // Labels follow their written language even when the page's controls run right to left.

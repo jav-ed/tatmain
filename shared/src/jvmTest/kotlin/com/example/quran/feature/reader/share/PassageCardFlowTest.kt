@@ -49,7 +49,8 @@ class PassageCardFlowTest : FlowTest() {
             }
             onNodeWithText("Paper").performScrollTo().performClick()
             onNodeWithText("Night").performClick()
-            onNodeWithText("Share the image").performScrollTo().performClick()
+            // The one action stands at the foot of the sheet, outside what scrolls.
+            onNodeWithText("Share the image").performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { exported != null }
             assertMissing("Ayat 34 to 35")
         }

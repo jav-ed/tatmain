@@ -35,7 +35,7 @@ import kotlin.test.assertTrue
 @org.junit.experimental.categories.Category(com.example.quran.testing.UiTests::class)
 class PressFeedbackTest {
     private fun SkikoComposeUiTest.showButton(reduceMotion: Boolean, onClick: () -> Unit = {}) = setContent {
-        QuranTheme(AppTheme.Light.colors, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
+        QuranTheme(AppTheme.Light, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
             CompositionLocalProvider(LocalSystemReducesMotion provides reduceMotion) {
                 Box(Modifier.size(120.dp).background(Color.White), contentAlignment = Alignment.Center) {
                     IconSymbolButton(LucideIcons.X, "Tap me", onClick)

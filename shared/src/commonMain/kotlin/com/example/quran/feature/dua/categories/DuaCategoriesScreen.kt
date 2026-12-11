@@ -31,7 +31,7 @@ import com.example.quran.feature.dua.emblemOfTopic
 import com.example.quran.feature.dua.hits
 
 /**
- * The first page of the duas section (Project_Manag/Docs/Dua/Redesign/pages.md): a search of the names of duas, today's dua on the deep card, and the topics as tiles, with how many duas the
+ * The first page of the duas section (Project_Manag/Docs/Dua/Redesign/pages.md): a search of the names of duas, today's dua on the card of the page, and the topics as tiles, with how many duas the
  * list holds at the foot. A word typed in the field replaces the page with the duas whose names hold it. The field searches titles only and never the words of the Quran. [epochDay] picks
  * today's dua, the same for everyone on the same day. Once the reader has saved a dua ([saved]), "Your duas" stands between today's dua and Browse (block Z-D14); with nothing saved it is not there.
  */

@@ -17,7 +17,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
@@ -69,7 +68,7 @@ private fun KindEndView(end: KindEnd, chevron: Boolean) {
     when (end) {
         // The figure token is the main menu's 23 sp; in a row beside a 16 sp name it would outweigh the name, so this one is set smaller.
         is KindEnd.Size -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            QuranText(end.text, typography.figure.copy(fontSize = 19.sp, lineHeight = 22.sp, textDirection = TextDirection.ContentOrLtr))
+            QuranText(end.text, typography.figure.copy(textDirection = TextDirection.ContentOrLtr))
             if (chevron) LucideIcon(LucideIcons.ChevronRight, colors.ornament, size = 24.dp)
         }
         // The word ends on the margin; the target stays 44 dp high like the word of a pack row.

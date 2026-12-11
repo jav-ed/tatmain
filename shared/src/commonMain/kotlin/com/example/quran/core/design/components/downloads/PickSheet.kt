@@ -2,21 +2,19 @@ package com.example.quran.core.design.components.downloads
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
-import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.pages.FootAction
 import com.example.quran.core.design.components.pages.SheetHost
 import com.example.quran.core.design.components.pages.SheetSurface
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.askWords
+import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DownloadPack
 
@@ -28,6 +26,7 @@ import com.example.quran.core.download.model.DownloadPack
 fun BoxScope.PickSheetLayer(
     visible: Boolean,
     picked: List<DownloadPack>,
+    offline: Boolean,
     onClose: () -> Unit,
     onGet: () -> Unit,
     /** The line under the kind's name: "3 chosen" for a pick in a list, the screen's own words for an ask it made itself (smart capture). */
@@ -40,21 +39,18 @@ fun BoxScope.PickSheetLayer(
     SheetHost(visible = visible, onDismiss = onClose) {
         val shown = last[0] ?: return@SheetHost
         val kind = shown.first().kind
-        SheetSurface(verticalArrangement = Arrangement.spacedBy(Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
+        val size = formatBytes(shown.sumOf { it.bytes })
+        val foot = if (offline) FootAction.Blocked(getWords(shown), NO_NETWORK) else FootAction.Ready(getWords(shown), onGet, size)
+        SheetSurface(verticalArrangement = Arrangement.spacedBy(Spacing.m), horizontalAlignment = Alignment.CenterHorizontally, foot = foot) {
             DownloadSheetHeader(kind.plural, heading(shown), onClose)
             // Fonts are an ordinary size-and-Get choice, as in the sheet of a single font (owner, 2026-10-25).
             if (kind == AssetKind.Font) {
                 QuranText("Available offline after download", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), textAlign = TextAlign.Center)
-                PrimaryButton(getWords(shown), onGet, Modifier.fillMaxWidth())
-                TextButton("Not now", onClose)
             } else {
                 AskBody(
                     facts = shown.askWords(),
                     licenses = shown.map { it.license }.distinct(),
                     note = "They come one after the other. $FROM_THEIR_SOURCE",
-                    onGet = onGet,
-                    onNotNow = onClose,
-                    getWords = getWords(shown),
                 )
             }
         }

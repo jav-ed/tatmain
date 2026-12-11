@@ -44,23 +44,19 @@ sealed interface PlayRingState {
 /**
  * The play button of a row, the one ring of the whole app (the play button of a surah on the All surahs page, the hearing of a reciter, the hearing of an adhan voice): a play symbol in the thin quiet
  * ring, the same ring and symbol turning to the accent and a pause while it plays, a ring that fills while the files are on their way, and the sign of trying again if they could not be got.
- * [onDeep] is for the deep card of a page, where the accent is the card itself: the ring is the gold of the card and what plays is the ink of the card. It has no action of its own: the caller
- * makes it the one click target of its row.
+ * It has no action of its own: the caller makes it the one click target of its row.
  */
 @Composable
-fun PlayRing(state: PlayRingState, modifier: Modifier = Modifier, onDeep: Boolean = false) {
+fun PlayRing(state: PlayRingState, modifier: Modifier = Modifier) {
     val colors = QuranTheme.colors
     val live = state == PlayRingState.Playing || state == PlayRingState.Paused
     val spec = motionSpec<Color>(Motion.QUICK_MILLIS)
-    val quietRing = if (onDeep) colors.heroOrnament else colors.edge
-    val liveInk = if (onDeep) colors.onHero else colors.accent
-    val restingInk = if (onDeep) colors.onHero else colors.text
-    val ring by animateColorAsState(if (live) liveInk else quietRing, spec)
-    val ink by animateColorAsState(if (live) liveInk else restingInk, spec)
+    val ring by animateColorAsState(if (live) colors.accent else colors.edge, spec)
+    val ink by animateColorAsState(if (live) colors.accent else colors.text, spec)
     Box(modifier.size(PLAY_RING_TARGET), contentAlignment = Alignment.Center) {
         when (state) {
-            is PlayRingState.Getting -> FillingRing(state.fraction, track = quietRing, arc = liveInk)
-            PlayRingState.Problem -> RingMark(ring = quietRing, size = PLAY_RING_SIZE) { LucideIcon(LucideIcons.RefreshCw, if (onDeep) colors.onHero else colors.textSecondary, size = PROBLEM_ICON) }
+            is PlayRingState.Getting -> FillingRing(state.fraction, track = colors.edge, arc = colors.accent)
+            PlayRingState.Problem -> RingMark(ring = colors.edge, size = PLAY_RING_SIZE) { LucideIcon(LucideIcons.RefreshCw, colors.textSecondary, size = PROBLEM_ICON) }
             else -> RingMark(ring = ring, size = PLAY_RING_SIZE) { PlayPauseIcon(isPlaying = state == PlayRingState.Playing, tint = ink, size = PLAY_ICON) }
         }
     }

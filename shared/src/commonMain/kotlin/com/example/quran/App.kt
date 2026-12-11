@@ -126,14 +126,15 @@ fun App(
         val needsRecovery = !fonts.checked || fonts.missing(settings).isNotEmpty()
         // Only the explicitly labelled recovery page uses these bundled faces. No reading content enters this branch.
         val typography = if (needsRecovery) settings.copy(interfaceFont = LatinFont.Figtree, translationFont = LatinFont.System).typography() else settings.typography()
-        val colors = settings.themeFor(platform.systemIsDark()).colors
+        val theme = settings.themeFor(platform.systemIsDark())
+        val colors = theme.colors
         // A screen that is drawn over a background of its own (the home's sky) can say its brightness instead of the theme's, for as long as it is shown.
         var screenIsDark by remember { mutableStateOf<Boolean?>(null) }
         val barsAreOverDark = screenIsDark ?: colors.isDark
         LaunchedEffect(barsAreOverDark) { platform.onThemeBrightness(barsAreOverDark) }
 
-        QuranTheme(colors = colors, typography = typography) {
-            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection, LocalSystemReducesMotion provides platform.systemReducesMotion(), LocalHapticFeedback provides rememberGatedHaptics(settings.touchFeedback), LocalBackdropBlur provides platform.blursBackdrop, LocalSystemBarsOverride provides { screenIsDark = it }) {
+        QuranTheme(theme, typography) {
+            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection, LocalSystemReducesMotion provides platform.systemReducesMotion(), LocalHapticFeedback provides rememberGatedHaptics(settings.touchFeedback), LocalSystemBarsOverride provides { screenIsDark = it }, LocalBackdropBlur provides platform.blursBackdrop) {
                 FontDownloadsHost((state as? AppState.Ready)?.downloads, viewModel.reading::update) {
                     if (needsRecovery) FontRecoveryScreen(settings, fonts, (state as? AppState.Ready)?.let { viewModel.reading::update }, opening = state !is AppState.Ready)
                     else AppContent(state, viewModel, platform, player, startRoutes, link, onLinkHandled)
@@ -159,7 +160,7 @@ internal fun ReadingSettings.typography() =
 fun SplashPreview(settings: ReadingSettings, platform: PlatformServices) {
     val fonts = LocalDownloadedFonts.current
     val missing = fonts.missing(settings).isNotEmpty()
-    QuranTheme(colors = settings.themeFor(platform.systemIsDark()).colors, typography = (if (missing) settings.copy(interfaceFont = LatinFont.Figtree, translationFont = LatinFont.System) else settings).typography()) {
+    QuranTheme(settings.themeFor(platform.systemIsDark()), typography = (if (missing) settings.copy(interfaceFont = LatinFont.Figtree, translationFont = LatinFont.System) else settings).typography()) {
         CompositionLocalProvider(LocalSystemReducesMotion provides platform.systemReducesMotion()) {
             if (missing) FontRecoveryScreen(settings, FontSnapshot(checked = true, problems = fonts.missing(settings).associateWith { "This splash preview has no installed copy of the selected font." }), null) else LoadingScreen()
         }
@@ -172,7 +173,7 @@ fun SplashPreview(settings: ReadingSettings, platform: PlatformServices) {
  */
 @Composable
 fun LoaderPreview(loads: List<com.example.quran.core.download.ReadingLoad>, settings: ReadingSettings, platform: PlatformServices) {
-    QuranTheme(colors = settings.themeFor(platform.systemIsDark()).colors, typography = settings.typography()) {
+    QuranTheme(settings.themeFor(platform.systemIsDark()), settings.typography()) {
         CompositionLocalProvider(LocalSystemReducesMotion provides platform.systemReducesMotion()) {
             Column(Modifier.fillMaxSize().background(QuranTheme.colors.background)) {
                 Box(Modifier.weight(1f))

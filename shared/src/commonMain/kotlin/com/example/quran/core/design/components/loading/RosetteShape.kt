@@ -13,7 +13,7 @@ private const val PETAL_REACH = 60f
 
 /**
  * The six-petal rosette of classical geometry as one closed outline around [center], its petal tips at [radius]: the outline of six circles of equal size that each pass through the
- * middle, which is the kernel of the circle lattice of the deep cards. Every petal is one arc of 120 degrees and the arcs meet in a soft point between two petals. It is the shape the
+ * middle, which is the kernel of the circle lattice. Every petal is one arc of 120 degrees and the arcs meet in a soft point between two petals. It is the shape the
  * install scene draws along as the bytes arrive, so one shape stays in every picture of waiting.
  */
 fun rosettePath(center: Offset, radius: Float): Path = Path().apply {

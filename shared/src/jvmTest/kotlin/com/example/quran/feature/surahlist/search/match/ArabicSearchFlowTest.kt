@@ -16,8 +16,8 @@ import kotlin.test.assertEquals
 @OptIn(ExperimentalTestApi::class)
 class ArabicSearchFlowTest : FlowTest() {
     // The build bundles translations and an Arabic-script query is searched in them too (Urdu, N5), so this is the note the app shows when nothing is found.
-    // The note that names only the Arabic text is for a phone with no translation installed (SearchResultsSection.nothingFoundText).
-    private val nothingFound = "Nothing found. Try another word, or a place like 2:34."
+    // The note that names only the Arabic text is for a phone with no translation installed (SearchResultsSection.nothingFoundAdvice).
+    private val nothingFound = "Try another word, or a place like 2:34."
 
     private fun read(path: String) =
         TanzilTextParser.parse(AssetFiles.text(path)).passages
@@ -29,7 +29,8 @@ class ArabicSearchFlowTest : FlowTest() {
         // The longest word of 2:34 is a rare one, so 2:34 is among the first ayat listed.
         val word = simple.ayah(AyahRef(2, 34)).split(' ').maxByOrNull { ArabicFold.fold(it).length }!!
         searchSurahs(word)
-        assertShown("Al-Baqara 2:34")
+        assertShown("Al-Baqara")
+        assertShown("2:34")
         assertMissing(nothingFound)
     }
 

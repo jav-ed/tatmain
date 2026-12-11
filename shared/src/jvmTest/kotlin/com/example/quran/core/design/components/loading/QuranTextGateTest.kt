@@ -51,7 +51,7 @@ class QuranTextGateTest {
 
     // Less motion is asked for, so the light of the banner stands still and the test can settle.
     private fun SkikoComposeUiTest.show(content: @Composable () -> Unit) = setContent {
-        QuranTheme(AppTheme.Light.colors, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
+        QuranTheme(AppTheme.Light, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
             CompositionLocalProvider(LocalSystemReducesMotion provides true, content = content)
         }
     }

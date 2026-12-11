@@ -7,8 +7,8 @@ import androidx.compose.ui.graphics.lerp
 import com.example.quran.core.design.theme.QuranTheme
 
 /**
- * The materials of the book, as `ink_Piece.css` of the Rishta Web site mixes them, in the colours of this app: the line is the text colour, the cloth is the deep green of the deep card, the gold is
- * the gold of that card, the gilded page edges and the ribbon are paler golds (the web's #e0cd96 and #eee4c6 are the gold turned that much toward white), and the tint under a line of writing is a wash
+ * The materials of the book, as `ink_Piece.css` of the Rishta Web site mixes them, in the colours of this app: the line is the text colour, the cloth is the theme's dark glass, the gold is
+ * the gold on it, the gilded page edges and the ribbon are paler golds (the web's #e0cd96 and #eee4c6 are the gold turned that much toward white), and the tint under a line of writing is a wash
  * of the app's green over the ground (more of it on a dark ground, where a quarter of the green does not stand off it).
  */
 internal class BookInk(

@@ -93,6 +93,6 @@ fun Modifier.slideSeek(seek: SlideSeek): Modifier = pointerInput(seek) {
     )
 }
 
-/** The lens of [seek], standing over the top of this box as wide as it while a finger slides (the same deep card as on the seek bar, [ScrubLens]). */
+/** The lens of [seek], standing over the top of this box as wide as it while a finger slides (the same dark glass as on the seek bar, [ScrubLens]). */
 @Composable
 fun BoxScope.SlideSeekLens(seek: SlideSeek) = ScrubLens(seek.scrub, seek.min, seek.max, seek.coarseDpPerStep, seek.words)

@@ -44,6 +44,7 @@ class ThemeContrastTest {
             assertAtLeast(theme, "secondary text on the page", contrast(over(c.textSecondary, c.background), c.background), 4.5)
             assertAtLeast(theme, "secondary text on a raised area", contrast(over(c.textSecondary, c.surface), c.surface), 4.5)
             assertAtLeast(theme, "text on the accent", contrast(c.onAccent, c.accent), 4.5)
+            assertAtLeast(theme, "words on the foot of a sheet", contrast(c.onFoot, c.foot), 4.5)
             assertAtLeast(theme, "accent on the page", contrast(c.accent, c.background), 4.5)
             assertAtLeast(theme, "accent on a raised area", contrast(c.accent, c.surface), 4.5)
             assertAtLeast(theme, "ornaments on the page", contrast(c.ornament, c.background), 3.0)
@@ -65,17 +66,17 @@ class ThemeContrastTest {
         }
     }
 
-    // The deep card runs from hero to heroDeep and its text sits anywhere on the way. In every theme hero is the lighter end, so a light line has the least contrast there; the deeper end is checked too.
+    // The dark glass (the seek lens, the cloth of the Quran mark) runs from hero to heroDeep and what is drawn on it sits anywhere on the way. In every theme hero is the lighter end, so a light line has
+    // the least contrast there; the deeper end is checked too.
     @Test
-    fun theDeepCardReadsAtBothEnds() {
+    fun theDarkGlassReadsAtBothEnds() {
         for (theme in AppTheme.entries) {
             val c = theme.colors
             for ((end, name) in listOf(c.hero to "lighter end", c.heroDeep to "deeper end")) {
-                assertAtLeast(theme, "the title at the $name of the deep card", contrast(c.onHero, end), 4.5)
-                assertAtLeast(theme, "a quiet line at the $name of the deep card", contrast(over(c.heroQuiet, end), end), 4.5)
-                assertAtLeast(theme, "gold at the $name of the deep card", contrast(c.heroOrnament, end), 4.5)
+                assertAtLeast(theme, "the number at the $name of the dark glass", contrast(c.onHero, end), 4.5)
+                assertAtLeast(theme, "a quiet word at the $name of the dark glass", contrast(over(c.heroQuiet, end), end), 4.5)
+                assertAtLeast(theme, "gold at the $name of the dark glass", contrast(c.heroOrnament, end), 4.5)
             }
-            assertAtLeast(theme, "the label on the gold button of the deep card", contrast(c.heroDeep, c.heroOrnament), 4.5)
         }
     }
 

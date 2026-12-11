@@ -1,5 +1,6 @@
 package com.example.quran.feature.textcheck
 
+import com.example.quran.core.design.components.cards.PageCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -14,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.data.TextCheck
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.cards.DeepCardSurface
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -37,7 +36,7 @@ private val ALERT_FRAME = 1.5.dp
 private val MARK_SIZE = 24.dp
 
 /**
- * The answer of the page, the first thing on it. When every file matches it is the one deep card of the page, with a ring that has a tick in it. When one differs it is a plain card with a heavy
+ * The answer of the page, the first thing on it. When every file matches it is the one card of the page, with a ring that has a tick in it. When one differs it is a box with a heavy
  * frame, a filled ring with a cross and the words to follow: the palette has no colour for something wrong, and the accent is the colour of what is well, so the alarm is told by the cross, the ink and
  * the words and never by colour.
  */
@@ -50,12 +49,12 @@ internal fun Verdict(checked: TextCheck) {
 private fun MatchCard(checked: TextCheck) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
-    val quiet = colors.heroQuiet
-    DeepCardSurface(Modifier.fillMaxWidth().clip(CARD_SHAPE)) {
-        Column(Modifier.fillMaxWidth().padding(Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+    val quiet = colors.textSecondary
+    PageCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                SealRing(LucideIcons.Check, color = colors.heroOrnament, filled = false)
-                QuranText("All ${checked.files.size} files match.", typography.entry, Modifier.weight(1f).semantics { heading() }, color = colors.onHero)
+                SealRing(LucideIcons.Check, color = colors.ornament, filled = false)
+                QuranText("All ${checked.files.size} files match.", typography.entry, Modifier.weight(1f).semantics { heading() })
             }
             NoWidowText("The text in your app is exactly as it was when the app was built.", typography.body, color = quiet)
             QuranText("Arabic text: ${checked.version}", typography.caption, color = quiet)

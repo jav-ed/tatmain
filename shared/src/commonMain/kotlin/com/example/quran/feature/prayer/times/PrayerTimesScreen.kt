@@ -47,6 +47,7 @@ import com.example.quran.feature.prayer.call.voices.rememberSoundSheets
 import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.month.PrayerMonthWords
 import com.example.quran.feature.prayer.PrayerWords
+import com.example.quran.core.design.scene.window.SceneView
 
 /**
  * The prayer times page (feature Z1, Z2): the place, the prayer that comes next with the time left and the door to its sound, the date over the six times of the day, the night, and in
@@ -54,7 +55,12 @@ import com.example.quran.feature.prayer.PrayerWords
  * it says why: it never shows a time it cannot calculate. Project_Manag/Docs/Azan/screens.md.
  */
 @Composable
-fun PrayerTimesScreen(control: PrayerControl, onOpenSettings: () -> Unit, onOpenPlace: () -> Unit, onOpenMethod: () -> Unit, onOpenCalendar: () -> Unit, onOpenMonth: () -> Unit, onOpenCall: () -> Unit, onBack: () -> Unit) {
+fun PrayerTimesScreen(
+    control: PrayerControl,
+    /** The sky and land of this hour, the window the next prayer stands on. Made where the features are wired together, as it is the home's picture. */
+    window: SceneView,
+    onOpenSettings: () -> Unit, onOpenPlace: () -> Unit, onOpenMethod: () -> Unit, onOpenCalendar: () -> Unit, onOpenMonth: () -> Unit, onOpenCall: () -> Unit, onBack: () -> Unit,
+) {
     val now by rememberNowSeconds(control.clock)
     val outlook = remember(control.settings, control.calendar, now) { prayerOutlook(control.settings, control.clock, now, control.calendar) }
     val sheets = rememberSoundSheets()
@@ -70,7 +76,7 @@ fun PrayerTimesScreen(control: PrayerControl, onOpenSettings: () -> Unit, onOpen
             when (outlook) {
                 is PrayerOutlook.NotSet -> PrayerSetup(control.settings, outlook.needsPlace, outlook.needsMethod, onOpenPlace, onOpenMethod)
                 is PrayerOutlook.Unavailable -> NoTimesBlock(outlook, control, onOpenSettings)
-                is PrayerOutlook.Ready -> ReadyBlock(outlook, control.settings, control.calendar, control.call, soundCall, sheets, onOpenCalendar, onOpenMonth, onOpenCall)
+                is PrayerOutlook.Ready -> ReadyBlock(outlook, window, control.settings, control.calendar, control.call, soundCall, sheets, onOpenCalendar, onOpenMonth, onOpenCall)
             }
         }
         if (soundCall != null) SoundSheetLayers(soundCall, sheets)
@@ -79,20 +85,19 @@ fun PrayerTimesScreen(control: PrayerControl, onOpenSettings: () -> Unit, onOpen
 
 @Composable
 private fun ColumnScope.ReadyBlock(
-    outlook: PrayerOutlook.Ready, settings: PrayerSettings, calendar: CalendarSettings, call: CallControl?, soundCall: CallControl?, sheets: SoundSheets,
+    outlook: PrayerOutlook.Ready, window: SceneView, settings: PrayerSettings, calendar: CalendarSettings, call: CallControl?, soundCall: CallControl?, sheets: SoundSheets,
     onOpenCalendar: () -> Unit, onOpenMonth: () -> Unit, onOpenCall: () -> Unit,
 ) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     val use24Hours = settings.clock == ClockStyle.Hours24
     PlaceLine(outlook)
-    // On a day of Ramadan, by the reader's count, the card of the fast comes before the prayer that is next: it is what the day is about. It is the one deep card of the page, so the
-    // prayer then stands on the paper.
+    // On a day of Ramadan, by the reader's count, the card of the fast comes before the prayer that is next: it is what the day is about.
     val ramadan = outlook.hijri?.let { hijri -> ramadanOf(outlook, settings.imsakMinutes, HijriConverter.monthLength(hijri.date.year, hijri.date.month, calendar.count)) }
     ramadan?.let { RamadanBlock(it, use24Hours) }
     val nextPrayer = outlook.next?.prayer
     val door = if (soundCall != null && nextPrayer != null) soundDoorWords(soundCall, nextPrayer) else null
-    NextPrayerCard(outlook, use24Hours, deep = ramadan == null, door = door, onOpenDoor = { sheets.show(checkNotNull(nextPrayer) { "The door to the sound is only drawn while a prayer is next" }) })
+    NextPrayerCard(outlook, use24Hours, window, door = door, onOpenDoor = { sheets.show(checkNotNull(nextPrayer) { "The door to the sound is only drawn while a prayer is next" }) })
     // The date heads the list of the day it is the date of: the row's own room above and the gap of the page set it apart from the card, and a hairline under it from the times.
     Column(Modifier.fillMaxWidth()) {
         DateHeading(outlook, calendar, onOpenCalendar)

@@ -90,6 +90,30 @@ class SettingsStoreTest {
     }
 
     @Test
+    fun aFileStillOnTheDefaultBeforeInkTakesInkOnceAndALightPickedAfterwardsStays() {
+        val dataStore = newDataStore()
+        runBlocking {
+            dataStore.edit {
+                it[stringPreferencesKey("layout")] = "SideBySide"
+                it[stringPreferencesKey("arabic_font")] = "UthmanicHafs"
+                it[floatPreferencesKey("arabic_size")] = 36f
+                it[floatPreferencesKey("translation_size")] = 18f
+                it[stringPreferencesKey("theme")] = "Light"
+                it[stringPreferencesKey("translation_id")] = "en.sahih"
+            }
+        }
+        val store = SettingsStore(dataStore)
+        val moved = runBlocking { store.load() }.settings
+        assertEquals(AppTheme.Ink, moved.lightTheme)
+        assertEquals(AppTheme.InkNight, moved.darkTheme)
+        assertEquals(true, moved.followSystem)
+
+        val light = moved.copy(followSystem = false, theme = AppTheme.Light, lightTheme = AppTheme.Light, darkTheme = AppTheme.Dark)
+        runBlocking { store.saveSettings(light) }
+        assertEquals(light, runBlocking { store.load() }.settings)
+    }
+
+    @Test
     fun aFileSavedBeforeBackgroundsExistedGivesTheDefaultBackground() {
         val dataStore = newDataStore()
         // The six settings of the first version of the file, and nothing about backgrounds.
@@ -110,8 +134,8 @@ class SettingsStoreTest {
         assertEquals(ReadingSettings().animateBackground, loaded.animateBackground)
         // Nor does it know about following the system: the reader keeps the one theme they chose.
         assertEquals(false, loaded.followSystem)
-        assertEquals(ReadingSettings().lightTheme, loaded.lightTheme)
-        assertEquals(ReadingSettings().darkTheme, loaded.darkTheme)
+        assertEquals(AppTheme.Light, loaded.lightTheme)
+        assertEquals(AppTheme.Dark, loaded.darkTheme)
         // And not about audio either: the default voice is chosen.
         assertEquals(ReadingSettings().reciterId, loaded.reciterId)
         // Nor about how the player plays.

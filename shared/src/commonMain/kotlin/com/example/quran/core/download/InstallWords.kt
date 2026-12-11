@@ -49,18 +49,18 @@ private const val KILO = 1_000L
 private const val MEGA = 1_000_000L
 private const val GIGA = 1_000_000_000L
 
-/** The ask before the download: the size comes first, then the action (SD3). */
-fun DownloadPack.askWords(): String = "${formatBytes(bytes)} in total from $namedSources" + (by?.let { ", made by $it" } ?: "") + "." + deliveryNote
+/** The ask before the download: whose work it is and where it comes from. The size stands at the foot of the sheet beside the action, and is said only there (2026-12-11). */
+fun DownloadPack.askWords(): String = "From $namedSources" + (by?.let { ", made by $it" } ?: "") + "." + deliveryNote
 
 /**
- * The ask before the packs the reader picked in a list of one kind: how many, the size of all of them and whose work they are. The maker of each is named in the row, so the ask names the providers only.
+ * The ask before the packs the reader picked in a list of one kind: how many and whose work they are (their size stands at the foot of the sheet). The maker of each is named in the row, so the ask names the providers only.
  * The one thing the sheet of a single pack adds, a "Delivered from" line when the files come from another address than the provider's own, is said here too.
  */
 fun List<DownloadPack>.askWords(): String {
     val providers = flatMap { listOfNotNull(it.provider, it.alsoFrom) }.distinct()
     val named = providers.map { "${it.displayName} (${it.address})" }.joinedWithAnd()
     val delivery = if (addresses() == providers.map { it.address }.joinedWithAnd()) "" else " Delivered from ${addresses()}."
-    return "${countWords()}, ${formatBytes(sumOf { it.bytes })} in total from $named.$delivery"
+    return "${countWords()} from $named.$delivery"
 }
 
 /**

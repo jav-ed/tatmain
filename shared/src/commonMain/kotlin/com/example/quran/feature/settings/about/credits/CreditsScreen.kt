@@ -15,7 +15,7 @@ import com.example.quran.core.model.TranslationChoice
  * names. The inventory in core/credits owns these facts, the tree in core/credits/tree arranges them and this view owns the layout. The Quran text and its translations are never shown on these
  * pages, only where they come from.
  *
- * The page opens on the deep card with the thanks to everyone ([NameCard]), then lists the kinds of what was taken, one row each (text, recitations, photographs, adhan voices, fonts, prayer
+ * The page opens on the card with the thanks to everyone ([NameCard]), then lists the kinds of what was taken, one row each (text, recitations, photographs, adhan voices, fonts, prayer
  * times, software). A kind opens its own page, see [com.example.quran.feature.settings.about.credits.CreditCategoryScreen]. Under the rows stands what the name means ([NameMeaning]). The look and why:
  * Project_Manag/Docs/Design/Navigation/credits_Privacy_Page.md and Project_Manag/Docs/Thanks/target_Spec.md.
  */

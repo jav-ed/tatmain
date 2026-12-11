@@ -1,4 +1,4 @@
-package com.example.quran.core.design.components.cards
+package com.example.quran.core.design.components.controls.seek.lens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,12 +14,9 @@ import com.example.quran.core.design.backdrop.CircleLattice
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 
-/**
- * The deep green card of a page: the gradient of the hero colors, the faint circle lattice and a thin gold frame, with [content] on top of them. It is the one deep thing of a page
- * (Continue reading on the main menu, today's portion of the reading goal), so the eye knows where to go first. The caller gives the shape (clip) and the click.
- */
+/** The dark glass of the lens: the gradient of the hero colors, the faint circle lattice and a thin gold frame, with [content] on top of them. The caller gives the shape and the size. */
 @Composable
-fun DeepCardSurface(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+internal fun LensSurface(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val colors = QuranTheme.colors
     Box(modifier.background(Brush.linearGradient(listOf(colors.hero, colors.heroDeep)))) {
         CircleLattice(colors.heroOrnament.copy(alpha = LATTICE_ALPHA), Modifier.matchParentSize())

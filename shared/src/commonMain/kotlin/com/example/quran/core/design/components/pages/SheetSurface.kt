@@ -39,27 +39,34 @@ fun SheetSurface(
     maxHeight: Dp = Dp.Unspecified,
     scrolls: Boolean = true,
     avoidKeyboard: Boolean = false,
+    foot: FootAction? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val scroll = rememberScrollState()
-    Column(
-        modifier = modifier
-            .widthIn(max = Spacing.readingColumn)
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(topStart = CORNER, topEnd = CORNER))
-            .background(QuranTheme.colors.surface)
-            // A tap on the sheet itself must not fall through to the dim layer behind it, which closes the sheet.
-            .clickable(enabled = false, onClick = {})
-            // The sheet of a field rises above the keyboard, so the field being written in stays in view.
-            .then(if (avoidKeyboard) Modifier.imePadding() else Modifier)
-            .navigationBarsPadding()
-            .heightIn(max = maxHeight)
-            .then(if (scrolls) Modifier.verticalScroll(scroll) else Modifier)
-            .padding(start = SHEET_SIDES, top = SHEET_TOP, end = SHEET_SIDES, bottom = Spacing.l),
-        verticalArrangement = verticalArrangement,
-        horizontalAlignment = horizontalAlignment,
-        content = content,
-    )
+    val paper = modifier
+        .widthIn(max = Spacing.readingColumn)
+        .fillMaxWidth()
+        .clip(RoundedCornerShape(topStart = CORNER, topEnd = CORNER))
+        .background(QuranTheme.colors.surface)
+        // The edge of the sheet is a hairline on the raised paper: at night, where the dim layer hides the step in tone, the line says where the sheet begins.
+        .then(QuranTheme.parts.sheetEdge(RoundedCornerShape(topStart = CORNER, topEnd = CORNER)))
+        // A tap on the sheet itself must not fall through to the dim layer behind it, which closes the sheet.
+        .clickable(enabled = false, onClick = {})
+        // The sheet of a field rises above the keyboard, so the field being written in stays in view.
+        .then(if (avoidKeyboard) Modifier.imePadding() else Modifier)
+    // The content scrolls; with a foot it scrolls above the foot, which stays and runs under the navigation bar.
+    val inner = Modifier
+        .heightIn(max = maxHeight)
+        .then(if (scrolls) Modifier.verticalScroll(scroll) else Modifier)
+        .padding(start = SHEET_SIDES, top = SHEET_TOP, end = SHEET_SIDES, bottom = Spacing.l)
+    if (foot == null) {
+        Column(paper.navigationBarsPadding().then(inner), verticalArrangement, horizontalAlignment, content)
+    } else {
+        Column(paper) {
+            Column(Modifier.fillMaxWidth().weight(1f, fill = false).then(inner), verticalArrangement, horizontalAlignment, content)
+            SheetFoot(foot)
+        }
+    }
 }
 
 private val CORNER = 24.dp

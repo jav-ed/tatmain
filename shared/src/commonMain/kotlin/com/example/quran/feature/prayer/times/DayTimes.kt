@@ -112,7 +112,7 @@ private fun TimeRow(timed: TimedPrayer, look: RowLook, friday: Boolean, use24Hou
             }
             if (!large) QuranText(PrayerNames.arabic(timed.prayer, friday), typography.arabicWords.copy(fontSize = if (isSunrise) 18.sp else 22.sp, lineHeight = 32.sp), color = if (look == RowLook.Next) colors.accent else colors.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.width(ARABIC_WIDTH).alignByBaseline())
             QuranText(
-                if (isSunrise) AnnotatedString(time) else clockFace(time, SUFFIX_SIZE), (if (isSunrise) typography.caption else typography.figure.copy(fontSize = 21.sp, lineHeight = 26.sp)).copy(fontWeight = weight),
+                if (isSunrise) AnnotatedString(time) else clockFace(time, SUFFIX_SIZE), (if (isSunrise) typography.caption else typography.figure).copy(fontWeight = weight),
                 color = ink, textAlign = TextAlign.End, maxLines = 1, modifier = Modifier.widthIn(min = TIME_WIDTH).alignByBaseline(),
             )
         }

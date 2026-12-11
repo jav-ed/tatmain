@@ -7,26 +7,36 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.pickers.PictureGrid
 import com.example.quran.core.design.components.pickers.PreviewChoice
 import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.design.theme.ThemePalette
 
-/** The themes as a grid of small pages, [COLUMNS] to a row ([PictureGrid]: two to a row from large text). */
+/** Palettes as a grid of small pages, [COLUMNS] to a row ([PictureGrid]: two to a row from large text). [chosen] is marked only if it is one of them. */
 @Composable
-fun ThemeGrid(themes: List<AppTheme>, selected: AppTheme, onPick: (AppTheme) -> Unit) {
-    PictureGrid(themes, COLUMNS) { theme, modifier -> ThemePreviewCard(theme, theme == selected, { onPick(theme) }, modifier) }
+fun ThemeGrid(themes: List<AppTheme>, chosen: AppTheme, onPick: (AppTheme) -> Unit) {
+    PictureGrid(themes, COLUMNS) { theme, modifier -> ThemePreviewCard(theme, theme.displayName, theme == chosen, { onPick(theme) }, modifier) }
 }
 
 /**
  * A theme that previews itself as a small page drawn in its own colors: the paper, two lines of Arabic and two of translation in its ink, a hairline in its gold and a button in its accent.
- * The page, the ring of the chosen one and the name are those of every choice shown as a picture of itself ([PreviewChoice]).
+ * The page, the ring of the chosen one and the name are those of every choice shown as a picture of itself ([PreviewChoice]). With [night] the right half of the page is drawn in that
+ * face: the look as it is when the phone decides between light and dark.
  */
 @Composable
-fun ThemePreviewCard(theme: AppTheme, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun ThemePreviewCard(theme: AppTheme, name: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, night: AppTheme? = null) {
     val palette = theme.palette
-    PreviewChoice(theme.displayName, selected, onClick, PAGE_HEIGHT, palette.paper, palette.ink.copy(alpha = EDGE_ALPHA), modifier) { drawTheme(palette) }
+    PreviewChoice(name, selected, onClick, PAGE_HEIGHT, palette.paper, palette.ink.copy(alpha = EDGE_ALPHA), modifier) {
+        drawTheme(palette)
+        if (night != null) {
+            clipRect(left = size.width / 2) {
+                drawRect(night.palette.paper)
+                drawTheme(night.palette)
+            }
+        }
+    }
 }
 
 private fun DrawScope.drawTheme(palette: ThemePalette) {
@@ -47,7 +57,7 @@ private fun DrawScope.drawTheme(palette: ThemePalette) {
     bar(palette.accent, size.height - pad - BUTTON.toPx(), BUTTON.toPx(), 0.42f, false)
 }
 
-private const val COLUMNS = 3
+internal const val COLUMNS = 3
 private val PAGE_HEIGHT = 92.dp
 private val PAD = 10.dp
 private val THICK = 5.dp

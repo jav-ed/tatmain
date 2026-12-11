@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import com.example.quran.core.audio.Reciters
@@ -69,9 +70,9 @@ class MenuAndScrollFlowTest : FlowTest() {
             openSettingsFromAllSurahs()
             onNodeWithText("Theme").performClick()
 
-            onNodeWithText("Night").performClick()
+            onNodeWithText("Night").performScrollTo().performClick()
 
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.theme == AppTheme.Night }
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.darkTheme == AppTheme.Night }
         }
     }
 

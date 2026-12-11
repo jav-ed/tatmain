@@ -2,8 +2,6 @@ package com.example.quran.feature.reader.notes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -14,8 +12,8 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.TextFieldValue
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.fields.WritingField
+import com.example.quran.core.design.components.pages.FootAction
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.model.SurahInfo
 import com.example.quran.core.model.SavedPassage
@@ -50,7 +48,17 @@ fun NoteSheet(
     var asking by rememberSaveable(passage) { mutableStateOf<String?>(null) }
     // A note that is gone while its change is open (taken away elsewhere) ends the change: no field waits that could not be saved.
     val beingChanged = notes.firstOrNull { it.id == changing }
-    WritingSheet(title = "Notes on ${noteAyahs(passage)}", place = "${surah.number}. ${surah.transliteratedName}", onClose = onClose, modifier = modifier) {
+    val save = {
+        onAdd(draft.text)
+        draft = TextFieldValue("")
+    }
+    // Saving the new note is the one action of the sheet; while a note is being changed its own buttons stand with it and the foot is gone.
+    val foot = when {
+        beingChanged != null -> null
+        draft.text.isNotBlank() -> FootAction.Ready("Save note", save)
+        else -> FootAction.Blocked("Save note", "Write something first")
+    }
+    WritingSheet(title = "Notes on ${noteAyahs(passage)}", place = "${surah.number}. ${surah.transliteratedName}", onClose = onClose, modifier = modifier, foot = foot) {
         notes.forEachIndexed { index, note ->
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 if (note.passage != passage) QuranText(
@@ -94,22 +102,14 @@ fun NoteSheet(
             if (index < notes.lastIndex) HairlineDivider()
         }
         if (beingChanged != null) return@WritingSheet
-        val save = {
-            onAdd(draft.text)
-            draft = TextFieldValue("")
-        }
         // With no note yet the field stands alone under the title; with notes it is a part of its own, under its own label.
-        if (notes.isEmpty()) NewNote(draft, { draft = it }, save) else PageSection("Write another note") { NewNote(draft, { draft = it }, save) }
+        if (notes.isEmpty()) NewNote(draft) { draft = it } else PageSection("Write another note") { NewNote(draft) { draft = it } }
     }
 }
 
 @Composable
-private fun NewNote(draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit, onSave: () -> Unit) {
-    // Both children are laid out by the Column that holds them, which is the sheet or the part under its label.
+private fun NewNote(draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit) {
     WritingField(value = draft, onValueChange = onDraft, hint = "Write your note")
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-        PrimaryButton(label = "Save note", enabled = draft.text.isNotBlank(), onClick = onSave)
-    }
 }
 
 private fun noteAyahs(passage: SavedPassage): String =
