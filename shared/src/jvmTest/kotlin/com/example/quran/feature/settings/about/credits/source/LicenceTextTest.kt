@@ -1,7 +1,6 @@
-package com.example.quran.feature.settings
+package com.example.quran.feature.settings.about.credits.source
 
 import com.example.quran.core.design.icons.LucideLicense
-import com.example.quran.feature.settings.about.credits.source.unwrapParagraphs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

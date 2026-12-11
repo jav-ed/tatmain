@@ -1,10 +1,10 @@
-package com.example.quran.core.download
+package com.example.quran.core.download.transfer.pace
 
+import com.example.quran.core.download.FakeFetcher
+import com.example.quran.core.download.newTestRoot
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.download.transfer.FetchRequest
 import com.example.quran.core.download.transfer.Retry
-import com.example.quran.core.download.transfer.pace.PacedFileFetcher
-import com.example.quran.core.download.transfer.pace.RequestPace
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest

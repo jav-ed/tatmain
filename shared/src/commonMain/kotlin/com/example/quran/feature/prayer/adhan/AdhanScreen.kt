@@ -48,7 +48,6 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.adhan.look.AdhanEffect
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.PrayerNames
-import com.example.quran.feature.prayer.adhan.effects.LightFromTheCall
 
 /**
  * What the adhan screen stands on, handed in by the app because the features never import each other: the drawn scene of the hour ([draw]) and the inks chosen for it, [ink] for the words and

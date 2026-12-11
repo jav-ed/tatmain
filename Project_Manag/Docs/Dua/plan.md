@@ -23,7 +23,7 @@ The Quran text is imported and never typed ([Quran text boundary](../Decisions/q
 
 ## File tree
 
-Looked at with `eza` on 2026-10-30. The app is grouped the same way for every section: `core/<topic>` holds the rules and data of the topic, `feature/<topic>` holds its screens, `entries/` wires a feature to the app, `navigation/Routes.kt` lists the pages. The calendar and the prayer times are the precedents (`core/calendar` with `count/` and `notices/`; `feature/calendar` with `month/`, `convert/`, `notices/`; `entries/PrayerEntries.kt`, `entries/home/CalendarOverview.kt`).
+Looked at with `eza` on 2026-10-30. The app is grouped the same way for every section: `core/<topic>` holds the rules and data of the topic, `feature/<topic>` holds its screens, `entries/` wires a feature to the app, `navigation/Routes.kt` lists the pages. The calendar and the prayer times are the precedents (`core/calendar` with `count/` and `notices/`; `feature/calendar` with `month/`, `convert/`, `notices/`; `entries/prayer/PrayerEntries.kt`, `entries/home/CalendarOverview.kt`).
 
 ```
 shared/src/commonMain/kotlin/com/example/quran/

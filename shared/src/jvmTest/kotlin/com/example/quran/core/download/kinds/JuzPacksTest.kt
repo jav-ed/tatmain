@@ -1,13 +1,12 @@
-package com.example.quran.core.download
+package com.example.quran.core.download.kinds
 
 import com.example.quran.core.audio.Reciters
-import com.example.quran.core.download.kinds.JuzPacks
-import com.example.quran.core.download.kinds.RecitationPacks
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.License
 import com.example.quran.core.download.model.PackFile
+import com.example.quran.core.download.sha256
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.RevelationPlace

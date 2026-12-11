@@ -1,8 +1,6 @@
-package com.example.quran.core.download
+package com.example.quran.core.download.transfer
 
-import com.example.quran.core.download.transfer.DownloadFailure
-import com.example.quran.core.download.transfer.FetchRequest
-import com.example.quran.core.download.transfer.KtorFileFetcher
+import com.example.quran.core.download.newTestRoot
 import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.runBlocking
 import okio.FileSystem

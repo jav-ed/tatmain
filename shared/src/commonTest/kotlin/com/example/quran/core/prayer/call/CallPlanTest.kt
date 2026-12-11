@@ -10,7 +10,7 @@ import com.example.quran.core.prayer.place.PrayerPlace
 import com.example.quran.core.prayer.schedule.prayerOutlook
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.core.time.FakeZonedClock
-import com.example.quran.feature.prayer.CallWords
+import com.example.quran.feature.prayer.call.CallWords
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

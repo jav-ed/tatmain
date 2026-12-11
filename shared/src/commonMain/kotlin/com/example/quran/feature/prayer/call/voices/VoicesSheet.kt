@@ -136,7 +136,7 @@ private fun ColumnScope.VoiceList(
     }
     if (heard != null) {
         val use = barUse(heard, prayer, call.settings)
-        PlayerBar(
+        VoicePlayerBar(
             heard, prayer, use, playback, progress,
             onToggle = { play(heard) },
             // A track that is touched before the voice plays starts it, from its beginning: a press is always answered.

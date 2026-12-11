@@ -16,7 +16,7 @@ import com.example.quran.entries.dua.duaEntries
 import com.example.quran.entries.home.MainMenuEntry
 import com.example.quran.entries.home.homeEntries
 import com.example.quran.entries.personalEntries
-import com.example.quran.entries.prayerAndCalendarEntries
+import com.example.quran.entries.prayer.prayerAndCalendarEntries
 import com.example.quran.entries.quranEntries
 import com.example.quran.entries.settingsEntries
 import kotlinx.serialization.ExperimentalSerializationApi

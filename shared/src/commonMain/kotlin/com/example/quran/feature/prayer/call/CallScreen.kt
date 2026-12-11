@@ -36,7 +36,6 @@ import com.example.quran.core.prayer.call.callPlan
 import com.example.quran.core.prayer.schedule.prayerOutlook
 import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.rememberNowSeconds
-import com.example.quran.feature.prayer.CallWords
 import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.PrayerNames
 import com.example.quran.feature.prayer.call.voices.CallStatusLine

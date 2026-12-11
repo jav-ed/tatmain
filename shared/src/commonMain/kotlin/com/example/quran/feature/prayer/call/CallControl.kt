@@ -10,7 +10,6 @@ import com.example.quran.core.prayer.call.CallScheduler
 import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.prayer.call.callPlan
 import com.example.quran.core.time.ZonedClock
-import com.example.quran.feature.prayer.CallWords
 
 /**
  * What the page of the call to prayer needs: the reader's choices as they are now, the way to change them (the app keeps and saves them) and the phone's own way of setting

@@ -1,7 +1,10 @@
-package com.example.quran.core.download.install
+package com.example.quran.feature.downloads.controls
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.example.quran.core.download.FakeFetcher
+import com.example.quran.core.download.install.DownloadCenter
+import com.example.quran.core.download.install.DownloadStore
+import com.example.quran.core.download.install.PackInstaller
 import com.example.quran.core.download.newTestRoot
 import com.example.quran.core.download.testPack
 import com.example.quran.core.download.model.PackState

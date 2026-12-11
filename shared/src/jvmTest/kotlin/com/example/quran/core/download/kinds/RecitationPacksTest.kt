@@ -1,15 +1,16 @@
-package com.example.quran.core.download
+package com.example.quran.core.download.kinds
 
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.audio.engine.FolderAudioLibrary
 import com.example.quran.core.data.TanzilMetadataParser
+import com.example.quran.core.download.FakeFetcher
 import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.install.PackInstaller
-import com.example.quran.core.download.kinds.RecitationPacks
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.addresses
 import com.example.quran.core.download.model.thanks
 import com.example.quran.core.download.model.DataProvider
+import com.example.quran.core.download.newTestRoot
 import com.example.quran.core.model.AyahRef
 import com.example.quran.testing.AssetFiles
 import kotlinx.coroutines.runBlocking

@@ -43,7 +43,7 @@ import com.example.quran.feature.prayer.PrayerNames
  * only plays: nothing is changed until the reader uses the voice.
  */
 @Composable
-internal fun PlayerBar(
+internal fun VoicePlayerBar(
     voice: AdhanVoice,
     context: Prayer?,
     use: BarUse,

@@ -1,10 +1,11 @@
-package com.example.quran.core.download
+package com.example.quran.core.download.kinds
 
 import com.example.quran.core.data.TanzilTextParser
+import com.example.quran.core.download.FakeFetcher
 import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.install.PackInstaller
-import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.download.model.DataProvider
+import com.example.quran.core.download.newTestRoot
 import com.example.quran.testing.AssetFiles
 import kotlinx.coroutines.runBlocking
 import okio.FileSystem

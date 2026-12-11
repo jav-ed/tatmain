@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.effects
+package com.example.quran.feature.prayer.adhan
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize

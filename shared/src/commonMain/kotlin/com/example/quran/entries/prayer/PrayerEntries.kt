@@ -1,8 +1,10 @@
-package com.example.quran.entries
+package com.example.quran.entries.prayer
 
 import androidx.compose.runtime.State
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.example.quran.core.prayer.model.Prayer
+import com.example.quran.entries.ScreenWiring
 import com.example.quran.navigation.AdhanLookPage
 import com.example.quran.navigation.AdhanPage
 import com.example.quran.navigation.CalendarPage
@@ -59,12 +61,12 @@ internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<S
     }
     entry<AdhanPage> { page ->
         with(wiring.value) {
-            com.example.quran.entries.prayer.AdhanEntry(com.example.quran.core.prayer.model.Prayer.valueOf(page.prayer), this, onClose = { back() })
+            AdhanEntry(Prayer.valueOf(page.prayer), this, onClose = { back() })
         }
     }
     entry<AdhanLookPage> {
         with(wiring.value) {
-            com.example.quran.entries.prayer.AdhanLookEntry(this, onBack = { back() })
+            AdhanLookEntry(this, onBack = { back() })
         }
     }
     entry<PrayerMonthPage> {

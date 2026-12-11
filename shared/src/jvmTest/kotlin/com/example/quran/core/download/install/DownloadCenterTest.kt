@@ -1,9 +1,9 @@
-package com.example.quran.core.download
+package com.example.quran.core.download.install
 
-import com.example.quran.core.download.install.DownloadCenter
-import com.example.quran.core.download.install.DownloadStore
-import com.example.quran.core.download.install.PackInstaller
+import com.example.quran.core.download.FakeFetcher
 import com.example.quran.core.download.model.PackState
+import com.example.quran.core.download.newTestRoot
+import com.example.quran.core.download.testPack
 import com.example.quran.core.download.transfer.DownloadFailure
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
