@@ -2,10 +2,11 @@ package com.example.quran.core.design.components.downloads
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.pages.FootAction
@@ -45,7 +46,7 @@ fun BoxScope.PickSheetLayer(
             DownloadSheetHeader(kind.plural, heading(shown), onClose)
             // Fonts are an ordinary size-and-Get choice, as in the sheet of a single font (owner, 2026-10-25).
             if (kind == AssetKind.Font) {
-                QuranText("Available offline after download", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), textAlign = TextAlign.Center)
+                QuranText("Available offline after download", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), Modifier.fillMaxWidth())
             } else {
                 AskBody(
                     facts = shown.askWords(),

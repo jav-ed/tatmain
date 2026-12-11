@@ -1,5 +1,6 @@
 package com.example.quran.core.design.components.downloads
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
@@ -7,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.components.text.NoWidowText
@@ -56,7 +58,7 @@ internal fun packFoot(pack: DownloadPack, state: PackState, actions: PackActions
 internal fun PackAsk(pack: DownloadPack) {
     // Owner, 2026-10-25: font rights/notices are handled internally; font acquisition is an ordinary size-and-Get choice.
     if (pack.kind == AssetKind.Font) {
-        QuranText("Available offline after download", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), textAlign = TextAlign.Center)
+        QuranText("Available offline after download", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), Modifier.fillMaxWidth())
         return
     }
     AskBody(pack.askWords(), listOf(pack.license), FROM_THEIR_SOURCE)

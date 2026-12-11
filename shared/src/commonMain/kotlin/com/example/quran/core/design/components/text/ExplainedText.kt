@@ -53,6 +53,8 @@ fun ExplainedText(
     detail: String? = null,
     /** [TextAlign.Center] centres the texts and the "Read more" under them, for a sheet whose words are centred (the ask before a download). */
     textAlign: TextAlign = TextAlign.Unspecified,
+    /** False sets the short text plainly, so its lines run to the full measure: the last two words are not held together, and a lone word may end the text. */
+    noWidow: Boolean = true,
 ) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
@@ -60,7 +62,7 @@ fun ExplainedText(
     val turn by animateFloatAsState(if (open) HALF_TURN else 0f, motionSpec())
     val across = if (textAlign == TextAlign.Center) Alignment.CenterHorizontally else Alignment.Start
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs), horizontalAlignment = across) {
-        NoWidowText(short, textStyle, textAlign = textAlign, color = shortColor)
+        if (noWidow) NoWidowText(short, textStyle, textAlign = textAlign, color = shortColor) else QuranText(short, textStyle, color = shortColor, textAlign = textAlign)
         if (detail != null) QuranText(detail, textStyle, color = colors.textSecondary, textAlign = textAlign)
         Row(
             modifier = Modifier

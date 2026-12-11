@@ -1,9 +1,11 @@
 package com.example.quran.core.design.components.downloads
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.text.NoWidowText
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.model.License
 
@@ -23,7 +25,9 @@ internal const val FROM_THEIR_SOURCE = "Files already on this phone are used aga
 
 @Composable
 internal fun AskBody(facts: String, licenses: List<License>, note: String) {
-    NoWidowText(facts, QuranTheme.typography.body, textAlign = TextAlign.Center)
-    licenses.forEach { ExplainedText(it.short, it.long, textAlign = TextAlign.Center) }
-    NoWidowText(note, QuranTheme.typography.caption, textAlign = TextAlign.Center, color = QuranTheme.colors.textSecondary)
+    // The question reads as the page does, from its start edge: a sheet with a scene (the work, the thanks) is centred under it, a question has none.
+    // Set plainly, to the full measure like the note below: holding the last two words together broke these short lines at two thirds of the width (owner's manager, 2026-12-11).
+    QuranText(facts, QuranTheme.typography.body, Modifier.fillMaxWidth())
+    licenses.forEach { ExplainedText(it.short, it.long, noWidow = false) }
+    NoWidowText(note, QuranTheme.typography.caption, Modifier.fillMaxWidth(), color = QuranTheme.colors.textSecondary)
 }

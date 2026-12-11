@@ -1,5 +1,6 @@
 package com.example.quran.feature.settings
 
+import com.example.quran.core.design.theme.themes.Look
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.AutoScrollSpeed
 import com.example.quran.core.settings.ReaderMark
@@ -32,7 +33,12 @@ enum class SettingsTopic(val title: String) {
         // The three faces in the order of the page (Arabic, interface, translation), without their labels, so the line stays on one line.
         Fonts -> "${settings.arabicFont.displayName} · ${settings.interfaceFont.shortName} · ${settings.translationFont.shortName}"
         TextSize -> "Arabic ${settings.arabicSize.toInt()} · translation ${settings.translationSize.toInt()}"
-        Theme -> if (settings.followSystem) "${settings.look.displayName} · follows the phone" else settings.theme.displayName
+        // The look by its name, then how the page takes its face: a classic palette is its own face, so it needs no second word.
+        Theme -> when {
+            settings.followSystem -> "${settings.look.displayName} · follows the phone"
+            settings.look == Look.Ink -> "${settings.look.displayName} · ${if (settings.theme.colors.isDark) "always dark" else "always light"}"
+            else -> settings.theme.displayName
+        }
         Background -> settings.background.displayName
         ReadingAids -> readingAidsSummary(settings)
         Feedback -> "Light vibration ${if (settings.touchFeedback) "on" else "off"} · celebration ${if (settings.celebration) "on" else "off"}"
