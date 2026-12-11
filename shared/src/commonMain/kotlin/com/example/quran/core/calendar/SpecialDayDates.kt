@@ -15,12 +15,9 @@ sealed interface DayTiming {
  * One special day in one Hijri year: the Gregorian days it falls on in the reader's count and adjustment. A day that the sources give more than one date for has them all
  * (Laylat al-Qadr has five), a stretch has each day of it (Hajj), and they are in order. The reader sees every date, because the sources do not agree and the app does not pick one
  * (Project_Manag/Docs/Calendar/special_Days.md).
+ * [firstHijriDay] is the day of the month of the first date, the figure a list shows: a rule gives it, except for the last Friday, whose day follows the year.
  */
-data class SpecialDayInYear(val day: SpecialDay, val year: Int, val dates: List<CalendarDay>) {
-    init {
-        require(dates.isNotEmpty()) { "${day.name} has no day in the Hijri year $year: the count has none of the dates the sources give" }
-    }
-
+data class SpecialDayInYear(val day: SpecialDay, val year: Int, val dates: List<CalendarDay>, val firstHijriDay: Int) {
     val first: CalendarDay get() = dates.first()
     val last: CalendarDay get() = dates.last()
 
@@ -42,7 +39,11 @@ object SpecialDayCalendar {
             "The ${count.displayName} count of the app covers the Hijri years ${HijriConverter.firstYear(count)} to ${HijriConverter.lastYear(count)}, year $year is outside it"
         }
         return SpecialDays.all
-            .map { SpecialDayInYear(it, year, it.occurrences(year, count, adjustmentDays).sorted()) }
+            .map {
+                val dates = it.occurrences(year, count, adjustmentDays).sorted()
+                require(dates.isNotEmpty()) { "${it.name} has no day in the Hijri year $year: the count has none of the dates the sources give" }
+                SpecialDayInYear(it, year, dates, HijriConverter.toHijri(dates.first(), count, adjustmentDays).date.day)
+            }
             .sortedBy { it.first }
     }
 

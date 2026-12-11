@@ -1,8 +1,6 @@
 package com.example.quran.feature.calendar
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -22,11 +20,13 @@ import com.example.quran.core.design.components.controls.StepHeader
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.rememberNowSeconds
-import com.example.quran.feature.calendar.month.SpecialDayRow
+import com.example.quran.core.calendar.count.HijriDate
+import com.example.quran.core.design.components.pages.PageSection
+import com.example.quran.feature.calendar.days.SpecialDayRow
+import com.example.quran.feature.calendar.days.rememberDayColumnWidth
 
 private const val NO_YEAR = 0
 
@@ -70,10 +70,16 @@ fun SpecialDaysScreen(control: CalendarControl, onOpenSettings: () -> Unit, onBa
                     textStyle = typography.caption,
                     shortColor = colors.textSecondary,
                 )
-                Column(Modifier.fillMaxWidth().padding(top = Spacing.xs)) {
-                    view.entries.forEachIndexed { index, entry ->
-                        if (index > 0) HairlineDivider()
-                        SpecialDayRow(entry, today)
+                // The year is read month by month: the Hijri month is the heading, said once over its days, so the figure column holds the day alone.
+                val columnWidth = rememberDayColumnWidth(months = false)
+                view.entries.groupBy { it.day.rule.month }.forEach { (month, entries) ->
+                    PageSection(HijriDate.MONTH_NAMES[month - 1]) {
+                        Column {
+                            entries.forEachIndexed { index, entry ->
+                                if (index > 0) HairlineDivider()
+                                SpecialDayRow(entry, today, columnWidth, columnMonth = false)
+                            }
+                        }
                     }
                 }
             }

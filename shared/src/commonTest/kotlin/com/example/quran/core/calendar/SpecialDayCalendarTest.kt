@@ -27,6 +27,10 @@ class SpecialDayCalendarTest {
         assertEquals(start(1447, 9), named(year, "Ramadan begins").first)
         assertEquals(5, named(year, "Laylat al-Qadr").dates.size, "every date the sources give is there")
         assertEquals(6, named(year, "Hajj").dates.size)
+        assertEquals(8, named(year, "Hajj").firstHijriDay)
+        // The last Friday has no day of its own in the rule: the figure is read from its date, 25 days after the first of Ramadan or more.
+        val lastFriday = named(year, "Jumu'atul-Wida")
+        assertEquals((lastFriday.first.epochDay - start(1447, 9).epochDay).toInt() + 1, lastFriday.firstHijriDay)
     }
 
     @Test

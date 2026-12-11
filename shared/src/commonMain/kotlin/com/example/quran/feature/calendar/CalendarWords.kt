@@ -18,6 +18,8 @@ import com.example.quran.core.time.TimeText
  */
 object CalendarWords {
 
+    private const val DAYS_OF_A_WEEK = 7
+
     /** The name of the way of counting with the adjustment, said wherever a date is shown (see [CalendarNames]). */
     fun countLine(settings: CalendarSettings): String = CalendarNames.countLine(settings)
 
@@ -60,19 +62,44 @@ object CalendarWords {
         }
     }
 
-    /** The Gregorian days of a special day in a year: one date, every date the sources give ("18 Feb or 19 Feb"), or the stretch ("27 May to 1 Jun"). */
+    /**
+     * The Gregorian days of a special day in a year, each month named once: "18 Feb", every date the sources give ("4 or 5 Jan", "28 Feb, 2, 4, 6 or 8 Mar"), or the stretch
+     * ("25 to 30 May", "27 May to 1 Jun").
+     */
     fun gregorianWhen(entry: SpecialDayInYear): String {
         val dates = entry.dates
-        if (dates.size == 1) return TimeText.shortDate(dates.first())
-        if (entry.day.rule is SpecialDay.Rule.Range) return "${TimeText.shortDate(entry.first)} to ${TimeText.shortDate(entry.last)}"
-        return orList(dates.map(TimeText::shortDate))
+        if (entry.day.rule is SpecialDay.Rule.Range) {
+            val from = if (entry.first.month == entry.last.month) "${entry.first.day}" else TimeText.shortDate(entry.first)
+            return "$from to ${TimeText.shortDate(entry.last)}"
+        }
+        return orList(dates.mapIndexed { index, date -> if (dates.getOrNull(index + 1)?.month == date.month) "${date.day}" else TimeText.shortDate(date) })
     }
 
-    /** "Today", "Tomorrow", "in 12 days" or "Over for this year". */
-    fun timing(timing: DayTiming): String = when (timing) {
+    /**
+     * The line under the dates in a list of days, for what the one figure of a day cannot say: the other days the sources give, how far a stretch goes, and the sources' note.
+     * The Hijri month is not said again, it stands under the figure. Null when the figure says it all.
+     */
+    fun dayNote(day: SpecialDay): String? = when (val rule = day.rule) {
+        is SpecialDay.Rule.OnDay -> day.note
+        is SpecialDay.Rule.OneOf -> {
+            val days = orList(rule.days.map { it.toString() })
+            // The days first and the note after, in every kind of rule: the notes are the sources' own words and only framed.
+            listOfNotNull(if (rule.days.size == 2) days else "One of $days", day.note).joinToString(". ")
+        }
+        is SpecialDay.Rule.Range -> listOfNotNull("Days ${rule.firstDay} to ${rule.lastDay}", day.note).joinToString(". ")
+        is SpecialDay.Rule.LastFridayOf -> listOfNotNull("The last Friday of the month", day.note).joinToString(". ")
+    }
+
+    /** "Today", "Tomorrow", the weekday within the coming week ("Thursday"), "in 12 days" beyond it, or "Over". */
+    fun timing(timing: DayTiming, today: CalendarDay): String = when (timing) {
         DayTiming.Today -> "Today"
         DayTiming.Passed -> "Over"
-        is DayTiming.Upcoming -> if (timing.daysLeft == 1) "Tomorrow" else "in ${timing.daysLeft} days"
+        is DayTiming.Upcoming -> when {
+            timing.daysLeft == 1 -> "Tomorrow"
+            // A week from today has the same weekday as today, so from there on the days are counted.
+            timing.daysLeft < DAYS_OF_A_WEEK -> TimeText.weekdayName(today.plusDays(timing.daysLeft).dayOfWeek)
+            else -> "in ${timing.daysLeft} days"
+        }
     }
 
     /** The line that says a date is not backed by two sources, with the range that is. */

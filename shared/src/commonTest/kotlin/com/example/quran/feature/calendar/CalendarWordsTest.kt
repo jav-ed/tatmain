@@ -50,16 +50,29 @@ class CalendarWordsTest {
         val year = SpecialDayCalendar.ofYear(1447, HijriCount.UmmAlQura, 0)
         fun entry(name: String) = year.single { it.day.name == name }
         assertEquals("18 Feb", CalendarWords.gregorianWhen(entry("Ramadan begins")))
-        assertEquals("10 Mar, 12 Mar, 14 Mar, 16 Mar or 18 Mar", CalendarWords.gregorianWhen(entry("Laylat al-Qadr")))
-        assertEquals("25 May to 30 May", CalendarWords.gregorianWhen(entry("Hajj")))
+        assertEquals("10, 12, 14, 16 or 18 Mar", CalendarWords.gregorianWhen(entry("Laylat al-Qadr")))
+        assertEquals("25 to 30 May", CalendarWords.gregorianWhen(entry("Hajj")))
+    }
+
+    @Test
+    fun theNoteOfAListedDaySaysWhatItsOneFigureCannot() {
+        assertEquals("26 or 27. The date is disputed", CalendarWords.dayNote(named("Laylat al-Mi'raj (Isra and Mi'raj)")))
+        assertEquals("20 or 21. Primarily Shia", CalendarWords.dayNote(named("Arba'een")))
+        assertEquals("One of 21, 23, 25, 27 or 29. Most often 23 for Shia and 27 for Sunni", CalendarWords.dayNote(named("Laylat al-Qadr")))
+        assertEquals("Days 8 to 13", CalendarWords.dayNote(named("Hajj")))
+        assertEquals("The last Friday of the month", CalendarWords.dayNote(named("Jumu'atul-Wida")))
+        assertNull(CalendarWords.dayNote(named("Ashura")))
     }
 
     @Test
     fun theTimeLeftIsSaidInTheWordsOfADate() {
-        assertEquals("Today", CalendarWords.timing(DayTiming.Today))
-        assertEquals("Tomorrow", CalendarWords.timing(DayTiming.Upcoming(1)))
-        assertEquals("in 61 days", CalendarWords.timing(DayTiming.Upcoming(61)))
-        assertEquals("Over", CalendarWords.timing(DayTiming.Passed))
+        val friday = CalendarDay(2026, 12, 11)
+        assertEquals("Today", CalendarWords.timing(DayTiming.Today, friday))
+        assertEquals("Tomorrow", CalendarWords.timing(DayTiming.Upcoming(1), friday))
+        assertEquals("Sunday", CalendarWords.timing(DayTiming.Upcoming(2), friday))
+        assertEquals("Thursday", CalendarWords.timing(DayTiming.Upcoming(6), friday))
+        assertEquals("in 7 days", CalendarWords.timing(DayTiming.Upcoming(7), friday))
+        assertEquals("Over", CalendarWords.timing(DayTiming.Passed, friday))
     }
 
     @Test
