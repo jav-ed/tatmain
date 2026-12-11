@@ -1,5 +1,6 @@
 package com.example.quran.offscreen
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.asSkiaBitmap
@@ -11,6 +12,8 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.runSkikoComposeUiTest
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.layout.LocalStatusBarInsets
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
@@ -41,7 +44,7 @@ import kotlin.system.exitProcess
  *
  * The script is a text file with one `name: value` per line (blank lines and lines starting with # are skipped).
  * Setup lines come first, see OffscreenSetup.kt: size, density, route or position, theme, follow, lightTheme,
- * darkTheme, systemDark, fontScale (1.5 is a phone set to large text), direction (ltr or rtl), reduceMotion, blur (`off` is a device that cannot blur, Android below 12), splash (the loading screen on its own, with `clock` run by hand: `wait: 1500`, then `shot:`), layout, font, sizes,
+ * darkTheme, systemDark, fontScale (1.5 is a phone set to large text), direction (ltr or rtl), reduceMotion, blur (`off` is a device that cannot blur, Android below 12), statusBar (the height in dp of the status bar of a phone, `statusBar: 28`; see LocalStatusBarInsets), splash (the loading screen on its own, with `clock` run by hand: `wait: 1500`, then `shot:`), layout, font, sizes,
  * translation, downloads (instant, halfway or offline: what the scripted network does, an app that can download), downloaded (translation ids already on the phone, like de.aburida, or other pack ids such as drawing:town), reciter, autoScroll (Off, Slow, Medium or Fast), focus (on or off: the focus mode), moreTranslations (the ids shown under the chosen translation, like de.aburida,ur.jalandhry), places (the history, like 2:34,18:10, newest first), searches (what was searched lately, like mercy | baqara 34, newest first), highlights (marked ayat, like 2:34=Gold,2:35=Green), saved (saved places, like 2:255,36:1-12), notes (like 2:34=my words | 18:10-12=more words), collections (like Patience=2:34,18:10 | Mother=2:255), goal (ayat a day, like 100) with goalStart (the number of the ayah it began at, 0 is 1:1) and goalMarks (ayat marked on days counted from today, like -2=100,-1=100,0=40), audio (on or missing: whether the silent player has files to play), celebration and touchFeedback (on or off), prayer (the prayer times choices as key=value pairs, like `place=Makkah;method=MuslimWorldLeague`, see parsePrayer) now (the moment the prayer times believe it is, like 2026-10-09T12:30:00Z) and locate (what "Use my place" gives: found 21.4225,39.8262, or denied, blocked, off, none, timeout; without it there is no button), call (what the phone allows for the call to prayer: all, notices, alarms or neither; without it there is no call), callAsk (what the phone answers when asked to allow notices: allowed, denied or blocked), callOn (the prayers that get a call, like FAJR,ISHA) and callReminder (minutes before, like 10), calendar (the calendar choices written like count=TabularCivil;adjust=-1;week=Saturday, see parseCalendar), home (the choices of the home written like picture=Moon;light=Fixed;place=InFront;up=Prayer;right=Quran;left=Calendar;down=AllFeatures;line=on;arrows=on;hint=unseen, see parseHome), clock (hand or settled: with hand, time passes only through wait, so a shot shows an exact moment of an animation). Then steps, see OffscreenSteps.kt: tap, type, clear, enter, hold, press, scroll, scrollto, see, missing, wait, sleep.
  * `shot: <file.png>` writes the current picture, as often as wanted. With a moving background (`background: OliveGrove`
  * and `animate: on`) or an auto-scroll speed, time only passes through `wait: <ms>`, in app time, so a shot after `wait: 3000` shows the scene
@@ -149,7 +152,7 @@ fun main(args: Array<String>) {
         setContent {
             restoration.Content {
                 val direction = if (setup.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
-                CompositionLocalProvider(LocalViewModelStoreOwner provides viewModelOwner, LocalLayoutDirection provides direction) {
+                CompositionLocalProvider(LocalViewModelStoreOwner provides viewModelOwner, LocalLayoutDirection provides direction, LocalStatusBarInsets provides setup.statusBarDp?.let { WindowInsets(top = it.dp) }) {
                     // The app holds its layout left to right on its own (InterfaceLayoutDirection): the driver gives it the direction of its `direction` line, so a mirrored layout can still be looked at.
                     if (setup.splash) SplashPreview(setup.settings, platform) else if (setup.loader != null) LoaderPreview(setup.loader, setup.settings, platform) else if (setup.emblems) EmblemsPreview(setup.settings, platform) else App(store, personalData, player, setup.route?.let(::parseStartRoute), platform, layoutDirection = direction)
                 }

@@ -19,6 +19,7 @@ import com.example.quran.core.design.components.controls.CHANGE_VIEW
 import com.example.quran.core.design.components.controls.seek.edge.EDGE_SLIDER_TAG
 import com.example.quran.core.design.components.controls.seek.edge.EDGE_LENS_TAG
 import com.example.quran.core.design.typography.LineSpacing
+import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
@@ -113,28 +114,33 @@ class MenuAndScrollFlowTest : FlowTest() {
     private fun SkikoComposeUiTest.lensShown() = onAllNodes(hasTestTag(EDGE_LENS_TAG), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     @Test
-    fun theEdgeThumbGoesThroughTheAyatOfOneSurahAndStopsAtItsEnd() = runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:1")) {
-        // The thumb shows while the list moves.
-        onRoot().performTouchInput { swipeUp() }
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { edgeSays() != null }
+    fun theEdgeThumbGoesThroughTheAyatOfOneSurahAndStopsAtItsEnd() {
+        // The name of the surah is read on the bar after the thumb lets go, so the capsules must not step away (the focus mode is on unless the reader turns it off, 2026-12-11).
+        val store = newStore()
+        runBlocking { store.saveSettings(ReadingSettings(focusMode = false)) }
+        runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:1")) {
+            // The thumb shows while the list moves.
+            onRoot().performTouchInput { swipeUp() }
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { edgeSays() != null }
 
-        // A finger on the edge, halfway down its short track, takes the ayah there, about halfway through 286; the lens of the player bar stands above it while it holds.
-        onNode(hasTestTag(EDGE_SLIDER_TAG)).performTouchInput {
-            down(Offset(centerX, height * 0.5f))
-            moveTo(Offset(centerX, height * 0.6f))
+            // A finger on the edge, halfway down its short track, takes the ayah there, about halfway through 286; the lens of the player bar stands above it while it holds.
+            onNode(hasTestTag(EDGE_SLIDER_TAG)).performTouchInput {
+                down(Offset(centerX, height * 0.5f))
+                moveTo(Offset(centerX, height * 0.6f))
+            }
+            waitForIdle()
+            assertTrue(lensShown(), "the lens did not show while the finger held the edge")
+            val halfway = checkNotNull(edgeSays()).removePrefix("Ayah ").substringBefore(" of").toInt()
+            assertTrue(halfway in 100..230, "the middle of the track should be about the middle of 286 ayat, it said ayah $halfway")
+
+            // Far past the foot of the track: it stops at the last ayah of the surah and never goes on into the next one.
+            onNode(hasTestTag(EDGE_SLIDER_TAG)).performTouchInput { moveTo(Offset(centerX, height * 4f)) }
+            waitForIdle()
+            assertEquals("Ayah 286 of 286", edgeSays())
+            onNode(hasTestTag(EDGE_SLIDER_TAG)).performTouchInput { up() }
+            waitForIdle()
+            assertTrue(!lensShown(), "the lens stayed after the finger let go")
+            assertShown("2. Al-Baqara")
         }
-        waitForIdle()
-        assertTrue(lensShown(), "the lens did not show while the finger held the edge")
-        val halfway = checkNotNull(edgeSays()).removePrefix("Ayah ").substringBefore(" of").toInt()
-        assertTrue(halfway in 100..230, "the middle of the track should be about the middle of 286 ayat, it said ayah $halfway")
-
-        // Far past the foot of the track: it stops at the last ayah of the surah and never goes on into the next one.
-        onNode(hasTestTag(EDGE_SLIDER_TAG)).performTouchInput { moveTo(Offset(centerX, height * 4f)) }
-        waitForIdle()
-        assertEquals("Ayah 286 of 286", edgeSays())
-        onNode(hasTestTag(EDGE_SLIDER_TAG)).performTouchInput { up() }
-        waitForIdle()
-        assertTrue(!lensShown(), "the lens stayed after the finger let go")
-        assertShown("2. Al-Baqara")
     }
 }

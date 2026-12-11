@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import com.example.quran.core.app.AppState
@@ -40,7 +41,7 @@ import com.example.quran.feature.reader.aids.ReaderEdgeSlider
 import com.example.quran.feature.reader.aids.BackToPlaying
 import com.example.quran.feature.reader.aids.FocusableBar
 import com.example.quran.feature.reader.aids.KeepScreenOnWhile
-import com.example.quran.feature.reader.aids.rememberTopBarShown
+import com.example.quran.feature.reader.aids.rememberTopBarFocus
 import com.example.quran.feature.reader.aids.sideOf
 import com.example.quran.feature.reader.actions.bars.RangeSelection
 import com.example.quran.feature.reader.actions.passageText
@@ -150,7 +151,8 @@ fun ReaderScreen(
         // A device that asks for less motion keeps the background still, whatever the reader chose.
         Backdrop(state.settings.background, state.settings.animateBackground && !LocalSystemReducesMotion.current)
         Column(Modifier.fillMaxSize()) {
-            FocusableBar(shown = rememberTopBarShown(listState, state.settings.focusMode)) {
+            val focus = rememberTopBarFocus(listState, state.settings.focusMode, tapped)
+            FocusableBar(shown = focus.shown) {
                 ReaderTopBar(
                     surah = topSurah,
                     // The button is on the bar while the player holds nothing; with a surah in it, the player bar has the play and the pause.
@@ -171,6 +173,8 @@ fun ReaderScreen(
                     quran = quran,
                     layout = layout,
                     columnWidth = columnWidth,
+                    // The scrolling of a finger decides whether the capsules at the top stay (the recitation moving the list does not).
+                    modifier = Modifier.nestedScroll(focus.connection),
                     // The start ayah of a jump (or the whole range of a link) is marked until something is recited, then the recited one is.
                     marked = ListMarks(
                         startRange = if (startAyah > 1 || lastStartAyah > startAyah) AyahRef(surah, startAyah)..AyahRef(surah, lastStartAyah) else null,

@@ -68,8 +68,8 @@ data class ReadingSettings(
     val keepScreenOn: Boolean = false,
     /** How fast the reader scrolls by itself once started, or [AutoScrollSpeed.Off] for no auto-scroll (feature R13). */
     val autoScroll: AutoScrollSpeed = AutoScrollSpeed.Off,
-    /** Whether the top bar of the reader goes away while reading forward, so the text has the whole screen (feature R13). */
-    val focusMode: Boolean = false,
+    /** Whether the capsules at the top of the reader step away while reading forward, so the text has the whole screen (feature R13). On unless the reader turns it off (owner, 2026-12-11). */
+    val focusMode: Boolean = true,
     /** Whether the phone gives a light tick when an ayah is saved, something is taken away after a question, or a download is done. The phone's own setting for touch feedback still applies. */
     val touchFeedback: Boolean = true,
     /** Whether marking the day's portion of the reading goal as read, or finishing the goal, is answered by the rosette filling and sending its rings. Off unless the reader wants it, because the goal is a gentle one. */

@@ -50,7 +50,7 @@ class AfterSurahFlowTest : FlowTest() {
     @Test
     fun whenTheSurahEndsThePlayerGoesOnAndTheReaderGoesAlong() {
         val store = newStore()
-        runBlocking { store.saveSettings(com.example.quran.core.settings.ReadingSettings(afterSurah = AfterSurah.Continue)) }
+        runBlocking { store.saveSettings(com.example.quran.core.settings.ReadingSettings(afterSurah = AfterSurah.Continue, focusMode = false)) }
         runReader(store) {
             onNodeWithContentDescription("Listen to this surah").performClick()
             assertShown("Ayah 1 of 7 · ", substring = true)

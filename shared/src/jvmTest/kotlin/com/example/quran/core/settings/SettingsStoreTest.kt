@@ -150,7 +150,8 @@ class SettingsStoreTest {
         // Nor about the reading aids.
         assertEquals(false, loaded.keepScreenOn)
         assertEquals(AutoScrollSpeed.Off, loaded.autoScroll)
-        assertEquals(false, loaded.focusMode)
+        // On, since the capsules of the reader step away while reading (owner, 2026-12-11).
+        assertEquals(true, loaded.focusMode)
         // The light vibration is on, as it is on a phone's own keys.
         assertEquals(true, loaded.touchFeedback)
         // The celebration is off.

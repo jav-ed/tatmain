@@ -24,7 +24,7 @@ internal fun AidControls(settings: ReadingSettings, onChange: ((ReadingSettings)
                 "Focus mode",
                 settings.focusMode,
                 { on -> onChange { it.copy(focusMode = on) } },
-                description = "Focus mode sends the top bar away while you read forward. It comes back when you scroll back.",
+                description = "Focus mode sends the buttons at the top away while you read forward. They come back when you scroll back, or tap the text.",
             )
         }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
