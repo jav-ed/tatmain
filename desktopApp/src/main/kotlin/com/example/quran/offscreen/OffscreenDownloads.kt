@@ -1,5 +1,6 @@
 package com.example.quran.offscreen
 
+import com.example.quran.core.audio.faces.ReciterFaces
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.DownloadSupport
@@ -81,6 +82,8 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
                 val catalog = File(System.getProperty("quran.catalog")).parentFile.resolve("Adhan/catalog.txt").readLines().map { it.split('|') }
                 File(assets, catalog.single { request.url.endsWith("/${it[7]}") || request.url == it[6] }[3]).readBytes()
             }
+            // The reciter faces and their list, which the app asks for at every start, from the tree Quran_Assets makes for our server (Code/Reciters/Pictures/Faces/faces.py).
+            request.url.startsWith("${ReciterFaces.ORIGIN}/reciters/faces/") -> File(assets, "Images/Reciters/Faces/Hosted" + URI(request.url).path).readBytes()
             // Our drawings, from the tree Quran_Assets makes for our server (Code/Drawings/<name>.py).
             parent.startsWith("drawing_") -> File(assets, "Images/Drawings/Hosted" + URI(request.url).path).readBytes()
             parent.startsWith("recitation_") || parent.startsWith("juz_") -> audio.bytes(request)
@@ -90,7 +93,9 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
                     .single { it[5] == request.url || request.url.endsWith("/${it[6]}") }
                 File(assets, fields[2]).readBytes()
             }
-            else -> translationFile("Translations/Tanzil/${request.url.substringAfterLast('/')}.txt").readBytes()
+            request.url.startsWith(TANZIL_TRANSLATIONS) -> translationFile("Translations/Tanzil/${request.url.substringAfterLast('/')}.txt").readBytes()
+            // No fallback: an address nobody taught the fixture stops the run and names itself, instead of looking like a missing translation file.
+            else -> error("The offscreen fixture serves nothing for ${request.url}: give ScriptedFetcher.fetch a branch for it")
         }
         val end = if (mode == "halfway") bytes.size * HALF_PERCENT / 100 else bytes.size
         request.onStart("\"scripted\"")
@@ -102,6 +107,7 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
 
     private companion object {
         const val HALF_PERCENT = 45
+        const val TANZIL_TRANSLATIONS = "https://tanzil.net/trans/"
     }
 }
 
