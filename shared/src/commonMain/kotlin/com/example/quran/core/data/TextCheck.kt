@@ -11,9 +11,24 @@ data class FileCheck(val path: String, val recorded: String, val actual: String)
     val matches: Boolean get() = recorded == actual
 }
 
-/** The result of checking every text file of the app: the version the Arabic text names for itself and one [FileCheck] per file. */
-data class TextCheck(val version: String, val files: List<FileCheck>) {
+/**
+ * What the check found about Arabic (Quran), the downloaded files the reader is shown. Their shape is looked at and not their letters: Tanzil may correct its text, so no fingerprint of it
+ * is kept (Project_Manag/Docs/First_Run).
+ */
+sealed interface ArabicCheck {
+    /** Every surah with its number of ayat, and the notice of Tanzil. [version] is the name the file gives itself, null when its notice no longer has that line. */
+    data class Whole(val version: String?) : ArabicCheck
+
+    /** The files on the phone are not what was added to the app. */
+    data class Broken(val found: FileFault) : ArabicCheck
+
+    data object NotOnPhone : ArabicCheck
+}
+
+/** The result of the check: [arabic] for the downloaded text and one [FileCheck] for each text file that came inside the app. */
+data class TextCheck(val arabic: ArabicCheck, val files: List<FileCheck>) {
     val allMatch: Boolean get() = files.all { it.matches }
+    val passes: Boolean get() = allMatch && arabic !is ArabicCheck.Broken
 }
 
 /** The fingerprint of these bytes as 64 lower-case hex digits. */
@@ -28,10 +43,9 @@ fun parseChecksums(text: String): List<Pair<String, String>> = text.lines().filt
 
 /**
  * The version the Arabic text file names for itself, taken from its closing comment block (a line like
- * `Tanzil Quran Text (Uthmani, Version 1.1)`). A file that names none stops the check, because the page must not show a made-up version.
+ * `Tanzil Quran Text (Uthmani, Version 1.1)`). The file is Tanzil's and may change, so a missing line is no fault of it: the page then names no version.
  */
-fun textVersion(arabicFile: String): String =
+fun textVersion(arabicFile: String): String? =
     arabicFile.lines().firstOrNull { it.startsWith("#") && it.contains("Tanzil Quran Text") }?.removePrefix("#")?.trim()
-        ?: error("The Arabic text file does not name its version")
 
 private const val SHA256_HEX_LENGTH = 64

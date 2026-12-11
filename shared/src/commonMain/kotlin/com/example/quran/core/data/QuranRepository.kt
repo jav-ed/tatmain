@@ -7,7 +7,10 @@ import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.kinds.RecitationPacks
 import com.example.quran.core.download.kinds.SurahRecitationPacks
 import com.example.quran.core.download.kinds.JuzPacks
+import com.example.quran.core.download.kinds.QuranTextCheck
 import com.example.quran.core.download.kinds.ReadingPacks
+import com.example.quran.core.download.model.StagedFile
+import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.model.ArabicFold
 import com.example.quran.core.model.Quran
@@ -105,10 +108,30 @@ class QuranRepository(
      * read from the app's own resources, the same ones the Quran was loaded from, so this checks what is really on the device.
      */
     suspend fun checkText(): TextCheck = withContext(Dispatchers.Default) {
-        val files = parseChecksums(readText("$QURAN_DIR/checksums.txt")).map { (path, recorded) ->
-            FileCheck(path, recorded, sha256Hex(Res.readBytes("$QURAN_DIR/$path")))
+        // The two Tanzil files that still ship are not the ones the reader is shown (those are downloaded), so a check of the shipped ones would prove nothing.
+        val shipped = parseChecksums(readText("$QURAN_DIR/checksums.txt")).filterNot { (path, _) -> path == ReadingPacks.ARABIC_FILE || path == ReadingPacks.SEARCH_FILE }
+        val files = shipped.map { (path, recorded) -> FileCheck(path, recorded, sha256Hex(Res.readBytes("$QURAN_DIR/$path"))) }
+        TextCheck(checkArabic(), files)
+    }
+
+    // The installed text, read as the app reads it and held to the same final checks as on the day it arrived.
+    private suspend fun checkArabic(): ArabicCheck {
+        val metadata = loadMetadata()
+        val reading = readingPack(metadata)
+        val store = downloads?.takeIf { it.isReady(reading) } ?: return ArabicCheck.NotOnPhone
+        return try {
+            val staged = reading.files.map { StagedFile(it.path, store.readVerified(reading, it)) }
+            QuranTextCheck(metadata).find(staged)?.let { found ->
+                println("Arabic (Quran) did not pass the check: ${found.file}: ${found.fault.detail}")
+                return ArabicCheck.Broken(found)
+            }
+            val arabic = staged.single { it.path == ReadingPacks.fileOf(reading, ReadingPacks.ARABIC_FILE).path }
+            ArabicCheck.Whole(textVersion(arabic.bytes.decodeToString(throwOnInvalidSequence = true)))
+        } catch (changed: DownloadFailure.ChangedAtSource) {
+            // The store found a file that is not the one that arrived, and has removed it.
+            println("Arabic (Quran) did not pass the check: ${changed.message}")
+            ArabicCheck.Broken(FileFault(changed.fileName, TextFault.Changed()))
         }
-        TextCheck(textVersion(readText("$QURAN_DIR/quran-uthmani.txt")), files)
     }
 
     // Decoding must fail on an invalid byte sequence, never replace it with a substitute character.

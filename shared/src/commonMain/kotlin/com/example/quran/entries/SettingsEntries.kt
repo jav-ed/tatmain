@@ -8,6 +8,7 @@ import androidx.navigation3.runtime.NavKey
 import com.example.quran.navigation.BackupPage
 import com.example.quran.navigation.CalendarSettingsPage
 import com.example.quran.navigation.Contact
+import com.example.quran.navigation.ContactAboutCheck
 import com.example.quran.navigation.Credits
 import com.example.quran.navigation.HomeSettingsPage
 import com.example.quran.navigation.DownloadKindPage
@@ -149,7 +150,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     }
     entry<TextCheckPage> {
         with(wiring.value) {
-            TextCheckScreen(state.translationChoices, check = actions.checkText, onBack = { back() })
+            TextCheckScreen(state.translationChoices, check = actions.checkText, onContact = { open(ContactAboutCheck(it)) }, onBack = { back() })
         }
     }
     entry<Privacy> {
@@ -160,6 +161,11 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     entry<Contact> {
         with(wiring.value) {
             ContactScreen(onBack = { back() })
+        }
+    }
+    entry<ContactAboutCheck> { route ->
+        with(wiring.value) {
+            ContactScreen(onBack = { back() }, found = route.found)
         }
     }
     entry<Credits> {

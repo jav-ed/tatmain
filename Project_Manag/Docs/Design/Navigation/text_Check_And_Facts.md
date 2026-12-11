@@ -1,6 +1,6 @@
 # The text check and the surah facts (N11, 2026-10-22)
 
-*Two pages that state what is known: "Check the text" (feature SD8, which says whether the text in the app is whole) and the facts of a surah (S13, which says how long it is and where it stands). The versions drawn, the direction and the rules ([Navigation N11](linker_Navigation.md)).*
+*Two pages that state what is known: "Check Arabic (Quran)" (feature SD8, called "Check the text" until 2026-12-11, which says whether the text in the app is whole) and the facts of a surah (S13, which says how long it is and where it stands). The versions drawn, the direction and the rules ([Navigation N11](linker_Navigation.md)).*
 
 ## Versions drawn
 

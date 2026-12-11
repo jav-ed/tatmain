@@ -146,6 +146,6 @@ class KtorFileFetcher(
         // The time the server may stay silent in the middle of a file. The whole transfer has no limit: a big file on a slow line is a good thing.
         private const val SILENCE_TIMEOUT_MILLIS = 30_000L
         // The address lets a provider write to us instead of blocking us (Project_Manag/Docs/Contact/contact_Plan.md).
-        private const val USER_AGENT = "Tatmain (a Quran app; fetches only what the reader asks for; contact: ${SupportContact.EMAIL})"
+        private const val USER_AGENT = "Tatmain (a Quran app; contact: ${SupportContact.EMAIL})"
     }
 }

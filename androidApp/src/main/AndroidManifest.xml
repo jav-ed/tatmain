@@ -7,8 +7,7 @@
     <!-- Held by MediaPlayer only while the explicitly chosen adhan plays, released on stop/completion. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-    <!-- The network is used by the downloads only: when the reader asks for a file on the Downloads page, the app asks the place that publishes it for that one file.
-         Nothing else reaches it, see the privacy page and PrivacyClaimTest. -->
+    <!-- The network fetches the files the app needs to work, from their sources or from Tatmain's own server. Nothing about the reader is sent: see the privacy page and PrivacyClaimTest. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- The Wi-Fi-only download choice observes the default connection; no SSID, nearby network or location is read. -->

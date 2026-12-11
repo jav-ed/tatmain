@@ -6,11 +6,11 @@ import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.theme.QuranTheme
 
 /**
- * What the app keeps and what leaves the phone (feature SD10), in plain words. These statements have to stay true:
- * the day a feature uses the network for something new this page changes first. Today the Android app asks for the
- * internet permission for downloads, and the current connection for their Wi-Fi-only policy (PrivacyClaimTest keeps that so).
+ * What the app keeps and what leaves the phone (feature SD10), in plain words. About the internet it states principles and never when the app goes online (owner, 2026-12-11):
+ * a list of occasions ties the app's hands and goes stale with every feature. What must stay true whatever is added: nothing about the reader is sent, what is asked of whom
+ * is only a file, and Wi-Fi only holds for every request. The Android app asks for the internet permission and the current connection for that choice (PrivacyClaimTest keeps that so).
  *
- * The page opens with its answer, what leaves the phone, on a card, and "When you download" follows at once because the card says "as the next part says". Then what stays, then one part
+ * The page opens with its answer, what leaves the phone, on a card, and "When the app uses the internet" follows at once because the card says "as the next part says". Then what stays, then one part
  * for each thing the reader can do. Every claim is a paragraph of its own (the layout is in PrivacySections.kt, the words are all here, where PrivacyClaimTest reads them).
  */
 @Composable
@@ -20,23 +20,24 @@ fun PrivacyScreen(onBack: () -> Unit) {
 
         VerdictCard(
             title = "What leaves your phone",
-            headline = "Nothing on its own. There is no account, no tracking and no ads.",
-            text = "The app reaches the internet only when you ask for a download, as the next part says. The other way something leaves is a text you hand to another app yourself, below.",
+            headline = "Nothing about you. No account, no tracking, no ads and no analytics.",
+            text = "The app does not send what you read, saved or wrote anywhere. It does use the internet to fetch files, as the next part says.",
         )
         PrivacySection(
-            title = "When you download",
+            title = "When the app uses the internet",
             paragraphs = listOf(
-                "The app asks for the files in a download you choose. Fonts come from Tatmain's own file service. Translations and recordings come from the source shown before you download.",
-                "That place sees the address your phone has on the internet, which file you asked for, and the name of the app with our contact address so that it can write to us, as any website does. Nothing about you, what you read or what you saved is sent.",
-                "Each file is checked against what the app expects before it is used, and a file that does not match is thrown away.",
-                "If you choose Wi-Fi only, the app checks whether your current connection is Wi-Fi. It does not read network names or nearby networks, and sends none of this anywhere. Your choice stays on your phone.",
+                "The app fetches what it needs to work: Arabic (Quran), translations, recitations, fonts, pictures and app files. It fetches them from their sources or from Tatmain's own server, by itself or when you ask.",
+                "Each place asked sees what any website sees: your phone's internet address, which file was asked for, and the name of the app with our contact address so that it can write to us. Nothing about you is in the request.",
+                "A file you download is checked against what the app expects before it is used, and one that does not match is thrown away.",
+                "If you choose Wi-Fi only, the app fetches nothing until your phone is on Wi-Fi. It is off until you choose it.",
+                "To know, the app checks whether your current connection is Wi-Fi. It does not read network names or nearby networks, and sends none of this anywhere. Your choice stays on your phone.",
             ),
         )
         PrivacySection(
             title = "What stays on your phone",
             paragraphs = listOf(
                 "Your choices and personal data live inside the app, in its settings file and database. You can clear the recent searches on the home screen at any time.",
-                "The app plays downloaded recitations from files on your phone. It does not stream a missing recording on its own.",
+                "A recitation you downloaded plays from the file on your phone, with no internet.",
                 "What you download on the Downloads page is a file in the app's own folder on your phone. You can remove it there again.",
                 "On Android your phone can also back these files up to your own Google account, if you switched the phone's backup on in its settings. The app does not send them anywhere itself, and the recitations and what you downloaded are left out of that backup.",
             ),
@@ -56,7 +57,7 @@ fun PrivacyScreen(onBack: () -> Unit) {
             paragraphs = listOf(
                 "The call is a notice on your phone at the time of each prayer you turned on, and a reminder before it if you chose one. The times are the ones the prayer times page works out on your phone, so nothing is asked of a server and nothing is sent anywhere.",
                 "For the call the app asks to show notices, to set an alarm at the exact minute, and to set the alarms again after your phone restarts.",
-                "An adhan recording is downloaded only when you ask. Playback uses that checked file offline, with a visible Stop action. The phone stays awake only while the recording plays; nothing is recorded or sent anywhere.",
+                "An adhan recording plays from the checked file on your phone, with a visible Stop action. The phone stays awake only while the recording plays; nothing is recorded or sent anywhere.",
                 "Your phone asks you for the notices, and you allow the exact alarms in its settings, where the page of the call shows you the way. You can take each of them away there at any time, and the app then says plainly that no call is set. It never sets a late call in its place.",
                 "The app keeps the calls that are still to come, the next 7 days at most, as a short list in a small file inside the app: the name of the prayer, the time and the name of the place you chose.",
                 "A call is taken out of the list when it has come, the whole list when you turn the calls off, and the list is left out of the phone's backup.",
@@ -94,7 +95,7 @@ fun PrivacyScreen(onBack: () -> Unit) {
             title = "When you write to us",
             paragraphs = listOf(
                 "On the Contact us page you choose what your letter is about, and your own email app opens with a letter already started. The app sends nothing: the letter goes from your email app, and only when you press send.",
-                "The started letter holds our address, a subject and a few lines for you to fill in. It holds nothing about you, your phone or what you read.",
+                "The started letter holds our address, a subject and a few lines for you to fill in. If you come from a check of the text that failed, it also holds what the check found. It holds nothing about you or what you read.",
                 "What you write, and the address you write from, reach us and your email provider, as with any email.",
             ),
         )

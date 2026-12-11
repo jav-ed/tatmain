@@ -4,6 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** The pieces of the text check (SD8): the fingerprint, the list the build writes, the version line, and a changed file being found. */
@@ -40,15 +41,16 @@ class TextCheckTest {
     }
 
     @Test
-    fun aFileThatNamesNoVersionStopsTheCheck() {
-        assertFailsWith<IllegalStateException> { textVersion("1|1|x\n") }
+    fun aFileThatNamesNoVersionNamesNone() {
+        assertNull(textVersion("1|1|x\n"))
     }
 
     @Test
     fun allMatchIsFalseAsSoonAsOneFileDiffers() {
         val good = FileCheck("a", "x".repeat(64), "x".repeat(64))
         val bad = FileCheck("b", "x".repeat(64), "y".repeat(64))
-        assertTrue(TextCheck("v", listOf(good)).allMatch)
-        assertFalse(TextCheck("v", listOf(good, bad)).allMatch)
+        assertTrue(TextCheck(ArabicCheck.NotOnPhone, listOf(good)).passes)
+        assertFalse(TextCheck(ArabicCheck.NotOnPhone, listOf(good, bad)).passes)
+        assertFalse(TextCheck(ArabicCheck.Broken(FileFault("a file", TextFault.NoticeMissing())), listOf(good)).passes)
     }
 }

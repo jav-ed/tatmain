@@ -11,10 +11,10 @@ import com.example.quran.core.design.theme.QuranTheme
 /**
  * How to reach us (owner, 2026-10-30; Project_Manag/Docs/Contact/contact_Plan.md): three reasons, each opening the reader's own email app with a draft, then the address to copy for anyone who
  * writes from somewhere else. The app sends nothing: the letter goes from the reader's email app, and only when the reader presses send (the Privacy page says so). Where no email app opens, the
- * page says that in words and the address below is the answer.
+ * page says that in words and the address below is the answer. A reader who comes from a check of the text that failed has what it [found] written into the letter, and the page says so.
  */
 @Composable
-fun ContactScreen(onBack: () -> Unit) {
+fun ContactScreen(onBack: () -> Unit, found: String? = null) {
     val typography = QuranTheme.typography
     val opener = rememberMailOpener()
     PageScaffold(title = "Contact us", onBack = onBack) {
@@ -23,9 +23,10 @@ fun ContactScreen(onBack: () -> Unit) {
             "A question, a mistake, a thought, or something in the app that you would like us to look at. We will inshallah answer.",
             typography.body, color = QuranTheme.colors.textSecondary,
         )
+        if (found != null) NoWidowText("What the check found is written into your letter.", typography.body)
         RowGroup("What is it about?") {
             ContactReason.entries.forEach { reason ->
-                row { MenuRow(reason.title, reason.summary, { opener.open(contactDraft(reason)) }, icon = reason.icon) }
+                row { MenuRow(reason.title, reason.summary, { opener.open(contactDraft(reason, found)) }, icon = reason.icon) }
             }
         }
         if (opener.failed) NoMailNotice()

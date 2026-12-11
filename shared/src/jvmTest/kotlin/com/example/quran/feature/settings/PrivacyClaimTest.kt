@@ -7,8 +7,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * The privacy page says the app reaches the internet only for the downloads the reader asks for. That stays true only while the Android app asks for
- * the internet permission and the current connection for the Wi-Fi-only download choice. No nearby-network or SSID access is needed. The prayer place and call permissions are accounted for separately. This fails the day someone adds another:
+ * The privacy page says the app fetches files and sends nothing about the reader, and what it asks the phone for. That stays true only while the Android app asks for
+ * the internet permission and the current connection for the Wi-Fi-only choice. No nearby-network or SSID access is needed. The prayer place and call permissions are accounted for separately. This fails the day someone adds another:
  * change the privacy page first (feature SD10), then this test, in the same change.
  */
 class PrivacyClaimTest {
@@ -42,9 +42,18 @@ class PrivacyClaimTest {
     fun thePrivacyPageNoLongerSaysTheAppCannotReachTheInternet() {
         val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertFalse("no way to reach the internet" in page, "the privacy page still says the app cannot reach the internet")
-        assertTrue("When you download" in page, "the privacy page has no part about the downloads")
-        assertTrue("Fonts come from Tatmain's own file service" in page, "font hosting must be disclosed accurately")
-        assertTrue("does not read network names or nearby networks" in page, "connection-state access is limited to the download policy")
+        assertTrue("When the app uses the internet" in page, "the privacy page has no part about the internet")
+        assertTrue("from their sources or from Tatmain's own server" in page, "the page says who is asked for files")
+        assertTrue("No account, no tracking, no ads and no analytics." in page, "the page says what leaves the phone")
+        assertTrue("It is off until you choose it." in page, "Wi-Fi only is not on by itself, and the page says so")
+        assertTrue("does not read network names or nearby networks" in page, "connection-state access is limited to the Wi-Fi only choice")
+    }
+
+    // The page states principles, never when the app goes online (owner, 2026-12-11): such a promise breaks with the next feature without anyone noticing.
+    @Test
+    fun thePrivacyPageMakesNoPromiseAboutWhenTheAppGoesOnline() {
+        val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
+        assertEquals(emptyList(), listOf("only when you ask", "on its own", "on the first start", "at every start").filter { it in page })
     }
 
     @Test
@@ -89,7 +98,7 @@ class PrivacyClaimTest {
     fun thePrivacyPageSaysWhatWritingToUsSendsAndWhatTheAppNamesItselfInDownloads() {
         val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertTrue("When you write to us" in page && "The app sends nothing" in page && "only when you press send" in page, "the contact page opens the reader's email app, so the privacy page has to say who sends the letter")
-        // The downloads part says the app names itself with the contact address; that must really be the user agent of both ways to fetch a file.
+        // The internet part says the app names itself with the contact address; that must really be the user agent of both ways to fetch a file.
         assertTrue("the name of the app with our contact address" in page)
         val fetcher = File("src/commonMain/kotlin/com/example/quran/core/download/transfer/KtorFileFetcher.kt").readText()
         val streaming = File("../androidApp/src/main/kotlin/com/example/quran/audio/streaming/ProviderConnection.kt").readText()

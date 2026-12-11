@@ -23,4 +23,4 @@ The Quran is not content, data or a file. It is the speech of Ar-Rahman, and we 
 
 ## Still to settle
 
-Some labels still say "Quran text": the credits category and section, the Settings row "Check the text" ("Proof that the Quran text was not changed"), the backup and privacy sentences ("no Quran text"), the Tanzil description and licence line. They need the owner's words, one by one.
+Some labels still say "Quran text": the credits category and section, the backup and privacy sentences ("no Quran text"), the Tanzil description and licence line. They need the owner's words, one by one.

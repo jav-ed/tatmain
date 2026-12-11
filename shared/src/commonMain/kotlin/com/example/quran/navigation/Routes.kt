@@ -135,6 +135,10 @@ data object Privacy : Route
 @Serializable
 data object Contact : Route
 
+/** Contact us, opened from a check of the text that failed: [found] goes into the letter. */
+@Serializable
+data class ContactAboutCheck(val found: String) : Route
+
 /** The prayer times: the times of the day for the reader's place, the prayer that comes next (Project_Manag/Docs/Azan/screens.md). */
 @Serializable
 data object PrayerTimesPage : Route

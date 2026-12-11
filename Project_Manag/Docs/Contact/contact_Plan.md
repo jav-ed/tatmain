@@ -69,6 +69,7 @@ The owner's rule for complex tasks: weigh the options per part, and the directio
 | b | The item the reader came from (its name, its credit, its page) | No: that is the "is this yours" design again, and it needs a route into the page from every credit. |
 | c | The app version, the phone, the system | No for now: not needed for a correction or a take-down, and the reader would have to wonder what is in the letter. It can come with a bug report that has its own consent. |
 | d | Anything about the reader (what they read, saved, downloaded, where they are) | Never. |
+| e | What a failed check of Arabic (Quran) found: the file of the text and the line or surah at fault | **Yes** (2026-12-11): only from the failed check, the reader sees that it goes in, and it holds no word of the text and nothing about the reader. |
 
 **6. What happens after a letter arrives**
 
@@ -94,7 +95,7 @@ The owner's rule for complex tasks: weigh the options per part, and the directio
 ```text
 Settings > About
 ├─ Sources and credits          unchanged: nothing about taking anything down
-├─ Check the text
+├─ Check Arabic (Quran)
 ├─ Privacy                      a part "When you write to us"
 └─ Contact us                   the page: three reasons, the address, Copy
 

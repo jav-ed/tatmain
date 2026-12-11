@@ -21,7 +21,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.data.ArabicCheck
 import com.example.quran.core.data.TextCheck
+import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
@@ -41,8 +43,8 @@ private val MARK_SIZE = 24.dp
  * the words and never by colour.
  */
 @Composable
-internal fun Verdict(checked: TextCheck) {
-    if (checked.allMatch) MatchCard(checked) else DifferCard(checked)
+internal fun Verdict(checked: TextCheck, onContact: (found: String) -> Unit) {
+    if (checked.passes) MatchCard(checked) else DifferCard(checked, onContact)
 }
 
 @Composable
@@ -54,25 +56,31 @@ private fun MatchCard(checked: TextCheck) {
         Column(Modifier.fillMaxWidth().padding(vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 SealRing(LucideIcons.Check, color = colors.ornament, filled = false)
-                QuranText("All ${checked.files.size} files match.", typography.entry, Modifier.weight(1f).semantics { heading() })
+                QuranText(if (checked.arabic is ArabicCheck.Whole) "All checks passed." else "All ${checked.files.size} files match.", typography.entry, Modifier.weight(1f).semantics { heading() })
             }
-            NoWidowText("The text in your app is exactly as it was when the app was built.", typography.body, color = quiet)
-            QuranText("Arabic text: ${checked.version}", typography.caption, color = quiet)
+            val arabic = if (checked.arabic is ArabicCheck.Whole) "Arabic (Quran) is whole in its shape; its letters are not compared." else "Arabic (Quran) is not on this phone yet, so it was not checked."
+            NoWidowText("$arabic The files that came inside the app are exactly as they were when it was built.", typography.body, color = quiet)
+            (checked.arabic as? ArabicCheck.Whole)?.version?.let { QuranText("Arabic (Quran): $it", typography.caption, color = quiet) }
         }
     }
 }
 
 @Composable
-private fun DifferCard(checked: TextCheck) {
+private fun DifferCard(checked: TextCheck, onContact: (found: String) -> Unit) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     Column(Modifier.fillMaxWidth().border(ALERT_FRAME, colors.text, CARD_SHAPE).padding(Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             SealRing(LucideIcons.X, color = colors.text, filled = true, markColor = colors.background)
-            QuranText("${checked.files.count { !it.matches }} of ${checked.files.size} files differ from what the build recorded.", typography.entry, Modifier.weight(1f).semantics { heading() })
+            Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                if (checked.arabic is ArabicCheck.Broken) QuranText("Arabic (Quran) did not pass the check.", typography.entry)
+                if (!checked.allMatch) QuranText("${checked.files.count { !it.matches }} of ${checked.files.size} files differ from what the build recorded.", typography.entry)
+            }
         }
-        QuranText("Do not rely on this text. Tell the owner.", typography.body.copy(fontWeight = FontWeight.SemiBold))
-        QuranText("Arabic text: ${checked.version}", typography.caption, color = colors.textSecondary)
+        // A fault is never only "something is wrong": what was found is said in plain words, and the exact place goes with the letter.
+        (checked.arabic as? ArabicCheck.Broken)?.let { NoWidowText(faultSentence(it.found.fault), typography.body) }
+        NoWidowText("Do not rely on this text. Please tell us on the Contact us page.", typography.body.copy(fontWeight = FontWeight.SemiBold))
+        TextButton("Contact us", { onContact(faultReport(checked)) }, atStart = true)
     }
 }
 

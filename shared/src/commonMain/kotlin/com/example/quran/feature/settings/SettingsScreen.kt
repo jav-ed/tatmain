@@ -84,7 +84,7 @@ fun SettingsScreen(
         }
         RowGroup("About") {
             row { SettingRow("Sources and credits", links.openCredits, note = "Where everything in the app comes from") }
-            row { SettingRow("Check the text", links.openTextCheck, note = "Proof that the Quran text was not changed") }
+            row { SettingRow("Check Arabic (Quran)", links.openTextCheck, note = "Checks that every surah and ayah is there and in its place. It does not compare the letters.") }
             row { SettingRow("Privacy", links.openPrivacy, note = "What stays on your phone and what leaves it") }
             row { SettingRow("Contact us", links.openContact, note = "Questions, mistakes and anything about a source") }
         }
