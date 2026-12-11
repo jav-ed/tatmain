@@ -43,8 +43,8 @@ class PlayerOptionsFlowTest : FlowTest() {
     // The sheet opens on what plays now; the speed and the sleep timer are on its second page, the options.
     private fun SkikoComposeUiTest.openThePlayer(onOptions: Boolean = false) {
         onNodeWithContentDescription("Listen to this surah").performClick()
-        assertShown("Al-Faatiha · ayah 1")
-        onNodeWithText("Al-Faatiha · ayah 1").performClick()
+        assertShown("Ayah 1 of 7 · ", substring = true)
+        onNodeWithText("Ayah 1 of 7 · ", substring = true).performClick()
         assertShown("Ayah 1 of 7")
         if (onOptions) onNodeWithText("Options").performClick()
     }

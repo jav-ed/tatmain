@@ -56,15 +56,16 @@ class PageAndJuzPlayFlowTest : FlowTest() {
         hold()
 
         onNodeWithContentDescription("Listen to juz ${metadata.juzOf(held)}").performClick()
-        assertShown("${juz.title} · $reciterName")
+        assertShown("${juz.title} · $reciterName", substring = true)
         engine.finish()
 
         // The second part is queued whole: the Bismillah first if it starts at the first ayah, then its ayat.
         assertTrue(playedFiles().takeLast(juz.parts[1].ayahs.count()) == juz.parts[1].fileNames(), playedFiles().toString())
         val second = juz.parts[1]
-        assertShown("${metadata.surah(second.surah).transliteratedName} · ayah ${second.ayahs.first}")
+        val barLine = "Ayah ${second.ayahs.first} of ${metadata.surah(second.surah).ayahCount} · "
+        assertShown(barLine, substring = true)
 
-        onNodeWithText("${metadata.surah(second.surah).transliteratedName} · ayah ${second.ayahs.first}").performClick()
+        onNodeWithText(barLine, substring = true).performClick()
         assertShown("Ayah ${second.ayahs.first} · ${juz.title}, part 2 of ${juz.parts.size}")
     }
 }

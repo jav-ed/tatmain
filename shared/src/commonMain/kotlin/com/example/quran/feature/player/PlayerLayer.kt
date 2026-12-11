@@ -1,5 +1,6 @@
 package com.example.quran.feature.player
 
+import com.example.quran.feature.player.bar.PlayerBar
 import com.example.quran.core.design.scene.window.SceneView
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -21,7 +22,7 @@ import com.example.quran.core.audio.Reciter
 import com.example.quran.core.audio.SurahLookup
 import com.example.quran.core.audio.SurahSummary
 import com.example.quran.core.design.motion.motionSpec
-import com.example.quran.core.design.theme.PictureInk
+import com.example.quran.core.design.theme.BarStand
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SurahInfo
@@ -34,7 +35,7 @@ import com.example.quran.feature.player.sheet.SurahSteps
 
 /**
  * The player bar under the screens. It slides in while something is loaded and keeps showing the last thing while it
- * slides out, both at the pace of [motionSpec] (at once when the device asks for less motion). When the screen above has a picture of its own, [onPicture] gives its ink and the bar stands on the picture ([PlayerBar]). The bar names the surah
+ * slides out, both at the pace of [motionSpec] (at once when the device asks for less motion). When the screen above has a picture of its own, [onStand] says how the bar stands on it ([PlayerBar]). The bar names the surah
  * with [surahName] and shows the face of the reciter through [reciterMark] (the face belongs to another feature, so the screen that joins them hands it in). A tap on its words calls [onOpen], a sideways slide on
  * them moves the recitation to another ayah ([PlaybackController.goToAyah], which keeps a paused recitation paused).
  */
@@ -46,7 +47,7 @@ fun PlayerBarHost(
     player: PlaybackController,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
-    onPicture: () -> PictureInk? = { null },
+    onStand: () -> BarStand? = { null },
 ) {
     var lastShown by remember { mutableStateOf<PlayerState>(PlayerState.Idle) }
     if (state !is PlayerState.Idle) lastShown = state
@@ -71,7 +72,7 @@ fun PlayerBarHost(
             onClose = player::stop,
             onOpen = onOpen,
             onRetry = player::retry,
-            onPicture = onPicture,
+            onStand = onStand,
             onGoToAyah = player::goToAyah,
         )
     }

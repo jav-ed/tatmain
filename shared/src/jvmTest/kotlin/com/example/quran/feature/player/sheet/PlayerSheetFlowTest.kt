@@ -31,8 +31,8 @@ class PlayerSheetFlowTest : FlowTest() {
 
     private fun SkikoComposeUiTest.openThePlayer() {
         onNodeWithContentDescription("Listen to this surah").performClick()
-        assertShown("Al-Baqara · ayah 34")
-        onNodeWithText("Al-Baqara · ayah 34").performClick()
+        assertShown("Ayah 34 of 286 · ", substring = true)
+        onNodeWithText("Ayah 34 of 286 · ", substring = true).performClick()
         assertShown("Ayah 34 of 286")
     }
 
@@ -140,10 +140,10 @@ class PlayerSheetFlowTest : FlowTest() {
     @Test
     fun theSheetShowsThePlayingAyahInTheReaderFromAnotherScreen() = runReader {
         onNodeWithContentDescription("Listen to this surah").performClick()
-        assertShown("Al-Baqara · ayah 34")
+        assertShown("Ayah 34 of 286 · ", substring = true)
         onNodeWithContentDescription("Back").performClick()
         assertOnAllSurahs()
-        onNodeWithText("Al-Baqara · ayah 34").performClick()
+        onNodeWithText("Ayah 34 of 286 · ", substring = true).performClick()
         assertShown("Ayah 34 of 286")
         openPage("Go to")
 
@@ -192,7 +192,7 @@ class PlayerSheetFlowTest : FlowTest() {
 
             onNodeWithText("Recite Al-Baqara instead").performClick()
 
-            assertShown("Al-Baqara · ayah 34")
+            assertShown("Ayah 34 of 286 · ", substring = true)
             assertTrue(engine.files.first().endsWith("001001.mp3"))
             assertEquals(34, engine.index)
             assertEquals(0, onAllNodesWithText("Recite Al-Baqara instead").size)

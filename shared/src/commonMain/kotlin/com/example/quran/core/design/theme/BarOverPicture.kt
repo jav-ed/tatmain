@@ -8,15 +8,21 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.glass.PictureBehind
 
 /** The colors a screen with a picture of its own writes in: [ink] for the lines and [quiet] for the less important ones. */
 data class PictureInk(val ink: Color, val quiet: Color)
 
 /**
- * Where [BarOverPicture] tells the app the ink of the picture. The player bar reads it: with an ink it floats over the picture and is written in that ink, with none it is the card of the
- * theme under the screen. The default does nothing.
+ * How the player bar stands on a screen with a picture of its own: it floats over the screen, a piece of glass over the picture [behind] it, written in [ink]; or, where a view of the
+ * theme's has come up under it ([ink] is null), the theme's card floating on that view.
  */
-val LocalPictureInkSink = staticCompositionLocalOf<(PictureInk?) -> Unit> { {} }
+data class BarStand(val ink: PictureInk?, val behind: PictureBehind)
+
+/**
+ * Where [BarOverPicture] tells the app how the bar stands. With a stand the bar floats over the screen, with none it is the card of the theme under the screen. The default does nothing.
+ */
+val LocalBarStandSink = staticCompositionLocalOf<(BarStand?) -> Unit> { {} }
 
 /**
  * How far the content of a screen with a picture of its own has to stay up from the safe foot of the screen, so that the player bar that floats over the picture does not cover it. Zero
@@ -29,12 +35,12 @@ private val NoLift = object : State<Dp> {
 }
 
 /**
- * While this is in the composition the screen's own picture is behind the player bar, so the bar stands on the picture in [ink] instead of in a card of the theme (the home, whose sky is dark
- * at night in every theme). A screen that covers the picture with something of the theme's (an open view) leaves this out, and the bar is the card again.
+ * While this is in the composition the player bar floats over this screen instead of taking its own room under it (the home), so nothing on the screen moves when something is opened over it
+ * (owner, 2026-12-11): see [BarStand] for [ink] and [behind].
  */
 @Composable
-fun BarOverPicture(ink: PictureInk) {
-    val publish = LocalPictureInkSink.current
-    SideEffect { publish(ink) }
+fun BarOverPicture(ink: PictureInk?, behind: PictureBehind) {
+    val publish = LocalBarStandSink.current
+    SideEffect { publish(BarStand(ink, behind)) }
     DisposableEffect(publish) { onDispose { publish(null) } }
 }

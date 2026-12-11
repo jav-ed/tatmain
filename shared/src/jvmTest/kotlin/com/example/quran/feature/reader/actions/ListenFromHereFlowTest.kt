@@ -48,7 +48,7 @@ class ListenFromHereFlowTest : FlowTest() {
 
         onNodeWithText("Listen from the start").performClick()
 
-        assertShown(" · whole surah", substring = true)
+        assertShown("Whole surah · ", substring = true)
         assertEquals(1, engine.files.size)
     }
 

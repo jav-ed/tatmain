@@ -27,6 +27,8 @@
 
 **What teaches, at the start of a visit until a finger has slid once:** a **hand** (the Lucide pointer) shows each slide in turn: it arrives at the edge, follows a curve drawn inward from the trail (140 dp, bent the same way round for all four, so the four read as one gesture shown from four sides), lifts and goes, and the sentence of the slide ("Slide up for prayer times") stands on a veil where the hand is not going: above the end of the curve for the slide up, below the middle for the others, so it stays clear of the date at any text size ([HandGuide.kt](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/home/slides/HandGuide.kt) holds the timing, [HandCurve.kt](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/home/slides/HandCurve.kt) the drawing). One pass is 1.65 s, two rounds per visit, bounded. With the device asking for less motion the hand never comes and the names stand under the trails for eight seconds instead.
 
+Where the next prayer stands on the arrow of the slide up, the hand of that slide starts beside the arrow and goes up past the pill, never over its words (2026-12-11).
+
 **It never fights the reader.** The first touch of any kind, not only a slide, ends it for that visit (watched before any child takes the touch); the hand dissolves where it is in 120 ms. A view that opens ends it, whichever way it was opened. The first slide ends it for good, and **Home settings, "Show how to slide"** turns it off or on: the switch is the flag the store already has, turned round (on until a finger has slid, off after it, and switching it on shows the hand again).
 
 | Option | Verdict |

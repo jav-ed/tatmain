@@ -41,8 +41,8 @@ class WholeSurahPageFlowTest : FlowTest() {
     // The bar says "whole surah" where a recitation with marks says its ayah; a touch on its words opens the sheet.
     private fun SkikoComposeUiTest.openThePlayer() {
         onNodeWithContentDescription("Listen to this surah").performClick()
-        assertShown(" · whole surah", substring = true)
-        onNode(hasText(" · whole surah", substring = true)).performClick()
+        assertShown("Whole surah · ", substring = true)
+        onNode(hasText("Whole surah · ", substring = true)).performClick()
         assertShown("No ayah is shown for this recording")
     }
 

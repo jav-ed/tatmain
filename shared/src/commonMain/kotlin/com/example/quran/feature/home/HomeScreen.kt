@@ -1,5 +1,13 @@
 package com.example.quran.feature.home
 
+import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.design.glass.rememberPictureBehind
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
@@ -95,8 +103,15 @@ fun HomeScreen(
     }
     LaunchedEffect(slides.slide != null) { if (slides.slide != null) teaching = false }
     val guide = rememberHandGuide(shown, playing = teaching)
-    // The player bar floats over the picture in its ink and the lines stay above it; a view that is open covers the picture with the theme's page, and then the bar is the card of the theme again.
+    // The player bar floats over the home whatever is open over it, so nothing under it moves (owner, 2026-12-11): it is glass over the picture, dimmed with it, and the theme's card once a
+    // sheet from below stands under it. The views keep clear of it ([foot]).
     val barLift by LocalBarLift.current
+    val navigationBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val foot = if (barLift > 0.dp) barLift + navigationBottom else 0.dp
+    val scrim = QuranTheme.colors.scrim
+    val behind = rememberPictureBehind { scrim.copy(alpha = scrim.alpha * slides.progress) }
+    val sheetUnderBar by remember { derivedStateOf { slides.slide?.direction == FingerDirection.Up && slides.progress > SHEET_UNDER_BAR } }
+    val dimmed by remember { derivedStateOf { slides.slide != null && slides.progress > HALF_DIMMED } }
 
     Box(
         modifier.fillMaxSize()
@@ -137,12 +152,20 @@ fun HomeScreen(
                 },
             ),
             barLift = barLift,
+            behind = behind,
             wordsAlpha = { 1f - slides.progress },
         ) { look ->
             // The system bars are over the sky, not over the theme's page, so their icons follow the sky; a picture on the theme's paper leaves them to the theme.
             look.barsDark?.let { SystemBarsFor(it) }
-            if (look.barsDark != null && slides.slide == null) BarOverPicture(PictureInk(look.ink, look.inkQuiet))
+            if (look.barsDark != null) BarOverPicture(if (sheetUnderBar) null else if (dimmed) INK_ON_DIM else PictureInk(look.ink, look.inkQuiet), behind)
         }
-        slides.slide?.let { open -> OverviewHost(slides, open.direction, spec, HomeWords.CLOSE, fullScreen[open.content]) { overview(open.content) } }
+        slides.slide?.let { open -> OverviewHost(slides, open.direction, spec, HomeWords.CLOSE, fullScreen[open.content], foot) { overview(open.content) } }
     }
 }
+
+// A sheet from below covers the room of the player bar once it has come this far.
+private const val SHEET_UNDER_BAR = 0.15f
+
+// Past this much of a slide the dimmed picture is dark enough for a light ink.
+private const val HALF_DIMMED = 0.5f
+private val INK_ON_DIM = PictureInk(Color.White, Color.White.copy(alpha = 0.78f))

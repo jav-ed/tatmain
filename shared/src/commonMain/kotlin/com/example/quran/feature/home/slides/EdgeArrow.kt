@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.icons.withLineWidth
@@ -55,16 +56,16 @@ private const val BLOOM_ALPHA = 0.2f
  * arrow and no recomposition. The chevrons are a place on the glass and do not turn round in a right-to-left layout: the marks sit in a left-to-right provider ([EdgeMarks]).
  */
 @Composable
-internal fun EdgeArrow(direction: FingerDirection, ink: Color, guide: HandGuide, pressed: Boolean) {
+internal fun EdgeArrow(direction: FingerDirection, ink: Color, guide: HandGuide, pressed: Boolean, aside: Dp = 0.dp) {
     val chevron = rememberVectorPainter(remember(direction) { HomeDirections.chevronOf(direction).withLineWidth(CHEVRON_LINE) })
     val hand = rememberVectorPainter(LucideIcons.Pointer)
     val curve = remember { Path() }
     val hold = animateFloatAsState(if (pressed) 1f else 0f, motionSpec(Motion.QUICK_MILLIS))
     val veil = remember(ink) { if (ink.luminance() > 0.5f) Color.Black else Color.White }
-    Spacer(Modifier.size(ARROW_SLOT).drawBehind { drawArrow(chevron, hand, curve, direction, ink, veil, guide, hold.value) })
+    Spacer(Modifier.size(ARROW_SLOT).drawBehind { drawArrow(chevron, hand, curve, direction, ink, veil, guide, hold.value, aside.toPx()) })
 }
 
-private fun DrawScope.drawArrow(chevron: Painter, hand: Painter, curve: Path, direction: FingerDirection, ink: Color, veil: Color, guide: HandGuide, hold: Float) {
+private fun DrawScope.drawArrow(chevron: Painter, hand: Painter, curve: Path, direction: FingerDirection, ink: Color, veil: Color, guide: HandGuide, hold: Float, aside: Float) {
     val box = CHEVRON.toPx()
     // The way the finger goes on the glass, as one step.
     val inward = when (direction) {
@@ -86,5 +87,5 @@ private fun DrawScope.drawArrow(chevron: Painter, hand: Painter, curve: Path, di
     translate(centre.x - box / 2, centre.y - box / 2) {
         with(chevron) { draw(Size(box, box), alpha = REST_ALPHA + (HELD_ALPHA - REST_ALPHA) * lit, colorFilter = ColorFilter.tint(ink)) }
     }
-    if (along > 0f) drawHand(hand, curve, rest, inward, ink, along, guide.remaining)
+    if (along > 0f) drawHand(hand, curve, if (aside > 0f) asideWay(rest, aside) else straightWay(rest, inward), ink, along, guide.remaining)
 }

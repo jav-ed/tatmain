@@ -64,7 +64,7 @@ fun ReaderTopBar(
     // narrowest phone (63. Al-Munaafiqoon at 320 dp) wraps after the number and never after "Al-".
     val name: @Composable (Modifier) -> Unit = { nameModifier ->
         // The whole block is the way to another surah, so the finger has room; the arrow beside the name says so.
-        Column(nameModifier.clip(RoundedCornerShape(NAME_CORNER)).clickable(onClickLabel = PageNames.GO_TO_A_SURAH, role = Role.Button, onClick = onOpenSurahs)) {
+        Column(nameModifier.clip(RoundedCornerShape(NAME_CORNER)).clickable(onClickLabel = PageNames.GO_TO_A_SURAH, role = Role.Button, onClick = onOpenSurahs).padding(horizontal = Spacing.xs)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 NameText(
                     "${surah.number}. ${surah.transliteratedName}",

@@ -50,8 +50,8 @@ class AyahScrubFlowTest : FlowTest() {
 
     private fun SkikoComposeUiTest.openThePlayer() {
         onNodeWithContentDescription("Listen to this surah").performClick()
-        assertShown("Al-Baqara · ayah 1")
-        onNodeWithText("Al-Baqara · ayah 1").performClick()
+        assertShown("Ayah 1 of 286 · ", substring = true)
+        onNodeWithText("Ayah 1 of 286 · ", substring = true).performClick()
         assertShown("Ayah 1 of 286")
     }
 

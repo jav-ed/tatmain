@@ -34,8 +34,8 @@ class AfterSurahFlowTest : FlowTest() {
         val store = newStore()
         runReader(store) {
             onNodeWithContentDescription("Listen to this surah").performClick()
-            assertShown("Al-Faatiha · ayah 1")
-            onNodeWithText("Al-Faatiha · ayah 1").performClick()
+            assertShown("Ayah 1 of 7 · ", substring = true)
+            onNodeWithText("Ayah 1 of 7 · ", substring = true).performClick()
             // The options are the second page of the sheet.
             onNodeWithText("Options").performClick()
             assertShown("When the surah ends")
@@ -53,12 +53,12 @@ class AfterSurahFlowTest : FlowTest() {
         runBlocking { store.saveSettings(com.example.quran.core.settings.ReadingSettings(afterSurah = AfterSurah.Continue)) }
         runReader(store) {
             onNodeWithContentDescription("Listen to this surah").performClick()
-            assertShown("Al-Faatiha · ayah 1")
+            assertShown("Ayah 1 of 7 · ", substring = true)
 
             engine.finish()
 
             assertShown("2. Al-Baqara")
-            assertShown("Al-Baqara · ayah 1")
+            assertShown("Ayah 1 of 286 · ", substring = true)
         }
     }
 
@@ -67,8 +67,8 @@ class AfterSurahFlowTest : FlowTest() {
         val store = newStore()
         runReader(store) {
             onNodeWithContentDescription("Listen to this surah").performClick()
-            assertShown("Al-Faatiha · ayah 1")
-            onNodeWithText("Al-Faatiha · ayah 1").performClick()
+            assertShown("Ayah 1 of 7 · ", substring = true)
+            onNodeWithText("Ayah 1 of 7 · ", substring = true).performClick()
             onNodeWithText("Options").performClick()
             assertShown("Play each ayah")
 
@@ -86,8 +86,8 @@ class AfterSurahFlowTest : FlowTest() {
         runBlocking { store.saveSettings(com.example.quran.core.settings.ReadingSettings(reciterId = com.example.quran.core.audio.Reciters.RaadAlKurdi.id)) }
         runReader(store) {
             onNodeWithContentDescription("Listen to this surah").performClick()
-            assertShown("Al-Faatiha · ayah 1")
-            onNodeWithText("Al-Faatiha · ayah 1").performClick()
+            assertShown("Ayah 1 of 7 · ", substring = true)
+            onNodeWithText("Ayah 1 of 7 · ", substring = true).performClick()
             onNodeWithText("Options").performClick()
 
             assertShown("Play each ayah")

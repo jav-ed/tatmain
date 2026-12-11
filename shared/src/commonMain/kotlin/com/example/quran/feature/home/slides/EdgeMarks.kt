@@ -95,13 +95,14 @@ internal fun arrowTag(direction: FingerDirection): String = "home-arrow-${direct
  * every overview. While [teaching] (the first seconds of a visit of a reader who has not slid yet) the [guide] brings a hand over each arrow in turn, along a curve, with the sentence that says the slide on top;
  * a device that asks for less motion gets the name of what each edge brings under its arrow (above it at the bottom) instead; the line about the next prayer is the name of the slide up where it
  * stands on that arrow ([prayerLineNamesSlideUp]). [upBottom] is how far above the bottom of the marks the arrow of the slide up stands: [FOOT_MARGIN] at the foot, or above the line about
- * the next prayer where that stands apart from it (its margin and its height as laid out, which grows with the text size and with its words). A slide
+ * the next prayer where that stands apart from it (its margin and its height as laid out, which grows with the text size and with its words). [upAside] is how far to the side the hand of the
+ * slide up ends, to pass beside that line where it stands on the arrow; zero for the straight way up. A slide
  * itself starts anywhere inside the screen. The marks keep clear of the strips the system keeps for its own gestures. For a screen reader the marks are nothing: it has the actions of the
  * home, and the hint is one sentence in a live region, said when it appears. With no [onOpen] the marks are only drawn (the page that chooses the picture shows the home as a picture): they
  * answer no touch, so a tap goes through to what is behind them.
  */
 @Composable
-internal fun BoxScope.EdgeMarks(settings: HomeSettings, ink: Color, visible: Boolean, teaching: Boolean, guide: HandGuide, upBottom: Dp, onOpen: ((FingerDirection) -> Unit)?) {
+internal fun BoxScope.EdgeMarks(settings: HomeSettings, ink: Color, visible: Boolean, teaching: Boolean, guide: HandGuide, upBottom: Dp, upAside: Dp, onOpen: ((FingerDirection) -> Unit)?) {
     val hint = if (teaching) HomeWords.hintOf(settings) else null
     // The hand never comes with reduced motion, so the names are what teaches then.
     val named = teaching && LocalSystemReducesMotion.current
@@ -116,7 +117,7 @@ internal fun BoxScope.EdgeMarks(settings: HomeSettings, ink: Color, visible: Boo
                     val content = settings.contentOf(direction)
                     if (content == HomeContent.Nothing) continue
                     val nameShown = named && !(direction == FingerDirection.Up && settings.prayerLineNamesSlideUp)
-                    Mark(direction, HomeWords.nameOf(content), nameShown, ink, guide, upBottom, onOpen)
+                    Mark(direction, HomeWords.nameOf(content), nameShown, ink, guide, upBottom, upAside, onOpen)
                 }
                 Sentence(guide, settings, ink, upBottom)
             }
@@ -146,7 +147,7 @@ private fun BoxScope.Sentence(guide: HandGuide, settings: HomeSettings, ink: Col
 
 // One mark: the arrow on the edge the slide comes from, and the name of what it brings on the side that faces the screen. The two are one target.
 @Composable
-private fun BoxScope.Mark(direction: FingerDirection, name: String, named: Boolean, ink: Color, guide: HandGuide, upBottom: Dp, onOpen: ((FingerDirection) -> Unit)?) {
+private fun BoxScope.Mark(direction: FingerDirection, name: String, named: Boolean, ink: Color, guide: HandGuide, upBottom: Dp, upAside: Dp, onOpen: ((FingerDirection) -> Unit)?) {
     var pressed by remember { mutableStateOf(false) }
     // The target is made once for the life of the mark, so what it calls is read when the tap comes.
     val open by rememberUpdatedState(onOpen)
@@ -171,7 +172,7 @@ private fun BoxScope.Mark(direction: FingerDirection, name: String, named: Boole
         }
         FingerDirection.Up -> Column(Modifier.align(Alignment.BottomCenter).padding(bottom = upBottom).then(target), horizontalAlignment = Alignment.CenterHorizontally) {
             Name(name, named, ink)
-            EdgeArrow(direction, ink, guide, pressed)
+            EdgeArrow(direction, ink, guide, pressed, aside = upAside)
         }
     }
 }

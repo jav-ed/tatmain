@@ -38,8 +38,8 @@ class CurrentAyahPageFlowTest : FlowTest() {
 
     private fun SkikoComposeUiTest.openThePlayer() {
         onNodeWithContentDescription("Listen to this surah").performClick()
-        assertShown("Al-Faatiha · ayah 1")
-        onNodeWithText("Al-Faatiha · ayah 1").performClick()
+        assertShown("Ayah 1 of 7 · ", substring = true)
+        onNodeWithText("Ayah 1 of 7 · ", substring = true).performClick()
         assertShown("Ayah 1 of 7")
     }
 

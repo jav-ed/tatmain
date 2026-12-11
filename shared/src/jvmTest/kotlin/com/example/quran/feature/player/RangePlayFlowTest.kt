@@ -49,7 +49,7 @@ class RangePlayFlowTest : FlowTest() {
 
         onNodeWithText("Listen").performClick()
 
-        assertShown("Al-Baqara · ayah 34")
+        assertShown("Ayah 34 of 286 · ", substring = true)
         assertEquals(listOf("002034.mp3", "002035.mp3"), engine.files.map { it.substringAfterLast('/') })
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Ayat 34 to 35").isEmpty() }
     }
@@ -60,7 +60,7 @@ class RangePlayFlowTest : FlowTest() {
 
         onNodeWithContentDescription("Listen to this ayah only").performClick()
 
-        assertShown("Al-Baqara · ayah 34")
+        assertShown("Ayah 34 of 286 · ", substring = true)
         assertEquals(1, engine.files.size)
         assertTrue(engine.files.single().endsWith("002034.mp3"))
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription("Listen to this ayah only").isEmpty() }
@@ -73,10 +73,10 @@ class RangePlayFlowTest : FlowTest() {
         runReader(store) {
             chooseRangeToTheNextAyah()
             onNodeWithText("Listen").performClick()
-            assertShown("Al-Baqara · ayah 34")
+            assertShown("Ayah 34 of 286 · ", substring = true)
             assertEquals(4, engine.files.size)
 
-            onNodeWithText("Al-Baqara · ayah 34").performClick()
+            onNodeWithText("Ayah 34 of 286 · ", substring = true).performClick()
             assertShown("Ayah 34, in the range 34 to 35 · round 1 of 2")
             // The options are the second page of the sheet.
             onNodeWithText("Options").performClick()
@@ -90,8 +90,8 @@ class RangePlayFlowTest : FlowTest() {
         runReader(store) {
             ayah(0).performTouchInput { longClick() }
             onNodeWithContentDescription("Listen to this ayah only").performClick()
-            assertShown("Al-Baqara · ayah 34")
-            onNodeWithText("Al-Baqara · ayah 34").performClick()
+            assertShown("Ayah 34 of 286 · ", substring = true)
+            onNodeWithText("Ayah 34 of 286 · ", substring = true).performClick()
             onNodeWithText("Options").performClick()
             assertShown("Play a range, a page or a juz")
 

@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -13,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.lerp
@@ -31,13 +33,19 @@ import com.example.quran.core.design.theme.QuranTheme
  * A reciter is a person, so the mark is never a building or a face but something from the world of the Quran: the Quran on its stand, the Kaaba, the moon,
  * Islamic geometry or a plant (see [MarkKind]), and none of them claims anything about who the reciter is or how a person looks.
  * [onDeep] is for the deep card of a page: the ring of a picture and the parts of a mark take the gold of the card and mix into the card's own color, not into the paper.
+ * [round] is for the player bar: the same in a circle.
  */
 @Composable
-fun ReciterPortrait(reciter: Reciter, side: Dp, modifier: Modifier = Modifier, onDeep: Boolean = false) {
+fun ReciterPortrait(reciter: Reciter, side: Dp, modifier: Modifier = Modifier, onDeep: Boolean = false, round: Boolean = false) {
     val credit = LocalReciterPictures.current.credits[reciter.id]
     val bitmap = credit?.let { rememberPortraitBitmap(it) }
-    if (credit != null && (!credit.optional || bitmap != null)) PictureOf(bitmap, side, modifier, onDeep)
-    else MarkOf(reciter, side, modifier, onDeep)
+    val photograph = credit != null && (!credit.optional || bitmap != null)
+    when {
+        photograph -> PictureOf(bitmap, side, modifier, onDeep, if (round) CircleShape else RoundedCornerShape(side * PICTURE_CORNER_OF_SIDE))
+        // In a circle a mark is a medallion: it stands on a disc of the card's color, a little smaller than the disc.
+        round -> Box(modifier.size(side).clip(CircleShape).background(QuranTheme.colors.surface), contentAlignment = Alignment.Center) { MarkOf(reciter, side * MARK_IN_DISC, Modifier, onDeep = false) }
+        else -> MarkOf(reciter, side, modifier, onDeep)
+    }
 }
 
 /**
@@ -54,9 +62,8 @@ fun PhotographFace(credit: PictureCredit, side: Dp, modifier: Modifier = Modifie
 }
 
 @Composable
-private fun PictureOf(bitmap: ImageBitmap?, side: Dp, modifier: Modifier, onDeep: Boolean) {
+private fun PictureOf(bitmap: ImageBitmap?, side: Dp, modifier: Modifier, onDeep: Boolean, shape: Shape = RoundedCornerShape(side * PICTURE_CORNER_OF_SIDE)) {
     val colors = QuranTheme.colors
-    val shape = RoundedCornerShape(side * PICTURE_CORNER_OF_SIDE)
     // The picture is a few tens of kilobytes. Until it is decoded the place is held by a quiet square of the same shape, so nothing moves when it arrives.
     val ring = (if (onDeep) colors.heroOrnament else colors.ornament).copy(alpha = RING_ALPHA)
     Box(modifier.size(side).clip(shape).background(if (onDeep) colors.heroDeep else colors.surface).border(RING_WIDTH, ring, shape)) {
@@ -78,6 +85,7 @@ private const val PICTURE_CORNER_OF_SIDE = 0.2f
 private const val ABSENT_ICON_OF_SIDE = 0.45f
 private const val MIDDLE_OF_CARD = 0.5f
 private val RING_WIDTH = 1.dp
+private const val MARK_IN_DISC = 0.8f
 private const val RING_ALPHA = 0.55f
 
 /**

@@ -32,11 +32,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.feedback.rememberTicks
 import com.example.quran.core.design.gestures.FingerDirection
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.layout.scrollFade
 import com.example.quran.core.design.theme.QuranTheme
 
 private val CORNER = 28.dp
@@ -58,16 +60,16 @@ internal val PANEL_MAX_WIDTH = 420.dp
  * finger towards the full screen ([GrowingFrame]), the button grows and takes the accent as the pull nears the point where lifting the finger opens the page, and the phone ticks once when it is there.
  */
 @Composable
-internal fun BoxScope.OverviewFrame(slides: OverviewSlides<*>, direction: FingerDirection, spec: FiniteAnimationSpec<Float>, fullScreen: (() -> Unit)?, content: @Composable () -> Unit) {
+internal fun BoxScope.OverviewFrame(slides: OverviewSlides<*>, direction: FingerDirection, spec: FiniteAnimationSpec<Float>, fullScreen: (() -> Unit)?, foot: Dp, content: @Composable () -> Unit) {
     val ticks = rememberTicks()
     LaunchedEffect(slides, ticks) { snapshotFlow { slides.fullPull >= 1f }.collect { reached -> if (reached) ticks.fullPageReached() } }
     val pull = remember(slides) { { slides.fullPull } }
     CompositionLocalProvider(LocalOverviewFullScreen provides fullScreen, LocalOverviewPull provides pull) {
         when (direction) {
-            FingerDirection.Up -> Sheet(slides, spec, fromBottom = true, content)
-            FingerDirection.Down -> Sheet(slides, spec, fromBottom = false, content)
-            FingerDirection.Right -> SidePanel(slides, fromLeft = true, content)
-            FingerDirection.Left -> SidePanel(slides, fromLeft = false, content)
+            FingerDirection.Up -> Sheet(slides, spec, fromBottom = true, foot, content)
+            FingerDirection.Down -> Sheet(slides, spec, fromBottom = false, foot, content)
+            FingerDirection.Right -> SidePanel(slides, fromLeft = true, foot, content)
+            FingerDirection.Left -> SidePanel(slides, fromLeft = false, foot, content)
         }
     }
 }
@@ -75,7 +77,7 @@ internal fun BoxScope.OverviewFrame(slides: OverviewSlides<*>, direction: Finger
 // A sheet rises from the bottom or comes down from the top; its grip is on the edge that leads back out. The sheet from the top starts below the status bar, so the sky keeps the
 // clock and the icons their colors; the one from the bottom stops below it when it has grown as far as it can.
 @Composable
-private fun BoxScope.Sheet(slides: OverviewSlides<*>, spec: FiniteAnimationSpec<Float>, fromBottom: Boolean, content: @Composable () -> Unit) {
+private fun BoxScope.Sheet(slides: OverviewSlides<*>, spec: FiniteAnimationSpec<Float>, fromBottom: Boolean, foot: Dp, content: @Composable () -> Unit) {
     val colors = QuranTheme.colors
     val statusBar = WindowInsets.statusBars.getTop(LocalDensity.current)
     val shape = if (fromBottom) RoundedCornerShape(topStart = CORNER, topEnd = CORNER) else RoundedCornerShape(bottomStart = CORNER, bottomEnd = CORNER)
@@ -92,15 +94,15 @@ private fun BoxScope.Sheet(slides: OverviewSlides<*>, spec: FiniteAnimationSpec<
             .clip(shape).background(colors.background),
         grip = { Grip() },
     ) {
-        // The sheet from below reaches the bottom of the screen, so its last row stays clear of the system's navigation bar.
-        Scrolling(if (fromBottom) Modifier.navigationBarsPadding() else Modifier, content)
+        // The sheet from below reaches the bottom of the screen, so its last row stays clear of the system's navigation bar, or of what floats above that. The sheet from above never gets there.
+        Scrolling(if (!fromBottom) Modifier else if (foot > 0.dp) Modifier.padding(bottom = foot) else Modifier.navigationBarsPadding(), content)
     }
 }
 
 // The panel comes in from its own side and goes back there. It is placed by the physical side, never by start and end: the finger that brought it and the finger that takes it back
 // move on the glass, which does not turn round in a right-to-left layout.
 @Composable
-private fun BoxScope.SidePanel(slides: OverviewSlides<*>, fromLeft: Boolean, content: @Composable () -> Unit) {
+private fun BoxScope.SidePanel(slides: OverviewSlides<*>, fromLeft: Boolean, foot: Dp, content: @Composable () -> Unit) {
     val colors = QuranTheme.colors
     val side = if (fromLeft) -1f else 1f
     val shape = if (fromLeft) AbsoluteRoundedCornerShape(topRight = CORNER, bottomRight = CORNER) else AbsoluteRoundedCornerShape(topLeft = CORNER, bottomLeft = CORNER)
@@ -108,20 +110,22 @@ private fun BoxScope.SidePanel(slides: OverviewSlides<*>, fromLeft: Boolean, con
         slides,
         if (fromLeft) FingerDirection.Right else FingerDirection.Left,
         freeAbove = 0,
-        // The panel starts below the status bar, so the sky stays behind the clock and the icons and they keep their colors.
-        modifier = Modifier.align(if (fromLeft) AbsoluteAlignment.CenterLeft else AbsoluteAlignment.CenterRight).fillMaxHeight().statusBarsPadding()
+        // The panel starts below the status bar, so the sky stays behind the clock and the icons and they keep their colors; it ends above what floats at the foot.
+        modifier = Modifier.align(if (fromLeft) AbsoluteAlignment.CenterLeft else AbsoluteAlignment.CenterRight).fillMaxHeight().statusBarsPadding().padding(bottom = foot)
             .graphicsLayer { translationX = side * (1f - slides.progress) * size.width }
             .clip(shape).background(colors.background),
         // The sheets' grip turned on its side, on the edge that leads back out: the way back is seen on all four.
         grip = { SideGrip() },
     ) {
-        Scrolling(Modifier.fillMaxSize().navigationBarsPadding(), content)
+        Scrolling(Modifier.fillMaxSize().then(if (foot > 0.dp) Modifier else Modifier.navigationBarsPadding()), content)
     }
 }
 
 @Composable
 private fun Scrolling(modifier: Modifier, content: @Composable () -> Unit) {
-    Column(modifier.verticalScroll(rememberScrollState()).padding(horizontal = Spacing.xl, vertical = Spacing.l)) { content() }
+    val scroll = rememberScrollState()
+    // The view ends above what floats at the foot, so a line still to come fades out there instead of being cut through.
+    Column(modifier.scrollFade(scroll).verticalScroll(scroll).padding(horizontal = Spacing.xl, vertical = Spacing.l)) { content() }
 }
 
 // The grip at the top of a sheet: a short bar that says the sheet can be pulled back, and the one to hold to pull it on to its full page. It is a picture of the way out and says nothing to a screen reader,

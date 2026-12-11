@@ -2,6 +2,7 @@ package com.example.quran
 
 import com.example.quran.feature.surahsheet.SurahSheet
 import com.example.quran.feature.surahsheet.SurahDoor
+import com.example.quran.core.design.glass.LocalBackdropBlur
 import com.example.quran.core.model.SurahInfo
 import com.example.quran.core.design.scene.window.SceneView
 import com.example.quran.entries.home.rememberHomeMoment
@@ -41,7 +42,7 @@ import com.example.quran.core.design.feedback.rememberGatedHaptics
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.LocalBarLift
-import com.example.quran.core.design.theme.LocalPictureInkSink
+import com.example.quran.core.design.theme.LocalBarStandSink
 import com.example.quran.core.design.theme.LocalSystemBarsOverride
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.components.loading.LoadingScreen
@@ -132,7 +133,7 @@ fun App(
         LaunchedEffect(barsAreOverDark) { platform.onThemeBrightness(barsAreOverDark) }
 
         QuranTheme(colors = colors, typography = typography) {
-            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection, LocalSystemReducesMotion provides platform.systemReducesMotion(), LocalHapticFeedback provides rememberGatedHaptics(settings.touchFeedback), LocalSystemBarsOverride provides { screenIsDark = it }) {
+            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection, LocalSystemReducesMotion provides platform.systemReducesMotion(), LocalHapticFeedback provides rememberGatedHaptics(settings.touchFeedback), LocalBackdropBlur provides platform.blursBackdrop, LocalSystemBarsOverride provides { screenIsDark = it }) {
                 FontDownloadsHost((state as? AppState.Ready)?.downloads, viewModel.reading::update) {
                     if (needsRecovery) FontRecoveryScreen(settings, fonts, (state as? AppState.Ready)?.let { viewModel.reading::update }, opening = state !is AppState.Ready)
                     else AppContent(state, viewModel, platform, player, startRoutes, link, onLinkHandled)
@@ -244,17 +245,17 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f).then(if ((playerShown && !barPlace.floating) || (loaderShown && !welcomeOpen)) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
-                    CompositionLocalProvider(LocalPictureInkSink provides barPlace.sink, LocalBarLift provides barPlace.lift) { Screens(wiring, backStack, requests) }
+                    CompositionLocalProvider(LocalBarStandSink provides barPlace.sink, LocalBarLift provides barPlace.lift) { Screens(wiring, backStack, requests) }
                 }
                 ReadingLoaderBar(viewModel.readingLoader, onOpenDownloads = { wiring.value.open(DownloadsPage) }, hidden = welcomeOpen, aboveSystemBar = !playerShown)
                 barPlace.Reserve()
             }
             PlayerBarHost(
-                playerState, { surah -> state.metadata.surah(surah).transliteratedName }, { reciter -> ReciterPortrait(reciter, 40.dp) }, player, onOpen = {
+                playerState, { surah -> state.metadata.surah(surah).transliteratedName }, { reciter -> ReciterPortrait(reciter, 40.dp, round = true) }, player, onOpen = {
                     choosingSurah = false
                     playerSheetOpen = true
                 },
-                modifier = Modifier.align(Alignment.BottomCenter).onSizeChanged { barPlace.height.intValue = it.height }, onPicture = barPlace.inkForBar,
+                modifier = Modifier.align(Alignment.BottomCenter).onSizeChanged { barPlace.height.intValue = it.height }, onStand = barPlace.standForBar,
             )
             // Pulled up, the player sheet opens the full reader at the ayah that plays (owner, 2026-12-03).
             val showPlayingInReader = { place: AyahRef ->

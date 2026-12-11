@@ -39,6 +39,8 @@ class PlatformServices(
     val onThemeBrightness: (isDark: Boolean) -> Unit = {},
     val systemIsDark: @Composable () -> Boolean = { isSystemInDarkTheme() },
     val systemReducesMotion: @Composable () -> Boolean = { false },
+    /** Whether the device can blur what lies behind a surface (Android 12 and later can): without it the glass over the home is a stronger tint. */
+    val blursBackdrop: Boolean = true,
     val shareText: ((text: String) -> Unit)? = null,
     val shareImage: ImageSharer? = null,
     val backupFiles: BackupFiles? = null,

@@ -1,5 +1,6 @@
 package com.example.quran
 
+import android.os.Build
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -57,6 +58,7 @@ class MainActivity : ComponentActivity() {
         val platform = PlatformServices(
             onThemeBrightness = ::matchSystemBarsTo,
             systemReducesMotion = { rememberSystemReducesMotion() },
+            blursBackdrop = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
             shareText = ::shareText,
             shareImage = shareImage,
             backupFiles = backupFiles,

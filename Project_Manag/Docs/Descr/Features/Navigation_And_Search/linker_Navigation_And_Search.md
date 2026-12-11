@@ -15,11 +15,13 @@ Finding a place must be faster than thinking about it. The owner's example: you 
   - N7 Search by topic or similar ayah: Later
   - N8 Search history: Built
   - N11 Voice search: Later
-- [Moving around](moving_Around.md): Links to an ayah, the way back after a jump, the fast scroll and the ayah slider.
+- [Moving around](moving_Around.md): Links to an ayah, the way back after a jump, the fast scroll, the ayah slider, moving between surahs and the slides from the home.
   - N9 Deep links: Built
   - N10 Way back: Built
   - N12 Quick scroll: Built
   - N13 Ayah slider in the reader: Built
+  - N14 Go to a surah: Built
+  - N15 Slides from the home: Built
 
 ## Notes for the design
 

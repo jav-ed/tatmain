@@ -41,8 +41,8 @@ class AudioFlowTest : FlowTest() {
     fun theListenButtonPlaysFromTheFirstAyahInViewAndTheBarShowsIt() = runReader {
         onNodeWithContentDescription("Listen to this surah").performClick()
 
-        assertShown("Al-Baqara · ayah 34")
-        assertShown("Mishary Alafasy")
+        assertShown("Ayah 34 of 286 · ", substring = true)
+        assertShown("Mishary Alafasy", substring = true)
         // The Bismillah of 1:1 leads the queue of a surah like this one, so ayah 34 is the file at 34.
         assertEquals(34, engine.index)
         assertEquals(287, engine.files.size)
@@ -57,7 +57,7 @@ class AudioFlowTest : FlowTest() {
         onNodeWithContentDescription("Listen to this surah").performClick()
 
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription("Listen to this surah").isEmpty() }
-        assertShown("Al-Baqara · ayah 34")
+        assertShown("Ayah 34 of 286 · ", substring = true)
         assertNotDescribed("Pause the recitation")
         // The other tool of the bar stays where it is.
         assertDescribed("Change how the Quran is shown")
@@ -66,7 +66,7 @@ class AudioFlowTest : FlowTest() {
     @Test
     fun theBarPausesAndResumes() = runReader {
         onNodeWithContentDescription("Listen to this surah").performClick()
-        assertShown("Al-Baqara · ayah 34")
+        assertShown("Ayah 34 of 286 · ", substring = true)
         assertEquals(0, onAllNodesWithContentDescription("Next ayah").size)
         assertEquals(0, onAllNodesWithContentDescription("Close the player").size)
 
@@ -82,7 +82,7 @@ class AudioFlowTest : FlowTest() {
         onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick))[0].performTouchInput { longClick() }
         onNodeWithContentDescription("Listen from this ayah").performClick()
 
-        assertShown("Al-Baqara · ayah 34")
+        assertShown("Ayah 34 of 286 · ", substring = true)
         // The sheet closes behind the choice.
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Ayah 34").isEmpty() }
     }
@@ -94,7 +94,7 @@ class AudioFlowTest : FlowTest() {
 
         // The player moves on far past what is on screen, the reader scrolls there by itself.
         engine.listener!!.onItem(120)
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Al-Baqara · ayah 120").isNotEmpty() && recitedAyahNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Ayah 120 of 286 · ", substring = true).isNotEmpty() && recitedAyahNodes().isNotEmpty() }
     }
 
     // The way back (A20): while the ayah that plays is in view there is none, once the reader has moved on by hand it names the ayah, and a tap brings the ayah back.
@@ -118,7 +118,7 @@ class AudioFlowTest : FlowTest() {
         runReader(store) {
             onNodeWithContentDescription("Listen to this surah").performClick()
 
-            assertShown("Mahmoud Khalil Al-Husary")
+            assertShown("Mahmoud Khalil Al-Husary", substring = true)
             assertTrue(engine.files.first().contains("ar.husary-64kbps"))
         }
     }
@@ -136,13 +136,13 @@ class AudioFlowTest : FlowTest() {
     @Test
     fun thePlayerStaysWhenTheReaderGoesBackToTheList() = runReader {
         onNodeWithContentDescription("Listen to this surah").performClick()
-        assertShown("Al-Baqara · ayah 34")
+        assertShown("Ayah 34 of 286 · ", substring = true)
 
         onNodeWithContentDescription("Back").performClick()
 
         // The All surahs page, known by its search field.
         assertOnAllSurahs()
-        assertShown("Al-Baqara · ayah 34")
+        assertShown("Ayah 34 of 286 · ", substring = true)
     }
 
     // A recitation in one file per surah: the ayah is read off the position, and the fake library starts every ayah ten seconds after the one before.
@@ -158,14 +158,14 @@ class AudioFlowTest : FlowTest() {
         runWithRaad(PlaybackController(perSurahEngine, FakeAudioLibrary(surahs = setOf(2)))) {
             onNodeWithContentDescription("Listen to this surah").performClick()
 
-            assertShown("Al-Baqara · ayah 34")
-            assertShown("Raad Al-Kurdi")
+            assertShown("Ayah 34 of 286 · ", substring = true)
+            assertShown("Raad Al-Kurdi", substring = true)
             assertEquals(1, perSurahEngine.items.size)
             assertEquals(330_000L, perSurahEngine.position)
 
             // The recording moves on far past what is on screen: the bar and the reader follow, with nobody calling anything.
             perSurahEngine.position = 1_200_000L
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Al-Baqara · ayah 121").isNotEmpty() && recitedAyahNodes().isNotEmpty() }
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Ayah 121 of 286 · ", substring = true).isNotEmpty() && recitedAyahNodes().isNotEmpty() }
         }
     }
 
@@ -175,7 +175,7 @@ class AudioFlowTest : FlowTest() {
         runWithRaad(PlaybackController(perSurahEngine, FakeAudioLibrary(surahs = setOf(100))), startRoute = "reader:100:1", ready = "Listen to this surah") {
             onNodeWithContentDescription("Listen to this surah").performClick()
 
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodes(androidx.compose.ui.test.hasText(" · whole surah", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodes(androidx.compose.ui.test.hasText("Whole surah · ", substring = true)).fetchSemanticsNodes().isNotEmpty() }
             assertEquals(0L, perSurahEngine.position)
             assertEquals(0, recitedAyahNodes().size)
             // The player bar pauses what plays; the bar of the reader has no second button for it.

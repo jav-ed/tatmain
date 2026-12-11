@@ -7,7 +7,7 @@
 Looked at in pictures on 2026-10-30 (375 x 812 dp, Al-Baqara, the silent player with every file):
 
 - **The reader follows the recitation by itself** (`ReaderScreen`, A2): the ayah that plays is marked and the list moves to it when it changes and is not fully in view, never while a finger is on the list. That is all there is.
-- **A reader who scrolls on, or back, has no way to return.** The bar at the bottom still says "Al-Baqara · ayah 34", the list shows ayah 43 or 51, and the only way to the playing ayah is to scroll there by hand (or wait for the next ayah to pull the list back, which can take half a minute for a long ayah and never happens while the player is paused).
+- **A reader who scrolls on, or back, has no way to return.** The bar at the bottom still says ayah 34 is recited, the list shows ayah 43 or 51, and the only way to the playing ayah is to scroll there by hand (or wait for the next ayah to pull the list back, which can take half a minute for a long ayah and never happens while the player is paused).
 - **From another surah in the reader** the banner says which surah is recited and offers to recite this one instead; it has no way to go to the one that plays.
 - **From another screen** (home, prayer times, settings) the bar opens the full player, which has no row that leads to the reader at the playing ayah.
 

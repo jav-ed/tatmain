@@ -103,6 +103,8 @@ class Setup(
     val rtl: Boolean,
     /** Whether the system asks for less motion (`reduceMotion: on`). */
     val reduceMotion: Boolean,
+    /** Whether the device can blur behind a surface (`blur: off` is Android below 12). */
+    val blur: Boolean,
     /** Whether the run shows the splash on its own (`splash: on`): the first moment of the app, which the driver cannot otherwise hold, see SplashPreview. */
     val splash: Boolean,
     /** Whether the run shows the emblems of the duas on their own (`emblems: on`): a gallery at the sizes the pages use, with the clock driven by hand like the splash's, see EmblemsPreview. */
@@ -121,7 +123,7 @@ class Setup(
 class SeededGoal(val ayahsPerDay: Int, val startIndex: Int, val marks: Map<Int, Int>)
 
 /** The names that set up the run, as written on a line of the script (`theme: Dark`). */
-val SETUP_NAMES = setOf("text", "loader", "size", "density", "fontScale", "direction", "reduceMotion", "splash", "emblems", "savedDuas", "route", "position", "theme", "layout", "font", "arabicSize", "translationSize", "translation", "background", "animate", "follow", "lightTheme", "darkTheme", "systemDark", "reciter", "audio", "autoScroll", "focus", "places", "searches", "moreTranslations", "highlights", "saved", "notes", "collections", "goal", "goalStart", "goalMarks", "downloads", "downloaded", "downloadNetwork", "testAccess", "wifiOnly", "clock", "celebration", "touchFeedback", "interfaceFont", "translationFont", "prayer", "now", "locate", "calendar", "calendarNotices", "call", "callAsk", "callOn", "callReminder", "home", "duas")
+val SETUP_NAMES = setOf("text", "loader", "size", "density", "fontScale", "direction", "reduceMotion", "blur", "splash", "emblems", "savedDuas", "route", "position", "theme", "layout", "font", "arabicSize", "translationSize", "translation", "background", "animate", "follow", "lightTheme", "darkTheme", "systemDark", "reciter", "audio", "autoScroll", "focus", "places", "searches", "moreTranslations", "highlights", "saved", "notes", "collections", "goal", "goalStart", "goalMarks", "downloads", "downloaded", "downloadNetwork", "testAccess", "wifiOnly", "clock", "celebration", "touchFeedback", "interfaceFont", "translationFont", "prayer", "now", "locate", "calendar", "calendarNotices", "call", "callAsk", "callOn", "callReminder", "home", "duas")
 
 /** Builds the setup from the lines whose name is a setup name. Anything that does not fit stops the run. */
 fun parseSetup(values: Map<String, String>): Setup {
@@ -204,6 +206,7 @@ fun parseSetup(values: Map<String, String>): Setup {
         fontScale = values["fontScale"]?.toFloat()?.also { require(it > 0f) { "fontScale is a factor above 0, like 1.5, not '$it'" } } ?: 1f,
         rtl = values["direction"]?.also { require(it in setOf("ltr", "rtl")) { "direction is ltr or rtl, not '$it'" } } == "rtl",
         reduceMotion = values["reduceMotion"]?.let { it == "on" } ?: false,
+        blur = values["blur"]?.also { require(it in setOf("on", "off")) { "blur is on or off, not '$it'" } } != "off",
         splash = values["splash"]?.let { it == "on" } ?: false,
         emblems = values["emblems"]?.let { it == "on" } ?: false,
         readingText = values["text"]?.also { require(it in setOf("installed", "none")) { "text is installed or none, not '$it'" } } != "none",

@@ -13,14 +13,14 @@
 | Lucide animated? | Recreate the few moments we want with Compose. The original is React and Motion code. | [Animation](animation.md) |
 | Motion JS or JavaScript directly? | **No.** Compose's own animation library is the equivalent, with no dependency. | [Animation](animation.md) |
 | Lottie? | Compottie is approved by the owner (2026-10-10, Android first) but not added until a moment needs it. | [Animation](animation.md) |
-| Blur and glass? | Haze is shelved until the phone's frame times are measured and a design asks for it. | [Effects and helpers](effects_And_Helpers.md) |
+| Blur and glass? | One small blur of our own for the player bar over the home; Haze is not taken. | [Effects and helpers](effects_And_Helpers.md) |
 
 ## Pages
 
 - [Icons](icons.md): twelve ways to get an icon on screen compared (Material Icons, Material Symbols XML, the `compose-icons` library with Lucide, SVG resources, runtime SVG, XML vectors, Valkyrie, our own script, hand drawing, icon fonts), the choice of icon set with the licence duty, and the GitHub state and open issues of each tool.
 - [SVG handling](svg_Handling.md): what Compose Multiplatform can draw on each platform, the counted shape of all 1,877 Lucide files, what Compose already gives us (`PathParser`, `ImageVector.Builder.addPath`, trim path), what the conversion script has to do, the converters compared, and the risks.
 - [Animation](animation.md): eight options compared, the table that carries each Motion JS idea over to Compose, how the animated Lucide icons really work, and the Compottie, Rive and dotLottie evidence with issue numbers.
-- [Effects and helpers](effects_And_Helpers.md): Haze, compose-cupertino, Material 3, shimmer and shaders, with the trigger that would make us look again. Read it before suggesting a blur or a widget kit.
+- [Effects and helpers](effects_And_Helpers.md): Haze, compose-cupertino, Material 3, shimmer and shaders, and when we would look again. Read it before suggesting a blur or a widget kit.
 
 ## How this investigation was done
 
