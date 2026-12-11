@@ -16,7 +16,7 @@ Choices and downloads must be easy to find and easy to understand. The owner ask
 - [Credits, text check, mistakes and privacy](sources_And_Privacy.md): The pages that say where things come from, prove the text, take a report and state what leaves the phone.
   - SD7 Sources and credits: Built
   - SD8 Text verification: Built
-  - SD9 Report a mistake: Open
+  - SD9 Report a mistake: Built
   - SD10 Privacy: Partly
 
 ## Notes for the design

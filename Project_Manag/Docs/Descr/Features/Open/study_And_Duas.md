@@ -14,7 +14,7 @@ These features need approved published material or a curated reference list befo
 | S11 | Reasons of revelation with citations. | Later; waits for a licensed source and scholarly review. |
 | S12 / N7 | Similar ayat and topic browsing/search. | Later; waits for sourced similarity and topic datasets. |
 | D1 / D2 / D4 | The first duas section: Quranic references, categories, opening the exact place in the reader. | Built for our own test builds with the list of Quran.com; a public build waits for our own list (owner, 2026-11-28, deferred), not for a provider ([the plan](../../../Dua/plan.md)). |
-| D6 and the redesign (Z-D8 to Z-D15) | Saving and sharing a dua, and the redesign of every page of the section. | Direction chosen on 2026-11-06. Z-D8, the nine emblems, Z-D9, the first page, and Z-D10, a topic, are built (2026-11-06) and wait for the owner's look; the other blocks wait for the owner's yes: [the redesign](../../../Dua/Redesign/linker_Redesign.md). |
+| Z-D8 to Z-D15 | The owner's look at the redesigned pages of the section. | The blocks are built (2026-11-06 and 2026-11-07): [the redesign](../../../Dua/Redesign/linker_Redesign.md). |
 | D3 | A link from an ayah back to its dua category. | Later; follows the same approved reference list. |
 | D5 | Duas from hadith with source, number and grading where available. | Waits for the owner-approved cited source and wording licence. They are wanted, not excluded from scope forever. |
 | D7 | Dua audio. | Later; waits for licensed recordings. |
