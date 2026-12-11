@@ -11,6 +11,7 @@ A Quran app that reads, sounds and feels as good as we can make it, inshallah. T
 ## How to read the catalogue
 
 - **ID**: a short stable handle (`R3`, `A2`) so tasks, commits and issues can point at one feature.
+- **Where a row is**: a big area is a folder. Its linker lists each feature with a status word and links the topic page that holds the row; change that word together with the row.
 - **Level**: **Core** means the first release we are proud of needs it. **Next** means right after that release. **Later** means wanted, but it needs research, a bigger data source or a decision first.
 - **From**: **Owner** means the owner named it. **Added** means an agent proposed it to complete the list, and the owner decides.
 - **Status**: the tables define features and record built behavior ("Built <date>" or "Partly built: what is missing"), sometimes in a separate "Where it stands" table. The initial code audit was 2026-10-09; later dated records take precedence over older wording in the same row. The central implementation backlog is [Open features](Open/linker_Open.md), reconciled on 2026-10-24 and grouped by purpose with explicit blockers. Completed work leaves that backlog and keeps its built mark here. Standards Q1 to Q14 are ongoing quality requirements, not automatically unbuilt features.
@@ -26,13 +27,13 @@ A Quran app that reads, sounds and feels as good as we can make it, inshallah. T
 ## Areas
 
 - [Open features](Open/linker_Open.md): unfinished implementation and verification, grouped by purpose, including source-gated and deferred work. This replaces the task lists in Scratch and the old Live Working queue; use it to select the next feature.
-- [Reading and views](reading_Views.md): the reader itself. Ayah view and Mushaf page view, the four layouts of Arabic and translation, fonts and sizes, themes, tajweed colors, markers, the long-press menu on an ayah. Read it for anything about how the Quran looks on screen.
-- [Navigation and search](navigation_And_Search.md): jumping by typing `2 34`, surah, juz, page and ruku lists, search in Arabic and in translations, deep links, and the way back after a jump. Read it for anything about finding a place.
-- [Audio player](audio_Player.md): playing, following along ayah by ayah and word by word, choosing and switching reciters, downloading audio, repeat and range modes, background playback and sleep timer.
+- [Reading and views](Reading_Views/linker_Reading_Views.md): the reader itself. Ayah view and Mushaf page view, the four layouts of Arabic and translation, fonts and sizes, themes, tajweed colors, markers, the long-press menu on an ayah. Read it for anything about how the Quran looks on screen.
+- [Navigation and search](Navigation_And_Search/linker_Navigation_And_Search.md): jumping by typing `2 34`, surah, juz, page and ruku lists, search in Arabic and in translations, deep links, and the way back after a jump. Read it for anything about finding a place.
+- [Audio player](Audio_Player/linker_Audio_Player.md): playing, following along ayah by ayah and word by word, choosing and switching reciters, downloading audio, repeat and range modes, background playback and sleep timer.
 - [Study tools](study_Tools.md): translations, tafsir (later), word meanings, root and grammar, Makkah or Madinah and the order of revelation, surah introductions, transliteration, similar ayat and topics.
-- [Personal space](personal_Space.md): favorites, notes, highlights, the place where you stopped, reading goals, sharing an ayah, backup. Everything that is the reader's own.
+- [Personal space](Personal_Space/linker_Personal_Space.md): favorites, notes, highlights, the place where you stopped, reading goals, sharing an ayah, backup. Everything that is the reader's own.
 - [Duas](duas.md): the duas section, how a dua that comes from the Quran opens the Quran at its exact ayah and returns, and what is needed for duas that are not from the Quran.
-- [Settings and downloads](settings_And_Downloads.md): the quick switch panel inside the reader, the settings screen, the downloads manager, first run, interface languages, the sources and credits screen, privacy.
+- [Settings and downloads](Settings_And_Downloads/linker_Settings_And_Downloads.md): the quick switch panel inside the reader, the settings screen, the downloads manager, first run, interface languages, the sources and credits screen, privacy.
 - [Design and quality](design_And_Quality.md): the design language, performance, accessibility, adaptive layouts, offline use, app size and the tests that protect the text. The bar the other pages are measured against.
 - [Prayer times and the adhan](../../Azan/features.md): the feature table of its own (Z1 to Z18): the times with several methods, the place, the qibla, the call to prayer and the muezzin. Times, methods, place and qibla are built (2026-10-11). It lives in the Azan folder with its calculations, sources and screens.
 - [The Islamic calendar](../../Calendar/linker_Calendar.md): the feature table of its own (C1 to C12): the Hijri date by several countings, the reader's adjustment and the days that matter. The core and the screens are built (2026-10-11): the month page, the days that matter, the choice of the count and the adjustment, and the Hijri date on the prayer page.

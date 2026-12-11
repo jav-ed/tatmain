@@ -1,6 +1,6 @@
 # Decision: playing a page or a juz (feature A8)
 
-**Status (2026-10-21):** the agent's choice after weighing the options below, owner may overrule. The owner asked for options first on anything complex, with a mix allowed and one building block per part. A page or a juz is the one piece of A8 that was left because it crosses surahs, and the player knew one surah at a time (state, queue and files all count ayat inside one surah). Where it stands and what it does: [Audio player](../Descr/Features/audio_Player.md), row A8.
+**Status (2026-10-21):** the agent's choice after weighing the options below, owner may overrule. The owner asked for options first on anything complex, with a mix allowed and one building block per part. A page or a juz is the one piece of A8 that was left because it crosses surahs, and the player knew one surah at a time (state, queue and files all count ayat inside one surah). Where it stands and what it does: [Audio player](../Descr/Features/Audio_Player/linker_Audio_Player.md), row A8.
 
 ## The parts and the options
 

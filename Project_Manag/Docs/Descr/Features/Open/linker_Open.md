@@ -14,7 +14,7 @@ The central backlog of work still wanted in Tatmain, grouped by what the reader 
 - [Personal space](personal_Space.md): remaining backup choices and the deferred sync decision. Range notes and passage image sharing are built; native proof stays under Platform and verification.
 - [Prayer and calendar](prayer_And_Calendar.md): time-zone suggestions, custom angles, the compass, fasting and Ramadan. Saved places, per-place adjustments, downloadable adhan voices and Android calendar notices have implementations; their device proof is under Platform and verification.
 - [Downloads and settings](downloads_And_Settings.md): remaining resource delivery/release choices, additional asset kinds, first-run downloads, interface languages, installed-content indicators and reporting a suspected mistake. Wi-Fi policy, bulk removal and the credits inventory are built.
-- [Platform and verification](platform_And_Quality.md): home behavior, Mac-dependent iOS work, phone checks, the pending UI test-group verification and the prayer-check harness.
+- [Platform and verification](Platform_And_Quality/linker_Platform_And_Quality.md): home behavior, Mac-dependent iOS work, phone checks, the pending UI test-group verification and the prayer-check harness.
 - [Later ideas](later_Ideas.md): wishes without an implementation commitment, with links to their feature definitions rather than a second specification.
 
 ## Keeping one list

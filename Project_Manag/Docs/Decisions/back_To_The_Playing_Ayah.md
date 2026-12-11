@@ -1,6 +1,6 @@
 # Back to the playing ayah (2026-10-30)
 
-*The owner said the player gives a lot already and one thing is missing: an easy way to go back to the ayah that plays now. They left the answer to the agent. This page keeps what was found, the options weighed and what was built. The feature is A20 in the [audio player catalogue](../Descr/Features/audio_Player.md).*
+*The owner said the player gives a lot already and one thing is missing: an easy way to go back to the ayah that plays now. They left the answer to the agent. This page keeps what was found, the options weighed and what was built. The feature is A20 in the [audio player catalogue](../Descr/Features/Audio_Player/linker_Audio_Player.md).*
 
 ## What was found
 

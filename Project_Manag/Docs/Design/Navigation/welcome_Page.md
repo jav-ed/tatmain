@@ -1,6 +1,6 @@
 # The welcome page (N11, 2026-10-22)
 
-*The page of the first start (route `welcome`, feature SD5 of [Settings and downloads](../../Descr/Features/settings_And_Downloads.md)), the first thing a reader ever sees of the app. The look and why: the versions drawn, the direction and its rules ([Navigation N11](linker_Navigation.md)).*
+*The page of the first start (route `welcome`, feature SD5 of [Settings and downloads](../../Descr/Features/Settings_And_Downloads/linker_Settings_And_Downloads.md)), the first thing a reader ever sees of the app. The look and why: the versions drawn, the direction and its rules ([Navigation N11](linker_Navigation.md)).*
 
 ## Versions drawn
 

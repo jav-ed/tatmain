@@ -1,6 +1,6 @@
 # Open features: Downloads and settings
 
-Translation, recitation and own-service font downloads, previews, progress, verification and removal already exist. [Wi-Fi-only policy and protected bulk removal](../../../Decisions/download_Controls.md) are built for the shared app/Android; native phone and iOS integration checks remain in the linked owner checklist. Settings and first run also exist. The [catalogue](../settings_And_Downloads.md), [download architecture](../../../Architecture/downloads.md) and [downloads decision](../../../Decisions/downloads.md) own what is built and how source files are permitted to reach a reader.
+Translation, recitation and own-service font downloads, previews, progress, verification and removal already exist. [Wi-Fi-only policy and protected bulk removal](../../../Decisions/download_Controls.md) are built for the shared app/Android; native phone and iOS integration checks remain in the linked owner checklist. Settings and first run also exist. The [catalogue](../Settings_And_Downloads/linker_Settings_And_Downloads.md), [download architecture](../../../Architecture/downloads.md) and [downloads decision](../../../Decisions/downloads.md) own what is built and how source files are permitted to reach a reader.
 
 [The provider/asset credits inventory](../../../Thanks/credit_Inventory.md) is built, with the existing page preserved and a reusable metadata export. Installed-content indicators remain below.
 

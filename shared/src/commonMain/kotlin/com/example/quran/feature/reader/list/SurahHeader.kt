@@ -23,7 +23,7 @@ import com.example.quran.core.model.SurahInfo
 /**
  * The card that opens a surah: the deep green card of the app (the one of Continue reading on the main menu) with the surah name in Arabic, its transliteration and translation in the
  * serif, and where it was revealed and how long it is underneath. The names are the metadata source's own words. The Bismillah is drawn under the card only when the script has it apart from the
- * first ayah ([bismillah], the text of 1:1 of that script, see R18); where the text has it, it is already the beginning of the first ayah (Docs/Descr/Features/reading_Views.md).
+ * first ayah ([bismillah], the text of 1:1 of that script, see R18); where the text has it, it is already the beginning of the first ayah (Docs/Descr/Features/Reading_Views/the_Reader.md).
  * A tap on the card opens the facts of the surah (S13).
  */
 @Composable

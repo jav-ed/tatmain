@@ -27,4 +27,4 @@ On the Android 14 emulator (debug build, two cold-process samples each, same boo
 
 The sum of the phase medians fell from 69.115 s to 37.167 s (46.2%). It excludes initial Quran and settings loading and first-frame latency, and it is a debug software-emulator observation, not a physical-phone, release-build, allocation or cold-OS benchmark. Streaming indexing remains the largest measured stage: measure release behavior on a phone before changing complete catalogue ownership or adding more caching.
 
-The [native phase workflow](../../Setup/App_Skills/Device_Checks/catalogue_Startup.md) owns the repeatable Android observations and their guards. The [central verification list](../../Descr/Features/Open/platform_And_Quality.md) keeps the phone, populated and partial-inventory and regression-execution obligations open.
+The [native phase workflow](../../Setup/App_Skills/Device_Checks/catalogue_Startup.md) owns the repeatable Android observations and their guards. The [central verification list](../../Descr/Features/Open/Platform_And_Quality/linker_Platform_And_Quality.md) keeps the phone, populated and partial-inventory and regression-execution obligations open.

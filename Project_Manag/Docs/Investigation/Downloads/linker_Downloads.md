@@ -11,7 +11,7 @@
 | R3 | The app is honest about where the data comes from: provider, address, who recorded or translated it. | owner |
 | R4 | After an install the app thanks the provider and makes a du'a for them, in the natural voice, in the flow and on the credits page. | owner |
 | R5 | The licence or terms are shown: a short line, the longer text hidden until asked, before the download and on the credits page. | owner |
-| R6 | Size first, then the action. Progress, cancel, delete, what is on the phone and how much room it takes. Offered right where it is needed (translation and reciter pickers) and in one manager page. | [SD3, SD4](../../Descr/Features/settings_And_Downloads.md) |
+| R6 | Size first, then the action. Progress, cancel, delete, what is on the phone and how much room it takes. Offered right where it is needed (translation and reciter pickers) and in one manager page. | [SD3, SD4](../../Descr/Features/Settings_And_Downloads/linker_Settings_And_Downloads.md) |
 | R7 | A lively install flow: steps said in words (downloading, checking, putting in place, done), a drawn animation, reduce motion respected. | owner |
 | R8 | Reusable. Many more assets are coming (audio, tafsirs, reciter pictures, adhan voices, fonts, Mushaf pages). A new kind of asset is a script, a small source and a row in the list, not new download code. | owner |
 | R9 | One code for Android and iOS (desktop for our tests). iOS cannot be built here, so what only iOS runs must be small and maintained by someone. | [UI helpers](../../Decisions/ui_Helpers.md) checklist |
