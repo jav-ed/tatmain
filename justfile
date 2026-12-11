@@ -2,6 +2,7 @@ import 'Code/Just/timing.just'
 import 'Code/Just/cloudflare.just'
 
 import 'Code/Just/testing.just'
+import 'Code/Just/release.just'
 
 default:
     @just --list

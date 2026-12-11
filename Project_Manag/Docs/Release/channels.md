@@ -6,7 +6,7 @@ The two ways the app is to reach readers (owner, 2026-12-11), what each needs, a
 
 - A release of the public repository carries the signed APK (and its SHA-256 beside it), with short notes of what changed. Anyone can install it; Android asks the reader to allow installs from the browser or file app once.
 - GitHub keeps no install count we can use and does not update the app by itself. A reader on this channel learns of a new version only from the app itself ([updates](updates.md)) or from a tool that watches releases, such as Obtainium.
-- The public repository does not exist yet: it is a gate in [open issues](../../Live_Working/open_Issues.md) (a new repository instead of the old one, the private details taken out first).
+- The public repository is https://github.com/jav-ed/tatmain (public since 2026-12-11; its history: [git history](../Setup/git_History.md)).
 
 ## Play Store
 
@@ -30,9 +30,9 @@ Google is rolling out developer verification: apps on certified Android phones m
 - **What it gives us:** GitHub readers can install without the extra flow after 2027, and our app id is tied to our key, so a copy signed by someone else cannot pass as ours on those phones. It does not lift the 12-tester rule.
 - **Order:** switch to the real app id, then the signing key, then the Play account with the identity check, then registering the package.
 
-## Where the version lives today
+## Where the version and the key live
 
-`androidApp/build.gradle.kts`: `applicationId = "com.example.quran"` (a placeholder; the real id is `com.javedab.tatmain`, owner 2026-12-11, switched with the release preparation: [app name](../Brand/app_Name.md)), `versionCode = 1`, `versionName = "1.0"`. The `release` build type has no signing on purpose (the owner's key); `releaseCheck` is the same shrunk build signed with the debug key, only for our own phones. Every public release raises `versionCode` by one; the update check compares that number, never the name.
+The version, the build and the signing: [Build a release](build_A_Release.md). The key itself and its backups: [Signing key](signing.md). The application id is still the placeholder `com.example.quran`; the real one is `com.javedab.tatmain` (owner, 2026-12-11), switched before the first release that readers get ([app name](../Brand/app_Name.md)).
 
 ## Sources
 

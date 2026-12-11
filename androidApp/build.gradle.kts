@@ -21,6 +21,19 @@ dependencies {
     implementation(libs.sqldelight.android.driver)
 }
 
+// The version readers see, "major.minor.patch". The version code follows from it, so each release has a higher one.
+val appVersion: String = providers.gradleProperty("tatmain.version").get()
+val appVersionCode: Int = run {
+    val parts = appVersion.split(".").map { it.toInt() }
+    check(parts.size == 3 && parts.all { it in 0..99 }) { "tatmain.version must be major.minor.patch with each part 0 to 99, found: $appVersion" }
+    parts[0] * 10_000 + parts[1] * 100 + parts[2]
+}
+
+// The release key: a decoded keystore file and its password and alias, set only by release_apk.sh.
+val releaseKeystore = providers.environmentVariable("TATMAIN_KEYSTORE_FILE")
+val releaseKeystorePassword = providers.environmentVariable("TATMAIN_KEYSTORE_PASSWORD")
+val releaseKeyAlias = providers.environmentVariable("TATMAIN_KEY_ALIAS")
+
 android {
     // PLACEHOLDER id: Google Play rejects com.example.*, the owner has not chosen the real one yet.
     // Keep in sync with iosApp/Configuration/Config.xcconfig and the Kotlin package com.example.quran.
@@ -31,8 +44,9 @@ android {
         applicationId = "com.example.quran"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        // One place for the version: tatmain.version in gradle.properties (Project_Manag/Docs/Release/build_A_Release.md).
+        versionName = appVersion
+        versionCode = appVersionCode
         // Whether this build has the "Test access" row for the password of the hosted files in the testing phase (Quran_Hosting: Decisions/object_Access.md). Only a release build
         // is without it: it is never given a TestAccess, so it has neither the row nor any code path that sends a password.
         buildConfigField("boolean", "TEST_ACCESS", "false")
@@ -47,13 +61,24 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    signingConfigs {
+        // Empty until the environment holds the key; the check on preReleaseBuild below names what is missing.
+        create("release") {
+            releaseKeystore.orNull?.let { storeFile = file(it) }
+            storePassword = releaseKeystorePassword.orNull
+            keyPassword = releaseKeystorePassword.orNull
+            keyAlias = releaseKeyAlias.orNull
+        }
+    }
     buildTypes {
         getByName("debug") {
             buildConfigField("boolean", "TEST_ACCESS", "true")
             buildConfigField("boolean", "LOCAL_DUAS", "true")
         }
-        // The shrunk build that goes to the store. Its signing is the owner's, so it is not set here.
+        // The shrunk build that readers get, on GitHub and on Play. Signed with our release key, which the build gets
+        // from the environment (fnox, Code/Secrets/app_signing.toml) through Code/CI_CD/Steps/release_apk.sh.
         getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -117,6 +142,10 @@ androidComponents {
 val releaseFontBase = providers.gradleProperty("quran.assets.fontBaseUrl")
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     doFirst {
+        val missing = listOf(releaseKeystore, releaseKeystorePassword, releaseKeyAlias).zip(listOf("TATMAIN_KEYSTORE_FILE", "TATMAIN_KEYSTORE_PASSWORD", "TATMAIN_KEY_ALIAS"))
+            .filter { (value, _) -> value.orNull.isNullOrBlank() }.map { it.second }
+        check(missing.isEmpty()) { "A release build is signed with our release key, but $missing is not set. Build it with Code/CI_CD/Steps/release_apk.sh (Project_Manag/Docs/Release/build_A_Release.md)." }
+        check(file(releaseKeystore.get()).isFile) { "TATMAIN_KEYSTORE_FILE names no file: ${releaseKeystore.get()}" }
         val base = releaseFontBase.orNull
         check(!base.isNullOrBlank()) { "A production release requires -Pquran.assets.fontBaseUrl with our own HTTPS asset service. Local Caddy defaults are for debug/releaseCheck only." }
         val uri = URI(base)
