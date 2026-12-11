@@ -39,5 +39,7 @@ object QuranAssetImports {
         "Images/Reciters/Portraits/ar.husary.webp" to "files/reciters/ar.husary.webp",
         "Images/Reciters/Portraits/ar.ahmedajamy.webp" to "files/reciters/ar.ahmedajamy.webp",
         "Images/Reciters/Portraits/ar.hudhaify.webp" to "files/reciters/ar.hudhaify.webp",
+        "Images/Reciters/Portraits/ar.abdurrahmaansudais.webp" to "files/reciters/ar.abdurrahmaansudais.webp",
+        "Images/Reciters/Portraits/mp3quran.55.webp" to "files/reciters/mp3quran.55.webp",
     )
 }
