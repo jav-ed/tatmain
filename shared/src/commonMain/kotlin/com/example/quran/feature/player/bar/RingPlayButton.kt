@@ -14,8 +14,9 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.PlayPauseIcon
 
 private val SIDE = 44.dp
-private val RING = 2.5.dp
-private val GAP = 4.dp
+// Thick enough to be seen at arm's length: at 5 % of the surah the gold is still a dot with a round end, and the full circle under it (the rule tone of the ink) says where it will go.
+private val RING = 3.dp
+private val GAP = 4.5.dp
 
 /**
  * The bar's one round button, Play or Pause, inside the ring of how far the surah (or the page or the juz) the ayah is: [progress] is read while drawing, so a finger that slides through the

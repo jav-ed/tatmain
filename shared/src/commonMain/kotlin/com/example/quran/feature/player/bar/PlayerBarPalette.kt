@@ -25,8 +25,8 @@ private val GOLD_BY_NIGHT = Color(0xFFD9B66A)
 
 private class Glass(val frost: Color, val noBlur: Color, val edgeTop: Float, val edge: Float, val face: Float, val track: Color, val ring: Color)
 
-private val DAY = Glass(Color.White.copy(alpha = 0.42f), Color.White.copy(alpha = 0.7f), edgeTop = 0.85f, edge = 0.45f, face = 0.5f, track = Color.Black.copy(alpha = 0.16f), ring = GOLD_BY_DAY)
-private val NIGHT = Glass(Color.White.copy(alpha = 0.13f), Color.Black.copy(alpha = 0.42f), edgeTop = 0.36f, edge = 0.14f, face = 0.16f, track = Color.White.copy(alpha = 0.26f), ring = GOLD_BY_NIGHT)
+private val DAY = Glass(Color.White.copy(alpha = 0.42f), Color.White.copy(alpha = 0.7f), edgeTop = 0.85f, edge = 0.45f, face = 0.5f, track = Color.Black.copy(alpha = 0.24f), ring = GOLD_BY_DAY)
+private val NIGHT = Glass(Color.White.copy(alpha = 0.13f), Color.Black.copy(alpha = 0.42f), edgeTop = 0.36f, edge = 0.14f, face = 0.16f, track = Color.White.copy(alpha = 0.32f), ring = GOLD_BY_NIGHT)
 
 /**
  * The colors for where the bar stands ([stand]): with none, the theme's card on the theme's page; over a view of the theme's on a screen with a picture, the same card with no page of its
