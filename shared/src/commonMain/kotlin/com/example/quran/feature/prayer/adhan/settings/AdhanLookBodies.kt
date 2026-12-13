@@ -10,7 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
-import com.example.quran.core.design.components.controls.ChoiceChip
+import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing

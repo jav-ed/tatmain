@@ -41,7 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.cards.paper
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme

@@ -13,7 +13,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.controls.seek.edge.FastScroller
 import com.example.quran.core.design.components.fields.SearchDoor
 import com.example.quran.core.design.components.pages.PageHeader

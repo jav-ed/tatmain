@@ -36,6 +36,8 @@ fun Stepper(
     valueText: String,
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
+    canDecrease: Boolean,
+    canIncrease: Boolean,
     modifier: Modifier = Modifier,
     decreaseLabel: String = "Smaller",
     increaseLabel: String = "Larger",
@@ -45,10 +47,10 @@ fun Stepper(
 ) {
     val typography = QuranTheme.typography
     Row(modifier = modifier.then(if (atStart) Modifier.offset(x = -RING_ROOM) else Modifier), verticalAlignment = Alignment.CenterVertically) {
-        RingButton(LucideIcons.Minus, decreaseLabel, onDecrease)
+        RingButton(LucideIcons.Minus, decreaseLabel, onDecrease, enabled = canDecrease)
         if (valueWidth == null) QuranText(valueText, typography.body.copy(textDirection = androidx.compose.ui.text.style.TextDirection.ContentOrLtr), modifier = Modifier.padding(horizontal = Spacing.s))
         else QuranText(valueText, typography.body.copy(fontFeatureSettings = "tnum", textDirection = androidx.compose.ui.text.style.TextDirection.ContentOrLtr), textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = valueWidth))
-        RingButton(LucideIcons.Plus, increaseLabel, onIncrease, atEnd = atEnd)
+        RingButton(LucideIcons.Plus, increaseLabel, onIncrease, atEnd = atEnd, enabled = canIncrease)
     }
 }
 
@@ -57,15 +59,18 @@ fun Stepper(
  * than the target, like the other round marks of the app: the touch area stays the 44 dp of a symbol button (the room round the ring that [atEnd] hands back is empty). [description] is what a screen reader and a test call it.
  */
 @Composable
-fun RingButton(icon: ImageVector, description: String, onClick: () -> Unit, modifier: Modifier = Modifier, atEnd: Boolean = false) {
+fun RingButton(icon: ImageVector, description: String, onClick: () -> Unit, modifier: Modifier = Modifier, atEnd: Boolean = false, enabled: Boolean = true) {
     // Where the button ends a line, the room round its ring on the end side is handed back (the ring does not use it), so the ring ends on the margin of the page where the hairline of the row ends.
     // placeRelative so that in a mirrored layout the room that hangs out is the one at the left end, where the row ends then (place would hang it into the value).
     val end = if (atEnd) Modifier.layout { measurable, constraints ->
         val placeable = measurable.measure(constraints)
         layout(placeable.width - RING_ROOM.roundToPx(), placeable.height) { placeable.placeRelative(0, 0) }
     } else Modifier
-    SymbolButton(description = description, onClick = onClick, modifier = modifier.then(end)) {
-        RingMark { LucideIcon(icon, QuranTheme.colors.text, size = RING_ICON) }
+    val colors = QuranTheme.colors
+    SymbolButton(description = description, onClick = onClick, modifier = modifier.then(end), enabled = enabled) {
+        RingMark(ring = if (enabled) colors.edge else colors.divider) {
+            LucideIcon(icon, if (enabled) colors.text else colors.disabled, size = RING_ICON)
+        }
     }
 }
 

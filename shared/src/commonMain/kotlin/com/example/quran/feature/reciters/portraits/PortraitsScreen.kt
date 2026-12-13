@@ -20,6 +20,7 @@ import com.example.quran.core.audio.Reciter
 import com.example.quran.core.design.components.text.NameText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.downloads.PackSheetLayer
 import com.example.quran.core.design.components.downloads.fraction
 import com.example.quran.core.design.components.downloads.mark
@@ -50,7 +51,7 @@ fun PortraitsScreen(reciter: Reciter, center: DownloadCenter?, onCredits: (Pictu
             val credit = if (selected == null) images.first() else images.single { it.file == selected }
             val index = images.indexOf(credit)
             // Keep selection above the changing image height. Shared tabs fit short names and scroll at large text sizes.
-            if (images.size > 1) com.example.quran.core.design.components.controls.UnderlineTabs(images.indices.map { "Photo ${it + 1}" }, index, { selected = images[it].file })
+            if (images.size > 1) UnderlineTabs(images.indices.map { "Photo ${it + 1}" }, index, { selected = images[it].file })
             QuranText("Photograph ${index + 1} of ${images.size}", QuranTheme.typography.label)
             val bitmap = rememberPortraitBitmap(credit)
             if (bitmap != null) {

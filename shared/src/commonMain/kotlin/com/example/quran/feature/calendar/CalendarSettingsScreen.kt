@@ -18,7 +18,7 @@ import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.Stepper
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
@@ -77,8 +77,10 @@ fun CalendarSettingsScreen(control: CalendarControl, onBack: () -> Unit, onOpenN
             val limit = HijriConverter.MAX_ADJUSTMENT_DAYS
             Stepper(
                 valueText = CalendarWords.adjustment(days),
-                onDecrease = { if (days < limit) control.change { it.copy(adjustmentDays = days + 1) } },
-                onIncrease = { if (days > -limit) control.change { it.copy(adjustmentDays = days - 1) } },
+                onDecrease = { control.change { it.copy(adjustmentDays = days + 1) } },
+                onIncrease = { control.change { it.copy(adjustmentDays = days - 1) } },
+                canDecrease = days < limit,
+                canIncrease = days > -limit,
                 decreaseLabel = "One day earlier",
                 increaseLabel = "One day later",
                 valueWidth = ADJUSTMENT_WIDTH,

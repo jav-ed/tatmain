@@ -29,14 +29,16 @@ fun TextSizeControls(settings: ReadingSettings, onChange: ((ReadingSettings) -> 
         Column {
             SizeRow(
                 title = "Arabic size",
-                value = settings.arabicSize.toInt().toString(),
+                size = settings.arabicSize,
+                range = MIN_ARABIC_SIZE..MAX_ARABIC_SIZE,
                 onDecrease = { onChange { it.copy(arabicSize = (it.arabicSize - SIZE_STEP).coerceAtLeast(MIN_ARABIC_SIZE)) } },
                 onIncrease = { onChange { it.copy(arabicSize = (it.arabicSize + SIZE_STEP).coerceAtMost(MAX_ARABIC_SIZE)) } },
             )
             HairlineDivider()
             SizeRow(
                 title = "Translation size",
-                value = settings.translationSize.toInt().toString(),
+                size = settings.translationSize,
+                range = MIN_TRANSLATION_SIZE..MAX_TRANSLATION_SIZE,
                 onDecrease = { onChange { it.copy(translationSize = (it.translationSize - SIZE_STEP).coerceAtLeast(MIN_TRANSLATION_SIZE)) } },
                 onIncrease = { onChange { it.copy(translationSize = (it.translationSize + SIZE_STEP).coerceAtMost(MAX_TRANSLATION_SIZE)) } },
             )
@@ -46,11 +48,15 @@ fun TextSizeControls(settings: ReadingSettings, onChange: ((ReadingSettings) -> 
 }
 
 @Composable
-private fun SizeRow(title: String, value: String, onDecrease: () -> Unit, onIncrease: () -> Unit) {
+private fun SizeRow(title: String, size: Float, range: ClosedFloatingPointRange<Float>, onDecrease: () -> Unit, onIncrease: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
         QuranText(title, QuranTheme.typography.body.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.weight(1f))
         // One width for both sizes, so the two pairs of rings stand one above the other whatever the digits (a 1 is narrower than a 3).
-        Stepper(valueText = value, onDecrease = onDecrease, onIncrease = onIncrease, valueWidth = SIZE_VALUE_WIDTH, atEnd = true)
+        Stepper(
+            valueText = size.toInt().toString(), onDecrease = onDecrease, onIncrease = onIncrease,
+            canDecrease = size > range.start, canIncrease = size < range.endInclusive,
+            valueWidth = SIZE_VALUE_WIDTH, atEnd = true,
+        )
     }
 }
 

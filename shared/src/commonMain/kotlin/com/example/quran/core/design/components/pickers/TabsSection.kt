@@ -6,7 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.theme.QuranTheme
 
 /**

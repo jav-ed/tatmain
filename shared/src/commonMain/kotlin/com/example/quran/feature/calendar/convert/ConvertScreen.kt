@@ -99,9 +99,9 @@ fun ConvertScreen(control: CalendarControl, onOpenSettings: () -> Unit, onBack: 
                 QuranText("The date", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText, modifier = Modifier.semantics { heading() })
                 TextButton("Today", { DateConversion.entryOf(today, fromHijri, settings)?.let(::load) ?: error(NO_HIJRI_TODAY) })
             }
-            DateRow("Day", shownDay.toString(), "Day earlier", "Day later", { day = (shownDay - 1).coerceAtLeast(1) }, { day = (shownDay + 1).coerceAtMost(daysInMonth) })
+            DateRow("Day", shownDay.toString(), shownDay, daysInMonth, "Day earlier", "Day later") { day = it }
             HairlineDivider()
-            DateRow("Month", monthName(fromHijri, month), "Month earlier", "Month later", { month = (month - 1).coerceAtLeast(1) }, { month = (month + 1).coerceAtMost(12) })
+            DateRow("Month", monthName(fromHijri, month), month, 12, "Month earlier", "Month later") { month = it }
             ValueField(
                 label = if (fromHijri) "Year (AH)" else "Year",
                 value = year,
@@ -123,11 +123,15 @@ fun ConvertScreen(control: CalendarControl, onOpenSettings: () -> Unit, onBack: 
 
 // One line of the date: the name of the part at the start, the stepper at the end.
 @Composable
-private fun DateRow(label: String, value: String, decreaseLabel: String, increaseLabel: String, onDecrease: () -> Unit, onIncrease: () -> Unit) {
+private fun DateRow(label: String, value: String, current: Int, last: Int, decreaseLabel: String, increaseLabel: String, onChange: (Int) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         QuranText(label, QuranTheme.typography.body, modifier = Modifier.weight(1f))
         // One width for the value of every line, so the two buttons of the day and of the month stand one above the other whatever the name of the month ("10", "Jumada al-Thani").
-        Stepper(value, onDecrease, onIncrease, decreaseLabel = decreaseLabel, increaseLabel = increaseLabel, valueWidth = DATE_VALUE_WIDTH, atEnd = true)
+        Stepper(
+            value, onDecrease = { onChange(current - 1) }, onIncrease = { onChange(current + 1) },
+            canDecrease = current > 1, canIncrease = current < last,
+            decreaseLabel = decreaseLabel, increaseLabel = increaseLabel, valueWidth = DATE_VALUE_WIDTH, atEnd = true,
+        )
     }
 }
 

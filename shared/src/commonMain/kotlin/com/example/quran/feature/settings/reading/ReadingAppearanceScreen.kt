@@ -14,7 +14,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.IconSymbolButton
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.rows.SettingRow
 import com.example.quran.core.design.icons.LucideIcons

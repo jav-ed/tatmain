@@ -18,7 +18,7 @@ import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.TextButton
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.MenuRow
@@ -32,6 +32,7 @@ import com.example.quran.core.prayer.call.CallKind
 import com.example.quran.core.prayer.call.CallOutlook
 import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.notifications.NoticeAnswer
+import com.example.quran.core.prayer.adhan.AdhanVolume
 import com.example.quran.core.prayer.call.callPlan
 import com.example.quran.core.prayer.schedule.prayerOutlook
 import com.example.quran.core.time.TimeText
@@ -91,8 +92,9 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, onOpenMethodAndPlace: (
             MenuRow(CallPageWords.LOOK_TITLE, CallPageWords.LOOK_LINE, onOpenAdhanLook, icon = LucideIcons.Palette)
             if (!sheets.open && sheets.pack == null && !sheets.asking) CallStatusLine(call.audio, withFailure = true)
             if (call.settings.kinds.values.any { it == CallKind.Adhan }) PageSection("Adhan volume") {
-                UnderlineTabs(com.example.quran.core.prayer.adhan.AdhanVolume.entries.map { it.label }, call.settings.volume.ordinal,
-                    { index -> call.change { it.copy(volume = com.example.quran.core.prayer.adhan.AdhanVolume.entries[index]) } })
+                UnderlineTabs(
+                    AdhanVolume.entries.map { it.label }, call.settings.volume.ordinal,
+                    { index -> call.change { it.copy(volume = AdhanVolume.entries[index]) } })
                 QuranText("Previews use media volume. Prayer-time playback uses the volume you choose here. Silent mode and Do Not Disturb still follow your phone's rules.", typography.caption, color = colors.textSecondary)
             }
             if (!permissions.adhanAllowed && call.settings.kinds.values.any { it == CallKind.Adhan }) NeedsBlock("Adhan playback notices are off", "Allow the Adhan playback channel in your phone's settings so playback can keep a Stop action visible.", CallPageWords.SETTINGS_BUTTON, scheduler::openNoticeSettings)

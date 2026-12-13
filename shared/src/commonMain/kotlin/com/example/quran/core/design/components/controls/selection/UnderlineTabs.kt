@@ -1,4 +1,4 @@
-package com.example.quran.core.design.components.controls
+package com.example.quran.core.design.components.controls.selection
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -37,6 +38,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.layout.sidewaysScrollFade
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
@@ -62,22 +64,24 @@ fun UnderlineTabs(labels: List<String>, selected: Int?, onSelect: (Int) -> Unit,
     val widths = remember(labels.size) { mutableStateListOf(*Array(labels.size) { NOT_PLACED }) }
     // The name the line goes to, once it is placed in the row. With none chosen the line has no width.
     val target = selected?.takeIf { starts[it] != NOT_PLACED }
+    val start = target?.let { starts[it] } ?: 0f
+    val width = target?.let { widths[it] } ?: 0f
     val placed = target != null
     // The first time the line is placed it is put where it belongs and does not glide there from the start of the row; every choice after that glides.
     var settled by remember { mutableStateOf(false) }
     LaunchedEffect(placed) { if (placed) settled = true }
     val spec = if (settled) motionSpec<Float>(Motion.STANDARD_MILLIS) else snap()
-    val lineStart by animateFloatAsState(if (target != null) starts[target] else 0f, spec)
-    val lineWidth by animateFloatAsState(if (target != null) widths[target] else 0f, spec)
+    val lineStart by animateFloatAsState(start, spec)
+    val lineWidth by animateFloatAsState(width, spec)
     val pad = with(density) { TAB_PAD.toPx() }
     val scroll = rememberScrollState()
     // The room the row has, in pixels, so that a name chosen beyond its edge (the row scrolls at a large text size) is brought into view and not left half cut under its line.
     var room by remember { mutableIntStateOf(0) }
-    LaunchedEffect(target, room, scroll.maxValue > 0) {
-        if (target == null || scroll.maxValue == 0) return@LaunchedEffect
+    // A font change can move the selected label without changing the selection or the window.
+    LaunchedEffect(target, start, width, room, scroll.maxValue, pad) {
+        if (target == null || room == 0 || scroll.maxValue == 0 || scroll.maxValue == Int.MAX_VALUE) return@LaunchedEffect
         // The row is pulled back by the room of its first name, so a name is in view while it lies between the scroll plus that room and that plus the room of the row.
-        val start = starts[target]
-        val end = start + widths[target]
+        val end = start + width
         when {
             end > scroll.value + pad + room -> scroll.animateScrollTo((end - pad - room).roundToInt(), spec)
             start < scroll.value + pad -> scroll.animateScrollTo((start - pad).roundToInt(), spec)
@@ -89,7 +93,7 @@ fun UnderlineTabs(labels: List<String>, selected: Int?, onSelect: (Int) -> Unit,
         // screen reader and be the container that a test's scroll-to-this-name acts on, instead of the page that has to move.
         Box(Modifier.fillMaxWidth().sidewaysScrollFade(scroll).horizontalScroll(scroll, enabled = scroll.maxValue > 0)) {
             // The first name is pulled back by its room, so its letters and not its room stand on the margin. The positions are the ones in this row, where the letters of a name begin at its start.
-            Row(Modifier.offset(x = -TAB_PAD)) {
+            Row(Modifier.offset(x = -TAB_PAD).selectableGroup()) {
                 labels.forEachIndexed { index, label ->
                     Tab(label, chosen = index == selected, onClick = { onSelect(index) }, modifier = Modifier.onGloballyPositioned {
                         // The position in the row is counted from its left; mirrored, the row begins on the right, so it is counted from there.

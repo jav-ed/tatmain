@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.design.components.controls.ChoiceChip
+import com.example.quran.core.design.components.controls.selection.ChoiceChip
 
 /**
  * The places and words searched lately, one tap each to search them again, and a way to clear them all (feature N8).

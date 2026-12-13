@@ -1,4 +1,4 @@
-package com.example.quran.core.design.components.controls
+package com.example.quran.core.design.components.controls.selection
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextDirection
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
@@ -32,7 +34,7 @@ private val SPECIMEN_LINE = LineHeightStyle(LineHeightStyle.Alignment.Center, Li
 /**
  * A rounded option that is either chosen or not, for the choices that stay chips: the fonts (a chip is its own specimen) and the quiet links to a recent place or search. The chosen chip stands
  * in a ring of the accent with its name in the accent and nothing filled, because a chosen state in this app is a ring, a tick or an underline and never a hard fill (Design/Navigation/choice_Controls.md).
- * The other choices use the control that fits them: [UnderlineTabs] for a few short names, [ChoiceRow] for long names with a text under them. A choice of a font is set in that font ([fontFamily]).
+ * The other choices use the control that fits them: [UnderlineTabs] for a few short names, [com.example.quran.core.design.components.rows.ChoiceRow] for long names with a text under them. A choice of a font is set in that font ([fontFamily]).
  * A screen reader hears which chip is chosen.
  */
 @Composable
@@ -52,7 +54,9 @@ fun ChoiceChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: 
             .padding(horizontal = Spacing.m, vertical = Spacing.s),
         contentAlignment = Alignment.Center,
     ) {
-        QuranText(label, QuranTheme.typography.label.let { if (fontFamily == null) it else it.copy(fontFamily = fontFamily, lineHeightStyle = SPECIMEN_LINE) }, color = ink)
+        // Keep a number with its unit in a mirrored row. The first strong character still decides the script direction.
+        val style = QuranTheme.typography.label.copy(textDirection = TextDirection.ContentOrLtr)
+        QuranText(label, if (fontFamily == null) style else style.copy(fontFamily = fontFamily, lineHeightStyle = SPECIMEN_LINE), color = ink)
     }
 }
 

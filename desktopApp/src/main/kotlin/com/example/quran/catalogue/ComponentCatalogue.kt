@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.example.quran.core.design.components.controls.PillButton
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pages.FootAction
 import com.example.quran.core.design.components.pages.SheetHost
 import com.example.quran.core.design.components.pages.SheetSurface
@@ -52,7 +52,7 @@ fun ComponentCatalogue(settings: ReadingSettings = ReadingSettings(), systemDark
             Box(Modifier.fillMaxSize().background(QuranTheme.colors.background), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize().padding(horizontal = Spacing.pageSide)) {
                     Header(theme) { options = true }
-                    UnderlineTabs(Section.entries.map { it.name }, section.ordinal, { section = Section.entries[it] })
+                    SectionTabs(section) { section = it }
                     // Switching sections starts a fresh example. Changing the palette preserves its exact state.
                     key(section) {
                         Column(
@@ -62,7 +62,7 @@ fun ComponentCatalogue(settings: ReadingSettings = ReadingSettings(), systemDark
                             when (section) {
                                 Section.Controls -> Controls(names)
                                 Section.Fields -> Fields(names)
-                                Section.Surfaces -> Surfaces(names) { options = true }
+                                Section.Surfaces -> Surfaces(names, theme.displayName, open = { options = true }, colors = { section = Section.Colors })
                                 Section.Colors -> Colors()
                                 Section.Type -> TypeSamples()
                                 Section.Spacing -> SpacingSamples()
@@ -89,6 +89,23 @@ fun ComponentCatalogue(settings: ReadingSettings = ReadingSettings(), systemDark
 }
 
 @Composable
+private fun SectionTabs(section: Section, choose: (Section) -> Unit) {
+    // At larger text sizes, keep the three component groups and the three style references in sight.
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val perRow = if (maxWidth < SINGLE_ROW_WIDTH * LocalDensity.current.fontScale) 3 else Section.entries.size
+        Column {
+            Section.entries.chunked(perRow).forEach { group ->
+                UnderlineTabs(
+                    labels = group.map { it.name },
+                    selected = group.indexOf(section).takeIf { it >= 0 },
+                    onSelect = { choose(group[it]) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun Header(theme: AppTheme, open: () -> Unit) {
     val type = QuranTheme.typography
     FlowRow(
@@ -104,4 +121,5 @@ private fun Header(theme: AppTheme, open: () -> Unit) {
     }
 }
 
+private val SINGLE_ROW_WIDTH = Spacing.narrowScreenBelow - Spacing.pageSide * 2
 private const val LARGE_SCALE = 1.5f

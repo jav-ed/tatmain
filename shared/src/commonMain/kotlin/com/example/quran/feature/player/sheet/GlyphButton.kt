@@ -1,4 +1,4 @@
-package com.example.quran.core.design.components.controls
+package com.example.quran.feature.player.sheet
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background

@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.example.quran.core.design.components.controls.ChoiceChip
+import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing

@@ -16,7 +16,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.PlayerState
-import com.example.quran.core.design.components.controls.GlyphButton
+import com.example.quran.feature.player.sheet.GlyphButton
 import com.example.quran.core.design.components.pages.SHEET_SIDES
 import com.example.quran.core.design.components.pages.SHEET_TOP
 import com.example.quran.core.design.components.text.QuranText

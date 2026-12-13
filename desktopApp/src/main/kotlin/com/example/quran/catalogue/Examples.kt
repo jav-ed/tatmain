@@ -5,13 +5,16 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.LayoutDirection
 import com.example.quran.core.design.components.cards.PageCard
-import com.example.quran.core.design.components.controls.*
+import com.example.quran.core.design.components.controls.HairlineDivider
+import com.example.quran.core.design.components.controls.PrimaryButton
+import com.example.quran.core.design.components.controls.StepArrow
+import com.example.quran.core.design.components.controls.Stepper
+import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
+import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.components.fields.ValueField
 import com.example.quran.core.design.components.fields.WritingField
@@ -36,18 +39,18 @@ internal fun Controls(names: Boolean) {
         QuranText("Reading goal", type.entry)
         ComponentName(names, "ChoiceChip")
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            // Mirror the row, while keeping the English number and unit together inside each chip.
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                listOf(5, 15, 30, 60).forEach { value ->
-                    ChoiceChip("$value min", minutes == value, { minutes = value })
-                }
+            listOf(5, 15, 30, 60).forEach { value ->
+                ChoiceChip("$value min", minutes == value, { minutes = value })
             }
         }
         ComponentName(names, "SeekBar")
         SeekBar(minutes, 1, 60, { minutes = it }, "Minutes", ::duration, Modifier.fillMaxWidth())
         ComponentName(names, "Stepper")
-        Stepper(duration(minutes), { minutes = maxOf(1, minutes - 1) }, { minutes = minOf(60, minutes + 1) },
-            decreaseLabel = "One minute less", increaseLabel = "One minute more", atStart = true)
+        Stepper(
+            duration(minutes), { minutes = maxOf(1, minutes - 1) }, { minutes = minOf(60, minutes + 1) },
+            canDecrease = minutes > 1, canIncrease = minutes < 60,
+            decreaseLabel = "One minute less", increaseLabel = "One minute more", atStart = true,
+        )
         ComponentName(names, "SwitchRow")
         SwitchRow("Daily reminder", enabled, {
             enabled = it
@@ -55,7 +58,7 @@ internal fun Controls(names: Boolean) {
         })
         ComponentName(names, "PrimaryButton")
         PrimaryButton("Save reminder", { saved = minutes }, Modifier.fillMaxWidth(), enabled = enabled && saved != minutes)
-        saved?.let { QuranText("Saved for ${duration(it)}", type.body) }
+        if (saved == minutes) QuranText("Saved for ${duration(minutes)}", type.body)
         ComponentName(names, "TextButton")
         TextButton("Reset", {
             minutes = 15
@@ -106,7 +109,7 @@ internal fun Fields(names: Boolean) {
 }
 
 @Composable
-internal fun Surfaces(names: Boolean, open: () -> Unit) {
+internal fun Surfaces(names: Boolean, palette: String, open: () -> Unit, colors: () -> Unit) {
     var selection by remember { mutableStateOf("Morning") }
     val type = QuranTheme.typography
     ComponentName(names, "PageCard")
@@ -124,10 +127,10 @@ internal fun Surfaces(names: Boolean, open: () -> Unit) {
     }
     PageSection("Rows and sheets") {
         ComponentName(names, "SettingRow · SheetHost · SheetSurface · SheetFoot")
-        SettingRow("Preview settings", open, value = "Theme and text")
+        SettingRow("Preview settings", open, value = palette)
         HairlineDivider()
         ComponentName(names, "MenuRow")
-        MenuRow("Appearance", "Change the palette and motion", open, icon = LucideIcons.Settings)
+        MenuRow("Color roles", "See values and contrast for $palette", colors, icon = LucideIcons.SlidersHorizontal)
     }
 }
 

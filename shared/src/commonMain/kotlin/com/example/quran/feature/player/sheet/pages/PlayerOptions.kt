@@ -16,7 +16,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.TextButton
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.rows.JumpRow
 import com.example.quran.core.design.components.rows.RowGroup
 import com.example.quran.core.design.components.rows.SwitchRow

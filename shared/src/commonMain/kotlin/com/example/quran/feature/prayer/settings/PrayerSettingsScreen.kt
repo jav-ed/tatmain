@@ -15,7 +15,7 @@ import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.Stepper
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.ChoiceRow
@@ -146,8 +146,10 @@ private fun MinutesRow(name: String, minutes: Int, onChange: (Int) -> Unit) {
     val controls: @Composable () -> Unit = {
         Stepper(
             valueText = minutesText(minutes),
-            onDecrease = { if (minutes > -PrayerSettings.MAX_ADJUSTMENT_MINUTES) onChange(-1) },
-            onIncrease = { if (minutes < PrayerSettings.MAX_ADJUSTMENT_MINUTES) onChange(1) },
+            onDecrease = { onChange(-1) },
+            onIncrease = { onChange(1) },
+            canDecrease = minutes > -PrayerSettings.MAX_ADJUSTMENT_MINUTES,
+            canIncrease = minutes < PrayerSettings.MAX_ADJUSTMENT_MINUTES,
             decreaseLabel = "One minute less for $name",
             increaseLabel = "One minute more for $name",
             valueWidth = 72.dp,

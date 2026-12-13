@@ -29,7 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.design.components.controls.ChoiceChip
+import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.controls.IconSymbolButton
 import com.example.quran.core.design.components.pages.ChoicesSheet
 import com.example.quran.core.design.icons.LucideIcons

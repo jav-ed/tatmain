@@ -20,6 +20,8 @@ import com.example.quran.core.design.typography.translationFace
 import com.example.quran.core.design.typography.translationStyle
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.core.settings.MIN_TRANSLATION_SIZE
+import com.example.quran.core.settings.MAX_TRANSLATION_SIZE
 import com.example.quran.core.settings.translation.LocalTranslationSizeChoices
 
 /** The same size control for each additional source; a name gets its own line even with large device text. */
@@ -41,8 +43,11 @@ internal fun AdditionalSizeControls(settings: ReadingSettings, translations: Lis
                 val nameStyle = translationStyle(translationFace(id, settings.translationFont), type.body.fontSize.value, settings.lineSpacing)
                 QuranText(translation.label, nameStyle.copy(textDirection = TextDirection.ContentOrLtr))
                 QuranText(if (id in sizes.overrides) "Custom size" else "Same as translation size", type.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
+                val size = sizes.sizeFor(id, settings.translationSize)
                 Stepper(
-                    valueText = sizes.sizeFor(id, settings.translationSize).toInt().toString(),
+                    valueText = size.toInt().toString(),
+                    canDecrease = size > MIN_TRANSLATION_SIZE,
+                    canIncrease = size < MAX_TRANSLATION_SIZE,
                     onDecrease = { choices.adjust(id, settings.translationSize, -2f) },
                     onIncrease = { choices.adjust(id, settings.translationSize, 2f) },
                     decreaseLabel = "Make ${translation.label} smaller",

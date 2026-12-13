@@ -26,7 +26,7 @@ import com.example.quran.core.design.components.downloads.isOffline
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.components.rows.PackRow
 import com.example.quran.core.design.components.rows.PickRow

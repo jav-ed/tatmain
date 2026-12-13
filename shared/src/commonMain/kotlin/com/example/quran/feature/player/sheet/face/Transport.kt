@@ -18,7 +18,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.design.components.PlayPauseIcon
-import com.example.quran.core.design.components.controls.GlyphButton
+import com.example.quran.feature.player.sheet.GlyphButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons

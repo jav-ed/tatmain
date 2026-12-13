@@ -20,7 +20,7 @@ import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.Stepper
 import com.example.quran.core.design.components.controls.TextButton
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.AyahNumbering
@@ -71,6 +71,8 @@ internal fun ColumnScope.GoalSetup(
             valueText = "$perDay ${if (perDay == 1) "ayah" else "ayat"} a day",
             onDecrease = { stepIndex = (stepIndex - 1).coerceAtLeast(0) },
             onIncrease = { stepIndex = (stepIndex + 1).coerceAtMost(AYAHS_PER_DAY_STEPS.lastIndex) },
+            canDecrease = stepIndex > 0,
+            canIncrease = stepIndex < AYAHS_PER_DAY_STEPS.lastIndex,
             atStart = true,
         )
     } else {

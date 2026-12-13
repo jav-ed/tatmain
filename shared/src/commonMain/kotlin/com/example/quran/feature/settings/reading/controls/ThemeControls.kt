@@ -3,7 +3,7 @@ package com.example.quran.feature.settings.reading.controls
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
-import com.example.quran.core.design.components.controls.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pickers.PictureGrid
 import com.example.quran.core.design.components.pickers.TabsSection
 import com.example.quran.core.design.components.text.QuranText
