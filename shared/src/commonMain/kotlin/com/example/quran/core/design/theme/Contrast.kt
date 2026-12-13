@@ -13,7 +13,7 @@ import kotlin.math.roundToInt
 internal const val READABLE_CONTRAST = 4.6
 
 /** The WCAG 2 contrast ratio of two opaque colors, from 1 to 21: the measure the themes are held to. */
-internal fun contrastRatio(a: Color, b: Color): Double {
+fun contrastRatio(a: Color, b: Color): Double {
     val lighter = maxOf(luminance(a), luminance(b))
     val darker = minOf(luminance(a), luminance(b))
     return (lighter + 0.05) / (darker + 0.05)

@@ -149,9 +149,9 @@ fun App(
     }
 }
 
-// The voice of titles and figures is the app's own serif, whatever face the reader chose for the interface. Internal so that the previews of the driver (EmblemsPreview) dress themselves the same way.
+// The app and desktop previews share the same serif for titles and figures, whatever face the reader chose for the interface.
 @Composable
-internal fun ReadingSettings.typography() =
+fun ReadingSettings.typography() =
     quranTypography(
         arabicFont.family(), arabicSize, translationSize, translationFace(translationId, translationFont), lineSpacing, interfaceFont.family(), voiceFont = LatinFont.Newsreader.family(),
         wordsFont = arabicFont.apart.family(), madaniFont = arabicFont.madani.family(), arabicEndsAyah = arabicFont.script.endsAyah,
@@ -345,7 +345,12 @@ private fun NoticesFollowChoices(viewModel: AppViewModel, platform: PlatformServ
     val scheduler = platform.callScheduler ?: return
     val prayerSettings by viewModel.prayer.state.collectAsState()
     val callSettings by viewModel.call.state.collectAsState()
-    val available = downloads?.states?.collectAsState()?.value
-    val voices = callSettings.voiceIds.values.filter { available?.get("adhan:$it") == com.example.quran.core.download.model.PackState.Ready }.toSet()
+    val available = downloads?.states?.collectAsState()
+    val selected = callSettings.voiceIds
+    val voices by remember(available, selected) {
+        androidx.compose.runtime.derivedStateOf {
+            selected.values.filter { available?.value?.get("adhan:$it") == com.example.quran.core.download.model.PackState.Ready }.toSet()
+        }
+    }
     KeepCallsSet(prayerSettings, callSettings, scheduler, platform.zonedClock, voices)
 }

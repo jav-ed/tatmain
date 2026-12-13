@@ -75,6 +75,8 @@ fun ThemePalette.toColors(): QuranColors {
         surface = raised,
         text = ink,
         textSecondary = ink.copy(alpha = steps.secondaryText),
+        // Use the same tested contrast step as a control outline, including the stronger high contrast step.
+        disabled = ink.copy(alpha = steps.edge),
         accent = accent,
         foot = foot,
         onFoot = onFoot,

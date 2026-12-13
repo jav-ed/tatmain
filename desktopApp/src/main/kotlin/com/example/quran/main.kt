@@ -6,6 +6,7 @@ import androidx.compose.ui.res.useResource
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import com.example.quran.audio.JLayerAudioEngine
+import com.example.quran.catalogue.ComponentCatalogue
 import com.example.quran.core.audio.engine.FolderAudioLibrary
 import com.example.quran.core.audio.timing.qud.QudAudioLibrary
 import com.example.quran.core.audio.timing.qud.QudTimesStore
@@ -47,6 +48,16 @@ private val windowIcon = BitmapPainter(useResource("icon.png", ::loadImageBitmap
 
 // An optional first argument picks the start screen, see parseStartRoute. No argument opens where the reader stopped.
 fun main(args: Array<String>) {
+    // Keep the catalogue independent of the reader's data, network and audio engines.
+    if (args.firstOrNull() == "components") {
+        require(args.size == 1) { "The components window takes no additional arguments. Received ${args.drop(1)}" }
+        application {
+            Window(onCloseRequest = ::exitApplication, title = "Tatmain · Components", icon = windowIcon) {
+                ComponentCatalogue()
+            }
+        }
+        return
+    }
     settingsFile.parentFile.mkdirs()
     val settingsStore = createSettingsStore(settingsFile.absolutePath)
     val personalData = createJvmPersonalData(personalFile.absolutePath)

@@ -8,7 +8,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -16,7 +15,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -31,13 +29,13 @@ val SYMBOL_BUTTON_SIZE = 44.dp
 
 /** A round-cornered square that shows a symbol and answers a tap: the base of the small icon buttons. */
 @Composable
-fun SymbolButton(description: String, onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun SymbolButton(description: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable () -> Unit) {
     Box(
         modifier = modifier
             .size(SYMBOL_BUTTON_SIZE)
             .clip(RoundedCornerShape(14.dp))
             .semantics { contentDescription = description }
-            .clickable(role = Role.Button, onClick = onClick),
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { content() }
 }
@@ -105,9 +103,9 @@ private val FULL_SCREEN_TARGET = 48.dp
 @Composable
 fun StepArrow(icon: ImageVector, description: String, enabled: Boolean, onClick: () -> Unit, besideText: TextStyle? = null) {
     val level = if (besideText == null) Modifier else Modifier.offset(y = (with(LocalDensity.current) { besideText.lineHeight.toDp() } - STEP_ARROW_SIZE) / 2)
-    if (enabled) IconSymbolButton(icon, description, onClick, level.size(STEP_ARROW_SIZE), tint = QuranTheme.colors.text)
-    else IconSymbolButton(icon, description, {}, level.size(STEP_ARROW_SIZE).alpha(DISABLED_ALPHA).semantics { disabled() }, tint = QuranTheme.colors.text)
+    SymbolButton(description, onClick, level.size(STEP_ARROW_SIZE), enabled = enabled) {
+        LucideIcon(icon, if (enabled) QuranTheme.colors.text else QuranTheme.colors.disabled)
+    }
 }
 
 private val STEP_ARROW_SIZE = 48.dp
-private const val DISABLED_ALPHA = 0.38f

@@ -16,6 +16,8 @@ data class QuranColors(
     val text: Color,
     /** Secondary text: translations, captions, meta lines. Translucent, so it fits on any background. */
     val textSecondary: Color,
+    /** Labels and glyphs of unavailable controls on the page and on sheets. */
+    val disabled: Color,
     /** Primary accent: buttons, active controls, the surah header fill. */
     val accent: Color,
     /** Text or icons placed on the accent color. */

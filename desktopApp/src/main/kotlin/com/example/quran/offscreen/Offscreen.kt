@@ -19,6 +19,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.example.quran.App
+import com.example.quran.catalogue.ComponentCatalogue
 import com.example.quran.EmblemsPreview
 import com.example.quran.PlatformServices
 import com.example.quran.LoaderPreview
@@ -154,7 +155,13 @@ fun main(args: Array<String>) {
                 val direction = if (setup.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
                 CompositionLocalProvider(LocalViewModelStoreOwner provides viewModelOwner, LocalLayoutDirection provides direction, LocalStatusBarInsets provides setup.statusBarDp?.let { WindowInsets(top = it.dp) }) {
                     // The app holds its layout left to right on its own (InterfaceLayoutDirection): the driver gives it the direction of its `direction` line, so a mirrored layout can still be looked at.
-                    if (setup.splash) SplashPreview(setup.settings, platform) else if (setup.loader != null) LoaderPreview(setup.loader, setup.settings, platform) else if (setup.emblems) EmblemsPreview(setup.settings, platform) else App(store, personalData, player, setup.route?.let(::parseStartRoute), platform, layoutDirection = direction)
+                    when {
+                        setup.splash -> SplashPreview(setup.settings, platform)
+                        setup.loader != null -> LoaderPreview(setup.loader, setup.settings, platform)
+                        setup.emblems -> EmblemsPreview(setup.settings, platform)
+                        setup.route == "components" -> ComponentCatalogue(setup.settings, setup.systemDark, setup.reduceMotion)
+                        else -> App(store, personalData, player, setup.route?.let(::parseStartRoute), platform, layoutDirection = direction)
+                    }
                 }
             }
         }

@@ -30,7 +30,7 @@ import com.example.quran.core.design.theme.QuranTheme
 @Composable
 fun PrimaryButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null, quiet: Boolean = false) {
     val colors = QuranTheme.colors
-    val ink = if (enabled) colors.text else colors.textSecondary.copy(alpha = DIMMED)
+    val ink = if (enabled) colors.text else colors.disabled
     val rule = if (enabled && !quiet) colors.text else colors.divider
     Row(
         modifier = modifier
@@ -78,4 +78,3 @@ fun TextButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier
 private val ACTION_HEIGHT = 56.dp
 private val RULE = 1.dp
 private val RULE_DROP = 2.dp
-private const val DIMMED = 0.55f

@@ -1,0 +1,31 @@
+# Run with offscreen.py, with the size and output directory of the review (see desktop_Setup.md).
+route: components
+theme: Ink
+shot: controls.png
+tap: 30 min
+tap: Save reminder
+see: Saved for 30 minutes
+tap: Ink
+tap: Show component names
+tap: Large text
+tap: Reduce motion
+tap: Right to left
+tap: Ink night
+tap: Done
+see: Saved for 30 minutes
+shot: names.png
+tap: Fields
+typeinto: Find a palette | sep
+see: Sepia
+shot: fields.png
+tap: Surfaces
+tap: Evening
+see: Evening reading
+shot: surfaces.png
+tap: Colors
+shot: colors.png
+tap: Type
+reveal: 15 / 30
+shot: type.png
+tap: Spacing
+shot: spacing.png

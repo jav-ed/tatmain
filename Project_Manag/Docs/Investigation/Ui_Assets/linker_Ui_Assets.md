@@ -14,13 +14,15 @@
 | Motion JS or JavaScript directly? | **No.** Compose's own animation library is the equivalent, with no dependency. | [Animation](animation.md) |
 | Lottie? | Compottie is approved by the owner (2026-10-10, Android first) but not added until a moment needs it. | [Animation](animation.md) |
 | Blur and glass? | One small blur of our own for the player bar over the home; Haze is not taken. | [Effects and helpers](effects_And_Helpers.md) |
+| Should a library supply our controls? | Keep Foundation and the shared components. Consider one Compose Unstyled module when a new control needs it. | [Control libraries](control_Libraries.md) |
 
 ## Pages
 
 - [Icons](icons.md): twelve ways to get an icon on screen compared (Material Icons, Material Symbols XML, the `compose-icons` library with Lucide, SVG resources, runtime SVG, XML vectors, Valkyrie, our own script, hand drawing, icon fonts), the choice of icon set with the licence duty, and the GitHub state and open issues of each tool.
 - [SVG handling](svg_Handling.md): what Compose Multiplatform can draw on each platform, the counted shape of all 1,877 Lucide files, what Compose already gives us (`PathParser`, `ImageVector.Builder.addPath`, trim path), what the conversion script has to do, the converters compared, and the risks.
 - [Animation](animation.md): eight options compared, the table that carries each Motion JS idea over to Compose, how the animated Lucide icons really work, and the Compottie, Rive and dotLottie evidence with issue numbers.
-- [Effects and helpers](effects_And_Helpers.md): Haze, compose-cupertino, Material 3, shimmer and shaders, and when we would look again. Read it before suggesting a blur or a widget kit.
+- [Control libraries](control_Libraries.md) compares Compose Unstyled, Composables UI and Material 3 with the controls we own.
+- [Effects and helpers](effects_And_Helpers.md) covers Haze, compose-cupertino, Material 3, shimmer and the platform and licence limits of HypnoticCanvas.
 
 ## How this investigation was done
 

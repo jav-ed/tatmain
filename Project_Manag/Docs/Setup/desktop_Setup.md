@@ -10,6 +10,20 @@ JAVA_HOME=/home/jav/Progs/android-studio/jbr ./gradlew :desktopApp:hotRun --main
 
 `--auto` recompiles on every saved change. Without it, trigger a reload yourself with the `reload` task or the IDE button. Closing the window ends the app. For a plain run without hot reload use `:desktopApp:run` (2 minutes on a cold cache). The `uv` script `desktop.py` does start (with `--opens-window`), screenshot and stop in one command, see the page "Look at the app without a window" of the `app-skills` skill for how the scripts of that kind work.
 
+## Component catalogue
+
+**2026-12-13.** To open the interactive desktop catalogue, run `./gradlew :desktopApp:run --args=components`. It opens its own window before any personal data, playback or downloads are initialized. The desktop entry and the offscreen route use the same [catalogue](../../../desktopApp/src/main/kotlin/com/example/quran/catalogue/ComponentCatalogue.kt). It stays out of the phone builds.
+
+The palette button opens Preview. Choose any palette and turn on component names, larger text, right-to-left layout or reduced motion. A palette change keeps the current example in place. Switching sections resets the example. The controls work on temporary sample data. The Colors page gives the original ARGB value and the contrast after compositing on the named background. The Type page shows interface styles only.
+
+For a review without opening a window, the [saved walkthrough](../../../Code/Development/Design/component_Catalogue.txt) tries the controls, changes the preview settings, checks the saved example and visits each section. Start with the normal text size so that the Large text switch is available.
+
+```bash
+uv run .agents/skills/app-skills/Code/Preview/offscreen.py "density: 1" "size: 375x812" --script Code/Development/Design/component_Catalogue.txt --output-dir Scratch/Screenshots/Components
+```
+
+For a single view pass `"route: components"` and the usual setup lines to `offscreen.py`, followed by e.g. `"tap: Colors" "shot: Scratch/Screenshots/colors.png"`.
+
 ## Why a second JDK appears: JetBrains Runtime 25
 
 Hot Reload needs a **JetBrains Runtime (JBR)**, a JDK that can redefine classes while the app runs. The official page says the latest JBR supports Java 21 only, but Compose Hot Reload 1.2.0 (the version bundled with Compose Multiplatform 1.12.1) asked Gradle for **JBR 25**, and the build failed with "Failed to find suitable JetBrains Runtime 25 installation" until it could get one. Gradle fetches it by itself because `settings.gradle.kts` applies the `foojay-resolver-convention` plugin (version 1.0.0, the latest on 2026-10-08):

@@ -70,8 +70,8 @@ private fun StepButton(label: String, icon: ImageVector, enabled: Boolean, modif
     Box(modifier, contentAlignment = Alignment.TopCenter) {
         GlyphButton(label, onClick, Modifier.widthIn(min = STEP_MIN_WIDTH), enabled, RoundedCornerShape(STEP_CORNER)) {
             Column(Modifier.padding(start = Spacing.m, end = Spacing.m, top = (PLAY_TARGET - STEP_GLYPH) / 2, bottom = Spacing.s), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs / 2)) {
-                LucideIcon(icon, if (enabled) colors.text else colors.text.copy(alpha = DIMMED_OPACITY), size = STEP_GLYPH)
-                QuranText(label, QuranTheme.typography.caption, color = if (enabled) colors.textSecondary else colors.textSecondary.copy(alpha = DIMMED_OPACITY), textAlign = TextAlign.Center)
+                LucideIcon(icon, if (enabled) colors.text else colors.disabled, size = STEP_GLYPH)
+                QuranText(label, QuranTheme.typography.caption, color = if (enabled) colors.textSecondary else colors.disabled, textAlign = TextAlign.Center)
             }
         }
     }
@@ -82,4 +82,3 @@ private val PLAY_GLYPH = 36.dp
 private val STEP_GLYPH = 28.dp
 private val STEP_CORNER = 24.dp
 private val STEP_MIN_WIDTH = 96.dp
-private const val DIMMED_OPACITY = 0.4f

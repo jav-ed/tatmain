@@ -9,6 +9,7 @@ Tools and studies for developing the app; none of it is part of the app. **Live*
 | `Calendar_Check/` | checks the Hijri tables against other sources and writes the Umm al-Qura table | live |
 | `Cloudflare/` | account usage of the Cloudflare tools | live |
 | `Credits/` | exports the credit data | live |
+| `Design/` | saved walkthrough for the desktop component catalogue | live |
 | `Device_Checks/` | checks of the app on a phone or emulator | live |
 | `Downloads/` | tries downloads against a local publication, measures the catalogue | live |
 | `Duas/` | imports and checks the duas, ours marked | live |

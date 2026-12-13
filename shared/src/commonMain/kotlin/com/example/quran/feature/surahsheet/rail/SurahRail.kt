@@ -107,7 +107,7 @@ private fun Stepper(icon: ImageVector, description: String, enabled: Boolean, on
             .semantics { contentDescription = description }
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { LucideIcon(icon, if (enabled) colors.accent else colors.textSecondary.copy(alpha = DIMMED)) }
+    ) { LucideIcon(icon, if (enabled) colors.accent else colors.disabled) }
 }
 
 // Under the rail before a surah is chosen: the ends of the scale and, in the room kept for the buttons, a quiet word that teaches the rail. The word goes while a finger is on it.
@@ -152,4 +152,3 @@ private fun Choice(visible: Boolean, surah: SurahInfo, current: SurahInfo, door:
 
 private val STEPPER = 44.dp
 private val GAP = 10.dp
-private const val DIMMED = 0.5f

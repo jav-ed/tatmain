@@ -10,7 +10,7 @@
 | B | compose-cupertino (`alexzhirkevich/compose-cupertino`) | iOS-looking widgets | iOS look on all targets | last release `0.1.0-alpha04` from 2024-04, 49 open issues | **Drop** |
 | C | Compose Material 3 | the stock widget set | yes | not in this project on purpose | **Not used** |
 | D | Shimmer and skeleton placeholders | grey blocks that shimmer while text loads | by hand | an infinite transition and a gradient brush | **Write ourselves when needed** |
-| E | Compose shaders (AGSL on Android, Skia effects elsewhere) | custom pixel effects | split by platform | not looked at | **Not investigated** |
+| E | HypnoticCanvas | animated shader backgrounds | [Android, iOS and JVM](https://klibs.io/project/mikepenz/HypnoticCanvas) | source review 2026-12-13 | Defer |
 | F | Icon libraries and animation libraries | see [Icons](icons.md) and [Animation](animation.md) | | | see those pages |
 
 ## Haze: not taken, we blur one surface ourselves
@@ -36,10 +36,10 @@ The project deliberately has no Material 3. Libraries that pull it in (some Haze
 
 The app opens from local files, so there are few loading moments. When one comes (the downloads, the first load of a big translation), a shimmer is an infinite transition moving a gradient brush across a grey shape, about thirty lines, and it must respect the reduce-motion setting like the backgrounds do.
 
-## Shaders and other fancy things: not investigated
+## HypnoticCanvas
 
-Nobody asked for a design that needs them, and each is platform specific (Android's AGSL needs Android 13, other platforms use Skia's own effect language). Writing them as research now would be guessing. The trigger is a concrete design. The investigation then has to answer: does it work on iOS, what does it cost per frame on the phone, and how does it fall back with reduce motion on.
+**2026-12-13.** [HypnoticCanvas](https://github.com/mikepenz/HypnoticCanvas) needs Android API 33 for its shaders. Below that the default brush is transparent. The optional shader bundle includes noncommercial licences. Keep it out. If Still Water needs an effect that Compose drawing cannot give us, compare a permitted core shader with our drawing. First settle the design for API 24 to 32 and reduced motion with the owner, then check iOS and measure frame times on a phone.
 
 ## Decision
 
-Nothing from this page enters the app now. Haze stays the candidate should blur be needed in more places. Everything else is dropped or ours. The standing rule is in [UI helpers](../../Decisions/ui_Helpers.md).
+Haze stays the candidate should blur be needed in more places. For controls see [Control libraries](control_Libraries.md). The standing rule is in [UI helpers](../../Decisions/ui_Helpers.md).
