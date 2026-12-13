@@ -2,17 +2,13 @@ package com.example.quran.feature.settings.reading.controls.typography
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.Stepper
+import com.example.quran.core.design.components.controls.StepperRow
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.settings.MAX_ARABIC_SIZE
@@ -49,15 +45,14 @@ fun TextSizeControls(settings: ReadingSettings, onChange: ((ReadingSettings) -> 
 
 @Composable
 private fun SizeRow(title: String, size: Float, range: ClosedFloatingPointRange<Float>, onDecrease: () -> Unit, onIncrease: () -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
-        QuranText(title, QuranTheme.typography.body.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.weight(1f))
-        // One width for both sizes, so the two pairs of rings stand one above the other whatever the digits (a 1 is narrower than a 3).
-        Stepper(
-            valueText = size.toInt().toString(), onDecrease = onDecrease, onIncrease = onIncrease,
-            canDecrease = size > range.start, canIncrease = size < range.endInclusive,
-            valueWidth = SIZE_VALUE_WIDTH, atEnd = true,
-        )
-    }
+    // One width for both sizes keeps the two pairs of rings aligned whatever the digits.
+    StepperRow(
+        title, size.toInt().toString(), SIZE_VALUE_WIDTH,
+        onDecrease = onDecrease, onIncrease = onIncrease,
+        canDecrease = size > range.start, canIncrease = size < range.endInclusive,
+        modifier = Modifier.heightIn(min = 60.dp),
+        labelStyle = QuranTheme.typography.body.copy(fontWeight = FontWeight.SemiBold),
+    )
 }
 
 private val SIZE_VALUE_WIDTH = 40.dp

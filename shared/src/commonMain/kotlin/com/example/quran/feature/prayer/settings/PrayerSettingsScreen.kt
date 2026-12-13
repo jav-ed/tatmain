@@ -1,27 +1,20 @@
 package com.example.quran.feature.prayer.settings
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.Stepper
+import com.example.quran.core.design.components.controls.StepperRow
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.PolarChoice
@@ -142,34 +135,14 @@ private fun withMinutes(adjustments: PrayerAdjustments, prayer: Prayer, minutes:
 // One time with a minus and a plus, the ring steppers of the text sizes: the buttons say which time they move, because a screen reader hears them one by one. The value stops at the limit instead of going past it.
 @Composable
 private fun MinutesRow(name: String, minutes: Int, onChange: (Int) -> Unit) {
-    val fontScale = LocalDensity.current.fontScale
-    val controls: @Composable () -> Unit = {
-        Stepper(
-            valueText = minutesText(minutes),
-            onDecrease = { onChange(-1) },
-            onIncrease = { onChange(1) },
-            canDecrease = minutes > -PrayerSettings.MAX_ADJUSTMENT_MINUTES,
-            canIncrease = minutes < PrayerSettings.MAX_ADJUSTMENT_MINUTES,
-            decreaseLabel = "One minute less for $name",
-            increaseLabel = "One minute more for $name",
-            valueWidth = 72.dp,
-            atEnd = true,
-        )
-    }
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        // Keep the normal row. At a narrow effective text width, the label must not compete with the value and two touch targets.
-        if (maxWidth < 320.dp * fontScale) {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                QuranText(name, QuranTheme.typography.body)
-                controls()
-            }
-        } else {
-            Row(Modifier.fillMaxWidth().heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
-                QuranText(name, QuranTheme.typography.body, modifier = Modifier.weight(1f))
-                controls()
-            }
-        }
-    }
+    StepperRow(
+        name, minutesText(minutes), 72.dp,
+        onDecrease = { onChange(-1) }, onIncrease = { onChange(1) },
+        canDecrease = minutes > -PrayerSettings.MAX_ADJUSTMENT_MINUTES,
+        canIncrease = minutes < PrayerSettings.MAX_ADJUSTMENT_MINUTES,
+        decreaseLabel = "One minute less for $name", increaseLabel = "One minute more for $name",
+        modifier = Modifier.heightIn(min = 52.dp), minInlineWidth = 320.dp,
+    )
 }
 
 /** "0 min", "+2 min", "-3 min". */

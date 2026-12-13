@@ -14,6 +14,8 @@ The [desktop catalogue](../Setup/desktop_Setup.md#component-catalogue) shows the
 
 **2026-12-14.** A `Stepper` takes `canDecrease` and `canIncrease` from the feature that knows the limits. At a limit the ring stays in place and the button becomes unavailable. For dates, earlier and later follow the calendar setting even when the stored adjustment counts the other way.
 
+Use [StepperRow](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/Stepper.kt) when a label belongs beside the value, as in text sizes, date conversion and prayer adjustments. The row places the label above the controls when the available width is too small for the current text scale. Give related rows the same minimum value width to keep their buttons aligned. The buttons take their space first so a long month can wrap between them. The desktop catalogue shows this under Controls.
+
 ## Pieces
 
 | Piece | File | What it holds |

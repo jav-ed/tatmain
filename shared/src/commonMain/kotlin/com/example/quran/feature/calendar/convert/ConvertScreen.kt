@@ -15,8 +15,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.calendar.DateLead
@@ -24,7 +26,7 @@ import com.example.quran.core.calendar.count.HijriDate
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.IconSymbolButton
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.Stepper
+import com.example.quran.core.design.components.controls.StepperRow
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.fields.ValueField
 import com.example.quran.core.design.components.pages.PageScaffold
@@ -43,6 +45,7 @@ import com.example.quran.feature.calendar.CalendarControl
  */
 @Composable
 fun ConvertScreen(control: CalendarControl, onOpenSettings: () -> Unit, onBack: () -> Unit) {
+    val focus = LocalFocusManager.current
     val settings = control.settings
     val now by rememberNowSeconds(control.clock)
     val today = remember(now) { control.todayAt(now) }
@@ -110,6 +113,8 @@ fun ConvertScreen(control: CalendarControl, onOpenSettings: () -> Unit, onBack: 
                 hint = if (fromHijri) "1448" else "2026",
                 problem = yearProblem,
                 keyboardType = KeyboardType.Number,
+                imeAction = ImeAction.Done,
+                onDone = { focus.clearFocus() },
             )
         }
 
@@ -121,18 +126,15 @@ fun ConvertScreen(control: CalendarControl, onOpenSettings: () -> Unit, onBack: 
     }
 }
 
-// One line of the date: the name of the part at the start, the stepper at the end.
+// Both rows reserve the same space for their value, even when a short day stands above a long month.
 @Composable
 private fun DateRow(label: String, value: String, current: Int, last: Int, decreaseLabel: String, increaseLabel: String, onChange: (Int) -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        QuranText(label, QuranTheme.typography.body, modifier = Modifier.weight(1f))
-        // One width for the value of every line, so the two buttons of the day and of the month stand one above the other whatever the name of the month ("10", "Jumada al-Thani").
-        Stepper(
-            value, onDecrease = { onChange(current - 1) }, onIncrease = { onChange(current + 1) },
-            canDecrease = current > 1, canIncrease = current < last,
-            decreaseLabel = decreaseLabel, increaseLabel = increaseLabel, valueWidth = DATE_VALUE_WIDTH, atEnd = true,
-        )
-    }
+    StepperRow(
+        label, value, DATE_VALUE_WIDTH,
+        onDecrease = { onChange(current - 1) }, onIncrease = { onChange(current + 1) },
+        canDecrease = current > 1, canIncrease = current < last,
+        decreaseLabel = decreaseLabel, increaseLabel = increaseLabel,
+    )
 }
 
 // The answer on the card of the page: the calendar it is in as the small gold label, the date in the serif of the app, and under it the count (or the weekday) and, when the

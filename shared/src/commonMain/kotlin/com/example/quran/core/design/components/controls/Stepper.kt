@@ -1,9 +1,12 @@
 package com.example.quran.core.design.components.controls
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -15,6 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
@@ -24,10 +32,50 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.components.text.QuranText
 
+/** Keep pairs of related rows aligned even when only one has a long label or month name. */
+@Composable
+fun StepperRow(
+    label: String,
+    valueText: String,
+    valueWidth: Dp,
+    onDecrease: () -> Unit,
+    onIncrease: () -> Unit,
+    canDecrease: Boolean,
+    canIncrease: Boolean,
+    modifier: Modifier = Modifier,
+    decreaseLabel: String = "Smaller",
+    increaseLabel: String = "Larger",
+    labelStyle: TextStyle = QuranTheme.typography.body,
+    minInlineWidth: Dp = Spacing.narrowScreenBelow - Spacing.pageSide * 2,
+) {
+    BoxWithConstraints(modifier.fillMaxWidth().semantics { isTraversalGroup = true }, contentAlignment = Alignment.CenterStart) {
+        val stacked = maxWidth < minInlineWidth * LocalDensity.current.fontScale
+        val controls: @Composable () -> Unit = {
+            Stepper(
+                valueText, onDecrease, onIncrease, canDecrease, canIncrease,
+                decreaseLabel = decreaseLabel, increaseLabel = increaseLabel, valueWidth = valueWidth,
+                atStart = stacked, atEnd = !stacked,
+            )
+        }
+        if (stacked) {
+            Column(Modifier.fillMaxWidth().padding(vertical = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                QuranText(label, labelStyle)
+                controls()
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                QuranText(label, labelStyle, Modifier.weight(1f))
+                controls()
+            }
+        }
+    }
+}
+
 /**
  * A value with a minus and a plus button, for sizes. [valueText] is what is shown between the buttons. The buttons say "Smaller" and "Larger" to a screen reader and to a test,
  * which fits a size; a value that is not a size says its own words in [decreaseLabel] and [increaseLabel] ("Day earlier", "Day later"), so a page with several steppers has
- * buttons that tell one from another. Where the value changes its length ("-3 min", "+12 min") a [valueWidth] keeps the two buttons where they are, and the figures are of one width; it is a least width, so a value that grows with large text takes the room it needs and is not broken into two lines.
+ * buttons that tell one from another. Where the value changes its length ("-3 min", "+12 min"), [valueWidth] sets a minimum width and the figures are of one width.
+ * A longer value can grow until it reaches the buttons, then it wraps.
  * Where the stepper begins a line, [atStart] pulls it back by the room of its ring (the ring is smaller than the 44 dp target), so the ring and not its room stands on the margin of the page,
  * as [TextButton] does with its letters. Where it ends a row, [atEnd] hands back the room of the last ring on the other side, so the ring ends where the hairline of the row ends.
  */
@@ -48,8 +96,11 @@ fun Stepper(
     val typography = QuranTheme.typography
     Row(modifier = modifier.then(if (atStart) Modifier.offset(x = -RING_ROOM) else Modifier), verticalAlignment = Alignment.CenterVertically) {
         RingButton(LucideIcons.Minus, decreaseLabel, onDecrease, enabled = canDecrease)
-        if (valueWidth == null) QuranText(valueText, typography.body.copy(textDirection = androidx.compose.ui.text.style.TextDirection.ContentOrLtr), modifier = Modifier.padding(horizontal = Spacing.s))
-        else QuranText(valueText, typography.body.copy(fontFeatureSettings = "tnum", textDirection = androidx.compose.ui.text.style.TextDirection.ContentOrLtr), textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = valueWidth))
+        // Measure both buttons first. A long value may wrap, but it must never take the plus button's space.
+        val value = Modifier.weight(1f, fill = false)
+        val style = typography.body.copy(textDirection = TextDirection.ContentOrLtr)
+        if (valueWidth == null) QuranText(valueText, style, value.padding(horizontal = Spacing.s), textAlign = TextAlign.Center)
+        else QuranText(valueText, style.copy(fontFeatureSettings = "tnum"), value.widthIn(min = valueWidth), textAlign = TextAlign.Center)
         RingButton(LucideIcons.Plus, increaseLabel, onIncrease, atEnd = atEnd, enabled = canIncrease)
     }
 }

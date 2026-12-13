@@ -7,11 +7,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.cards.PageCard
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.controls.StepArrow
-import com.example.quran.core.design.components.controls.Stepper
+import com.example.quran.core.design.components.controls.StepperRow
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
 import com.example.quran.core.design.components.controls.selection.ChoiceChip
@@ -45,11 +46,12 @@ internal fun Controls(names: Boolean) {
         }
         ComponentName(names, "SeekBar")
         SeekBar(minutes, 1, 60, { minutes = it }, "Minutes", ::duration, Modifier.fillMaxWidth())
-        ComponentName(names, "Stepper")
-        Stepper(
-            duration(minutes), { minutes = maxOf(1, minutes - 1) }, { minutes = minOf(60, minutes + 1) },
+        ComponentName(names, "StepperRow · Stepper")
+        StepperRow(
+            "Minutes per day", minutes.toString(), 40.dp,
+            onDecrease = { minutes = maxOf(1, minutes - 1) }, onIncrease = { minutes = minOf(60, minutes + 1) },
             canDecrease = minutes > 1, canIncrease = minutes < 60,
-            decreaseLabel = "One minute less", increaseLabel = "One minute more", atStart = true,
+            decreaseLabel = "One minute less", increaseLabel = "One minute more",
         )
         ComponentName(names, "SwitchRow")
         SwitchRow("Daily reminder", enabled, {

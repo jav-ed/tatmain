@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error as fieldError
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -40,7 +41,7 @@ import com.example.quran.core.design.theme.QuranTheme
  * A one-line field with its name above it, for a value the reader types in (a latitude, a time zone). [hint] shows while the field is empty, [problem] is a sentence under
  * the field that says what is wrong with what was typed, and the border turns to the accent only for a problem, so a field that is fine stays quiet. Built on the foundation
  * text field like [SearchField], so the look comes from our theme. A [secret] field (a password) shows dots, asks the keyboard for a password, switches off its guesses and learning, and carries
- * an eye at its end that shows or hides what was typed, because a long password typed blind on a phone is the commonest reason for typing it twice.
+ * a Show or Hide action at its end so the reader can check what they typed.
  */
 @Composable
 fun ValueField(
@@ -70,7 +71,10 @@ fun ValueField(
                 .background(colors.surface)
                 .border(1.dp, if (problem != null) colors.accent else colors.edge, shape)
                 .padding(start = Spacing.l, end = if (secret) Spacing.xs else Spacing.l, top = if (secret) Spacing.xs else Spacing.m, bottom = if (secret) Spacing.xs else Spacing.m)
-                .semantics { contentDescription = label },
+                .semantics {
+                    contentDescription = label
+                    if (problem != null) fieldError(problem)
+                },
             singleLine = true,
             textStyle = typography.body.copy(color = colors.text, textDirection = if (keyboardType == KeyboardType.Decimal) TextDirection.Ltr else TextDirection.ContentOrLtr),
             cursorBrush = SolidColor(colors.accent),
