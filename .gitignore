@@ -175,3 +175,5 @@ __pycache__/
 # A pasted "*.jar" rule would hide the Gradle wrapper and the build could not start on a fresh clone.
 !gradle-wrapper.jar
 !gradle-wrapper.properties
+.agents/skills/*
+.claude/
