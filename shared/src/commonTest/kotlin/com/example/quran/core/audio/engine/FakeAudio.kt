@@ -69,6 +69,9 @@ class FakeAudioEngine : AudioEngine {
         position = millis
     }
 
+    var duration: Long? = null
+    override fun durationMillis(): Long? = duration
+
     override fun positionMillis(): Long = position
 
     override fun stop() {

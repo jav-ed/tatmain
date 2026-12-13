@@ -19,6 +19,7 @@ import com.example.quran.core.design.components.controls.CHANGE_VIEW
 import com.example.quran.core.design.components.controls.seek.edge.EDGE_SLIDER_TAG
 import com.example.quran.core.design.components.controls.seek.edge.EDGE_LENS_TAG
 import com.example.quran.core.design.typography.LineSpacing
+import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
@@ -30,13 +31,13 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalTestApi::class)
 class MenuAndScrollFlowTest : FlowTest() {
     @Test
-    fun theViewSheetOfTheReaderLeadsToTheSettingsWithARowForEachChoiceAndItsCurrentValue() = runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
-        // The reader has no gear on its bar: the settings are the foot of the sheet that "Aa" opens.
+    fun theReadingPageLeadsToTheSettingsWithARowForEachChoiceAndItsCurrentValue() = runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
+        // The reader has no gear on its bar: the gear is on the page that "Aa" opens.
         onNodeWithContentDescription(CHANGE_VIEW).performClick()
-        onNodeWithText("All settings").performClick()
+        onNodeWithContentDescription("All settings").performClick()
 
         assertShown("Reciter")
-        assertShown("Mishary Alafasy")
+        assertShown(Reciters.byId(DEFAULT_RECITER_ID).name)
         assertShown("Theme")
         assertShown("Text size")
         assertShown("Arabic 32 · translation 17")
@@ -92,11 +93,11 @@ class MenuAndScrollFlowTest : FlowTest() {
     }
 
     @Test
-    fun theTextSizePageAlsoChoosesTheLineSpacingApartFromTheSizes() {
+    fun theViewPageChoosesLineSpacingIndependentlyOfSize() {
         val store = newStore()
         runApp(store) {
             openSettingsFromAllSurahs()
-            onNodeWithText("Text size").performClick()
+            onNodeWithText("View").performClick()
             assertShown("Line spacing")
 
             onNodeWithText("Roomy").performClick()

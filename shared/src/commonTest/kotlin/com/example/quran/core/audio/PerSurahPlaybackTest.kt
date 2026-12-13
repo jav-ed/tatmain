@@ -1,6 +1,7 @@
 package com.example.quran.core.audio
 
 import com.example.quran.core.audio.engine.AudioItem
+import com.example.quran.core.audio.engine.RecordingTime
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.model.AyahRef
@@ -117,6 +118,23 @@ class PerSurahPlaybackTest {
         perSurah.followPosition()
         perSurah.skipToNext()
         assertEquals(state, perSurahPlaying())
+    }
+
+    @Test
+    fun onlyTheWholeRecordingThatOwnsTheClockCanSeekByTime() {
+        perSurah.playFrom(raad, surah = 23, surahName = "Al-Mu'minun", ayah = 1, ayahCount = 118)
+        val whole = perSurahPlaying()
+        assertEquals(null, perSurah.recordingClock.read(whole))
+        engine.duration = 90_000
+        perSurah.pause()
+        perSurah.recordingClock.seek(whole, 57_000)
+        assertEquals(RecordingTime(57_000, 90_000), perSurah.recordingClock.read(whole))
+        assertTrue(engine.paused)
+        kotlin.test.assertFailsWith<IllegalArgumentException> { perSurah.recordingClock.seek(whole, 90_001) }
+        perSurah.playFrom(raad, surah = 2, surahName = "Al-Baqara", ayah = 3, ayahCount = 286)
+        assertEquals(null, perSurah.recordingClock.read(whole))
+        kotlin.test.assertFailsWith<IllegalStateException> { perSurah.recordingClock.seek(whole, 0) }
+        assertEquals(20_000L, engine.position)
     }
 
     @Test

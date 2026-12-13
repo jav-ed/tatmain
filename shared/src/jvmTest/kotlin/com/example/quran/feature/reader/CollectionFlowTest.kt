@@ -162,7 +162,8 @@ class CollectionFlowTest : FlowTest() {
             assertShown("Ayah 34 of 286")
             assertShown("Ayat 10 to 12 of 110")
 
-            onNodeWithContentDescription("Remove Al-Baqara ayah 34 from Patience").performClick()
+            onNodeWithText("Ayah 34 of 286", useUnmergedTree = true).performTouchInput { longClick() }
+            onNodeWithText("Remove").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { collections().single().passages == listOf(SavedPassage(AyahRef(18, 10), AyahRef(18, 12))) }
             assertEquals(0, onAllNodesWithText("Ayah 34 of 286").size)

@@ -1,10 +1,9 @@
-package com.example.quran.feature.player.sheet
+package com.example.quran.feature.player.sheet.face
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,24 +19,21 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.quran.QuranMark
-import com.example.quran.core.design.scene.window.SceneView
-import com.example.quran.core.design.scene.window.SceneWindow
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.feature.player.sheet.PlayerActions
 
 /**
- * The first page of the sheet for a recording that plays the surah whole and cannot say which ayah it is at: a surah in one file whose times are missing or do not fit the recording. The app never guesses where an ayah
+ * The body of the face for a recording that plays the surah whole and cannot say which ayah it is at: a surah in one file whose times are missing or do not fit the recording. The app never guesses where an ayah
  * begins, so there is no ayah to show, and the page says so in plain words. It is no dead end: it gives the two ways on, to the reader, where the listener follows the ayat by
  * eye while the recitation goes on, and to the reciters, where a voice recorded ayah by ayah can be followed. The foot still plays and pauses.
  * Why such a surah has no times, and how many do not: Project_Manag/Docs/Assets/Reciters/known_Issues.md ("A surah that plays whole"). It is never because the surah is not downloaded.
  */
 @Composable
-internal fun WholeSurahPage(actions: PlayerActions, scene: SceneView?) {
+internal fun WholeSurahPage(actions: PlayerActions) {
     val typography = QuranTheme.typography
     // The words are English and read left to right in any layout, as the rows of the sheet do; the heading fills the width like the sentence under it, so both begin at the same edge when the layout is mirrored.
     val ltr = TextDirection.ContentOrLtr
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        // The page has room and no ayah to show, so it opens a window onto the hour of the home's picture above its words (owner, 2026-12-05).
-        if (scene != null) SceneWindow(scene, Modifier.padding(bottom = Spacing.s))
         QuranText("No ayah is shown for this recording", typography.entry.copy(textDirection = ltr), modifier = Modifier.fillMaxWidth().semantics { heading() })
         // The names of the reciter and of the surah are on the sheet above (the face and the title), so the sentence is short: a listener who glances reads the why in two breaths.
         NoWidowText("The app does not know where each ayah begins in it, and it never guesses.", typography.body.copy(textDirection = ltr), color = QuranTheme.colors.textSecondary)

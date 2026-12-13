@@ -1,4 +1,4 @@
-package com.example.quran.feature.player.sheet
+package com.example.quran.feature.player.sheet.pages
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,6 +31,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.marks.quran.QuranMark
 import com.example.quran.core.model.PageNames
+import com.example.quran.feature.player.sheet.PlayerActions
 import kotlin.math.abs
 
 /** The skips of the second page: back ten, back five, five on and ten on (feature A16). The step by one is on the foot of the sheet. */

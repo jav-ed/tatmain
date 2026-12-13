@@ -12,6 +12,9 @@ import com.example.quran.core.design.typography.LineSpacing
 import com.example.quran.core.design.typography.NumberDigits
 import com.example.quran.core.design.backdrop.ReaderBackground
 
+/** The voice a reader hears until they choose another: Ahmad Al Nufais (MP3Quran set 259; owner, 2026-12-11). [ReadingSettings] stops at once if it is not in the list of reciters. */
+const val DEFAULT_RECITER_ID = "mp3quran.259"
+
 /** Allowed text sizes in sp. The reader's size controls stay inside them. */
 const val MIN_ARABIC_SIZE = 22f
 const val MAX_ARABIC_SIZE = 52f
@@ -48,8 +51,8 @@ data class ReadingSettings(
     val animateBackground: Boolean = true,
     /** A play glyph on every row of the All surahs page. Off by default (2026-12-11): the list reads as a table of contents, and holding a row offers to play it. */
     val playOnSurahRows: Boolean = false,
-    /** The id of the voice the Quran is played in, one of [Reciters.all]. */
-    val reciterId: String = Reciters.Alafasy.id,
+    /** The id of the voice the Quran is played in, one of [Reciters.all]. Ahmad Al Nufais until a reader chooses another (owner, 2026-12-11). */
+    val reciterId: String = DEFAULT_RECITER_ID,
     /** What the player does when the surah that plays has ended. */
     val afterSurah: AfterSurah = AfterSurah.Stop,
     /** How many times each ayah is played, for the recitations that have one file per ayah. */

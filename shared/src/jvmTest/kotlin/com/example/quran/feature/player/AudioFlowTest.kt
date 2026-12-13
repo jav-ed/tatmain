@@ -31,7 +31,7 @@ class AudioFlowTest : FlowTest() {
     private val engine = FakeAudioEngine()
     private val player = PlaybackController(engine, FakeAudioLibrary(surahs = setOf(1, 2)))
 
-    private fun runReader(store: com.example.quran.core.settings.SettingsStore = newStore(), player: PlaybackController = this.player, flow: SkikoComposeUiTest.() -> Unit) =
+    private fun runReader(store: com.example.quran.core.settings.SettingsStore = perAyahStore(), player: PlaybackController = this.player, flow: SkikoComposeUiTest.() -> Unit) =
         runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), player = player, flow = flow)
 
     private fun SkikoComposeUiTest.recitedAyahNodes() =
@@ -42,7 +42,7 @@ class AudioFlowTest : FlowTest() {
         onNodeWithContentDescription("Listen to this surah").performClick()
 
         assertShown("Ayah 34 of 286 · ", substring = true)
-        assertShown("Mishary Alafasy", substring = true)
+        assertShown(perAyahVoice.name, substring = true)
         // The Bismillah of 1:1 leads the queue of a surah like this one, so ayah 34 is the file at 34.
         assertEquals(34, engine.index)
         assertEquals(287, engine.files.size)
@@ -127,10 +127,10 @@ class AudioFlowTest : FlowTest() {
     fun audioThatIsNotOnTheDeviceIsSaidSoAndOnlyCloseIsLeft() = runReader(player = PlaybackController(FakeAudioEngine(), FakeAudioLibrary(surahs = emptySet()))) {
         onNodeWithContentDescription("Listen to this surah").performClick()
 
-        assertShown("The audio of Mishary Alafasy for 1:1 is not on this device yet")
+        assertShown("The audio of ${perAyahVoice.name} for 1:1 is not on this device yet")
         assertEquals(0, onAllNodesWithContentDescription("Pause").size)
         onNodeWithContentDescription("Close the player").performClick()
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("The audio of Mishary Alafasy for 1:1 is not on this device yet").isEmpty() }
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("The audio of ${perAyahVoice.name} for 1:1 is not on this device yet").isEmpty() }
     }
 
     @Test

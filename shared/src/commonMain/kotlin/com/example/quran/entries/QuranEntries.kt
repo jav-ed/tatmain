@@ -8,7 +8,7 @@ import com.example.quran.core.app.AppState
 import com.example.quran.core.design.components.loading.QuranTextPage
 import com.example.quran.navigation.Reader
 import com.example.quran.navigation.RecitersPage
-import com.example.quran.navigation.SettingsPage
+import com.example.quran.navigation.ReadingAppearance
 import com.example.quran.navigation.SurahFactsPage
 import com.example.quran.navigation.SurahList
 import com.example.quran.navigation.Welcome
@@ -20,7 +20,6 @@ import com.example.quran.feature.reader.ReaderAudio
 import com.example.quran.feature.reader.ReaderDevice
 import com.example.quran.feature.reader.ReaderPersonal
 import com.example.quran.feature.reader.ReaderScreen
-import com.example.quran.feature.settings.reading.ReadingSheet
 import com.example.quran.feature.surahfacts.SurahFactsScreen
 import com.example.quran.feature.surahlist.search.SearchControl
 import com.example.quran.feature.surahlist.search.match.SearchSource
@@ -130,8 +129,7 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                         personal.highlights, actions.setHighlight, personal.notes, actions.addNote, actions.editNote, actions.deleteNote, personal.collections, actions.addCollection, actions.addToCollection, actions.removeFromCollection,
                         favorites = state.favorites, onToggleFavorite = actions.toggleFavorite, onSavePassage = actions.savePassage,
                     ),
-                    // The quick sheet belongs to the settings feature, features do not import each other, so it is handed in here.
-                    sheet = { onClose -> ReadingSheet(state.settings, state.translationChoices, actions.changeSettings, onOpenSettings = { onClose(); open(SettingsPage) }, onClose = onClose) },
+                    onOpenReading = { open(ReadingAppearance) },
                     // "Go to a surah" from the name on the top bar: it opens a surah to read and plays nothing. The reader gives way to the new one, so Back does not walk back through every surah.
                     surahSheet = { current, onClose ->
                         SurahSheet(

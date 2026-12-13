@@ -34,10 +34,10 @@ import com.example.quran.core.model.ArabicScript
  * and of its script. The chosen row has its name in the accent and a thin ring at the end that fills and takes a tick, gliding in at the pace of the app. Nothing is boxed or washed.
  */
 @Composable
-fun ArabicStyleList(selected: ArabicFont, onPick: (ArabicFont) -> Unit) {
+fun ArabicStyleList(selected: ArabicFont, showHeading: Boolean = true, onPick: (ArabicFont) -> Unit) {
     val samples = LocalArabicSamples.current
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        QuranText("Arabic", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
+        if (showHeading) QuranText("Arabic", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
         Column {
             ArabicFont.choices.forEachIndexed { index, font ->
                 if (index > 0) HairlineDivider()

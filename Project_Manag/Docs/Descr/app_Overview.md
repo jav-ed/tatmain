@@ -12,7 +12,7 @@ The Android/shared implementation includes the reader, recitation player, person
 
 ## Not decided yet
 
-- Release application id. The app is [Tatmain](../Brand/app_Name.md); the scaffold still uses `com.example.quran`.
+- Application id. The app is [Tatmain](../Brand/app_Name.md) and its id is `com.javedab.tatmain`, held in `gradle.properties` ([Android setup](../Setup/android_Setup.md#the-application-id)); the Kotlin package stays `com.example.quran`.
 - Which features make the first release (the catalogue proposes levels, the owner decides).
 - Which verified Quran text source to use, and under which license it may be shipped (Tanzil is suggested, see Arabic text (Quran_Assets, `Project_Manag/Docs/Categories/arabic_Text.md`)).
 - Which translations and languages, which reciters, and the route for audio (Needs from the owner (Quran_Assets, `Project_Manag/Live_Working/needs_Owner.md`)).

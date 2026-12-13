@@ -1,5 +1,6 @@
 package com.example.quran.viewmodel
 
+import okio.Path.Companion.toPath
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.quran.core.app.AppState
@@ -60,6 +61,16 @@ class AppViewModel(
 
     /** What the whole app needs to draw: nothing until the tables of the Quran, its text and the saved choices are read, then everything. */
     val state = holder.state
+    val feedback = settingsStore.feedback
+    val updates = settingsStore.updates
+
+    suspend fun availableUpdate(current: String, day: Long): String? {
+        val support = checkNotNull(downloadSupport) { "A GitHub build needs the Android download transport to check for releases" }
+        val policy = checkNotNull(downloadCenter?.policy) { "Cannot check releases before the Wi-Fi policy is loaded" }
+        return updates.available(current, day) {
+            com.example.quran.core.release.latestRelease(PolicyFileFetcher(support.fetcher, policy), support.fontCacheRoot.toPath())
+        }
+    }
 
     // Where the first install of the Quran text stands, for the loader; it stays quiet when the text was there from the start.
     private val readingLoad = MutableStateFlow<ReadingLoad>(ReadingLoad.Quiet)

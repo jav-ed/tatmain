@@ -16,7 +16,7 @@ The icon is the eight-pointed star of the Mushaf in gold on the deep green of th
 
 ## What was not renamed, and why
 
-- **The package and bundle id `com.example.quran`.** It is a placeholder, and an id cannot change after the first release. **The real one is `com.javedab.tatmain`** (owner, 2026-12-11), the app's own address `tatmain.javedab.com` read backwards. It is switched with the release preparation, not before, because a new id is a new app on a phone (the owner's phone would hold two, and the device scripts and `app_skills.toml` name the id). Only the application id and the iOS bundle id change; the Kotlin packages may stay `com.example.quran`, since readers never see them. Tracked in [Open issues](../../Live_Working/open_Issues.md).
+- **The application id and the iOS bundle id `com.javedab.tatmain`** (owner, 2026-12-11), the app's own address `tatmain.javedab.com` read backwards. An id cannot change after the first release, and a new id is a new app on a phone. It is held as one variable, `tatmain.applicationId` in `gradle.properties` ([Android setup](../Setup/android_Setup.md#the-application-id)). Only the application id and the iOS bundle id are this; the Kotlin packages stay `com.example.quran`, since readers never see them.
 - **The link scheme `quran://read/2:34`** (see `ReaderLink.kt`). Links in the wild must keep working, and it describes what the link does, not the app.
 - **The Gradle project name, the repository `jav-ed/quran_App` and the data folder `~/.local/share/quran-app` of the desktop tool.** Nobody sees them, and renaming them would only break paths. The deep folder names of the project (`01_Quran_Code`) are the owner's.
 - **The album title "Quran" in the audio notification.** It names what is played, not the app.

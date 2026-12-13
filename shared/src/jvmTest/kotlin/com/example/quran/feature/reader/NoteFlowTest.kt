@@ -6,6 +6,8 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -160,15 +162,34 @@ class NoteFlowTest : FlowTest() {
     }
 
     @Test
-    fun aNoteIsTakenAwayFromTheNotesPageAfterTheQuestion() {
+    fun holdingANoteAndAnsweringTheQuestionTakesItAwayFromTheNotesPage() {
         runBlocking { personalData.addNote(ayah34, "Remember to be humble") }
         runApp(newStore(), ready = "Notes", startRoutes = parseStartRoute("notes")) {
-            onNodeWithContentDescription("Delete the note on Al-Baqara · ayah 34").performClick()
+            // The row carries no bin: a hold asks at once, and nothing goes before the answer.
+            assertEquals(0, onAllNodesWithText("Delete").size)
+            onNodeWithText("Remember to be humble", useUnmergedTree = true).performTouchInput { longClick() }
+            assertShown("Delete this note?")
+            assertEquals(1, notes().size)
             onNodeWithText("Delete").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { notes().isEmpty() }
             assertShown("No notes yet")
             assertShown("Hold an ayah while you read and choose Write a note.")
+        }
+    }
+
+    @Test
+    fun aSlideUncoversDeleteAndTheQuestionStillFollows() {
+        runBlocking { personalData.addNote(ayah34, "Remember to be humble") }
+        runApp(newStore(), ready = "Notes", startRoutes = parseStartRoute("notes")) {
+            onNodeWithText("Remember to be humble", useUnmergedTree = true).performTouchInput { swipeLeft() }
+            onNodeWithText("Delete").performClick()
+            assertShown("Delete this note?")
+            assertEquals(1, notes().size)
+            // Keep leaves the note where it was.
+            onNodeWithText("Keep").performClick()
+            assertEquals(1, notes().size)
+            assertShown("Remember to be humble")
         }
     }
 }

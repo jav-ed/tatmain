@@ -74,7 +74,7 @@ class Setup(
     val audioFromDownloads: Boolean,
     /** What the scripted network does (`instant`, `halfway`, `offline`, `changed` or `interrupted`, see ScriptedFetcher), or null for an app that cannot download. */
     val downloads: String?,
-    /** Translation IDs (de.aburida) or full recording group IDs (juz:ar.alafasy:30) seeded through the installer before startup. */
+    /** Translation IDs (de.aburida) or full recording group IDs (juz:ar.husary:30) seeded through the installer before startup. */
     val downloaded: List<String>,
     val downloadNetwork: com.example.quran.core.download.policy.DownloadNetwork?,
     /** The "Test access" row of a test build: `empty` (no password saved) or `saved`; null for a build without the row, like a release build. */

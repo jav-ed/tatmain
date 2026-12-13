@@ -20,10 +20,18 @@ import com.example.quran.core.design.components.text.QuranText
  * number of two digits at twice the size touched the ring).
  */
 @Composable
-fun RingNumeral(number: String, modifier: Modifier = Modifier) {
+fun RingNumeral(number: String, modifier: Modifier = Modifier, symbol: (@Composable () -> Unit)? = null) {
     val colors = QuranTheme.colors
     Box(modifier.size(SIZE).border(1.dp, colors.ornament, CircleShape), contentAlignment = Alignment.Center) {
-        AtMostTextScale(MAX_TEXT_SCALE) { QuranText(number, QuranTheme.typography.figure.copy(fontSize = 15.sp, lineHeight = 18.sp), color = colors.ornamentText) }
+        if (symbol != null) {
+            symbol()
+        } else {
+            // Leave room inside the ring for three digits even at the largest text size.
+            val size = if (number.length >= 3) 12.sp else 15.sp
+            AtMostTextScale(MAX_TEXT_SCALE) {
+                QuranText(number, QuranTheme.typography.figure.copy(fontSize = size, lineHeight = 18.sp), color = colors.ornamentText, maxLines = 1)
+            }
+        }
     }
 }
 

@@ -30,19 +30,25 @@ val appVersionCode: Int = run {
     parts[0] * 10_000 + parts[1] * 100 + parts[2]
 }
 
+// The application id, from the one source: tatmain.applicationId in gradle.properties. The scripts that drive a phone cannot read that file, so app_skills.toml keeps a copy (android.package);
+// a copy that differs stops the build here, naming both files, so the two can never drift apart unseen.
+val appId: String = providers.gradleProperty("tatmain.applicationId").get()
+val mirroredAppId: String? = Regex("""(?m)^package\s*=\s*"([^"]+)"""")
+    .find(providers.fileContents(rootProject.layout.projectDirectory.file("app_skills.toml")).asText.get())?.groupValues?.get(1)
+check(mirroredAppId == appId) { "app_skills.toml says android.package = $mirroredAppId but gradle.properties says tatmain.applicationId = $appId: make them the same (gradle.properties is the source)" }
+
 // The release key: a decoded keystore file and its password and alias, set only by release_apk.sh.
 val releaseKeystore = providers.environmentVariable("TATMAIN_KEYSTORE_FILE")
 val releaseKeystorePassword = providers.environmentVariable("TATMAIN_KEYSTORE_PASSWORD")
 val releaseKeyAlias = providers.environmentVariable("TATMAIN_KEY_ALIAS")
 
 android {
-    // PLACEHOLDER id: Google Play rejects com.example.*, the owner has not chosen the real one yet.
-    // Keep in sync with iosApp/Configuration/Config.xcconfig and the Kotlin package com.example.quran.
+    // The namespace is the Kotlin package of the code (com.example.quran) and is not the application id: that is tatmain.applicationId above. iosApp/Configuration/Config.xcconfig keeps the id for iOS.
     namespace = "com.example.quran"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.example.quran"
+        applicationId = appId
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         // One place for the version: tatmain.version in gradle.properties (Project_Manag/Docs/Release/build_A_Release.md).

@@ -35,6 +35,8 @@ class JumpMatcherTest {
 
     @Test
     fun numberAndAyahAreAcceptedWithAnySeparator() {
+        assertEquals(false, findJumpTargets("bravo", surahs).single().ayahSpecified)
+        assertEquals(true, findJumpTargets("bravo 1", surahs).single().ayahSpecified)
         assertEquals(listOf(2 to 34), places("2 34"))
         assertEquals(listOf(2 to 34), places("2:34"))
         assertEquals(listOf(2 to 34), places("2.34"))

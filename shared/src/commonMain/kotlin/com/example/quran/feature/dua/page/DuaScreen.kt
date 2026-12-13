@@ -56,7 +56,7 @@ import kotlinx.coroutines.launch
  * [passageText], which the entry fills with the reader's own text (the Arabic and the translations the reader chose, exactly as imported): this feature never holds Quran text. [onOpenInReader]
  * opens the reader at the passage, and Back from there returns to this page. At the last dua of its topic the foot leads back to the topic ([onOpenTopic]).
  *
- * The "Aa" button on the bar opens the sheet of the reader's own choices ([readingSheet], handed in by the entry because the features never import each other): the size, the theme and what the cards
+ * The "Aa" button on the bar opens the page of the reader's own choices ([onOpenReading], handed in by the entry because the features never import each other): the size, the theme and what the cards
  * show, the Arabic, the translation or both ([layout]). One set of choices for the reader and for the duas, so the two can never disagree.
  *
  * [listening] is what the page knows about hearing the dua (null where the build cannot): each passage has its Listen under its card, and a dua of several passages has one on its hero that plays them all,
@@ -74,7 +74,7 @@ fun DuaScreen(
     startId: String,
     layout: ReaderLayout,
     passageText: @Composable (SavedPassage) -> Unit,
-    readingSheet: @Composable (onClose: () -> Unit) -> Unit,
+    onOpenReading: () -> Unit,
     listening: DuaListening?,
     sharing: DuaSharing?,
     saved: SavedDuas,
@@ -100,7 +100,6 @@ fun DuaScreen(
     val arriving = pageIsArriving(DuaDelays.settledAfter(maxOf(passages.size, 1), emblemParts))
 
     var jumpOpen by rememberSaveable { mutableStateOf(false) }
-    var readingOpen by rememberSaveable { mutableStateOf(false) }
     var jumped by remember(currentId) { mutableIntStateOf(NO_CARD) }
     val scope = rememberCoroutineScope()
     val reduced = LocalSystemReducesMotion.current
@@ -144,7 +143,7 @@ fun DuaScreen(
             // The heart saves this dua, "Aa" opens the reader's choices; the arrow of the bar is the only one on top.
             actions = {
                 SaveHeart(saved.isSaved(dua.id)) { nowSaved -> saved.set(dua.id, nowSaved) }
-                AaButton({ readingOpen = true })
+                AaButton(onOpenReading)
             },
         ) {
             item(key = "${dua.id}:hero") { DuaHero(emblem, topic.title, dua.title, DuaWords.sizeLine(dua, metadata), arriving, { titleHeight = it }, Modifier.riseIn(0, arriving), action = wholeDua) }
@@ -189,13 +188,12 @@ fun DuaScreen(
         // Back closes the sheet that is open before it leaves the page. Only one of them can be open: the dim layer of the one covers the buttons that open the others.
         NavigationBackHandler(
             rememberNavigationEventState(NavigationEventInfo.None),
-            isBackEnabled = jumpOpen || readingOpen || sharing?.isOpen == true,
-            onBackCompleted = { jumpOpen = false; readingOpen = false; sharing?.close?.invoke() },
+            isBackEnabled = jumpOpen || sharing?.isOpen == true,
+            onBackCompleted = { jumpOpen = false; sharing?.close?.invoke() },
         )
         SheetHost(visible = jumpOpen, onDismiss = { jumpOpen = false }) {
             JumpSheet(passages, metadata, current ?: 1, minOf(SHEET_HEIGHT, maxHeight * SHEET_SHARE), onJump = jump, onClose = { jumpOpen = false })
         }
-        SheetHost(visible = readingOpen, onDismiss = { readingOpen = false }) { readingSheet { readingOpen = false } }
         sharing?.sheets?.invoke(this)
     }
 }

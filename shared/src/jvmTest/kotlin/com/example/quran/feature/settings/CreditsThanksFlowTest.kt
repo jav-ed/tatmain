@@ -45,7 +45,7 @@ class CreditsThanksFlowTest : FlowTest() {
 
     @Test
     fun aRecitationIsThankedLikeItsPackIsAfterTheDownloadTheSourceAndTheReciterTogetherAndTheDuaFollowsTheSource() {
-        for (reciter in listOf(Reciters.Alafasy, Reciters.RaadAlKurdi)) {
+        for (reciter in listOf(Reciters.Husary, Reciters.RaadAlKurdi)) {
             runApp(newStore(), startRoutes = parseStartRoute("credits:reciter:${reciter.id}"), ready = "Credits") {
                 onNodeWithText(thanksWords(listOf(reciter.source.provider.displayName, reciter.name), reciter.source.provider.islamicInstitution)).performScrollTo()
             }

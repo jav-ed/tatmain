@@ -46,6 +46,10 @@ class PlatformServices(
     val backupFiles: BackupFiles? = null,
     val keepScreenOn: (Boolean) -> Unit = {},
     val today: () -> Long = ::utcToday,
+    /** Version shown in the editable feedback draft on Android. No device identifier. */
+    val feedbackVersion: String? = null,
+    /** Set only by the public GitHub build. A local preview never checks for releases. */
+    val githubVersion: String? = null,
     val downloads: DownloadSupport? = null,
     val zonedClock: ZonedClock = deviceZonedClock(),
     val placeLocator: PlaceLocator? = null,

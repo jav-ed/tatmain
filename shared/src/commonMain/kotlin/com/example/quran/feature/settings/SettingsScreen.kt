@@ -35,7 +35,7 @@ private val SettingsGroups = listOf(
 /**
  * The settings page (Project_Manag/Docs/Design/Navigation/linker_Navigation.md), opened by the gear of the main menu: every choice of the reader in groups, each row naming what is chosen
  * now and opening a page with just that choice, so nobody has to find it in a long list. The two pages of the app that have choices of their own, the home and the calendar, come first. The way
- * to the one page that holds all the reading choices together (the same controls as the quick sheet in the reader) is a link under the groups of choices, not a row of its own. On a phone that
+ * to the one page that holds all the reading choices together (the same controls as the Aa page in the reader) is a link under the groups of choices, not a row of its own. On a phone that
  * can make a call to prayer its line stands among the sounds, where a reader looks for the adhan. Under them
  * comes what is not a feature and not a choice: what is on the phone (downloads, back up and restore) and what the app is made of (credits, the proof of the text, privacy).
  */

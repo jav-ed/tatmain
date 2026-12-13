@@ -13,7 +13,6 @@ import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.PlaybackController
-import com.example.quran.core.audio.Reciters
 import com.example.quran.core.audio.SecondPlayer
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
@@ -61,7 +60,7 @@ class DuaFlowTest : FlowTest() {
     private val secondPlayer = SecondPlayer(recitation, PlaybackController(duaEngine, FakeAudioLibrary(surahs = setOf(1, 2))), CoroutineScope(Dispatchers.Unconfined))
 
     private fun runListening(route: String, ready: String, duas: String = file, flow: SkikoComposeUiTest.() -> Unit) =
-        runApp(newStore(), ready = ready, startRoutes = parseStartRoute(route), duasFile = duas, player = recitation, secondPlayer = secondPlayer, flow = flow)
+        runApp(perAyahStore(), ready = ready, startRoutes = parseStartRoute(route), duasFile = duas, player = recitation, secondPlayer = secondPlayer, flow = flow)
 
     private fun heardFiles() = duaEngine.files.map { it.substringAfterLast('/') }
 
@@ -74,7 +73,7 @@ class DuaFlowTest : FlowTest() {
         File(System.getProperty("quran.assets.dir"), "Text/Tanzil/quran-uthmani.txt").readLines(Charsets.UTF_8).first { it.startsWith("$surah|$ayah|") }.substringAfter("$surah|$ayah|")
 
     // The recitation that the reader was listening to before the dua was opened.
-    private fun startRecitation() = recitation.playFrom(Reciters.Alafasy, surah = 2, surahName = "Al-Baqara", ayah = 1, ayahCount = 286)
+    private fun startRecitation() = recitation.playFrom(perAyahVoice, surah = 2, surahName = "Al-Baqara", ayah = 1, ayahCount = 286)
 
     // The first page: today's dua, the topics and the count are there; a word of a name finds the dua and the page gives way to the hits; a word no name holds shows the empty state;
     // the cross of the field brings the page back; a tile opens its topic.
@@ -185,14 +184,14 @@ class DuaFlowTest : FlowTest() {
         assertShown("Today's dua")
     }
 
-    // The "Aa" button of the bar opens the sheet of the reader's own choices over the page of a dua (the entry hands the sheet in), and its cross closes it; the page stays under it.
+    // The "Aa" button of the bar opens the same reading choices as in the reader. Back returns to this dua.
     @Test
     fun theBarOpensTheReadersChoicesOverTheDua() = runDuas("duas:essentials:one", ready = "Made up one") {
         onNodeWithContentDescription("Change how the Quran is shown").performClick()
         assertShown("How you read")
-        assertShown("All settings")
+        assertDescribed("All settings")
 
-        onNodeWithContentDescription("Close").performClick()
+        onNodeWithContentDescription("Back").performClick()
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("How you read").isEmpty() }
         assertShown("Made up one")
     }

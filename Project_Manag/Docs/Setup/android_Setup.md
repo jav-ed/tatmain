@@ -39,6 +39,6 @@ android --sdk=/home/jav/Progs/Android run --device=<serial> --apks=androidApp/bu
 
 For the 2026-10-27 isolated committed build and actual in-place phone update, use [Quran app installation](../Investigation/Rust_Delivery/Validation/product_Install.md). Its runner separates build, artifact audit and install, checks the existing signer/UID, and never uninstalls to solve a mismatch. That page owns current APK sizes and the launch evidence; the older emulator sizes above are historical.
 
-## The application id is a placeholder
+## The application id
 
-`com.example.quran` is replaced once the owner picks the real id, see [Open issues](../../Live_Working/open_Issues.md).
+The application id is `com.javedab.tatmain`, held in one place: `tatmain.applicationId` in `gradle.properties`, which `androidApp/build.gradle.kts` reads. The namespace and the Kotlin package stay `com.example.quran` (a reader never sees them), so a component of the app is named in full on the command line: `com.javedab.tatmain/com.example.quran.MainActivity`. The scripts that drive a phone cannot read `gradle.properties`, so `app_skills.toml` keeps a copy (`android.package`, with the full class name in `android.activity`); the Android build stops, naming both files, when the copy differs. The iOS bundle id (`BUNDLE_ID` in `iosApp/Configuration/Config.xcconfig`) is kept the same by hand. A new id is a new app on a phone: an install of this id does not update one of `com.example.quran`.

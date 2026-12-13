@@ -6,15 +6,24 @@ import com.example.quran.core.model.SurahInfo
 
 /**
  * One place the reader gathered, an ayah or a run of ayat, as a [SurahRow] (without the Arabic name, its end is [trailing]) that names the surah and which ayat ("Ayah 34 of 286", "Ayat 5 to 9
- * of 286"), with [trailing] at its end for what the page lets the reader do with it (take it out of the list). Only a reference and names, never
+ * of 286"), with [trailing] at its end where a page wants a control there. A list that takes places away keeps the row bare and answers a hold ([onLongClick]) and a slide ([com.example.quran.core.design.components.rows.remove.RemovableRow]). Only a reference and names, never
  * the text of an ayah.
  */
 @Composable
-fun PassageRow(surah: SurahInfo, passage: SavedPassage, onClick: () -> Unit, trailing: @Composable () -> Unit) {
+fun PassageRow(
+    surah: SurahInfo,
+    passage: SavedPassage,
+    onClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
+    longClickLabel: String? = null,
+    trailing: (@Composable () -> Unit)? = null,
+) {
     val which = if (passage.isSingleAyah) "ayah ${passage.first.ayah}" else "ayat ${passage.first.ayah} to ${passage.last.ayah}"
     SurahRow(
         surah = surah,
         onClick = onClick,
+        onLongClick = onLongClick,
+        longClickLabel = longClickLabel,
         detail = "${which.replaceFirstChar { it.uppercase() }} of ${surah.ayahCount}",
         showArabicName = false,
         trailing = trailing,
@@ -24,3 +33,7 @@ fun PassageRow(surah: SurahInfo, passage: SavedPassage, onClick: () -> Unit, tra
 /** The same words as in [PassageRow], for a screen reader's name of a button that acts on the place: "Al-Baqara ayah 34". */
 fun placeWords(surah: SurahInfo, passage: SavedPassage): String =
     if (passage.isSingleAyah) "${surah.transliteratedName} ayah ${passage.first.ayah}" else "${surah.transliteratedName} ayat ${passage.first.ayah} to ${passage.last.ayah}"
+
+/** The place as the sheets of the reader's own things write it, with the dot of the notes: "Al-Baqara · ayah 34". */
+fun placeLine(surah: SurahInfo, passage: SavedPassage): String =
+    if (passage.isSingleAyah) "${surah.transliteratedName} · ayah ${passage.first.ayah}" else "${surah.transliteratedName} · ayat ${passage.first.ayah} to ${passage.last.ayah}"

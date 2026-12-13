@@ -37,7 +37,7 @@ class PlayerOptionsFlowTest : FlowTest() {
     private val engine = FakeAudioEngine()
     private val player = PlaybackController(engine, FakeAudioLibrary(surahs = setOf(1, 2)))
 
-    private fun runReader(store: com.example.quran.core.settings.SettingsStore = newStore(), flow: SkikoComposeUiTest.() -> Unit) =
+    private fun runReader(store: com.example.quran.core.settings.SettingsStore = perAyahStore(), flow: SkikoComposeUiTest.() -> Unit) =
         runApp(store, ready = "1. Al-Faatiha", startRoutes = parseStartRoute("reader:1:1"), player = player, flow = flow)
 
     // The sheet opens on what plays now; the speed and the sleep timer are on its second page, the options.

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,7 +16,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
+import com.example.quran.core.design.components.pages.SheetHost
+import com.example.quran.core.design.components.pages.SheetSurface
 import com.example.quran.core.design.components.rows.places.RowAudio
+import com.example.quran.feature.surahlist.search.start.RecentPlacesSection
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
@@ -59,6 +66,9 @@ fun SurahListScreen(
     var searching by rememberSaveable { mutableStateOf(false) }
     var typed by rememberSaveable { mutableStateOf("") }
     var takeKeyboard by remember { mutableStateOf(false) }
+    // A separate way back to recent places keeps the first surahs in view and row taps at the start of each surah.
+    var showRecent by rememberSaveable { mutableStateOf(false) }
+    val earlier = recentPlaces.filter { it.surah != continueFrom?.surah }
     var held by remember { mutableStateOf<HeldPlace?>(null) }
 
     // The sheet of a held row stands outside the safe area, over the whole screen, as every sheet does.
@@ -76,7 +86,7 @@ fun SurahListScreen(
                         metadata = metadata,
                         text = text,
                         search = search,
-                        places = recentPlaces.filter { it.surah != continueFrom?.surah },
+                        places = earlier,
                         onClearPlaces = onClearRecentPlaces,
                         onOpen = onOpen,
                         onClose = { searching = false },
@@ -87,6 +97,7 @@ fun SurahListScreen(
                     BrowseList(
                         metadata = metadata,
                         browseBy = browseBy,
+                        onRecent = if (earlier.isEmpty()) null else { { showRecent = true } },
                         onBrowseBy = { browseBy = it },
                         listState = listState,
                         onSearch = {
@@ -103,6 +114,17 @@ fun SurahListScreen(
                         audioOf = audioOf,
                     )
                 }
+            }
+        }
+        val recentOpen = showRecent && earlier.isNotEmpty()
+        NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = recentOpen, onBackCompleted = { showRecent = false })
+        SheetHost(visible = recentOpen, onDismiss = { showRecent = false }) {
+            SheetSurface(verticalArrangement = Arrangement.Top) {
+                RecentPlacesSection(
+                    earlier, metadata,
+                    onOpen = { showRecent = false; onOpen(it.surah, it.ayah) },
+                    onClear = { showRecent = false; onClearRecentPlaces() },
+                )
             }
         }
         PlaceSheet(held, metadata, audioOf, onOpen = onOpen, onListen = onListen, onOpenFacts = onOpenFacts, onClose = { held = null })

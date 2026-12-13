@@ -44,8 +44,8 @@ class CreditTreeTest {
 
     @Test
     fun aReciterIdUsedTwiceStopsTheTree() {
-        val failure = assertFailsWith<IllegalArgumentException> { CreditTree.create(inventory, pictures, Reciters.all + Reciters.Alafasy) }
-        assertTrue(Reciters.Alafasy.id in failure.message.orEmpty(), failure.message)
+        val failure = assertFailsWith<IllegalArgumentException> { CreditTree.create(inventory, pictures, Reciters.all + Reciters.Husary) }
+        assertTrue(Reciters.Husary.id in failure.message.orEmpty(), failure.message)
     }
 
     @Test

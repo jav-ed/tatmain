@@ -12,7 +12,7 @@
 - `shared/` builds a static framework named `Shared` for `iosArm64` and `iosSimulatorArm64`.
 - `iosApp/iosApp.xcodeproj` has a build phase that runs `./gradlew :shared:embedAndSignAppleFrameworkForXcode` from the repo root, so Xcode builds the Kotlin part itself.
 - `iosApp/iosApp/ContentView.swift` imports `Shared` and shows the Compose screen through `MainViewControllerKt.MainViewController()`.
-- `iosApp/Configuration/Config.xcconfig` holds `TEAM_ID` (empty, stays empty in git), `BUNDLE_ID` (placeholder `com.example.quran`) and `APP_NAME`. A personal override goes into the gitignored `Config.local.xcconfig`.
+- `iosApp/Configuration/Config.xcconfig` holds `TEAM_ID` (empty, stays empty in git), `BUNDLE_ID` (`com.javedab.tatmain`, the same id as the Android app, see [Android setup](android_Setup.md#the-application-id)) and `APP_NAME`. A personal override goes into the gitignored `Config.local.xcconfig`.
 - Deployment target is iOS 15.3, the same as the template.
 
 ## First build on a Mac

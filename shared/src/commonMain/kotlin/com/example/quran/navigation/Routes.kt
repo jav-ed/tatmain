@@ -53,6 +53,10 @@ data class SettingsTopicPage(val topic: SettingsTopic) : Route
 @Serializable
 data object ReadingSettingsPage : Route
 
+/** The full page opened from Aa, with the reader or dua kept underneath. */
+@Serializable
+data object ReadingAppearance : Route
+
 /** The proof page (feature SD8): the text files of the app against the fingerprints recorded at the build. */
 @Serializable
 data object TextCheckPage : Route
@@ -130,6 +134,10 @@ data object Credits : Route
 /** What the app keeps and what leaves the phone. */
 @Serializable
 data object Privacy : Route
+
+/** Early-version notes and the way to send feedback. */
+@Serializable
+data object AppNews : Route
 
 /** How to reach us: three reasons that open the reader's own email app with a draft, and the address to copy. */
 @Serializable

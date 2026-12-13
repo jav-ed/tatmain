@@ -46,6 +46,8 @@ internal class ListMarks(
     val notes: Map<AyahRef, List<Note>>,
     /** The run of ayat being chosen (feature P1), marked above everything else, or null. */
     val selection: ClosedRange<AyahRef>?,
+    /** The ayah whose actions stand open in its card (feature R14), or null. */
+    val tapped: AyahRef? = null,
     /** The word recited now, read only by the ayah of [current]. */
     val word: () -> LitWord? = { null },
 )
@@ -56,9 +58,13 @@ internal class ListTouches(
     val onAyahLongClick: (AyahRef) -> Unit,
     /** A tap on the mark of the notes under an ayah. */
     val onNotesClick: (AyahRef) -> Unit,
-    /** A tap on an ayah, given only while a run is being chosen. */
+    /** A tap opens the actions or sets the end of a range. */
     val onAyahClick: ((AyahRef) -> Unit)?,
     val onZoomText: (factor: Float) -> Unit,
+    /** A tap on the page outside the open card of the tapped ayah. */
+    val onTapOutsideCard: () -> Unit,
+    /** What the open card of the tapped ayah holds (feature R14). */
+    val actions: @Composable (AyahRef) -> Unit,
 )
 
 /**
@@ -90,7 +96,7 @@ internal fun ReaderList(
     // The Madani text carries the Bismillah in the first ayah of a surah; the word times count it apart, so its words are left out there.
     val script = settings.arabicFont.script
     val bismillahWords = remember(quran, script) { if (script.bismillahInFirstAyah) wordRanges(quran.arabicIn(script).ayah(AyahRef(1, 1))).size else 0 }
-    LazyColumn(state = listState, modifier = modifier.widthIn(max = columnWidth).fillMaxSize().background(QuranTheme.colors.veil).pinchToZoom { factor ->
+    LazyColumn(state = listState, modifier = modifier.widthIn(max = columnWidth).fillMaxSize().background(QuranTheme.colors.veil).closeOnTapOutsideCard(marked.tapped, listState, touches.onTapOutsideCard).pinchToZoom { factor ->
         translations.sizeChoices?.zoom(settings.extraTranslationIds, factor)
         touches.onZoomText(factor)
     }) {
@@ -100,7 +106,7 @@ internal fun ReaderList(
             val translationTexts = translations.textsOf(state, surah)
             val surahMarks = marksBySurah.getValue(surah)
             item(key = "header:$surah") { SurahHeader(info, onOpenFacts = { touches.onOpenFacts(surah) }, bismillah = quran.cardBismillah(settings.arabicFont.script, surah)) }
-            items(arabicAyahs.size, key = { "$surah:${it + 1}" }) { index ->
+            items(arabicAyahs.size, key = { ayahItemKey(surah, it + 1) }) { index ->
                 val ayah = index + 1
                 val ref = AyahRef(surah, ayah)
                 // The strip belongs to the item of the ayah, so an ayah is still one item.
@@ -124,6 +130,8 @@ internal fun ReaderList(
                     digits = state.settings.digits,
                     onLongClick = { touches.onAyahLongClick(ref) },
                     onClick = touches.onAyahClick?.let { click -> { click(ref) } },
+                    actions = { touches.actions(ref) },
+                    actionsShown = marked.tapped == ref,
                 )
             }
         }

@@ -30,6 +30,18 @@ class ContactFlowTest : FlowTest() {
     }
 
     @Test
+    fun feedbackOpensOnlyAnEditableDraftAndTheLinkGoesToReleases() {
+        val links = Links()
+        runApp(newStore(), ready = "Tatmain is young", startRoutes = com.example.quran.navigation.parseStartRoute("news"), uriHandler = links) {
+            assertTrue(links.opened.isEmpty())
+            onNodeWithText("Write to us").performClick()
+            assertTrue(links.opened.single().startsWith("mailto:${SupportContact.EMAIL}?subject="))
+            onNodeWithText("Releases on GitHub").performScrollTo().performClick()
+            assertEquals("https://github.com/jav-ed/tatmain/releases", links.opened.last())
+        }
+    }
+
+    @Test
     fun aReasonOpensTheDraftInTheEmailAppAndAPhoneWithoutOneIsToldAndGetsTheAddress() {
         val links = Links()
         runApp(newStore(), uriHandler = links) {

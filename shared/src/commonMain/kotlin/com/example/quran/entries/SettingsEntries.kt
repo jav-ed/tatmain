@@ -17,6 +17,8 @@ import com.example.quran.navigation.PrayerCallPage
 import com.example.quran.navigation.Privacy
 import com.example.quran.navigation.Reader
 import com.example.quran.navigation.ReadingSettingsPage
+import com.example.quran.navigation.ReadingAppearance
+import com.example.quran.feature.settings.reading.ReadingAppearanceScreen
 import com.example.quran.navigation.ReciterPage
 import com.example.quran.navigation.ReciterJuzPage
 import com.example.quran.navigation.RecitersPage
@@ -86,6 +88,14 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
             SettingsTopicScreen(route.topic, state.settings, state.translationChoices, actions.changeSettings, sample = textSample(state), onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onGetMoreTranslations = getMoreTranslations)
         }
     }
+    entry<ReadingAppearance> {
+        with(wiring.value) {
+            ReadingAppearanceScreen(
+                state.settings, state.translationChoices, textSample(state), actions.changeSettings,
+                onOpenSettings = { open(SettingsPage) }, onGetMoreTranslations = getMoreTranslations, onBack = { back() },
+            )
+        }
+    }
     entry<ReadingSettingsPage> {
         with(wiring.value) {
             ReadingSettingsScreen(state.settings, state.translationChoices, actions.changeSettings, onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onGetMoreTranslations = getMoreTranslations)
@@ -151,6 +161,11 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     entry<TextCheckPage> {
         with(wiring.value) {
             TextCheckScreen(state.translationChoices, check = actions.checkText, onContact = { open(ContactAboutCheck(it)) }, onBack = { back() })
+        }
+    }
+    entry<com.example.quran.navigation.AppNews> {
+        with(wiring.value) {
+            com.example.quran.feature.settings.about.news.AppNewsScreen(platform.feedbackVersion, onBack = { back() })
         }
     }
     entry<Privacy> {

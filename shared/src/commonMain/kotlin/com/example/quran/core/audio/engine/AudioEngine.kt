@@ -39,6 +39,9 @@ interface AudioEngine {
      */
     fun positionMillis(): Long
 
+    /** Length of the current uncut recording. Null until the engine knows its length, never an estimate from the file size. */
+    fun durationMillis(): Long?
+
     /**
      * How many times each file of the list plays before the next one starts, 1 for once. It applies to a list of one file per
      * ayah or a bounded ayah slice ([AudioItem.repeatableAyah]), never to a continuous whole-surah recording. Takes effect from

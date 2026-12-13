@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
@@ -23,6 +22,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.PlayPauseIcon
+import com.example.quran.core.design.components.RingNumeral
 import com.example.quran.core.design.components.controls.SymbolButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
@@ -32,7 +32,7 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 
 /**
- * One place in a list, set like a line of a table of contents (2026-12-11): a figure in gold, the name in the voice face with the Arabic name of its surah on the same line, and under them one line or
+ * One place in a list, set like a line of a table of contents (2026-12-11): a number in a gold ring, the name in the voice face with the Arabic name of its surah on the same line, and under them one line or
  * two of what it is ("The Cow · 286 ayat · Madinah"), each line of [detail] on its own line (a new line separates them). Nothing divides the rows but their own room.
  * It is the row of the All surahs page (the surah, juz, page and ruku lists), of the search results and of the saved ayat.
  * The Arabic name never leaves a row: at the larger text sizes ([isLargeText]) it moves from the end of the name's line to stand under the detail, so the name keeps the room it needs.
@@ -59,8 +59,6 @@ fun PlaceRow(
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     val large = isLargeText()
-    // The column of figures grows with the text, so "604" never wraps and the names stay on one edge down the list.
-    val figureWidth = with(LocalDensity.current) { FIGURE_WIDTH.toDp() }
     val state = when (audio) {
         RowAudio.None -> null
         RowAudio.Playing -> "Playing"
@@ -77,11 +75,11 @@ fun PlaceRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        // The figure stands at the top, on the line of the name, as in a table of contents; the bars of the playing place take its seat.
-        Box(Modifier.width(figureWidth).align(Alignment.Top).height(with(LocalDensity.current) { typography.entry.lineHeight.toDp() }), contentAlignment = Alignment.CenterStart) {
-            if (audio == RowAudio.None) {
-                QuranText(badge, typography.figure.copy(fontSize = typography.body.fontSize, lineHeight = typography.body.lineHeight), color = colors.ornamentText)
-            } else {
+        // Playing and paused keep the same ring and alignment as the number.
+        if (audio == RowAudio.None) {
+            RingNumeral(badge)
+        } else {
+            RingNumeral(badge) {
                 LucideIcon(LucideIcons.AudioLines, if (audio == RowAudio.Playing) colors.accent else colors.textSecondary, size = 18.dp)
             }
         }
@@ -119,9 +117,6 @@ private fun ArabicName(name: String, box: Modifier, alignment: Alignment, text: 
 }
 
 private val LISTEN_ICON = 14.dp
-
-// The width of the column of figures at the normal text size; it scales with the text.
-private val FIGURE_WIDTH = 28.sp
 
 // The room of a 44 dp symbol button round its 20 dp glyph, on one side.
 private val TRAILING_ROOM = 12.dp

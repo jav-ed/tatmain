@@ -4,7 +4,7 @@ import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SurahInfo
 
 /** A place the quick jump can open: a surah and an ayah inside it. [unit] is set when the place is where a page or a juz begins. */
-data class JumpTarget(val surah: SurahInfo, val ayah: Int, val unit: PlaceUnit? = null)
+data class JumpTarget(val surah: SurahInfo, val ayah: Int, val unit: PlaceUnit? = null, val ayahSpecified: Boolean = false)
 
 /** Everything the quick jump understands: a page or juz by prefix (p50, j5), or else a surah by number or name with an optional ayah. */
 fun findPlaces(input: String, metadata: QuranMetadata): List<JumpTarget> = findUnitTarget(input, metadata) ?: findJumpTargets(input, metadata.surahs)
@@ -27,7 +27,7 @@ fun findJumpTargets(input: String, surahs: List<SurahInfo>): List<JumpTarget> {
     if (tokens.isEmpty()) return emptyList()
 
     val ayahToken = tokens.last().takeIf { tokens.size > 1 && it.all(Char::isDigit) }
-    val ayah = ayahToken?.toIntOrNull()
+    val ayah = if (ayahToken == null) null else ayahToken.toIntOrNull() ?: return emptyList()
     val head = if (ayahToken == null) tokens else tokens.dropLast(1)
 
     val matches = if (head.size == 1 && head[0].all(Char::isDigit)) {
@@ -36,7 +36,7 @@ fun findJumpTargets(input: String, surahs: List<SurahInfo>): List<JumpTarget> {
         matchName(head.joinToString(""), surahs)
     }
     return matches
-        .map { JumpTarget(it, ayah ?: 1) }
+        .map { JumpTarget(it, ayah ?: 1, ayahSpecified = ayah != null) }
         .filter { it.ayah in 1..it.surah.ayahCount }
 }
 

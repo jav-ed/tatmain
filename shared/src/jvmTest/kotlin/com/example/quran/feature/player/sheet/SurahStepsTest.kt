@@ -1,6 +1,7 @@
 package com.example.quran.feature.player.sheet
 
 import com.example.quran.core.data.TanzilMetadataParser
+import com.example.quran.feature.player.sheet.pages.SurahSteps
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals

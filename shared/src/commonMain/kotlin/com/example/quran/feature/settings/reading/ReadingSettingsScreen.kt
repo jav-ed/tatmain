@@ -6,7 +6,7 @@ import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.settings.reading.controls.ReadingControls
 
-/** The settings page for reading: the same controls as the quick sheet in the reader, on a page of their own. */
+/** The settings page for reading: the same controls as the Aa page in the reader, on a page of their own. */
 @Composable
 fun ReadingSettingsScreen(
     settings: ReadingSettings,

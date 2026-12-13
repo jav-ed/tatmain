@@ -215,7 +215,8 @@ object Reciters {
     val Muaiqly: Reciter = com.example.quran.core.audio.catalogue.ExpandedReciters.all.single { it.id == "mp3quran.102" }
 
     // The order is the order of the page of the reciters, and each reciter's mark comes from its place here: add a new voice at the end, never in the middle.
-    val all = listOf(Alafasy, Husary, Sudais, Shuraim, Muaiqly, Ajamy, Hudhaify, Shaatree, RaadAlKurdi) + com.example.quran.core.audio.catalogue.ExpandedReciters.all.filter { it !== Muaiqly } +
+    // Alafasy: not offered for now (owner, 2026-12-11); the entry stays for later. He comes back at the front of this list, where his place and every mark were.
+    val all = listOf(/* Alafasy, */ Husary, Sudais, Shuraim, Muaiqly, Ajamy, Hudhaify, Shaatree, RaadAlKurdi) + com.example.quran.core.audio.catalogue.ExpandedReciters.all.filter { it !== Muaiqly } +
         listOf(Jibreel, HusaryMujawwad)
 
     /**
@@ -223,6 +224,14 @@ object Reciters {
      * so both read it through [currentId]. An id that is neither here nor in [all] still stops the app ([byId]).
      */
     private val formerIds = mapOf("ar.mahermuaiqly" to "mp3quran.102")
+
+    /**
+     * The voices that are not offered ([Alafasy], owner, 2026-12-11) but that the lists we read still name: the recitation catalogue of Quran_Assets and the hosted list of faces.
+     * Those two skip exactly these ids ([isWithdrawn]); any other id they name that is not in [all] still stops the app ([byId]).
+     */
+    private val withdrawnIds = setOf(Alafasy.id)
+
+    fun isWithdrawn(id: String): Boolean = currentId(id) in withdrawnIds
 
     fun currentId(id: String): String = formerIds[id] ?: id
 

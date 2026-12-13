@@ -10,6 +10,7 @@ import platform.AVFoundation.AVPlayerItemDidPlayToEndTimeNotification
 import platform.AVFoundation.AVQueuePlayer
 import platform.AVFoundation.addPeriodicTimeObserverForInterval
 import platform.AVFoundation.currentTime
+import platform.AVFoundation.duration
 import platform.AVFoundation.pause
 import platform.AVFoundation.play
 import platform.AVFoundation.rate
@@ -109,6 +110,13 @@ class AvQueueAudioEngine : AudioEngine {
     private fun playAtSpeed() {
         player.play()
         player.rate = speed
+    }
+
+    override fun durationMillis(): Long? {
+        val item = activeItem ?: return null
+        val seconds = CMTimeGetSeconds(item.duration)
+        // AVPlayer reports an indefinite time while it prepares the item.
+        return if (seconds.isFinite()) (seconds * MILLIS_PER_SECOND).toLong() else null
     }
 
     override fun positionMillis(): Long {

@@ -42,6 +42,8 @@ import okio.Path.Companion.toPath
  * One file must have one store in the whole process, so the platform apps create it once.
  */
 class SettingsStore(private val dataStore: DataStore<Preferences>) {
+    val updates = com.example.quran.core.release.UpdateStore(dataStore)
+    val feedback = com.example.quran.core.contact.FeedbackStore(dataStore)
     val translationSizes = com.example.quran.core.settings.translation.TranslationSizeStore(dataStore)
     val downloads = com.example.quran.core.download.policy.DownloadSettingsStore(dataStore)
 

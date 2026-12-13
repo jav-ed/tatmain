@@ -20,11 +20,12 @@ import com.example.quran.core.settings.withChosenTranslation
 import com.example.quran.feature.settings.SettingsTopic
 import com.example.quran.feature.settings.reading.MoreTranslations
 import com.example.quran.feature.settings.reading.controls.typography.FontControls
+import com.example.quran.feature.settings.reading.controls.typography.LineSpacingPicker
 import com.example.quran.feature.settings.reading.controls.typography.TextSizeControls
 
 /**
- * Every reading choice, as one group of controls: view, translation, reciter, fonts, sizes and theme. The quick
- * sheet in the reader and the settings page both show exactly this, over the same state, so the two can never
+ * Every reading choice, as one group of controls: view, translation, reciter, fonts, sizes and theme. The Aa
+ * page in the reader and the settings page both show exactly this, over the same state, so the two can never
  * disagree. A change applies at once. Each [SettingsTopic] is also shown alone by [TopicControls], on its own page of the menu.
  */
 @Composable
@@ -52,7 +53,7 @@ fun TopicControls(
     settings: ReadingSettings,
     translations: List<TranslationChoice>,
     onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
-    /** Opens the page of the reciters, where a voice is chosen. Null where the topic is not the reciter's, such as the tabs of the quick sheet, which hold no reciter. */
+    /** Opens the page of the reciters, where a voice is chosen. Null where the topic is not the reciter's, such as the tabs of the Aa page, which hold no reciter. */
     onOpenReciters: (() -> Unit)? = null,
     /** Opens the downloads for more translations; null where the platform cannot download, and the picker then offers only what the app holds. */
     onGetMoreTranslations: (() -> Unit)? = null,
@@ -68,6 +69,10 @@ fun TopicControls(
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     if (!alone) QuranText("View", typography.label, color = QuranTheme.colors.ornamentText)
                     LayoutPicker(settings.layout, layouts, { layout -> onChange { it.copy(layout = layout) } })
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    QuranText("Line spacing", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
+                    LineSpacingPicker(settings.lineSpacing) { spacing -> onChange { it.copy(lineSpacing = spacing) } }
                 }
                 if (settings.layout == ReaderLayout.SideBySide && !wide) {
                     QuranText("Side by side needs a wider screen, so the reader shows it stacked here.", typography.caption, color = QuranTheme.colors.textSecondary)

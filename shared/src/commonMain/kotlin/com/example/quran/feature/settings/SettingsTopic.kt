@@ -10,7 +10,7 @@ import kotlinx.serialization.Serializable
 
 /**
  * The topics of the menu, each a row with the current choice written under its title and a page of its own. The order here is the order of the settings page (its groups: what is read,
- * the look, sound and touch) and so also the order of the controls in [ReadingControls], on the page of all the choices and in the quick sheet of the reader.
+ * the look, sound and touch) and so also the order of the controls in [ReadingControls], on the page of all the choices and in the Aa page of the reader.
  */
 @Serializable
 enum class SettingsTopic(val title: String) {

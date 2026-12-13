@@ -87,6 +87,8 @@ class ExoPlayerAudioEngine(
         player.seekTo(millis - item.startMillis)
     }
 
+    override fun durationMillis(): Long? = player.duration.takeUnless { it == C.TIME_UNSET }
+
     override fun positionMillis(): Long = (currentItem()?.startMillis ?: 0L) + player.currentPosition
 
     // Each ayah file plays [repeatTimes] times: the player loops the current file while pass < repeatTimes, gaplessly, and the

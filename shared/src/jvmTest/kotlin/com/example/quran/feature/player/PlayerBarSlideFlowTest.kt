@@ -3,7 +3,9 @@ package com.example.quran.feature.player
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SkikoComposeUiTest
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -30,6 +32,42 @@ class PlayerBarSlideFlowTest : FlowTest() {
     private fun playing() = checkNotNull(player.state.value as? PlayerState.Playing) { "Nothing is recited; the player is ${player.state.value}" }
 
     private fun SkikoComposeUiTest.lensShown() = onAllNodes(hasTestTag(SCRUB_LENS_TAG), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    // The first tap on the portrait opens the reader. A second tap opens its menu without duplicating the reading view.
+    @Test
+    fun fromHomeTheBarOpensThePlayingPlaceThenTheControls() {
+        player.playFrom(perAyahVoice, surah = 2, surahName = "Al-Baqara", ayah = 34, ayahCount = 286)
+        player.pause()
+        runApp(perAyahStore(), ready = "All features", startRoutes = parseStartRoute("home"), player = player) {
+            val bar = onNodeWithText("Ayah 34 of 286 · ", substring = true)
+            bar.performTouchInput { click(Offset(36f, centerY)) }
+            assertShown("2. Al-Baqara")
+            assertMissing("Options")
+            onNode(hasTestTag("reader-ayah-2:34"), useUnmergedTree = true).assertExists()
+            bar.performClick()
+            assertShown("Go to")
+            assertShown("Options")
+            assertEquals(34, playing().ayah.ayah)
+            assertTrue(engine.paused)
+            systemBack()
+            assertShown("2. Al-Baqara")
+        }
+    }
+
+    @Test
+    fun pullingUpFromThePlayButtonOpensControlsWithoutStartingAudio() {
+        player.playFrom(perAyahVoice, surah = 2, surahName = "Al-Baqara", ayah = 34, ayahCount = 286)
+        player.pause()
+        runApp(perAyahStore(), ready = "All features", startRoutes = parseStartRoute("home"), player = player) {
+            onNodeWithContentDescription("Play").performTouchInput { swipe(center, center - Offset(0f, 160f)) }
+            assertShown("Go to")
+            assertShown("Options")
+            assertTrue(engine.paused)
+            assertEquals(34, playing().ayah.ayah)
+            systemBack()
+            assertDescribed("All features")
+        }
+    }
 
     @Test
     fun aSlideOnTheBarMovesAPausedRecitationWhenTheFingerLetsGoAndKeepsItPaused() = runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:1"), player = player) {

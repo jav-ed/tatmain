@@ -57,6 +57,8 @@ class Step(val name: String, val value: String)
  *   wait: 500          lets the app run for that many milliseconds (with a hand-driven clock, see Offscreen.kt, it moves the app clock only)
  *   sleep: 300         lets that many real milliseconds pass, for work that runs in the background (a download) while the app clock stands still
  *   swipein: Play Atcovi | up 0.3   puts the finger on that element and moves it that share of the screen's height (0.3 when none is said) up or down, as a finger scrolls a list from inside it.
+ *                      `left` and `right` move it that share of the screen's width, as a finger slides a row aside (the rows of the reader's own things uncover Delete or Remove so)
+ *   holdon: Remember to be humble   holds (long press) the one element whose text or description is exactly this, as `tap:` finds it: for a row that is not an ayah (a note, a saved place)
  *                      A sheet merges its content into one node, so scroll: swipes from the edge of the whole sheet, which can be a button of its foot, and misses the list above it
  *   scrollinfo:        logs every scroll area with its bounds and how far it is scrolled of how far it can go, to tell a list that cannot scroll from a gesture that misses it
  */
@@ -156,8 +158,8 @@ fun ComposeUiTest.perform(step: Step) {
         "scrollto" -> if (':' in step.value) {
             val passage = SavedPassage.parse(step.value)
             require(passage.isSingleAyah) { "scrollto needs one ayah key, not ${step.value}" }
-            onNode(hasScrollAction()).performScrollToKey(passage.first.toString())
-        } else onNode(hasScrollAction()).performScrollToIndex(step.value.toInt())
+            onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performScrollToKey(passage.first.toString())
+        } else onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollToIndex)).performScrollToIndex(step.value.toInt())
         "reveal" -> scrollIntoView(tapTarget(step.value))
         "see" -> check(matches(step.value).isNotEmpty()) { "Nothing on screen has the text or description '${step.value}'" }
         "missing" -> check(matches(step.value).isEmpty()) { "Something on screen has the text or description '${step.value}'" }
@@ -170,15 +172,24 @@ fun ComposeUiTest.perform(step: Step) {
         "swipein" -> step.value.split(" | ").let { (label, way) ->
             val (direction, shareText) = way.split(' ').let { it[0] to (it.getOrNull(1) ?: "0.3") }
             val share = checkNotNull(shareText.toFloatOrNull()) { "The share of a swipe is a number like 0.3, got '$shareText'" }
-            val travel = onRoot().fetchSemanticsNode().size.height * share
+            val rootSize = onRoot().fetchSemanticsNode().size
+            val travel = rootSize.height * share
+            val across = rootSize.width * share
             tapTarget(label).performTouchInput {
                 val along = when (direction) {
                     "up" -> Offset(0f, -travel)
                     "down" -> Offset(0f, travel)
-                    else -> error("swipein takes up or down, got '$direction'")
+                    "left" -> Offset(-across, 0f)
+                    "right" -> Offset(across, 0f)
+                    else -> error("swipein takes up, down, left or right, got '$direction'")
                 }
                 swipe(start = center, end = center + along, durationMillis = SWIPE_MILLIS)
             }
+        }
+        "holdon" -> tapTarget(step.value).let { target ->
+            if (!target.isDisplayed()) scrollIntoView(target)
+            check(target.isDisplayed()) { "'${step.value}' is not on screen, even after scrolling to it" }
+            target.performTouchInput { longClick() }
         }
         "scrollinfo" -> onAllNodes(hasScrollAction()).fetchSemanticsNodes().forEachIndexed { index, node ->
             val range = node.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange)

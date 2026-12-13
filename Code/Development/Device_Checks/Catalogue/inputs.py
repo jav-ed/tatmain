@@ -12,6 +12,7 @@ sys.path.extend([str(SKILL_CODE)])
 from machine import ADB, app
 
 PACKAGE = app('android', 'package')
+ACTIVITY = app('android', 'activity')
 ROOT = f'/sdcard/Android/data/{PACKAGE}/files/Downloads'
 
 

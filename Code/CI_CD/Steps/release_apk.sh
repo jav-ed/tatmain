@@ -58,6 +58,8 @@ echo "Building $tag from $commit (waits up to 10 minutes for the shared build lo
 apk_built="$work/androidApp/build/outputs/apk/release/androidApp-release.apk"
 [[ -f "$apk_built" ]] || fail "The build finished without $apk_built"
 
+uv run Code/CI_CD/Steps/check_apk_identity.py "$apk_built" --source "$work" --aapt2 "$TATMAIN_BUILD_TOOLS/aapt2"
+
 # The APK must carry our release key and no other: compare the certificate with the public fingerprint.
 signed_with="$("$TATMAIN_BUILD_TOOLS/apksigner" verify --print-certs "$apk_built" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
 [[ "$signed_with" == "$TATMAIN_CERT_SHA256" ]] || fail "The APK is signed with $signed_with, not with our release key $TATMAIN_CERT_SHA256"

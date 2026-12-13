@@ -17,8 +17,6 @@ import com.example.quran.feature.reader.share.PassageSharingState
  */
 @Stable
 class ReaderSheetState(start: AyahRef) {
-    var viewSwitchOpen by mutableStateOf(false)
-
     /** The sheet "Go to a surah", opened by the name of the surah on the top bar. */
     var surahsOpen by mutableStateOf(false)
 
@@ -62,16 +60,15 @@ class ReaderSheetState(start: AyahRef) {
         // Only primitives/metadata enter saved state. The repository and its Quran files remain outside it.
         val Saver = mapSaver(
             save = { state: ReaderSheetState -> mapOf(
-                "version" to 3, "actionsSurah" to state.actionsRef.surah, "actionsAyah" to state.actionsRef.ayah,
-                "viewSwitchOpen" to state.viewSwitchOpen, "surahsOpen" to state.surahsOpen, "actionsOpen" to state.actionsOpen, "compareOpen" to state.compareOpen,
+                "version" to 4, "actionsSurah" to state.actionsRef.surah, "actionsAyah" to state.actionsRef.ayah,
+                "surahsOpen" to state.surahsOpen, "actionsOpen" to state.actionsOpen, "compareOpen" to state.compareOpen,
                 "notesOpen" to state.notesOpen, "notesPassage" to state.notesPassage.toString(),
                 "collectOpen" to state.collectOpen, "collectPassage" to state.collectPassage.toString(),
             ) + state.sharing.toSaved() },
             restore = { saved ->
                 val version = saved.required<Int>("version")
-                check(version in 1..3) { "Unsupported reader-sheet saved-state version: $version" }
+                check(version in 1..4) { "Unsupported reader-sheet saved-state version: $version" }
                 ReaderSheetState(AyahRef(saved.required("actionsSurah"), saved.required("actionsAyah"))).apply {
-                    viewSwitchOpen = saved.required("viewSwitchOpen")
                     // Versions 1 and 2 are from before "Go to a surah": it was never open.
                     surahsOpen = if (version < 3) false else saved.required("surahsOpen")
                     actionsOpen = saved.required("actionsOpen")

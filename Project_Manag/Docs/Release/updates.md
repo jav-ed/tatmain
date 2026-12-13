@@ -1,6 +1,14 @@
 # Telling readers of an update
 
-How a reader learns that a newer version of the app is there, and how strongly we ask them to take it. **Decided (owner, 2026-12-11): the mix C + D + E below.** Not built yet.
+How a reader learns that a newer version of the app is there, and how strongly we ask them to take it. **Decided (owner, 2026-12-11): the mix C + D + E below.** The Android release checks for a newer GitHub version (C). D applies only if an old build stops working. E begins with the first update.
+
+## Feedback and releases
+
+The welcome page names this as an early version. In All features, **Tatmain is young** opens the feedback page and a link to the releases on GitHub. The reader can open an editable draft with the app and Android versions shown on the page. Only the reader sends it.
+
+On Android, the first visit to the home screen after three days offers feedback once, when the player and the loader are quiet. The first day and whether the invitation was offered stay on this installation (`core/contact/FeedbackStore.kt`). Closing it, including with **Not now**, keeps it closed across updates. The menu stays available. A visit to the GitHub page starts only on a tap.
+
+On a quiet Home screen the Android release checks the [latest GitHub release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) at most once per day under the download network policy. The app compares the published version with its own and offers each newer version once. Debug builds skip the check. Only the version number is used. The destination is fixed in the app. No file is installed by the check. See `core/release/`.
 
 ## Why at all
 

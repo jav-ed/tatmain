@@ -64,7 +64,7 @@ class AfterSurahFlowTest : FlowTest() {
 
     @Test
     fun eachAyahCanBePlayedSeveralTimesWithAVoiceThatHasOneFilePerAyah() {
-        val store = newStore()
+        val store = perAyahStore()
         runReader(store) {
             onNodeWithContentDescription("Listen to this surah").performClick()
             assertShown("Ayah 1 of 7 · ", substring = true)

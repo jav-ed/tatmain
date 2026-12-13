@@ -22,7 +22,7 @@ import com.example.quran.core.settings.MIN_TRANSLATION_SIZE
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.model.TranslationChoice
 
-/** The sizes of the Arabic and of the translation, as two rows with a hairline between them, and the line spacing as cards of drawings. The preview above them shows the result. Additional sources can choose sizes below these shared controls. */
+/** The sizes of the Arabic and of the translation, as two rows with a hairline between them. The preview above them shows the result. Additional sources can choose sizes below these shared controls. */
 @Composable
 fun TextSizeControls(settings: ReadingSettings, onChange: ((ReadingSettings) -> ReadingSettings) -> Unit, translations: List<TranslationChoice>) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
@@ -40,10 +40,6 @@ fun TextSizeControls(settings: ReadingSettings, onChange: ((ReadingSettings) -> 
                 onDecrease = { onChange { it.copy(translationSize = (it.translationSize - SIZE_STEP).coerceAtLeast(MIN_TRANSLATION_SIZE)) } },
                 onIncrease = { onChange { it.copy(translationSize = (it.translationSize + SIZE_STEP).coerceAtMost(MAX_TRANSLATION_SIZE)) } },
             )
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            QuranText("Line spacing", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
-            LineSpacingPicker(settings.lineSpacing) { spacing -> onChange { it.copy(lineSpacing = spacing) } }
         }
         AdditionalSizeControls(settings, translations)
     }

@@ -62,7 +62,7 @@ class CalendarFlowTest : FlowTest() {
         assertShown("11 October 2026 · Umm al-Qura")
         assertShown("Coming days")
         assertShown("Laylat al-Raghaib")
-        assertShown("in 61 days")
+        assertDescribed("in 61 days", substring = true)
         assertShown("All the days that matter")
         assertDescribed("Calendar settings")
     }
@@ -120,17 +120,17 @@ class CalendarFlowTest : FlowTest() {
             assertShown("Today is 30 Rabi' al-Thani 1448 in this count.")
             assertShown("The date changes at midnight, like the date on your phone", substring = true)
             // The adjustment is a stepper along earlier and later: the right button moves the dates a day later, which the converter signs as -1.
-            onNodeWithContentDescription("One day later").performClick()
+            onNodeWithContentDescription("One day later").performScrollTo().performClick()
             waitForSaved(store, "a country that begins a month a day after the count is -1") { it.adjustmentDays == -1 }
             assertShown("1 day later")
             assertShown("Today is 29 Rabi' al-Thani 1448 in this count.")
 
-            onNodeWithText("Tabular, civil").performClick()
+            onNodeWithText("Tabular, civil").performScrollTo().performClick()
             waitForSaved(store, "the tabular count is saved") { it.count == HijriCount.TabularCivil }
             val expected = HijriConverter.toHijri(CalendarDay(2026, 10, 11), HijriCount.TabularCivil, -1).date
             assertShown("Today is $expected in this count.")
 
-            onNodeWithText("Saturday").performClick()
+            onNodeWithText("Saturday").performScrollTo().performClick()
             waitForSaved(store, "the week begins on Saturday") { it.weekStart == WeekStart.Saturday }
 
             onNodeWithContentDescription("Back").performClick()
@@ -158,10 +158,10 @@ class CalendarFlowTest : FlowTest() {
         onNodeWithText("All the days that matter").performScrollTo().performClick()
         assertShown("1448 AH")
         assertShown("Islamic New Year")
-        assertShown("1 Muharram · 16 Jun")
-        assertShown("Over")
+        assertDescribed("Islamic New Year, 1 Muharram, 16 Jun, Over", substring = true)
         assertShown("Hajj")
-        assertShown("8 to 13 Dhul Hijjah · 14 May to 19 May", substring = true)
+        assertDescribed("Hajj, 8 Dhul Hijjah, 14 to 19 May", substring = true)
+        assertDescribed("Days 8 to 13", substring = true)
         onNodeWithContentDescription("Next year").performClick()
         assertShown("1449 AH")
         onNodeWithContentDescription("Previous year").performClick()
@@ -195,7 +195,7 @@ class CalendarFlowTest : FlowTest() {
             assertEquals(1, onAllNodesWithText("1300 to 1600", substring = true).size, "the coming days do not say it a second time")
             assertEquals(0, onAllNodesWithContentDescription("Next month").size, "there is no month to move to")
             onNodeWithText("Change the way of counting").performClick()
-            onNodeWithText("Tabular, civil").performClick()
+            onNodeWithText("Tabular, civil").performScrollTo().performClick()
             waitForSaved(store, "the tabular count is saved") { it.count == HijriCount.TabularCivil }
             onNodeWithContentDescription("Back").performClick()
             val lines = DateLines.of(CalendarDay(1800, 1, 1), HijriConverter.toHijri(CalendarDay(1800, 1, 1), HijriCount.TabularCivil).date, DateLead.Hijri)
@@ -231,7 +231,7 @@ class CalendarFlowTest : FlowTest() {
 
     @Test
     fun theSettingsMenuHasACalendarRowThatSaysWhatComesFirstAndOpensTheChoices() = runApp(newStore(), ready = "Settings", startRoutes = parseStartRoute("settings:topics"), zonedClock = sunday) {
-        assertShown("Dates")
+        assertShown("Home and dates")
         onNodeWithText("Calendar").performScrollTo()
         assertShown("Hijri first · Umm al-Qura")
         onNodeWithText("Calendar").performClick()

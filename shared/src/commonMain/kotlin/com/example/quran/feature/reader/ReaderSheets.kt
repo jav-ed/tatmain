@@ -24,7 +24,7 @@ import com.example.quran.feature.reader.notes.NoteSheet
 import com.example.quran.feature.reader.share.PassageSharingSheets
 
 /**
- * The sheets that slide up over the reader: the quick view switch ([viewSwitch], owned by the settings feature), "Go to a surah" ([surahSheet]), the actions of a held ayah,
+ * The sheets that slide up over the reader: "Go to a surah" ([surahSheet]), the actions of a held ayah,
  * the notes on it, the collections, the translations side by side and the card to share as a picture. Their state is [sheets]. They sit in the
  * box of the reader, over the text and its dim layer.
  */
@@ -40,7 +40,6 @@ fun BoxScope.ReaderSheets(
     onRangeShared: () -> Unit,
     device: ReaderDevice,
     loadTranslation: suspend (id: String) -> Translation,
-    viewSwitch: @Composable (onClose: () -> Unit) -> Unit,
     /** The surah the top bar names, which "Go to a surah" is about. */
     surah: Int,
     surahSheet: @Composable (current: Int, onClose: () -> Unit) -> Unit,
@@ -51,9 +50,6 @@ fun BoxScope.ReaderSheets(
     @Suppress("DEPRECATION")
     val clipboard = LocalClipboardManager.current
 
-    SheetHost(visible = sheets.viewSwitchOpen, onDismiss = { sheets.viewSwitchOpen = false }) {
-        viewSwitch { sheets.viewSwitchOpen = false }
-    }
     SheetHost(visible = sheets.surahsOpen, onDismiss = { sheets.surahsOpen = false }) {
         surahSheet(surah) { sheets.surahsOpen = false }
     }

@@ -51,6 +51,10 @@ private val HeldThumbSize = 22.dp
 private val TrackHeight = 3.dp
 private val TrackCorner = 2.dp
 
+// The notch that keeps the place of what plays while a finger holds another step: 1.5 times the track above and below it, so it reads at arm's length (manager, 2026-12-11).
+private val NotchWidth = 3.dp
+private val NotchHeight = TrackHeight * 4
+
 // A finger that comes down this close to the thumb takes the thumb where it is: on a bar of 286 steps the thumb is 16 dp wide, and a finger that lands at its edge must not make the recitation jump
 // by the ayat that 8 dp hold.
 private val GrabRadius = 24.dp
@@ -63,7 +67,7 @@ private val GrabRadius = 24.dp
  *
  * A bar with many steps (the 286 ayat of Al-Baqarah are about 1 dp each) cannot be aimed at with a fingertip, so it can be given a [ruler]: while the finger is down a lens rises over the bar with the step
  * under the finger in large figures and the ruler of the steps around it, and a finger that goes up from the bar steers finer, one step for a few dp, as far as the ruler under it shows ([ScrubGear],
- * [ScrubLens]). Such a bar keeps its thumb where it was when the finger comes down close to it, and carries the finger's moves on from there, and still goes where the finger taps. A bar without a
+ * [ScrubLens]). With [keepsPlace] a gold notch stays where the value is while the finger holds another step, so the listener sees what plays and where they are going; it goes when the finger lets go. Such a bar keeps its thumb where it was when the finger comes down close to it, and carries the finger's moves on from there, and still goes where the finger taps. A bar without a
  * ruler is the plain bar: the thumb is where the finger is.
  *
  *
@@ -81,6 +85,7 @@ fun SeekBar(
     modifier: Modifier = Modifier,
     onDrag: (Int?) -> Unit = {},
     ruler: SeekRuler? = null,
+    keepsPlace: Boolean = false,
 ) {
     require(max >= min) { "A seek bar needs a last step ($max) that is not before its first ($min)" }
     val colors = QuranTheme.colors
@@ -177,6 +182,10 @@ fun SeekBar(
         Box(Modifier.fillMaxWidth().height(TrackHeight).clip(RoundedCornerShape(TrackCorner)).background(colors.divider))
         // The played part ends under the middle of the thumb. It is drawn to that length (the drawing reads the position), not given it as a width, which would be a recomposition at every move.
         Box(Modifier.fillMaxWidth().height(TrackHeight).drawBehind { drawRoundRect(accent, size = Size(centre(), size.height), cornerRadius = CornerRadius(TrackCorner.toPx())) })
+        if (keepsPlace && scrub.holding) {
+            val notch = with(density) { NotchWidth.toPx() }
+            Box(Modifier.offset { IntOffset((restingCentre() - notch / 2).roundToInt(), 0) }.size(NotchWidth, NotchHeight).clip(RoundedCornerShape(TrackCorner)).background(colors.ornament))
+        }
         Box(
             Modifier
                 .offset { IntOffset((centre() - thumbSizePx / 2).roundToInt(), 0) }

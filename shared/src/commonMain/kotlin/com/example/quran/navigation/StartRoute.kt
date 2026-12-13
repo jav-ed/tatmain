@@ -18,6 +18,7 @@ import com.example.quran.feature.settings.SettingsTopic
  *   reader:2:34     the reader at surah 2, ayah 34, with the All surahs page underneath so Back works
  *   reader:2:34-40  the same, with ayat 34 to 40 marked as a link to a range does
  *   facts:2         the facts of surah 2, with the All surahs page underneath
+ *   news            app news and feedback
  *   welcome         the first-run page, over the main menu
  *   saved | notes | collections | goal   those pages, over the main menu
  *   prayer | prayer:settings | prayer:place | prayer:method | prayer:call   the prayer times and the pages of their choices and of the call to prayer, over the main menu (each page under the next: settings under place and method)
@@ -31,7 +32,7 @@ import com.example.quran.feature.settings.SettingsTopic
  *   textcheck | credits | privacy | contact | backup | downloads | reciters   those pages, over the settings page, where the reader finds them
  *   credits:<kind> | credits:reciter:<id> | credits:photo:<id>:<file>   one kind of the credits (text, recitations, photographs, adhan, fonts, prayer, software), the credits of one reciter, the credit of one photograph, each over the page above it in the credit tree
  *   downloads:translations   the list of one kind of download, with the downloads page underneath (the kinds are the labels of AssetKind in lower case)
- *   reciter:<id>     the page of one reciter by its id (for example reciter:ar.alafasy), with the reciters underneath
+ *   reciter:<id>     the page of one reciter by its id (for example reciter:ar.husary), with the reciters underneath
  *   reciter:<id>:juz the juz downloads of that voice, over its reciter page
  *
  * Anything else is an error on purpose: a typo in a script must be seen, not turned into the main menu.
@@ -80,6 +81,7 @@ private fun parseAboveHome(text: String): List<Route> {
     if (text == "settings:home:picture") return listOf(MainMenu, SettingsPage, HomeSettingsPage, HomePicturePage)
     if (text == "textcheck") return listOf(MainMenu, SettingsPage, TextCheckPage)
     if (text == "credits") return listOf(MainMenu, SettingsPage, Credits)
+    if (text == "news") return listOf(MainMenu, AppNews)
     if (text == "privacy") return listOf(MainMenu, SettingsPage, Privacy)
     if (text == "contact") return listOf(MainMenu, SettingsPage, Contact)
     if (text == "backup") return listOf(MainMenu, SettingsPage, BackupPage)
@@ -122,7 +124,7 @@ private fun parseAboveHome(text: String): List<Route> {
         val surah = requireNotNull(parts[1].toIntOrNull()) { "Surah in start route '$text' is not a number" }
         return listOf(MainMenu, SurahList, SurahFactsPage(surah))
     }
-    require(parts.size == 3 && parts[0] == "reader") { "Start route must be home, menu, list, welcome, saved, notes, collections, goal, prayer, prayer:settings, prayer:place, prayer:method, prayer:month, prayer:call, calendar, calendar:days, calendar:settings, calendar:convert, calendar:notices, settings, settings:topics, settings:home, settings:home:picture, settings:home:<direction>, textcheck, credits, privacy, backup, downloads, downloads:<kind>, reciters, reciter:<id>, facts:<surah> or reader:<surah>:<ayah>, got '$text'" }
+    require(parts.size == 3 && parts[0] == "reader") { "Start route must be home, menu, list, welcome, news, saved, notes, collections, goal, prayer, prayer:settings, prayer:place, prayer:method, prayer:month, prayer:call, calendar, calendar:days, calendar:settings, calendar:convert, calendar:notices, settings, settings:topics, settings:home, settings:home:picture, settings:home:<direction>, textcheck, credits, privacy, backup, downloads, downloads:<kind>, reciters, reciter:<id>, facts:<surah> or reader:<surah>:<ayah>, got '$text'" }
     val surah = requireNotNull(parts[1].toIntOrNull()) { "Surah in start route '$text' is not a number" }
     val ayahs = parts[2].split("-")
     require(ayahs.size in 1..2) { "Ayah in start route '$text' is not a number or a range like 34-40" }

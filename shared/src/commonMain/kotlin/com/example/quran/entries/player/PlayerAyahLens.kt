@@ -31,18 +31,17 @@ import com.example.quran.feature.reader.ayah.TranslationLine
 import com.example.quran.feature.reader.ayah.shownTranslations
 import kotlin.math.roundToInt
 
-/** Where an ayah stands in the view: the one that is recited, or one of its neighbours, which are only the context around it. */
+/** Where an ayah stands in the view: the one that is recited, or the one after it, which is only the context that follows. The face has no ayah before it: the controls and the doors come first (owner's pick "B tight", 2026-12-11). */
 private enum class LensRole(val description: String) {
-    Before("Before the ayah that is recited"),
     Now("Reciting now"),
     After("After the ayah that is recited"),
 }
 
 /**
- * The ayah that is recited with the ayah before it and the one after it, as the first page of the player sheet shows them: in the script and with the translations the reader chose, the text exactly as imported, laid out as
+ * The ayah that is recited with the one after it, as the face of the player sheet shows them: in the script and with the translations the reader chose, the text exactly as imported, laid out as
  * the reader lays it out ([ReaderLayout]). It lives here because the features never import each other: the player is handed this and never holds Quran text, the way the duas are handed theirs. The ayah that is
  * recited has the reader's own mark for it, the soft wash and the bar of the accent, so what the listener learned there reads here; the ones around it are smaller and quieter. [onNow] is told where the
- * ayah that is recited stands (its top and its height, in pixels), so the page can keep it in view. The text is cut nowhere: a long ayah is as long as it is and the page scrolls.
+ * ayah that is recited stands (its top and its height, in pixels), so the face can keep it in view. The text is cut nowhere: a long ayah is as long as it is and the face scrolls.
  */
 @Composable
 internal fun PlayerAyahLens(app: AppState.Ready, ayah: AyahRef, onNow: (top: Int, height: Int) -> Unit) = QuranTextPart(app.text) { quran ->
@@ -51,14 +50,10 @@ internal fun PlayerAyahLens(app: AppState.Ready, ayah: AyahRef, onNow: (top: Int
     val arabic = quran.arabicIn(settings.arabicFont.script).surah(ayah.surah)
     val texts = translations.textsOf(app, ayah.surah)
     Column(Modifier.fillMaxWidth()) {
-        for (number in ayah.ayah - 1..ayah.ayah + 1) {
-            // The first ayah has none before it and the last none after it.
-            if (number < 1 || number > arabic.size) continue
-            val role = when {
-                number < ayah.ayah -> LensRole.Before
-                number == ayah.ayah -> LensRole.Now
-                else -> LensRole.After
-            }
+        for (number in ayah.ayah..ayah.ayah + 1) {
+            // The last ayah has none after it.
+            if (number > arabic.size) continue
+            val role = if (number == ayah.ayah) LensRole.Now else LensRole.After
             LensAyah(
                 role = role,
                 number = number,
@@ -79,7 +74,7 @@ private fun LensAyah(role: LensRole, number: Int, arabic: String, translations: 
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     val now = role == LensRole.Now
-    // The ayat around the one that is recited are context: a size smaller, in the quieter ink. The marker of the Arabic follows the size of its text.
+    // The ayah after the one that is recited is context: a size smaller, in the quieter ink. The marker of the Arabic follows the size of its text.
     val arabicStyle = if (now) typography.arabic else typography.arabic.scaled(AROUND_ARABIC)
     val arabicColor = if (now) colors.text else colors.textSecondary
     val lines = if (now) translations else translations.map { TranslationLine(it.slot, it.name, it.style.scaled(AROUND_TRANSLATION)) }

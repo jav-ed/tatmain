@@ -36,6 +36,17 @@ class SettingsStoreTest {
     }
 
     @Test
+    fun feedbackWaitsForThreeDaysAndAnIdleHomeAndIsNeverRepeated() = runBlocking {
+        val data = newDataStore()
+        val store = SettingsStore(data)
+        assertEquals(false, store.feedback.claim(100, onHome = false))
+        assertEquals(false, store.feedback.claim(102, onHome = true))
+        assertEquals(false, store.feedback.claim(103, onHome = false))
+        assertEquals(true, store.feedback.claim(103, onHome = true))
+        assertEquals(false, SettingsStore(data).feedback.claim(110, onHome = true))
+    }
+
+    @Test
     fun aFirstLaunchGivesTheDefaultsAndNoPosition() = runBlocking {
         val saved = SettingsStore(newDataStore()).load()
         assertEquals(ReadingSettings(), saved.settings)

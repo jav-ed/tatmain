@@ -13,12 +13,11 @@ import com.example.quran.feature.dua.categories.DuaCategoriesScreen
 import com.example.quran.feature.dua.requireTopicEmblems
 import com.example.quran.feature.dua.list.DuaListScreen
 import com.example.quran.feature.dua.page.DuaScreen
-import com.example.quran.feature.settings.reading.ReadingSheet
 import com.example.quran.navigation.DuaCategoryPage
 import com.example.quran.navigation.DuaDetailPage
 import com.example.quran.navigation.DuaPage
 import com.example.quran.navigation.Reader
-import com.example.quran.navigation.SettingsPage
+import com.example.quran.navigation.ReadingAppearance
 
 /** The duas section: its categories, the duas of one category and one dua. The section is on the menu only while the build holds a duas file, see [duaCatalogOrNull]. */
 internal fun EntryProviderScope<NavKey>.duaEntries(wiring: State<ScreenWiring>) {
@@ -48,8 +47,7 @@ internal fun EntryProviderScope<NavKey>.duaEntries(wiring: State<ScreenWiring>) 
                 startId = route.id,
                 layout = state.settings.layout,
                 passageText = { passage -> DuaPassageText(state, passage) },
-                // The sheet of the reader's own choices belongs to the settings feature and the features never import each other, so it is handed in here, as the reader gets it.
-                readingSheet = { onClose -> ReadingSheet(state.settings, state.translationChoices, actions.changeSettings, onOpenSettings = { onClose(); open(SettingsPage) }, onClose = onClose) },
+                onOpenReading = { open(ReadingAppearance) },
                 listening = duaListeningOf(this),
                 sharing = duaSharingOf(this),
                 saved = duaSavedOf(this),

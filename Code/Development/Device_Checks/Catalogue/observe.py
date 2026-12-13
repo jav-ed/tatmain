@@ -20,7 +20,7 @@ SKILL_CODE = Path(__file__).resolve().parents[4] / ".agents/skills/app-skills/Co
 sys.path.extend([str(SKILL_CODE), str(SKILL_CODE / "Device")])
 from adb_tools import adb, pick_serial, verify_installed_apk
 from machine import REPO
-from inputs import PACKAGE, catalogue_identity, inventory, shell
+from inputs import ACTIVITY, PACKAGE, catalogue_identity, inventory, shell
 
 TAG = 'TatmainCatalogue'
 PHASES = ['Packs', 'Streams', 'Inventory']
@@ -50,7 +50,7 @@ def sample(serial, index, output, timeout):
     before = inventory(serial)
     since = int(float(adb(serial, 'shell', 'cat', '/proc/uptime').split()[0]) * 1000)
     began = time.monotonic()
-    shell(serial, f'am start -W -n {PACKAGE}/.MainActivity --es start_route reciter:mp3quran.112')
+    shell(serial, f'am start -W -n {PACKAGE}/{ACTIVITY} --es start_route reciter:mp3quran.112')
     shown = set()
     deadline = began + timeout
     while True:

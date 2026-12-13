@@ -11,7 +11,7 @@ import com.example.quran.core.settings.ReadingSettings
 
 // Debug builds only (this folder is not in the release build): the gallery of the emblems of the duas on a real phone or emulator, so the drawing, the colours and the drawing-on are seen on the screen
 // they are made for, next to the offscreen pictures of the same page (EmblemsPreview, `emblems: on`). Open it with
-// `adb shell am start -n com.example.quran/.EmblemsPreviewActivity --es theme Night`, where the theme is any of the nine of the app (AppTheme) and Light when none is given. Nothing here is for the reader,
+// `adb shell am start -n com.javedab.tatmain/com.example.quran.EmblemsPreviewActivity --es theme Night`, where the theme is any of the nine of the app (AppTheme) and Light when none is given. Nothing here is for the reader,
 // and no page of the app links to it.
 class EmblemsPreviewActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

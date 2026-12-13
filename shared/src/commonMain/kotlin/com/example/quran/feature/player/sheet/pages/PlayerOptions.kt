@@ -1,8 +1,9 @@
-package com.example.quran.feature.player.sheet
+package com.example.quran.feature.player.sheet.pages
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import com.example.quran.feature.player.sheet.countdown
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -20,6 +21,7 @@ import com.example.quran.core.design.components.rows.JumpRow
 import com.example.quran.core.design.components.rows.RowGroup
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.feature.player.sheet.PlayerActions
 
 /** What the options of the player sheet show and what they do (features A8, A9 and A11), handed in so the sheet itself stays small. */
 class PlayerOptions(
@@ -125,6 +127,3 @@ private fun OptionGroup(title: String, content: @Composable () -> Unit) {
         content()
     }
 }
-
-/** Seconds as minutes and seconds, for example 12:05. */
-fun countdown(seconds: Int): String = "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"

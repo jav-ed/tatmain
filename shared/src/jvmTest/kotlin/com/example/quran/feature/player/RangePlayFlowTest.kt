@@ -29,7 +29,7 @@ class RangePlayFlowTest : FlowTest() {
     private val engine = FakeAudioEngine()
     private val player = PlaybackController(engine, FakeAudioLibrary(surahs = setOf(1, 2)))
 
-    private fun runReader(store: com.example.quran.core.settings.SettingsStore = newStore(), flow: SkikoComposeUiTest.() -> Unit) =
+    private fun runReader(store: com.example.quran.core.settings.SettingsStore = perAyahStore(), flow: SkikoComposeUiTest.() -> Unit) =
         runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), player = player, flow = flow)
 
     // The ayat of the reader are the ones with a long click, so the n-th of them is the n-th ayah in view.
@@ -68,8 +68,7 @@ class RangePlayFlowTest : FlowTest() {
 
     @Test
     fun aRangeThatRepeatsSaysWhichRoundItIsIn() {
-        val store = newStore()
-        runBlocking { store.saveSettings(ReadingSettings(repeatRange = RepeatTimes.Twice)) }
+        val store = perAyahStore(ReadingSettings(repeatRange = RepeatTimes.Twice))
         runReader(store) {
             chooseRangeToTheNextAyah()
             onNodeWithText("Listen").performClick()
@@ -86,7 +85,7 @@ class RangePlayFlowTest : FlowTest() {
 
     @Test
     fun theRepeatOfARangeIsChosenInThePlayerSheetAndSaved() {
-        val store = newStore()
+        val store = perAyahStore()
         runReader(store) {
             ayah(0).performTouchInput { longClick() }
             onNodeWithContentDescription("Listen to this ayah only").performClick()

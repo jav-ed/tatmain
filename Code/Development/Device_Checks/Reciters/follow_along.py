@@ -20,8 +20,13 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
-DEVICE = REPO / ".agents/skills/app-skills/Code/Device/device.py"
-PACKAGE = "com.example.quran"
+SKILL_CODE = REPO / ".agents/skills/app-skills/Code"
+sys.path.append(str(SKILL_CODE))
+from machine import app  # noqa: E402
+
+DEVICE = SKILL_CODE / "Device/device.py"
+PACKAGE = app("android", "package")
+ACTIVITY = app("android", "activity")
 
 
 def device(serial, *args):
@@ -30,7 +35,7 @@ def device(serial, *args):
 
 def start(serial, route):
     subprocess.run(["adb", "-s", serial, "shell", "am", "force-stop", PACKAGE], check=True)
-    subprocess.run(["adb", "-s", serial, "shell", "am", "start", "-W", "-n", f"{PACKAGE}/.MainActivity", "--es", "start_route", route],
+    subprocess.run(["adb", "-s", serial, "shell", "am", "start", "-W", "-n", f"{PACKAGE}/{ACTIVITY}", "--es", "start_route", route],
                    check=True, capture_output=True)
 
 

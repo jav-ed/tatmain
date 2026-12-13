@@ -48,9 +48,10 @@ object ReciterFaces {
             require(FILE_NAME.matches(face.file) && face.file == face.sha256.take(FINGERPRINT) + ".webp") { "A face is not named by its fingerprint: ${face.file}" }
             require(face.sha256.length == SHA256_HEX && face.bytes > 0) { "A face has no exact identity: ${face.file}" }
             require(face.page.startsWith("https://") && face.credit.isNotBlank() && face.licence.isNotBlank() && face.changes.isNotBlank()) { "A face names no source: ${face.file}" }
-            Reciters.byId(Reciters.currentId(face.reciter))
+            // The face of a voice that is not offered (Reciters.isWithdrawn) stays in the hosted list and is left out below; every other face must name a reciter we know.
+            if (!Reciters.isWithdrawn(face.reciter)) Reciters.byId(Reciters.currentId(face.reciter))
         }
-        return list
+        return FaceList(list.schema, list.madeUtc, list.faces.filterNot { Reciters.isWithdrawn(it.reciter) })
     }
 
     /** The credits of the faces, beside the bundled pictures and the gallery in [com.example.quran.core.audio.ReciterPictures]. */

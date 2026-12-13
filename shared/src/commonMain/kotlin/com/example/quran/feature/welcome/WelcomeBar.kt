@@ -28,7 +28,10 @@ import com.example.quran.core.design.theme.QuranTheme
 fun StartBar(onStart: () -> Unit) {
     Column(Modifier.fillMaxWidth().background(QuranTheme.colors.background)) {
         HairlineDivider()
-        PrimaryButton("Start reading", onStart, Modifier.padding(horizontal = Spacing.pageSide, vertical = Spacing.l).fillMaxWidth().heightIn(min = 52.dp))
+        QuranText("This is an early version of Tatmain.", QuranTheme.typography.caption,
+            Modifier.align(Alignment.CenterHorizontally).padding(horizontal = Spacing.pageSide).padding(top = Spacing.m),
+            color = QuranTheme.colors.textSecondary)
+        PrimaryButton("Start reading", onStart, Modifier.padding(horizontal = Spacing.pageSide).padding(top = Spacing.s, bottom = Spacing.l).fillMaxWidth().heightIn(min = 52.dp))
     }
 }
 

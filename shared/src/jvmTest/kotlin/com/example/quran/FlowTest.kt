@@ -16,7 +16,11 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.navigationevent.NavigationEventInput
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import com.example.quran.core.audio.PlaybackController
+import com.example.quran.core.audio.Reciters
+import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.audio.SecondPlayer
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
@@ -57,6 +61,20 @@ open class FlowTest {
         if (!firstRun) runBlocking { store.saveWelcomed() }
         return store
     }
+
+    // Tests that count files or assert engine indexes need one file per ayah, regardless of the app default.
+    protected val perAyahVoice = Reciters.Sudais
+
+    protected fun perAyahStore(settings: ReadingSettings = ReadingSettings()) = newStore().also {
+        runBlocking { it.saveSettings(settings.copy(reciterId = perAyahVoice.id)) }
+    }
+
+    // Desktop key events do not reach the system Back handlers. Use the same dispatcher as the app.
+    private val backInput = object : NavigationEventInput() {
+        fun press() = dispatchOnBackCompleted()
+    }
+
+    protected fun SkikoComposeUiTest.systemBack() = runOnIdle { backInput.press() }
 
     // The reader's own data of this test, in memory: a new one for every test, because the test class is made again for each test.
     protected val personalData: PersonalData = createJvmPersonalData()
@@ -112,6 +130,13 @@ open class FlowTest {
         )
         runSkikoComposeUiTest(size = Size(824f, 1784f), density = Density(2f)) {
             setContent {
+                val dispatcher = checkNotNull(LocalNavigationEventDispatcherOwner.current) {
+                    "The test scene needs a navigation dispatcher to deliver Back to the active screen"
+                }.navigationEventDispatcher
+                androidx.compose.runtime.DisposableEffect(dispatcher) {
+                    dispatcher.addInput(backInput)
+                    onDispose { dispatcher.removeInput(backInput) }
+                }
                 // A check can listen for the light ticks: the one it is given stands in for the phone's.
                 val feedback = haptic ?: LocalHapticFeedback.current
                 // Likewise the links: a check hands in its own opener, so that no real app (a browser, an email app) opens on the machine that runs it.

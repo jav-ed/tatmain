@@ -44,6 +44,9 @@ class SilentAudioEngine(private val buffering: Boolean = false) : AudioEngine {
         position = millis
     }
 
+    // A fixed length for the silent preview of the recording controls.
+    override fun durationMillis(): Long = 760_000L
+
     override fun positionMillis(): Long = position
 
     override fun repeatEach(times: Int) = Unit

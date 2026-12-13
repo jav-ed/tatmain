@@ -1,25 +1,29 @@
 package com.example.quran.feature.personal.notes
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.feature.personal.EmptyState
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.RemoveWithConfirm
+import com.example.quran.core.design.components.rows.remove.RemoveAsk
+import com.example.quran.core.design.components.rows.remove.RemovableRow
+import com.example.quran.core.design.components.rows.remove.RemoveSheet
 import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -31,42 +35,57 @@ import com.example.quran.core.personal.Note
 
 /**
  * The reader's notes on one page (feature P4), in the order of the Quran, with a search over the words, the surah names and the places.
- * A tap on a note opens the reader at its place, and the bin takes it away after a question. Only the reader's own words, names and numbers
- * are shown here, never the text of an ayah.
+ * A tap on a note opens the reader at its place. A note carries nothing that takes it away (2026-12-11): a slide of the finger uncovers Delete, and a tap on it or a hold on the note asks
+ * "Delete this note?" at once, so nothing the reader wrote goes without the question. Only the reader's own words, names and numbers are shown here, never the text of an ayah.
  */
 @Composable
 fun NotesScreen(metadata: QuranMetadata, notes: List<Note>, onOpen: (SavedPassage) -> Unit, onDelete: (id: String) -> Unit, onBack: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
+    var asked by remember { mutableStateOf<RemoveAsk?>(null) }
     val shown = notes.matching(query, metadata)
-    LazyPageScaffold(title = "Notes", onBack = onBack) {
-        if (notes.isEmpty()) {
-            item(key = "empty") {
-                EmptyState(LucideIcons.NotebookPen, "No notes yet", "Hold an ayah while you read and choose Write a note.")
-            }
-            return@LazyPageScaffold
-        }
-        item(key = "search") {
-            SearchField(value = query, onValueChange = { query = it }, hint = "Search your notes", onGo = {}, modifier = Modifier.padding(bottom = Spacing.l))
-        }
-        if (shown.isEmpty()) {
-            item(key = "none") { QuranText("No note fits that.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary) }
-        }
-        items(shown, key = { it.id }) { note ->
-            val place = placeOf(note.passage, metadata)
-            Column(rowMotion().padding(bottom = Spacing.l)) {
-                // The place in gold and the bin on one line, then the reader's words in the voice of the app.
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    QuranText(place, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText, modifier = Modifier.weight(1f))
-                    RemoveWithConfirm(description = "Delete the note on $place", question = "Delete this note?", onConfirm = { onDelete(note.id) })
+    // The rows carry the page margin themselves, so a slid row reaches the edge of the screen, and what is not a row puts the margin on itself.
+    val margin = Modifier.padding(horizontal = Spacing.pageSide)
+    Box(Modifier.fillMaxSize()) {
+        LazyPageScaffold(title = "Notes", onBack = onBack, sidePadding = 0.dp) {
+            if (notes.isEmpty()) {
+                item(key = "empty") {
+                    EmptyState(LucideIcons.NotebookPen, "No notes yet", "Hold an ayah while you read and choose Write a note.", margin)
                 }
-                QuranText(
-                    text = note.body,
-                    style = QuranTheme.typography.entry.copy(fontSize = NOTE_SIZE, lineHeight = NOTE_LINE),
-                    modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = "Open the reader here") { onOpen(note.passage) },
-                )
-                HairlineDivider(modifier = Modifier.padding(top = Spacing.l))
+                return@LazyPageScaffold
+            }
+            item(key = "search") {
+                SearchField(value = query, onValueChange = { query = it }, hint = "Search your notes", onGo = {}, modifier = margin.padding(bottom = Spacing.l))
+            }
+            if (shown.isEmpty()) {
+                item(key = "none") { QuranText("No note fits that.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary, modifier = margin) }
+            }
+            items(shown, key = { it.id }) { note ->
+                val place = placeOf(note.passage, metadata)
+                val ask = RemoveAsk(place, "Delete", "Delete this note?") { onDelete(note.id) }
+                Column(rowMotion()) {
+                    RemovableRow(word = "Delete", description = "Delete the note on $place", onRemove = { asked = ask }) {
+                        // The whole row is one target, its room and its rule included: a tap opens the reader at its place, a hold offers Delete.
+                        Column(
+                            Modifier.fillMaxWidth().combinedClickable(
+                                role = Role.Button,
+                                onClickLabel = "Open the reader here",
+                                onClick = { onOpen(note.passage) },
+                                onLongClickLabel = "Delete this note",
+                                onLongClick = { asked = ask },
+                            ),
+                        ) {
+                            // The place in gold, then the reader's words in the voice of the app.
+                            Column(margin) {
+                                QuranText(place, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
+                                QuranText(note.body, QuranTheme.typography.entry.copy(fontSize = NOTE_SIZE, lineHeight = NOTE_LINE))
+                            }
+                            HairlineDivider(modifier = margin.padding(vertical = Spacing.l))
+                        }
+                    }
+                }
             }
         }
+        RemoveSheet(asked) { asked = null }
     }
 }
 

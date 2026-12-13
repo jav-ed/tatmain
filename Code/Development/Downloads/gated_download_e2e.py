@@ -25,6 +25,7 @@ from machine import ADB, REPO, app  # noqa: E402
 
 DEVICE = SKILL_CODE / "Device/device.py"
 PACKAGE = app("android", "package")
+ACTIVITY = app("android", "activity")
 APK = REPO / app("build", "debug_apk")
 
 
@@ -76,7 +77,7 @@ def main():
     phone.adb("reverse", "tcp:18470", "tcp:18470")
     phone.adb("install", "-r", str(APK))
     phone.adb("shell", "pm", "clear", PACKAGE)
-    phone.adb("shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity")
+    phone.adb("shell", "am", "start", "-n", f"{PACKAGE}/{ACTIVITY}")
     deadline = time.monotonic() + 90
     while time.monotonic() < deadline and not any(word in phone.texts() for word in ("Skip", "Settings")):
         phone.dev("tap", "Wait")

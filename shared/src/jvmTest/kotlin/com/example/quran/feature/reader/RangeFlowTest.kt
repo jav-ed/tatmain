@@ -126,11 +126,12 @@ class RangeFlowTest : FlowTest() {
     }
 
     @Test
-    fun theStarOfARunTakesTheWholeRunOutOfTheSavedAyahs() {
+    fun holdingARunAndChoosingRemoveTakesTheWholeRunOutOfTheSavedAyahs() {
         val store = newStore()
         runBlocking { personalData.replaceSavedPassages(setOf(SavedPassage(AyahRef(2, 5), AyahRef(2, 9)), SavedPassage(AyahRef(18, 10)))) }
         runApp(store, ready = "Saved ayat", startRoutes = parseStartRoute("saved")) {
-            onNodeWithContentDescription("Remove Al-Baqara ayat 5 to 9 from saved ayat").performClick()
+            onNodeWithText("Ayat 5 to 9 of 286", useUnmergedTree = true).performTouchInput { longClick() }
+            onNodeWithText("Remove").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { personalData.savedPassages() }.size == 1 }
             assertMissing("Ayat 5 to 9 of 286")

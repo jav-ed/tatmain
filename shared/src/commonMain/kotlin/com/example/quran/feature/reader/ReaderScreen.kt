@@ -34,7 +34,10 @@ import com.example.quran.core.model.Quran
 import com.example.quran.core.model.Translation
 import com.example.quran.core.model.holding
 import com.example.quran.core.settings.ReaderLayout
-import com.example.quran.feature.reader.actions.bars.AyahQuickBar
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
+import com.example.quran.feature.reader.actions.AyahActionsRow
 import com.example.quran.feature.reader.actions.bars.RangeBar
 import com.example.quran.feature.reader.aids.AutoScrollControl
 import com.example.quran.feature.reader.aids.ReaderEdgeSlider
@@ -88,8 +91,8 @@ fun ReaderScreen(
     onOpenFacts: (surah: Int) -> Unit,
     /** Reads a bundled translation by its id, for comparing an ayah in all of them (feature S2). */
     loadTranslation: suspend (id: String) -> Translation,
-    /** The quick view switch drawn over the reader, given the way to close it. Owned by the settings feature. */
-    sheet: @Composable (onClose: () -> Unit) -> Unit,
+    /** Open the full page of reading choices, keeping the reader at this place. */
+    onOpenReading: () -> Unit,
     /** The sheet "Go to a surah", opened by the name of the surah on the top bar and given that surah and the way to close it. It is shared with the player, so it is handed in here. */
     surahSheet: @Composable (current: Int, onClose: () -> Unit) -> Unit,
     modifier: Modifier = Modifier,
@@ -112,8 +115,9 @@ fun ReaderScreen(
     val sheets = rememberSaveable(surah, startAyah, saver = ReaderSheetState.Saver) { ReaderSheetState(AyahRef(surah, startAyah)) }
     // The run of ayat being chosen (feature P1), started from the actions of an ayah. Null when no run is being chosen.
     var selection by rememberSaveable(surah, startAyah, stateSaver = RangeSelection.Saver) { mutableStateOf<RangeSelection?>(null) }
-    // The ayah the reader tapped (feature R14): marked in the list, with a small bar to listen from it. Gone when the reader scrolls on, taps it again or picks something on the bar.
-    var tapped by remember { mutableStateOf<AyahRef?>(null) }
+    // The inline actions belong to this reader position. A jump or a tap on another control lets them go.
+    var tapped by remember(surah, startAyah) { mutableStateOf<AyahRef?>(null) }
+    val closeCard = { tapped = null }
     // Both edges grow around the opened surah; the saved window and the list's saved index describe the same position.
     val window = rememberReaderWindow(metadata, surah)
     val sections = window.sections
@@ -129,6 +133,8 @@ fun ReaderScreen(
     KeepScreenOnWhile(state.settings.keepScreenOn, device.keepScreenOn)
     // A finger dragging the list means the reader moved on. Only a finger: the list that follows the recitation by itself must not take the bar away.
     LaunchedEffect(listState) { listState.interactionSource.interactions.collect { if (it is DragInteraction.Start) tapped = null } }
+    // Back closes the row of the tapped ayah before it leaves the reader.
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = tapped != null && selection == null, onBackCompleted = { tapped = null })
     LoadReaderEdges(listState, window)
     FollowRecitation(listState, window, audio.held, audio.current)
     val reducedMotion = LocalSystemReducesMotion.current
@@ -157,11 +163,11 @@ fun ReaderScreen(
                     surah = topSurah,
                     // The button is on the bar while the player holds nothing; with a surah in it, the player bar has the play and the pause.
                     showListen = audio.held == null,
-                    onBack = onBack,
+                    onBack = { if (tapped != null) closeCard() else onBack() },
                     // It plays from the first ayah in view.
-                    onListen = { audio.onPlayFrom(top) },
-                    onOpenViewSwitch = { sheets.viewSwitchOpen = true },
-                    onOpenSurahs = { sheets.surahsOpen = true },
+                    onListen = { closeCard(); audio.onPlayFrom(top) },
+                    onOpenViewSwitch = { closeCard(); onOpenReading() },
+                    onOpenSurahs = { closeCard(); sheets.surahsOpen = true },
                 )
             }
             Box(Modifier.weight(1f).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -185,6 +191,7 @@ fun ReaderScreen(
                         // A note is marked under the first ayah it lies on.
                         notes = notesByFirstAyah,
                         selection = selection?.range ?: tapped?.let { it..it },
+                        tapped = tapped.takeIf { selection == null },
                     ),
                     touches = ListTouches(
                         onOpenFacts = onOpenFacts,
@@ -192,15 +199,36 @@ fun ReaderScreen(
                             tapped = null
                             sheets.openActions(ref)
                         },
-                        onNotesClick = sheets::openNotes,
+                        onNotesClick = { closeCard(); sheets.openNotes(it) },
                         // A tap moves the end of the run while one is being chosen, otherwise it chooses the ayah (a second tap on it lets it go).
                         onAyahClick = selection?.let { current -> { ref -> selection = current.extendedTo(ref) ?: current } } ?: { ref -> tapped = if (tapped == ref) null else ref },
                         onZoomText = onZoomText,
+                        onTapOutsideCard = closeCard,
+                        // The card of the tapped ayah offers to listen from it, to save it and to open the whole sheet.
+                        actions = { ref ->
+                            val saved = personal.favorites.holding(ref).isNotEmpty()
+                            AyahActionsRow(
+                                saved = saved,
+                                startsAtAyah = audio.startsAtAyah(ref.surah),
+                                onListenFromHere = {
+                                    audio.onPlayFrom(ref)
+                                    tapped = null
+                                },
+                                onToggleSaved = {
+                                    if (saved) ticks.unsaved() else ticks.saved()
+                                    personal.onToggleFavorite(ref)
+                                },
+                                onMore = {
+                                    tapped = null
+                                    sheets.openActions(ref)
+                                },
+                            )
+                        },
                     ),
                 )
                 // The quick scroll on the left edge goes through the ayat of the surah the top bar names and stops at its ends, with the lens of the player bar while it is held (owner, 2026-12-05).
                 // The hold that brought a wider slider under the text is gone (owner, 2026-12-05): the player bar is slid while listening, and this thumb is the slider the rest of the time.
-                ReaderEdgeSlider(listState, currentSections, topSurah, recitedHere ?: top.ayah, onSeekRecitation = audio.onGoToAyah.takeIf { recitedHere != null })
+                ReaderEdgeSlider(listState, currentSections, topSurah, recitedHere ?: top.ayah, onSeekRecitation = audio.onGoToAyah.takeIf { recitedHere != null }, onMove = closeCard)
                 AutoScrollControl(listState, state.settings.autoScroll, recitationPlaying = audio.isPlaying, hidden = selection != null || tapped != null)
                 // The way back to the ayah that plays, over the edge it lies beyond. The bars of a chosen ayah or run take the bottom of the reader, so it waits for them.
                 val playing = audio.current
@@ -260,27 +288,6 @@ fun ReaderScreen(
                         modifier = Modifier.align(Alignment.BottomCenter),
                     )
                 }
-                // The ayah that was tapped: one big button to listen from it, Save, and More for the whole sheet. Not while a run is being chosen, which has its own bar.
-                tapped?.takeIf { selection == null }?.let { ref ->
-                    val saved = personal.favorites.holding(ref).isNotEmpty()
-                    AyahQuickBar(
-                        saved = saved,
-                        startsAtAyah = audio.startsAtAyah(ref.surah),
-                        onListenFromHere = {
-                            audio.onPlayFrom(ref)
-                            tapped = null
-                        },
-                        onToggleSaved = {
-                            if (saved) ticks.unsaved() else ticks.saved()
-                            personal.onToggleFavorite(ref)
-                        },
-                        onMore = {
-                            tapped = null
-                            sheets.openActions(ref)
-                        },
-                        modifier = Modifier.align(Alignment.BottomCenter),
-                    )
-                }
             }
         }
 
@@ -297,7 +304,6 @@ fun ReaderScreen(
             onRangeShared = { selection = null },
             device = device,
             loadTranslation = loadTranslation,
-            viewSwitch = sheet,
             surah = topSurah.number,
             surahSheet = surahSheet,
         )

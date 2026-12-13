@@ -3,6 +3,7 @@ package com.example.quran.feature.settings
 import androidx.compose.ui.test.ExperimentalTestApi
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.Reciters
+import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
@@ -14,11 +15,20 @@ class ReciterDetailsFlowTest : FlowTest() {
     @Test
     fun theDetailsFollowTheChosenReciter() {
         runApp(newStore(), ready = "How you read", startRoutes = parseStartRoute("settings")) {
-            // The default reciter comes from a source that names no recitation, so the page says so. The row opens the page of the reciters.
+            // The default reciter (Ahmad Al Nufais) is a voice of MP3Quran, which names the recitation. The row opens the page of the reciters.
+            assertShown("Recitation and style: Rewayat Hafs A'n Assem - Murattal")
+            assertShown("Audio: 96 to 192 kbps")
+            assertShown("From: MP3Quran.net")
+            assertShown(Reciters.byId(DEFAULT_RECITER_ID).name)
+        }
+
+        // A voice of Al Quran Cloud names no recitation, so the page says so.
+        val husary = newStore()
+        runBlocking { husary.saveSettings(ReadingSettings(reciterId = Reciters.Husary.id)) }
+        runApp(husary, ready = "How you read", startRoutes = parseStartRoute("settings")) {
             assertShown("Recitation and style: its source does not say")
             assertShown("Audio: 64 kbps")
             assertShown("From: Al Quran Cloud")
-            assertShown(Reciters.Alafasy.name)
         }
 
         val store = newStore()

@@ -7,7 +7,7 @@
 
   phone_frames.py                 the frames since the last reset: how many were janky, the time of the median, the 90th, 95th and 99th, the causes the system names; the memory; the compile state
   phone_frames.py --reset         clears the frame counters, so the next snapshot holds only what was done after it (reset, do the thing with a finger, snapshot)
-  phone_frames.py --device R3CX50CRV2Y --package com.example.quran
+  phone_frames.py --device R3CX50CRV2Y --package com.javedab.tatmain
 
 How to read it (2026-11-06, a Samsung S24 with a debug build): a frame is janky when it took longer than its budget (16.6 ms at 60 Hz, 8.3 ms at 120 Hz); the percentiles are the time from the start of the frame to its end on
 the phone, the GPU's included. A debug build is slower than the release one (no R8, checks of the runtime) and its code is compiled by the first use and not before (`status=run-from-apk`), so the first seconds of every use are

@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -141,13 +142,29 @@ class AppFlowTest : FlowTest() {
     }
 
     @Test
-    fun theStarAtTheEndOfASavedRowTakesThatAyahOutOfTheSavedAyahs() {
+    fun aSlideUncoversRemoveAndATapOnItTakesTheSavedAyahOut() {
+        val store = newStore()
+        runBlocking { personalData.replaceSavedPassages(setOf(SavedPassage(AyahRef(2, 34)), SavedPassage(AyahRef(18, 10)))) }
+        runApp(store, ready = "Saved ayat", startRoutes = parseStartRoute("saved")) {
+            onNodeWithText("Ayah 34 of 286", useUnmergedTree = true).performTouchInput { swipeLeft() }
+            onNodeWithText("Remove").performClick()
+
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { SavedPassage(AyahRef(2, 34)) !in runBlocking { personalData.savedPassages() } }
+            assertShown("Ayah 10 of 110")
+        }
+    }
+
+    @Test
+    fun holdingASavedRowAndChoosingRemoveTakesThatAyahOutOfTheSavedAyahs() {
         val store = newStore()
         runBlocking { personalData.replaceSavedPassages(setOf(SavedPassage(AyahRef(2, 34)), SavedPassage(AyahRef(18, 10)))) }
         runApp(store, ready = "Saved ayat", startRoutes = parseStartRoute("saved")) {
             assertShown("Ayah 34 of 286")
 
-            onNodeWithContentDescription("Remove Al-Baqara ayah 34 from saved ayat").performClick()
+            // The row carries no button: a hold opens a small sheet with Remove, which takes the place out at once (a place is saved again with one hold).
+            onNodeWithText("Ayah 34 of 286", useUnmergedTree = true).performTouchInput { longClick() }
+            assertShown("Al-Baqara · ayah 34")
+            onNodeWithText("Remove").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { SavedPassage(AyahRef(2, 34)) !in runBlocking { personalData.savedPassages() } }
             assertMissing("Ayah 34 of 286")
@@ -163,8 +180,8 @@ class AppFlowTest : FlowTest() {
         runBlocking { store.saveSettings(ReadingSettings(layout = ReaderLayout.SideBySide)) }
         runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
             onNodeWithText("Aa").performClick()
-            // The sheet opens on its Text tab; the choice of the layout is on the View tab.
-            onNodeWithText("View").performClick()
+            // Aa opens on Text. The arrangement and line spacing are on Layout.
+            onNodeWithText("Layout").performClick()
             assertShown("Side by side needs a wider screen, so the reader shows it stacked here.")
         }
     }

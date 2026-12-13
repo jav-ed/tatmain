@@ -43,7 +43,7 @@ class LucideShapes {
  * The icons that point the way of reading (back, forward, next, previous, and the skips to the ayah or the surah before and after): they turn round in a right-to-left layout, where the steps of the player
  * stand in the order of reading. The others (a play triangle, a tick, a clock) are the same in both, as the quality rules for right-to-left say; a symmetric one needs nothing.
  */
-private val MIRRORED_ICONS = setOf("chevron-left", "chevron-right", "arrow-left", "arrow-right", "skip-back", "skip-forward")
+private val MIRRORED_ICONS = setOf("chevron-left", "chevron-right", "arrow-left", "arrow-right", "skip-back", "skip-forward", "skip-back:filled", "skip-forward:filled")
 
 /**
  * Builds one icon on Lucide's 24 by 24 grid. The paint is black: [LucideIcon] tints it with the colour of the place it is used.

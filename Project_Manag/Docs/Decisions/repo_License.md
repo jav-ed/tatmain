@@ -20,4 +20,4 @@ Public installation does not settle the release's bundled translations or the fi
 
 - Inshallah send the link to those we told so: [Emails, tasks](../../Live_Working/Emails/tasks.md).
 - Check each dependency and resource against the distribution scopes above. Current originals live in the sibling assets folder and enter through the verified build import; the Quran text rule governs any later decision to track source text here. Keep content licences and notices distinct from the code licence, and do not publish unresolved development-only assets. The register (Quran_Assets, `Project_Manag/Docs/Permissions/register.md`) owns current terms; [Assets](../Assets/linker_Assets.md) owns per-resource evidence.
-- Replace the placeholder application id `com.example.quran` with `com.javedab.tatmain` before the first release ([app name](../Brand/app_Name.md)).
+- The application id is `com.javedab.tatmain`, not the `com.example.*` of the scaffold, which Google Play rejects ([app name](../Brand/app_Name.md)).

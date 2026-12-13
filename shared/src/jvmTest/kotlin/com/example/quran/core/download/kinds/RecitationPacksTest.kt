@@ -43,18 +43,20 @@ class RecitationPacksTest {
     }
 
     @Test
-    fun theListHoldsTheNineWholeRecitationsOfTheIslamicNetworkAndNotTheOnesOfMp3Quran() {
+    fun theListHoldsTheEightOfferedWholeRecitationsOfTheIslamicNetworkAndNotTheOnesOfMp3QuranNorTheOneThatIsNotOffered() {
         // In the order of their folders.
         assertEquals(
             // Maher Al-Muaiqly left the list on 2026-12-02: his voice is MP3Quran's set 102 now. Husary Mujawwad and Jibreel joined on 2026-12-03.
-            listOf("ar.abdurrahmaansudais", "ar.ahmedajamy", "ar.alafasy", "ar.hudhaify", "ar.husary", "ar.husarymujawwad", "ar.muhammadjibreel", "ar.saoodshuraym", "ar.shaatree"),
+            // Alafasy keeps his block in the list we hold and is not offered since 2026-12-11 (Reciters.isWithdrawn), so he is not named here.
+            listOf("ar.abdurrahmaansudais", "ar.ahmedajamy", "ar.hudhaify", "ar.husary", "ar.husarymujawwad", "ar.muhammadjibreel", "ar.saoodshuraym", "ar.shaatree"),
             RecitationPacks.reciterIds(catalog),
         )
         assertEquals(
-            listOf(Reciters.Sudais, Reciters.Ajamy, Reciters.Alafasy, Reciters.Hudhaify, Reciters.Husary, Reciters.HusaryMujawwad, Reciters.Jibreel, Reciters.Shuraim, Reciters.Shaatree),
+            listOf(Reciters.Sudais, Reciters.Ajamy, Reciters.Hudhaify, Reciters.Husary, Reciters.HusaryMujawwad, Reciters.Jibreel, Reciters.Shuraim, Reciters.Shaatree),
             RecitationPacks.downloadable(catalog),
         )
         assertTrue(Reciters.RaadAlKurdi !in RecitationPacks.downloadable(catalog))
+        assertTrue(RecitationPacks.packsByReciter(catalog, metadata) { "x" }.none { Reciters.isWithdrawn(it.first.id) })
     }
 
     @Test

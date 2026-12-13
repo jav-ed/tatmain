@@ -13,6 +13,9 @@ import com.example.quran.core.audio.Reciters
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.settings.SettingsStore
+import com.example.quran.feature.player.sheet.face.CHANGE_RECITER
+import com.example.quran.feature.player.sheet.face.CLOSE_PLAYER
+import com.example.quran.feature.player.sheet.pages.BACK_TO_PLAYER
 import com.example.quran.feature.surahlist.SURAH_SEARCH_HINT
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
@@ -26,7 +29,7 @@ class PlayerSheetFlowTest : FlowTest() {
     private val engine = FakeAudioEngine()
     private val player = PlaybackController(engine, FakeAudioLibrary(surahs = setOf(1, 2, 3, 6)))
 
-    private fun runReader(store: SettingsStore = newStore(), flow: SkikoComposeUiTest.() -> Unit) =
+    private fun runReader(store: SettingsStore = perAyahStore(), flow: SkikoComposeUiTest.() -> Unit) =
         runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), player = player, flow = flow)
 
     private fun SkikoComposeUiTest.openThePlayer() {
@@ -36,13 +39,12 @@ class PlayerSheetFlowTest : FlowTest() {
         assertShown("Ayah 34 of 286")
     }
 
-    // The sheet has three pages, one tab each: "Current ayah" is open when it opens, "Go to" holds the ways out and the skips by five and ten, "Options" holds the reciter, the choices and stopping.
-    private fun SkikoComposeUiTest.openPage(tab: String) = onNodeWithText(tab).performClick()
+    // The sheet is one face with two doors: "Go to" holds the ways out and the skips by five and ten, "Options" holds the reciter, the choices and stopping. A door opens a page with the way back in its corner.
+    private fun SkikoComposeUiTest.openPage(door: String) = onNodeWithText(door).performClick()
 
-    // The voices are on the page of the reciters: the row of the sheet opens it, a voice has a page of its own, and the choice is made there. The reciter is the first row of the page, in view as it opens.
+    // The voices are on the page of the reciters: the reciter's face and name on the face of the sheet open it (one tap), a voice has a page of its own, and the choice is made there. The reciter is the first row of the page, in view as it opens.
     private fun SkikoComposeUiTest.chooseHusaryFromThePlayer() {
-        openPage("Options")
-        onNodeWithText("Reciter").performClick()
+        onNodeWithContentDescription(CHANGE_RECITER).performClick()
         onNodeWithText("Mahmoud Khalil Al-Husary").performClick()
         onNodeWithText("Use this reciter").performClick()
     }
@@ -51,12 +53,15 @@ class PlayerSheetFlowTest : FlowTest() {
     fun theStepButtonsMoveByOneFiveAndTenAyahs() = runReader {
         openThePlayer()
 
-        // The step by one stands at the foot of every page, the skips by five and ten are on the page "Go to".
+        // The step by one stands in the controls of the face, the skips by five and ten are on the page "Go to", whose arrow leads back to the face. The page has no head, so where the recitation is
+        // is read from the bar behind the sheet ("Ayah 39 of 286 · reciter", one node) and from the pinned line ("Ayah 39").
         openPage("Go to")
         onNodeWithContentDescription("Forward 5 ayat").performClick()
-        assertShown("Ayah 39 of 286")
+        assertShown("Ayah 39 of 286 · ", substring = true)
+        assertShown("Ayah 39")
         onNodeWithContentDescription("Back 10 ayat").performClick()
-        assertShown("Ayah 29 of 286")
+        assertShown("Ayah 29 of 286 · ", substring = true)
+        onNodeWithContentDescription(BACK_TO_PLAYER).performClick()
         onNodeWithContentDescription("Next ayah").performClick()
         assertShown("Ayah 30 of 286")
         onNodeWithContentDescription("Previous ayah").performClick()
@@ -65,6 +70,23 @@ class PlayerSheetFlowTest : FlowTest() {
         assertShown("Ayah 30 of 286")
         // The queue starts with the Bismillah of 1:1, so ayah 30 is the file at 30.
         assertEquals(30, engine.index)
+    }
+
+    // The way down in the corner of the face is the visible way out; the pause stays in a pinned line on the pages of the doors, so the recitation can be stopped from there.
+    @Test
+    fun theWayDownClosesTheSheetAndThePageOfADoorKeepsThePauseInView() = runReader {
+        openThePlayer()
+        openPage("Options")
+        onNodeWithContentDescription(BACK_TO_PLAYER).assertExists()
+        // Two pauses: the one of the bar behind the sheet and the one of the pinned line.
+        assertEquals(2, onAllNodesWithContentDescription("Pause").size)
+        onNodeWithContentDescription(BACK_TO_PLAYER).performClick()
+
+        onNodeWithContentDescription(CLOSE_PLAYER).performClick()
+
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription(CLOSE_PLAYER).isEmpty() }
+        // The recitation goes on in the bar.
+        assertEquals(false, engine.stopped)
     }
 
     @Test
@@ -85,6 +107,21 @@ class PlayerSheetFlowTest : FlowTest() {
     }
 
     @Test
+    fun backFromChoosingASurahReturnsToTheSamePlayer() = runReader {
+        openThePlayer()
+        openPage("Go to")
+        onNodeWithText("Go to a surah").performClick()
+        assertShown("Next from Makkah")
+
+        systemBack()
+
+        assertShown("Ayah 34 of 286")
+        assertMissing("Next from Makkah")
+        onNodeWithContentDescription(CLOSE_PLAYER).performClick()
+        assertShown("2. Al-Baqara")
+    }
+
+    @Test
     fun theSurahBeforeAndAfterAreOffered() = runReader {
         openThePlayer()
         openPage("Go to")
@@ -92,12 +129,13 @@ class PlayerSheetFlowTest : FlowTest() {
         assertShown("Previous surah")
         assertShown("Next surah")
         onNodeWithText("Next surah").performClick()
-        assertShown("Ayah 1 of 200")
+        // The page has no head: the new surah is read from the bar behind the sheet.
+        assertShown("Ayah 1 of 200 · ", substring = true)
     }
 
     @Test
     fun aNewReciterCarriesOnFromTheSameAyahInTheNewVoice() {
-        val store = newStore()
+        val store = perAyahStore()
         runReader(store) {
             openThePlayer()
 
@@ -108,6 +146,15 @@ class PlayerSheetFlowTest : FlowTest() {
             assertEquals(34, engine.index)
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.reciterId == Reciters.Husary.id }
         }
+    }
+
+    // The row "Reciter" of the page of the options leads to the same page of the reciters as the face does.
+    @Test
+    fun theOptionsOfferTheReciterToo() = runReader {
+        openThePlayer()
+        openPage("Options")
+        onNodeWithText("Reciter").performClick()
+        assertShown("Mahmoud Khalil Al-Husary")
     }
 
     @Test
@@ -171,7 +218,7 @@ class PlayerSheetFlowTest : FlowTest() {
     // The banner of another surah being recited has a second way on, to the surah that plays (A20).
     @Test
     fun theBannerOfAnotherSurahLeadsToTheOneThatPlays() {
-        player.playFrom(Reciters.Alafasy, surah = 1, surahName = "Al-Faatiha", ayah = 1, ayahCount = 7)
+        player.playFrom(perAyahVoice, surah = 1, surahName = "Al-Faatiha", ayah = 1, ayahCount = 7)
         runReader {
             assertShown("Go to ayah 1")
 
@@ -185,7 +232,7 @@ class PlayerSheetFlowTest : FlowTest() {
     @Test
     fun anotherSurahBeingRecitedOffersToChangeOverToThisOne() {
         // Al-Fatiha plays when the reader opens at Al-Baqara.
-        player.playFrom(Reciters.Alafasy, surah = 1, surahName = "Al-Faatiha", ayah = 1, ayahCount = 7)
+        player.playFrom(perAyahVoice, surah = 1, surahName = "Al-Faatiha", ayah = 1, ayahCount = 7)
         runReader {
             assertShown("Al-Faatiha is being recited")
             assertShown("Recite Al-Baqara instead")

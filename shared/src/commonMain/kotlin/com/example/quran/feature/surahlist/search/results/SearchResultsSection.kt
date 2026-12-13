@@ -16,7 +16,8 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.rows.places.PlaceRow
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.loading.LoadingLine
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import com.example.quran.core.design.components.loading.QuranTextComing
 import com.example.quran.core.design.components.rows.places.SurahRow
 import com.example.quran.core.model.QuranMetadata
@@ -52,7 +53,7 @@ fun LazyListScope.typedResults(
             SurahRow(
                 surah = target.surah,
                 onClick = { onOpen(target.surah.number, target.ayah) },
-                detail = "${target.surah.englishName}\nAyah ${target.ayah} of ${target.surah.ayahCount}",
+                detail = if (target.ayahSpecified) "${target.surah.englishName}\nAyah ${target.ayah} of ${target.surah.ayahCount}" else target.surah.englishName,
             )
         } else {
             // A page or a juz is shown as the browse lists show it: where it begins.
@@ -73,7 +74,7 @@ fun LazyListScope.typedResults(
     if (found != null && found.total > 0) translationHits(typed, source, found, metadata, onOpenTranslation)
     // The wait is one quiet line, also while Arabic hits are already listed.
     if (isTranslationQuery(typed) && source is SearchSource.Ready && found == null) {
-        item(key = "loading") { LoadingLine("Looking in installed translations", Modifier.padding(horizontal = Spacing.pageSide, vertical = Spacing.m)) }
+        item(key = "loading") { Note("Looking in installed translations", Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
     } else if (targets.isEmpty() && (found == null || found.total == 0) && (arabicFound == null || arabicFound.results.total == 0)) {
         item(key = "nothing") { NothingFound(typed, nothingFoundAdvice(typed, source, arabic = arabicFound != null)) }
     }

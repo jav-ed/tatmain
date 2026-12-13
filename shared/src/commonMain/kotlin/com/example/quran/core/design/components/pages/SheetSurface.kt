@@ -38,6 +38,8 @@ fun SheetSurface(
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     maxHeight: Dp = Dp.Unspecified,
     scrolls: Boolean = true,
+    /** False leaves the sides, the top and the foot to the content, for a sheet whose first piece reaches to its edges (the band behind the head of the player). */
+    padded: Boolean = true,
     avoidKeyboard: Boolean = false,
     foot: FootAction? = null,
     content: @Composable ColumnScope.() -> Unit,
@@ -58,7 +60,7 @@ fun SheetSurface(
     val inner = Modifier
         .heightIn(max = maxHeight)
         .then(if (scrolls) Modifier.verticalScroll(scroll) else Modifier)
-        .padding(start = SHEET_SIDES, top = SHEET_TOP, end = SHEET_SIDES, bottom = Spacing.l)
+        .then(if (padded) Modifier.padding(start = SHEET_SIDES, top = SHEET_TOP, end = SHEET_SIDES, bottom = Spacing.l) else Modifier)
     if (foot == null) {
         Column(paper.navigationBarsPadding().then(inner), verticalArrangement, horizontalAlignment, content)
     } else {

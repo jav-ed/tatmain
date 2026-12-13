@@ -30,9 +30,15 @@ fun translationFace(translationId: String?, latinFont: LatinFont = LatinFont.Sys
     val language = translationId?.substringBefore('.')
     return when {
         language == "ur" -> TranslationFace(family = FontFamily(Font(Res.font.noto_nastaliq_urdu)), sizeScale = 1.15f, lineHeight = 2.1f)
-        language in LATIN_LANGUAGES && language !in latinFont.lacksLettersOf -> TranslationFace(family = latinFont.family(), sizeScale = latinFont.translationScale, lineHeight = 1.45f)
+        latinFont.supportsLatinFont(translationId) -> TranslationFace(family = latinFont.family(), sizeScale = latinFont.translationScale, lineHeight = 1.45f)
         else -> TranslationFace.Default
     }
+}
+
+/** Whether this face actually sets the chosen translation in the reader. */
+fun LatinFont.supportsLatinFont(translationId: String?): Boolean {
+    val language = translationId?.substringBefore('.') ?: return false
+    return language in LATIN_LANGUAGES && language !in lacksLettersOf
 }
 
 // The languages of the translation list that are written in Latin script (read from the names in the download catalog, 2026-10-11). Uzbek,

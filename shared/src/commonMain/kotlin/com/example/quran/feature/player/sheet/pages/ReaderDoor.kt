@@ -1,4 +1,4 @@
-package com.example.quran.feature.player.sheet
+package com.example.quran.feature.player.sheet.pages
 
 import com.example.quran.core.design.components.cards.PageCard
 import androidx.compose.foundation.background

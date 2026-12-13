@@ -7,6 +7,7 @@ import androidx.compose.ui.test.performClick
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.model.AyahRef
+import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import kotlinx.coroutines.runBlocking
 import java.io.File
 import kotlin.test.Test
@@ -50,7 +51,7 @@ class WelcomeFlowTest : FlowTest() {
         val store = newStore(firstRun = true)
         runApp(store, ready = "Start reading", startRoutes = null) {
             // The voices are on the page of the reciters: the row opens it, a voice has a page of its own, and Back twice returns to the welcome.
-            assertShown(Reciters.Alafasy.name)
+            assertShown(Reciters.byId(DEFAULT_RECITER_ID).name)
             onNodeWithText("Reciter").performClick()
             onNodeWithText(Reciters.Husary.name).performClick()
             onNodeWithText("Use this reciter").performClick()

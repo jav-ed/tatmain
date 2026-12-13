@@ -20,7 +20,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -70,8 +85,11 @@ fun AyahRow(
     /** The digits of the number in the star after the Arabic text. */
     digits: NumberDigits,
     onLongClick: () -> Unit,
-    /** A tap, while a run of ayat is being chosen. Null otherwise: a tap does nothing, so scrolling never triggers anything. */
+    /** A tap opens the actions in this card, or sets the end of a range while choosing one. */
     onClick: (() -> Unit)? = null,
+    /** What a tap offers, standing in the card under the text while [actionsShown] (feature R14); it slides open and shut, with no slide when less motion is asked for. */
+    actions: (@Composable () -> Unit)? = null,
+    actionsShown: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val colors = QuranTheme.colors
@@ -104,7 +122,7 @@ fun AyahRow(
                     drawRoundRect(colors.accent, Offset(inset, barTop), Size(PLAYING_BAR_WIDTH.toPx(), barHeight), CornerRadius(PLAYING_BAR_WIDTH.toPx() / 2), alpha = grown)
                 }
             }
-            // A tap chooses the ayah (feature R14: a small bar offers to listen from it), or while a run of ayat is being chosen moves the end of the run. Holding opens its actions at once.
+            // A tap chooses the ayah (feature R14: the card offers to listen from it), or while a run of ayat is being chosen moves the end of the run. Holding opens its actions at once.
             .combinedClickable(onClick = onClick ?: {}, onClickLabel = onClick?.let { "Choose this ayah" }, onLongClick = onLongClick, onLongClickLabel = "Ayah actions")
             // A screen reader says which ayah is being recited and which colour it was marked with, and the flow tests find the followed ayah by it.
             .semantics {
@@ -130,6 +148,17 @@ fun AyahRow(
         }
         if (sajdah != null) SajdahNote(sajdah)
         if (notes.isNotEmpty()) NoteMark(notes, onNotesClick)
+        if (actions != null) {
+            // The row opens under the text; where it would open past the foot of the screen the list moves only as far as the row needs, and no further. The player bar takes its own room under the reader, so the foot of the list is the foot of what can be seen.
+            val reveal = remember { BringIntoViewRequester() }
+            var rowSize by remember { mutableStateOf(IntSize.Zero) }
+            LaunchedEffect(actionsShown, rowSize) {
+                if (actionsShown && rowSize.height > 0) reveal.bringIntoView(Rect(0f, 0f, rowSize.width.toFloat(), rowSize.height.toFloat()))
+            }
+            AnimatedVisibility(actionsShown, enter = expandVertically(motionSpec()) + fadeIn(motionSpec()), exit = shrinkVertically(motionSpec()) + fadeOut(motionSpec())) {
+                Box(Modifier.onSizeChanged { rowSize = it }.bringIntoViewRequester(reveal)) { actions() }
+            }
+        }
         HairlineDivider(modifier = Modifier.padding(horizontal = Spacing.l))
     }
 }

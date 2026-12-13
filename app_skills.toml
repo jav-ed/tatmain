@@ -3,8 +3,8 @@
 # The repository's own rules for the skill are in Project_Manag/Docs/Setup/App_Skills/linker_App_Skills.md.
 
 [android]
-package = "com.example.quran"             # the application id
-activity = ".MainActivity"                # the launcher activity, relative to the package
+package = "com.javedab.tatmain"            # the application id, a copy of tatmain.applicationId in gradle.properties (the Android build stops when they differ)
+activity = "com.example.quran.MainActivity"  # the launcher activity as a full class name: the namespace (com.example.quran) is not the application id, so a ".MainActivity" would resolve under the id
 start_route_extra = "start_route"         # the intent extra the app reads to open a screen at launch
 audio_log_tag = "TatmainAudio"            # the logcat tag of the app's audio diagnostics
 

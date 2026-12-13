@@ -5,7 +5,7 @@ Used on 2026-10-08 to prove the media service (A10). Read it before changing the
 Install the audio first (`uv run Code/Development/Device_Checks/install_audio.py ar.alafasy-64kbps --surahs 1,2`), start a recitation from the reader, then press HOME and the app switch key and swipe the app card up (`adb shell input swipe 540 1300 540 200 200` on a 1080x2400 screen). Then:
 
 ```bash
-adb shell dumpsys activity services com.example.quran | grep isForeground   # isForeground=true, types=00000002 (mediaPlayback), category=transport
+adb shell dumpsys activity services com.javedab.tatmain | grep isForeground   # isForeground=true, types=00000002 (mediaPlayback), category=transport
 uv run .agents/skills/app-skills/Code/Device/audio_session.py Scratch/Audit/audio.json --seconds 20
 uv run .agents/skills/app-skills/Code/Device/audio_session.py Scratch/Audit/audio.json --summarize # app-only states and positions, read offline
 adb shell input keyevent KEYCODE_MEDIA_PAUSE     # also KEYCODE_MEDIA_PLAY and KEYCODE_MEDIA_NEXT

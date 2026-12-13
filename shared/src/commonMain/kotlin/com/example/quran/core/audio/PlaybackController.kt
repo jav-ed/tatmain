@@ -285,6 +285,8 @@ class PlaybackController(
         _word.value = times.words?.at(position)?.takeIf { it.ayah == ayah }?.let { LitWord(AyahRef(current.ayah.surah, it.ayah), it.word, it.words) }
     }
 
+    val recordingClock = com.example.quran.core.audio.engine.RecordingClock(engine, state)
+
     fun pause() = engine.pause()
 
     fun resume() = engine.resume()

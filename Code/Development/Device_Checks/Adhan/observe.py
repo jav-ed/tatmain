@@ -60,7 +60,7 @@ def main():
         elapsed = time.monotonic() - started
         rows.append({"elapsed": round(elapsed, 3), "media_player": adb(args.device, "shell", "dumpsys", "media.player"),
                      "audio": adb(args.device, "shell", "dumpsys", "audio"),
-                     "service": adb(args.device, "shell", "dumpsys", "activity", "services", f'{app("android", "package")}/.adhan.AdhanPlaybackService')})
+                     "service": adb(args.device, "shell", "dumpsys", "activity", "services", f'{app("android", "package")}/com.example.quran.adhan.AdhanPlaybackService')})
         if elapsed >= args.seconds:
             break
         time.sleep(min(args.interval, max(0, args.seconds - (time.monotonic() - started))))

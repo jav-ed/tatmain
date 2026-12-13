@@ -18,9 +18,9 @@ const val AYAH_SLIDER_DESCRIPTION = "Go to an ayah"
  * than the bar by going up ([SeekRuler]). The words of the lens are ours: "Ayah" and "of 286" frame the number, and the hint says what going up does, in the words the app uses for it (ayah by ayah).
  */
 @Composable
-fun AyahSlider(ayah: Int, count: Int, onSeek: (Int) -> Unit, modifier: Modifier = Modifier, onDrag: (Int?) -> Unit = {}) {
+fun AyahSlider(ayah: Int, count: Int, onSeek: (Int) -> Unit, modifier: Modifier = Modifier, onDrag: (Int?) -> Unit = {}, keepsPlace: Boolean = false) {
     val ruler = rememberAyahWords(count)
-    SeekBar(ayah, min = 1, max = count, onSeek = onSeek, description = AYAH_SLIDER_DESCRIPTION, stateText = { "Ayah $it of $count" }, modifier = modifier, onDrag = onDrag, ruler = ruler)
+    SeekBar(ayah, min = 1, max = count, onSeek = onSeek, description = AYAH_SLIDER_DESCRIPTION, stateText = { "Ayah $it of $count" }, modifier = modifier, onDrag = onDrag, ruler = ruler, keepsPlace = keepsPlace)
 }
 
 /** The words of the lens over the ayat of a surah of [count] ayat, one wording wherever a finger steers through ayat (the slider, the slide on the player bar, [SlideSeek], the reader's edge slider). */

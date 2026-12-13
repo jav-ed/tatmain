@@ -27,6 +27,7 @@ fun PrivacyScreen(onBack: () -> Unit) {
             title = "When the app uses the internet",
             paragraphs = listOf(
                 "The app fetches what it needs to work: Arabic (Quran), translations, recitations, fonts, pictures and app files. It fetches them from their sources or from Tatmain's own server, by itself or when you ask.",
+                "The GitHub version checks GitHub for a newer release up to once a day.",
                 "Each place asked sees what any website sees: your phone's internet address, which file was asked for, and the name of the app with our contact address so that it can write to us. Nothing about you is in the request.",
                 "A file you download is checked against what the app expects before it is used, and one that does not match is thrown away.",
                 "If you choose Wi-Fi only, the app fetches nothing until your phone is on Wi-Fi. It is off until you choose it.",

@@ -64,6 +64,8 @@ class MainActivity : ComponentActivity() {
             backupFiles = backupFiles,
             keepScreenOn = ::keepScreenOn,
             today = ::localToday,
+            githubVersion = BuildConfig.VERSION_NAME.takeUnless { BuildConfig.TEST_ACCESS },
+            feedbackVersion = "Tatmain ${BuildConfig.VERSION_NAME} · Android ${Build.VERSION.RELEASE}",
             downloads = downloads,
             placeLocator = placeLocator,
             callScheduler = callScheduler,

@@ -24,9 +24,9 @@ class RecentPlacesFlowTest : FlowTest() {
     @Test
     fun theQuranPageOffersTheEarlierPlacesAndATapOpensTheReaderThere() {
         runApp(storeWithHistory(), startRoutes = parseStartRoute("list")) {
-            // The places are inside the search, so the surahs are the first thing on the page.
+            // The header opens the same history as search without displacing the list.
             assertMissing("Recent places")
-            openSurahSearch()
+            onNodeWithText("Recent").performClick()
             assertShown("Recent places")
             // The place to continue from is the card of the main menu, so the history names only the others.
             assertShown("Al-Kahf · ayah 10")
@@ -43,6 +43,8 @@ class RecentPlacesFlowTest : FlowTest() {
             onNodeWithContentDescription("Clear places").performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Recent places").isEmpty() }
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.recentPlaces.isEmpty() }
+            onNodeWithContentDescription("Back").performClick()
+            assertMissing("Recent")
             // The position is not part of the history: the card of the main menu still continues from it.
             assertEquals(AyahRef(2, 34), runBlocking { store.load() }.lastPosition)
         }

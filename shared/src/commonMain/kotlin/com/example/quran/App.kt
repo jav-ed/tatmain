@@ -35,6 +35,10 @@ import com.example.quran.core.audio.ReciterPictures
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.navigationevent.NavigationEventInfo
+import com.example.quran.feature.settings.about.news.HomeNotice
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.layout.InterfaceLayoutDirection
 import com.example.quran.core.scene.drawing.LocalDrawings
 import com.example.quran.core.scene.drawing.rememberDrawings
@@ -52,6 +56,7 @@ import com.example.quran.core.design.components.loading.ReadingLoaderBar
 import com.example.quran.core.download.ReadingLoad
 import com.example.quran.navigation.DownloadsPage
 import com.example.quran.navigation.HomePage
+import com.example.quran.navigation.Reader
 import com.example.quran.navigation.Welcome
 import kotlinx.coroutines.flow.map
 import com.example.quran.core.design.typography.LocalArabicSamples
@@ -240,6 +245,9 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         // With a bar below, the bar itself sits above the system navigation bar, so the screen above must not. The loader of the first install stands above the player bar and keeps away from the welcome page.
         val playerShown = playerState !is PlayerState.Idle
         val welcomeOpen = backStack.lastOrNull() == Welcome
+        LaunchedEffect(viewModel) {
+            if (platform.feedbackVersion != null) viewModel.feedback.claim(platform.today(), onHome = false)
+        }
         val loaderShown by remember(viewModel) { viewModel.readingLoader.load.map { it !is ReadingLoad.Quiet } }.collectAsState(false)
         // On the home the bar floats over its picture (PlayerBarPlace); everywhere else it takes its own room under the screens.
         val barPlace = rememberPlayerBarPlace(onHome = backStack.lastOrNull() == HomePage, barShown = playerShown && !loaderShown)
@@ -251,19 +259,23 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
                 ReadingLoaderBar(viewModel.readingLoader, onOpenDownloads = { wiring.value.open(DownloadsPage) }, hidden = welcomeOpen, aboveSystemBar = !playerShown)
                 barPlace.Reserve()
             }
-            PlayerBarHost(
-                playerState, { surah -> state.metadata.surah(surah).transliteratedName }, { reciter -> ReciterPortrait(reciter, 40.dp, round = true) }, player, onOpen = {
-                    choosingSurah = false
-                    playerSheetOpen = true
-                },
-                modifier = Modifier.align(Alignment.BottomCenter).onSizeChanged { barPlace.height.intValue = it.height }, onStand = barPlace.standForBar,
-            )
-            // Pulled up, the player sheet opens the full reader at the ayah that plays (owner, 2026-12-03).
             val showPlayingInReader = { place: AyahRef ->
                 playerSheetOpen = false
                 requests.ask(NavigationRequest.ReaderAtAyah(place))
             }
-            val pullUp = (playerState as? PlayerState.Playing)?.takeUnless { choosingSurah }?.let { playing -> OPEN_IN_READER to { showPlayingInReader(playing.readerPlace()) } }
+            val openPlayer = {
+                choosingSurah = false
+                playerSheetOpen = true
+            }
+            val onHome = backStack.lastOrNull() == HomePage
+            val inReader = backStack.lastOrNull() is Reader
+            PlayerBarHost(
+                playerState, { surah -> state.metadata.surah(surah).transliteratedName }, { reciter -> ReciterPortrait(reciter, 40.dp, round = true) }, player,
+                onOpen = openPlayer,
+                onOpenReader = if (onHome) showPlayingInReader else null,
+                modifier = Modifier.align(Alignment.BottomCenter).onSizeChanged { barPlace.height.intValue = it.height }, onStand = barPlace.standForBar,
+            )
+            val pullUp = (playerState as? PlayerState.Playing)?.takeUnless { choosingSurah || inReader }?.let { playing -> OPEN_IN_READER to { showPlayingInReader(playing.readerPlace()) } }
             val showAllSurahs = {
                 playerSheetOpen = false
                 requests.ask(NavigationRequest.AllSurahs)
@@ -273,9 +285,20 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
                 player.playFrom(state.settings.reciter, surah.number, surah.transliteratedName, 1, surah.ayahCount)
                 requests.ask(NavigationRequest.ReaderAt(surah.number))
             }
+            if (platform.feedbackVersion != null) {
+                HomeNotice(
+                    eligible = backStack.lastOrNull() == HomePage && !playerShown && !loaderShown && link == null,
+                    latest = { platform.githubVersion?.let { viewModel.availableUpdate(it, platform.today()) } },
+                    markShown = viewModel.updates::markShown,
+                    claim = { viewModel.feedback.claim(platform.today(), onHome = true) },
+                    onOpen = { wiring.value.open(com.example.quran.navigation.AppNews) },
+                )
+            }
             SheetHost(visible = playerSheetOpen && playerState is PlayerState.Playing, onDismiss = { playerSheetOpen = false }, onPullUp = pullUp) {
                 val playing = playerState as? PlayerState.Playing
                 if (choosingSurah && playing != null) {
+                    // Back leaves the list of surahs for the player, as it leaves a page of a door; without this it would go to the screen under the sheet and leave the sheet open.
+                    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = true, onBackCompleted = { choosingSurah = false })
                     SurahSheet(
                         metadata = state.metadata,
                         current = playing.ayah.surah,
@@ -297,11 +320,10 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
                         player = player,
                         settings = state.settings,
                         onChangeSettings = actions.changeSettings,
-                        reciterMark = { reciter -> ReciterPortrait(reciter, 44.dp) },
+                        reciterMark = { reciter, side -> ReciterPortrait(reciter, side) },
                         // The ayat around the one that is recited are drawn here, where the player and the reader meet: the features never import each other.
-                        ayahLens = { ayah, onNow -> PlayerAyahLens(state, ayah, onNow) },
+                        ayahLens = if (inReader) null else { ayah, onNow -> PlayerAyahLens(state, ayah, onNow) },
                         onShowInReader = showPlayingInReader,
-                        onShowAllSurahs = showAllSurahs,
                         onGoToSurah = playSurah,
                         onGoToASurah = { choosingSurah = true },
                         onOpenReciters = {

@@ -24,7 +24,7 @@ import com.example.quran.core.model.QuranMetadata
 object RecitationPacks {
     const val ID_PREFIX = "recitation:"
 
-    /** The id of the pack of [surah] of [reciterId]: `recitation:ar.alafasy:112`. */
+    /** The id of the pack of [surah] of [reciterId]: `recitation:ar.husary:112`. */
     fun packId(reciterId: String, surah: Int): String = "$ID_PREFIX$reciterId:$surah"
 
     /** The reciter and the surah inside a pack id. */
@@ -35,7 +35,7 @@ object RecitationPacks {
     }
 
     /** The ids of the reciters the list holds, in its order, read from the header lines only: cheap, for screens that only need to know who can be downloaded. */
-    fun reciterIds(catalog: String): List<String> = catalog.lineSequence().filter { it.startsWith("reciter|") }.map { it.split('|')[1] }.toList()
+    fun reciterIds(catalog: String): List<String> = catalog.lineSequence().filter { it.startsWith("reciter|") }.map { it.split('|')[1] }.filterNot(Reciters::isWithdrawn).toList()
 
     /**
      * The packs of one reciter, one per surah in the order of the Quran. [surahTitle] is how a surah is named in the lists. The whole [catalog] is read,
@@ -51,7 +51,8 @@ object RecitationPacks {
     /** Parse all recording blocks from one line list, keeping the catalogue's reciter and pack order. */
     fun packsByReciter(catalog: String, metadata: QuranMetadata, surahTitle: (Int) -> String): List<Pair<Reciter, List<DownloadPack>>> {
         val lines = catalog.lines()
-        return lines.withIndex().filter { it.value.startsWith("reciter|") }.map { (start, line) ->
+        // A voice that is not offered (Reciters.isWithdrawn) keeps its block in the list we hold, and is left out here and in reciterIds, so no page shows or downloads him.
+        return lines.withIndex().filter { it.value.startsWith("reciter|") && !Reciters.isWithdrawn(it.value.split('|')[1]) }.map { (start, line) ->
             val reciter = Reciters.byId(line.split('|')[1])
             reciter to packsAt(lines, start, reciter, metadata, surahTitle)
         }

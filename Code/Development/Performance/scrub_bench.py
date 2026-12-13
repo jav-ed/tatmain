@@ -37,7 +37,7 @@ def main() -> int:
     chosen = list(SCENARIOS.values()) if args.scenario == "both" else [SCENARIOS[args.scenario]]
     lines = [
         "size: 360x780", *([f"density: {args.density}"] if args.density else []), "fontScale: 1.0", f"animate: {args.animate}", f"theme: {args.theme}", "now: 2026-10-21T13:10:00Z", "audio: on",
-        "route: reader:2:1", "tap: Listen to this surah", "tap: Ayah 1 of 286 · Mishary Alafasy", *chosen,
+        "route: reader:2:1", "tap: Listen to this surah", "tap: Ayah 1 of 286 · Ahmad Al Nufais", *chosen,
     ]
     args.log.parent.mkdir(parents=True, exist_ok=True)
     command = [

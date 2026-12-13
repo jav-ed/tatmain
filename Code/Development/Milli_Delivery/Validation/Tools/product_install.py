@@ -1,11 +1,17 @@
 """Update only the existing Quran package with a verified APK and matching signer; never uninstall it."""
 from pathlib import Path
 import re
+import sys
 
-from state import ADB, PRODUCT, read, write, run, sha
+from state import ADB, PRODUCT, REPO, read, write, run, sha
 from product import signer
 
-PACKAGE = "com.example.quran"
+# The app's id and its launcher come from app_skills.toml (a copy of tatmain.applicationId), never typed here.
+sys.path.append(str(REPO / ".agents/skills/app-skills/Code"))
+from machine import app  # noqa: E402
+
+PACKAGE = app("android", "package")
+ACTIVITY = app("android", "activity")
 
 
 def uid(adb):
@@ -48,7 +54,7 @@ def install(serial, variant):
     after_uid = uid(adb)
     if before_uid is not None and before_uid != after_uid:
         raise RuntimeError("App update did not preserve the expected package UID")
-    launch = run(adb + ["shell", "am", "start", "-W", "-n", f"{PACKAGE}/.MainActivity"], timeout=90)
+    launch = run(adb + ["shell", "am", "start", "-W", "-n", f"{PACKAGE}/{ACTIVITY}"], timeout=90)
     if "Status: ok" not in launch.stdout: raise RuntimeError("Installed app launch was not acknowledged as successful")
     result = {"variant": variant, "apk_sha256": sha(after), "signer_sha256": signer(after), "existing_app_updated": installed,
               "uid": after_uid, "uid_preserved": before_uid is None or before_uid == after_uid,

@@ -26,6 +26,10 @@ A UI test that times out says only "Condition still not satisfied after 15000 ms
 
 After executing both groups, `uv run Code/Development/Testing/check_reports.py` verifies that their reports have no failures, skipped tests or overlap and cover the current source declarations. Run this after changing the grouping; it refuses stale or incomplete source coverage rather than guessing.
 
+**Back in a desktop flow (2026-12-13).** Use `systemBack()` from `FlowTest` to deliver a completed Back through the scene’s navigation dispatcher. Sending Escape to a node does not exercise the Android Back handler. This covers the destination after Back. A predictive gesture still needs a device.
+
+**Playback fixtures.** Use `perAyahStore()` only for checks that count individual files or assert queue indexes. Use `newStore()` for the default voice. A single file per surah can still follow the ayat when it has timings.
+
 ## Which group and which result
 
 **Tests never go online (owner, 2026-11-01).** No test downloads an asset from a provider or reaches a server on the internet. Every install in a test is served by `FakeFetcher`, a server in memory that hands out the bytes of the files we hold on this disk, so addresses such as `cdn.mp3quran.net` in a test are only strings that the code under test reads. The one test with a real HTTP stack, `KtorFileFetcherTest`, talks to a small JDK web server on `127.0.0.1`. The scripts that do contact providers (the `fetch_*` scripts, the preflight, the device checks) are tools run by hand, never part of a test run. A new test that needs bytes reads them through `AssetFiles` from the held copies.

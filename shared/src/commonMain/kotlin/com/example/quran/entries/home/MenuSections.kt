@@ -67,6 +67,12 @@ internal fun menuSections(
                 MenuLine(LucideIcons.Target, "Reading goal", goalGlance(personal.goal, personal.readingDays, today())) { open(ReadingGoalPage) },
             ),
         ),
+        MenuSection(
+            "About the app",
+            listOf(MenuLine(LucideIcons.MessageCircle, com.example.quran.feature.settings.about.news.APP_NEWS_TITLE, Glance(caption = "News and feedback")) {
+                open(com.example.quran.navigation.AppNews)
+            }),
+        ),
     )
 }
 

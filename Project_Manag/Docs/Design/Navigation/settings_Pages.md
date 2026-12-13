@@ -15,20 +15,16 @@ Three versions of each, light and Night, with the real palettes (the words are o
 
 **Direction: B for all four.** The rules that came out of it: **a group of one row is no group** (the gold name over a single line is chrome: put the row in the group it belongs to); **a choice among several that is a picture of itself is a page with a ring round it and its name under it, the same for themes, views, line spacings and backgrounds, and the chosen one is told by the ring, a tick or an underline, never by a wash over the picture**; **an answer that adds is a plus in a ring, a choice among several is a ring that fills** (the two are not drawn alike); **a switch that is off is quiet**; **a label never repeats the title of the page it stands on**; **a way to the whole of a list is a link under the list, not a row of its own** ([calendar pages](calendar_Page.md)). Chips stay where the choice is its own specimen: **the Latin fonts are chips, each name set in its own face** ([choice controls](choice_Controls.md)).
 
-## The sheet behind "Aa" (2026-11-04)
+## How you read (Aa, 2026-12-13)
 
-**What was wrong.** The sheet was the page of all the reading choices in a frame: the ten topics of the settings in the order of the enum (translation, view, marks, reading aids, theme, background, text size, fonts, reciter, touch and feedback), about 3,400 dp of controls in a sheet 560 dp high, with no sign of where one kind ended and the next began. The owner called it an accident.
+A taller sheet still crowds the font samples between the handle and playback. A single list gives each choice room but makes the reader scroll through unrelated controls. **A full page with four tabs** keeps the reader or dua underneath and uses the same controls and saved choices as Settings.
 
-**The kinds of information in it.** What is shown (view, translation, marks); how the words are set (sizes, line spacing, the faces); the colours and the picture behind the text (theme, background); what the reader does (keep the screen on, focus mode, auto-scroll, vibration); what is heard (the reciter). The first three change the page behind the sheet at once, which is what a quick view switch is for; the last two do not change how the page looks and are set once.
+- **Text** shows a live example from the installed text, the sizes and three rows with their current choices. Arabic style, App font and Translation font each open their own list. Back returns to Text, then to the reading place.
+- **Layout** puts line spacing beside the arrangement of Arabic and translation. The example sits below both choices so a change in its height leaves the controls in place. In Settings these belong to View.
+- **Theme** holds colours and backgrounds.
+- **Translations** holds languages and translators. The settings button in the header opens All settings.
 
-| Option | Verdict |
-| --- | --- |
-| A. Everything in one list, as it was | Dropped: it is the settings page without its structure. |
-| B. Tabs by kind, only what changes the page, "All settings" at the foot | **Chosen.** One screenful or two under each tab, the effect seen behind the sheet, nothing lost: what is not in the sheet is one link away. |
-| C. The settings list in a sheet (a row per topic with its value) | Dropped: it opens a page to change one thing, which is what the sheet is there to avoid. |
-| D. The three most used controls on one screen, no tabs | Dropped: line spacing, the faces, the extra translations and the background have no home then. |
-
-**Chosen: B.** Three tabs in the order a reader reaches for them: **Text** (text size, which holds line spacing and the sizes of the extra translations, and the fonts), **Theme** (the theme, fixed or following the system, and the background) and **View** (the layout, then the translations). "Aa" is the sign for the size of the text, so the text is the first tab. The controls are the ones of the settings pages ([`TopicControls`](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/settings/reading/controls/ReadingControls.kt)), over the same state, so the sheet and the pages never disagree. A topic that carries the name of its tab drops its own label (Theme under Theme, View under View): a label never repeats the title it stands under. The sheet is as tall under every tab (70 % of the free height, at most 560 dp, 86 % of a short window) so the tabs stay under the finger, and "All settings" is pinned under a hairline at its foot (at the end of the page where the window is too short to keep it in place). **Not in the sheet:** the marks, the reading aids, the reciter and touch and feedback. The reciter is also on the Options page of the player; auto-scroll has its own button in the reader once a speed is chosen. If readers ask for the aids or the marks while reading, a fourth tab "Reading" fits; it is not built.
+Each installed Latin face shows the same words at the size used for its purpose. Translation font uses the imported sample when all the installed faces can set it. Otherwise a line of interface copy demonstrates the Latin letters. Optional faces need a verified download before they can show a sample. The app never labels a substitute face as the requested one.
 
 ## Gotchas
 

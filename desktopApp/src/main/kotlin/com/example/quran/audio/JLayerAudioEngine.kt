@@ -30,6 +30,7 @@ class JLayerAudioEngine : AudioEngine {
     @Volatile private var paused = false
     @Volatile private var skipRequest = NO_SKIP
     @Volatile private var seekRequest = NO_SEEK
+    @Volatile private var duration: Long? = null
     @Volatile private var position = 0L
     @Volatile private var repeatTimes = 1
     @Volatile private var volumeLevel = 1f
@@ -62,6 +63,7 @@ class JLayerAudioEngine : AudioEngine {
         require(startIndex in items.indices) { "Audio queue starts at $startIndex but has ${items.size} items" }
         items[startIndex].requirePosition(startMillis)
         val mine = ++generation
+        duration = null
         queue = items
         currentItem = items[startIndex]
         paused = !playWhenReady
@@ -93,6 +95,8 @@ class JLayerAudioEngine : AudioEngine {
         seekRequest = millis
     }
 
+    override fun durationMillis(): Long? = duration
+
     override fun positionMillis(): Long = position
 
     override fun stop() {
@@ -108,6 +112,7 @@ class JLayerAudioEngine : AudioEngine {
         var line: SourceDataLine? = null
         try {
             while (index < items.size && generation == mine) {
+                duration = null
                 currentItem = items[index]
                 position = from
                 listener?.onItem(index)
@@ -158,6 +163,10 @@ class JLayerAudioEngine : AudioEngine {
         try {
             while (generation == mine && skipRequest == NO_SKIP && seekRequest == NO_SEEK && elapsed < end) {
                 val header = bitstream.readFrame() ?: break
+                // Only a VBR header with a frame count gives JLayer a length without scanning the file.
+                if (elapsed == 0.0 && header.vbr() && header.max_number_of_frames(0) > 0 && generation == mine) {
+                    duration = header.total_ms(0).toLong()
+                }
                 val next = elapsed + header.ms_per_frame()
                 if (next <= fromMillis) {
                     // Before the wanted time: read the frame past without decoding it.

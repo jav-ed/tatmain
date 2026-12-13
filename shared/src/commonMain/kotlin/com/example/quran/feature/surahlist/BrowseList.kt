@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.TextButton
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -32,6 +35,7 @@ internal fun BrowseList(
     onBrowseBy: (BrowseBy) -> Unit,
     listState: LazyListState,
     onSearch: () -> Unit,
+    onRecent: (() -> Unit)?,
     onOpen: (surah: Int, ayah: Int) -> Unit,
     onBack: () -> Unit,
     /** A held row, which asks what to do with it ([PlaceSheet]). */
@@ -42,7 +46,9 @@ internal fun BrowseList(
     audioOf: (BrowseBy, index: Int) -> RowAudio,
 ) {
     Column(Modifier.fillMaxSize()) {
-        PageHeader(PageNames.ALL_SURAHS, onBack)
+        PageHeader(PageNames.ALL_SURAHS, onBack) {
+            if (onRecent != null) TextButton("Recent", onRecent, Modifier.heightIn(min = 48.dp))
+        }
         // The list and its quick scroll share the room under the header.
         Box(Modifier.fillMaxSize()) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {

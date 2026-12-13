@@ -20,6 +20,7 @@ import com.example.quran.core.download.DownloadSupport
 import com.example.quran.core.download.FakeFetcher
 import com.example.quran.core.download.kinds.RecitationPacks
 import com.example.quran.core.download.newTestRoot
+import com.example.quran.core.settings.DEFAULT_RECITER_ID
 import com.example.quran.navigation.parseStartRoute
 import com.example.quran.testing.AssetFiles
 import kotlinx.coroutines.runBlocking
@@ -67,7 +68,7 @@ class RecitersFlowTest : FlowTest() {
 
     @Test
     fun theOverviewShowsTheChosenReciterAndTheOthersWithWhereTheirRecitationStands() = run("reciters", ready = "Your reciter") {
-        assertShown("Mishary Alafasy")
+        assertShown(Reciters.byId(DEFAULT_RECITER_ID).name)
         assertShown("Other voices")
         assertShown("Mahmoud Khalil Al-Husary")
         // The thousands of lines of the recitation list are read after the screen is shown: the lines say what is on the phone when they are.

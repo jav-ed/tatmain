@@ -24,8 +24,8 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 
 /**
- * The first page of the player sheet for a recording that plays the surah whole and cannot say which ayah it is at (Raad Al-Kurdi, surah 100): it says why in plain words and is no dead end, the foot has the round
- * button alone, and the two ways on lead to the reciters and to the reader.
+ * The face of the player sheet for a recording that plays the surah whole and cannot say which ayah it is at (Raad Al-Kurdi, surah 100): it says why in plain words and is no dead end, the controls have the pause
+ * alone, and the two ways on lead to the reciters and to the reader.
  */
 @OptIn(ExperimentalTestApi::class)
 class WholeSurahPageFlowTest : FlowTest() {
@@ -47,10 +47,11 @@ class WholeSurahPageFlowTest : FlowTest() {
     }
 
     @Test
-    fun theFirstPageSaysWhyAndTheFootHasTheRoundButtonAlone() = runWhole {
+    fun withoutADurationThePlayerKeepsThePauseAndOffersNoTimeBar() = runWhole {
         openThePlayer()
 
-        assertShown("The whole surah")
+        assertShown("Whole surah")
+        assertNotDescribed("Move through the recording")
         assertShown("Show in the reader")
         assertShown("Choose another reciter")
         // No ayah to step to, no ayah to go to: nothing that stays dimmed for as long as it plays.
@@ -63,6 +64,18 @@ class WholeSurahPageFlowTest : FlowTest() {
         onAllNodes(hasContentDescription("Pause")).onLast().performClick()
         assertTrue(engine.paused)
         assertDescribed("Play")
+    }
+
+    @Test
+    fun aKnownDurationOffersTimeInsteadOfAyahStepsAndKeepsAPause() = runWhole {
+        engine.duration = 3_720_000L
+        openThePlayer()
+        assertShown("1:02:00")
+        onAllNodes(hasContentDescription("Pause")).onLast().performClick()
+        onNode(hasContentDescription("Forward 10 seconds")).performClick()
+        assertEquals(10_000L, engine.position)
+        assertTrue(engine.paused)
+        assertNotDescribed("Next ayah")
     }
 
     @Test

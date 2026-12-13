@@ -32,7 +32,7 @@ Google is rolling out developer verification: apps on certified Android phones m
 
 ## Where the version and the key live
 
-The version, the build and the signing: [Build a release](build_A_Release.md). The key itself and its backups: [Signing key](signing.md). The application id is still the placeholder `com.example.quran`; the real one is `com.javedab.tatmain` (owner, 2026-12-11), switched before the first release that readers get ([app name](../Brand/app_Name.md)).
+The version, the build and the signing: [Build a release](build_A_Release.md). The key itself and its backups: [Signing key](signing.md). The application id is `com.javedab.tatmain` (owner, 2026-12-11), held in `gradle.properties` ([app name](../Brand/app_Name.md)).
 
 ## Sources
 

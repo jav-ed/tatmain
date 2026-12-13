@@ -4,7 +4,7 @@ How the shared code is organised so that it stays easy to read and to extend: wh
 
 ## One module, packages by purpose
 
-All shared code is in the module `shared` under `com.example.quran` (a placeholder id, see [App overview](../Descr/app_Overview.md)). The platform apps (`androidApp`, `desktopApp`, `iosApp`) only start it. One module keeps the build simple while the app is small. Splitting into Gradle modules later is possible because the package boundaries below already follow the dependency rules.
+All shared code is in the module `shared` under `com.example.quran` (the Kotlin package, which is not the application id, see [App overview](../Descr/app_Overview.md)). The platform apps (`androidApp`, `desktopApp`, `iosApp`) only start it. One module keeps the build simple while the app is small. Splitting into Gradle modules later is possible because the package boundaries below already follow the dependency rules.
 
 ```
 com.example.quran

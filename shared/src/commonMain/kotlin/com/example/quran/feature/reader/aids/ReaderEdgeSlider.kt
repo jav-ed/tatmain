@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
  * the finger lets go at: the list follows the recitation and would otherwise bring the text back from a place it only showed. Otherwise [ayah] is the one at the top of the text.
  */
 @Composable
-internal fun BoxScope.ReaderEdgeSlider(listState: LazyListState, sections: ReaderSections, surah: SurahInfo, ayah: Int, onSeekRecitation: ((Int) -> Unit)?) {
+internal fun BoxScope.ReaderEdgeSlider(listState: LazyListState, sections: ReaderSections, surah: SurahInfo, ayah: Int, onSeekRecitation: ((Int) -> Unit)?, onMove: () -> Unit) {
     val scope = rememberCoroutineScope()
     val latestSections by rememberUpdatedState(sections)
     val latestSurah by rememberUpdatedState(surah)
@@ -29,6 +29,7 @@ internal fun BoxScope.ReaderEdgeSlider(listState: LazyListState, sections: Reade
     val slid = remember { arrayOfNulls<SurahInfo>(1) }
 
     fun goTo(number: Int) {
+        onMove()
         val ref = AyahRef(checkNotNull(slid[0]) { "The edge slider moved to ayah $number with no drag under way" }.number, number)
         val item = checkNotNull(latestSections.topItemFor(ref)) { "The edge slider was moved to $ref, which is not in the list of the reader (surahs ${latestSections.firstSurah} to ${latestSections.lastSurah})" }
         scope.launch { listState.scrollToItem(item) }

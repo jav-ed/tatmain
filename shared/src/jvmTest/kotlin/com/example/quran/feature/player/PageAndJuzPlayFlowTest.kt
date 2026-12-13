@@ -11,14 +11,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.PlaybackController
-import com.example.quran.core.audio.Reciters
 import com.example.quran.core.audio.SpanPart
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.audio.juzSpanOf
 import com.example.quran.core.data.TanzilMetadataParser
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.navigation.parseStartRoute
 import java.io.File
 import kotlin.test.Test
@@ -38,10 +36,9 @@ class PageAndJuzPlayFlowTest : FlowTest() {
         File(System.getProperty("quran.assets.dir"), "Text/Tanzil/quran-data.xml").readBytes().decodeToString(throwOnInvalidSequence = true),
     )
     private val held = AyahRef(2, 34)
-    private val reciterName = Reciters.byId(ReadingSettings().reciterId).name
 
     private fun runReader(flow: SkikoComposeUiTest.() -> Unit) =
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), player = player, flow = flow)
+        runApp(perAyahStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), player = player, flow = flow)
 
     private fun SkikoComposeUiTest.hold() = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick))[0].performTouchInput { longClick() }
 
@@ -56,7 +53,7 @@ class PageAndJuzPlayFlowTest : FlowTest() {
         hold()
 
         onNodeWithContentDescription("Listen to juz ${metadata.juzOf(held)}").performClick()
-        assertShown("${juz.title} · $reciterName", substring = true)
+        assertShown("${juz.title} · ${perAyahVoice.name}", substring = true)
         engine.finish()
 
         // The second part is queued whole: the Bismillah first if it starts at the first ayah, then its ayat.

@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import com.example.quran.core.audio.PlayMode
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.PlayerState
@@ -27,16 +28,16 @@ import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SurahInfo
 import com.example.quran.core.settings.ReadingSettings
-import com.example.quran.feature.player.sheet.AyahLens
+import com.example.quran.feature.player.sheet.face.AyahLens
 import com.example.quran.feature.player.sheet.PlayerActions
-import com.example.quran.feature.player.sheet.PlayerOptions
+import com.example.quran.feature.player.sheet.pages.PlayerOptions
 import com.example.quran.feature.player.sheet.PlayerSheet
-import com.example.quran.feature.player.sheet.SurahSteps
+import com.example.quran.feature.player.sheet.pages.SurahSteps
 
 /**
  * The player bar under the screens. It slides in while something is loaded and keeps showing the last thing while it
  * slides out, both at the pace of [motionSpec] (at once when the device asks for less motion). When the screen above has a picture of its own, [onStand] says how the bar stands on it ([PlayerBar]). The bar names the surah
- * with [surahName] and shows the face of the reciter through [reciterMark] (the face belongs to another feature, so the screen that joins them hands it in). A tap on its words calls [onOpen], a sideways slide on
+ * with [surahName] and shows the face of the reciter through [reciterMark] (the face belongs to another feature, so the screen that joins them hands it in). A tap on Home calls [onOpenReader], a pull up or a tap elsewhere calls [onOpen], a sideways slide on
  * them moves the recitation to another ayah ([PlaybackController.goToAyah], which keeps a paused recitation paused).
  */
 @Composable
@@ -46,6 +47,7 @@ fun PlayerBarHost(
     reciterMark: @Composable (Reciter) -> Unit,
     player: PlaybackController,
     onOpen: () -> Unit,
+    onOpenReader: ((AyahRef) -> Unit)?,
     modifier: Modifier = Modifier,
     onStand: () -> BarStand? = { null },
 ) {
@@ -71,6 +73,7 @@ fun PlayerBarHost(
             onToggle = player::toggle,
             onClose = player::stop,
             onOpen = onOpen,
+            onOpenReader = onOpenReader,
             onRetry = player::retry,
             onStand = onStand,
             onGoToAyah = player::goToAyah,
@@ -93,12 +96,10 @@ fun PlayerSheetContent(
     player: PlaybackController,
     settings: ReadingSettings,
     onChangeSettings: ((ReadingSettings) -> ReadingSettings) -> Unit,
-    reciterMark: @Composable (Reciter) -> Unit,
-    ayahLens: AyahLens,
+    reciterMark: @Composable (Reciter, Dp) -> Unit,
+    ayahLens: AyahLens?,
     /** Shows the reader at the ayah that plays (a recitation that cannot say which ayah it is at gives the first of its surah); the sheet closes behind it. */
     onShowInReader: (AyahRef) -> Unit,
-    /** Shows the list of all surahs; the sheet closes behind it. */
-    onShowAllSurahs: () -> Unit,
     onGoToSurah: (SurahInfo) -> Unit,
     onGoToASurah: () -> Unit,
     onOpenReciters: () -> Unit,
@@ -117,10 +118,11 @@ fun PlayerSheetContent(
         steps = SurahSteps.of(metadata, surah.number),
         actions = PlayerActions(
             onToggle = player::toggle,
+            recordingTime = { player.recordingClock.read(playing) },
+            seekRecording = { player.recordingClock.seek(playing, it) },
             onSkipBy = player::skipBy,
             onGoToAyah = player::goToAyah,
             onShowInReader = { onShowInReader(playing.readerPlace()) },
-            onShowAllSurahs = onShowAllSurahs,
             onGoToSurah = onGoToSurah,
             onGoToASurah = onGoToASurah,
             onOpenReciters = onOpenReciters,

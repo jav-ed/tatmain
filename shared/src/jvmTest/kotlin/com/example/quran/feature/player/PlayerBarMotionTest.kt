@@ -44,7 +44,7 @@ class PlayerBarMotionTest {
         setContent {
             QuranTheme(AppTheme.Light, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
                 CompositionLocalProvider(LocalSystemReducesMotion provides reduceMotion) {
-                    Box(Modifier.testTag(HOST)) { PlayerBarHost(state, { "Surah $it" }, {}, player, onOpen = {}) }
+                    Box(Modifier.testTag(HOST)) { PlayerBarHost(state, { "Surah $it" }, {}, player, onOpen = {}, onOpenReader = null) }
                 }
             }
         }
