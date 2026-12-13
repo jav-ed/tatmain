@@ -18,17 +18,22 @@ internal fun OnItsWay(center: DownloadCenter, active: List<DownloadPack>, states
     Column {
         SectionLabel("On its way")
         active.forEach { pack ->
-            val state = states.getValue(pack.id)
-            PackRow(
-                title = pack.title,
-                line = pack.rowWords(state, builtIn = false),
-                mark = state.mark(pack),
-                progress = state.fraction(pack),
-                action = state.actionWord(),
-                onAction = { onRowAction(center, pack, state) { onOpen(pack.id) } },
-                onClick = { onOpen(pack.id) },
-            )
+            ActivePackRow(center, pack, states.getValue(pack.id), onOpen)
             HairlineDivider()
         }
     }
+}
+
+// Read progress inside the row so the other requests stay still.
+@Composable
+private fun ActivePackRow(center: DownloadCenter, pack: DownloadPack, state: PackState, onOpen: (String) -> Unit) {
+    PackRow(
+        title = pack.title,
+        line = pack.rowWords(state, builtIn = false),
+        mark = state.mark(pack),
+        progress = state.fraction(pack),
+        action = state.actionWord(),
+        onAction = { onRowAction(center, pack, state) { onOpen(pack.id) } },
+        onClick = { onOpen(pack.id) },
+    )
 }

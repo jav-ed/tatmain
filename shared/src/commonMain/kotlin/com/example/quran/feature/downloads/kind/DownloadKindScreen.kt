@@ -156,7 +156,7 @@ fun DownloadKindScreen(kind: AssetKind, center: DownloadCenter, onUse: ((Downloa
         // The ticks stay when the ask is closed: the reader may only want to look at the size again. They go when the packs are on their way.
         PickSheetLayer(asking && picked.isNotEmpty(), picked, center.isOffline(), onClose = { asking = false }, onGet = {
             asking = false
-            picked.forEach { center.get(it.id) }
+            center.getAll(picked.map { it.id })
             pick.stop()
         })
     }

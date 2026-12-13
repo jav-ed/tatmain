@@ -67,10 +67,11 @@ class DownloadPack(
         require(check != null || files.none { it.sizeIsHint }) { "A pack with a file of unknown size needs a content check, nothing else would judge what arrives: $id" }
     }
 
-    val bytes: Long get() = files.sumOf { it.bytes }
+    // A pack is fixed when the catalogue is read. Transfer callbacks need the total on every chunk.
+    val bytes: Long = files.sumOf { it.bytes }
 
     /** The name of the folder that holds this pack while it is not finished. */
-    val stagingName: String get() = id.map { if (it.isLetterOrDigit() || it == '.' || it == '-') it else '_' }.joinToString("")
+    val stagingName: String = id.map { if (it.isLetterOrDigit() || it == '.' || it == '-') it else '_' }.joinToString("")
 }
 
 private const val SHA256_HEX_LENGTH = 64

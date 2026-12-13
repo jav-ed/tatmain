@@ -19,8 +19,11 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.coroutineContext
@@ -48,8 +51,9 @@ class DownloadCenter(
         private set
     private val byId = packs.associateBy { it.id }.toMutableMap()
     val builtInIds: Set<String> = builtIn
-    private val _states = MutableStateFlow(store.initialStates(packs, builtIn))
-    val states: StateFlow<Map<String, PackState>> = _states.asStateFlow()
+    private val catalogue = DownloadStates(store.initialStates(packs, builtIn))
+    /** Catalogue membership and phases. A working pack publishes its counters separately, on that attempt. */
+    val states = catalogue.states
 
     // Said once for every pack that was installed while the app ran, for whatever wants to mark the moment (a light tick). A pack that was already
     // on the phone, or built in, never comes through here.
@@ -63,7 +67,8 @@ class DownloadCenter(
     private val cleanup = mutableMapOf<String, Job>()
     private val unregistered = store.savedQueue().filter { it !in byId }.toMutableSet()
     val inventoryRevision: StateFlow<Long> = store.changes
-    val availabilityRevision: StateFlow<Long> = store.availabilityChanges
+    private val catalogueRevision = MutableStateFlow(0L)
+    private val availableByKind = MutableStateFlow<Map<AssetKind, Set<String>>?>(null)
     private val _protections = MutableStateFlow<Map<String, String>>(emptyMap())
     val protections: StateFlow<Map<String, String>> = _protections.asStateFlow()
     private val _catalogueComplete = MutableStateFlow(catalogueComplete)
@@ -90,14 +95,11 @@ class DownloadCenter(
         // A corrupted shared file can invalidate several receipts, including packs sharing other paths in those receipts.
         // Observe every availability mutation; collectLatest cancels stale disk checks without introducing another transfer queue.
         scope.launch(start = CoroutineStart.UNDISPATCHED) {
-            store.availabilityChanges.collectLatest {
-                val (revision, available) = store.availability(this@DownloadCenter.packs)
-                if (revision != store.revision) return@collectLatest
-                _states.update { states -> states.mapValues { (id, state) ->
-                    if (id !in builtInIds && id in available && (state == PackState.Ready || state == PackState.NotYet)) {
-                        if (available.getValue(id)) PackState.Ready else PackState.NotYet
-                    } else state
-                } }
+            combine(store.availabilityChanges, catalogueRevision) { _, version -> version }.collectLatest { version ->
+                val (revision, available) = store.availability(this@DownloadCenter.packs, builtInIds)
+                if (revision != store.revision || version != catalogueRevision.value) return@collectLatest
+                catalogue.refresh(available.values.flatten().toSet())
+                availableByKind.value = available
             }
         }
     }
@@ -117,8 +119,9 @@ class DownloadCenter(
     private fun register(fresh: List<DownloadPack>, initial: Map<String, PackState>) {
         fresh.forEach { byId[it.id] = it }
         packs = packs + fresh
-        _states.update { it + initial }
+        catalogue.applyChanges(initial)
         unregistered.removeAll(fresh.map { it.id }.toSet())
+        catalogueRevision.value++
     }
 
     suspend fun finishCatalogue(more: List<DownloadPack>) {
@@ -157,21 +160,17 @@ class DownloadCenter(
             if (pack.id !in ids && stateOf(pack.id) is PackState.Working) { waiting.addFirst(pack); set(pack.id, queuedState(pack)) }
             job.cancel()
         }
-        _states.update { it + ids.associateWith { PackState.NotYet } }
+        catalogue.applyChanges(ids.associateWith { PackState.NotYet })
         saveQueue()
         worker?.join()
         cleanup.values.toList().forEach { it.join() }
         // A publication that won the cancellation race is removed too, after its installer has fully closed.
-        _states.update { states -> states.mapValues { (id, state) ->
-            if (id in ids && (state == PackState.Ready || state == PackState.NotYet)) PackState.NotYet else state
-        } }
+        catalogue.applyChanges(ids.filter { stateOf(it) == PackState.Ready }.associateWith { PackState.NotYet })
     }
 
     private fun finishRemoval(ids: Set<String>) {
-        // A fresh request may have been queued, or manually paused, while the old files were being deleted.
-        _states.update { states -> states.mapValues { (id, state) ->
-            if (id in ids && state is PackState.Paused) PackState.Paused(store.keptBytes(pack(id))) else state
-        } }
+        // A fresh request may have been queued or paused during deletion.
+        catalogue.applyChanges(ids.filter { stateOf(it) is PackState.Paused }.associateWith { PackState.Paused(store.keptBytes(pack(it))) })
         refreshPolicy()
     }
 
@@ -185,47 +184,51 @@ class DownloadCenter(
             waiting.addFirst(active.first)
             active.second.cancel()
         }
-        _states.update { states -> states + waiting.associate { it.id to queuedState(it) } }
+        catalogue.applyChanges(waiting.associate { it.id to queuedState(it) })
         saveQueue()
         if (allowed || waiting.any { stateOf(it.id) == PackState.Waiting }) startWorker()
     }
 
-    fun stateOf(id: String): PackState = _states.value[id] ?: error("There is no pack with the id $id")
+    fun stateOf(id: String): PackState = states.value[id] ?: error("There is no pack with the id $id")
 
     /** Data available through another requested pack is usable, but does not acquire an unrequested removal/ownership receipt. */
     fun owns(id: String): Boolean = id in builtInIds || store.owns(pack(id))
     fun sharesFiles(id: String): Boolean = store.sharedWithOthers(pack(id))
 
     /** Queue phases are not availability: a bulk removal or a fresh ownership request can change them before files change. */
-    suspend fun availableIds(kind: AssetKind): Set<String> {
-        val ofKind = packs.filter { it.kind == kind }
-        val (_, available) = store.availability(ofKind)
-        return ofKind.filter { it.id in builtInIds || available[it.id] == true }.map { it.id }.toSet()
-    }
+    fun availableIds(kind: AssetKind) = availableByKind.filterNotNull().map { it[kind].orEmpty() }.distinctUntilChanged()
 
     /** Asks for the pack: it joins the queue, or continues from what a stopped try kept. A ready pack stays as it is. */
-    fun get(id: String) {
-        val pack = pack(id)
-        val removing = cleanup[id]?.isActive == true || id in removalState.value?.ids.orEmpty()
-        when (stateOf(id)) {
-            PackState.Waiting, PackState.WaitingForWifi, is PackState.Working -> return
-            PackState.Ready -> if (!removing && owns(id)) return
-            else -> Unit
+    fun get(id: String) = getAll(listOf(id))
+
+    /** A single consent for a collection updates and persists the queue once, in the requested order. */
+    fun getAll(ids: List<String>) {
+        val added = ids.distinct().map(::pack).filter { pack ->
+            when (stateOf(pack.id)) {
+                PackState.Waiting, PackState.WaitingForWifi, is PackState.Working -> false
+                PackState.Ready -> cleanup[pack.id]?.isActive == true || pack.id in removalState.value?.ids.orEmpty() || !owns(pack.id)
+                else -> true
+            }
         }
-        waiting.addLast(pack)
-        set(id, queuedState(pack))
+        if (added.isEmpty()) return
+        val changes = added.associate { it.id to queuedState(it) }
+        waiting.addAll(added)
+        catalogue.applyChanges(changes)
         saveQueue()
-        if (canRun(pack)) startWorker()
+        if (PackState.Waiting in changes.values) startWorker()
     }
 
     /** Stops the pack where it is, keeping what arrived. The reader continues it with [get]. */
-    fun pause(id: String) {
-        val pack = pack(id)
-        check(id !in builtInIds) { "${pack.title} is part of the app, not a pausable download" }
-        waiting.remove(pack)
-        val current = running
-        if (current?.first == pack) current.second.cancel()
-        set(id, PackState.Paused(store.keptBytes(pack)))
+    fun pause(id: String) = pauseAll(listOf(id))
+
+    fun pauseAll(ids: List<String>) {
+        if (ids.isEmpty()) return
+        val paused = ids.distinct().map(::pack)
+        for (pack in paused) check(pack.id !in builtInIds) { "${pack.title} is part of the app, not a pausable download" }
+        val selected = ids.toSet()
+        waiting.removeAll { it.id in selected }
+        running?.takeIf { it.first.id in selected }?.second?.cancel()
+        catalogue.applyChanges(paused.associate { it.id to PackState.Paused(store.keptBytes(it)) })
         saveQueue()
     }
 
@@ -266,7 +269,11 @@ class DownloadCenter(
     /** Looks at the disk again for a pack shown as ready: one whose files were taken away or changed from outside is no longer ready. */
     fun recheck(id: String) {
         val pack = pack(id)
-        if (id !in builtInIds && stateOf(id) == PackState.Ready && !store.isReady(pack)) set(id, PackState.NotYet)
+        if (id !in builtInIds && stateOf(id) == PackState.Ready && !store.isReady(pack)) {
+            set(id, PackState.NotYet)
+            // An external deletion changes no receipt revision. Refresh all packs that may share the missing file.
+            catalogueRevision.value++
+        }
     }
 
     private fun startWorker() {
@@ -294,12 +301,14 @@ class DownloadCenter(
         }
         // The first state is set before anything runs: on the main dispatcher a launched install starts at once and may finish, or reach its
         // first byte, before the line after the launch, and a state set there would take the place of the true one.
-        set(pack.id, PackState.Working(InstallProgress.Starting))
+        val attempt = PackState.Working(InstallProgress.Starting)
+        set(pack.id, attempt)
         val job = launch(start = CoroutineStart.LAZY) {
             try {
+                val updates = ProgressUpdates()
                 installer.install(pack) { progress ->
-                    // A cancelled transfer can report its last chunk from the background: never replace a newer pause/discard/queue choice.
-                    _states.update { states -> if (states[pack.id] is PackState.Working) states + (pack.id to PackState.Working(progress)) else states }
+                    // A late callback only owns its detached attempt, never the state of a newer transfer.
+                    if (updates.shouldPublish(progress)) attempt.progress = progress
                 }
                 coroutineContext.ensureActive()
                 set(pack.id, PackState.Ready)
@@ -311,7 +320,7 @@ class DownloadCenter(
                     saveQueue()
                 }
             } catch (failure: DownloadFailure) {
-                _states.update { states -> if (states[pack.id] is PackState.Working) states + (pack.id to PackState.Failed(failure, store.keptBytes(pack), store.hasClaim(pack))) else states }
+                if (stateOf(pack.id) === attempt) set(pack.id, PackState.Failed(failure, store.keptBytes(pack), store.hasClaim(pack)))
             }
         }
         running = pack to job
@@ -331,11 +340,10 @@ class DownloadCenter(
         }
     }
 
-    private fun set(id: String, state: PackState) = _states.update { it + (id to state) }
+    private fun set(id: String, state: PackState) = catalogue.applyChanges(mapOf(id to state))
 
     private fun saveQueue() {
-        val open = _states.value.filterValues { it == PackState.Waiting || it == PackState.WaitingForWifi || it is PackState.Working || it is PackState.Paused || (it is PackState.Failed && it.hasRequest) }.keys
-        store.saveQueue((open + unregistered).toList())
+        store.saveQueue((catalogue.open + unregistered).toList())
     }
 
 }

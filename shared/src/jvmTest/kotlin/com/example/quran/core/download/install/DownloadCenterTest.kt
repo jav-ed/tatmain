@@ -1,6 +1,7 @@
 package com.example.quran.core.download.install
 
 import com.example.quran.core.download.FakeFetcher
+import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.newTestRoot
 import com.example.quran.core.download.testPack
@@ -96,6 +97,40 @@ class DownloadCenterTest {
         center.await("test:two") { it == PackState.Ready }
         assertEquals(listOf("https://files.test/one", "https://files.test/two"), fetcher.requests.map { it.url })
         assertTrue(store.isReady(packOne) && store.isReady(packTwo))
+    }
+
+    @Test
+    fun deletingAnInstalledFileRefreshesAvailabilityEvenWithoutAQueueChange() {
+        val center = center()
+        val available = center.availableIds(AssetKind.Translation)
+        onMain { center.get(packOne.id) }
+        center.await(packOne.id) { it == PackState.Ready }
+        runBlocking { withTimeout(10_000) { available.first { packOne.id in it } } }
+        files.delete(store.pathOf(packOne.files.single()))
+        onMain { center.recheck(packOne.id) }
+        runBlocking { withTimeout(10_000) { available.first { packOne.id !in it } } }
+        assertEquals(PackState.NotYet, center.stateOf(packOne.id))
+    }
+
+    @Test
+    fun bulkRequestsKeepTheFirstOccurrenceAndPauseTogether() {
+        val gate = CompletableDeferred<Unit>()
+        fetcher.beforeAnswer = { gate.await() }
+        val center = center()
+        val ids = listOf(packTwo.id, packOne.id)
+        onMain {
+            assertFailsWith<IllegalStateException> { center.getAll(ids + "unknown") }
+            assertEquals(PackState.NotYet, center.stateOf(packTwo.id))
+            center.getAll(ids + packTwo.id)
+            assertEquals(ids, store.savedQueue())
+        }
+        center.await(packTwo.id) { it is PackState.Working }
+        onMain { center.pauseAll(ids) }
+        assertEquals(ids.map { PackState.Paused(0) }, ids.map(center::stateOf))
+        gate.complete(Unit)
+        onMain { center.getAll(ids) }
+        center.await(packOne.id) { it == PackState.Ready }
+        assertEquals(PackState.Ready, center.stateOf(packTwo.id))
     }
 
     @Test

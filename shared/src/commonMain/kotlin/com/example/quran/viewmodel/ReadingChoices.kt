@@ -2,8 +2,6 @@ package com.example.quran.viewmodel
 
 import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.download.install.DownloadCenter
-import com.example.quran.core.download.kinds.TranslationPacks
-import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.SettingsStore
@@ -12,9 +10,6 @@ import com.example.quran.core.settings.withoutMissing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** The reader's choices of how to read (layout, text, theme, translations): changing them, saving them, and keeping the translations that are shown loaded. */
@@ -70,12 +65,7 @@ class ReadingChoices(
     // What the reader can choose follows what is on the phone: a translation that finished downloading is offered at once, one that was removed goes from the choices and from what is shown.
     fun followDownloads(center: DownloadCenter) {
         scope.launch {
-            center.states
-                .map { states -> states.filterValues { it == PackState.Ready }.keys.filter { it.startsWith(TranslationPacks.ID_PREFIX) }.toSet() }
-                .distinctUntilChanged()
-                .combine(center.availabilityRevision) { _, _ -> center.availableIds(AssetKind.Translation) }
-                .distinctUntilChanged()
-                .collect { refreshChoices() }
+            center.availableIds(AssetKind.Translation).collect { refreshChoices() }
         }
     }
 

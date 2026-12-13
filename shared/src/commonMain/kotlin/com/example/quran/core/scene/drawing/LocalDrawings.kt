@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.FloatState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.produceState
 import com.example.quran.core.download.install.DownloadCenter
@@ -30,8 +32,10 @@ val LocalCallShare = compositionLocalOf<FloatState?> { null }
  */
 @Composable
 fun rememberDrawings(center: DownloadCenter?, store: DownloadStore?): State<Map<OurDrawing, Drawing>?> {
-    val states = center?.states?.collectAsState()?.value
-    val ready = OurDrawing.entries.filter { states?.get(it.packId) == PackState.Ready }.toSet()
+    val states = center?.states?.collectAsState()
+    val ready = remember(states) {
+        derivedStateOf { OurDrawing.entries.filter { states?.value?.get(it.packId) == PackState.Ready }.toSet() }
+    }.value
     return produceState<Map<OurDrawing, Drawing>?>(null, center, store, ready) {
         value = if (center == null || store == null) emptyMap() else ready.mapNotNull { drawing ->
             try {

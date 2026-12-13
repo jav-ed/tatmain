@@ -1,5 +1,6 @@
 package com.example.quran.viewmodel
 
+import androidx.compose.runtime.snapshotFlow
 import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.download.LoaderAction
 import com.example.quran.core.download.ReadingLoad
@@ -12,7 +13,9 @@ import com.example.quran.core.model.QuranTextState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
@@ -33,15 +36,17 @@ internal class ReadingTextInstall(
 ) {
     private var center: DownloadCenter? = null
 
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     fun start(center: DownloadCenter?) {
         val downloads = checkNotNull(center) { "The Quran text is not on this phone and this platform has no way to download it" }
         this.center = downloads
         scope.launch {
             downloads.get(pack.id)
             // The last step of the loader, adding the text to the app, is the reading of it into memory: until then the pack is placed and the loader still runs.
-            downloads.states.map { it.getValue(pack.id) }
-                .onEach { load.value = readingLoadOf(it, pack, textRead = false) }
-                .first { it == PackState.Ready }
+            downloads.states.map { it.getValue(pack.id) }.distinctUntilChanged()
+                .flatMapLatest { state -> snapshotFlow { state to readingLoadOf(state, pack, textRead = false) } }
+                .onEach { (_, reading) -> load.value = reading }
+                .first { (state, _) -> state == PackState.Ready }
             val quran = repository.loadQuran(metadata, pack)
             holder.update { it.with(text = QuranTextState.Available(quran)) }
             load.value = ReadingLoad.Done

@@ -73,11 +73,13 @@ fun surahLine(pack: DownloadPack, state: PackState): String = when (state) {
 fun wholeLine(states: List<PackState>, packs: List<DownloadPack>): String {
     val running = states.count { it is PackState.Working || it == PackState.Waiting || it == PackState.WaitingForWifi }
     val done = states.count { it == PackState.Ready }
-    val bytes = packs.zip(states).filter { it.second != PackState.Ready }.sumOf { it.first.bytes }
     return when {
         running > 0 -> "Getting the recitation: $done of ${packs.size} surahs are here"
         done == packs.size -> "All ${packs.size} surahs are on this phone"
-        else -> "${packs.size - done} surahs to get · up to ${formatBytes(bytes)}"
+        else -> {
+            val bytes = packs.indices.sumOf { if (states[it] == PackState.Ready) 0L else packs[it].bytes }
+            "${packs.size - done} surahs to get · up to ${formatBytes(bytes)}"
+        }
     }
 }
 
@@ -86,9 +88,9 @@ fun wholeFraction(states: List<PackState>, packs: List<DownloadPack>): Float {
     val total = packs.sumOf { it.bytes }
     if (total == 0L) return 0f
     var have = 0L
-    for ((state, pack) in states.zip(packs)) {
-        have += when (state) {
-            PackState.Ready -> pack.bytes
+    for (index in packs.indices) {
+        have += when (val state = states[index]) {
+            PackState.Ready -> packs[index].bytes
             is PackState.Working -> (state.progress as? InstallProgress.Fetching)?.done ?: 0L
             is PackState.Paused -> state.keptBytes
             else -> 0L

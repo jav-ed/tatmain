@@ -1,5 +1,6 @@
 package com.example.quran.core.download.install
 
+import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackFile
 import com.example.quran.core.download.model.PackState
@@ -51,11 +52,16 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
     internal val revision: Long get() = _availabilityChanges.value
 
     /** A consistent disk/readiness view for the center; a later receipt revision makes this result stale rather than authoritative. */
-    internal suspend fun availability(packs: List<DownloadPack>): Pair<Long, Map<String, Boolean>> {
+    internal suspend fun availability(packs: List<DownloadPack>, builtIn: Set<String>): Pair<Long, Map<AssetKind, Set<String>>> {
         val context = coroutineContext
         return changeFiles {
             val inventory = DownloadInventory(files, this, shared, stagingFolder)
-            revision to packs.associate { context.ensureActive(); it.id to inventory.isReady(it) }
+            val ready = mutableMapOf<AssetKind, MutableSet<String>>()
+            for (pack in packs) {
+                context.ensureActive()
+                if (pack.id in builtIn || inventory.isReady(pack)) ready.getOrPut(pack.kind) { mutableSetOf() }.add(pack.id)
+            }
+            revision to ready
         }
     }
 

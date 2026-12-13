@@ -45,7 +45,7 @@ fun FontDownloadsHost(center: DownloadCenter?, onChange: ((ReadingSettings) -> R
         CompositionLocalProvider(LocalFontDownloads provides access, content = content)
         if (center != null) {
             // A receipt is published before its verified platform family is constructed off the main thread.
-            val states by center.states.collectAsState()
+            val states = if (openId != null) center.states.collectAsState().value else emptyMap()
             val removing by center.removalState.collectAsState()
             val usable = openId?.let { fonts.available(FontCatalog.fontOf(it)) && states[it] == PackState.Ready && it !in removing?.ids.orEmpty() } == true
             val use: ((com.example.quran.core.download.model.DownloadPack) -> Unit)? = if (!usable || translation == null) null else { pack ->

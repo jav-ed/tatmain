@@ -6,7 +6,6 @@ import androidx.compose.ui.text.font.FontWeight
 import com.example.quran.core.design.typography.LatinFont
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.install.DownloadStore
-import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.settings.ReadingSettings
@@ -14,9 +13,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okio.IOException
@@ -53,10 +49,7 @@ class FontLibrary(private val store: DownloadStore?, private val scope: Coroutin
         center = downloads
         protectSelections()
         scope.launch {
-            // Observe disk availability too: a removal can finish after its queue state already changed. Audio progress does not rehash fonts.
-            downloads.states.map { states -> catalog.filter { states[it.pack.id] == PackState.Ready }.map { it.font }.toSet() }
-                .distinctUntilChanged().combine(downloads.availabilityRevision) { _, _ -> downloads.availableIds(AssetKind.Font) }
-                .distinctUntilChanged().collect { refresh() }
+            downloads.availableIds(AssetKind.Font).collect { refresh() }
         }
     }
 

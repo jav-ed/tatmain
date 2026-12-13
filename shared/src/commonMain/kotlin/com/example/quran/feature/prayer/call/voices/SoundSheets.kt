@@ -111,7 +111,7 @@ fun BoxScope.SoundSheetLayers(call: CallControl, sheets: SoundSheets) {
     val missing = voices?.let { voicesToGet(it, states, removing?.ids.orEmpty()) }.orEmpty().map { it.pack }
     PickSheetLayer(
         sheets.asking && missing.isNotEmpty(), missing, center.isOffline(), onClose = sheets::stopAsking,
-        onGet = { missing.forEach { center.get(it.id) }; sheets.stopAsking() },
+        onGet = { center.getAll(missing.map { it.id }); sheets.stopAsking() },
         heading = { "${it.size} voices" },
         getWords = { "Get ${it.size}" },
     )

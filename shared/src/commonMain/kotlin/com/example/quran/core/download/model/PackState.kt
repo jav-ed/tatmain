@@ -1,5 +1,8 @@
 package com.example.quran.core.download.model
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.download.transfer.Retry
 
@@ -35,8 +38,11 @@ sealed interface PackState {
     /** Already consented, held until the Wi-Fi-only policy allows the default connection. */
     data object WaitingForWifi : PackState
 
-    /** Running now. */
-    data class Working(val progress: InstallProgress) : PackState
+    /** One instance per attempt. Only the rows reading progress observe byte and verification updates. */
+    class Working(progress: InstallProgress) : PackState {
+        var progress by mutableStateOf(progress)
+            internal set
+    }
 
     /** Stopped by the reader or by the app closing, [keptBytes] of the files are kept and the install continues from them. */
     data class Paused(val keptBytes: Long) : PackState

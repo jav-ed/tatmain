@@ -83,7 +83,17 @@ fun ReciterScreen(
             if (center != null && packs.isNotEmpty()) {
                 val packStates = packs.map { states.getValue(it.id) }
                 item(key = "whole") {
-                    Whole(packs, packStates, onAsk = { asking = true }, onPause = { packs.forEach { if ((states[it.id] == PackState.Waiting || states[it.id] == PackState.WaitingForWifi) || states[it.id] is PackState.Working) center.pause(it.id) } }, onContinue = { packs.forEach { if (states[it.id] is PackState.Paused || states[it.id] is PackState.Failed) center.get(it.id) } })
+                    Whole(
+                        packs, packStates, onAsk = { asking = true },
+                        onPause = { center.pauseAll(packs.map { it.id }.filter { id ->
+                            val current = center.stateOf(id)
+                            current == PackState.Waiting || current == PackState.WaitingForWifi || current is PackState.Working
+                        }) },
+                        onContinue = { center.getAll(packs.map { it.id }.filter { id ->
+                            val current = center.stateOf(id)
+                            current is PackState.Paused || current is PackState.Failed
+                        }) },
+                    )
                 }
                 if (reciter.shape == com.example.quran.core.audio.AudioShape.PerAyah) item(key = "juz") {
                     MenuRow(title = "Juz downloads", subtitle = "Keep a juz for offline listening", icon = LucideIcons.Download, onClick = onOpenJuz)
@@ -109,7 +119,7 @@ fun ReciterScreen(
         }
         if (center != null) {
             PackSheetLayer(center, openId, onClose = { openId = null }, onUse = { onChoose() })
-            WholeSheetLayer(asking, packs.filter { states[it.id] != PackState.Ready }, center.isOffline(), onClose = { asking = false }, onGet = { asking = false; packs.forEach { center.get(it.id) } })
+            WholeSheetLayer(asking, packs.filter { states[it.id] != PackState.Ready }, center.isOffline(), onClose = { asking = false }, onGet = { asking = false; center.getAll(packs.map { it.id }) })
         }
     }
 }

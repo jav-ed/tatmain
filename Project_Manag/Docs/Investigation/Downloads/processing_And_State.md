@@ -21,6 +21,10 @@ Available -> Queued -> Fetching -> Checking -> Processing -> Placing -> Ready
                  \________________ Paused or Failed(reason) can interrupt any stage ______/
 ```
 
+The network policy checks each chunk. Each transfer has its own `PackState.Working`. Only components reading its progress observe the byte counts. The first count is immediate, then `ProgressUpdates` allows one per 200 ms. Verification follows the same interval and always reports the last check. Changes of stage, retries, pauses, failures and completion remain immediate. A callback from a cancelled attempt can only update its own detached instance. The first-run loader observes the current attempt with `snapshotFlow`.
+
+`DownloadStates` shares unchanged entries between catalogue snapshots and keeps the pending IDs in request order. Bulk actions publish and persist one batch. The locked inventory read supplies ready IDs by kind to fonts and translations as well as the queue. Receipt changes, new catalogue entries and a failed recheck invalidate that view. A queued or paused pack can still be available through a shared receipt.
+
 Every stage ends at a mark that is saved, and every stage can be run again without harm:
 
 | Stage | What is saved at its end | If the app is killed here |
