@@ -95,6 +95,8 @@ fun PrivacyScreen(onBack: () -> Unit) {
         PrivacySection(
             title = "When you write to us",
             paragraphs = listOf(
+                "The feedback links open GitHub. Anyone can read what you post there. For a private message, choose Write to us instead.",
+                "The feedback email draft includes the app and Android versions on Android. You can remove them before sending.",
                 "On the Contact us page you choose what your letter is about, and your own email app opens with a letter already started. The app sends nothing: the letter goes from your email app, and only when you press send.",
                 "The started letter holds our address, a subject and a few lines for you to fill in. If you come from a check of the text that failed, it also holds what the check found. It holds nothing about you or what you read.",
                 "What you write, and the address you write from, reach us and your email provider, as with any email.",

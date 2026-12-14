@@ -1,5 +1,6 @@
 package com.example.quran.entries.home
 
+import com.example.quran.feature.settings.about.news.EarlyReleaseNotice
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -42,16 +43,19 @@ internal fun MainMenuEntry(
     val now by rememberNowSeconds(calendar.clock)
     // The day is told with the calendar the reader put first leading and the other beside it; the Gregorian year is left off, the menu says what day it is and not which year.
     val dayLines = remember(calendar.settings, now) { calendar.settings.dateLines(calendar.todayAt(now), gregorianYear = false) }
-    MainMenuScreen(
-        day = dayLines.headline,
-        otherDay = dayLines.other,
-        reading = readingPlace(state.metadata, position, open),
-        quranLine = QURAN_LINE,
-        onOpenQuran = { open(SurahList) },
-        sections = menuSections(state, personal, prayer, calendar, today, open, duas),
-        onOpenSettings = { open(SettingsPage) },
-        onOpenHome = back,
-    )
+    EarlyReleaseNotice(initiallyOpen = false) { badge ->
+        MainMenuScreen(
+            day = dayLines.headline,
+            otherDay = dayLines.other,
+            reading = readingPlace(state.metadata, position, open),
+            quranLine = QURAN_LINE,
+            onOpenQuran = { open(SurahList) },
+            sections = menuSections(state, personal, prayer, calendar, today, open, duas),
+            onOpenSettings = { open(SettingsPage) },
+            onOpenHome = back,
+            releaseBadge = badge,
+        )
+    }
 }
 
 // What the row under the card says about the All surahs page, on the menu and on the home: the row is called "All surahs", so the line says how else the Quran can be entered. It is short on purpose, the

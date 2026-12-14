@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -57,6 +58,7 @@ fun MainMenuScreen(
     onOpenSettings: () -> Unit,
     /** The pill at the top left: the way back to the home, where every way back ends. */
     onOpenHome: () -> Unit,
+    releaseBadge: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = QuranTheme.colors
@@ -69,7 +71,10 @@ fun MainMenuScreen(
                 SymbolButton("Settings", onOpenSettings) { LucideIcon(LucideIcons.Settings, colors.text, size = 24.dp) }
             }
             Column(Modifier.fillMaxWidth().padding(top = Spacing.l, bottom = Spacing.l)) {
-                QuranText(MenuWords.TITLE, typography.brand, modifier = Modifier.semantics { heading() })
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m), itemVerticalAlignment = Alignment.CenterVertically) {
+                    QuranText(MenuWords.TITLE, typography.brand, modifier = Modifier.semantics { heading() })
+                    releaseBadge()
+                }
                 // The date that leads is in the ink of the page and the other one is quiet beside it, so both are there and the first one is read first.
                 val line = buildAnnotatedString {
                     withStyle(SpanStyle(color = colors.text)) { append(day) }

@@ -30,12 +30,18 @@ class ContactFlowTest : FlowTest() {
     }
 
     @Test
-    fun feedbackOpensOnlyAnEditableDraftAndTheLinkGoesToReleases() {
+    fun feedbackKeepsPublicReportsSeparateFromThePrivateDraft() {
         val links = Links()
-        runApp(newStore(), ready = "Tatmain is young", startRoutes = com.example.quran.navigation.parseStartRoute("news"), uriHandler = links) {
+        runApp(newStore(), ready = "Feedback", startRoutes = com.example.quran.navigation.parseStartRoute("news"), uriHandler = links) {
             assertTrue(links.opened.isEmpty())
-            onNodeWithText("Write to us").performClick()
-            assertTrue(links.opened.single().startsWith("mailto:${SupportContact.EMAIL}?subject="))
+            onNodeWithText("Report a bug on GitHub").performScrollTo().performClick()
+            assertEquals("https://github.com/jav-ed/tatmain/issues/new?template=bug.md", links.opened.single())
+            onNodeWithText("Suggest an improvement on GitHub").performScrollTo().performClick()
+            assertEquals("https://github.com/jav-ed/tatmain/issues/new?template=suggestion.md", links.opened.last())
+            onNodeWithText("View known issues").performScrollTo().performClick()
+            assertEquals("https://github.com/jav-ed/tatmain/issues", links.opened.last())
+            onNodeWithText("Write to us").performScrollTo().performClick()
+            assertTrue(links.opened.last().startsWith("mailto:${SupportContact.EMAIL}?subject="))
             onNodeWithText("Releases on GitHub").performScrollTo().performClick()
             assertEquals("https://github.com/jav-ed/tatmain/releases", links.opened.last())
         }

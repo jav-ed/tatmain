@@ -13,8 +13,12 @@ import kotlinx.serialization.json.Json
 import okio.FileSystem
 import okio.Path
 
-const val RELEASE_PAGE = "github.com/jav-ed/tatmain/releases"
-private const val LATEST = "https://api.github.com/repos/jav-ed/tatmain/releases/latest"
+private const val REPOSITORY = "jav-ed/tatmain"
+const val RELEASE_PAGE = "github.com/$REPOSITORY/releases"
+const val ISSUES_PAGE = "github.com/$REPOSITORY/issues"
+const val REPORT_BUG = "$ISSUES_PAGE/new?template=bug.md"
+const val SUGGEST_CHANGE = "$ISSUES_PAGE/new?template=suggestion.md"
+private const val LATEST = "https://api.github.com/repos/$REPOSITORY/releases/latest"
 private val releaseJson = Json { ignoreUnknownKeys = true }
 
 @Serializable

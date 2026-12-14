@@ -4,7 +4,11 @@ How a reader learns that a newer version of the app is there, and how strongly w
 
 ## Feedback and releases
 
-The welcome page names this as an early version. In All features, **Tatmain is young** opens the feedback page and a link to the releases on GitHub. The reader can open an editable draft with the app and Android versions shown on the page. Only the reader sends it.
+**First public release (2026-12-14).** Tatmain is usable and we are still improving the layout and fixing bugs. The welcome page shows the early release sheet once, using the existing first-run record. **Continue**, Back, a swipe down or a tap outside closes it. **Early release** in All features opens it again. Set `EARLY_RELEASE` in `feature/settings/about/news/EarlyReleaseNotice.kt` to false to retire both the sheet and its badge. This wording leaves the GitHub release channel unchanged.
+
+**All features → Feedback** stays available. It links to public bug reports, suggestions, existing issues and releases. Only the reader chooses what to post. For a private message, **Write to us** opens an editable email draft with the app and Android versions shown on the page.
+
+Before distributing a build with these links, put `.github/ISSUE_TEMPLATE/bug.md` and `suggestion.md` on the default branch. The [GitHub links](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query) in `core/release/GitHubRelease.kt` select the templates by filename.
 
 On Android, the first visit to the home screen after three days offers feedback once, when the player and the loader are quiet. The first day and whether the invitation was offered stay on this installation (`core/contact/FeedbackStore.kt`). Closing it, including with **Not now**, keeps it closed across updates. The menu stays available. A visit to the GitHub page starts only on a tap.
 

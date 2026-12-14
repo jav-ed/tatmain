@@ -69,7 +69,7 @@ internal fun menuSections(
         ),
         MenuSection(
             "About the app",
-            listOf(MenuLine(LucideIcons.MessageCircle, com.example.quran.feature.settings.about.news.APP_NEWS_TITLE, Glance(caption = "News and feedback")) {
+            listOf(MenuLine(LucideIcons.MessageCircle, com.example.quran.feature.settings.about.news.APP_NEWS_TITLE, Glance(caption = "Report a bug or suggest an improvement")) {
                 open(com.example.quran.navigation.AppNews)
             }),
         ),
