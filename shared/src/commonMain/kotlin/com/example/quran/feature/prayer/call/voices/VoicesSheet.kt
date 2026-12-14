@@ -92,7 +92,6 @@ private fun ColumnScope.VoiceList(
     val states by center.states.collectAsState()
     val removing by center.removalState.collectAsState()
     val playback by player.state.collectAsState()
-    val progress by player.progress.collectAsState()
     val prayer = sheets.prayer
     // A call that sounds at its time is not interrupted by a hearing: the line above the list says so and offers Stop.
     val callPlaying = playback.isCall
@@ -137,7 +136,7 @@ private fun ColumnScope.VoiceList(
     if (heard != null) {
         val use = barUse(heard, prayer, call.settings)
         VoicePlayerBar(
-            heard, prayer, use, playback, progress,
+            heard, prayer, use, playback, player.progress,
             onToggle = { play(heard) },
             // A track that is touched before the voice plays starts it, from its beginning: a press is always answered.
             onSeek = { ms -> if (here && (playback is AdhanPlayback.Playing || playback is AdhanPlayback.Paused)) player.seekTo(ms) else play(heard) },

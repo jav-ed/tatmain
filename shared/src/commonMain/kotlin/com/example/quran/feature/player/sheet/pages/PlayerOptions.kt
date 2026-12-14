@@ -3,6 +3,7 @@ package com.example.quran.feature.player.sheet.pages
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import com.example.quran.feature.player.sheet.countdown
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
@@ -22,6 +23,7 @@ import com.example.quran.core.design.components.rows.RowGroup
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.feature.player.sheet.PlayerActions
+import kotlinx.coroutines.flow.StateFlow
 
 /** What the options of the player sheet show and what they do (features A8, A9 and A11), handed in so the sheet itself stays small. */
 class PlayerOptions(
@@ -33,7 +35,7 @@ class PlayerOptions(
     val onRepeatRange: (RepeatTimes) -> Unit,
     val speed: PlaybackSpeed,
     val onSpeed: (PlaybackSpeed) -> Unit,
-    val sleepTimer: SleepTimer,
+    val sleepTimer: StateFlow<SleepTimer>,
     val onSleepAfter: (minutes: Int) -> Unit,
     val onSleepAtEnd: () -> Unit,
     val onCancelSleep: () -> Unit,
@@ -97,7 +99,8 @@ internal fun OptionsPage(state: PlayerState.Playing, options: PlayerOptions, act
 // The sleep timer: the minutes it offers and the end of the surah, none underlined while it is off, then what it will do and a way to cancel it.
 @Composable
 private fun SleepTimerChoice(options: PlayerOptions) {
-    val timer = options.sleepTimer
+    // Only the visible countdown needs second ticks. Keep the player and other pages unsubscribed.
+    val timer = options.sleepTimer.collectAsState().value
     val selected = when (timer) {
         SleepTimer.Off -> null
         SleepTimer.AtEndOfSurah -> SleepMinutes.size

@@ -9,7 +9,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -108,7 +107,6 @@ fun PlayerSheetContent(
     homeScene: SceneView?,
 ) {
     val playing = state as? PlayerState.Playing ?: return
-    val sleepTimer by player.sleepTimer.collectAsState()
     val surah = metadata.surah(playing.ayah.surah)
     PlayerSheet(
         state = playing,
@@ -141,7 +139,7 @@ fun PlayerSheetContent(
             onRepeatRange = { choice -> onChangeSettings { it.copy(repeatRange = choice) } },
             speed = settings.speed,
             onSpeed = { choice -> onChangeSettings { it.copy(speed = choice) } },
-            sleepTimer = sleepTimer,
+            sleepTimer = player.sleepTimer,
             onSleepAfter = player::sleepAfter,
             onSleepAtEnd = player::sleepAtEndOfSurah,
             onCancelSleep = player::cancelSleepTimer,

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,6 +37,7 @@ import com.example.quran.core.prayer.adhan.adhanClock
 import com.example.quran.core.prayer.adhan.recordingId
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.PrayerNames
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * The player of the sheet, pinned at its foot while a voice is in hand: its name and what it is for, the ring that plays and pauses it, a track with its time and its length, and the one action
@@ -48,7 +50,7 @@ internal fun VoicePlayerBar(
     context: Prayer?,
     use: BarUse,
     playback: AdhanPlayback,
-    progress: AdhanProgress?,
+    position: StateFlow<AdhanProgress?>,
     onToggle: () -> Unit,
     onSeek: (Int) -> Unit,
     onUse: () -> Unit,
@@ -57,8 +59,10 @@ internal fun VoicePlayerBar(
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     // What the reader hears runs from the reviewed opening to the end; before the player has said where it is, the bar stands at the start of the length the catalogue gives.
+    // Collect here so position ticks never rebuild the voice list or its download controls.
+    val progress = if (playback.recordingId == voice.id) position.collectAsState().value else null
     val length = progress?.lengthMs ?: voice.lengthMs
-    val shown = if (playback.recordingId == voice.id) progress?.positionMs ?: 0 else 0
+    val shown = progress?.positionMs ?: 0
     var dragged by remember(voice.id) { mutableStateOf<Int?>(null) }
     val failed = playback is AdhanPlayback.Failed && playback.voiceId == voice.id
     HairlineDivider()
