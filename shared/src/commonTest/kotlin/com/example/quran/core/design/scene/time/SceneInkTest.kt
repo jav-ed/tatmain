@@ -5,6 +5,7 @@ import com.example.quran.core.design.theme.contrastRatio
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.FINISHED_LOOKS
 import com.example.quran.core.scene.SceneMovement
+import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.design.scene.shownSky
 import com.example.quran.core.design.scene.pictures.sky.DUNES_HORIZON
 import com.example.quran.core.design.scene.pictures.ground
@@ -71,7 +72,7 @@ class SceneInkTest {
 
     @Test
     fun stillwaterDateAndPlayerStayReadableUnderTheLakePalette() {
-        val lake = FINISHED_LOOKS.single { it.scene.picture == ScenePicture.Stillwater }.scene
+        val lake = FINISHED_LOOKS.first().scene
         val ground = lake.picture.ground()
         val horizon = lake.picture.skyScene().horizon
         val shares = listOf(.10f, .08f, .06f, .035f).map { horizon - it }
@@ -109,8 +110,17 @@ class SceneInkTest {
     }
 
     @Test
-    fun theTextIsReadableOnTheCalmSkyOfAReaderWithoutAPlace() {
-        for (picture in drawnPictures) checkPicture("no place", picture, SkyMoment.Unset.tone)
+    fun withoutAPlaceOnlyTheIllustrationsGetAPaintedSun() {
+        val start = FINISHED_LOOKS.first().scene.still()
+        for (picture in drawnPictures) {
+            val scene = start.copy(picture = picture)
+            val shown = shownSky(scene, SkyMoment.Unset)
+            assertTrue((shown.lead(false)?.isSun == true) == picture.hasSky, "Unexpected sun on $picture without a place")
+            checkPicture("no place", picture, shown.tone)
+            checkPicture("no place, tall date", picture, shown.tone, wordsBottom = .47f)
+        }
+        assertTrue(SkyMoment.Unset.lead(false) == null)
+        assertTrue(shownSky(start.copy(light = SceneLight.Fixed), SkyMoment.Unset).lead(false) == null)
     }
 
     // The head of the player stands on a band whose foot is just under the horizon (SceneBand): its lines lie in the tenth of the picture above the horizon, the surah's name and the quiet line

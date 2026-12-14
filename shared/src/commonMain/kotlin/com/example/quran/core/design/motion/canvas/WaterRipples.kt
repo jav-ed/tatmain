@@ -23,24 +23,26 @@ class WaterRipples(private val capacity: Int = 8) {
             "Expected normalized ripple position and finite time, got ($x, $y) at $seconds"
         }
         if (touches.size == capacity) touches.removeAt(0)
-        touches.add(Touch(x, y, seconds - if (paused) .31f * DURATION else 0f))
+        touches.add(Touch(x, y, seconds - if (paused) .31f * RIPPLE_SECONDS else 0f))
     }
 
-    fun draw(scope: DrawScope, horizon: Float, seconds: Float, color: Color) {
+    internal fun clear() = touches.clear()
+
+    fun draw(scope: DrawScope, horizon: Float, seconds: Float, color: Color, viewport: Size = scope.size) {
         with(scope) {
             for (i in touches.indices) {
                 val point = touches[i]
-                val phase = (seconds - point.start) / DURATION
+                val phase = (seconds - point.start) / RIPPLE_SECONDS
                 if (phase !in 0f..1f) continue
-                val at = Offset(point.x * size.width, horizon + (size.height - horizon) * point.y)
-                val width = size.minDimension * (0.13f + point.y * 0.18f)
+                val at = Offset(point.x * viewport.width, horizon + (viewport.height - horizon) * point.y)
+                val width = viewport.minDimension * (0.13f + point.y * 0.18f)
                 drawRipple(at, phase, width, color)
             }
         }
     }
 }
 
-private const val DURATION = 2.2f
+internal const val RIPPLE_SECONDS = 2.2f
 
 /** Three spreading wave fronts. Also used for small splashes where rain meets a lake. */
 fun DrawScope.drawRipple(at: Offset, phase: Float, spread: Float, color: Color, rings: Int = 3) {

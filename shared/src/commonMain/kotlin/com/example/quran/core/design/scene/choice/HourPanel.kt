@@ -2,46 +2,66 @@ package com.example.quran.core.design.scene.choice
 
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.example.quran.core.design.layout.isLargeText
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
+import com.example.quran.core.design.components.controls.selection.ActionChip
 import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.controls.selection.ChoiceChips
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.scene.time.DayNow
 import com.example.quran.core.design.scene.time.MINUTES_PER_DAY
+import com.example.quran.core.design.scene.time.SAMPLE_SUNSET
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.time.TimeText
 
-/**
- * The hour that is tried: [tried] is the minute of the wall clock of the place that is shown, or null for the hour it is now. Without a place ([day] is null) there are no prayer times, so there is
- * no hour to try.
- */
+/** Null resets both views to the actual sky, including the painted sunset before a place is chosen. */
 internal class HourTry(val day: DayNow?, val tried: Int?, val use24Hours: Boolean, val onTry: (Int?) -> Unit)
 
-/**
- * Try the hour: a bar over the day of the place, a chip for each prayer and one for the hour it is now. What is tried changes the picture and nothing else: the home keeps its own hour. Without a
- * place there are no prayer times, so the panel says what brings the sun and the moon to the picture.
- */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun PreviewClock(hour: HourTry) {
+    val minute = hour.tried ?: hour.day?.nowMinute ?: SAMPLE_SUNSET
+    fun clock(at: Int) = TimeText.clockText(at * SECONDS_PER_MINUTE, hour.use24Hours)
+    val label = if (hour.day == null) "Sample time" else "Preview time"
+    val inset = Modifier.fillMaxWidth().padding(horizontal = Spacing.l)
+    if (isLargeText()) {
+        QuranText(label, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, modifier = inset)
+        FlowRow(inset, horizontalArrangement = Arrangement.SpaceBetween) {
+            QuranText(clock(minute), QuranTheme.typography.title)
+            ActionChip(if (hour.day == null) "Reset" else "Now", onClick = { hour.onTry(null) })
+        }
+    } else {
+        Row(inset, verticalAlignment = Alignment.CenterVertically) {
+            QuranText(label, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, modifier = Modifier.weight(1f))
+            QuranText(clock(minute), QuranTheme.typography.title, modifier = Modifier.padding(end = Spacing.m))
+            ActionChip(if (hour.day == null) "Reset" else "Now", onClick = { hour.onTry(null) })
+        }
+    }
+    // The time ruler measures physical x from the left. Keep thumb, fill and input on the same axis.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        SeekBar(minute, 0, MINUTES_PER_DAY - 1, onSeek = { hour.onTry(it) }, description = "Preview time",
+            stateText = ::clock, modifier = Modifier.padding(horizontal = Spacing.l).height(Spacing.touchTarget),
+            onDrag = { if (it != null) hour.onTry(it) })
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun HourPanel(hour: HourTry) {
-    val day = hour.day
-    if (day == null) {
-        Caption("Choose your place in the prayer times, and the sun and the moon follow your hour.")
-        return
-    }
-    val minute = hour.tried ?: day.nowMinute
-    fun clock(minuteOfDay: Int) = TimeText.clockText(minuteOfDay * SECONDS_PER_MINUTE, hour.use24Hours)
-    Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
-        QuranText(clock(minute), QuranTheme.typography.title, modifier = Modifier.weight(1f))
-        ChoiceChip("Now", selected = hour.tried == null, onClick = { hour.onTry(null) })
-    }
-    SeekBar(minute, 0, MINUTES_PER_DAY - 1, onSeek = { hour.onTry(it) }, description = "Hour of the day", stateText = ::clock, modifier = Modifier.padding(horizontal = Spacing.l), onDrag = { if (it != null) hour.onTry(it) })
+    PreviewClock(hour)
+    val day = hour.day ?: return
     // The six prayers wrap onto a second line where they do not fit: a row that slid sideways would hide the last of them (Isha) beyond the edge, with nothing to say that it goes on.
     ChoiceChips(Modifier.padding(horizontal = Spacing.l)) {
         val times = day.times
@@ -50,7 +70,6 @@ internal fun HourPanel(hour: HourTry) {
             ChoiceChip(name, selected = hour.tried == at, onClick = { hour.onTry(at) })
         }
     }
-    Caption("Slide to see the picture at another hour. Only this view changes, your home stays on the hour it is.")
 }
 
 private const val SECONDS_PER_MINUTE = 60

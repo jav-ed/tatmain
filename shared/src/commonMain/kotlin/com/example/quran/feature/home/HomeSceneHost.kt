@@ -1,0 +1,133 @@
+package com.example.quran.feature.home
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.unit.dp
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
+import com.example.quran.core.design.motion.LocalSystemReducesMotion
+import com.example.quran.core.design.motion.Motion
+import com.example.quran.core.design.motion.circularReveal
+import com.example.quran.core.design.motion.motionSpec
+import com.example.quran.core.design.scene.SkyNow
+import com.example.quran.core.design.scene.choice.HourTry
+import com.example.quran.core.design.scene.choice.PictureTab
+import com.example.quran.core.design.scene.time.previewAt
+import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.home.HomeSettings
+import com.example.quran.feature.home.settings.picture.ScenePreview
+
+/** Only the viewer gets free dragging. Home keeps every swipe, including ones that begin slowly. */
+@Composable
+internal fun HomeSceneHost(
+    settings: HomeSettings,
+    sky: SkyNow,
+    use24Hours: Boolean,
+    available: Boolean,
+    modifier: Modifier,
+    home: @Composable (surface: Modifier, explore: CustomAccessibilityAction?, revealing: Boolean) -> Unit,
+) {
+    var open by rememberSaveable(settings.picture) { mutableStateOf(false) }
+    var origin by remember { mutableStateOf<Offset?>(null) }
+    val reduced = LocalSystemReducesMotion.current
+    val reveal = remember(open) { Animatable(if (origin == null || reduced) 1f else 0f) }
+    val revealed by remember(reveal) { derivedStateOf { reveal.value == 1f } }
+    val spec = motionSpec<Float>(Motion.FOLLOW_MILLIS)
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = open,
+        onBackCompleted = { open = false })
+
+    Box(modifier.fillMaxSize()) {
+        // Release Home and its animation clock as soon as the viewer fills the screen.
+        if (!open || !revealed) {
+            val enabled = available && settings.picture.hasSky && !open
+            val surface = if (enabled) Modifier.sceneHold { origin = it; open = true } else Modifier
+            home(surface, if (enabled) CustomAccessibilityAction("Explore background") {
+                origin = null
+                open = true
+                true
+            } else null, open)
+        }
+        if (open) {
+            LaunchedEffect(reveal, reduced) { reveal.animateTo(1f, spec) }
+            var tried by rememberSaveable { mutableStateOf<Int?>(null) }
+            val shown = remember(sky, tried) { sky.previewAt(tried) }
+            val hour = if (PictureTab.Hour in PictureTab.offeredFor(settings)) {
+                HourTry(sky.day, tried, use24Hours) { tried = it }
+            } else null
+            val mask = if (revealed) Modifier else Modifier.circularReveal(checkNotNull(origin)) { reveal.value }
+            Box(Modifier.matchParentSize().then(mask)) {
+                ScenePreview(settings, shown, hour) { open = false }
+            }
+        }
+    }
+}
+
+// HomeFace receives the press after its children. The parent overview drag keeps priority on movement.
+@Composable
+private fun Modifier.sceneHold(open: (Offset) -> Unit): Modifier {
+    val edges by rememberUpdatedState(WindowInsets.systemGestures)
+    val direction = LocalLayoutDirection.current
+    val timeout = LocalViewConfiguration.current.longPressTimeoutMillis
+    val reduced = LocalSystemReducesMotion.current
+    val colors = QuranTheme.colors
+    var point by remember { mutableStateOf<Offset?>(null) }
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(point, reduced, timeout) {
+        progress.snapTo(0f)
+        if (point != null && !reduced) {
+            progress.animateTo(1f, tween(timeout.toInt(), easing = LinearEasing))
+        }
+    }
+    return pointerInput(direction, timeout) {
+        awaitEachGesture {
+            val down = awaitFirstDown()
+            val start = down.position
+            if (start.x <= edges.getLeft(this, direction) || start.x >= size.width - edges.getRight(this, direction) ||
+                start.y <= edges.getTop(this) || start.y >= size.height - edges.getBottom(this)) return@awaitEachGesture
+            point = start
+            try {
+                val cancelled = withTimeoutOrNull(timeout) {
+                    while (true) {
+                        val change = awaitPointerEvent(PointerEventPass.Main).changes.singleOrNull() ?: break
+                        if (!change.pressed || change.isConsumed || change.id != down.id ||
+                            (change.position - start).getDistance() > viewConfiguration.touchSlop) break
+                        if (awaitPointerEvent(PointerEventPass.Final).changes.any { it.isConsumed }) break
+                    }
+                    true
+                }
+                if (cancelled == null) open(start)
+            } finally {
+                point = null
+            }
+        }
+    }.drawWithContent {
+        drawContent()
+        val center = point ?: return@drawWithContent
+        // Let ordinary taps pass without a flash. Keep the ring outside the fingertip.
+        val sweep = (progress.value - .25f) * 480f
+        if (sweep > 0f) {
+            val radius = 30.dp.toPx()
+            drawCircle(colors.scrim, radius, center, style = Stroke(4.dp.toPx()))
+            val ring = Rect(center, radius)
+            drawArc(colors.onLens, -90f, sweep, false, ring.topLeft, ring.size, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
+        }
+    }
+}

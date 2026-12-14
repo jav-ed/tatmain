@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
 import com.example.quran.core.design.motion.canvas.CanvasStrip
 import com.example.quran.core.design.motion.canvas.Parallax
 import com.example.quran.core.design.motion.canvas.breeze
@@ -36,10 +37,10 @@ internal class Terrain(private val size: Size, private val horizon: Float) {
         }
     }
 
-    fun DrawScope.terrain(light: Light, camera: Parallax) {
+    fun DrawScope.terrain(light: Light, camera: Parallax, ridgeScale: Float = 1f) {
         drawRect(Brush.verticalGradient(0f to light.rim,.17f to light.water,.72f to light.deep,1f to light.ink,
             startY=horizon,endY=size.height),Offset(0f,horizon),Size(size.width,size.height-horizon))
-        hills.ranges(this,light,camera)
+        scale(1f, ridgeScale, Offset(0f, horizon)) { hills.ranges(this, light, camera) }
     }
 
     fun banks(scope: DrawScope, light: Light, camera: Parallax, time: Float, rain: Float) = with(scope) {

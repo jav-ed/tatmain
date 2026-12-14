@@ -28,7 +28,7 @@ internal fun skyGround(horizon: Float, underPrayerLine: (SkyTone) -> Color, subj
 
 /** The ground of a picture that is drawn in the light; a picture on the paper of the theme has none, so asking for it is a mistake. */
 internal fun ScenePicture.ground(): PictureGround = when (this) {
-    ScenePicture.Dunes, ScenePicture.Stillwater, ScenePicture.Oasis, ScenePicture.Tree, ScenePicture.OliveTree, ScenePicture.Plant, ScenePicture.Poster, ScenePicture.Town, ScenePicture.Valley, ScenePicture.Coast, ScenePicture.Courtyard,
+    ScenePicture.Dunes, ScenePicture.Stillwater, ScenePicture.Oasis, ScenePicture.Tree, ScenePicture.OliveTree, ScenePicture.Town, ScenePicture.Valley, ScenePicture.Coast, ScenePicture.Courtyard,
     ScenePicture.Moon -> skyScene().ground
     ScenePicture.Sundial -> SUNDIAL_GROUND
     ScenePicture.Lattice -> LATTICE_GROUND

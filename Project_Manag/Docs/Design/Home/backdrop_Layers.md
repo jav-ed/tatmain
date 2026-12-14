@@ -8,13 +8,13 @@ The home used to hold one fixed sun for each prayer period, five fixed skies tha
 
 | Layer | Choices | Follows the hour |
 | --- | --- | --- |
-| Picture | Dunes (the default), Stillwater, Oasis, Tree, Olive tree, Plant, Town, Valley, By the sea, Courtyard, Poster, Sundial, Lattice light, Moon of the month, Olive grove, Faint pattern, Quiet page | no |
+| Scene | Stillwater (the Home default), Dunes, Oasis, Tree, Olive tree, Town, Valley, By the sea, Courtyard, Sundial, Lattice light, Moon of the month, Olive grove, Faint pattern, Quiet page | no |
 | Light | Fixed light, Sun and moon, Turning sky, Light only | yes |
 | Where the sun and moon sit | Behind the picture, In front of it | no |
-| Movement | None, Clouds, Falling leaves, Rain, Snow, Fireflies, Breeze, and Moving or Still | no |
-| Looks | Nine finished looks that set the four choices above at once (the first is the starting choice) | no |
+| Motion | None, Clouds, Falling leaves, Rain, Snow, Fireflies, Breeze, and Moving or Still | no |
+| Presets | Nine combinations that set the four choices above at once (the first is the starting choice) | no |
 
-A picture offers only what it can draw, so no row of the page does nothing: Turning sky and Light only need a sky (the Sundial and the Lattice light have none), the place of the sun is offered for the pictures that have a sky and a light that has a sun, Clouds need a sky and Breeze needs something that sways (the palms, the Tree, the Olive tree, the Plant). Choosing a picture keeps the light and the movement it can show and drops the rest (`HomeSettings.withPicture`), and a saved block that asks a picture for what it cannot draw stops the load with the names.
+A picture offers only what it can draw, so no row of the page does nothing: Turning sky and Light only need a sky (the Sundial and the Lattice light have none), the place of the sun is offered for the pictures that have a sky and a light that has a sun, Clouds need a sky and Breeze needs something that sways (the palms, the Tree, the Olive tree, Stillwater). Choosing a picture keeps the light and the movement it can show and drops the rest (`HomeSettings.withPicture`), and a saved block that asks a picture for what it cannot draw stops the load with the names.
 
 The three pictures that sit on the paper of the theme (Olive grove, Faint pattern, Quiet page) and Moon of the month stay as they are, outside the layers (agent): light and movement belong to the drawn pictures. The Sundial and the Lattice light are whole pictures with no sky of their own: the Sundial is a stone floor seen from above whose shadow turns with the hour, with a dotted line for the way of its tip and a ring at Dhuhr and one at Asr; the Lattice light is a wall with the soft patch of light that comes through a screen of overlapping circles. Dropped: Contours, Day ring, and the photographs. The Poster stays (agent): it is the one flat, graphic picture (a banded sky, flat hills, a flat round sun) where all the others are soft, and it carries rain, snow and leaves as well as they do; if the owner drops it, it is one picture file, the flat body style and the banded sky.
 
@@ -24,7 +24,7 @@ The three pictures that sit on the paper of the theme (Olive grove, Faint patter
 
 ## Rules the layers keep
 
-- **The sky is one continuous day** made from the six prayer times of the place. With no place chosen the sky is the calm one with no sun and no moon (the picture never pretends to know the hour); Fixed light is a bright day sky with none either.
+- **The sky is one continuous day** made from the six prayer times of the place. Until a place is chosen, pictures with a sky show a fixed sunset for the illustration only. The sundial has no shadow then. Fixed light keeps a bright sky without a sun or moon.
 - **The land follows the light.** A picture's own colours darken with a lit value of the sky, so a tree at dusk is not daylight green under a dusk sky.
 - **The date stays readable on every sky and every picture.** The ink and a veil under the date are chosen from the colours behind the text: 3 : 1 for the big figure, 4.5 : 1 for the lines and for the pill about the next prayer at the bottom (its second tier, the time left, is in the quiet ink, the weaker of the two, so that is the one measured), with the veil as light as it can be. The veil under the pill holds its whole strength from the foot to 140 dp and fades out over the next 80 dp: the pill stands on the trail of the slide up, two tiers tall, so the first tier lies on a whole veil as the contrast was worked out for (the veil is measured in dp from the foot, as the pill is placed). A test measures it over the whole day for every picture. The date grows with the text size, so the home measures where it ends and the foot of its last line is checked as well, with the veil reaching down to it.
 - **The sun and moon stay clear of the date.** Their path stays below it as the home lays it out: where the date comes down to the top of the path (the largest text size) the top of the path is pushed down, and a test guards it. Clouds and falling things fade in below the date.
@@ -68,12 +68,12 @@ The three pictures that sit on the paper of the theme (Olive grove, Faint patter
 
 How the chosen page is built (owner: a choice shows at once, only the clock moves the sky slowly):
 
-- `HomeFace` draws the home (picture, date, the pill at the bottom, corner button, marks at the edges); `HomeScreen` adds what answers a finger (slides, teaching, player bar). The page draws the same face and gives it no touch, so a tap on the picture goes to the page: it puts the sheet down or brings it up.
+- `HomeFace` draws the home (picture, date, the pill at the bottom, corner button, marks at the edges); `HomeScreen` adds what answers a finger (slides, teaching, player bar). The picker replaces the menu grid with [full-screen preview](background_Upgrades.md). Tapping the scene in the picker collapses or opens the sheet.
 - The ink and the veil follow the clock at the pace of the sky (2.4 s) on the home only. On the page and in the small cards they change in the same frame (`sceneLook(atOnce = true)`).
-- The sheet is a card that floats with a margin, so the navigation bar stays over the picture and the system bars keep following the picture (they take one setting for both bars). Its head, the grip and the tabs (Looks, Picture, Light, Movement, Hour), is always there; the tabs a picture cannot use are not listed. With the sheet down, only the head stays, and the lines of the home stand above it as they stand above the player bar (`barLift`).
+- The sheet is a card that floats with a margin, so the navigation bar stays over the picture and the system bars keep following the picture (they take one setting for both bars). Its head, the grip and the tabs (Presets, Scene, Light, Motion, Time), is always there; the tabs a picture cannot use are not listed. With the sheet down, only the head stays, and the lines of the home stand above it as they stand above the player bar (`barLift`).
 - A window under 480 dp tall (a phone on its side) opens with the sheet down. `HomeFace` stands its lines above the head only where the date leaves them room (the same rule as for the player bar: where it does not, the pill about the next prayer is not drawn, the head would cover it), so the head floats over the foot; the sheet may take 85 % of the window there (60 % elsewhere), so a name is not cut at its edge.
-- The cards grow with the text, up to one and a half times. Movements are drawn in the one frame they stand still in; the hour that is tried belongs to the page and is forgotten with it. The six prayers of the Hour tab wrap to a second line where they do not fit: a row that slides sideways hid the last one (Isha) off the edge with nothing to say that it went on.
-- A line under a row of cards says what the choice does over time (a look, a light, a movement: what a still cannot show). The pictures have none (owner, 2026-11-07: "the image itself is enough"): a card is the picture and its name stands under it. The line of a picture (`HomePicture.line`) only names the choice on the row of the Home page.
+- The cards grow with the text, up to one and a half times. Movements are drawn in the one frame they stand still in; the hour that is tried belongs to the page and is forgotten with it. The six local times on the Time tab wrap to a second line where they do not fit: a row that slides sideways hid the last one (Isha) off the edge with nothing to say that it went on.
+- Presets and Scene show names under their cards without another caption. Light and Motion explain what a still image cannot show.
 
 **3b. Showing "behind" and "in front" (agent, 2026-11-06)**
 
@@ -97,7 +97,7 @@ The store keeps the home's choices as one block, and a block that lacks a value 
 | Option | For | Against |
 | --- | --- | --- |
 | leave the hard error | the house rule, nothing is released yet | an old block stops the app at the start, and the owner's own phone may hold one |
-| **one named upgrade step (chosen)** | the first eight values must all be there, the values that came later are optional and take their defaults, and a saved Photograph becomes Dunes; a block with fewer than eight values still stops; the reader's backgrounds already have one such step | about ten lines and a test |
+| **one named upgrade step (chosen)** | the first eight values must all be there, the values that came later are optional and take their defaults, and saved Photograph and Poster become Dunes while Plant becomes Stillwater. A block with fewer than eight values still stops; the reader's backgrounds already have one such step | about ten lines and a test |
 | new keys beside the old ones | old data is not touched | two sources of truth for the picture |
 
 **5. Where the files go (agent)**
@@ -115,7 +115,7 @@ core/design/scene/
   time/       the day from the prayer times, the sky colours, the paths of the sun and moon, the ink finder (SceneInk)
   light/      the sky layer, sun and moon (glow, flat, light only), the turning stars
   pictures/   what every picture shares: the stack of layers of a picture with a sky (SkyScene), the ground each gives the ink finder, the helpers of the sheet
-    sky/      the pictures that stand under a sky, one file each: Dunes, Oasis (with its Palms), Tree, OliveTree, Plant, Poster
+    sky/      the pictures that stand under a sky, one file each: Dunes, Oasis (with its Palms), Tree, OliveTree, Stillwater
     whole/    the two pictures that draw everything themselves: Sundial, LatticeLight
     drawn/    the drawn places painted from a downloaded drawing: DrawnLand, DrawnShapes, DrawnScenes, Doves
   movement/   Clouds, Falling (leaves, rain, snow, fireflies), MovementLayer (what comes in under the date)
@@ -144,9 +144,9 @@ Each block has its own test only where the test guards something that cannot be 
 2. **Layers and the Dunes.** The layers, the four new choices in the settings with the named upgrade step, and the Photographic desert out of the list. The sun follows the hour on the Dunes.
 3. **The settings page**: first a live preview with the choices under it and the scrubber, since 2026-11-06 the home itself with the sheet of choices (decision 3).
 4. **The photographs out:** the six files, their scene, their credit entry, their pages and their line in the asset records.
-5. **The pictures:** Oasis (palms on a far bank, a pond that shows them upside down and carries the light), Tree (one tree on three green hills, the sun passes behind its crown), Olive tree (a twisted trunk and a crown of grey green leaves), Plant (three sprigs with two-green leaves on a mound of soil), Poster (a banded sky, two flat hills, flat round sun and moon). Each joins the contrast test; the sun clear of a large date and the veil under it live in code every picture shares and are tested there, not again per picture.
+5. **The pictures:** Oasis (palms on a far bank, a pond that shows them upside down and carries the light), Tree (one tree on three green hills, the sun passes behind its crown), Olive tree (a twisted trunk and a crown of grey green leaves), Stillwater (a mountain lake with firs and wildflowers). Each joins the contrast test; the sun clear of a large date and the veil under it live in code every picture shares and are tested there, not again per picture.
 6. **The lights:** Turning sky and Light only.
 7. **The movement:** a check for a library first ([Movement libraries](../../Investigation/Libraries/home_Movement_Libraries.md): none fits), then Clouds, Falling leaves, Rain with its grey sky, Snow, Fireflies, the Moving or Still choice, and the clock of the scene (at most 30 updates a second). Frame times on the phone are still owed (Q13).
-8. **The rest:** the Breeze (the palms, the Tree, the Olive tree and the Plant sway in the one breeze of the reader's olive grove), the Sundial and the Lattice light as whole pictures, and the finished looks.
+8. **The rest:** the Breeze (the palms, the Tree, the Olive tree and the firs sway in the one breeze of the reader's olive grove), the Sundial and the Lattice light as whole pictures, and the finished looks.
 
 The drawings are Compose code, so the code is the source of every picture, light and movement.

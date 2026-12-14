@@ -31,6 +31,8 @@ What to do or decide first, noted from the contact work (2026-10-30; the owner a
 
 ## In progress
 
+- **Home layout for discussion.** At 740 × 360 the date and prayer line overlap in the desktop Home preview. Consider a shorter date layout for shallow windows.
+
 - Project scaffold at the repo root: the Android demo (a button, a counter and a text field) builds and runs on a real phone (Samsung SM-S926B) and on the Pixel_8a emulator, proven on 2026-10-08, see [Run the Android demo](../Docs/Setup/android_Setup.md). iOS is written but cannot be compiled on Linux, its open parts are under [Deferred](#deferred). The desktop target runs with Compose Hot Reload (proven 2026-10-08, `desktop.py` starts, screenshots and stops it), see [Run the desktop app](../Docs/Setup/desktop_Setup.md).
 - GitHub repo `jav-ed/quran_App` exists (private, no license, no README) and is set as `origin`. The first commit is pushed (2026-10-08, still private).
 - Android Studio 2025.1.1 on `javPc` is older than the Otter 2025.2.1 that the Kotlin Multiplatform IDE plugin needs. The command-line build does not need Studio, so this does not block the demo.

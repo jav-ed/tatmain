@@ -55,31 +55,6 @@ internal class Meadow(private val w: Float, private val h: Float) {
     private var restingFrames = 0
     private var plants = emptyList<CanvasStrip>()
 
-    private fun DrawScope.edges(light: Light, seconds: Float) {
-        for ((i, reed) in reeds.withIndex()) {
-            if (reed.x !in 0f..1f || reed.x in 0.09f..0.91f) continue
-            val x = reed.x * w
-            val length = reed.length * .65f * unit
-            val end = Offset(x + unit * (reed.bend * .32f + 2f * breeze(seconds, reed.x, reed.phase)), .81f * h - length)
-            val root = Offset(x, (.89f + .035f * sin(reed.phase)) * h)
-            val stem = Path().apply {
-                moveTo(root.x, root.y)
-                quadraticTo(x, end.y + .32f * length, end.x, end.y)
-                quadraticTo(x + 4f * unit, end.y + .45f * length, x + 2f * unit, root.y)
-                close()
-            }
-            val shade = Brush.verticalGradient(listOf(light.blade, light.ink), end.y, root.y)
-            drawPath(stem, shade)
-            if (i % 3 == 0 && end.y < h * .78f) {
-                val r = reed.radius * unit
-                withTransform({ translate(end.x, end.y); scale(r, r, Offset.Zero) }) {
-                    drawPath(flower, light.bloom, alpha = .82f)
-                }
-                drawCircle(light.sun, .42f * r, end, alpha = .88f)
-            }
-        }
-    }
-
     fun draw(scope: DrawScope, light: Light, seconds: Float, camera: Parallax, rain: Float, quiet: Boolean) = with(scope) {
         val bank = h*.80f
         drawRect(Brush.verticalGradient(listOf(light.ink.copy(alpha=0f), light.ink),
@@ -87,7 +62,8 @@ internal class Meadow(private val w: Float, private val h: Float) {
         // Home reserves the center and the lower corners for the prayer line and navigation.
         // Fireflies there are a separate movement choice.
         if (quiet) {
-            edges(light, seconds)
+            shade(light)
+            drawPlants(light, camera, rain, null, frameWords = true)
             return@with
         }
         if (light !== shadedFor || lastPan != camera.position) {
@@ -129,7 +105,7 @@ internal class Meadow(private val w: Float, private val h: Float) {
         fireflies.flush(this, light.glow, 8f * unit, 2.56f * unit, thinOpacity = .14f)
     }
 
-    private fun DrawScope.drawPlants(light: Light, camera: Parallax, rain: Float, group: Int?) {
+    private fun DrawScope.drawPlants(light: Light, camera: Parallax, rain: Float, group: Int?, frameWords: Boolean = false) {
         val open = 1 - .66f * light.night
         blades.forEach { it.rewind() }
         stems.forEach { it.rewind() }
@@ -138,15 +114,17 @@ internal class Meadow(private val w: Float, private val h: Float) {
             if (group != null && (reed.x < .5f) != (group == 0)) continue
             val x = reed.x*w + camera.shift(58f)
             if (x < -34*unit || x > w+34*unit) continue
+            if (frameWords && reed.x in 0.35f..0.65f) continue
             val distance = (abs(reed.x - .53f) * 2f).coerceAtMost(1f)
             val edge = distance.pow(2.4f)
-            val root = h - .18f*h * edge + 10*unit
-            val height = unit * reed.length * (.26f + .68f*distance)
+            val root = h - .18f * h * edge + 10 * unit
+            val height = unit * reed.length * (.26f + .68f * distance) + if (frameWords && i % 2 == 0) 58f * unit * distance else 0f
             val y = root-height
             val bend = unit * (reed.bend + (4f+rain*6f) * breeze(0f, reed.x, reed.phase))
             val top = Offset(x+bend,y)
             val band = (edge * 7).roundToInt()
-            val leaf = i%4 == 0
+            val clear = top.x < .072f * w || top.x > .928f * w || y < .79f * h || y > .93f * h
+            val leaf = if (frameWords) clear && (i % 4 == 0 || i % 5 == 0) else i % 4 == 0
             val stem = when {
                 leaf -> stems[band]
                 i%3 == 0 -> blades[band]

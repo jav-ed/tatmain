@@ -5,7 +5,6 @@ import androidx.compose.ui.graphics.Path
 import com.example.quran.core.design.scene.pictures.rotatedAbout
 import kotlin.math.PI
 import kotlin.math.cos
-import kotlin.math.hypot
 import kotlin.math.sin
 
 /**
@@ -16,7 +15,7 @@ internal class Palm(val foot: Offset, val top: Offset, val trunk: Path, val fron
 
 /** The palms of the oasis, made once, when the first oasis is drawn. */
 internal val OASIS_PALM_LIST: List<Palm> by lazy {
-    listOf(palm(x = 26f, height = 62f, lean = 8f, scale = 1f), palm(x = 46f, height = 46f, lean = -5f, scale = 0.8f), palm(x = 158f, height = 52f, lean = -8f, scale = 0.9f))
+    listOf(palm(x = 11f, height = 67f, lean = 13f, scale = 1f), palm(x = 49f, height = 39f, lean = -3f, scale = 0.8f), palm(x = 169f, height = 55f, lean = -11f, scale = 0.9f))
 }
 
 /** The palms of the oasis as one silhouette: one path, so a shape drawn with some transparency (the reflection) shows no darker place where two fronds cross. */
@@ -44,7 +43,7 @@ private fun silhouette(palms: List<Palm>, shaped: (palmIndex: Int, frondIndex: I
 }
 
 // The fronds spread from the top of the trunk at these angles (degrees, 0 to the right, 90 straight up); every other one is shorter, so the crown is not a star.
-private val FROND_ANGLES = listOf(-18f, 14f, 42f, 68f, 92f, 116f, 142f, 168f, 198f)
+private val FROND_ANGLES = listOf(-22f, -4f, 17f, 29f, 42f, 60f, 84f, 105f, 127f, 144f, 159f, 172f, 191f, 203f)
 private const val LONG_FROND = 29f
 private const val SHORT_FROND = 22f
 
@@ -66,32 +65,31 @@ private fun palm(x: Float, height: Float, lean: Float, scale: Float): Palm {
     return Palm(Offset(x, 0f), Offset(topX, topY), trunk, fronds)
 }
 
-// A frond is a leaf shape from the top of the trunk to a tip [length] away at [degrees]; the tip sags toward the ground the more the frond lies to the side.
+// A curved rib with tapered, hanging leaflets. All contours wind the same way as the trunk.
 private fun frond(topX: Float, topY: Float, degrees: Float, length: Float, scale: Float): Path {
     val angle = degrees * PI.toFloat() / 180f
-    val tipX = topX + cos(angle) * length
-    val tipY = topY - sin(angle) * length + cos(angle) * cos(angle) * 8f * scale
-    val middleX = (topX + tipX) / 2f
-    val middleY = (topY + tipY) / 2f - 4f * scale
-    // The two edges of the leaf bow out to either side of the line from the top to the tip.
-    val sideX = -(tipY - topY)
-    val sideY = tipX - topX
-    val sideLength = hypot(sideX, sideY)
-    val bow = 4f * scale
+    val dx = cos(angle) * length
+    val dy = -sin(angle) * length
+    val droop = (7f + 14f * kotlin.math.abs(cos(angle))) * scale
+    fun at(t: Float) = Offset(topX + dx * t, topY + dy * t + droop * t * t)
+    val tip = at(1f)
+    val normal = Offset(-sin(angle), -cos(angle)) * scale
     return Path().apply {
         moveTo(topX, topY)
-        quadraticTo(middleX + sideX / sideLength * bow, middleY + sideY / sideLength * bow, tipX, tipY)
-        quadraticTo(middleX - sideX / sideLength * bow, middleY - sideY / sideLength * bow, topX, topY)
+        quadraticTo(topX + dx * .5f - normal.x, topY + dy * .5f - normal.y, tip.x, tip.y)
+        quadraticTo(topX + dx * .5f + normal.x, topY + dy * .5f + normal.y, topX, topY)
         close()
-        // The small leaflets share their frond's hinge and reflection.
-        for (i in 2..8) {
-            val t = i * .1f
-            val x = topX + (tipX - topX) * t
-            val y = topY + (tipY - topY) * t - 8f * scale * t * (1f - t)
-            val reach = (1f - t) * scale
-            moveTo(x, y)
-            quadraticTo(x + (tipX - x) * .24f, y + reach * 2f, x + (tipX - x) * .34f, y + reach * 6f)
-            lineTo(x + (tipX - x) * .08f, y + reach)
+        for (i in 1..16) {
+            val t = i / 18f
+            val base = at(t)
+            val extent = scale * (1f - t * t) * (4.6f + 3.7f * sin(t * PI.toFloat()))
+            val sweep = Offset(cos(angle) * .54f, 1f - .42f * sin(angle)) * extent
+            val end = at(t + .11f) + sweep
+            val mid = (base + end) * .5f + Offset(0f, -scale * .95f)
+            val across = Offset(end.y - base.y, base.x - end.x) * .085f
+            moveTo(base.x, base.y)
+            quadraticTo(mid.x - across.x, mid.y - across.y, end.x, end.y)
+            quadraticTo(mid.x + across.x, mid.y + across.y, base.x, base.y)
             close()
         }
     }

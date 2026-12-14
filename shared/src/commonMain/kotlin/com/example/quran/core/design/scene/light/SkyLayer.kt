@@ -9,48 +9,35 @@ import com.example.quran.core.design.motion.canvas.Atmosphere
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.example.quran.core.design.scene.time.SkyMoment
 import com.example.quran.core.design.scene.time.HAZE_STOP
+import com.example.quran.core.design.scene.time.GLOW_STOP
 import com.example.quran.core.design.scene.time.SkyTone
-import com.example.quran.core.design.scene.time.mixed
 import kotlin.math.sin
 
 /**
- * The sky: a blend from the top of the screen to the horizon of the picture (below it the horizon's color holds, the land covers it; a [banded] sky is a few flat bands of the same colors)
+ * The sky: a blend from the top of the screen to the horizon of the picture (below it the horizon's color holds, the land covers it)
  * and, in the dark of the night, the stars: fixed points, or with a [turning] sky stars that turn through the night with the hour ([drawTurningStars]). It is drawn once for each minute: the
  * sky only changes with the hour. The stars twinkle only while the picture moves ([time] runs); stood still they are drawn as they are at second 0.
  */
 @Composable
-internal fun SkyLayer(sky: SkyMoment, horizonShare: Float, time: FloatState, wordsBottom: Float, turning: Boolean, banded: Boolean, modifier: Modifier = Modifier) {
+internal fun SkyLayer(sky: SkyMoment, horizonShare: Float, time: FloatState, wordsBottom: Float, turning: Boolean, modifier: Modifier = Modifier) {
     val faintStars = remember { Atmosphere(9147L, 72) }
     Canvas(modifier.fillMaxSize()) {
         val tone = sky.tone
-        if (banded) drawBands(tone) else drawRect(Brush.verticalGradient(0f to tone.top, HAZE_STOP to tone.haze, 1f to tone.horizon, startY = 0f, endY = size.height * horizonShare), size = size)
+        drawRect(Brush.verticalGradient(0f to tone.top, HAZE_STOP to tone.haze, GLOW_STOP to tone.afterglow, 1f to tone.horizon, startY = 0f, endY = size.height * horizonShare), size = size)
         if (tone.stars < FIRST_NIGHT) return@Canvas
         if (turning) {
             drawTurningStars(tone.stars, sky.dayShare, size.height * horizonShare, wordsBottom, time.floatValue)
         } else {
             drawStars(tone.stars, time.floatValue)
-            if (!banded) clipRect(top = wordsBottom * size.height) {
+            clipRect(top = wordsBottom * size.height) {
                 faintStars.stars(this, size.height * horizonShare, time.floatValue, STAR_COLOR.copy(alpha = tone.stars * .56f))
             }
         }
-    }
-}
-
-// The flat sky of the poster: five bands from the top, each a step nearer the horizon's color, laid one over the other down to the bottom of the screen.
-private val BAND_TOPS = listOf(0f, 0.2f, 0.36f, 0.5f, 0.64f)
-
-/** The color of the banded sky [share] of the way down the screen. */
-internal fun SkyTone.bandAt(share: Float): Color = mixed(top, horizon, (BAND_TOPS.count { share >= it } - 1) / (BAND_TOPS.size - 1f))
-
-private fun DrawScope.drawBands(tone: SkyTone) {
-    BAND_TOPS.forEachIndexed { index, share ->
-        drawRect(mixed(tone.top, tone.horizon, index / (BAND_TOPS.size - 1f)), Offset(0f, size.height * share), Size(size.width, size.height * (1f - share)))
     }
 }
 

@@ -1,6 +1,7 @@
 package com.example.quran.entries.home
 
 import androidx.compose.runtime.State
+import androidx.compose.ui.geometry.Offset
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.example.quran.navigation.HomePage
@@ -16,9 +17,9 @@ import com.example.quran.feature.home.settings.HomeSettingsScreen
 import com.example.quran.feature.home.settings.HomeSlideScreen
 
 /** The home and the pages of its choices: the picture, and what each slide brings. */
-internal fun EntryProviderScope<NavKey>.homeEntries(wiring: State<ScreenWiring>) {
+internal fun EntryProviderScope<NavKey>.homeEntries(wiring: State<ScreenWiring>, onOpenMenu: (Offset) -> Unit) {
     entry<HomePage> {
-        with(wiring.value) { HomeEntry(state, position, recentPlaces, personal, prayer, calendar, home, platform.today, open = { open(it) }, duas = duaCatalogOrNull(this)) }
+        with(wiring.value) { HomeEntry(state, position, recentPlaces, personal, prayer, calendar, home, platform.today, open = { open(it) }, duas = duaCatalogOrNull(this), onOpenMenu = onOpenMenu) }
     }
     entry<HomeSettingsPage> {
         with(wiring.value) {

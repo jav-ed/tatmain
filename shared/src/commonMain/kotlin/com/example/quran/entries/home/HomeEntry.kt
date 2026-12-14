@@ -1,6 +1,7 @@
 package com.example.quran.entries.home
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.Offset
 import com.example.quran.core.app.AppState
 import com.example.quran.navigation.CalendarPage
 import com.example.quran.navigation.CollectionsPage
@@ -21,6 +22,7 @@ import com.example.quran.navigation.SavedAyahs
 import com.example.quran.navigation.SurahList
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.home.HomeContent
+import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.model.AyahRef
 import com.example.quran.feature.calendar.CalendarControl
 import com.example.quran.feature.home.HomeControl
@@ -55,15 +57,17 @@ internal fun HomeEntry(
     open: (Route) -> Unit,
     /** The checked duas of this build, or null for a build with none: the view of all features has a line for them only when there is something to open. */
     duas: DuaCatalog?,
+    onOpenMenu: (Offset) -> Unit,
 ) {
     val moment = rememberHomeMoment(prayer, calendar)
     val metadata = state.metadata
     HomeScreen(
         settings = home.settings,
         sky = moment.sky,
+        use24Hours = prayer.settings.clock == ClockStyle.Hours24,
         day = moment.day,
         prayerLine = moment.prayerLine,
-        onOpenAllFeatures = { open(MainMenu) },
+        onOpenAllFeatures = onOpenMenu,
         onOpenPrayerTimes = { open(PrayerTimesPage) },
         // The full page of each view that has one. Yours is not here: its view already shows all four doors, and each door opens its own page. The duas have theirs only where the build holds them.
         fullScreen = mapOf(

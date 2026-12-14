@@ -19,23 +19,30 @@ enum class ScenePicture(
     val sways: Boolean = false,
     val drawing: OurDrawing? = null,
 ) {
-    Dunes("Dunes by the hour", "The sun and the sky follow the hour", usesTheme = false, followsLight = true, hasSky = true),
     Stillwater("Stillwater", "Firs and mountains reflected in a lake", usesTheme = false, followsLight = true, hasSky = true, sways = true),
+    Dunes("Dunes by the hour", "The sun and the sky follow the hour", usesTheme = false, followsLight = true, hasSky = true),
     Oasis("Oasis", "Palms by still water, in the light of the hour", usesTheme = false, followsLight = true, hasSky = true, sways = true),
     Tree("Tree", "One tree on green hills, in the light of the hour", usesTheme = false, followsLight = true, hasSky = true, sways = true),
     OliveTree("Olive tree", "An old olive tree on pale hills", usesTheme = false, followsLight = true, hasSky = true, sways = true),
-    Plant("Plant", "A leafy plant on its soil, under the sky of the hour", usesTheme = false, followsLight = true, hasSky = true, sways = true),
     Town("Town", "A hillside town with a minaret", usesTheme = false, followsLight = true, hasSky = true, drawing = OurDrawing.Town),
     Valley("Valley", "A village and its minaret between mountains", usesTheme = false, followsLight = true, hasSky = true, drawing = OurDrawing.Valley),
     Coast("By the sea", "A town on the shore, its lights on the water", usesTheme = false, followsLight = true, hasSky = true, drawing = OurDrawing.Coast),
     Courtyard("Courtyard", "A mosque's courtyard seen from under its arches", usesTheme = false, followsLight = true, hasSky = true, drawing = OurDrawing.Courtyard),
-    Poster("Poster", "Flat shapes: a banded sky, two hills and a round sun", usesTheme = false, followsLight = true, hasSky = true),
     Sundial("Sundial", "The shadow of a stone dial turns with the hour", usesTheme = false, followsLight = true),
     Lattice("Lattice light", "Light through a lattice moves across a wall with the hour", usesTheme = false, followsLight = true),
     Moon("Moon of the month", "A night with the moon of the day", usesTheme = false, followsLight = false),
     Grove("Olive grove", "Branches on the paper of your theme", usesTheme = true, followsLight = false),
     Pattern("Faint pattern", "A quiet lattice on your theme", usesTheme = true, followsLight = false),
     Quiet("Quiet page", "No picture, only the day", usesTheme = true, followsLight = false);
+
+    companion object {
+        // Both stores save names. Replacements accept all the old light, placement and motion settings.
+        internal fun fromSavedName(name: String): ScenePicture = when (name) {
+            "Photograph", "Poster" -> Dunes
+            "Plant" -> Stillwater
+            else -> valueOf(name)
+        }
+    }
 
     /** Whether the picture can be drawn in [light]: the pictures that have no sky have no stars to turn and no sky for a glow. A picture that ignores the light takes any. */
     fun offers(light: SceneLight): Boolean = !followsLight || hasSky || !light.needsSky

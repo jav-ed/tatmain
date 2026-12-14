@@ -13,7 +13,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import com.example.quran.core.calendar.MoonShape
-import com.example.quran.core.design.backdrop.rememberSceneSeconds
+import com.example.quran.core.design.motion.canvas.rememberFrameSeconds
+import com.example.quran.core.design.motion.panWithinFrame
 import com.example.quran.core.scene.BodyPlace
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.scene.SceneMovement
@@ -23,7 +24,9 @@ import com.example.quran.core.design.scene.light.BodyLayer
 import com.example.quran.core.design.scene.light.BodyStyle
 import com.example.quran.core.design.scene.light.LargeMoonLayer
 import com.example.quran.core.design.scene.light.SkyLayer
+import com.example.quran.core.design.scene.light.StarDust
 import com.example.quran.core.design.scene.movement.CloudLayer
+import com.example.quran.core.design.scene.light.HorizonLayer
 import com.example.quran.core.design.scene.movement.MovementLayer
 import com.example.quran.core.design.scene.movement.fireflyBrightness
 import com.example.quran.core.design.scene.pictures.sky.DUNES_HORIZON
@@ -47,18 +50,22 @@ import com.example.quran.core.design.scene.time.SkyMoment
  * (the adhan's phrase).
  */
 @Composable
-internal fun SceneBackdrop(scene: Scene, sky: SkyMoment, moon: MoonShape, look: SceneLook, wordsBottom: Float, animate: Boolean = true, barLift: Dp = 0.dp, foot: Dp? = null, modifier: Modifier = Modifier, landDrop: Float = 0f, bodiesUnder: Float = wordsBottom) {
+internal fun SceneBackdrop(scene: Scene, sky: SkyMoment, moon: MoonShape, look: SceneLook, wordsBottom: Float, animate: Boolean = true, barLift: Dp = 0.dp, foot: Dp? = null, modifier: Modifier = Modifier, landDrop: Float = 0f, bodiesUnder: Float = wordsBottom, preservePhase: Boolean = false, camera: SceneCamera = SceneCamera.Fixed) {
     val picture = scene.picture
-    val time = rememberSceneSeconds(animate && picture.followsLight && scene.movement != SceneMovement.None)
+    val time = rememberFrameSeconds(animate && picture.followsLight && scene.movement != SceneMovement.None, preservePhase)
     Box(modifier.fillMaxSize()) {
         // The bodies are placed in the drawing, which is lowered: the line they keep under is lowered with it.
-        Box(Modifier.fillMaxSize().graphicsLayer { translationY = size.height * landDrop }) {
+        Box(Modifier.fillMaxSize().graphicsLayer {
+            // Keep the frame covered as the picture follows a vertical overview. Text and controls stay put.
+            panWithinFrame(vertical = camera.vertical())
+            translationY += size.height * landDrop
+        }) {
             when (picture) {
-                ScenePicture.Dunes, ScenePicture.Stillwater, ScenePicture.Oasis, ScenePicture.Tree, ScenePicture.OliveTree, ScenePicture.Plant, ScenePicture.Poster, ScenePicture.Town, ScenePicture.Valley,
-                ScenePicture.Coast, ScenePicture.Courtyard -> SkyPicture(picture.skyScene(), scene, sky, moon, wordsBottom, bodiesUnder - landDrop, time)
+                ScenePicture.Dunes, ScenePicture.Stillwater, ScenePicture.Oasis, ScenePicture.Tree, ScenePicture.OliveTree, ScenePicture.Town, ScenePicture.Valley,
+                ScenePicture.Coast, ScenePicture.Courtyard -> SkyPicture(picture.skyScene(), scene, sky, moon, wordsBottom, bodiesUnder - landDrop, time, camera)
                 ScenePicture.Sundial -> SundialPicture(sky)
                 ScenePicture.Lattice -> LatticePicture(sky, bodiesUnder - landDrop)
-                ScenePicture.Moon -> MoonPicture(sky, moon, time)
+                ScenePicture.Moon -> MoonPicture(sky, moon, time, wordsBottom)
                 ScenePicture.Grove -> GroveLook()
                 ScenePicture.Pattern -> PatternLook()
                 ScenePicture.Quiet -> QuietLook()
@@ -72,38 +79,46 @@ internal fun SceneBackdrop(scene: Scene, sky: SkyMoment, moon: MoonShape, look: 
 // A picture with a sky, in the order of its layers: the sky down to its horizon, the sun or the moon of the hour (the one body that shows more, the sun when both show the same) behind the
 // land or in front of it, the clouds between the sky and the land, and the land, which gets the time and the breeze.
 @Composable
-private fun SkyPicture(spec: SkyScene, scene: Scene, sky: SkyMoment, moon: MoonShape, wordsBottom: Float, bodiesUnder: Float, time: FloatState) {
+private fun SkyPicture(spec: SkyScene, scene: Scene, sky: SkyMoment, moon: MoonShape, wordsBottom: Float, bodiesUnder: Float, time: FloatState, camera: SceneCamera) {
     val inFront = scene.place == BodyPlace.InFront
     val body = sky.lead(inFront)
-    val style = if (scene.light == SceneLight.LightOnly) BodyStyle.LightOnly else spec.bodyStyle
-    SkyLayer(sky, spec.horizon, time, wordsBottom, turning = scene.light == SceneLight.TurningSky, banded = spec.banded)
+    val style = if (scene.light == SceneLight.LightOnly) BodyStyle.LightOnly else BodyStyle.Glow
+    SkyLayer(sky, spec.horizon, time, wordsBottom, turning = scene.light == SceneLight.TurningSky)
     if (!inFront) BodyLayer(body, sky.tone, moon, spec.path, style, inFront = false, bodiesUnder, time)
     // Rain and snow bring heavy clouds of their own, whatever else the reader chose.
     val clouds = scene.movement == SceneMovement.Clouds
-    if (clouds || scene.movement.overcast > 0f) CloudLayer(sky.tone, heavy = !clouds, spec.horizon, wordsBottom, time)
-    spec.land(sky.tone, body, time, scene.movement == SceneMovement.Breeze)
+    if (scene.movement.overcast > 0f) {
+        CloudLayer(sky.tone, heavy = true, spec.horizon, wordsBottom, time)
+    } else {
+        HorizonLayer(sky.tone, time, maxOf(wordsBottom, bodiesUnder), spec.horizon, scene.picture, clouds)
+    }
+    spec.land(sky.tone, body, time, scene.movement == SceneMovement.Breeze, camera)
     if (inFront) BodyLayer(body, sky.tone, moon, spec.path, style, inFront = true, bodiesUnder, time)
 }
 
 // One large moon in the middle of the night sky and nothing else that competes with it: the moon of the picture is its own, whatever the hour is.
 @Composable
-private fun MoonPicture(sky: SkyMoment, moon: MoonShape, time: FloatState) {
-    SkyLayer(sky, DUNES_HORIZON, time, wordsBottom = 0f, turning = false, banded = false)
+private fun MoonPicture(sky: SkyMoment, moon: MoonShape, time: FloatState, clearance: Float) {
+    SkyLayer(sky, DUNES_HORIZON, time, wordsBottom = clearance, turning = false)
+    StarDust(clearance)
     LargeMoonLayer(sky.tone, moon)
     DunesLand(sky.tone, body = null)
 }
 
-// The veil is the color that is the opposite of the ink, as strong under the date as its words need down to where the date ends and gone a tenth of the height under it, and as strong under
+// The veil is the color that is the opposite of the ink, as strong under the date as its words need down to where the date ends and gone before the center of the sun, and as strong under
 // the foot of the home (the trail of the slide up and the pill about the next prayer on it) as the foot needs, up to the top of the foot. The ends are the same color with no strength so the blend does
 // not pass through grey.
 @Composable
 private fun WordsVeil(veil: SceneVeil, barLift: Dp, foot: Dp?) {
     Canvas(Modifier.fillMaxSize()) {
         val clear = veil.color.copy(alpha = 0f)
-        val atTop = veil.color.copy(alpha = veil.top)
+        // A very tall date can cross the sun, and a wrapped prayer line can rise over the reflection.
+        // Both are brighter than the sky and land sampled for the usual single lines.
+        val atTop = veil.color.copy(alpha = if (veil.reach > .42f) maxOf(.65f, veil.top) else veil.top)
         val topEnd = size.height * (veil.reach + TOP_VEIL_FADE)
         drawRect(Brush.verticalGradient(0f to atTop, veil.reach / (veil.reach + TOP_VEIL_FADE) to atTop, 1f to clear, startY = 0f, endY = topEnd), size = Size(size.width, topEnd))
-        val atBottom = veil.color.copy(alpha = veil.bottom)
+        val onWater = foot != null && (foot + barLift).toPx() > .245f * size.height
+        val atBottom = veil.color.copy(alpha = if (onWater) maxOf(.62f, veil.bottom) else veil.bottom)
         // The foot stands [barLift] higher while the player bar floats under it, and its veil stands higher with it. The home's own foot is measured in dp, as it is placed and as tall as its text
         // is; a preview has no foot (and may be shorter than one), so its veil is a share of its height.
         val bottomStart: Float
@@ -125,7 +140,7 @@ private fun WordsVeil(veil: SceneVeil, barLift: Dp, foot: Dp?) {
 }
 
 // The share of the height the veil under the date takes to fade out once the date is behind it.
-private const val TOP_VEIL_FADE = 0.10f
+private const val TOP_VEIL_FADE = .072f
 
 // The veil under the foot of a preview: from 80 % of the height, and its whole strength from 88 % (the share of the gradient that rises is 0.4).
 private const val PREVIEW_VEIL_START = 0.80f

@@ -4,7 +4,7 @@
 
 ## Stillwater
 
-The launcher opens the [interactive landscape](../../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/scene/stillwater/LandscapeScreen.kt). Its first screen uses the [shared Canvas primitives](compose_And_Icons.md#reusable-canvas-motion) and initializes the comparison engines only when needed. The standalone APK still contains the other engines. The same screen opens from **Explore Stillwater** in [Tatmain](../../../Design/Home/background_Upgrades.md). The action at the top is Done there.
+The launcher opens the [interactive landscape](../../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/scene/stillwater/LandscapeScreen.kt). Its first screen uses the [shared Canvas primitives](compose_And_Icons.md#reusable-canvas-motion) and initializes the comparison engines only when needed. The standalone APK still contains the other engines. The gesture study stays in the lab. [Tatmain](../../../Design/Home/background_Upgrades.md) previews the selected scene with its own time and motion controls.
 
 | Action | Result |
 |---|---|

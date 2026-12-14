@@ -50,7 +50,6 @@ calendar-days
 settings
 arrow-right
 arrow-left-right
-layout-grid
 chevron-up
 arrow-up
 arrow-down

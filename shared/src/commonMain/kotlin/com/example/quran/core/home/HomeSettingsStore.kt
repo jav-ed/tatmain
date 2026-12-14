@@ -17,7 +17,7 @@ import com.example.quran.core.scene.ScenePicture
  * of their own. Nothing saved is the first launch and gives the defaults of [HomeSettings]. Once anything is saved the whole first block is there: a part of it, a name that no longer
  * exists or two slides that bring the same overview is broken data and stops the load, like the other settings. Two things are allowed, both named here and nowhere else (the upgrades
  * of a store that has no version): the choices that came after the first block ([LIGHT], [PLACE], [MOVEMENT], [MOVING], [ARROWS_ALWAYS]) may be missing from a block saved before them and then keep their defaults, and a
- * picture that was taken out of the app is replaced by the one named in [RETIRED_PICTURES].
+ * picture that was taken out of the app is replaced by the one named in [ScenePicture.fromSavedName].
  */
 class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
 
@@ -28,7 +28,7 @@ class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
         check(present == FIRST_BLOCK.size) { "The saved choices of the home are incomplete ($present of ${FIRST_BLOCK.size} values)" }
         val standard = HomeSettings()
         return HomeSettings(
-            picture = pictureNamed(saved[PICTURE]!!),
+            picture = ScenePicture.fromSavedName(saved[PICTURE]!!),
             up = HomeContent.valueOf(saved[UP]!!),
             right = HomeContent.valueOf(saved[RIGHT]!!),
             left = HomeContent.valueOf(saved[LEFT]!!),
@@ -38,7 +38,7 @@ class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
             hintSeen = saved[HINT_SEEN]!!,
             light = saved[LIGHT]?.let(SceneLight::valueOf) ?: standard.light,
             bodyPlace = saved[PLACE]?.let(BodyPlace::valueOf) ?: standard.bodyPlace,
-            movement = saved[MOVEMENT]?.let(SceneMovement::valueOf) ?: standard.movement,
+            movement = saved[MOVEMENT]?.let(SceneMovement::valueOf) ?: SceneMovement.None,
             moving = saved[MOVING] ?: standard.moving,
         )
     }
@@ -78,10 +78,5 @@ class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
         val MOVEMENT = stringPreferencesKey("home_movement")
         val MOVING = booleanPreferencesKey("home_moving")
         val FIRST_BLOCK = listOf(PICTURE, UP, RIGHT, LEFT, DOWN, PRAYER_LINE, HINT_SEEN)
-
-        // The photographic desert (six images made with an AI image tool) was taken out for the drawn dunes, which now follow the hour themselves.
-        val RETIRED_PICTURES = mapOf("Photograph" to ScenePicture.Dunes)
-
-        fun pictureNamed(name: String): ScenePicture = RETIRED_PICTURES[name] ?: ScenePicture.valueOf(name)
     }
 }

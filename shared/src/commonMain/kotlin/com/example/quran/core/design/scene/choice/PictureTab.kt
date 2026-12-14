@@ -5,11 +5,11 @@ import com.example.quran.core.home.HomeSettings
 
 /** The parts of choosing the starting picture, one tab each in the sheet of its page. */
 internal enum class PictureTab(val label: String) {
-    Looks("Looks"),
-    Picture("Picture"),
+    Looks("Presets"),
+    Picture("Scene"),
     Light("Light"),
-    Movement("Movement"),
-    Hour("Hour");
+    Movement("Motion"),
+    Hour("Time");
 
     companion object {
         /**

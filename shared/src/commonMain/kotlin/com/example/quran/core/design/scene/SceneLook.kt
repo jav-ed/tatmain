@@ -10,20 +10,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
-import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.scene.SceneLight
-import com.example.quran.core.scene.ScenePicture
-import com.example.quran.core.scene.Scene
 import com.example.quran.core.design.scene.pictures.PictureGround
 import com.example.quran.core.design.scene.pictures.ground
 import com.example.quran.core.design.scene.pictures.sky.lakeSky
+import com.example.quran.core.design.scene.time.SAMPLE_SUNSET
 import com.example.quran.core.design.scene.time.SceneInk
 import com.example.quran.core.design.scene.time.SkyMoment
 import com.example.quran.core.design.scene.time.SkyTone
+import com.example.quran.core.design.scene.time.illustratedSky
+import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.scene.Scene
+import com.example.quran.core.scene.SceneLight
+import com.example.quran.core.scene.ScenePicture
 
 /**
  * A veil under the words of the home: [color] laid over the picture, [top] strong under the date and [bottom] strong under the prayer line (0 is none, 1 is whole). The veil under the date
- * keeps its whole strength down to [reach], a share of the height, and fades out in the tenth of the height under it.
+ * keeps its whole strength down to [reach], a share of the height, and fades out just below it.
  */
 internal class SceneVeil(val color: Color, val top: Float, val bottom: Float, val reach: Float)
 
@@ -37,13 +39,20 @@ private const val VEIL_REACH = 0.40f
  */
 internal class SceneLook(val ink: Color, val inkQuiet: Color, val background: Color, val barsDark: Boolean?, val veil: SceneVeil?)
 
+// A fixed illustration only. The calendar, prayer times and hour controls still receive SkyMoment.Unset.
+private val PAINTED_SUNSET = illustratedSky(SAMPLE_SUNSET)
+
 /**
  * The sky a picture is drawn in. The picture "Moon of the month" is always the night; the other pictures take the light the reader chose: the fixed light is a bright day sky whatever the
  * hour is, and the other lights are the sky of the [live] moment (the paper pictures draw no sky and ignore it). Rain and snow bring a grey sky of their own over whichever it is.
  */
 internal fun shownSky(scene: Scene, live: SkyMoment): SkyMoment {
     if (scene.picture == ScenePicture.Moon) return SkyMoment.Night
-    val light = if (scene.light == SceneLight.Fixed) SkyMoment.Fixed else live
+    val light = when {
+        scene.light == SceneLight.Fixed -> SkyMoment.Fixed
+        live === SkyMoment.Unset && scene.picture.hasSky -> PAINTED_SUNSET
+        else -> live
+    }
     val sky = if (scene.picture == ScenePicture.Stillwater) light.withTone(light.tone.lakeSky()) else light
     return if (scene.picture.followsLight) sky.overcast(scene.movement.overcast) else sky
 }
@@ -78,5 +87,5 @@ private fun skyLook(ground: PictureGround, tone: SkyTone, wordsBottom: Float, at
     val veilColor by animateColorAsState(chosen.veil, colorSpec)
     val top by animateFloatAsState(chosen.topVeil, floatSpec)
     val bottom by animateFloatAsState(chosen.bottomVeil, floatSpec)
-    return SceneLook(ink, inkQuiet, tone.top, barsDark = chosen.isLight, veil = SceneVeil(veilColor, top, bottom, reach = maxOf(VEIL_REACH, wordsBottom)))
+    return SceneLook(ink, inkQuiet, tone.top, barsDark = chosen.isLight, veil = SceneVeil(veilColor, top, bottom, reach = if (wordsBottom > 0f) wordsBottom else VEIL_REACH))
 }

@@ -26,6 +26,17 @@ class AdhanLookStoreTest {
     private val own = AdhanLook(AdhanPicture(ScenePicture.Moon, SceneLight.Fixed, BodyPlace.InFront, SceneMovement.Rain, moving = false), effects = emptySet(), showMeaning = true)
 
     @Test
+    fun olderPicturesUseTheSameReplacementsAsHome() = runBlocking {
+        val data = newDataStore()
+        val store = SettingsStore(data).adhanLook
+        store.save(own)
+        for ((name, replacement) in mapOf("Poster" to ScenePicture.Dunes, "Plant" to ScenePicture.Stillwater)) {
+            data.edit { it[stringPreferencesKey("adhan_picture")] = name }
+            assertEquals(own.copy(picture = checkNotNull(own.picture).copy(picture = replacement)), store.load())
+        }
+    }
+
+    @Test
     fun aFirstLaunchHasTheDefaults() = runBlocking {
         assertEquals(AdhanLook(), SettingsStore(newDataStore()).adhanLook.load())
     }

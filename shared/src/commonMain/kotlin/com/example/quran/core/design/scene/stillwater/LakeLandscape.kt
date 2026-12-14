@@ -58,7 +58,8 @@ internal class LakeLandscape(size: Size, private val quiet: Boolean) {
     }
 
     fun basin(scope: DrawScope, light: Light, camera: Parallax, lightX: Float?, intensity: Float) = with(scope) {
-        if (quiet) with(terrain) { terrain(light, camera) } else terrain.draw(this, light, camera)
+        // Lower the skyline and its reflection together to leave open sky between the date and peaks.
+        if (quiet) with(terrain) { terrain(light, camera, ridgeScale = .66f) } else terrain.draw(this, light, camera)
         clipRect(top = horizon) {
             if (lightX != null) {
                 val at = Offset(lightX, horizon)

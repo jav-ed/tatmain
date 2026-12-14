@@ -38,6 +38,12 @@ The [landscape probe](motion_Lab.md#run-it-again) is separate from the Dawn comp
 
 ## Tatmain backgrounds on Android
 
+### Illustrated Home
+
+**2026-12-14 · Galaxy S24+, Battery Saver on.** The installed release-check APK `25174f4ed8af` uses Stillwater with a breeze and a painted sunset before a place is chosen. It adds the flock, wisps and lights over the water. In two 12-second samples of this Home window, Android counted 123/327 and 26/334 frames past deadline. Median time was 13 ms in both, p95 was 22 and 20 ms. The slow draw command counts were 83 and 8. Both runs had zero slow bitmap uploads. A third sample lost focus and was discarded.
+
+The new scene missed more deadlines than the earlier preview in the short samples below. Profile draw commands with individual animated layers disabled in turn before attributing the difference to any particular layer. Use the same place, device power mode and foreground window throughout.
+
 ### Optimized Android check
 
 **2026-12-14 · Galaxy S24+, Battery Saver on.** The shrunk `releaseCheck` build ran under the separate preview ID, with the debug signing key. The first measured APK’s SHA-256 starts with `27b947a54051`. Each Home run lasted 12 seconds. The reader runs started at the same position, each with four 512 ms upward drags and one second to settle. Android counts window frames, including those between gestures.
@@ -52,7 +58,7 @@ The two reading choices had similar timings here. Stillwater submits more frames
 
 ### Interactive preview and Home check
 
-On the revised release-check APK (`9c096c4e23a0`), Home with Stillwater selected had 5 late frames out of 317 in 12 seconds, with a median of 12 ms and p95 of 15 ms. This is the ambient version used by the app. A hidden preview process added no frames in the seven-second check on the preceding build.
+On the revised release-check APK (`9c096c4e23a0`), Home with Stillwater selected had 5 late frames out of 317 in 12 seconds, with a median of 12 ms and p95 of 15 ms. This measurement predates the new illustrated Home. A hidden preview process added no frames in the seven-second check on the preceding build.
 
 Explore Stillwater at sunset is heavier. Caching the clouds, meadow, steady sky, trees and highlights lowered the median from 31 ms to 17–18 ms and p95 from 36 ms to 22 ms. Android still flagged 222/317 and 194/319 frames late. Pause produced zero new window frames in three seconds and Play resumed the scene.
 

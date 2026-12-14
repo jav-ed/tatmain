@@ -1,5 +1,6 @@
 package com.example.quran.core.design.scene.pictures.drawn
 
+import com.example.quran.core.design.scene.SceneCamera
 import com.example.quran.core.scene.drawing.OurDrawing
 import com.example.quran.core.design.scene.light.BodyPath
 import com.example.quran.core.design.scene.light.SHEET_HEIGHT
@@ -33,7 +34,7 @@ private val SCENES: Map<OurDrawing, SkyScene> = OurDrawing.entries.associateWith
         subjectTop = DRAWN_HORIZON - place.reach / SHEET_HEIGHT,
     )
     val path = BodyPath(base = DRAWN_HORIZON + place.sunFoot / SHEET_HEIGHT, apex = 0.38f, frontBase = 0.56f)
-    SkyScene(DRAWN_HORIZON, path, ground, land = { tone, _, _, _ -> DrawnLand(drawing, DRAWN_HORIZON, tone) }, cutShare = 0.03f)
+    SkyScene(DRAWN_HORIZON, path, ground, land = { tone, _, time, _, view -> DrawnLand(drawing, DRAWN_HORIZON, tone, time, view) }, cutShare = 0.03f)
 }
 
 /** The scene of a drawn place: its sky, the path of the sun and the moon, the ground the ink finder reads and the land painted from the drawing. */

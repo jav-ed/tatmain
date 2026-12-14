@@ -1,8 +1,12 @@
 package com.example.quran.core.design.scene.pictures.drawn
 
+import com.example.quran.core.design.scene.SceneCamera
+import com.example.quran.core.design.scene.WaterSurface
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.FloatState
+import com.example.quran.core.design.scene.pictures.sky.escarpment
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -12,6 +16,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.drawscope.translate
 import com.example.quran.core.design.backdrop.rememberSceneSeconds
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.scene.drawing.DrawingLayer
@@ -28,36 +33,57 @@ import com.example.quran.core.design.scene.time.mixed
  * circle the minaret ([drawDoves]); where animations are removed they stand still.
  */
 @Composable
-internal fun DrawnLand(place: OurDrawing, horizon: Float, tone: SkyTone, modifier: Modifier = Modifier) {
+internal fun DrawnLand(place: OurDrawing, horizon: Float, tone: SkyTone, time: FloatState, view: SceneCamera, modifier: Modifier = Modifier) {
     val drawing = LocalDrawings.current[place] ?: error("The drawing '${place.id}' is drawn before it was read: the adhan scene must stand on the home picture until it is downloaded")
     val shapes = remember(drawing) { DrawnShapes(drawing) }
+    val arcade = remember(drawing) { if (place == OurDrawing.Courtyard) Arcade(drawing) else null }
     val call = LocalCallShare.current
     val flying = call != null && tone.lit > DAY_FROM
     val seconds = rememberSceneSeconds(flying && !LocalSystemReducesMotion.current)
     Canvas(modifier.fillMaxSize()) {
+        when (place) {
+            OurDrawing.Town -> escarpment(tone, size.height * (horizon + .04f), size.height * .17f)
+            OurDrawing.Coast -> escarpment(tone, size.height * (horizon + .09f), size.height * .12f, mirrored = true)
+            OurDrawing.Valley -> escarpment(tone, size.height * horizon, size.height * .24f)
+            OurDrawing.Courtyard -> escarpment(tone, size.height * (horizon + .035f), size.height * .11f)
+        }
         val unit = size.width / drawing.width
+        val pan = view.position() * WaterSurface.COAST_TRAVEL
         val day = ((tone.lit - DAY_FROM) / (1f - DAY_FROM)).coerceIn(0f, 1f)
         val dark = ((DARK_FROM - tone.lit) / DARK_FROM).coerceIn(0f, 1f)
         // During the call the windows light from a few to as many as at night; the share is read here, in the drawing, so the call composes nothing.
         val asked = (if (call == null) WINDOWS_AT_NIGHT else CALL_FROM + (WINDOWS_AT_NIGHT - CALL_FROM) * call.floatValue) * dark
         withTransform({ translate(0f, size.height * horizon); scale(unit, unit, Offset.Zero) }) {
             drawing.layers.forEachIndexed { index, layer ->
-                val color = layerColor(tone, layer.tone)
-                // A little light catches the roofs and the underside of an arch. Fade to the exact
-                // ground color below the village, where the prayer line is measured.
-                val distance = (1f - layer.tone).coerceIn(0f, 1f)
-                val rim = mixed(color, tone.horizon, .07f + .18f * distance)
-                val wall = Brush.verticalGradient(listOf(rim, color), -24f, 44f)
-                drawPath(shapes.grounds[index], wall)
-                drawPath(shapes.solid[index], wall)
-                if (day > 0f) {
-                    drawPath(shapes.shadows[index], Color.Black.copy(alpha = SHADOW_ALPHA * day))
-                    drawPath(shapes.edges[index], Color.White.copy(alpha = EDGE_ALPHA * day))
+                // The far ridge stays put. Nearer houses cross it faster than the hillside.
+                val shift = pan * layer.tone.coerceIn(0f, 1f)
+                translate(left = shift) {
+                    val color = layerColor(tone, layer.tone)
+                    // A little light catches the roofs and the underside of an arch. Fade to the exact
+                    // ground color below the village, where the prayer line is measured.
+                    val distance = (1f - layer.tone).coerceIn(0f, 1f)
+                    val rim = mixed(color, tone.horizon, .07f + .18f * distance)
+                    val wall = Brush.verticalGradient(listOf(rim, color), -24f, 44f)
+                    if (layer.arches.isNotEmpty()) arcade?.paving(this, tone, 1f - day)
+                    drawPath(shapes.grounds[index], wall)
+                    drawPath(shapes.solid[index], wall)
+                    if (day > 0f) {
+                        drawPath(shapes.shadows[index], Color.Black.copy(alpha = SHADOW_ALPHA * day))
+                        drawPath(shapes.edges[index], Color.White.copy(alpha = EDGE_ALPHA * day))
+                    }
+                    drawWindows(layer, asked)
                 }
-                drawWindows(layer, asked)
-                if (index == shapes.water?.after) drawWater(shapes, tone, asked, day)
+                if (index == shapes.water?.after) {
+                    drawWater(shapes, tone, asked, day)
+                    val sea = Size(drawing.width, (size.height * (1f - horizon)) / unit)
+                    view.water?.draw(this, shapes.water.y, tone.body, sea)
+                    drawSailboat(tone, shapes.water.y, time.floatValue)
+                }
             }
-            if (day < 1f) drawing.lamps.forEach { (x, y, r) -> drawLight(Offset(x, y), r, 1f - day) }
+            translate(left = pan) {
+                arcade?.lanterns(this, tone, 1f - day)
+                if (day < 1f) drawing.lamps.forEach { (x, y, r) -> drawLight(Offset(x, y), r, 1f - day) }
+            }
             if (flying) drawDoves(drawing.doves, seconds.floatValue, layerColor(tone, FOREGROUND_TONE), day)
         }
     }

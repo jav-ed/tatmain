@@ -35,7 +35,7 @@ enum class HomeContent(val label: String) {
  * slides: up the prayer times, right the Quran, left the calendar, down all features (Project_Manag/Docs/Design/Home/brainstorm_Directions_And_Scenes.md).
  */
 data class HomeSettings(
-    val picture: ScenePicture = ScenePicture.Dunes,
+    val picture: ScenePicture = FINISHED_LOOKS.first().scene.picture,
     val up: HomeContent = HomeContent.Prayer,
     val right: HomeContent = HomeContent.Quran,
     val left: HomeContent = HomeContent.Calendar,
@@ -46,7 +46,7 @@ data class HomeSettings(
     val hintSeen: Boolean = false,
     val light: SceneLight = SceneLight.SunAndMoon,
     val bodyPlace: BodyPlace = BodyPlace.Behind,
-    val movement: SceneMovement = SceneMovement.None,
+    val movement: SceneMovement = if (picture == FINISHED_LOOKS.first().scene.picture) FINISHED_LOOKS.first().scene.movement else SceneMovement.None,
     val moving: Boolean = true,
 ) {
     init {

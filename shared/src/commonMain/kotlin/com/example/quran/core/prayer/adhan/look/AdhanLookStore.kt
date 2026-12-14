@@ -26,7 +26,7 @@ class AdhanLookStore(private val dataStore: DataStore<Preferences>) {
         check(scene == 0 || scene == SCENE_BLOCK.size) { "The saved scene of the adhan is incomplete ($scene of ${SCENE_BLOCK.size} values)" }
         val effects = saved[EFFECTS]!!.split(SEPARATOR).filter { it.isNotEmpty() }.map(AdhanEffect::valueOf).toSet()
         val picture = if (scene == 0) null else AdhanPicture(
-            ScenePicture.valueOf(saved[PICTURE]!!), SceneLight.valueOf(saved[LIGHT]!!), BodyPlace.valueOf(saved[PLACE]!!), SceneMovement.valueOf(saved[MOVEMENT]!!), saved[MOVING]!!,
+            ScenePicture.fromSavedName(saved[PICTURE]!!), SceneLight.valueOf(saved[LIGHT]!!), BodyPlace.valueOf(saved[PLACE]!!), SceneMovement.valueOf(saved[MOVEMENT]!!), saved[MOVING]!!,
         )
         return AdhanLook(picture, effects, saved[MEANING]!!)
     }

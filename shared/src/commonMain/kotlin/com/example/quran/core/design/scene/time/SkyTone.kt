@@ -22,6 +22,7 @@ class SkyTone(
     val stars: Float = night,
     internal val cloudCover: Float = 0f,
     private val middle: Color? = null,
+    private val lowerSky: Color? = null,
 ) {
     // A band of rose at twilight, blue haze by day. The ink finder samples the same stops as the canvas.
     internal val haze: Color by lazy {
@@ -31,11 +32,14 @@ class SkyTone(
         mixed(mixed(top, horizon, .60f), glow, (.16f + .27f * warmth) * (1f - night) * (1f - cloudCover))
     }
 
+    internal val afterglow: Color by lazy { lowerSky ?: mixed(haze, horizon, .5f) }
+
     /** The color of the sky [share] of the way down the screen, for a picture whose horizon is at [horizonShare]: the sky blends from [top] at the top to [horizon] there. */
     fun skyAt(share: Float, horizonShare: Float): Color {
         val at = (share / horizonShare).coerceIn(0f, 1f)
         return if (at <= HAZE_STOP) mixed(top, haze, at / HAZE_STOP)
-        else mixed(haze, horizon, (at - HAZE_STOP) / (1f - HAZE_STOP))
+        else if (at <= GLOW_STOP) mixed(haze, afterglow, (at - HAZE_STOP) / (GLOW_STOP - HAZE_STOP))
+        else mixed(afterglow, horizon, (at - GLOW_STOP) / (1f - GLOW_STOP))
     }
 
     /**
@@ -54,15 +58,17 @@ class SkyTone(
             val luma = LUMA_RED * color.red + LUMA_GREEN * color.green + LUMA_BLUE * color.blue
             return mixed(mixed(color, Color(luma, luma, luma), GRAY_SHARE * grayness), OVERCAST_BLUE, BLUE_SHARE * grayness * (1f - night))
         }
-        return SkyTone(grey(top), grey(horizon), grey(farLand), grey(nearLand), body, night, lit, stars * (1f - grayness), cloudCover = grayness, middle = middle?.let(::grey))
+        return SkyTone(grey(top), grey(horizon), grey(farLand), grey(nearLand), body, night, lit, stars * (1f - grayness), cloudCover = grayness, middle = middle?.let(::grey), lowerSky = lowerSky?.let(::grey))
     }
 
     companion object {
-        val Night = SkyTone(Color(0xFF0B1626), Color(0xFF1E3550), Color(0xFF1A2E42), Color(0xFF101F2F), Color(0xFFEAD9A4), night = 1f, lit = 0f)
+        val Night = SkyTone(Color(0xFF040C22), Color(0xFF527897), Color(0xFF284464), Color(0xFF0C1C33),
+            Color(0xFFFFE9B3), night = 1f, lit = 0f, middle = Color(0xFF172F60), lowerSky = Color(0xFF2C5081))
         val Dawn = SkyTone(Color(0xFF1F2C4C), Color(0xFFC98A74), Color(0xFF5A4C6A), Color(0xFF33304F), Color(0xFFF3C98B), night = 0f, lit = 0.5f)
         val Day = SkyTone(Color(0xFF6FA8D0), Color(0xFFEAF1EA), Color(0xFFD8C493), Color(0xFFC4A56B), Color(0xFFFFF6D2), night = 0f, lit = 1f)
         val Afternoon = SkyTone(Color(0xFF7DA6C9), Color(0xFFF0DDB2), Color(0xFFD3B070), Color(0xFFBC9552), Color(0xFFFFE7A8), night = 0f, lit = 0.95f)
-        val Dusk = SkyTone(Color(0xFF1D2A45), Color(0xFFD98A57), Color(0xFF3B3550), Color(0xFF221F36), Color(0xFFE4C77B), night = 0f, lit = 0.42f)
+        val Dusk = SkyTone(Color(0xFF171E3D), Color(0xFFFFD294), Color(0xFF92526A), Color(0xFF2B243D),
+            Color(0xFFFFF2BA), night = 0f, lit = .42f, middle = Color(0xFF84618A), lowerSky = Color(0xFFF69072))
 
         /** The calm sky of a reader whose prayer times are not known: it is no hour of the day, so it has no stars and the land is half lit. */
         val Unset = SkyTone(Color(0xFF2A3944), Color(0xFF5E727B), Color(0xFF42555D), Color(0xFF2B3C44), Color(0xFFE4D9B4), night = 0f, lit = 0.5f)
@@ -80,9 +86,11 @@ internal fun mixed(a: SkyTone, b: SkyTone, share: Float): SkyTone = SkyTone(
     stars = a.stars + (b.stars - a.stars) * share,
     cloudCover = a.cloudCover + (b.cloudCover - a.cloudCover) * share,
     middle = mixed(a.haze, b.haze, share),
+    lowerSky = mixed(a.afterglow, b.afterglow, share),
 )
 
-internal const val HAZE_STOP = .60f
+internal const val HAZE_STOP = .50f
+internal const val GLOW_STOP = .72f
 private const val DARKEN_TOWARDS_NEAR = 0.8f
 private const val GLOW_FROM_HORIZON = 0.15f
 

@@ -57,7 +57,7 @@ class SkyMoment(
     fun overcast(grayness: Float): SkyMoment = if (grayness <= 0f) this else SkyMoment(tone.overcast(grayness), sun, moon, dayShare, dhuhrShare, asrShare, grayness)
 
     companion object {
-        /** The sky of a reader whose prayer times are not known: the calm one, with no sun and no moon, because the picture never pretends to know the hour. */
+        /** The sky of a reader whose prayer times are not known: no calculated sun or moon. Only the landscape illustration supplies its own sunset. */
         val Unset = SkyMoment(SkyTone.Unset, sun = null, moon = null, dayShare = 0f)
 
         /** The light that stays: a bright day sky with no sun and no moon, whatever the hour is. */

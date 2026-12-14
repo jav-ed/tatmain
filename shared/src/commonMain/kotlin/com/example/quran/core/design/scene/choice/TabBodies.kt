@@ -45,12 +45,11 @@ internal fun Caption(text: String) {
 }
 
 // The finished looks, each a picture, a light, a place of the sun and a movement chosen together. A look is only a way to start: it sets the four choices, and the reader changes each of them
-// afterwards in the other tabs. The look that the choices are now is ringed, and when they are none of the looks the line says so.
+// afterwards in the other tabs. The look that the choices are now is ringed, and a custom combination has no ring.
 @Composable
 private fun LooksBody(settings: HomeSettings, sky: SkyNow, change: Change) {
     val current = FINISHED_LOOKS.firstOrNull { it.scene == settings.scene }
     ChoiceCards(FINISHED_LOOKS, current, { it.label }, { look -> change { it.withScene(look.scene) } }) { look, modifier -> PicturePreview(look.scene, sky, modifier, CARD_CORNER) }
-    Caption(current?.line ?: "Start from a look, or choose each part in the other tabs.")
 }
 
 // Every picture, drawn in the light and the place of the sun the reader chose (a picture that cannot show that light is drawn in the light of sun and moon, as it will be once chosen), standing still.

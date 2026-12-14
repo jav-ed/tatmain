@@ -51,7 +51,7 @@ What the home shows now is in [Home arrows](home_Arrows.md).
 
 | Control | Verdict |
 | --- | --- |
-| **Corner button** (top right) | Calm, always there, conventional, no system strip near it. A grid glyph is generic, so it has its name for a screen reader and the first-run hint points at it. Thumb reach is poor on large phones, hence a second way. |
+| **Corner button** (top right) | Tatmain’s drop opens All features and carries that name for screen readers. A slide gives a second way in when the corner is hard to reach. |
 | **Bottom pill** | Easy to reach, but it sits where the prayer sheet rises, next to the home gesture strip, and it takes the best part of the picture. Dropped. |
 | **Pull-down sheet** | Good as a shortcut, never the only way: it starts near the notification shade and is easy to confuse with it. |
 | **Hold anywhere** | Invisible, nobody finds it, and it needs an alternative for a screen reader. Dropped. |

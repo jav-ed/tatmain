@@ -44,6 +44,21 @@ class HomeSettingsStoreTest {
     }
 
     @Test
+    fun retiredScenesKeepTheOtherChoicesAndOldStillPicturesStayStill() = runBlocking {
+        val data = newDataStore()
+        val store = SettingsStore(data).home
+        for ((old, picture) in mapOf("Poster" to ScenePicture.Dunes, "Plant" to ScenePicture.Stillwater)) {
+            val expected = HomeSettings(picture = picture, movement = com.example.quran.core.scene.SceneMovement.None, moving = false)
+            store.save(expected)
+            data.edit {
+                it[stringPreferencesKey("home_picture")] = old
+                it.remove(stringPreferencesKey("home_movement"))
+            }
+            assertEquals(expected, store.load())
+        }
+    }
+
+    @Test
     fun everyPictureThatIsOfferedComesBackFromTheFile() = runBlocking {
         val store = SettingsStore(newDataStore()).home
         ScenePicture.entries.forEach { picture ->

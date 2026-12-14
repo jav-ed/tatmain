@@ -36,5 +36,5 @@ The app opens on a quiet home: a picture that follows the day by the prayer time
 
 - **H6 The rest of the slides.** The mirrored order for right to left (the sides stay physical, what sits where is open), wide windows, TalkBack tried by a person.
 - **H8 Tests and pictures:** light and dark, small and large text, right to left, both navigation modes on the emulator.
-- **H9 The layered backdrop.** The [17 pictures and nine looks](backdrop_Layers.md) include [Stillwater](background_Upgrades.md). Check frame times and contrast on target phones as the artwork changes (Q13).
+- **H9 The layered backdrop.** The [15 pictures and nine looks](backdrop_Layers.md) include [Stillwater](background_Upgrades.md). Check frame times and contrast on target phones as the artwork changes (Q13).
 - What only a phone can say (how an edge arrow answers the thumb, how the hand reads at arm's length, how taking a view back and the second slide feel, whether a third of the way to the full screen is the right distance) is in [On the phone](../../../Live_Working/Owner_Checks/on_The_Phone.md).

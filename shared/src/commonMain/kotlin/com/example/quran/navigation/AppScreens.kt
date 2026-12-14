@@ -3,6 +3,12 @@ package com.example.quran.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.isSpecified
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -82,6 +88,11 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
     }
     // How the screens give way to each other, see ScreenTransitions.kt.
     val reducedMotion = LocalSystemReducesMotion.current
+    // Only a tap on the drop supplies an origin. An expanded overview and a restored stack use ordinary navigation.
+    var menuDot by remember { mutableStateOf<Offset?>(null) }
+    val current = backStack.lastOrNull()
+    LaunchedEffect(current) { if (current != MainMenu) menuDot = null }
+    val origin = menuDot.takeUnless { reducedMotion }
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
@@ -89,10 +100,16 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
         popTransitionSpec = { screenReturns(reducedMotion) },
         predictivePopTransitionSpec = { screenReturns(reducedMotion) },
         entryProvider = entryProvider {
-            entry<MainMenu> {
-                with(wiring.value) { MainMenuEntry(state, position, personal, prayer, calendar, platform.today, open = { open(it) }, back = { back() }, duas = duaCatalogOrNull(this)) }
+            entry<MainMenu>(metadata = if (origin != null) menuArrival else emptyMap()) {
+                MenuArrival(origin) {
+                    with(wiring.value) { MainMenuEntry(state, position, personal, prayer, calendar, platform.today, open = { open(it) }, back = { back() }, duas = duaCatalogOrNull(this)) }
+                }
             }
-            homeEntries(wiring)
+            homeEntries(wiring) { dot ->
+                check(dot.isSpecified) { "All features opened before the Home drop had a position" }
+                menuDot = dot
+                wiring.value.open(MainMenu)
+            }
             quranEntries(wiring)
             settingsEntries(wiring)
             prayerAndCalendarEntries(wiring)

@@ -107,7 +107,9 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, onOpenPlace: () -> Unit
                 selected = CallSettings.REMINDER_CHOICES.indexOf(call.settings.reminderMinutes),
                 onSelect = { call.change { s -> s.copy(reminderMinutes = CallSettings.REMINDER_CHOICES[it]) } },
             )
-            QuranText(CallPageWords.REMINDER_NOTE, typography.caption, color = colors.textSecondary)
+            val preview = plan.reminderPreview(prayer.clock, prayer.settings.place?.zoneId, now, use24)
+            if (preview == null) QuranText(CallPageWords.REMINDER_NOTE, typography.caption, color = colors.textSecondary)
+            else ReminderTimeline(preview, allowed = permissions.all)
         }
 
         if (!permissions.noticesAllowed) NeedsBlock(CallPageWords.NOTICES_TITLE, CallPageWords.noticesBody(answer), CallPageWords.noticesButton(answer)) {

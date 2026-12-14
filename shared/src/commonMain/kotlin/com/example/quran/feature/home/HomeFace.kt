@@ -1,5 +1,6 @@
 package com.example.quran.feature.home
 
+import com.example.quran.core.design.scene.SceneCamera
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -8,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -18,7 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -26,14 +26,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.calendar.DateLines
-import com.example.quran.core.design.components.controls.SYMBOL_BUTTON_SIZE
-import com.example.quran.core.design.components.controls.SymbolButton
 import com.example.quran.core.design.gestures.FingerDirection
 import com.example.quran.core.design.glass.PictureBehind
 import com.example.quran.core.design.glass.recordedAsBehind
-import com.example.quran.core.design.icons.IconSize
-import com.example.quran.core.design.icons.LucideIcon
-import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.home.HomeSettings
@@ -52,7 +47,7 @@ import com.example.quran.feature.home.slides.prayerLineNamesSlideUp
  * What the face of the home does when it is touched: the button in the corner, the pill at the bottom and the marks at the edges. A face that is given none ([HomeFace]'s `touch` is null)
  * answers no touch at all, a tap goes through it to what is behind: it is the picture of the home that the page of the starting picture shows.
  */
-internal class HomeTouch(val onAllFeatures: () -> Unit, val onPrayerLine: () -> Unit, val onMark: (FingerDirection) -> Unit)
+internal class HomeTouch(val onAllFeatures: (Offset) -> Unit, val onPrayerLine: () -> Unit, val onMark: (FingerDirection) -> Unit)
 
 /** The marks at the edges: shown ([visible]) or hidden by a view that is open over the home, and, while the reader has not slid the home yet, [teaching] with the hand of the [guide]. */
 internal class HomeMarks(val visible: Boolean, val teaching: Boolean, val guide: HandGuide)
@@ -84,6 +79,8 @@ internal fun HomeFace(
     touch: HomeTouch? = null,
     atOnce: Boolean = false,
     barLift: Dp = 0.dp,
+    showMenu: Boolean = true,
+    camera: SceneCamera = SceneCamera.Fixed,
     wordsAlpha: () -> Float = { 1f },
     behind: PictureBehind? = null,
     insets: WindowInsets = WindowInsets.safeDrawing,
@@ -120,12 +117,12 @@ internal fun HomeFace(
     Box(modifier.fillMaxSize().background(look.background).onSizeChanged { faceHeight = it.height; faceWidth = with(density) { it.width.toDp() } }) {
         // The veil under the foot reaches up to the top of it, from the bottom of the screen: the bar of the system stands under the foot, so its height is part of it.
         SceneBackdrop(
-            scene, pictureSky, sky.moon, look, wordsBottom, barLift = lift, foot = linesHeight + with(density) { insets.getBottom(density).toDp() },
+            scene, pictureSky, sky.moon, look, wordsBottom, camera = camera, barLift = lift, foot = linesHeight + with(density) { insets.getBottom(density).toDp() },
             modifier = if (behind == null) Modifier else Modifier.recordedAsBehind(behind),
         )
         // What stands on the scene fades as a view comes over it, so the edge of the view never cuts a line of it in half.
         Box(Modifier.fillMaxSize().windowInsetsPadding(insets).padding(bottom = lift).graphicsLayer { alpha = wordsAlpha() }) {
-            CornerButton(touch, look.ink)
+            if (showMenu) MenuDrop(touch, look.ink)
             DayHero(day, look.ink, look.inkQuiet, Modifier.align(Alignment.TopCenter).padding(top = dayPadding, start = Spacing.xl, end = Spacing.xl).onSizeChanged { dayHeight = it.height })
             if (settings.showPrayerLine) {
                 // Under what floats at the foot, where the date left no room to lift the lines (the player bar is see-through, its words would print over the pill's), the pill is not shown: it keeps its
@@ -146,18 +143,7 @@ internal fun HomeFace(
     }
 }
 
-// The button in the corner: the page of all features. Without a touch it is the same symbol in the same room, and nothing else.
-@Composable
-private fun BoxScope.CornerButton(touch: HomeTouch?, ink: Color) {
-    val place = Modifier.align(Alignment.TopEnd).padding(Spacing.m)
-    if (touch == null) {
-        Box(place.size(SYMBOL_BUTTON_SIZE), contentAlignment = Alignment.Center) { LucideIcon(LucideIcons.LayoutGrid, ink, size = IconSize.large) }
-        return
-    }
-    SymbolButton(HomeWords.ALL_FEATURES, touch.onAllFeatures, place) { LucideIcon(LucideIcons.LayoutGrid, ink, size = IconSize.large) }
-}
-
-// Where the date starts: under the arrow at the top edge and the name that stands under it while the home teaches (the name of the slide down, 25 dp tall at the normal text size), with a gap that keeps the name off the figure.
+// Leave space for the top arrow and its label while Home teaches the swipe.
 private val DAY_TOP = Spacing.xxl * 3 + Spacing.m
 private val DAY_LIFT_AT_TWICE = 40.dp
 

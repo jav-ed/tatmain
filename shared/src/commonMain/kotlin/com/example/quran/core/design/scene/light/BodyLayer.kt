@@ -30,8 +30,8 @@ internal class BodyPath(val base: Float, val apex: Float, val frontBase: Float) 
         (apex + lower).coerceAtLeast(wordsBottom + BODY_CLEARANCE + radius).coerceAtMost(foot - MIN_RISE)
 }
 
-/** How the sun and the moon are drawn: with a soft halo, as flat round shapes of the poster, or as light only (a wide glow with a small core: a spark for the sun, a small moon of its phase). */
-internal enum class BodyStyle { Glow, Flat, LightOnly }
+/** How the sun and the moon are drawn: with a soft halo, or as light only (a wide glow with a small core: a spark for the sun, a small moon of its phase). */
+internal enum class BodyStyle { Glow, LightOnly }
 
 /**
  * The sun or the moon on its path, drawn behind the land of the picture or in front of it ([inFront]), clear of the date that ends at [wordsBottom] of the height. While the picture moves
@@ -51,7 +51,7 @@ internal fun LargeMoonLayer(tone: SkyTone, moon: MoonShape, modifier: Modifier =
     Canvas(modifier.fillMaxSize()) {
         val center = Offset(size.width * 0.5f, size.height * 0.47f)
         val radius = size.width * 0.17f
-        val halo = radius * 1.1f * SUN_HALO
+        val halo = radius * 3.1f
         drawCircle(Brush.radialGradient(listOf(tone.body.copy(alpha = 0.55f), tone.body.copy(alpha = 0f)), center, halo), halo, center)
         // Earthshine outlines the dark limb without changing the phase.
         drawCircle(tone.body.copy(alpha = .18f), radius, center,
@@ -65,7 +65,7 @@ internal fun bodyX(share: Float): Float = 0.12f + 0.76f * share
 
 private fun DrawScope.drawBody(body: Body, tone: SkyTone, moon: MoonShape, path: BodyPath, style: BodyStyle, inFront: Boolean, wordsBottom: Float, seconds: Float) {
     val height = body.arc.height
-    val radius = size.width * BODY_RADIUS
+    val radius = size.minDimension * BODY_RADIUS
     val foot = if (inFront) path.frontBase else path.base
     val base = foot * size.height
     val apex = path.topFor(radius / size.height, if (body.isSun) 0f else MOON_LOWER, foot, wordsBottom) * size.height
@@ -74,7 +74,6 @@ private fun DrawScope.drawBody(body: Body, tone: SkyTone, moon: MoonShape, path:
     val breath = 1f + BREATH * sin(seconds * BREATH_SPEED)
     when (style) {
         BodyStyle.Glow -> drawGlowBody(body, moon, center, radius, color, inFront, breath)
-        BodyStyle.Flat -> drawFlatBody(body, tone, moon, center, radius * FLAT_GROWTH, color, breath)
         BodyStyle.LightOnly -> drawLightOnly(body, tone, moon, center, color, inFront)
     }
 }
@@ -83,7 +82,9 @@ private fun DrawScope.drawGlowBody(body: Body, moon: MoonShape, center: Offset, 
     // In front of the picture the halo is softer: it lies over the land and the trees, and a bright haze there would smear.
     val haloAlpha = (if (body.isSun) 0.55f else 0.35f) * body.opacity * (if (inFront) 0.55f else 1f)
     val halo = radius * (if (body.isSun) SUN_HALO else MOON_HALO) * breath
-    drawCircle(Brush.radialGradient(listOf(color.copy(alpha = haloAlpha), color.copy(alpha = 0f)), center, halo), halo, center)
+    val light = if (body.isSun) mixed(color, SUNSET, .62f) else mixed(color, Color(0xff9ed5ff), .54f)
+    drawCircle(Brush.radialGradient(listOf(light.copy(alpha = haloAlpha), light.copy(alpha = 0f)), center, halo), halo, center)
+    drawCircle(color.copy(alpha = .09f * body.opacity), radius * 1.42f, center)
     if (body.isSun) {
         drawCircle(color.copy(alpha = .14f * body.opacity), radius * 1.24f, center)
         val core = mixed(color, Color.White, .46f)
@@ -92,14 +93,6 @@ private fun DrawScope.drawGlowBody(body: Body, moon: MoonShape, center: Offset, 
     } else drawMoon(center, radius, color, moon, body.opacity)
 }
 
-// The poster's sun: two flat rings round a round disc, no gradient anywhere.
-private fun DrawScope.drawFlatBody(body: Body, tone: SkyTone, moon: MoonShape, center: Offset, radius: Float, color: Color, breath: Float) {
-    drawCircle(color.copy(alpha = 0.12f * body.opacity), radius * 2.6f * breath, center)
-    drawCircle(color.copy(alpha = 0.2f * body.opacity), radius * 1.8f * breath, center)
-    if (body.isSun) drawCircle(color.copy(alpha = body.opacity), radius, center) else drawMoon(center, radius, tone.body, moon, body.opacity)
-}
-
-// Light only: one wide glow that is strongest when the body is low (and the sun's is the stronger), with the sun's small core or a small moon in it.
 private fun DrawScope.drawLightOnly(body: Body, tone: SkyTone, moon: MoonShape, center: Offset, color: Color, inFront: Boolean) {
     val unit = size.width / SHEET_WIDTH
     val strength = if (body.isSun) 0.85f * (1f + 0.5f * (1f - body.arc.height)) else 0.3f * (0.15f + 0.85f * tone.night)
@@ -121,14 +114,13 @@ private val SUNSET = Color(0xFFF6AA5F)
 
 private fun warmed(color: Color, height: Float): Color = mixed(color, SUNSET, ((1f - height).pow(2) * 0.7f).coerceIn(0f, 1f))
 
-private const val BODY_RADIUS = 0.065f
+private const val BODY_RADIUS = .075f
 
 // The room a body keeps from the foot of the date, and the least an arch rises, both as shares of the height.
 private const val BODY_CLEARANCE = 0.03f
 private const val MIN_RISE = 0.03f
-private const val SUN_HALO = 3.2f
+private const val SUN_HALO = 4.1f
 private const val MOON_HALO = 2.6f
-private const val FLAT_GROWTH = 1.15f
 private const val LIGHT_ONLY_REACH = 0.5f
 private const val LIGHT_ONLY_MOON = 0.045f
 

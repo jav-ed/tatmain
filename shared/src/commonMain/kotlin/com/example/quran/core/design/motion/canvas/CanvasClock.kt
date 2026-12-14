@@ -5,7 +5,7 @@ import androidx.compose.runtime.FloatState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.withFrameNanos
+import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 
 /**
@@ -21,11 +21,12 @@ internal fun rememberFrameSeconds(running: Boolean, preservePhase: Boolean): Flo
     val seconds = remember { mutableFloatStateOf(0f) }
     LaunchedEffect(running, preservePhase) {
         if (!running) return@LaunchedEffect
-        val start = withFrameNanos { it }
+        // Let Compose suspend perpetual drawing when its test clock advances to idle.
+        val start = withInfiniteAnimationFrameNanos { it }
         var previous = start
         var elapsed = if (preservePhase) (seconds.floatValue.toDouble() * SECOND).toLong() else 0L
         while (true) {
-            val now = withFrameNanos { it }
+            val now = withInfiniteAnimationFrameNanos { it }
             val step = now - previous
             if (step < SECOND / 30) continue
             elapsed += if (preservePhase) step.coerceAtMost(SECOND / 10) else step

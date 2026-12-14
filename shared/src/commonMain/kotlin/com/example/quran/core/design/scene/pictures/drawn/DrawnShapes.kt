@@ -22,10 +22,16 @@ internal class DrawnShapes(drawing: Drawing) {
 
     private fun ground(layer: DrawingLayer) = Path().apply {
         val (firstX, firstY) = layer.ground.first()
-        moveTo(firstX, GROUND_FOOT)
+        // Continue a ridge past the frame for the camera, keeping islands clear of either edge.
+        val start = if (firstX <= PAN_MARGIN) -PAN_MARGIN else firstX
+        moveTo(start, GROUND_FOOT)
+        lineTo(start, firstY)
         lineTo(firstX, firstY)
         layer.ground.drop(1).forEach { (x, y) -> lineTo(x, y) }
-        lineTo(layer.ground.last()[0], GROUND_FOOT)
+        val (lastX, lastY) = layer.ground.last()
+        val end = if (lastX >= width - PAN_MARGIN) width + PAN_MARGIN else lastX
+        lineTo(end, lastY)
+        lineTo(end, GROUND_FOOT)
         close()
         if (layer.arches.isEmpty()) return@apply
         fillType = PathFillType.EvenOdd
@@ -68,6 +74,7 @@ internal class Water(val y: Float, val after: Int, drawing: Drawing, width: Floa
     }
 }
 
+private const val PAN_MARGIN = 10f
 private const val SHADOW_SIDE = 0.32f
 private const val EDGE_HEIGHT = 0.5f
 
@@ -77,7 +84,7 @@ private const val LEDGE_OVERHANG = 0.35f
 private const val LEDGE_HEIGHT = 0.7f
 
 // Where the control point of an arch's curve lies, as a share of the way from its point down to where it springs.
-private const val ARCH_PULL = 0.34f
+internal const val ARCH_PULL = 0.34f
 
 private const val GLINTS = 45
 private const val GLINT_SEED = 33

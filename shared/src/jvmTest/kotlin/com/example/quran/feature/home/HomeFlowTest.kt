@@ -9,6 +9,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -19,6 +21,7 @@ import com.example.quran.FlowTest
 import com.example.quran.core.design.gestures.FingerDirection
 import com.example.quran.core.scene.BodyPlace
 import com.example.quran.core.home.HomeContent
+import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.home.HomeSettings
@@ -157,7 +160,7 @@ class HomeFlowTest : FlowTest() {
     fun theDuasAreOfferedAsAChoiceOnlyWhereTheBuildHoldsThem() {
         for ((file, offered) in listOf(duasFile to true, null to false)) {
             runApp(newStore(), ready = "About", startRoutes = parseStartRoute("settings:topics"), duasFile = file) {
-                onNodeWithText("Dunes by the hour · 4 slides").performClick()
+                onNodeWithText("Stillwater · 4 slides").performClick()
                 onNodeWithText("Slide up").performClick()
                 assertShown("Nothing")
                 assertEquals(offered, onAllNodesWithText("Duas").isNotEmpty(), "the duas on the choice page of a build ${if (file == null) "without" else "with"} the file")
@@ -222,7 +225,7 @@ class HomeFlowTest : FlowTest() {
     fun theTeachingCanBeSwitchedOffAndOnInTheSettings() {
         val store = newStore()
         runApp(store, ready = "About", startRoutes = parseStartRoute("settings:topics")) {
-            onNodeWithText("Dunes by the hour · 4 slides").performClick()
+            onNodeWithText("Stillwater · 4 slides").performClick()
             onNodeWithText("Show how to slide").performScrollTo().assertIsOn().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.hintSeen }
             onNodeWithText("Show how to slide").assertIsOff().performClick()
@@ -264,8 +267,8 @@ class HomeFlowTest : FlowTest() {
     fun theSettingsSayWhatTheHomeIsAndTheChoicesAreKept() {
         val store = newStore()
         runApp(store, ready = "About", startRoutes = parseStartRoute("settings:topics")) {
-            assertShown("Dunes by the hour · 4 slides")
-            onNodeWithText("Dunes by the hour · 4 slides").performClick()
+            assertShown("Stillwater · 4 slides")
+            onNodeWithText("Stillwater · 4 slides").performClick()
             assertShown("Slide up")
 
             // The Quran is on the right; putting it up swaps the two, and the page of the slide says so.
@@ -276,15 +279,15 @@ class HomeFlowTest : FlowTest() {
             assertEquals(HomeContent.Prayer, runBlocking { store.home.load() }.right)
 
             onNodeWithContentDescription("Back").performClick()
-            onNodeWithText("Dunes by the hour").performClick()
-            // The page is the home with a sheet of choices over it: the pictures are the cards of its Picture tab.
-            onNodeWithText("Picture").performClick()
+            onNodeWithText("Stillwater").performClick()
+            // The page is the home with a sheet of choices over it: the pictures are the cards of its Scene tab.
+            onNodeWithText("Scene").performClick()
             onNodeWithText("Moon of the month").performScrollTo().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.picture == ScenePicture.Moon }
         }
     }
 
-    // The dunes follow the light of the hour, so their Light tab offers the light and, with the sun and the moon, the place they stand in; a fixed light has no sun, so no place is offered then.
+    // The lake follows the light of the hour, so its Light tab offers the light and, with the sun and the moon, the place they stand in; a fixed light has no sun, so no place is offered then.
     // The page is the home with a sheet over it, which has no title text: its grip, "Choices", is what shows that it is there.
     @Test
     fun theLightAndThePlaceOfTheSunAreChosenOnThePicturePage() {
@@ -300,13 +303,50 @@ class HomeFlowTest : FlowTest() {
     }
 
     @Test
+    fun fullScreenUsesTheChosenMotionAndDoesNotSaveThePreviewTime() {
+        val store = storeWith(seen)
+        runApp(store, ready = "Choices", startRoutes = parseStartRoute("settings:home:picture")) {
+            assertShown("Presets")
+            assertShown("Lake breeze")
+            assertMissing("Explore Stillwater")
+            assertMissing("A mountain lake in a gentle breeze")
+            onNodeWithText("Motion").performClick()
+            onNodeWithText("Snow").performScrollTo().performClick()
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.movement == SceneMovement.Snow }
+            val saved = runBlocking { store.home.load() }
+            onNodeWithContentDescription("Full-screen preview").performClick()
+            assertDescribed("Close preview")
+            assertMissing("Choices")
+            assertShown("Sample time")
+            onNodeWithContentDescription("Preview time").performSemanticsAction(SemanticsActions.SetProgress) { it(60f) }
+            systemBack()
+            assertDescribed("Choices")
+            assertShown("Snow")
+            assertEquals(saved, runBlocking { store.home.load() })
+        }
+    }
+
+    @Test
+    fun fullScreenAlsoOpensOnAStaticSceneWithoutTimeOrPlaybackControls() {
+        val store = storeWith(seen.withPicture(ScenePicture.Moon))
+        runApp(store, ready = "Choices", startRoutes = parseStartRoute("settings:home:picture")) {
+            onNodeWithContentDescription("Full-screen preview").performClick()
+            assertDescribed("Close preview")
+            assertNotDescribed("Pause preview")
+            assertNotDescribed("Preview time")
+            onNodeWithContentDescription("Close preview").performClick()
+            assertDescribed("Choices")
+        }
+    }
+
+    @Test
     fun theChosenPictureIsNamedOnTheHomePageAndInTheSettingsRow() {
         val store = newStore()
         runApp(store, ready = "About", startRoutes = parseStartRoute("settings:topics")) {
-            onNodeWithText("Dunes by the hour · 4 slides").performClick()
-            onNodeWithText("Dunes by the hour").performClick()
+            onNodeWithText("Stillwater · 4 slides").performClick()
+            onNodeWithText("Stillwater").performClick()
             // The picture page is drawn by the same code as the home, and so is every card of its sheet, so this also draws the sky of the hour once.
-            onNodeWithText("Picture").performClick()
+            onNodeWithText("Scene").performClick()
             onNodeWithText("Quiet page").performScrollTo().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.picture == ScenePicture.Quiet }
             // The Home page names the choice with its line, and the settings row of the topics page says it with the number of slides.

@@ -1,5 +1,6 @@
 package com.example.quran.core.design.scene.pictures.sky
 
+import com.example.quran.core.design.scene.SceneCamera
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -47,7 +48,7 @@ internal val TREE_GROUND = skyGround(
 )
 
 // The first hill stands higher at the sun's side than the foot of the path, so the sun is half behind it a little further up its path.
-internal val TREE_SCENE = SkyScene(TREE_HORIZON, TREE_PATH, TREE_GROUND, land = { tone, _, time, swaying -> TreeLand(tone, time, swaying) }, cutShare = 0.035f)
+internal val TREE_SCENE = SkyScene(TREE_HORIZON, TREE_PATH, TREE_GROUND, land = { tone, _, time, swaying, view -> TreeLand(tone, time, swaying, view) }, cutShare = 0.035f)
 
 // More air between low branches, the brightest leaves on the upper left.
 private val back = listOf(
@@ -75,32 +76,39 @@ private val boughs = Path().apply {
 }
 
 @Composable
-internal fun TreeLand(tone: SkyTone, time: FloatState, swaying: Boolean, modifier: Modifier = Modifier) {
+internal fun TreeLand(tone: SkyTone, time: FloatState, swaying: Boolean, view: SceneCamera, modifier: Modifier = Modifier) {
+    val orchard = androidx.compose.runtime.remember { Orchard(olive = false) }
     Canvas(modifier.fillMaxSize()) {
+        escarpment(tone, size.height * (TREE_HORIZON + .06f), size.height * .22f, mirrored = false)
         val seconds = if (swaying) time.floatValue else 0f
         val lean = if (swaying) windAt(seconds) * breezeStrengthAt(seconds) else 0f
-        onSheet(TREE_HORIZON, TREE_SHEET_HORIZON) { bottom -> drawTree(tone, bottom, lean, seconds, swaying) }
+        onSheet(TREE_HORIZON, TREE_SHEET_HORIZON) { bottom -> drawTree(tone, bottom, lean, seconds, swaying, orchard, view.position()) }
     }
 }
 
-private fun DrawScope.drawTree(tone: SkyTone, bottom: Float, lean: Float, seconds: Float, swaying: Boolean) {
+private fun DrawScope.drawTree(tone: SkyTone, bottom: Float, lean: Float, seconds: Float, swaying: Boolean, orchard: Orchard, pan: Float) {
     hillside(hill(bottom, 268f, Offset(50f, 250f), Offset(104f, 258f), rightY = 246f), tone.shade(FAR_HILL), tone)
+    orchard.distant(this, tone)
     hillside(hill(bottom, 292f, Offset(56f, 270f), Offset(112f, 266f), rightY = 282f), tone.shade(HILL), tone)
     hillside(hill(bottom, 330f, Offset(70f, 312f), Offset(180f, 328f)), tone.shade(NEAR_HILL), tone)
-    rootShadow(106f, 269f, 45f, Color(20, 30, 18))
-    val trunk = tone.shade(TRUNK)
-    drawPath(Path().apply {
-        moveTo(88f, 270f)
-        cubicTo(108f, 264f, 97f, 249f, 102f, 237f)
-        lineTo(111f, 237f)
-        cubicTo(108f, 251f, 111f, 266f, 122f, 269f)
-        quadraticTo(105f, 267f, 100f, 272f)
-        close()
-    }, Brush.horizontalGradient(listOf(mixed(trunk, tone.horizon, .27f), trunk, mixed(trunk, Color.Black, .26f)), 98f, 114f))
-    withTransform({ rotate(lean * 1.4f, Offset(106f, 244f)) }) {
-        back.forEach { it.paint(this, tone, tone.shade(CROWN_DARK), seconds, swaying) }
-        drawPath(boughs, trunk)
-        middle.forEach { it.paint(this, tone, tone.shade(CROWN_MIDDLE), seconds, swaying) }
-        front.forEach { it.paint(this, tone, tone.shade(CROWN_LIGHT), seconds, swaying) }
+    orchard.grasses(this, tone)
+    withTransform({ translate(-43f + 17f * pan, 0f); scale(.92f, .95f, Offset(106f, 270f)) }) {
+        rootShadow(106f, 269f, 45f, Color(20, 30, 18))
+        val trunk = tone.shade(TRUNK)
+        val bark = Brush.horizontalGradient(listOf(mixed(trunk, tone.horizon, .27f), trunk, mixed(trunk, Color.Black, .26f)), 98f, 114f)
+        drawPath(Path().apply {
+            moveTo(88f, 270f)
+            cubicTo(108f, 264f, 97f, 249f, 102f, 237f)
+            lineTo(111f, 237f)
+            cubicTo(108f, 251f, 111f, 266f, 122f, 269f)
+            quadraticTo(105f, 267f, 100f, 272f)
+            close()
+        }, bark)
+        withTransform({ rotate(lean * 1.4f, Offset(106f, 244f)) }) {
+            back.forEach { it.paint(this, tone, tone.shade(CROWN_DARK), seconds, swaying) }
+            drawPath(boughs, bark)
+            middle.forEach { it.paint(this, tone, tone.shade(CROWN_MIDDLE), seconds, swaying) }
+            front.forEach { it.paint(this, tone, tone.shade(CROWN_LIGHT), seconds, swaying) }
+        }
     }
 }

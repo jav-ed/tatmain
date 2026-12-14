@@ -24,11 +24,13 @@
 
 Each content sits on at most one direction (choosing one that is used swaps the two, so nobody ends with the same view twice); "Nothing" can sit on any number.
 
-## The starting pictures
+## The original starting pictures
+
+[Stillwater](background_Upgrades.md) now opens Home. The table records the initial proposal.
 
 | Picture | Notes |
 | --- | --- |
-| **Dunes by the hour** | The default. Five skies by the prayer times; the calm sky when there are none. |
+| **Dunes by the hour** | The first default had five skies by prayer time and a calm sky without a location. |
 | **Moon of the month** | A night sky with a large moon, the phase of the day (the mean moon, a picture and not a sighting). Always night, whatever the hour. |
 | **Olive grove** | The reader's own backdrop on the paper of the theme, with the theme's ink. |
 | **Faint pattern** | The circle lattice of the reader's backdrops, faint, with a veil behind the date. |

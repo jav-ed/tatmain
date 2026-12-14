@@ -6,8 +6,8 @@ data class Scene(val picture: ScenePicture, val light: SceneLight, val place: Bo
     fun still(): Scene = copy(movement = SceneMovement.None)
 }
 
-/** A finished look: a name, a line that says what it is and the four choices that make it, chosen together. The reader can still change each choice afterwards. */
-class FinishedLook(val label: String, val line: String, val scene: Scene) {
+/** A finished look: a name and the four choices that make it, chosen together. The reader can still change each choice afterwards. */
+class FinishedLook(val label: String, val scene: Scene) {
     init {
         require(scene.picture.offers(scene.light) && scene.picture.offers(scene.movement)) { "The look '$label' asks a picture for a light or a movement it cannot show: $scene" }
     }
@@ -15,13 +15,13 @@ class FinishedLook(val label: String, val line: String, val scene: Scene) {
 
 /** The looks the reader can start from, in the order of the page. The first is the starting choice of the home. */
 val FINISHED_LOOKS: List<FinishedLook> = listOf(
-    FinishedLook("Calm dunes", "Dunes, with the sun and the moon on the hour", Scene(ScenePicture.Dunes, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
-    FinishedLook("Stillwater", "A mountain lake in a gentle breeze", Scene(ScenePicture.Stillwater, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Breeze)),
-    FinishedLook("Palms in the breeze", "Palms on a still pond, in a light breeze", Scene(ScenePicture.Oasis, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Breeze)),
-    FinishedLook("Stars and fireflies", "A tree, stars that turn through the night, and fireflies", Scene(ScenePicture.Tree, SceneLight.TurningSky, BodyPlace.Behind, SceneMovement.Fireflies)),
-    FinishedLook("Autumn leaves", "A tree, and leaves that come down slowly", Scene(ScenePicture.Tree, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Leaves)),
-    FinishedLook("Rain on the olive tree", "A grey sky, and rain", Scene(ScenePicture.OliveTree, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Rain)),
-    FinishedLook("Snow on the plant", "A grey sky, and snow", Scene(ScenePicture.Plant, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Snow)),
-    FinishedLook("The shadow of the hour", "A sundial: its shadow turns with the day", Scene(ScenePicture.Sundial, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
-    FinishedLook("Light through the lattice", "The light moves across the wall with the hour", Scene(ScenePicture.Lattice, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
+    FinishedLook("Lake breeze", Scene(ScenePicture.Stillwater, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Breeze)),
+    FinishedLook("Calm dunes", Scene(ScenePicture.Dunes, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
+    FinishedLook("Palms in the breeze", Scene(ScenePicture.Oasis, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Breeze)),
+    FinishedLook("Stars and fireflies", Scene(ScenePicture.Tree, SceneLight.TurningSky, BodyPlace.Behind, SceneMovement.Fireflies)),
+    FinishedLook("Autumn leaves", Scene(ScenePicture.Tree, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Leaves)),
+    FinishedLook("Rain on the olive tree", Scene(ScenePicture.OliveTree, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Rain)),
+    FinishedLook("Snow on the lake", Scene(ScenePicture.Stillwater, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Snow)),
+    FinishedLook("The shadow of the hour", Scene(ScenePicture.Sundial, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
+    FinishedLook("Light through the lattice", Scene(ScenePicture.Lattice, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
 )

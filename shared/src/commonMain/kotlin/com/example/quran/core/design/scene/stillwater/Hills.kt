@@ -50,7 +50,7 @@ internal class Hills(private val w: Float, private val h: Float, private val hor
     private val middle = ridge(listOf(.407f,.424f,.408f,.453f,.462f,.50f,.49f,.522f,.53f,.511f,.52f,.49f,.455f,.428f,.441f,.395f,.388f), 12f)
     private val near = ridge(listOf(.46f,.48f,.505f,.51f,.522f,.538f,.545f,.556f,.57f,.57f,.56f,.546f,.536f,.516f,.51f,.48f,.451f), 23f)
     private val point = ridge(listOf(.557f,.557f,.577f,.586f,.602f,.616f,.634f,.677f,.69f,.67f,.64f,.604f,.59f,.573f,.55f,.539f,.511f),68f)
-    private val bank = ridge(listOf(.678f,.706f,.76f,.79f,.84f,.88f,.955f,1.025f,1.2f,1.1f,1.01f,.94f,.875f,.811f,.788f,.736f,.67f),0f,true)
+    private val bank = ridge(BANK,0f,true)
     private val tall = Path().apply {
         fir(rng, .036f*w,.736f*h, .347f*h)
         fir(rng, .104f*w,.782f*h, .227f*h)
@@ -93,4 +93,13 @@ internal class Hills(private val w: Float, private val h: Float, private val hor
             rotate(lean * breeze(time, .9f), Offset(.94f*w,.76f*h)) { drawPath(right,light.ink) }
         }
     }
+}
+
+// The same shoreline bounds both the painted bank and a finger reaching for the water.
+private val BANK = listOf(.678f,.706f,.76f,.79f,.84f,.88f,.955f,1.025f,1.2f,1.1f,1.01f,.94f,.875f,.811f,.788f,.736f,.67f)
+
+internal fun bankHeightAt(x: Float): Float {
+    val index = x.coerceIn(0f, 1f) * BANK.lastIndex
+    val left = index.toInt().coerceAtMost(BANK.lastIndex - 1)
+    return BANK[left] + (BANK[left + 1] - BANK[left]) * (index - left)
 }
