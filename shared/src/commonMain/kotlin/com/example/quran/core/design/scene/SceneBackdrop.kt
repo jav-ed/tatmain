@@ -54,7 +54,7 @@ internal fun SceneBackdrop(scene: Scene, sky: SkyMoment, moon: MoonShape, look: 
         // The bodies are placed in the drawing, which is lowered: the line they keep under is lowered with it.
         Box(Modifier.fillMaxSize().graphicsLayer { translationY = size.height * landDrop }) {
             when (picture) {
-                ScenePicture.Dunes, ScenePicture.Oasis, ScenePicture.Tree, ScenePicture.OliveTree, ScenePicture.Plant, ScenePicture.Poster, ScenePicture.Town, ScenePicture.Valley,
+                ScenePicture.Dunes, ScenePicture.Stillwater, ScenePicture.Oasis, ScenePicture.Tree, ScenePicture.OliveTree, ScenePicture.Plant, ScenePicture.Poster, ScenePicture.Town, ScenePicture.Valley,
                 ScenePicture.Coast, ScenePicture.Courtyard -> SkyPicture(picture.skyScene(), scene, sky, moon, wordsBottom, bodiesUnder - landDrop, time)
                 ScenePicture.Sundial -> SundialPicture(sky)
                 ScenePicture.Lattice -> LatticePicture(sky, bodiesUnder - landDrop)

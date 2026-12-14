@@ -64,6 +64,10 @@ private fun DrawScope.drawLattice(sky: SkyMoment, wordsBottom: Float) {
     val light = if (body.isSun) mixed(body.colorIn(tone), SUN_WHITE, 0.4f) else mixed(tone.body, MOON_BLUE, 0.6f)
     val strength = body.opacity * (if (body.isSun) 1f else MOON_SHARE)
     withTransform({ rotate(turn, center); scale(1f, radiusY / radiusX, center) }) {
+        // The soft penumbra continues past the last sharp line of the screen.
+        val outer = radiusX * 1.48f
+        drawCircle(Brush.radialGradient(listOf(light.copy(alpha = .19f * strength), light.copy(alpha = 0f)),
+            center, outer), outer, center)
         drawCircle(
             Brush.radialGradient(0f to light.copy(alpha = 0.9f * strength), 0.7f to light.copy(alpha = 0.45f * strength), 1f to light.copy(alpha = 0f), center = center, radius = radiusX),
             radiusX, center,

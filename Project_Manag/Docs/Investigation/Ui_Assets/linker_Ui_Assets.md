@@ -14,7 +14,7 @@
 | Motion JS or JavaScript directly? | **No.** Compose's own animation library is the equivalent, with no dependency. | [Animation](Animation/linker_Animation.md) |
 | Lottie? | Compottie is approved by the owner (2026-10-10, Android first) but not added until a moment needs it. | [Animation](Animation/linker_Animation.md) |
 | Which players work on the phone? | Compose, Compottie and Rive play the same landscape. Filament plays the Blender journal. See the measured costs and limits. | [Tatmain Motion](Animation/motion_Lab.md) |
-| Which Rive workflow creates a splash? | The official export plan matters. Preview and publishing are separate. | [Rive CLI](Animation/rive_CLI.md) |
+| Which Rive workflow creates a splash? | The official export plan matters. Preview and publishing are separate. | [Rive CLI](Animation/Rive/official_CLI.md) |
 | Blur and glass? | One small blur of our own for the player bar over the home; Haze is not taken. | [Effects and helpers](effects_And_Helpers.md) |
 | Should a library supply our controls? | Reuse Tatmain controls. [Evaluate Compose Unstyled first](../../Decisions/ui_Helpers.md#choosing-an-interactive-control) for new interactions. Keep working Foundation controls until a change earns its place. | [Control libraries](control_Libraries.md) |
 

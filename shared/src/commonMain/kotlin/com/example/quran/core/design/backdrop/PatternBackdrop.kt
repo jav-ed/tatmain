@@ -1,6 +1,8 @@
 package com.example.quran.core.design.backdrop
 
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.Path
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -18,22 +20,31 @@ import com.example.quran.core.design.components.eightPointedStar
 @Composable
 fun PatternBackdrop(modifier: Modifier = Modifier) {
     val color = QuranTheme.colors.ornament.copy(alpha = PATTERN_ALPHA)
-    Canvas(modifier = modifier.fillMaxSize()) {
-        val step = STEP.toPx()
+    Spacer(modifier.fillMaxSize().drawWithCache {
+        // Give the small cards the rhythm of a full page as well.
+        val step = minOf(STEP.toPx(), size.minDimension / 3.5f).coerceAtLeast(1f)
+        val lines = Path()
+        val rosettes = Path()
         val radius = step * STAR_RADIUS_SHARE
-        val stroke = Stroke(width = 1.dp.toPx())
+        val stroke = Stroke(width = minOf(1.dp.toPx(), step * .023f))
         var row = 0
         var y = 0f
         while (y < size.height + step) {
             var x = if (row % 2 == 0) 0f else step / 2
             while (x < size.width + step) {
-                drawPath(eightPointedStar(Offset(x, y), radius), color, style = stroke)
+                val center = Offset(x, y)
+                lines.addPath(eightPointedStar(center, radius))
+                if (row % 2 == 0) rosettes.addPath(eightPointedStar(center, radius * .29f))
                 x += step
             }
             y += step / 2
             row++
         }
-    }
+        onDrawBehind {
+            drawPath(lines, color, style = stroke)
+            drawPath(rosettes, color, alpha = .48f, style = stroke)
+        }
+    })
 }
 
 private val STEP = 64.dp

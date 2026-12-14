@@ -39,7 +39,7 @@ class OliveBranch(
         var y = 0f
         for (step in 0..SPINE_STEPS) {
             val along = step.toFloat() / SPINE_STEPS
-            val direction = angle + bend * along
+            val direction = angle + bend * along + .125f * sin(phase + along * 7f)
             points += SpinePoint(x, y, direction, along)
             x += cos(direction) / SPINE_STEPS
             y += sin(direction) / SPINE_STEPS
@@ -57,7 +57,7 @@ class OliveBranch(
                 side = side,
                 // Leaves are longest in the middle of the branch and shrink towards the tip.
                 size = (1f - 0.45f * along) * (0.85f + 0.3f * random.nextFloat()),
-                spreadRadians = LEAF_SPREAD + 0.25f * (random.nextFloat() - 0.5f),
+                spreadRadians = LEAF_SPREAD + 0.56f * (random.nextFloat() - 0.5f),
                 flutterPhase = random.nextFloat() * 2 * PI.toFloat(),
                 isGold = step % GOLD_EVERY == 0,
             )
@@ -113,8 +113,8 @@ fun flutterAt(leaf: Leaf, seconds: Float): Float =
 val OLIVE_BRANCHES: List<OliveBranch> = listOf(
     OliveBranch(anchorX = -0.02f, anchorY = -0.02f, angle = 0.95f, length = 0.60f, bend = 0.55f, depth = 1.0f, swayRadians = 0.050f, swaySeconds = 9f, phase = 0.0f),
     OliveBranch(anchorX = 1.02f, anchorY = -0.02f, angle = PI.toFloat() - 0.90f, length = 0.52f, bend = -0.45f, depth = 0.8f, swayRadians = 0.055f, swaySeconds = 11f, phase = 1.7f),
-    OliveBranch(anchorX = -0.03f, anchorY = 0.45f, angle = 0.15f, length = 0.46f, bend = -0.40f, depth = 0.6f, swayRadians = 0.060f, swaySeconds = 13f, phase = 3.1f),
-    OliveBranch(anchorX = 1.03f, anchorY = 0.64f, angle = PI.toFloat() + 0.25f, length = 0.50f, bend = 0.45f, depth = 0.7f, swayRadians = 0.050f, swaySeconds = 10f, phase = 4.2f),
+    OliveBranch(anchorX = -0.03f, anchorY = 0.45f, angle = 0.95f, length = 0.34f, bend = -0.86f, depth = 0.6f, swayRadians = 0.060f, swaySeconds = 13f, phase = 3.1f),
+    OliveBranch(anchorX = 1.03f, anchorY = 0.64f, angle = PI.toFloat() + 1.27f, length = 0.42f, bend = -0.73f, depth = 0.7f, swayRadians = 0.050f, swaySeconds = 10f, phase = 4.2f),
     OliveBranch(anchorX = 0.05f, anchorY = 1.03f, angle = -1.20f, length = 0.44f, bend = 0.40f, depth = 0.9f, swayRadians = 0.055f, swaySeconds = 8f, phase = 2.4f),
     OliveBranch(anchorX = 0.95f, anchorY = 1.03f, angle = -PI.toFloat() + 1.25f, length = 0.40f, bend = -0.35f, depth = 0.5f, swayRadians = 0.060f, swaySeconds = 12f, phase = 5.0f),
     OliveBranch(anchorX = 0.55f, anchorY = -0.03f, angle = 1.45f, length = 0.28f, bend = 0.30f, depth = 0.25f, swayRadians = 0.070f, swaySeconds = 14f, phase = 0.9f),

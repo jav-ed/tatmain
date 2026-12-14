@@ -7,6 +7,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
+import com.example.quran.core.design.scene.time.mixed
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.example.quran.core.design.scene.light.BodyPath
 import com.example.quran.core.design.scene.light.bodyX
@@ -39,14 +42,30 @@ internal fun DunesLand(tone: SkyTone, body: Body?, modifier: Modifier = Modifier
     Canvas(modifier.fillMaxSize()) {
         val horizon = size.height * DUNES_HORIZON
         val far = dunePath(horizon, size.height * 0.03f, 1.15f, 0.6f)
-        drawPath(far, tone.farLand)
+        val rim = mixed(tone.farLand, tone.horizon, .32f)
+        drawPath(far, Brush.verticalGradient(listOf(rim, tone.farLand, mixed(tone.farLand, tone.nearLand, .45f)),
+            horizon - size.height * .03f, size.height * .82f))
         if (body != null && body.isSun) {
             // The light of the low sun along the ridge; with the sun high it is none at all, because a faint glow over the whole dune only shows as rings (the steps of an 8-bit gradient).
             val light = (SUN_LIGHT * body.opacity * (1f - body.arc.height).pow(1.2f)).coerceIn(0f, 1f)
             val center = Offset(size.width * bodyX(body.arc.share), horizon)
             drawPath(far, Brush.radialGradient(listOf(tone.body.copy(alpha = light), tone.body.copy(alpha = 0f)), center, size.width * SUN_LIGHT_REACH))
         }
-        drawPath(dunePath(size.height * 0.80f, size.height * 0.04f, 0.8f, 2.1f), tone.nearLand)
+        // A cooler lee slope crosses the sunlit sand between the two ridges.
+        val fold = dunePath(size.height * .72f, size.height * .034f, .84f, -.55f)
+        drawPath(fold, Brush.verticalGradient(listOf(mixed(tone.farLand, tone.nearLand, .28f), tone.nearLand),
+            size.height * .68f, size.height * .85f))
+        val near = dunePath(size.height * .8f, size.height * .04f, .8f, 2.1f)
+        val height = size.height
+        drawPath(near, Brush.verticalGradient(listOf(mixed(tone.nearLand, tone.farLand, .34f), tone.nearLand),
+            height * .76f, height * .87f))
+        // Wind combs the sand just below the sunlit crest.
+        val stroke = Stroke(size.minDimension * .002f)
+        repeat(4) { i ->
+            translate(top = height * .0024f * i * (i + 1)) {
+                drawPath(near, tone.horizon, alpha = .34f / (i + 1), style = stroke)
+            }
+        }
     }
 }
 

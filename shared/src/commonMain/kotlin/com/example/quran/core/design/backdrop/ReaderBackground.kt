@@ -14,4 +14,7 @@ enum class ReaderBackground(val displayName: String, val moves: Boolean) {
 
     /** Olive branches that sway slowly in a breeze, drawn with vector code. */
     OliveGrove("Olive grove", moves = true),
+
+    /** A low shoreline on the theme's paper, with small glints at the margins. */
+    Stillwater("Stillwater", moves = true),
 }

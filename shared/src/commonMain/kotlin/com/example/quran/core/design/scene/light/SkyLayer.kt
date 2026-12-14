@@ -4,6 +4,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.FloatState
+import androidx.compose.runtime.remember
+import com.example.quran.core.design.motion.canvas.Atmosphere
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -11,6 +14,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.example.quran.core.design.scene.time.SkyMoment
+import com.example.quran.core.design.scene.time.HAZE_STOP
 import com.example.quran.core.design.scene.time.SkyTone
 import com.example.quran.core.design.scene.time.mixed
 import kotlin.math.sin
@@ -22,10 +26,19 @@ import kotlin.math.sin
  */
 @Composable
 internal fun SkyLayer(sky: SkyMoment, horizonShare: Float, time: FloatState, wordsBottom: Float, turning: Boolean, banded: Boolean, modifier: Modifier = Modifier) {
+    val faintStars = remember { Atmosphere(9147L, 72) }
     Canvas(modifier.fillMaxSize()) {
         val tone = sky.tone
-        if (banded) drawBands(tone) else drawRect(Brush.verticalGradient(listOf(tone.top, tone.horizon), startY = 0f, endY = size.height * horizonShare), size = size)
-        if (turning) drawTurningStars(tone.stars, sky.dayShare, size.height * horizonShare, wordsBottom, time.floatValue) else drawStars(tone.stars, time.floatValue)
+        if (banded) drawBands(tone) else drawRect(Brush.verticalGradient(0f to tone.top, HAZE_STOP to tone.haze, 1f to tone.horizon, startY = 0f, endY = size.height * horizonShare), size = size)
+        if (tone.stars < FIRST_NIGHT) return@Canvas
+        if (turning) {
+            drawTurningStars(tone.stars, sky.dayShare, size.height * horizonShare, wordsBottom, time.floatValue)
+        } else {
+            drawStars(tone.stars, time.floatValue)
+            if (!banded) clipRect(top = wordsBottom * size.height) {
+                faintStars.stars(this, size.height * horizonShare, time.floatValue, STAR_COLOR.copy(alpha = tone.stars * .56f))
+            }
+        }
     }
 }
 

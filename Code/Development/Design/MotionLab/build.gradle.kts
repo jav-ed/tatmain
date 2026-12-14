@@ -41,3 +41,14 @@ val verifyMotionArt = tasks.register("verifyMotionArt") {
     }
 }
 tasks.named("preBuild") { dependsOn(verifyMotionArt) }
+
+// Compile the shared drawing primitives in isolation, without bringing the reader into the lab APK.
+val canvasSources = layout.buildDirectory.dir("generated/landscape")
+val syncCanvas = tasks.register<Sync>("syncCanvas") {
+    from("../../../../shared/src/commonMain/kotlin/com/example/quran/core/design") {
+        include("motion/canvas/**", "motion/ReduceMotion.kt", "motion/Motion.kt", "scene/Lcg.kt", "scene/stillwater/**")
+    }
+    into(canvasSources)
+}
+android.sourceSets["main"].kotlin.directories.add("build/generated/landscape")
+tasks.named("preBuild") { dependsOn(syncCanvas) }

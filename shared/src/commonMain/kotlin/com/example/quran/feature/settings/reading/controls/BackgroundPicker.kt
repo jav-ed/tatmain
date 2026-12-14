@@ -28,7 +28,7 @@ import com.example.quran.core.design.theme.QuranTheme
  */
 @Composable
 fun BackgroundPicker(selected: ReaderBackground, onSelect: (ReaderBackground) -> Unit, modifier: Modifier = Modifier) {
-    PictureGrid(ReaderBackground.entries, ReaderBackground.entries.size, modifier.fillMaxWidth(), largeColumns = 2, gap = Spacing.s, rowGap = Spacing.m) { background, cell ->
+    PictureGrid(ReaderBackground.entries, 2, modifier.fillMaxWidth(), largeColumns = 2, gap = Spacing.s, rowGap = Spacing.m) { background, cell ->
         BackgroundCard(background, background == selected, { onSelect(background) }, cell)
     }
 }

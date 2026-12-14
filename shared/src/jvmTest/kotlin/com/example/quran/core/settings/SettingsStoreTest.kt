@@ -62,6 +62,18 @@ class SettingsStoreTest {
     }
 
     @Test
+    fun eachReaderBackgroundAndItsMotionChoiceSurviveAReopen() = runBlocking {
+        val data = newDataStore()
+        for (picture in ReaderBackground.entries) for (moving in listOf(false, true)) {
+            val settings = ReadingSettings(background = picture, animateBackground = moving)
+            SettingsStore(data).saveSettings(settings)
+            val read = SettingsStore(data).load().settings
+            assertEquals(picture, read.background)
+            assertEquals(moving, read.animateBackground)
+        }
+    }
+
+    @Test
     fun savedSettingsAndPositionComeBackUnchanged() = runBlocking {
         val store = SettingsStore(newDataStore())
         val chosen = ReadingSettings(

@@ -10,7 +10,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import com.example.quran.core.design.scene.light.SHEET_HEIGHT
 import com.example.quran.core.design.scene.light.SHEET_WIDTH
-import com.example.quran.core.design.scene.pictures.ellipse
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.withTransform
 import com.example.quran.core.design.scene.time.SkyTone
 import com.example.quran.core.design.scene.time.mixed
 import kotlin.math.max
@@ -26,8 +28,16 @@ internal fun CloudLayer(tone: SkyTone, heavy: Boolean, horizonShare: Float, word
     Canvas(modifier.fillMaxSize()) { drawClouds(tone, heavy, horizonShare, wordsBottom, time.floatValue) }
 }
 
-// A cloud is four puffs: the place of each from the middle of the cloud and its half width and half height, in units of the sheet.
-private val PUFFS = listOf(floatArrayOf(0f, 0f, 17f, 7f), floatArrayOf(-15f, 2.5f, 12f, 5.5f), floatArrayOf(14f, 2.5f, 13f, 5.8f), floatArrayOf(3f, -5.5f, 11f, 6.5f))
+// A single silhouette avoids the dark overlap of translucent ovals. The long tail leads the wind.
+private val CLOUD = Path().apply {
+    moveTo(-34f, 3f)
+    cubicTo(-24f, 2f, -23f, -2f, -15f, -1f)
+    cubicTo(-11f, -5f, -9f, -6f, -4f, -5f)
+    cubicTo(2f, -14f, 11f, -10f, 14f, -4f)
+    cubicTo(22f, -6f, 24f, 1f, 35f, 2f)
+    cubicTo(24f, 5f, -15f, 7f, -34f, 3f)
+    close()
+}
 
 private val HEAVY_CLOUD = Color(200, 206, 216)
 
@@ -38,12 +48,17 @@ private fun DrawScope.drawClouds(tone: SkyTone, heavy: Boolean, horizonShare: Fl
     val alpha = if (heavy) 0.8f - 0.25f * tone.night else 0.62f - 0.28f * tone.night
     val bandTop = max(BAND_TOP, wordsBottom + BAND_CLEARANCE)
     val bandBottom = max(bandTop, min(horizonShare, BAND_BOTTOM))
+    val edge = mixed(color, tone.body, if (heavy) .08f else .38f)
+    val cloud = Brush.verticalGradient(listOf(edge, color, mixed(color, dusk, .48f)), -10f, 6f)
     repeat(if (heavy) 6 else 4) { index ->
         val scale = (if (heavy) 1.5f else 0.8f) + 0.22f * index
         val x = ((seconds * (3f + 1.6f * index) + index * 78f) % (SHEET_WIDTH + 160f) - 80f) * unit
         val place = if (heavy) 0.05f + 0.17f * index else 0.28f * index
         val y = size.height * (bandTop + (bandBottom - bandTop) * place) + if (index % 2 == 1) 6f * unit else 0f
-        PUFFS.forEach { (dx, dy, rx, ry) -> ellipse(color.copy(alpha = alpha), Offset(x + dx * scale * unit, y + dy * scale * unit), rx * scale * unit, ry * scale * unit) }
+        withTransform({
+            translate(x, y)
+            scale(scale * unit, scale * unit * (.6f + .1f * (index % 3)), Offset.Zero)
+        }) { drawPath(CLOUD, cloud, alpha) }
     }
 }
 

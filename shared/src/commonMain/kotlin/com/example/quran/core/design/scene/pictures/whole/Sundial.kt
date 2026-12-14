@@ -72,7 +72,12 @@ private fun DrawScope.drawSundial(sky: SkyMoment) {
         drawTipPath(ink, sky)
         sky.lead(inFront = false)?.let { drawShadow(it) }
         drawCircle(ink.copy(alpha = 0.22f), 8f, GNOMON, style = Stroke(0.8f))
-        drawCircle(Color(0xFFB0873A), 3.6f, GNOMON)
+        val foot = GNOMON + Offset(.5f, 1f)
+        drawCircle(Brush.radialGradient(listOf(SHADOW_COLOR.copy(alpha = .54f), SHADOW_COLOR.copy(alpha = 0f)),
+            foot, 6.8f), 6.8f, foot)
+        val brass = Brush.radialGradient(listOf(Color(0xFFF9E6AA), Color(0xFFB0873A), Color(0xFF795123)),
+            GNOMON - Offset(1.6f, 1.8f), 6f)
+        drawCircle(brass, 3.6f, GNOMON)
         drawCircle(Color(0xFFE9D08F), 1.2f, GNOMON - Offset(1f, 1f))
     }
 }
@@ -120,6 +125,7 @@ private fun DrawScope.drawShadow(body: Body) {
     val widthAtTip = 3f + 0.06f * length
     val rising = smoothStep(sin(PI.toFloat() * body.arc.share.coerceIn(0f, 1f)) / 0.05f)
     val alpha = (if (body.isSun) 0.5f else 0.34f) * body.opacity * rising
+    drawLine(SHADOW_COLOR.copy(alpha = alpha * .32f), GNOMON, GNOMON + vector * .22f, widthAtFoot * 1.5f)
     val shape = Path().apply {
         moveTo(GNOMON.x + normal.x * widthAtFoot, GNOMON.y + normal.y * widthAtFoot)
         lineTo(tip.x + normal.x * widthAtTip, tip.y + normal.y * widthAtTip)

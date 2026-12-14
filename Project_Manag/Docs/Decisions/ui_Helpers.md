@@ -8,7 +8,7 @@
 |---|---|---|
 | Ordinary icons (close, chevron, play, search, menu) | **Lucide**, converted to Kotlin `ImageVector` code by our own script, only the icons the app uses | an icon library (`compose-icons` and the other packs, `compose-material-symbols`), Material Icons Extended, SVG files as resources. The second look on 2026-10-09 found no better option, see the investigation |
 | Marks that only a Quran app has (ayah end ornament, juz and hizb signs, the rosette) | our own drawings, like the ayah marker (`StarBadge`) and the rosette | any set, none has them |
-| Animation | **Compose's own animation APIs** (springs, keyframes, transitions, `AnimatedVisibility`, `AnimatedContent`, vector trim path). **Lottie through Compottie** is approved by the owner (2026-10-10) for the first moment that needs an illustration, and is not in the app until then | JavaScript, Motion JS, a WebView, Rive, the Android-only dotLottie and Airbnb players |
+| Animation | Our current preference is Compose for interface motion and reusable Canvas drawings for original 2D scenes. Compottie is approved for a suitable Lottie asset. | Rive and Filament remain experimental. [When to reconsider](#choosing-an-animation-tool) |
 | Blur and glass | one small backdrop blur of our own, for the glass of the player bar over the home (`core/design/glass`) | Haze or any blur library, until a second surface or a scrolling one needs blur |
 | Control behavior | Reuse a Tatmain component. For new behavior, [evaluate Compose Unstyled first](#choosing-an-interactive-control). | A project-wide rewrite of working Foundation controls |
 | Widget kits | our own design system | Material 3, compose-cupertino |
@@ -25,6 +25,12 @@ For an **existing control**, first name the problem a reader encounters or the b
 Check the finished control in its screen. Verify the accessible name, role and state, touch targets, focus order and relevant keys. For a dialog, check that focus stays inside, the safe action comes first, and Back, Escape and tapping outside leave the item intact. Include large text, mirrored layouts and reduced motion. A library can supply part of this behavior. The [mobile quality checks](Mobile_App_Quality/linker_Mobile_App_Quality.md#proof) still apply.
 
 See [control choices and migration candidates](../Investigation/Ui_Assets/control_Libraries.md#existing-foundation-controls) for the decisions by component.
+
+## Choosing an animation tool
+
+**Current understanding, 2026-12-14.** These choices can change with the artwork and the evidence. Compose already connects gestures, reading progress, themes and reduced motion. Our [Dawn comparison](../Investigation/Ui_Assets/Animation/performance.md) showed a close visual match with relatively low CPU and memory use on one phone. That makes shared Canvas components a good first investment.
+
+Revisit [Rive](../Investigation/Ui_Assets/Animation/Rive/linker_Rive.md) if a real illustration needs rigging, deformation, coordinated states or a handoff across runtimes that costs more to maintain in Kotlin. Verify the required features, branding and resource use with that scene. Consider [Blender and Filament](../Investigation/Ui_Assets/Animation/blender_And_Filament.md) when changing a 3D viewpoint or lighting is part of the experience. The [engineering comparison](../Investigation/Ui_Assets/Animation/animation_Options.md) describes the trade-offs and limits of the evidence.
 
 ## Why, in a few lines
 

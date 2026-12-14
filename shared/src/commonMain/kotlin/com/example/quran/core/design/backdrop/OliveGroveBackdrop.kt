@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -26,23 +25,24 @@ fun OliveGroveBackdrop(animate: Boolean, modifier: Modifier = Modifier) {
     val seconds = rememberSceneSeconds(animate)
     val colors = QuranTheme.colors
     val leafShape = remember { unitLeaf() }
+    val branches = remember { OLIVE_BRANCHES.sortedBy { it.depth }.associateWith { it.stem() } }
     Canvas(modifier = modifier.fillMaxSize()) {
         // The time is read here, in drawing code, so a new frame redraws without recomposing anything.
-        drawGrove(OLIVE_BRANCHES, leafShape, seconds.floatValue, colors)
+        drawGrove(branches, leafShape, seconds.floatValue, colors)
     }
 }
 
-private fun DrawScope.drawGrove(branches: List<OliveBranch>, leafShape: Path, seconds: Float, colors: QuranColors) {
+private fun DrawScope.drawGrove(branches: Map<OliveBranch, Path>, leafShape: Path, seconds: Float, colors: QuranColors) {
     // Far branches first, so near ones are drawn over them.
-    for (branch in branches.sortedBy { it.depth }) {
-        val reach = branch.length * maxOf(size.width, size.height)
+    for ((branch, stem) in branches) {
+        val reach = branch.length * minOf(size.maxDimension, size.minDimension * 1.56f)
         val strength = BASE_STRENGTH + (1f - BASE_STRENGTH) * branch.depth
         withTransform({
             translate(branch.anchorX * size.width, branch.anchorY * size.height)
             rotate(radiansToDegrees(swayAt(branch, seconds)), pivot = Offset.Zero)
             scale(reach, reach, pivot = Offset.Zero)
         }) {
-            drawStem(branch, colors.text.copy(alpha = STEM_ALPHA * strength), reach)
+            drawPath(stem, colors.text, alpha = STEM_ALPHA * strength, style = Stroke(STEM_WIDTH.toPx() / reach, cap = StrokeCap.Round))
             drawLeaves(branch, leafShape, seconds, colors, strength)
         }
     }
@@ -50,11 +50,8 @@ private fun DrawScope.drawGrove(branches: List<OliveBranch>, leafShape: Path, se
 
 // The stem is a line through the spine points. The scale of the transform is the branch length, so the stroke
 // width is divided by it to stay a fixed number of dp.
-private fun DrawScope.drawStem(branch: OliveBranch, color: Color, reach: Float) {
-    val path = Path().apply {
-        branch.spine.forEachIndexed { index, point -> if (index == 0) moveTo(point.x, point.y) else lineTo(point.x, point.y) }
-    }
-    drawPath(path, color, style = Stroke(width = STEM_WIDTH.toPx() / reach, cap = StrokeCap.Round))
+private fun OliveBranch.stem(): Path = Path().apply {
+    spine.forEachIndexed { index, point -> if (index == 0) moveTo(point.x, point.y) else lineTo(point.x, point.y) }
 }
 
 private fun DrawScope.drawLeaves(branch: OliveBranch, leafShape: Path, seconds: Float, colors: QuranColors, strength: Float) {
@@ -68,6 +65,9 @@ private fun DrawScope.drawLeaves(branch: OliveBranch, leafShape: Path, seconds: 
             scale(LEAF_LENGTH * leaf.size, LEAF_LENGTH * leaf.size, pivot = Offset.Zero)
         }) {
             drawPath(leafShape, color)
+            if (branch.depth > .65f) {
+                drawLine(colors.background, Offset(.03f, 0f), Offset(.8f, -.024f), .028f, alpha = .60f)
+            }
         }
     }
 }
@@ -75,7 +75,7 @@ private fun DrawScope.drawLeaves(branch: OliveBranch, leafShape: Path, seconds: 
 // A leaf of length 1 pointing along the x axis: a slim lens, pointed at both ends, like an olive leaf.
 private fun unitLeaf(): Path = Path().apply {
     moveTo(0f, 0f)
-    quadraticTo(0.5f, -LEAF_HALF_WIDTH * 2, 1f, 0f)
+    cubicTo(.26f, -.14f, .52f, -.21f, 1f, 0f)
     quadraticTo(0.5f, LEAF_HALF_WIDTH * 2, 0f, 0f)
     close()
 }
@@ -84,7 +84,7 @@ private val STEM_WIDTH = 2.dp
 private const val STEM_ALPHA = 0.55f
 private const val LEAF_ALPHA = 0.80f
 private const val BASE_STRENGTH = 0.45f
-private const val LEAF_LENGTH = 0.085f
-private const val LEAF_HALF_WIDTH = 0.11f
+private const val LEAF_LENGTH = 0.118f
+private const val LEAF_HALF_WIDTH = 0.105f
 
 private fun radiansToDegrees(radians: Float): Float = radians * 180f / kotlin.math.PI.toFloat()

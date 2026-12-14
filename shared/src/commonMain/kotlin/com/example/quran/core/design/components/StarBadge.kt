@@ -19,7 +19,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
@@ -75,7 +74,7 @@ fun StarBadge(
  * An eight-pointed star as one outline: sixteen points alternating between the outer and the inner radius.
  * The inner radius at 0.74 of the outer one gives the plump, calm star of Islamic ornament, not a sharp one.
  */
-fun DrawScope.eightPointedStar(center: Offset, outerRadius: Float): Path {
+fun eightPointedStar(center: Offset, outerRadius: Float): Path {
     val innerRadius = outerRadius * INNER_RADIUS_RATIO
     val path = Path()
     for (point in 0 until STAR_VERTICES) {

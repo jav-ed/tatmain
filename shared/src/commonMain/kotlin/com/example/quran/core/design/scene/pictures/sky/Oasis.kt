@@ -5,14 +5,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.FloatState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.runtime.remember
+import com.example.quran.core.design.motion.canvas.LakeSurface
+import com.example.quran.core.design.motion.canvas.drawRipple
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import com.example.quran.core.design.backdrop.windAt
 import com.example.quran.core.design.scene.light.BodyPath
@@ -25,7 +26,6 @@ import com.example.quran.core.design.scene.pictures.skyGround
 import com.example.quran.core.design.scene.time.Body
 import com.example.quran.core.design.scene.time.SkyTone
 import com.example.quran.core.design.scene.time.mixed
-import kotlin.math.sin
 
 /** The horizon of the oasis as a share of the height: the sky blends from the top to here, the far bank lies on it and the pond fills the screen under it. */
 internal const val OASIS_HORIZON = 0.56f
@@ -67,6 +67,7 @@ private fun palmColor(tone: SkyTone): Color = mixed(tone.nearLand, Color.Black, 
  */
 @Composable
 internal fun OasisLand(tone: SkyTone, body: Body?, time: FloatState, swaying: Boolean, modifier: Modifier = Modifier) {
+    val glints = remember { LakeSurface(3127L) }
     Canvas(modifier.fillMaxSize()) {
         val seconds = time.floatValue
         // A unit of the sheet the picture was drawn on: sizes follow the width of the screen, where things stand follows its height.
@@ -80,7 +81,10 @@ internal fun OasisLand(tone: SkyTone, body: Body?, time: FloatState, swaying: Bo
         val pond = Brush.verticalGradient(listOf(waterAt(tone, OASIS_HORIZON), waterAt(tone, 1f)), startY = horizon, endY = size.height)
         drawRect(pond, Offset(0f, horizon), Size(size.width, size.height - horizon))
         withTransform({ translate(0f, horizon + unit); scale(unit, -unit, Offset.Zero) }) { drawPath(palms, silhouette.copy(alpha = REFLECTION_ALPHA)) }
-        if (body != null) drawGlitter(body, tone, horizon, unit, seconds)
+        val reflected = body?.colorIn(tone)?.copy(alpha = body.opacity * .86f) ?: Color.Transparent
+        glints.draw(this, horizon, size.width * (body?.let { bodyX(it.arc.share) } ?: 0f), seconds,
+            reflected, tone.horizon.copy(alpha = .32f))
+        drawLine(tone.horizon.copy(alpha = .48f), Offset(0f, horizon), Offset(size.width, horizon), unit * .55f)
         if (seconds > 0f) drawRing(tone, horizon, unit, seconds)
     }
 }
@@ -95,33 +99,14 @@ private fun DrawScope.farBank(horizon: Float, across: Float, down: Float): Path 
     close()
 }
 
-// The light of the sun or the moon on the water: a column of short bars under it that narrow and fade with the depth, wider the lower the body stands. Stood still it is one fixed ripple of
-// the bars (second 0); while the picture moves the bars shimmer and sway.
-private fun DrawScope.drawGlitter(body: Body, tone: SkyTone, horizon: Float, unit: Float, seconds: Float) {
-    val color = body.colorIn(tone)
-    val height = body.arc.height
-    val middle = size.width * bodyX(body.arc.share)
-    val down = size.height / SHEET_HEIGHT
-    for (row in 0 until GLITTER_ROWS) {
-        val width = (16f + 10f * (1f - height)) * (1f - row / 28f) * (0.72f + 0.28f * sin(row * 1.35f + seconds * 3.23f)) * unit
-        val shift = 2.6f * sin(row * 0.8f + seconds * 1.92f) * (row / 24f) * unit
-        val alpha = (0.62f * (1f - row / 26f) * body.opacity).coerceIn(0f, 1f)
-        drawRoundRect(color.copy(alpha = alpha), Offset(middle + shift - width / 2f, horizon + (3f + row * 4.4f) * down), Size(width, 1.7f * unit), CornerRadius(0.85f * unit))
-    }
-}
-
 // A ring on the water that spreads from a place of the pond and fades, once in nine seconds.
 private fun DrawScope.drawRing(tone: SkyTone, horizon: Float, unit: Float, seconds: Float) {
     val phase = (seconds % RING_SECONDS) / RING_SECONDS
     val center = Offset(52f * unit, horizon + 0.5f * (size.height - horizon))
-    withTransform({ scale(1f, RING_FLATTEN, center) }) {
-        drawCircle(mixed(tone.horizon, Color.White, 0.4f).copy(alpha = 0.4f * (1f - phase)), phase * 34f * unit, center, style = Stroke(0.9f * unit))
-    }
+    drawRipple(center, phase, 34f * unit, mixed(tone.horizon, Color.White, .4f).copy(alpha = .54f), rings = 2)
 }
 
-private const val GLITTER_ROWS = 24
 private const val SILHOUETTE_DARKEN = 0.3f
 private const val REFLECTION_ALPHA = 0.3f
 private const val PALM_LEAN_DEGREES = 1.6f
 private const val RING_SECONDS = 9f
-private const val RING_FLATTEN = 7f / 34f

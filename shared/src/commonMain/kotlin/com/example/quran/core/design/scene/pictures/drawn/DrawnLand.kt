@@ -43,8 +43,13 @@ internal fun DrawnLand(place: OurDrawing, horizon: Float, tone: SkyTone, modifie
         withTransform({ translate(0f, size.height * horizon); scale(unit, unit, Offset.Zero) }) {
             drawing.layers.forEachIndexed { index, layer ->
                 val color = layerColor(tone, layer.tone)
-                drawPath(shapes.grounds[index], color)
-                drawPath(shapes.solid[index], color)
+                // A little light catches the roofs and the underside of an arch. Fade to the exact
+                // ground color below the village, where the prayer line is measured.
+                val distance = (1f - layer.tone).coerceIn(0f, 1f)
+                val rim = mixed(color, tone.horizon, .07f + .18f * distance)
+                val wall = Brush.verticalGradient(listOf(rim, color), -24f, 44f)
+                drawPath(shapes.grounds[index], wall)
+                drawPath(shapes.solid[index], wall)
                 if (day > 0f) {
                     drawPath(shapes.shadows[index], Color.Black.copy(alpha = SHADOW_ALPHA * day))
                     drawPath(shapes.edges[index], Color.White.copy(alpha = EDGE_ALPHA * day))
@@ -64,7 +69,13 @@ private fun DrawScope.drawWindows(layer: DrawingLayer, lit: Float) {
         if (order < lit) {
             val center = Offset(x + w / 2, y + h / 2)
             drawCircle(Brush.radialGradient(listOf(WINDOW_GLOW.copy(alpha = GLOW_ALPHA), WINDOW_GLOW.copy(alpha = 0f)), center, w * GLOW_REACH), w * GLOW_REACH, center)
-            drawRoundRect(WINDOW_LIT, Offset(x, y), Size(w, h), CornerRadius(w * WINDOW_ROUND))
+            val lamp = mixed(WINDOW_LIT, LAMP, order)
+            drawRoundRect(lamp, Offset(x, y), Size(w, h), CornerRadius(w * WINDOW_ROUND))
+            if (w >= 2.5f) {
+                drawLine(LAMP, Offset(x, y + h), Offset(x + w, y + h), .48f, alpha = .78f)
+                drawRect(Brush.verticalGradient(listOf(lamp.copy(alpha = .17f), lamp.copy(alpha = 0f)), y + h, y + h * 2f),
+                    Offset(x, y + h), Size(w, h))
+            }
         } else {
             drawRoundRect(Color.Black.copy(alpha = WINDOW_DARK_ALPHA), Offset(x, y), Size(w, h), CornerRadius(w * WINDOW_ROUND))
         }
@@ -74,14 +85,20 @@ private fun DrawScope.drawWindows(layer: DrawingLayer, lit: Float) {
 // The sea: the sky's color a little sunk toward the near land; under each lit window and lamp a few short strokes of its light, fainter the further down, and by day pale glints.
 private fun DrawScope.drawWater(shapes: DrawnShapes, tone: SkyTone, lit: Float, day: Float) {
     val water = shapes.water ?: return
-    drawRect(mixed(mixed(tone.top, tone.horizon, SEA_SKY), tone.nearLand, SEA_LAND), Offset(-WATER_MARGIN, water.y), Size(shapes.width + 2 * WATER_MARGIN, GROUND_FOOT - water.y))
+    val sea = mixed(mixed(tone.top, tone.horizon, SEA_SKY), tone.nearLand, SEA_LAND)
+    val wash = Brush.verticalGradient(listOf(mixed(sea, tone.horizon, .34f), sea, mixed(sea, tone.nearLand, .55f)), water.y, water.y + 55f)
+    drawRect(wash, Offset(-WATER_MARGIN, water.y), Size(shapes.width + 2 * WATER_MARGIN, GROUND_FOOT - water.y))
     water.windows.forEach { (x, w, order) ->
         if (order < lit) repeat(REFLECTION_STROKES) { k -> drawRect(WINDOW_LIT.copy(alpha = REFLECTION_ALPHA * (1f - k / REFLECTION_STROKES.toFloat())), Offset(x - k * 0.15f, water.y + 1f + k * REFLECTION_STEP), Size(w * (1.2f - 0.25f * k), REFLECTION_HEIGHT)) }
     }
     if (day < 1f) water.lamps.forEach { x ->
         repeat(LAMP_STROKES) { k -> drawRect(LAMP.copy(alpha = (1f - day) * REFLECTION_ALPHA * (1f - k / LAMP_STROKES.toFloat())), Offset(x - 1.8f, water.y + 1f + k * REFLECTION_STEP), Size(3.6f, REFLECTION_HEIGHT)) }
     }
-    if (day > 0f) water.glints.forEach { (x, y, w) -> drawRect(Color.White.copy(alpha = GLINT_ALPHA * day), Offset(x, y), Size(w, REFLECTION_HEIGHT)) }
+    water.glints.forEach { (x, y, w) ->
+        val depth = (y - water.y) / 44f
+        drawRect(tone.body.copy(alpha = (.16f + .84f * day) * GLINT_ALPHA * (1f - .62f * depth)),
+            Offset(x, y), Size(w * (.52f + depth), REFLECTION_HEIGHT * (.46f + depth)))
+    }
 }
 
 // A lamp: a small warm core in a soft halo, as strong as [strength].

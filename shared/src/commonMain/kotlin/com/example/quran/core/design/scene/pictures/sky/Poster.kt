@@ -35,6 +35,8 @@ internal fun PosterLand(tone: SkyTone, modifier: Modifier = Modifier) {
     Canvas(modifier.fillMaxSize()) {
         onSheet(POSTER_HORIZON, 280f) {
             ellipse(tone.farLand, Offset(90f, 351f), 171f, 85.8f)
+            // A thin cut edge separates the two overlapping paper shapes.
+            ellipse(tone.horizon, Offset(144f, 390f), 162f, 79.4f)
             ellipse(tone.nearLand, Offset(144f, 390f), 162f, 78f)
         }
     }

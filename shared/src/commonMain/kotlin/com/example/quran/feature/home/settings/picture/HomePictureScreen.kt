@@ -17,6 +17,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
+import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.scene.stillwater.LandscapePalette
+import com.example.quran.core.design.scene.stillwater.LandscapeScreen
+import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.calendar.DateLines
 import com.example.quran.core.design.components.controls.IconSymbolButton
 import com.example.quran.core.design.icons.LucideIcons
@@ -47,6 +56,7 @@ import com.example.quran.core.scene.picturesWith
 @Composable
 fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerLine: PrayerLineText, use24Hours: Boolean, downloads: DownloadCenter?, onBack: () -> Unit) {
     val settings = control.settings
+    var exploring by rememberSaveable { mutableStateOf(false) }
     val drawn = LocalDrawings.current.keys
     // The minute of the wall clock of the place that is tried, or null for the hour it is now.
     var tried by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -60,22 +70,39 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
     check(tab in tabs) { "The sheet is on the tab $tab, but ${settings.picture} with the light ${settings.light} offers only $tabs" }
     // How far the lines of the home stand above the foot: the head of the sheet, once it is measured (until then the height of the head at the normal text size).
     var lift by remember { mutableStateOf(PEEK_BEFORE_MEASURED) }
-    BoxWithConstraints(Modifier.fillMaxSize().semantics { paneTitle = "Starting picture" }) {
-        // A window too short to show the sheet and the picture together (a phone on its side) opens with the sheet put down. The face puts its lines where the date leaves them room, and the head
-        // floats over the foot ([HomeFace]).
-        val short = maxHeight < COMPACT_HEIGHT
-        var expanded by rememberSaveable { mutableStateOf(!short) }
-        HomeFace(settings, shownSky, day, prayerLine, restingMarks(), atOnce = true, barLift = lift) { look ->
-            // The sky is behind the system bars here as on the home, so their icons follow the sky.
-            look.barsDark?.let { SystemBarsFor(it) }
-            // A tap on the picture puts the sheet down or brings it up. It sits under the button, and has no node for a screen reader, which has the grip of the sheet for the same thing.
-            Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { expanded = !expanded } })
-            IconSymbolButton(LucideIcons.ChevronLeft, "Back", onBack, Modifier.align(Alignment.TopStart).padding(Spacing.xs), tint = look.ink)
+    val holder = rememberSaveableStateHolder()
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = exploring,
+        onBackCompleted = { exploring = false })
+    if (exploring) {
+        val colors = QuranTheme.colors
+        SystemBarsFor(colors.isDark)
+        LandscapeScreen(LandscapePalette(colors.background, colors.text, colors.accent, colors.onAccent), "Done") {
+            exploring = false
         }
-        ChoicesSheet(tabs.map { it.label }, tabs.indexOf(tab), onSelect = { tabName = tabs[it].name }, expanded, { expanded = it }, onPeekHeight = { lift = it }, short = short) { index ->
-            TabBody(tabs[index], settings, shownSky, control.change, HourTry(today, tried, use24Hours) { tried = it }, pictures = picturesWith(drawn))
-            // Under the cards, so the pictures stay the first thing of the tab.
-            if (tabs[index] == PictureTab.Picture) DrawingOffers(downloads, drawn)
+        return
+    }
+    // Preserve the sheet and its scroll positions without rendering another window under the lake.
+    holder.SaveableStateProvider("pictureChoices") {
+        BoxWithConstraints(Modifier.fillMaxSize().semantics { paneTitle = "Starting picture" }) {
+            // A window too short to show the sheet and the picture together (a phone on its side) opens with the sheet put down. The face puts its lines where the date leaves them room, and the head
+            // floats over the foot ([HomeFace]).
+            val short = maxHeight < COMPACT_HEIGHT
+            var expanded by rememberSaveable { mutableStateOf(!short) }
+            HomeFace(settings, shownSky, day, prayerLine, restingMarks(), atOnce = true, barLift = lift) { look ->
+                // The sky is behind the system bars here as on the home, so their icons follow the sky.
+                look.barsDark?.let { SystemBarsFor(it) }
+                // A tap on the picture puts the sheet down or brings it up. It sits under the button, and has no node for a screen reader, which has the grip of the sheet for the same thing.
+                Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { expanded = !expanded } })
+                IconSymbolButton(LucideIcons.ChevronLeft, "Back", onBack, Modifier.align(Alignment.TopStart).padding(Spacing.xs), tint = look.ink)
+            }
+            ChoicesSheet(tabs.map { it.label }, tabs.indexOf(tab), onSelect = { tabName = tabs[it].name }, expanded, { expanded = it }, onPeekHeight = { lift = it }, short = short) { index ->
+                if (settings.picture == ScenePicture.Stillwater && (tabs[index] == PictureTab.Picture || tabs[index] == PictureTab.Looks)) {
+                    TextButton("Explore Stillwater", onClick = { exploring = true })
+                }
+                TabBody(tabs[index], settings, shownSky, control.change, HourTry(today, tried, use24Hours) { tried = it }, pictures = picturesWith(drawn))
+                // Under the cards, so the pictures stay the first thing of the tab.
+                if (tabs[index] == PictureTab.Picture) DrawingOffers(downloads, drawn)
+            }
         }
     }
 }

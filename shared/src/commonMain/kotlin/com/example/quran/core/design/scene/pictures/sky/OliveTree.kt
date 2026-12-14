@@ -6,9 +6,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.FloatState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import com.example.quran.core.design.motion.canvas.breeze
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -61,6 +61,8 @@ private val HEAPS = listOf(
     floatArrayOf(60f, 194f, 34f, 19f), floatArrayOf(96f, 178f, 40f, 23f), floatArrayOf(136f, 196f, 34f, 19f), floatArrayOf(80f, 204f, 36f, 17f), floatArrayOf(118f, 208f, 36f, 17f),
 )
 
+private val crown = HEAPS.mapIndexed { i, h -> Canopy(109L + i, h[0], h[1], h[2], h[3]) }
+
 // A leaf: where it lies, how it is turned (degrees) and whether it is a light one.
 private class OliveLeaf(val x: Float, val y: Float, val turn: Float, val light: Boolean)
 
@@ -89,9 +91,9 @@ internal fun OliveTreeLand(tone: SkyTone, time: FloatState, swaying: Boolean, mo
 }
 
 private fun DrawScope.drawOliveTree(tone: SkyTone, bottom: Float, lean: Float, seconds: Float, swaying: Boolean) {
-    drawPath(hill(bottom, 292f, Offset(60f, 276f), Offset(120f, 284f), rightY = 276f), tone.shade(HILL))
-    drawPath(hill(bottom, 334f, Offset(80f, 318f), Offset(180f, 332f)), tone.shade(NEAR_HILL))
-    ellipse(Color(20, 20, 10).copy(alpha = 0.2f), Offset(100f, 290f), 44f, 5f)
+    hillside(hill(bottom, 292f, Offset(60f, 276f), Offset(120f, 284f), rightY = 276f), tone.shade(HILL), tone)
+    hillside(hill(bottom, 334f, Offset(80f, 318f), Offset(180f, 332f)), tone.shade(NEAR_HILL), tone)
+    rootShadow(100f, 290f, 53f, Color(20, 20, 10))
     val trunk = tone.shade(TRUNK)
     val dark = tone.shade(TRUNK_DARK)
     drawPath(Path().apply {
@@ -100,19 +102,35 @@ private fun DrawScope.drawOliveTree(tone: SkyTone, bottom: Float, lean: Float, s
     }, trunk)
     drawPath(Path().apply { moveTo(92f, 292f); cubicTo(90f, 272f, 98f, 258f, 96f, 240f); cubicTo(95f, 232f, 99f, 224f, 102f, 220f) }, dark, style = Stroke(2.4f, cap = StrokeCap.Round))
     ellipse(dark, Offset(97f, 258f), 3f, 8f)
+    val bark = Path().apply {
+        moveTo(80f, 291f)
+        cubicTo(104f, 280f, 75f, 268f, 103f, 235f)
+        moveTo(115f, 292f)
+        cubicTo(104f, 288f, 99f, 266f, 104f, 250f)
+    }
+    drawPath(bark, tone.horizon, .33f, style = Stroke(1.3f, cap = StrokeCap.Round))
     // The branches and the crown lean together about the top of the trunk.
     withTransform({ rotate(lean * LEAN_DEGREES, Offset(100f, 214f)) }) {
         listOf(Triple(Offset(94f, 226f), Offset(52f, 202f), 5f), Triple(Offset(102f, 220f), Offset(150f, 196f), 5f), Triple(Offset(99f, 214f), Offset(96f, 188f), 4f)).forEach { (from, to, width) ->
             drawLine(trunk, from, to, width, StrokeCap.Round)
         }
-        HEAPS.forEach { ellipse(tone.shade(CROWN_DARK), Offset(it[0], it[1]), it[2], it[3]) }
-        HEAPS.forEach { ellipse(tone.shade(CROWN_LIGHT), Offset(it[0] - 3f, it[1] - 4f), it[2] * 0.82f, it[3] * 0.7f) }
+        crown.forEachIndexed { index, branch ->
+            val tint = if (index == 1 || index == 3) CROWN_LIGHT else CROWN_DARK
+            branch.paint(this, tone, tone.shade(tint), seconds, swaying)
+        }
         val light = tone.shade(LEAF_LIGHT).copy(alpha = LEAF_ALPHA)
         val deep = tone.shade(LEAF_DARK).copy(alpha = LEAF_ALPHA)
+        val blade = Path().apply {
+            moveTo(-5f, 0f)
+            quadraticTo(-1f, -2.6f, 5f, 0f)
+            quadraticTo(-1f, 2.2f, -5f, 0f)
+            close()
+        }
         LEAVES.forEachIndexed { index, leaf ->
-            val flutter = if (swaying) FLUTTER_UNITS * sin(seconds * 2.3f + index * 0.7f) else 0f
-            withTransform({ translate(leaf.x + flutter, leaf.y); rotate(leaf.turn, Offset.Zero) }) {
-                drawOval(if (leaf.light) light else deep, Offset(-4.6f, -1.2f), Size(9.2f, 2.4f))
+            val flutter = if (swaying) FLUTTER_UNITS * breeze(seconds, leaf.x / 180f, index * .7f) else 0f
+            withTransform({ translate(leaf.x + flutter, leaf.y); rotate(leaf.turn + flutter * 9f, Offset.Zero) }) {
+                drawPath(blade, if (leaf.light) light else deep)
+                if (leaf.light && index % 4 == 0) drawLine(tone.horizon, Offset(-3.6f, 0f), Offset(2.4f, -.3f), .38f, alpha = .55f)
             }
         }
     }

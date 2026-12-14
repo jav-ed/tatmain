@@ -3,6 +3,9 @@ package com.example.quran.core.design.scene.time
 import androidx.compose.ui.graphics.Color
 import com.example.quran.core.design.theme.contrastRatio
 import com.example.quran.core.scene.ScenePicture
+import com.example.quran.core.scene.FINISHED_LOOKS
+import com.example.quran.core.scene.SceneMovement
+import com.example.quran.core.design.scene.shownSky
 import com.example.quran.core.design.scene.pictures.sky.DUNES_HORIZON
 import com.example.quran.core.design.scene.pictures.ground
 import com.example.quran.core.design.scene.pictures.skyScene
@@ -63,6 +66,31 @@ class SceneInkTest {
     fun theFootOfADateThatEndsLowerIsReadableAtEveryMinute() {
         for (picture in drawnPictures) {
             for (minute in 0 until 1440) checkPicture("a date ending at 0.47, minute $minute", picture, momentAt(SAMPLE_DAY, minute).tone, wordsBottom = 0.47f)
+        }
+    }
+
+    @Test
+    fun stillwaterDateAndPlayerStayReadableUnderTheLakePalette() {
+        val lake = FINISHED_LOOKS.single { it.scene.picture == ScenePicture.Stillwater }.scene
+        val ground = lake.picture.ground()
+        val horizon = lake.picture.skyScene().horizon
+        val shares = listOf(.10f, .08f, .06f, .035f).map { horizon - it }
+        for (movement in listOf(SceneMovement.Breeze, SceneMovement.Rain, SceneMovement.Snow)) {
+            val scene = lake.copy(movement = movement)
+            for (minute in 0 until 1440) {
+                val tone = shownSky(scene, momentAt(SAMPLE_DAY, minute)).tone
+                checkPicture("lake $movement, minute $minute", lake.picture, tone, wordsBottom = .47f)
+                if (movement != SceneMovement.Breeze) continue
+                val subject = ground.subjectIn(tone)
+                val ink = SceneInk.chooseOver({ ground.behind(tone, it) }, shares, subject)
+                for (share in shares) {
+                    for (color in listOfNotNull(ground.behind(tone, share), subject?.color)) {
+                        val behind = mixed(color, ink.veil, ink.topVeil)
+                        val ratio = contrastRatio(mixed(behind, ink.ink, .9f), behind)
+                        assertTrue(ratio >= 4.5, "Lake player contrast $ratio at minute $minute and height $share")
+                    }
+                }
+            }
         }
     }
 

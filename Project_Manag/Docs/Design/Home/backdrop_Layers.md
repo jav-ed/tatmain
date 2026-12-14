@@ -1,6 +1,6 @@
 # Home backdrop: pictures, light and movement as layers (owner, 2026-11-02)
 
-**Status (2026-11-04):** all eight blocks are built and were looked at in the headless window; none has been seen on the phone yet. The owner chose the drawn scenes over the six photographs (2026-11-02), wants the picture, the light that follows the hour and the movement chosen apart, approved the selection below and the way of building it (part 6), and asked on 2026-11-04 for everything that had been left open to be finished. A choice marked "agent" was made after weighing the options and the owner may overrule it.
+**Current design, 2026-12-14.** The layers also draw [Stillwater](background_Upgrades.md) and the four downloadable places. The owner chose the drawn scenes over the six photographs (2026-11-02), wants the picture, the light that follows the hour and the movement chosen apart, approved the selection below and the way of building it (part 6), and asked on 2026-11-04 for everything that had been left open to be finished. A choice marked "agent" was made after weighing the options and the owner may overrule it.
 
 The home used to hold one fixed sun for each prayer period, five fixed skies that changed in one cross-fade at each prayer and a photographic desert of six AI-made images ([Options drawn](options_Drawn.md)). The owner asked for a sun that follows the hour, for pictures other than dunes, and for weather that has nothing to do with the hour (falling leaves, rain, snow). The widgets of that selection were drawn first and judged by looking, as the home always is.
 
@@ -8,15 +8,19 @@ The home used to hold one fixed sun for each prayer period, five fixed skies tha
 
 | Layer | Choices | Follows the hour |
 | --- | --- | --- |
-| Picture | Dunes (the default), Oasis, Tree, Olive tree, Plant, Poster, Sundial, Lattice light | no |
+| Picture | Dunes (the default), Stillwater, Oasis, Tree, Olive tree, Plant, Town, Valley, By the sea, Courtyard, Poster, Sundial, Lattice light, Moon of the month, Olive grove, Faint pattern, Quiet page | no |
 | Light | Fixed light, Sun and moon, Turning sky, Light only | yes |
 | Where the sun and moon sit | Behind the picture, In front of it | no |
 | Movement | None, Clouds, Falling leaves, Rain, Snow, Fireflies, Breeze, and Moving or Still | no |
-| Looks | Eight finished looks that set the four choices above at once (the first is the starting choice) | no |
+| Looks | Nine finished looks that set the four choices above at once (the first is the starting choice) | no |
 
 A picture offers only what it can draw, so no row of the page does nothing: Turning sky and Light only need a sky (the Sundial and the Lattice light have none), the place of the sun is offered for the pictures that have a sky and a light that has a sun, Clouds need a sky and Breeze needs something that sways (the palms, the Tree, the Olive tree, the Plant). Choosing a picture keeps the light and the movement it can show and drops the rest (`HomeSettings.withPicture`), and a saved block that asks a picture for what it cannot draw stops the load with the names.
 
 The three pictures that sit on the paper of the theme (Olive grove, Faint pattern, Quiet page) and Moon of the month stay as they are, outside the layers (agent): light and movement belong to the drawn pictures. The Sundial and the Lattice light are whole pictures with no sky of their own: the Sundial is a stone floor seen from above whose shadow turns with the hour, with a dotted line for the way of its tip and a ring at Dhuhr and one at Asr; the Lattice light is a wall with the soft patch of light that comes through a screen of overlapping circles. Dropped: Contours, Day ring, and the photographs. The Poster stays (agent): it is the one flat, graphic picture (a banded sky, flat hills, a flat round sun) where all the others are soft, and it carries rain, snow and leaves as well as they do; if the owner drops it, it is one picture file, the flat body style and the banded sky.
+
+## Stillwater and ink
+
+**2026-12-14.** The sky and the ink finder share a middle color stop. Stillwater uses its own light at that stop, with the same solar path inputs as the other pictures. Text over dark trees and a pale sky may need more than half shade at dawn. The finder tries the lightest veil that works, up to 68%. [Contrast tests](../../../../shared/src/commonTest/kotlin/com/example/quran/core/design/scene/time/SceneInkTest.kt) cover large dates, weather and the player band. The [background guide](background_Upgrades.md) separates ambient rendering from the gesture preview.
 
 ## Rules the layers keep
 

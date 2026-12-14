@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.backdrop.OliveGroveBackdrop
@@ -52,10 +53,11 @@ private fun ThemeVeil() {
 internal fun QuietLook(modifier: Modifier = Modifier) {
     val gold = QuranTheme.colors.ornament
     Canvas(modifier.fillMaxSize()) {
-        val stroke = Stroke(width = 1.dp.toPx())
-        val radius = size.width * 0.62f
-        drawArc(gold.copy(alpha = 0.34f), 200f, 140f, useCenter = false, topLeft = Offset(size.width * 0.5f - radius, size.height * 0.30f - radius), size = Size(radius * 2, radius * 2), style = stroke)
-        val inner = size.width * 0.46f
-        drawArc(gold.copy(alpha = 0.2f), 205f, 130f, useCenter = false, topLeft = Offset(size.width * 0.5f - inner, size.height * 0.30f - inner), size = Size(inner * 2, inner * 2), style = stroke)
+        val stroke = Stroke(width = minOf(1.dp.toPx(), size.width * .004f), cap = StrokeCap.Round)
+        val radius = minOf(size.width * .62f, size.height * .28f)
+        val fade = Brush.horizontalGradient(listOf(gold.copy(alpha = .04f), gold.copy(alpha = .36f), gold.copy(alpha = .04f)))
+        drawArc(fade, 200f, 140f, useCenter = false, topLeft = Offset(size.width * 0.5f - radius, size.height * 0.30f - radius), size = Size(radius * 2, radius * 2), style = stroke)
+        val inner = radius * .74f
+        drawArc(fade, alpha = .60f, startAngle = 205f, sweepAngle = 130f, useCenter = false, topLeft = Offset(size.width * 0.5f - inner, size.height * 0.30f - inner), size = Size(inner * 2, inner * 2), style = stroke)
     }
 }

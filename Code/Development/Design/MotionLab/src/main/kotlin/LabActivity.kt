@@ -4,6 +4,10 @@ import android.animation.ValueAnimator
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.BackHandler
+import com.example.quran.core.design.motion.LocalSystemReducesMotion
+import com.example.quran.core.design.scene.stillwater.LandscapeScreen
+import com.example.quran.core.design.scene.stillwater.LandscapePalette
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.*
@@ -14,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,32 +38,59 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class LabActivity : ComponentActivity() {
+    private var reduceMotion by mutableStateOf(false)
+
+    override fun onResume() {
+        super.onResume()
+        reduceMotion = !ValueAnimator.areAnimatorsEnabled()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val solo = intent.getStringExtra("solo")
-        if (solo == null || solo == "Rive" || solo == "RiveModern") Rive.init(applicationContext)
-        if (solo == null || solo == "Filament") Utils.init()
         setContent {
-            val art by produceState<Artwork?>(null) {
-                value = withContext(Dispatchers.Default) { loadArtwork(applicationContext) }
-            }
+            var comparing by rememberSaveable { mutableStateOf(solo == "Compare") }
             val dark = isSystemInDarkTheme()
-            CompositionLocalProvider(Colors provides if (dark) night else day) {
-                Box(Modifier.fillMaxSize().background(Colors.current.paper).safeDrawingPadding(),
-                    contentAlignment = Alignment.Center) {
-                    val ready = art
-                    if (ready == null) Label("Preparing the scenes…", 16)
-                    else if (solo == "RiveModern") RivePlayback(ready.rive)
-                    else MotionLab(ready, solo)
+            val state = rememberSaveableStateHolder()
+            val reduced = reduceMotion
+            CompositionLocalProvider(Colors provides if (dark) night else day, LocalSystemReducesMotion provides reduced) {
+                if (!comparing && (solo == null || solo == "Compare")) {
+                    state.SaveableStateProvider("stillwater") {
+                        val colors = Colors.current
+                        LandscapeScreen(LandscapePalette(colors.landscapeBase, colors.ink, colors.accent, colors.paper), "Compare") {
+                            comparing = true
+                        }
+                    }
+                } else {
+                    BackHandler(enabled = comparing) { comparing = false }
+                    state.SaveableStateProvider("comparison") {
+                        Comparison(if (comparing) null else solo) { comparing = false }
+                    }
                 }
             }
         }
     }
+
+    @Composable
+    private fun Comparison(solo: String?, landscape: () -> Unit) {
+        val art by produceState<Artwork?>(null) {
+            if (solo == null || solo == "Rive" || solo == "RiveModern") Rive.init(applicationContext)
+            if (solo == null || solo == "Filament") Utils.init()
+            value = withContext(Dispatchers.Default) { loadArtwork(applicationContext) }
+        }
+        Box(Modifier.fillMaxSize().background(Colors.current.paper).safeDrawingPadding(),
+            contentAlignment = Alignment.Center) {
+            val ready = art
+            if (ready == null) Label("Preparing the scenes…", 16)
+            else if (solo == "RiveModern") RivePlayback(ready.rive)
+            else MotionLab(ready, solo, landscape)
+        }
+    }
 }
 
-internal data class Palette(val paper: Color, val ink: Color, val accent: Color)
-private val night = Palette(Color(0xFF101715), Color(0xFFF0EADB), Color(0xFFD8B673))
+internal data class Palette(val paper: Color, val ink: Color, val accent: Color, val landscapeBase: Color = paper)
+private val night = Palette(Color(0xFF101715), Color(0xFFF0EADB), Color(0xFFD8B673), Color(0xFF091822))
 private val day = Palette(Color(0xFFFBF7EE), Color(0xFF1F2420), Color(0xFF0E5C4A))
 internal val Colors = staticCompositionLocalOf { day }
 
@@ -72,7 +104,7 @@ internal fun Label(text: String, size: Int, color: Color = Colors.current.ink, t
 }
 
 @Composable
-private fun MotionLab(art: Artwork, solo: String?) {
+private fun MotionLab(art: Artwork, solo: String?, landscapeScreen: () -> Unit) {
     val time = rememberSaveable { mutableFloatStateOf(0f) }
     var running by rememberSaveable { mutableStateOf(ValueAnimator.areAnimatorsEnabled()) }
     var yaw by rememberSaveable { mutableFloatStateOf(0f) }
@@ -103,7 +135,8 @@ private fun MotionLab(art: Artwork, solo: String?) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween) {
             Label("Dawn", 30, title = true)
-            Label("Tatmain  /  Motion", 13, palette.accent)
+            Box(Modifier.heightIn(min=48.dp).clickable(role=Role.Button, onClick=landscapeScreen),
+                contentAlignment=Alignment.Center) { Label("Stillwater", 15, palette.accent) }
         }
         Box(landscape.semantics { contentDescription = "Sunrise over a lake in $selected" }) {
             Dawn(selected, art, time, Modifier.fillMaxSize())

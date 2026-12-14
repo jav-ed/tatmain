@@ -28,7 +28,7 @@ class SceneInk private constructor(
          */
         fun choose(skyAt: (Float) -> Color, ground: Color, wordsBottom: Float, subject: InkSubject? = null): SceneInk {
             val spots = spotsFor(wordsBottom)
-            val overSubject = subject.takeIf { wordsBottom > TOP_SPOTS.last().share }
+            val overSubject = subject?.takeIf { wordsBottom >= it.top }
             val best = listOf(DARK, LIGHT)
                 .map { option ->
                     val top = lightestVeil { topMargin(option, it, skyAt, spots, overSubject) }
@@ -83,7 +83,8 @@ private val LIGHT = Option(ink = Color(0xFFF7EFDC), veil = Color(0xFF080E1A))
 private const val LARGE_CONTRAST = 3.1
 private const val QUIET_SHARE = 0.9f
 private const val VEIL_STEP = 0.04f
-private const val VEIL_MAX = 0.52f
+// A pale dawn over dark firs can need more than half shade under a tall date or the player.
+private const val VEIL_MAX = 0.68f
 
 // The text of the home as the layout of a phone puts it (a status bar of 32 dp, the date from 108 dp below it with a figure of 96 sp, a screen of 852 dp), as shares of the height of the
 // screen: the button in the corner, the figure of the date (large) from its top to its foot, the month, and the quiet line with a second place under it for a larger text size.

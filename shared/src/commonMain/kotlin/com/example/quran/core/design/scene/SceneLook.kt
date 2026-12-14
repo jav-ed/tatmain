@@ -16,6 +16,7 @@ import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.Scene
 import com.example.quran.core.design.scene.pictures.PictureGround
 import com.example.quran.core.design.scene.pictures.ground
+import com.example.quran.core.design.scene.pictures.sky.lakeSky
 import com.example.quran.core.design.scene.time.SceneInk
 import com.example.quran.core.design.scene.time.SkyMoment
 import com.example.quran.core.design.scene.time.SkyTone
@@ -43,7 +44,8 @@ internal class SceneLook(val ink: Color, val inkQuiet: Color, val background: Co
 internal fun shownSky(scene: Scene, live: SkyMoment): SkyMoment {
     if (scene.picture == ScenePicture.Moon) return SkyMoment.Night
     val light = if (scene.light == SceneLight.Fixed) SkyMoment.Fixed else live
-    return if (scene.picture.followsLight) light.overcast(scene.movement.overcast) else light
+    val sky = if (scene.picture == ScenePicture.Stillwater) light.withTone(light.tone.lakeSky()) else light
+    return if (scene.picture.followsLight) sky.overcast(scene.movement.overcast) else sky
 }
 
 /**

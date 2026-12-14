@@ -29,7 +29,7 @@ def field(pattern, text):
 
 
 def sample(player, hz):
-    open_lab(serial, player)
+    open_lab(serial, None if player == "Stillwater" else player)
     time.sleep(2)
     pid = shell(f'pidof {PACKAGE}').strip()
     shell(f'dumpsys gfxinfo {PACKAGE} reset')
@@ -53,10 +53,16 @@ def sample(player, hz):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rive-only", action="store_true", help="Compare legacy seeking with autonomous Compose playback")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--landscape", action="store_true", help="Measure the default Stillwater sunset")
+    modes.add_argument("--rive-only", action="store_true", help="Compare legacy seeking with autonomous Compose playback")
     args = parser.parse_args()
-    players = ('Rive','RiveModern') if args.rive_only else ('Compose','Compottie','Rive','Filament')
-    name = 'rive_metrics' if args.rive_only else 'metrics'
+    if args.landscape:
+        players, name = ('Stillwater',), 'landscape_metrics'
+    elif args.rive_only:
+        players, name = ('Rive', 'RiveModern'), 'rive_metrics'
+    else:
+        players, name = ('Compose', 'Compottie', 'Rive', 'Filament'), 'metrics'
     foreground(serial)
     OUT.mkdir(exist_ok=True,parents=True)
     hz=int(shell('getconf CLK_TCK'))
@@ -70,7 +76,8 @@ def main():
         report['samples'].append(sample_result)
         print(sample_result,flush=True)
         (OUT/f'{name}.json').write_text(json.dumps(report,indent=2))
-    open_lab(serial)
+    if not args.landscape:
+        open_lab(serial, "Compare")
 
 
 if __name__ == '__main__':

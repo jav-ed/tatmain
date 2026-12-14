@@ -11,6 +11,7 @@ import com.example.quran.core.design.scene.pictures.sky.OLIVE_SCENE
 import com.example.quran.core.design.scene.pictures.sky.PLANT_SCENE
 import com.example.quran.core.design.scene.pictures.sky.POSTER_SCENE
 import com.example.quran.core.design.scene.pictures.sky.TREE_SCENE
+import com.example.quran.core.design.scene.pictures.sky.STILLWATER_SCENE
 import com.example.quran.core.design.scene.pictures.drawn.drawnScene
 import com.example.quran.core.design.scene.time.Body
 import com.example.quran.core.design.scene.time.SkyTone
@@ -35,6 +36,7 @@ internal class SkyScene(
 /** The scene of a picture that has a sky; the moon of the month is the dunes under the night. */
 internal fun ScenePicture.skyScene(): SkyScene = when (this) {
     ScenePicture.Dunes, ScenePicture.Moon -> DUNES_SCENE
+    ScenePicture.Stillwater -> STILLWATER_SCENE
     ScenePicture.Oasis -> OASIS_SCENE
     ScenePicture.Tree -> TREE_SCENE
     ScenePicture.OliveTree -> OLIVE_SCENE

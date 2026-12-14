@@ -20,9 +20,23 @@ class SkyTone(
     val lit: Float,
     /** How much of the stars shows: the night, less what a cloudy sky hides ([overcast]). */
     val stars: Float = night,
+    internal val cloudCover: Float = 0f,
+    private val middle: Color? = null,
 ) {
+    // A band of rose at twilight, blue haze by day. The ink finder samples the same stops as the canvas.
+    internal val haze: Color by lazy {
+        if (middle != null) return@lazy middle
+        val warmth = ((horizon.red - horizon.blue) * 2f).coerceIn(0f, 1f)
+        val glow = mixed(Color(0xff91d8eb), Color(0xffed8593), warmth)
+        mixed(mixed(top, horizon, .60f), glow, (.16f + .27f * warmth) * (1f - night) * (1f - cloudCover))
+    }
+
     /** The color of the sky [share] of the way down the screen, for a picture whose horizon is at [horizonShare]: the sky blends from [top] at the top to [horizon] there. */
-    fun skyAt(share: Float, horizonShare: Float): Color = mixed(top, horizon, (share / horizonShare).coerceIn(0f, 1f))
+    fun skyAt(share: Float, horizonShare: Float): Color {
+        val at = (share / horizonShare).coerceIn(0f, 1f)
+        return if (at <= HAZE_STOP) mixed(top, haze, at / HAZE_STOP)
+        else mixed(haze, horizon, (at - HAZE_STOP) / (1f - HAZE_STOP))
+    }
 
     /**
      * A color of a picture's own (a tree, a hill) under this light: the less lit the day, the more it sinks toward the near land, and a little of the horizon's glow lies over it while
@@ -40,7 +54,7 @@ class SkyTone(
             val luma = LUMA_RED * color.red + LUMA_GREEN * color.green + LUMA_BLUE * color.blue
             return mixed(mixed(color, Color(luma, luma, luma), GRAY_SHARE * grayness), OVERCAST_BLUE, BLUE_SHARE * grayness * (1f - night))
         }
-        return SkyTone(grey(top), grey(horizon), grey(farLand), grey(nearLand), body, night, lit, stars * (1f - grayness))
+        return SkyTone(grey(top), grey(horizon), grey(farLand), grey(nearLand), body, night, lit, stars * (1f - grayness), cloudCover = grayness, middle = middle?.let(::grey))
     }
 
     companion object {
@@ -64,8 +78,11 @@ internal fun mixed(a: SkyTone, b: SkyTone, share: Float): SkyTone = SkyTone(
     night = a.night + (b.night - a.night) * share,
     lit = a.lit + (b.lit - a.lit) * share,
     stars = a.stars + (b.stars - a.stars) * share,
+    cloudCover = a.cloudCover + (b.cloudCover - a.cloudCover) * share,
+    middle = mixed(a.haze, b.haze, share),
 )
 
+internal const val HAZE_STOP = .60f
 private const val DARKEN_TOWARDS_NEAR = 0.8f
 private const val GLOW_FROM_HORIZON = 0.15f
 

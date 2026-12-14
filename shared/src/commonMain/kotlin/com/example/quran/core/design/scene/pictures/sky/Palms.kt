@@ -83,5 +83,16 @@ private fun frond(topX: Float, topY: Float, degrees: Float, length: Float, scale
         quadraticTo(middleX + sideX / sideLength * bow, middleY + sideY / sideLength * bow, tipX, tipY)
         quadraticTo(middleX - sideX / sideLength * bow, middleY - sideY / sideLength * bow, topX, topY)
         close()
+        // The small leaflets share their frond's hinge and reflection.
+        for (i in 2..8) {
+            val t = i * .1f
+            val x = topX + (tipX - topX) * t
+            val y = topY + (tipY - topY) * t - 8f * scale * t * (1f - t)
+            val reach = (1f - t) * scale
+            moveTo(x, y)
+            quadraticTo(x + (tipX - x) * .24f, y + reach * 2f, x + (tipX - x) * .34f, y + reach * 6f)
+            lineTo(x + (tipX - x) * .08f, y + reach)
+            close()
+        }
     }
 }

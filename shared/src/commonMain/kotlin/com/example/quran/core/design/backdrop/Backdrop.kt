@@ -14,5 +14,6 @@ fun Backdrop(kind: ReaderBackground, animate: Boolean, modifier: Modifier = Modi
         ReaderBackground.Plain -> Unit
         ReaderBackground.Pattern -> PatternBackdrop(modifier)
         ReaderBackground.OliveGrove -> OliveGroveBackdrop(animate, modifier)
+        ReaderBackground.Stillwater -> StillwaterBackdrop(animate, modifier)
     }
 }

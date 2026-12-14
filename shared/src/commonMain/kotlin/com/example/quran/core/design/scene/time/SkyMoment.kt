@@ -51,6 +51,8 @@ class SkyMoment(
         return shown?.takeIf { it.opacity >= MIN_OPACITY }
     }
 
+    internal fun withTone(light: SkyTone) = SkyMoment(light, sun, moon, dayShare, dhuhrShare, asrShare, dull)
+
     /** The same moment under a sky of weather ([grayness], 0 to 1, see [SkyTone.overcast]): grey sky and lands, no stars, a dim sun and moon. */
     fun overcast(grayness: Float): SkyMoment = if (grayness <= 0f) this else SkyMoment(tone.overcast(grayness), sun, moon, dayShare, dhuhrShare, asrShare, grayness)
 

@@ -79,5 +79,5 @@ private const val LEDGE_HEIGHT = 0.7f
 // Where the control point of an arch's curve lies, as a share of the way from its point down to where it springs.
 private const val ARCH_PULL = 0.34f
 
-private const val GLINTS = 14
+private const val GLINTS = 45
 private const val GLINT_SEED = 33

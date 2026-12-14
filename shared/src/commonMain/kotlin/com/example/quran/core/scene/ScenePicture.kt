@@ -20,6 +20,7 @@ enum class ScenePicture(
     val drawing: OurDrawing? = null,
 ) {
     Dunes("Dunes by the hour", "The sun and the sky follow the hour", usesTheme = false, followsLight = true, hasSky = true),
+    Stillwater("Stillwater", "Firs and mountains reflected in a lake", usesTheme = false, followsLight = true, hasSky = true, sways = true),
     Oasis("Oasis", "Palms by still water, in the light of the hour", usesTheme = false, followsLight = true, hasSky = true, sways = true),
     Tree("Tree", "One tree on green hills, in the light of the hour", usesTheme = false, followsLight = true, hasSky = true, sways = true),
     OliveTree("Olive tree", "An old olive tree on pale hills", usesTheme = false, followsLight = true, hasSky = true, sways = true),

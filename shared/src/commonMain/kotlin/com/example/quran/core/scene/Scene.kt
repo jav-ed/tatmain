@@ -16,6 +16,7 @@ class FinishedLook(val label: String, val line: String, val scene: Scene) {
 /** The looks the reader can start from, in the order of the page. The first is the starting choice of the home. */
 val FINISHED_LOOKS: List<FinishedLook> = listOf(
     FinishedLook("Calm dunes", "Dunes, with the sun and the moon on the hour", Scene(ScenePicture.Dunes, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
+    FinishedLook("Stillwater", "A mountain lake in a gentle breeze", Scene(ScenePicture.Stillwater, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Breeze)),
     FinishedLook("Palms in the breeze", "Palms on a still pond, in a light breeze", Scene(ScenePicture.Oasis, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Breeze)),
     FinishedLook("Stars and fireflies", "A tree, stars that turn through the night, and fireflies", Scene(ScenePicture.Tree, SceneLight.TurningSky, BodyPlace.Behind, SceneMovement.Fireflies)),
     FinishedLook("Autumn leaves", "A tree, and leaves that come down slowly", Scene(ScenePicture.Tree, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Leaves)),

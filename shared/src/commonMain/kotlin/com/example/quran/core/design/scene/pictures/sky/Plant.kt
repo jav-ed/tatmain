@@ -81,9 +81,9 @@ internal fun PlantLand(tone: SkyTone, time: FloatState, swaying: Boolean, modifi
 }
 
 private fun DrawScope.drawPlant(tone: SkyTone, bottom: Float, wind: Float) {
-    drawPath(hill(bottom, 304f, Offset(60f, 288f), Offset(120f, 298f), rightY = 292f), tone.shade(FAR_HILL))
-    drawPath(hill(bottom, 346f, Offset(50f, 332f), Offset(100f, 340f), rightY = 334f), tone.shade(HILL))
-    drawPath(hill(bottom, 364f, Offset(90f, 350f), Offset(180f, 366f)), tone.shade(GROUND))
+    hillside(hill(bottom, 304f, Offset(60f, 288f), Offset(120f, 298f), rightY = 292f), tone.shade(FAR_HILL), tone)
+    hillside(hill(bottom, 346f, Offset(50f, 332f), Offset(100f, 340f), rightY = 334f), tone.shade(HILL), tone)
+    hillside(hill(bottom, 364f, Offset(90f, 350f), Offset(180f, 366f)), tone.shade(GROUND), tone)
     ellipse(Color(20, 30, 18).copy(alpha = 0.2f), Offset(92f, 346f), 36f, 4.5f)
     ellipse(tone.shade(SOIL), Offset(92f, 343f), 29f, 6f)
     drawTuft(tone.shade(BLADE), 36f, 348f, 1f)
@@ -110,10 +110,16 @@ private fun DrawScope.drawSprig(sprig: Sprig, tone: SkyTone, wind: Float) {
     val steps = 24
     drawPath(Path().apply { for (i in 0..steps) { val u = i / steps.toFloat(); if (i == 0) moveTo(stemX(u), stemY(u)) else lineTo(stemX(u), stemY(u)) } }, shaded(STEM), style = Stroke(1.4f + 2.2f * sprig.depth, cap = StrokeCap.Round, join = StrokeJoin.Round))
     fun leaf(u: Float, degrees: Float, length: Float, mirrored: Boolean, kind: Int) {
-        withTransform({ translate(stemX(u), stemY(u)); if (mirrored) scale(-1f, 1f, Offset.Zero); rotate(degrees, Offset.Zero) }) {
+        withTransform({ translate(stemX(u), stemY(u)); if (mirrored) scale(-1f, 1f, Offset.Zero); rotate(degrees + wind * u * 3f, Offset.Zero) }) {
             drawPath(Path().apply { moveTo(0f, 0f); cubicTo(0.22f * length, -0.3f * length, 0.66f * length, -0.28f * length, length, 0f); close() }, shaded(LEAF_LIGHT[kind]))
             drawPath(Path().apply { moveTo(0f, 0f); cubicTo(0.22f * length, 0.26f * length, 0.66f * length, 0.24f * length, length, 0f); close() }, shaded(LEAF_DARK[kind]))
-            drawLine(shaded(VEIN).copy(alpha = 0.5f), Offset.Zero, Offset(0.92f * length, 0f), 0.7f)
+            val vein = shaded(VEIN)
+            drawLine(vein, Offset.Zero, Offset(.92f * length, 0f), .58f, alpha = .58f)
+            if (length > 15f) for (i in 1..3) {
+                val at = Offset(i * .18f * length, 0f)
+                drawLine(vein, at, at + Offset(.16f, -.13f) * length, .32f, alpha = .45f)
+                drawLine(vein, at, at + Offset(.16f, .12f) * length, .32f, alpha = .25f)
+            }
         }
     }
     for (i in 0 until sprig.leaves) {

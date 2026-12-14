@@ -11,10 +11,9 @@ const images = path.join(scratch, "Screenshots/Rive_Independent");
 const bytes = name => fs.readFileSync(path.join(source, name));
 const sha = data => createHash("sha256").update(data).digest("hex");
 
-async function run() {
+async function render(riv, compare, original) {
   const wasm = bytes("runtime/rive.wasm");
   const js = bytes("runtime/canvas_advanced.mjs");
-  const riv = bytes("dawn.riv");
   assert.equal(sha(js), "9defa015e4c29476c607b855ccc8816bbb017bbe967524081614c5de0c02a671", "Unexpected 2.59.0 JS");
   assert.equal(sha(wasm), "0a35ca6530ab7530459a02e54e4763b38e3417cd7d9bd82259eb7ceb2557af01", "Unexpected 2.59.0 WASM");
   fs.mkdirSync(images, { recursive: true });
@@ -74,11 +73,15 @@ async function run() {
     assert.deepEqual(info, { artboard: "Dawn", timelines: 1, machines: 1, animation: "Breathe", machine: "Sky" });
     const all = process.argv.includes("--frames");
     const hashes = new Set();
+    const frames = [];
     for (let n = 0; n <= 180; n++) {
-      const frame = await page.evaluate(([n, record]) => window.step(n, record), [n, all || n % 45 === 0]);
+      const frame = await page.evaluate(([n, record]) => window.step(n, record), [n, compare || all || n % 45 === 0]);
       if (frame) {
         const png = Buffer.from(frame, "base64");
-        fs.writeFileSync(path.join(images, "frame-" + String(n).padStart(3, "0") + ".png"), png);
+        if (compare) frames.push(sha(png));
+        if (original && (all || n % 45 === 0)) {
+          fs.writeFileSync(path.join(images, "frame-" + String(n).padStart(3, "0") + ".png"), png);
+        }
         hashes.add(sha(png));
       }
     }
@@ -87,9 +90,25 @@ async function run() {
     assert.ok(hashes.size >= 4, "Expected visible changes through the cycle");
     console.log(JSON.stringify({ ...info, bytes: riv.length, sha256: sha(riv), chromium: browser.version(),
       checkedFrames: 181, distinctCaptures: hashes.size, requests, errors }, null, 2));
+    return frames;
   } finally {
     await browser.close();
   }
+}
+
+async function run() {
+  const index = process.argv.indexOf("--compare-openrive");
+  if (index === -1) return render(bytes("dawn.riv"), false, true);
+  const target = process.argv[index + 1];
+  assert.ok(target, "Expected --compare-openrive followed by the generated Dawn.riv path");
+  const candidate = fs.readFileSync(target);
+  const original = bytes("dawn.riv");
+  assert.notEqual(sha(candidate), sha(original), "Expected two different encodings of Dawn");
+  const reference = await render(original, true, true);
+  const actual = await render(candidate, true, false);
+  assert.equal(actual.length, 181);
+  actual.forEach((hash, frame) => assert.equal(hash, reference[frame], "Dawn differs at frame " + frame));
+  console.log("Both encodings rendered identically across all 181 frames.");
 }
 
 run().catch(error => {

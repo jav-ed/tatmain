@@ -53,6 +53,9 @@ internal fun LargeMoonLayer(tone: SkyTone, moon: MoonShape, modifier: Modifier =
         val radius = size.width * 0.17f
         val halo = radius * 1.1f * SUN_HALO
         drawCircle(Brush.radialGradient(listOf(tone.body.copy(alpha = 0.55f), tone.body.copy(alpha = 0f)), center, halo), halo, center)
+        // Earthshine outlines the dark limb without changing the phase.
+        drawCircle(tone.body.copy(alpha = .18f), radius, center,
+            style = androidx.compose.ui.graphics.drawscope.Stroke(radius * .014f))
         drawMoon(center, radius, tone.body, moon)
     }
 }
@@ -81,7 +84,12 @@ private fun DrawScope.drawGlowBody(body: Body, moon: MoonShape, center: Offset, 
     val haloAlpha = (if (body.isSun) 0.55f else 0.35f) * body.opacity * (if (inFront) 0.55f else 1f)
     val halo = radius * (if (body.isSun) SUN_HALO else MOON_HALO) * breath
     drawCircle(Brush.radialGradient(listOf(color.copy(alpha = haloAlpha), color.copy(alpha = 0f)), center, halo), halo, center)
-    if (body.isSun) drawCircle(color.copy(alpha = body.opacity), radius, center) else drawMoon(center, radius, color, moon, body.opacity)
+    if (body.isSun) {
+        drawCircle(color.copy(alpha = .14f * body.opacity), radius * 1.24f, center)
+        val core = mixed(color, Color.White, .46f)
+        drawCircle(Brush.verticalGradient(listOf(core, color), center.y - radius, center.y + radius),
+            radius, center, alpha = body.opacity)
+    } else drawMoon(center, radius, color, moon, body.opacity)
 }
 
 // The poster's sun: two flat rings round a round disc, no gradient anywhere.

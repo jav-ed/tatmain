@@ -2,6 +2,8 @@
 
 The app opens on a quiet home: a picture that follows the day by the prayer times, the date and the next prayer in a ring that stands on the arrows of the slide up. Four slides bring a view each over it (by default the prayer times, all surahs, the calendar and all features, and the reader chooses in the settings what each way brings), and the page of all features, the old main menu, stands behind the home. This page holds the idea, what our own rules say about it, what is still open and the way to the pages below. Nothing here is decided except what a page marks as decided.
 
+[Backgrounds and Stillwater](background_Upgrades.md) explains what Home, the adhan screen, the player and the reader share, and how to review each family.
+
 ## The idea (owner, 2026-10-21)
 
 - **The home is extremely clear and minimal.** A beautiful background and almost nothing else. The picture follows the day, and the reader chooses it in the settings.
@@ -34,5 +36,5 @@ The app opens on a quiet home: a picture that follows the day by the prayer time
 
 - **H6 The rest of the slides.** The mirrored order for right to left (the sides stay physical, what sits where is open), wide windows, TalkBack tried by a person.
 - **H8 Tests and pictures:** light and dark, small and large text, right to left, both navigation modes on the emulator.
-- **H9 The layered backdrop:** the drawn pictures with light and movement as layers, replacing the photographs. **Built 2026-11-04** (looked at in a headless window, not yet on the phone): the layers, a sky that follows the hour, eight pictures (Dunes, Oasis, Tree, Olive tree, Plant, Poster, Sundial, Lattice light), four lights, seven movements with Moving or Still, eight finished looks, and the picture page with its live preview and hour bar ([Backdrop layers](backdrop_Layers.md) lists the blocks). The frame times on the phone are still owed (Q13).
+- **H9 The layered backdrop.** The [17 pictures and nine looks](backdrop_Layers.md) include [Stillwater](background_Upgrades.md). Check frame times and contrast on target phones as the artwork changes (Q13).
 - What only a phone can say (how an edge arrow answers the thumb, how the hand reads at arm's length, how taking a view back and the second slide feel, whether a third of the way to the full screen is the right distance) is in [On the phone](../../../Live_Working/Owner_Checks/on_The_Phone.md).
