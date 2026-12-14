@@ -1,15 +1,15 @@
 package com.example.quran.core.design.components.fields
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -23,9 +23,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error as fieldError
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -34,12 +37,14 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.LucideIcon
+import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 
 /**
  * A one-line field with its name above it, for a value the reader types in (a latitude, a time zone). [hint] shows while the field is empty, [problem] is a sentence under
- * the field that says what is wrong with what was typed, and the border turns to the accent only for a problem, so a field that is fine stays quiet. Built on the foundation
+ * the field that says what is wrong with what was typed, with a visible symbol and a screen reader error. Built on the foundation
  * text field like [SearchField], so the look comes from our theme. A [secret] field (a password) shows dots, asks the keyboard for a password, switches off its guesses and learning, and carries
  * a Show or Hide action at its end so the reader can check what they typed.
  */
@@ -59,17 +64,17 @@ fun ValueField(
     val colors = QuranTheme.colors
     var shown by remember { mutableStateOf(false) }
     val typography = QuranTheme.typography
-    val shape = RoundedCornerShape(14.dp)
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        QuranText(label, typography.caption, color = colors.textSecondary)
+        QuranText(label, typography.label, Modifier.clearAndSetSemantics { }, color = if (focused) colors.ornamentText else colors.text)
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
+            interactionSource = interaction,
             modifier = Modifier
-                .fillMaxWidth()
-                .clip(shape)
-                .background(colors.surface)
-                .border(1.dp, if (problem != null) colors.accent else colors.edge, shape)
+                .fieldSurface(focused, invalid = problem != null)
+                .heightIn(min = FieldHeight)
                 .padding(start = Spacing.l, end = if (secret) Spacing.xs else Spacing.l, top = if (secret) Spacing.xs else Spacing.m, bottom = if (secret) Spacing.xs else Spacing.m)
                 .semantics {
                     contentDescription = label
@@ -90,7 +95,7 @@ fun ValueField(
                     // Words, not an eye: a single eye recalls the Dajjal, so no eye is drawn anywhere (owner's rule, DESIGN.md).
                     if (secret) {
                         Box(
-                            Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(10.dp)).semantics { contentDescription = if (shown) "Hide what you typed" else "Show what you typed" }
+                            Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).semantics { contentDescription = if (shown) "Hide what you typed" else "Show what you typed" }
                                 .clickable(role = Role.Button) { shown = !shown }.padding(horizontal = Spacing.m),
                             contentAlignment = Alignment.Center,
                         ) { QuranText(if (shown) "Hide" else "Show", typography.label, color = colors.textSecondary) }
@@ -98,6 +103,14 @@ fun ValueField(
                 }
             },
         )
-        if (problem != null) QuranText(problem, typography.caption, color = colors.text)
+        if (problem != null) {
+            Row(
+                Modifier.padding(top = Spacing.xs).semantics { liveRegion = LiveRegionMode.Polite },
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+            ) {
+                LucideIcon(LucideIcons.CircleAlert, colors.ornamentText, size = 18.dp)
+                QuranText(problem, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.text)
+            }
+        }
     }
 }

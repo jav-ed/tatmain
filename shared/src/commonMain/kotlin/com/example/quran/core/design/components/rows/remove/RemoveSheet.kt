@@ -23,9 +23,8 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 
 /**
- * What a held row offers: [what] names the place on the sheet ("Al-Baqara · ayah 34"), [action] is the word of the button (Delete, Remove) and [onConfirm] takes it away.
- * With a [question] ("Delete this note?") the sheet opens on it at once, with the word and "Keep": a thing the reader wrote is never lost without it. Without one (a place the reader gathered,
- * which a hold saves again) the sheet is the small menu: the word and "Close", and the word takes it away.
+ * The action on a held row. A question calls for a dialog before the reader loses something they wrote.
+ * Without a question the sheet offers an action the reader can reverse.
  */
 class RemoveAsk(val what: String, val action: String, val question: String?, val onConfirm: () -> Unit)
 
@@ -35,6 +34,7 @@ class RemoveAsk(val what: String, val action: String, val question: String?, val
  */
 @Composable
 fun BoxScope.RemoveSheet(asked: RemoveAsk?, onClose: () -> Unit) {
+    require(asked?.question == null) { "A question must use RemovalHost so it cannot bypass confirmation" }
     val last = remember { arrayOfNulls<RemoveAsk>(1) }
     if (asked != null) last[0] = asked
     val ticks = rememberTicks()
@@ -43,22 +43,16 @@ fun BoxScope.RemoveSheet(asked: RemoveAsk?, onClose: () -> Unit) {
         SheetSurface(verticalArrangement = Arrangement.Top, horizontalAlignment = Alignment.Start) {
             val ask = last[0] ?: return@SheetSurface
             val full = Modifier.fillMaxWidth()
-            val confirm = {
-                ticks.removed()
-                onClose()
-                ask.onConfirm()
-            }
             QuranText(ask.what, QuranTheme.typography.entry, modifier = Modifier.padding(bottom = Spacing.s))
-            if (ask.question != null) {
-                QuranText(ask.question, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary, modifier = Modifier.padding(bottom = Spacing.m))
-                PrimaryButton(ask.action, confirm, full, icon = LucideIcons.Trash)
-                HairlineDivider()
-                TextButton("Keep", onClose, Modifier.padding(top = Spacing.s))
-            } else {
-                PrimaryButton(ask.action, confirm, full, icon = LucideIcons.Trash, quiet = true)
-                HairlineDivider()
-                TextButton("Close", onClose, Modifier.padding(top = Spacing.s))
-            }
+            PrimaryButton(ask.action, {
+                if (asked != null) {
+                    ticks.removed()
+                    onClose()
+                    ask.onConfirm()
+                }
+            }, full, icon = LucideIcons.Trash, quiet = true)
+            HairlineDivider()
+            TextButton("Close", onClose, Modifier.padding(top = Spacing.s))
         }
     }
 }

@@ -147,7 +147,7 @@ class CollectionFlowTest : FlowTest() {
         backToMainMenu()
         onNodeWithText("Collections").performScrollTo().performClick()
         assertShown("No collections yet")
-        assertShown("Name one above, or hold an ayah while you read and choose Add to a collection.")
+        assertShown("Name your first collection, or hold an ayah while you read and choose Add to a collection.")
     }
 
     @Test
@@ -195,7 +195,7 @@ class CollectionFlowTest : FlowTest() {
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { collections().isEmpty() }
             // The page of a collection that is gone leaves by itself, back to the list.
             assertShown("No collections yet")
-            assertShown("Name one above, or hold an ayah while you read and choose Add to a collection.")
+            assertShown("Name your first collection, or hold an ayah while you read and choose Add to a collection.")
         }
     }
 }

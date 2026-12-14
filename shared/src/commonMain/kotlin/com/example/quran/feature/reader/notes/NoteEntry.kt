@@ -2,6 +2,7 @@ package com.example.quran.feature.reader.notes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,12 +17,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextDirection
-import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.components.controls.RemovalQuestion
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.fields.WritingField
-import com.example.quran.core.design.feedback.rememberTicks
+import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 
@@ -44,7 +44,7 @@ internal fun NoteEntry(
         NoWidowText(body, QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr))
         when {
             !actionsShown -> Unit
-            asking -> NoteQuestion(onDelete, onKeep)
+            asking -> RemovalQuestion("Delete this note?", "Delete", onKeep, onDelete)
             else -> NoteActions(onChange, onAsk)
         }
     }
@@ -59,21 +59,6 @@ private fun NoteActions(onChange: () -> Unit, onDelete: () -> Unit) {
     }
 }
 
-// The question stands where the two words stood, so the note does not change height when it is asked. "Keep" comes first because the Delete that was tapped stood under it: a second tap in the same
-// place (a double tap) keeps the note, and taking it away is a tap of its own further along. The question gives way to the buttons at a large text size instead of pushing them off the sheet.
-@Composable
-private fun NoteQuestion(onDelete: () -> Unit, onKeep: () -> Unit) {
-    val ticks = rememberTicks()
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        QuranText("Delete this note?", QuranTheme.typography.caption, Modifier.weight(1f, fill = false), color = QuranTheme.colors.textSecondary)
-        TextButton("Keep", onKeep)
-        TextButton("Delete", {
-            ticks.removed()
-            onDelete()
-        })
-    }
-}
-
 /** The words of a note in a field in the place where the note stood, the cursor after them so the reader goes on writing from there, and the two ways out. */
 @Composable
 internal fun NoteChanger(words: TextFieldValue, onWords: (TextFieldValue) -> Unit, onCancel: () -> Unit, onSave: () -> Unit) {
@@ -81,7 +66,7 @@ internal fun NoteChanger(words: TextFieldValue, onWords: (TextFieldValue) -> Uni
     LaunchedEffect(Unit) { focus.requestFocus() }
     Column(Modifier.padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         WritingField(value = words, onValueChange = onWords, hint = "Change your note", modifier = Modifier.focusRequester(focus))
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
+        FlowRow(Modifier.fillMaxWidth(), itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             TextButton("Cancel", onCancel)
             PrimaryButton("Save changes", enabled = words.text.isNotBlank(), onClick = onSave)
         }

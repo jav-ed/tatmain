@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,6 +33,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.dismiss
 import androidx.compose.ui.semantics.semantics
@@ -51,7 +53,8 @@ import com.example.quran.core.design.theme.QuranTheme
 fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<String, () -> Unit>? = null, content: @Composable () -> Unit) {
     // With less motion asked for the sheet appears and goes at once: no slide, no fade. Following the finger is not an animation, it stays.
     val reduced = LocalSystemReducesMotion.current
-    val pull = remember { SheetPull(onDismiss = { onDismiss() }) }
+    val latestDismiss = rememberUpdatedState(onDismiss)
+    val pull = remember { SheetPull(onDismiss = { latestDismiss.value() }) }
     pull.spec = motionSpec()
     val paper = QuranTheme.colors.surface
     pull.onPullUp = onPullUp?.second
@@ -65,6 +68,7 @@ fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<S
             Modifier.fillMaxSize()
                 .graphicsLayer { alpha = 1f - DIM_RELEASE * (pull.offset / pull.height.coerceAtLeast(1f)).coerceIn(0f, 1f) }
                 .background(QuranTheme.colors.scrim)
+                .clearAndSetSemantics { }
                 .clickable(onClick = onDismiss),
         )
     }
@@ -93,9 +97,9 @@ fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<S
                 },
         ) {
             content()
-            // The grip at the top: it says the sheet can be pulled, and sits in the room that SheetSurface keeps above its first line (24 dp, the grip ends at 10).
+            // The grip at the top: it says the sheet can be pulled, and sits in the room that SheetSurface keeps above its first line (24 dp, the grip ends at 12).
             Box(
-                Modifier.align(Alignment.TopCenter).padding(top = GRIP_TOP).size(GRIP_WIDTH, GRIP_HEIGHT).clip(CircleShape).background(QuranTheme.colors.divider),
+                Modifier.align(Alignment.TopCenter).padding(top = GRIP_TOP).size(GRIP_WIDTH, GRIP_HEIGHT).clip(CircleShape).background(QuranTheme.colors.edge),
             )
         }
     }
@@ -104,6 +108,6 @@ fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<S
 private const val DIM_RELEASE = 0.7f
 // A pull of this much opens the place behind the sheet: more than a slip of the finger, less than a reach across the screen.
 private val LIFT_TO_OPEN = 96.dp
-private val GRIP_TOP = 6.dp
-private val GRIP_WIDTH = 36.dp
+private val GRIP_TOP = 8.dp
+private val GRIP_WIDTH = 40.dp
 private val GRIP_HEIGHT = 4.dp

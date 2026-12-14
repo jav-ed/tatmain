@@ -99,6 +99,7 @@ fun ReadingGoalScreen(
                 description = "Stop this goal",
                 question = "Stop this goal? Your marks go with it.",
                 onConfirm = onStop,
+                action = "Stop goal",
                 modifier = Modifier.fillMaxWidth().heightIn(min = ACTION_HEIGHT),
                 trigger = { ask -> QuietAction("Stop this goal", QuranTheme.colors.textSecondary, onClick = ask) },
             )

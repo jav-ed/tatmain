@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.controls.PrimaryButton
@@ -46,7 +47,7 @@ internal fun BoxScope.TestAccessSheet(access: TestAccess, visible: Boolean, onCl
         // The reader types here, so the sheet rises above the keyboard: found on the emulator, where the keyboard covered the field and Save (2026-10-30).
         SheetSurface(verticalArrangement = Arrangement.spacedBy(Spacing.m), avoidKeyboard = true) {
             DownloadSheetHeader("Test access", "Only in test builds", onClose)
-            NoWidowText("This test build downloads from a server that asks for a password. Type it once. It stays on this phone and goes only to that server.", QuranTheme.typography.body)
+            NoWidowText("This test build downloads from a server that asks for a password. Type it once. It stays on this phone and goes only to that server.", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr))
             if (saved) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     LucideIcon(LucideIcons.Check, colors.accent, size = 20.dp)

@@ -10,7 +10,7 @@
 | Marks that only a Quran app has (ayah end ornament, juz and hizb signs, the rosette) | our own drawings, like the ayah marker (`StarBadge`) and the rosette | any set, none has them |
 | Animation | **Compose's own animation APIs** (springs, keyframes, transitions, `AnimatedVisibility`, `AnimatedContent`, vector trim path). **Lottie through Compottie** is approved by the owner (2026-10-10) for the first moment that needs an illustration, and is not in the app until then | JavaScript, Motion JS, a WebView, Rive, the Android-only dotLottie and Airbnb players |
 | Blur and glass | one small backdrop blur of our own, for the glass of the player bar over the home (`core/design/glass`) | Haze or any blur library, until a second surface or a scrolling one needs blur |
-| Control behavior | Compose Unstyled slider and tab group behind [Tatmain controls](../Investigation/Ui_Assets/control_Libraries.md), Foundation elsewhere | A second implementation of every control |
+| Control behavior | Compose Unstyled slider, tab group, text field and dialog behind [Tatmain controls](../Investigation/Ui_Assets/control_Libraries.md), Foundation elsewhere | A second implementation of every control |
 | Widget kits | our own design system | Material 3, compose-cupertino |
 | SVG that is not Lucide-shaped | Valkyrie CLI or `s2c` (maintained svg-to-compose), after the owner agrees to the download | the old `DevSrSouza/svg-to-compose`, runtime SVG libraries |
 

@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -19,9 +20,11 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
@@ -34,6 +37,7 @@ import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranIndication
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.design.theme.quietOpacity
 
 /** What a sheet's one action is doing, drawn as the foot of the sheet ([SheetFoot]). */
 sealed interface FootAction {
@@ -68,7 +72,7 @@ fun SheetFoot(action: FootAction) {
         )
         // Said as a button that is off, so a screen reader and a switch user know the action is there and waiting.
         is FootAction.Blocked -> FootRow(
-            action.label, action.reason, colors.textSecondary, arrow = false,
+            action.label, action.reason, colors.onHighlightSecondary, arrow = false,
             Modifier.background(colors.highlight).semantics(mergeDescendants = true) {
                 role = Role.Button
                 disabled()
@@ -84,7 +88,9 @@ private fun WorkingFoot(action: FootAction.Working) {
     val colors = QuranTheme.colors
     val filled by animateFloatAsState(action.progress.coerceIn(0f, 1f), motionSpec(Motion.FOLLOW_MILLIS))
     val fill = colors.foot
-    Box(Modifier.background(colors.highlight)) {
+    Box(Modifier.background(colors.highlight).semantics(mergeDescendants = true) {
+        progressBarRangeInfo = ProgressBarRangeInfo(action.progress.coerceIn(0f, 1f), 0f..1f)
+    }) {
         FootRow(action.label, action.detail, colors.text, arrow = false, Modifier.drawWithContent { clipToSide(filled, rest = true, ground = null) })
         FootRow(action.label, action.detail, colors.onFoot, arrow = false, Modifier.clearAndSetSemantics {}.drawWithContent { clipToSide(filled, rest = false, ground = fill) })
     }
@@ -114,8 +120,23 @@ private fun FootRow(label: String, detail: String?, ink: Color, arrow: Boolean, 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
-        QuranText(label, typography.entry, Modifier.weight(1f), color = ink)
-        if (detail != null) QuranText(detail, typography.caption, color = ink.copy(alpha = ink.alpha * DETAIL_ALPHA))
+        // Keep the action whole. A reason that cannot stand beside it gets the next line.
+        FlowRow(
+            Modifier.weight(1f),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            QuranText(label, typography.entry, if (detail != null) Modifier.padding(end = Spacing.l) else Modifier, color = ink)
+            if (detail != null) {
+                val colors = QuranTheme.colors
+                val quiet = when (ink) {
+                    colors.onFoot -> ink.copy(alpha = remember(ink, colors.foot) { quietOpacity(ink, colors.foot, DETAIL_ALPHA) })
+                    else -> colors.onHighlightSecondary
+                }
+                QuranText(detail, typography.caption, color = quiet)
+            }
+        }
         if (arrow) LucideIcon(LucideIcons.ArrowRight, ink, size = 24.dp)
     }
 }

@@ -1,7 +1,7 @@
 package com.example.quran.core.design.components.pages
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.layout.Spacing
@@ -28,8 +29,7 @@ import com.example.quran.core.design.theme.QuranTheme
  * [maxHeight] (the height of the sheet itself, the navigation bar comes under it), and scrolling when it is taller than what the screen leaves. A sheet that scrolls only a part of itself (the player
  * keeps its tabs in place) says `scrolls = false`, and a sheet in which the reader writes rises above the keyboard with [avoidKeyboard]. What stands in it is [verticalArrangement] apart.
  *
- * The room above the first line is [SHEET_TOP], not the 16 dp of the sides: the grip of [SheetHost] is 4 dp tall and 6 dp from the top edge, so it ends at 10 dp, and a title that began at 16 dp had its first
- * ink 7 dp under the grip (measured in the pictures of the ayah sheet, 2026-10-22). From 24 dp the first ink is 15 dp under the grip, about the room the sheet keeps at its sides.
+ * The grip ends 12 dp from the top. The first line starts at [SHEET_TOP] so the two remain distinct.
  */
 @Composable
 fun SheetSurface(
@@ -52,8 +52,8 @@ fun SheetSurface(
         .background(QuranTheme.colors.surface)
         // The edge of the sheet is a hairline on the raised paper: at night, where the dim layer hides the step in tone, the line says where the sheet begins.
         .then(QuranTheme.parts.sheetEdge(RoundedCornerShape(topStart = CORNER, topEnd = CORNER)))
-        // A tap on the sheet itself must not fall through to the dim layer behind it, which closes the sheet.
-        .clickable(enabled = false, onClick = {})
+        // Absorb empty-space taps without merging the sheet's controls into a disabled button.
+        .pointerInput(Unit) { detectTapGestures(onTap = {}) }
         // The sheet of a field rises above the keyboard, so the field being written in stays in view.
         .then(if (avoidKeyboard) Modifier.imePadding() else Modifier)
     // The content scrolls; with a foot it scrolls above the foot, which stays and runs under the navigation bar.

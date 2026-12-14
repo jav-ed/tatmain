@@ -1,20 +1,22 @@
 package com.example.quran.core.design.components.fields
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,13 +25,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.design.layout.isLargeText
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.layout.isLargeText
+import com.example.quran.core.design.theme.QuranTheme
 
 /**
  * A one-line field for short inputs such as the quick jump and later the search. The hint shows while the
@@ -48,30 +51,40 @@ fun SearchField(
 ) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
+        interactionSource = interaction,
         modifier = modifier
-            .searchBox()
-            .padding(horizontal = Spacing.l, vertical = Spacing.m)
+            .fieldSurface(focused)
+            .heightIn(min = FieldHeight)
+            .padding(start = Spacing.l, end = if (value.isEmpty()) Spacing.l else Spacing.xs)
             .semantics { contentDescription = hint },
         singleLine = true,
-        textStyle = typography.body.copy(color = colors.text),
+        textStyle = typography.body.copy(color = colors.text, textDirection = TextDirection.ContentOrLtr),
         cursorBrush = SolidColor(colors.accent),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
         keyboardActions = KeyboardActions(onGo = { onGo() }),
         decorationBox = { field ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                LucideIcon(LucideIcons.Search, colors.textSecondary, size = 20.dp)
-                Box(Modifier.weight(1f)) {
+                LucideIcon(LucideIcons.Search, if (focused) colors.ornamentText else colors.textSecondary, size = 20.dp)
+                Box(Modifier.weight(1f).padding(vertical = Spacing.m), contentAlignment = Alignment.CenterStart) {
                     if (value.isEmpty()) Hint(hint, shortHint)
                     field()
                 }
                 if (value.isNotEmpty()) {
                     Box(
-                        Modifier.size(28.dp).clip(CircleShape).semantics { contentDescription = "Clear what you typed" }.clickable(role = Role.Button) { onValueChange("") },
+                        Modifier.size(48.dp).clip(CircleShape)
+                            .semantics { contentDescription = "Clear what you typed" }
+                            .clickable(role = Role.Button) { onValueChange("") },
                         contentAlignment = Alignment.Center,
-                    ) { LucideIcon(LucideIcons.X, colors.textSecondary, size = 18.dp) }
+                    ) {
+                        Box(Modifier.size(26.dp).background(colors.highlight, CircleShape), contentAlignment = Alignment.Center) {
+                            LucideIcon(LucideIcons.X, colors.text, size = 16.dp)
+                        }
+                    }
                 }
             }
         },
@@ -86,7 +99,7 @@ fun SearchDoor(hint: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     val colors = QuranTheme.colors
     Row(
         modifier = modifier
-            .searchBox()
+            .fieldSurface().heightIn(min = FieldHeight)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = Spacing.l, vertical = Spacing.m)
             .semantics { contentDescription = hint },
@@ -102,11 +115,4 @@ fun SearchDoor(hint: String, onClick: () -> Unit, modifier: Modifier = Modifier,
 private fun Hint(hint: String, shortHint: String?) {
     val shown = if (shortHint != null && isLargeText()) shortHint else hint
     QuranText(shown, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
-}
-
-// The box of the field and of its door, so the one cannot drift from the other.
-@Composable
-private fun Modifier.searchBox(): Modifier {
-    val shape = RoundedCornerShape(14.dp)
-    return fillMaxWidth().clip(shape).background(QuranTheme.colors.surface).border(1.dp, QuranTheme.colors.edge, shape)
 }

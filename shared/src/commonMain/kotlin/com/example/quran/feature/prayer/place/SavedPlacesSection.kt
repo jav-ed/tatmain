@@ -7,18 +7,19 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.RemoveWithConfirm
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.fields.ValueField
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.ChoiceRow
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.place.saved.SavedPrayerPlace
@@ -30,7 +31,9 @@ internal fun SavedPlacesSection(control: SavedPlacesControl, selectedId: String?
     if (control.items.isEmpty()) return
     PageSection("Saved places") {
         control.items.forEach { record ->
-            SavedPlaceRow(record, record.id == selectedId, clock, control, onChoose = { control.select(record.id); onSelected() })
+            key(record.id) {
+                SavedPlaceRow(record, record.id == selectedId, clock, control, onChoose = { control.select(record.id); onSelected() })
+            }
         }
     }
 }
@@ -57,7 +60,7 @@ private fun SavedPlaceRow(record: SavedPrayerPlace, selected: Boolean, clock: Zo
         } else {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 TextButton("Rename", { renaming = true }, atStart = true)
-                RemoveWithConfirm("Delete saved place ${record.label}", "Delete?", { control.remove(record.id) })
+                RemoveWithConfirm("Delete saved place ${record.label}", "Delete this saved place?", { control.remove(record.id) })
             }
         }
     }

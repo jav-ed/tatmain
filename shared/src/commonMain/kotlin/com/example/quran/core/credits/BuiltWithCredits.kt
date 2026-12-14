@@ -31,7 +31,7 @@ internal fun softwareCredits() = CreditSection("software", "The software", listO
     ),
     CreditEntry(
         id = "software:compose-unstyled", name = "Compose Unstyled", providerId = "compose-unstyled",
-        facts = listOf("Compose Unstyled helps you adjust the text size and choose between settings."),
+        facts = listOf("Compose Unstyled helps with text size, settings choices, collection names and confirmation dialogs."),
         notice = CreditNotice("License: MIT.", COMPOSE_UNSTYLED_LICENSE, moreLabel = "Read the MIT license", lessLabel = "Hide the MIT license"),
         address = "github.com/composablehorizons/compose-unstyled",
     ),

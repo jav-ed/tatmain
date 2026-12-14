@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,8 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.IconSymbolButton
-import com.example.quran.core.design.components.fields.CreateRow
-import com.example.quran.feature.personal.EmptyState
+import com.example.quran.core.design.components.fields.NameEditor
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.icons.LucideIcons
@@ -22,6 +22,7 @@ import com.example.quran.core.design.motion.rowMotion
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.personal.AyahCollection
 import com.example.quran.core.personal.placesText
+import com.example.quran.feature.personal.EmptyState
 
 /**
  * The collections the reader made (feature P2), the oldest first. A tap on a collection opens the places in it, and the plus on top opens the one field that names a new one
@@ -30,26 +31,35 @@ import com.example.quran.core.personal.placesText
 @Composable
 fun CollectionsScreen(collections: List<AyahCollection>, onOpen: (id: String) -> Unit, onCreate: (name: String) -> Unit, onBack: () -> Unit) {
     var naming by rememberSaveable { mutableStateOf(false) }
+    val list = rememberLazyListState()
     LazyPageScaffold(
+        state = list,
         title = "Collections",
         onBack = onBack,
-        actions = { IconSymbolButton(LucideIcons.Plus, "New collection", { naming = !naming }, tint = QuranTheme.colors.text) },
+        actions = {
+            if (collections.isNotEmpty() && !naming) {
+                IconSymbolButton(LucideIcons.Plus, "New collection", { list.requestScrollToItem(0); naming = true }, tint = QuranTheme.colors.text)
+            }
+        },
     ) {
-        if (naming || collections.isEmpty()) {
-            item(key = "create") {
-                CreateRow(
-                    hint = "Name of the collection",
-                    onCreate = {
-                        naming = false
-                        onCreate(it)
-                    },
-                    modifier = Modifier.padding(bottom = Spacing.s),
+        if (collections.isEmpty()) {
+            item(key = "empty") {
+                EmptyState(
+                    LucideIcons.FolderPlus, "No collections yet",
+                    "Name your first collection, or hold an ayah while you read and choose Add to a collection.",
+                    Modifier.padding(bottom = Spacing.xl),
                 )
             }
         }
-        if (collections.isEmpty()) {
-            item(key = "empty") {
-                EmptyState(LucideIcons.FolderPlus, "No collections yet", "Name one above, or hold an ayah while you read and choose Add to a collection.")
+        if (naming || collections.isEmpty()) {
+            item(key = "create") {
+                NameEditor(
+                    "Name of the collection", "Create",
+                    onSave = { naming = false; onCreate(it) },
+                    modifier = Modifier.padding(bottom = Spacing.l),
+                    focused = naming,
+                    onCancel = if (collections.isEmpty()) null else ({ naming = false }),
+                )
             }
         }
         items(collections, key = { it.id }) { collection ->

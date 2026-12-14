@@ -18,13 +18,16 @@ Both sheets in three versions each, in the real palettes, light and Night (the A
 | B. Mark at the end | The grammar of `ChoiceRow`: name in semibold (in the accent while the ayah is in it), the count under it, a square mark at the end that fills and takes a tick, hairlines between the rows; "New collection" at the end opens the field | A chosen state as everywhere else, a square so that a choice among many does not look like a choice of one, a light foot. The field is one tap further. |
 | C. Tick list | Rows as in B, but no mark for a collection the ayah is not in and only a tick for one it is in; the field always there as a line with "Create" as a word | The quietest. A row that is not chosen shows no sign that it can be tapped, and a field of another kind than the rest of the app. |
 
-**Direction: C for the notes, B for the collections.** The rules that came out of it: **a thing done to one entry of a list is a word on the margin under it, never a symbol at the far edge; a change happens where the thing stood; a question takes the place of the words it is asked about, and the answer that keeps things as they are comes first, under the thumb that asked**; and **a mark for a choice among many is the mark of a single choice with square corners.**
+## Shared controls
 
-## Gotchas
+Notes follow C and collections follow B. Editing a note replaces its text in place. The other notes show only their words until the edit ends. Keep the entered draft when opening an existing note.
 
-- **A column that spaces its children adds its gap to every hairline.** The sheet keeps `Spacing.s` between its children, so hairlines that are children of their own put every row of collections 8 dp from its line on both sides: about 17 dp taller per row than the same row on a page. The rows and their hairlines are one inner list, as the rows of a single choice are on a page.
-- **A question that opens under the thumb that asked it.** With the two words on the margin, the "Delete" of the question would stand where the tapped "Delete" had been, so a double tap could take the note away without the question being read. "Keep" comes first, "Delete" a tap of its own further along; the bin at the far edge of the shared `RemoveWithConfirm` has the same safety by its place (its "Keep" ends up at the edge). At a large text size the question gives way to the two buttons and does not push them off the sheet.
-- **A field takes a focus request through its modifier.** The shared `WritingField` puts the modifier on the text field itself, so `Modifier.focusRequester` reaches it without a change to the shared part.
-- **`RemoveWithConfirm` keeps its question inside itself,** so a sheet that wants to take "Change" away while the question is asked cannot know that it is asked. The notes sheet asks itself (a dozen lines) and the pages with a bin keep the shared part.
+- `NameEditor` gives the name a full line above the actions. The collection list, the reader sheet and Rename use the same editor. Keep the selection and text together so a correction in the middle stays there. Ask for the keyboard when the reader explicitly chooses New collection or Rename.
+- `WritingSheet` keeps the place below the title and a close action beside it. The field moves above the keyboard. The action stays at the bottom, with the reason on a new line if it needs the space.
+- When someone asks to delete a note, `RemovalQuestion` replaces its actions. The question stands above both answers so a second tap on the trigger cannot delete the note. The notes list and collection page use the same question in a dialog with the name of the item.
+
+## Layout details
+
+- Group collection rows with their hairlines in one column. Otherwise the sheet adds a gap on each side of every line.
 - **A row that is `toggleable` merges its texts:** a screen reader hears the name, the count and "checked" as one thing, and its name for the collection is the name as the reader typed it, without the glue that is only in what is drawn.
 - **The glue of a name and the glue of a sentence do not add up.** `NameText` keeps a hyphen whole and `NoWidowText` keeps the last word company, but each sets its own semantics, so a name that is a phrase (a collection) needs the two together: `NameText(noWidow = true)` joins them.

@@ -178,7 +178,7 @@ class ReadingGoalFlowTest : FlowTest() {
             assertEquals(104, goal()?.ayahsPerDay)
 
             onNodeWithText("Stop this goal").performClick()
-            onNodeWithText("Delete").performClick()
+            onNodeWithText("Stop goal").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { goal() == null }
             assertNull(goal())

@@ -1,8 +1,7 @@
 package com.example.quran.feature.personal.notes
 
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,16 +14,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.feature.personal.EmptyState
-import com.example.quran.core.design.components.pages.LazyPageScaffold
-import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.rows.remove.RemoveAsk
-import com.example.quran.core.design.components.rows.remove.RemovableRow
-import com.example.quran.core.design.components.rows.remove.RemoveSheet
 import com.example.quran.core.design.components.fields.SearchField
+import com.example.quran.core.design.components.pages.LazyPageScaffold
+import com.example.quran.core.design.components.rows.remove.RemovableRow
+import com.example.quran.core.design.components.rows.remove.RemovalHost
+import com.example.quran.core.design.components.rows.remove.RemoveAsk
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.rowMotion
@@ -32,6 +31,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.personal.Note
+import com.example.quran.feature.personal.EmptyState
 
 /**
  * The reader's notes on one page (feature P4), in the order of the Quran, with a search over the words, the surah names and the places.
@@ -45,7 +45,7 @@ fun NotesScreen(metadata: QuranMetadata, notes: List<Note>, onOpen: (SavedPassag
     val shown = notes.matching(query, metadata)
     // The rows carry the page margin themselves, so a slid row reaches the edge of the screen, and what is not a row puts the margin on itself.
     val margin = Modifier.padding(horizontal = Spacing.pageSide)
-    Box(Modifier.fillMaxSize()) {
+    RemovalHost(asked, onClose = { asked = null }) {
         LazyPageScaffold(title = "Notes", onBack = onBack, sidePadding = 0.dp) {
             if (notes.isEmpty()) {
                 item(key = "empty") {
@@ -75,9 +75,9 @@ fun NotesScreen(metadata: QuranMetadata, notes: List<Note>, onOpen: (SavedPassag
                             ),
                         ) {
                             // The place in gold, then the reader's words in the voice of the app.
-                            Column(margin) {
+                            Column(margin, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                                 QuranText(place, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
-                                QuranText(note.body, QuranTheme.typography.entry.copy(fontSize = NOTE_SIZE, lineHeight = NOTE_LINE))
+                                QuranText(note.body, QuranTheme.typography.entry.copy(fontSize = NOTE_SIZE, lineHeight = NOTE_LINE, textDirection = TextDirection.ContentOrLtr))
                             }
                             HairlineDivider(modifier = margin.padding(vertical = Spacing.l))
                         }
@@ -85,7 +85,6 @@ fun NotesScreen(metadata: QuranMetadata, notes: List<Note>, onOpen: (SavedPassag
                 }
             }
         }
-        RemoveSheet(asked) { asked = null }
     }
 }
 

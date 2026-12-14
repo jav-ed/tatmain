@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.controls.HairlineDivider
@@ -80,7 +81,7 @@ fun PrayerPlaceScreen(control: PrayerControl, onBack: () -> Unit) {
         }
 
         PageSection("Or type the coordinates") {
-            QuranText("For a place that is not in the list. Your phone's map or a trusted atlas gives the degrees. Nothing you type here is sent anywhere.", typography.caption, color = colors.textSecondary)
+            QuranText("For a place that is not in the list. Your phone's map or a trusted atlas gives the degrees. Nothing you type here is sent anywhere.", typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
             val input = PlaceInput(name, latitude, longitude, zone)
             ValueField("Name of the place (optional)", name, { name = it }, hint = "Home")
             // The two degrees stay a pair when space allows and become full-width fields at large text sizes.
@@ -89,7 +90,15 @@ fun PrayerPlaceScreen(control: PrayerControl, onBack: () -> Unit) {
             ZoneSuggestions(zone, index?.zoneIds.orEmpty()) { zone = it }
             val problem = input.problem(control.clock)
             PrimaryButton("Save and use this place", { choose(input.place(control.clock)) }, enabled = problem == null)
-            if (problem != null && (latitude.isNotEmpty() || longitude.isNotEmpty())) QuranText(problem, typography.caption, color = colors.textSecondary)
+            // Fields with input already explain their own errors. Only prompt for a missing value here.
+            val missing = when {
+                input.latitudeProblem != null -> latitude.isEmpty()
+                input.longitudeProblem != null -> longitude.isEmpty()
+                else -> zone.isEmpty()
+            }
+            if (missing && problem != null && (latitude.isNotEmpty() || longitude.isNotEmpty())) {
+                QuranText(problem, typography.caption, color = colors.textSecondary)
+            }
         }
     }
 }
@@ -132,7 +141,7 @@ private fun PlaceResult(place: PrayerPlace, detail: String?, onChoose: () -> Uni
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         QuranText(place.name, QuranTheme.typography.body.copy(fontWeight = FontWeight.SemiBold))
-        QuranText(detail ?: PlaceWords.ZONE_NOT_KNOWN, QuranTheme.typography.caption.copy(textDirection = androidx.compose.ui.text.style.TextDirection.ContentOrLtr), color = if (detail != null) QuranTheme.colors.textSecondary else QuranTheme.colors.text)
+        QuranText(detail ?: PlaceWords.ZONE_NOT_KNOWN, QuranTheme.typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = if (detail != null) QuranTheme.colors.textSecondary else QuranTheme.colors.text)
     }
 }
 

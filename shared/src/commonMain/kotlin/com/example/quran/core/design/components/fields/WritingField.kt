@@ -1,17 +1,17 @@
 package com.example.quran.core.design.components.fields
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -19,9 +19,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.design.components.text.QuranText
 
 /**
  * A field for the reader's own words, over several lines for a note or on one line for a name. The hint shows while the field is empty and also names the field for a
@@ -40,16 +40,15 @@ fun WritingField(
 ) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
-    val shape = RoundedCornerShape(14.dp)
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
+        interactionSource = interaction,
         modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = if (singleLine) 48.dp else 96.dp)
-            .clip(shape)
-            .background(colors.background)
-            .border(1.dp, colors.edge, shape)
+            .fieldSurface(focused, paper = colors.background)
+            .heightIn(min = if (singleLine) FieldHeight else 112.dp)
             .padding(horizontal = Spacing.l, vertical = Spacing.m)
             .semantics { contentDescription = hint },
         textStyle = typography.body.copy(color = colors.text, textDirection = TextDirection.ContentOrLtr),
@@ -58,7 +57,7 @@ fun WritingField(
         maxLines = maxLines,
         keyboardOptions = KeyboardOptions(imeAction = if (singleLine) ImeAction.Done else ImeAction.Default),
         decorationBox = { field ->
-            Box {
+            Box(contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart) {
                 if (value.text.isEmpty()) QuranText(hint, typography.body.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
                 field()
             }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
@@ -21,6 +22,6 @@ fun EmptyState(icon: ImageVector, title: String, body: String, modifier: Modifie
     Column(modifier.padding(top = Spacing.xxl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         LucideIcon(icon, QuranTheme.colors.ornament, size = 40.dp)
         QuranText(title, QuranTheme.typography.title)
-        QuranText(body, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
+        QuranText(body, QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), color = QuranTheme.colors.textSecondary)
     }
 }
