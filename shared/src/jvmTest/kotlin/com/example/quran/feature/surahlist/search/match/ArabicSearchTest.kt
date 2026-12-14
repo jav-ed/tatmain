@@ -25,6 +25,15 @@ class ArabicSearchTest {
     private fun ref(surah: Int, ayah: Int) = AyahRef(surah, ayah)
 
     @Test
+    fun backgroundSearchKeepsTheTotalAndOrderOfLimitedHits() = kotlinx.coroutines.runBlocking {
+        val query = simple.ayah(ref(1, 2)).split(' ').first()
+        val expected = searchArabic(searchText, query, 3)
+        val actual = searchArabicAsync(searchText, query, 3)
+        assertEquals(expected.total, actual.total)
+        assertEquals(expected.hits.map { it.ref }, actual.hits.map { it.ref })
+    }
+
+    @Test
     fun aWordTypedWithItsVowelsFindsTheAyahItIsIn() {
         // From every 20th ayah the simple script's own words, with all their marks, are searched: the ayah must be among the results.
         var checked = 0

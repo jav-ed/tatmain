@@ -37,12 +37,15 @@ import com.example.quran.feature.surahlist.search.match.arabicSearchWords
 import com.example.quran.feature.surahlist.search.match.findPlaces
 import com.example.quran.feature.surahlist.search.match.isArabicQuery
 import com.example.quran.feature.surahlist.search.match.isTranslationQuery
-import com.example.quran.feature.surahlist.search.match.searchArabic
+import com.example.quran.feature.surahlist.search.match.ArabicResults
+import com.example.quran.feature.surahlist.search.match.searchArabicAsync
 import com.example.quran.feature.surahlist.search.results.ArabicSearchFound
 import com.example.quran.feature.surahlist.search.results.SEARCH_RESULT_LIMIT
 import com.example.quran.feature.surahlist.search.results.typedResults
 import com.example.quran.feature.surahlist.search.start.SearchStart
 import kotlinx.coroutines.delay
+
+private const val SEARCH_PAUSE_MS = 150L
 
 /**
  * The search of the All surahs page, in place of the page while it is open: the way back and the field on top, and under them what was read and searched lately, or, once something is
@@ -65,23 +68,33 @@ internal fun SearchView(
     takeKeyboard: Boolean,
     onKeyboardTaken: () -> Unit,
 ) {
-    val targets = remember(typed) { findPlaces(typed, metadata) }
+    val targets = remember(typed, metadata) { findPlaces(typed, metadata) }
     // Reset results synchronously with the request; a cancelled query must never show hits for the next text/source set.
     val translationIds = (search.source as? SearchSource.Ready)?.choices?.map { it.id } ?: emptyList()
     var found by remember(typed, translationIds) { mutableStateOf<TranslationResults?>(null) }
     LaunchedEffect(typed, translationIds, search.translations) {
         if (translationIds.isNotEmpty() && isTranslationQuery(typed)) {
             // A brief pause avoids re-indexing while the keyboard is still composing a word. Work itself stays off the UI thread.
-            delay(150)
+            delay(SEARCH_PAUSE_MS)
             found = search.translations(translationIds, typed, SEARCH_RESULT_LIMIT)
         }
     }
     // Arabic-script input can also be Urdu: Arabic results and translation results coexist (N4, N5).
     val arabicTyped = isArabicQuery(typed)
     val quran = (text as? QuranTextState.Available)?.quran
-    val arabicFound = remember(typed, search.source, quran) {
-        if (!arabicTyped || quran == null) null else ArabicSearchFound(
-            results = searchArabic(quran.arabicSearch, typed, SEARCH_RESULT_LIMIT),
+    // Key the scan only on its inputs. Switching translations changes the displayed lines, never the Arabic matches.
+    var matches by remember(typed, quran) { mutableStateOf<ArabicResults?>(null) }
+    LaunchedEffect(typed, quran) {
+        if (arabicTyped && quran != null) {
+            delay(SEARCH_PAUSE_MS)
+            matches = searchArabicAsync(quran.arabicSearch, typed, SEARCH_RESULT_LIMIT)
+        }
+    }
+    val results = matches
+    val arabicPending = arabicTyped && quran != null && results == null
+    val arabicFound = remember(typed, results, search.source, quran) {
+        if (results == null || quran == null) null else ArabicSearchFound(
+            results = results,
             words = arabicSearchWords(typed),
             // The hits stay in the Madani text whatever the script: their marks map the clean text onto it (Decisions/arabic_Scripts.md).
             shown = quran.arabic,
@@ -108,6 +121,26 @@ internal fun SearchView(
         onOpen(surah, ayah)
     }
 
+    // Enter during a scan waits for this query only. A slower Arabic match still takes priority over a translation.
+    var submitted by remember(typed, quran, translationIds) { mutableStateOf(false) }
+    LaunchedEffect(submitted, arabicPending, found) {
+        if (!submitted) return@LaunchedEffect
+        val place = targets.firstOrNull()
+        val arabic = results?.hits?.firstOrNull()
+        val translation = found?.hits?.firstOrNull()
+        when {
+            place != null -> openFound(place.surah.number, place.ayah)
+            arabicPending -> return@LaunchedEffect
+            arabic != null -> openFound(arabic.ref.surah, arabic.ref.ayah)
+            translation != null -> {
+                search.onSearched(typed)
+                search.onOpenTranslation(translation)
+            }
+            translationIds.isNotEmpty() && isTranslationQuery(typed) && found == null -> return@LaunchedEffect
+        }
+        submitted = false
+    }
+
     Column(Modifier.fillMaxSize()) {
         Row(
             // As high as the head of the page, so the hairline under it stays where it is when the search opens.
@@ -120,20 +153,7 @@ internal fun SearchView(
                 onValueChange = onTyped,
                 hint = SURAH_SEARCH_HINT,
                 shortHint = SURAH_SEARCH_SHORT_HINT,
-                // Enter opens the first of what was found: a place, else an ayah in the Arabic, else one in a translation.
-                onGo = {
-                    val firstPlace = targets.firstOrNull()
-                    val firstArabic = arabicFound?.results?.hits?.firstOrNull()
-                    val firstTranslation = found?.hits?.firstOrNull()
-                    when {
-                        firstPlace != null -> openFound(firstPlace.surah.number, firstPlace.ayah)
-                        firstArabic != null -> openFound(firstArabic.ref.surah, firstArabic.ref.ayah)
-                        firstTranslation != null -> {
-                            search.onSearched(typed)
-                            search.onOpenTranslation(firstTranslation)
-                        }
-                    }
-                },
+                onGo = { submitted = true },
                 modifier = Modifier.weight(1f).padding(start = Spacing.xs).focusRequester(field),
             )
         }
@@ -154,7 +174,7 @@ internal fun SearchView(
                     )
                 }
             } else {
-                typedResults(typed, targets, search.source, found, arabicFound, metadata, textComing = text is QuranTextState.Coming, onOpenTranslation = { hit ->
+                typedResults(typed, targets, search.source, found, arabicFound, arabicPending, metadata, textComing = text is QuranTextState.Coming, onOpenTranslation = { hit ->
                     search.onSearched(typed)
                     search.onOpenTranslation(hit)
                 }, onOpen = ::openFound)

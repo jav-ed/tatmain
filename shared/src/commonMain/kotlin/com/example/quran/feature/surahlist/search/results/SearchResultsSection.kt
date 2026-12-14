@@ -42,6 +42,7 @@ fun LazyListScope.typedResults(
     found: TranslationResults?,
     /** Arabic results (feature N4) can coexist with translation results for an Arabic-script keyboard. */
     arabicFound: ArabicSearchFound?,
+    arabicPending: Boolean,
     metadata: QuranMetadata,
     textComing: Boolean,
     onOpenTranslation: (TranslationHit) -> Unit,
@@ -68,6 +69,10 @@ fun LazyListScope.typedResults(
     }
     if (textComing && isTranslationQuery(typed)) {
         item(key = "coming") { QuranTextComing() }
+        return
+    }
+    if (arabicPending) {
+        item(key = "arabic-loading") { Note("Searching in Arabic", Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         return
     }
     if (arabicFound != null) arabicHits(arabicFound, metadata, onOpen)
