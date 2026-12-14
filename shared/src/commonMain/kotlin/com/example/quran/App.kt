@@ -63,6 +63,7 @@ import com.example.quran.core.design.typography.LocalArabicSamples
 import com.example.quran.core.design.typography.rememberArabicSamples
 import com.example.quran.core.design.typography.LatinFont
 import com.example.quran.core.design.typography.family
+import com.example.quran.core.design.typography.wordsFamily
 import com.example.quran.core.design.typography.quranTypography
 import com.example.quran.core.design.typography.translationFace
 import com.example.quran.core.model.AyahRef
@@ -154,7 +155,7 @@ fun App(
 fun ReadingSettings.typography() =
     quranTypography(
         arabicFont.family(), arabicSize, translationSize, translationFace(translationId, translationFont), lineSpacing, interfaceFont.family(), voiceFont = LatinFont.Newsreader.family(),
-        wordsFont = arabicFont.apart.family(), madaniFont = arabicFont.madani.family(), arabicEndsAyah = arabicFont.script.endsAyah,
+        wordsFont = arabicFont.wordsFamily(), madaniFont = arabicFont.madani.family(), arabicEndsAyah = arabicFont.script.endsAyah,
     )
 
 /**
@@ -213,7 +214,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         LoadingScreen()
         return
     }
-    CompositionLocalProvider(LocalDrawings provides drawings, LocalBismillah provides quran?.arabicIn(state.settings.arabicFont.script.apart)?.ayah(AyahRef(1, 1)), LocalReciterPictures provides reciterPictures, LocalArabicSamples provides quran?.let { rememberArabicSamples(it) }, LocalReadingLoader provides viewModel.readingLoader) {
+    CompositionLocalProvider(LocalDrawings provides drawings, LocalBismillah provides quran?.bismillah, LocalReciterPictures provides reciterPictures, LocalArabicSamples provides quran?.let { rememberArabicSamples(it) }, LocalReadingLoader provides viewModel.readingLoader) {
         val playerState by player.state.collectAsState()
         FollowPosition(playerState, player::followPosition)
         PlayerFollowsReciter(state.settings.reciter, state.metadata, player)

@@ -17,7 +17,7 @@ It runs `Code/CI_CD/Steps/release_apk.sh` inside `fnox exec -c Code/Secrets/app_
 1. Takes `origin/main` as GitHub has it, never the working tree, so a release is always the public code. Push first.
 2. Needs the notes `Project_Manag/Docs/Release/Notes/<version>.md` in that commit (written for readers, in our voice).
 3. Builds in a clean worktree under `Scratch/Release/` with the shared build lock (`/tmp/quran-gradle.lock`, the one of the app-skills builds), reading the Quran text, translations and fonts from the assets folder.
-4. Checks the package, version name, version code and launcher against the release checkout with `Code/CI_CD/Steps/check_apk_identity.py` and aapt2 (2026-12-13). Checks with apksigner that the APK carries our release key and no other.
+4. Checks the package, version name, version code and launcher against the release checkout with `Code/CI_CD/Steps/check_apk_identity.py` and aapt2 (2026-12-13). Rejects APKs containing the retired Nastaleeq JSON even when the version matches (2026-12-14). Checks with apksigner that the APK carries our release key and no other.
 5. Writes `tatmain-<version>.apk` and its `.sha256` to `Scratch/Release/Out/` and creates the draft release `v<version>` with both.
 
 A release build without the key in its environment stops at `preReleaseBuild` and names what is missing.

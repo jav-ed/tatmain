@@ -56,7 +56,7 @@ class CreditsThanksFlowTest : FlowTest() {
     fun theQuranComplexOfTheFontsIsThankedWithTheDuaAndTheAuthorOfAmiriPlainly() = runApp(newStore(), startRoutes = parseStartRoute("credits:fonts"), ready = "Fonts") {
         // An Islamic institution by the owner's table (Project_Manag/Docs/Brand/thanks_And_Dua.md), so it gets the du'a, and the people behind the rest do not. The Uthmanic Hafs font and the
         // Indo-Pak font are by the same institution, so its sentence stands twice (the last font is scrolled to, so both are on the page when they are counted).
-        scrollTo("Indo-Pak Nastaleeq text and font")
+        scrollTo("Hafs Nastaleeq font")
         onAllNodes(hasText("JazakAllahu khairan, King Fahd Glorious Quran Printing Complex. May Ar-Rahman accept from them and reward them in this life and the next.")).assertCountEquals(2)
         scrollTo("Thank you, Khaled Hosny and the Amiri Project Authors.")
     }

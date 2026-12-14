@@ -19,7 +19,7 @@ class BundledTextCheckTest {
         val check = runBlocking { QuranRepository().checkText() }
         // The other Arabic script, the surah/page tables and the four bundled translations. The shipped Tanzil files are left out: the reader is shown the downloaded ones.
         assertEquals(
-            listOf("hafs-nastaleeq.json", "indopak-quranwbw.txt", "quran-data.xml", "translations/de.aburida.txt", "translations/en.sahih.txt", "translations/en.transliteration.txt", "translations/ur.jalandhry.txt"),
+            listOf("indopak-quranwbw.txt", "quran-data.xml", "translations/de.aburida.txt", "translations/en.sahih.txt", "translations/en.transliteration.txt", "translations/ur.jalandhry.txt"),
             check.files.map { it.path },
         )
         check.files.forEach { assertTrue(it.matches, "${it.path} differs from the recorded fingerprint") }

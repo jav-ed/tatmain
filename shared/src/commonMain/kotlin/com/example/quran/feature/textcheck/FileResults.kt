@@ -106,7 +106,6 @@ private fun DifferRow(file: FileCheck, label: String) {
 
 // The other script first, then the tables, then the translations.
 private fun order(path: String): Int = when (path) {
-    "hafs-nastaleeq.json" -> 2
     "indopak-quranwbw.txt" -> 3
     "quran-data.xml" -> 4
     else -> 5
@@ -114,7 +113,6 @@ private fun order(path: String): Int = when (path) {
 
 // What a file is, in words. A path that is not known here is shown as it is, never hidden.
 private fun labelOf(path: String, translations: List<TranslationChoice>): String = when {
-    path == "hafs-nastaleeq.json" -> "Arabic text in the Indo-Pak script"
     path == "indopak-quranwbw.txt" -> "Arabic text in the Indo-Pak script, with its signs"
     path == "quran-data.xml" -> "Surah and page tables"
     path.startsWith("translations/") -> {

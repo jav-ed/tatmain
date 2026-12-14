@@ -72,8 +72,6 @@ private fun ArabicStyleRow(font: ArabicFont, sample: String?, selected: Boolean,
 // What the script is, in our own words: the Indo-Pak text is spelled its own way, so the reader knows that it is not the Madani text in another look.
 private fun scriptNote(script: ArabicScript): String = when (script) {
     ArabicScript.Madani -> "Madani script"
-    // No row offers this script since 2026-12-03 (ArabicFont.choices); the line stays for the day it returns.
-    ArabicScript.IndoPak -> "Indo-Pak script, spelled its own way"
     ArabicScript.IndoPakSigns -> "Indo-Pak script, with the signs of the printed copies"
 }
 

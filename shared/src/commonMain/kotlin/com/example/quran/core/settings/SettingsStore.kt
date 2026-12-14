@@ -143,7 +143,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         val read = ReadingSettings(
             layout = ReaderLayout.valueOf(saved[LAYOUT]!!),
             // A style taken out of the choice (King Fahd Indo-Pak, 2026-12-03) is read as the one that replaces it.
-            arabicFont = ArabicFont.valueOf(saved[ARABIC_FONT]!!).stillChosen,
+            arabicFont = ArabicFont.fromSaved(saved[ARABIC_FONT]!!),
             // The migration for files saved before the Latin fonts could be chosen: the system font, as it always was.
             interfaceFont = saved[INTERFACE_FONT]?.let(LatinFont::valueOf) ?: ReadingSettings().interfaceFont,
             translationFont = saved[TRANSLATION_FONT]?.let(LatinFont::valueOf) ?: ReadingSettings().translationFont,

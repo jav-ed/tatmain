@@ -36,7 +36,7 @@ class TextCheckFlowTest : FlowTest() {
             onNodeWithText("Check Arabic (Quran)").performScrollTo().performClick()
             assertShown("All checks passed.")
             assertShown("Downloaded from Tanzil")
-            assertShown("Arabic text in the Indo-Pak script")
+            assertMissing("Arabic text in the Indo-Pak script")
             assertShown("Arabic text in the Indo-Pak script, with its signs")
             assertShown("Surah and page tables")
             assertShown("Translation: English · Saheeh International")

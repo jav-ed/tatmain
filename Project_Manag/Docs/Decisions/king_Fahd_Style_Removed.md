@@ -6,15 +6,13 @@
 
 The style was the King Fahd Complex's Hafs Nastaleeq text with its font, from a public mirror's JSON. Its letters and vowel marks equal the Complex's own document in all 6,236 ayat, but 7,970 signs of that document are missing from it, about 5,211 inside the ayat. They lie in the font's own range of signs (U+FB50 to U+FDFF), very likely the stop signs. A reader of the printed Indo-Pak copy relies on them, and we may not add them ourselves ([Quran text boundary](quran_Text_Boundary.md)). Evidence: Quran_Assets, `Project_Manag/Docs/Providers/Text_And_Fonts/king_Fahd_Complex.md`.
 
-## What stays in the app, and why
+## What the app uses instead
 
-The text and its font still ship, unseen as a choice, because AlQuran Neo needs them where its own text may not go without its font (`ArabicFont.apart`, `ArabicScript.apart`): the copied and shared text, the Bismillah of a surah card and the loading banner, and every Arabic word that is not the Quran (names of surahs, months and prayers, duas). There the missing signs matter less: another app could not draw AlQuran Neo's signs either. Its credit stays, since the files ship.
+On 2026-12-14 the owner retired the mirrored Nastaleeq JSON from the app. It is absent from the import list, runtime model and bundled file checks. There is no separate download. The original remains in Quran_Assets.
 
-- `ArabicFont.choices` is the list the settings show; `HafsNastaleeq` stays in the enum only for `apart`.
-- A reader who had chosen it reads AlQuran Neo after the update (`ArabicFont.stillChosen`, read in `SettingsStore`).
+- Copying or sharing plain text uses the verified Tanzil Madani edition and its credit for every reading style. A recipient may have no font for QuranWBW’s signs.
+- The standalone Bismillah on the welcome page, loading banner and surah cards comes from Tanzil at 1:1. The accompanying typeface is the Madani one. The rules for when a surah needs a separate opening stay the same.
+- The Indo-Pak reader, style preview and image cards keep QuranWBW’s unchanged edition with AlQuran Neo, including its signs. The separate Hafs Nastaleeq font remains for names and headings.
+- `ArabicFont.fromSaved` recognises the former setting and selects AlQuran Neo. Unknown values still stop the load.
 
-## Options dropped
-
-- **Keep it, with a note that signs are missing:** a reader would still be shown a copy that is not the printed one.
-- **Remove the text and font entirely:** AlQuran Neo would lose its copy text, its card Bismillah and the font of its other Arabic words.
-- **Import the Complex's own document:** a new import, only on the owner's word; it may bring the style back.
+Use `CopiedAyahTest` to check the source, credit and openings for each style, and `BundledTextCheckTest` to check the exact file list.

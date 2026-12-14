@@ -1,5 +1,14 @@
 package com.example.quran.feature.reader.actions
 
+import com.example.quran.core.app.AppState
+import com.example.quran.core.data.QuranRepository
+import com.example.quran.core.design.typography.ArabicFont
+import com.example.quran.core.model.QuranTextState
+import com.example.quran.core.model.SavedPassage
+import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.feature.reader.share.passageCardContent
+import com.example.quran.testing.ReadingText
+import kotlinx.coroutines.runBlocking
 import com.example.quran.core.data.TanzilMetadataParser
 import com.example.quran.core.data.TanzilTextParser
 import com.example.quran.core.data.TranslationParser
@@ -17,6 +26,38 @@ class CopiedAyahTest {
     private val assets = File(System.getProperty("quran.assets.dir"))
 
     private fun read(path: String): String = File(assets, path).readBytes().decodeToString(throwOnInvalidSequence = true)
+
+    // Exercise the real reader paths. A style change must never export font-specific signs as plain text.
+    @Test
+    fun plainTextAndStandaloneOpeningsUseTanzilWhileCardsKeepTheReadersStyle() = runBlocking {
+        val repository = QuranRepository(ReadingText.shared)
+        val metadata = repository.loadMetadata()
+        val quran = repository.loadQuran(metadata, repository.readingPack(metadata))
+        val tanzil = TanzilTextParser.parse(read("Text/Tanzil/quran-uthmani.txt")).passages
+        val opening = tanzil.ayah(AyahRef(1, 1))
+        assertTrue(quran.bismillah == opening, "The standalone opening differs from the imported Tanzil ayah")
+        assertTrue(ArabicFont.fromSaved("HafsNastaleeq") == ArabicFont.AlQuranNeo)
+        for (font in ArabicFont.choices) {
+            val state = AppState.Ready(
+                metadata, QuranTextState.Available(quran), ReadingSettings(arabicFont = font, translationId = null),
+                emptyList(), null, emptyMap(), null, emptySet(), emptyList(), false, null,
+            )
+            for (number in 1..114) {
+                val expected = if (font == ArabicFont.AlQuranNeo && number != 1 && number != 9) opening else null
+                assertTrue(quran.cardBismillah(font.script, number) == expected, "Unexpected opening for $font in surah $number")
+            }
+            for (passage in listOf(SavedPassage.parse("2:34"), SavedPassage.parse("2:34-36"))) {
+                val refs = (passage.first.ayah..passage.last.ayah).map { AyahRef(passage.surah, it) }
+                val plain = passageText(state, quran, passage)
+                assertTrue(plain.startsWith(refs.joinToString("\n\n") { tanzil.ayah(it) } + "\n\n"), "Plain text differs for $font at $passage")
+                assertTrue(plain.contains(ArabicScript.Madani.source), "Tanzil credit missing for $font")
+                val card = passageCardContent(state, quran, passage)
+                val edition = if (font == ArabicFont.AlQuranNeo) quran.arabicIndoPakSigns else tanzil
+                assertTrue(card.ayahs.map { it.arabic } == refs.map { edition.ayah(it) }, "Image text differs for $font at $passage")
+                assertTrue(card.arabicSource == font.script.source, "Image credit differs for $font")
+            }
+        }
+    }
 
     @Test
     fun everyCopiedAyahStartsWithTheImportedArabicAndTranslationUnchanged() {

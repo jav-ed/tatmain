@@ -1,7 +1,6 @@
 package com.example.quran.feature.surahfacts
 
 import com.example.quran.core.data.KeyedTextParser
-import com.example.quran.core.data.KfgqpcJsonParser
 import com.example.quran.core.data.TanzilMetadataParser
 import com.example.quran.core.data.TanzilTextParser
 import com.example.quran.core.model.AyahRef
@@ -26,7 +25,6 @@ class SurahFactsTest {
         TanzilMetadataParser.parse(read("Text/Tanzil/quran-data.xml")),
         TanzilTextParser.parse(read("Text/Tanzil/quran-uthmani.txt")).passages,
         TanzilTextParser.parse(read("Text/Tanzil/quran-simple-clean.txt")).passages.map(ArabicFold::fold),
-        KfgqpcJsonParser.parse(read("Text/KFGQPC/HafsNastaleeq_Ver10.json"), TanzilMetadataParser.parse(read("Text/Tanzil/quran-data.xml"))),
         KeyedTextParser.parse(read("Text/QuranWBW/IP-M-ABA-WA.txt"), TanzilMetadataParser.parse(read("Text/Tanzil/quran-data.xml"))),
     )
 

@@ -20,14 +20,14 @@ import com.example.quran.core.model.SurahInfo
 /**
  * The card that opens a surah: the plain card of the app (the one of Continue reading on the main menu) with the surah name in Arabic, its transliteration and translation in the
  * serif, and where it was revealed and how long it is underneath. The names are the metadata source's own words. The Bismillah is drawn under the card only when the script has it apart from the
- * first ayah ([bismillah], the text of 1:1 of that script, see R18); where the text has it, it is already the beginning of the first ayah (Docs/Descr/Features/Reading_Views/the_Reader.md).
+ * first ayah ([bismillah], the imported Tanzil ayah at 1:1, see R18); where the text has it, it is already the beginning of the first ayah (Docs/Descr/Features/Reading_Views/the_Reader.md).
  * A tap on the card opens the facts of the surah (S13).
  */
 @Composable
 fun SurahHeader(surah: SurahInfo, onOpenFacts: () -> Unit, modifier: Modifier = Modifier, bismillah: String? = null) {
     Column(modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         SurahCard(surah, onOpenFacts)
-        if (bismillah != null) QuranText(bismillah, QuranTheme.typography.arabicTitle, modifier = Modifier.fillMaxWidth(), color = QuranTheme.colors.ornament, textAlign = TextAlign.Center)
+        if (bismillah != null) QuranText(bismillah, QuranTheme.typography.bismillah, modifier = Modifier.fillMaxWidth(), color = QuranTheme.colors.ornament, textAlign = TextAlign.Center)
     }
 }
 

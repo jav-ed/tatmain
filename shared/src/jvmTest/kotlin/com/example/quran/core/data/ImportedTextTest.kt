@@ -6,9 +6,6 @@ import com.example.quran.core.model.Passages
 import com.example.quran.core.model.Quran
 import com.example.quran.core.model.RevelationPlace
 import com.example.quran.testing.AssetFiles
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonPrimitive
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -46,20 +43,6 @@ class ImportedTextTest {
         val parsed = TanzilTextParser.parse(content)
         assertSameLines(dataLines(content), rebuild(parsed.passages), "Arabic text")
         assertEquals(6236, parsed.passages.ayahCount)
-    }
-
-    // The Indo-Pak text has no surah and ayah in its file, they come from the structure data. So the promise is: every ayah, in the order of the file, is the text the file has,
-    // none lost, moved or changed. The expected texts are read here straight from the JSON, apart from the parser.
-    @Test
-    fun indoPakTextIsKeptExactlyAsImportedAndNumberedByTheStructure() {
-        val metadata = TanzilMetadataParser.parse(read("Text/Tanzil/quran-data.xml"))
-        val content = read("Text/KFGQPC/HafsNastaleeq_Ver10.json")
-        val fileTexts = Json.parseToJsonElement(content).jsonArray.map { it.jsonArray[0].jsonPrimitive.content }
-        val parsed = KfgqpcJsonParser.parse(content, metadata)
-        val rebuilt = (1..114).flatMap { parsed.surah(it) }
-        assertSameLines(fileTexts, rebuilt, "Indo-Pak text")
-        assertEquals(6236, parsed.ayahCount)
-        for (surah in metadata.surahs) assertEquals(surah.ayahCount, parsed.surah(surah.number).size, "surah ${surah.number}")
     }
 
     // The text of QuranWBW.com may only be shown unchanged: every ayah is the bytes of its line after the tab, the signs at its end included. The expected lines are cut here apart from the parser.
@@ -140,7 +123,6 @@ class ImportedTextTest {
             TanzilMetadataParser.parse(read("Text/Tanzil/quran-data.xml")),
             TanzilTextParser.parse(read("Text/Tanzil/quran-uthmani.txt")).passages,
             TanzilTextParser.parse(read("Text/Tanzil/quran-simple-clean.txt")).passages.map(ArabicFold::fold),
-            KfgqpcJsonParser.parse(read("Text/KFGQPC/HafsNastaleeq_Ver10.json"), TanzilMetadataParser.parse(read("Text/Tanzil/quran-data.xml"))),
             KeyedTextParser.parse(read("Text/QuranWBW/IP-M-ABA-WA.txt"), TanzilMetadataParser.parse(read("Text/Tanzil/quran-data.xml"))),
         )
     }

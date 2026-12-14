@@ -18,9 +18,8 @@ internal fun fontCredits() = CreditSection("fonts", "The fonts", listOf(
         notice = CreditNotice("It may be used and copied free of cost, and it may not be sold or changed."),
     ),
     CreditEntry(
-        // The text and font are a pair, used exactly as published (R18). The same institution supplies both Quranic assets.
-        id = "font:indopak-nastaleeq", name = "Indo-Pak Nastaleeq text and font", providerId = "king-fahd",
-        facts = listOf("King Fahd Glorious Quran Printing Complex, Al Madinah Al Munawwarah, Hafs Nastaleeq, version 1.0. It is the Indo-Pak script of the Quran, the text and the font made for it."),
+        id = "font:indopak-nastaleeq", name = "Hafs Nastaleeq font", providerId = "king-fahd",
+        facts = listOf("King Fahd Glorious Quran Printing Complex, Al Madinah Al Munawwarah, Hafs Nastaleeq, version 1.0. Used for names and headings in the Indo-Pak style."),
         notice = CreditNotice("It may be used and copied free of cost, and it may not be sold or changed."),
     ),
     CreditEntry(

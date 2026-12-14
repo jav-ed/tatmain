@@ -13,7 +13,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runSkikoComposeUiTest
 import androidx.compose.ui.text.font.FontFamily
 import com.example.quran.core.data.KeyedTextParser
-import com.example.quran.core.data.KfgqpcJsonParser
 import com.example.quran.core.data.TanzilMetadataParser
 import com.example.quran.core.data.TanzilTextParser
 import com.example.quran.core.design.components.text.QuranText
@@ -42,7 +41,6 @@ class QuranTextGateTest {
             metadata,
             TanzilTextParser.parse(AssetFiles.text("Text/Tanzil/quran-uthmani.txt")).passages,
             TanzilTextParser.parse(AssetFiles.text("Text/Tanzil/quran-simple-clean.txt")).passages.map(ArabicFold::fold),
-            KfgqpcJsonParser.parse(AssetFiles.text("Text/KFGQPC/HafsNastaleeq_Ver10.json"), metadata),
             KeyedTextParser.parse(AssetFiles.text("Text/QuranWBW/IP-M-ABA-WA.txt"), metadata),
         )
     }

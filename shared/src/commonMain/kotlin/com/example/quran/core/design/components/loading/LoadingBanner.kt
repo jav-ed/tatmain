@@ -32,8 +32,7 @@ import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
 
 /**
- * The Bismillah as the Quran text of the app has it (ayah 1:1, exactly as imported), set by the app once the Quran is loaded. Until then it is null
- * and the banner says the word in our own letters, because the text and its font are not there yet and a Latin word is ours to write.
+ * Use ayah 1:1 exactly as imported from Tanzil. Until it has been verified, the banner uses a Latin label.
  */
 val LocalBismillah = staticCompositionLocalOf<String?> { null }
 
@@ -58,7 +57,7 @@ fun LoadingBanner(message: String, modifier: Modifier = Modifier, detail: String
     ) {
         // The Arabic of the Quran as imported where the app has it, our own letters where it has not yet.
         if (bismillah != null) {
-            QuranText(bismillah, typography.arabicTitle, Modifier.loadingLight(), color = colors.ornament, textAlign = TextAlign.Center)
+            QuranText(bismillah, typography.bismillah, Modifier.loadingLight(), color = colors.ornament, textAlign = TextAlign.Center)
             QuranText("Bismillah", typography.caption, color = colors.textSecondary)
         } else {
             QuranText("Bismillah", typography.title, Modifier.loadingLight(), color = colors.ornament)

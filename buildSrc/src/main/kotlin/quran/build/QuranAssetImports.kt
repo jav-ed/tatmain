@@ -14,8 +14,7 @@ object QuranAssetImports {
         "Text/Tanzil/quran-uthmani.txt" to "files/quran/quran-uthmani.txt",
         "Text/Tanzil/quran-simple-clean.txt" to "files/quran/quran-simple-clean.txt",
         "Text/Tanzil/quran-data.xml" to "files/quran/quran-data.xml",
-        // The Indo-Pak script (feature R18): the King Fahd Complex's Nastaleeq text and the font made for it, as a pair. Decisions/arabic_Scripts.md.
-        "Text/KFGQPC/HafsNastaleeq_Ver10.json" to "files/quran/hafs-nastaleeq.json",
+        // Names and headings in the Indo-Pak layout still use this font. Standalone Arabic for reading comes from Tanzil.
         "Fonts/KFGQPC/HafsNastaleeq_Ver10.otf" to "font/kfgqpc_hafs_nastaleeq.otf",
         // The Indo-Pak text of QuranWBW.com and the font made for it: allowed only together, unchanged and for the Quran only (Quran_Assets: Permissions/Granted/quran_Wbw.md).
         "Text/QuranWBW/IP-M-ABA-WA.txt" to "files/quran/indopak-quranwbw.txt",

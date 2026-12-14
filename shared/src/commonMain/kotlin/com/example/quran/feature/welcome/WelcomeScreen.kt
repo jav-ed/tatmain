@@ -21,13 +21,9 @@ import com.example.quran.core.design.marks.quran.book.QURAN_BOOK_WAIT_SECONDS
 import com.example.quran.core.design.marks.quran.book.QURAN_BOOK_WIDTH
 import com.example.quran.core.design.marks.quran.book.QuranBook
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranTextState
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
-
-/** The ayah that opens the Quran. Its text is the Bismillah, and it is shown exactly as imported. */
-private val BISMILLAH = AyahRef(1, 1)
 
 /**
  * The first-run page (feature SD5): the one card with the Bismillah, the greeting and the wish ([WelcomeCard]), the Quran opening under it ([QuranBook]), the two choices a reader makes first on the paper under it (the translation
@@ -62,7 +58,7 @@ fun WelcomeScreen(
                 Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = Spacing.pageSide, vertical = Spacing.s),
                 verticalArrangement = Arrangement.spacedBy(Spacing.l),
             ) {
-                WelcomeCard((text as? QuranTextState.Available)?.quran?.arabic?.ayah(BISMILLAH))
+                WelcomeCard((text as? QuranTextState.Available)?.quran?.bismillah)
                 // The Bismillah is the first thing the reader sees; the Quran opens under it after a moment, the one picture of the page that moves.
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { QuranBook(Modifier.width(QURAN_BOOK_WIDTH), startDelaySeconds = QURAN_BOOK_WAIT_SECONDS) }
                 WelcomeChoices(settings, translations, onChange, onOpenReciters)

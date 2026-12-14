@@ -42,11 +42,14 @@ data class QuranTypography(
     val entry: TextStyle,
     /** What a line of the main menu has to say in a figure (a time, a day, a count), in the voice face with figures of one height and one width. */
     val figure: TextStyle,
-)
+) {
+    // All standalone openings use Tanzil, even when the heading above them is in an Indo-Pak face.
+    val bismillah = arabicTitle.copy(fontFamily = arabicMadani.fontFamily)
+}
 
 /**
  * Builds the styles from the reader's choices: the Arabic font family, the two text sizes in sp, how the translation is set and the room between lines.
- * [arabicFont] is for the Quran text of the chosen style, [wordsFont] for every other Arabic word and [madaniFont] for the Madani text (a style for which they differ: ArabicFont.apart, ArabicFont.madani).
+ * [arabicFont] is for the Quran text of the chosen style, [wordsFont] for every other Arabic word and [madaniFont] for the Madani text (a style for which they differ: ArabicFont.wordsFamily, ArabicFont.madani).
  * [interfaceFont] is the family of the interface text (body, captions, labels), null for the system font. [voiceFont] is the serif the app speaks in where it names
  * something or says a figure (titles, the lines of the main menu, a time): it is the app's own and not a choice of the reader, and null (a test, a tool) falls back to [interfaceFont].
  */

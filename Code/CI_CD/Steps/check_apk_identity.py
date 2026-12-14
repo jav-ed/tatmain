@@ -5,6 +5,7 @@ import re
 import subprocess
 import tomllib
 from pathlib import Path
+from zipfile import ZipFile
 
 
 def main():
@@ -32,6 +33,12 @@ def main():
         for field, value in fields.items():
             if found.get(field) != value:
                 raise SystemExit(f"{args.apk}: {prefix}.{field} is {found.get(field)!r}, expected {value!r} from {args.source}")
+    # Older builds can share this version code. Check the packaged resources before accepting a release.
+    with ZipFile(args.apk) as archive:
+        retired = {"hafs-nastaleeq.json", "hafsnastaleeq_ver10.json"}
+        for name in archive.namelist():
+            if Path(name).name.lower() in retired:
+                raise SystemExit(f"{args.apk}: retired Nastaleeq JSON found at {name}. Rebuild from the approved sources.")
     print(f"{args.apk}: verified {expected['name']} {version} ({expected['versionCode']}) and launcher {android['activity']}")
 
 

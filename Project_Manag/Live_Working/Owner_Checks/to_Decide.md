@@ -2,7 +2,7 @@
 
 Small decisions, each with the agent's recommendation. Each can wait, and a plain choice is never wrong.
 
-- [ ] **Public APK, before launch (2026-12-13).** The draft contains the King Fahd Complex’s Nastaleeq JSON. The Quran_Assets register still has an open question about the exact text. Keep release on hold until the register clears this use and the four bundled translation and transliteration files have been reviewed. See [the release gates](../../Docs/Release/build_A_Release.md#publishing-a-draft).
+- [ ] **Public APK, before launch (2026-12-14).** Review the four bundled translation and transliteration files against the permissions register. See [the release gates](../../Docs/Release/build_A_Release.md#publishing-a-draft).
 
 - [ ] **Read the words of the adhan once, seven phrases (2026-12-03, about 5 minutes).** As you chose, the Arabic was imported by script from the published text of Abu Dawud 499 (501 for "as-salatu khayrun mina-n-nawm"), cut word by word, nothing typed. Read the seven rows in `shared/src/commonMain/composeResources/files/adhan/adhan_words.json` (the Arabic, our transliteration as the title, our meaning) against sunnah.com/abudawud:499 and :501, then tell me which are right; I mark them checked with your words ([words of the adhan](../../Docs/Azan/Adhan/Words/linker_Words.md)).
 

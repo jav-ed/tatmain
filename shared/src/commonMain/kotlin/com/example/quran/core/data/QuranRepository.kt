@@ -41,8 +41,7 @@ class QuranRepository(
 
     /**
      * The Arabic text in every script and the search text, read and checked against [metadata] (a surah with another number of ayat stops the app). The Madani text and the search text are the
-     * installed [reading] pack, proven against its receipt as they are read: a file that changed on the phone stops the app and is removed, never shown. The Indo-Pak texts still ship with the
-     * app until they have packs of their own.
+     * installed [reading] pack, proven against its receipt as they are read: a file that changed on the phone stops the app and is removed, never shown. The verified Indo-Pak edition ships with its matching font.
      */
     suspend fun loadQuran(metadata: QuranMetadata, reading: DownloadPack): Quran = withContext(Dispatchers.Default) {
         val store = checkNotNull(downloads) { "The Quran text is installed through the downloads, and this platform has no way to download" }
@@ -50,9 +49,8 @@ class QuranRepository(
         val arabic = TanzilTextParser.parse(installed(ReadingPacks.ARABIC_FILE)).passages
         // The clean script is only for finding words: it is folded once here, and nothing of it is ever shown.
         val searchText = TanzilTextParser.parse(installed(ReadingPacks.SEARCH_FILE)).passages.map(ArabicFold::fold)
-        val indoPak = KfgqpcJsonParser.parse(readText("$QURAN_DIR/hafs-nastaleeq.json"), metadata)
         val indoPakSigns = KeyedTextParser.parse(readText("$QURAN_DIR/indopak-quranwbw.txt"), metadata)
-        Quran(metadata, arabic, searchText, indoPak, indoPakSigns)
+        Quran(metadata, arabic, searchText, indoPakSigns)
     }
 
     /** The translations bundled in this build, from the index the build writes (`id|Language|Name` per line). */
