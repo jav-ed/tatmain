@@ -6,7 +6,11 @@
 
 - The word is the eleventh word of 13:28 in the imported Uthmani text (the third word is the same one with a *wa* in front). It is shown with its vowels and the ending it has in the ayah, because taking anything off would change the text ([Quran text boundary](../Decisions/quran_Text_Boundary.md)).
 - It is **never typed in the code or the docs.** `BrandName.arabic` in `core/model/BrandName.kt` cuts it out of the loaded text of 13:28 and stops the app if the word at that place does not carry the three letters of its root. `BrandNameTest` compares it with the imported file. The credits page shows it under "Tatmain" with the sentence that says where it comes from, and a "Read the ayah" button that opens 13:28 in the reader, so the meaning is read in the reader's own translation and not in our words.
-- Our words around it say only where the ayah is and what the word means (to find peace and rest). They do not translate the ayah.
+- Our words around it are always distinct from the ayah and its published translations.
+
+## What the name means to us
+
+The [first welcome and replay in About](../Design/Navigation/welcome_Page.md#replay-and-selection) give the Arabic ayah and its reference their own place. The heading **Our reflection** identifies our words about the heart, mind and soul (owner, 2026-12-14). The reader shows the published translation the reader chooses.
 
 ## The icon
 
@@ -32,4 +36,4 @@ For an isolated build, run `uv run Code/Development/Brand/make_icons.py --check 
 ## Left for the owner
 
 - Look the name up in the Play Store and the App Store by hand before the first release. A web search on 2026-10-10 found no app called Tatmain, which is not a store lookup and not a trademark check.
-- How the name is said: *tat-ma-inn*. Some readers may say "tat-main". A line under the name on the first page ("the hearts find peace") would help if the owner wants it, and it needs a decision, because that line would be a gloss on the ayah.
+- How the name is said: *tat-ma-inn*. Some readers may say "tat-main".

@@ -1,6 +1,7 @@
 package com.example.quran.core.design.components.loading
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.example.quran.FlowTest
@@ -43,8 +44,7 @@ class ReadingLoaderFlowTest : FlowTest() {
             assertShown("Final checks")
             assertShown("Inclusion")
 
-            release.complete(Unit)
-            assertShown("Alhamdulillah, Arabic (Quran) is ready to read.")
+            expectCompletion { release.complete(Unit) }
             // It says so for a moment and then goes: the home has the room back.
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Alhamdulillah, Arabic (Quran) is ready to read.").isEmpty() }
             assertMissing("Final checks")
@@ -60,15 +60,28 @@ class ReadingLoaderFlowTest : FlowTest() {
             assertShown("Try again")
 
             offline = false
-            onNodeWithText("Try again").performClick()
-            assertShown("Alhamdulillah, Arabic (Quran) is ready to read.")
+            expectCompletion { onNodeWithText("Try again").performClick() }
+        }
+    }
+
+    // Waiting for every animation to idle can miss the brief confirmation entirely.
+    private fun SkikoComposeUiTest.expectCompletion(finish: () -> Unit) {
+        mainClock.autoAdvance = false
+        try {
+            finish()
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) {
+                mainClock.advanceTimeByFrame()
+                onAllNodesWithText("Alhamdulillah, Arabic (Quran) is ready to read.").isNotEmpty()
+            }
+        } finally {
+            mainClock.autoAdvance = true
         }
     }
 
     @Test
     fun theWelcomePageShowsNothingOfItAndTheHomeShowsItAfterSkip() {
         fetcher.beforeAnswer = { CompletableDeferred<Unit>().await() }
-        runApp(newStore(), startRoutes = listOf(HomePage, Welcome), ready = "Start reading", downloads = support, textInstalled = false) {
+        runApp(newStore(), startRoutes = listOf(HomePage, Welcome), ready = "Continue", downloads = support, textInstalled = false) {
             assertMissing("Downloading Arabic (Quran)")
             onNodeWithText("Skip").performClick()
             assertShown("Downloading Arabic (Quran)")

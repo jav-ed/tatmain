@@ -1,5 +1,6 @@
 package com.example.quran.core.settings
 
+import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.audio.AfterSurah
 import com.example.quran.core.audio.PlaybackSpeed
 import com.example.quran.core.audio.Reciter
@@ -77,6 +78,8 @@ data class ReadingSettings(
     val touchFeedback: Boolean = true,
     /** Whether marking the day's portion of the reading goal as read, or finishing the goal, is answered by the rosette filling and sending its rings. Off unless the reader wants it, because the goal is a gentle one. */
     val celebration: Boolean = false,
+    /** The chosen welcome illustration, replayed from About. */
+    val welcomeScene: WelcomeScene = WelcomeScene.Water,
 ) {
     init {
         require(arabicSize in MIN_ARABIC_SIZE..MAX_ARABIC_SIZE) { "Arabic size $arabicSize is outside the allowed range" }

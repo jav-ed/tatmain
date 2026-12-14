@@ -1,26 +1,31 @@
-# The welcome page (N11, 2026-10-22)
+# First welcome and reading preferences
 
-*The page of the first start (route `welcome`, feature SD5 of [Settings and downloads](../../Descr/Features/Settings_And_Downloads/linker_Settings_And_Downloads.md)), the first thing a reader ever sees of the app. The look and why: the versions drawn, the direction and its rules ([Navigation N11](linker_Navigation.md)).*
+The [welcome flow](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeScreen.kt) opens over Home on the first launch when there is no saved reading position. Both steps share one navigation entry. Tatmain remembers that the welcome has appeared, even if the reader leaves early. A later launch opens Home or resumes reading.
 
-## Versions drawn
+## The greeting and the name Tatmain
 
-Four versions with the real palettes, light and Night (the Arabic as bars and never typed, the deep card drawn flat).
+[Still water](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeIntroduction.kt) fills the first screen. A point of light lands on the water and rises into Tatmain’s mark. **Continue** opens reading preferences and **Skip** goes straight to Home. Both actions are available from the first frame. The illustration uses the space left after measuring the words. On a short screen the page scrolls and the actions stay in reach.
 
-| Version | What it is | Verdict |
-| --- | --- | --- |
-| A. Before | Gold Bismillah and serif greeting on the paper, the grey paragraph, the picker, the reciter with its fine print, the button at the end of the scrolled column, the wish under it | Sound and complete. No first impression (a column of eight things at nearly one weight, it looks like a form), the action far down (625 dp on a page of 720 dp, under the fold on a phone of 320 x 640 dp), the wish a caption under the button. |
-| B. Paper, bar pinned | The same paper: Bismillah and greeting without a card, the wish under the greeting, the reciter as a plain row, "Start reading" in a bar at the foot | Calm and cheap, and it fixes the reach of the action and the fine print. The page opens on loose type and a form. |
-| C. Deep card, bar pinned | B, with the Bismillah, the greeting and the wish on the one deep card of the page and the choices on the paper under it | The first thing is the Bismillah on the deep colour the home and the other pages use for the one thing they say; one card, one action, the choices quiet. **Direction: C.** |
-| D. Two rows | C, but both choices as rows that open a page of their own ("Translation: English", "Reciter") | The shortest page, and no list that can grow. But the picker is the one control the settings and this page share, and a row takes the choice off the page: a reader who only wants "English" goes to another page and back. Left. |
+The [panel](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/signature/SignaturePanel.kt) draws the artwork separately from the words of Ar-Rahman. Once the verified text is available, the panel shows the ayah of [Tatmain’s name](../../Brand/app_Name.md) in the Madani face with its reference directly below.
 
-**Direction: C.** The deep card is what the goal card, the verdict of the privacy page and the thanks of the credits page already are: the one thing a page says, in the deepest colour. The first page of the app speaks the language of the rest, and what the reader does stands quiet on the paper under it. The rules that came out of it: **the first thing a reader sees of a page is the one thing it says, on its deep card, and what the reader can do stands quiet under it**, **the one action of a page that can grow is pinned in a bar and never stands at the end of the scroll**, **a line of the Quran that must fit steps down in size and is never wrapped (the text is not touched)**, **the fine print of a thing belongs to the page of that thing and not to the page where the reader meets it for the first time** (the source, the bit rate and the style of a reciter are on the reciter's page and in the settings).
+**Our reflection** introduces Tatmain’s own words under the reference. The artwork and reflection can appear before the reading pack is installed. Both the first welcome and the replay share this panel. The reader’s choice of translation applies in the reader and leaves the reflection unchanged.
 
-## Gotchas
+## Reading preferences
 
-- **The Bismillah does not fit the card on a phone of 320 dp at a fixed size.** With the 16 dp at the sides the card has 240 dp inside for a line of about 245 dp, so the last word stands alone on a second line. `TextAutoSize` (in Compose foundation 1.12.1, no opt-in needed) steps the line down a little at 320 dp and keeps it on one line (card 222 dp); at 360 dp it keeps its 34 sp. The size is measured at each step, so another Arabic font of the settings fits as well.
+The Bismillah, greeting and wish lead the second step. On a narrow phone the Bismillah fits on one line using the existing [greeting card](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeCard.kt). The [opening book](../quran_Mark.md#the-book-built) rests between the greeting and the translation picker. Its space is reserved from the first frame so the controls stay still. The book begins to open after a short pause. With reduced motion it is already open.
 
-## The book and the greeting (owner, 2026-11-03)
+The translation picker and reciter choice save each change immediately. Returning from the reciter page keeps the reader on this step. [About this release](../../Release/updates.md#feedback-and-releases) opens the optional note.
 
-- The card says the Bismillah and "Assalamu alaikum" with the wish "May Allah put baraka in your reading." There is no "Welcome.": the greeting is the welcome.
-- The Quran of the Rishta Web book (`QuranBook`, [the Quran mark and book](../quran_Mark.md)) opens under the card, the one thing on the page that moves. The Bismillah is seen first and the book begins a beat later.
-- The book takes about 170 dp, so on a phone of 360 by 780 dp the second choice (the reciter) is below the fold; "Start reading" stays in its bar. With the system setting "remove animations" on, the book is shown open at once; Battery saver does not change it.
+**Back** returns to the illustration. **Skip** opens Home. **Start reading** stays at the foot of the screen and opens the first ayah. No preference or release notice needs to be opened first.
+
+## Loading
+
+The [regular loading screen](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/loading/LoadingScreen.kt) opens with the Bismillah, the [opening book](../quran_Mark.md#the-book-built), Tatmain’s name and [our reflection](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/signature/SignatureText.kt). The book also appears on Reading preferences, giving both screens a shared illustration. The [first welcome](#the-greeting-and-the-name-tatmain) keeps its own landscape.
+
+The words stay still from the first frame. The book begins drawing immediately and appears fully open with reduced motion. On short screens with larger text the illustration gets smaller first. The status message appears after 1.5 seconds in space reserved for it. The app proceeds as soon as it is ready, even mid-animation.
+
+## Replay and selection
+
+Open **Settings → About → The name Tatmain**. **In bloom** grows an illuminated border around the mark. In **First light** the rising sun becomes its dot. Each scene runs once for seven seconds. Reduced motion shows the finished composition immediately. Choosing an illustration plays it and remembers the preference. Replay starts the same scene again. Returning to the page never resets the first-run flag or changes the launcher icon. The artwork can pause independently of the text. The page scrolls so the reader can reach the entire reflection at large text sizes.
+
+For an additional scene, start with [WelcomeScene](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/signature/WelcomeScene.kt). Its enum name is persisted. Keep the illustration in [art](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/signature/art/), draw it in the shared [coordinate space](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/signature/SignatureArtwork.kt), and use the existing [clock](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/signature/SignaturePlayback.kt). The picker and search vocabulary follow the scene list. Check the finished pose with reduced motion, the control contrast over each background and the [archive size](../../Investigation/Ui_Assets/Animation/performance.md#welcome-illustrations).

@@ -1,5 +1,6 @@
 package com.example.quran.core.settings
 
+import com.example.quran.core.design.signature.WelcomeScene
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -104,6 +105,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             saved[TOUCH_FEEDBACK] = settings.touchFeedback
             saved[PLAYER_SCENE] = settings.playerScene
             saved[CELEBRATION] = settings.celebration
+            saved[WELCOME_SCENE] = settings.welcomeScene.name
             saved[INK_IS_DEFAULT] = true
         }
     }
@@ -184,6 +186,8 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             playerScene = saved[PLAYER_SCENE] ?: ReadingSettings().playerScene,
             // The migration for files saved before the celebration existed: it is off.
             celebration = saved[CELEBRATION] ?: ReadingSettings().celebration,
+            // Installations from before the scene picker start with Still water.
+            welcomeScene = saved[WELCOME_SCENE]?.let(WelcomeScene::valueOf) ?: WelcomeScene.Water,
         )
         // Ink became the default (owner, 2026-12-11): a file still on the default before it takes Ink once. The mark is written with every save, so a reader who picks Light afterwards keeps it.
         // A reader who had picked Light on purpose looks the same and moves too.
@@ -244,6 +248,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         val INK_IS_DEFAULT = booleanPreferencesKey("ink_is_default")
         val FAVORITES = stringSetPreferencesKey("favorites")
         val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
+        val WELCOME_SCENE = stringPreferencesKey("welcome_scene")
         val WELCOMED = booleanPreferencesKey("welcomed")
         val RECENT_PLACES = stringPreferencesKey("recent_places")
         val LAST_SURAH = intPreferencesKey("last_surah")

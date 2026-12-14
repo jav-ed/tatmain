@@ -1,6 +1,5 @@
 package com.example.quran.entries
 
-import com.example.quran.feature.settings.about.news.EarlyReleaseNotice
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.navigation3.runtime.EntryProviderScope
@@ -70,19 +69,17 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
     }
     entry<Welcome> {
         with(wiring.value) {
-            EarlyReleaseNotice(initiallyOpen = state.firstRun) { _ ->
-                WelcomeScreen(
-                    text = state.text,
-                    settings = state.settings,
-                    translations = state.translationChoices,
-                    onChange = actions.changeSettings,
-                    onOpenReciters = { open(RecitersPage) },
-                    onShown = actions.markWelcomed,
-                    // "Start reading" does what it says: the Quran opens at its first ayah with the home under it. "Skip" goes to the home.
-                    onStart = { replaceTop(Reader(surah = 1, ayah = 1)) },
-                    onSkip = { back() },
-                )
-            }
+            WelcomeScreen(
+                text = state.text,
+                settings = state.settings,
+                translations = state.translationChoices,
+                onChange = actions.changeSettings,
+                onOpenReciters = { open(RecitersPage) },
+                onShown = actions.markWelcomed,
+                // "Start reading" does what it says: the Quran opens at its first ayah with the home under it. "Skip" goes to the home.
+                onStart = { replaceTop(Reader(surah = 1, ayah = 1)) },
+                onSkip = { back() },
+            )
         }
     }
     entry<Reader> { route ->

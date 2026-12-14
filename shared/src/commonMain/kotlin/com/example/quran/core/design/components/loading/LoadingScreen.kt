@@ -1,22 +1,14 @@
 package com.example.quran.core.design.components.loading
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -25,44 +17,80 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.layout.isLargeText
+import com.example.quran.core.design.marks.quran.book.QURAN_BOOK_WIDTH
+import com.example.quran.core.design.marks.quran.book.QuranBook
 import com.example.quran.core.design.motion.motionSpec
+import com.example.quran.core.design.signature.TatmainName
+import com.example.quran.core.design.signature.TatmainReflection
 import com.example.quran.core.design.theme.QuranTheme
 import kotlinx.coroutines.delay
 
 private const val MESSAGE = "Getting everything ready"
 private const val LATE_MILLIS = 1_500L
-private const val WORD_DP = 40
-private const val WORD_LINE_DP = 48
 
-/**
- * The first thing a reader sees, while the Quran is read (N11, 2026-10-22): the Bismillah in our own letters, large, on the paper of the reader's own theme, with the soft light of [LoadingBanner]
- * crossing it, and nothing else. The words of what is going on come in only when the wait is longer than usual: a load that lasts a second flashed a sentence nobody had the time to read. A screen reader
- * hears the sentence at once. The Quran is not loaded yet, so the word is Latin letters, which are ours to write (the Arabic as imported takes its place in every banner once it is there). The word is a
- * name and not a text to read, so it keeps its size at the largest text size, where the sentence under it takes the room it needs.
- */
+/** Only the status waits. The app can leave this screen on any frame. */
 @Composable
 fun LoadingScreen(modifier: Modifier = Modifier) {
     val colors = QuranTheme.colors
-    val typography = QuranTheme.typography
+    BoxWithConstraints(modifier.fillMaxSize().background(colors.background).safeDrawingPadding()) {
+        val landscape = maxWidth >= Spacing.wideScreenFrom && maxHeight < 540.dp
+        // Give enlarged text the room first. Very short windows can still scroll.
+        val compact = maxHeight < 720.dp && (isLargeText() || !landscape && maxHeight < 540.dp)
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight)
+                .padding(vertical = if (compact) Spacing.s else Spacing.xl),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            if (landscape) {
+                Row(Modifier.widthIn(max = 780.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    LoadingMark(compact, Modifier.weight(1f))
+                    LoadingWords(compact, Modifier.weight(1f))
+                }
+            } else {
+                LoadingMark(compact)
+                Spacer(Modifier.height(if (compact) Spacing.s else Spacing.l))
+                LoadingWords(compact)
+            }
+            LoadingStatus(compact)
+        }
+    }
+}
+
+@Composable
+private fun LoadingMark(compact: Boolean, modifier: Modifier = Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        QuranText("Bismillah", QuranTheme.typography.title, color = QuranTheme.colors.ornamentText)
+        Spacer(Modifier.height(if (compact) Spacing.m else Spacing.xxl))
+        QuranBook(Modifier.width(if (compact) 106.dp else QURAN_BOOK_WIDTH))
+    }
+}
+
+@Composable
+private fun LoadingWords(compact: Boolean, modifier: Modifier = Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        TatmainName(QuranTheme.colors.text)
+        Spacer(Modifier.height(if (compact) Spacing.m else Spacing.xl))
+        TatmainReflection(QuranTheme.colors.text)
+    }
+}
+
+@Composable
+private fun LoadingStatus(compact: Boolean) {
     var late by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         delay(LATE_MILLIS)
         late = true
     }
-    // A size in dp that the text size of the phone does not scale: the word is the one thing on the screen and would not fit at twice its size.
-    val word = with(LocalDensity.current) { typography.title.copy(fontSize = WORD_DP.dp.toSp(), lineHeight = WORD_LINE_DP.dp.toSp()) }
-    Box(
-        modifier.fillMaxSize().background(colors.background).padding(horizontal = Spacing.pageSide).padding(bottom = Spacing.xxl).clearAndSetSemantics {
-            contentDescription = "Bismillah. $MESSAGE"
-            liveRegion = LiveRegionMode.Polite
-        },
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            QuranText("Bismillah", word, Modifier.loadingLight(), color = colors.ornament)
-            AnimatedVisibility(late, enter = fadeIn(motionSpec())) {
-                QuranText(MESSAGE, typography.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
-            }
-        }
-    }
+    val opacity by animateFloatAsState(if (late) 1f else 0f, motionSpec(), label = "Loading status")
+    // Reserve the line so the composition stays still. Assistive technology gets the status immediately.
+    QuranText(MESSAGE, QuranTheme.typography.caption,
+        Modifier.padding(top = if (compact) Spacing.m else Spacing.xxl, start = Spacing.pageSide, end = Spacing.pageSide)
+            .graphicsLayer { alpha = opacity }
+            .clearAndSetSemantics {
+                contentDescription = MESSAGE
+                liveRegion = LiveRegionMode.Polite
+            },
+        color = QuranTheme.colors.textSecondary, textAlign = TextAlign.Center)
 }

@@ -5,7 +5,7 @@
 # ///
 """Measure packaged resource costs in an existing APK, without printing or modifying asset content.
 
-Reports file and ZIP-compressed bytes per kind, largest font/image entries, APK hash and timestamp.
+Reports file and ZIP-compressed bytes per kind, compiled DEX bytes, largest font/image entries, APK hash and timestamp.
 An older APK is only a dated baseline; build the intended release variant before claiming a current size or a saving.
 Workflow: Project_Manag/Docs/Setup/asset_Hosting.md.
 """
@@ -47,6 +47,9 @@ def main():
     totals = {}
     largest = []
     with ZipFile(args.apk) as apk:
+        # Keep the existing group totals comparable with old reports. DEX is a subset of code_and_other.
+        dex = [entry for entry in apk.infolist() if entry.filename.startswith("classes")
+               and entry.filename.endswith(".dex") and "/" not in entry.filename]
         if args.font_root:
             expected = {file.relative_to(args.font_root).as_posix(): file for file in args.font_root.rglob("*") if file.is_file()}
             if not expected:
@@ -74,6 +77,8 @@ def main():
         digest = sha256_stream(handle)
     record = {"apk": str(args.apk.resolve()), "apk_bytes": args.apk.stat().st_size, "sha256": digest,
               "modified_utc": datetime.fromtimestamp(args.apk.stat().st_mtime, timezone.utc).isoformat(),
+              "dex": {"files": len(dex), "bytes": sum(item.file_size for item in dex),
+                      "zip_bytes": sum(item.compress_size for item in dex)},
               "groups": totals, "largest_fonts_images": sorted(largest, key=lambda row: row["zip_bytes"], reverse=True)[:15]}
     if args.compare:
         previous = json.loads(args.compare.read_text(encoding="utf-8"))
@@ -81,6 +86,11 @@ def main():
         record["comparison"] = {"before_sha256": previous["sha256"], "before_modified_utc": previous["modified_utc"],
                                 "apk_bytes_saved": saved, "apk_percent_saved": round(100 * saved / previous["apk_bytes"], 3),
                                 "compressed_font_bytes_saved": previous["groups"]["fonts"]["zip_bytes"] - totals["fonts"]["zip_bytes"]}
+        if "dex" in previous:
+            record["comparison"].update(
+                dex_bytes_saved=previous["dex"]["bytes"] - record["dex"]["bytes"],
+                compressed_dex_bytes_saved=previous["dex"]["zip_bytes"] - record["dex"]["zip_bytes"],
+            )
     print(json.dumps(record, indent=2))
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)

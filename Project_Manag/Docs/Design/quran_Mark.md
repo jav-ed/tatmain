@@ -1,13 +1,13 @@
 # Design: the Quran mark and the Quran book
 
-*The owner's idea of 2026-11-02: a picture of a Quran that is ours, so that a label says "Arabic" with the mark beside it instead of spelling "(Quran)", so that every menu has one clear sign for the Quran section, and so that the moments of waiting and welcome show the book itself, opening. All of it is the book of the Rishta Web landing page, drawn in Compose from that site's own generator. This page holds the idea, what it answers, what is built, what is open and the rules.*
+*The owner's idea of 2026-11-02: a picture of a Quran that is ours, so that a label says "Arabic" with the mark beside it instead of spelling "(Quran)", so that every menu has one clear sign for the Quran section, and so that the book itself opens while the reader waits. All of it is the book of the Rishta Web landing page, drawn in Compose from that site's own generator. This page holds the idea, what it answers, what is built, what is open and the rules.*
 
 ## The idea
 
 - The mark is the Quran of the Rishta Web landing page: a book of the kind people give and keep, a green cloth cover with a gold frame, a chain border and a medallion, which opens to lines standing for words, never real letters. It is drawn in code there and is moved with CSS.
 - Where a label said "(Quran)" or "Quran text", a screen says the language and shows the mark: "Arabic {mark}", and for a translation "<Language> {mark}".
 - Menus and the Quran player and reader carry the same mark as the sign of the Quran section.
-- Where the app waits for the Arabic (Quran), or welcomes the reader for the first time, the whole book is drawn and opens.
+- The book opens during [regular startup](Navigation/welcome_Page.md#loading), on the full-page wait for Arabic (Quran) and beneath the greeting on [Reading preferences](Navigation/welcome_Page.md#reading-preferences). The [first welcome](Navigation/welcome_Page.md#the-greeting-and-the-name-tatmain) has its own illustration.
 
 ## What it answers
 
@@ -48,9 +48,9 @@
 4. Nine lines of writing are written from their right end to their left, two twelfths of a second apart, each with a soft tint that runs under it and fades.
 5. The ribbon drops from the gutter, a hair past its length and back, and the book rests open at its first page.
 
-It plays once, a beat after it appears, and takes about 5.3 s. With less motion asked for by the system it is the open book at rest from the start. It is a picture, not a control: it says nothing to a screen reader, and the words beside it do.
+It plays once and takes about 5.3 s. Startup begins drawing immediately. Reading preferences and the full-page wait give the greeting a moment first. With less motion asked for by the system it is the open book at rest from the start. It is a picture, not a control: it says nothing to a screen reader, and the words beside it do.
 
-- **Where it stands:** the whole-page waiting card of the Arabic (Quran) (`QuranTextComing(withBook = true)`, which `QuranTextPage` uses) and the welcome page, in both under the Bismillah and the words, never above them: the Bismillah is the first thing the reader sees (owner, 2026-11-03), and the book begins to move a beat later (`QURAN_BOOK_WAIT_SECONDS`, 1 s, the web book's `--ink-wait`). The small card for a part of a page (`QuranTextPart`), the loader bar and the rows keep the 32 dp mark or the label.
+- **Where it stands:** the whole-page waiting card of the Arabic (Quran) (`QuranTextComing(withBook = true)`, which `QuranTextPage` uses) places the book below the Bismillah and the words. The reader sees the Bismillah first (owner, 2026-11-03). The book begins to move a beat later (`QURAN_BOOK_WAIT_SECONDS`, 1 s, the web book's `--ink-wait`). The small card for a part of a page (`QuranTextPart`), the loader bar and the rows keep the 32 dp mark or the label.
 - **Colours:** the line is the text colour, the cloth and the gold are those of the mark, the gilded page edges and the ribbon are the gold turned paler, the tint under a line is a wash of the app's green over the page (more of it on a dark page), and the paper is the colour of what the book stands on.
 - **The files** (`core/design/marks/quran/book/`): `BookMove.kt` is only numbers, the pose of every part at a moment (tested without drawing, `BookMoveTest`); `BookArt.kt` parses the paths once and measures their lengths; `BookInk.kt` is the palette; `BookDraw.kt` draws a pose; `QuranBook.kt` is the composable and its clock, read while drawing so a frame draws again and nothing is composed again.
 - **How the pen goes:** a dash of the pen's length on every path, so every contour of a path shows the same distance of itself from its start, which is how the web's pen goes along a path of many contours.
@@ -66,6 +66,6 @@ It plays once, a beat after it appears, and takes about 5.3 s. With less motion 
 
 - "Icons are Lucide only" has two exceptions: the praying figure and this mark ([DESIGN.md](../../../DESIGN.md)). The owner gave the go on 2026-11-02.
 - The lines in the book stand for words. No drawn imitation of Arabic letters, ever ([Quran text boundary](../Decisions/quran_Text_Boundary.md)).
-- The mark stands beside the name of the Quran section, the reading pack, a translation and the player. It does not stand on a destructive control (remove, delete, clear), as a bullet, a pattern or a badge, in a spinner, or smaller than a sign can be seen (32 dp beside a name, the height of the line inside a sentence). The book stands where the app waits for the Arabic (Quran) or welcomes the reader, once per page, and it does not bounce: it opens calmly.
+- The mark stands beside the name of the Quran section, the reading pack, a translation and the player. It does not stand on a destructive control (remove, delete, clear), as a bullet, a pattern or a badge, in a spinner, or smaller than a sign can be seen (32 dp beside a name, the height of the line inside a sentence). The book opens calmly once on the full-page wait for Arabic (Quran).
 - The mark never stands alone: the word is beside it, or it is in the accessible name ("Quran"), as the `mobile-app-quality` skill asks of every icon. The picture itself says nothing to a screen reader.
 - No eight-pointed star in a mark of ours (the star motif is overused).

@@ -18,6 +18,7 @@ import com.example.quran.core.settings.AutoScrollSpeed
 import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.design.typography.ArabicFont
 import com.example.quran.core.design.backdrop.ReaderBackground
+import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.SavedPassage
 import kotlinx.coroutines.flow.first
@@ -71,6 +72,25 @@ class SettingsStoreTest {
             assertEquals(picture, read.background)
             assertEquals(moving, read.animateBackground)
         }
+    }
+
+    @Test
+    fun welcomeArtSurvivesReopeningWithoutChangingTheWelcomeFlag() = runBlocking {
+        val data = newDataStore()
+        val key = stringPreferencesKey("welcome_scene")
+        val store = SettingsStore(data)
+        store.saveWelcomed()
+        for (scene in WelcomeScene.entries) {
+            store.saveSettings(ReadingSettings(welcomeScene = scene))
+            val saved = SettingsStore(data).load()
+            assertEquals(scene, saved.settings.welcomeScene)
+            assertEquals(true, saved.welcomed)
+        }
+        data.edit { it.remove(key) }
+        assertEquals(WelcomeScene.Water, store.load().settings.welcomeScene)
+        data.edit { it[key] = "UnknownArt" }
+        assertFailsWith<IllegalArgumentException> { store.load() }
+        Unit
     }
 
     @Test

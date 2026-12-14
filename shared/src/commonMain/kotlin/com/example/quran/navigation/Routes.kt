@@ -65,6 +65,10 @@ data object TextCheckPage : Route
 @Serializable
 data object Welcome : Route
 
+/** Replay the welcome artwork without reopening first-run setup. */
+@Serializable
+data object SignaturePage : Route
+
 /** The ayat the reader saved. */
 @Serializable
 data object SavedAyahs : Route

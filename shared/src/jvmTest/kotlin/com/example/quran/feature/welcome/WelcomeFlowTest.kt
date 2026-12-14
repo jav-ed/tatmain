@@ -5,6 +5,7 @@ import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.model.AyahRef
@@ -23,12 +24,9 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalTestApi::class)
 class WelcomeFlowTest : FlowTest() {
     private fun firstLaunch(store: SettingsStore, check: SkikoComposeUiTest.() -> Unit) {
-        runApp(store, ready = if (EARLY_RELEASE) "Continue" else "Start reading", startRoutes = null) {
-            if (EARLY_RELEASE) {
-                assertShown("Report a bug on GitHub")
-                onNodeWithText("Continue").performClick()
-                assertShown("Start reading")
-            }
+        runApp(store, reducedMotion = true, ready = "Continue", startRoutes = null) {
+            assertMissing("Report a bug on GitHub")
+            assertMissing("Start reading")
             check()
         }
     }
@@ -38,7 +36,18 @@ class WelcomeFlowTest : FlowTest() {
         val store = newStore(firstRun = true)
         firstLaunch(store) {
             assertShown("Skip")
+            assertShown("Tatmain")
+            assertShown("Our reflection")
+            assertNotDescribed("Pause animation")
+            onNodeWithText("Continue").performClick()
             assertShown("Assalamu alaikum")
+            assertShown("Start reading")
+            if (EARLY_RELEASE) {
+                onNodeWithText("About this release").performScrollTo().performClick()
+                assertShown("Report a bug on GitHub")
+                onNodeWithText("Close").performClick()
+                assertShown("Reading preferences")
+            }
             // The Bismillah is the imported text of 1:1, read from the file here, nothing is typed.
             val imported = File(System.getProperty("quran.assets.dir"), "Text/Tanzil/quran-uthmani.txt").readLines(Charsets.UTF_8)
             val bismillah = imported.first { it.startsWith("1|1|") }.substringAfter("1|1|")
@@ -65,14 +74,19 @@ class WelcomeFlowTest : FlowTest() {
         val store = newStore(firstRun = true)
         firstLaunch(store) {
             // The voices are on the page of the reciters: the row opens it, a voice has a page of its own, and Back twice returns to the welcome.
+            onNodeWithText("Continue").performClick()
+            assertShown("Reading preferences")
+            systemBack()
+            assertShown("Continue")
+            onNodeWithText("Continue").performClick()
             assertShown(Reciters.byId(DEFAULT_RECITER_ID).name)
-            onNodeWithText("Reciter").performClick()
+            onNodeWithText("Reciter").performScrollTo().performClick()
             onNodeWithText(Reciters.Husary.name).performClick()
             onNodeWithText("Use this reciter").performClick()
             onNodeWithContentDescription("Back").performClick()
             onNodeWithContentDescription("Back").performClick()
             assertShown("Start reading")
-            onNodeWithText("None").performClick()
+            onNodeWithText("None").performScrollTo().performClick()
             onNodeWithText("Start reading").performClick()
             // "Start reading" opens the Quran at its first surah, in the place of the welcome page.
             assertShown("1. Al-Faatiha")

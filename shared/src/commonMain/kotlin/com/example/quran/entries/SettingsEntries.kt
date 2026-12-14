@@ -10,6 +10,9 @@ import com.example.quran.navigation.CalendarSettingsPage
 import com.example.quran.navigation.Contact
 import com.example.quran.navigation.ContactAboutCheck
 import com.example.quran.navigation.Credits
+import com.example.quran.navigation.SignaturePage
+import com.example.quran.core.design.components.loading.QuranTextPage
+import com.example.quran.feature.welcome.signature.SignatureScreen
 import com.example.quran.navigation.HomeSettingsPage
 import com.example.quran.navigation.DownloadKindPage
 import com.example.quran.navigation.DownloadsPage
@@ -83,6 +86,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                     openHome = { open(HomeSettingsPage) },
                     // First use goes straight to the picker. Once set up, the same row opens the preferences.
                     openPrayer = { open(if (prayer.settings.place == null) PrayerTimesPage else PrayerSettingsPage) },
+                    openSignature = { open(SignaturePage) },
                     openCredits = { open(Credits) },
                     openTextCheck = { open(TextCheckPage) },
                     openPrivacy = { open(Privacy) },
@@ -192,6 +196,14 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     entry<ContactAboutCheck> { route ->
         with(wiring.value) {
             ContactScreen(onBack = { back() }, found = route.found)
+        }
+    }
+    entry<SignaturePage> {
+        with(wiring.value) {
+            QuranTextPage(state.text, "The name Tatmain", onBack = { back() }) { quran ->
+                SignatureScreen(state.settings.welcomeScene, quran,
+                    onChoose = { scene -> actions.changeSettings { it.copy(welcomeScene = scene) } }, onBack = { back() })
+            }
         }
     }
     entry<Credits> {

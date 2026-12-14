@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HairlineDivider
@@ -34,9 +35,9 @@ fun StartBar(onStart: () -> Unit) {
 
 /** "Skip" at the top end of the page: quiet words, with a target as tall as a finger needs (it was 36 dp). */
 @Composable
-fun SkipButton(onClick: () -> Unit) {
+fun SkipButton(onClick: () -> Unit, ink: Color = QuranTheme.colors.textSecondary) {
     Box(
-        Modifier.heightIn(min = Spacing.compactTarget).clip(ControlStyle.standard).clickable(role = Role.Button, onClick = onClick).padding(horizontal = Spacing.l),
+        Modifier.heightIn(min = Spacing.touchTarget).clip(ControlStyle.standard).clickable(role = Role.Button, onClick = onClick).padding(horizontal = Spacing.l),
         contentAlignment = Alignment.Center,
-    ) { QuranText("Skip", QuranTheme.typography.label, color = QuranTheme.colors.textSecondary) }
+    ) { QuranText("Skip", QuranTheme.typography.label, color = ink) }
 }

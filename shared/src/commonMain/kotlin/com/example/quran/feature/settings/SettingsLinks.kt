@@ -13,6 +13,7 @@ class SettingsLinks(
     val openCalendar: () -> Unit,
     val openPrayer: () -> Unit,
     val openHome: () -> Unit,
+    val openSignature: () -> Unit,
     val openCredits: () -> Unit,
     val openTextCheck: () -> Unit,
     val openPrivacy: () -> Unit,

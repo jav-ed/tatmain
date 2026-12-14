@@ -14,12 +14,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.example.quran.core.design.components.controls.PillButton
 import com.example.quran.core.design.components.pages.FootAction
 import com.example.quran.core.design.components.pages.SheetHost
 import com.example.quran.core.design.components.pages.SheetSurface
 import com.example.quran.core.design.components.text.NoWidowText
-import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.release.REPORT_BUG
 import com.example.quran.feature.settings.about.credits.source.LinkText
@@ -27,27 +26,24 @@ import com.example.quran.feature.settings.about.credits.source.LinkText
 // This describes the public app. It has no bearing on which GitHub releases we check.
 internal const val EARLY_RELEASE = true
 
-/** Welcome already runs once per installation. All features can reopen the same sheet at any time. */
+/** The same optional details open from reading preferences and All features. */
 @Composable
-internal fun EarlyReleaseNotice(
-    initiallyOpen: Boolean,
-    content: @Composable (badge: @Composable () -> Unit) -> Unit,
-) {
-    var open by rememberSaveable { mutableStateOf(initiallyOpen && EARLY_RELEASE) }
+internal fun EarlyReleaseNotice(content: @Composable (onOpenRelease: (() -> Unit)?) -> Unit) {
+    if (!EARLY_RELEASE) {
+        content(null)
+        return
+    }
+
+    var open by rememberSaveable { mutableStateOf(false) }
     val dismiss = { open = false }
     Box(Modifier.fillMaxSize()) {
         Box(if (open) Modifier.clearAndSetSemantics { } else Modifier) {
-            content {
-                if (EARLY_RELEASE) {
-                    PillButton({ open = true }, onClickLabel = "About this early release") {
-                        QuranText("Early release", QuranTheme.typography.label, color = QuranTheme.colors.accent)
-                    }
-                }
-            }
+            content { open = true }
         }
         NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = open, onBackCompleted = dismiss)
         SheetHost(visible = open, onDismiss = dismiss) {
-            SheetSurface(foot = FootAction.Ready("Continue", dismiss)) {
+            val action = FootAction.Ready("Close", dismiss, icon = LucideIcons.X)
+            SheetSurface(foot = action) {
                 val type = QuranTheme.typography
                 ReleaseDawn()
                 NoWidowText("Tatmain’s first public release", type.title, Modifier.semantics { heading() })

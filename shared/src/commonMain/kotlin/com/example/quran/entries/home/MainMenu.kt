@@ -2,6 +2,9 @@ package com.example.quran.entries.home
 
 import com.example.quran.feature.settings.about.news.EarlyReleaseNotice
 import androidx.compose.runtime.Composable
+import com.example.quran.core.design.components.controls.PillButton
+import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.theme.QuranTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import com.example.quran.core.app.AppState
@@ -43,7 +46,7 @@ internal fun MainMenuEntry(
     val now by rememberNowSeconds(calendar.clock)
     // The day is told with the calendar the reader put first leading and the other beside it; the Gregorian year is left off, the menu says what day it is and not which year.
     val dayLines = remember(calendar.settings, now) { calendar.settings.dateLines(calendar.todayAt(now), gregorianYear = false) }
-    EarlyReleaseNotice(initiallyOpen = false) { badge ->
+    EarlyReleaseNotice { onOpenRelease ->
         MainMenuScreen(
             day = dayLines.headline,
             otherDay = dayLines.other,
@@ -53,7 +56,13 @@ internal fun MainMenuEntry(
             sections = menuSections(state, personal, prayer, calendar, today, open, duas),
             onOpenSettings = { open(SettingsPage) },
             onOpenHome = back,
-            releaseBadge = badge,
+            releaseBadge = {
+                if (onOpenRelease != null) {
+                    PillButton(onOpenRelease, onClickLabel = "About this early release") {
+                        QuranText("Early release", QuranTheme.typography.label, color = QuranTheme.colors.accent)
+                    }
+                }
+            },
         )
     }
 }

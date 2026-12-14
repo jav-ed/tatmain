@@ -12,6 +12,8 @@ The Settings list and prayer preferences share the faint rosettes in `SettingsPa
 
 **Prayer times** opens [first setup](../../Azan/screens.md#first-setup) until a place exists and [prayer settings](prayer_Settings.md) thereafter. The call and calendar sit alongside it.
 
+**About → The name Tatmain** opens the [welcome illustration](welcome_Page.md#replay-and-selection). The searchable row shows the saved scene. Use Replay to watch again or select a different illustration to remember it.
+
 **Appearance → App icon** previews Water drop and Classic before applying the selection. Its value belongs to the [phone](../../Investigation/Ui_Assets/app_Icon_Choice.md). Keep this choice separate from the reading theme.
 
 ## Earlier options for the topic pages

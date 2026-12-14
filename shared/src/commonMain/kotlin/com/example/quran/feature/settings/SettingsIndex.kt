@@ -2,6 +2,7 @@ package com.example.quran.feature.settings
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.AppIcon
 import com.example.quran.core.settings.ReadingSettings
@@ -84,6 +85,8 @@ internal fun settingsIndex(
             add(SettingsItem("Back up and restore", "Saved ayat, notes, collections and reading goals", LucideIcons.Archive, links.openBackup, "backup export import"))
         }),
         SettingsGroup("About", listOf(
+            SettingsItem("The name Tatmain", "Replay welcome · ${settings.welcomeScene.label}", LucideIcons.PlayFilled, links.openSignature,
+                "animation meaning introduction " + WelcomeScene.entries.joinToString(" ") { it.label }),
             SettingsItem("Sources and credits", "Where everything in the app comes from", LucideIcons.ScrollText, links.openCredits, "licences licenses"),
             SettingsItem("Check Arabic (Quran)", "Checks that every surah and ayah is there and in its place. It does not compare the letters.", LucideIcons.FileCheck, links.openTextCheck, "verify text"),
             SettingsItem("Privacy", "What stays on your phone and what leaves it", LucideIcons.ShieldCheck, links.openPrivacy, "data"),

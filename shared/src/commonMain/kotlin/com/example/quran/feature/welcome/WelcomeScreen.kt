@@ -1,67 +1,96 @@
 package com.example.quran.feature.welcome
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
+import com.example.quran.core.design.components.controls.IconSymbolButton
+import com.example.quran.core.design.components.rows.MenuRow
+import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.quran.book.QURAN_BOOK_WAIT_SECONDS
 import com.example.quran.core.design.marks.quran.book.QURAN_BOOK_WIDTH
 import com.example.quran.core.design.marks.quran.book.QuranBook
+import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.QuranTextState
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.feature.settings.about.news.EarlyReleaseNotice
 
-/**
- * The first-run page (feature SD5): the one card with the Bismillah, the greeting and the wish ([WelcomeCard]), the Quran opening under it ([QuranBook]), the two choices a reader makes first on the paper under it (the translation
- * and the reciter, [WelcomeChoices]) and the bar at the foot with "Start reading" ([StartBar]); "Skip" is at the top end. Skipping and starting both leave the page and change nothing the reader
- * did not choose. Each choice applies at once, over the same settings as the menu, so the reader can change any of it there later. The page tells [onShown] when it appears, so a launch that
- * was cut short does not bring it back: seeing it once is enough. The look and why: Project_Manag/Docs/Design/Navigation/welcome_Page.md.
- *
- * Not asked yet, each for a reason: the interface language (the app speaks English only for now), and a first download (downloads wait for
- * the audio route, see Project_Manag/Docs/Decisions/audio_Route.md).
- */
+/** Both steps share one first-run entry so Skip and Start reading leave Home underneath. */
 @Composable
 fun WelcomeScreen(
-    /** The Quran text, for the Bismillah on the card: the page opens without it, and the card says the word in our own letters until it is here. */
     text: QuranTextState,
     settings: ReadingSettings,
     translations: List<TranslationChoice>,
     onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
-    /** Opens the page of the reciters, where a voice is chosen. */
     onOpenReciters: () -> Unit,
     onShown: () -> Unit,
-    /** "Start reading": where the reading begins. */
     onStart: () -> Unit,
-    /** "Skip": the page is left for the home, nothing begins. */
     onSkip: () -> Unit,
 ) {
     LaunchedEffect(Unit) { onShown() }
+    // Returning from the reciter picker must leave the reader on the choices step.
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    val back = { choosing = false }
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = choosing, onBackCompleted = back)
+    val quran = (text as? QuranTextState.Available)?.quran
+    Crossfade(choosing, animationSpec = motionSpec(), label = "Welcome steps") { preferences ->
+        if (preferences) {
+            EarlyReleaseNotice { onRelease ->
+                ReadingPreferences(quran?.bismillah, settings, translations, onChange, onOpenReciters,
+                    onRelease, back, onStart, onSkip)
+            }
+        } else {
+            WelcomeIntroduction(settings.welcomeScene, quran, onContinue = { choosing = true }, onSkip = onSkip)
+        }
+    }
+}
+
+@Composable
+private fun ReadingPreferences(
+    bismillah: String?,
+    settings: ReadingSettings,
+    translations: List<TranslationChoice>,
+    onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
+    onOpenReciters: () -> Unit,
+    onRelease: (() -> Unit)?,
+    onBack: () -> Unit,
+    onStart: () -> Unit,
+    onSkip: () -> Unit,
+) {
     Box(Modifier.fillMaxSize().background(QuranTheme.colors.background).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize()) {
-            // The padding at the end hands back the room inside the button, so the word "Skip" stands on the margin of the page.
-            Box(Modifier.fillMaxWidth().padding(end = Spacing.s), contentAlignment = Alignment.CenterEnd) { SkipButton(onSkip) }
+            Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+                IconSymbolButton(LucideIcons.ArrowLeft, "Back", onBack, Modifier.size(Spacing.touchTarget))
+                QuranText("Reading preferences", QuranTheme.typography.barTitle, Modifier.weight(1f))
+                SkipButton(onSkip)
+            }
             Column(
                 Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = Spacing.pageSide, vertical = Spacing.s),
                 verticalArrangement = Arrangement.spacedBy(Spacing.l),
             ) {
-                WelcomeCard((text as? QuranTextState.Available)?.quran?.bismillah)
-                // The Bismillah is the first thing the reader sees; the Quran opens under it after a moment, the one picture of the page that moves.
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { QuranBook(Modifier.width(QURAN_BOOK_WIDTH), startDelaySeconds = QURAN_BOOK_WAIT_SECONDS) }
+                WelcomeCard(bismillah)
+                // Reserve the book's space from the start so the choices stay still as it opens.
+                QuranBook(
+                    Modifier.align(Alignment.CenterHorizontally).width(QURAN_BOOK_WIDTH),
+                    startDelaySeconds = QURAN_BOOK_WAIT_SECONDS,
+                )
                 WelcomeChoices(settings, translations, onChange, onOpenReciters)
+                if (onRelease != null) {
+                    MenuRow("About this release", "Tatmain’s first public release. Your feedback helps us improve it.",
+                        onRelease, icon = LucideIcons.ScrollText)
+                }
             }
             StartBar(onStart)
         }
