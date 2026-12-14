@@ -19,9 +19,11 @@
 | Plain-text places: a notification, shared text, a backup, a log, an accessibility name, a test | Not answered. A picture cannot go there, so they keep the words, `READING_NAME` ("Arabic (Quran)"). The mark is how the words look on screens, it does not replace the string |
 | A translation | The same mark (owner, 2026-11-02). The mark names the section, the Quran, not the file; the list or the heading around it says translation |
 
-## One source for all of it
+## Shared artwork
 
-`Code/Development/Icons/quran_book_to_kotlin.py` runs `build_Book_Art` of the Rishta Web repo (`book_Parts.ts`) with bun and writes `core/design/marks/quran/book/QuranBookPaths.kt`: every layer of the book (stand, page edges, page, nine lines of writing with their tints, the cover's outside and inside, the ribbon) as SVG path text with its role, and the cover on its own for the mark. Nothing is redrawn by hand. When the web book changes, run the script again; `--check` says whether the file is current. It needs bun and the Rishta Web checkout (the shortcut is in [internal repo paths](../Setup/internal_Repo_Paths.md)). The motion is copied from the web's `ink_Book.css`, step by step, into `BookMove.kt`.
+[The generator](../../../Code/Development/Icons/quran_book_to_kotlin.py) runs `build_Book_Art` from the Rishta Web checkout with bun. It writes the original layers and the small cover mark to [QuranBookPaths.kt](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/marks/quran/book/QuranBookPaths.kt). Use `--check` after the web artwork changes. The checkout is listed in [internal repo paths](../Setup/internal_Repo_Paths.md).
+
+The large illustration reuses the cover, its gilding, the inside ornament, the borders and the abstract rules. Tatmain draws the stand, the curved leaves, the ribbon and the light in Compose. The small mark keeps its own sizing and theme colors.
 
 ## The mark (built)
 
@@ -40,27 +42,21 @@
 
 ## The book (built)
 
-`QuranBook` in `core/design/marks/quran/book/QuranBook.kt`, 176 dp wide (`QURAN_BOOK_WIDTH`, about the 12 rem the web book takes on a phone), the height follows. It is the whole book of the web page, moved as the web moves it:
+[QuranBook](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/marks/quran/book/QuranBook.kt) shows a jade binding on a carved stand from the first frame. This gives even a brief launch a complete picture. The illustration plays once in 4.52 seconds. Reduced motion shows the open book immediately. The picture has no action or spoken label of its own.
 
-1. A pen draws the closed book in 2.2 s (the lines, the gold, the cloth's edge go along their paths) and the fills come in behind it.
-2. The cover swings over the spine in 14 twelfths of a second while the book slides to the left; when the cover is edge-on its faces swap (the cloth gives way to the inside, and the page it covered appears).
-3. The book sinks a little as the cover lands, and comes back.
-4. Nine lines of writing are written from their right end to their left, two twelfths of a second apart, each with a soft tint that runs under it and fades.
-5. The ribbon drops from the gutter, a hair past its length and back, and the book rests open at its first page.
+| Surface | Timing |
+| --- | --- |
+| [Regular startup](Navigation/welcome_Page.md#loading) | Motion starts immediately. The app can open at any point in the turn. |
+| [Reading preferences](Navigation/welcome_Page.md#reading-preferences) | The closed book rests below the greeting for one second before opening. All choices remain usable. |
+| Full-page wait for Arabic (Quran) | The same one-second pause follows the Bismillah. The page opens as soon as the verified reading pack is ready. |
 
-It plays once and takes about 5.3 s. Startup begins drawing immediately. Reading preferences and the full-page wait give the greeting a moment first. With less motion asked for by the system it is the open book at rest from the start. It is a picture, not a control: it says nothing to a screen reader, and the words beside it do.
+The default width is 176 dp. The compact loading layout uses 106 dp to leave room for larger text. Small loading banners and menu labels keep the small mark.
 
-- **Where it stands:** the whole-page waiting card of the Arabic (Quran) (`QuranTextComing(withBook = true)`, which `QuranTextPage` uses) places the book below the Bismillah and the words. The reader sees the Bismillah first (owner, 2026-11-03). The book begins to move a beat later (`QURAN_BOOK_WAIT_SECONDS`, 1 s, the web book's `--ink-wait`). The small card for a part of a page (`QuranTextPart`), the loader bar and the rows keep the 32 dp mark or the label.
-- **Colours:** the line is the text colour, the cloth and the gold are those of the mark, the gilded page edges and the ribbon are the gold turned paler, the tint under a line is a wash of the app's green over the page (more of it on a dark page), and the paper is the colour of what the book stands on.
-- **The files** (`core/design/marks/quran/book/`): `BookMove.kt` is only numbers, the pose of every part at a moment (tested without drawing, `BookMoveTest`); `BookArt.kt` parses the paths once and measures their lengths; `BookInk.kt` is the palette; `BookDraw.kt` draws a pose; `QuranBook.kt` is the composable and its clock, read while drawing so a frame draws again and nothing is composed again.
-- **How the pen goes:** a dash of the pen's length on every path, so every contour of a path shows the same distance of itself from its start, which is how the web's pen goes along a path of many contours.
-- **Cost.** About 86 KB of path text, parsed and measured on first use, and a dashed stroke of the gilt paths on each frame of the pen. Measured on the owner's Samsung SM-S926B with a debug build (2026-11-03, `dumpsys gfxinfo` over the whole opening of the welcome page): 687 frames, 1.2 % janky, median 5 ms, 99th percentile 19 ms, so the pen is smooth and a release build is faster. If a slower phone shows a slow frame in the pen, draw the contours that are already complete without a dash.
-- **Less motion.** With the system setting "remove animations" on, the book is shown open at once (feature Q13); Battery saver does not change it.
+### How the movement is drawn
 
-## What is not built
+In [the book folder](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/marks/quran/book/), `BookArt.kt` parses the ornament once. `BookInk.kt` holds the materials. `BookMove.kt` defines the timing and `BookDraw.kt` draws each pose in depth order. `Binding.kt` turns the board around the spine in perspective. In `Leaves.kt` each leaf bends in strips with the free edge following the spine. The two faces draw separately at the fold. A shared set of buffers belongs to each book instance. The ribbon and a final glint settle after the leaves land.
 
-- **A replay.** The web book rests, then closes and opens again by itself and when it is touched. Here it plays once. A long wait at the loader would be a reason to add the replay.
-- **A bigger or smaller book for other places** (empty states). The width is the caller's; none asks for it yet.
+[BookMoveTest](../../../shared/src/commonTest/kotlin/com/example/quran/core/design/marks/quran/book/BookMoveTest.kt) checks the closed and resting poses and the order of the turns. For a visual review compare both themes at the first frame, the edge-on turn, the page crossing and the end. Verify that no controls move when the book opens.
 
 ## Rules
 

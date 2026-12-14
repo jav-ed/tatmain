@@ -1,44 +1,26 @@
 package com.example.quran.core.design.marks.quran.book
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
-import com.example.quran.core.design.theme.QuranTheme
+import androidx.compose.ui.geometry.*
+import androidx.compose.ui.graphics.*
 
-/**
- * The materials of the book, as `ink_Piece.css` of the Rishta Web site mixes them, in the colours of this app: the line is the text colour, the cloth is the theme's dark glass, the gold is
- * the gold on it, the gilded page edges and the ribbon are paler golds (the web's #e0cd96 and #eee4c6 are the gold turned that much toward white), and the tint under a line of writing is a wash
- * of the app's green over the ground (more of it on a dark ground, where a quarter of the green does not stand off it).
- */
-internal class BookInk(
-    val line: Color,
-    val ground: Color,
-    val stone: Color,
-    val cloth: Color,
-    val gold: Color,
-    val edge: Color,
-    val ribbon: Color,
+// The illustrated materials keep the same jade cloth and ivory paper across themes.
+internal val cedar = Color(0xff492920)
+internal val deep = Color(0xff062927)
+internal val jade = Color(0xff14534d)
+internal val gold = Color(0xffdca451)
+internal val pale = Color(0xffffebaa)
+internal val bronze = Color(0xff97632d)
+internal val paper = Color(0xfffff5db)
+internal val shadow = Color(0xff281a15)
+internal val brass = Brush.linearGradient(
+    listOf(bronze, pale, gold, pale, bronze, gold),
+    Offset(23f, 19f),
+    Offset(72f, 94f)
+)
+internal val silk = Brush.linearGradient(
+    listOf(Color(0xff102f32), jade, Color(0xff0a3f40), deep),
+    Offset(23f, 19f),
+    Offset(73f, 94f)
 )
 
-private const val STONE_LIGHT = 0.24f
-private const val STONE_DARK = 0.42f
-private const val EDGE_PALE = 0.3f
-private const val RIBBON_PALE = 0.62f
-
-/** [ground] is the colour of what the book stands on: it fills the page and the holes of the drawing. */
-@Composable
-internal fun rememberBookInk(ground: Color): BookInk {
-    val colors = QuranTheme.colors
-    return remember(ground, colors.text, colors.accent, colors.heroDeep, colors.heroOrnament, colors.isDark) {
-        BookInk(
-            line = colors.text,
-            ground = ground,
-            stone = lerp(ground, colors.accent, if (colors.isDark) STONE_DARK else STONE_LIGHT),
-            cloth = colors.heroDeep,
-            gold = colors.heroOrnament,
-            edge = lerp(colors.heroOrnament, Color.White, EDGE_PALE),
-            ribbon = lerp(colors.heroOrnament, Color.White, RIBBON_PALE),
-        )
-    }
-}
+internal fun black(opacity: Float) = Color.Black.copy(alpha = opacity)

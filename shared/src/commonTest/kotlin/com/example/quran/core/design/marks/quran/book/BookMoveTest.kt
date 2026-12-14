@@ -2,44 +2,46 @@ package com.example.quran.core.design.marks.quran.book
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** The move of the book is plain math (the numbers of `ink_Book.css`), so it is tested without drawing: the closed book it starts from, the open book it ends in, and the order between. */
 class BookMoveTest {
     @Test
-    fun itStartsAsTheClosedBookWithNothingWritten() {
-        val pose = bookPoseAt(0f)
-        assertEquals(0f, pose.pen)
-        assertEquals(1f, pose.swing)
-        assertEquals(24f, pose.slide)
-        assertTrue(pose.outsideShown)
-        assertFalse(pose.openShown)
-        assertTrue(pose.written.all { it == 0f })
+    fun theCoverIsClosedAndCenteredOnTheFirstFrame() {
+        val pose = BookPose(0f)
+        assertEquals(0f, pose.cover)
+        assertEquals(26f, pose.shift)
+        assertEquals(0f, pose.firstLeaf)
+        assertEquals(0f, pose.secondLeaf)
         assertEquals(0f, pose.ribbon)
     }
 
     @Test
-    fun itEndsAsTheOpenBookAtItsFirstPage() {
-        val pose = bookPoseAt(BOOK_TOTAL_SECONDS)
-        assertEquals(1f, pose.pen)
-        assertEquals(-1f, pose.swing)
-        assertEquals(0f, pose.slide)
-        assertEquals(0f, pose.thump)
-        assertFalse(pose.outsideShown)
-        assertTrue(pose.openShown)
-        assertTrue(pose.written.all { it == 1f })
-        assertTrue(pose.tintOpacity.all { it == 0f }, "the tint has faded when the last line is done")
-        assertEquals(1f, pose.ribbon)
-        assertEquals(bookPoseAt(BOOK_TOTAL_SECONDS + 10f).swing, pose.swing, "a later moment is the same picture")
+    fun theLeavesTrailTheCoverInOrderWithoutReversing() {
+        var previous = BookPose(0f)
+        for (frame in 1..300) {
+            val pose = BookPose(frame / 60f)
+            assertTrue(pose.cover in previous.cover..1f)
+            assertTrue(pose.firstLeaf in previous.firstLeaf..pose.cover)
+            assertTrue(pose.secondLeaf in previous.secondLeaf..pose.firstLeaf)
+            assertTrue(pose.ribbon in previous.ribbon..1f)
+            previous = pose
+        }
+        val turning = BookPose(1.95f)
+        assertTrue(turning.firstLeaf > .5f && turning.secondLeaf < .5f)
+        assertEquals(0f, turning.ribbon)
     }
 
     @Test
-    fun theFacesSwapWhenTheCoverIsEdgeOnAndTheLinesAreWrittenOneAfterTheOther() {
-        val edgeOn = BOOK_PEN_SECONDS + (1 + 7) / 12f
-        assertTrue(bookPoseAt(edgeOn - 0.01f).outsideShown)
-        assertTrue(bookPoseAt(edgeOn + 0.01f).openShown)
-        val during = bookPoseAt(BOOK_PEN_SECONDS + 1.6f)
-        for (line in 1 until BOOK_LINE_COUNT) assertTrue(during.written[line - 1] >= during.written[line], "line $line is written after the one above it")
+    fun theFinishedBookIsTheSameAfterTheClockStops() {
+        for (time in listOf(BOOK_TOTAL_SECONDS, BOOK_TOTAL_SECONDS + 10f)) {
+            val pose = BookPose(time)
+            assertEquals(BOOK_TOTAL_SECONDS, pose.time)
+            assertEquals(1f, pose.cover)
+            assertEquals(1f, pose.firstLeaf)
+            assertEquals(1f, pose.secondLeaf)
+            assertEquals(1f, pose.ribbon)
+            assertEquals(0f, pose.shift)
+            assertEquals(0f, pose.settle)
+        }
     }
 }

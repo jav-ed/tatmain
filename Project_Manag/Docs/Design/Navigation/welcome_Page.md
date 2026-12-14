@@ -12,7 +12,7 @@ The [panel](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/w
 
 ## Reading preferences
 
-The Bismillah, greeting and wish lead the second step. On a narrow phone the Bismillah fits on one line using the existing [greeting card](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeCard.kt). The [opening book](../quran_Mark.md#the-book-built) rests between the greeting and the translation picker. Its space is reserved from the first frame so the controls stay still. The book begins to open after a short pause. With reduced motion it is already open.
+The Bismillah, greeting and wish lead the second step. On a narrow phone the Bismillah fits on one line using the existing [greeting card](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeCard.kt). The [opening book](../quran_Mark.md#the-book-built) rests between the greeting and the translation picker. Its space is reserved from the first frame so the controls stay still. The finished binding is visible immediately. The cover begins to move after a one-second pause. With reduced motion it is already open.
 
 The translation picker and reciter choice save each change immediately. Returning from the reciter page keeps the reader on this step. [About this release](../../Release/updates.md#feedback-and-releases) opens the optional note.
 
@@ -22,7 +22,7 @@ The translation picker and reciter choice save each change immediately. Returnin
 
 The [regular loading screen](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/loading/LoadingScreen.kt) opens with the Bismillah, the [opening book](../quran_Mark.md#the-book-built), Tatmain’s name and [our reflection](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/signature/SignatureText.kt). The book also appears on Reading preferences, giving both screens a shared illustration. The [first welcome](#the-greeting-and-the-name-tatmain) keeps its own landscape.
 
-The words stay still from the first frame. The book begins drawing immediately and appears fully open with reduced motion. On short screens with larger text the illustration gets smaller first. The status message appears after 1.5 seconds in space reserved for it. The app proceeds as soon as it is ready, even mid-animation.
+The words stay still from the first frame. The gilded cover appears on the first frame. The book opens once, or appears fully open with reduced motion. On short screens with larger text the illustration gets smaller first. The status message appears after 1.5 seconds in space reserved for it. The app proceeds as soon as it is ready, even mid-animation.
 
 ## Replay and selection
 
