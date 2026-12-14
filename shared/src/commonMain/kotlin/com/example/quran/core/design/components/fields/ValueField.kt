@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 
@@ -74,7 +74,7 @@ fun ValueField(
             interactionSource = interaction,
             modifier = Modifier
                 .fieldSurface(focused, invalid = problem != null)
-                .heightIn(min = FieldHeight)
+                .heightIn(min = Spacing.controlHeight)
                 .padding(start = Spacing.l, end = if (secret) Spacing.xs else Spacing.l, top = if (secret) Spacing.xs else Spacing.m, bottom = if (secret) Spacing.xs else Spacing.m)
                 .semantics {
                     contentDescription = label
@@ -95,7 +95,7 @@ fun ValueField(
                     // Words, not an eye: a single eye recalls the Dajjal, so no eye is drawn anywhere (owner's rule, DESIGN.md).
                     if (secret) {
                         Box(
-                            Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).semantics { contentDescription = if (shown) "Hide what you typed" else "Show what you typed" }
+                            Modifier.heightIn(min = Spacing.touchTarget).clip(ControlStyle.inline).semantics { contentDescription = if (shown) "Hide what you typed" else "Show what you typed" }
                                 .clickable(role = Role.Button) { shown = !shown }.padding(horizontal = Spacing.m),
                             contentAlignment = Alignment.Center,
                         ) { QuranText(if (shown) "Hide" else "Show", typography.label, color = colors.textSecondary) }

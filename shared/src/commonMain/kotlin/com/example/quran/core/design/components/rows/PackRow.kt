@@ -21,22 +21,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.loading.MarkKind
 import com.example.quran.core.design.components.text.NameText
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.loading.MarkKind
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 
 /**
  * One row of something that can be fetched, installed or turned on: its name, a line under it and, at the end, the one thing the reader can do with it ("Get", "Pause", "Continue",
@@ -87,7 +88,7 @@ fun PackRow(
         } else if (action != null) {
             // The word ends on the margin, so the room for the finger is on the side of the name; the target stays 44 dp high.
             Box(
-                Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onAction).padding(start = Spacing.l),
+                Modifier.heightIn(min = Spacing.compactTarget).clip(ControlStyle.compact).clickable(role = Role.Button, onClick = onAction).padding(start = Spacing.l),
                 contentAlignment = Alignment.Center,
             ) {
                 AnimatedContent(action, transitionSpec = { fadeIn(fade) togetherWith fadeOut(fade) }, label = "pack action") { word ->

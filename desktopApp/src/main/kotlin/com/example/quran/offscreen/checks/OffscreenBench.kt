@@ -1,4 +1,4 @@
-package com.example.quran.offscreen
+package com.example.quran.offscreen.checks
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
@@ -6,6 +6,8 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
+import com.example.quran.offscreen.tapTarget
+import com.sun.management.ThreadMXBean
 import java.lang.management.ManagementFactory
 import java.util.Locale
 
@@ -84,7 +86,7 @@ private fun describe(times: List<Double>): String {
 
 // What the threads of this JVM have allocated so far, the ones that are gone not counted.
 private fun allocatedBytes(): Long {
-    val threads = ManagementFactory.getThreadMXBean() as com.sun.management.ThreadMXBean
+    val threads = ManagementFactory.getThreadMXBean() as ThreadMXBean
     return threads.getThreadAllocatedBytes(threads.allThreadIds).filter { it >= 0 }.sum()
 }
 

@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,16 +15,17 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.theme.QuranTheme
 
 /** The side of a [SymbolButton]: a finger's width. A symbol that stands where a button would, without answering a tap (a picture of a screen), takes the same room. */
-val SYMBOL_BUTTON_SIZE = 44.dp
+val SYMBOL_BUTTON_SIZE = Spacing.compactTarget
 
 /** A round-cornered square that shows a symbol and answers a tap: the base of the small icon buttons. */
 @Composable
@@ -33,7 +33,7 @@ fun SymbolButton(description: String, onClick: () -> Unit, modifier: Modifier = 
     Box(
         modifier = modifier
             .size(SYMBOL_BUTTON_SIZE)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(ControlStyle.standard)
             .semantics { contentDescription = description }
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -79,7 +79,7 @@ fun BackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 fun FullScreenButton(onClick: () -> Unit, modifier: Modifier = Modifier, description: String = FULL_SCREEN, pull: () -> Float = NO_PULL) {
     val colors = QuranTheme.colors
-    SymbolButton(description = description, onClick = onClick, modifier = modifier.size(FULL_SCREEN_TARGET)) {
+    SymbolButton(description = description, onClick = onClick, modifier = modifier.size(Spacing.touchTarget)) {
         Box(Modifier.graphicsLayer { (1f + PULL_GROWTH * pull()).let { scaleX = it; scaleY = it } }, contentAlignment = Alignment.Center) {
             LucideIcon(LucideIcons.Maximize2, colors.textSecondary)
             LucideIcon(LucideIcons.Maximize2, colors.accent, Modifier.graphicsLayer { alpha = pull() })
@@ -94,7 +94,6 @@ private const val PULL_GROWTH = 0.35f
 
 /** What a screen reader says for [FullScreenButton] unless the caller names the view more closely. */
 const val FULL_SCREEN = "Open in full screen"
-private val FULL_SCREEN_TARGET = 48.dp
 
 /**
  * An arrow that steps to the month or year before or after. Without a place to go it stays, dimmed and switched off for a screen reader, so the name beside it does not move.
@@ -102,10 +101,8 @@ private val FULL_SCREEN_TARGET = 48.dp
  */
 @Composable
 fun StepArrow(icon: ImageVector, description: String, enabled: Boolean, onClick: () -> Unit, besideText: TextStyle? = null) {
-    val level = if (besideText == null) Modifier else Modifier.offset(y = (with(LocalDensity.current) { besideText.lineHeight.toDp() } - STEP_ARROW_SIZE) / 2)
-    SymbolButton(description, onClick, level.size(STEP_ARROW_SIZE), enabled = enabled) {
+    val level = if (besideText == null) Modifier else Modifier.offset(y = (with(LocalDensity.current) { besideText.lineHeight.toDp() } - Spacing.touchTarget) / 2)
+    SymbolButton(description, onClick, level.size(Spacing.touchTarget), enabled = enabled) {
         LucideIcon(icon, if (enabled) QuranTheme.colors.text else QuranTheme.colors.disabled)
     }
 }
-
-private val STEP_ARROW_SIZE = 48.dp

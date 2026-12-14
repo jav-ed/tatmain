@@ -6,9 +6,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.rows.ChoiceRow
+import com.example.quran.core.design.components.rows.ChoiceRows
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.TranslationChoice
@@ -30,11 +30,8 @@ fun TranslationPicker(translations: List<TranslationChoice>, selectedId: String?
     if (selected != null) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             QuranText("Translator", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText, modifier = Modifier.semantics { heading() })
-            Column {
-                translations.filter { it.language == selected.language }.forEachIndexed { index, choice ->
-                    if (index > 0) HairlineDivider()
-                    ChoiceRow(choice.name, choice.id == selected.id, { onPick(choice.id) })
-                }
+            ChoiceRows(translations.filter { it.language == selected.language }) { choice ->
+                ChoiceRow(choice.name, choice.id == selected.id, { onPick(choice.id) })
             }
         }
     }

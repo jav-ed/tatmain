@@ -2,16 +2,15 @@ package com.example.quran.feature.prayer.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.example.quran.core.design.components.text.ExplainedText
-import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pickers.TabsSection
 import com.example.quran.core.design.components.rows.ChoiceRow
+import com.example.quran.core.design.components.rows.ChoiceRows
+import com.example.quran.core.design.components.text.ExplainedText
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.PrayerSettings
@@ -32,21 +31,16 @@ fun PrayerMethodScreen(control: PrayerControl, onBack: () -> Unit) {
             QuranTheme.typography.caption,
             color = colors.textSecondary,
         )
-        // One column for the whole list, so the page's own gap between blocks is not put between every two rows and the hairlines sit close to them.
-        Column(Modifier.fillMaxWidth()) {
-            PrayerSettings.methods.forEachIndexed { index, method ->
-                val chosen = control.settings.method == method
-                // A hairline between the rows, as in every list of the app, so a long list of methods keeps its rhythm.
-                if (index > 0) HairlineDivider()
-                // The chosen method is told by its name in the accent and the ring at the end, not by a wash: a long list kept quiet (the styles of the Arabic on the Fonts page are the same row).
-                ChoiceRow(method.displayName, chosen, { control.change { it.copy(method = method) } }) {
-                    QuranText(MethodWords.summary(method), QuranTheme.typography.caption, color = colors.textSecondary)
-                }
-                if (chosen) {
-                    Column(Modifier.padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                        ExplainedText(MethodWords.short(method), MethodWords.long, textStyle = QuranTheme.typography.caption, shortColor = colors.textSecondary)
-                        if (method == CalculationMethod.MoonsightingCommittee) ShafaqChoice(control)
-                    }
+        ChoiceRows(PrayerSettings.methods) { method ->
+            val chosen = control.settings.method == method
+            // The chosen method is told by its name in the accent and the ring at the end, not by a wash: a long list kept quiet (the styles of the Arabic on the Fonts page are the same row).
+            ChoiceRow(method.displayName, chosen, { control.change { it.copy(method = method) } }) {
+                QuranText(MethodWords.summary(method), QuranTheme.typography.caption, color = colors.textSecondary)
+            }
+            if (chosen) {
+                Column(Modifier.padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    ExplainedText(MethodWords.short(method), MethodWords.long, textStyle = QuranTheme.typography.caption, shortColor = colors.textSecondary)
+                    if (method == CalculationMethod.MoonsightingCommittee) ShafaqChoice(control)
                 }
             }
         }

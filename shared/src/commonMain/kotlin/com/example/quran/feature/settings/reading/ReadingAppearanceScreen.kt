@@ -14,7 +14,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.IconSymbolButton
-import com.example.quran.core.design.components.controls.selection.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.NavigationTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.rows.SettingRow
 import com.example.quran.core.design.icons.LucideIcons
@@ -48,9 +48,9 @@ fun ReadingAppearanceScreen(
     val choosing = font
     val returnToText = { font = null }
     NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = choosing != null, onBackCompleted = returnToText)
-    // Each new panel starts at its top, even when the previous one had a long list.
-    key(tab, choosing) {
+    key(choosing) {
         PageScaffold(
+            panelKey = tab,
             title = choosing?.title ?: "How you read",
             onBack = if (choosing == null) onBack else returnToText,
             actions = {
@@ -58,7 +58,7 @@ fun ReadingAppearanceScreen(
             },
             pinned = {
                 if (choosing == null) {
-                    UnderlineTabs(ReadingTab.entries.map { it.name }, tab.ordinal, { tab = ReadingTab.entries[it] }, Modifier.padding(horizontal = Spacing.pageSide))
+                    NavigationTabs(ReadingTab.entries.map { it.name }, tab.ordinal, { tab = ReadingTab.entries[it] }, Modifier.padding(horizontal = Spacing.pageSide))
                 }
             },
         ) {

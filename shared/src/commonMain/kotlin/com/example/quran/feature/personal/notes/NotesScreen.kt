@@ -54,7 +54,7 @@ fun NotesScreen(metadata: QuranMetadata, notes: List<Note>, onOpen: (SavedPassag
                 return@LazyPageScaffold
             }
             item(key = "search") {
-                SearchField(value = query, onValueChange = { query = it }, hint = "Search your notes", onGo = {}, modifier = margin.padding(bottom = Spacing.l))
+                SearchField(value = query, onValueChange = { query = it }, hint = "Search your notes", modifier = margin.padding(bottom = Spacing.l))
             }
             if (shown.isEmpty()) {
                 item(key = "none") { QuranText("No note fits that.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary, modifier = margin) }

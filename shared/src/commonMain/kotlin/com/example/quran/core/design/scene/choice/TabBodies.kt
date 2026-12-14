@@ -2,23 +2,23 @@ package com.example.quran.core.design.scene.choice
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.selection.ChoiceChip
+import com.example.quran.core.design.components.controls.selection.ChoiceChips
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
+import com.example.quran.core.design.scene.SkyNow
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.home.HomeSettings
 import com.example.quran.core.scene.BodyPlace
 import com.example.quran.core.scene.FINISHED_LOOKS
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.ScenePicture
-import com.example.quran.core.home.HomeSettings
-import com.example.quran.core.design.scene.SkyNow
 
 /** What the reader's choices become: the way to change them, which the app keeps and saves. */
 internal typealias Change = ((HomeSettings) -> HomeSettings) -> Unit
@@ -100,7 +100,7 @@ private fun MovementBody(settings: HomeSettings, sky: SkyNow, change: Change) {
     }
     Caption(settings.movement.line)
     if (settings.movement == SceneMovement.None) return
-    FlowRow(Modifier.padding(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    ChoiceChips(Modifier.padding(horizontal = Spacing.l)) {
         ChoiceChip("Moving", selected = settings.moving, onClick = { change { it.copy(moving = true) } })
         ChoiceChip("Still", selected = !settings.moving, onClick = { change { it.copy(moving = false) } })
     }

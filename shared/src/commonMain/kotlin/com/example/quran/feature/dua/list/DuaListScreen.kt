@@ -14,7 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalFocusManager
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.components.pages.LazyPageScaffold
@@ -48,7 +47,6 @@ fun DuaListScreen(catalog: DuaCatalog, metadata: QuranMetadata, categoryId: Stri
     val emblem = remember(categoryId) { emblemOfTopic(categoryId) }
     // What the reader typed stays through a turn of the phone and a trip into a dua and back.
     var query by rememberSaveable(categoryId) { mutableStateOf("") }
-    val focus = LocalFocusManager.current
     val found = remember(duas, query) { if (query.isBlank()) null else DuaLookup.byTitle(duas, query) }
     val state = rememberLazyListState()
     // Read in the foot only, so the page does not compose again each time the list is scrolled.
@@ -61,7 +59,7 @@ fun DuaListScreen(catalog: DuaCatalog, metadata: QuranMetadata, categoryId: Stri
         state = state,
         above = {
             if (duas.size > SEARCH_ABOVE) {
-                SearchField(query, { query = it }, DuaWords.searchIn(topic.title), onGo = { focus.clearFocus() }, modifier = Modifier.padding(top = Spacing.s).riseIn(0, arriving))
+                SearchField(query, { query = it }, DuaWords.searchIn(topic.title), modifier = Modifier.padding(top = Spacing.s).riseIn(0, arriving))
             }
         },
     ) {

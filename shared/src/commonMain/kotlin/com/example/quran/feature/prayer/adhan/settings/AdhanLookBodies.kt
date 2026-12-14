@@ -3,14 +3,14 @@ package com.example.quran.feature.prayer.adhan.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.selection.ChoiceChip
+import com.example.quran.core.design.components.controls.selection.ChoiceChips
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
@@ -86,7 +86,7 @@ private fun SoundBody(call: CallControl?, onSound: (Prayer?) -> Unit) {
 @Composable
 fun PrayerTry(tried: Prayer, hasTimes: Boolean, onTry: (Prayer) -> Unit) {
     SheetLine(AdhanLookWords.TRY_TITLE)
-    FlowRow(Modifier.padding(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    ChoiceChips(Modifier.padding(horizontal = Spacing.l)) {
         CallSettings.CALLED.forEach { prayer -> ChoiceChip(PrayerNames.title(prayer), selected = prayer == tried, onClick = { onTry(prayer) }) }
     }
     SheetLine(if (hasTimes) AdhanLookWords.TRY_LINE else AdhanLookWords.NO_TIMES_LINE)

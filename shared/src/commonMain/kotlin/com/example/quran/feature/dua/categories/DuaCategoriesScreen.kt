@@ -8,7 +8,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.foundation.layout.padding
 import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.components.pages.LazyPageScaffold
@@ -47,7 +46,6 @@ fun DuaCategoriesScreen(
 ) {
     // What the reader typed stays through a turn of the phone and a trip into a dua and back.
     var query by rememberSaveable { mutableStateOf("") }
-    val focus = LocalFocusManager.current
     val topics = remember(catalog) { catalog.categories.map { TopicEntry(it.id, it.title, catalog.inCategory(it.id).size, emblemOfTopic(it.id)) } }
     val found = remember(catalog, query) { if (query.isBlank()) null else DuaLookup.byTitle(catalog.duas, query) }
     // The saved duas that this list holds, the newest first: an id of another list (it came in a backup) stays saved and is not shown. "Show all" is the reader's own state and stays through a turn of the phone.
@@ -61,7 +59,7 @@ fun DuaCategoriesScreen(
         title = DuaWords.TITLE,
         onBack = onBack,
         // The field stands a little under the line of the header, as the other fields of the app stand under a title.
-        above = { SearchField(query, { query = it }, DuaWords.SEARCH_HINT, onGo = { focus.clearFocus() }, modifier = Modifier.padding(top = Spacing.s).riseIn(0, arriving)) },
+        above = { SearchField(query, { query = it }, DuaWords.SEARCH_HINT, modifier = Modifier.padding(top = Spacing.s).riseIn(0, arriving)) },
     ) {
         val topicOf = { dua: Dua -> catalog.category(dua.categoryId).title }
         if (found == null) {

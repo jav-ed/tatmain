@@ -24,6 +24,8 @@ A taller sheet still crowds the font samples between the handle and playback. A 
 - **Theme** holds colours and backgrounds.
 - **Translations** holds languages and translators. The settings button in the header opens All settings.
 
+Keep the four [navigation tabs](choice_Controls.md#choosing-the-interaction) in place while the panel changes. The new panel starts at the top. Keyboard focus stays on its tab until the reader presses Tab to enter the panel.
+
 Each installed Latin face shows the same words at the size used for its purpose. Translation font uses the imported sample when all the installed faces can set it. Otherwise a line of interface copy demonstrates the Latin letters. Optional faces need a verified download before they can show a sample. The app never labels a substitute face as the requested one.
 
 ## Gotchas

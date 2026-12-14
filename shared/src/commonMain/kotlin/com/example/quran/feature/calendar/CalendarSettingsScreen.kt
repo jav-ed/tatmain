@@ -10,19 +10,19 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.calendar.DateLead
+import com.example.quran.core.calendar.WeekStart
 import com.example.quran.core.calendar.count.HijriConverter
 import com.example.quran.core.calendar.count.HijriCount
-import com.example.quran.core.calendar.WeekStart
 import com.example.quran.core.calendar.dateLines
-import com.example.quran.core.design.components.text.ExplainedText
-import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.Stepper
-import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.ChoiceRow
+import com.example.quran.core.design.components.rows.ChoiceRows
+import com.example.quran.core.design.components.text.ExplainedText
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.time.rememberNowSeconds
 
@@ -53,17 +53,13 @@ fun CalendarSettingsScreen(control: CalendarControl, onBack: () -> Unit, onOpenN
         }
 
         PageSection("Way of counting") {
-            // One column for the rows, so the gap of the section is not put between every two of them and the hairlines sit close to them. Every count says what it is: a name alone
-            // ("Tabular, astronomical") tells nothing, and the longer text opens only under the one that is chosen.
-            Column {
-                HijriCount.entries.forEachIndexed { index, count ->
-                    if (index > 0) HairlineDivider()
-                    val chosen = settings.count == count
-                    ChoiceRow(count.displayName, chosen, { control.change { it.copy(count = count) } }) {
-                        // The years a count can state are said in its own row: under the list they read as the words of the last row, whichever was chosen.
-                        if (chosen) ExplainedText(CalendarWords.countShort(count), CalendarWords.countLong(count), textStyle = typography.caption, shortColor = colors.textSecondary, detail = CalendarWords.rangeLine(count))
-                        else QuranText(CalendarWords.countShort(count), typography.caption, color = colors.textSecondary)
-                    }
+            // The chosen calculation explains its range directly below its name.
+            ChoiceRows(HijriCount.entries) { count ->
+                val chosen = settings.count == count
+                ChoiceRow(count.displayName, chosen, { control.change { it.copy(count = count) } }) {
+                    // The years a count can state are said in its own row: under the list they read as the words of the last row, whichever was chosen.
+                    if (chosen) ExplainedText(CalendarWords.countShort(count), CalendarWords.countLong(count), textStyle = typography.caption, shortColor = colors.textSecondary, detail = CalendarWords.rangeLine(count))
+                    else QuranText(CalendarWords.countShort(count), typography.caption, color = colors.textSecondary)
                 }
             }
         }

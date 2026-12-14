@@ -1,22 +1,21 @@
 package com.example.quran.core.design.scene.choice
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
+import com.example.quran.core.design.components.controls.selection.ChoiceChip
+import com.example.quran.core.design.components.controls.selection.ChoiceChips
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.time.TimeText
 import com.example.quran.core.design.scene.time.DayNow
 import com.example.quran.core.design.scene.time.MINUTES_PER_DAY
+import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.time.TimeText
 
 /**
  * The hour that is tried: [tried] is the minute of the wall clock of the place that is shown, or null for the hour it is now. Without a place ([day] is null) there are no prayer times, so there is
@@ -44,7 +43,7 @@ internal fun HourPanel(hour: HourTry) {
     }
     SeekBar(minute, 0, MINUTES_PER_DAY - 1, onSeek = { hour.onTry(it) }, description = "Hour of the day", stateText = ::clock, modifier = Modifier.padding(horizontal = Spacing.l), onDrag = { if (it != null) hour.onTry(it) })
     // The six prayers wrap onto a second line where they do not fit: a row that slid sideways would hide the last of them (Isha) beyond the edge, with nothing to say that it goes on.
-    FlowRow(Modifier.padding(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    ChoiceChips(Modifier.padding(horizontal = Spacing.l)) {
         val times = day.times
         listOf("Fajr" to times.fajr, "Sunrise" to times.sunrise, "Dhuhr" to times.dhuhr, "Asr" to times.asr, "Maghrib" to times.maghrib, "Isha" to times.isha).forEach { (name, instant) ->
             val at = day.minuteOf(instant)

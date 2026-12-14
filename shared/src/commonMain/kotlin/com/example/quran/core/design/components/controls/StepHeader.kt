@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.Spacing
 
 /** One of the two arrows of a [StepHeader]: what a screen reader calls it, whether there is a place to go to and what a tap does. */
 class Step(val description: String, val enabled: Boolean, val onClick: () -> Unit)
@@ -35,12 +36,10 @@ fun StepHeader(
     Box(modifier.fillMaxWidth()) {
         Box(Modifier.align(Alignment.TopStart)) { StepArrow(LucideIcons.ChevronLeft, previous.description, previous.enabled, previous.onClick, besideText = titleStyle) }
         Column(contentModifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Box(Modifier.padding(horizontal = ARROW_ROOM)) { title() }
+            // Reserve the same space that StepArrow receives on each side.
+            Box(Modifier.padding(horizontal = Spacing.touchTarget)) { title() }
             lines()
         }
         Box(Modifier.align(Alignment.TopEnd)) { StepArrow(LucideIcons.ChevronRight, next.description, next.enabled, next.onClick, besideText = titleStyle) }
     }
 }
-
-// The width of an arrow (48 dp): the name keeps clear of it on both sides.
-private val ARROW_ROOM = 48.dp

@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -35,21 +36,21 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 
 /**
- * A one-line field for short inputs such as the quick jump and later the search. The hint shows while the
- * field is empty. The keyboard's action key (Enter on a desktop) calls [onGo]. Built on the foundation
- * text field so the look comes from our theme, not from a component library.
+ * The caller owns the query so a recent search can replace it without a second copy in the field.
+ * Supply [onGo] for a destination. Live filters use Done to dismiss the keyboard.
  */
 @Composable
 fun SearchField(
     value: String,
     onValueChange: (String) -> Unit,
     hint: String,
-    onGo: () -> Unit,
+    onGo: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     /** What is shown in place of [hint] at the larger text sizes, where the whole sentence would wrap into a tall box; a screen reader still says [hint]. */
     shortHint: String? = null,
 ) {
     val colors = QuranTheme.colors
+    val focus = LocalFocusManager.current
     val typography = QuranTheme.typography
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
@@ -59,14 +60,16 @@ fun SearchField(
         interactionSource = interaction,
         modifier = modifier
             .fieldSurface(focused)
-            .heightIn(min = FieldHeight)
+            .heightIn(min = Spacing.controlHeight)
             .padding(start = Spacing.l, end = if (value.isEmpty()) Spacing.l else Spacing.xs)
             .semantics { contentDescription = hint },
         singleLine = true,
         textStyle = typography.body.copy(color = colors.text, textDirection = TextDirection.ContentOrLtr),
         cursorBrush = SolidColor(colors.accent),
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
-        keyboardActions = KeyboardActions(onGo = { onGo() }),
+        keyboardOptions = KeyboardOptions(imeAction = if (onGo == null) ImeAction.Done else ImeAction.Go),
+        // Filtering happens as the reader types. A field without a destination should put away the keyboard.
+        keyboardActions = if (onGo == null) KeyboardActions(onDone = { focus.clearFocus() })
+        else KeyboardActions(onGo = { onGo() }),
         decorationBox = { field ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 LucideIcon(LucideIcons.Search, if (focused) colors.ornamentText else colors.textSecondary, size = 20.dp)
@@ -76,7 +79,7 @@ fun SearchField(
                 }
                 if (value.isNotEmpty()) {
                     Box(
-                        Modifier.size(48.dp).clip(CircleShape)
+                        Modifier.size(Spacing.touchTarget).clip(CircleShape)
                             .semantics { contentDescription = "Clear what you typed" }
                             .clickable(role = Role.Button) { onValueChange("") },
                         contentAlignment = Alignment.Center,
@@ -99,7 +102,7 @@ fun SearchDoor(hint: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     val colors = QuranTheme.colors
     Row(
         modifier = modifier
-            .fieldSurface().heightIn(min = FieldHeight)
+            .fieldSurface().heightIn(min = Spacing.controlHeight)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = Spacing.l, vertical = Spacing.m)
             .semantics { contentDescription = hint },

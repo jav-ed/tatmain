@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -17,6 +19,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.pickers.ChosenRing
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
@@ -25,10 +28,8 @@ import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
 
 /**
- * One answer among several as a row on the paper, for the choices whose names are long or need a text of their own (the ways of counting the Islamic calendar, the way to count Asr, the
- * night that is short): the [title] in semibold, in the accent for the chosen row, the lines of [content] under it (what the answer means, in a quieter ink), and a [ChosenRing] at the end that
- * fills and takes a tick. The page puts a hairline between the rows and keeps them in one column; the row itself has no margin, the page gives it. The whole row is the target of the tap and
- * a screen reader hears a radio button that is selected or not. [titleStyle] sets the name in a style of its own, for the choice of a font where each name is shown in its face. A control inside [content] (a "Read more") stays a target of its own. Two to five short names are [com.example.quran.core.design.components.controls.selection.UnderlineTabs].
+ * A single answer with room for an explanation or a font specimen. [ChoiceRows] groups related answers.
+ * Keep the whole row selectable and any nested action, such as Read more, separately reachable.
  */
 @Composable
 fun ChoiceRow(title: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, titleStyle: TextStyle? = null, enabled: Boolean = true, content: @Composable ColumnScope.() -> Unit = {}) {
@@ -39,6 +40,7 @@ fun ChoiceRow(title: String, selected: Boolean, onClick: () -> Unit, modifier: M
         modifier = modifier
             .fillMaxWidth()
             .selectable(selected = selected, role = Role.RadioButton, enabled = enabled, onClick = onClick)
+            .heightIn(min = Spacing.touchTarget)
             .padding(vertical = Spacing.m),
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
@@ -47,5 +49,23 @@ fun ChoiceRow(title: String, selected: Boolean, onClick: () -> Unit, modifier: M
             content()
         }
         ChosenRing(selected, Modifier.align(Alignment.Top))
+    }
+}
+
+/** Give mutually exclusive rows one accessibility group. Extra actions inside a row retain their own focus. */
+@Composable
+fun <T> ChoiceRows(
+    choices: List<T>,
+    modifier: Modifier = Modifier,
+    hasGroupNote: Boolean = false,
+    row: @Composable (T) -> Unit,
+) {
+    Column(modifier.selectableGroup()) {
+        choices.forEachIndexed { index, choice ->
+            if (index > 0) HairlineDivider()
+            row(choice)
+        }
+        // This line separates a note about the whole group from the last answer.
+        if (hasGroupNote && choices.isNotEmpty()) HairlineDivider()
     }
 }

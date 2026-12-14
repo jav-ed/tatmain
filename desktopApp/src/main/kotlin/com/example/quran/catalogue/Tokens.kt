@@ -95,11 +95,18 @@ internal fun TypeSamples() {
 
 @Composable
 internal fun SpacingSamples() {
-    val steps = with(Spacing) { listOf("xs" to xs, "s" to s, "m" to m, "l" to l, "xl" to xl, "xxl" to xxl, "pageSide" to pageSide) }
+    val steps = with(Spacing) {
+        listOf(
+            "xs" to xs, "s" to s, "m" to m, "l" to l, "xl" to xl, "xxl" to xxl,
+            "pageSide" to pageSide, "compactTarget" to compactTarget,
+            "touchTarget" to touchTarget, "controlHeight" to controlHeight,
+        )
+    }
+    val widest = steps.maxOf { it.second }
     PageSection("Spacing scale") {
         steps.forEach { (name, size) ->
             Row(Modifier.fillMaxWidth().padding(vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
-                Box(Modifier.width(Spacing.xxl)) { Box(Modifier.width(size).height(Spacing.l).background(QuranTheme.colors.accent)) }
+                Box(Modifier.width(widest)) { Box(Modifier.width(size).height(Spacing.l).background(QuranTheme.colors.accent)) }
                 QuranText(name, QuranTheme.typography.body, Modifier.weight(1f))
                 QuranText("${size.value.toInt()} dp", QuranTheme.typography.label.copy(textDirection = TextDirection.Ltr))
             }

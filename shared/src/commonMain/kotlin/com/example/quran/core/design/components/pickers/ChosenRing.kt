@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
@@ -37,7 +38,7 @@ fun ChosenRing(chosen: Boolean, modifier: Modifier = Modifier, shape: Shape = Ci
     val fill by animateColorAsState(if (chosen) colors.accent else colors.accent.copy(alpha = 0f), colorSpec)
     val outline by animateColorAsState(if (chosen) colors.accent else colors.edge, colorSpec)
     val tick by animateFloatAsState(if (chosen) 1f else 0f, motionSpec(Motion.QUICK_MILLIS))
-    Box(modifier.size(ChosenRingSize).clip(shape).background(fill).border(RING_WIDTH, outline, shape), contentAlignment = Alignment.Center) {
+    Box(modifier.size(ChosenRingSize).clip(shape).background(fill).border(ControlStyle.emphasisWidth, outline, shape), contentAlignment = Alignment.Center) {
         LucideIcon(LucideIcons.Check, colors.onAccent, Modifier.alpha(tick), size = TICK_SIZE)
     }
 }
@@ -47,5 +48,4 @@ val ChosenRingSquare: Shape = RoundedCornerShape(7.dp)
 
 /** The size of the ring, so a row that has no ring at its start can keep the place of one and its text still stands where the others stand. */
 val ChosenRingSize = 24.dp
-private val RING_WIDTH = 1.5.dp
 private val TICK_SIZE = 14.dp

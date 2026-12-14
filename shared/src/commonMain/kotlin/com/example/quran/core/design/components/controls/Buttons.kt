@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranIndication
 import com.example.quran.core.design.theme.QuranTheme
@@ -35,13 +35,13 @@ fun PrimaryButton(label: String, onClick: () -> Unit, modifier: Modifier = Modif
         else -> colors.onFoot
     }
     val surface = if (quiet) {
-        Modifier.drawBehind { drawLine(colors.divider, Offset.Zero, Offset(size.width, 0f), RULE.toPx()) }
+        Modifier.drawBehind { drawLine(colors.divider, Offset.Zero, Offset(size.width, 0f), HAIRLINE.toPx()) }
     } else {
-        Modifier.clip(RoundedCornerShape(14.dp)).background(if (enabled) colors.foot else colors.highlight)
+        Modifier.clip(ControlStyle.standard).background(if (enabled) colors.foot else colors.highlight)
     }
     Row(
         modifier = modifier.then(surface)
-            .heightIn(min = ACTION_HEIGHT)
+            .heightIn(min = Spacing.controlHeight)
             .clickable(interactionSource = null, indication = QuranIndication(ink), enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = if (quiet) 0.dp else Spacing.l, vertical = Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
@@ -64,7 +64,7 @@ fun TextButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier
     Box(
         modifier = modifier
             .then(if (atStart) Modifier.offset(x = -Spacing.m) else Modifier)
-            .heightIn(min = 44.dp)
+            .heightIn(min = Spacing.compactTarget)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = Spacing.m, vertical = Spacing.s),
         contentAlignment = Alignment.Center,
@@ -75,12 +75,10 @@ fun TextButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier
             color = colors.accent,
             modifier = Modifier.drawBehind {
                 val y = size.height + RULE_DROP.toPx()
-                drawLine(rule, Offset(0f, y), Offset(size.width, y), RULE.toPx())
+                drawLine(rule, Offset(0f, y), Offset(size.width, y), HAIRLINE.toPx())
             },
         )
     }
 }
 
-private val ACTION_HEIGHT = 56.dp
-private val RULE = 1.dp
 private val RULE_DROP = 2.dp

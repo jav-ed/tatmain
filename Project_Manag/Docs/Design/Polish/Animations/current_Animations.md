@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | A screen opens or is left | The new screen fades in while sliding a twelfth of the width from its side, the old one fades out the same way. Back is the same the other way round. The predictive back gesture uses the return movement. | in 220 ms fade and 260 ms slide, out 160 ms | swapped at once | `navigation/ScreenTransitions.kt`, `navigation/AppScreens.kt` |
 | Anything tappable is pressed, hovered or focused | A faint wash of the ink colour and a shrink of about three pixels while pressed, a wash only for a mouse hover, focus only while the keyboard is in use. | 120 ms | wash only, no shrink, no glide | `theme/QuranIndication.kt` |
-| A chip is chosen | Fill, outline and text colour glide to the new state. | 120 ms | at once | `components/controls/selection/ChoiceChip.kt` |
+| A chip is chosen | The outline changes width and colour as the label changes colour. | 120 ms | at once | `components/controls/selection/Chips.kt` |
 | An ayah is saved | The star's fill colour glides in, and the star settles into its place from a little smaller (86 %), without overshooting. A saved ayah that scrolls into view does not move. | 220 ms colour, 420 ms settle | at once, no settle | `components/StarBadge.kt`, checked by `MarkMotionTest` |
 | An ayah is marked with a colour (new 2026-10-10) | The colour fades in, out, or over into another colour. | 220 ms | at once | `reader/ayah/AyahRow.kt`, checked by `MarkMotionTest` |
 | Play becomes pause | The one symbol fades and shrinks to 0.6 while the other grows in. | 120 ms | at once | `components/PlayPauseIcon.kt` |

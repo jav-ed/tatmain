@@ -3,36 +3,37 @@ package com.example.quran.feature.settings.reading.controls.typography
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.font.FontFamily
-import com.example.quran.core.design.typography.translationFace
-import com.example.quran.core.design.typography.translationStyle
-import com.example.quran.core.design.typography.supportsLatinFont
-import com.example.quran.feature.settings.reading.TextSample
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.components.downloads.fraction
+import com.example.quran.core.design.components.downloads.mark
+import com.example.quran.core.design.components.fonts.LocalFontDownloads
 import com.example.quran.core.design.components.pickers.TabsSection
 import com.example.quran.core.design.components.rows.ChoiceRow
+import com.example.quran.core.design.components.rows.ChoiceRows
+import com.example.quran.core.design.components.rows.PackRow
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.LatinFont
 import com.example.quran.core.design.typography.family
-import com.example.quran.core.settings.ReadingSettings
-import com.example.quran.core.design.components.fonts.LocalFontDownloads
-import com.example.quran.core.design.components.rows.PackRow
-import com.example.quran.core.design.components.downloads.fraction
-import com.example.quran.core.design.components.downloads.mark
+import com.example.quran.core.design.typography.supportsLatinFont
+import com.example.quran.core.design.typography.translationFace
+import com.example.quran.core.design.typography.translationStyle
 import com.example.quran.core.download.actionWord
 import com.example.quran.core.download.formatBytes
-import com.example.quran.core.download.rowWords
 import com.example.quran.core.download.model.PackState
-import com.example.quran.core.fonts.LocalDownloadedFonts
+import com.example.quran.core.download.rowWords
 import com.example.quran.core.fonts.FontCatalog
-import androidx.compose.runtime.collectAsState
+import com.example.quran.core.fonts.LocalDownloadedFonts
+import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.feature.settings.reading.TextSample
 
 /** In Settings, both uses share the same list. Aa opens that list directly for the chosen use. */
 @Composable
@@ -65,26 +66,23 @@ internal fun LatinFontRows(
         val (installed, pending) = LatinFont.entries.partition { fonts.available(it) && FontCatalog.ID_PREFIX + it.name !in removing }
         val id = settings.translationId
         val useTranslation = forTranslation && sample?.translation != null && installed.all { it.supportsLatinFont(id) }
-        val words = if (useTranslation) checkNotNull(sample?.translation) else "Continue reading where you left off."
-        Column {
-            installed.forEachIndexed { index, font ->
-                if (index > 0) HairlineDivider()
-                val style = if (forTranslation) {
-                    // The sample uses the same scale and spacing as the reader.
-                    translationStyle(translationFace(if (useTranslation) id else "en", font), settings.translationSize, settings.lineSpacing)
-                } else typography.body.copy(fontFamily = font.family() ?: FontFamily.Default)
-                ChoiceRow(
-                    title = font.displayName,
-                    selected = font == chosen,
-                    onClick = {
-                        // A stale row can be tapped just as bulk cleanup starts. Reopen acquisition instead of saving a face being removed.
-                        if (downloads?.center?.removalState?.value?.ids?.contains(FontCatalog.ID_PREFIX + font.name) == true) downloads.open(font, forTranslation)
-                        else onChange { if (forTranslation) it.copy(translationFont = font) else it.copy(interfaceFont = font) }
-                    },
-                    titleStyle = typography.caption,
-                ) {
-                    QuranText(words, style)
-                }
+        val words = if (useTranslation) checkNotNull(sample.translation) else "Continue reading where you left off."
+        ChoiceRows(installed) { font ->
+            val style = if (forTranslation) {
+                // The sample uses the same scale and spacing as the reader.
+                translationStyle(translationFace(if (useTranslation) id else "en", font), settings.translationSize, settings.lineSpacing)
+            } else typography.body.copy(fontFamily = font.family() ?: FontFamily.Default)
+            ChoiceRow(
+                title = font.displayName,
+                selected = font == chosen,
+                onClick = {
+                    // A stale row can be tapped just as bulk cleanup starts. Reopen acquisition instead of saving a face being removed.
+                    if (downloads?.center?.removalState?.value?.ids?.contains(FontCatalog.ID_PREFIX + font.name) == true) downloads.open(font, forTranslation)
+                    else onChange { if (forTranslation) it.copy(translationFont = font) else it.copy(interfaceFont = font) }
+                },
+                titleStyle = typography.caption,
+            ) {
+                QuranText(words, style)
             }
         }
         if (pending.isNotEmpty()) {

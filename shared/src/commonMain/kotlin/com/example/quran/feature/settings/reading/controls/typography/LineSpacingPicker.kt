@@ -5,7 +5,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -16,10 +15,12 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.controls.selection.ChoiceTabs
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
@@ -28,13 +29,13 @@ import com.example.quran.core.design.typography.LineSpacing
 @Composable
 fun LineSpacingPicker(selected: LineSpacing, onSelect: (LineSpacing) -> Unit) {
     val c = QuranTheme.colors
-    val shape = RoundedCornerShape(14.dp)
+    val shape = ControlStyle.standard
     ChoiceTabs(
-        LineSpacing.entries, selected, onSelect, { it.displayName }, gap = Spacing.s, minWidth = 90.dp,
+        LineSpacing.entries, selected, onSelect, { it.displayName }, gap = Spacing.s, minWidth = 90.dp, shape = shape,
         surface = { choice, chosen ->
             val border by animateColorAsState(if (chosen) c.ornamentText else c.divider, motionSpec())
             Modifier.clip(shape).background(if (chosen) c.surface else c.background)
-                .border(if (chosen) 1.5.dp else 1.dp, border, shape).testTag("spacing-${choice.name}")
+                .border(if (chosen) ControlStyle.emphasisWidth else HAIRLINE, border, shape).testTag("spacing-${choice.name}")
         },
     ) { choice, chosen ->
         val ink by animateColorAsState(if (chosen) c.ornamentText else c.textSecondary, motionSpec())

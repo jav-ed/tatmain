@@ -32,6 +32,9 @@ import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.model.SavedPassage
+import com.example.quran.offscreen.checks.checkControl
+import com.example.quran.offscreen.checks.checkTabs
+import com.example.quran.offscreen.checks.scrubBench
 
 /** One thing the run does after the app has started, written as a line `name: value` of the script. */
 class Step(val name: String, val value: String)
@@ -40,6 +43,8 @@ class Step(val name: String, val value: String)
  * Does one step on the running app, with no window and no real input: the Compose test tools find the
  * element, send the event inside the app and wait until it is idle. A step that cannot be done stops the run.
  *
+ *   checktabs: Text | Layout | Theme | Translations   check keyboard navigation and selection in display order
+ *   checkcontrol: button | Clear searches   check the merged accessibility role, state and target size
  *   tap: Aa            taps the one element whose text or description is exactly this, scrolling to it first if needed
  *   tap: Al-Baqara #0  the first of several (the number counts from 0)
  *   type: 2.34         types into the text field   |  clear:  empties it  |  enter:  presses its action key
@@ -65,6 +70,8 @@ class Step(val name: String, val value: String)
 @OptIn(ExperimentalTestApi::class)
 fun ComposeUiTest.perform(step: Step) {
     when (step.name) {
+        "checktabs" -> checkTabs(step.value)
+        "checkcontrol" -> checkControl(step.value)
         "network" -> OffscreenNetwork.move(step.value)
         "tap" -> tapTarget(step.value).let { target ->
             // A finger can only touch what is on screen. Without this a tap on an element outside the visible

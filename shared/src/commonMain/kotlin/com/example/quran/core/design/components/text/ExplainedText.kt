@@ -1,11 +1,11 @@
 package com.example.quran.core.design.components.text
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,8 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -66,7 +66,7 @@ fun ExplainedText(
         if (detail != null) QuranText(detail, textStyle, color = colors.textSecondary, textAlign = textAlign)
         Row(
             modifier = Modifier
-                .heightIn(min = 44.dp)
+                .heightIn(min = Spacing.compactTarget)
                 .clickable(role = Role.Button) { open = !open }
                 .semantics { stateDescription = if (open) "Shown" else "Hidden" }
                 .padding(vertical = Spacing.xs),

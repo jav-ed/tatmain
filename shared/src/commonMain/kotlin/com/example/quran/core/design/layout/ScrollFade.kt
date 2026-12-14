@@ -79,4 +79,4 @@ fun Modifier.sidewaysScrollFade(state: ScrollState, length: Dp = SIDEWAYS_FADE_L
 private val SCROLL_FADE_LENGTH = 24.dp
 
 // Longer than the upright fade: a word cut sideways needs more of it faded to read as running on.
-private val SIDEWAYS_FADE_LENGTH = 40.dp
+internal val SIDEWAYS_FADE_LENGTH = 40.dp

@@ -4,15 +4,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -20,14 +19,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.components.controls.selection.ActionChip
+import com.example.quran.core.design.components.controls.selection.ActionChips
 import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.components.fields.ValueField
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.place.DevicePlace
@@ -152,8 +152,8 @@ private fun ZoneSuggestions(typed: String, known: List<String>, onPick: (String)
     val wanted = typed.trim().lowercase()
     val matches = remember(wanted, known) { if (wanted.length < 2) emptyList() else known.filter { wanted in it.lowercase() && it.lowercase() != wanted }.take(MAX_SUGGESTIONS) }
     if (matches.isEmpty()) return
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        matches.forEach { ChoiceChip(it, selected = false, onClick = { onPick(it) }) }
+    ActionChips {
+        matches.forEach { ActionChip(it, onClick = { onPick(it) }) }
     }
 }
 

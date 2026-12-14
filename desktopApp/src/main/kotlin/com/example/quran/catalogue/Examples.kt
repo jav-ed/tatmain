@@ -16,15 +16,17 @@ import com.example.quran.core.design.components.controls.StepperRow
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
 import com.example.quran.core.design.components.controls.seek.bar.ValueRuler
-import com.example.quran.core.design.components.controls.selection.SegmentedTabs
-import com.example.quran.core.design.typography.LineSpacing
-import com.example.quran.feature.settings.reading.controls.typography.LineSpacingPicker
+import com.example.quran.core.design.components.controls.selection.ActionChip
+import com.example.quran.core.design.components.controls.selection.ActionChips
 import com.example.quran.core.design.components.controls.selection.ChoiceChip
+import com.example.quran.core.design.components.controls.selection.ChoiceChips
+import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.components.fields.ValueField
 import com.example.quran.core.design.components.fields.WritingField
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.ChoiceRow
+import com.example.quran.core.design.components.rows.ChoiceRows
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.rows.SettingRow
 import com.example.quran.core.design.components.rows.SwitchRow
@@ -33,6 +35,8 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.design.typography.LineSpacing
+import com.example.quran.feature.settings.reading.controls.typography.LineSpacingPicker
 
 @Composable
 internal fun Controls(names: Boolean) {
@@ -43,7 +47,7 @@ internal fun Controls(names: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         QuranText("Reading goal", type.entry)
         ComponentName(names, "ChoiceChip")
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        ChoiceChips {
             listOf(5, 15, 30, 60).forEach { value ->
                 ChoiceChip("$value min", minutes == value, { minutes = value })
             }
@@ -108,7 +112,15 @@ internal fun Fields(names: Boolean) {
     var note by remember { mutableStateOf(TextFieldValue()) }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         ComponentName(names, "SearchField")
-        SearchField(query, { query = it }, "Find a palette", { focus.clearFocus() })
+        SearchField(query, { query = it }, "Find a palette")
+        if (query.isEmpty()) {
+            ComponentName(names, "ActionChip")
+            ActionChips {
+                for (palette in AppTheme.entries.take(3)) {
+                    ActionChip(palette.displayName, { query = palette.displayName })
+                }
+            }
+        }
         if (query.isNotBlank()) {
             val matches = AppTheme.entries.filter { it.displayName.contains(query.trim(), ignoreCase = true) }
             QuranText(if (matches.isEmpty()) "No matching palettes" else matches.joinToString { it.displayName }, QuranTheme.typography.body)
@@ -142,7 +154,7 @@ internal fun Surfaces(names: Boolean, palette: String, open: () -> Unit, colors:
     }
     PageSection("Time of day") {
         ComponentName(names, "ChoiceRow")
-        listOf("Morning", "Evening").forEach { time ->
+        ChoiceRows(listOf("Morning", "Evening")) { time ->
             ChoiceRow(time, selection == time, { selection = time })
         }
     }

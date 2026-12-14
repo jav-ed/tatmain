@@ -48,7 +48,7 @@ fun WritingField(
         interactionSource = interaction,
         modifier = modifier
             .fieldSurface(focused, paper = colors.background)
-            .heightIn(min = if (singleLine) FieldHeight else 112.dp)
+            .heightIn(min = if (singleLine) Spacing.controlHeight else 112.dp)
             .padding(horizontal = Spacing.l, vertical = Spacing.m)
             .semantics { contentDescription = hint },
         textStyle = typography.body.copy(color = colors.text, textDirection = TextDirection.ContentOrLtr),

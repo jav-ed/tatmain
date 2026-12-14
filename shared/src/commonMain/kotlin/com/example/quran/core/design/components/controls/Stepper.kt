@@ -22,15 +22,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.text.style.TextAlign
-import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.layout.ControlStyle
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.theme.QuranTheme
 
 /** Keep pairs of related rows aligned even when only one has a long label or month name. */
 @Composable
@@ -130,12 +131,10 @@ fun RingButton(icon: ImageVector, description: String, onClick: () -> Unit, modi
  * ink, translucent, unless a state asks for the accent), it is [size] across (30 dp, 44 dp for the listen choices of an ayah) and the symbol is whatever [content] draws, centred in it.
  */
 @Composable
-fun RingMark(modifier: Modifier = Modifier, ring: Color = QuranTheme.colors.edge, size: Dp = RING_SIZE, content: @Composable () -> Unit) {
-    Box(modifier.size(size).border(RING_WIDTH, ring, CircleShape), contentAlignment = Alignment.Center) { content() }
+fun RingMark(modifier: Modifier = Modifier, ring: Color = QuranTheme.colors.edge, size: Dp = ControlStyle.ringSize, content: @Composable () -> Unit) {
+    Box(modifier.size(size).border(ControlStyle.emphasisWidth, ring, CircleShape), contentAlignment = Alignment.Center) { content() }
 }
 
-private val RING_SIZE = 30.dp
-// What a ring button has round its ring: the target is 44 dp across and the ring 30 dp.
-private val RING_ROOM = (44.dp - RING_SIZE) / 2
-private val RING_WIDTH = 1.5.dp
+// Keep the visible edge aligned when the button target or the mark changes size.
+private val RING_ROOM = (SYMBOL_BUTTON_SIZE - ControlStyle.ringSize) / 2
 private val RING_ICON = 16.dp

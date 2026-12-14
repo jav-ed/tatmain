@@ -37,7 +37,7 @@ fun ValueRuler(
         value = value.toFloat(), onValueChange = { change(it.roundToInt()) },
         onValueChangeFinished = onChangeFinished,
         valueRange = range.first.toFloat()..range.last.toFloat(), steps = intervals - 1,
-        modifier = modifier.fillMaxWidth().height(48.dp).semantics {
+        modifier = modifier.fillMaxWidth().height(Spacing.touchTarget).semantics {
             contentDescription = description
             stateDescription = valueText
         },

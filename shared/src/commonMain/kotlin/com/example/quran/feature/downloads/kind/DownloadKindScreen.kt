@@ -105,7 +105,7 @@ fun DownloadKindScreen(kind: AssetKind, center: DownloadCenter, onUse: ((Downloa
             },
         ) {
             item(key = "search") {
-                SearchField(query, { query = it }, hint = kind.searchHint(), onGo = {}, modifier = Modifier.padding(bottom = Spacing.m))
+                SearchField(query, { query = it }, hint = kind.searchHint(), modifier = Modifier.padding(bottom = Spacing.m))
             }
             item(key = "filter") {
                 UnderlineTabs(Show.entries.map { it.label }, selected = show.ordinal, onSelect = { show = Show.entries[it] }, modifier = Modifier.padding(bottom = Spacing.s))

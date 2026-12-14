@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.PlayPauseIcon
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
+import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
@@ -76,8 +78,8 @@ private fun FillingRing(fraction: Float?, track: Color, arc: Color) {
 }
 
 /** The touch target of the ring, and the ring in it: the ring is 30 dp across in a target of 44 dp. */
-val PLAY_RING_TARGET = 44.dp
-val PLAY_RING_SIZE = 30.dp
+val PLAY_RING_TARGET = Spacing.compactTarget
+val PLAY_RING_SIZE = ControlStyle.ringSize
 
 /** The room the target gives the ring on every side. */
 val PLAY_RING_ROOM = (PLAY_RING_TARGET - PLAY_RING_SIZE) / 2

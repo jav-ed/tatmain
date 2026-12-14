@@ -1,4 +1,6 @@
-package com.example.quran.offscreen
+package com.example.quran.offscreen.checks
+
+import java.util.Locale
 
 /**
  * A profile of one thread without a profiler: every millisecond it takes the stack of the thread it watches and counts where the thread was, by the deepest frame that belongs to a part we know
@@ -51,7 +53,7 @@ internal class StackSampler(private val watched: Thread = eventThread()) {
     fun stop(top: Int = 10): String {
         running = false
         thread?.join()
-        fun share(count: Int, of: Int) = "%5.1f %%".format(java.util.Locale.ROOT, 100.0 * count / of)
+        fun share(count: Int, of: Int) = "%5.1f %%".format(Locale.ROOT, 100.0 * count / of)
         fun lines(counts: Map<String, Int>, of: Int) = counts.entries.sortedByDescending { it.value }.take(top).joinToString("\n") { "  ${share(it.value, of)}  ${it.key}" }
         return buildString {
             appendLine("Where the thread was ($samples samples):")

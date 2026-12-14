@@ -18,7 +18,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.feedback.rememberTicks
 import com.example.quran.core.design.icons.LucideIcons
@@ -73,7 +72,7 @@ fun RemovalQuestion(
             TextButton(action, {
                 ticks.removed()
                 onConfirm()
-            }, Modifier.heightIn(min = 48.dp))
+            }, Modifier.heightIn(min = Spacing.touchTarget))
         }
     }
 }

@@ -14,6 +14,15 @@ object Spacing {
     /** The margin at the sides of a page that is laid out in the calm way of the main menu: a wide margin, so nothing sits near the edge. */
     val pageSide = xl
 
+    /** Existing compact rows reserve this much room. Use [touchTarget] for a new control. */
+    val compactTarget = 44.dp
+
+    /** Minimum interactive area for choices and field actions. The mark inside can be smaller. */
+    val touchTarget = 48.dp
+
+    /** Fields and primary actions line up when they stand together. */
+    val controlHeight = 56.dp
+
     /** The size of the star that numbers a surah in the list. */
     val badge = 46.dp
 

@@ -58,7 +58,7 @@ fun NameEditor(
             QuranText(label, QuranTheme.typography.label, Modifier.clearAndSetSemantics {}, color = QuranTheme.colors.ornamentText)
             UnstyledTextField(
                 state = name,
-                modifier = Modifier.focusRequester(focus).fieldSurface(editing).heightIn(min = FieldHeight),
+                modifier = Modifier.focusRequester(focus).fieldSurface(editing).heightIn(min = Spacing.controlHeight),
                 accessibilityLabel = label,
                 lineLimits = TextFieldLineLimits.SingleLine,
                 textStyle = QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr),

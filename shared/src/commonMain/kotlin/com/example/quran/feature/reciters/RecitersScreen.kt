@@ -83,7 +83,6 @@ fun RecitersScreen(
     val states = center?.states?.collectAsState()
     val chosen = Reciters.byId(chosenId)
     var query by rememberSaveable { mutableStateOf("") }
-    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     val matches = remember(chosenId, query) {
         val words = query.trim().split(Regex("\\s+")).filter(String::isNotEmpty)
         Reciters.all.filter { reciter -> reciter.id != chosenId && words.all { reciter.name.contains(it, ignoreCase = true) } }
@@ -109,7 +108,7 @@ fun RecitersScreen(
             }
             item(key = "others") {
                 QuranText("Other voices", typography.label, color = colors.ornamentText, modifier = Modifier.padding(top = Spacing.xl, bottom = Spacing.xs))
-                com.example.quran.core.design.components.fields.SearchField(query, { query = it }, "Search other voices", { keyboard?.hide() }, Modifier.padding(top = Spacing.s))
+                com.example.quran.core.design.components.fields.SearchField(query, { query = it }, "Search other voices", modifier = Modifier.padding(top = Spacing.s))
             }
             if (matches.isEmpty()) item(key = "no-match") {
                 QuranText("No voices match this name. Try part of the name or clear the search.", typography.body, modifier = Modifier.padding(vertical = Spacing.m))

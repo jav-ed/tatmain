@@ -1,20 +1,20 @@
 package com.example.quran.feature.prayer.settings
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.StepperRow
 import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.ChoiceRow
+import com.example.quran.core.design.components.rows.ChoiceRows
 import com.example.quran.core.design.components.rows.MenuRow
+import com.example.quran.core.design.components.text.ExplainedText
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.ClockStyle
@@ -44,24 +44,20 @@ fun PrayerSettingsScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpen
         MenuRow("Calculation method", settings.method?.let { "${it.displayName}\n${MethodWords.summary(it)}" } ?: "Not chosen yet", onOpenMethod, icon = LucideIcons.SlidersHorizontal)
 
         PageSection("Asr") {
-            // One column for the rows, so the gap of the section is not put between every two of them and the hairlines sit close to them. The last hairline closes the list, as the line
-            // under tabs does, so the text under it is the note of the whole choice and not the words of the last row.
-            Column {
-                ChoiceRow("Shafi'i, Maliki, Hanbali, Jafari", settings.madhab == Madhab.SHAFI, { control.change { it.copy(madhab = Madhab.SHAFI) } })
-                HairlineDivider()
-                ChoiceRow("Hanafi", settings.madhab == Madhab.HANAFI, { control.change { it.copy(madhab = Madhab.HANAFI) } })
-                HairlineDivider()
+            ChoiceRows(Madhab.entries, hasGroupNote = true) { school ->
+                val title = when (school) {
+                    Madhab.SHAFI -> "Shafi'i, Maliki, Hanbali, Jafari"
+                    Madhab.HANAFI -> "Hanafi"
+                }
+                ChoiceRow(title, settings.madhab == school, { control.change { it.copy(madhab = school) } })
             }
             QuranText("Asr begins when the shadow of an object is as long as the object plus its shadow at noon. In the Hanafi way it is twice as long, which is later.", typography.caption, color = colors.textSecondary)
         }
 
         PageSection("When the night is short") {
-            Column {
-                HighLatitudeRule.entries.forEachIndexed { index, rule ->
-                    if (index > 0) HairlineDivider()
-                    ChoiceRow(PrayerWords.rule(rule).replaceFirstChar { it.uppercase() }, settings.highLatitudeRule == rule, { control.change { it.copy(highLatitudeRule = rule) } })
-                }
-                HairlineDivider()
+            ChoiceRows(HighLatitudeRule.entries, hasGroupNote = true) { rule ->
+                val title = PrayerWords.rule(rule).replaceFirstChar { it.uppercase() }
+                ChoiceRow(title, settings.highLatitudeRule == rule, { control.change { it.copy(highLatitudeRule = rule) } })
             }
             ExplainedText(
                 short = "Far from the equator the sky may not get dark enough for Fajr or Isha. Then the night is shared by a rule, and the page tells you when it did.",

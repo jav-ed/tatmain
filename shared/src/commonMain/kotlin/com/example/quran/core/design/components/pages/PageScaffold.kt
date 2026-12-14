@@ -15,13 +15,14 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.BackButton
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.theme.QuranTheme
 
 /**
  * The frame of every plain page (menu, settings, credits): a back button and a title on top, and a scrolling
@@ -39,6 +40,8 @@ fun PageScaffold(
     actions: @Composable RowScope.() -> Unit = {},
     /** What stays under the header while the rest of the page scrolls: a live preview that the choices below it change, so it is in sight whenever one is made. */
     pinned: @Composable () -> Unit = {},
+    /** A new panel starts at the top without disposing the pinned controls that still own keyboard focus. */
+    panelKey: Any? = Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = QuranTheme.colors
@@ -49,11 +52,13 @@ fun PageScaffold(
         Column(modifier = Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize()) {
             PageHeader(title, onBack, actions)
             pinned()
-            Column(
-                modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.pageSide, vertical = Spacing.l),
-                verticalArrangement = Arrangement.spacedBy(Spacing.l),
-                content = content,
-            )
+            key(panelKey) {
+                Column(
+                    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.pageSide, vertical = Spacing.l),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.l),
+                    content = content,
+                )
+            }
         }
     }
 }

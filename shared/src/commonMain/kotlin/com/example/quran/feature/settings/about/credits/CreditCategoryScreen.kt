@@ -41,7 +41,7 @@ fun CreditCategoryScreen(translations: List<TranslationChoice>, categoryId: Stri
         category.intro?.let { intro ->
             item(key = "intro") { NameText(intro, QuranTheme.typography.body, Modifier.padding(bottom = Spacing.l), color = QuranTheme.colors.textSecondary, noWidow = true) }
         }
-        if (searchable) item(key = "search") { SearchField(query, { query = it }, hint = "Search reciters", onGo = {}, modifier = Modifier.padding(bottom = Spacing.s)) }
+        if (searchable) item(key = "search") { SearchField(query, { query = it }, hint = "Search reciters", modifier = Modifier.padding(bottom = Spacing.s)) }
         category.parts.forEachIndexed { index, part ->
             when (part) {
                 is CreditPart.Blocks -> blockItems(index, part)
