@@ -11,7 +11,7 @@
 | C | Compose Material 3 | the stock widget set | yes | not in this project on purpose | **Not used** |
 | D | Shimmer and skeleton placeholders | grey blocks that shimmer while text loads | by hand | an infinite transition and a gradient brush | **Write ourselves when needed** |
 | E | HypnoticCanvas | animated shader backgrounds | [Android, iOS and JVM](https://klibs.io/project/mikepenz/HypnoticCanvas) | source review 2026-12-13 | Defer |
-| F | Icon libraries and animation libraries | see [Icons](icons.md) and [Animation](animation.md) | | | see those pages |
+| F | Icon libraries and animation libraries | see [Icons](icons.md) and [Animation](Animation/linker_Animation.md) | | | see those pages |
 
 ## Haze: not taken, we blur one surface ourselves
 

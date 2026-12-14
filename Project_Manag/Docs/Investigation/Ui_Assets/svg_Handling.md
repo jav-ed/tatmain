@@ -35,7 +35,7 @@ Read from the Compose Multiplatform 1.12.1 jars on this machine with `javap`:
 
 - `androidx.compose.ui.graphics.vector.PathParser` is public: `PathParser().parsePathString(d).toNodes()` turns SVG path text (including arcs) into path nodes. We do not have to convert path commands ourselves.
 - `ImageVector.Builder.addPath(pathData, fillType, name, fill, fillAlpha, stroke, strokeAlpha, strokeLineWidth, cap, join, miter, trimPathStart, trimPathEnd, trimPathOffset)` takes those nodes. Stroke width, caps, joins and **trim path** (the draw-on effect) are all there.
-- `rememberVectorPainter(defaultWidth, defaultHeight, viewportWidth, viewportHeight, ...) { w, h -> ... }` and the `Path` and `Group` composables draw a vector from composable code, so trim path, rotation and translation can be driven by animation state, see [Animation](animation.md).
+- `rememberVectorPainter(defaultWidth, defaultHeight, viewportWidth, viewportHeight, ...) { w, h -> ... }` and the `Path` and `Group` composables draw a vector from composable code, so trim path, rotation and translation can be driven by animation state, see [Animation](Animation/linker_Animation.md).
 
 ## What the conversion has to do
 

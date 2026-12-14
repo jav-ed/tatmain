@@ -1,0 +1,27 @@
+<Rive version="1" kind="fragment">
+  <Artboard defaultStateMachineId="0:7" styleId="0:5" width="360" height="202" name="Harbour" id="0:2">
+    <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+    <Fill name="Sky"><SolidColor colorValue="FF925666" name="Plum"/></Fill>
+    <Shape x="180" y="168" name="Lake" id="0:15">
+      <Rectangle originX="0.5" originY="0.5" width="360" height="68" name="Water"/>
+      <Fill name="Fill"><SolidColor colorValue="FF173649" name="Deep"/></Fill>
+    </Shape>
+    <Shape x="214" y="126" name="Sun" id="0:14">
+      <Ellipse originX="0.5" originY="0.5" width="64" height="64" name="Disc"/>
+      <Fill name="Fill"><SolidColor colorValue="FFFFDA85" name="Light"/></Fill>
+    </Shape>
+    <StateMachine name="Day" id="0:7">
+      <StateMachineLayer name="Sky" id="0:8">
+        <AnyState/><ExitState/><EntryState><StateTransition stateToId="0:12"/></EntryState>
+        <AnimationState animationId="0:6" id="0:12"/>
+      </StateMachineLayer>
+    </StateMachine>
+    <LinearAnimation loopValue="loop" duration="120" name="Lift" id="0:6">
+      <KeyedObject objectId="0:14"><KeyedProperty propertyKey="14">
+        <KeyFrameDouble value="126" interpolationType="linear"/>
+        <KeyFrameDouble value="56" interpolationType="linear" frame="60"/>
+        <KeyFrameDouble value="126" interpolationType="linear" frame="120"/>
+      </KeyedProperty></KeyedObject>
+    </LinearAnimation>
+  </Artboard>
+</Rive>

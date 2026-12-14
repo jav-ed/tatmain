@@ -13,7 +13,7 @@ Value is what the reader feels (low, medium, high). Cost is the work, with the t
 | 10 | The surah number travelling into its header | The star badge of a row grows into the star of the reader's header | high (the one "wow" of navigation) | high | `SharedTransitionLayout` is still experimental, iOS cannot be run here | Later, with the first Mac build. |
 | 12 | The muezzin of the adhan | A head and a nose that turn to the right and to the left, no eyes, no eyebrows, no mouth | high | high | the drawing must be dignified | Its own task in the [feature queue](../../../../Live_Working/feature_Queue.md) with the prayer times, built after them. |
 
-The current tool choices are owned by [UI helpers](../../../Decisions/ui_Helpers.md); the dated evidence is in the [animation investigation](../../../Investigation/Ui_Assets/animation.md). Choose the tool for the selected moment through that decision, rather than treating this older plan as a library prohibition.
+The current tool choices are owned by [UI helpers](../../../Decisions/ui_Helpers.md); the dated evidence is in the [animation investigation](../../../Investigation/Ui_Assets/Animation/linker_Animation.md). Choose the tool for the selected moment through that decision, rather than treating this older plan as a library prohibition.
 
 Springs, brief overshoot and staggered arrivals can be compared with the current motion when a screen is selected for polish. Keep controls immediately usable, protect concentration during reading, and judge pace and personality from the moving result. The current loading treatment stays the reference until a replacement is designed and verified. Movement of the Quran text itself remains outside the design boundary.
 

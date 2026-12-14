@@ -53,7 +53,7 @@ What B shows: in the ask step one short line in our words, "Free to read, not fo
 
 ## The animation
 
-The verdict of [Animation](../Ui_Assets/animation.md) stands: Compose's own APIs, nothing added (Lottie, Rive, dotLottie dropped). What is built from them:
+This screen uses [Compose animation](../Ui_Assets/Animation/linker_Animation.md) without an extra player. The following effects use those APIs.
 
 | Piece | Movement | Reduced motion |
 | --- | --- | --- |
