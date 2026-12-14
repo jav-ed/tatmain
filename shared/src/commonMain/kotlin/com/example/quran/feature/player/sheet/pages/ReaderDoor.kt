@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -41,7 +42,7 @@ internal fun ReaderDoor(line: String, progress: Float, onShowInReader: () -> Uni
                     QuranText("Show in the reader", typography.entry)
                     QuranText(line, typography.caption, color = colors.textSecondary)
                 }
-                LucideIcon(LucideIcons.ArrowRight, colors.text, size = 24.dp)
+                LucideIcon(LucideIcons.ArrowRight, colors.text, size = IconSize.large)
             }
             // A playback position can be a hair past the end, and a fraction outside 0 to 1 stops the layout, so it is held inside.
             Box(Modifier.fillMaxWidth().height(SEAM_HEIGHT).background(colors.divider)) {

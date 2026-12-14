@@ -19,7 +19,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
@@ -43,7 +43,7 @@ fun GlyphButton(
     val disc by animateFloatAsState(if (pressed) PRESSED_ALPHA else 0f, motionSpec(Motion.QUICK_MILLIS))
     Box(
         modifier
-            .defaultMinSize(MIN_TARGET, MIN_TARGET)
+            .defaultMinSize(Spacing.touchTarget, Spacing.touchTarget)
             .clip(shape)
             .background(QuranTheme.colors.text.copy(alpha = disc))
             .semantics(mergeDescendants = true) {
@@ -55,5 +55,4 @@ fun GlyphButton(
     ) { content() }
 }
 
-private val MIN_TARGET = 48.dp
 private const val PRESSED_ALPHA = 0.10f

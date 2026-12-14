@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,14 +19,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.RingNumeral
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.IconSymbolButton
 import com.example.quran.core.design.components.pages.SheetSurface
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.QuranMetadata
@@ -64,7 +64,7 @@ private const val ROWS_ABOVE_CURRENT = 2
 private fun JumpRow(number: Int, place: String, here: Boolean, onClick: () -> Unit) {
     val colors = QuranTheme.colors
     Row(
-        Modifier.fillMaxWidth().heightIn(min = ROW_HEIGHT).clip(RoundedCornerShape(12.dp)).background(if (here) colors.highlight else Color.Transparent)
+        Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight).clip(ControlStyle.compact).background(if (here) colors.highlight else Color.Transparent)
             .clickable(role = Role.Button, onClick = onClick).semantics(mergeDescendants = true) { selected = here }.padding(horizontal = Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
@@ -72,9 +72,6 @@ private fun JumpRow(number: Int, place: String, here: Boolean, onClick: () -> Un
         RingNumeral(number.toString())
         DuaLine(place, QuranTheme.typography.body, Modifier.weight(1f), color = colors.text)
         // The passage the reader is at is marked in gold, the colour the page keeps for where the eye should go.
-        if (here) LucideIcon(LucideIcons.Check, colors.ornament, size = 20.dp)
+        if (here) LucideIcon(LucideIcons.Check, colors.ornament, size = IconSize.regular)
     }
 }
-
-// A row to touch is at least 56 dp high, as the actions of a passage are.
-private val ROW_HEIGHT = 56.dp

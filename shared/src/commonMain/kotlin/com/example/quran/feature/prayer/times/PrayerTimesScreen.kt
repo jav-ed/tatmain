@@ -26,6 +26,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.rows.MenuRow
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -121,7 +122,7 @@ private fun ColumnScope.ReadyBlock(
     MenuRow("The month", PrayerMonthWords.rowLine(outlook.day, outlook.hijri?.date, calendar.lead), onOpenMonth, icon = LucideIcons.CalendarDays)
     HairlineDivider()
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        LucideIcon(LucideIcons.Compass, colors.accent, size = 22.dp)
+        LucideIcon(LucideIcons.Compass, colors.accent, size = IconSize.action)
         QuranText(PrayerWords.qibla(outlook.qiblaDegrees), typography.body)
     }
     HairlineDivider()
@@ -133,7 +134,7 @@ private fun ColumnScope.ReadyBlock(
 private fun PlaceLine(outlook: PrayerOutlook.Ready) {
     val colors = QuranTheme.colors
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        LucideIcon(LucideIcons.MapPin, colors.textSecondary, size = 16.dp)
+        LucideIcon(LucideIcons.MapPin, colors.textSecondary, size = IconSize.small)
         QuranText(outlook.place.title, QuranTheme.typography.label, color = colors.textSecondary, modifier = Modifier.semantics { heading() })
     }
 }

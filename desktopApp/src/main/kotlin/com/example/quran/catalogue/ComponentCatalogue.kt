@@ -63,7 +63,7 @@ fun ComponentCatalogue(settings: ReadingSettings = ReadingSettings(), systemDark
                                 Section.Controls -> Controls(names)
                                 Section.Fields -> Fields(names)
                                 Section.Surfaces -> Surfaces(names, theme.displayName, open = { options = true }, colors = { section = Section.Colors })
-                                Section.Colors -> Colors()
+                                Section.Colors -> Colors(theme.palette)
                                 Section.Type -> TypeSamples()
                                 Section.Spacing -> SpacingSamples()
                             }

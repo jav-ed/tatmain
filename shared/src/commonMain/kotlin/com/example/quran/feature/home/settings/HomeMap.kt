@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -30,11 +29,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.calendar.DateLines
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.rows.RowGroup
+import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.gestures.FingerDirection
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.home.HomeSettings
@@ -51,8 +54,6 @@ private val MINIATURE_WIDTH = 150.dp
 // Under this width a copy of the home says nothing (its date is a smudge), and the chips at its sides need the text to fit their width: with less room, or with text larger than this, the slides are a list.
 private val MIN_MINIATURE_WIDTH = 110.dp
 private const val MAP_MAX_TEXT_SCALE = 1.2f
-
-private val CHIP_CORNER = 16.dp
 
 /**
  * The home as it opens, with the four slides standing round it where they come from: what comes up from the bottom is under it, what comes down from the top is over it, and the two sides
@@ -97,8 +98,8 @@ internal fun HomeMap(settings: HomeSettings, sky: SkyNow, day: DateLines, prayer
 // One slide as a chip: the arrow in a gold ring, the way of the finger in words and what it brings now. At the top and the bottom it is a row as wide as the home, at the sides a short column.
 @Composable
 private fun EdgeChip(direction: FingerDirection, settings: HomeSettings, onClick: () -> Unit, modifier: Modifier, wide: Boolean) {
-    val shape = RoundedCornerShape(CHIP_CORNER)
-    val base = modifier.clip(shape).border(1.dp, QuranTheme.colors.divider, shape).clickable(role = Role.Button, onClick = onClick).padding(Spacing.s)
+    val shape = ControlStyle.card
+    val base = modifier.clip(shape).border(HAIRLINE, QuranTheme.colors.divider, shape).clickable(role = Role.Button, onClick = onClick).padding(Spacing.s)
     val brings = settings.contentOf(direction).label
     if (wide) {
         Row(base, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -116,8 +117,8 @@ private fun EdgeChip(direction: FingerDirection, settings: HomeSettings, onClick
 @Composable
 private fun ArrowRing(direction: FingerDirection) {
     val colors = QuranTheme.colors
-    Box(Modifier.size(28.dp).border(1.dp, colors.ornament, CircleShape), contentAlignment = Alignment.Center) {
-        LucideIcon(arrowOf(direction), colors.accent, size = 16.dp, mirrors = false)
+    Box(Modifier.size(28.dp).border(HAIRLINE, colors.ornament, CircleShape), contentAlignment = Alignment.Center) {
+        LucideIcon(arrowOf(direction), colors.accent, size = IconSize.small, mirrors = false)
     }
 }
 
@@ -139,14 +140,14 @@ private fun SlideRow(direction: FingerDirection, brings: String, onClick: () -> 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
-        Box(Modifier.size(36.dp).border(1.dp, colors.ornament, CircleShape), contentAlignment = Alignment.Center) {
-            LucideIcon(arrowOf(direction), colors.accent, size = 18.dp, mirrors = false)
+        Box(Modifier.size(36.dp).border(HAIRLINE, colors.ornament, CircleShape), contentAlignment = Alignment.Center) {
+            LucideIcon(arrowOf(direction), colors.accent, size = IconSize.inline, mirrors = false)
         }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        RowLabels(Modifier.weight(1f)) {
             QuranText(direction.label, typography.body.copy(fontWeight = FontWeight.SemiBold))
             QuranText(brings, typography.caption, color = colors.textSecondary)
         }
-        LucideIcon(LucideIcons.ChevronRight, colors.ornament, size = 24.dp)
+        LucideIcon(LucideIcons.ChevronRight, colors.ornament, size = IconSize.large)
     }
 }
 

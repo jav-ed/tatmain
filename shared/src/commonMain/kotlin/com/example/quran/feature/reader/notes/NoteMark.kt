@@ -10,8 +10,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -34,7 +34,7 @@ fun NoteMark(notes: List<Note>, onClick: () -> Unit, modifier: Modifier = Modifi
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        LucideIcon(LucideIcons.NotebookPen, colors.ornament, size = 16.dp)
+        LucideIcon(LucideIcons.NotebookPen, colors.ornament, size = IconSize.small)
         QuranText(text, QuranTheme.typography.caption, modifier = Modifier.weight(1f), color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

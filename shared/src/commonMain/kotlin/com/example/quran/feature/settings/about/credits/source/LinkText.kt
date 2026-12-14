@@ -10,8 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -27,15 +27,14 @@ fun LinkText(address: String, modifier: Modifier = Modifier, label: String = add
     val color = QuranTheme.colors.accent
     Row(
         modifier = modifier
-            .heightIn(min = LINK_HEIGHT)
+            .heightIn(min = Spacing.compactTarget)
             .clickable(role = Role.Button) { uriHandler.openUri("https://$address") },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         QuranText(label, QuranTheme.typography.label.copy(textDecoration = TextDecoration.Underline), color = color)
-        LucideIcon(LucideIcons.ExternalLink, color, size = 16.dp)
+        LucideIcon(LucideIcons.ExternalLink, color, size = IconSize.small)
     }
 }
 
 /** The smallest height a thing to tap has in this app: the 44 dp the buttons keep. */
-private val LINK_HEIGHT = 44.dp

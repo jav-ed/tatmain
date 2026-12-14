@@ -1,21 +1,13 @@
 package com.example.quran.feature.prayer.call.voices
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.rows.parts.TrailingAction
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.countWords
@@ -38,9 +30,8 @@ internal fun MissingVoicesLine(missing: List<AdhanVoice>, onAsk: () -> Unit) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     val words: @Composable (Modifier) -> Unit = { modifier -> QuranText(missingWords(missing.size), typography.caption, color = colors.textSecondary, modifier = modifier) }
-    // The word ends on the margin, so the room for the finger is on the side of the words; the target stays 44 dp high.
     val ask: @Composable (Modifier) -> Unit = { modifier ->
-        Box(modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onAsk).padding(start = Spacing.l), contentAlignment = Alignment.Center) {
+        TrailingAction(onAsk, modifier) {
             QuranText(getAllWords(missing), typography.label, color = colors.accent)
         }
     }

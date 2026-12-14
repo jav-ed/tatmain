@@ -25,8 +25,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.TextDirection
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.cards.paper
@@ -77,10 +77,10 @@ fun ReaderTopBar(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 NameText(
                     "${surah.number}. ${surah.transliteratedName}",
-                    typography.entry.copy(fontSize = TITLE_SIZE, lineHeight = TITLE_LINE, textDirection = TextDirection.ContentOrLtr),
+                    typography.barTitle,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                LucideIcon(LucideIcons.ChevronDown, colors.accent, size = 20.dp)
+                LucideIcon(LucideIcons.ChevronDown, colors.accent, size = IconSize.regular)
             }
             QuranText("${surah.ayahCount} ayat · ${surah.revelationPlace.placeName}", typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
         }
@@ -111,8 +111,6 @@ fun ReaderTopBar(
 
 private const val BAR_MAX_TEXT_SCALE = 1.3f
 private val NAME_CORNER = 22.dp
-private val TITLE_SIZE = 20.sp
-private val TITLE_LINE = 24.sp
 
 // The capsules lift a little off the page, as on the approved board: a soft shadow, then the paper of the app cut to the capsule.
 @Composable

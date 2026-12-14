@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 
@@ -35,7 +34,7 @@ fun StepHeader(
 ) {
     Box(modifier.fillMaxWidth()) {
         Box(Modifier.align(Alignment.TopStart)) { StepArrow(LucideIcons.ChevronLeft, previous.description, previous.enabled, previous.onClick, besideText = titleStyle) }
-        Column(contentModifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(contentModifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
             // Reserve the same space that StepArrow receives on each side.
             Box(Modifier.padding(horizontal = Spacing.touchTarget)) { title() }
             lines()

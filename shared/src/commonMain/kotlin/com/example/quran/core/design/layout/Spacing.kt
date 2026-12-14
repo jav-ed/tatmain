@@ -2,8 +2,10 @@ package com.example.quran.core.design.layout
 
 import androidx.compose.ui.unit.dp
 
-/** The spacing scale, on a 4dp grid. Layouts use these steps and nothing in between. */
+/** Reuse the scale for layout. Keep one-off drawing geometry with the drawing. */
 object Spacing {
+    // Half a grid step keeps a caption visually attached to its title.
+    val xxs = 2.dp
     val xs = 4.dp
     val s = 8.dp
     val m = 12.dp

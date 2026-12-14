@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.Alignment
+import com.example.quran.core.design.layout.Spacing
 import com.example.quran.feature.player.sheet.GlyphButton
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -57,7 +58,7 @@ internal fun RecordingControls(state: PlayerState.Playing, actions: PlayerAction
         description = "Move through the recording",
         stateText = { "${timeLabel(it)} of $length" },
         onDrag = { dragged = it },
-        modifier = Modifier.heightIn(min = 48.dp),
+        modifier = Modifier.heightIn(min = Spacing.touchTarget),
     )
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         QuranText(timeLabel(dragged ?: position), QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)

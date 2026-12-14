@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,6 +20,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.marks.emblems.EmblemMedallion
@@ -52,7 +52,7 @@ private fun GlanceCell(topic: TopicEntry, onOpen: (String) -> Unit, modifier: Mo
     val told = "${topic.title}, ${DuaWords.count(topic.count)}"
     Column(
         modifier
-            .clip(CELL_SHAPE)
+            .clip(ControlStyle.standard)
             .clickable(role = Role.Button) { onOpen(topic.id) }
             .semantics(mergeDescendants = true) { contentDescription = told }
             .padding(vertical = Spacing.s, horizontal = Spacing.xs),
@@ -67,4 +67,3 @@ private fun GlanceCell(topic: TopicEntry, onOpen: (String) -> Unit, modifier: Mo
 private const val COLUMNS = 3
 private const val LARGE_TEXT_COLUMNS = 2
 private val MEDALLION = 44.dp
-private val CELL_SHAPE = RoundedCornerShape(14.dp)

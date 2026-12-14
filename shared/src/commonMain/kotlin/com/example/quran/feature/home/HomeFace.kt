@@ -31,6 +31,7 @@ import com.example.quran.core.design.components.controls.SymbolButton
 import com.example.quran.core.design.gestures.FingerDirection
 import com.example.quran.core.design.glass.PictureBehind
 import com.example.quran.core.design.glass.recordedAsBehind
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -150,10 +151,10 @@ internal fun HomeFace(
 private fun BoxScope.CornerButton(touch: HomeTouch?, ink: Color) {
     val place = Modifier.align(Alignment.TopEnd).padding(Spacing.m)
     if (touch == null) {
-        Box(place.size(SYMBOL_BUTTON_SIZE), contentAlignment = Alignment.Center) { LucideIcon(LucideIcons.LayoutGrid, ink, size = 24.dp) }
+        Box(place.size(SYMBOL_BUTTON_SIZE), contentAlignment = Alignment.Center) { LucideIcon(LucideIcons.LayoutGrid, ink, size = IconSize.large) }
         return
     }
-    SymbolButton(HomeWords.ALL_FEATURES, touch.onAllFeatures, place) { LucideIcon(LucideIcons.LayoutGrid, ink, size = 24.dp) }
+    SymbolButton(HomeWords.ALL_FEATURES, touch.onAllFeatures, place) { LucideIcon(LucideIcons.LayoutGrid, ink, size = IconSize.large) }
 }
 
 // Where the date starts: under the arrow at the top edge and the name that stands under it while the home teaches (the name of the slide down, 25 dp tall at the normal text size), with a gap that keeps the name off the figure.

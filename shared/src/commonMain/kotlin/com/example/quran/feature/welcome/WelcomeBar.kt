@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 
@@ -36,7 +36,7 @@ fun StartBar(onStart: () -> Unit) {
 @Composable
 fun SkipButton(onClick: () -> Unit) {
     Box(
-        Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button, onClick = onClick).padding(horizontal = Spacing.l),
+        Modifier.heightIn(min = Spacing.compactTarget).clip(ControlStyle.standard).clickable(role = Role.Button, onClick = onClick).padding(horizontal = Spacing.l),
         contentAlignment = Alignment.Center,
     ) { QuranText("Skip", QuranTheme.typography.label, color = QuranTheme.colors.textSecondary) }
 }

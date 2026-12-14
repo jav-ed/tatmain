@@ -14,15 +14,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.SymbolButton
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.personal.HighlightColor
+import com.example.quran.feature.reader.marks.CHECK_ON_HUE
 import com.example.quran.feature.reader.marks.hue
 
 /**
@@ -35,11 +37,11 @@ internal fun HighlightRow(selected: HighlightColor?, onPick: (HighlightColor?) -
     // As much room above as a row of the sheet has, and a little under the chips, whose touch targets are larger than they look.
     Column(Modifier.fillMaxWidth().padding(top = Spacing.m, bottom = Spacing.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) { LucideIcon(LucideIcons.Palette, colors.accent, size = 22.dp) }
+            Box(Modifier.size(IconSize.large), contentAlignment = Alignment.Center) { LucideIcon(LucideIcons.Palette, colors.accent, size = IconSize.action) }
             QuranText(text = "Highlight", style = QuranTheme.typography.body)
         }
-        // The chips start under the label, 24 for the icon and the gap after it.
-        Row(Modifier.padding(start = Spacing.m + 24.dp), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        // Align the first chip with the label using the same icon slot as the action rows.
+        Row(Modifier.padding(start = Spacing.m + IconSize.large), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             for (color in HighlightColor.entries) {
                 val chosen = color == selected
                 SymbolButton(
@@ -47,16 +49,13 @@ internal fun HighlightRow(selected: HighlightColor?, onPick: (HighlightColor?) -
                     onClick = { onPick(if (chosen) null else color) },
                 ) {
                     Box(
-                        modifier = Modifier.size(30.dp).clip(CircleShape).background(color.hue()).then(if (chosen) Modifier.border(3.dp, colors.text, CircleShape) else Modifier),
+                        modifier = Modifier.size(ControlStyle.ringSize).clip(CircleShape).background(color.hue()).then(if (chosen) Modifier.border(3.dp, colors.text, CircleShape) else Modifier),
                         contentAlignment = Alignment.Center,
                     ) {
-                        if (chosen) LucideIcon(LucideIcons.Check, CHECK_ON_HUE, size = 16.dp)
+                        if (chosen) LucideIcon(LucideIcons.Check, CHECK_ON_HUE, size = IconSize.small)
                     }
                 }
             }
         }
     }
 }
-
-// The hues are all mid-light, so a dark check reads on every one of them in every theme.
-private val CHECK_ON_HUE = Color(0xFF1B1B1B)

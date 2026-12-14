@@ -22,8 +22,13 @@ tap: Surfaces
 tap: Evening
 see: Evening reading
 shot: surfaces.png
+reveal: Offline
+shot: notice.png
 tap: Colors
 shot: colors.png
+tap: Show color roles and contrast
+see: Contrast on the page
+shot: contrast.png
 tap: Type
 reveal: 15 / 30
 shot: type.png

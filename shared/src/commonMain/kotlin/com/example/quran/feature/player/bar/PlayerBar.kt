@@ -22,11 +22,11 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.model.AyahRef
 import com.example.quran.feature.player.readerPlace
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.design.glass.frostedBehind
@@ -89,7 +89,7 @@ fun PlayerBar(
             Row(
                 modifier = Modifier.fillMaxWidth().clip(card).frostedBehind(picture).background(palette.fill)
                     .then(if (state is PlayerState.Playing) Modifier.openPlayerOnPull(onOpen) else Modifier)
-                    .border(1.dp, Brush.verticalGradient(listOf(palette.edgeTop, palette.edge)), card)
+                    .border(HAIRLINE, Brush.verticalGradient(listOf(palette.edgeTop, palette.edge)), card)
                     .padding(horizontal = Spacing.s, vertical = Spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -108,7 +108,7 @@ fun PlayerBar(
                         when (state) {
                             is PlayerState.Playing -> {
                                 // A recitation that cannot say which ayah it is at plays the whole surah.
-                                QuranText(surahName, typography.entry.copy(fontSize = NAME_SIZE, lineHeight = NAME_LINE, textDirection = TextDirection.ContentOrLtr), color = palette.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                QuranText(surahName, typography.compactEntry.copy(textDirection = TextDirection.ContentOrLtr), color = palette.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 val place = if (state.following) "Ayah ${state.ayah.ayah} of ${state.ayahCount}" else "Whole surah"
                                 val parts = listOfNotNull(place, "Loading audio".takeIf { state.isBuffering && state.isPlaying }, state.span?.span?.title, state.reciter.name)
                                 // At large text each part takes its own line: one wrapped line would end on the dot between two parts.
@@ -155,7 +155,5 @@ private fun PlayerState.Playing.slidable(): Boolean = following && !isRange && s
 
 // Half the bar's height at the normal text size, so it is a capsule; a bar that large text has made tall keeps this corner and stays calm.
 private val CORNER = 29.dp
-private val NAME_SIZE = 19.sp
-private val NAME_LINE = 24.sp
 
 private const val OPEN_MENU = "Open player controls"

@@ -37,7 +37,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.controls.seek.lens.ScrubState
@@ -72,7 +72,7 @@ internal fun SurahRail(metadata: QuranMetadata, current: Int, door: SurahDoor, o
                     RailTrack(metadata, current, shown, scrub, onShow = { shown = it }, Modifier.weight(1f))
                     Stepper(LucideIcons.ChevronRight, "Show the surah after", enabled = shown < count) { shown += 1 }
                 }
-                SurahLens(scrub, metadata, trackInset = STEPPER + GAP)
+                SurahLens(scrub, metadata, trackInset = Spacing.compactTarget + GAP)
             }
             // The buttons always take their room, shown or not: the sheet is as tall before a choice as after it, so a round button never moves away from under a finger that taps it again. Until a surah
             // is shown that room holds the ends of the scale and says what the rail is for.
@@ -91,7 +91,7 @@ private fun Legend(metadata: QuranMetadata) {
     val caption = QuranTheme.typography.caption
     // The mark stands in the middle of the first line, also where large text makes the words wrap to a second one.
     val line = with(LocalDensity.current) { caption.lineHeight.toDp() }
-    Row(Modifier.padding(start = STEPPER + GAP), horizontalArrangement = Arrangement.spacedBy(Spacing.xs + 2.dp)) {
+    Row(Modifier.padding(start = Spacing.compactTarget + GAP), horizontalArrangement = Arrangement.spacedBy(Spacing.xs + Spacing.xxs)) {
         Box(Modifier.height(line), contentAlignment = Alignment.Center) {
             Box(Modifier.size(12.dp, 4.dp).clip(RoundedCornerShape(1.dp)).background(QuranTheme.colors.ornament))
         }
@@ -103,7 +103,7 @@ private fun Legend(metadata: QuranMetadata) {
 private fun Stepper(icon: ImageVector, description: String, enabled: Boolean, onClick: () -> Unit) {
     val colors = QuranTheme.colors
     Box(
-        Modifier.size(STEPPER).clip(CircleShape).border(1.dp, colors.divider, CircleShape)
+        Modifier.size(Spacing.compactTarget).clip(CircleShape).border(HAIRLINE, colors.divider, CircleShape)
             .semantics { contentDescription = description }
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -116,7 +116,7 @@ private fun Rest(count: Int, invite: Boolean, modifier: Modifier) {
     Column(modifier) {
         Ends(count)
         if (invite) {
-            Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = STEPPER + GAP), contentAlignment = Alignment.Center) {
+            Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.compactTarget + GAP), contentAlignment = Alignment.Center) {
                 QuranText("Slide to see any surah", QuranTheme.typography.caption.copy(textAlign = TextAlign.Center), color = QuranTheme.colors.textSecondary)
             }
         }
@@ -125,8 +125,8 @@ private fun Rest(count: Int, invite: Boolean, modifier: Modifier) {
 
 @Composable
 private fun Ends(count: Int) {
-    val style = QuranTheme.typography.caption.copy(fontSize = 11.sp, lineHeight = 14.sp)
-    Row(Modifier.fillMaxWidth().padding(horizontal = STEPPER + GAP)) {
+    val style = QuranTheme.typography.smallCaption
+    Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.compactTarget + GAP)) {
         QuranText("1", style, color = QuranTheme.colors.textSecondary)
         Spacer(Modifier.weight(1f))
         QuranText("$count", style, color = QuranTheme.colors.textSecondary)
@@ -138,7 +138,7 @@ private fun Ends(count: Int) {
 @Composable
 private fun Choice(visible: Boolean, surah: SurahInfo, current: SurahInfo, door: SurahDoor, onChoose: (SurahInfo) -> Unit, onStay: () -> Unit) {
     FlowRow(
-        Modifier.fillMaxWidth().padding(start = STEPPER + GAP, top = Spacing.xs)
+        Modifier.fillMaxWidth().padding(start = Spacing.compactTarget + GAP, top = Spacing.xs)
             .alpha(if (visible) 1f else 0f)
             .then(if (visible) Modifier else Modifier.clearAndSetSemantics {}),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
@@ -150,5 +150,4 @@ private fun Choice(visible: Boolean, surah: SurahInfo, current: SurahInfo, door:
     }
 }
 
-private val STEPPER = 44.dp
 private val GAP = 10.dp

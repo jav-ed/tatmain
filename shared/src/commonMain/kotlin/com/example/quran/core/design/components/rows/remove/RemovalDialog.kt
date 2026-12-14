@@ -36,6 +36,7 @@ import com.composeunstyled.DialogHost
 import com.composeunstyled.DialogPanel
 import com.composeunstyled.Scrim
 import com.composeunstyled.UnstyledDialog
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.controls.RemovalQuestion
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
@@ -74,7 +75,7 @@ fun RemovalHost(asked: RemoveAsk?, onClose: () -> Unit, content: @Composable () 
                     enter = enter + scaleIn(motionSpec(), initialScale = 0.96f),
                     exit = exit + scaleOut(motionSpec(Motion.QUICK_MILLIS), targetScale = 0.98f),
                     modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth()
-                        .clip(shape).background(colors.surface).border(1.dp, colors.divider, shape)
+                        .clip(shape).background(colors.surface).border(HAIRLINE, colors.divider, shape)
                         .semantics { dismiss { onClose(); true } }
                         .verticalScroll(rememberScrollState()).padding(horizontal = Spacing.xl, vertical = Spacing.l),
                 ) {

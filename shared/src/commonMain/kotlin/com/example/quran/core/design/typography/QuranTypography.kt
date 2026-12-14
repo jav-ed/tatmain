@@ -43,6 +43,12 @@ data class QuranTypography(
     /** What a line of the main menu has to say in a figure (a time, a day, a count), in the voice face with figures of one height and one width. */
     val figure: TextStyle,
 ) {
+    // Derive compact styles from the chosen face so controls follow theme and font changes.
+    val barTitle = entry.copy(fontSize = 20.sp, lineHeight = 24.sp, textDirection = TextDirection.ContentOrLtr)
+    val compactEntry = entry.copy(fontSize = 19.sp, lineHeight = 24.sp)
+    val smallCaption = caption.copy(fontSize = 11.sp, lineHeight = 14.sp)
+    val surahTitle = arabicTitle.copy(fontSize = 40.sp, lineHeight = 60.sp)
+
     // All standalone openings use Tanzil, even when the heading above them is in an Indo-Pak face.
     val bismillah = arabicTitle.copy(fontFamily = arabicMadani.fontFamily)
 }

@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.text.QuranText
@@ -38,7 +39,7 @@ fun BoundaryStrip(label: String, modifier: Modifier = Modifier) {
 // A whole density-independent pixel thick, so it is seen on the paper colour: the hairline between ayat is meant to be faint, this one is a landmark.
 @Composable
 private fun StripLine(modifier: Modifier) {
-    Box(modifier.height(1.dp).background(QuranTheme.colors.ornament.copy(alpha = 0.5f)))
+    Box(modifier.height(HAIRLINE).background(QuranTheme.colors.ornament.copy(alpha = 0.5f)))
 }
 
 /** The small note under an ayah where a prostration is made, saying whether it is recommended or obligatory. */
@@ -51,7 +52,7 @@ fun SajdahNote(sajdah: Sajdah, modifier: Modifier = Modifier) {
         color = colors.ornamentText,
         modifier = modifier
             .padding(start = Spacing.l, bottom = Spacing.m)
-            .border(1.dp, colors.ornament.copy(alpha = 0.6f), RoundedCornerShape(50))
+            .border(HAIRLINE, colors.ornament.copy(alpha = 0.6f), RoundedCornerShape(50))
             .padding(horizontal = Spacing.m, vertical = 3.dp),
     )
 }

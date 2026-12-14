@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.calendar.DateLines
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.home.HomeSettings
 import com.example.quran.feature.home.HomeFace
@@ -39,7 +40,7 @@ private val CORNER = 12.dp
 @Composable
 internal fun HomeMiniature(settings: HomeSettings, sky: SkyNow, day: DateLines, prayerLine: PrayerLineText, width: Dp, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(CORNER)
-    Box(modifier.size(width, PHONE_HEIGHT * (width / PHONE_WIDTH)).clip(shape).border(1.dp, QuranTheme.colors.divider, shape).clearAndSetSemantics { }) {
+    Box(modifier.size(width, PHONE_HEIGHT * (width / PHONE_WIDTH)).clip(shape).border(HAIRLINE, QuranTheme.colors.divider, shape).clearAndSetSemantics { }) {
         Box(
             Modifier.layout { measurable, constraints ->
                 // The face is laid out on the whole phone and drawn at the scale that makes the phone as wide as the copy.

@@ -11,9 +11,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -44,13 +44,12 @@ internal fun Doors(onGoTo: () -> Unit, onOptions: () -> Unit, modifier: Modifier
 private fun Door(label: String, onClick: () -> Unit, modifier: Modifier) {
     Column(modifier.clickable(role = Role.Button, onClick = onClick)) {
         HairlineDivider()
-        Row(Modifier.fillMaxWidth().heightIn(min = DOOR_HEIGHT).padding(vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth().heightIn(min = Spacing.touchTarget).padding(vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             QuranText(label, QuranTheme.typography.entry)
-            LucideIcon(LucideIcons.ArrowRight, QuranTheme.colors.text, size = 20.dp)
+            LucideIcon(LucideIcons.ArrowRight, QuranTheme.colors.text, size = IconSize.regular)
         }
     }
 }
 
 const val GO_TO = "Go to"
 const val OPTIONS = "Options"
-private val DOOR_HEIGHT = 48.dp

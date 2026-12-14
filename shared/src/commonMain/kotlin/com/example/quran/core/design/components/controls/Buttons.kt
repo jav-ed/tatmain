@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
@@ -48,7 +49,7 @@ fun PrimaryButton(label: String, onClick: () -> Unit, modifier: Modifier = Modif
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         QuranText(label, QuranTheme.typography.entry, color = ink, modifier = Modifier.weight(1f, fill = false).padding(end = Spacing.l))
-        LucideIcon(icon ?: LucideIcons.ArrowRight, ink, size = 20.dp)
+        LucideIcon(icon ?: LucideIcons.ArrowRight, ink, size = IconSize.regular)
     }
 }
 

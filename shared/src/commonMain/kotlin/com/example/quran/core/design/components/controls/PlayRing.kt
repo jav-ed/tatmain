@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.PlayPauseIcon
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
@@ -58,7 +59,7 @@ fun PlayRing(state: PlayRingState, modifier: Modifier = Modifier) {
     Box(modifier.size(PLAY_RING_TARGET), contentAlignment = Alignment.Center) {
         when (state) {
             is PlayRingState.Getting -> FillingRing(state.fraction, track = colors.edge, arc = colors.accent)
-            PlayRingState.Problem -> RingMark(ring = colors.edge, size = PLAY_RING_SIZE) { LucideIcon(LucideIcons.RefreshCw, colors.textSecondary, size = PROBLEM_ICON) }
+            PlayRingState.Problem -> RingMark(ring = colors.edge, size = PLAY_RING_SIZE) { LucideIcon(LucideIcons.RefreshCw, colors.textSecondary, size = IconSize.small) }
             else -> RingMark(ring = ring, size = PLAY_RING_SIZE) { PlayPauseIcon(isPlaying = state == PlayRingState.Playing, tint = ink, size = PLAY_ICON) }
         }
     }
@@ -104,7 +105,6 @@ fun Modifier.pullRingStart(): Modifier = layout { measurable, constraints ->
 }
 
 private val PLAY_ICON = 14.dp
-private val PROBLEM_ICON = 16.dp
 private val TRACK = 1.5.dp
 private val ARC = 2.5.dp
 private const val QUARTER = 0.25f

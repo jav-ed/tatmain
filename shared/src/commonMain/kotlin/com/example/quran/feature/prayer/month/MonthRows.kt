@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,10 +20,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.quran.core.calendar.DateLead
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.schedule.MonthDay
@@ -36,7 +35,6 @@ import kotlin.math.abs
 internal val DAY_WIDTH = 40.dp
 internal val HIJRI_WIDTH = 26.dp
 private val ROW_HEIGHT = 46.dp
-private val TIME_SIZE = 13.sp
 private val ROW_SLIDE = 24.dp
 private const val FRIDAY = 5
 private const val SHORT_MONTH_LENGTH = 3
@@ -76,7 +74,7 @@ internal fun DayRow(day: MonthDay, lead: DateLead, isToday: Boolean, next: Praye
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = ROW_HEIGHT)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(ControlStyle.inline)
                 .then(if (isToday) Modifier.background(colors.highlight) else Modifier)
                 .padding(vertical = Spacing.xs)
                 .semantics(mergeDescendants = true) { contentDescription = spoken },
@@ -85,12 +83,12 @@ internal fun DayRow(day: MonthDay, lead: DateLead, isToday: Boolean, next: Praye
             val leadNumber = if (lead == DateLead.Hijri) requireNotNull(day.hijri) { "A day of a Hijri month has its Hijri date, ${day.day} has none" }.date.day else day.day.day
             Column(Modifier.width(DAY_WIDTH), horizontalAlignment = Alignment.CenterHorizontally) {
                 QuranText(leadNumber.toString() + if (marked) "†" else "", typography.body.copy(fontWeight = FontWeight.SemiBold), color = if (friday) colors.accent else colors.text)
-                QuranText(TimeText.weekdayShort(day.day.dayOfWeek), typography.caption.copy(fontSize = SMALL_SIZE), color = if (friday) colors.accent else colors.textSecondary)
+                QuranText(TimeText.weekdayShort(day.day.dayOfWeek), typography.caption.copy(fontSize = typography.smallCaption.fontSize), color = if (friday) colors.accent else colors.textSecondary)
             }
             Column(Modifier.width(HIJRI_WIDTH), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (lead == DateLead.Hijri) {
                     QuranText(day.day.day.toString(), typography.caption, color = colors.textSecondary)
-                    if (day.day.day == 1) QuranText(TimeText.monthName(day.day.month).take(SHORT_MONTH_LENGTH), typography.caption.copy(fontSize = SMALL_SIZE), color = colors.textSecondary)
+                    if (day.day.day == 1) QuranText(TimeText.monthName(day.day.month).take(SHORT_MONTH_LENGTH), typography.caption.copy(fontSize = typography.smallCaption.fontSize), color = colors.textSecondary)
                 } else day.hijri?.let { QuranText(it.date.day.toString(), typography.caption, color = colors.ornamentText) }
             }
             when (day) {
@@ -100,7 +98,7 @@ internal fun DayRow(day: MonthDay, lead: DateLead, isToday: Boolean, next: Praye
                     val stressed = (isToday && timed.prayer == next) || (friday && timed.prayer == Prayer.DHUHR)
                     QuranText(
                         text,
-                        typography.figure.copy(fontSize = TIME_SIZE, lineHeight = 18.sp, fontWeight = if (stressed) FontWeight.SemiBold else FontWeight.Normal),
+                        typography.figure.copy(fontSize = typography.caption.fontSize, lineHeight = typography.caption.lineHeight, fontWeight = if (stressed) FontWeight.SemiBold else FontWeight.Normal),
                         color = if (stressed) colors.accent else if (timed.prayer == Prayer.SUNRISE) colors.textSecondary else colors.text,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.weight(1f),

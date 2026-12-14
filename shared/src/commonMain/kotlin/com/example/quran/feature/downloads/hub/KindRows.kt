@@ -3,7 +3,6 @@ package com.example.quran.feature.downloads.hub
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -16,9 +15,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -51,13 +51,13 @@ internal fun KindRow(icon: ImageVector, name: String, line: String, end: KindEnd
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
-        LucideIcon(icon, colors.accent, size = 22.dp)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        LucideIcon(icon, colors.accent, size = IconSize.action)
+        RowLabels(Modifier.weight(1f)) {
             QuranText(name, typography.body.copy(fontWeight = FontWeight.SemiBold))
             NoWidowText(line, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.textSecondary)
             if (stacked) KindEndView(end, chevron = false)
         }
-        if (!stacked) KindEndView(end, chevron = true) else if (end is KindEnd.Size) LucideIcon(LucideIcons.ChevronRight, colors.ornament, size = 24.dp)
+        if (!stacked) KindEndView(end, chevron = true) else if (end is KindEnd.Size) LucideIcon(LucideIcons.ChevronRight, colors.ornament, size = IconSize.large)
     }
 }
 
@@ -69,10 +69,10 @@ private fun KindEndView(end: KindEnd, chevron: Boolean) {
         // The figure token is the main menu's 23 sp; in a row beside a 16 sp name it would outweigh the name, so this one is set smaller.
         is KindEnd.Size -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             QuranText(end.text, typography.figure.copy(textDirection = TextDirection.ContentOrLtr))
-            if (chevron) LucideIcon(LucideIcons.ChevronRight, colors.ornament, size = 24.dp)
+            if (chevron) LucideIcon(LucideIcons.ChevronRight, colors.ornament, size = IconSize.large)
         }
         // The word ends on the margin; the target stays 44 dp high like the word of a pack row.
-        is KindEnd.Word -> Box(Modifier.heightIn(min = 44.dp), contentAlignment = Alignment.CenterStart) {
+        is KindEnd.Word -> Box(Modifier.heightIn(min = Spacing.compactTarget), contentAlignment = Alignment.CenterStart) {
             QuranText(end.word, typography.label, color = if (end.quiet) colors.textSecondary else colors.accent)
         }
         KindEnd.None -> Unit

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,8 +23,10 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.cards.paper
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.feature.dua.DuaLine
@@ -56,11 +57,11 @@ internal fun DuaFoot(hasPrevious: Boolean, position: String, card: FootCard, onP
 private fun PreviousDua(onClick: () -> Unit) {
     val colors = QuranTheme.colors
     Row(
-        Modifier.heightIn(min = TARGET_HEIGHT).clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button, onClick = onClick).padding(end = Spacing.m),
+        Modifier.heightIn(min = Spacing.touchTarget).clip(ControlStyle.standard).clickable(role = Role.Button, onClick = onClick).padding(end = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        LucideIcon(LucideIcons.ChevronLeft, colors.ornament, size = 24.dp)
+        LucideIcon(LucideIcons.ChevronLeft, colors.ornament, size = IconSize.large)
         QuranText(DuaWords.PREVIOUS_DUA, QuranTheme.typography.label, color = colors.accent)
     }
 }
@@ -70,7 +71,7 @@ private fun FootCardView(card: FootCard, onClick: () -> Unit) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     Row(
-        Modifier.fillMaxWidth().paper(CARD_SHAPE).clickable(role = Role.Button, onClick = onClick).semantics(mergeDescendants = true) {}.padding(Spacing.l),
+        Modifier.fillMaxWidth().paper(ControlStyle.card).clickable(role = Role.Button, onClick = onClick).semantics(mergeDescendants = true) {}.padding(Spacing.l),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
@@ -81,12 +82,9 @@ private fun FootCardView(card: FootCard, onClick: () -> Unit) {
         }
         // The round button that says "go": the accent colour, as the main action of a page is.
         Box(Modifier.size(ARROW).clip(CircleShape).background(colors.accent), contentAlignment = Alignment.Center) {
-            LucideIcon(card.arrow, colors.onAccent, size = 24.dp)
+            LucideIcon(card.arrow, colors.onAccent, size = IconSize.large)
         }
     }
 }
 
 private val ARROW = 48.dp
-
-// The smallest height of a thing to touch.
-private val TARGET_HEIGHT = 48.dp

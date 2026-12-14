@@ -16,7 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.pickers.ChosenRing
-import com.example.quran.core.design.components.controls.HairlineDivider
+import com.example.quran.core.design.components.rows.ChoiceRows
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
@@ -38,11 +38,8 @@ fun ArabicStyleList(selected: ArabicFont, showHeading: Boolean = true, onPick: (
     val samples = LocalArabicSamples.current
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (showHeading) QuranText("Arabic", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
-        Column {
-            ArabicFont.choices.forEachIndexed { index, font ->
-                if (index > 0) HairlineDivider()
-                ArabicStyleRow(font, samples?.getValue(font.script), font == selected) { onPick(font) }
-            }
+        ChoiceRows(ArabicFont.choices) { font ->
+            ArabicStyleRow(font, samples?.getValue(font.script), font == selected) { onPick(font) }
         }
     }
 }

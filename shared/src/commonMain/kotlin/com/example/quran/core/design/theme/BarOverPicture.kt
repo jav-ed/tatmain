@@ -6,12 +6,23 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.glass.PictureBehind
 
 /** The colors a screen with a picture of its own writes in: [ink] for the lines and [quiet] for the less important ones. */
-data class PictureInk(val ink: Color, val quiet: Color)
+data class PictureInk(val ink: Color, val quiet: Color) {
+    companion object {
+        val dimmed = PictureInk(Color.White, Color.White.copy(alpha = 0.78f))
+    }
+}
+
+// Over a photograph the foreground determines the contrast, even when the page theme is light.
+internal fun Color.isLightInk(): Boolean = luminance() > 0.5f
+
+internal fun Color.pictureVeil(onLightInk: Float = 1f, onDarkInk: Float = 1f): Color =
+    if (isLightInk()) Color.Black.copy(alpha = onLightInk) else Color.White.copy(alpha = onDarkInk)
 
 /**
  * How the player bar stands on a screen with a picture of its own: it floats over the screen, a piece of glass over the picture [behind] it, written in [ink]; or, where a view of the

@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,9 +33,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.emblems.EmblemKind
 import com.example.quran.core.design.marks.emblems.EmblemMedallion
@@ -107,9 +108,9 @@ private fun TopicTile(topic: TopicEntry, index: Int, wide: Boolean, arriving: Bo
                 scaleX = scale
                 scaleY = scale
             }
-            .clip(TILE_SHAPE)
+            .clip(ControlStyle.card)
             .background(colors.surface)
-            .border(1.dp, border, TILE_SHAPE)
+            .border(HAIRLINE, border, ControlStyle.card)
             .clickable(interactionSource = source, indication = null, role = Role.Button) { onOpen(topic.id) }
             .semantics(mergeDescendants = true) {},
     ) {
@@ -135,5 +136,4 @@ private fun TopicTile(topic: TopicEntry, index: Int, wide: Boolean, arriving: Bo
 }
 
 private val MEDALLION = 48.dp
-private val TILE_SHAPE = RoundedCornerShape(16.dp)
 private const val PRESSED_SCALE = 0.98f

@@ -23,6 +23,7 @@ import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.rows.ChoiceRows
 import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.time.rememberNowSeconds
 
@@ -45,7 +46,7 @@ fun CalendarSettingsScreen(control: CalendarControl, onBack: () -> Unit, onOpenN
             QuranText("A date is written in this calendar first, with the other one beside it. It decides how the main menu, the prayer times and the month of prayer times read. The calendar page itself always follows the Hijri months.", typography.caption, color = colors.textSecondary)
             // What the choice does, shown on today: the date that leads in the ink of the page, the other one under it.
             val today = settings.dateLines(control.todayAt(now))
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
                 QuranText("Today reads", typography.caption, color = colors.textSecondary)
                 QuranText(today.headline, typography.body, color = colors.text)
                 today.other?.let { QuranText(it, typography.caption, color = colors.textSecondary) }

@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.theme.ThemePalette
 import com.example.quran.core.design.components.pages.PageScaffold
@@ -115,7 +116,7 @@ private fun ThemeDisc(palette: ThemePalette) {
 @Composable
 private fun TextSizeSample() {
     val style = QuranTheme.typography.entry
-    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         QuranText("A", style.copy(fontSize = 15.sp, lineHeight = 22.sp))
         QuranText("a", style.copy(fontSize = 22.sp, lineHeight = 27.sp))
     }

@@ -1,8 +1,5 @@
 package com.example.quran.feature.surahlist.search.results
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
@@ -59,11 +56,7 @@ private fun ArabicHitRow(found: ArabicSearchFound, hit: ArabicHit, onClick: () -
             }
         }
     }
-    Column(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = Spacing.pageSide, vertical = Spacing.m),
-        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-    ) {
-        QuranText("${hit.ref.surah}:${hit.ref.ayah}", typography.caption, color = colors.ornamentText)
+    SearchResultRow("${hit.ref.surah}:${hit.ref.ayah}", onClick) {
         // A result is a line to recognise an ayah by, so the Arabic is smaller than in the reader (which follows the size the reader chose).
         QuranText(text = marked, style = typography.arabicMadani.copy(fontSize = 24.sp, lineHeight = 44.sp), modifier = Modifier.fillMaxWidth())
         found.translation?.let { QuranText(it.ayah(hit.ref), typography.caption, color = colors.textSecondary) }

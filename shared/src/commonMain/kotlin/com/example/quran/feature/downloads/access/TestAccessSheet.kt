@@ -15,7 +15,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
@@ -24,6 +23,7 @@ import com.example.quran.core.design.components.downloads.DownloadSheetHeader
 import com.example.quran.core.design.components.fields.ValueField
 import com.example.quran.core.design.components.pages.SheetHost
 import com.example.quran.core.design.components.pages.SheetSurface
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -50,7 +50,7 @@ internal fun BoxScope.TestAccessSheet(access: TestAccess, visible: Boolean, onCl
             NoWidowText("This test build downloads from a server that asks for a password. Type it once. It stays on this phone and goes only to that server.", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr))
             if (saved) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    LucideIcon(LucideIcons.Check, colors.accent, size = 20.dp)
+                    LucideIcon(LucideIcons.Check, colors.accent, size = IconSize.regular)
                     QuranText("Saved on this phone", QuranTheme.typography.label, color = colors.accent)
                 }
             }

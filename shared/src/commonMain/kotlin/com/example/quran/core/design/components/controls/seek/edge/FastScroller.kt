@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.cards.paper
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
@@ -114,7 +115,7 @@ fun BoxScope.FastScroller(listState: LazyListState, label: (firstVisibleIndex: I
     // The bubble sits beside the thumb, on the list's side of the strip, so a thumb under a finger does not hide it.
     EdgeFade(dragging, Modifier.align(Alignment.TopEnd).offset { IntOffset(0, thumbTop) }.padding(end = StripWidth + Spacing.xs)) {
         Box(Modifier.height(ThumbHeight), contentAlignment = Alignment.CenterEnd) {
-            Box(Modifier.paper(RoundedCornerShape(14.dp)).padding(horizontal = Spacing.m, vertical = Spacing.s)) {
+            Box(Modifier.paper(ControlStyle.standard).padding(horizontal = Spacing.m, vertical = Spacing.s)) {
                 QuranText(label(first), QuranTheme.typography.label, color = colors.text)
             }
         }

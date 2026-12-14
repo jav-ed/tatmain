@@ -2,7 +2,6 @@ package com.example.quran.feature.reader.collections
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -14,9 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.pickers.ChosenRing
 import com.example.quran.core.design.components.pickers.ChosenRingSquare
+import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.NameText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
@@ -41,7 +40,7 @@ internal fun CollectionRow(collection: AyahCollection, member: Boolean, onToggle
         modifier = Modifier.fillMaxWidth().toggleable(value = member, role = Role.Checkbox) { onToggle() }.padding(vertical = Spacing.m),
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        RowLabels(Modifier.weight(1f)) {
             // The reader names a collection, so the name can be a phrase: it keeps a hyphen whole and does not end on a word alone. A screen reader and a test see the name as it was typed.
             NameText(collection.name, typography.body.copy(fontWeight = FontWeight.SemiBold), color = ink, noWidow = true)
             QuranText(collection.placesText(), typography.caption, color = colors.textSecondary)

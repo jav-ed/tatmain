@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,13 +18,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.CANNOT_START_AT_AYAH
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 
@@ -66,18 +66,15 @@ private fun Word(icon: ImageVector?, words: String, onClick: () -> Unit, bold: B
     val colors = QuranTheme.colors
     Row(
         modifier = Modifier
-            .heightIn(min = TARGET_HEIGHT)
-            .clip(RoundedCornerShape(12.dp))
+            .heightIn(min = Spacing.touchTarget)
+            .clip(ControlStyle.compact)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { if (description != null) contentDescription = description }
             .padding(horizontal = Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        if (icon != null) LucideIcon(icon, colors.accent, size = 18.dp)
+        if (icon != null) LucideIcon(icon, colors.accent, size = IconSize.inline)
         QuranText(words, QuranTheme.typography.body.let { if (bold) it.copy(fontWeight = FontWeight.SemiBold) else it }, color = colors.accent)
     }
 }
-
-// The smallest height of a thing to touch.
-private val TARGET_HEIGHT = 48.dp

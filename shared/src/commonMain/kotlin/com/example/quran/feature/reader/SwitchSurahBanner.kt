@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.cards.paper
@@ -30,7 +30,7 @@ import com.example.quran.core.design.components.text.QuranText
 fun SwitchSurahBanner(playingName: String, thisName: String, showLabel: String, onSwitch: () -> Unit, onShow: () -> Unit, modifier: Modifier = Modifier) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
-    val shape = RoundedCornerShape(16.dp)
+    val shape = ControlStyle.card
     Column(
         modifier = modifier
             .widthIn(max = Spacing.readingColumn)
@@ -58,7 +58,7 @@ fun SwitchSurahBanner(playingName: String, thisName: String, showLabel: String, 
 // One of the two ways on: words in the accent on a touch area of at least 48 dp, which wrap when the text is large.
 @Composable
 private fun Action(label: String, onClick: () -> Unit, modifier: Modifier) {
-    Box(modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.CenterStart) {
+    Box(modifier.heightIn(min = Spacing.touchTarget).clip(ControlStyle.compact).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.CenterStart) {
         QuranText(label, QuranTheme.typography.body, color = QuranTheme.colors.accent)
     }
 }

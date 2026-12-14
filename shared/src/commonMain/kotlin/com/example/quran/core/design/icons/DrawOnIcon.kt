@@ -14,7 +14,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.VectorPath
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.Motion
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -28,7 +27,7 @@ import androidx.compose.ui.graphics.vector.Path as VectorPathNode
  * simply there.
  */
 @Composable
-fun DrawOnIcon(icon: ImageVector, tint: Color, modifier: Modifier = Modifier, size: Dp = 20.dp, millis: Int = Motion.STANDARD_MILLIS + 100) {
+fun DrawOnIcon(icon: ImageVector, tint: Color, modifier: Modifier = Modifier, size: Dp = IconSize.regular, millis: Int = Motion.STANDARD_MILLIS + 100) {
     val reduced = LocalSystemReducesMotion.current
     val progress = remember(icon) { Animatable(if (reduced) 1f else 0f) }
     LaunchedEffect(icon, reduced) { if (!reduced) progress.animateTo(1f, tween(millis, easing = FastOutSlowInEasing)) }

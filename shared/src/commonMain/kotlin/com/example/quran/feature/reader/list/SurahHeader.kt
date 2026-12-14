@@ -11,7 +11,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
@@ -46,7 +45,7 @@ private fun SurahCard(surah: SurahInfo, onOpenFacts: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
             // The Arabic name keeps the generous line of the Arabic face, so no mark above or below a letter is cut.
-            QuranText(surah.arabicName, typography.arabicTitle.copy(fontSize = 40.sp, lineHeight = 60.sp), textAlign = TextAlign.Center)
+            QuranText(surah.arabicName, typography.surahTitle, textAlign = TextAlign.Center)
             QuranText("${surah.transliteratedName} · ${surah.englishName}", typography.entry, textAlign = TextAlign.Center)
             QuranText(
                 text = "${surah.revelationPlace.placeName} · ${surah.ayahCount} ayat",

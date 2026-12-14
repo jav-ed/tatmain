@@ -80,7 +80,7 @@ fun ImageVector.withLineWidth(width: Float): ImageVector = ImageVector.Builder(n
  * direction a finger goes on the home).
  */
 @Composable
-fun LucideIcon(icon: ImageVector, tint: Color, modifier: Modifier = Modifier, size: Dp = 20.dp, mirrors: Boolean = true) {
+fun LucideIcon(icon: ImageVector, tint: Color, modifier: Modifier = Modifier, size: Dp = IconSize.regular, mirrors: Boolean = true) {
     if (mirrors) {
         Image(imageVector = icon, contentDescription = null, modifier = modifier.size(size), colorFilter = ColorFilter.tint(tint))
     } else {

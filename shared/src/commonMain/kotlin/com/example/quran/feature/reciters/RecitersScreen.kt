@@ -1,11 +1,7 @@
 package com.example.quran.feature.reciters
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
@@ -18,17 +14,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.text.NameText
+import com.example.quran.core.design.components.rows.PortraitRow
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.pages.LazyPageScaffold
@@ -127,19 +119,12 @@ fun RecitersScreen(
 
 @Composable
 private fun ReciterRow(reciter: Reciter, lines: List<String>, sample: SampleState, onSample: () -> Unit, onOpen: () -> Unit) {
-    val colors = QuranTheme.colors
-    val typography = QuranTheme.typography
-    Row(
-        Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen).padding(vertical = Spacing.m),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    PortraitRow(
+        reciter.name, onOpen,
+        portrait = { ReciterPortrait(reciter, it) },
+        trailing = { SampleButton(sample, reciter.name, onSample, Modifier.pullRingEnd()) },
     ) {
-        ReciterPortrait(reciter, 48.dp)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            NameText(reciter.name, typography.body.copy(fontWeight = FontWeight.SemiBold))
-            lines.forEach { ReciterLine(it, colors.textSecondary) }
-        }
-        SampleButton(sample, reciter.name, onSample, Modifier.pullRingEnd())
+        lines.forEach { ReciterLine(it, QuranTheme.colors.textSecondary) }
     }
 }
 

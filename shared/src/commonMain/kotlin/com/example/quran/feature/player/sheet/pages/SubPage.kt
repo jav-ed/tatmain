@@ -14,8 +14,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.PlayerState
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.feature.player.sheet.GlyphButton
 import com.example.quran.core.design.components.pages.SHEET_SIDES
 import com.example.quran.core.design.components.pages.SHEET_TOP
@@ -42,7 +42,7 @@ internal fun SubPage(title: String, onBack: () -> Unit, state: PlayerState.Playi
         Box(Modifier.weight(1f).fillMaxWidth()) {
             Column(Modifier.fillMaxSize().scrollFade(scroll).verticalScroll(scroll).padding(start = SHEET_SIDES, top = SHEET_TOP, end = SHEET_SIDES, bottom = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    GlyphButton(BACK_TO_PLAYER, onBack) { LucideIcon(LucideIcons.ArrowLeft, QuranTheme.colors.text, size = 24.dp) }
+                    GlyphButton(BACK_TO_PLAYER, onBack) { LucideIcon(LucideIcons.ArrowLeft, QuranTheme.colors.text, size = IconSize.large) }
                     QuranText(title, QuranTheme.typography.title, Modifier.semantics { heading() })
                 }
                 content()

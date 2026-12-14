@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.calendar.WeekStart
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
@@ -100,7 +99,7 @@ fun ReadingGoalScreen(
                 question = "Stop this goal? Your marks go with it.",
                 onConfirm = onStop,
                 action = "Stop goal",
-                modifier = Modifier.fillMaxWidth().heightIn(min = ACTION_HEIGHT),
+                modifier = Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight),
                 trigger = { ask -> QuietAction("Stop this goal", QuranTheme.colors.textSecondary, onClick = ask) },
             )
         }
@@ -110,7 +109,7 @@ fun ReadingGoalScreen(
 // One of the plain lines at the foot of the page: only words, the two that change the goal in the accent and the one that ends it in the quiet color.
 @Composable
 private fun QuietAction(label: String, color: Color, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = ACTION_HEIGHT).clickable(role = Role.Button, onClick = onClick), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight).clickable(role = Role.Button, onClick = onClick), verticalAlignment = Alignment.CenterVertically) {
         QuranText(label, QuranTheme.typography.body.copy(fontWeight = FontWeight.SemiBold), color = color)
     }
 }
@@ -131,5 +130,3 @@ internal fun portionLine(portion: Portion): String {
         else -> count
     }
 }
-
-private val ACTION_HEIGHT = 56.dp

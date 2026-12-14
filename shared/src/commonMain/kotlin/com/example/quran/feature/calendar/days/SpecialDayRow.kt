@@ -20,11 +20,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.calendar.DayTiming
 import com.example.quran.core.calendar.SpecialDayInYear
 import com.example.quran.core.calendar.count.HijriDate
+import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.forTextScale
@@ -76,14 +76,14 @@ fun SpecialDayRow(entry: SpecialDayInYear, today: CalendarDay, columnWidth: Dp, 
     }
     val figure = @Composable { figureModifier: Modifier -> QuranText("${entry.firstHijriDay}", figureStyle(), figureModifier, color = ink) }
     val words = @Composable { wordsModifier: Modifier ->
-        Column(wordsModifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        RowLabels(wordsModifier) {
             // The name of a day is a name, so it is in the serif of the app like the names of the main menu and the collections.
-            QuranText(name, typography.entry.copy(fontSize = NAME_SIZE, lineHeight = NAME_LINE), color = ink)
+            QuranText(name, typography.compactEntry, color = ink)
             QuranText(line, typography.caption.copy(fontFeatureSettings = "tnum"), color = colors.textSecondary)
             note?.let { QuranText(it, typography.caption, color = colors.textSecondary) }
         }
     }
-    val row = modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = Spacing.m).semantics(mergeDescendants = true) { contentDescription = spoken }
+    val row = modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight).padding(vertical = Spacing.m).semantics(mergeDescendants = true) { contentDescription = spoken }
     if (isLargeText()) {
         Column(row, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
@@ -119,5 +119,3 @@ private val DAY_BEFORE_MONTH = Regex("(\\d) (?=\\p{Lu})")
 private val CHOICE_OF_TWO = Regex("(\\d) or (\\d)")
 private val FIGURE_SIZE = 32.sp
 private val FIGURE_LINE = 34.sp
-private val NAME_SIZE = 19.sp
-private val NAME_LINE = 24.sp

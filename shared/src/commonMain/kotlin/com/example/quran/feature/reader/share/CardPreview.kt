@@ -14,6 +14,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.theme.QuranTheme
 import kotlin.math.roundToInt
 
@@ -35,7 +36,7 @@ internal fun CardPreview(
         val scale = target / (CARD_WIDTH_DP * CARD_DENSITY)
         Box(
             Modifier
-                .border(1.dp, QuranTheme.colors.divider)
+                .border(HAIRLINE, QuranTheme.colors.divider)
                 .layout { measurable, _ ->
                     val placeable = measurable.measure(Constraints())
                     val fits = placeable.height <= MAX_CARD_HEIGHT_PX

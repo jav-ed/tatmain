@@ -70,7 +70,7 @@ internal fun ColumnHead() {
         Row(Modifier.fillMaxWidth().padding(vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.width(DAY_WIDTH + HIJRI_WIDTH))
             TABLE_PRAYERS.forEach { prayer ->
-                QuranText(PrayerNames.title(prayer), QuranTheme.typography.caption.copy(fontSize = SMALL_SIZE), color = colors.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
+                QuranText(PrayerNames.title(prayer), QuranTheme.typography.caption.copy(fontSize = QuranTheme.typography.smallCaption.fontSize), color = colors.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
             }
         }
         HairlineDivider()
@@ -83,4 +83,3 @@ internal val TABLE_PRAYERS = listOf(Prayer.FAJR, Prayer.SUNRISE, Prayer.DHUHR, P
 private val TITLE_SLIDE = 16.dp
 private val ARABIC_NAME_SIZE = 19.sp
 private val ARABIC_NAME_LINE = 30.sp
-internal val SMALL_SIZE = 11.sp

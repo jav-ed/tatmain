@@ -11,14 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
-
-private val COUNT_SIZE = 32.sp
-private val COUNT_LINE = 38.sp
 
 /** A fact with its name over it in the gold of the section labels and what is known under it in the voice face of the figures. A screen reader hears the two as one thing, "Ayat, 78". */
 @Composable
@@ -33,7 +29,8 @@ internal fun FactCell(fact: Fact, modifier: Modifier = Modifier, figure: TextSty
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CountsRow(counts: List<Fact>) {
-    val figure = QuranTheme.typography.figure.copy(fontSize = COUNT_SIZE, lineHeight = COUNT_LINE)
+    val title = QuranTheme.typography.title
+    val figure = QuranTheme.typography.figure.copy(fontSize = title.fontSize, lineHeight = title.lineHeight)
     FlowRow(
         Modifier.fillMaxWidth().padding(vertical = Spacing.l),
         horizontalArrangement = Arrangement.SpaceBetween,

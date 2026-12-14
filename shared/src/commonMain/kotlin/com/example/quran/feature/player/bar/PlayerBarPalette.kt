@@ -4,11 +4,11 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import com.example.quran.core.design.glass.LocalBackdropBlur
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.BarStand
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.design.theme.isLightInk
 
 /**
  * The colors of the bar: [page] under it (and the system navigation bar), the [fill] of the card or the glass with its edge ([edgeTop] fading to [edge] downwards), the [text] and the
@@ -40,7 +40,7 @@ internal fun rememberBarPalette(stand: BarStand?): BarPalette {
         val page = if (stand == null) theme.background else theme.background.copy(alpha = 0f)
         BarPalette(page, theme.surface, theme.divider, theme.divider, theme.text, theme.textSecondary, theme.accent, theme.onAccent, theme.ornament, theme.divider)
     } else {
-        val glass = if (ink.ink.luminance() > 0.5f) NIGHT else DAY
+        val glass = if (ink.ink.isLightInk()) NIGHT else DAY
         BarPalette(
             theme.background.copy(alpha = 0f), if (LocalBackdropBlur.current) glass.frost else glass.noBlur, Color.White.copy(alpha = glass.edgeTop), Color.White.copy(alpha = glass.edge),
             ink.ink, ink.quiet, Color.White.copy(alpha = glass.face), ink.ink, glass.ring, glass.track,

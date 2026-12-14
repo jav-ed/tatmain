@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,8 +20,10 @@ import com.example.quran.core.design.components.controls.RingMark
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.rows.RowGroup
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 
@@ -58,14 +59,14 @@ private fun ListenChoice(word: String, description: String, onClick: () -> Unit,
     val colors = QuranTheme.colors
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(ControlStyle.compact)
             .semantics { contentDescription = description }
             .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = Spacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        RingMark(size = CHOICE_RING) { LucideIcon(LucideIcons.PlayFilled, colors.accent, size = 18.dp) }
+        RingMark(size = CHOICE_RING) { LucideIcon(LucideIcons.PlayFilled, colors.accent, size = IconSize.inline) }
         QuranText(word, QuranTheme.typography.caption, color = colors.text)
     }
 }

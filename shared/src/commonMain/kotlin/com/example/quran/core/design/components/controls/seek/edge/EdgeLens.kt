@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.cache.LazyTable
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.controls.seek.lens.Ruler
 import com.example.quran.core.design.components.controls.seek.lens.RulerTick
 import com.example.quran.core.design.components.controls.seek.lens.SeekRuler
@@ -93,7 +94,7 @@ internal fun BoxScope.EdgeLens(hold: EdgeHold, words: SeekRuler, boxHeight: () -
                     .height(HEIGHT)
                     .shadow(LIFT, shape, ambientColor = SHADOW, spotColor = SHADOW)
                     .background(colors.lens, shape)
-                    .border(1.dp, rim, shape)
+                    .border(HAIRLINE, rim, shape)
                     .testTag(EDGE_LENS_TAG)
                     .clearAndSetSemantics {},
             ) {

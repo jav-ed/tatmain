@@ -11,9 +11,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HairlineDivider
+import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -50,11 +51,11 @@ private fun Example(query: String, meaning: String, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        RowLabels(Modifier.weight(1f)) {
             QuranText(query, typography.body.copy(fontWeight = FontWeight.SemiBold))
             QuranText(meaning, typography.caption, color = colors.textSecondary)
         }
         // The arrow toward the field, which stands above: this is not a page to go to.
-        LucideIcon(LucideIcons.ArrowUpLeft, colors.ornament, size = 20.dp)
+        LucideIcon(LucideIcons.ArrowUpLeft, colors.ornament, size = IconSize.regular)
     }
 }

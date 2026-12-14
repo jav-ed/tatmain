@@ -1,8 +1,6 @@
 package com.example.quran.core.design.components.overview
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -15,6 +13,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.FullScreenButton
+import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.theme.QuranTheme
 
@@ -42,7 +41,7 @@ fun OverviewHeader(title: String, line: String?) {
     val fullScreen = LocalOverviewFullScreen.current
     val pull = LocalOverviewPull.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        RowLabels(Modifier.weight(1f)) {
             QuranText(title, typography.title, modifier = Modifier.semantics { heading() })
             if (line != null) QuranText(line, typography.caption, color = QuranTheme.colors.textSecondary)
         }

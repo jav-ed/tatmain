@@ -21,3 +21,6 @@ fun HighlightColor.hue(): Color = when (this) {
 
 private const val LIGHT_WASH_OPACITY = 0.30f
 private const val DARK_WASH_OPACITY = 0.36f
+
+// The hues are all mid-light, so a dark check reads on every one of them in every theme.
+internal val CHECK_ON_HUE = Color(0xFF1B1B1B)

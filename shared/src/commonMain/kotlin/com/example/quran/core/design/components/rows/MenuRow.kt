@@ -2,7 +2,6 @@ package com.example.quran.core.design.components.rows
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,7 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.rows.parts.RowChevron
+import com.example.quran.core.design.components.rows.parts.RowLabels
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.text.NoWidowText
@@ -37,8 +38,8 @@ fun MenuRow(title: String, subtitle: String, onClick: () -> Unit, modifier: Modi
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
-        if (icon != null) LucideIcon(icon, colors.accent, size = 22.dp) else mark?.invoke()
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        if (icon != null) LucideIcon(icon, colors.accent, size = IconSize.action) else mark?.invoke()
+        RowLabels(modifier = Modifier.weight(1f)) {
             QuranText(title, titleStyle ?: typography.body)
             NoWidowText(subtitle, typography.caption, color = colors.textSecondary)
         }

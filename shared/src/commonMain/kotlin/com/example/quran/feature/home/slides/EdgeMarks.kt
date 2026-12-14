@@ -30,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -53,6 +52,7 @@ import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.gestures.FingerDirection
+import com.example.quran.core.design.theme.pictureVeil
 import com.example.quran.core.home.HomeContent
 import com.example.quran.core.home.HomeSettings
 import com.example.quran.feature.home.HomeWords
@@ -201,4 +201,4 @@ private fun Name(text: String, shown: Boolean, ink: Color) {
     }
 }
 
-private fun veilOf(ink: Color): Color = if (ink.luminance() > 0.5f) Color.Black.copy(alpha = VEIL_ON_SKY) else Color.White.copy(alpha = VEIL_ON_PAPER)
+private fun veilOf(ink: Color): Color = ink.pictureVeil(onLightInk = VEIL_ON_SKY, onDarkInk = VEIL_ON_PAPER)

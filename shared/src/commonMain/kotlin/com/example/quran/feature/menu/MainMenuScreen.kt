@@ -27,10 +27,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.cards.paper
 import com.example.quran.core.design.components.controls.SymbolButton
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -68,7 +68,7 @@ fun MainMenuScreen(
             Row(Modifier.fillMaxWidth().padding(top = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
                 HomePill(onOpenHome)
                 Spacer(Modifier.weight(1f))
-                SymbolButton("Settings", onOpenSettings) { LucideIcon(LucideIcons.Settings, colors.text, size = 24.dp) }
+                SymbolButton("Settings", onOpenSettings) { LucideIcon(LucideIcons.Settings, colors.text, size = IconSize.large) }
             }
             Column(Modifier.fillMaxWidth().padding(top = Spacing.l, bottom = Spacing.l)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m), itemVerticalAlignment = Alignment.CenterVertically) {
@@ -103,9 +103,9 @@ private fun HomePill(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        LucideIcon(LucideIcons.House, colors.accent, size = 18.dp)
+        LucideIcon(LucideIcons.House, colors.accent, size = IconSize.inline)
         QuranText(MenuWords.HOME, QuranTheme.typography.body.copy(fontWeight = FontWeight.SemiBold))
     }
 }
 
-private val PILL_SHAPE = RoundedCornerShape(22.dp)
+private val PILL_SHAPE = RoundedCornerShape(Spacing.compactTarget / 2)

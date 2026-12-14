@@ -35,6 +35,7 @@ import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.design.components.pages.SHEET_SIDES
 import com.example.quran.core.design.components.text.NoWidowText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -107,7 +108,7 @@ internal fun PlayerFace(
 private fun NoteLine(text: String) {
     val colors = QuranTheme.colors
     Row(Modifier.fillMaxWidth().padding(horizontal = SHEET_SIDES).padding(top = Spacing.s), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        LucideIcon(LucideIcons.CircleAlert, colors.textSecondary, Modifier.padding(top = 1.dp), size = 16.dp)
+        LucideIcon(LucideIcons.CircleAlert, colors.textSecondary, Modifier.padding(top = 1.dp), size = IconSize.small)
         NoWidowText(text, QuranTheme.typography.caption, Modifier.weight(1f), color = colors.textSecondary)
     }
 }

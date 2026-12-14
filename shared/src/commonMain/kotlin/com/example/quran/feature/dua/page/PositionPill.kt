@@ -27,9 +27,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.PillButton
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -90,7 +90,7 @@ private fun Pill(number: Int, total: Int, onClick: () -> Unit) {
         // What the pill says is its one description above; the parts say nothing of their own.
         RollingNumber(number, Modifier.clearAndSetSemantics {})
         QuranText("/ $total", style, Modifier.clearAndSetSemantics {}, color = colors.textSecondary)
-        LucideIcon(LucideIcons.ChevronDown, colors.ornament, Modifier.clearAndSetSemantics {}, size = 18.dp)
+        LucideIcon(LucideIcons.ChevronDown, colors.ornament, Modifier.clearAndSetSemantics {}, size = IconSize.inline)
     }
 }
 

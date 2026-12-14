@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
@@ -50,9 +51,9 @@ internal fun MenuLineRow(line: MenuLine, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
         when (val mark = line.mark) {
-            is MenuMark.Icon -> LucideIcon(mark.vector, colors.accent, size = MARK_COLUMN)
+            is MenuMark.Icon -> LucideIcon(mark.vector, colors.accent, size = IconSize.large)
             // The portrait is wider than the column of the icons. It is centred on the column and hangs over its sides, so the names of all lines still start at the same place.
-            is MenuMark.Picture -> Box(Modifier.size(MARK_COLUMN), contentAlignment = Alignment.Center) { PictureMark(mark.resource, Modifier.wrapContentSize(unbounded = true)) }
+            is MenuMark.Picture -> Box(Modifier.size(IconSize.large), contentAlignment = Alignment.Center) { PictureMark(mark.resource, Modifier.wrapContentSize(unbounded = true)) }
         }
         Column(Modifier.weight(1f)) {
             QuranText(line.name, typography.entry)
@@ -82,7 +83,6 @@ private fun ProgressRing(progress: Float, track: Color, filled: Color) {
 }
 
 // The width every icon of the menu takes, so the names of the lines stand on one line.
-private val MARK_COLUMN = 24.dp
 
 // High enough for a comfortable touch and for a line with a caption and a line without one to sit in the same rhythm.
 private val LINE_HEIGHT = 68.dp

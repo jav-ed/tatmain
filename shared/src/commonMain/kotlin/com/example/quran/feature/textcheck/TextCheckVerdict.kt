@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,16 +25,16 @@ import com.example.quran.core.data.TextCheck
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 
-private val CARD_SHAPE = RoundedCornerShape(20.dp)
 private val RING_SIZE = 44.dp
 private val RING_LINE = 1.5.dp
 private val ALERT_FRAME = 1.5.dp
-private val MARK_SIZE = 24.dp
 
 /**
  * The answer of the page, the first thing on it. When every file matches it is the one card of the page, with a ring that has a tick in it. When one differs it is a box with a heavy
@@ -69,7 +68,7 @@ private fun MatchCard(checked: TextCheck) {
 private fun DifferCard(checked: TextCheck, onContact: (found: String) -> Unit) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
-    Column(Modifier.fillMaxWidth().border(ALERT_FRAME, colors.text, CARD_SHAPE).padding(Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+    Column(Modifier.fillMaxWidth().border(ALERT_FRAME, colors.text, ControlStyle.featureCard).padding(Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             SealRing(LucideIcons.X, color = colors.text, filled = true, markColor = colors.background)
             Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -89,6 +88,6 @@ private fun DifferCard(checked: TextCheck, onContact: (found: String) -> Unit) {
 private fun SealRing(mark: ImageVector, color: Color, filled: Boolean, markColor: Color = color) {
     val ring = if (filled) Modifier.background(color, CircleShape) else Modifier.border(RING_LINE, color, CircleShape)
     Box(Modifier.size(RING_SIZE).then(ring), contentAlignment = Alignment.Center) {
-        LucideIcon(mark, markColor, size = MARK_SIZE)
+        LucideIcon(mark, markColor, size = IconSize.large)
     }
 }

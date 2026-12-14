@@ -24,9 +24,11 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.Reciter
+import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.NameText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.text.noWidow
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -60,7 +62,7 @@ internal fun ChosenReciterCard(reciter: Reciter, lines: List<String>, sample: Sa
                 QuranText("Your reciter", typography.label, color = colors.ornamentText)
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     ReciterPortrait(reciter, 56.dp)
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    RowLabels(Modifier.weight(1f)) {
                         NameText(reciter.name, typography.entry)
                         lines.forEach { ReciterLine(it, colors.textSecondary) }
                     }
@@ -109,11 +111,12 @@ internal fun ReciterHero(reciter: Reciter, chosen: Boolean, sample: SampleState,
             if (chosen) {
                 // The word turns into a fact with a tick: the card keeps its size, and what was an action is now said.
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = CHOICE_HEIGHT),
+                    // Match PrimaryButton so choosing this voice never changes the card height.
+                    Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 ) {
-                    LucideIcon(LucideIcons.Check, colors.ornament, size = TICK_SIZE)
+                    LucideIcon(LucideIcons.Check, colors.ornament, size = IconSize.regular)
                     QuranText("This is your reciter", typography.entry, color = colors.ornamentText)
                 }
             } else {
@@ -150,6 +153,3 @@ private fun sampleWords(sample: SampleState): String = when (sample) {
 }
 
 private val CARD_PADDING = 20.dp
-// The height of the word that chooses (PrimaryButton), so the card keeps its size whether the voice is chosen or not.
-private val CHOICE_HEIGHT = 56.dp
-private val TICK_SIZE = 20.dp

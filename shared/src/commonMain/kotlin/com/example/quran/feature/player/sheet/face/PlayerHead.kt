@@ -30,6 +30,7 @@ import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.pages.SHEET_SIDES
 import com.example.quran.core.design.components.pages.SHEET_TOP
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -87,7 +88,7 @@ private fun Words(surahName: String, line: String, ink: Color, inkQuiet: Color, 
 private fun CloseBadge(onClose: () -> Unit, onScene: Boolean, modifier: Modifier) {
     val colors = QuranTheme.colors
     Box(
-        modifier.size(BADGE_TARGET).semantics(mergeDescendants = true) { contentDescription = CLOSE_PLAYER }.clickable(role = Role.Button, onClick = onClose),
+        modifier.size(Spacing.touchTarget).semantics(mergeDescendants = true) { contentDescription = CLOSE_PLAYER }.clickable(role = Role.Button, onClick = onClose),
         contentAlignment = Alignment.Center,
     ) {
         Box(
@@ -111,7 +112,7 @@ private fun ReciterLine(reciter: Reciter, reciterMark: @Composable (Reciter, Dp)
         ReciterName(
             reciter,
             Modifier.weight(1f).padding(start = Spacing.m, top = if (straddles) PORTRAIT / 2 else 0.dp)
-                .heightIn(min = TARGET).padding(vertical = Spacing.xs),
+                .heightIn(min = Spacing.touchTarget).padding(vertical = Spacing.xs),
         )
     }
 }
@@ -121,7 +122,7 @@ private fun ReciterName(reciter: Reciter, modifier: Modifier) {
     val colors = QuranTheme.colors
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
         QuranText(reciter.name, QuranTheme.typography.entry, Modifier.weight(1f, fill = false), maxLines = NAME_LINES, overflow = TextOverflow.Ellipsis)
-        LucideIcon(LucideIcons.ChevronRight, colors.textSecondary, size = ARROW)
+        LucideIcon(LucideIcons.ChevronRight, colors.textSecondary, size = IconSize.regular)
     }
 }
 
@@ -129,13 +130,10 @@ private fun ReciterName(reciter: Reciter, modifier: Modifier) {
 private val PORTRAIT = 88.dp
 private val LAND = PORTRAIT / 2 + 28.dp
 private const val NAME_LINES = 3
-private val TARGET = 48.dp
-private val ARROW = 20.dp
-private val BADGE_TARGET = 48.dp
 private val BADGE_DISC = 40.dp
 private val BADGE_GLYPH = 22.dp
-private val BADGE_MARGIN = (BADGE_TARGET - BADGE_DISC) / 2
-private val BADGE_ROOM = BADGE_TARGET - BADGE_MARGIN
+private val BADGE_MARGIN = (Spacing.touchTarget - BADGE_DISC) / 2
+private val BADGE_ROOM = Spacing.touchTarget - BADGE_MARGIN
 // The disc stands where the old mark did: its centre 39 dp under the top of the sheet.
 private val BADGE_TOP = 15.dp
 private val DISC_SHADOW = 3.dp

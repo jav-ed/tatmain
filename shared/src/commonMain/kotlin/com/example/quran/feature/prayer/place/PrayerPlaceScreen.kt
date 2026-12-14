@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.controls.selection.ActionChip
@@ -138,7 +137,7 @@ private fun UseMyPlace(locator: PlaceLocator, control: PrayerControl, choose: (P
 private fun PlaceResult(place: PrayerPlace, detail: String?, onChoose: () -> Unit) {
     Column(
         Modifier.fillMaxWidth().then(if (detail != null) Modifier.clickable(role = Role.Button, onClick = onChoose) else Modifier).padding(vertical = Spacing.m),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
         QuranText(place.name, QuranTheme.typography.body.copy(fontWeight = FontWeight.SemiBold))
         QuranText(detail ?: PlaceWords.ZONE_NOT_KNOWN, QuranTheme.typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = if (detail != null) QuranTheme.colors.textSecondary else QuranTheme.colors.text)

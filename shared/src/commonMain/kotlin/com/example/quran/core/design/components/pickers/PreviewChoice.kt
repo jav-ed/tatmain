@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
@@ -58,7 +59,7 @@ fun PreviewFrame(label: String, selected: Boolean, onClick: () -> Unit, height: 
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         Box(Modifier.fillMaxWidth().border(RING_WIDTH, ring, RoundedCornerShape(PAGE_RADIUS + RING_GAP)).padding(RING_GAP)) {
-            Box(Modifier.fillMaxWidth().height(height).clip(shape).background(background).border(1.dp, edge, shape), content = page)
+            Box(Modifier.fillMaxWidth().height(height).clip(shape).background(background).border(HAIRLINE, edge, shape), content = page)
         }
         QuranText(label, QuranTheme.typography.label.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal), color = if (selected) colors.accent else colors.text, textAlign = TextAlign.Center)
     }

@@ -13,10 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.FitText
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -40,13 +39,13 @@ private fun ContinueReading(reading: ReadingPlace) {
     val typography = QuranTheme.typography
     Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = reading.onOpen).semantics(mergeDescendants = true) {}.padding(top = Spacing.s, bottom = Spacing.l)) {
         // The Arabic name is a label of the surah list, shown in the reader's Arabic face. It keeps the generous line of Arabic so no mark is cut.
-        FitText(reading.arabicName, typography.arabicTitle.copy(fontSize = 40.sp, lineHeight = 60.sp), Modifier.fillMaxWidth(), textAlign = TextAlign.End)
+        FitText(reading.arabicName, typography.surahTitle, Modifier.fillMaxWidth(), textAlign = TextAlign.End)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
             Column(Modifier.weight(1f)) {
                 FitText(reading.name, typography.entry)
                 QuranText(reading.line, typography.label, color = colors.textSecondary, modifier = Modifier.padding(top = Spacing.xs))
             }
-            LucideIcon(LucideIcons.ArrowRight, colors.text, size = 24.dp)
+            LucideIcon(LucideIcons.ArrowRight, colors.text, size = IconSize.large)
         }
     }
 }

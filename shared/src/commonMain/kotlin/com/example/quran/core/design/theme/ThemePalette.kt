@@ -70,6 +70,7 @@ fun ThemePalette.toColors(): QuranColors {
     // The lens is dark in every theme: the ink sunk toward black on a light page, the page lifted toward its ink on a dark one. Its text is the light one of the two base colors.
     val lens = if (isDark) lerp(paper, ink, LENS_LIFT) else lerp(ink, Color.Black, LENS_SINK)
     val onLens = if (isDark) ink else paper
+    // Derive contrast-sensitive roles here. Screens and the catalogue should never rebuild this palette.
     return QuranColors(
         background = paper,
         surface = raised,

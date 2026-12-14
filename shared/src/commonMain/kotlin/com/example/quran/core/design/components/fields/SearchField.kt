@@ -29,6 +29,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -72,7 +73,7 @@ fun SearchField(
         else KeyboardActions(onGo = { onGo() }),
         decorationBox = { field ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                LucideIcon(LucideIcons.Search, if (focused) colors.ornamentText else colors.textSecondary, size = 20.dp)
+                LucideIcon(LucideIcons.Search, if (focused) colors.ornamentText else colors.textSecondary, size = IconSize.regular)
                 Box(Modifier.weight(1f).padding(vertical = Spacing.m), contentAlignment = Alignment.CenterStart) {
                     if (value.isEmpty()) Hint(hint, shortHint)
                     field()
@@ -85,7 +86,7 @@ fun SearchField(
                         contentAlignment = Alignment.Center,
                     ) {
                         Box(Modifier.size(26.dp).background(colors.highlight, CircleShape), contentAlignment = Alignment.Center) {
-                            LucideIcon(LucideIcons.X, colors.text, size = 16.dp)
+                            LucideIcon(LucideIcons.X, colors.text, size = IconSize.small)
                         }
                     }
                 }
@@ -109,7 +110,7 @@ fun SearchDoor(hint: String, onClick: () -> Unit, modifier: Modifier = Modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        LucideIcon(LucideIcons.Search, colors.textSecondary, size = 20.dp)
+        LucideIcon(LucideIcons.Search, colors.textSecondary, size = IconSize.regular)
         Hint(hint, shortHint)
     }
 }

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,6 +18,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.TextFieldValue
 import com.example.quran.core.design.components.controls.HairlineDivider
+import com.example.quran.core.design.components.controls.rememberCopyFeedback
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
@@ -27,7 +27,6 @@ import com.example.quran.core.design.components.fields.WritingField
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.personal.RestoreResult
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
@@ -57,12 +56,7 @@ fun BackupScreen(
     // The one plain-text clipboard call that every target has in common code, as in the reader.
     @Suppress("DEPRECATION")
     val clipboard = LocalClipboardManager.current
-    var copied by remember { mutableStateOf(false) }
-    LaunchedEffect(copied) {
-        if (!copied) return@LaunchedEffect
-        delay(COPIED_SHOWN_MILLIS)
-        copied = false
-    }
+    var copied by rememberCopyFeedback()
     var pasted by remember { mutableStateOf(TextFieldValue("")) }
     var message by remember { mutableStateOf<String?>(null) }
     // What happened to the last file the reader saved, shown under the buttons that make a backup.
@@ -141,6 +135,3 @@ fun BackupScreen(
 
 // A pasted backup can be thousands of lines long: the field shows this many and scrolls inside itself, so the Restore button below it stays in reach.
 private const val PASTE_FIELD_LINES = 6
-
-// How long "Copied" stays on the button: long enough to read, and then the button is ready for another copy.
-private const val COPIED_SHOWN_MILLIS = 1500L

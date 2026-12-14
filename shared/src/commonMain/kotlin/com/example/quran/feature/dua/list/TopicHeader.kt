@@ -1,7 +1,6 @@
 package com.example.quran.feature.dua.list
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -10,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.emblems.EmblemKind
@@ -28,7 +28,7 @@ internal fun TopicHeader(emblem: EmblemKind, count: Int, size: String?, arriving
     Row(modifier.fillMaxWidth().padding(bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
         // Standing alone, the emblem wakes once when it has drawn itself on (block Z-D15).
         EmblemMedallion(emblem, MEDALLION, behind = QuranTheme.colors.background, drawOn = arriving, wakeAfterDrawOn = true)
-        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        RowLabels(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
             QuranText(DuaWords.count(count), typography.entry)
             if (size != null) DuaLine(size, typography.caption)
         }

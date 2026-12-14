@@ -5,22 +5,39 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.pages.PageSection
+import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.design.theme.ThemePalette
 import com.example.quran.core.design.theme.contrastRatio
 import java.util.Locale
 
 @Composable
-internal fun Colors() {
+internal fun Colors(palette: ThemePalette) {
+    // Read the same inputs as the app. A catalogue only illustrates a theme, it never defines one.
+    var details by remember { mutableStateOf(false) }
+    PageSection("Base colors") {
+        Swatch("paper", palette.paper, on = null)
+        Swatch("raised", palette.raised, on = null)
+        Swatch("ink", palette.ink, on = null)
+        Swatch("accent", palette.accent, on = null)
+        Swatch("gold", palette.gold, on = null)
+    }
+    SwitchRow("Show color roles and contrast", details, { details = it })
+    if (!details) return
     val c = QuranTheme.colors
     PageSection("Contrast on the page") {
         Swatch("text", c.text)
@@ -63,7 +80,7 @@ private fun Swatch(name: String, color: Color, on: Color? = QuranTheme.colors.ba
     val type = QuranTheme.typography
     val hex = String.format(Locale.ROOT, "#%08X", color.toArgb())
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        Box(Modifier.size(Spacing.xxl).border(1.dp, c.edge, CircleShape).background(on ?: c.background, CircleShape).padding(Spacing.xs).background(color, CircleShape))
+        Box(Modifier.size(Spacing.xxl).border(HAIRLINE, c.edge, CircleShape).background(on ?: c.background, CircleShape).padding(Spacing.xs).background(color, CircleShape))
         Column(Modifier.weight(1f)) {
             QuranText(name, type.body)
             QuranText(hex, type.caption.copy(textDirection = TextDirection.Ltr), color = c.textSecondary)
@@ -80,6 +97,9 @@ internal fun TypeSamples() {
     val type = QuranTheme.typography
     val samples = listOf(
         Triple("Title", type.title, "Reading settings"),
+        Triple("Bar title", type.barTitle, "Reading settings"),
+        Triple("Compact entry", type.compactEntry, "Selected voice"),
+        Triple("Small caption", type.smallCaption, "12"),
         Triple("Entry", type.entry, "Saved places"),
         Triple("Body", type.body, "Choose a time for your daily reminder."),
         Triple("Caption", type.caption, "Every morning"),
@@ -97,7 +117,7 @@ internal fun TypeSamples() {
 internal fun SpacingSamples() {
     val steps = with(Spacing) {
         listOf(
-            "xs" to xs, "s" to s, "m" to m, "l" to l, "xl" to xl, "xxl" to xxl,
+            "xxs" to xxs, "xs" to xs, "s" to s, "m" to m, "l" to l, "xl" to xl, "xxl" to xxl,
             "pageSide" to pageSide, "compactTarget" to compactTarget,
             "touchTarget" to touchTarget, "controlHeight" to controlHeight,
         )

@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.layout.AtMostTextScale
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.components.text.QuranText
@@ -22,7 +23,7 @@ import com.example.quran.core.design.components.text.QuranText
 @Composable
 fun RingNumeral(number: String, modifier: Modifier = Modifier, symbol: (@Composable () -> Unit)? = null) {
     val colors = QuranTheme.colors
-    Box(modifier.size(SIZE).border(1.dp, colors.ornament, CircleShape), contentAlignment = Alignment.Center) {
+    Box(modifier.size(SIZE).border(HAIRLINE, colors.ornament, CircleShape), contentAlignment = Alignment.Center) {
         if (symbol != null) {
             symbol()
         } else {

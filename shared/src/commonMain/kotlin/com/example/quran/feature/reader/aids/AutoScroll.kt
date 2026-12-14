@@ -26,6 +26,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.HAIRLINE
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -74,12 +76,12 @@ fun BoxScope.AutoScrollControl(listState: LazyListState, speed: AutoScrollSpeed,
             .size(BUTTON_SIZE)
             .clip(CircleShape)
             .background(if (started) colors.accent else colors.surface)
-            .border(1.dp, if (started) colors.accent else colors.divider, CircleShape)
+            .border(HAIRLINE, if (started) colors.accent else colors.divider, CircleShape)
             .semantics { contentDescription = if (started) "Pause auto-scroll" else "Start auto-scroll" }
             .clickable(role = Role.Button) { started = !started },
         contentAlignment = Alignment.Center,
     ) {
-        LucideIcon(LucideIcons.ChevronsDown, if (started) colors.onAccent else colors.accent, size = 24.dp)
+        LucideIcon(LucideIcons.ChevronsDown, if (started) colors.onAccent else colors.accent, size = IconSize.large)
     }
 }
 

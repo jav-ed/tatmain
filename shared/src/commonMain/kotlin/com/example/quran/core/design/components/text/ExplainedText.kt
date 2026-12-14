@@ -27,7 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -74,7 +74,7 @@ fun ExplainedText(
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
             QuranText(if (open) lessLabel else moreLabel, typography.label, color = colors.accent)
-            LucideIcon(LucideIcons.ChevronDown, colors.accent, Modifier.graphicsLayer { rotationZ = turn }, size = 18.dp)
+            LucideIcon(LucideIcons.ChevronDown, colors.accent, Modifier.graphicsLayer { rotationZ = turn }, size = IconSize.inline)
         }
         AnimatedVisibility(open, enter = expandVertically(motionSpec()) + fadeIn(motionSpec()), exit = shrinkVertically(motionSpec()) + fadeOut(motionSpec())) {
             QuranText(long, textStyle, color = colors.textSecondary, textAlign = textAlign)

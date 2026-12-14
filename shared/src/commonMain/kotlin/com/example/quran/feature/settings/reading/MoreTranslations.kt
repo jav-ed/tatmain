@@ -12,11 +12,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.RingButton
 import com.example.quran.core.design.components.controls.RingMark
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -47,7 +47,7 @@ fun MoreTranslations(settings: ReadingSettings, translations: List<TranslationCh
                 shown.forEachIndexed { index, id ->
                     val label = translations.first { it.id == id }.label
                     if (index > 0) HairlineDivider()
-                    Row(Modifier.fillMaxWidth().heightIn(min = ROW_HEIGHT), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight), verticalAlignment = Alignment.CenterVertically) {
                         QuranText("${index + 1}. $label", typography.body, modifier = Modifier.weight(1f))
                         if (index > 0) RingButton(LucideIcons.ChevronUp, "Move $label up", { onChange { it.withTranslationMovedUp(id) } })
                         RingButton(LucideIcons.X, "Remove $label", { onChange { it.withTranslationRemoved(id) } }, atEnd = true)
@@ -76,14 +76,11 @@ fun MoreTranslations(settings: ReadingSettings, translations: List<TranslationCh
 @Composable
 private fun AddRow(label: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClickLabel = "Also show under the Arabic", role = Role.Button, onClick = onClick).heightIn(min = ROW_HEIGHT),
+        Modifier.fillMaxWidth().clickable(onClickLabel = "Also show under the Arabic", role = Role.Button, onClick = onClick).heightIn(min = Spacing.controlHeight),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         QuranText(label, QuranTheme.typography.body, modifier = Modifier.weight(1f))
-        RingMark { LucideIcon(LucideIcons.Plus, QuranTheme.colors.text, size = PLUS_SIZE) }
+        RingMark { LucideIcon(LucideIcons.Plus, QuranTheme.colors.text, size = IconSize.small) }
     }
 }
-
-private val ROW_HEIGHT = 56.dp
-private val PLUS_SIZE = 16.dp

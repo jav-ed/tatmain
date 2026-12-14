@@ -25,8 +25,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
@@ -121,7 +121,7 @@ fun RingButton(icon: ImageVector, description: String, onClick: () -> Unit, modi
     val colors = QuranTheme.colors
     SymbolButton(description = description, onClick = onClick, modifier = modifier.then(end), enabled = enabled) {
         RingMark(ring = if (enabled) colors.edge else colors.divider) {
-            LucideIcon(icon, if (enabled) colors.text else colors.disabled, size = RING_ICON)
+            LucideIcon(icon, if (enabled) colors.text else colors.disabled, size = IconSize.small)
         }
     }
 }
@@ -137,4 +137,3 @@ fun RingMark(modifier: Modifier = Modifier, ring: Color = QuranTheme.colors.edge
 
 // Keep the visible edge aligned when the button target or the mark changes size.
 private val RING_ROOM = (SYMBOL_BUTTON_SIZE - ControlStyle.ringSize) / 2
-private val RING_ICON = 16.dp

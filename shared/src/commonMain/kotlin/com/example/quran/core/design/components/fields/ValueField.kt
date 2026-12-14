@@ -34,8 +34,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.ControlStyle
@@ -108,7 +108,7 @@ fun ValueField(
                 Modifier.padding(top = Spacing.xs).semantics { liveRegion = LiveRegionMode.Polite },
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
             ) {
-                LucideIcon(LucideIcons.CircleAlert, colors.ornamentText, size = 18.dp)
+                LucideIcon(LucideIcons.CircleAlert, colors.ornamentText, size = IconSize.inline)
                 QuranText(problem, typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = colors.text)
             }
         }

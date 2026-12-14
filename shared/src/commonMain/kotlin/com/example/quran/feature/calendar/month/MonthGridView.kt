@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,21 +25,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.quran.core.calendar.DayCell
 import com.example.quran.core.calendar.MonthGrid
 import com.example.quran.core.calendar.SpecialDay
 import com.example.quran.core.calendar.WeekStart
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.AtMostTextScale
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.time.CalendarDay
 import com.example.quran.core.time.TimeText
 import com.example.quran.feature.calendar.CalendarWords
 
+private val DAY_DOT = 6.dp
 private val CELL_HEIGHT = 56.dp
-private val CELL_SHAPE = RoundedCornerShape(12.dp)
 private val SELECTED_RING = 1.5.dp
 private const val FRIDAY = 5
 
@@ -106,9 +105,9 @@ private fun DayBox(cell: DayCell, special: List<SpecialDay>, isToday: Boolean, i
     Box(
         modifier = modifier
             .height(height)
-            .clip(CELL_SHAPE)
+            .clip(ControlStyle.compact)
             .background(fill)
-            .then(if (isSelected) Modifier.border(SELECTED_RING, outline, CELL_SHAPE) else Modifier)
+            .then(if (isSelected) Modifier.border(SELECTED_RING, outline, ControlStyle.compact) else Modifier)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) {
                 contentDescription = CalendarWords.cellSpoken(cell.gregorian, cell.hijri, isToday, special)
@@ -118,8 +117,8 @@ private fun DayBox(cell: DayCell, special: List<SpecialDay>, isToday: Boolean, i
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             QuranText(cell.hijri.day.toString(), typography.body.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"), color = ink)
-            QuranText(gregorian, typography.caption.copy(fontSize = 11.sp, lineHeight = 14.sp, fontFeatureSettings = "tnum"), color = quiet)
+            QuranText(gregorian, typography.smallCaption.copy(fontFeatureSettings = "tnum"), color = quiet)
         }
-        if (special.isNotEmpty()) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(6.dp).background(if (isToday) colors.onAccent else colors.ornament, CircleShape))
+        if (special.isNotEmpty()) Box(Modifier.align(Alignment.TopEnd).padding(DAY_DOT).size(DAY_DOT).background(if (isToday) colors.onAccent else colors.ornament, CircleShape))
     }
 }

@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -129,7 +130,7 @@ private fun StopButton(calling: Boolean, ink: Color, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        if (calling) LucideIcon(LucideIcons.Square, tint = ink, size = ICON)
+        if (calling) LucideIcon(LucideIcons.Square, tint = ink, size = IconSize.small)
         QuranText(if (calling) AdhanWords.STOP else AdhanWords.CLOSE, QuranTheme.typography.body, color = ink)
     }
 }
@@ -140,5 +141,4 @@ private val WORDS_PLACE = BiasAlignment(0f, -0.8f)
 // Room over the small line at the top, as the date of the home has.
 private val TOP_AIR = 40.dp
 private val BUTTON_RADIUS = 28.dp
-private val ICON = 16.dp
 private const val RING_ALPHA = 0.55f

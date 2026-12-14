@@ -13,7 +13,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.IconSymbolButton
 import com.example.quran.core.design.components.pages.FootAction
 import com.example.quran.core.design.components.pages.SheetSurface
@@ -41,7 +40,7 @@ internal fun WritingSheet(title: String, place: String, onClose: () -> Unit, mod
                 // The place holds a surah name, which never breaks after its hyphen.
                 NameText(place, typography.label.copy(textDirection = TextDirection.ContentOrLtr), color = colors.ornamentText)
             }
-            IconSymbolButton(LucideIcons.X, "Close", onClose, Modifier.size(48.dp))
+            IconSymbolButton(LucideIcons.X, "Close", onClose, Modifier.size(Spacing.touchTarget))
         }
         content()
     }

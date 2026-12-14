@@ -15,19 +15,20 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.icons.withLineWidth
+import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.gestures.FingerDirection
+import com.example.quran.core.design.theme.pictureVeil
 
 /** The room an arrow stands in: a finger's width square, which is also its target. */
-internal val ARROW_SLOT = 48.dp
+internal val ARROW_SLOT = Spacing.touchTarget
 
 // An arrow is one fine Lucide chevron of the way the finger goes. It says "this way" without being a button: a ring or a box round a symbol reads as a thing to press (owner, 2026-11-01: the rings
 // felt like a click). It was a line of three heavy ones, which read as noise on the picture; one thinner one is calm and still seen at once (owner, 2026-12-11).
@@ -61,7 +62,7 @@ internal fun EdgeArrow(direction: FingerDirection, ink: Color, guide: HandGuide,
     val hand = rememberVectorPainter(LucideIcons.Pointer)
     val curve = remember { Path() }
     val hold = animateFloatAsState(if (pressed) 1f else 0f, motionSpec(Motion.QUICK_MILLIS))
-    val veil = remember(ink) { if (ink.luminance() > 0.5f) Color.Black else Color.White }
+    val veil = remember(ink) { ink.pictureVeil() }
     Spacer(Modifier.size(ARROW_SLOT).drawBehind { drawArrow(chevron, hand, curve, direction, ink, veil, guide, hold.value, aside.toPx()) })
 }
 

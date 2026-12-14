@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.cards.NoticeCard
 import com.example.quran.core.design.components.cards.PageCard
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.PrimaryButton
@@ -157,6 +158,10 @@ internal fun Surfaces(names: Boolean, palette: String, open: () -> Unit, colors:
         ChoiceRows(listOf("Morning", "Evening")) { time ->
             ChoiceRow(time, selection == time, { selection = time })
         }
+    }
+    PageSection("Notice") {
+        ComponentName(names, "NoticeCard")
+        NoticeCard(LucideIcons.WifiOff, "Offline", "You can still use the items saved on this device.")
     }
     PageSection("Rows and sheets") {
         ComponentName(names, "SettingRow · SheetHost · SheetSurface · SheetFoot")

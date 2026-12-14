@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.ActionFlow
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.TextButton
@@ -29,7 +28,7 @@ internal fun PassageActions(listening: PassageListening?, number: Int?, onShare:
         HairlineDivider()
         // The buttons stand side by side while they fit and the next goes under the first where they do not, and the first of every line begins at the card's edge (ActionFlow pulls it back by the room of a
         // text button). The listen button is pulled back by its own ring's room already, so it carries the rest of that room here: the ring stays at the edge and the flow's pull does not move it.
-        val tall = Modifier.heightIn(min = ACTION_HEIGHT)
+        val tall = Modifier.heightIn(min = Spacing.controlHeight)
         ActionFlow(Modifier.fillMaxWidth()) {
             if (listening != null && canListen) {
                 ListenButton(listening.state, DuaWords.LISTEN, number, listening.onListen, listening.onPause, listening.onResume, tall.padding(start = Spacing.m))
@@ -41,6 +40,3 @@ internal fun PassageActions(listening: PassageListening?, number: Int?, onShare:
         if (state is ListenState.Failed) QuranText(state.message, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
     }
 }
-
-// The actions of a passage are at least 56 dp high (Project_Manag/Docs/Dua/Redesign/emblems_And_Motion.md, details of polish), more than the 44 dp of a plain text button: a thumb finds them under the card.
-private val ACTION_HEIGHT = 56.dp

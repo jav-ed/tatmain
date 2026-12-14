@@ -14,8 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -52,9 +52,9 @@ fun JumpRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         when {
-            icon != null -> LucideIcon(icon, colors.accent, size = ICON_SIZE)
+            icon != null -> LucideIcon(icon, colors.accent, size = IconSize.action)
             mark != null -> mark()
-            else -> Spacer(Modifier.width(ICON_SIZE))
+            else -> Spacer(Modifier.width(IconSize.action))
         }
         if (stacked) {
             Column(Modifier.weight(1f)) {
@@ -65,8 +65,6 @@ fun JumpRow(
             QuranText(title, titleStyle, color = titleColor, modifier = Modifier.weight(1f))
             QuranText(destination, placeStyle, color = colors.textSecondary)
         }
-        if (chevron) LucideIcon(LucideIcons.ChevronRight, colors.ornament, size = 20.dp)
+        if (chevron) LucideIcon(LucideIcons.ChevronRight, colors.ornament, size = IconSize.regular)
     }
 }
-
-private val ICON_SIZE = 22.dp

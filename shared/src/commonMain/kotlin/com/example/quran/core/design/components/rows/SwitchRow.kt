@@ -45,7 +45,7 @@ fun SwitchRow(title: String, checked: Boolean, onCheckedChange: (Boolean) -> Uni
         modifier = modifier
             .fillMaxWidth()
             .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
-            .heightIn(min = ROW_HEIGHT)
+            .heightIn(min = Spacing.controlHeight)
             .padding(vertical = Spacing.m),
         verticalArrangement = Arrangement.spacedBy(Spacing.xs, Alignment.CenterVertically),
     ) {
@@ -85,7 +85,6 @@ private fun SwitchTrack(checked: Boolean) {
     }
 }
 
-private val ROW_HEIGHT = 56.dp
 private val TRACK_WIDTH = 52.dp
 private val TRACK_HEIGHT = 30.dp
 private val KNOB_OFF = 14.dp

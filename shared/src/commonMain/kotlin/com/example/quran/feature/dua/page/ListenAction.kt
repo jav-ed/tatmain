@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,7 +15,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.CANNOT_START_AT_AYAH
 import com.example.quran.core.design.components.controls.PLAY_RING_TARGET
 import com.example.quran.core.design.components.controls.PlayRing
@@ -25,6 +23,7 @@ import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.controls.pullRingStart
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
@@ -102,7 +101,7 @@ internal fun ListenButton(state: ListenState, readyLabel: String, passageNumber:
         modifier
             .pullRingStart()
             .heightIn(min = PLAY_RING_TARGET)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(ControlStyle.standard)
             .then(face.onClick?.let { Modifier.clickable(role = Role.Button, onClick = it) } ?: Modifier)
             .semantics(mergeDescendants = true) { description?.let { contentDescription = it } }
             .padding(end = Spacing.m),

@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -50,7 +51,7 @@ fun PageCardBlock(progress: Float, rowTitle: String, rowLine: String, onRowClick
                     QuranText(rowTitle, typography.entry)
                     QuranText(rowLine, typography.caption, color = colors.textSecondary)
                 }
-                LucideIcon(LucideIcons.ChevronRight, colors.textSecondary, size = 20.dp)
+                LucideIcon(LucideIcons.ChevronRight, colors.textSecondary, size = IconSize.regular)
             }
         }
     }

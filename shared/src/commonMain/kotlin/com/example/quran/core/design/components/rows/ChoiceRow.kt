@@ -18,9 +18,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.pickers.ChosenRing
+import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
@@ -44,7 +44,7 @@ fun ChoiceRow(title: String, selected: Boolean, onClick: () -> Unit, modifier: M
             .padding(vertical = Spacing.m),
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        RowLabels(Modifier.weight(1f)) {
             QuranText(title, titleStyle ?: QuranTheme.typography.body.copy(fontWeight = FontWeight.SemiBold), color = ink)
             content()
         }

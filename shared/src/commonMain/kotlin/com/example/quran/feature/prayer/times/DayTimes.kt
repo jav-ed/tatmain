@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -40,7 +41,6 @@ import com.example.quran.feature.prayer.PrayerWords
 private val TIME_WIDTH = 96.dp
 private val ARABIC_WIDTH = 96.dp
 private val ROW_HEIGHT = 54.dp
-private val SUNRISE_ROW_HEIGHT = 44.dp
 private val SUFFIX_SIZE = 14.sp
 private val NEXT_DOT_RADIUS = 3.5.dp
 private val NEXT_DOT_OFFSET = 8.dp
@@ -59,7 +59,7 @@ fun DayTimes(outlook: PrayerOutlook.Ready, use24Hours: Boolean) {
         outlook.times.forEachIndexed { index, timed ->
             if (index > 0) HairlineDivider()
             val look = when {
-                outlook.next?.prayer == timed.prayer && outlook.next?.tomorrow == false -> RowLook.Next
+                outlook.next?.prayer == timed.prayer && !outlook.next.tomorrow -> RowLook.Next
                 outlook.current == timed.prayer -> RowLook.Current
                 timed.utcSeconds <= outlook.nowUtcSeconds -> RowLook.Passed
                 else -> RowLook.Later
@@ -94,7 +94,7 @@ private fun TimeRow(timed: TimedPrayer, look: RowLook, friday: Boolean, use24Hou
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = if (isSunrise) SUNRISE_ROW_HEIGHT else ROW_HEIGHT)
+            .heightIn(min = if (isSunrise) Spacing.compactTarget else ROW_HEIGHT)
             .semantics(mergeDescendants = true) {
                 contentDescription = "$name, $time"
                 if (state != null) stateDescription = state
@@ -128,7 +128,7 @@ fun NightBlock(outlook: PrayerOutlook.Ready, use24Hours: Boolean) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         HairlineDivider()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            LucideIcon(LucideIcons.Moon, colors.ornament, size = 18.dp)
+            LucideIcon(LucideIcons.Moon, colors.ornament, size = IconSize.inline)
             QuranText("The night", typography.label, color = colors.ornamentText, modifier = Modifier.semantics { heading() })
         }
         NightRow("Middle of the night", TimeText.clockText(night.middle.secondOfDay, use24Hours))

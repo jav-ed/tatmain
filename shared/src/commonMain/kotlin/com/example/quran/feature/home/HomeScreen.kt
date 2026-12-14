@@ -3,7 +3,6 @@ package com.example.quran.feature.home
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.glass.rememberPictureBehind
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.asPaddingValues
@@ -157,7 +156,7 @@ fun HomeScreen(
         ) { look ->
             // The system bars are over the sky, not over the theme's page, so their icons follow the sky; a picture on the theme's paper leaves them to the theme.
             look.barsDark?.let { SystemBarsFor(it) }
-            if (look.barsDark != null) BarOverPicture(if (sheetUnderBar) null else if (dimmed) INK_ON_DIM else PictureInk(look.ink, look.inkQuiet), behind)
+            if (look.barsDark != null) BarOverPicture(if (sheetUnderBar) null else if (dimmed) PictureInk.dimmed else PictureInk(look.ink, look.inkQuiet), behind)
         }
         slides.slide?.let { open -> OverviewHost(slides, open.direction, spec, HomeWords.CLOSE, fullScreen[open.content], foot) { overview(open.content) } }
     }
@@ -168,4 +167,3 @@ private const val SHEET_UNDER_BAR = 0.15f
 
 // Past this much of a slide the dimmed picture is dark enough for a light ink.
 private const val HALF_DIMMED = 0.5f
-private val INK_ON_DIM = PictureInk(Color.White, Color.White.copy(alpha = 0.78f))

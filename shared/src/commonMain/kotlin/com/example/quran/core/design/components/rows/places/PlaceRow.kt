@@ -3,7 +3,6 @@ package com.example.quran.core.design.components.rows.places
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,7 +23,9 @@ import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.PlayPauseIcon
 import com.example.quran.core.design.components.RingNumeral
 import com.example.quran.core.design.components.controls.SymbolButton
+import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -80,10 +81,10 @@ fun PlaceRow(
             RingNumeral(badge)
         } else {
             RingNumeral(badge) {
-                LucideIcon(LucideIcons.AudioLines, if (audio == RowAudio.Playing) colors.accent else colors.textSecondary, size = 18.dp)
+                LucideIcon(LucideIcons.AudioLines, if (audio == RowAudio.Playing) colors.accent else colors.textSecondary, size = IconSize.inline)
             }
         }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        RowLabels(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 QuranText(title, typography.entry, modifier = Modifier.weight(1f))
                 if (arabicName != null && !large) ArabicName(arabicName, Modifier.height(with(LocalDensity.current) { typography.entry.lineHeight.toDp() }), Alignment.CenterEnd, Modifier.widthIn(max = 140.dp))

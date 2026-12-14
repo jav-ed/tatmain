@@ -12,7 +12,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.calendar.DateLines
 import com.example.quran.core.calendar.DayCell
@@ -42,7 +41,7 @@ fun DayPanel(cell: DayCell, special: List<SpecialDay>, settings: CalendarSetting
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             // The label and the date are one heading for a screen reader, which reads "Today, Wednesday" and then the date; the button beside them is a target of its own.
             Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }) {
-                Box(Modifier.heightIn(min = 44.dp), contentAlignment = Alignment.CenterStart) {
+                Box(Modifier.heightIn(min = Spacing.compactTarget), contentAlignment = Alignment.CenterStart) {
                     QuranText(if (isToday) "Today, ${lines.weekday}" else lines.weekday, typography.label, color = colors.ornamentText)
                 }
                 QuranText(lines.lead, typography.entry)

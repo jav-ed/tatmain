@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -28,12 +27,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.rows.parts.TrailingAction
 import com.example.quran.core.design.components.loading.MarkKind
 import com.example.quran.core.design.components.text.NameText
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
@@ -86,18 +86,14 @@ fun PackRow(
         if (end != null) {
             end()
         } else if (action != null) {
-            // The word ends on the margin, so the room for the finger is on the side of the name; the target stays 44 dp high.
-            Box(
-                Modifier.heightIn(min = Spacing.compactTarget).clip(ControlStyle.compact).clickable(role = Role.Button, onClick = onAction).padding(start = Spacing.l),
-                contentAlignment = Alignment.Center,
-            ) {
+            TrailingAction(onAction) {
                 AnimatedContent(action, transitionSpec = { fadeIn(fade) togetherWith fadeOut(fade) }, label = "pack action") { word ->
                     if (actionIcon == null) QuranText(word, typography.label, color = colors.accent)
-                    else LucideIcon(actionIcon, colors.accent, Modifier.semantics { contentDescription = "$word $title" }, size = 22.dp)
+                    else LucideIcon(actionIcon, colors.accent, Modifier.semantics { contentDescription = "$word $title" }, size = IconSize.action)
                 }
             }
         } else if (mark == MarkKind.Done) {
-            LucideIcon(LucideIcons.Check, colors.accent, size = 20.dp)
+            LucideIcon(LucideIcons.Check, colors.accent, size = IconSize.regular)
         }
     }
 }

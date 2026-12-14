@@ -39,11 +39,10 @@ internal fun PinnedLine(state: PlayerState.Playing, surahName: String, actions: 
                 QuranText(surahName, QuranTheme.typography.entry, Modifier.weight(1f, fill = false))
                 QuranText(if (state.following) "Ayah ${state.ayah.ayah}" else WHOLE_SURAH, QuranTheme.typography.caption, Modifier.padding(bottom = Spacing.xs), color = colors.textSecondary)
             }
-            GlyphButton(if (state.isPlaying) "Pause" else "Play", actions.onToggle, Modifier.size(PAUSE_TARGET)) { PlayPauseIcon(state.isPlaying, colors.text, size = PAUSE_GLYPH) }
+            GlyphButton(if (state.isPlaying) "Pause" else "Play", actions.onToggle, Modifier.size(Spacing.controlHeight)) { PlayPauseIcon(state.isPlaying, colors.text, size = PAUSE_GLYPH) }
         }
     }
 }
 
 private val RULE = 2.dp
-private val PAUSE_TARGET = 56.dp
 private val PAUSE_GLYPH = 28.dp

@@ -1,6 +1,5 @@
 package com.example.quran.feature.surahlist.search.results
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -126,15 +125,10 @@ private fun Note(text: String, modifier: Modifier = Modifier) {
 /** One found ayah: its number (and its translation's name where several are searched), then the translation with the typed words marked. */
 @Composable
 private fun SearchHitRow(hit: TranslationHit, namesSource: Boolean, onClick: () -> Unit) {
-    val colors = QuranTheme.colors
     val typography = QuranTheme.typography
-    Column(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = Spacing.pageSide, vertical = Spacing.m),
-        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-    ) {
-        val place = "${hit.ref.surah}:${hit.ref.ayah}"
-        // The translation is named by its own short name: the language shows in the text itself, and the translator's full name stands in the credits.
-        QuranText(if (namesSource) "$place · ${hit.source.name}" else place, typography.caption, color = colors.ornamentText)
+    val place = "${hit.ref.surah}:${hit.ref.ayah}"
+    val reference = if (namesSource) "$place · ${hit.source.name}" else place
+    SearchResultRow(reference, onClick) {
         MatchedText(hit.text, hit.ranges, typography.translation.copy(textDirection = TextDirection.Content))
     }
 }

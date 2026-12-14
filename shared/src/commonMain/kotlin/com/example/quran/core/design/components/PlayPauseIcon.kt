@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
@@ -22,7 +22,7 @@ import com.example.quran.core.design.motion.motionSpec
  * motion is asked for, see [motionSpec]). Every play and pause button of the app uses this, so they all change alike.
  */
 @Composable
-fun PlayPauseIcon(isPlaying: Boolean, tint: Color, modifier: Modifier = Modifier, size: Dp = 20.dp) {
+fun PlayPauseIcon(isPlaying: Boolean, tint: Color, modifier: Modifier = Modifier, size: Dp = IconSize.regular) {
     val fade = motionSpec<Float>(Motion.QUICK_MILLIS)
     AnimatedContent(
         targetState = isPlaying,

@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.cards.paper
 import com.example.quran.core.design.layout.Spacing
 
@@ -32,12 +31,9 @@ fun PillButton(
     content: @Composable RowScope.() -> Unit,
 ) {
     Row(
-        modifier.heightIn(min = TARGET_HEIGHT).paper(CircleShape).clickable(onClickLabel = onClickLabel, role = Role.Button, onClick = onClick).padding(contentPadding),
+        modifier.heightIn(min = Spacing.touchTarget).paper(CircleShape).clickable(onClickLabel = onClickLabel, role = Role.Button, onClick = onClick).padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(gap),
         content = content,
     )
 }
-
-// The smallest height of a thing to touch.
-private val TARGET_HEIGHT = 48.dp

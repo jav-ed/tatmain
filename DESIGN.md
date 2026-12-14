@@ -30,11 +30,18 @@ Every screen meets the `mobile-app-quality` skill, with [our own rules on top](P
 - **Clear navigation** (2026-10-12): the home, the all-features menu and Settings keep their distinct roles ([Navigation](Project_Manag/Docs/Design/Navigation/linker_Navigation.md)).
 - **Open decision, the Islamic touch** (ornament, patterns, geometry): wanted for the high-end look; whether it is fixed, a setting or a theme of its own is not decided yet, so nothing makes it fixed without the owner's word.
 
+## Reuse and theme changes
+
+Start with the [shared components](shared/src/commonMain/kotlin/com/example/quran/core/design/components) and use the smallest set of values that expresses the design. Change a base color once in its palette. Screens read roles from the active theme, including the ink on a button and the quieter line under a title. Keep contrast calculations with the palette.
+
+Before adding a number, check whether a shared size, shape or text style already serves that purpose. Before copying a layout, check whether the interaction belongs in one component. Keep a measurement local when only one drawing or format needs it. Comments at the point of use should explain the relationship or exception. The [source audit](Project_Manag/Docs/Architecture/design_System.md#checking-feature-code) helps find repeated decisions.
+
 ## Where things live
 
 - [Colors](shared/src/commonMain/kotlin/com/example/quran/core/design/theme/ThemePalette.kt): the palettes, with [`QuranColors.kt`](shared/src/commonMain/kotlin/com/example/quran/core/design/theme/QuranColors.kt) and [`AppTheme.kt`](shared/src/commonMain/kotlin/com/example/quran/core/design/theme/AppTheme.kt). A screen never picks its own color.
 - [Typography](shared/src/commonMain/kotlin/com/example/quran/core/design/typography/QuranTypography.kt) and the files beside it. Arabic leads; the faces for Latin text and why: [The two voices](Project_Manag/Docs/Architecture/design_System.md#the-two-voices-for-latin-text).
 - [Spacing](shared/src/commonMain/kotlin/com/example/quran/core/design/layout/Spacing.kt) owns the spacing scale, page widths, control heights and touch targets. [ControlStyle](shared/src/commonMain/kotlin/com/example/quran/core/design/layout/ControlStyle.kt) owns shared shapes and emphasis strokes. Give a repeated value one name when it serves the same purpose. If layout, interaction or accessibility behavior repeats, share a component. Keep the values in code so the catalogue and screens read the same source.
+- [Icon sizes](shared/src/commonMain/kotlin/com/example/quran/core/design/icons/IconSize.kt) set the size of the visible mark independently of its tap target.
 - [Components](shared/src/commonMain/kotlin/com/example/quran/core/design/components): reuse before building. Tatmain owns the appearance. For a new interaction, [evaluate Compose Unstyled first](Project_Manag/Docs/Decisions/ui_Helpers.md#choosing-an-interactive-control). Change a working control only for a clear benefit. [Icons](shared/src/commonMain/kotlin/com/example/quran/core/design/icons/LucideIcons.kt) are generated from [`icons_Used.txt`](Code/Development/Icons/icons_Used.txt).
 - [Motion](shared/src/commonMain/kotlin/com/example/quran/core/design/motion/Motion.kt): the budget and the helpers. Inventory and plan: [Animations](Project_Manag/Docs/Design/Polish/Animations/linker_Animations.md).
 - [Design system](Project_Manag/Docs/Architecture/design_System.md): how the pieces fit, the marks we draw, contrast as a test, the rules that came from real screens and the one list of the rules of the design pass.

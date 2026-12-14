@@ -12,8 +12,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.PlayPauseIcon
+import com.example.quran.core.design.layout.Spacing
 
-private val SIDE = 44.dp
 // Thick enough to be seen at arm's length: at 5 % of the surah the gold is still a dot with a round end, and the full circle under it (the rule tone of the ink) says where it will go.
 private val RING = 3.dp
 private val GAP = 4.5.dp
@@ -25,7 +25,7 @@ private val GAP = 4.5.dp
 @Composable
 internal fun RingPlayButton(playing: Boolean, progress: () -> Float, palette: BarPalette) {
     Box(
-        Modifier.size(SIDE).drawBehind {
+        Modifier.size(Spacing.compactTarget).drawBehind {
             val width = RING.toPx()
             val corner = Offset(width / 2, width / 2)
             val circle = Size(size.width - width, size.height - width)

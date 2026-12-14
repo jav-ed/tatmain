@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -15,8 +14,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.scene.window.SceneBand
@@ -33,7 +34,7 @@ import com.example.quran.feature.prayer.call.CallPageWords.SoundDoorWords
 @Composable
 fun NextPrayerCard(outlook: PrayerOutlook.Ready, use24Hours: Boolean, window: SceneView, door: SoundDoorWords?, onOpenDoor: () -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        SceneBand(window, sides = 0.dp, top = 0.dp, land = LAND, modifier = Modifier.clip(RoundedCornerShape(CARD_RADIUS)), intoPaper = false) { ink ->
+        SceneBand(window, sides = 0.dp, top = 0.dp, land = LAND, modifier = Modifier.clip(ControlStyle.featureCard), intoPaper = false) { ink ->
             Column(Modifier.fillMaxWidth().padding(start = Spacing.xl, top = Spacing.xl, end = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 if (outlook.next != null) QuranText("Next prayer", QuranTheme.typography.label, color = ink.inkQuiet)
                 NextPrayerFace(outlook, use24Hours, HeroLook(name = ink.ink, time = ink.ink, quiet = ink.inkQuiet, tight = true))
@@ -54,11 +55,11 @@ private fun DoorRow(door: SoundDoorWords, onOpen: () -> Unit) {
     val large = isLargeText()
     val action: @Composable () -> Unit = { QuranText(door.action, typography.label, color = colors.accent) }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = DOOR_HEIGHT).clickable(role = Role.Button, onClick = onOpen),
+        Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight).clickable(role = Role.Button, onClick = onOpen),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
-        LucideIcon(LucideIcons.Volume2, colors.text, size = 20.dp)
+        LucideIcon(LucideIcons.Volume2, colors.text, size = IconSize.regular)
         // A state that wraps (the phone's permission is the long one) makes the row taller, and the words then keep their room from the line above.
         Column(Modifier.weight(1f).padding(vertical = Spacing.s)) {
             QuranText(door.title, typography.body)
@@ -76,7 +77,5 @@ private fun DoorRow(door: SoundDoorWords, onOpen: () -> Unit) {
 }
 
 // The same radius as the other cards of the app.
-private val CARD_RADIUS = 20.dp
-private val DOOR_HEIGHT = 56.dp
 // The room the land of the window shows in, under the day line.
 private val LAND = 56.dp

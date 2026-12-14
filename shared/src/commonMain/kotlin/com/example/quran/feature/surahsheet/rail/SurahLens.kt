@@ -32,10 +32,12 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.controls.seek.lens.ScrubState
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.text.rememberNumberTexts
 import com.example.quran.core.design.layout.AtMostTextScale
+import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
@@ -91,8 +93,8 @@ private fun LensCard(metadata: QuranMetadata, number: Int) {
             Modifier.fillMaxWidth()
                 .shadow(LIFT, shape, ambientColor = SHADOW, spotColor = SHADOW)
                 .background(colors.lens, shape)
-                .border(1.dp, colors.onLens.copy(alpha = if (colors.isDark) NIGHT_RIM else RIM), shape)
-                .padding(top = 8.dp, bottom = 6.dp)
+                .border(HAIRLINE, colors.onLens.copy(alpha = if (colors.isDark) NIGHT_RIM else RIM), shape)
+                .padding(top = Spacing.s, bottom = 6.dp)
                 .testTag(SURAH_LENS_TAG)
                 .clearAndSetSemantics {},
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -104,7 +106,7 @@ private fun LensCard(metadata: QuranMetadata, number: Int) {
             }
             QuranText(surah.transliteratedName, typography.title.copy(fontSize = 24.sp, lineHeight = 30.sp), color = colors.lensGold)
             QuranText("Revealed in ${surah.revelationPlace.placeName} · ${surah.ayahCount} ayat", typography.caption, color = colors.onLens)
-            Neighbours(metadata, number, Modifier.fillMaxWidth().padding(top = 8.dp).height(STRIP))
+            Neighbours(metadata, number, Modifier.fillMaxWidth().padding(top = Spacing.s).height(STRIP))
         }
     }
 }
@@ -113,7 +115,7 @@ private fun LensCard(metadata: QuranMetadata, number: Int) {
 @Composable
 private fun Neighbours(metadata: QuranMetadata, number: Int, modifier: Modifier) {
     val colors = QuranTheme.colors
-    val style = QuranTheme.typography.caption.copy(fontSize = 11.sp, lineHeight = 14.sp, fontFeatureSettings = "lnum, tnum")
+    val style = QuranTheme.typography.smallCaption.copy(fontFeatureSettings = "lnum, tnum")
     val labels = rememberNumberTexts(style, 1, metadata.surahs.size)
     Canvas(modifier) {
         val side = STRIP_SIDE.toPx()

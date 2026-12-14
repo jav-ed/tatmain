@@ -12,9 +12,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.PillButton
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -61,7 +61,7 @@ fun BoxScope.BackToPlaying(side: PlayingSide?, label: String, onClick: () -> Uni
 private fun Pill(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier) {
     val colors = QuranTheme.colors
     PillButton(onClick, modifier) {
-        LucideIcon(icon, colors.accent, size = 18.dp)
+        LucideIcon(icon, colors.accent, size = IconSize.inline)
         QuranText(label, QuranTheme.typography.body, color = colors.text)
     }
 }

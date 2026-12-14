@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -137,7 +138,7 @@ private fun FootRow(label: String, detail: String?, ink: Color, arrow: Boolean, 
                 QuranText(detail, typography.caption, color = quiet)
             }
         }
-        if (arrow) LucideIcon(LucideIcons.ArrowRight, ink, size = 24.dp)
+        if (arrow) LucideIcon(LucideIcons.ArrowRight, ink, size = IconSize.large)
     }
 }
 

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -20,6 +19,7 @@ import com.example.quran.core.design.components.cards.paper
 import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
@@ -39,14 +39,13 @@ internal fun DuaCard(jumped: Boolean, modifier: Modifier = Modifier, heard: Bool
     val colors = QuranTheme.colors
     val edge by animateColorAsState(if (jumped) colors.ornament else if (heard) colors.accent else colors.divider, motionSpec(Motion.QUICK_MILLIS))
     Column(
-        modifier.fillMaxWidth().paper(CARD_SHAPE, edge, if (jumped) JUMPED_EDGE else if (heard) HEARD_EDGE else HAIRLINE).padding(Spacing.l),
+        modifier.fillMaxWidth().paper(ControlStyle.card, edge, if (jumped) JUMPED_EDGE else if (heard) HEARD_EDGE else HAIRLINE).padding(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.l),
         content = content,
     )
 }
 
 /** The card shape of the page of a dua, the one of its passages and of the card of the next dua. */
-internal val CARD_SHAPE = RoundedCornerShape(16.dp)
 
 private val JUMPED_EDGE = 2.dp
 private val HEARD_EDGE = 1.5.dp
