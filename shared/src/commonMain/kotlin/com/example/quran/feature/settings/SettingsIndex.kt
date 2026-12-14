@@ -3,6 +3,7 @@ package com.example.quran.feature.settings
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.settings.AppIcon
 import com.example.quran.core.settings.ReadingSettings
 
 internal enum class RowKind { Home, Link, Play, AllReading }
@@ -17,6 +18,7 @@ internal class SettingsItem(
     val keywords: String = "",
     val topic: SettingsTopic? = null,
     val kind: RowKind = RowKind.Link,
+    val appIcon: AppIcon? = null,
 ) {
     init {
         require((kind == RowKind.Play) == (open == null)) { "Only the playback switch has no destination, got $title ($kind)" }
@@ -39,6 +41,8 @@ internal fun settingsIndex(
     calendar: String,
     call: String?,
     links: SettingsLinks,
+    appIcon: AppIcon?,
+    onOpenIcon: () -> Unit,
 ): List<SettingsGroup> {
     fun topic(topic: SettingsTopic, icon: ImageVector, words: String) =
         SettingsItem(topic.title, topic.summary(settings, translations), icon, { links.openTopic(topic) }, words, topic)
@@ -61,8 +65,11 @@ internal fun settingsIndex(
             topic(SettingsTopic.ReadingAids, LucideIcons.BookOpenText, "keep screen on focus auto scroll speed"),
             SettingsItem("All reading settings", "", null, links.openAllReading, "how you read", kind = RowKind.AllReading),
         )),
-        SettingsGroup("Appearance", listOf(
+        SettingsGroup("Appearance", listOfNotNull(
             topic(SettingsTopic.Theme, LucideIcons.Palette, "appearance light dark colours colors night"),
+            appIcon?.let {
+                SettingsItem("App icon", it.label, null, onOpenIcon, "appearance launcher logo water drop classic green star", appIcon = it)
+            },
             topic(SettingsTopic.Background, LucideIcons.Image, "appearance reader paper texture"),
             topic(SettingsTopic.TextSize, LucideIcons.ALargeSmall, "appearance font size arabic translation"),
             topic(SettingsTopic.Fonts, LucideIcons.Type, "appearance typeface script arabic translation"),

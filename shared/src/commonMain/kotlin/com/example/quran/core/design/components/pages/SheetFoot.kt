@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -44,8 +45,8 @@ import com.example.quran.core.design.theme.quietOpacity
 sealed interface FootAction {
     val label: String
 
-    /** Ready to be tapped. [detail] is a small fact beside the word, a size. */
-    data class Ready(override val label: String, val onClick: () -> Unit, val detail: String? = null) : FootAction
+    /** Ready to be tapped. [detail] is a small fact beside the word. Use a close icon when the action only dismisses the sheet. */
+    data class Ready(override val label: String, val onClick: () -> Unit, val detail: String? = null, val icon: ImageVector = LucideIcons.ArrowRight) : FootAction
 
     /** It cannot be done now, and [reason] says why, where the fact stood. */
     data class Blocked(override val label: String, val reason: String) : FootAction
@@ -56,14 +57,14 @@ sealed interface FootAction {
 
 /**
  * The one action of a sheet as its foot (the buttons pick of 2026-12-11): a ground of softened ink from edge to edge, running under the navigation bar, with the word in the title voice and a
- * small fact and an arrow at its end. The action of a sheet is always in the same place, under the thumb, and it is the only filled button of the sheet.
+ * small fact and an icon at its end. The action of a sheet is always in the same place, under the thumb, and it is the only filled button of the sheet.
  */
 @Composable
 fun SheetFoot(action: FootAction) {
     val colors = QuranTheme.colors
     when (action) {
         is FootAction.Ready -> FootRow(
-            action.label, action.detail, colors.onFoot, arrow = true,
+            action.label, action.detail, colors.onFoot, icon = action.icon,
             Modifier.background(colors.foot).clickable(
                 interactionSource = null,
                 indication = remember(colors.onFoot) { QuranIndication(colors.onFoot) },
@@ -73,7 +74,7 @@ fun SheetFoot(action: FootAction) {
         )
         // Said as a button that is off, so a screen reader and a switch user know the action is there and waiting.
         is FootAction.Blocked -> FootRow(
-            action.label, action.reason, colors.onHighlightSecondary, arrow = false,
+            action.label, action.reason, colors.onHighlightSecondary, icon = null,
             Modifier.background(colors.highlight).semantics(mergeDescendants = true) {
                 role = Role.Button
                 disabled()
@@ -92,8 +93,8 @@ private fun WorkingFoot(action: FootAction.Working) {
     Box(Modifier.background(colors.highlight).semantics(mergeDescendants = true) {
         progressBarRangeInfo = ProgressBarRangeInfo(action.progress.coerceIn(0f, 1f), 0f..1f)
     }) {
-        FootRow(action.label, action.detail, colors.text, arrow = false, Modifier.drawWithContent { clipToSide(filled, rest = true, ground = null) })
-        FootRow(action.label, action.detail, colors.onFoot, arrow = false, Modifier.clearAndSetSemantics {}.drawWithContent { clipToSide(filled, rest = false, ground = fill) })
+        FootRow(action.label, action.detail, colors.text, icon = null, Modifier.drawWithContent { clipToSide(filled, rest = true, ground = null) })
+        FootRow(action.label, action.detail, colors.onFoot, icon = null, Modifier.clearAndSetSemantics {}.drawWithContent { clipToSide(filled, rest = false, ground = fill) })
     }
 }
 
@@ -114,7 +115,7 @@ private fun ContentDrawScope.clipToSide(filled: Float, rest: Boolean, ground: Co
 }
 
 @Composable
-private fun FootRow(label: String, detail: String?, ink: Color, arrow: Boolean, ground: Modifier) {
+private fun FootRow(label: String, detail: String?, ink: Color, icon: ImageVector?, ground: Modifier) {
     val typography = QuranTheme.typography
     Row(
         ground.fillMaxWidth().navigationBarsPadding().heightIn(min = FOOT_HEIGHT).padding(horizontal = Spacing.pageSide, vertical = Spacing.m),
@@ -138,7 +139,7 @@ private fun FootRow(label: String, detail: String?, ink: Color, arrow: Boolean, 
                 QuranText(detail, typography.caption, color = quiet)
             }
         }
-        if (arrow) LucideIcon(LucideIcons.ArrowRight, ink, size = IconSize.large)
+        if (icon != null) LucideIcon(icon, ink, size = IconSize.large)
     }
 }
 

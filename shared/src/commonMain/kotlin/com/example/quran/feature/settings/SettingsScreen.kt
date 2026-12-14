@@ -23,11 +23,14 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.settings.AppIcons
 import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.feature.settings.icon.AppIconHost
 
 /** One directory for browsing and searching. Each result keeps the same target, summary and control as its original row. */
 @Composable
 fun SettingsScreen(
+    appIcons: AppIcons?,
     settings: ReadingSettings,
     translations: List<TranslationChoice>,
     /** What the calendar row says of the reader's choices ("Hijri first · Umm al-Qura"), made where the features are wired together, as features do not import each other. */
@@ -48,45 +51,47 @@ fun SettingsScreen(
     var query by rememberSaveable { mutableStateOf("") }
     val focus = LocalFocusManager.current
     val homeState = rememberSaveableStateHolder()
-    val groups = settingsIndex(settings, translations, homeSummary, prayerSummary, calendarSummary, callSummary, links)
     val terms = query.trim().lowercase().split(WHITESPACE).filter { it.isNotEmpty() }
 
-    PageScaffold(title = "Settings", onBack = onBack, decoration = { SettingsPaper() }) {
-        SearchField(query, { query = it }, hint = "Search settings", shortHint = "Search")
-        var count = 0
-        groups.forEach { group ->
-            // A whole section name is useful, but a search for prayer should not also return Calendar.
-            val matches = if (group.title?.equals(query.trim(), ignoreCase = true) == true) group.rows else group.rows.filter { it.matches(terms) }
-            if (matches.isEmpty()) return@forEach
-            count += matches.size
-            key(group.title) {
-                Column(Modifier.fillMaxWidth()) {
-                    group.title?.let { PageSectionHead(it, Modifier.padding(bottom = Spacing.xs)) }
-                    matches.forEach { row ->
-                        key(row.title) {
-                            val open = {
-                                focus.clearFocus()
-                                checkNotNull(row.open) { "Missing destination for " + row.title }.invoke()
-                            }
-                            when (row.kind) {
-                                RowKind.Home -> homeState.SaveableStateProvider("home") {
-                                    HomeSceneRow(row.title, row.summary, open, homePreview)
+    AppIconHost(appIcons) { icon, onOpenIcon ->
+        val groups = settingsIndex(settings, translations, homeSummary, prayerSummary, calendarSummary, callSummary, links, icon, onOpenIcon)
+        PageScaffold(title = "Settings", onBack = onBack, decoration = { SettingsPaper() }) {
+            SearchField(query, { query = it }, hint = "Search settings", shortHint = "Search")
+            var count = 0
+            groups.forEach { group ->
+                // A whole section name is useful, but a search for prayer should not also return Calendar.
+                val matches = if (group.title?.equals(query.trim(), ignoreCase = true) == true) group.rows else group.rows.filter { it.matches(terms) }
+                if (matches.isEmpty()) return@forEach
+                count += matches.size
+                key(group.title) {
+                    Column(Modifier.fillMaxWidth()) {
+                        group.title?.let { PageSectionHead(it, Modifier.padding(bottom = Spacing.xs)) }
+                        matches.forEach { row ->
+                            key(row.title) {
+                                val open = {
+                                    focus.clearFocus()
+                                    checkNotNull(row.open) { "Missing destination for " + row.title }.invoke()
                                 }
-                                RowKind.Play -> SwitchRow(
-                                    row.title, settings.playOnSurahRows, { enabled -> onChange { it.copy(playOnSurahRows = enabled) } },
-                                    description = row.summary,
-                                )
-                                RowKind.AllReading -> TextButton(row.title, open, Modifier.heightIn(min = Spacing.touchTarget), atStart = true)
-                                RowKind.Link -> SettingsLinkRow(row, open, reciterPreview)
+                                when (row.kind) {
+                                    RowKind.Home -> homeState.SaveableStateProvider("home") {
+                                        HomeSceneRow(row.title, row.summary, open, homePreview)
+                                    }
+                                    RowKind.Play -> SwitchRow(
+                                        row.title, settings.playOnSurahRows, { enabled -> onChange { it.copy(playOnSurahRows = enabled) } },
+                                        description = row.summary,
+                                    )
+                                    RowKind.AllReading -> TextButton(row.title, open, Modifier.heightIn(min = Spacing.touchTarget), atStart = true)
+                                    RowKind.Link -> SettingsLinkRow(row, open, reciterPreview)
+                                }
                             }
                         }
                     }
                 }
             }
-        }
-        if (count == 0) {
-            QuranText("No matching settings", QuranTheme.typography.entry)
-            TextButton("Show all settings", { query = ""; focus.clearFocus() }, atStart = true)
+            if (count == 0) {
+                QuranText("No matching settings", QuranTheme.typography.entry)
+                TextButton("Show all settings", { query = ""; focus.clearFocus() }, atStart = true)
+            }
         }
     }
 }

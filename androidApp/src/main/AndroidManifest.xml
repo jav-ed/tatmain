@@ -42,12 +42,6 @@
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize"
             android:name=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
             <!-- A link like quran://read/2:34 (or quran://read/2:34-40) opens the reader there, see ReaderLink.kt. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -58,6 +52,38 @@
                 <data android:scheme="quran" android:host="read" />
             </intent-filter>
         </activity>
+
+        <!-- Keep the task rooted in MainActivity. Disabling an alias that owns the open task can close Settings. -->
+        <activity
+            android:name=".launcher.LauncherEntry"
+            android:taskAffinity=""
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:exported="false" />
+        <activity-alias
+            android:name=".launcher.WaterDrop"
+            android:targetActivity=".launcher.LauncherEntry"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".launcher.Classic"
+            android:targetActivity=".launcher.LauncherEntry"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_classic"
+            android:roundIcon="@mipmap/ic_classic_round">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <!-- The alarm of a call to prayer comes here and shows its notice, see CallReceiver. Not exported: only the system's alarm manager reaches it, through the intent the app set. -->
         <receiver

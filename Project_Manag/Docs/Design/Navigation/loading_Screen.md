@@ -2,6 +2,12 @@
 
 *The first thing a reader sees: the screen while the Quran is read, and the way it gives way to the app. The versions drawn, the direction and what to know when building ([Navigation N11](linker_Navigation.md)).*
 
+## The Android launch window
+
+Android draws the launch window before Compose starts. The application defaults to the [water drop](../../Brand/app_Name.md#the-icon). The active launcher alias supplies its own icon, including Classic. Keep the system splash tied to these resources. A separate splash drawable would drift from the launcher. Opening from a link or notification targets the main activity directly.
+
+`Theme.Tatmain` in `androidApp/src/main/res/values` and `values-night` follows the device while preferences load. A light-only window flashes white on a dark launch. Keep the shared fade in `App.kt` opaque underneath. The Compose loading screen that follows has its own lettering. Leave the icon on the system launch screen.
+
 ## Versions drawn
 
 Three versions, light and Night, with the real palettes (the word is Latin letters, because the Quran is not loaded yet and the Arabic is never typed).
@@ -16,7 +22,6 @@ Three versions, light and Night, with the real palettes (the word is Latin lette
 
 ## Gotchas
 
-- **Android draws first.** `Theme.Tatmain` in `androidApp/src/main/res/values` and `values-night` follows the device before Compose can read preferences. A light-only window flashes white on a dark launch. Keep the shared fade in `App.kt` opaque underneath so a transition never exposes the system window.
 - **The splash is dressed from the saved choices.** `AppState.Loading` carries the reader's `ReadingSettings` once they are read, and `App.kt` dresses the splash with them; until then it follows the system.
 - **A coroutine `delay` in a `LaunchedEffect` follows the hand-driven clock of the driver:** the sentence is not in the picture after `wait: 700` and is in it after `wait: 2200`.
 - **A smart cast does not work on a state that is read through `by`:** `state as? AppState.Ready` on the delegated property fails to compile until the value is copied into a local first.

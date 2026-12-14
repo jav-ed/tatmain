@@ -20,9 +20,14 @@ import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.feature.settings.icon.AppIconImage
 
 @Composable
 internal fun SettingsLinkRow(item: SettingsItem, onOpen: () -> Unit, reciter: @Composable () -> Unit) {
+    item.appIcon?.let { icon ->
+        MenuRow(item.title, item.summary, onOpen, mark = { AppIconImage(icon, Modifier.size(IconSize.action)) })
+        return
+    }
     val preview = item.topic?.preview(reciter)
     if (item.topic == null || preview != null) {
         MenuRow(item.title, item.summary, onOpen, icon = item.icon, preview = preview)

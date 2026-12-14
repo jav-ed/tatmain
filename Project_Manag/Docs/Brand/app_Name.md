@@ -10,9 +10,17 @@
 
 ## The icon
 
-The icon is the eight-pointed star of the Mushaf in gold on the deep green of the light theme, a ring with a small dot in the middle. It is the star that numbers the ayat in the reader ([StarBadge](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/StarBadge.kt)), so the icon and the pages look like one thing. **It carries no letters on purpose** (decided by the agent under the owner's delegation, 2026-10-10, reversible): a Quranic word on the home screen can end up in places the owner may not want it (a folder, a long-press menu, a screenshot), while inside the app it stands in the reader's own reading. If the owner wants the Arabic word on the icon, it is set from the imported text in the verified font, unchanged, and the ending stays.
+**Water drop is the default app icon.** A single cream line on black surrounds a dot. The owner chose it on 2026-12-04. The Quran comes to the heart the way water comes to dead earth. We keep the mark free of lettering so the Arabic name stays in the app, where it is shown with care. Tatmain_Web records the design in `Project_Manag/Docs/Decisions/the_Mark.md`.
 
-`Code/Development/Brand/make_icons.py` draws it and writes every file from one description, so nothing is edited by hand: the Android adaptive icon (a vector foreground, the green as a colour, and a one-colour version for the themed icons of Android 13), the pictures for Android 7 (which has no adaptive icons), the iOS app icon (1024 pixels, no transparency, as Xcode wants) and the desktop window icon. `make_icons.py --check` fails when a file on disk is not what the script writes. Run it after changing a colour or the shape, then build.
+[make_icons.py](../../../Code/Development/Brand/make_icons.py) writes both designs, using [the original star geometry](../../../Code/Development/Brand/classic_star.py) for Classic. It writes the Android adaptive, round, monochrome and older launcher files, the iOS app icon and the desktop window icon. Keep its geometry aligned with Tatmain_Web `src/Utils/Brand/drop_Geometry.ts`. Android takes its [launch icon](../Design/Navigation/loading_Screen.md#the-android-launch-window) from the launcher resources.
+
+**Classic** is the original gold star on green. Choose it under **Settings → Appearance → App icon**. The Home menu button keeps its water drop in either case. The [artwork rule](../../../Code/Development/Brand/README.md) keeps old versions out of the app. See [launcher behavior](../Investigation/Ui_Assets/app_Icon_Choice.md) before changing any entry point.
+
+### Checking the icon before a build
+
+Run `uv run Code/Development/Brand/make_icons.py --check` from the current checkout. To regenerate the platform files after a design change, run the same command without `--check`.
+
+For an isolated build, run `uv run Code/Development/Brand/make_icons.py --check PATH_TO_BUILD_TREE` **from the current checkout** before packaging. A clean Git snapshot can contain an older generator and matching artwork. Its own check would pass while the launch screen still showed the previous logo. Include the current generator and its outputs together, then check again.
 
 ## What was not renamed, and why
 

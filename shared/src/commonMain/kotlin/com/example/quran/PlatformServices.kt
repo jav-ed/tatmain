@@ -61,6 +61,7 @@ class PlatformServices(
     /** Whether rows of ours the owner has not checked yet are shown (the words and the phrase times of the adhan): a test or debug build shows them, a public build never does. */
     val oursDrafts: com.example.quran.core.dua.ours.Drafts = com.example.quran.core.dua.ours.Drafts.Refused,
     val secondPlayer: com.example.quran.core.audio.SecondPlayer? = null,
+    val appIcons: com.example.quran.core.settings.AppIcons? = null,
     val quranTextStore: com.example.quran.core.download.install.DownloadStore? = null,
 )
 

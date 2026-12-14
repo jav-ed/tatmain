@@ -9,6 +9,7 @@ import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.example.quran.QuranApplication
 import com.example.quran.R
+import com.example.quran.launcher.openTatmain
 
 /**
  * Puts the process's player behind a media session. Android then shows the media notification with play or pause, previous
@@ -27,7 +28,7 @@ class PlaybackService : MediaSessionService() {
         val app = application as QuranApplication
         val player = app.exoPlayer
         // A tap on the notification brings the app back as the launcher does: the task that is there, not a second one.
-        val launch = checkNotNull(packageManager.getLaunchIntentForPackage(packageName)) { "The app has no launcher activity" }
+        val launch = openTatmain(this)
         val openApp = PendingIntent.getActivity(this, 0, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val mediaSession = MediaSession.Builder(this, SessionPlayer(player, app.player)).setSessionActivity(openApp).build()
         session = mediaSession

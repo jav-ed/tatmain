@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Code/Development/Brand/make_icons.py, do not edit by hand. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF000000" android:fillType="evenOdd" android:pathData="M54.00,26.00 L61.93,34.86 L73.80,34.20 L73.14,46.07 L82.00,54.00 L73.14,61.93 L73.80,73.80 L61.93,73.14 L54.00,82.00 L46.07,73.14 L34.20,73.80 L34.86,61.93 L26.00,54.00 L34.86,46.07 L34.20,34.20 L46.07,34.86 Z M54.00,37.76 L58.60,42.90 L65.48,42.52 L65.10,49.40 L70.24,54.00 L65.10,58.60 L65.48,65.48 L58.60,65.10 L54.00,70.24 L49.40,65.10 L42.52,65.48 L42.90,58.60 L37.76,54.00 L42.90,49.40 L42.52,42.52 L49.40,42.90 Z" />
+    <path android:fillColor="#FF000000" android:pathData="M49.24,54.00 a4.76,4.76 0 1,0 9.52,0 a4.76,4.76 0 1,0 -9.52,0 Z" />
+</vector>

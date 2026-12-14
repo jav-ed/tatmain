@@ -107,6 +107,7 @@ open class FlowTest {
         duasFile: String? = null,
         // The second player of a dua heard beside the recitation: a test that listens to a dua hands in one made of two fake engines; the others have none and the page offers no Listen.
         secondPlayer: SecondPlayer? = null,
+        appIcons: com.example.quran.core.settings.AppIcons? = null,
         flow: SkikoComposeUiTest.() -> Unit,
     ) {
         val owner = object : ViewModelStoreOwner {
@@ -114,6 +115,7 @@ open class FlowTest {
         }
         if (downloads != null && textInstalled) ReadingText.install(downloads.store)
         val platform = PlatformServices(
+            appIcons = appIcons,
             onThemeBrightness = onThemeBrightness,
             systemIsDark = { systemDark },
             shareText = shareText,

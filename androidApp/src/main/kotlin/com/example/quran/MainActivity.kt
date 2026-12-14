@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
         val downloads = (application as QuranApplication).downloads
         // Made once, outside the composition, so the app sees the same object on every recomposition.
         val platform = PlatformServices(
+            appIcons = com.example.quran.launcher.AndroidAppIcons(applicationContext),
             onThemeBrightness = ::matchSystemBarsTo,
             systemReducesMotion = { rememberSystemReducesMotion() },
             blursBackdrop = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,

@@ -20,6 +20,7 @@
 
 ## Pages
 
+- [App icon choice](app_Icon_Choice.md) covers the optional Classic star, launcher behavior and the effect on playback and shortcuts.
 - [Icons](icons.md): twelve ways to get an icon on screen compared (Material Icons, Material Symbols XML, the `compose-icons` library with Lucide, SVG resources, runtime SVG, XML vectors, Valkyrie, our own script, hand drawing, icon fonts), the choice of icon set with the licence duty, and the GitHub state and open issues of each tool.
 - [SVG handling](svg_Handling.md): what Compose Multiplatform can draw on each platform, the counted shape of all 1,877 Lucide files, what Compose already gives us (`PathParser`, `ImageVector.Builder.addPath`, trim path), what the conversion script has to do, the converters compared, and the risks.
 - [Animation](Animation/linker_Animation.md) covers Compose, Lottie, Rive, Blender, Filament and the two sets of Android measurements.

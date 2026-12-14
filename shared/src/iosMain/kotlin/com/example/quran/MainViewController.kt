@@ -55,7 +55,7 @@ fun MainViewController() = ComposeUIViewController { App(settingsStore, personal
 
 // What the phone brings to the app, made once for the whole process like the things above.
 private val phoneServices by lazy {
-    PlatformServices(systemReducesMotion = ::systemReducesMotion, shareText = ::shareText, keepScreenOn = ::keepScreenOn, today = ::localToday, placeLocator = placeLocator, secondPlayer = secondPlayer)
+    PlatformServices(appIcons = iosAppIcons(), systemReducesMotion = ::systemReducesMotion, shareText = ::shareText, keepScreenOn = ::keepScreenOn, today = ::localToday, placeLocator = placeLocator, secondPlayer = secondPlayer)
 }
 
 // Less motion is asked for by the accessibility setting only; the low power mode does not remove the app's animations (owner, 2026-11-04). Read each time the app composes, not observed:

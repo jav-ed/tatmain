@@ -63,6 +63,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     entry<SettingsPage> {
         with(wiring.value) {
             SettingsScreen(
+                appIcons = platform.appIcons,
                 settings = state.settings,
                 translations = state.translationChoices,
                 calendarSummary = "${calendar.settings.lead.label} first · ${CalendarNames.countLine(calendar.settings)}",
