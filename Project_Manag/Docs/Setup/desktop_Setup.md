@@ -28,7 +28,7 @@ For a single view pass `"route: components"` and the usual setup lines to `offsc
 
 The [desktop prototype](../../../desktopApp/src/comparison/kotlin/com/example/quran/comparison/Comparison.kt) puts the real Tatmain controls and Compose Unstyled around one sample reading goal. Run `./gradlew :desktopApp:compareControls` for the interactive window. A wide window shows both sides together. A narrow one stacks them.
 
-Start with **Matched** to compare behavior. Switch to **Custom** for a new treatment of the slider, tabs, reminder and action. Change the time of day, use the keyboard on the tabs, adjust the duration and save on either side. Both sides share the changes. Reset clears the example. There is no storage, notification or change to a reader's settings.
+Start with **Matched** to compare behavior. Switch to **Custom** for the graduated ruler and segmented choices. Both modes pair the shared filled action and checked switch with their Unstyled counterparts. Change the time of day, use the keyboard on the tabs, adjust the duration and save on either side. Both sides share the changes. Reset clears the example. There is no storage, notification or change to a reader's settings.
 
 For the [offscreen comparison](../../../desktopApp/src/comparison/kotlin/com/example/quran/comparison/Render.kt) run the following command. It writes the renders to `Scratch/Screenshots/Compose_Unstyled/` and checks contrast, interaction and keyboard behavior. The [control library review](../Investigation/Ui_Assets/control_Libraries.md) explains what the comparison can establish.
 
@@ -38,7 +38,7 @@ uv run .agents/skills/app-skills/Code/Build/bounded_gradle.py :desktopApp:render
 
 ### Compare text sizes
 
-Run `./gradlew :desktopApp:compareControls --args=sizes` to try the [text-size comparison](../../../desktopApp/src/comparison/kotlin/com/example/quran/comparison/SizeExample.kt). It puts the app's size controls and line spacing choices together on the left. On the right, the same theme and ring buttons work with an Unstyled ruler and spacing tabs. Both sides share the same temporary settings. Use Reset to restore the defaults.
+Run `./gradlew :desktopApp:compareControls --args=sizes` to try the [text-size comparison](../../../desktopApp/src/comparison/kotlin/com/example/quran/comparison/SizeExample.kt). The left side preserves the old steppers and spacing drawings in the comparison source set. The right side uses the app’s actual size rulers and spacing cards. Both sides share the same temporary settings. Use Reset to restore the defaults.
 
 The preview uses the normal local reading installer and `QuranRepository`. Both sides show the same verified first ayah and its translation through the app's `TextPreview`. This needs the local [asset sources](../Architecture/asset_Import.md). Missing inputs stop the comparison. The reading goal example runs independently.
 

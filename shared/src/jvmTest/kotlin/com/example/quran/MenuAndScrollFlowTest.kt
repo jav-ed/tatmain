@@ -86,7 +86,7 @@ class MenuAndScrollFlowTest : FlowTest() {
             onNodeWithText("Text size").performClick()
             assertShown("Arabic size")
 
-            onAllNodes(androidx.compose.ui.test.hasContentDescription("Larger"))[0].performClick()
+            onNodeWithContentDescription("Increase Arabic size").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.arabicSize == 34f }
         }

@@ -20,6 +20,7 @@ import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.Stepper
 import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
@@ -89,7 +90,7 @@ internal fun ColumnScope.GoalSetup(
     if (position != null) {
         Column {
             SectionLabel("Where to start")
-            UnderlineTabs(listOf("From the beginning", "From where I am"), selected = if (fromHere) 1 else 0, onSelect = { fromHere = it == 1 })
+            SegmentedTabs(listOf("From the beginning", "From where I am"), modifier = Modifier.padding(top = Spacing.s), selected = if (fromHere) 1 else 0, onSelect = { fromHere = it == 1 })
         }
         if (fromHere) QuranText("${metadata.surah(position.surah).transliteratedName} · ayah ${position.ayah}", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
     }

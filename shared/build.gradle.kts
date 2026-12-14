@@ -151,6 +151,8 @@ kotlin {
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
             implementation(libs.compose.components.resources)
+            implementation(libs.unstyled.slider)
+            implementation(libs.unstyled.tabs)
             implementation(libs.androidx.datastore.preferences.core)
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.viewmodel.navigation3)

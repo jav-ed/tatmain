@@ -1,59 +1,114 @@
 package com.example.quran.feature.settings.reading.controls.typography
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.StepperRow
+import com.example.quran.core.design.components.controls.RingButton
+import com.example.quran.core.design.components.controls.seek.bar.ValueRuler
+import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.InterfaceLayoutDirection
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.design.theme.TypographyPreview
+import com.example.quran.core.design.typography.resized
+import com.example.quran.core.design.typography.translationFace
+import com.example.quran.feature.settings.reading.TextPreview
+import com.example.quran.feature.settings.reading.TextSample
+import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.MAX_ARABIC_SIZE
 import com.example.quran.core.settings.MAX_TRANSLATION_SIZE
 import com.example.quran.core.settings.MIN_ARABIC_SIZE
 import com.example.quran.core.settings.MIN_TRANSLATION_SIZE
 import com.example.quran.core.settings.ReadingSettings
-import com.example.quran.core.model.TranslationChoice
+import kotlin.math.roundToInt
 
-/** The sizes of the Arabic and of the translation, as two rows with a hairline between them. The preview above them shows the result. Additional sources can choose sizes below these shared controls. */
 @Composable
-fun TextSizeControls(settings: ReadingSettings, onChange: ((ReadingSettings) -> ReadingSettings) -> Unit, translations: List<TranslationChoice>) {
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        Column {
-            SizeRow(
-                title = "Arabic size",
-                size = settings.arabicSize,
-                range = MIN_ARABIC_SIZE..MAX_ARABIC_SIZE,
-                onDecrease = { onChange { it.copy(arabicSize = (it.arabicSize - SIZE_STEP).coerceAtLeast(MIN_ARABIC_SIZE)) } },
-                onIncrease = { onChange { it.copy(arabicSize = (it.arabicSize + SIZE_STEP).coerceAtMost(MAX_ARABIC_SIZE)) } },
-            )
-            HairlineDivider()
-            SizeRow(
-                title = "Translation size",
-                size = settings.translationSize,
-                range = MIN_TRANSLATION_SIZE..MAX_TRANSLATION_SIZE,
-                onDecrease = { onChange { it.copy(translationSize = (it.translationSize - SIZE_STEP).coerceAtLeast(MIN_TRANSLATION_SIZE)) } },
-                onIncrease = { onChange { it.copy(translationSize = (it.translationSize + SIZE_STEP).coerceAtMost(MAX_TRANSLATION_SIZE)) } },
-            )
+fun TextSizeControls(
+    settings: ReadingSettings,
+    onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
+    translations: List<TranslationChoice>,
+    sample: TextSample? = null,
+) {
+    // A drag previews locally. Only the settled size changes the typography of the entire app.
+    val arabic = remember(settings.arabicSize) { mutableStateOf<Float?>(null) }
+    val translation = remember(settings.translationSize) { mutableStateOf<Float?>(null) }
+    Column {
+        if (sample != null) {
+            SizePreview(sample, settings, arabic.value, translation.value)
+            Spacer(Modifier.height(Spacing.l))
         }
-        AdditionalSizeControls(settings, translations)
+        SizeRuler("Arabic size", settings.arabicSize, MIN_ARABIC_SIZE..MAX_ARABIC_SIZE, draft = arabic,
+            onStep = { delta -> onChange { it.copy(arabicSize = (it.arabicSize + delta).coerceIn(MIN_ARABIC_SIZE, MAX_ARABIC_SIZE)) } },
+            onSet = { size -> onChange { it.copy(arabicSize = size) } },
+        )
+        HairlineDivider(Modifier.padding(vertical = Spacing.s))
+        SizeRuler("Translation size", settings.translationSize, MIN_TRANSLATION_SIZE..MAX_TRANSLATION_SIZE, draft = translation,
+            onStep = { delta -> onChange { it.copy(translationSize = (it.translationSize + delta).coerceIn(MIN_TRANSLATION_SIZE, MAX_TRANSLATION_SIZE)) } },
+            onSet = { size -> onChange { it.copy(translationSize = size) } },
+        )
+        if (settings.extraTranslationIds.isNotEmpty()) {
+            Spacer(Modifier.height(Spacing.l))
+            AdditionalSizeControls(settings, translations)
+        }
     }
 }
 
 @Composable
-private fun SizeRow(title: String, size: Float, range: ClosedFloatingPointRange<Float>, onDecrease: () -> Unit, onIncrease: () -> Unit) {
-    // One width for both sizes keeps the two pairs of rings aligned whatever the digits.
-    StepperRow(
-        title, size.toInt().toString(), SIZE_VALUE_WIDTH,
-        onDecrease = onDecrease, onIncrease = onIncrease,
-        canDecrease = size > range.start, canIncrease = size < range.endInclusive,
-        modifier = Modifier.heightIn(min = 60.dp),
-        labelStyle = QuranTheme.typography.body.copy(fontWeight = FontWeight.SemiBold),
+private fun SizePreview(sample: TextSample, settings: ReadingSettings, arabic: Float?, translation: Float?) {
+    val type = QuranTheme.typography
+    val current = if (arabic == null && translation == null) settings else settings.copy(
+        arabicSize = arabic ?: settings.arabicSize,
+        translationSize = translation ?: settings.translationSize,
     )
+    val preview = if (current === settings) type else type.resized(
+        current.arabicSize, current.translationSize, translationFace(current.translationId, current.translationFont), current.lineSpacing,
+    )
+    CompositionLocalProvider(LocalLayoutDirection provides InterfaceLayoutDirection) {
+        TypographyPreview(preview) { TextPreview(sample, current) }
+    }
 }
 
-private val SIZE_VALUE_WIDTH = 40.dp
-private const val SIZE_STEP = 2f
+@Composable
+internal fun SizeRuler(
+    label: String,
+    size: Float,
+    range: ClosedFloatingPointRange<Float>,
+    onStep: (Float) -> Unit,
+    onSet: (Float) -> Unit,
+    draft: MutableState<Float?> = remember(label, size) { mutableStateOf<Float?>(null) },
+    labelStyle: TextStyle = QuranTheme.typography.entry,
+    decreaseLabel: String = "Decrease $label",
+    increaseLabel: String = "Increase $label",
+) {
+    // Pinch zoom keeps its fractional size until the reader moves the ruler.
+    val shown = draft.value ?: size
+    val value = shown.roundToInt()
+    val stops = range.start.toInt()..range.endInclusive.toInt()
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        QuranText(label, labelStyle, Modifier.weight(1f))
+        QuranText(value.toString(), QuranTheme.typography.figure)
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        RingButton(LucideIcons.Minus, decreaseLabel, { onStep(-2f) }, enabled = shown > range.start)
+        ValueRuler(
+            value, stops, label, value.toString(),
+            change = { draft.value = it.toFloat() },
+            modifier = Modifier.weight(1f).testTag(label),
+            onChangeFinished = {
+                draft.value?.let { if (it != size) onSet(it) }
+                draft.value = null
+            },
+        )
+        RingButton(LucideIcons.Plus, increaseLabel, { onStep(2f) }, enabled = shown < range.endInclusive)
+    }
+}

@@ -19,6 +19,7 @@ import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.withChosenTranslation
 import com.example.quran.feature.settings.SettingsTopic
 import com.example.quran.feature.settings.reading.MoreTranslations
+import com.example.quran.feature.settings.reading.TextSample
 import com.example.quran.feature.settings.reading.controls.typography.FontControls
 import com.example.quran.feature.settings.reading.controls.typography.LineSpacingPicker
 import com.example.quran.feature.settings.reading.controls.typography.TextSizeControls
@@ -58,6 +59,7 @@ fun TopicControls(
     /** Opens the downloads for more translations; null where the platform cannot download, and the picker then offers only what the app holds. */
     onGetMoreTranslations: (() -> Unit)? = null,
     alone: Boolean = false,
+    sizeSample: TextSample? = null,
 ) {
     val typography = QuranTheme.typography
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
@@ -70,10 +72,7 @@ fun TopicControls(
                     if (!alone) QuranText("View", typography.label, color = QuranTheme.colors.ornamentText)
                     LayoutPicker(settings.layout, layouts, { layout -> onChange { it.copy(layout = layout) } })
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    QuranText("Line spacing", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
-                    LineSpacingPicker(settings.lineSpacing) { spacing -> onChange { it.copy(lineSpacing = spacing) } }
-                }
+                SpacingSection(settings, onChange)
                 if (settings.layout == ReaderLayout.SideBySide && !wide) {
                     QuranText("Side by side needs a wider screen, so the reader shows it stacked here.", typography.caption, color = QuranTheme.colors.textSecondary)
                 }
@@ -85,7 +84,10 @@ fun TopicControls(
             }
             SettingsTopic.Reciter -> ReciterPicker(settings.reciterId, checkNotNull(onOpenReciters) { "The reciter row needs the way to the reciters, none was given" })
             SettingsTopic.Fonts -> FontControls(settings, onChange)
-            SettingsTopic.TextSize -> TextSizeControls(settings, onChange, translations)
+            SettingsTopic.TextSize -> {
+                TextSizeControls(settings, onChange, translations, sizeSample)
+                if (alone) SpacingSection(settings, onChange)
+            }
             SettingsTopic.Theme -> ThemeControls(settings, onChange, alone)
             SettingsTopic.Background -> BackgroundControls(settings, onChange, alone)
             SettingsTopic.Marks -> MarkControls(settings, onChange)
@@ -112,5 +114,13 @@ private fun BackgroundControls(settings: ReadingSettings, onChange: ((ReadingSet
             }
             TabsSection("Movement", listOf("Moving", "Still"), if (settings.animateBackground) 0 else 1, onSelect = { index -> onChange { it.copy(animateBackground = index == 0) } })
         }
+    }
+}
+
+@Composable
+private fun SpacingSection(settings: ReadingSettings, onChange: ((ReadingSettings) -> ReadingSettings) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        QuranText("Line spacing", QuranTheme.typography.label, color = QuranTheme.colors.ornamentText)
+        LineSpacingPicker(settings.lineSpacing) { spacing -> onChange { it.copy(lineSpacing = spacing) } }
     }
 }

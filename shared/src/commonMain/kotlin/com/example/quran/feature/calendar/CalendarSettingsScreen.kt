@@ -18,7 +18,7 @@ import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.Stepper
-import com.example.quran.core.design.components.controls.selection.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
@@ -41,7 +41,7 @@ fun CalendarSettingsScreen(control: CalendarControl, onBack: () -> Unit, onOpenN
     val today = remember(now) { control.todayAt(now) }
     PageScaffold(title = "Calendar settings", onBack = onBack) {
         PageSection("The calendar that comes first") {
-            UnderlineTabs(DateLead.entries.map { it.label }, selected = settings.lead.ordinal, onSelect = { control.change { s -> s.copy(lead = DateLead.entries[it]) } })
+            SegmentedTabs(DateLead.entries.map { it.label }, selected = settings.lead.ordinal, onSelect = { control.change { s -> s.copy(lead = DateLead.entries[it]) } })
             QuranText("A date is written in this calendar first, with the other one beside it. It decides how the main menu, the prayer times and the month of prayer times read. The calendar page itself always follows the Hijri months.", typography.caption, color = colors.textSecondary)
             // What the choice does, shown on today: the date that leads in the ink of the page, the other one under it.
             val today = settings.dateLines(control.todayAt(now))
@@ -102,7 +102,7 @@ fun CalendarSettingsScreen(control: CalendarControl, onBack: () -> Unit, onOpenN
         }
 
         PageSection("The week begins on") {
-            UnderlineTabs(WeekStart.entries.map { it.label }, selected = settings.weekStart.ordinal, onSelect = { control.change { s -> s.copy(weekStart = WeekStart.entries[it]) } })
+            SegmentedTabs(WeekStart.entries.map { it.label }, selected = settings.weekStart.ordinal, onSelect = { control.change { s -> s.copy(weekStart = WeekStart.entries[it]) } })
         }
         if (onOpenNotices != null) PageSection("Calendar notices") {
             TextButton("Choose days for a notice", onOpenNotices, atStart = true)

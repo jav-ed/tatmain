@@ -71,8 +71,7 @@ fun ReadingAppearanceScreen(
             }
             when (tab) {
                 ReadingTab.Text -> {
-                    if (sample != null) TextPreview(sample, settings)
-                    TopicControls(SettingsTopic.TextSize, settings, translations, onChange)
+                    TopicControls(SettingsTopic.TextSize, settings, translations, onChange, sizeSample = sample)
                     Column {
                         HairlineDivider()
                         FontUse.entries.forEach { use ->

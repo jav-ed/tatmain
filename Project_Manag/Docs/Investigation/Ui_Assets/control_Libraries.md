@@ -1,22 +1,18 @@
 # Control libraries
 
-*2026-12-14. Tatmain's shared components use Compose Foundation. The [desktop comparison](../../Setup/desktop_Setup.md#compare-controls) runs Compose Unstyled alongside the current controls. Consider adoption one interaction at a time.*
+*2026-12-14. Tatmain owns the visual design and the component API. Use Foundation by default. Our two Compose Unstyled modules supply slider and tab-group interaction.*
 
-## What the comparison shows
+## Where we use it
 
-Both sides use the same sample data, Ink palettes, typography and original landscape. The left side uses the app's `UnderlineTabs`, `SeekBar`, `SwitchRow` and `PrimaryButton`. The right side uses [four unstyled primitives](../../../../desktopApp/src/comparison/kotlin/com/example/quran/comparison/TrialControls.kt). With matched styling the two look very similar at rest. The graduation marks, gold thumb, outlined selection, switch tick and filled action in Custom are our design choices. Any of them could be applied to the existing components.
+- [ValueRuler](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/seek/bar/ValueRuler.kt) uses the slider for dragging, keyboard adjustment and accessibility progress. The reading settings own the size limits. A ruler reaches each whole size, while the ring buttons take two-unit steps up to the limits. Pinch zoom keeps its precision until a control changes it. While dragging, only the ruler and its preview need the new size. Apply it to the whole app when the gesture ends. [Measure the drag](../Performance/how_To_Measure.md#dragging-the-text-size-ruler) on an isolated install.
+- [ChoiceTabs](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/selection/SegmentedTabs.kt) uses the tab group for focus, arrow keys and selection. Short settings and the line spacing cards use it. If the names need more room, the group stacks and changes its keyboard direction with it.
+- Keep Foundation for the filled primary action, quiet actions and whole-row switches. The checked knob, ink fill and outline belong to Tatmain. Keep our scrolling navigation tabs and the specialized seek controls for reading and playback.
 
-The main reason to consider Unstyled is interaction. The desktop prototype exercises arrow-key selection and minute adjustments, and the library handles focus and selection for a tab group. A general slider still leaves us with the reader's own ruler, fine seeking and touch feedback. Keep the existing controls until a specific need pays for a new dependency. Follow the [design priorities](../../../../DESIGN.md#intent) when comparing alternatives.
+The [text size comparison](../../Setup/desktop_Setup.md#compare-text-sizes) shows the former controls beside the shared implementation. The [goal comparison](../../Setup/desktop_Setup.md#compare-controls) shares one illustrative goal between both sides. The button and switch modules remain isolated in its desktop source set. The production goal still measures the daily portion in ayat.
 
-The experiment uses a separate `comparison` source set. It establishes JVM compatibility. Mobile accessibility, platform gestures, size and performance need their own evidence before adoption.
+## Compatibility and other candidates
 
-## A hybrid control
-
-The [text size example](../../Setup/desktop_Setup.md#compare-text-sizes) pairs the existing `RingButton` with an Unstyled slider. The buttons retain the app's two-unit steps, including the shorter last step at a limit. The ruler can reach each whole size directly. This matters when an intermediate size lies between two button steps. The app supplies the allowed ranges and shows the result through its own preview. The experiment keeps the reader's saved choices untouched.
-
-## What we would gain
-
-[Compose Unstyled](https://klibs.io/project/composablehorizons/compose-unstyled) 2.11.0 lists Android, JVM and iOS and uses the MIT licence. Its [version catalogue](https://github.com/composablehorizons/compose-unstyled/blob/b1d7268ab2adc3f8992467994faf83ba76405329/gradle/libs.versions.toml) uses Compose 1.12.0 and Android minimum 23. The prototype resolves the modules against the app's Compose 1.12.1.
+[Compose Unstyled](https://klibs.io/project/composablehorizons/compose-unstyled) 2.11.0 lists Android, JVM and iOS and uses the MIT licence. Its [version catalogue](https://github.com/composablehorizons/compose-unstyled/blob/b1d7268ab2adc3f8992467994faf83ba76405329/gradle/libs.versions.toml) uses Compose 1.12.0 and Android minimum 23. The modules resolve against the app's Compose 1.12.1. The MIT notice is in Sources and credits. Verify native interaction on iOS when a Mac is available.
 
 | Candidate | What the library does | What remains ours |
 | --- | --- | --- |

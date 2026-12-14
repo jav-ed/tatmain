@@ -26,6 +26,7 @@ internal fun creditProviders(pictures: Collection<PictureCredit>): List<CreditPr
         plain("batoul-apps", "Batoul Apps"),
         plain("geonames", "GeoNames"),
         plain("software", "JetBrains", "Google", "Paul de Vrieze", "the SQLDelight contributors"),
+        plain("compose-unstyled", "Composable Horizons"),
         plain("lucide", "the Lucide contributors", "Cole Bemis, who made Feather"),
     ) + pictures.filterNot { it.fromTwoHolyMosques }.distinctBy { it.author }.map { plain(it.photographerId(), it.author) }
 

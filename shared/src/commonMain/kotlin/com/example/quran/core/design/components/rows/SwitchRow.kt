@@ -28,6 +28,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.LucideIcon
+import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
@@ -76,7 +78,10 @@ private fun SwitchTrack(checked: Boolean) {
                 .size(knob)
                 .clip(CircleShape)
                 .background(knobColor),
-        )
+            contentAlignment = Alignment.Center,
+        ) {
+            if (checked) LucideIcon(LucideIcons.Check, colors.accent, size = 14.dp)
+        }
     }
 }
 

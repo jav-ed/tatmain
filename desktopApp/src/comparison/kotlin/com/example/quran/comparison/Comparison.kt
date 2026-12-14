@@ -20,6 +20,7 @@ import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
+import com.example.quran.core.design.components.controls.seek.bar.ValueRuler
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
@@ -146,7 +147,7 @@ private fun Example(state: ComparisonState, prototype: Boolean, modifier: Modifi
         val slider = Modifier.testTag("$side-slider")
         // Keep the English duration scale in the app's direction even in a mirrored preview.
         CompositionLocalProvider(LocalLayoutDirection provides InterfaceLayoutDirection) {
-            if (prototype) TrialSlider(goal.minutes, 5..60, "Reading duration", "${goal.minutes} minutes", changeMinutes, custom, slider)
+            if (prototype) ValueRuler(goal.minutes, 5..60, "Reading duration", "${goal.minutes} minutes", changeMinutes, slider, graduated = custom)
             else SeekBar(goal.minutes, 5, 60, changeMinutes, "Reading duration", { "$it minutes" }, slider.height(48.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 for (end in listOf("5 min", "60 min")) QuranText(end, type.caption.copy(textDirection = TextDirection.Ltr), color = c.textSecondary)
@@ -161,12 +162,12 @@ private fun Example(state: ComparisonState, prototype: Boolean, modifier: Modifi
         Spacer(Modifier.height(Spacing.l))
         val toggle = Modifier.testTag("$side-switch")
         val changeReminder: (Boolean) -> Unit = { state.goal = state.goal.copy(reminder = it) }
-        if (prototype) TrialSwitch(message, goal.reminder, changeReminder, custom, toggle)
+        if (prototype) TrialSwitch(message, goal.reminder, changeReminder, toggle)
         else SwitchRow(message, goal.reminder, changeReminder, toggle)
         Spacer(Modifier.height(Spacing.l))
         val button = Modifier.fillMaxWidth().testTag("$side-save")
         val save = { state.saved = state.goal }
-        if (prototype) TrialButton(action, icon, !saved, save, custom, button)
+        if (prototype) TrialButton(action, icon, !saved, save, button)
         else PrimaryButton(action, save, button, enabled = !saved, icon = icon)
     }
 }

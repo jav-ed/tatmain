@@ -30,6 +30,12 @@ internal fun softwareCredits() = CreditSection("software", "The software", listO
         notice = CreditNotice("License of each one: Apache License 2.0."),
     ),
     CreditEntry(
+        id = "software:compose-unstyled", name = "Compose Unstyled", providerId = "compose-unstyled",
+        facts = listOf("Compose Unstyled helps you adjust the text size and choose between settings."),
+        notice = CreditNotice("License: MIT.", COMPOSE_UNSTYLED_LICENSE, moreLabel = "Read the MIT license", lessLabel = "Hide the MIT license"),
+        address = "github.com/composablehorizons/compose-unstyled",
+    ),
+    CreditEntry(
         id = "software:lucide", name = "Icons from Lucide", providerId = "lucide",
         facts = listOf("The icons are from the Lucide project, drawn into the app as they are published."),
         notice = CreditNotice(

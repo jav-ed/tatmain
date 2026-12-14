@@ -1,48 +1,55 @@
 package com.example.quran.feature.settings.reading.controls.typography
 
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.inset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.design.components.pickers.PictureGrid
-import com.example.quran.core.design.components.pickers.PreviewChoice
+import com.example.quran.core.design.components.controls.selection.ChoiceTabs
+import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.LucideIcon
+import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.LineSpacing
 
-/** The choice of the space between the lines: a small page for each, drawn with three lines of Arabic set that far apart, so the reader sees the difference. Nothing in the drawings is text. */
 @Composable
 fun LineSpacingPicker(selected: LineSpacing, onSelect: (LineSpacing) -> Unit) {
-    val colors = QuranTheme.colors
-    val ink = colors.text.copy(alpha = INK_ALPHA)
-    PictureGrid(LineSpacing.entries, LineSpacing.entries.size, Modifier.fillMaxWidth(), largeColumns = 2, gap = Spacing.s, rowGap = Spacing.m) { spacing, cell ->
-        PreviewChoice(spacing.displayName, spacing == selected, { onSelect(spacing) }, PAGE_HEIGHT, colors.surface, colors.divider, cell) {
-            inset(PAGE_PAD.toPx(), 0f) { drawLines(spacing, ink) }
+    val c = QuranTheme.colors
+    val shape = RoundedCornerShape(14.dp)
+    ChoiceTabs(
+        LineSpacing.entries, selected, onSelect, { it.displayName }, gap = Spacing.s, minWidth = 90.dp,
+        surface = { choice, chosen ->
+            val border by animateColorAsState(if (chosen) c.ornamentText else c.divider, motionSpec())
+            Modifier.clip(shape).background(if (chosen) c.surface else c.background)
+                .border(if (chosen) 1.5.dp else 1.dp, border, shape).testTag("spacing-${choice.name}")
+        },
+    ) { choice, chosen ->
+        val ink by animateColorAsState(if (chosen) c.ornamentText else c.textSecondary, motionSpec())
+        Column(Modifier.fillMaxWidth().padding(vertical = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Canvas(Modifier.size(42.dp, 32.dp)) {
+                    val gap = (5 + choice.ordinal * 3).dp.toPx()
+                    for (line in -1..1) {
+                        val y = center.y + line * gap
+                        drawLine(ink, Offset(if (line == 0) size.width * 0.28f else 0f, y), Offset(size.width, y), 2.dp.toPx(), StrokeCap.Round)
+                    }
+                }
+                if (chosen) LucideIcon(LucideIcons.Check, ink, Modifier.align(Alignment.TopEnd).padding(end = Spacing.s), size = 14.dp)
+            }
+            QuranText(choice.displayName, QuranTheme.typography.label, Modifier.padding(top = Spacing.s), color = c.text, textAlign = TextAlign.Center)
         }
     }
 }
-
-// Three lines from the right, as Arabic is set, centred in the card. The real factors (0.88 to 1.2) would hardly show at this size, so the gap between lines is stretched to be seen.
-private fun DrawScope.drawLines(spacing: LineSpacing, ink: Color) {
-    val bar = BAR.toPx()
-    val pitch = bar + (spacing.factor - GAP_ORIGIN) * GAP_STRETCH.toPx()
-    val top = (size.height - (pitch * (SHARES.size - 1) + bar)) / 2
-    SHARES.forEachIndexed { index, share ->
-        val length = size.width * share
-        drawRoundRect(ink, Offset(size.width - length, top + index * pitch), Size(length, bar), CornerRadius(bar / 2))
-    }
-}
-
-private val PAGE_HEIGHT = 72.dp
-private val PAGE_PAD = 10.dp
-private val BAR = 5.dp
-private val GAP_STRETCH = 28.dp
-private const val GAP_ORIGIN = 0.7f
-private const val INK_ALPHA = 0.8f
-private val SHARES = listOf(0.95f, 0.7f, 0.85f)

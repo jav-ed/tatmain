@@ -3,7 +3,7 @@ package com.example.quran.feature.settings.reading.controls
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
-import com.example.quran.core.design.components.controls.selection.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.pickers.PictureGrid
 import com.example.quran.core.design.components.pickers.TabsSection
 import com.example.quran.core.design.components.text.QuranText
@@ -29,7 +29,7 @@ fun ThemeControls(settings: ReadingSettings, onChange: ((ReadingSettings) -> Rea
         val mode = settings.themeMode
         val labels = ThemeMode.entries.map { it.label }
         val choose = { index: Int -> onChange { it.withMode(ThemeMode.entries[index]) } }
-        if (alone) UnderlineTabs(labels, mode.ordinal, choose) else TabsSection("Theme", labels, mode.ordinal, choose)
+        if (alone) SegmentedTabs(labels, mode.ordinal, choose) else TabsSection("Theme", labels, mode.ordinal, choose)
         val pick = { theme: AppTheme -> onChange { it.withTheme(theme) } }
         ThemeSection("Look") { InkLook(settings, pick) }
         if (mode == ThemeMode.Follow) {

@@ -20,7 +20,7 @@ Three versions of each, light and Night, with the real palettes (the words are o
 A taller sheet still crowds the font samples between the handle and playback. A single list gives each choice room but makes the reader scroll through unrelated controls. **A full page with four tabs** keeps the reader or dua underneath and uses the same controls and saved choices as Settings.
 
 - **Text** shows a live example from the installed text, the sizes and three rows with their current choices. Arabic style, App font and Translation font each open their own list. Back returns to Text, then to the reading place.
-- **Layout** puts line spacing beside the arrangement of Arabic and translation. The example sits below both choices so a change in its height leaves the controls in place. In Settings these belong to View.
+- **Layout** puts line spacing beside the arrangement of Arabic and translation. The example sits below both choices so a change in its height leaves the controls in place. In Settings, View has both controls. Text size also offers line spacing under the rulers so the reader can judge both changes in one preview. The full list shows spacing once.
 - **Theme** holds colours and backgrounds.
 - **Translations** holds languages and translators. The settings button in the header opens All settings.
 

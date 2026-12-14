@@ -9,6 +9,7 @@ import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.components.controls.StepperRow
+import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
@@ -73,7 +74,7 @@ fun PrayerSettingsScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpen
         }
 
         PageSection("Where the sun does not rise or set") {
-            UnderlineTabs(PolarChoice.entries.map { it.label }, selected = settings.polar.ordinal, onSelect = { control.change { s -> s.copy(polar = PolarChoice.entries[it]) } })
+            SegmentedTabs(PolarChoice.entries.map { it.label }, selected = settings.polar.ordinal, onSelect = { control.change { s -> s.copy(polar = PolarChoice.entries[it]) } })
             QuranText("Within the polar circle there are days without a sunrise or a sunset, and the angles give no times. The app then says so. You can ask it to show the times of the 48th parallel at your longitude instead, and it names them as that.", typography.caption, color = colors.textSecondary)
         }
 
@@ -105,7 +106,7 @@ fun PrayerSettingsScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpen
         }
 
         PageSection("Clock") {
-            UnderlineTabs(ClockStyle.entries.map { it.label }, selected = settings.clock.ordinal, onSelect = { control.change { s -> s.copy(clock = ClockStyle.entries[it]) } })
+            SegmentedTabs(ClockStyle.entries.map { it.label }, selected = settings.clock.ordinal, onSelect = { control.change { s -> s.copy(clock = ClockStyle.entries[it]) } })
         }
     }
 }

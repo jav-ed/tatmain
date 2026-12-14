@@ -4,7 +4,7 @@
 
 | Family | What holds |
 | --- | --- |
-| Buttons | The foot of a sheet is its one action: it fills as progress and says why when it cannot be tapped. Other actions are a serif word on a rule. |
+| Buttons | The foot of a sheet is its one action: it fills as progress and says why when it cannot be tapped. A main action uses the theme’s foot and on-foot colors with a trailing icon. A list of actions uses quiet hairlines. A secondary text action keeps its short rule. |
 | Rows | A table of contents. Settings rows keep a fine chevron after the value; the theme shows as a half-filled disc where the value is. The place of revelation is a third quiet item (Makkah, Madinah). |
 | Play on surah rows | None by default: bars mark the surah that plays, and holding a surah offers Open, Play and Facts. A setting, "Play button on surah rows", shows the glyph. |
 | Sheets | The page rises, a single surah sheet has a chapter head, and a drag line. |

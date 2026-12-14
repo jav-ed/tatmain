@@ -24,13 +24,15 @@ fun main(args: Array<String>) {
     val directory = File(args.single())
     check(directory.isDirectory || directory.mkdirs()) { "Cannot create comparison directory $directory" }
     val state = ComparisonState()
-    for (theme in listOf(AppTheme.Ink, AppTheme.InkNight)) {
+    for (theme in AppTheme.entries) {
         val c = theme.colors
         val group = c.highlight.compositeOver(c.background)
         val ratios = mapOf(
-            "tab label" to contrastRatio(c.textSecondary.compositeOver(group), group),
+            "tab label" to contrastRatio(c.onHighlightSecondary.compositeOver(group), group),
+            "raised tab label" to c.highlight.compositeOver(c.surface).let { contrastRatio(c.onHighlightSecondary.compositeOver(it), it) },
             "selection" to contrastRatio(c.ornamentText, c.surface),
             "button" to contrastRatio(c.onFoot, c.foot),
+            "switch" to contrastRatio(c.accent, c.onAccent),
             "thumb" to contrastRatio(c.ornament, c.background),
         )
         println("$theme contrast $ratios")
@@ -50,10 +52,10 @@ fun main(args: Array<String>) {
         }
         capture(directory, "night")
         runOnIdle { state.reset() }
-        onNodeWithTag("tab-Afternoon").performClick()
+        onAllNodesWithText("Afternoon")[1].performClick()
         runOnIdle { check(state.goal.period == Period.Afternoon) { "Tab did not select Afternoon" } }
-        onNodeWithTag("tab-Afternoon").performSemanticsAction(SemanticsActions.RequestFocus)
-        onNodeWithTag("tab-Afternoon").performKeyInput { pressKey(Key.DirectionRight) }
+        onAllNodesWithText("Afternoon")[1].performSemanticsAction(SemanticsActions.RequestFocus)
+        onAllNodesWithText("Afternoon")[1].performKeyInput { pressKey(Key.DirectionRight) }
         runOnIdle { check(state.goal.period == Period.Evening) { "Arrow key did not select Evening" } }
         onAllNodesWithText("Morning")[0].performClick()
         runOnIdle { check(state.goal.period == Period.Morning) { "Tatmain tab did not restore Morning" } }

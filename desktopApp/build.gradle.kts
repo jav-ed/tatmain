@@ -56,14 +56,15 @@ compose.desktop {
     }
 }
 
-// Only these opt-in tasks resolve Compose Unstyled. Keep the catalogue and shipping targets on Foundation.
+// Only the comparison needs Unstyled's button and switch. The app supplies its own on Foundation.
 val comparison = sourceSets.create("comparison")
 configurations[comparison.implementationConfigurationName].extendsFrom(configurations["implementation"])
 dependencies {
     val scope = comparison.implementationConfigurationName
     add(scope, sourceSets["main"].output)
-    listOf("tab-group", "slider", "toggle-switch", "button").forEach { control ->
-        add(scope, "com.composables:composeunstyled-$control:2.11.0")
+    add(scope, libs.unstyled.tabs)
+    listOf("toggle-switch", "button").forEach { control ->
+        add(scope, "com.composables:composeunstyled-$control:${libs.versions.compose.unstyled.get()}")
     }
 }
 

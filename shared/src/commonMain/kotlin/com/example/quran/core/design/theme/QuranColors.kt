@@ -1,6 +1,7 @@
 package com.example.quran.core.design.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 
 /**
  * Every color the app uses, by role. Screens ask for a role (text, accent, divider), never for a hex value,
@@ -61,4 +62,10 @@ data class QuranColors(
     val onLens: Color,
     val lensQuiet: Color,
     val lensGold: Color,
-)
+) {
+    /** Quiet labels over the highlight need extra contrast on some palettes, including Sand. */
+    val onHighlightSecondary = text.copy(alpha = maxOf(
+        quietOpacity(text, highlight.compositeOver(background), textSecondary.alpha),
+        quietOpacity(text, highlight.compositeOver(surface), textSecondary.alpha),
+    ))
+}

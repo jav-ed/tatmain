@@ -7,6 +7,7 @@ import com.example.quran.core.settings.ReaderMark
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.look
 import kotlinx.serialization.Serializable
+import kotlin.math.roundToInt
 
 /**
  * The topics of the menu, each a row with the current choice written under its title and a page of its own. The order here is the order of the settings page (its groups: what is read,
@@ -32,7 +33,7 @@ enum class SettingsTopic(val title: String) {
         Reciter -> settings.reciter.name
         // The three faces in the order of the page (Arabic, interface, translation), without their labels, so the line stays on one line.
         Fonts -> "${settings.arabicFont.displayName} · ${settings.interfaceFont.shortName} · ${settings.translationFont.shortName}"
-        TextSize -> "Arabic ${settings.arabicSize.toInt()} · translation ${settings.translationSize.toInt()}"
+        TextSize -> "Arabic ${settings.arabicSize.roundToInt()} · translation ${settings.translationSize.roundToInt()}"
         // The look by its name, then how the page takes its face: a classic palette is its own face, so it needs no second word.
         Theme -> when {
             settings.followSystem -> "${settings.look.displayName} · follows the phone"

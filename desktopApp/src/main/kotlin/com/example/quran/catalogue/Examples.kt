@@ -15,6 +15,10 @@ import com.example.quran.core.design.components.controls.StepArrow
 import com.example.quran.core.design.components.controls.StepperRow
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
+import com.example.quran.core.design.components.controls.seek.bar.ValueRuler
+import com.example.quran.core.design.components.controls.selection.SegmentedTabs
+import com.example.quran.core.design.typography.LineSpacing
+import com.example.quran.feature.settings.reading.controls.typography.LineSpacingPicker
 import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.components.fields.ValueField
@@ -67,6 +71,21 @@ internal fun Controls(names: Boolean) {
             enabled = true
             saved = null
         }, atStart = true)
+    }
+    PageSection("Text controls") {
+        var size by remember { mutableIntStateOf(18) }
+        var spacing by remember { mutableStateOf(LineSpacing.Normal) }
+        var selected by remember { mutableIntStateOf(0) }
+        ComponentName(names, "SegmentedTabs")
+        SegmentedTabs(listOf("Ruler", "Line spacing"), selected, { selected = it })
+        if (selected == 0) {
+            ComponentName(names, "ValueRuler")
+            QuranText(size.toString(), type.figure)
+            ValueRuler(size, 13..28, "Text size", size.toString(), { size = it })
+        } else {
+            ComponentName(names, "LineSpacingPicker")
+            LineSpacingPicker(spacing) { spacing = it }
+        }
     }
     PageSection("Step arrows") {
         var page by remember { mutableIntStateOf(1) }

@@ -1,5 +1,6 @@
 package com.example.quran.core.design.components.controls
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -7,9 +8,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -19,25 +22,28 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.theme.QuranIndication
 import com.example.quran.core.design.theme.QuranTheme
 
-/**
- * The button of the main action on a page, a word in the voice face on a rule of ink, with an arrow (or its own [icon]) at the end (2026-12-11, in place of the filled capsule).
- * It is as wide as the caller makes it: filled it spans the margins and the arrow stands at the far end, unfilled it is the word and its arrow with a rule as long as both.
- * A sheet's one action is not this but the foot of the sheet (`SheetFoot`). Where several choices stand under each other (a sheet that asks what to do), [quiet] draws each on a hairline and not on ink.
- * When it is not [enabled] it is dimmed and a tap does nothing, and a screen reader hears it as unavailable.
- */
+/** One main action in the palette's foot colors. Several actions in a list use [quiet] hairlines. */
 @Composable
 fun PrimaryButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null, quiet: Boolean = false) {
     val colors = QuranTheme.colors
-    val ink = if (enabled) colors.text else colors.disabled
-    val rule = if (enabled && !quiet) colors.text else colors.divider
+    val ink = when {
+        !enabled -> colors.disabled
+        quiet -> colors.text
+        else -> colors.onFoot
+    }
+    val surface = if (quiet) {
+        Modifier.drawBehind { drawLine(colors.divider, Offset.Zero, Offset(size.width, 0f), RULE.toPx()) }
+    } else {
+        Modifier.clip(RoundedCornerShape(14.dp)).background(if (enabled) colors.foot else colors.highlight)
+    }
     Row(
-        modifier = modifier
+        modifier = modifier.then(surface)
             .heightIn(min = ACTION_HEIGHT)
-            .drawBehind { drawLine(rule, Offset(0f, 0f), Offset(size.width, 0f), RULE.toPx()) }
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(vertical = Spacing.s),
+            .clickable(interactionSource = null, indication = QuranIndication(ink), enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = if (quiet) 0.dp else Spacing.l, vertical = Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {

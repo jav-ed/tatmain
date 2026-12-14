@@ -46,6 +46,7 @@ internal fun Colors() {
     PageSection("Contrast on each surface") {
         Swatch("onAccent", c.onAccent, c.accent)
         Swatch("onFoot", c.onFoot, c.foot)
+        Swatch("onHighlightSecondary", c.onHighlightSecondary, c.highlight.compositeOver(c.background))
         Swatch("onHero", c.onHero, c.hero)
         Swatch("heroOrnament", c.heroOrnament, c.hero)
         Swatch("heroQuiet", c.heroQuiet, c.hero)

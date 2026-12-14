@@ -37,6 +37,14 @@ Three things found the hard way (2026-11-06): the compile must really run (`--re
 - A debug build is slower than a release one. For a promise measure a `releaseCheck` build (`assembleReleaseCheck`, the shrunk build signed with the debug key) after `adb shell cmd package compile -m speed-profile -f <package>`; it replaces the debug build on the phone, so ask the owner first.
 - **The phone is used by other sessions too.** Read the screen with `device.py texts` before a tap or a swipe, and never install over a build without asking ([AGENTS.md](../../../../AGENTS.md), rule 10, and the [override map](../../Setup/App_Skills/linker_App_Skills.md)).
 
+## Dragging the text size ruler
+
+The [ruler check](../../../../Code/Development/Device_Checks/Performance/text_size_drag.py) uses a disposable debug install. In a separate source export under `Scratch/`, set `tatmain.applicationId` and the matching `android.package` in `app_skills.toml` to `com.javedab.tatmain.inkpreview`. Build the debug APK there. Leave the Kotlin namespace unchanged.
+
+After warning the owner and checking the phone is awake, install the preview on the primary profile. **Start it once before placing verified reading files in its storage** (2026-12-14). If adb creates `Downloads/` first, the shell owns the directory and saving the queue can fail with `EACCES`. Let the app create the directories and copy only the contents of the verified installation into them. Restart the preview on `settings:textsize` and confirm that the sample and both size controls appear.
+
+Run `uv run Code/Development/Device_Checks/Performance/text_size_drag.py --device SERIAL --apk APK`. It verifies the installed bytes, locates the ruler between its named buttons, warms up once and measures two drags. Keep the device, sample and build type the same on both passes. Avoid capturing the screen during measurement. Remove only the disposable package afterward.
+
 ## Scrolling during a transfer
 
 The isolated Android check in `Code/Development/Device_Checks/Performance/Scroll/` compares All surahs at rest and under load. It uses the real pack queue, progress, file writes and publication. A local USB socket supplies synthetic bytes instead of contacting an audio provider. It does not measure internet latency or TLS. It uses a fresh test library, so compare like builds with the same list, phone and display settings.

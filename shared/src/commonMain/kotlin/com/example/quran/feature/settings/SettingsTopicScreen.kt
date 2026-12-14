@@ -22,8 +22,7 @@ fun SettingsTopicScreen(
     onGetMoreTranslations: (() -> Unit)? = null,
 ) {
     PageScaffold(title = topic.title, onBack = onBack) {
-        if (topic == SettingsTopic.TextSize && sample != null) TextPreview(sample, settings)
-        TopicControls(topic, settings, translations, onChange, onOpenReciters, onGetMoreTranslations, alone = true)
+        TopicControls(topic, settings, translations, onChange, onOpenReciters, onGetMoreTranslations, alone = true, sizeSample = sample)
         if (topic == SettingsTopic.View && sample != null) TextPreview(sample, settings, settings.layout)
     }
 }
