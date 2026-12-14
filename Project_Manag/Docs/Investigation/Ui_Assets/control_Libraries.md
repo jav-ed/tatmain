@@ -1,16 +1,30 @@
 # Control libraries
 
-*2026-12-14. Tatmain owns the visual design and the component API. Use Foundation by default. The app uses four Compose Unstyled modules directly. Pick them for a particular interaction and verify the resulting accessibility tree on the actual screen.*
+*2026-12-14. Follow the [control decision](../../Decisions/ui_Helpers.md#choosing-an-interactive-control). Evaluate Compose Unstyled first for new interactive behavior. Tatmain owns the design and the API.*
 
 ## Where we use it
 
+The [shared app](../../../../shared/build.gradle.kts) uses four modules from the [version catalogue](../../../../gradle/libs.versions.toml).
+
 - [ValueRuler](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/seek/bar/ValueRuler.kt) uses the slider for dragging, keyboard adjustment and accessibility progress. The reading settings own the size limits. A ruler reaches each whole size, while the ring buttons take two-unit steps up to the limits. Pinch zoom keeps its precision until a control changes it. While dragging, only the ruler and its preview need the new size. Apply it to the whole app when the gesture ends. [Measure the drag](../Performance/how_To_Measure.md#dragging-the-text-size-ruler) on an isolated install.
 - [ChoiceTabs](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/selection/SegmentedTabs.kt) uses the tab group for focus, arrow keys and selection. Short settings and the line spacing cards use it. If the names need more room, the group stacks and changes its keyboard direction with it.
-- [NameEditor](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/fields/NameEditor.kt) uses [UnstyledTextField](https://composeunstyled.com/docs/components/text-field/) with one Foundation text state for the draft, cursor, selection and keyboard composition. Search, passwords and note drafts keep their existing state contracts. [FieldSurface](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/fields/FieldSurface.kt) draws their focus and error outlines.
-- [RemovalHost](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/rows/remove/RemovalDialog.kt) uses [DialogHost and UnstyledDialog](https://composeunstyled.com/docs/components/dialog/) for a collection or a note in the list. The host manages keyboard focus. Tatmain identifies the subject, places Keep first, hides the page from accessibility while the dialog is up and handles Android Back. A tap outside also keeps the item.
-- Keep Foundation for the filled primary action, quiet actions and whole-row switches. The checked knob, ink fill and outline belong to Tatmain. Keep our scrolling navigation tabs and the specialized seek controls for reading and playback.
+- [NameEditor](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/fields/NameEditor.kt) uses [UnstyledTextField](https://composeunstyled.com/docs/components/textfield/) with one Foundation text state for the draft, cursor, selection and keyboard composition. Search, passwords and note drafts keep their existing state contracts. [FieldSurface](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/fields/FieldSurface.kt) draws their focus and error outlines.
+- [RemovalHost](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/rows/remove/RemovalDialog.kt) uses [DialogHost and UnstyledDialog](https://composeunstyled.com/docs/components/dialog/) for a collection or a note in the list. The host manages keyboard focus. Tatmain identifies the subject, places Keep first, hides the page from accessibility while the dialog is up and handles Android Back and Escape. A tap outside also keeps the item.
 
 The [text size comparison](../../Setup/desktop_Setup.md#compare-text-sizes) shows the former controls beside the shared implementation. The [goal comparison](../../Setup/desktop_Setup.md#compare-controls) shares one illustrative goal between both sides. The button and switch modules remain isolated in its desktop source set. The production goal still measures the daily portion in ayat.
+
+## Existing Foundation controls
+
+**Recommendation.** Keep the current implementations. If keyboard navigation is the next priority, try the [tab group](https://composeunstyled.com/docs/components/tabgroup/) on the [reader appearance tabs](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/settings/reading/ReadingAppearanceScreen.kt) first. There is always a selected page and we already ship the tab module. Compare arrow keys, Home and End, focus visibility and scrolling at large text sizes. Keep the underline, mirrored layout and reduced-motion behavior.
+
+| Family | What to preserve | When to reconsider |
+| --- | --- | --- |
+| `UnderlineTabs` for settings | Some choices have no selection. In the [sleep timer](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/player/sheet/pages/PlayerOptions.kt), moving focus must never start a timer. | Try a shared tab implementation only if it supports the off state and separates focus from activation. |
+| `SearchField`, `ValueField`, `WritingField` | Search queries can change outside the field. Value fields handle validation, decimals and password visibility. Notes own their draft and selection. | If editing or keyboard handling needs work, compare a single field with `NameEditor`. Preserve one source of truth, cursor position, input composition, clear and submit behavior. |
+| Buttons, steppers and `SwitchRow` | Disabled limits, press feedback and a single switch target across the full row. | Revisit if the comparison solves a specific interaction problem or removes repeated behavior. |
+| `ChoiceRow`, `ChoiceChip` and `PickRow` | A single choice uses radio semantics. Independent picks use checkbox semantics. | Compare group keyboard navigation if moving between options becomes difficult. |
+| `SheetHost` and `SheetSurface` | Nested scrolling, keyboard clearance, dismissal and the player’s upward pull with an equivalent accessibility action. | Compare Drawer on a simple sheet first if a new gesture or focus requirement warrants it. |
+| Playback and reader seeking | Fine seeking, the ruler lens, touch feedback and accessible progress adjustment. | Compare only if a replacement can preserve precision and match measured drag performance. |
 
 ## Compatibility and other candidates
 
@@ -18,7 +32,6 @@ The [text size comparison](../../Setup/desktop_Setup.md#compare-text-sizes) show
 
 | Candidate | What the library does | What remains ours |
 | --- | --- | --- |
-| [Tab group](https://composeunstyled.com/docs/components/tabgroup/) | Arrow keys, Home and End, activation on focus as an option | `UnderlineTabs` positions and animates the line, scrolls the active label into view, mirrors the layout and allows no selection. Most of the work stays. |
 | [Drawer](https://composeunstyled.com/docs/components/drawer/) | Dragging and settling at defined heights. The older [Bottom Sheet](https://composeunstyled.com/docs/components/bottom-sheet/) is due for removal in 3.0. | `SheetHost` coordinates with scrollable content and opens a different page on an upward pull. That action also has a screen reader equivalent. Replacing it needs proof of both paths. Check [Android Back with the keyboard open](https://github.com/composablehorizons/compose-unstyled/issues/624) for modal drawers. |
 | [Dropdown menu](https://composeunstyled.com/docs/components/dropdown-menu/) | Anchoring, keyboard navigation and focus between items | A good first candidate if we need a menu anchored to a control. Check long labels and narrow windows. [Issue 608](https://github.com/composablehorizons/compose-unstyled/issues/608) asks for sizing to the widest item. |
 

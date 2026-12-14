@@ -6,13 +6,19 @@ How the look of the app is kept in one place so that no screen picks its own col
 
 A screen reads everything visual from `QuranTheme` (colors, typography) and from `Spacing`. It never writes a color, a font size or a font family of its own. A theme, a font choice or a text size changes once, in the settings, and the whole app follows. `QuranTheme` is a set of composition locals that stop the app with an error when a screen is drawn outside the theme, there is no silent default.
 
+## Choosing a component
+
+Screens call Tatmain components in `core/design/components/`. Keep library-specific types and interaction details inside the shared implementation. The feature supplies its state, labels, limits and callbacks. The component draws with `QuranTheme`, `Spacing`, Lucide and the shared motion settings.
+
+Reuse an existing component first. For a new interaction, follow the [Compose Unstyled evaluation rule](../Decisions/ui_Helpers.md#choosing-an-interactive-control). The [control library review](../Investigation/Ui_Assets/control_Libraries.md) lists the implementations in use and what would justify a change.
+
 ## Inspecting the components
 
 Use the [design priorities](../../../DESIGN.md#intent) to judge a component in the page where the reader encounters it. Can the reader see what is selected, what a tap does and what changed after it? Inspect the fine details at rest, while pressed, with keyboard focus and when unavailable. Review the most demanding real label, the largest supported text and both directions before sharing a control across features.
 
-The [side-by-side comparison](../Setup/desktop_Setup.md#compare-text-sizes) shows the old text controls beside the shared implementation. Use [ValueRuler](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/seek/bar/ValueRuler.kt) for a bounded set of whole numbers. [SegmentedTabs and ChoiceTabs](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/selection/SegmentedTabs.kt) handle short settings and illustrated choices such as line spacing. These controls own their use of Compose Unstyled. Screens call Tatmain’s components. Navigation, long lists and optional choices keep the scrollable underline.
+The [side-by-side comparison](../Setup/desktop_Setup.md#compare-text-sizes) shows the old text controls beside the shared implementation. Use [ValueRuler](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/seek/bar/ValueRuler.kt) for a bounded set of whole numbers. [SegmentedTabs and ChoiceTabs](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/selection/SegmentedTabs.kt) handle short settings and illustrated choices such as line spacing. Navigation, long lists and optional choices keep the scrollable underline.
 
-The [desktop catalogue](../Setup/desktop_Setup.md#component-catalogue) shows the shared controls, type, spacing and color roles across the palettes. Turn on component names to find the implementation under `core/design/components`. The [control library review](../Investigation/Ui_Assets/control_Libraries.md) says when an external building block earns its place.
+The [desktop catalogue](../Setup/desktop_Setup.md#component-catalogue) shows the shared controls, type, spacing and color roles across the palettes. Turn on component names to find the implementation under `core/design/components`.
 
 **2026-12-13.** For unavailable actions on the page or sheet, use `colors.disabled` for both the label and the glyph. It shares the edge opacity step in each palette. The control itself must also be disabled so it stops responding and exposes its state to assistive technology. A secondary label that still works keeps `textSecondary`.
 

@@ -14,7 +14,7 @@
 | Motion JS or JavaScript directly? | **No.** Compose's own animation library is the equivalent, with no dependency. | [Animation](animation.md) |
 | Lottie? | Compottie is approved by the owner (2026-10-10, Android first) but not added until a moment needs it. | [Animation](animation.md) |
 | Blur and glass? | One small blur of our own for the player bar over the home; Haze is not taken. | [Effects and helpers](effects_And_Helpers.md) |
-| Should a library supply our controls? | Foundation is the default. Compose Unstyled handles size rulers, short settings choices, collection names and deletion dialogs. | [Control libraries](control_Libraries.md) |
+| Should a library supply our controls? | Reuse Tatmain controls. [Evaluate Compose Unstyled first](../../Decisions/ui_Helpers.md#choosing-an-interactive-control) for new interactions. Keep working Foundation controls until a change earns its place. | [Control libraries](control_Libraries.md) |
 
 ## Pages
 

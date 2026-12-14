@@ -10,9 +10,21 @@
 | Marks that only a Quran app has (ayah end ornament, juz and hizb signs, the rosette) | our own drawings, like the ayah marker (`StarBadge`) and the rosette | any set, none has them |
 | Animation | **Compose's own animation APIs** (springs, keyframes, transitions, `AnimatedVisibility`, `AnimatedContent`, vector trim path). **Lottie through Compottie** is approved by the owner (2026-10-10) for the first moment that needs an illustration, and is not in the app until then | JavaScript, Motion JS, a WebView, Rive, the Android-only dotLottie and Airbnb players |
 | Blur and glass | one small backdrop blur of our own, for the glass of the player bar over the home (`core/design/glass`) | Haze or any blur library, until a second surface or a scrolling one needs blur |
-| Control behavior | Compose Unstyled slider, tab group, text field and dialog behind [Tatmain controls](../Investigation/Ui_Assets/control_Libraries.md), Foundation elsewhere | A second implementation of every control |
+| Control behavior | Reuse a Tatmain component. For new behavior, [evaluate Compose Unstyled first](#choosing-an-interactive-control). | A project-wide rewrite of working Foundation controls |
 | Widget kits | our own design system | Material 3, compose-cupertino |
 | SVG that is not Lucide-shaped | Valkyrie CLI or `s2c` (maintained svg-to-compose), after the owner agrees to the download | the old `DevSrSouza/svg-to-compose`, runtime SVG libraries |
+
+## Choosing an interactive control
+
+**Owner decision, 2026-12-14.** Tatmain owns how each component looks, moves and responds. Start with the [shared components](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components). If one already serves the task, reuse or extend it.
+
+For a **new interaction**, evaluate Compose Unstyled first. Prefer a suitable primitive when it handles important behavior such as keyboard navigation, focus containment or editing state. Use Compose Foundation directly when it is simpler or gives better control over the interaction. A new dependency still goes through the [helper checklist](#the-checklist-for-any-new-helper).
+
+For an **existing control**, first name the problem a reader encounters or the behavior we could stop maintaining. Compare both implementations on the same task with the same styling. Migrate one shared component when the improvement is clear and the behavior people rely on still works. A visual refinement alone can stay in the current implementation.
+
+Check the finished control in its screen. Verify the accessible name, role and state, touch targets, focus order and relevant keys. For a dialog, check that focus stays inside, the safe action comes first, and Back, Escape and tapping outside leave the item intact. Include large text, mirrored layouts and reduced motion. A library can supply part of this behavior. The [mobile quality checks](Mobile_App_Quality/linker_Mobile_App_Quality.md#proof) still apply.
+
+See [control choices and migration candidates](../Investigation/Ui_Assets/control_Libraries.md#existing-foundation-controls) for the decisions by component.
 
 ## Why, in a few lines
 
