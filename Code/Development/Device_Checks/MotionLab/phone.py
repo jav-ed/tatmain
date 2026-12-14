@@ -32,6 +32,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--install",action="store_true")
     parser.add_argument("--open",action="store_true")
+    parser.add_argument("--modern",action="store_true",help="Open the Compose state machine check")
     parser.add_argument("--capture")
     parser.add_argument("--tap",nargs=2,type=int)
     parser.add_argument("--drag",nargs=4,type=int)
@@ -40,8 +41,8 @@ def main():
     if args.install:
         print(adb(serial,"install","--user","0","-r",str(APK)))
         print(verify_installed_apk(serial,APK,PACKAGE))
-    if args.open:
-        open_lab(serial)
+    if args.open or args.modern:
+        open_lab(serial, "RiveModern" if args.modern else None)
     if args.tap or args.drag:
         foreground(serial)
         gesture=["tap",*args.tap] if args.tap else ["swipe",*args.drag,650]

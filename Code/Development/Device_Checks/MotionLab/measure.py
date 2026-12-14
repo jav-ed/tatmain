@@ -1,4 +1,5 @@
 """One player at a time in the same debug APK. HWUI sees the window, not all native work."""
+import argparse
 import json
 import re
 import time
@@ -51,6 +52,11 @@ def sample(player, hz):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rive-only", action="store_true", help="Compare legacy seeking with autonomous Compose playback")
+    args = parser.parse_args()
+    players = ('Rive','RiveModern') if args.rive_only else ('Compose','Compottie','Rive','Filament')
+    name = 'rive_metrics' if args.rive_only else 'metrics'
     foreground(serial)
     OUT.mkdir(exist_ok=True,parents=True)
     hz=int(shell('getconf CLK_TCK'))
@@ -58,12 +64,12 @@ def main():
     with zipfile.ZipFile(APK) as apk:
         report["payload"]={i.filename:[i.file_size,i.compress_size] for i in apk.infolist()
             if i.filename.startswith(('lib/','assets/dawn','assets/canvas','assets/journal'))}
-    for player in ('Compose','Compottie','Rive','Filament'):
+    for player in players:
         foreground(serial)
         sample_result=sample(player,hz)
         report['samples'].append(sample_result)
         print(sample_result,flush=True)
-        (OUT/'metrics.json').write_text(json.dumps(report,indent=2))
+        (OUT/f'{name}.json').write_text(json.dumps(report,indent=2))
     open_lab(serial)
 
 

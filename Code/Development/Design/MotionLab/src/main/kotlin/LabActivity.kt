@@ -37,7 +37,7 @@ class LabActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val solo = intent.getStringExtra("solo")
-        if (solo == null || solo == "Rive") Rive.init(applicationContext)
+        if (solo == null || solo == "Rive" || solo == "RiveModern") Rive.init(applicationContext)
         if (solo == null || solo == "Filament") Utils.init()
         setContent {
             val art by produceState<Artwork?>(null) {
@@ -49,6 +49,7 @@ class LabActivity : ComponentActivity() {
                     contentAlignment = Alignment.Center) {
                     val ready = art
                     if (ready == null) Label("Preparing the scenes…", 16)
+                    else if (solo == "RiveModern") RivePlayback(ready.rive)
                     else MotionLab(ready, solo)
                 }
             }
@@ -56,13 +57,13 @@ class LabActivity : ComponentActivity() {
     }
 }
 
-private data class Palette(val paper: Color, val ink: Color, val accent: Color)
+internal data class Palette(val paper: Color, val ink: Color, val accent: Color)
 private val night = Palette(Color(0xFF101715), Color(0xFFF0EADB), Color(0xFFD8B673))
 private val day = Palette(Color(0xFFFBF7EE), Color(0xFF1F2420), Color(0xFF0E5C4A))
-private val Colors = staticCompositionLocalOf { day }
+internal val Colors = staticCompositionLocalOf { day }
 
 @Composable
-private fun Label(text: String, size: Int, color: Color = Colors.current.ink, title: Boolean = false) {
+internal fun Label(text: String, size: Int, color: Color = Colors.current.ink, title: Boolean = false) {
     BasicText(text, style = TextStyle(
         color = color, fontSize = size.sp,
         fontFamily = if (title) FontFamily.Serif else FontFamily.SansSerif,
