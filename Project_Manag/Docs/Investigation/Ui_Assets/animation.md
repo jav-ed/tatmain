@@ -17,7 +17,7 @@
 | C | Lottie with Compottie | yes | one library | v2.3.3, 2026-10-05; iOS issues open | **Shelve** |
 | D | dotLottie for Android (asked again 2026-10-10) | **Android only** | library plus native `.so` | v0.16.0, 2026-08-13; no KMP module | Drop |
 | E | Airbnb Lottie | **Android library** | library | v6.7.1, 2025-10 | Drop |
-| F | Rive | no Compose Multiplatform runtime | native runtimes | active | Drop |
+| F | Rive | separate native integrations | MIT runtimes | [Independent file playback](#f-independent-rive-files) verified on web | Research only |
 | G | Animated vector drawables | **Android only** | none | listed in KMP docs as Android-only | Drop |
 | H | WebView with Motion JS | yes, clumsily | a JS runtime page | n/a | Drop |
 
@@ -76,6 +76,23 @@ The owner asked again on 2026-10-10 whether LottieFiles' animations (there are a
 - **What it cannot do:** luma mattes, a few layer effects (stroke, tint, tritone), text paths and some blend modes are not supported, so some animations from the web will not play right. Each file must be tried.
 - **Value for us today: none.** Every moment on the [animation plan](../../Design/Polish/Animations/gaps_And_Plan.md) is either ours to draw (the download star, the Bismillah banner, the celebration, the muezzin, whose brief is a head and a nose turning and nothing else) or small enough for a Lucide icon with our own motion. A library the app carries without using it is what the owner's rule says not to do ([UI helpers](../../Decisions/ui_Helpers.md)).
 - **So:** Compottie is approved to use, and it goes in the first time a moment really wants an illustration (a welcome picture, an empty state, a prayer time scene) and a file exists that fits our calm, dignified look. Before it goes in: read the licence of that one file (LottieFiles licences file by file, and downloads there may need an account, which only the owner creates), recolour it with dynamic properties to our theme tokens, make it stop at once with less motion, measure the size after R8, and read the open iOS issues again when iOS work starts. Until then Lottie files are a source of ideas, nothing more. If the owner finds a file they like, the first step is to render it in the offscreen driver next to our screens and judge it there.
+
+### F. Independent Rive files
+
+**2026-12-14.** We can produce our own vector animation and play it locally without an account, the Rive Editor, CLI, publishing service or a visible Rive splash. This result covers the unmodified web Canvas runtime 2.59.0 and the subset of [the binary format](https://rive.app/docs/runtimes/advanced-topic/format) used below. The [runtime's own test](https://github.com/rive-app/rive-runtime/blob/main/tests/unit_tests/runtime/watermark_playback_test.cpp) covers files without a watermark. This workflow starts from original geometry. It never edits an existing export.
+
+- [writer.py](../../../../Code/Development/Design/Rive/writer.py) writes a Rive 7.6 object stream. The [runtime declarations](https://github.com/rive-app/rive-runtime/tree/fd487ddfc9a9c4d4a520fee43719a8cc40d6239b/include/rive/generated) identify the object and property numbers. Draw overlapping siblings front to back. Painting the sky first in the stream obscures the landscape.
+- [dawn.py](../../../../Code/Development/Design/Rive/dawn.py) creates the shapes, gradients and keyframes. A state machine starts a looping timeline. There is no embedded code. Rive's [script signing requirement](https://rive.app/agents) matters for embedded scripts.
+- [playback.cjs](../../../../Code/Development/Design/Rive/playback.cjs) verifies the two runtime files by SHA-256, loads the animation in offline Chromium, advances the state machine and checks the moving sun and a fixed patch of shore from the first frame through the loop boundary. The browser only supplies the clock and reads back the canvas. A network request, rendering error or missing artwork fails the check.
+
+Run from the repository root. Generation uses the Python standard library. Playback needs Chromium, Playwright Core and the two files `canvas_advanced.mjs` and `rive.wasm` from [the pinned runtime](https://cdn.jsdelivr.net/npm/@rive-app/canvas-advanced@2.59.0/) under `Scratch/Investigation/Rive_Independent/runtime/`. The tools download nothing. The second command uses the local Playwright CLI installation on javPc. Add `--frames` to capture every frame.
+
+```bash
+uv run python -m Code.Development.Design.Rive.dawn
+NODE_PATH=/usr/local/share/mise/installs/npm-playwright-cli/global/node_modules/.mise/node_modules node Code/Development/Design/Rive/playback.cjs
+```
+
+The [MIT licence](https://github.com/rive-app/rive-wasm/blob/2.59.0/LICENSE) requires the copyright and permission notices when distributing the runtime. [Rive's pricing](https://rive.app/pricing) distinguishes the runtime from branded free exports through its service. Keep the generator and runtime versions together. Before deciding on use in Tatmain, check Android and Apple playback, reduced motion, accessibility, size, frame cost and the ongoing cost of maintaining the writer against [our UI helper criteria](../../Decisions/ui_Helpers.md).
 
 ## Decision
 
