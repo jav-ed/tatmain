@@ -6,11 +6,13 @@ GitHub comes first. The Play test can run alongside it when the testers are avai
 
 1. **Check the app on a phone.** Cover the [player bar, Aa, notes and reading actions](../../Live_Working/Owner_Checks/on_The_Phone.md) with the new package. Preserve the existing test installation and its data.
 2. **Confirm distribution permissions.** Match the files actually shipped to the Quran_Assets permission register, including the [open Nastaleeq question](../../Live_Working/Owner_Checks/to_Decide.md). Check the first-start files and the permissions for each language and font. Keep the local-only duas out of the signed APK.
-3. **Confirm public access.** Follow the [hosting handoff](../Setup/asset_Hosting.md) for access without a test password, removal and retention. Review the [launch commitments](../../Live_Working/open_Issues.md#before-the-public-launch) and check the website and release notes against [the feature summary](../Descr/Features/at_A_Glance.md).
+3. **Confirm public access.** Follow the [hosting handoff](../Setup/asset_Hosting.md) for access without a test password, removal and retention. Review the [launch commitments](../../Live_Working/open_Issues.md#before-the-public-launch) and check the release notes against [the feature summary](../Descr/Features/at_A_Glance.md).
 4. **Replace the obsolete draft with the owner's approval.** The current draft uses the old package. Push the reviewed commit, retire the obsolete draft and [build a new draft](build_A_Release.md). Verify the signature, checksum and package `com.javedab.tatmain`.
 5. **Try the signed APK on a clean installation.** Verify first start, Arabic (Quran), fonts, playback, offline reopening and stored choices. Check that the existing test app is untouched. Publish only with the owner's approval.
 
 ## Alongside or after GitHub
+
+- **Website.** Review the website against [the feature summary](../Descr/Features/at_A_Glance.md) in a separate run after the app launches.
 
 - **Developer verification.** The owner enters his own identity in Play Console and registers the package with the signing key fingerprint. See [developer verification](channels.md#developer-verification).
 - **Play.** Recruit the 12 testers for the closed test and prepare the AAB. GitHub does not depend on filling those places.
