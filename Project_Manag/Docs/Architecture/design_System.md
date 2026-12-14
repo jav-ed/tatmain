@@ -8,6 +8,10 @@ A screen reads everything visual from `QuranTheme` (colors, typography) and from
 
 ## Inspecting the components
 
+Use the [design priorities](../../../DESIGN.md#intent) to judge a component in the page where the reader encounters it. Can the reader see what is selected, what a tap does and what changed after it? Inspect the fine details at rest, while pressed, with keyboard focus and when unavailable. Review the most demanding real label, the largest supported text and both directions before sharing a control across features.
+
+The [side-by-side prototype](../Setup/desktop_Setup.md#compare-controls) keeps trial implementations in a separate desktop source set. A style explored there can be drawn with Foundation. A behavior worth adopting belongs behind the existing Tatmain component so that screens keep a single API.
+
 The [desktop catalogue](../Setup/desktop_Setup.md#component-catalogue) shows the shared controls, type, spacing and color roles across the palettes. Turn on component names to find the implementation under `core/design/components`. The [control library review](../Investigation/Ui_Assets/control_Libraries.md) says when an external building block earns its place.
 
 **2026-12-13.** For unavailable actions on the page or sheet, use `colors.disabled` for both the label and the glyph. It shares the edge opacity step in each palette. The control itself must also be disabled so it stops responding and exposes its state to assistive technology. A secondary label that still works keeps `textSecondary`.

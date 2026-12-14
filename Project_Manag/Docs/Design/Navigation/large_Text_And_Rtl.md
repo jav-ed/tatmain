@@ -12,6 +12,8 @@ At twice the text size: names broken letter by letter in the rows of the lists, 
 
 ## Learned
 
+- **Duration sliders (2026-12-14).** When a preview forces a mirrored layout, `SeekBar` offsets the thumb from the logical start but paints the filled track and reads taps from the physical left. The two can disagree. The [control comparison](../../Setup/desktop_Setup.md#compare-controls) keeps both duration scales and their English labels in [the app's current direction](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/layout/InterfaceDirection.kt). Before enabling mirrored seeking, check the thumb, fill, taps and dragging together at both ends and off centre.
+
 - **The real worst case is milder than the picture.** The driver scales every size by exactly 2.0, while Android 14 and later scale large sizes less than small ones (its non-linear font scaling: Gap, the table of its curve was not looked up here). The cap of 1.3 is a plain rule of ours in the same spirit: a title that was 56 dp in the first picture is 36 dp.
 - **A single line of text can be cut by its own break.** `BasicText` with `maxLines = 1` breaks at a hyphen when the whole word does not fit and shows only the first piece ("63. Al-"): a line that cannot fit even at its smallest size has to be allowed to wrap.
 - **The glue was the cause of most of the broken words** (every "Internationa" over "l"): at large text a break after the hyphen is the better break.

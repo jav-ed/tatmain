@@ -24,6 +24,18 @@ uv run .agents/skills/app-skills/Code/Preview/offscreen.py "density: 1" "size: 3
 
 For a single view pass `"route: components"` and the usual setup lines to `offscreen.py`, followed by e.g. `"tap: Colors" "shot: Scratch/Screenshots/colors.png"`.
 
+## Compare controls
+
+The [desktop prototype](../../../desktopApp/src/comparison/kotlin/com/example/quran/comparison/Comparison.kt) puts the real Tatmain controls and Compose Unstyled around one sample reading goal. Run `./gradlew :desktopApp:compareControls` for the interactive window. A wide window shows both sides together. A narrow one stacks them.
+
+Start with **Matched** to compare behavior. Switch to **Custom** for a new treatment of the slider, tabs, reminder and action. Change the time of day, use the keyboard on the tabs, adjust the duration and save on either side. Both sides share the changes. Reset clears the example. There is no storage, notification or change to a reader's settings.
+
+For the [offscreen comparison](../../../desktopApp/src/comparison/kotlin/com/example/quran/comparison/Render.kt) run the following command. It writes the renders to `Scratch/Screenshots/Compose_Unstyled/` and checks contrast, interaction and keyboard behavior. The [control library review](../Investigation/Ui_Assets/control_Libraries.md) explains what the comparison can establish.
+
+```bash
+uv run .agents/skills/app-skills/Code/Build/bounded_gradle.py :desktopApp:renderControls
+```
+
 ## Why a second JDK appears: JetBrains Runtime 25
 
 Hot Reload needs a **JetBrains Runtime (JBR)**, a JDK that can redefine classes while the app runs. The official page says the latest JBR supports Java 21 only, but Compose Hot Reload 1.2.0 (the version bundled with Compose Multiplatform 1.12.1) asked Gradle for **JBR 25**, and the build failed with "Failed to find suitable JetBrains Runtime 25 installation" until it could get one. Gradle fetches it by itself because `settings.gradle.kts` applies the `foojay-resolver-convention` plugin (version 1.0.0, the latest on 2026-10-08):

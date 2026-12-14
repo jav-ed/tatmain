@@ -52,6 +52,35 @@ compose.desktop {
     }
 }
 
+// Only these opt-in tasks resolve Compose Unstyled. Keep the catalogue and shipping targets on Foundation.
+val comparison = sourceSets.create("comparison")
+dependencies {
+    val scope = comparison.implementationConfigurationName
+    add(scope, projects.shared)
+    add(scope, compose.desktop.currentOs)
+    add(scope, libs.compose.ui.test)
+    listOf("tab-group", "slider", "toggle-switch", "button").forEach { control ->
+        add(scope, "com.composables:composeunstyled-$control:2.11.0")
+    }
+}
+
+tasks.register<JavaExec>("compareControls") {
+    group = "application"
+    description = "Compare Tatmain and Compose Unstyled in an interactive desktop window"
+    classpath = comparison.runtimeClasspath
+    mainClass.set("com.example.quran.comparison.ComparisonKt")
+}
+
+tasks.register<JavaExec>("renderControls") {
+    group = "verification"
+    description = "Render both versions and exercise their controls without opening a window"
+    classpath = comparison.runtimeClasspath
+    mainClass.set("com.example.quran.comparison.RenderKt")
+    systemProperty("java.awt.headless", "true")
+    maxHeapSize = "512m"
+    args(rootDir.resolve("Scratch/Screenshots/Compose_Unstyled").absolutePath)
+}
+
 // Reusable attribution metadata only. Original assets and a device's installed translation list are never exported.
 tasks.register<JavaExec>("exportCredits") {
     group = "documentation"

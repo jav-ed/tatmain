@@ -22,6 +22,8 @@
 
 ## The checklist for any new helper
 
+Start with the [design priorities](../../../DESIGN.md#intent). Compare the same task with the same content and styling to see what the helper changes about interaction. Then judge a distinct design on its own merits. A visual idea we can draw with either implementation belongs to Tatmain. Keep the helper only if its behavior or the work it saves justifies the dependency.
+
 A library, a tool, a font, an asset pack or an effect is admitted only if all of these hold. Check them with `gh` and the sources, never from memory ([rule 6 of the app-skills override map](../Setup/App_Skills/linker_App_Skills.md#the-rules-that-apply-here)).
 
 1. **Both platforms.** It runs on Android and iOS from our shared code (and on desktop, which our tests use). Android-only or iOS-only is out.

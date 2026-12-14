@@ -4,11 +4,18 @@ This file states the intent and points to the files that own each decision. It d
 
 ## Intent
 
-**The bar is an extremely high standard of beauty and craft** (owner, 2026-10-24, restated 2026-12-02). Every screen should look as if a very large amount of effort and attention to detail went into it, beautiful at first sight and finished in the small things, in every state (loading, empty, offline, error), with nothing left rough. Feeling impressive and luxurious is welcome as a result of that craft, never as a goal of its own. Finding the way is the designer's task: come up with real options that meet this bar (the `think-in-options` skill) and take the best direction.
+Tatmain should be beautiful at first sight and a pleasure to use every day. Give the same care to a single button, a full page and the moments when something is loading, empty, offline or has gone wrong. Explore genuinely different options with the `think-in-options` skill and choose the strongest one.
 
-**The character: beautiful, expertly crafted, joyful and engaging, with a dignified character.** Tatmain should be a pleasure to open every day. Dignity is never traded: it is how the words of Ar-Rahman and the reader are treated on every screen. Joy is shaped by the activity. Reading and listening protect concentration, with comfortable Arabic typography and clear recitation follow-along; the home, exploration, reciter pages and moments of progress have room for warmth, energy, surprise and visual expression. Each surface earns its own visual character. The reader chooses where taste differs: a setting beats a fixed look.
+Judge the result in this order (owner, 2026-12-14).
 
-Interactions feel immediate and satisfying. Motion, drawn art, ornament and our own marks can bring personality and pleasure as well as explain a change. Springs, brief overshoot, staggered arrivals and loops are options to judge in the rendered experience. Practical controls respond promptly, ongoing motion respects attention and the performance budget, and reduced motion gives a complete experience. The [polish guidance](Project_Manag/Docs/Design/Polish/linker_Polish.md) owns how motion is built and verified.
+1. **Visual craftsmanship.** Look closely at the lettering, proportions, spacing, shapes, textures and smallest details. Even a familiar control deserves an exceptional finish.
+2. **Intuitive use.** At a glance, the reader knows what is selected, what can be touched and what happens next. The action feels effortless.
+3. **Personality.** A component should feel unmistakably part of Tatmain, even without the app name. Let the character of each theme come through in its details.
+4. **Motion and feedback.** Each gesture gets an immediate response. A transition can explain what changed or bring a moment of delight. See [Polish](Project_Manag/Docs/Design/Polish/linker_Polish.md).
+5. **Accessibility and performance.** Keep the experience legible, responsive and complete with larger type, right-to-left layouts, assistive technology and reduced motion.
+6. **Maintainability and reuse.** Give shared behavior a clear home. Choose tools for the quality they help us achieve and the work they save.
+
+Honor the words of Ar-Rahman and treat the reader with dignity throughout. Protect concentration during reading and listening, with comfortable Arabic typography and clear recitation follow-along. Home, exploration, reciter pages and moments of progress have room for warmth, surprise, drawn art and ornament. Give the reader a choice where tastes differ.
 
 Every screen meets the `mobile-app-quality` skill, with [our own rules on top](Project_Manag/Docs/Decisions/Mobile_App_Quality/linker_Mobile_App_Quality.md), which win where they differ. Check every visual change by looking, not assuming: light and dark themes, a narrow phone, a wide window, large text and right-to-left, with [offscreen pictures](Project_Manag/Docs/Setup/desktop_Setup.md); measure contrast. Use sentence case for English text.
 

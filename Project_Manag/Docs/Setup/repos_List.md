@@ -4,9 +4,13 @@ Third-party or external repos cloned locally for source-code or documentation re
 
 First-party repos do not belong here. Track those in [Internal repo paths](internal_Repo_Paths.md).
 
-Convention: every clone uses `git clone --depth 1` and lands inside `/Repos/`. The full rules are in `.agents/skills/doc-start/References/repos_Convention.md`.
+Convention: every clone uses `git clone --depth 1` and lands inside `/Repos/`. The full rules are in `.agents/skills/doc-start/Tooling/repos_Convention.md`.
 
 ## Repos
+
+- **RikkaUi**: source reference for theme presets, tab selection, button variants and slider interaction. Reviewed 2026-12-14 at `43ac1bcb2534a3f292a652cdaf3754b476350bc0` under Apache-2.0. See [Control libraries](../Investigation/Ui_Assets/control_Libraries.md).
+  - URL: https://github.com/rainxchzed/RikkaUi
+  - Clone: `git clone --depth 1 --single-branch https://github.com/rainxchzed/RikkaUi.git Repos/RikkaUi`
 
 - **lfm3-audio**: pinned upstream Hugging Face source/configuration for the local ASR audit, checked 2026-10-28 at `9d49701c372d6011d900f6abb40c6b296fb706dd`, custom LFM Open License v1.0. The source-only clone was removed on the owner's 2026-10-28 request; the clone command remains provenance, not authorization to reacquire. [Configuration audit](../Investigation/Audio_Timing/liquid_Lfm3.md#configuration-audit-after-the-owners-challenge).
   - URL: https://huggingface.co/LiquidAI/LFM3-Audio-2B
