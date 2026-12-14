@@ -10,6 +10,10 @@ The main reason to consider Unstyled is interaction. The desktop prototype exerc
 
 The experiment uses a separate `comparison` source set. It establishes JVM compatibility. Mobile accessibility, platform gestures, size and performance need their own evidence before adoption.
 
+## A hybrid control
+
+The [text size example](../../Setup/desktop_Setup.md#compare-text-sizes) pairs the existing `RingButton` with an Unstyled slider. The buttons retain the app's two-unit steps, including the shorter last step at a limit. The ruler can reach each whole size directly. This matters when an intermediate size lies between two button steps. The app supplies the allowed ranges and shows the result through its own preview. The experiment keeps the reader's saved choices untouched.
+
 ## What we would gain
 
 [Compose Unstyled](https://klibs.io/project/composablehorizons/compose-unstyled) 2.11.0 lists Android, JVM and iOS and uses the MIT licence. Its [version catalogue](https://github.com/composablehorizons/compose-unstyled/blob/b1d7268ab2adc3f8992467994faf83ba76405329/gradle/libs.versions.toml) uses Compose 1.12.0 and Android minimum 23. The prototype resolves the modules against the app's Compose 1.12.1.

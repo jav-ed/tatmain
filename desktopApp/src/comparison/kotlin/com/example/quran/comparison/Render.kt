@@ -108,7 +108,7 @@ fun main(args: Array<String>) {
 }
 
 @OptIn(ExperimentalTestApi::class)
-private fun ComposeUiTest.capture(directory: File, name: String) {
+internal fun ComposeUiTest.capture(directory: File, name: String) {
     waitForIdle()
     val bitmap = onRoot().captureToImage().asSkiaBitmap()
     Image.makeFromBitmap(bitmap).use { image ->

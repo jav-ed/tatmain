@@ -7,6 +7,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
@@ -28,14 +30,22 @@ import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.feature.settings.reading.TextSample
 import com.example.quran.typography
 
-fun main() = application {
-    Window(
-        onCloseRequest = ::exitApplication, title = "Tatmain · Compare controls",
-        state = rememberWindowState(width = 964.dp, height = 800.dp),
-    ) {
-        Comparison(remember { ComparisonState() }, toolbar = true)
+fun main(args: Array<String>) {
+    val sample = when (args.toList()) {
+        emptyList<String>() -> null
+        listOf("sizes") -> readingSample()
+        else -> error("Expected no arguments for the goal comparison, or 'sizes' for text sizes. Received ${args.toList()}")
+    }
+    application {
+        Window(
+            onCloseRequest = ::exitApplication, title = "Tatmain · Compare controls",
+            state = rememberWindowState(width = 964.dp, height = 800.dp),
+        ) {
+            Comparison(remember { ComparisonState() }, toolbar = true, sample = sample)
+        }
     }
 }
 
@@ -47,6 +57,7 @@ internal data class Goal(val period: Period = Period.Morning, val minutes: Int =
 
 // Both sides edit the same in-memory example. No actual notifications, settings or personal data.
 internal class ComparisonState {
+    var settings by mutableStateOf(ReadingSettings())
     var goal by mutableStateOf(Goal())
     var saved by mutableStateOf<Goal?>(null)
     var night by mutableStateOf(false)
@@ -54,30 +65,38 @@ internal class ComparisonState {
     var still by mutableStateOf(false)
 
     fun reset() {
+        settings = ReadingSettings()
         goal = Goal()
         saved = null
     }
 }
 
 @Composable
-internal fun Comparison(state: ComparisonState, toolbar: Boolean) {
-    val type = remember { ReadingSettings() }.typography()
+internal fun Comparison(state: ComparisonState, toolbar: Boolean, sample: TextSample? = null) {
+    val type = state.settings.typography()
     QuranTheme(if (state.night) AppTheme.InkNight else AppTheme.Ink, type) {
         CompositionLocalProvider(LocalSystemReducesMotion provides state.still) {
             BoxWithConstraints(Modifier.fillMaxSize().background(QuranTheme.colors.background), contentAlignment = Alignment.TopCenter) {
                 val paired = maxWidth >= 740.dp
                 Column(Modifier.widthIn(max = 1040.dp).fillMaxWidth().verticalScroll(rememberScrollState())) {
-                    if (toolbar) Tools(state)
+                    if (toolbar) Tools(state, sizes = sample != null)
+                    val panel: @Composable (Boolean, Modifier) -> Unit = { trial, modifier ->
+                        if (sample != null) SizeExample(state, sample, trial, modifier)
+                        else Example(state, trial, modifier)
+                    }
                     if (paired) {
-                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
-                            Example(state, prototype = false, Modifier.weight(1f))
-                            Box(Modifier.width(1.dp).fillMaxHeight().background(QuranTheme.colors.divider))
-                            Example(state, prototype = true, Modifier.weight(1f))
+                        // The real settings rows measure their available space and cannot be queried for intrinsic height.
+                        val divider = QuranTheme.colors.divider
+                        Row(Modifier.fillMaxWidth().drawBehind {
+                            drawLine(divider, Offset(center.x, 0f), Offset(center.x, size.height), 1.dp.toPx())
+                        }, horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+                            panel(false, Modifier.weight(1f))
+                            panel(true, Modifier.weight(1f))
                         }
                     } else {
-                        Example(state, prototype = false, Modifier.fillMaxWidth())
+                        panel(false, Modifier.fillMaxWidth())
                         HairlineDivider()
-                        Example(state, prototype = true, Modifier.fillMaxWidth())
+                        panel(true, Modifier.fillMaxWidth())
                     }
                 }
             }
@@ -86,13 +105,13 @@ internal fun Comparison(state: ComparisonState, toolbar: Boolean) {
 }
 
 @Composable
-private fun Tools(state: ComparisonState) {
+private fun Tools(state: ComparisonState, sizes: Boolean) {
     FlowRow(
         Modifier.fillMaxWidth().background(QuranTheme.colors.surface).padding(horizontal = Spacing.pageSide, vertical = Spacing.xs),
         horizontalArrangement = Arrangement.SpaceBetween,
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        UnderlineTabs(
+        if (sizes) QuranText("Text size", QuranTheme.typography.entry) else UnderlineTabs(
             listOf("Matched", "Custom"), if (state.custom) 1 else 0,
             { state.custom = it == 1 }, Modifier.width(210.dp),
         )
@@ -127,7 +146,7 @@ private fun Example(state: ComparisonState, prototype: Boolean, modifier: Modifi
         val slider = Modifier.testTag("$side-slider")
         // Keep the English duration scale in the app's direction even in a mirrored preview.
         CompositionLocalProvider(LocalLayoutDirection provides InterfaceLayoutDirection) {
-            if (prototype) TrialSlider(goal.minutes, changeMinutes, custom, slider)
+            if (prototype) TrialSlider(goal.minutes, 5..60, "Reading duration", "${goal.minutes} minutes", changeMinutes, custom, slider)
             else SeekBar(goal.minutes, 5, 60, changeMinutes, "Reading duration", { "$it minutes" }, slider.height(48.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 for (end in listOf("5 min", "60 min")) QuranText(end, type.caption.copy(textDirection = TextDirection.Ltr), color = c.textSecondary)

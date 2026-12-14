@@ -77,15 +77,20 @@ internal fun TrialTabs(period: Period, onSelect: (Period) -> Unit, custom: Boole
 }
 
 @Composable
-internal fun TrialSlider(minutes: Int, change: (Int) -> Unit, custom: Boolean, modifier: Modifier) {
+internal fun TrialSlider(
+    value: Int, range: IntRange, description: String, valueText: String,
+    change: (Int) -> Unit, custom: Boolean, modifier: Modifier,
+) {
+    require(range.first < range.last && value in range) { "$description needs a value in a non-empty interval. Received $value for $range" }
+    val intervals = range.last - range.first
     val c = QuranTheme.colors
     val diameter = if (custom) 24.dp else 16.dp
     UnstyledSlider(
-        value = minutes.toFloat(), onValueChange = { change(it.roundToInt()) },
-        valueRange = 5f..60f, steps = 54,
+        value = value.toFloat(), onValueChange = { change(it.roundToInt()) },
+        valueRange = range.first.toFloat()..range.last.toFloat(), steps = intervals - 1,
         modifier = modifier.fillMaxWidth().height(48.dp).semantics {
-            contentDescription = "Reading duration"
-            stateDescription = "$minutes minutes"
+            contentDescription = description
+            stateDescription = valueText
         },
         track = { state ->
             Canvas(Modifier.fillMaxWidth().height(32.dp)) {
@@ -94,15 +99,15 @@ internal fun TrialSlider(minutes: Int, change: (Int) -> Unit, custom: Boolean, m
                 val rtl = layoutDirection == LayoutDirection.Rtl
                 fun x(fraction: Float) = inset + span * (if (rtl) 1f - fraction else fraction)
                 if (custom) {
-                    // One graduation per minute, with taller marks every five.
-                    for (n in 5..60) {
+                    // A tick for each possible value, with taller marks every five.
+                    for (n in range) {
                         val h = when {
                             n % 15 == 0 -> 11.dp
                             n % 5 == 0 -> 8.dp
                             else -> 4.dp
                         }.toPx()
-                        val at = x((n - 5) / 55f)
-                        drawLine(if (n <= minutes) c.text else c.edge, Offset(at, center.y - h), Offset(at, center.y + h),
+                        val at = x((n - range.first).toFloat() / intervals)
+                        drawLine(if (n <= value) c.text else c.edge, Offset(at, center.y - h), Offset(at, center.y + h),
                             if (n % 5 == 0) 1.5.dp.toPx() else 1.dp.toPx(), StrokeCap.Round)
                     }
                 } else {

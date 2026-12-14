@@ -36,6 +36,14 @@ For the [offscreen comparison](../../../desktopApp/src/comparison/kotlin/com/exa
 uv run .agents/skills/app-skills/Code/Build/bounded_gradle.py :desktopApp:renderControls
 ```
 
+### Compare text sizes
+
+Run `./gradlew :desktopApp:compareControls --args=sizes` to try the [text-size comparison](../../../desktopApp/src/comparison/kotlin/com/example/quran/comparison/SizeExample.kt). It puts the app's size controls and line spacing choices together on the left. On the right, the same theme and ring buttons work with an Unstyled ruler and spacing tabs. Both sides share the same temporary settings. Use Reset to restore the defaults.
+
+The preview uses the normal local reading installer and `QuranRepository`. Both sides show the same verified first ayah and its translation through the app's `TextPreview`. This needs the local [asset sources](../Architecture/asset_Import.md). Missing inputs stop the comparison. The reading goal example runs independently.
+
+Run `uv run .agents/skills/app-skills/Code/Build/bounded_gradle.py :desktopApp:renderTextSizes` for screenshots and the size, spacing and keyboard checks without a window.
+
 ## Why a second JDK appears: JetBrains Runtime 25
 
 Hot Reload needs a **JetBrains Runtime (JBR)**, a JDK that can redefine classes while the app runs. The official page says the latest JBR supports Java 21 only, but Compose Hot Reload 1.2.0 (the version bundled with Compose Multiplatform 1.12.1) asked Gradle for **JBR 25**, and the build failed with "Failed to find suitable JetBrains Runtime 25 installation" until it could get one. Gradle fetches it by itself because `settings.gradle.kts` applies the `foojay-resolver-convention` plugin (version 1.0.0, the latest on 2026-10-08):

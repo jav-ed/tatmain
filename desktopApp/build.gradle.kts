@@ -22,6 +22,10 @@ dependencies {
     implementation(libs.ktor.client.core)
 }
 
+// The offscreen driver and the typography comparison install from the same verified local files.
+val previewAssets = providers.gradleProperty("quran.assets.dir").orElse(rootDir.parentFile.resolve("02_Quran_Assets").path)
+val previewCopies = providers.gradleProperty("quran.providerCopies.dir").orElse(rootDir.parentFile.resolve("04_Quran_Provider_Copies").path)
+
 // Runs the app with no window and no real input and takes pictures (see offscreen/Offscreen.kt). Used through
 // .agents/skills/app-skills/Code/Preview/offscreen.py, which passes the script file with --args.
 tasks.register<JavaExec>("offscreen") {
@@ -32,9 +36,9 @@ tasks.register<JavaExec>("offscreen") {
     maxHeapSize = "512m"
     systemProperty("java.awt.headless", "true")
     // The scripted network of the download pictures serves our own copy of the files, and reads the catalog the build ships.
-    val assetsDir = providers.gradleProperty("quran.assets.dir").orElse(rootDir.parentFile.resolve("02_Quran_Assets").path).get()
+    val assetsDir = previewAssets.get()
     systemProperty("quran.assets.dir", assetsDir)
-    systemProperty("quran.providerCopies.dir", providers.gradleProperty("quran.providerCopies.dir").orElse(rootDir.parentFile.resolve("04_Quran_Provider_Copies").path).get())
+    systemProperty("quran.providerCopies.dir", previewCopies.get())
     systemProperty("quran.catalog", File(assetsDir, "Code/download_catalog.txt").path)
     systemProperty("quran.recitation.catalog", File(assetsDir, "Code/download_catalog_recitations.txt").path)
     systemProperty("quran.font.catalog", File(assetsDir, "Code/Fonts/catalog.txt").path)
@@ -54,11 +58,10 @@ compose.desktop {
 
 // Only these opt-in tasks resolve Compose Unstyled. Keep the catalogue and shipping targets on Foundation.
 val comparison = sourceSets.create("comparison")
+configurations[comparison.implementationConfigurationName].extendsFrom(configurations["implementation"])
 dependencies {
     val scope = comparison.implementationConfigurationName
-    add(scope, projects.shared)
-    add(scope, compose.desktop.currentOs)
-    add(scope, libs.compose.ui.test)
+    add(scope, sourceSets["main"].output)
     listOf("tab-group", "slider", "toggle-switch", "button").forEach { control ->
         add(scope, "com.composables:composeunstyled-$control:2.11.0")
     }
@@ -69,6 +72,20 @@ tasks.register<JavaExec>("compareControls") {
     description = "Compare Tatmain and Compose Unstyled in an interactive desktop window"
     classpath = comparison.runtimeClasspath
     mainClass.set("com.example.quran.comparison.ComparisonKt")
+    systemProperty("quran.assets.dir", previewAssets.get())
+    systemProperty("quran.providerCopies.dir", previewCopies.get())
+}
+
+tasks.register<JavaExec>("renderTextSizes") {
+    group = "verification"
+    description = "Compare the current text sizes and the ruler with the same verified reading preview"
+    classpath = comparison.runtimeClasspath
+    mainClass.set("com.example.quran.comparison.RenderSizesKt")
+    systemProperty("quran.assets.dir", previewAssets.get())
+    systemProperty("quran.providerCopies.dir", previewCopies.get())
+    systemProperty("java.awt.headless", "true")
+    maxHeapSize = "512m"
+    args(rootDir.resolve("Scratch/Screenshots/Compose_Unstyled").absolutePath)
 }
 
 tasks.register<JavaExec>("renderControls") {
