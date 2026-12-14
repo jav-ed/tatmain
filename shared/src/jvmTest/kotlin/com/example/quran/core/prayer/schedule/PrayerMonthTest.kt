@@ -62,9 +62,10 @@ class PrayerMonthTest {
     }
 
     @Test
-    fun aMissingChoiceIsAskedForAndNothingIsMadeUp() {
-        assertEquals(MonthOutlook.NotSet(needsPlace = true, needsMethod = true), prayerMonth(PrayerSettings(), clock, 2026, 10))
-        assertEquals(MonthOutlook.NotSet(needsPlace = false, needsMethod = true), prayerMonth(PrayerSettings(place = makkah.place), clock, 2026, 10))
+    fun theMonthNeedsOnlyAPlaceAndUsesTheSameDefaultAsToday() {
+        assertEquals(MonthOutlook.NotSet, prayerMonth(PrayerSettings(), clock, 2026, 10))
+        val month = prayerMonth(PrayerSettings(place = makkah.place), clock, 2026, 10) as MonthOutlook.Ready
+        assertEquals(CalculationMethod.Karachi, month.method)
     }
 
     @Test

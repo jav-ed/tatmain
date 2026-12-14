@@ -33,7 +33,7 @@ sealed interface RuleNote {
 /** What the prayer times page can be showing. Built by [prayerOutlook]. */
 sealed interface PrayerOutlook {
     /** The reader has not chosen what the times need: the page asks, it does not guess. */
-    data class NotSet(val needsPlace: Boolean, val needsMethod: Boolean) : PrayerOutlook
+    data object NotSet : PrayerOutlook
 
     /**
      * The sun and the rules give no times for this day and place. [reason] says why, [sunDoesNotRiseOrSet] is true for a polar day or night, where the reader can choose to

@@ -167,8 +167,9 @@ class CallFlowTest : FlowTest() {
     fun withoutAPlaceThePageSendsTheReaderToChooseOne() {
         val store = newStore().also { runBlocking { it.call.save(CallSettings().with(Prayer.FAJR, CallKind.Notice)) } }
         runApp(store, startRoutes = parseStartRoute("prayer:call"), ready = CallPageWords.INTRO, zonedClock = friday, callScheduler = FixedCallScheduler(everything)) {
-            assertShown("Choose a place and a method first")
-            assertShown("Method and place")
+            assertShown("Choose your place first")
+            onNodeWithText("Choose your place").performScrollTo().performClick()
+            assertDescribed("Search by city or country")
         }
     }
 

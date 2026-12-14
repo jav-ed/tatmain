@@ -116,7 +116,7 @@ class PrayerMonthFlowTest : FlowTest() {
     }
 
     @Test
-    fun withoutAPlaceTheMonthAsksForOne() = runApp(newStore(), ready = "Where are you?", startRoutes = parseStartRoute("prayer:month"), zonedClock = friday) {
+    fun withoutAPlaceTheMonthAsksForOne() = runApp(newStore(), ready = "Choose your place", startRoutes = parseStartRoute("prayer:month"), zonedClock = friday) {
         assertShown("Calculation method")
         assertMissing("Rabi' al-Thani 1448")
     }

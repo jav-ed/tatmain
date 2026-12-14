@@ -87,7 +87,7 @@ class MainMenuFlowTest : FlowTest() {
 
     @Test
     fun withNoPlaceChosenThePrayerLineSaysWhatIsNeededAndNoTime() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
-        assertShown("Choose place and method")
+        assertShown("Choose your place")
         assertMissing("18:01")
     }
 

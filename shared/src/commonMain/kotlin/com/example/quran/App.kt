@@ -56,6 +56,11 @@ import com.example.quran.core.design.components.loading.ReadingLoaderBar
 import com.example.quran.core.download.ReadingLoad
 import com.example.quran.navigation.DownloadsPage
 import com.example.quran.navigation.HomePage
+import com.example.quran.navigation.PrayerMethodPage
+import com.example.quran.navigation.PrayerMonthPage
+import com.example.quran.navigation.PrayerPlacePage
+import com.example.quran.navigation.PrayerSettingsPage
+import com.example.quran.navigation.PrayerTimesPage
 import com.example.quran.navigation.Reader
 import com.example.quran.navigation.Welcome
 import kotlinx.coroutines.flow.map
@@ -243,21 +248,27 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         SecondPlayerStaysOnTheDuaPage(platform.secondPlayer, backStack.lastOrNull())
         val actions = remember(viewModel) { viewModel.actions() }
         val wiring = rememberScreenWiring(state, viewModel, actions, platform, player, playerState, backStack)
-        // With a bar below, the bar itself sits above the system navigation bar, so the screen above must not. The loader of the first install stands above the player bar and keeps away from the welcome page.
+        // With a bar below, the bar itself sits above the system navigation bar, so the screen above must not. The first-install bar stands above the player.
         val playerShown = playerState !is PlayerState.Idle
-        val welcomeOpen = backStack.lastOrNull() == Welcome
+        // Place search and prayer times work offline. A reading download error here looks like the place failed to save.
+        // Leave the download running and show its status again when the reader leaves this flow.
+        val hideReadingBar = when (backStack.lastOrNull()) {
+            Welcome, PrayerTimesPage, PrayerPlacePage, PrayerSettingsPage, PrayerMethodPage, PrayerMonthPage -> true
+            else -> false
+        }
         LaunchedEffect(viewModel) {
             if (platform.feedbackVersion != null) viewModel.feedback.claim(platform.today(), onHome = false)
         }
-        val loaderShown by remember(viewModel) { viewModel.readingLoader.load.map { it !is ReadingLoad.Quiet } }.collectAsState(false)
+        val loaderActive by remember(viewModel) { viewModel.readingLoader.load.map { it !is ReadingLoad.Quiet } }.collectAsState(false)
+        val loaderShown = loaderActive && !hideReadingBar
         // On the home the bar floats over its picture (PlayerBarPlace); everywhere else it takes its own room under the screens.
         val barPlace = rememberPlayerBarPlace(onHome = backStack.lastOrNull() == HomePage, barShown = playerShown && !loaderShown)
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize()) {
-                Box(Modifier.weight(1f).then(if ((playerShown && !barPlace.floating) || (loaderShown && !welcomeOpen)) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
+                Box(Modifier.weight(1f).then(if ((playerShown && !barPlace.floating) || loaderShown) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
                     CompositionLocalProvider(LocalBarStandSink provides barPlace.sink, LocalBarLift provides barPlace.lift) { Screens(wiring, backStack, requests) }
                 }
-                ReadingLoaderBar(viewModel.readingLoader, onOpenDownloads = { wiring.value.open(DownloadsPage) }, hidden = welcomeOpen, aboveSystemBar = !playerShown)
+                ReadingLoaderBar(viewModel.readingLoader, onOpenDownloads = { wiring.value.open(DownloadsPage) }, hidden = hideReadingBar, aboveSystemBar = !playerShown)
                 barPlace.Reserve()
             }
             val showPlayingInReader = { place: AyahRef ->

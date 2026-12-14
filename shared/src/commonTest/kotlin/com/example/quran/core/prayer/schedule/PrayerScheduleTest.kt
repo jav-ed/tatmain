@@ -41,11 +41,12 @@ class PrayerScheduleTest {
     }
 
     @Test
-    fun whatIsMissingIsNamedAndNothingIsGuessed() {
+    fun aPlaceAloneGivesTimesWithTheDefaultMethod() {
         val clock = FakeZonedClock(0)
-        assertEquals(PrayerOutlook.NotSet(needsPlace = true, needsMethod = true), prayerOutlook(PrayerSettings(), clock))
-        assertEquals(PrayerOutlook.NotSet(needsPlace = false, needsMethod = true), prayerOutlook(PrayerSettings(place = makkah), clock))
-        assertEquals(PrayerOutlook.NotSet(needsPlace = true, needsMethod = false), prayerOutlook(PrayerSettings(method = CalculationMethod.Karachi), clock))
+        assertEquals(PrayerOutlook.NotSet, prayerOutlook(PrayerSettings(), clock))
+        assertEquals(PrayerOutlook.NotSet, prayerOutlook(PrayerSettings(method = CalculationMethod.UmmAlQura), clock))
+        val day = ready(PrayerSettings(place = makkah), utc(CalendarDay(2026, 3, 21), 12))
+        assertEquals(CalculationMethod.Karachi, day.method)
     }
 
     @Test

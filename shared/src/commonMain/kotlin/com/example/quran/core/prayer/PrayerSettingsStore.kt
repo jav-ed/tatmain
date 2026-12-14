@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.first
 
 /**
  * The prayer times choices (place, method, Asr, the rule for far north places, the minutes added, the clock) in the same small file as the reading choices, under keys of their
- * own. Nothing saved is the first launch and gives [PrayerSettings] with nothing chosen. Once anything is saved the whole block is there: a part of it, a name that no longer
+ * own. Nothing saved is the first launch and gives [PrayerSettings] with the default method and no place. Once anything is saved the whole block is there: a part of it, a name that no longer
  * exists or a place outside the globe is broken data and stops the load, like the reading settings. A migrated place is resolved from SQLite by ID; its location and adjustments
  * are no longer duplicated here. The legacy form is read for the one-time migration and for tools that seed a first launch.
  */
@@ -40,7 +40,8 @@ class PrayerSettingsStore(private val dataStore: DataStore<Preferences>) {
         }
         return PrayerSettings(
             place = if (active == null) readPlace(saved) else active.place,
-            method = saved[METHOD]?.let(CalculationMethod::valueOf),
+            // Older versions allowed saving a place before choosing a method. Unknown names still fail in valueOf.
+            method = saved[METHOD]?.let(CalculationMethod::valueOf) ?: PrayerSettings.DEFAULT_METHOD,
             madhab = Madhab.valueOf(saved[MADHAB]!!),
             highLatitudeRule = HighLatitudeRule.valueOf(saved[HIGH_LATITUDE]!!),
             adjustments = if (active == null) readAdjustments(checkNotNull(saved[ADJUSTMENTS]) { "Legacy prayer choices have no adjustments" }) else active.adjustments,
@@ -66,7 +67,7 @@ class PrayerSettingsStore(private val dataStore: DataStore<Preferences>) {
                 saved[PLACE_ZONE] = place.zoneId
                 if (place.country == null) saved.remove(PLACE_COUNTRY) else saved[PLACE_COUNTRY] = place.country
             }
-            if (settings.method == null) saved.remove(METHOD) else saved[METHOD] = settings.method.name
+            saved[METHOD] = settings.method.name
             saved[MADHAB] = settings.madhab.name
             saved[HIGH_LATITUDE] = settings.highLatitudeRule.name
             val activeId = settings.savedPlaceId

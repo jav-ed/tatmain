@@ -39,8 +39,8 @@ data class PlannedCall(
 
 /** What the plan of the calls is for the reader's choices. */
 sealed interface CallOutlook {
-    /** The reader turned a call on, and the place or the method that the times need is missing: the page asks, nothing is guessed. */
-    data class NotSet(val needsPlace: Boolean, val needsMethod: Boolean) : CallOutlook
+    /** The reader turned a call on, and the place is missing: the page asks, nothing is guessed. */
+    data object NotSet : CallOutlook
 
     /** No call is on, so there is nothing to set. */
     data object NothingOn : CallOutlook
@@ -57,9 +57,8 @@ sealed interface CallOutlook {
 fun callPlan(prayer: PrayerSettings, calls: CallSettings, clock: ZonedClock, nowUtcSeconds: Long = clock.nowUtcSeconds(), days: Int = CALL_DAYS): CallOutlook {
     require(days > 0) { "A plan covers at least one day, $days was given" }
     if (!calls.anyOn) return CallOutlook.NothingOn
-    val place = prayer.place
+    val place = prayer.place ?: return CallOutlook.NotSet
     val method = prayer.method
-    if (place == null || method == null) return CallOutlook.NotSet(needsPlace = place == null, needsMethod = method == null)
 
     val first = clock.dayAt(place.zoneId, nowUtcSeconds)
     val planned = mutableListOf<PlannedCall>()

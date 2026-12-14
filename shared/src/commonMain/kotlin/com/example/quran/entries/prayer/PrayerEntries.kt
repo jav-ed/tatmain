@@ -29,6 +29,8 @@ import com.example.quran.feature.prayer.month.PrayerMonthScreen
 import com.example.quran.feature.prayer.place.PrayerPlaceScreen
 import com.example.quran.feature.prayer.settings.PrayerSettingsScreen
 import com.example.quran.feature.prayer.times.PrayerTimesScreen
+import com.example.quran.core.design.scene.SkyNow
+import com.example.quran.core.design.scene.time.SkyMoment
 import com.example.quran.core.design.scene.window.SceneView
 import com.example.quran.core.scene.FINISHED_LOOKS
 import com.example.quran.entries.home.rememberHomeMoment
@@ -37,11 +39,13 @@ import com.example.quran.entries.home.rememberHomeMoment
 internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<ScreenWiring>) {
     entry<PrayerTimesPage> {
         with(wiring.value) {
-            // The window is the home's own picture at this hour; a picture of the theme's paper has no sky, and the calm dunes stand in then.
-            val moment = rememberHomeMoment(prayer, calendar)
-            val window = SceneView.of(home.settings.scene, moment.sky)
-                ?: checkNotNull(SceneView.of(FINISHED_LOOKS.first().scene, moment.sky)) { "The calm dunes have a sky, so a window can always be drawn on them" }
-            PrayerTimesScreen(prayer, window, onOpenSettings = { open(PrayerSettingsPage) }, onOpenPlace = { open(PrayerSettingsPage); open(PrayerPlacePage) }, onOpenMethod = { open(PrayerSettingsPage); open(PrayerMethodPage) }, onOpenCalendar = { open(CalendarPage) }, onOpenMonth = { open(PrayerMonthPage) }, onOpenCall = { open(PrayerCallPage) }, onBack = { back() })
+            // The cropped card has no safe path for a bright sun or moon across the digits. Keep the landscape and the actual light of the hour.
+            val sky = rememberHomeMoment(prayer, calendar).sky
+            val light = with(sky.moment) { SkyMoment(tone, sun = null, moon = null, dayShare, dhuhrShare, asrShare) }
+            val clockSky = SkyNow(light, sky.moon, sky.day)
+            val window = SceneView.of(home.settings.scene, clockSky)
+                ?: checkNotNull(SceneView.of(FINISHED_LOOKS.first().scene, clockSky)) { "The first home scene must have a sky for the prayer times card" }
+            PrayerTimesScreen(prayer, window, onOpenSettings = { open(PrayerSettingsPage) }, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onOpenCalendar = { open(CalendarPage) }, onOpenMonth = { open(PrayerMonthPage) }, onOpenCall = { open(PrayerCallPage) }, onBack = { back() })
         }
     }
     entry<PrayerSettingsPage> {
@@ -63,7 +67,7 @@ internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<S
         with(wiring.value) {
             // The row that opens this page is only drawn where the phone can make a call, so a page opened without one is a mistake in the caller and stops with a message.
             val call = requireNotNull(prayer.call) { "The call to prayer page was opened on a device that cannot make a call to prayer" }
-            CallScreen(prayer, call, onOpenMethodAndPlace = { open(PrayerSettingsPage) }, onOpenAdhanLook = { open(AdhanLookPage) }, onBack = { back() })
+            CallScreen(prayer, call, onOpenPlace = { open(PrayerPlacePage) }, onOpenAdhanLook = { open(AdhanLookPage) }, onBack = { back() })
         }
     }
     entry<AdhanPage> { page ->
@@ -78,7 +82,7 @@ internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<S
     }
     entry<PrayerMonthPage> {
         with(wiring.value) {
-            PrayerMonthScreen(prayer, onOpenPlace = { open(PrayerSettingsPage); open(PrayerPlacePage) }, onOpenMethod = { open(PrayerSettingsPage); open(PrayerMethodPage) }, onSwapLead = { calendar.change { it.copy(lead = it.lead.other) } }, onBack = { back() })
+            PrayerMonthScreen(prayer, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onSwapLead = { calendar.change { it.copy(lead = it.lead.other) } }, onBack = { back() })
         }
     }
     entry<CalendarPage> {

@@ -50,7 +50,7 @@ import kotlinx.coroutines.launch
  * what the next call is. "Show a notice now" lets the reader see one and know the phone lets it through.
  */
 @Composable
-fun CallScreen(prayer: PrayerControl, call: CallControl, onOpenMethodAndPlace: () -> Unit, onOpenAdhanLook: () -> Unit, onBack: () -> Unit) {
+fun CallScreen(prayer: PrayerControl, call: CallControl, onOpenPlace: () -> Unit, onOpenAdhanLook: () -> Unit, onBack: () -> Unit) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     val scheduler = call.scheduler
@@ -116,7 +116,7 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, onOpenMethodAndPlace: (
 
         if (call.settings.anyOn) {
             when (plan) {
-                is CallOutlook.NotSet -> NeedsBlock("Choose a place and a method first", "A call is made at the time of a prayer, and the time needs your place and the way you calculate it.", "Method and place", onOpenMethodAndPlace)
+                is CallOutlook.NotSet -> NeedsBlock("Choose your place first", "The call to prayer follows the times for your place.", "Choose your place", onOpenPlace)
                 is CallOutlook.NothingOn -> Unit
                 is CallOutlook.Planned -> {
                     if (!permissions.exactAlarmsAllowed) NeedsBlock(CallPageWords.EXACT_TITLE, CallPageWords.EXACT_BODY, "Open the setting", scheduler::openExactAlarmSettings)

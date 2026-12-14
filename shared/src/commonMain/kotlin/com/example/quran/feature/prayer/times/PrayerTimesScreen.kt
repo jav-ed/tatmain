@@ -52,7 +52,7 @@ import com.example.quran.core.design.scene.window.SceneView
 
 /**
  * The prayer times page (feature Z1, Z2): the place, the prayer that comes next with the time left and the door to its sound, the date over the six times of the day, the night, and in
- * short what the times are calculated from. Until the reader has chosen a place and a method the page asks for them ([PrayerSetup]) and shows nothing else, and on a day without times
+ * short what the times are calculated from. Until the reader has chosen a place the page asks for it ([PrayerSetup]) and shows nothing else, and on a day without times
  * it says why: it never shows a time it cannot calculate. Project_Manag/Docs/Azan/screens.md.
  */
 @Composable
@@ -70,14 +70,16 @@ fun PrayerTimesScreen(
     Box {
         PageScaffold(
             title = "Prayer times",
+            // A long search or coordinate form must not leave the next prayer scrolled off the top.
+            panelKey = outlook is PrayerOutlook.NotSet,
             onBack = onBack,
             // The choices of the times are one touch away at the top, where a reader looks for them, and not a row at the end of a long page.
-            actions = { if (outlook is PrayerOutlook.Ready) IconSymbolButton(LucideIcons.SlidersHorizontal, "Method and place", onOpenSettings, tint = QuranTheme.colors.text) },
+            actions = { if (outlook !is PrayerOutlook.NotSet) IconSymbolButton(LucideIcons.SlidersHorizontal, "Method and place", onOpenSettings, tint = QuranTheme.colors.text) },
         ) {
             when (outlook) {
-                is PrayerOutlook.NotSet -> PrayerSetup(control.settings, outlook.needsPlace, outlook.needsMethod, onOpenPlace, onOpenMethod)
-                is PrayerOutlook.Unavailable -> NoTimesBlock(outlook, control, onOpenSettings)
-                is PrayerOutlook.Ready -> ReadyBlock(outlook, window, control.settings, control.calendar, control.call, soundCall, sheets, onOpenCalendar, onOpenMonth, onOpenCall)
+                is PrayerOutlook.NotSet -> PrayerSetup(control, onOpenMethod)
+                is PrayerOutlook.Unavailable -> NoTimesBlock(outlook, control, onOpenPlace)
+                is PrayerOutlook.Ready -> ReadyBlock(outlook, window, control.settings, control.calendar, control.call, soundCall, sheets, onOpenMethod, onOpenCalendar, onOpenMonth, onOpenCall)
             }
         }
         if (soundCall != null) SoundSheetLayers(soundCall, sheets)
@@ -87,7 +89,7 @@ fun PrayerTimesScreen(
 @Composable
 private fun ColumnScope.ReadyBlock(
     outlook: PrayerOutlook.Ready, window: SceneView, settings: PrayerSettings, calendar: CalendarSettings, call: CallControl?, soundCall: CallControl?, sheets: SoundSheets,
-    onOpenCalendar: () -> Unit, onOpenMonth: () -> Unit, onOpenCall: () -> Unit,
+    onOpenMethod: () -> Unit, onOpenCalendar: () -> Unit, onOpenMonth: () -> Unit, onOpenCall: () -> Unit,
 ) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
@@ -99,6 +101,7 @@ private fun ColumnScope.ReadyBlock(
     val nextPrayer = outlook.next?.prayer
     val door = if (soundCall != null && nextPrayer != null) soundDoorWords(soundCall, nextPrayer) else null
     NextPrayerCard(outlook, use24Hours, window, door = door, onOpenDoor = { sheets.show(checkNotNull(nextPrayer) { "The door to the sound is only drawn while a prayer is next" }) })
+    MethodRow(outlook.method, onOpenMethod)
     // The date heads the list of the day it is the date of: the row's own room above and the gap of the page set it apart from the card, and a hairline under it from the times.
     Column(Modifier.fillMaxWidth()) {
         DateHeading(outlook, calendar, onOpenCalendar)
@@ -154,14 +157,14 @@ private fun DateHeading(outlook: PrayerOutlook.Ready, calendar: CalendarSettings
 
 // A day without times: the page says why, and where the sun does not rise or set it offers the times of the 48th parallel, named as that.
 @Composable
-private fun NoTimesBlock(outlook: PrayerOutlook.Unavailable, control: PrayerControl, onOpenSettings: () -> Unit) {
-    val method = requireNotNull(control.settings.method) { "A day without times is only reported for a method that was chosen" }
+private fun NoTimesBlock(outlook: PrayerOutlook.Unavailable, control: PrayerControl, onOpenPlace: () -> Unit) {
+    val method = control.settings.method
     val words = PrayerWords.noTimes(outlook, method.displayName, parallelAlreadyChosen = control.settings.polar == PolarChoice.Parallel48)
     Column(Modifier.fillMaxWidth().padding(top = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         LucideIcon(LucideIcons.Moon, QuranTheme.colors.ornament, size = 40.dp)
         QuranText(words.title, QuranTheme.typography.title, modifier = Modifier.semantics { heading() })
         QuranText(words.body, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
         if (words.offersParallel) PrimaryButton("Use the 48th parallel", { control.change { it.copy(polar = PolarChoice.Parallel48) } })
-        TextButton("Choose another place", onOpenSettings)
+        TextButton("Choose another place", onOpenPlace)
     }
 }

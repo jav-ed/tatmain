@@ -29,7 +29,7 @@ import com.example.quran.feature.prayer.PrayerWords
 
 /**
  * The choices behind the prayer times (features Z3 to Z7): the place and the method open pages of their own, the rest is a few choices on this page. Each part says in a line
- * what it does, and the longer text of the rule for far north places stays behind "Read more". A choice that is not made yet says "Not chosen yet", never a guessed value. Each choice
+ * what it does, and the longer text of the rule for far north places stays behind "Read more". The place stays empty until chosen. Each choice
  * is in the control that fits it (N11): the two ways of counting Asr and the three rules for a short night have long names, so rows with a ring; what to do at the poles, the minutes of
  * Imsak and the clock are a few short names, so underline tabs.
  */
@@ -41,7 +41,7 @@ fun PrayerSettingsScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpen
     PageScaffold(title = "Method and place", onBack = onBack) {
         MenuRow("Place", settings.place?.title ?: "Not chosen yet", onOpenPlace, icon = LucideIcons.MapPin)
         HairlineDivider()
-        MenuRow("Calculation method", settings.method?.let { "${it.displayName}\n${MethodWords.summary(it)}" } ?: "Not chosen yet", onOpenMethod, icon = LucideIcons.SlidersHorizontal)
+        MenuRow("Calculation method", "${settings.method.displayName}\n${MethodWords.summary(settings.method)}", onOpenMethod, icon = LucideIcons.SlidersHorizontal)
 
         PageSection("Asr") {
             ChoiceRows(Madhab.entries, hasGroupNote = true) { school ->

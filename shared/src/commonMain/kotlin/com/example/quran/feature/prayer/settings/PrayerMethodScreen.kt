@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pickers.TabsSection
@@ -20,18 +22,21 @@ import com.example.quran.feature.prayer.PrayerControl
 
 /**
  * The page of the methods (feature Z3): every method of the table by name with the numbers it holds, the chosen one marked and explained under its name, in a short text that is
- * always there and a longer one behind "Read more". The Moonsighting Committee asks for the twilight too. The reader chooses, the page never picks a method for them.
+ * always there and a longer one behind "Read more". The Moonsighting Committee asks for the twilight too. The active method comes first when the page opens.
  */
 @Composable
 fun PrayerMethodScreen(control: PrayerControl, onBack: () -> Unit) {
     val colors = QuranTheme.colors
+    // Pin the initial choice, not each new tap. Moving a row under the reader would lose their place.
+    val initial = rememberSaveable { control.settings.method.name }
+    val methods = remember(initial) { PrayerSettings.methods.sortedByDescending { it.name == initial } }
     PageScaffold(title = "Calculation method", onBack = onBack) {
         QuranText(
-            "Communities calculate the times a little differently. Choose the method of the authority closest to you, or the one your community follows.",
+            "Choose the method your community follows. You can change it at any time.",
             QuranTheme.typography.caption,
             color = colors.textSecondary,
         )
-        ChoiceRows(PrayerSettings.methods) { method ->
+        ChoiceRows(methods) { method ->
             val chosen = control.settings.method == method
             // The chosen method is told by its name in the accent and the ring at the end, not by a wash: a long list kept quiet (the styles of the Arabic on the Fonts page are the same row).
             ChoiceRow(method.displayName, chosen, { control.change { it.copy(method = method) } }) {

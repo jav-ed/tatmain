@@ -8,6 +8,12 @@ How the app computes the times and which methods it offers. Every number below w
 - [Aladhan, list of the methods](https://api.aladhan.com/v1/methods) (read as JSON): 24 methods, each with its parameters (Fajr, Isha, sometimes Maghrib and the midnight rule). The Aladhan page itself says to use the method of the authority closest to the reader.
 - [Aladhan prayer times API](https://aladhan.com/prayer-times-api): used only to **check** our times, never to take values into the app.
 
+## First use
+
+**Karachi is the starting method** (owner, 2026-12-14). [PrayerSettings.DEFAULT_METHOD](../../../../shared/src/commonMain/kotlin/com/example/quran/core/prayer/PrayerSettings.kt) is the single source for the day, the month and calls. The [setup screen](../screens.md) names the default and offers a direct way to change it. Choosing a city never implies an authority, a school for Asr or consent to notifications.
+
+An older installation may have a place without a saved method. Only an absent method uses the starting value. A saved choice survives changing or deleting a place. A malformed method still stops the load.
+
 ## The methods
 
 Angles are degrees below the horizon. "Interval" is minutes after sunset (Maghrib). "2 sources" means praytimes.org and Aladhan give the same numbers, "1 source" means only Aladhan does, "experimental" is Aladhan's own label.

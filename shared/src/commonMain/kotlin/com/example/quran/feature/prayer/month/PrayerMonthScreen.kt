@@ -48,14 +48,14 @@ import com.example.quran.core.time.dayAt
 import com.example.quran.core.time.rememberNowSeconds
 import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.PrayerWords
-import com.example.quran.feature.prayer.times.PrayerSetup
+import com.example.quran.feature.prayer.times.CompactPrayerSetup
 
 /**
  * The month of prayer times (feature Z8): every day of a month as one row, with the six times in columns and the two dates beside each other, the calendar the reader put first leading
  * (the Hijri month by default, 29 or 30 days; the Gregorian month where the reader chose it first). The name of the month with its arrows and the heads of the columns stay in place while
  * the days scroll, the month of today opens on today, and a month the reader moves to comes in from the side it lies on. Today is held in a soft wash with the next prayer in the
  * accent, Fridays are in the accent. It uses the same calculation as the page of today ([prayerMonthAround] asks the function that page asks), so the two never disagree. [onSwapLead]
- * puts the other calendar first, for the reader who wants it right here; the choice is the one of the calendar settings. Until a place and a method are chosen the page asks for them.
+ * puts the other calendar first, for the reader who wants it right here; the choice is the one of the calendar settings. Only the place is required.
  */
 @Composable
 fun PrayerMonthScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpenMethod: () -> Unit, onSwapLead: () -> Unit, onBack: () -> Unit) {
@@ -65,7 +65,7 @@ fun PrayerMonthScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpenMet
     // The month opens on the month of today at the place, or on the phone's own date while no place is chosen.
     val today = remember(now, settings.place) { control.clock.dayAt(settings.place?.zoneId ?: control.clock.deviceZoneId, now) }
     // The page keeps one day of the month it shows, not the month: the month is the one of that day in the calendar that leads, so putting the other calendar first keeps the reader where they are.
-    var anchor by rememberSaveable { mutableLongStateOf(today.epochDay) }
+    var anchor by rememberSaveable(settings.place) { mutableLongStateOf(today.epochDay) }
     // Which way the reader moved last: 1 to a later month, -1 to an earlier one, 0 where the page opened or the calendars swapped. The month that arrives comes in from that side.
     var direction by remember { mutableIntStateOf(0) }
     val around = CalendarDay.fromEpochDay(anchor)
@@ -89,7 +89,7 @@ fun PrayerMonthScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpenMet
     val swap: @Composable RowScope.() -> Unit = { IconSymbolButton(LucideIcons.ArrowLeftRight, swapDescription, ::swapLead) }
     when (outlook) {
         is MonthOutlook.NotSet -> PageScaffold(title = "The month", onBack = onBack) {
-            PrayerSetup(settings, outlook.needsPlace, outlook.needsMethod, onOpenPlace, onOpenMethod)
+            CompactPrayerSetup(settings, onOpenPlace, onOpenMethod)
         }
         // The count has no Hijri month here: the page says where the count ends and offers the way to today and the other calendar, and shows no table of guesses.
         is MonthOutlook.OutsideCount -> PageScaffold(title = "The month", onBack = onBack, actions = swap) {

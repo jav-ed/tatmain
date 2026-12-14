@@ -25,12 +25,13 @@ import com.example.quran.feature.prayer.call.CallRow
 import com.example.quran.feature.prayer.PrayerWords
 import com.example.quran.feature.prayer.times.DayTimes
 import com.example.quran.feature.prayer.times.NextPrayerHero
-import com.example.quran.feature.prayer.times.PrayerSetup
+import com.example.quran.feature.prayer.times.CompactPrayerSetup
+import com.example.quran.feature.prayer.times.MethodRow
 import com.example.quran.feature.prayer.times.SunArc
 
 /**
  * What the prayer times say, in short, over the home: the prayer that comes next, the arc of the day and the times. It is the same pieces as the prayer times page, so the two never
- * disagree, and it asks for the same choices in the same way where the page would ask (no place: the card with the arc of a day and the two choices as rows; a day without times: the words
+ * disagree, and it asks for the same choices in the same way where the page would ask (no place: choose a place and show the current method; a day without times: the words
  * and the way to the page). The rest of the page is one tap away, and so is the call to prayer, on a phone that can make one.
  */
 @Composable
@@ -41,10 +42,10 @@ fun PrayerOverview(control: PrayerControl, onOpenPrayerTimes: () -> Unit, onOpen
         when (outlook) {
             is PrayerOutlook.NotSet -> {
                 OverviewHeader(HomeWords.PRAYER_TIMES, null)
-                PrayerSetup(control.settings, outlook.needsPlace, outlook.needsMethod, onOpenPlace, onOpenMethod)
+                CompactPrayerSetup(control.settings, onOpenPlace, onOpenMethod)
             }
             is PrayerOutlook.Unavailable -> {
-                val method = requireNotNull(control.settings.method) { "A day without times is only reported for a method that was chosen" }
+                val method = control.settings.method
                 val words = PrayerWords.noTimes(outlook, method.displayName, parallelAlreadyChosen = control.settings.polar == PolarChoice.Parallel48)
                 OverviewHeader(HomeWords.PRAYER_TIMES, outlook.place.title)
                 QuranText(words.title, QuranTheme.typography.entry)
@@ -56,6 +57,7 @@ fun PrayerOverview(control: PrayerControl, onOpenPrayerTimes: () -> Unit, onOpen
                 OverviewHeader(HomeWords.PRAYER_TIMES, outlook.place.title)
                 NextPrayerHero(outlook, use24Hours)
                 SunArc(outlook)
+                MethodRow(outlook.method, onOpenMethod)
                 DayTimes(outlook, use24Hours)
                 // The call stands under the times it calls to, as on the page: it is the first thing a reader wants to do with them after reading them.
                 control.call?.let { call ->

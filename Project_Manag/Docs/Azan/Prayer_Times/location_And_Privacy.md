@@ -2,6 +2,8 @@
 
 The times depend on where the reader is: the latitude, the longitude and the time zone. The owner's rule is that privacy comes first: **the app sends the place nowhere**, the app needs no internet to compute a time, and the Privacy page says so in the owner's natural voice before the first line of code reads a place. The phone's own backup or transfer can include private app data when the reader allows it, under the existing [system-backup decision](../../Decisions/local_Database.md); saved places are excluded from the app's manual export.
 
+The reader chooses the place. The [starting calculation method](calculation_Methods.md#first-use) is independent of it. Search works without permission and only tapping a result selects a city.
+
 ## How the reader gives the place
 
 | Way | What it needs | Status |
@@ -29,4 +31,3 @@ Written first, tested like the rest of the page: the place is used only on the p
 
 - Whether the first release keeps the device's place on: it is built with the approximate permission only, and the owner may switch it off ([to decide](../../../Live_Working/Owner_Checks/to_Decide.md)).
 - The rest of the place side (a time zone suggestion for typed coordinates, region names and Arabic names) is in the tasks of [Where the places come from](place_Sources.md).
-- The default method for a place that has none chosen: the app asks the reader, it does not pick one silently (hard error rule: a missing choice is shown as a question on the screen, never replaced by a guess).

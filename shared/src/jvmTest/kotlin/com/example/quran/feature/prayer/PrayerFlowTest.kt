@@ -66,30 +66,33 @@ class PrayerFlowTest : FlowTest() {
         backToMainMenu()
         onNodeWithText("Prayer times").performClick()
 
-        assertShown("Where are you?")
+        assertShown("Choose your place")
+        assertShown("Karachi (default)")
+        assertMissing("Latitude")
         assertShown("Calculation method")
         assertMissing("Maghrib")
         assertMissing("Qibla is", substring = true)
     }
 
     @Test
-    fun choosingAPlaceAndAMethodSavesThemAndTheTimesAppear() {
+    fun choosingACityShowsTimesImmediatelyAndTheMethodCanBeChangedInPlace() {
         val store = newStore()
-        runApp(store, ready = "Where are you?", startRoutes = parseStartRoute("prayer"), zonedClock = friday) {
-            assertShown("Not chosen yet")
-            onNodeWithText("Place").performClick()
-            typeInto("Search a city or a country", "makkah")
+        runApp(store, ready = "Choose your place", startRoutes = parseStartRoute("prayer"), zonedClock = friday) {
+            typeInto("Search by city or country", "makkah")
+            assertShown("Makkah")
             onNodeWithText("Makkah").performClick()
             assertShown("Makkah, Saudi Arabia")
+            assertShown("05:00")
+            assertShown("Karachi (default)")
+            assertMissing("Asr begins", substring = true)
+            waitForSaved(store, "choosing just a city gives a complete timetable") { it.place?.name == "Makkah" && it.method == CalculationMethod.Karachi }
 
-            onNodeWithText("Calculation method").performClick()
+            onNodeWithText("Calculation method").performScrollTo().performClick()
             onNodeWithText("Umm al-Qura University, Makkah").performScrollTo().performClick()
-            waitForSaved(store, "the chosen place and method are saved") { it.place?.name == "Makkah" && it.method == CalculationMethod.UmmAlQura }
-
+            waitForSaved(store, "the reader's own choice replaces Karachi") { it.method == CalculationMethod.UmmAlQura }
             onNodeWithContentDescription("Back").performClick()
-            onNodeWithContentDescription("Back").performClick()
-            assertShown("Maghrib")
-            assertShown("18:01")
+            assertShown("04:58")
+            assertMissing("Karachi (default)")
         }
     }
 
@@ -136,7 +139,9 @@ class PrayerFlowTest : FlowTest() {
     @Test
     fun typedCoordinatesAreCheckedBeforeThePlaceCanBeUsedAndThenItIsSaved() {
         val store = storeWith(PrayerSettings(method = CalculationMethod.UmmAlQura))
-        runApp(store, ready = "Search a city or a country", startRoutes = parseStartRoute("prayer:place"), zonedClock = friday) {
+        runApp(store, ready = "Search by city or country", startRoutes = parseStartRoute("prayer:place"), zonedClock = friday) {
+            assertMissing("Save and use this place")
+            onNodeWithText("Enter coordinates").performScrollTo().performClick()
             onNodeWithText("Save and use this place").performScrollTo().assertIsNotEnabled()
 
             typeInto("Latitude", "95")
@@ -225,6 +230,7 @@ class PrayerFlowTest : FlowTest() {
             onNodeWithText("Use my place").performClick()
 
             waitForSaved(store, "the place of the phone is saved") { it.place?.name == "My place" }
+            assertEquals(CalculationMethod.UmmAlQura, store.saved().method)
             val place = store.saved().place!!
             assertEquals(Coordinates(48.14, 11.58), place.coordinates, "kept to two decimals, not the exact point of the reading")
             assertEquals(friday.deviceZoneId, place.zoneId)
@@ -254,8 +260,8 @@ class PrayerFlowTest : FlowTest() {
     fun aCityOfAZoneThePhoneDoesNotKnowIsShownWithTheReasonAndCannotBeChosen() {
         val store = storeWith(PrayerSettings(method = CalculationMethod.UmmAlQura))
         // The fake clock knows four zones only, so Tokyo stands for a city of a zone that an old phone does not have.
-        runApp(store, ready = "Search a city or a country", startRoutes = parseStartRoute("prayer:place"), zonedClock = FakeZonedClock(Instant.parse("2026-10-09T12:30:00Z").epochSecond)) {
-            typeInto("Search a city or a country", "tokyo")
+        runApp(store, ready = "Search by city or country", startRoutes = parseStartRoute("prayer:place"), zonedClock = FakeZonedClock(Instant.parse("2026-10-09T12:30:00Z").epochSecond)) {
+            typeInto("Search by city or country", "tokyo")
             assertShown(PlaceWords.ZONE_NOT_KNOWN)
             onNodeWithText("Tokyo").performClick()
             assertNull(store.saved().place, "a place that cannot work is not chosen")
@@ -265,8 +271,8 @@ class PrayerFlowTest : FlowTest() {
     @Test
     fun theListFindsAPlaceByTheEnglishNameOfAlQudsAndShowsOnlyTheOwnersName() {
         val store = storeWith(PrayerSettings(method = CalculationMethod.UmmAlQura))
-        runApp(store, ready = "Search a city or a country", startRoutes = parseStartRoute("prayer:place"), zonedClock = friday) {
-            typeInto("Search a city or a country", "jerusalem")
+        runApp(store, ready = "Search by city or country", startRoutes = parseStartRoute("prayer:place"), zonedClock = friday) {
+            typeInto("Search by city or country", "jerusalem")
             assertShown("Al-Quds")
             assertMissing("Jerusalem")
             assertMissing("Israel", substring = true)

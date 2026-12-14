@@ -24,7 +24,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** The prayer times choices: what is written comes back, nothing saved gives nothing chosen, the place can be taken out of the file, broken data stops the load. */
+/** The prayer times choices: what is written comes back, the first launch has a default method, the place can be taken out of the file, broken data stops the load. */
 class PrayerSettingsStoreTest {
     private fun newDataStore(): DataStore<Preferences> {
         val file = File.createTempFile("reading", ".preferences_pb").apply { delete(); deleteOnExit() }
@@ -43,11 +43,11 @@ class PrayerSettingsStoreTest {
     )
 
     @Test
-    fun aFirstLaunchHasNothingChosenSoThePageAsks() = runBlocking {
+    fun aFirstLaunchHasKarachiButNoPlace() = runBlocking {
         val saved = SettingsStore(newDataStore()).prayer.load()
         assertEquals(PrayerSettings(), saved)
         assertNull(saved.place)
-        assertNull(saved.method)
+        assertEquals(CalculationMethod.Karachi, saved.method)
     }
 
     @Test
@@ -79,11 +79,15 @@ class PrayerSettingsStoreTest {
     }
 
     @Test
-    fun theMethodCanBeLeftUnchosenAfterAPlaceWasChosen() = runBlocking {
-        val store = SettingsStore(newDataStore()).prayer
-        store.save(chosen.copy(method = null))
-        assertNull(store.load().method)
-        assertEquals(chosen.place, store.load().place)
+    fun anOlderPlaceWithoutAMethodGetsKarachiAndAnExplicitChoiceSurvivesSaving() = runBlocking {
+        val dataStore = newDataStore()
+        val store = SettingsStore(dataStore).prayer
+        val explicit = chosen.copy(method = CalculationMethod.MuslimWorldLeague)
+        store.save(explicit)
+        dataStore.edit { it.remove(stringPreferencesKey("prayer_method")) }
+        assertEquals(chosen, store.load())
+        store.save(explicit)
+        assertEquals(explicit, store.load())
     }
 
     @Test

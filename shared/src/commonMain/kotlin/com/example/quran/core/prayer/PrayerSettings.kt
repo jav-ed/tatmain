@@ -23,13 +23,12 @@ enum class PolarChoice(val label: String) {
 }
 
 /**
- * Everything the reader chose for the prayer times. The place and the method are **not** chosen for the reader: until both are set the page asks (Project_Manag/Docs/Azan/
- * location_And_Privacy.md, a missing choice is a question, never a guess). The rest has the defaults of the docs: the Shafi'i way of Asr, the angle based rule for far north
- * places (owner's recommendation, 2026-10-11, see calculation_Methods.md), no added minutes, and the 24-hour clock.
+ * Only the place needs an answer. One default method serves the day, month and calls. An explicit choice survives a change of place.
+ * Asr, the high latitude rule and minute adjustments are independent of the method (Project_Manag/Docs/Azan/Prayer_Times/calculation_Methods.md).
  */
 data class PrayerSettings(
     val place: PrayerPlace? = null,
-    val method: CalculationMethod? = null,
+    val method: CalculationMethod = DEFAULT_METHOD,
     val madhab: Madhab = Madhab.SHAFI,
     val highLatitudeRule: HighLatitudeRule = HighLatitudeRule.TWILIGHT_ANGLE,
     val adjustments: PrayerAdjustments = PrayerAdjustments(),
@@ -51,6 +50,8 @@ data class PrayerSettings(
     }
 
     companion object {
+        val DEFAULT_METHOD = CalculationMethod.Karachi
+
         /** The minutes before Fajr the reader can choose for Imsak (0 is none), the span the countries that call it have in practice. */
         val IMSAK_CHOICES = listOf(0, 5, 10, 15, 20)
 

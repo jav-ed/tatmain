@@ -1,47 +1,64 @@
 package com.example.quran.feature.prayer.times
 
-import com.example.quran.core.design.components.cards.PageCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.rows.MenuRow
+import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.layout.isLargeText
+import com.example.quran.core.design.motion.canvas.DawnLandscape
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.PrayerSettings
+import com.example.quran.core.prayer.model.CalculationMethod
+import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.PrayerWords
+import com.example.quran.feature.prayer.place.PlacePicker
 
-/**
- * What the prayer times page and the month page show until the reader has chosen a place and a method: the card of the page with the arc of a day drawn on it (five empty dots, no
- * time, so it can be read as what the page will become and never as a time), and under it the two choices the page needs as rows, each showing what is chosen or "Not chosen yet". A row
- * opens the page of its choice. Nothing else is shown, because no time can be calculated yet.
- */
+/** Choosing a place replaces this form with today's times in the same page. There is no settings page to back out of. */
 @Composable
-fun PrayerSetup(settings: PrayerSettings, needsPlace: Boolean, needsMethod: Boolean, onOpenPlace: () -> Unit, onOpenMethod: () -> Unit) {
-    val colors = QuranTheme.colors
-    val typography = QuranTheme.typography
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        PageCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth().padding(vertical = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                DayArc(SunArcMarks.typicalDay(), line = colors.ornament, hole = colors.background, accent = colors.accent)
-                QuranText(PrayerWords.setupTitle(needsPlace, needsMethod), typography.title, modifier = Modifier.semantics { heading() })
-            }
-        }
-        Column {
-            MenuRow("Place", settings.place?.title ?: NOT_CHOSEN, onOpenPlace, icon = LucideIcons.MapPin)
-            HairlineDivider()
-            MenuRow("Calculation method", settings.method?.displayName ?: NOT_CHOSEN, onOpenMethod, icon = LucideIcons.SlidersHorizontal)
-        }
-        QuranText(PrayerWords.setupNote(needsPlace, needsMethod), typography.caption, color = colors.textSecondary)
+internal fun PrayerSetup(control: PrayerControl, onOpenMethod: () -> Unit) {
+    // No place means no local sunrise yet. This illustration never uses a guessed clock or location.
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = Spacing.m),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        DawnLandscape(QuranTheme.colors.background)
+        QuranText(PrayerWords.CHOOSE_PLACE, QuranTheme.typography.title, Modifier.semantics { heading() }, textAlign = TextAlign.Center)
     }
+    PlacePicker(control)
+    MethodRow(control.settings.method, onOpenMethod)
 }
 
-// The words the page of the choices uses too, for a choice that is not made.
-private const val NOT_CHOSEN = "Not chosen yet"
+/** The month and the sliding overview open the same picker in its own page, leaving room for the keyboard. */
+@Composable
+internal fun CompactPrayerSetup(settings: PrayerSettings, onOpenPlace: () -> Unit, onOpenMethod: () -> Unit) {
+    val colors = QuranTheme.colors
+    DayArc(SunArcMarks.typicalDay(), line = colors.ornament, hole = colors.background, accent = colors.accent)
+    PrimaryButton(PrayerWords.CHOOSE_PLACE, onOpenPlace, Modifier.fillMaxWidth(), icon = LucideIcons.MapPin)
+    MethodRow(settings.method, onOpenMethod)
+}
+
+/** Default describes the app's starting method, never a recommendation inferred from a city. */
+@Composable
+internal fun MethodRow(method: CalculationMethod, onOpenMethod: () -> Unit) {
+    val name = if (method == CalculationMethod.Karachi) "Karachi" else method.displayName
+    val current = if (method == PrayerSettings.DEFAULT_METHOD) "$name (default)" else name
+    Column(Modifier.fillMaxWidth()) {
+        HairlineDivider()
+        MenuRow("Calculation method", current, onOpenMethod, icon = LucideIcons.SlidersHorizontal, preview = {
+            if (!isLargeText()) QuranText("Change", QuranTheme.typography.label, color = QuranTheme.colors.accent)
+        })
+    }
+}

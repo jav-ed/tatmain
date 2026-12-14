@@ -12,7 +12,7 @@ import com.example.quran.core.time.TimeText
  */
 fun prayerGlance(control: PrayerControl, nowUtcSeconds: Long): Glance =
     when (val outlook = prayerOutlook(control.settings, control.clock, nowUtcSeconds, control.calendar)) {
-        is PrayerOutlook.NotSet -> Glance(caption = PrayerWords.ask(outlook.needsPlace, outlook.needsMethod).button)
+        is PrayerOutlook.NotSet -> Glance(caption = PrayerWords.CHOOSE_PLACE)
         is PrayerOutlook.Unavailable -> Glance(caption = "No times at this place today")
         is PrayerOutlook.Ready -> {
             val next = outlook.next

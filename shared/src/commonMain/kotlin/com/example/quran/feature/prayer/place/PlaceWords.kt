@@ -15,11 +15,11 @@ object PlaceWords {
 
     /** What the page says when one reading of the phone's place gave none, and what the reader can do about it. */
     fun locateProblem(problem: LocateProblem): String = when (problem) {
-        LocateProblem.PermissionDenied -> "The phone did not allow it. You can tap Use my place again, or choose a city or type the coordinates."
-        LocateProblem.PermissionBlocked -> "The phone is not asking any more, so the app cannot ask. You can allow the place for this app in the phone's settings, or choose a city or type the coordinates."
-        LocateProblem.LocationOff -> "Location is switched off on this phone. Switch it on in the phone's settings and tap Use my place again, or choose a city or type the coordinates."
-        LocateProblem.NoSource -> "This phone has no way to tell the app where it is, because the app only asks for the approximate place. Choose a city or type the coordinates."
-        LocateProblem.TimedOut -> "The phone could not tell where it is just now. Tap Use my place again, or choose a city or type the coordinates."
+        LocateProblem.PermissionDenied -> "Location permission was denied. Try again or search for a city."
+        LocateProblem.PermissionBlocked -> "Search for a city or allow location access in your phone’s settings."
+        LocateProblem.LocationOff -> "Location is off. Search for a city or turn on location and try again."
+        LocateProblem.NoSource -> "Approximate location is unavailable. Search for a city or enter coordinates."
+        LocateProblem.TimedOut -> "We couldn’t find your location. Try again or search for a city."
     }
 
     /**

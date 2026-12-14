@@ -19,7 +19,7 @@ import kotlin.test.assertTrue
 
 /**
  * The plan of the calls without a phone: it must give the same moments the page of the day shows (both ask the same function), leave out what has passed, name the days that have
- * no times, and ask for a place and a method instead of guessing them.
+ * no times, and ask for a place before planning a call.
  */
 class CallPlanTest {
     private val makkah = PrayerPlace("Makkah", "Saudi Arabia", Coordinates(21.4225, 39.8262), "Asia/Riyadh")
@@ -45,9 +45,12 @@ class CallPlanTest {
     }
 
     @Test
-    fun aCallWithoutAPlaceOrAMethodAsksForThemAndGuessesNone() {
-        assertEquals(CallOutlook.NotSet(needsPlace = true, needsMethod = true), callPlan(PrayerSettings(), fajrAndIsha, clock, 0))
-        assertEquals(CallOutlook.NotSet(needsPlace = false, needsMethod = true), callPlan(PrayerSettings(place = makkah), fajrAndIsha, clock, 0))
+    fun callsNeedAPlaceAndUseTheSameDefaultAsPrayerTimes() {
+        assertEquals(CallOutlook.NotSet, callPlan(PrayerSettings(), fajrAndIsha, clock, 0))
+        val placeOnly = PrayerSettings(place = makkah)
+        val actual = callPlan(placeOnly, fajrAndIsha, clock, 0)
+        assertTrue(actual is CallOutlook.Planned)
+        assertEquals(callPlan(placeOnly.copy(method = CalculationMethod.Karachi), fajrAndIsha, clock, 0), actual)
     }
 
     @Test

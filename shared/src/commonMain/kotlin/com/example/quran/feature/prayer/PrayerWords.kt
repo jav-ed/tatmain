@@ -14,33 +14,7 @@ import com.example.quran.core.time.TimeText
  * carries inshallah inside the sentence. They say what the page knows and what it does not: the times are calculated from the sun, they are not an official timetable.
  */
 object PrayerWords {
-    /** What the page asks when a choice is missing: a title, a sentence and the button. */
-    class Ask(val title: String, val body: String, val button: String)
-
-    private const val WHERE_ARE_YOU = "Where are you?"
-    private const val HOW_CALCULATED = "How are the times calculated?"
-
-    /** The question on the card of the empty page: the first choice that is missing, so the card asks what the first row under it answers (the page itself is already called "Prayer times"). */
-    fun setupTitle(needsPlace: Boolean, needsMethod: Boolean): String = when {
-        needsPlace -> WHERE_ARE_YOU
-        needsMethod -> HOW_CALCULATED
-        else -> error("Nothing is missing, so there is nothing to ask")
-    }
-
-    /** The quiet line under the two choices of the empty page: what they are for, and that the place stays on the phone. */
-    fun setupNote(needsPlace: Boolean, needsMethod: Boolean): String =
-        if (needsPlace && needsMethod) "The times are worked out on your phone from the position of the sun, and your place stays on this phone." else ask(needsPlace, needsMethod).body
-
-    fun ask(needsPlace: Boolean, needsMethod: Boolean): Ask = when {
-        needsPlace && needsMethod -> Ask(
-            "Prayer times for your place",
-            "Choose where you are and how your community calculates the times. They are worked out on your phone from the position of the sun, and your place stays on this phone.",
-            "Choose place and method",
-        )
-        needsPlace -> Ask(WHERE_ARE_YOU, "The times depend on your place. It stays on this phone and is never sent anywhere.", "Choose your place")
-        needsMethod -> Ask(HOW_CALCULATED, "Communities calculate the times a little differently. The method of the authority closest to you is the usual choice.", "Choose the method")
-        else -> error("Nothing is missing, so there is nothing to ask")
-    }
+    const val CHOOSE_PLACE = "Choose your place"
 
     /** "Umm al-Qura · 1 day later": the count is named under the date wherever a date is shown, with a word when the year is not confirmed. */
     fun hijriCount(hijri: HijriDay, calendar: CalendarSettings): String = CalendarNames.countLine(calendar) + if (hijri.confirmed) "" else " (not confirmed for this year)"

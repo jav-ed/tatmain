@@ -45,7 +45,7 @@ sealed interface MonthDay {
  * leads ([Ready.lead]): the days of a Gregorian month (28 to 31) or of a Hijri month (29 or 30), whose [Ready.year] and [Ready.month] are those of that calendar.
  */
 sealed interface MonthOutlook {
-    data class NotSet(val needsPlace: Boolean, val needsMethod: Boolean) : MonthOutlook
+    data object NotSet : MonthOutlook
 
     data class Ready(val place: PrayerPlace, val method: CalculationMethod, val lead: DateLead, val year: Int, val month: Int, val days: List<MonthDay>) : MonthOutlook
 
@@ -107,9 +107,8 @@ private fun outside(count: HijriCount, what: String): String =
     "The ${count.displayName} count has dates for the Hijri years ${HijriConverter.firstYear(count)} to ${HijriConverter.lastYear(count)}, so $what is not in it."
 
 private fun monthOf(settings: PrayerSettings, clock: ZonedClock, lead: DateLead, year: Int, month: Int, days: List<CalendarDay>, hijriOfDay: (CalendarDay) -> HijriDay?): MonthOutlook {
-    val place = settings.place
+    val place = settings.place ?: return MonthOutlook.NotSet
     val method = settings.method
-    if (place == null || method == null) return MonthOutlook.NotSet(needsPlace = place == null, needsMethod = method == null)
 
     val rows = days.map { day ->
         val hijri = hijriOfDay(day)

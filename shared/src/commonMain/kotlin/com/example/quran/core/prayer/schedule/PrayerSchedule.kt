@@ -35,9 +35,8 @@ private val DAY_ORDER = listOf(Prayer.FAJR, Prayer.SUNRISE, Prayer.DHUHR, Prayer
  * Pure: the same inputs give the same answer, so the page calls it again each minute and a test calls it for any moment.
  */
 fun prayerOutlook(settings: PrayerSettings, clock: ZonedClock, nowUtcSeconds: Long = clock.nowUtcSeconds(), calendar: CalendarSettings = CalendarSettings()): PrayerOutlook {
-    val place = settings.place
+    val place = settings.place ?: return PrayerOutlook.NotSet
     val method = settings.method
-    if (place == null || method == null) return PrayerOutlook.NotSet(needsPlace = place == null, needsMethod = method == null)
 
     val day = clock.dayAt(place.zoneId, nowUtcSeconds)
     val today = try {
