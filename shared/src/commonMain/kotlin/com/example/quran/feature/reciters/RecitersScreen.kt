@@ -9,7 +9,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.structuralEqualityPolicy
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -36,7 +40,7 @@ import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.need.NeedMemory
 import com.example.quran.core.download.need.ResourceNeed
-import com.example.quran.core.download.model.uniqueBytes
+import com.example.quran.feature.reciters.sample.ReciterSamples
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.feature.reciters.portraits.PhotographAskSheet
 import com.example.quran.feature.reciters.sample.SampleButton
@@ -76,12 +80,14 @@ fun RecitersScreen(
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     val samples = rememberReciterSamples(center, player, metadata)
-    val states by (center?.states ?: kotlinx.coroutines.flow.MutableStateFlow(emptyMap<String, PackState>())).collectAsState()
+    val states = center?.states?.collectAsState()
     val chosen = Reciters.byId(chosenId)
     var query by rememberSaveable { mutableStateOf("") }
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
-    val words = query.trim().split(Regex("\\s+")).filter(String::isNotEmpty)
-    val matches = Reciters.all.filter { reciter -> reciter.id != chosenId && words.all { reciter.name.contains(it, ignoreCase = true) } }
+    val matches = remember(chosenId, query) {
+        val words = query.trim().split(Regex("\\s+")).filter(String::isNotEmpty)
+        Reciters.all.filter { reciter -> reciter.id != chosenId && words.all { reciter.name.contains(it, ignoreCase = true) } }
+    }
 
     val ask = rememberPhotographAsk(center, needs, needsTestPassword)
     var asking by rememberSaveable { mutableStateOf(false) }
@@ -98,8 +104,8 @@ fun RecitersScreen(
             }
             ask?.let { photographAskItem(it, onAction = { if (it.needsTestPassword) onOpenDownloads() else asking = true }, onNotNow = { onDeclineNeed(it.need, it.missing) }) }
             item(key = "chosen") {
-                val sample = samples.stateOf(chosen, playerState, states)
-                ChosenReciterCard(chosen, linesOf(chosen, center, states, sample), sample, { samples.press(chosen, playerState) }, { onOpen(chosen) })
+                val (sample, lines) = rowStatus(chosen, center, states, samples, playerState)
+                ChosenReciterCard(chosen, lines, sample, { samples.press(chosen, playerState) }, { onOpen(chosen) })
             }
             item(key = "others") {
                 QuranText("Other voices", typography.label, color = colors.ornamentText, modifier = Modifier.padding(top = Spacing.xl, bottom = Spacing.xs))
@@ -109,9 +115,9 @@ fun RecitersScreen(
                 QuranText("No voices match this name. Try part of the name or clear the search.", typography.body, modifier = Modifier.padding(vertical = Spacing.m))
             }
             items(matches, key = { it.id }) { reciter ->
-                val sample = samples.stateOf(reciter, playerState, states)
+                val (sample, lines) = rowStatus(reciter, center, states, samples, playerState)
                 Column {
-                    ReciterRow(reciter, linesOf(reciter, center, states, sample), sample, { samples.press(reciter, playerState) }, { onOpen(reciter) })
+                    ReciterRow(reciter, lines, sample, { samples.press(reciter, playerState) }, { onOpen(reciter) })
                     HairlineDivider()
                 }
             }
@@ -138,16 +144,30 @@ private fun ReciterRow(reciter: Reciter, lines: List<String>, sample: SampleStat
     }
 }
 
-// The lines under a name: the recitation the source names, when it names one (where it names none the row would say "Ayah by ayah", the same on almost every voice, so that is on the page of the
-// reciter and not down the list), then where the recitation stands on this phone, or the problem with the hearing in words. Null where this platform cannot download.
-private fun linesOf(reciter: Reciter, center: DownloadCenter?, states: Map<String, PackState>, sample: SampleState): List<String> =
-    listOfNotNull(reciter.details.recitation, standingLine(reciter, center, states, sample))
-
-// A problem with the sample in words if there was one, otherwise where the recitation stands on the phone. Null where this platform cannot download.
-private fun standingLine(reciter: Reciter, center: DownloadCenter?, states: Map<String, PackState>, sample: SampleState): String? {
-    if (sample is SampleState.Problem) return sample.words
-    center ?: return null
-    val packs = center.packs.filter { it.id.startsWith("recitation:${reciter.id}:") }
-    if (packs.isEmpty()) return onPhoneLine(0, 0, 0, offered = false)
-    return onPhoneLine(packs.count { states[it.id] == PackState.Ready }, packs.size, packs.uniqueBytes(), offered = true)
+// A change for another voice should not rebuild this row or its text.
+@Composable
+private fun rowStatus(
+    reciter: Reciter,
+    center: DownloadCenter?,
+    states: State<Map<String, PackState>>?,
+    samples: ReciterSamples,
+    playerState: PlayerState,
+): Pair<SampleState, List<String>> {
+    val group = center?.recitations?.get(reciter.id)
+    val count = remember(group, states) {
+        derivedStateOf(structuralEqualityPolicy()) { group?.surahs?.count { states?.value?.get(it.id) == PackState.Ready } ?: 0 }
+    }.value
+    val sample = remember(samples, reciter, playerState, states) {
+        derivedStateOf(structuralEqualityPolicy()) { samples.stateOf(reciter, playerState, states?.value.orEmpty()) }
+    }.value
+    return remember(reciter, group, center, sample, count) {
+        val standing = when {
+            sample is SampleState.Problem -> sample.words
+            center == null -> null
+            group == null -> onPhoneLine(0, 0, 0, offered = false)
+            else -> onPhoneLine(count, group.surahs.size, group.bytes, offered = true)
+        }
+        // The common recording format belongs on the details page. List only the named style and status here.
+        sample to listOfNotNull(reciter.details.recitation, standing)
+    }
 }

@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -69,7 +68,7 @@ fun DownloadKindScreen(kind: AssetKind, center: DownloadCenter, onUse: ((Downloa
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     val pick = rememberPickSelection()
     var asking by rememberSaveable { mutableStateOf(false) }
-    val ofKind = remember(center, kind) { center.packs.filter { it.kind == kind } }
+    val ofKind = center.packsByKind[kind].orEmpty()
     val here = ofKind.count { states[it.id] == PackState.Ready }
     val shown = ofKind.filter { pack ->
         val ready = states[pack.id] == PackState.Ready

@@ -20,6 +20,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.download.DownloadSupport
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.install.DownloadCenter
+import com.example.quran.core.download.install.DownloadRemovalPlan
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackState
@@ -51,35 +52,47 @@ fun DownloadsScreen(
     onBeforeAudioRemoval: () -> Unit = {},
 ) {
     val states by center.states.collectAsState()
-    val inventoryRevision by center.inventoryRevision.collectAsState()
+    val installed by center.installed.collectAsState()
+    val protections by center.protections.collectAsState()
+    val removing by center.removalState.collectAsState()
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
-    var removalOpen by rememberSaveable { mutableStateOf(false) }
+    // A confirmation may shrink when a request becomes protected. New requests need their own consent.
+    var requested by remember(center) { mutableStateOf<Set<String>?>(null) }
     var testAccessOpen by rememberSaveable { mutableStateOf(false) }
-    val ready = center.packs.filter { states[it.id] == PackState.Ready }
-    // Bundled translations work offline already, but take no room in the reader's extra downloads.
-    val included = ready.count { it.kind == AssetKind.Translation && it.id in center.builtInIds }
-    // Availability through another group is not another download request, and shared bytes count only once.
-    val downloaded = remember(ready, inventoryRevision) { ready.filter { it.id !in center.builtInIds && center.owns(it.id) } }
-    val active = center.packs.filter { states[it.id].let { state -> state != null && state != PackState.NotYet && state != PackState.Ready } }
-    val byKind = remember(downloaded) { storageByKind(downloaded) }
     val complete by center.catalogueReady.collectAsState()
-    val summaries = remember(downloaded, included, center.packs.size, complete) { kindSummaries(center.packs, downloaded, included, complete) }
+    val active = remember(center, states) { center.activePacks().filter { it.id in states } }
+    // The card and confirmation share one plan. Never read a receipt from composition.
+    val plan = remember(center, states, installed, protections, complete, removing) {
+        installed?.let { center.removalPlan(it, active) }
+    }
+    val confirmation = remember(requested, plan) {
+        requested?.let { ids -> plan?.let { DownloadRemovalPlan(it.packs.filter { pack -> pack.id in ids }, it.retained) } }
+    }
+    val catalogue = center.packsByKind
+    val totals by produceState<HubTotals?>(null, installed, catalogue, complete) {
+        val owned = installed ?: return@produceState
+        value = withContext(Dispatchers.Default) {
+            val included = catalogue[AssetKind.Translation].orEmpty().count { it.id in center.builtInIds }
+            HubTotals(storageByKind(owned), kindSummaries(catalogue, owned, included, complete), complete)
+        }
+    }
+    val byKind = totals?.bytes ?: emptyMap()
     val offline = center.policy?.state?.collectAsState()?.value?.network == DownloadNetwork.Offline
 
-    // The figures above come from the packs at once; the disk facts follow when they are read, so the page never waits for the disk.
+    // Free space and cache size can change independently of installed receipts.
     var diskRevision by remember { mutableIntStateOf(0) }
-    val room by produceState<DiskRoom?>(null, downloaded, diskRevision) { value = support?.let { withContext(Dispatchers.IO) { it.readDiskRoom() } } }
+    val room by produceState<DiskRoom?>(null, installed, diskRevision) { value = support?.let { withContext(Dispatchers.IO) { it.readDiskRoom() } } }
     val scope = rememberCoroutineScope()
 
     Box {
         PageScaffold(title = "Downloads", onBack = onBack) {
             if (offline) OfflineNotice()
-            StorageCard(byKind, room?.free, checking = !complete)
+            StorageCard(byKind, room?.free, checking = totals?.complete != true)
             if (active.isNotEmpty()) OnItsWay(center, active, states) { openId = it }
             SectionLabel("What you can add")
             // The page spaces its children; rows and their dividers sit together in one child, so the list keeps the rhythm of one list.
             Column {
-                summaries.forEachIndexed { index, summary ->
+                totals?.summaries.orEmpty().forEachIndexed { index, summary ->
                     if (index > 0) HairlineDivider()
                     KindRow(
                         icon = summary.kind.icon(),
@@ -109,7 +122,7 @@ fun DownloadsScreen(
                     onClickLabel = "Clear the listening cache",
                 )
             }
-            DownloadControls(center) { removalOpen = true }
+            DownloadControls(center, plan) { requested = it.packs.mapTo(mutableSetOf()) { pack -> pack.id } }
             // Only a test build has this (the hosted files are behind the testing-phase password); the release build is never given a TestAccess.
             support?.testAccess?.let { access ->
                 SectionLabel("For testers")
@@ -118,10 +131,12 @@ fun DownloadsScreen(
             DownloadSourceNote()
         }
         PackSheetLayer(center, openId, onClose = { openId = null }, onUse = onUse)
-        DownloadRemovalSheet(center, removalOpen, { removalOpen = false }, onBeforeAudioRemoval)
+        DownloadRemovalSheet(center, confirmation, requested != null, { requested = null }, onBeforeAudioRemoval)
         support?.testAccess?.let { TestAccessSheet(it, testAccessOpen) { testAccessOpen = false } }
     }
 }
+
+private class HubTotals(val bytes: Map<AssetKind, Long>, val summaries: List<KindSummary>, val complete: Boolean)
 
 internal fun AssetKind.icon(): ImageVector = when (this) {
     AssetKind.Translation -> LucideIcons.Languages

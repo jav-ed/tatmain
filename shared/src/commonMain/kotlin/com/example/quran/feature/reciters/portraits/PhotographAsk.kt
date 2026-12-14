@@ -5,7 +5,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.downloads.NeedBanner
@@ -44,11 +45,12 @@ internal const val PHOTOGRAPHS_NEED = "reciters-photographs"
 @Composable
 internal fun rememberPhotographAsk(center: DownloadCenter?, memory: NeedMemory, needsTestPassword: Boolean): PhotographAsk? {
     center ?: return null
-    val states by center.states.collectAsState()
+    val states = center.states.collectAsState()
     val network = center.policy?.state?.collectAsState()?.value?.network
-    val need = remember(center.packs) { ResourceNeed(PHOTOGRAPHS_NEED, center.packs.filter { it.kind == AssetKind.Picture }) }
+    val pictures = center.packsByKind[AssetKind.Picture].orEmpty()
+    val need = remember(pictures) { ResourceNeed(PHOTOGRAPHS_NEED, pictures) }
     if (network == DownloadNetwork.Offline) return null
-    val missing = need.missing(states)
+    val missing = remember(need, states) { derivedStateOf(structuralEqualityPolicy()) { need.missing(states.value) } }.value
     if (missing.isEmpty() || memory.isQuiet(need, missing)) return null
     return PhotographAsk(need, missing, needsTestPassword)
 }
@@ -64,7 +66,7 @@ internal fun LazyListScope.photographAskItem(ask: PhotographAsk, onAction: () ->
 internal fun BoxScope.PhotographAskSheet(ask: PhotographAsk?, visible: Boolean, center: DownloadCenter?, onClose: () -> Unit) {
     PickSheetLayer(
         visible = visible && ask != null, picked = ask?.missing.orEmpty(), offline = center?.isOffline() == true, onClose = onClose,
-        onGet = { ask?.missing?.forEach { center?.get(it.id) }; onClose() },
+        onGet = { ask?.let { center?.getAll(it.missing.map { pack -> pack.id }) }; onClose() },
         heading = { "${it.size} ${if (it.size == 1) "reciter" else "reciters"}" },
         getWords = { "Get ${it.countWords()}" },
     )

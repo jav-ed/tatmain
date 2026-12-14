@@ -11,8 +11,12 @@ internal class DownloadStates(initial: Map<String, PackState>) {
     private val published = MutableStateFlow(entries.toMap())
     val states = published.asStateFlow()
 
-    // Persist only pending requests. Keep their order independent of the snapshot map's traversal order.
+    // Index phases on changes so the hub never walks thousands of idle entries to find a few active ones.
     private val ready = initial.filterValues { it == PackState.Ready }.keys.toMutableSet()
+    private val active = initial.filterValues { it != PackState.NotYet && it != PackState.Ready }.keys.toMutableSet()
+    val activeIds: Set<String> get() = active
+    val readyIds: Set<String> get() = ready
+    // Persist only pending requests. Keep their order independent of the snapshot map's traversal order.
     private val requests = initial.filterValues { it.pending() }.keys.toMutableSet()
     val open: Set<String> get() = requests
 
@@ -21,6 +25,7 @@ internal class DownloadStates(initial: Map<String, PackState>) {
         entries.putAll(changes)
         for ((id, state) in changes) {
             if (state == PackState.Ready) ready.add(id) else ready.remove(id)
+            if (state != PackState.NotYet && state != PackState.Ready) active.add(id) else active.remove(id)
             if (state.pending()) requests.add(id) else requests.remove(id)
         }
         published.value = entries.toMap()

@@ -52,16 +52,22 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
     internal val revision: Long get() = _availabilityChanges.value
 
     /** A consistent disk/readiness view for the center; a later receipt revision makes this result stale rather than authoritative. */
-    internal suspend fun availability(packs: List<DownloadPack>, builtIn: Set<String>): Pair<Long, Map<AssetKind, Set<String>>> {
+    internal suspend fun availability(packs: List<DownloadPack>, builtIn: Set<String>): Pair<Long, AvailablePacks> {
         val context = coroutineContext
         return changeFiles {
             val inventory = DownloadInventory(files, this, shared, stagingFolder)
             val ready = mutableMapOf<AssetKind, MutableSet<String>>()
+            val downloaded = mutableListOf<DownloadPack>()
             for (pack in packs) {
                 context.ensureActive()
-                if (pack.id in builtIn || inventory.isReady(pack)) ready.getOrPut(pack.kind) { mutableSetOf() }.add(pack.id)
+                // Verify ownership once under the same lock as availability. The hub reuses this snapshot.
+                val included = pack.id in builtIn
+                val owned = !included && inventory.owns(pack)
+                if (!included && !inventory.isReady(pack, owned)) continue
+                ready.getOrPut(pack.kind) { mutableSetOf() }.add(pack.id)
+                if (owned) downloaded.add(pack)
             }
-            revision to ready
+            revision to AvailablePacks(ready, downloaded)
         }
     }
 

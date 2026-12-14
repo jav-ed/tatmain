@@ -52,6 +52,16 @@ class DownloadsFlowTest : FlowTest() {
     }
 
     @Test
+    fun hubShowsTheCatalogueAfterTheBackgroundInventoryAndOpensItsKinds() {
+        runApp(newStore(), startRoutes = parseStartRoute("downloads"), ready = "Downloads", downloads = support) {
+            assertShown("Recitations")
+            assertShown("included with Tatmain", substring = true)
+            onNodeWithText("Translations").performScrollTo().performClick()
+            assertDescribed("Name, translator or language")
+        }
+    }
+
+    @Test
     fun aPlatformThatCannotDownloadHasNoDownloadsInItsSettings() = runApp(newStore()) {
         openSettingsFromAllSurahs()
         assertShown("Sources and credits")

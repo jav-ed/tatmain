@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.example.quran.core.audio.Reciter
@@ -32,7 +31,7 @@ import com.example.quran.core.download.model.PackState
 @Composable
 fun JuzDownloadsScreen(reciter: Reciter, center: DownloadCenter, onListen: (Int) -> Unit, onBack: () -> Unit) {
     val states by center.states.collectAsState()
-    val packs = remember(center, reciter.id, states.size) { center.packs.filter { it.id.startsWith("${JuzPacks.ID_PREFIX}${reciter.id}:") } }
+    val packs = center.recitations.juzOf(reciter.id)
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     TickWhenAPackArrives(center)
     Box {

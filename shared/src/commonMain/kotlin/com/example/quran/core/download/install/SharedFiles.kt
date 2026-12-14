@@ -23,7 +23,7 @@ internal data class ReadyReferences(
 
     /** The size a file of unknown size had when it was installed, from the receipt of the pack that owns it. */
     fun installedBytes(pack: DownloadPack, file: PackFile): Long? = byOwner[pack.stagingName]?.firstOrNull { it.path == file.path }?.bytes
-    fun covers(pack: DownloadPack): Boolean = owns(pack) || pack.files.all { file ->
+    fun canBorrow(pack: DownloadPack): Boolean = pack.files.all { file ->
         byFile[FileIdentity(file.path, file.sha256, file.bytes)]?.any { it != pack.stagingName } == true
     }
 }

@@ -17,8 +17,8 @@ private val KIND_ORDER = listOf(AssetKind.Translation, AssetKind.Recitation, Ass
  * without a pack is pending and keeps its place (a row that pops in later moves the page under the reader's thumb); once it is complete a kind without a single pack is left
  * out, because a row that offers nothing is a dead end.
  */
-internal fun kindSummaries(catalogue: List<DownloadPack>, downloaded: List<DownloadPack>, included: Int, complete: Boolean): List<KindSummary> = KIND_ORDER.mapNotNull { kind ->
-    val total = catalogue.count { it.kind == kind }
+internal fun kindSummaries(catalogue: Map<AssetKind, List<DownloadPack>>, downloaded: List<DownloadPack>, included: Int, complete: Boolean): List<KindSummary> = KIND_ORDER.mapNotNull { kind ->
+    val total = catalogue[kind].orEmpty().size
     if (total == 0) return@mapNotNull if (complete) null else KindSummary(kind, "Getting the list ready", hasContent = false, pending = true)
     val own = downloaded.filter { it.kind == kind }
     KindSummary(kind, kindLine(kind, total, own, included), own.isNotEmpty())

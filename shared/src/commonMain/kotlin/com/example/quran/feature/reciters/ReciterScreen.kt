@@ -67,7 +67,7 @@ fun ReciterScreen(
 
     val samples = rememberReciterSamples(center, player, metadata)
     val states by (center?.states ?: remember { kotlinx.coroutines.flow.MutableStateFlow(emptyMap()) }).collectAsState()
-    val packs = remember(center, states.size) { center?.packs.orEmpty().filter { it.id.startsWith("recitation:${reciter.id}:") } }
+    val packs = center?.recitations?.get(reciter.id)?.surahs.orEmpty()
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     var asking by rememberSaveable { mutableStateOf(false) }
     if (center != null) TickWhenAPackArrives(center)

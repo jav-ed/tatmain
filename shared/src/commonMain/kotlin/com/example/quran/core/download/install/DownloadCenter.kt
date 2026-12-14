@@ -7,6 +7,8 @@ import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.download.policy.DownloadPolicy
 import com.example.quran.core.download.policy.WifiRequired
+import com.example.quran.core.download.kinds.RecitationIndex
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
@@ -26,6 +28,9 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import kotlin.coroutines.coroutineContext
 
 /**
@@ -49,6 +54,11 @@ class DownloadCenter(
     /** Every pack the center knows. It grows with [add], and a screen that reads it again after [states] changed sees the new ones. */
     var packs: List<DownloadPack> = packs
         private set
+    // Catalogue membership changes only at registration. Screens must not filter all packs on a queue or byte update.
+    internal var packsByKind by mutableStateOf(packs.groupBy { it.kind })
+        private set
+    internal var recitations by mutableStateOf(RecitationIndex().adding(packs))
+        private set
     private val byId = packs.associateBy { it.id }.toMutableMap()
     val builtInIds: Set<String> = builtIn
     private val catalogue = DownloadStates(store.initialStates(packs, builtIn))
@@ -68,6 +78,9 @@ class DownloadCenter(
     private val unregistered = store.savedQueue().filter { it !in byId }.toMutableSet()
     val inventoryRevision: StateFlow<Long> = store.changes
     private val catalogueRevision = MutableStateFlow(0L)
+    private val _installed = MutableStateFlow<List<DownloadPack>?>(null)
+    internal val installed = _installed.asStateFlow()
+    internal fun activePacks(): List<DownloadPack> = catalogue.activeIds.map(::pack)
     private val availableByKind = MutableStateFlow<Map<AssetKind, Set<String>>?>(null)
     private val _protections = MutableStateFlow<Map<String, String>>(emptyMap())
     val protections: StateFlow<Map<String, String>> = _protections.asStateFlow()
@@ -98,8 +111,9 @@ class DownloadCenter(
             combine(store.availabilityChanges, catalogueRevision) { _, version -> version }.collectLatest { version ->
                 val (revision, available) = store.availability(this@DownloadCenter.packs, builtInIds)
                 if (revision != store.revision || version != catalogueRevision.value) return@collectLatest
-                catalogue.refresh(available.values.flatten().toSet())
-                availableByKind.value = available
+                catalogue.refresh(available.byKind.values.flatten().toSet())
+                _installed.value = available.downloaded
+                availableByKind.value = available.byKind
             }
         }
     }
@@ -116,7 +130,10 @@ class DownloadCenter(
         register(fresh, store.initialStates(fresh, emptySet()))
     }
 
-    private fun register(fresh: List<DownloadPack>, initial: Map<String, PackState>) {
+    private fun register(fresh: List<DownloadPack>, initial: Map<String, PackState>, index: RecitationIndex = recitations.adding(fresh)) {
+        recitations = index
+        val added = fresh.groupBy { it.kind }
+        packsByKind = packsByKind + added.mapValues { (kind, group) -> packsByKind[kind].orEmpty() + group }
         fresh.forEach { byId[it.id] = it }
         packs = packs + fresh
         catalogue.applyChanges(initial)
@@ -127,31 +144,35 @@ class DownloadCenter(
     suspend fun finishCatalogue(more: List<DownloadPack>) {
         val fresh = more.filter { it.id !in byId }
         if (fresh.isNotEmpty()) {
+            val previous = recitations
+            val index = withContext(Dispatchers.Default) { previous.adding(fresh) }
             var snapshot = store.catalogueStates(fresh)
             // A receipt published while the main thread resumed invalidates that disk view.
             while (snapshot.first != store.revision) snapshot = store.catalogueStates(fresh)
-            register(fresh, snapshot.second)
+            check(previous === recitations) { "Recitations were registered twice while preparing the catalogue" }
+            register(fresh, snapshot.second, index)
         }
         check(unregistered.isEmpty()) { "The complete download catalogue does not recognise saved requests: $unregistered" }
         _catalogueComplete.value = true
     }
 
-    /** All extra requests, including partials; borrowed availability is not an additional request. */
-    fun removalPlan(): DownloadRemovalPlan? {
+    /** The hub uses the same verified receipts as the storage card. A direct command may precede the initial scan. */
+    internal fun removalPlan(
+        downloaded: List<DownloadPack> = catalogue.readyIds.filterNot { it in builtInIds }.map(::pack).filter { owns(it.id) },
+        active: List<DownloadPack> = activePacks(),
+    ): DownloadRemovalPlan? {
         if (!catalogueReady.value || removalState.value != null) return null
-        // Most catalogue entries were never requested. Progress redraws must not stat every one of their staging folders.
-        val extra = packs.filter { pack -> pack.id !in builtInIds && when (val state = stateOf(pack.id)) {
-            PackState.NotYet -> false
-            PackState.Ready -> owns(pack.id)
-            is PackState.Failed -> state.hasRequest || state.keptBytes > 0
-            else -> true
-        } }
-        return DownloadRemovalPlan(extra.filter { it.id !in _protections.value }, extra.filter { it.id in _protections.value }.map { it.title })
+        return removals.plan(downloaded, active, states.value, builtInIds, protections.value.keys)
     }
 
-    fun removeDownloads() {
-        val plan = checkNotNull(removalPlan()) { "Cannot remove downloads while their catalogue is loading or another removal is running" }
-        removals.remove(plan.packs)
+    fun removeDownloads() = removeDownloads(checkNotNull(removalPlan()) {
+        "Cannot remove downloads while their catalogue is loading or another removal is running"
+    })
+
+    internal fun removeDownloads(plan: DownloadRemovalPlan) {
+        // Never expand a confirmation to requests made after the question was shown.
+        check(catalogueReady.value && removalState.value == null) { "Cannot remove downloads during catalogue preparation or another removal" }
+        removals.remove(plan.packs, builtInIds, protections.value.keys)
     }
 
     private suspend fun stopForRemoval(ids: Set<String>) {

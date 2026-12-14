@@ -126,6 +126,25 @@ class DownloadControlsTest {
     }
 
     @Test
+    fun confirmationCannotRemoveANewlyProtectedPackOrExpandToANewRequest() = fixture { scope ->
+        installer.install(one) {}
+        val center = DownloadCenter(listOf(one, two), installer, store, scope)
+        val owned = withTimeout(3000) { center.installed.first { it != null }!! }
+        val plan = checkNotNull(center.removalPlan(owned))
+        assertEquals(listOf(one.id), plan.packs.map { it.id })
+        center.protect(mapOf(one.id to "Selected after opening"))
+        assertFailsWith<IllegalStateException> { center.removeDownloads(plan) }
+        assertTrue(store.owns(one))
+        center.protect(emptyMap())
+        installer.install(two) {}
+        withTimeout(3000) { center.installed.first { it?.size == 2 } }
+        center.removeDownloads(plan)
+        withTimeout(3000) { center.removalState.first { it == null } }
+        assertFalse(store.owns(one))
+        assertTrue(store.owns(two))
+    }
+
+    @Test
     fun bulkRemovalKeepsProtectedAndBuiltInRequestsAndTheirSharedFiles() = fixture { scope ->
         installer.install(one) {}
         installer.install(two) {}

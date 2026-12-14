@@ -3,7 +3,6 @@ package com.example.quran.feature.reciters.sample
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,12 +57,10 @@ class ReciterSamples internal constructor(
 
     fun packIdOf(reciter: Reciter): String = RecitationPacks.packId(reciter.id, SAMPLE_SURAH)
 
-    private fun hasPack(reciter: Reciter): Boolean = center?.packs?.any { it.id == packIdOf(reciter) } == true
-
     // A reciter that can be downloaded is on the phone when its pack of this surah is ready, which the disk proved (the marker and every file). One that cannot be
     // downloaded (a recording that was put on the phone by hand) is asked of the player, which looks for the files.
     private fun onPhone(reciter: Reciter, packStates: Map<String, PackState>): Boolean =
-        if (hasPack(reciter)) packStates[packIdOf(reciter)] == PackState.Ready else player.hasSurah(reciter, SAMPLE_SURAH, fatiha.ayahCount)
+        packStates[packIdOf(reciter)]?.let { it == PackState.Ready } ?: player.hasSurah(reciter, SAMPLE_SURAH, fatiha.ayahCount)
 
     /** What the button of [reciter] shows, from what the player plays and what the downloads say. */
     fun stateOf(reciter: Reciter, playerState: PlayerState, packStates: Map<String, PackState>): SampleState {
@@ -77,7 +74,7 @@ class ReciterSamples internal constructor(
             }
         }
         problem?.takeIf { it.first == reciter }?.let { return SampleState.Problem(it.second) }
-        return if (onPhone(reciter, packStates) || hasPack(reciter)) SampleState.Ready else SampleState.Unavailable
+        return if (packIdOf(reciter) in packStates || onPhone(reciter, packStates)) SampleState.Ready else SampleState.Unavailable
     }
 
     /** A tap on the button: stop the sample that plays, hear the voice, or fetch the few files first and then hear it. */
@@ -127,7 +124,8 @@ class ReciterSamples internal constructor(
 @Composable
 fun rememberReciterSamples(center: DownloadCenter?, player: PlaybackController, metadata: QuranMetadata): ReciterSamples {
     val samples = remember(center, player, metadata) { ReciterSamples(center, player, metadata) }
-    val states = center?.states?.collectAsState()?.value
-    LaunchedEffect(states) { if (states != null) samples.arrived(states) }
+    LaunchedEffect(samples, center) {
+        center?.states?.collect { samples.arrived(it) }
+    }
     return samples
 }

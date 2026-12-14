@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
@@ -28,13 +27,12 @@ import com.example.quran.feature.downloads.hub.icon
 
 /** The existing hub keeps its layout; policy and cleanup use the same switch, row and sheet controls as its neighbours. */
 @Composable
-internal fun DownloadControls(center: DownloadCenter, onAskRemoval: () -> Unit) {
+internal fun DownloadControls(center: DownloadCenter, plan: DownloadRemovalPlan?, onAskRemoval: (DownloadRemovalPlan) -> Unit) {
     val typography = QuranTheme.typography
     val caption = typography.caption.copy(textDirection = TextDirection.ContentOrLtr)
     val colors = QuranTheme.colors
     val complete by center.catalogueReady.collectAsState()
     val removing by center.removalState.collectAsState()
-    val plan = rememberRemovalPlan(center)
 
     center.policy?.let { policy ->
         val state by policy.state.collectAsState()
@@ -56,7 +54,7 @@ internal fun DownloadControls(center: DownloadCenter, onAskRemoval: () -> Unit) 
         // Apart from the kinds above, so a row that removes is never mistaken for one that adds.
         plan != null && plan.packs.isNotEmpty() -> Column {
             SectionLabel("Clean up")
-            MenuRow("Remove downloads", "Extra files and unfinished downloads", onAskRemoval, icon = LucideIcons.Trash)
+            MenuRow("Remove downloads", "Extra files and unfinished downloads", { onAskRemoval(plan) }, icon = LucideIcons.Trash)
         }
     }
     if (plan?.retained?.isNotEmpty() == true) QuranText("Kept because you're using them: ${plan.retained.joinToString()}.", caption, color = colors.textSecondary)
@@ -64,13 +62,12 @@ internal fun DownloadControls(center: DownloadCenter, onAskRemoval: () -> Unit) 
 
 /** This belongs to the page's full-screen Box, outside its scroll column. */
 @Composable
-internal fun BoxScope.DownloadRemovalSheet(center: DownloadCenter, asking: Boolean, onDismiss: () -> Unit, onBeforeAudioRemoval: () -> Unit) {
+internal fun BoxScope.DownloadRemovalSheet(center: DownloadCenter, plan: DownloadRemovalPlan?, asking: Boolean, onDismiss: () -> Unit, onBeforeAudioRemoval: () -> Unit) {
     val typography = QuranTheme.typography
     val title = typography.title.copy(textDirection = TextDirection.ContentOrLtr)
     val body = typography.body.copy(textDirection = TextDirection.ContentOrLtr)
     val caption = typography.caption.copy(textDirection = TextDirection.ContentOrLtr)
     val colors = QuranTheme.colors
-    val plan = rememberRemovalPlan(center)
     SheetHost(visible = asking, onDismiss = onDismiss) {
         SheetSurface(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
             QuranText("Remove downloads?", title)
@@ -85,21 +82,11 @@ internal fun BoxScope.DownloadRemovalSheet(center: DownloadCenter, asking: Boole
                 if (plan.packs.any { it.kind == AssetKind.Recitation }) QuranText("Playback will stop before recordings are removed.", caption, color = colors.textSecondary)
                 PrimaryButton("Remove downloads", {
                     if (plan.packs.any { it.kind == AssetKind.Recitation }) onBeforeAudioRemoval()
-                    center.removeDownloads()
+                    center.removeDownloads(plan)
                     onDismiss()
                 })
                 TextButton("Keep downloads", onDismiss)
             }
         }
     }
-}
-
-@Composable
-private fun rememberRemovalPlan(center: DownloadCenter): DownloadRemovalPlan? {
-    val states by center.states.collectAsState()
-    val revision by center.inventoryRevision.collectAsState()
-    val protections by center.protections.collectAsState()
-    val complete by center.catalogueReady.collectAsState()
-    val removing by center.removalState.collectAsState()
-    return remember(states, revision, protections, complete, removing) { center.removalPlan() }
 }

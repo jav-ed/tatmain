@@ -1,10 +1,17 @@
 package com.example.quran.core.download.install
 
+import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackState
 import okio.FileMetadata
 import okio.FileSystem
 import okio.Path
+
+/** Availability includes borrowed files. Storage and cleanup only count explicit receipts. */
+internal class AvailablePacks(
+    val byKind: Map<AssetKind, Set<String>>,
+    val downloaded: List<DownloadPack>,
+)
 
 /** One bulk operation's disk view. The store's mutation lock protects receipts; this cache never outlives that operation. */
 internal class DownloadInventory(
@@ -17,9 +24,11 @@ internal class DownloadInventory(
     private val staged = if (files.exists(staging)) files.list(staging).mapTo(mutableSetOf()) { it.name } else emptySet()
     private val metadata = mutableMapOf<Path, FileMetadata?>()
 
-    fun isReady(pack: DownloadPack): Boolean {
+    fun owns(pack: DownloadPack): Boolean = ready.owns(pack)
+
+    fun isReady(pack: DownloadPack, owned: Boolean): Boolean {
         // Unowned loose files cannot make a download ready. Most catalogue entries need no file stat at all.
-        if (!ready.covers(pack)) return false
+        if (!owned && !ready.canBorrow(pack)) return false
         return pack.files.all { file ->
             val path = store.pathOf(file)
             if (path !in metadata) metadata[path] = files.metadataOrNull(path)
@@ -28,9 +37,11 @@ internal class DownloadInventory(
     }
 
     fun state(pack: DownloadPack, asked: Set<String>, builtIn: Set<String>): PackState {
-        if (pack.id in builtIn || ready.owns(pack) && isReady(pack)) return PackState.Ready
+        if (pack.id in builtIn) return PackState.Ready
+        val owned = owns(pack)
+        if (owned && isReady(pack, owned)) return PackState.Ready
         val kept = if (pack.stagingName in staged) store.keptBytes(pack) else 0L
         if (pack.id in asked || pack.stagingName in staged && store.hasClaim(pack) || kept > 0) return PackState.Paused(kept)
-        return if (isReady(pack)) PackState.Ready else PackState.NotYet
+        return if (!owned && isReady(pack, owned)) PackState.Ready else PackState.NotYet
     }
 }

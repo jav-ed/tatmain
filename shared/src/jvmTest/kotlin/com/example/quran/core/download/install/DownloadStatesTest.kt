@@ -35,5 +35,12 @@ class DownloadStatesTest {
         assertEquals(setOf("audio"), states.open)
         states.applyChanges(mapOf("audio" to PackState.Ready))
         assertEquals(emptySet(), states.open)
+        assertEquals(emptySet(), states.activeIds)
+        assertEquals(setOf("font", "audio"), states.readyIds)
+        states.applyChanges(mapOf("font" to PackState.NotYet, "audio" to PackState.WaitingForWifi))
+        assertEquals(setOf("audio"), states.activeIds)
+        assertEquals(emptySet(), states.readyIds)
+        states.applyChanges(mapOf("audio" to PackState.NotYet))
+        assertEquals(emptySet(), states.open)
     }
 }

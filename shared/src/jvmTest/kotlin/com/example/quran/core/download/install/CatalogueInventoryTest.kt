@@ -25,6 +25,15 @@ class CatalogueInventoryTest {
     fun cleanUp() = files.deleteRecursively(root, mustExist = false)
 
     @Test
+    fun storageCountsReceiptsOnlyEvenWhenOtherPacksArePlayable() = runBlocking {
+        installer.install(whole) {}
+        val included = testPack("included.bin" to extra, id = "test:included")
+        val (_, available) = store.availability(listOf(whole, subset, included), setOf(included.id))
+        assertEquals(setOf(whole.id, subset.id, included.id), available.byKind.getValue(whole.kind))
+        assertEquals(listOf(whole), available.downloaded)
+    }
+
+    @Test
     fun ownedReadyWinsButQueuedAndClaimedBorrowersStayPaused() = runBlocking {
         installer.install(whole) {}
         val queued = testPack("common.bin" to common, id = "test:queued")
