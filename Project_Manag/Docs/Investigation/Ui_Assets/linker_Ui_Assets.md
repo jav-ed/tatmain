@@ -13,6 +13,7 @@
 | Lucide animated? | Recreate the few moments we want with Compose. The original is React and Motion code. | [Animation](animation.md) |
 | Motion JS or JavaScript directly? | **No.** Compose's own animation library is the equivalent, with no dependency. | [Animation](animation.md) |
 | Lottie? | Compottie is approved by the owner (2026-10-10, Android first) but not added until a moment needs it. | [Animation](animation.md) |
+| Which players work on the phone? | Compose, Compottie and Rive play the same landscape. Filament plays the Blender journal. See the measured costs and limits. | [Tatmain Motion](motion_Lab.md) |
 | Blur and glass? | One small blur of our own for the player bar over the home; Haze is not taken. | [Effects and helpers](effects_And_Helpers.md) |
 | Should a library supply our controls? | Reuse Tatmain controls. [Evaluate Compose Unstyled first](../../Decisions/ui_Helpers.md#choosing-an-interactive-control) for new interactions. Keep working Foundation controls until a change earns its place. | [Control libraries](control_Libraries.md) |
 
@@ -26,4 +27,4 @@
 
 ## How this investigation was done
 
-`gh` for repo health (stars, licence, last release, open issues) and for reading issues; the local clones in `Repos/` for the official Compose docs and for Lucide (a sparse clone of `icons/` and the licence only, see [External reference repos](../../Setup/repos_List.md)); `javap` and `unzip -l` on the Compose Multiplatform 1.12.1 jars to confirm that an API exists in our version. Nothing was installed or downloaded beyond that clone. Valkyrie and Compottie were read, not run.
+`gh` for repo health (stars, licence, last release, open issues) and for reading issues; the local clones in `Repos/` for the official Compose docs and for Lucide (a sparse clone of `icons/` and the licence only, see [External reference repos](../../Setup/repos_List.md)); `javap` and `unzip -l` on the Compose Multiplatform 1.12.1 jars to confirm that an API exists in our version. The initial investigation read Valkyrie and Compottie. The separate [phone prototype](motion_Lab.md) later ran Compottie, Rive and Filament with owner approval.

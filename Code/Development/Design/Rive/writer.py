@@ -64,8 +64,12 @@ class Scene:
             for t, argb in stops:
                 self.add(19, gradient, (38, rgba(argb)), (39, number(t)))
 
-    def solid(self, name: str, x: float, y: float, w: float, h: float, color: Color, rectangle: bool = False) -> int:
-        shape = self.shape(name, x, y)
+    def node(self, name: str, x: float, y: float) -> int:
+        return self.add(2, 0, (13, number(x)), (14, number(y)))
+
+    def solid(self, name: str, x: float, y: float, w: float, h: float, color: Color, rectangle: bool = False,
+              parent: int = 0, rotation: float | None = None) -> int:
+        shape = self.shape(name, x, y, parent, rotation)
         self.add(7 if rectangle else 4, shape, (20, number(w)), (21, number(h)))
         self.paint(shape, color)
         return shape

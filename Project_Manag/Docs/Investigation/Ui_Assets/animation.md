@@ -8,6 +8,8 @@
 - **Something comparable to Motion JS: yes, it is built in.** Compose's animation library covers the same ground with a spring, keyframe and transition model, and it is shared across Android, iOS and desktop. No dependency.
 - **Lucide animated: we can recreate the few moments we want.** The project behind it only exists as React and Motion code, but its animations are small sets of numbers that we can write down in Compose.
 
+**Phone comparison (2026-12-14).** [Tatmain Motion](motion_Lab.md) compares Compose, Compottie and Rive with the same illustration and timeline, plus an interactive Blender model in Filament. It covers the device measurements, limits, source and how to repeat the comparison. The production choice stays unchanged.
+
 ## The options side by side
 
 | # | Option | Android + iOS | Dependency | State | Verdict |
@@ -17,7 +19,7 @@
 | C | Lottie with Compottie | yes | one library | v2.3.3, 2026-10-05; iOS issues open | **Shelve** |
 | D | dotLottie for Android (asked again 2026-10-10) | **Android only** | library plus native `.so` | v0.16.0, 2026-08-13; no KMP module | Drop |
 | E | Airbnb Lottie | **Android library** | library | v6.7.1, 2025-10 | Drop |
-| F | Rive | separate native integrations | MIT runtimes | [Independent file playback](#f-independent-rive-files) verified on web | Research only |
+| F | Rive | native players or experimental Rive-CMP wrapper | MIT runtimes | [Independent file playback](#f-independent-rive-files) verified on web and [Android](motion_Lab.md) | Research only |
 | G | Animated vector drawables | **Android only** | none | listed in KMP docs as Android-only | Drop |
 | H | WebView with Motion JS | yes, clumsily | a JS runtime page | n/a | Drop |
 
@@ -77,6 +79,8 @@ The owner asked again on 2026-10-10 whether LottieFiles' animations (there are a
 - **Value for us today: none.** Every moment on the [animation plan](../../Design/Polish/Animations/gaps_And_Plan.md) is either ours to draw (the download star, the Bismillah banner, the celebration, the muezzin, whose brief is a head and a nose turning and nothing else) or small enough for a Lucide icon with our own motion. A library the app carries without using it is what the owner's rule says not to do ([UI helpers](../../Decisions/ui_Helpers.md)).
 - **So:** Compottie is approved to use, and it goes in the first time a moment really wants an illustration (a welcome picture, an empty state, a prayer time scene) and a file exists that fits our calm, dignified look. Before it goes in: read the licence of that one file (LottieFiles licences file by file, and downloads there may need an account, which only the owner creates), recolour it with dynamic properties to our theme tokens, make it stop at once with less motion, measure the size after R8, and read the open iOS issues again when iOS work starts. Until then Lottie files are a source of ideas, nothing more. If the owner finds a file they like, the first step is to render it in the offscreen driver next to our screens and judge it there.
 
+**Interactive illustrations (2026-12-14).** The [dotLottie format](https://dotlottie.io/spec/2.0/) packages animation and interaction rules in a ZIP file with JSON. We can generate both ourselves. [Compottie 2.3.3](https://github.com/alexzhirkevich/compottie/blob/2.3.3/README.md#state-machines) documents state machines through the `Lottie` composable with `LottieAnimatable` and `rememberLottieStateMachine`. Try this first when an illustration needs to respond to input across shared screens. Check the actual transitions and gesture handling on each target before adoption.
+
 ### F. Independent Rive files
 
 **2026-12-14.** We can produce our own vector animation and play it locally without an account, the Rive Editor, CLI, publishing service or a visible Rive splash. This result covers the unmodified web Canvas runtime 2.59.0 and the subset of [the binary format](https://rive.app/docs/runtimes/advanced-topic/format) used below. The [runtime's own test](https://github.com/rive-app/rive-runtime/blob/main/tests/unit_tests/runtime/watermark_playback_test.cpp) covers files without a watermark. This workflow starts from original geometry. It never edits an existing export.
@@ -92,7 +96,17 @@ uv run python -m Code.Development.Design.Rive.dawn
 NODE_PATH=/usr/local/share/mise/installs/npm-playwright-cli/global/node_modules/.mise/node_modules node Code/Development/Design/Rive/playback.cjs
 ```
 
-The [MIT licence](https://github.com/rive-app/rive-wasm/blob/2.59.0/LICENSE) requires the copyright and permission notices when distributing the runtime. [Rive's pricing](https://rive.app/pricing) distinguishes the runtime from branded free exports through its service. Keep the generator and runtime versions together. Before deciding on use in Tatmain, check Android and Apple playback, reduced motion, accessibility, size, frame cost and the ongoing cost of maintaining the writer against [our UI helper criteria](../../Decisions/ui_Helpers.md).
+The [MIT licence](https://github.com/rive-app/rive-wasm/blob/2.59.0/LICENSE) requires the copyright and permission notices when distributing the runtime. [Rive's pricing](https://rive.app/pricing) distinguishes the runtime from branded free exports through its service. Keep the generator and runtime versions together. Before deciding on use in Tatmain, check the current Android state machine API, Apple playback, reduced motion, accessibility, size, frame cost and the ongoing cost of maintaining the writer against [our UI helper criteria](../../Decisions/ui_Helpers.md).
+
+**Shared playback (2026-12-14).** [Rive-CMP 0.6.0](https://github.com/muazkadan/Rive-CMP/blob/v0.6.0/README.md#platform-support) is an experimental third-party wrapper around the Android and Apple players. Its desktop build covers Apple Silicon Macs only. The [development branch](https://github.com/muazkadan/Rive-CMP#platform-support) lists Linux. Verify the published desktop binaries before depending on it for our Linux preview.
+
+### Blender and Android playback
+
+**2026-12-14.** Choose the export by what the person can change.
+
+- **A fixed sequence.** Render in Blender and play a local video with [Media3 on Android](https://developer.android.com/media/media3/exoplayer/hello-world). This keeps the appearance of simulated cloth and lighting. Playback controls can change the time, but the camera and lighting are fixed.
+- **A movable object.** Export a [binary glTF file](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) with named clips. Object transforms, bone animation and shape keys travel well. A live Blender cloth simulation needs conversion or a pre-render. Map gesture progress to clip time in Kotlin with [Filament's Android Animator](https://github.com/google/filament/blob/main/android/gltfio-android/src/main/java/com/google/android/filament/gltfio/Animator.java). The app owns the interaction and needs a renderer integration on each platform.
+- **A whole scene with live physics.** [Godot embeds in Android](https://docs.godotengine.org/en/stable/tutorials/platform/android/android_library.html). Its extra engine and lifecycle are hard to justify for a single control. A local Blender 5.2.1 to Godot 4.7.2 check confirmed that a rigid hinge clip can be sampled forwards and backwards at arbitrary times. See the [Filament phone comparison](motion_Lab.md) for the separate Android implementation.
 
 ## Decision
 
