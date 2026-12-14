@@ -11,6 +11,7 @@ class SettingsLinks(
     val openCall: (() -> Unit)?,
     val openBackup: () -> Unit,
     val openCalendar: () -> Unit,
+    val openPrayer: () -> Unit,
     val openHome: () -> Unit,
     val openCredits: () -> Unit,
     val openTextCheck: () -> Unit,

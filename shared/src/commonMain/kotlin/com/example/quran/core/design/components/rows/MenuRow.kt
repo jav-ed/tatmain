@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -26,7 +27,7 @@ import com.example.quran.core.design.icons.LucideIcon
  * [titleStyle] is for a row whose title is a name the reader chose (a collection), set in the serif of the app instead of the interface face.
  */
 @Composable
-fun MenuRow(title: String, subtitle: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, preview: (@Composable () -> Unit)? = null, titleStyle: TextStyle? = null, mark: (@Composable () -> Unit)? = null) {
+fun MenuRow(title: String, subtitle: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, preview: (@Composable () -> Unit)? = null, titleStyle: TextStyle? = null, subtitleColor: Color = QuranTheme.colors.textSecondary, mark: (@Composable () -> Unit)? = null) {
     require(icon == null || mark == null) { "A menu row has an icon or a mark, not both: '$title'" }
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
@@ -41,7 +42,7 @@ fun MenuRow(title: String, subtitle: String, onClick: () -> Unit, modifier: Modi
         if (icon != null) LucideIcon(icon, colors.accent, size = IconSize.action) else mark?.invoke()
         RowLabels(modifier = Modifier.weight(1f)) {
             QuranText(title, titleStyle ?: typography.body)
-            NoWidowText(subtitle, typography.caption, color = colors.textSecondary)
+            NoWidowText(subtitle, typography.caption, color = subtitleColor)
         }
         preview?.invoke()
         RowChevron()

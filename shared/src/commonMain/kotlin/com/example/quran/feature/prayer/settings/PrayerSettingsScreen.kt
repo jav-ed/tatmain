@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.settings
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -9,10 +10,12 @@ import com.example.quran.core.design.components.controls.StepperRow
 import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pages.PageScaffold
+import com.example.quran.core.design.components.pages.SettingsPaper
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.rows.ChoiceRows
 import com.example.quran.core.design.components.rows.MenuRow
+import com.example.quran.core.design.components.rows.ExpandableRow
 import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
@@ -38,10 +41,16 @@ fun PrayerSettingsScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpen
     val settings = control.settings
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
-    PageScaffold(title = "Method and place", onBack = onBack) {
-        MenuRow("Place", settings.place?.title ?: "Not chosen yet", onOpenPlace, icon = LucideIcons.MapPin)
-        HairlineDivider()
-        MenuRow("Calculation method", "${settings.method.displayName}\n${MethodWords.summary(settings.method)}", onOpenMethod, icon = LucideIcons.SlidersHorizontal)
+    PageScaffold(title = "Method and place", onBack = onBack, decoration = { SettingsPaper() }) {
+        Column {
+            MenuRow("Place", settings.place?.title ?: PrayerWords.CHOOSE_PLACE, onOpenPlace, icon = LucideIcons.MapPin)
+            HairlineDivider()
+            MenuRow("Calculation method", MethodWords.current(settings.method) + "\n" + MethodWords.summary(settings.method), onOpenMethod, icon = LucideIcons.SlidersHorizontal)
+        }
+
+        PageSection("Clock") {
+            SegmentedTabs(ClockStyle.entries.map { it.label }, selected = settings.clock.ordinal, onSelect = { control.change { s -> s.copy(clock = ClockStyle.entries[it]) } })
+        }
 
         PageSection("Asr") {
             ChoiceRows(Madhab.entries, hasGroupNote = true) { school ->
@@ -54,56 +63,69 @@ fun PrayerSettingsScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpen
             QuranText("Asr begins when the shadow of an object is as long as the object plus its shadow at noon. In the Hanafi way it is twice as long, which is later.", typography.caption, color = colors.textSecondary)
         }
 
-        PageSection("When the night is short") {
-            ChoiceRows(HighLatitudeRule.entries, hasGroupNote = true) { rule ->
-                val title = PrayerWords.rule(rule).replaceFirstChar { it.uppercase() }
-                ChoiceRow(title, settings.highLatitudeRule == rule, { control.change { it.copy(highLatitudeRule = rule) } })
-            }
-            ExplainedText(
-                short = "Far from the equator the sky may not get dark enough for Fajr or Isha. Then the night is shared by a rule, and the page tells you when it did.",
-                long = "By the angle shares the night in proportion to the angle of the method: Fajr comes that part of the night before sunrise, and Isha that part after sunset. " +
-                    "One seventh of the night puts them a seventh of the night from the sunrise and the sunset, and the middle of the night never lets Fajr be earlier than the middle of the night or Isha later. " +
-                    "The three give nearly the same times in most places, and differ by up to an hour in the far north in summer. By the angle is the default of the app.",
-                textStyle = typography.caption,
-                shortColor = colors.textSecondary,
-            )
-        }
-
-        PageSection("Where the sun does not rise or set") {
-            SegmentedTabs(PolarChoice.entries.map { it.label }, selected = settings.polar.ordinal, onSelect = { control.change { s -> s.copy(polar = PolarChoice.entries[it]) } })
-            QuranText("Within the polar circle there are days without a sunrise or a sunset, and the angles give no times. The app then says so. You can ask it to show the times of the 48th parallel at your longitude instead, and it names them as that.", typography.caption, color = colors.textSecondary)
-        }
-
-        PageSection("Add or take away minutes") {
-            if (settings.place == null) {
-                QuranText("Choose a saved place first. Each place keeps its own minutes.", typography.caption, color = colors.textSecondary)
-            } else {
-                QuranText("Your own minutes on top of the method, for a timetable you follow. They stay on this phone and apply to ${settings.place.name} only. Other saved places keep their own minutes.", typography.caption, color = colors.textSecondary)
-                ADJUSTED.forEach { (prayer, name) ->
-                    MinutesRow(name, minutesOf(settings.adjustments, prayer)) { step ->
-                        control.change { current ->
-                            // Resolve the delta against the latest queued state, so quick taps cannot reuse an old displayed value.
-                            val next = minutesOf(current.adjustments, prayer) + step
-                            if (next in -PrayerSettings.MAX_ADJUSTMENT_MINUTES..PrayerSettings.MAX_ADJUSTMENT_MINUTES) current.copy(adjustments = withMinutes(current.adjustments, prayer, next)) else current
+        // Keep the everyday choices in sight. The current value stays on each header even while its controls are closed.
+        Column {
+            HairlineDivider()
+            ExpandableRow("Time adjustments", adjustmentSummary(settings), LucideIcons.Timer) {
+                if (settings.place == null) {
+                    MenuRow("Choose your place", "Each place keeps its own adjustments.", onOpenPlace, icon = LucideIcons.MapPin)
+                } else {
+                    QuranText("Adjust each time to match your local timetable. These changes apply only to ${settings.place.name}.", typography.caption, color = colors.textSecondary)
+                    ADJUSTED.forEach { (prayer, name) ->
+                        MinutesRow(name, minutesOf(settings.adjustments, prayer)) { step ->
+                            control.change { current ->
+                                // Resolve the delta against the latest queued state, so quick taps cannot reuse an old displayed value.
+                                val next = minutesOf(current.adjustments, prayer) + step
+                                if (next in -PrayerSettings.MAX_ADJUSTMENT_MINUTES..PrayerSettings.MAX_ADJUSTMENT_MINUTES) current.copy(adjustments = withMinutes(current.adjustments, prayer, next)) else current
+                            }
                         }
                     }
                 }
             }
+            HairlineDivider()
+            ExpandableRow("Imsak in Ramadan", if (settings.imsakMinutes == 0) "Off" else "${settings.imsakMinutes} min before Fajr", LucideIcons.Clock) {
+                // The five in one line: as chips the last of them was left alone on a second line. The settings hold only one of these (their init requires it), so the chosen one is always found.
+                UnderlineTabs(
+                    labels = PrayerSettings.IMSAK_CHOICES.map { if (it == 0) "None" else "$it min" },
+                    selected = PrayerSettings.IMSAK_CHOICES.indexOf(settings.imsakMinutes),
+                    onSelect = { control.change { s -> s.copy(imsakMinutes = PrayerSettings.IMSAK_CHOICES[it]) } },
+                )
+                QuranText("If your community observes Imsak, choose how many minutes before Fajr to show on the Ramadan card.", typography.caption, color = colors.textSecondary)
+            }
+            HairlineDivider()
+            ExpandableRow("When the night is short", PrayerWords.rule(settings.highLatitudeRule).replaceFirstChar { it.uppercase() }, LucideIcons.Moon) {
+                ChoiceRows(HighLatitudeRule.entries, hasGroupNote = true) { rule ->
+                    val title = PrayerWords.rule(rule).replaceFirstChar { it.uppercase() }
+                    ChoiceRow(title, settings.highLatitudeRule == rule, { control.change { it.copy(highLatitudeRule = rule) } })
+                }
+                ExplainedText(
+                    short = "Far from the equator the sky may not get dark enough for Fajr or Isha. Then the night is shared by a rule, and the page tells you when it did.",
+                    long = "By the angle shares the night in proportion to the angle of the method: Fajr comes that part of the night before sunrise, and Isha that part after sunset. " +
+                        "One seventh of the night puts them a seventh of the night from the sunrise and the sunset, and the middle of the night never lets Fajr be earlier than the middle of the night or Isha later. " +
+                        "The three give nearly the same times in most places, and differ by up to an hour in the far north in summer. By the angle is the default of the app.",
+                    textStyle = typography.caption,
+                    shortColor = colors.textSecondary,
+                )
+            }
+            HairlineDivider()
+            ExpandableRow("Where the sun does not rise or set", settings.polar.label, LucideIcons.SunMoon) {
+                SegmentedTabs(PolarChoice.entries.map { it.label }, selected = settings.polar.ordinal, onSelect = { control.change { s -> s.copy(polar = PolarChoice.entries[it]) } })
+                QuranText("On days without sunrise or sunset, Tatmain can explain why times are unavailable or show the times at the 48th parallel at your longitude.", typography.caption, color = colors.textSecondary)
+            }
         }
+    }
+}
 
-        PageSection("Imsak in Ramadan") {
-            // The five in one line: as chips the last of them was left alone on a second line. The settings hold only one of these (their init requires it), so the chosen one is always found.
-            UnderlineTabs(
-                labels = PrayerSettings.IMSAK_CHOICES.map { if (it == 0) "None" else "$it min" },
-                selected = PrayerSettings.IMSAK_CHOICES.indexOf(settings.imsakMinutes),
-                onSelect = { control.change { s -> s.copy(imsakMinutes = PrayerSettings.IMSAK_CHOICES[it]) } },
-            )
-            QuranText("Imsak is a time some communities keep a few minutes before Fajr. Choose how long before Fajr yours is, or none. It shows on the Ramadan card, and only in Ramadan.", typography.caption, color = colors.textSecondary)
+private fun adjustmentSummary(settings: PrayerSettings): String {
+    val place = settings.place ?: return "Choose a place first"
+    val count = ADJUSTED.count { (prayer, _) -> minutesOf(settings.adjustments, prayer) != 0 }
+    return when (count) {
+        0 -> "No adjustments for " + place.name
+        1 -> {
+            val (prayer, name) = ADJUSTED.first { (prayer, _) -> minutesOf(settings.adjustments, prayer) != 0 }
+            "$name " + minutesText(minutesOf(settings.adjustments, prayer)) + " · " + place.name
         }
-
-        PageSection("Clock") {
-            SegmentedTabs(ClockStyle.entries.map { it.label }, selected = settings.clock.ordinal, onSelect = { control.change { s -> s.copy(clock = ClockStyle.entries[it]) } })
-        }
+        else -> "$count times adjusted for " + place.name
     }
 }
 

@@ -1,0 +1,86 @@
+package com.example.quran.feature.settings
+
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.settings.ReadingSettings
+
+internal enum class RowKind { Home, Link, Play, AllReading }
+
+internal class SettingsGroup(val title: String?, val rows: List<SettingsItem>)
+
+internal class SettingsItem(
+    val title: String,
+    val summary: String,
+    val icon: ImageVector?,
+    val open: (() -> Unit)?,
+    val keywords: String = "",
+    val topic: SettingsTopic? = null,
+    val kind: RowKind = RowKind.Link,
+) {
+    init {
+        require((kind == RowKind.Play) == (open == null)) { "Only the playback switch has no destination, got $title ($kind)" }
+    }
+
+    // Match the visible value too. A reader may remember their reciter's name or city better than the name of the setting.
+    fun matches(terms: List<String>): Boolean {
+        if (terms.isEmpty()) return true
+        val words = listOf(title, summary, keywords).joinToString(" ").lowercase()
+        return terms.all { it in words }
+    }
+}
+
+/** Keep search vocabulary with the destination. A missing platform capability leaves no dead link in search. */
+internal fun settingsIndex(
+    settings: ReadingSettings,
+    translations: List<TranslationChoice>,
+    home: String,
+    prayer: String,
+    calendar: String,
+    call: String?,
+    links: SettingsLinks,
+): List<SettingsGroup> {
+    fun topic(topic: SettingsTopic, icon: ImageVector, words: String) =
+        SettingsItem(topic.title, topic.summary(settings, translations), icon, { links.openTopic(topic) }, words, topic)
+
+    return listOf(
+        SettingsGroup(null, listOf(
+            SettingsItem("Home", home, null, links.openHome, "picture landscape gestures swipe slides wallpaper", kind = RowKind.Home),
+        )),
+        SettingsGroup("Prayer and calendar", buildList {
+            add(SettingsItem("Prayer times", prayer, LucideIcons.SunMoon, links.openPrayer, "location city place method calculation asr madhab clock imsak minutes adjustments latitude"))
+            links.openCall?.let { open ->
+                add(SettingsItem("Call to prayer", checkNotNull(call) { "Prayer call settings need the current call summary" }, LucideIcons.Bell, open, "adhan azan athan voice reminder alarm sound notifications"))
+            }
+            add(SettingsItem("Calendar", calendar, LucideIcons.CalendarDays, links.openCalendar, "dates hijri gregorian"))
+        }),
+        SettingsGroup("Reading", listOf(
+            topic(SettingsTopic.Translation, LucideIcons.Languages, "languages translators"),
+            topic(SettingsTopic.View, LucideIcons.Columns2, "view spacing lines"),
+            topic(SettingsTopic.Marks, LucideIcons.Bookmark, "juz prostration sajdah"),
+            topic(SettingsTopic.ReadingAids, LucideIcons.BookOpenText, "keep screen on focus auto scroll speed"),
+            SettingsItem("All reading settings", "", null, links.openAllReading, "how you read", kind = RowKind.AllReading),
+        )),
+        SettingsGroup("Appearance", listOf(
+            topic(SettingsTopic.Theme, LucideIcons.Palette, "appearance light dark colours colors night"),
+            topic(SettingsTopic.Background, LucideIcons.Image, "appearance reader paper texture"),
+            topic(SettingsTopic.TextSize, LucideIcons.ALargeSmall, "appearance font size arabic translation"),
+            topic(SettingsTopic.Fonts, LucideIcons.Type, "appearance typeface script arabic translation"),
+        )),
+        SettingsGroup("Sound and touch", listOf(
+            topic(SettingsTopic.Reciter, LucideIcons.AudioLines, "recitation voice audio playback"),
+            SettingsItem("Play button on surah rows", "When this is off, hold a surah to play it.", null, null, "listen playback audio", kind = RowKind.Play),
+            topic(SettingsTopic.Feedback, LucideIcons.Vibrate, "haptics vibration celebration"),
+        )),
+        SettingsGroup("On this phone", buildList {
+            links.openDownloads?.let { add(SettingsItem("Downloads", "Translations and recitations on this phone", LucideIcons.Download, it, "storage offline audio")) }
+            add(SettingsItem("Back up and restore", "Saved ayat, notes, collections and reading goals", LucideIcons.Archive, links.openBackup, "backup export import"))
+        }),
+        SettingsGroup("About", listOf(
+            SettingsItem("Sources and credits", "Where everything in the app comes from", LucideIcons.ScrollText, links.openCredits, "licences licenses"),
+            SettingsItem("Check Arabic (Quran)", "Checks that every surah and ayah is there and in its place. It does not compare the letters.", LucideIcons.FileCheck, links.openTextCheck, "verify text"),
+            SettingsItem("Privacy", "What stays on your phone and what leaves it", LucideIcons.ShieldCheck, links.openPrivacy, "data"),
+            SettingsItem("Contact us", "Questions, mistakes and anything about a source", LucideIcons.Mail, links.openContact, "email help"),
+        )),
+    )
+}

@@ -16,6 +16,7 @@ Three versions, light and Night, with the real palettes (the word is Latin lette
 
 ## Gotchas
 
+- **Android draws first.** `Theme.Tatmain` in `androidApp/src/main/res/values` and `values-night` follows the device before Compose can read preferences. A light-only window flashes white on a dark launch. Keep the shared fade in `App.kt` opaque underneath so a transition never exposes the system window.
 - **The splash is dressed from the saved choices.** `AppState.Loading` carries the reader's `ReadingSettings` once they are read, and `App.kt` dresses the splash with them; until then it follows the system.
 - **A coroutine `delay` in a `LaunchedEffect` follows the hand-driven clock of the driver:** the sentence is not in the picture after `wait: 700` and is in it after `wait: 2200`.
 - **A smart cast does not work on a state that is read through `by`:** `state as? AppState.Ready` on the delegated property fails to compile until the value is copied into a local first.

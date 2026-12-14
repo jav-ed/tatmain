@@ -1,6 +1,8 @@
 # Prayer settings
 
-*The "Method and place" comparison for N11. **The original is kept.** The owner preferred it to the implemented C/B mix (2026-10-25), so that mix is not in the app. The settings and calculation contracts are in [Azan](../../Azan/screens.md).*
+**Method and place** opens from the timetable or the [Settings index](settings_Pages.md#finding-a-setting). Keep the original open place and method rows. The clock comes next so changing between 12 and 24 hours takes one tap. Both Asr choices remain visible.
+
+Time adjustments, Imsak and the two rules for high latitudes show their current values. Expanding one reveals its controls in place, with a rotating arrow. The reader can compare sections without closing the previous one. An adjustment belongs to the saved place and uses its own minutes. See [prayer times](../../Azan/screens.md) for calculation and location choices.
 
 ## Compared and chosen
 
@@ -12,7 +14,7 @@ The original gives every setting the same weight. The clock sits after six minut
 | B: open groups | Plain place and method rows, visible Asr and clock controls, refinements below | Easy to change the daily choices; the setup still lacks a clear focal point. |
 | C: setup summary | Place and method together on the deep card, daily choices and named refinement summaries | Strongest first view. Keeping Asr closed adds a tap without enough benefit. |
 
-**Tried and rejected: C's setup card with B's open Asr and clock controls.** It grouped three refinements behind their current-value summaries. The owner said the original looked better. Do not treat its deep setup card or closed refinements as an approved pattern.
+The owner preferred the original to the deep setup card in the earlier comparison (2026-10-25). Keep the flat rows and direct access to Asr. The current refinement puts only the less frequent controls behind a summary to avoid a long trip past the six minute steppers.
 
 ## Where the code is
 

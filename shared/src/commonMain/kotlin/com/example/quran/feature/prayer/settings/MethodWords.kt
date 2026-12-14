@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.settings
 
+import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.model.CalculationMethod
 
 /**
@@ -8,6 +9,12 @@ import com.example.quran.core.prayer.model.CalculationMethod
  * method is used are not written, because none of our sources gives them (Project_Manag/Docs/Azan/Prayer_Times/calculation_Methods.md).
  */
 object MethodWords {
+    /** Name the app default in every compact summary. It never depends on which city the reader chose. */
+    fun current(method: CalculationMethod): String {
+        val name = if (method == CalculationMethod.Karachi) "Karachi" else method.displayName
+        return if (method == PrayerSettings.DEFAULT_METHOD) "$name (default)" else name
+    }
+
     /** "Fajr 18°, Isha 17°": the angles, or the minutes after Maghrib, as the method holds them. */
     fun summary(method: CalculationMethod): String {
         if (method == CalculationMethod.MoonsightingCommittee) return "Fajr and Isha from a seasonal formula of its own"

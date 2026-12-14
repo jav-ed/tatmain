@@ -203,7 +203,12 @@ private fun AppContent(state: AppState, viewModel: AppViewModel, platform: Platf
     // Read again when the first list of faces arrives from our server (ReciterFacesUpdate), so the faces show without a restart.
     val facesRevision by viewModel.facesRevision.collectAsState()
     val reciterPictures by produceState(ReciterPictures.None, facesRevision) { value = ReciterPictures.load(platform.downloads?.store) }
-    Crossfade(targetState = state is AppState.Ready, animationSpec = motionSpec()) { ready ->
+    // Keep an opaque surface behind fading pages even when the window and the reader's theme differ.
+    Crossfade(
+        targetState = state is AppState.Ready,
+        modifier = Modifier.fillMaxSize().background(QuranTheme.colors.background),
+        animationSpec = motionSpec(),
+    ) { ready ->
         if (ready) ReadyApp(state as AppState.Ready, viewModel, platform, player, startRoutes, link, onLinkHandled, reciterPictures) else LoadingScreen()
     }
 }

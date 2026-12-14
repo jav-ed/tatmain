@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.PlaybackController
@@ -159,7 +160,7 @@ class RecitersFlowTest : FlowTest() {
 
     @Test
     fun theSettingsOpenTheReciters() = runApp(newStore(), startRoutes = parseStartRoute("settings:topics"), ready = "Sources and credits", player = player, downloads = support) {
-        onNodeWithText("Reciter").performClick()
+        onNodeWithText("Reciter").performScrollTo().performClick()
         assertShown("Your reciter")
         assertShown("Hear a voice before you choose it", substring = true)
     }

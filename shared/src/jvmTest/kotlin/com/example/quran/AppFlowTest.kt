@@ -58,7 +58,7 @@ class AppFlowTest : FlowTest() {
         onNodeWithText("Sources and credits").performScrollTo().performClick()
         assertShown("What is in the app")
         onNodeWithContentDescription("Back").performClick()
-        assertShown("All the reading choices on one page")
+        assertShown("All reading settings")
     }
 
     @Test
@@ -97,7 +97,7 @@ class AppFlowTest : FlowTest() {
         val store = newStore()
         runApp(store) {
             openSettingsFromAllSurahs()
-            onNodeWithText("All the reading choices on one page").performScrollTo().performClick()
+            onNodeWithText("All reading settings").performScrollTo().performClick()
             // A new install follows the phone, so Night is the pick for a dark phone and Light stands beside it.
             onNodeWithText("Night").performScrollTo().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.darkTheme == AppTheme.Night }
@@ -110,7 +110,7 @@ class AppFlowTest : FlowTest() {
         val store = newStore()
         runApp(store) {
             openSettingsFromAllSurahs()
-            onNodeWithText("All the reading choices on one page").performScrollTo().performClick()
+            onNodeWithText("All reading settings").performScrollTo().performClick()
             assertMissing("Movement")
             // The page holds every choice of the menu one under the other, so the chips can lie below the bottom of the screen.
             onNodeWithText("Olive grove").performScrollTo().performClick()

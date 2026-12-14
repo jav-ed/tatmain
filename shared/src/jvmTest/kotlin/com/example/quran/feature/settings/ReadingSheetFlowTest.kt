@@ -102,7 +102,7 @@ class ReadingSheetFlowTest : FlowTest() {
         onNodeWithContentDescription("All settings").performClick()
 
         // The settings open, with the way to the page that holds all the reading choices.
-        assertShown("All the reading choices on one page")
+        assertShown("All reading settings")
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("How you read").isEmpty() }
     }
 }

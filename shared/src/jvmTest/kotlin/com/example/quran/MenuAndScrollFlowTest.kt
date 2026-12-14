@@ -5,7 +5,11 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SkikoComposeUiTest
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
@@ -43,15 +47,37 @@ class MenuAndScrollFlowTest : FlowTest() {
         assertShown("Arabic 32 · translation 17")
         assertShown("Translation")
         // The way to the page of all the reading choices is a link under the groups, worded by what it opens.
-        assertShown("All the reading choices on one page")
+        assertShown("All reading settings")
     }
+
+    @Test
+    fun settingsSearchKeepsItsPlaceAndOnlyOffersActionsThisPhoneCanUse() =
+        runApp(newStore(), ready = "Settings", startRoutes = parseStartRoute("settings:topics")) {
+            val search = onNode(hasSetTextAction() and hasContentDescription("Search settings"))
+            search.performTextInput("ADHAN")
+            assertShown("No matching settings")
+            assertMissing("Call to prayer")
+            onNodeWithText("Show all settings").performClick()
+            assertShown("Reading aids")
+
+            search.performTextInput("prayer clock")
+            assertShown("Prayer times")
+            assertMissing("Reading aids")
+            onNodeWithText("Prayer times").performClick()
+            assertShown("Choose your place")
+            systemBack()
+            assertShown("Prayer times")
+            assertMissing("Reading aids")
+            search.performTextClearance()
+            assertShown("Reading aids")
+        }
 
     @Test
     fun theReciterRowOpensThePageOfTheRecitersWhereAVoiceIsChosenOnItsOwnPage() {
         val store = newStore()
         runApp(store) {
             openSettingsFromAllSurahs()
-            onNodeWithText("Reciter").performClick()
+            onNodeWithText("Reciter").performScrollTo().performClick()
 
             // The page of the reciters shows every voice, a tap on one opens its page and the choice is made there.
             onNodeWithText("Mahmoud Khalil Al-Husary").performClick()
@@ -70,7 +96,7 @@ class MenuAndScrollFlowTest : FlowTest() {
         val store = newStore()
         runApp(store) {
             openSettingsFromAllSurahs()
-            onNodeWithText("Theme").performClick()
+            onNodeWithText("Theme").performScrollTo().performClick()
 
             onNodeWithText("Night").performScrollTo().performClick()
 
@@ -83,7 +109,7 @@ class MenuAndScrollFlowTest : FlowTest() {
         val store = newStore()
         runApp(store) {
             openSettingsFromAllSurahs()
-            onNodeWithText("Text size").performClick()
+            onNodeWithText("Text size").performScrollTo().performClick()
             assertShown("Arabic size")
 
             onNodeWithContentDescription("Increase Arabic size").performClick()
@@ -97,12 +123,14 @@ class MenuAndScrollFlowTest : FlowTest() {
         val store = newStore()
         runApp(store) {
             openSettingsFromAllSurahs()
-            onNodeWithText("View").performClick()
+            onNodeWithText("Reading layout").performScrollTo().performClick()
             assertShown("Line spacing")
 
             onNodeWithText("Roomy").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.lineSpacing == com.example.quran.core.design.typography.LineSpacing.Roomy }
+            systemBack()
+            assertShown("Stacked · Roomy spacing")
             // Only the spacing changed: the sizes are where they were.
             assertEquals(32f, runBlocking { store.load() }.settings.arabicSize)
         }

@@ -211,9 +211,14 @@ class PrayerFlowTest : FlowTest() {
             assertShown("Hanafi")
 
             onNodeWithText("Hanafi").performScrollTo().performClick()
+            assertNotDescribed("One minute more for Dhuhr")
+            onNodeWithText("Time adjustments").performScrollTo().performClick()
+            assertDescribed("One minute more for Dhuhr")
             onNodeWithContentDescription("One minute more for Dhuhr").performScrollTo().performClick()
             onNodeWithContentDescription("One minute more for Dhuhr").performClick()
             assertShown("+2 min")
+            onNodeWithText("Time adjustments").performScrollTo().performClick()
+            assertShown("Dhuhr +2 min · Makkah")
             onNodeWithText("12-hour").performScrollTo().performClick()
             waitForSaved(store, "the small choices are saved") { it.madhab == Madhab.HANAFI && it.adjustments.dhuhr == 2 && it.clock == ClockStyle.Hours12 }
 

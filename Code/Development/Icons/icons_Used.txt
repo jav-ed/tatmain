@@ -22,7 +22,10 @@ star
 star:filled
 type
 a-large-small
-milestone
+bookmark
+book-open-text
+sun-moon
+timer
 share-2
 list-checks
 file-check
@@ -54,7 +57,9 @@ arrow-down
 arrow-left
 house
 skip-back
+skip-back:filled
 skip-forward
+skip-forward:filled
 audio-lines
 bell-ring
 wifi-off

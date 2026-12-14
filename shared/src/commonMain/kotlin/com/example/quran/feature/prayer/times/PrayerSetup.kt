@@ -24,6 +24,7 @@ import com.example.quran.core.prayer.model.CalculationMethod
 import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.PrayerWords
 import com.example.quran.feature.prayer.place.PlacePicker
+import com.example.quran.feature.prayer.settings.MethodWords
 
 /** Choosing a place replaces this form with today's times in the same page. There is no settings page to back out of. */
 @Composable
@@ -53,11 +54,9 @@ internal fun CompactPrayerSetup(settings: PrayerSettings, onOpenPlace: () -> Uni
 /** Default describes the app's starting method, never a recommendation inferred from a city. */
 @Composable
 internal fun MethodRow(method: CalculationMethod, onOpenMethod: () -> Unit) {
-    val name = if (method == CalculationMethod.Karachi) "Karachi" else method.displayName
-    val current = if (method == PrayerSettings.DEFAULT_METHOD) "$name (default)" else name
     Column(Modifier.fillMaxWidth()) {
         HairlineDivider()
-        MenuRow("Calculation method", current, onOpenMethod, icon = LucideIcons.SlidersHorizontal, preview = {
+        MenuRow("Calculation method", MethodWords.current(method), onOpenMethod, icon = LucideIcons.SlidersHorizontal, preview = {
             if (!isLargeText()) QuranText("Change", QuranTheme.typography.label, color = QuranTheme.colors.accent)
         })
     }

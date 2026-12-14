@@ -231,7 +231,7 @@ class CalendarFlowTest : FlowTest() {
 
     @Test
     fun theSettingsMenuHasACalendarRowThatSaysWhatComesFirstAndOpensTheChoices() = runApp(newStore(), ready = "Settings", startRoutes = parseStartRoute("settings:topics"), zonedClock = sunday) {
-        assertShown("Home and dates")
+        assertShown("Prayer and calendar")
         onNodeWithText("Calendar").performScrollTo()
         assertShown("Hijri first · Umm al-Qura")
         onNodeWithText("Calendar").performClick()

@@ -16,8 +16,8 @@ import kotlin.math.roundToInt
 @Serializable
 enum class SettingsTopic(val title: String) {
     Translation("Translation"),
-    View("View"),
-    Marks("Marks"),
+    View("Reading layout"),
+    Marks("Reading marks"),
     ReadingAids("Reading aids"),
     Theme("Theme"),
     Background("Background"),
@@ -28,7 +28,7 @@ enum class SettingsTopic(val title: String) {
 
     /** The current choice of this topic in a few words, for the line under the title in the menu. */
     fun summary(settings: ReadingSettings, translations: List<TranslationChoice>): String = when (this) {
-        View -> settings.layout.displayName
+        View -> settings.layout.displayName + " · " + settings.lineSpacing.displayName + " spacing"
         Translation -> translationSummary(settings, translations)
         Reciter -> settings.reciter.name
         // The three faces in the order of the page (Arabic, interface, translation), without their labels, so the line stays on one line.

@@ -68,7 +68,7 @@ class MarksFlowTest : FlowTest() {
         runApp(store) {
             openSettingsFromAllSurahs()
             assertShown("Prostration, Juz")
-            onNodeWithText("Marks").performScrollTo().performClick()
+            onNodeWithText("Reading marks").performScrollTo().performClick()
 
             // Page is off at first, Juz is on.
             onNodeWithText("Page").performClick()

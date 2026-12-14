@@ -42,7 +42,13 @@ import com.example.quran.feature.reciters.ReciterScreen
 import com.example.quran.feature.reciters.JuzDownloadsScreen
 import com.example.quran.feature.reciters.RecitersScreen
 import com.example.quran.feature.settings.SettingsLinks
+import com.example.quran.entries.home.rememberHomeMoment
+import com.example.quran.feature.prayer.PrayerWords
+import com.example.quran.feature.prayer.settings.MethodWords
+import com.example.quran.feature.settings.HomeScenePreview
 import com.example.quran.feature.settings.SettingsScreen
+import com.example.quran.navigation.PrayerSettingsPage
+import com.example.quran.navigation.PrayerTimesPage
 import com.example.quran.feature.settings.SettingsTopic
 import com.example.quran.feature.settings.SettingsTopicScreen
 import com.example.quran.feature.settings.about.PrivacyScreen
@@ -61,6 +67,8 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                 translations = state.translationChoices,
                 calendarSummary = "${calendar.settings.lead.label} first · ${CalendarNames.countLine(calendar.settings)}",
                 homeSummary = HomeWords.summaryOf(home.settings),
+                homePreview = { modifier -> HomeScenePreview(home.settings.scene, rememberHomeMoment(prayer, calendar).sky, modifier) },
+                prayerSummary = prayer.settings.place?.let { it.title + " · " + MethodWords.current(prayer.settings.method) } ?: PrayerWords.CHOOSE_PLACE,
                 // Only a phone that can make a call has the line, and it says what the page of the call says about itself.
                 callSummary = prayer.call?.let { callRowLine(it) },
                 links = SettingsLinks(
@@ -72,6 +80,8 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                     openBackup = { open(BackupPage) },
                     openCalendar = { open(CalendarSettingsPage) },
                     openHome = { open(HomeSettingsPage) },
+                    // First use goes straight to the picker. Once set up, the same row opens the preferences.
+                    openPrayer = { open(if (prayer.settings.place == null) PrayerTimesPage else PrayerSettingsPage) },
                     openCredits = { open(Credits) },
                     openTextCheck = { open(TextCheckPage) },
                     openPrivacy = { open(Privacy) },

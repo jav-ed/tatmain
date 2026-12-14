@@ -54,6 +54,8 @@ class RamadanFlowTest : FlowTest() {
         val store = storeWith(makkah)
         runApp(store, ready = "Imsak in Ramadan", startRoutes = parseStartRoute("prayer:settings"), zonedClock = clockAt("2026-03-01T10:00:00Z")) {
             assertEquals(0, runBlocking { store.prayer.load(personalData.prayerPlaces) }.imsakMinutes)
+            onNodeWithText("Imsak in Ramadan").performScrollTo().performClick()
+            assertShown("10 min")
             onNodeWithText("10 min").performScrollTo().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.prayer.load(personalData.prayerPlaces) }.imsakMinutes == 10 }
             assertEquals(10, runBlocking { store.prayer.load(personalData.prayerPlaces) }.imsakMinutes)

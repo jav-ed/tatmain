@@ -42,6 +42,8 @@ fun PageScaffold(
     pinned: @Composable () -> Unit = {},
     /** A new panel starts at the top without disposing the pinned controls that still own keyboard focus. */
     panelKey: Any? = Unit,
+    /** Static page art stays behind the controls and out of the scroll and accessibility order. */
+    decoration: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = QuranTheme.colors
@@ -49,6 +51,7 @@ fun PageScaffold(
         modifier = modifier.fillMaxSize().background(colors.background).safeDrawingPadding(),
         contentAlignment = Alignment.TopCenter,
     ) {
+        decoration()
         Column(modifier = Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize()) {
             PageHeader(title, onBack, actions)
             pinned()

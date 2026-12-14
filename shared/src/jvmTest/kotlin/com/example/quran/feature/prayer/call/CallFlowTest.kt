@@ -64,9 +64,9 @@ class CallFlowTest : FlowTest() {
         }
     }
 
-    // The call is a sound the reader chooses, so the settings have it among the sounds as well.
+    // The call sits beside the times so it can also be found before the reader opens a timetable.
     @Test
-    fun theSettingsOfferTheCallAmongTheSounds() = runApp(storeWith(), startRoutes = parseStartRoute("settings:topics"), ready = "About", zonedClock = friday, callScheduler = FixedCallScheduler(everything)) {
+    fun theSettingsOfferTheCallAlongsidePrayerTimes() = runApp(storeWith(), startRoutes = parseStartRoute("settings:topics"), ready = "About", zonedClock = friday, callScheduler = FixedCallScheduler(everything)) {
         onNodeWithText("Call to prayer").performScrollTo().performClick()
         assertShown(CallPageWords.INTRO)
     }

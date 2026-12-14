@@ -1,0 +1,4 @@
+<resources>
+    <!-- Android draws this window before the reader's saved theme is available. -->
+    <style name="Theme.Tatmain" parent="@android:style/Theme.Material.Light.NoActionBar" />
+</resources>
