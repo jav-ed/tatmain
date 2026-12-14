@@ -28,18 +28,25 @@ class ReadingChoices(
     fun update(change: (ReadingSettings) -> ReadingSettings) {
         val ready = holder.ready("Settings cannot change")
         val updated = change(ready.settings)
-        onChoosing(ready.settings, updated)
+        if (updated == ready.settings) return
+        if (updated.interfaceFont != ready.settings.interfaceFont || updated.translationFont != ready.settings.translationFont) {
+            onChoosing(ready.settings, updated)
+        }
         val translationsChanged = updated.translationId != ready.settings.translationId || updated.extraTranslationIds != ready.settings.extraTranslationIds
-        // What is still shown stays loaded, so moving or removing a translation does not flash "Loading".
-        val loaded = ready.settings.shownTranslationIds.mapNotNull { id -> ready.shownTranslation(id)?.let { id to it } }.toMap()
-        holder.show(
-            ready.with(
-                settings = updated,
-                translation = updated.translationId?.let { loaded[it] },
-                extraTranslations = loaded.filterKeys { it in updated.extraTranslationIds },
-            ),
-        )
-        // Pinching the reader changes the size on every move. The screen follows at once, the file is written once the changes stop.
+        if (translationsChanged) {
+            // What is still shown stays loaded, so moving or removing a translation does not flash "Loading".
+            val loaded = ready.settings.shownTranslationIds.mapNotNull { id -> ready.shownTranslation(id)?.let { id to it } }.toMap()
+            holder.show(
+                ready.with(
+                    settings = updated,
+                    translation = updated.translationId?.let { loaded[it] },
+                    extraTranslations = loaded.filterKeys { it in updated.extraTranslationIds },
+                ),
+            )
+        } else {
+            holder.show(ready.with(settings = updated))
+        }
+        // Coalesce rapid stepper taps. A pinch already commits once when the last finger lifts.
         saveJob?.cancel()
         saveJob = scope.launch {
             delay(SAVE_DELAY_MILLIS)

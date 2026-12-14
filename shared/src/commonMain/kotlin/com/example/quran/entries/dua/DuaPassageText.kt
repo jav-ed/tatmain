@@ -10,7 +10,7 @@ import com.example.quran.core.design.components.loading.QuranTextPart
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.SavedPassage
-import com.example.quran.core.model.containsAyah
+import com.example.quran.feature.reader.ayah.rememberSavedAyahs
 import com.example.quran.feature.reader.ayah.AyahInColumn
 import com.example.quran.feature.reader.ayah.shownTranslations
 
@@ -22,6 +22,7 @@ import com.example.quran.feature.reader.ayah.shownTranslations
  */
 @Composable
 internal fun DuaPassageText(state: AppState.Ready, passage: SavedPassage) = QuranTextPart(state.text) { quran ->
+    val savedAyahs = rememberSavedAyahs(state.favorites, state.metadata)
     val settings = state.settings
     val translations = shownTranslations(state)
     val arabic = quran.arabicIn(settings.arabicFont.script).surah(passage.surah)
@@ -29,7 +30,7 @@ internal fun DuaPassageText(state: AppState.Ready, passage: SavedPassage) = Qura
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         for (ayah in passage.first.ayah..passage.last.ayah) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                val saved = state.favorites.containsAyah(AyahRef(passage.surah, ayah))
+                val saved = savedAyahs.contains(AyahRef(passage.surah, ayah))
                 AyahInColumn(settings.layout, ayah, arabic[ayah - 1], translations.linesOf(texts, ayah - 1), settings.digits, saved)
             }
         }

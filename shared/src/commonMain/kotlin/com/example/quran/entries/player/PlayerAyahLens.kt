@@ -24,7 +24,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.NumberDigits
 import com.example.quran.core.model.AyahRef
-import com.example.quran.core.model.containsAyah
+import com.example.quran.feature.reader.ayah.rememberSavedAyahs
 import com.example.quran.core.settings.ReaderLayout
 import com.example.quran.feature.reader.ayah.AyahInColumn
 import com.example.quran.feature.reader.ayah.TranslationLine
@@ -45,6 +45,7 @@ private enum class LensRole(val description: String) {
  */
 @Composable
 internal fun PlayerAyahLens(app: AppState.Ready, ayah: AyahRef, onNow: (top: Int, height: Int) -> Unit) = QuranTextPart(app.text) { quran ->
+    val savedAyahs = rememberSavedAyahs(app.favorites, app.metadata)
     val settings = app.settings
     val translations = shownTranslations(app)
     val arabic = quran.arabicIn(settings.arabicFont.script).surah(ayah.surah)
@@ -61,7 +62,7 @@ internal fun PlayerAyahLens(app: AppState.Ready, ayah: AyahRef, onNow: (top: Int
                 translations = translations.linesOf(texts, number - 1),
                 layout = settings.layout,
                 digits = settings.digits,
-                saved = app.favorites.containsAyah(AyahRef(ayah.surah, number)),
+                saved = savedAyahs.contains(AyahRef(ayah.surah, number)),
                 // A stable identity for automation, as the reader's ayat have ("reader-ayah-2:34").
                 modifier = Modifier.testTag("player-ayah-${ayah.surah}:$number").then(if (role == LensRole.Now) Modifier.onGloballyPositioned { onNow(it.positionInParent().y.roundToInt(), it.size.height) } else Modifier),
             )

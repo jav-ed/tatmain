@@ -16,9 +16,9 @@ import androidx.compose.ui.input.pointer.pointerInput
  * lands until the last one lifts, every event is consumed here: the list does not scroll, and the hold or tap the first finger
  * began on an ayah is cancelled instead of marking it under the pinch (owner, 2026-12-03).
  */
-fun Modifier.pinchToZoom(onZoom: (factor: Float) -> Unit): Modifier = composed {
-    // Every zoom step changes the settings and so builds a new lambda. Keyed on it, the gesture would restart in the middle of
-    // the pinch and wait for a new first finger: the pinch stopped after one step. So the key is fixed and the newest lambda is read.
+fun Modifier.pinchToZoom(onFinish: () -> Unit, onZoom: (factor: Float) -> Unit): Modifier = composed {
+    // Keep pointer input alive through preview recompositions. Only a completed gesture commits the preview.
+    val finish by rememberUpdatedState(onFinish)
     val latest by rememberUpdatedState(onZoom)
     pointerInput(Unit) {
         awaitEachGesture {
@@ -36,6 +36,7 @@ fun Modifier.pinchToZoom(onZoom: (factor: Float) -> Unit): Modifier = composed {
                 // Also the lift of the last finger: one finger left after a pinch must not become a scroll or a tap.
                 event.changes.forEach { it.consume() }
             } while (event.changes.any { it.pressed })
+            if (pinching) finish()
         }
     }
 }

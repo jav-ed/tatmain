@@ -6,10 +6,7 @@ import com.example.quran.core.model.Translation
 import com.example.quran.core.search.translation.TranslationResults
 import com.example.quran.core.personal.HighlightColor
 import com.example.quran.core.personal.RestoreResult
-import com.example.quran.core.settings.MAX_ARABIC_SIZE
-import com.example.quran.core.settings.MAX_TRANSLATION_SIZE
-import com.example.quran.core.settings.MIN_ARABIC_SIZE
-import com.example.quran.core.settings.MIN_TRANSLATION_SIZE
+import com.example.quran.core.settings.ReadingSizes
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.viewmodel.AppViewModel
@@ -44,15 +41,8 @@ class AppActions(
     val backupText: suspend () -> String,
     val restoreBackup: suspend (text: String) -> RestoreResult,
 ) {
-    /**
-     * Pinching the reader (feature R6): both text sizes change by [factor] together, so the Arabic and its translation keep
-     * their proportion, and each stays inside its allowed range.
-     */
-    fun zoomText(factor: Float) = changeSettings {
-        it.copy(
-            arabicSize = (it.arabicSize * factor).coerceIn(MIN_ARABIC_SIZE, MAX_ARABIC_SIZE),
-            translationSize = (it.translationSize * factor).coerceIn(MIN_TRANSLATION_SIZE, MAX_TRANSLATION_SIZE),
-        )
+    fun zoomText(sizes: ReadingSizes) = changeSettings {
+        it.copy(arabicSize = sizes.arabic, translationSize = sizes.translation)
     }
 }
 

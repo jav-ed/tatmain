@@ -28,6 +28,7 @@ data class AdditionalTranslationSizes(val overrides: Map<String, Float> = emptyM
     /** Pinching scales only visible overrides; inherited sizes follow the shared setting's existing zoom. */
     fun zoomed(ids: List<String>, factor: Float): AdditionalTranslationSizes {
         require(factor.isFinite() && factor > 0f) { "Cannot zoom additional translations by factor $factor; expected a positive finite number" }
+        if (ids.isEmpty() || overrides.isEmpty()) return this
         return copy(overrides = overrides.mapValues { (id, size) ->
             if (id in ids) (size * factor).coerceIn(MIN_TRANSLATION_SIZE, MAX_TRANSLATION_SIZE) else size
         })

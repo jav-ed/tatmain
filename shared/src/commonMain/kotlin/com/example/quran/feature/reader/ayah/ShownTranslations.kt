@@ -8,6 +8,7 @@ import com.example.quran.core.app.AppState
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.translationFace
 import com.example.quran.core.design.typography.translationStyle
+import com.example.quran.core.settings.ReadingSizes
 import com.example.quran.core.settings.shownTranslationIds
 import com.example.quran.core.settings.translation.AdditionalTranslationSizes
 import com.example.quran.core.settings.translation.LocalTranslationSizeChoices
@@ -41,18 +42,19 @@ class ShownTranslations internal constructor(
 
 /** The translations the reader has chosen to see, with their types, for [state]. */
 @Composable
-fun shownTranslations(state: AppState.Ready): ShownTranslations {
+fun shownTranslations(state: AppState.Ready, preview: ReadingSizes? = null): ShownTranslations {
     val settings = state.settings
     // One line per shown translation, with its type: a translation in Urdu is set in Nastaliq at the size the reader chose, whatever the others are.
     val shown = settings.shownTranslationIds
     val sizeChoices = if (shown.size > 1) LocalTranslationSizeChoices.current else null
-    val additionalSizes = if (sizeChoices != null) {
+    val sharedSize = preview?.translation ?: settings.translationSize
+    val additionalSizes = preview?.additional ?: if (sizeChoices != null) {
         val sizes by sizeChoices.state.collectAsState()
         sizes
     } else AdditionalTranslationSizes()
     // The first translation keeps the shared size. Only additional sources use their saved overrides.
     val styles = shown.mapIndexed { index, id ->
-        val size = if (index == 0) settings.translationSize else additionalSizes.sizeFor(id, settings.translationSize)
+        val size = if (index == 0) sharedSize else additionalSizes.sizeFor(id, sharedSize)
         translationStyle(translationFace(id, settings.translationFont), size, settings.lineSpacing)
     }
     val names = if (shown.size > 1) shown.map { id -> state.translationChoices.first { it.id == id }.label } else emptyList()

@@ -24,7 +24,7 @@ class TranslationSizeChoices(private val store: TranslationSizeStore, scope: Cor
 
     fun adjust(id: String, sharedSize: Float, delta: Float) = change { it.adjusted(id, sharedSize, delta) }
     fun followSharedSize(id: String) = change { it.followingSharedSize(id) }
-    fun zoom(ids: List<String>, factor: Float) = change { it.zoomed(ids, factor) }
+    fun commitZoom(sizes: AdditionalTranslationSizes) = change { sizes }
 
     private fun change(update: (AdditionalTranslationSizes) -> AdditionalTranslationSizes) {
         check(loaded) { "Cannot change additional translation sizes before the saved choices are loaded" }

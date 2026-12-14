@@ -32,8 +32,9 @@ import com.example.quran.core.design.layout.isWideScreen
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.Quran
 import com.example.quran.core.model.Translation
-import com.example.quran.core.model.holding
+import com.example.quran.feature.reader.ayah.rememberSavedAyahs
 import com.example.quran.core.settings.ReaderLayout
+import com.example.quran.core.settings.ReadingSizes
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
@@ -81,7 +82,7 @@ fun ReaderScreen(
     /** Told the ayah at the top after the list settles: it may be in an earlier or later surah than [surah]. */
     onPositionChange: (AyahRef) -> Unit,
     /** Two fingers on the text change its size: told the factor of each step (above 1 spreads, below 1 pinches). */
-    onZoomText: (factor: Float) -> Unit,
+    onZoomText: (sizes: ReadingSizes) -> Unit,
     audio: ReaderAudio,
     /** What the reader keeps (saved places, marks, notes, collections), and how to change it. */
     personal: ReaderPersonal,
@@ -98,6 +99,7 @@ fun ReaderScreen(
     modifier: Modifier = Modifier,
 ) {
     val metadata = state.metadata
+    val savedAyahs = rememberSavedAyahs(personal.favorites, state.metadata)
     val notesByFirstAyah = remember(personal.notes) { personal.notes.groupBy { it.passage.first } }
     require(metadata.contains(AyahRef(surah, startAyah))) { "$surah:$startAyah does not exist" }
     require(lastStartAyah >= startAyah && metadata.contains(AyahRef(surah, lastStartAyah))) { "The range $surah:$startAyah to $lastStartAyah does not exist" }
@@ -186,7 +188,7 @@ fun ReaderScreen(
                         startRange = if (startAyah > 1 || lastStartAyah > startAyah) AyahRef(surah, startAyah)..AyahRef(surah, lastStartAyah) else null,
                         current = audio.current,
                         word = audio.word,
-                        favorites = personal.favorites,
+                        savedAyahs = savedAyahs,
                         highlights = personal.highlights,
                         // A note is marked under the first ayah it lies on.
                         notes = notesByFirstAyah,
@@ -206,7 +208,7 @@ fun ReaderScreen(
                         onTapOutsideCard = closeCard,
                         // The card of the tapped ayah offers to listen from it, to save it and to open the whole sheet.
                         actions = { ref ->
-                            val saved = personal.favorites.holding(ref).isNotEmpty()
+                            val saved = ref in savedAyahs
                             AyahActionsRow(
                                 saved = saved,
                                 startsAtAyah = audio.startsAtAyah(ref.surah),

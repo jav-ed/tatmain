@@ -46,7 +46,23 @@ data class SavedPassage(val first: AyahRef, val last: AyahRef = first) : Compara
     }
 }
 
-/** Whether the ayah is part of any saved place. */
+/** Build once per saved set. Drawing a row must never walk every saved passage, even when several overlap. */
+internal class SavedAyahIndex(passages: Set<SavedPassage>, metadata: QuranMetadata) {
+    private val bySurah = arrayOfNulls<BooleanArray>(SURAH_COUNT + 1)
+
+    init {
+        for (passage in passages) {
+            val surah = passage.surah
+            val flags = bySurah[surah] ?: BooleanArray(metadata.surah(surah).ayahCount + 1).also { bySurah[surah] = it }
+            check(passage.last.ayah < flags.size) { "Saved passage $passage exceeds the ${flags.size - 1} ayat in surah $surah" }
+            flags.fill(true, passage.first.ayah, passage.last.ayah + 1)
+        }
+    }
+
+    operator fun contains(ref: AyahRef): Boolean = bySurah[ref.surah]?.getOrNull(ref.ayah) == true
+}
+
+/** For one-off actions. Rendering a list uses [SavedAyahIndex]. */
 fun Set<SavedPassage>.containsAyah(ref: AyahRef): Boolean = any { ref in it }
 
 /** The saved places that hold the ayah, in reading order. Usually one, two when saved places overlap. */

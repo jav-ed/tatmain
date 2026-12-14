@@ -25,6 +25,12 @@ object QuranTheme {
         @Composable @ReadOnlyComposable get() = LocalParts.current
 }
 
+/** Scope a live type preview to its reader, without invalidating the app theme on every pointer event. */
+@Composable
+internal fun TypographyPreview(typography: QuranTypography, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalTypography provides typography, content = content)
+}
+
 /** Provides the colors of [theme], the type styles, the drawn parts of its look and the way a tappable thing answers a touch to everything inside it. */
 @Composable
 fun QuranTheme(theme: AppTheme, typography: QuranTypography, content: @Composable () -> Unit) {

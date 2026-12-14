@@ -82,6 +82,17 @@ fun quranTypography(arabicFont: FontFamily, arabicSize: Float, translationSize: 
     )
 }
 
+/** Reuse the loaded faces. Only the reading sizes change while pinching. */
+internal fun QuranTypography.resized(arabicSize: Float, translationSize: Float, face: TranslationFace, spacing: LineSpacing): QuranTypography {
+    val resized = arabic.copy(fontSize = arabicSize.sp, lineHeight = arabicSize.sp * ARABIC_LINE_HEIGHT * spacing.factor)
+    return copy(
+        arabic = resized,
+        arabicWords = resized.copy(fontFamily = arabicWords.fontFamily),
+        arabicMadani = resized.copy(fontFamily = arabicMadani.fontFamily),
+        translation = translationStyle(face, translationSize, spacing),
+    )
+}
+
 /** The style of a translation text in this [face], at the size the reader chose and with the room between lines they chose. */
 fun translationStyle(face: TranslationFace, translationSize: Float, lineSpacing: LineSpacing = LineSpacing.Normal): TextStyle = TextStyle(
     fontFamily = face.family,
