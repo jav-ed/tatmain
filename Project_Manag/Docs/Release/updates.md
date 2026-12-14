@@ -6,6 +6,8 @@ How a reader learns that a newer version of the app is there, and how strongly w
 
 **First public release (2026-12-14).** Tatmain is usable and we are still improving the layout and fixing bugs. The welcome page shows the early release sheet once, using the existing first-run record. **Continue**, Back, a swipe down or a tap outside closes it. **Early release** in All features opens it again. Set `EARLY_RELEASE` in `feature/settings/about/news/EarlyReleaseNotice.kt` to false to retire both the sheet and its badge. This wording leaves the GitHub release channel unchanged.
 
+The [sunrise](../../../shared/src/commonMain/kotlin/com/example/quran/feature/settings/about/news/ReleaseDawn.kt) plays once when the sheet opens. It uses the theme’s ink and ornament colors and shares the fir silhouette with Stillwater. It reserves its height from the first frame. The words, link and Continue action are immediately available. With reduced motion the sun is already up. [ReleaseDawnTest](../../../shared/src/jvmTest/kotlin/com/example/quran/feature/settings/about/news/ReleaseDawnTest.kt) compares the resting frames in both Ink palettes.
+
 **All features → Feedback** stays available. It links to public bug reports, suggestions, existing issues and releases. Only the reader chooses what to post. For a private message, **Write to us** opens an editable email draft with the app and Android versions shown on the page.
 
 Before distributing a build with these links, put `.github/ISSUE_TEMPLATE/bug.md` and `suggestion.md` on the default branch. The [GitHub links](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query) in `core/release/GitHubRelease.kt` select the templates by filename.

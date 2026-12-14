@@ -49,7 +49,8 @@ internal fun EarlyReleaseNotice(
         SheetHost(visible = open, onDismiss = dismiss) {
             SheetSurface(foot = FootAction.Ready("Continue", dismiss)) {
                 val type = QuranTheme.typography
-                QuranText("Tatmain’s first public release", type.title, Modifier.semantics { heading() })
+                ReleaseDawn()
+                NoWidowText("Tatmain’s first public release", type.title, Modifier.semantics { heading() })
                 NoWidowText("We’re still refining the layout, and you may come across bugs. If anything breaks or feels confusing, please tell us.", type.body)
                 NoWidowText("You can report a bug or suggest a change anytime under All features → Feedback.", type.body)
                 NoWidowText("JazakAllahu khairan for helping us improve Tatmain.", type.body)
