@@ -41,6 +41,7 @@ fun SourceBlock(
     facts: List<String>,
     terms: CreditNotice? = null,
     address: String? = null,
+    linkLabel: String? = null,
     extra: @Composable ColumnScope.() -> Unit = {},
 ) {
     val typography = QuranTheme.typography
@@ -55,6 +56,8 @@ fun SourceBlock(
             else ExplainedText(terms.short, unwrapParagraphs(terms.long), moreLabel = terms.moreLabel, lessLabel = terms.lessLabel, textStyle = typography.caption, shortColor = colors.textSecondary)
         }
         extra()
-        if (address != null) LinkText(address)
+        if (address != null) {
+            if (linkLabel == null) LinkText(address) else InspectableLink(address, linkLabel)
+        }
     }
 }

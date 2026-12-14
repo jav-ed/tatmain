@@ -22,7 +22,7 @@ import com.example.quran.core.design.scene.SkyNow
 fun HomeSettingsScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerLine: PrayerLineText, onOpenPicture: () -> Unit, onOpenSlide: (FingerDirection) -> Unit, onBack: () -> Unit) {
     val settings = control.settings
     PageScaffold(title = "Home", onBack = onBack) {
-        QuranText("The home as it opens. Choose what comes from each side, and the picture behind the day.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
+        QuranText("Choose your home picture and what opens when you swipe.", QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
         HomeMap(settings, sky, day, prayerLine, onOpenPicture, onOpenSlide)
         RowGroup("Starting picture") {
             row { MenuRow(settings.picture.label, settings.picture.line, onOpenPicture) }

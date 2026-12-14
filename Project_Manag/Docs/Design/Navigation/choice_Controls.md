@@ -16,8 +16,9 @@ The calendar settings page in three versions, light and Night, with the real pal
 
 ## Choosing the interaction
 
-- Use `NavigationTabs` when moving focus can open another panel immediately. Keep the selected name underlined and visible. Use `UnderlineTabs` when activation needs a click or the selection can be empty. Moving focus alone must never start a timer.
-- For a labelled setting, use `TabsSection`. It presents two or three short, always-selected options as segments. Longer or optional lists keep the underline. Use `ChoiceTabs` for illustrated choices such as line spacing. The segments and illustrations stack when names need more room.
+- Use [NavigationTabs](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/selection/AdaptiveTabs.kt) for short sets of pages such as How you read and All surahs. Keyboard focus can open a page immediately. In a grid, Left and Right follow reading order and Up and Down move within a column. Tab leaves the group.
+- Use `ChoiceStrip` for a short set that needs explicit activation. Both kinds measure each label in the current face and text scale. They keep one underline row while the labels fit and use balanced rows when space is tight. This keeps the last option discoverable and the selected name clear at large text sizes.
+- Use `UnderlineTabs` for scrolling choices, optional selections and commands. Moving focus alone must never start a timer. `TabsSection` chooses segments for two or three fixed options, a `ChoiceStrip` for four to six and a scrollable strip for longer or optional lists. Illustrated choices such as line spacing use `ChoiceTabs`.
 - Use `ChoiceRows` with `ChoiceRow` for a single answer with a longer name, explanation or font specimen. A separate action inside the row keeps its own focus. Use a stepper to move through a range.
 - A `ChoiceChip` represents one radio choice. An `ActionChip` reopens a search, goes to a recent place or applies a suggestion. Give it a button role without a selected state. Use the corresponding group for wrapping and spacing.
 

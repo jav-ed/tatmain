@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.example.quran.core.credits.AYAH_TIMES_CREDIT
 import com.example.quran.core.credits.tree.CreditPart
 import com.example.quran.core.credits.tree.ReciterCredit
 import com.example.quran.core.design.components.controls.HairlineDivider
@@ -57,7 +58,13 @@ private fun LazyListScope.blockItems(index: Int, part: CreditPart.Blocks) {
     items(part.blocks, key = { "block:${it.entry.id}" }) { block ->
         val entry = block.entry
         Column(Modifier.padding(bottom = Spacing.xxl)) {
-            SourceBlock(entry.name, block.thanks, entry.facts, entry.notice, entry.address, extra = { if (entry.translations.isNotEmpty()) TranslatorList(entry.translations) })
+            SourceBlock(
+                entry.name, block.thanks, entry.facts, entry.notice, entry.address,
+                // The attribution and destination belong to the credit record. Only shorten the visible link.
+                linkLabel = if (entry.id == AYAH_TIMES_CREDIT) "Read the licence" else null,
+            ) {
+                if (entry.translations.isNotEmpty()) TranslatorList(entry.translations)
+            }
         }
     }
 }

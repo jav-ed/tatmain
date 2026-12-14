@@ -77,6 +77,14 @@ internal fun ComposeUiTest.checkTabs(value: String) {
     }
     tab(0).performSemanticsAction(SemanticsActions.RequestFocus)
     verify(0)
+    // A wrapped tab group also needs to keep the column when moving between rows.
+    if (second.y == first.y) {
+        val below = labels.indices.firstOrNull { tab(it).fetchSemanticsNode().positionInRoot.y > first.y }
+        if (below != null) {
+            move(0, Key.DirectionDown, below)
+            move(below, Key.DirectionUp, 0)
+        }
+    }
     for (i in 1..labels.lastIndex) move(i - 1, next, i)
     move(labels.lastIndex, next, 0)
     move(0, previous, labels.lastIndex)

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -57,17 +58,11 @@ import kotlin.math.roundToInt
  */
 @Composable
 fun UnderlineTabs(labels: List<String>, selected: Int?, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    UnderlinedStrip(labels, selected, onSelect, modifier, navigation = false)
-}
-
-/** For pages where moving focus should open the page. A timer or a command must wait for an explicit click. */
-@Composable
-fun NavigationTabs(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    UnderlinedStrip(labels, selected, onSelect, modifier, navigation = true)
+    UnderlinedStrip(labels, selected, onSelect, modifier, navigation = false, spread = false)
 }
 
 @Composable
-private fun UnderlinedStrip(labels: List<String>, selected: Int?, onSelect: (Int) -> Unit, modifier: Modifier, navigation: Boolean) {
+internal fun UnderlinedStrip(labels: List<String>, selected: Int?, onSelect: (Int) -> Unit, modifier: Modifier, navigation: Boolean, spread: Boolean = true) {
     require(labels.isNotEmpty()) { "An underlined strip needs at least one label" }
     require(selected == null || selected in labels.indices) { "Tab $selected does not exist, there are ${labels.size}: $labels" }
     val colors = QuranTheme.colors
@@ -87,9 +82,9 @@ private fun UnderlinedStrip(labels: List<String>, selected: Int?, onSelect: (Int
     val spec = if (settled) motionSpec<Float>(Motion.STANDARD_MILLIS) else snap()
     val lineStart by animateFloatAsState(start, spec)
     val lineWidth by animateFloatAsState(width, spec)
-    val inset = if (navigation) Spacing.m else TAB_PAD
+    val inset = tabPadding(labels.size, navigation)
     val pad = with(density) { inset.toPx() }
-    val offset = if (navigation) 0f else pad
+    val offset = if (spread) 0f else pad
     val fade = with(density) { SIDEWAYS_FADE_LENGTH.toPx() }
     val scroll = rememberScrollState()
     // The room the row has, in pixels, so that a name chosen beyond its edge (the row scrolls at a large text size) is brought into view and not left half cut under its line.
@@ -129,10 +124,12 @@ private fun UnderlinedStrip(labels: List<String>, selected: Int?, onSelect: (Int
                     TabLabel(labels[index], chosen, Modifier.padding(horizontal = inset))
                 }
             } else {
-                // Compact settings align the first word with the page margin.
-                Row(Modifier.offset(x = -TAB_PAD).selectableGroup()) {
+                // Short sets use the whole row. A long scrolling strip starts on the page margin.
+                val placement = if (spread) Modifier.widthIn(min = available) else Modifier.offset(x = -TAB_PAD)
+                Row(placement.selectableGroup(), horizontalArrangement = Arrangement.SpaceBetween) {
                     labels.forEachIndexed { index, label ->
-                        Tab(label, index == selected, { onSelect(index) }, position(index))
+                        val target = if (spread) Modifier.sizeIn(minWidth = Spacing.touchTarget, minHeight = Spacing.touchTarget) else Modifier
+                        Tab(label, index == selected, { onSelect(index) }, position(index).then(target))
                     }
                 }
             }
@@ -164,12 +161,18 @@ private fun Tab(label: String, chosen: Boolean, onClick: () -> Unit, modifier: M
 }
 
 @Composable
-private fun TabLabel(label: String, chosen: Boolean, modifier: Modifier = Modifier) {
+internal fun TabLabel(label: String, chosen: Boolean, modifier: Modifier = Modifier) {
     val colors = QuranTheme.colors
     val ink by animateColorAsState(if (chosen) colors.text else colors.textSecondary, motionSpec(Motion.QUICK_MILLIS))
     QuranText(label, QuranTheme.typography.label, modifier, color = ink)
 }
 
 private val NOT_PLACED = Float.NEGATIVE_INFINITY
+internal fun tabPadding(count: Int, navigation: Boolean) = when {
+    !navigation -> TAB_PAD
+    count > 4 -> Spacing.xs
+    else -> Spacing.m
+}
+
 private val TAB_PAD = 6.dp
 private val LINE_HEIGHT = 2.dp

@@ -24,6 +24,10 @@ Both pages in three versions with the real palettes, light and Night (the Arabic
 
 **Direction for the credits: B with the deep card of C for the top.** The page opens on the one deep card, which carries the thanks to everyone (so the line the page exists for is the first and the largest thing on it); the sources are found by their names; the thanks stay in the size of the text, as the owner's spec says.
 
+## Source links
+
+Keep the attribution and destination in the credit record. For the timing data, **Read the licence** opens the recorded address and **Show address** exposes the same destination for inspection or selection without launching a browser. Keep the URL left to right. The external-link mark needs its own space even when a label wraps. The heading and licence notice stay visible.
+
 ## Gotchas
 
 - **A heading and a plain text on one node.** `Modifier.semantics { heading() }` before `clearAndSetSemantics { text = ... }` keeps both: Compose applies the modifiers of a node from the inside out and a clearing modifier drops only what lies inside it. That is why `hasText(group) and heading` still finds the block names.

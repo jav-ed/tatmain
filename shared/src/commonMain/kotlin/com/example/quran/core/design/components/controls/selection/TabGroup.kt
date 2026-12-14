@@ -39,6 +39,7 @@ internal fun <T> TabGroup(
     onSelect: (T) -> Unit,
     stacked: Boolean,
     shape: Shape,
+    columns: Int = choices.size,
     layout: @Composable (cell: @Composable (T, Modifier) -> Unit) -> Unit,
     content: @Composable (T, Boolean) -> Unit,
 ) {
@@ -63,16 +64,16 @@ internal fun <T> TabGroup(
                         .onFocusChanged { focused = it.isFocused }
                         .then(ring)
                         .onPreviewKeyEvent { event ->
-                            // Unstyled 2.11 moves by list index. Mirror only horizontal arrows so Home and End stay logical.
-                            if (!mirrored) return@onPreviewKeyEvent false
-                            val step = when (event.key) {
-                                Key.DirectionLeft -> 1
-                                Key.DirectionRight -> -1
+                            // Unstyled 2.11 follows list order. Mirror horizontal arrows and handle adjacent grid rows here.
+                            val destination = when {
+                                mirrored && event.key == Key.DirectionLeft -> (index + 1) % choices.size
+                                mirrored && event.key == Key.DirectionRight -> (index + choices.size - 1) % choices.size
+                                !stacked && event.key == Key.DirectionUp -> index - columns
+                                !stacked && event.key == Key.DirectionDown -> index + columns
                                 else -> return@onPreviewKeyEvent false
                             }
-                            if (event.type == KeyEventType.KeyDown) {
-                                requesters[(index + step + choices.size) % choices.size].requestFocus()
-                            }
+                            if (destination !in choices.indices) return@onPreviewKeyEvent false
+                            if (event.type == KeyEventType.KeyDown) requesters[destination].requestFocus()
                             true
                         },
                 ) { content(choice, choice == selected) }

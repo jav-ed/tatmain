@@ -2,14 +2,22 @@ package com.example.quran.feature.settings.about.credits.source
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextDirection
+import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
@@ -27,14 +35,35 @@ fun LinkText(address: String, modifier: Modifier = Modifier, label: String = add
     val color = QuranTheme.colors.accent
     Row(
         modifier = modifier
-            .heightIn(min = Spacing.compactTarget)
-            .clickable(role = Role.Button) { uriHandler.openUri("https://$address") },
+            .heightIn(min = Spacing.touchTarget)
+            .clickable(role = Role.Button) { uriHandler.openUri(webAddress(address)) },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        QuranText(label, QuranTheme.typography.label.copy(textDecoration = TextDecoration.Underline), color = color)
+        // Reserve the external-link mark even if the name wraps.
+        QuranText(label, QuranTheme.typography.label.copy(textDecoration = TextDecoration.Underline), Modifier.weight(1f, fill = false), color = color)
         LucideIcon(LucideIcons.ExternalLink, color, size = IconSize.small)
     }
 }
 
-/** The smallest height a thing to tap has in this app: the 44 dp the buttons keep. */
+/** Keep the exact destination inspectable and selectable without opening a browser. */
+@Composable
+internal fun InspectableLink(address: String, label: String) {
+    var expanded by rememberSaveable(address) { mutableStateOf(false) }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
+        LinkText(address, label = label)
+        TextButton(
+            if (expanded) "Hide address" else "Show address",
+            { expanded = !expanded },
+            Modifier.heightIn(min = Spacing.touchTarget),
+            atStart = true,
+        )
+    }
+    if (expanded) {
+        SelectionContainer {
+            QuranText(webAddress(address), QuranTheme.typography.caption.copy(textDirection = TextDirection.Ltr), color = QuranTheme.colors.textSecondary)
+        }
+    }
+}
+
+private fun webAddress(address: String) = "https://$address"

@@ -71,9 +71,9 @@ internal fun HomeMap(settings: HomeSettings, sky: SkyNow, day: DateLines, prayer
         val home: @Composable (Dp) -> Unit = { homeWidth ->
             HomeMiniature(settings, sky, day, prayerLine, homeWidth, Modifier.pointerInput(onOpenPicture) { detectTapGestures { onOpenPicture() } })
         }
-        // The chips are places on the glass round the home, so, as the marks of the home, they do not turn round in a right-to-left layout.
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            if (roomy) {
+        // Only the diagram represents physical positions. The list and its navigation chevrons follow the UI.
+        if (roomy) {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     EdgeChip(FingerDirection.Down, settings, { onOpenSlide(FingerDirection.Down) }, Modifier.width(width), wide = true)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -83,11 +83,15 @@ internal fun HomeMap(settings: HomeSettings, sky: SkyNow, day: DateLines, prayer
                     }
                     EdgeChip(FingerDirection.Up, settings, { onOpenSlide(FingerDirection.Up) }, Modifier.width(width), wide = true)
                 }
-            } else {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            }
+        } else {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     home(MINIATURE_WIDTH.coerceAtMost(available))
-                    RowGroup("Slides") {
-                        DIRECTIONS.forEach { direction -> row { SlideRow(direction, settings.contentOf(direction).label, onClick = { onOpenSlide(direction) }) } }
+                }
+                RowGroup("Slides") {
+                    DIRECTIONS.forEach { direction ->
+                        row { SlideRow(direction, settings.contentOf(direction).label, onClick = { onOpenSlide(direction) }) }
                     }
                 }
             }

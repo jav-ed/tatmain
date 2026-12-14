@@ -39,16 +39,16 @@ class ReadingGoalFlowTest : FlowTest() {
     fun theMainMenuLeadsToTheGoalPageWhichOffersTheChoices() = runApp(newStore()) {
         backToMainMenu()
         onNodeWithText("Reading goal").performScrollTo().performClick()
-        assertShown("How long to take")
-        assertShown("208 ayat a day.")
+        assertShown("Duration")
+        assertShown("208 ayat a day")
         onNodeWithText("60 days").performClick()
-        assertShown("104 ayat a day.")
+        assertShown("104 ayat a day")
         onNodeWithText("A year").performClick()
-        assertShown("18 ayat a day.")
+        assertShown("18 ayat a day")
     }
 
     @Test
-    fun aGoalIsStartedFromTheBeginningAndOffersTodaysPortion() = runApp(newStore(), ready = "How long to take", startRoutes = parseStartRoute("goal")) {
+    fun aGoalIsStartedFromTheBeginningAndOffersTodaysPortion() = runApp(newStore(), ready = "Duration", startRoutes = parseStartRoute("goal")) {
         onNodeWithText("60 days").performClick()
         onNodeWithText("Start this goal").performClick()
 
@@ -57,17 +57,22 @@ class ReadingGoalFlowTest : FlowTest() {
         assertShown("Today's portion")
         assertShown("Al-Faatiha 1:1 to Al-Baqara 2:97")
         assertShown("104 ayat")
-        assertShown("0 of 6,236 ayat · 0 percent")
+        assertShown("0 of 6,236 ayat in all · 0 percent")
     }
 
     @Test
-    fun aGoalOfTheReadersOwnNumberCanBeStepped() = runApp(newStore(), ready = "How long to take", startRoutes = parseStartRoute("goal")) {
-        onNodeWithText("My own").performClick()
+    fun aGoalOfTheReadersOwnNumberCanBeStepped() = runApp(newStore(), ready = "Duration", startRoutes = parseStartRoute("goal")) {
+        onNodeWithText("Daily amount").performClick()
         assertShown("10 ayat a day")
-        onNodeWithContentDescription("Larger").performClick()
+        onNodeWithContentDescription("More ayat per day").performClick()
         assertShown("15 ayat a day")
-        onNodeWithContentDescription("Smaller").performClick()
-        onNodeWithContentDescription("Smaller").performClick()
+        onNodeWithText("Duration").performClick()
+        onNodeWithText("60 days").performClick()
+        assertShown("104 ayat a day")
+        onNodeWithText("Daily amount").performClick()
+        assertShown("15 ayat a day")
+        onNodeWithContentDescription("Fewer ayat per day").performClick()
+        onNodeWithContentDescription("Fewer ayat per day").performClick()
         assertShown("7 ayat a day")
 
         onNodeWithText("Start this goal").performClick()
@@ -79,9 +84,9 @@ class ReadingGoalFlowTest : FlowTest() {
     fun aGoalCanStartFromWhereTheReaderIsReading() {
         val store = newStore()
         runBlocking { store.savePosition(AyahRef(18, 10)) }
-        runApp(store, ready = "How long to take", startRoutes = parseStartRoute("goal")) {
+        runApp(store, ready = "Duration", startRoutes = parseStartRoute("goal")) {
             // Ten ayat a day keep the portion inside one surah, so its words are the short form.
-            onNodeWithText("My own").performClick()
+            onNodeWithText("Daily amount").performClick()
             onNodeWithText("From where I am").performClick()
             assertShown("Al-Kahf · ayah 10")
             onNodeWithText("Start this goal").performClick()
@@ -101,14 +106,14 @@ class ReadingGoalFlowTest : FlowTest() {
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { days().values.sum() == 104 }
             assertShown("Mashallah, today's portion is done.")
-            assertShown("104 of 6,236 ayat · 1 percent")
+            assertShown("104 of 6,236 ayat in all · 1 percent")
             // The next portion carries on after the first one, and another can be read the same day.
             assertShown("I read another portion")
 
             onNodeWithText("Take today's marks back").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { days().isEmpty() }
-            assertShown("0 of 6,236 ayat · 0 percent")
+            assertShown("0 of 6,236 ayat in all · 0 percent")
             assertShown("I read this portion")
         }
     }
@@ -142,7 +147,7 @@ class ReadingGoalFlowTest : FlowTest() {
         }
         runApp(newStore(), ready = "Today's portion", startRoutes = parseStartRoute("goal")) {
             onNodeWithText("Change the goal").performClick()
-            assertShown("A new goal begins a fresh count: the marks of the goal you have now are cleared.")
+            assertShown("Starting a new goal clears your current progress.")
 
             onNodeWithText("90 days").performClick()
             onNodeWithText("Start this goal").performClick()
@@ -150,7 +155,7 @@ class ReadingGoalFlowTest : FlowTest() {
             // The goal and the cleared marks are one transaction, but this test reads them on another thread of the same connection and can see the goal first: it waits for both.
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { goal()?.ayahsPerDay == 70 && days().isEmpty() }
             assertEquals(emptyMap(), days())
-            assertShown("0 of 6,236 ayat · 0 percent")
+            assertShown("0 of 6,236 ayat in all · 0 percent")
         }
     }
 
@@ -183,7 +188,7 @@ class ReadingGoalFlowTest : FlowTest() {
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { goal() == null }
             assertNull(goal())
             assertEquals(emptyMap(), days())
-            assertShown("How long to take")
+            assertShown("Duration")
         }
     }
 
@@ -196,10 +201,10 @@ class ReadingGoalFlowTest : FlowTest() {
         }
         runApp(newStore(), ready = "Reading goal", startRoutes = parseStartRoute("goal")) {
             assertShown("Alhamdulillah, you read the whole Quran with this goal. May Allah put baraka in it.")
-            assertShown("6,236 of 6,236 ayat · 100 percent")
+            assertShown("6,236 of 6,236 ayat in all · 100 percent")
 
             onNodeWithText("Start a new goal").performClick()
-            assertShown("How long to take")
+            assertShown("Duration")
         }
     }
 

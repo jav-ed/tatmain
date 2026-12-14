@@ -12,7 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.example.quran.core.design.components.controls.selection.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.NavigationTabs
 import com.example.quran.core.design.components.controls.seek.edge.FastScroller
 import com.example.quran.core.design.components.fields.SearchDoor
 import com.example.quran.core.design.components.pages.PageHeader
@@ -55,7 +55,7 @@ internal fun BrowseList(
                     SearchDoor(SURAH_SEARCH_HINT, onSearch, Modifier.padding(horizontal = Spacing.pageSide).padding(top = Spacing.l, bottom = Spacing.m), shortHint = SURAH_SEARCH_SHORT_HINT)
                 }
                 item(key = "tabs") {
-                    UnderlineTabs(BrowseBy.entries.map { it.label }, selected = browseBy.ordinal, onSelect = { onBrowseBy(BrowseBy.entries[it]) }, modifier = Modifier.padding(horizontal = Spacing.pageSide).padding(bottom = Spacing.s))
+                    NavigationTabs(BrowseBy.entries.map { it.label }, selected = browseBy.ordinal, onSelect = { onBrowseBy(BrowseBy.entries[it]) }, modifier = Modifier.padding(horizontal = Spacing.pageSide).padding(bottom = Spacing.s))
                 }
                 if (browseBy == BrowseBy.Surah) {
                     items(metadata.surahs, key = { it.number }) { surah ->

@@ -7,6 +7,7 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -22,11 +23,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.IconSize
@@ -65,7 +69,11 @@ fun SearchField(
             .padding(start = Spacing.l, end = if (value.isEmpty()) Spacing.l else Spacing.xs)
             .semantics { contentDescription = hint },
         singleLine = true,
-        textStyle = typography.body.copy(color = colors.text, textDirection = TextDirection.ContentOrLtr),
+        textStyle = typography.body.copy(
+            color = colors.text,
+            textDirection = TextDirection.ContentOrLtr,
+            textAlign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Start,
+        ),
         cursorBrush = SolidColor(colors.accent),
         keyboardOptions = KeyboardOptions(imeAction = if (onGo == null) ImeAction.Done else ImeAction.Go),
         // Filtering happens as the reader types. A field without a destination should put away the keyboard.
@@ -118,5 +126,6 @@ fun SearchDoor(hint: String, onClick: () -> Unit, modifier: Modifier = Modifier,
 @Composable
 private fun Hint(hint: String, shortHint: String?) {
     val shown = if (shortHint != null && isLargeText()) shortHint else hint
-    QuranText(shown, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
+    // Give the hint the same text column and paragraph direction as the empty editor.
+    QuranText(shown, QuranTheme.typography.body, Modifier.fillMaxWidth(), color = QuranTheme.colors.textSecondary)
 }

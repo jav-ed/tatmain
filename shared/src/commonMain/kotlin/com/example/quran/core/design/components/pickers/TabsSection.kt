@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import com.example.quran.core.design.components.controls.selection.ChoiceStrip
 import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.text.QuranText
@@ -19,6 +20,8 @@ fun TabsSection(title: String, labels: List<String>, selected: Int?, onSelect: (
         QuranText(title, QuranTheme.typography.label, color = QuranTheme.colors.ornamentText, modifier = Modifier.semantics { heading() })
         if (labels.size in 2..3 && selected != null) {
             SegmentedTabs(labels, selected, onSelect, Modifier.padding(top = Spacing.s))
+        } else if (labels.size in 4..6 && selected != null) {
+            ChoiceStrip(labels, selected, onSelect)
         } else {
             UnderlineTabs(labels, selected, onSelect)
         }

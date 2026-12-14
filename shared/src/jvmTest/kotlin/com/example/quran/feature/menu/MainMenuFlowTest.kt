@@ -115,7 +115,7 @@ class MainMenuFlowTest : FlowTest() {
     @Test
     fun theLinesOfYoursOpenTheirPages() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu")) {
         onNodeWithText("Reading goal").performScrollTo().performClick()
-        assertShown("How long to take")
+        assertShown("Duration")
     }
 
     @Test
