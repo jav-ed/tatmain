@@ -22,10 +22,21 @@
 
 The owner's phone (Samsung SM_S926B), a debug build with its code interpreted (`run-from-apk`), the counters of the whole life of the process: 19,260 frames, 24.47 % of them janky; a frame took 9 ms at the median, 22 ms at the 90th percentile, 25 ms at the 95th and 53 ms at the 99th; the GPU needed 2 ms at the median and 6 ms at the 99th; the system counted 7,986 frames with high input latency and 2,803 with a slow UI thread. So the main thread and not the graphics chip is where frames are lost. This is a baseline for the next reading and no verdict: a debug build is slower than the one people install, and the counters include everything the phone did since the process began. The reading to compare with is one gesture on a `releaseCheck` build after `speed-profile` compilation ([how to measure](how_To_Measure.md#the-phone)).
 
-## Not measured, so not changed
+## Keeping repeated work out of screens
 
-Each is a candidate with a reason, none is a finding. They are tracked in [open issues](../../../Live_Working/open_Issues.md) under Deferred, "Speed candidates".
+When a page slows down during a download, check **who reads the changing value** and **how much each read repeats**. A transfer on a worker can still make an entire page run on the UI thread for every progress update. These are the places to reuse (2026-12-14).
 
-- **The reader list.** Each item of `ReaderList.kt` builds its translation lines (`linesOf`, a new list) and asks `favorites.containsAyah(ref)`, which walks every saved passage (`any { ref in it }`), each time the item is composed. With a few saved passages that is nothing; with hundreds it is a walk per ayah while a long surah scrolls in. The question is what one flick over Al-Baqara costs on the phone: `phone_frames.py --reset`, the flick and a second reading answer it.
+- **Catalogue and storage.** Use `DownloadCenter.packsByKind` for categories and `RecitationIndex` for a voice's surahs, unique bytes and juz. These change at registration. `DownloadStates` tracks active requests. Storage and cleanup use `DownloadCenter.installed` from the worker's verified inventory. A pack available through shared files need not own a receipt. Keep receipt reads out of composition.
+- **Reading.** Call `rememberSavedAyahs` once above the rows. The reader, player and dua cards all use the same lookup. A pinch previews `ReadingSizes` inside the list. Only the end of the gesture publishes settings and saves additional sizes.
+- **Search.** Use `searchArabicAsync` for keyboard input. Check cancellation between surahs and clear the previous result as soon as the query changes. The selected translation affects the displayed lines only.
+- **Live controls.** Read changing values in the smallest visible control. Download bytes belong to the progress row, preview position to `VoicePlayerBar` and seconds to `SleepTimerChoice`. Collecting any of them in the page makes unrelated rows follow the same clock.
+
+Compare the same gesture, data and build conditions using [how to measure](how_To_Measure.md#the-phone). Timing an index lookup alone cannot show whether a frame arrived on time.
+
+## Remaining candidates
+
+These are tracked in [open issues](../../../Live_Working/open_Issues.md) under Deferred, "Speed candidates".
+
+- **The reader list.** `ShownTranslations.linesOf` builds a list per visible item. Measure a flick over Al-Baqara before deciding whether caching those lists is worth the memory.
 - **A baseline profile of our own.** The project has no profile file and no module that makes one (the libraries it uses may bring theirs; that was not looked at). It would let an installed build start and run its hot paths as compiled code from the first minute. The gain is only visible on a release-like build, so the first step is the before-reading on `releaseCheck`; adding the module without that reading would be a guess.
 - **The marks of the ruler** (`Ruler.marks`) still make a list per move. It is small next to what was removed and was left alone on purpose; it comes back only if a later reading shows the garbage collector at work during a sweep.
