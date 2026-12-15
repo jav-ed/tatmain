@@ -27,14 +27,13 @@ class CallNotifications(context: Context) {
         manager.createNotificationChannel(channel(ADHAN_CHANNEL, NotificationManagerCompat.IMPORTANCE_HIGH, "Adhan playback", "The selected adhan recording with a Stop action. Volume follows your app choice."))
     }
 
-    /**
-     * Whether the phone lets the calls show: notices are on for the app, and the reader did not switch off one of its two channels in the phone's settings (a call the phone
-     * hides is no call, and the page then sends the reader to the phone's notice settings, where it is switched on again).
-     */
-    fun allowed(): Boolean {
-        if (!manager.areNotificationsEnabled()) return false
-        return listOf(CALL_CHANNEL, REMINDER_CHANNEL).none { manager.getNotificationChannelCompat(it)?.importance == NotificationManagerCompat.IMPORTANCE_NONE }
+    fun blockedCategory(): NotificationChannelCompat? {
+        if (!manager.areNotificationsEnabled()) return null
+        return listOf(CALL_CHANNEL, REMINDER_CHANNEL).mapNotNull { manager.getNotificationChannelCompat(it) }
+            .firstOrNull { it.importance == NotificationManagerCompat.IMPORTANCE_NONE }
     }
+
+    fun allowed(): Boolean = manager.areNotificationsEnabled() && blockedCategory() == null
 
     fun adhanAllowed(): Boolean = allowed() && manager.getNotificationChannelCompat(ADHAN_CHANNEL)?.importance != NotificationManagerCompat.IMPORTANCE_NONE
 

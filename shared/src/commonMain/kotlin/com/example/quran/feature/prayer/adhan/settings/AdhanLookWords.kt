@@ -13,6 +13,6 @@ object AdhanLookWords {
     const val TRY_TITLE = "Try it at each prayer"
     const val TRY_LINE = "Each prayer in the sky of its time, to see the screen as it will be. The calls stay as they are."
     const val NO_TIMES_LINE = "Choose your place in the prayer times, and each prayer shows the sky of its time."
-    const val NO_CALL_ON = "No prayer calls yet. Turn the call on for a prayer on the Call to prayer page, then choose its sound here."
+    const val NO_CALL_ON = "No prayer calls yet. Open Adhan voices to listen and choose a prayer."
     const val NO_SOUND_HERE = "This device cannot play the adhan, so its sound is chosen on your phone."
 }

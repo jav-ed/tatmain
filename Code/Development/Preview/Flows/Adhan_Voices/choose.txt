@@ -1,5 +1,5 @@
-# The voices are heard first and chosen after. At the door of the next prayer: one press for that prayer, then one voice for all the prayers it fits in a second step; then Fajr, which only a Fajr recording may have.
-# Captured phone and player boundaries, never native audio. Run at size: 360x780, then with theme: Dark, direction: rtl and size: 412x892. With fontScale: 2.0 the run ends at the Malmö Fajr step (the list is too tall for the swipe to reach that row); the pictures before it are the check.
+# The voices are heard first and chosen after. At the door of the next prayer: one press for that prayer, then one voice for all the prayers it fits in a second step; then the dedicated Fajr recording.
+# Captured phone and player boundaries, never native audio. Run at size: 360x780, then with theme: Dark, direction: rtl and size: 412x892.
 route: prayer
 prayer: place=Makkah;method=UmmAlQura
 now: 2026-11-02T13:30:00Z
@@ -24,6 +24,7 @@ shot: used.png
 tap: Sound for Maghrib
 see: 1:27 · In use for Maghrib
 tap: Play Adam-synagda
+tap: Open player
 tap: Other prayers
 see: Use it for which prayers?
 see: All 4 prayers it fits
@@ -32,19 +33,16 @@ shot: all.png
 tap: All 4 prayers it fits
 see: 4 prayers
 shot: all_ticked.png
-tap: Use
+tap: Use for 4
 callvoices: DHUHR=adam-synagda,ASR=adam-synagda,MAGHRIB=adam-synagda,ISHA=adam-synagda
 see: Adam-synagda
-# Fajr is only for a recording reviewed for it: a day voice says so and offers no Fajr, the Fajr voice is used in one press.
+# The two unrelated daytime recordings stay excluded. Choose the dedicated Fajr recording in one press.
 tap: Call to prayer
 tap: Fajr
-sleep: 250
-tap: Fajr sound: Quiet notice
 see: Sound for Fajr
-tap: Play Adam-synagda
-see: For Dhuhr, Asr, Maghrib and Isha, not Fajr
-shot: fajr_not.png
-swipein: Play Atcovi | up 0.3
+missing: Play Adam-synagda
+missing: Play Atcovi
+shot: fajr_choices.png
 tap: Play Malmö Fajr
 see: For Fajr
 tap: Use for Fajr

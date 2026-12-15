@@ -1,5 +1,6 @@
 package com.example.quran
 
+import com.example.quran.navigation.AdhanPage
 import com.example.quran.feature.surahsheet.SurahSheet
 import com.example.quran.feature.surahsheet.SurahDoor
 import com.example.quran.core.design.glass.LocalBackdropBlur
@@ -261,10 +262,11 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         val actions = remember(viewModel) { viewModel.actions() }
         val wiring = rememberScreenWiring(state, viewModel, actions, platform, player, playerState, backStack)
         // With a bar below, the bar itself sits above the system navigation bar, so the screen above must not. The first-install bar stands above the player.
-        val playerShown = playerState !is PlayerState.Idle
+        val onCall = backStack.lastOrNull() is AdhanPage
+        val playerShown = !onCall && playerState !is PlayerState.Idle
         // Place search and prayer times work offline. A reading download error here looks like the place failed to save.
         // Leave the download running and show its status again when the reader leaves this flow.
-        val hideReadingBar = when (backStack.lastOrNull()) {
+        val hideReadingBar = onCall || when (backStack.lastOrNull()) {
             Welcome, PrayerTimesPage, PrayerPlacePage, PrayerSettingsPage, PrayerMethodPage, PrayerMonthPage -> true
             else -> false
         }
@@ -293,7 +295,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
             }
             val onHome = backStack.lastOrNull() == HomePage
             val inReader = backStack.lastOrNull() is Reader
-            PlayerBarHost(
+            if (!onCall) PlayerBarHost(
                 playerState, { surah -> state.metadata.surah(surah).transliteratedName }, { reciter -> ReciterPortrait(reciter, 40.dp, round = true) }, player,
                 onOpen = openPlayer,
                 onOpenReader = if (onHome) showPlayingInReader else null,

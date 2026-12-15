@@ -71,13 +71,14 @@ fun AdhanScreen(
     effects: Set<AdhanEffect>,
     calling: Boolean,
     scenery: AdhanScenery,
-    onStop: () -> Unit,
+    onStop: (() -> Unit)?,
     modifier: Modifier = Modifier,
     /**
      * How far up from the foot of the window something covers the screen: the card of the choices on the settings page. The words keep above it, so the reader sees each choice in them, while the
      * button may stand under the card (the button of a preview does nothing).
      */
     footRoom: Dp = 0.dp,
+    recording: String? = null,
 ) {
     val typography = QuranTheme.typography
     val moving = !LocalSystemReducesMotion.current
@@ -109,10 +110,11 @@ fun AdhanScreen(
                     !calling -> QuranText(AdhanWords.ENDED, typography.title.copy(fontStyle = FontStyle.Italic), color = scenery.ink, textAlign = TextAlign.Center, modifier = words)
                     shown is AdhanShown.Calling -> PhraseCalled(shown, showMeaning, scenery, words)
                     shown is AdhanShown.Whole -> WholeAdhan(shown.lines, showMeaning, scenery, words)
+                    recording != null -> QuranText(recording, typography.entry, color = scenery.ink, textAlign = TextAlign.Center, modifier = words)
                     else -> Spacer(words)
                 }
             }
-            Column(Modifier.onSizeChanged { buttonArea = with(density) { it.height.toDp() } }) {
+            if (onStop != null) Column(Modifier.onSizeChanged { buttonArea = with(density) { it.height.toDp() } }) {
                 StopButton(calling, scenery.ink, onStop)
                 Spacer(Modifier.height(Spacing.xl))
             }

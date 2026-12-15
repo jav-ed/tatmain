@@ -1,5 +1,12 @@
 package com.example.quran
 
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
+import com.example.quran.core.notifications.NoticeDestination
 import android.app.UiModeManager
 import android.os.Build
 import android.content.Intent
@@ -81,6 +88,15 @@ class MainActivity : ComponentActivity() {
             oursDrafts = if (BuildConfig.DEBUG) com.example.quran.core.dua.ours.Drafts.Allowed else com.example.quran.core.dua.ours.Drafts.Refused,
             duasFile = if (BuildConfig.LOCAL_DUAS) assets.open("duas.json").bufferedReader().use { it.readText() } else null,
         )
+        // Observe only while visible. A notification can bring us back to a live call, but an alarm
+        // never launches an activity over another app. Loading and playing are one navigation event.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                (application as QuranApplication).adhanPlayer.state.map { it.activePrayer }.distinctUntilChanged().collect {
+                    if (it != null) noticeNavigation.open(NoticeDestination.ActiveAdhan)
+                }
+            }
+        }
         setContent {
             App(settingsStore, personalData, player, startRoutes, platform, link = link, onLinkHandled = { link = null })
         }
@@ -108,8 +124,9 @@ class MainActivity : ComponentActivity() {
         if (intent.action == OPEN_NOTICE_ACTION) {
             val route = intent.getStringExtra(START_ROUTE_EXTRA)
             val destination = when (route) {
-                "prayer" -> com.example.quran.core.notifications.NoticeDestination.PrayerTimes
-                "calendar" -> com.example.quran.core.notifications.NoticeDestination.Calendar
+                "prayer" -> if ((application as QuranApplication).adhanPlayer.state.value.activePrayer != null)
+                    NoticeDestination.ActiveAdhan else NoticeDestination.PrayerTimes
+                "calendar" -> NoticeDestination.Calendar
                 else -> error("A notification opened unsupported route '$route'; expected prayer or calendar")
             }
             noticeNavigation.open(destination)

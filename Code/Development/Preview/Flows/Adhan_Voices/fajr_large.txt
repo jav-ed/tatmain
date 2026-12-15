@@ -1,0 +1,17 @@
+size: 320x640
+fontScale: 2
+direction: rtl
+density: 1
+theme: Dark
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T18:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1,adhan:malmo-2012
+tap: Sound for Fajr
+tap: Play Ahmad al-Nafees
+shot: preview.png
+tap: Use for Fajr
+callvoices: FAJR=aladhan-a1

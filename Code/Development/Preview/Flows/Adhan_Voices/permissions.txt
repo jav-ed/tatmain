@@ -1,0 +1,20 @@
+# A choice stays saved while Android access is missing. Only one next step is shown.
+theme: Dark
+route: prayer:call
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: neither
+callOn: DHUHR,ASR
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1
+see: Prayer calls are paused
+see: Allow notifications
+missing: Allow alarms
+missing: Open playback settings
+shot: notifications.png
+tap: Allow notifications
+see: Allow alarms
+missing: Allow notifications
+shot: alarms.png
+callvoices: none

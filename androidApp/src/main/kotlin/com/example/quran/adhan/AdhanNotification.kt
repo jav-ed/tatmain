@@ -15,7 +15,10 @@ import com.example.quran.core.prayer.call.CallNotice
 internal const val ADHAN_NOTICE_ID = 4201
 
 internal fun adhanNotification(context: Context, notice: CallNotice, token: Long, detail: String): Notification {
-    val open = Intent(context, MainActivity::class.java).setAction(OPEN_NOTICE_ACTION).putExtra(START_ROUTE_EXTRA, "prayer")
+    // A hearing returns to its existing controls. A scheduled call resolves against live playback on arrival.
+    val open = Intent(context, MainActivity::class.java).apply {
+        if (notice.prayer != null) setAction(OPEN_NOTICE_ACTION).putExtra(START_ROUTE_EXTRA, "prayer")
+    }
     val stop = Intent(context, AdhanPlaybackService::class.java).setAction("stop").putExtra("token", token)
     return NotificationCompat.Builder(context, CallNotifications.ADHAN_CHANNEL)
         .setSmallIcon(R.drawable.ic_notice).setContentTitle(notice.title).setContentText(detail)

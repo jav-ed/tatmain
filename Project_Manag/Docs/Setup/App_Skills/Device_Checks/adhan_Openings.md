@@ -2,6 +2,8 @@
 
 Use `Code/Development/Device_Checks/Adhan/` for exact emulator fixtures and native MediaPlayer observations. The [app playback record](../../../Azan/Adhan/adhan_Playback.md) owns source-specific results, artifact hashes and limits. Source listening, real transport, native decoding and an actual scheduled call are separate proofs.
 
+On an emulator still provisioning shared storage, the media provider can restart during a transfer. Wait for mounted storage and verify each final file, including the ready receipt, after renaming (2026-12-15). A staged file alone is insufficient.
+
 ## Workflow
 
 Compile with `Code/Build/compile.py --apk` while the emulator is stopped and wait for its process to exit. Run the APK audits, then start the owned AVD and use `Code/Device/build_and_run.py --no-build --device SERIAL`. Never overlap Gradle and the emulator.

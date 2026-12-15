@@ -12,6 +12,6 @@
 - [ ] Way2Quran, `info@way2quran.com` (message of 2026-12-01; they answered by mail and asked for the link)
 - [ ] TvQuran, `contact@tvquran.com` (mail of 2026-12-03)
 - [ ] Tarteel, `support@tarteel.ai` (mail of 2026-12-03)
-- [ ] Islamweb, its contact form `islamweb.net/en/contactus` (no email address shown; message of 2026-12-03)
+- [ ] Islamweb, via its [contact form](https://www.islamweb.net/en/contactus). The personal introduction confirmed on 2026-12-15 included the offer to send the app link. See [Letters](letters.md).
 
 A new mail that gives our word adds its line here the same day. Tick it with the date when the link is sent.

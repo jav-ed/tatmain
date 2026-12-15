@@ -1,0 +1,28 @@
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1,adhan:malmo-2012,adhan:aladhan-a2
+tap: Call to prayer
+shot: start.png
+tap: Asr
+callvoices: ASR=aladhan-a1
+tap: Fajr
+callvoices: ASR=aladhan-a1
+shot: fajr.png
+tap: Play Ahmad al-Nafees
+shot: preview.png
+tap: Use for Fajr
+callvoices: FAJR=aladhan-a1,ASR=aladhan-a1
+shot: selected.png
+tap: Default adhan
+tap: Hafiz Mustafa Özcan
+tap: Isha
+callvoices: FAJR=aladhan-a1,ASR=aladhan-a1,ISHA=aladhan-a2
+restart: saved
+tap: Call to prayer
+see: Fajr sound: Ahmad al-Nafees
+see: Hafiz Mustafa Özcan
+callvoices: FAJR=aladhan-a1,ASR=aladhan-a1,ISHA=aladhan-a2

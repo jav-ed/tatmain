@@ -1,0 +1,17 @@
+size: 320x640
+density: 1
+fontScale: 2
+direction: rtl
+route: prayer:call
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: neither
+callOn: ASR
+callAsk: blocked
+clock: settled
+downloads: instant
+see: Allow notifications
+shot: first.png
+tap: Allow notifications
+see: Open notification settings
+shot: blocked.png

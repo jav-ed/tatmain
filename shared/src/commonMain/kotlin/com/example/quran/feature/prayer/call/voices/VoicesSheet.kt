@@ -1,9 +1,20 @@
 package com.example.quran.feature.prayer.call.voices
 
+import com.example.quran.core.prayer.model.Prayer
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.layout.isLargeText
+import androidx.compose.foundation.layout.padding
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.scene.window.SceneView
+import com.example.quran.core.prayer.adhan.isPreview
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -12,15 +23,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.IconSymbolButton
 import com.example.quran.core.design.components.pages.SheetSurface
 import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.DownloadPack
@@ -36,16 +43,10 @@ import com.example.quran.feature.prayer.call.CallControl
 import com.example.quran.feature.prayer.call.CallPageWords
 import kotlinx.coroutines.launch
 
-// About two thirds of a tall phone: the list scrolls in what the header and the player leave.
-private val SHEET_HEIGHT = 640.dp
-
-/**
- * The adhan voices, to hear and to choose in two steps that never mix. The list is for hearing: every voice with how long it is, a ring that plays it (or the word Get for one that is not on the phone,
- * and one question for all of them when several are missing), and the player pinned under it for the voice in hand. Choosing is the second step ([ChoosePrayersStep]) or, with a prayer in front of the
- * reader (the door of the prayer times page), one press for that prayer. Hearing never changes a prayer. [prayer] null is the sheet without a prayer in front of it.
- */
+// The list, selection and expanded player share one preview lifetime. Closing a sheet never stops a scheduled call.
 @Composable
-internal fun VoicesSheet(call: CallControl, sheets: SoundSheets, voices: List<AdhanVoice>?) {
+internal fun VoicesSheet(call: CallControl, sheets: SoundSheets, voices: List<AdhanVoice>?,
+    visible: List<AdhanVoice>?, window: SceneView) {
     val center = checkNotNull(call.downloads) { "The adhan voices need the download centre" }
     val player = checkNotNull(call.audio) { "The adhan voices need this platform's audio player" }
     // Leaving a preview stops only that preview; a newly started scheduled adhan keeps its own foreground lifetime.
@@ -54,26 +55,24 @@ internal fun VoicesSheet(call: CallControl, sheets: SoundSheets, voices: List<Ad
     val prayer = sheets.prayer
     val heard = voices?.firstOrNull { it.id == sheets.heard }
     val change = rememberSettingsChange(call) { sheets.close() }
-    SheetSurface(maxHeight = SHEET_HEIGHT, scrolls = false) {
-        when {
-            voices == null -> {
-                Header(onClose = sheets::close)
-                QuranText(CallPageWords.LOADING_RECORDINGS, typography.caption)
+    BoxWithConstraints {
+        val safeTop = with(LocalDensity.current) { WindowInsets.safeDrawing.getTop(this).toDp() }
+        val height = (maxHeight - safeTop - Spacing.s).coerceAtLeast(0.dp)
+        // Cap the whole sheet. SheetSurface adds bottom navigation insets outside its content height.
+        SheetSurface(modifier = Modifier.heightIn(max = height), scrolls = false, avoidKeyboard = true) {
+            when {
+                voices == null -> {
+                    LibraryHeader(sheets, canSearch = false)
+                    QuranText(CallPageWords.LOADING_RECORDINGS, typography.caption)
+                }
+                sheets.library.selectingDefault -> DefaultVoiceChoices(call, checkNotNull(visible), sheets::close)
+                sheets.choosing && heard != null -> ChoosePrayersStep(
+                    call.settings, heard, voices, prayer, onBack = sheets::unchoose, onClose = sheets::close,
+                    onUse = { chosen -> change { it.useVoice(heard, chosen) } },
+                )
+                else -> VoiceList(call, center, player, sheets, checkNotNull(visible), heard, change, window, height < 420.dp || isLargeText())
             }
-            sheets.choosing && heard != null -> ChoosePrayersStep(
-                call.settings, heard, voices, prayer, onBack = sheets::unchoose, onClose = sheets::close,
-                onUse = { chosen -> change { it.useVoice(heard, chosen) } },
-            )
-            else -> VoiceList(call, center, player, sheets, voices, heard, change)
         }
-    }
-}
-
-@Composable
-private fun Header(onClose: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        QuranText(CallPageWords.VOICES_TITLE, QuranTheme.typography.title, modifier = Modifier.weight(1f))
-        IconSymbolButton(LucideIcons.X, "Close the adhan voices", onClose)
     }
 }
 
@@ -86,6 +85,8 @@ private fun ColumnScope.VoiceList(
     voices: List<AdhanVoice>,
     heard: AdhanVoice?,
     change: ((CallSettings) -> CallSettings) -> Unit,
+    window: SceneView,
+    compact: Boolean,
 ) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
@@ -95,10 +96,13 @@ private fun ColumnScope.VoiceList(
     val prayer = sheets.prayer
     // A call that sounds at its time is not interrupted by a hearing: the line above the list says so and offers Stop.
     val callPlaying = playback.isCall
-    val here = heard != null && playback.recordingId == heard.id
+    val library = sheets.library
+    val focus = LocalFocusManager.current
     fun play(voice: AdhanVoice) {
-        if (callPlaying) return
+        if (player.state.value.isCall) return
+        focus.clearFocus()
         sheets.hear(voice.id)
+        if (compact || prayer == Prayer.FAJR || (prayer != null && voices.size == 1)) sheets.expand(true)
         val current = playback.recordingId == voice.id
         when {
             current && playback is AdhanPlayback.Playing -> player.pause()
@@ -107,39 +111,63 @@ private fun ColumnScope.VoiceList(
             else -> player.preview(voice.id)
         }
     }
-    Header(onClose = sheets::close)
-    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-        CallStatusLine(player, withFailure = false)
-        // With a prayer in front of the reader its two answers that need no voice come first, as at the door they were first: what the prayer does is seen at once, and it is one press either way.
-        if (prayer != null) {
-            QuranText(CallPageWords.soundTitle(prayer), typography.caption, color = colors.textSecondary)
-            ChoiceRow("Off", call.settings.kindOf(prayer) == CallKind.Off, { call.change { it.with(prayer, CallKind.Off) }; sheets.close() })
-            HairlineDivider()
-            ChoiceRow("Quiet notice", call.settings.kindOf(prayer) == CallKind.Notice, { change { it.with(prayer, CallKind.Notice) } }) {
-                QuranText("A notice without the adhan recording", typography.caption, color = colors.textSecondary)
+    val expanded = heard != null && library.expanded && !callPlaying
+    if (!expanded) {
+        LibraryHeader(sheets, canSearch = prayer == null)
+        Column(Modifier.weight(1f, fill = prayer == null && !compact).verticalScroll(sheets.scroll)) {
+            CallStatusLine(player, withFailure = false)
+            if (prayer == null && !library.searching) {
+                if (library.filter == VoiceFilter.All && !compact) {
+                    VoiceLandscape(window, ready = voices.any { states[it.pack.id] == PackState.Ready })
+                }
+                VoiceFilters(sheets)
             }
-            HairlineDivider()
-        }
-        val toGet = voicesToGet(voices, states, removing?.ids.orEmpty())
-        if (toGet.size >= 2) {
-            MissingVoicesLine(toGet, onAsk = sheets::askAll)
-            HairlineDivider()
-        }
-        voices.forEachIndexed { index, voice ->
-            val state = checkNotNull(states[voice.pack.id]) { "The download centre does not know ${voice.pack.id}; the adhan catalogue and the download packs must agree" }
-            val row = voiceRowState(voice, state, voice.pack.id in removing?.ids.orEmpty(), playback, call.settings.usingVoice(voice))
-            VoiceRow(voice, row, onPlay = { play(voice) }, onGet = { sheets.openPack(voice.pack.id) }, onAction = { onWord(center, voice.pack, state) { sheets.openPack(voice.pack.id) } })
-            // The player under the list has a hairline of its own, so the last row needs none: two lines stood a hand apart where the whole list fitted.
-            if (index < voices.lastIndex) HairlineDivider()
+            if (voices.isEmpty()) {
+                val empty = when {
+                    library.searching -> "No voices match your search."
+                    library.filter == VoiceFilter.Saved -> "Tap the heart in the player to save a voice."
+                    library.filter == VoiceFilter.Offline -> "Get a voice from All to listen offline."
+                    else -> "No recordings are available for this prayer."
+                }
+                QuranText(empty, typography.body, Modifier.padding(vertical = Spacing.l))
+            }
+            if (prayer != null) {
+                ChoiceRow("Off", call.settings.kindOf(prayer) == CallKind.Off, { call.change { it.with(prayer, CallKind.Off) }; sheets.close() })
+                HairlineDivider()
+                ChoiceRow("Quiet notice", call.settings.kindOf(prayer) == CallKind.Notice, { change { it.with(prayer, CallKind.Notice) } }) {
+                    QuranText("A notice without the adhan recording", typography.caption, color = colors.textSecondary)
+                }
+                HairlineDivider()
+            }
+            voices.forEachIndexed { index, voice ->
+                val state = checkNotNull(states[voice.pack.id]) { "The download centre does not know ${voice.pack.id}; the adhan catalogue and the download packs must agree" }
+                val row = voiceRowState(voice, state, voice.pack.id in removing?.ids.orEmpty(), playback, call.settings.usingVoice(voice))
+                val hint = library.voiceHint(voice, call.settings)
+                VoiceRow(voice, if (hint == null) row else row.copy(line = "$hint · ${row.line}"), canPlay = !callPlaying, onPlay = { play(voice) }, onGet = { sheets.openPack(voice.pack.id) }, onAction = { onWord(center, voice.pack, state) { sheets.openPack(voice.pack.id) } })
+                // The player under the list has a hairline of its own, so the last row needs none: two lines stood a hand apart where the whole list fitted.
+                if (index < voices.lastIndex) HairlineDivider()
+            }
+            val toGet = voicesToGet(voices, states, removing?.ids.orEmpty())
+            if (toGet.size >= 2 && !library.searching && library.filter == VoiceFilter.All) {
+                HairlineDivider()
+                MissingVoicesLine(toGet, onAsk = sheets::askAll)
+            }
         }
     }
-    if (heard != null) {
+    if (heard != null && !callPlaying) {
         val use = barUse(heard, prayer, call.settings)
+        // The Fajr note follows the preview, but only an actual prayer opens a direct Use action.
+        val previewContext = if (library.browsingFajr && heard.optionalForFajr(Prayer.FAJR)) Prayer.FAJR else prayer
         VoicePlayerBar(
-            heard, prayer, use, playback, player.progress,
+            heard, previewContext, use, playback, player.progress,
+            window = window, expanded = expanded, onExpand = sheets::expand,
+            favourite = heard.id in call.settings.favouriteVoices,
+            onFavourite = { call.change { it.toggleFavourite(heard.id) } },
             onToggle = { play(heard) },
-            // A track that is touched before the voice plays starts it, from its beginning: a press is always answered.
-            onSeek = { ms -> if (here && (playback is AdhanPlayback.Playing || playback is AdhanPlayback.Paused)) player.seekTo(ms) else play(heard) },
+            onSeek = { ms ->
+                val now = player.state.value
+                if (now.isPreview && now.recordingId == heard.id && now !is AdhanPlayback.Loading) player.seekTo(ms)
+            },
             onUse = {
                 check(use is BarUse.Offer) { "Only a voice that fits the prayer in front of the reader is used in one press, the bar offers $use" }
                 change { it.useVoice(heard, listOf(use.prayer)) }
@@ -171,7 +199,8 @@ internal fun rememberSettingsChange(call: CallControl, onDone: () -> Unit): ((Ca
             busy.value = true
             try {
                 call.change(change)
-                if (!call.scheduler.permissions.value.noticesAllowed) call.scheduler.askNotices()
+                val permissions = call.scheduler.permissions.value
+                if (!call.settings.anyOn && !permissions.noticesAllowed && permissions.blockedCategory == null) call.scheduler.askNotices()
             } finally {
                 busy.value = false
             }

@@ -35,6 +35,7 @@ tasks.register<JavaExec>("offscreen") {
     classpath = sourceSets["main"].runtimeClasspath
     maxHeapSize = "512m"
     systemProperty("java.awt.headless", "true")
+    systemProperty("quran.aladhan.samples", rootDir.resolve("Scratch/Audit/Adhan_AlAdhan").path)
     // The scripted network of the download pictures serves our own copy of the files, and reads the catalog the build ships.
     val assetsDir = previewAssets.get()
     systemProperty("quran.assets.dir", assetsDir)

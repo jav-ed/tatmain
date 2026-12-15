@@ -1,0 +1,14 @@
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1,adhan:malmo-2012
+tap: Adhan voices
+tap: Play Ahmad al-Nafees
+tap: Choose prayers
+tap: All except Fajr
+shot: four.png
+tap: Use for 4
+callvoices: DHUHR=aladhan-a1,ASR=aladhan-a1,MAGHRIB=aladhan-a1,ISHA=aladhan-a1

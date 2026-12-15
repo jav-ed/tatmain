@@ -1,6 +1,7 @@
 package com.example.quran.call
 
 import android.content.Context
+import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.prayer.call.CallNotice
 import org.json.JSONArray
 import org.json.JSONObject
@@ -19,7 +20,9 @@ class CallStore(context: Context) {
         val array = JSONArray(text)
         return (0 until array.length()).map { index ->
             val notice = array.getJSONObject(index)
-            readCallNotice(notice)
+            // An alarm can be restored before the first launch after an update.
+            val call = readCallNotice(notice)
+            if (call.voiceId in AdhanVoices.retired) call.copy(voiceId = null) else call
         }
     }
 

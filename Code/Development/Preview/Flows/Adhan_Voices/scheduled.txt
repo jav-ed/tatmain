@@ -1,0 +1,16 @@
+# Silent captured call through the same navigation event as Android.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1
+adhancall: aladhan-a1 | MAGHRIB
+adhanat: 61
+wait: 900
+shot: live.png
+tap: Stop
+wait: 600
+shot: returned.png
+see: Prayer times

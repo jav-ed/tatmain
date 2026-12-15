@@ -20,7 +20,6 @@ import com.example.quran.core.prayer.adhan.words.AdhanText
 import com.example.quran.feature.prayer.adhan.AdhanLine
 import com.example.quran.feature.prayer.adhan.AdhanShown
 import kotlinx.coroutines.flow.StateFlow
-import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.schedule.prayerOutlook
@@ -49,20 +48,25 @@ internal fun AdhanEntry(prayer: Prayer, wiring: ScreenWiring, onClose: () -> Uni
     val moment = rememberHomeMoment(prayers, wiring.calendar)
     val look = wiring.adhanLook.look
     val scenery = adhanScenery(look.sceneOf(wiring.home.settings, ready = LocalDrawings.current.keys), moment.sky.moment, moment.sky.moon)
-    val calling = playback is AdhanPlayback.Playing || playback is AdhanPlayback.Loading
+    val calling = playback.activePrayer == prayer
+    val recordingId = playback.recordingId.takeIf { calling }
+    val recording by produceState<String?>(null, recordingId) {
+        value = recordingId?.let { AdhanVoices.byId(it).name }
+    }
     // How far the call has gone, for a drawn place that answers it: set as the player moves and read only by the drawing.
     val share = remember { mutableFloatStateOf(0f) }
     LaunchedEffect(audio.progress) { audio.progress.collect { place -> share.floatValue = place?.let { it.positionMs.toFloat() / it.lengthMs } ?: 0f } }
     CompositionLocalProvider(LocalCallShare provides share.takeIf { calling && AdhanEffect.LightsAnswer in look.effects }) { AdhanScreen(
         prayer = prayer,
         timeText = timeText,
-        shown = shownWords(prayer, playback.recordingId, wiring.platform.oursDrafts, audio.progress),
+        shown = shownWords(prayer, recordingId, wiring.platform.oursDrafts, audio.progress),
         showMeaning = look.showMeaning,
         effects = look.effects,
         calling = calling,
+        recording = recording,
         scenery = scenery,
         onStop = {
-            if (calling) audio.stop()
+            if (calling && audio.state.value.activePrayer == prayer) audio.stop()
             onClose()
         },
     ) }

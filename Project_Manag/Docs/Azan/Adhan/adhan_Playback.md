@@ -1,14 +1,26 @@
 # Adhan voices and playback
 
-Owner go-ahead, 2026-10-26: multiple adhan voices, previews, downloads and playback at prayer time; work independently, checkpoint first and preserve the good design. The current quiet notice remains a deliberate option. No voice is chosen or downloaded automatically.
+## Default and per-prayer choices
+
+**Owner decision, 2026-12-15.** Prayer setup and Call to prayer share one **Default adhan** choice. Ahmad al-Nafees starts selected for Dhuhr, Asr, Maghrib and Isha. Changing the default affects future choices only. It never requests permission, downloads audio or turns a prayer on. The first switch for a regular prayer uses the selected recording if installed. Otherwise the picker offers Get, other recordings and Quiet notice before enabling the call. A saved voice or quiet notice survives switching a prayer off and back on. Schema 3 stores the default and remembers disabled quiet notices. Older settings keep their assignments.
+
+The first Fajr switch opens the sound choices directly. Malmö is the dedicated Fajr recording. Ahmad’s standard recording is a separate, explicit Fajr option labelled “Standard adhan · No extra Fajr phrase”. The four-prayer shortcut leaves Fajr unchanged. Keep reviewed content in `AdhanVoice.supports` and use `canChooseFor` for the picker, saved assignments and playback. The exception belongs to that recording, independently of the default.
 
 ## Scope and sources
 
-Use the explicitly reviewed [voice sources](adhan_Voices.md): four unchanged audio originals plus three complete video-audio extractions with accepted original openings or playback cues. Record the exact source revision, author, licence, size and hash before adoption. Malmö is Fajr-only; the other six recordings support Dhuhr/Asr/Maghrib/Isha. The 42-second `Adhan.ogg` and rejected Makkah 2012 remain unselected. Owner content review remains outstanding for the older four originals; Makkah 2013, Malmö and Shalqar have separate source/opening acceptances.
+Use the explicitly reviewed [voice sources](adhan_Voices.md): four unchanged audio originals, three complete video-audio extractions with accepted openings or cues and three direct AlAdhan downloads. Record the exact source revision, author, licence, size and hash before adoption. Malmö is Fajr-only. The nine others cover the four regular prayers. The 42-second `Adhan.ogg` and rejected Makkah 2012 remain unselected. Owner content review remains outstanding for the older four originals; Makkah 2013, Malmö and Shalqar have separate source/opening acceptances.
 
-Audio stays optional and outside the package. Reuse the existing resumable/checksummed download queue and own-service immutable publication. Caddy remains the selected replaceable HTTP front end of the asset service. Rights/author information lives in credits and documentation; ordinary sound choices focus on listening, availability and selection.
+Audio stays optional and outside the package. Use the shared download queue with each provider’s delivery and verification rules. Caddy remains the selected replaceable HTTP front end of the asset service. Rights/author information lives in credits and documentation; ordinary sound choices focus on listening, availability and selection.
 
 Each prayer remembers its own Off / quiet notice / explicit voice choice. A preview needs the verified installed recording, can be stopped, and never turns a prayer on. Removal protects voices still selected or playing. Missing/corrupt selected bytes block audio with a clear explanation; no substitute voice, streamed download or quiet-success fallback. Changes retain the existing notice choices through an explicit versioned migration.
+
+## Listening and active calls
+
+[The voice library](../../Design/Navigation/adhan_Voices_Sheet.md) has two entry points. Opening it for a prayer scopes the list and any bulk download to that prayer. Opening it to listen leaves the choice of prayers empty. The heart only saves a favourite. The player shares the existing verified file and download controls.
+
+Android observes the scheduled prayer only while the activity is resumed. Loading and playing the same call share a single destination. A notification returns to the active call, and a call that ends while the UI is loading leaves no stale player to open. Never start an activity over another app on an alarm. The playback notification retains its own Stop action. Viewing or closing a preview cannot stop the scheduled call.
+
+The screen shows only approved phrases in public builds. Without approved text it shows the recording name. The Words tab needs a real preview. Draft text and draft timings remain available for owner review in debug tools. Use `adhancall: ID | PRAYER` for silent navigation and `adhanplay: ID` for listening previews in the offscreen driver.
 
 ## Platform behavior
 

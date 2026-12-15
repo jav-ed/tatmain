@@ -2,6 +2,12 @@
 
 A call to prayer must come at the minute, even when the phone sleeps. What the platforms allow, read on 2026-10-11 from the [Android documentation on alarms](https://developer.android.com/develop/background-work/services/alarms) (nothing here is from memory):
 
+## Permission status
+
+**2026-12-15.** A switch keeps a person’s choice even when Android cannot deliver it. `CallSettings.nextSetup` in `feature/prayer/call/CallSetup.kt` selects the next action above the switches. No selected prayers means no permission request. With a selection, resolve the place first, then notifications, then exact alarms. Only show the playback category when a voice is selected and the other permissions are available. An unavailable playback channel still allows quiet notices and reminders.
+
+Use one card because Android can report all channels as unavailable when notifications are off. A stack of warnings made one problem look like three, while a separate setup page would hide the saved choices. The first call can request notifications. After a denial the reader can try again or go to settings when Android no longer offers the question. A disabled category opens its own settings. The scheduler checks access again when the activity resumes. Keep access checks in the scheduler even when the page explains them.
+
 ## Android
 
 - **Exact alarms need a permission.** From Android 12 an app that sets an exact alarm must declare `SCHEDULE_EXACT_ALARM` or `USE_EXACT_ALARM`, otherwise a `SecurityException` occurs. `USE_EXACT_ALARM` is granted automatically and cannot be revoked, but it is for a limited set of apps whose core function is precise timing (the page names an alarm clock or a calendar app as examples, and says a Google Play policy applies). `SCHEDULE_EXACT_ALARM` is granted by the user: **not pre-granted on a fresh install that targets Android 13 or newer**, denied after a restore onto a new Android 14 phone, and revocable. When it is revoked, the app stops and all its exact alarms are cancelled.

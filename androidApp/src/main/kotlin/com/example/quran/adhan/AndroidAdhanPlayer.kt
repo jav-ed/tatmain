@@ -29,7 +29,7 @@ class AndroidAdhanPlayer(context: Context) : AdhanPlayer {
 
     override fun pause() {
         val now = state.value
-        check(now is AdhanPlayback.Playing && now.preview) { "Only a preview that plays can be paused, the player is $now" }
+        check(now is AdhanPlayback.Playing && now.isPreview) { "Only a preview that plays can be paused, the player is $now" }
         send("pause")
     }
 
@@ -40,7 +40,7 @@ class AndroidAdhanPlayer(context: Context) : AdhanPlayer {
 
     override fun seekTo(positionMs: Int) {
         val now = state.value
-        check((now is AdhanPlayback.Playing && now.preview) || now is AdhanPlayback.Paused) { "Only a preview that plays or waits can be moved, the player is $now" }
+        check((now is AdhanPlayback.Playing && now.isPreview) || now is AdhanPlayback.Paused) { "Only a preview that plays or waits can be moved, the player is $now" }
         send("seek") { putExtra("position", positionMs) }
     }
 

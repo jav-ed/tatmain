@@ -1,5 +1,8 @@
 package com.example.quran.feature.prayer.call.voices
 
+import kotlinx.coroutines.runBlocking
+import kotlin.test.assertFalse
+import com.example.quran.feature.prayer.call.CallPageWords
 import com.example.quran.core.design.components.controls.PlayRingState
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.prayer.adhan.AdhanPlayback
@@ -26,9 +29,67 @@ class VoiceChoicesTest {
             "Example original title", "Example processing notice", "150000").joinToString("|"),
     ).single()
 
+    @Test
+    fun ahmadIsAnExplicitFajrOptionEvenAfterChangingTheRegularDefault() = runBlocking<Unit> {
+        val catalogue = AdhanVoices.load()
+        val ahmad = AdhanVoices.defaultVoice(CallSettings().defaultVoiceId, catalogue)
+        val settings = CallSettings(defaultVoiceId = "aladhan-a2")
+        assertEquals("Ahmad al-Nafees", ahmad.name)
+        assertFalse(ahmad.supports(Prayer.FAJR))
+        assertEquals(emptySet(), startingTicks(ahmad, null))
+        assertTrue(fitWords(ahmad, Prayer.FAJR).contains(CallPageWords.FAJR_NOTE))
+        assertEquals(BarUse.Offer(Prayer.FAJR), barUse(ahmad, Prayer.FAJR, settings))
+        for (sheet in listOf(SheetState(prayer = Prayer.FAJR), SheetState(filter = VoiceFilter.Fajr))) {
+            assertEquals(listOf("malmo-2012", ahmad.id), sheet.visibleVoices(catalogue, settings, emptyMap(), emptySet()).map { it.id })
+        }
+        val chosen = settings.useVoice(ahmad, listOf(Prayer.FAJR))
+        AdhanVoices.requireChoices(chosen, catalogue)
+        assertEquals(BarUse.InUse(Prayer.FAJR), barUse(ahmad, Prayer.FAJR, chosen))
+        assertFailsWith<IllegalStateException> { AdhanVoices.requireChoices(settings.withVoice(Prayer.FAJR, "aladhan-a2"), catalogue) }
+        assertFailsWith<IllegalStateException> { AdhanVoices.defaultVoice("malmo-2012", catalogue) }
+    }
+
+    @Test
+    fun searchingForFajrMatchesTheFilterWithoutChoosingAPrayer() = runBlocking {
+        val catalogue = AdhanVoices.load()
+        val settings = CallSettings()
+        val ahmad = AdhanVoices.defaultVoice(settings.defaultVoiceId, catalogue)
+        for (term in listOf("Fajr", " fajR ", "Fajar", "faj")) {
+            val sheet = SheetState(searching = true, query = term)
+            val shown = sheet.visibleVoices(catalogue, settings, emptyMap(), emptySet())
+            assertEquals(listOf("malmo-2012", ahmad.id), shown.map { it.id })
+            assertEquals(CallPageWords.FAJR_NOTE, sheet.voiceHint(ahmad, settings))
+            assertEquals(BarUse.Ask, barUse(ahmad, sheet.prayer, settings))
+        }
+        assertEquals("Default", SheetState(query = "Ahmad").voiceHint(ahmad, settings))
+    }
+
     private val fajrOnly = voice("fajr-voice", "FAJR")
     private val day = voice("day-voice", "DHUHR,ASR,MAGHRIB,ISHA")
     private val voices = listOf(fajrOnly, day)
+
+    @Test
+    fun browsingAndGettingUseTheSamePrayerAndSearchScope() {
+        val settings = CallSettings().toggleFavourite(day.id)
+        val states = mapOf(day.pack.id to PackState.NotYet, fajrOnly.pack.id to PackState.Ready)
+        fun shown(sheet: SheetState) = sheet.visibleVoices(voices, settings, states, emptySet())
+        assertEquals(listOf(fajrOnly), shown(SheetState(prayer = Prayer.FAJR)))
+        assertEquals(emptyList(), voicesToGet(shown(SheetState(prayer = Prayer.FAJR)), states, emptySet()))
+        assertEquals(listOf(day), shown(SheetState(prayer = Prayer.ASR)))
+        assertEquals(listOf(day), shown(SheetState(filter = VoiceFilter.Saved)))
+        assertEquals(listOf(fajrOnly), shown(SheetState(filter = VoiceFilter.Offline)))
+        assertEquals(listOf(day), shown(SheetState(query = "  DAY-Voice ")))
+        assertEquals(emptyList(), shown(SheetState(query = "fajr", prayer = Prayer.ASR)))
+    }
+
+    @Test
+    fun onlyAScheduledCallOpensThePrayerPlayer() {
+        assertNull(AdhanPlayback.Playing(day.id).activePrayer)
+        assertNull(AdhanPlayback.Paused(day.id).activePrayer)
+        assertNull(AdhanPlayback.Failed(day.id, "Unavailable").activePrayer)
+        assertEquals(Prayer.FAJR, AdhanPlayback.Loading(fajrOnly.id, Prayer.FAJR).activePrayer)
+        assertEquals(Prayer.FAJR, AdhanPlayback.Playing(fajrOnly.id, Prayer.FAJR).activePrayer)
+    }
 
     @Test
     fun aVoiceFitsOnlyThePrayersItIsReviewedForInTheOrderOfTheDay() {
@@ -64,7 +125,7 @@ class VoiceChoicesTest {
     @Test
     fun theSecondStepStartsWithWhatTheReaderCameFor() {
         assertEquals(setOf(Prayer.ASR), startingTicks(day, Prayer.ASR))
-        assertEquals(day.fits().toSet(), startingTicks(day, null))
+        assertEquals(emptySet(), startingTicks(day, null))
         assertEquals(emptySet(), startingTicks(day, Prayer.FAJR))
     }
 

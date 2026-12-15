@@ -34,7 +34,17 @@ class AndroidCallScheduler(private val activity: ComponentActivity, private val 
 
     override suspend fun askNotices(): NoticeAnswer = access.ask(notifications::allowed).also { refresh() }
 
-    override fun openNoticeSettings() = access.openSettings()
+    override fun openNoticeSettings() {
+        // Open the affected category only after Android allows notifications for the app.
+        val channel = when {
+            notifications.allowed() && !notifications.adhanAllowed() -> CallNotifications.ADHAN_CHANNEL
+            else -> notifications.blockedCategory()?.id
+        }
+        if (channel == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return access.openSettings()
+        activity.startActivity(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+            .putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName)
+            .putExtra(Settings.EXTRA_CHANNEL_ID, channel))
+    }
 
     override fun openExactAlarmSettings() {
         check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) { "Android before 12 never asks for exact alarms, so there is no setting to open" }
@@ -56,6 +66,7 @@ class AndroidCallScheduler(private val activity: ComponentActivity, private val 
         notifications.show(notice)
     }
 
-    private fun read() = CallPermissions(noticesAllowed = notifications.allowed(), exactAlarmsAllowed = alarms.canSetExact(), adhanAllowed = notifications.adhanAllowed())
+    private fun read() = CallPermissions(noticesAllowed = notifications.allowed(), exactAlarmsAllowed = alarms.canSetExact(), adhanAllowed = notifications.adhanAllowed(),
+        blockedCategory = notifications.blockedCategory()?.name?.toString())
 
 }

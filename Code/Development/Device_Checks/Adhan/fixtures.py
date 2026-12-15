@@ -56,6 +56,9 @@ def publish(serial, source, target, expected):
         raise ValueError(f"Emulator fixture SHA-256 mismatch; no ready receipt published: {serial}:{staged}")
     adb(serial, "shell", "chmod", "a+r", staged)
     adb(serial, "shell", "mv", staged, target)
+    # Android's media provider can restart mid-rename. Verify the final name too, especially for the ready receipt.
+    if present(serial, target, expected_bytes) != expected:
+        raise ValueError(f"Emulator did not publish the verified fixture at its final path: {serial}:{target}")
 
 
 def main():

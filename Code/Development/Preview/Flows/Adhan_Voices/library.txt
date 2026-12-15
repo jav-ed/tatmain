@@ -1,0 +1,35 @@
+# A single choice is explicit. Saving a voice alone never changes a prayer.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1,adhan:atcovi,adhan:malmo-2012
+tap: Adhan voices
+shot: library.png
+tap: Play Ahmad al-Nafees
+shot: preview.png
+tap: Save Ahmad al-Nafees
+tap: Open player
+shot: player.png
+tap: Choose prayers
+shot: select.png
+tap: Dhuhr #1
+tap: Use
+callvoices: DHUHR=aladhan-a1
+tap: Adhan voices
+tap: Saved
+shot: saved.png
+tap: All
+tap: Search voices
+type: mal
+see: Play Malmö Fajr
+missing: Play Ahmad al-Nafees
+shot: search.png
+tap: Close search
+tap: On device
+missing: Get Makkah 2013
+see: Play Atcovi
+tap: Close the adhan voices
+callvoices: DHUHR=aladhan-a1

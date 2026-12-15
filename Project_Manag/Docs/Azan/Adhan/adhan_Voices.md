@@ -4,7 +4,7 @@ The owner wants **several muezzins** to choose from, a hearing of each, and a vo
 
 **Owner, 2026-12-03:** the search is open again: the Commons voices sound poor, and the reader should have good adhans to choose from, with the phrase shown while it is called and a moving background. The sources found are in [The search of 2026-12-03](#the-search-of-2026-12-03).
 
-**Owner, 2026-12-02:** six voices of AlAdhan join the seven, downloaded by the reader from AlAdhan: [Voices from AlAdhan](#voices-from-aladhan-2026-12-02). The pause below stays for every other source.
+**Current selection, 2026-12-15.** Seven hosted recordings and [three from AlAdhan](#voices-from-aladhan-2026-12-02). Malmö is the only one reviewed for Fajr. The other nine are standard recordings. See [default and per-prayer choices](adhan_Playback.md#default-and-per-prayer-choices) for Ahmad’s optional use at Fajr.
 
 **Owner scope update, 2026-10-27:** the current number is enough. Further adhan-source discovery is paused at these seven recordings. Retain the older-four listening check, hardware scheduled-delivery checks and iOS work; stopping expansion does not certify them. The earlier expansion request below is historical scope, not an active instruction to acquire more.
 
@@ -114,25 +114,21 @@ After that acceptance, Shalqar's original video, API provenance and full audio w
 
 ## Voices from AlAdhan, 2026-12-02
 
-**Owner, 2026-12-02:** the adhan voices of AlAdhan, the prayer times site of the Islamic Network, come into the app. This lifts the pause of 2026-10-27 for this one source. They are taken up under our stance on openly published recordings (Quran_Assets, `Project_Manag/Docs/Permissions/Recitation_Access/our_Stance.md`): AlAdhan offers them openly on its [download page](https://aladhan.com/download-adhans), a Muslim muezzin wants his call to reach people, and anyone may ask us to take one out. No letter is needed.
+The active [AlAdhan list](../../../../shared/src/commonMain/composeResources/files/downloads/adhan_aladhan.txt) holds Ahmad al-Nafees, Hafiz Mustafa Özcan and Mansour Al-Zahrani. Run `uv run Code/Development/Assets/Adhan/aladhan.py` to check the selected files against their expected size, length and reviewed opening. The phone fetches each unchanged file from the provider. See the AlAdhan entry in Quran_Assets, `Project_Manag/Docs/Permissions/register.md`. [Offering a download](https://aladhan.com/download-adhans) does not establish a right to rehost or make excerpts. The [provider](https://community.islamic.network/d/337-permission-and-credit-for-bundling-adhan-audio) refers those rights to the recording owners.
 
-- **Six of the seven.** Ahmad al-Nafees, Hafiz Mustafa Özcan, Mansour Al-Zahrani and three of Mishary Rashid Alafasy. The Adhan from Karl Jenkins' Mass for Peace is left out: it is a composer's work, not a muezzin's call. The three of Alafasy are three different recordings (none of them found in another, checked on the sound), so each is a voice of its own. Their names say what sets them apart, since AlAdhan's titles only number them (owner, 2026-12-03: better names welcome): "Mishary Alafasy, Dubai One" (its own title, and the highest voice of the three, about 280 Hz, in 17 shorter phrases), "long phrases" (12 phrases in four minutes, each held longest) and "deeper voice" (the lowest, about 255 Hz). Measured on the sound; the owner's ear may rename them.
-- **The reader downloads them straight from AlAdhan** (`cdn.aladhan.com`) and keeps them on the phone, as the Islamic Network asks. We do not host them, so they carry **no hash**, only their exact size ([hash rule](../../Decisions/downloads.md), Quran_Assets `Project_Manag/Docs/Decisions/hash_Policy.md`).
-- **The list is the app's own resource**, `shared/src/commonMain/composeResources/files/downloads/adhan_aladhan.txt`, read by `AlAdhanVoices` beside the hosted list. Its head says the format. `uv run Code/Development/Assets/Adhan/aladhan.py` fetches the six into Scratch and checks size, length and where the sound begins against it; a changed file stops it.
-- **Starts:** Ahmad al-Nafees opens with about nine seconds of silence and plays from 7.9 s, the second Alafasy with about five and plays from 4 s, one second before the first sound as for the hosted voices. The others play from the beginning.
-- **Prayers:** AlAdhan calls none of them a Fajr adhan, so all six are for Dhuhr, Asr, Maghrib and Isha. The owner's ear may find a Fajr call among them ([to hear](../../../Live_Working/Owner_Checks/to_Hear.md)).
-- **Proven on the emulator (Android 14), 2026-12-02:** the adhan voices list shows all 13; Mansour Al-Zahrani was downloaded from `cdn.aladhan.com` with its exact size, the sheet thanked AlAdhan and the muezzin with the du'a, and the voices sheet played it through Android's MediaPlayer. Not proven: a real prayer-time call with one of them, and a phone.
+The owner withdrew the three Alafasy recordings on 2026-12-15. The app removes their IDs from the active catalogue, timing data and pending requests. An active assignment retains a quiet notice and explains that a new recording is needed. Disabled prayers stay off. Already saved audio is left alone. No automatic voice substitution. Keep the retired IDs in the migration until upgrades from that catalogue are no longer supported.
+
 - **Credits:** each voice with its muezzin and AlAdhan's title, and AlAdhan thanked with the du'a, as part of the Islamic Network ([Thanks and du'a](../../Brand/thanks_And_Dua.md)). After a download: "JazakAllahu khairan, AlAdhan and Ahmad al-Nafees. May Ar-Rahman ...".
 
 ## The search of 2026-12-03
 
 What each source offers, its terms and how to reach it are on its provider page in Quran_Assets (`Project_Manag/Docs/Providers/`), in the fact block a website of ours can publish later; this page keeps only what the app makes of them.
 
-- **Islamweb**, the richest source: 117 adhans, among them the Haram in Makkah, the Prophet's Mosque, Al-Aqsa and the reciters of Egypt, some for Fajr (Quran_Assets, `Providers/Collections/islamweb.md`). No terms found, and its files are behind hotlink protection, so the app takes none without its yes: a letter waits in [letters](../../../Live_Working/Emails/letters.md), sent by the owner through its form once the owner has chosen what to ask for.
-- **AlAdhan**: the six already in the app (above).
+- **Islamweb.** The 117 recordings include Fajr. See [correspondence](../../../Live_Working/Emails/letters.md) for the direct CDN request. [Terms covering audio](https://www.islamweb.net/amp/ar/article/226933/) require prior written approval for public distribution. See Quran_Assets, `Project_Manag/Docs/Providers/Collections/islamweb.md`. Keep further automated collection and app inclusion on hold.
+- **AlAdhan** is covered above.
 - **TvQuran**: a small "Adhan and Takbir" selection (Quran_Assets, `Providers/Recitations/tv_Quran.md`), asked about its recitations on 2026-12-03.
 - **Not taken up:** a GitHub collection of 14 adhans (`abodehq/Athan-MP3`, a project of mos7af.com) names no licence; Islamicity's "adhan from around the world" was not read.
-- **Choosing:** `uv run Code/Development/Assets/Adhan/islamweb.py` lists Islamweb, fetches its files into `Scratch/Audit/Adhan_Islamweb` as its page plays them (listening only) and measures each: length, bitrate, and the phrases counted by their pauses (15 in a whole adhan, 17 at Fajr). The owner hears a shortlist; only those go into the letter.
+- **Other Fajr leads, 2026-12-15.** [TvQuran](https://www.tvquran.com/en/selections/category/9) lists Fajr performances and [Assabile](https://www.assabile.com/adhan-call-prayer) lists a large collection. No public redistribution grant was established for either. Prioritize a recording made for Tatmain with the muezzin’s consent, or a separately licensed complete call, over another uncertain copy.
 - **Phrase times and the moving background** come after the voices are chosen and may be a task of their own (owner, 2026-12-03). A pause count near 15 says a voice's phrases can be timed from its pauses; the phrase words are not typed by us.
 
 ## How a voice enters the app

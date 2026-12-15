@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.times
 
+import com.example.quran.feature.prayer.call.voices.DefaultVoiceRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -77,12 +78,15 @@ fun PrayerTimesScreen(
             actions = { if (outlook !is PrayerOutlook.NotSet) IconSymbolButton(LucideIcons.SlidersHorizontal, "Method and place", onOpenSettings, tint = QuranTheme.colors.text) },
         ) {
             when (outlook) {
-                is PrayerOutlook.NotSet -> PrayerSetup(control, onOpenMethod)
+                is PrayerOutlook.NotSet -> {
+                    PrayerSetup(control, onOpenMethod)
+                    if (soundCall != null) DefaultVoiceRow(soundCall, sheets::chooseDefault)
+                }
                 is PrayerOutlook.Unavailable -> NoTimesBlock(outlook, control, onOpenPlace)
                 is PrayerOutlook.Ready -> ReadyBlock(outlook, window, control.settings, control.calendar, control.call, soundCall, sheets, onOpenMethod, onOpenCalendar, onOpenMonth, onOpenCall)
             }
         }
-        if (soundCall != null) SoundSheetLayers(soundCall, sheets)
+        if (soundCall != null) SoundSheetLayers(soundCall, sheets, window)
     }
 }
 

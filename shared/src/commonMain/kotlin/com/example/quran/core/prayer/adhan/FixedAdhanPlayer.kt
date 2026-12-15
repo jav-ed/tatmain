@@ -17,7 +17,7 @@ class FixedAdhanPlayer(private val lengthOf: (String) -> Int) : AdhanPlayer {
 
     override fun pause() {
         val now = state.value
-        check(now is AdhanPlayback.Playing && now.preview) { "Only a preview that plays can be paused, the player is $now" }
+        check(now is AdhanPlayback.Playing && now.isPreview) { "Only a preview that plays can be paused, the player is $now" }
         state.value = AdhanPlayback.Paused(now.voiceId)
     }
 

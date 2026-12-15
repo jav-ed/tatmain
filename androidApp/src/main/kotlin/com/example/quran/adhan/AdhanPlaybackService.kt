@@ -78,7 +78,7 @@ class AdhanPlaybackService : Service() {
                 if (!preview) check(CallNotifications(this@AdhanPlaybackService).adhanAllowed()) { "Allow Adhan playback notices in this app's phone settings so the Stop action stays available." }
                 if (!preview) com.example.quran.core.prayer.adhan.requireTimelyAdhan(notice.utcSeconds, System.currentTimeMillis() / 1000)
                 val voice = AdhanVoices.byId(voiceId)
-                check(preview || voice.supports(checkNotNull(notice.prayer))) { "Adhan '$voiceId' is not verified for ${notice.prayer}" }
+                check(preview || voice.canChooseFor(checkNotNull(notice.prayer))) { "Adhan '$voiceId' is not verified for ${notice.prayer}" }
                 val volume = if (preview) com.example.quran.core.prayer.adhan.AdhanVolume.Media else {
                     val current = (application as QuranApplication).settingsStore.call.load()
                     val prayer = checkNotNull(notice.prayer)
@@ -114,7 +114,7 @@ class AdhanPlaybackService : Service() {
                         ready.start()
                         playingVoice = voiceId
                         openingMs = voice.startMs
-                        AdhanStatus.state.value = AdhanPlayback.Playing(voiceId, preview)
+                        AdhanStatus.state.value = AdhanPlayback.Playing(voiceId, notice.prayer)
                         if (preview) {
                             // From here on a seek only moves the place; the screen is told where it landed, also while the preview waits.
                             ready.setOnSeekCompleteListener { publishProgress(it) }
@@ -171,7 +171,7 @@ class AdhanPlaybackService : Service() {
             }
             "resume" -> if (AdhanStatus.state.value is AdhanPlayback.Paused) {
                 media.start()
-                AdhanStatus.state.value = AdhanPlayback.Playing(voiceId, preview = true)
+                AdhanStatus.state.value = AdhanPlayback.Playing(voiceId)
             }
             "seek" -> {
                 val position = intent.getIntExtra("position", -1)
@@ -238,7 +238,8 @@ class AdhanPlaybackService : Service() {
             require(preview == (notice.id == "preview")) { "Adhan preview flag does not match request '${notice.id}'" }
             val voice = checkNotNull(notice.voiceId) { "Cannot start an adhan without a voice: ${notice.id}" }
             val generation = ++AdhanStatus.generation
-            AdhanStatus.state.value = AdhanPlayback.Loading(voice, preview)
+            require(preview == (notice.prayer == null)) { "Only a scheduled adhan may name a prayer: ${notice.id}" }
+            AdhanStatus.state.value = AdhanPlayback.Loading(voice, notice.prayer)
             val intent = Intent(context, AdhanPlaybackService::class.java).putExtra("notice", writeCallNotice(notice).toString())
                 .putExtra("preview", preview).putExtra("token", generation)
             try {

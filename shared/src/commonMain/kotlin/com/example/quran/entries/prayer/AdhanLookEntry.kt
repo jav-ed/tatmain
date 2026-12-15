@@ -95,9 +95,13 @@ internal fun AdhanLookEntry(wiring: ScreenWiring, onBack: () -> Unit) {
     val scene = control.look.sceneOf(home, drawn)
     val scenery = adhanScenery(scene, sky.moment, sky.moon, atOnce = true)
     val shown = previewWords(wiring.platform.oursDrafts)
-    val tabs = PictureTab.offeredFor(scene).filter { it in SCENE_TABS }.map { it.label } + AdhanTab.entries.map { it.label }
+    // Public builds exclude draft phrases. Offer the meaning switch only when it can affect this preview.
+    val offered = AdhanTab.entries.filter { it != AdhanTab.Words || shown != null }
+    val tabs = PictureTab.offeredFor(scene).filter { it in SCENE_TABS }.map { it.label } + offered.map { it.label }
     var tabName by rememberSaveable { mutableStateOf(PictureTab.Picture.label) }
-    check(tabName in tabs) { "The sheet is on the tab $tabName, but the adhan's scene ${scene.picture} with the light ${scene.light} offers only $tabs" }
+    // A restored Words tab waits for the asynchronous phrase check without selecting an invalid index.
+    val selectedTab = if (tabName == AdhanTab.Words.label && shown == null) PictureTab.Picture.label else tabName
+    check(selectedTab in tabs) { "The sheet is on the tab $tabName, but the adhan's scene ${scene.picture} with the light ${scene.light} offers only $tabs" }
     val sheets = rememberSoundSheets()
     val call = prayers.call
     val density = LocalDensity.current
@@ -107,17 +111,17 @@ internal fun AdhanLookEntry(wiring: ScreenWiring, onBack: () -> Unit) {
         var expanded by rememberSaveable { mutableStateOf(!short) }
         var cardTop by remember { mutableStateOf<Float?>(null) }
         val footRoom = cardTop?.let { maxHeight - with(density) { it.toDp() } } ?: 0.dp
-        // The preview is one picture to a screen reader: its button does nothing here, and the sheet's grip puts the sheet down for a reader who cannot tap the picture.
+        // The preview is one picture to a screen reader: there is no playback button here, and the sheet's grip puts the sheet down for a reader who cannot tap the picture.
         Box(Modifier.fillMaxSize().clearAndSetSemantics { contentDescription = AdhanLookWords.PREVIEW }) {
             // The preview is a moment in the middle of a call, as its words are: a place that answers it has half its windows lit.
             val middle = remember { mutableFloatStateOf(PREVIEW_SHARE) }
             CompositionLocalProvider(LocalCallShare provides middle.takeIf { AdhanEffect.LightsAnswer in control.look.effects }) {
-                AdhanScreen(tried, timeText, shown, control.look.showMeaning, control.look.effects, calling = true, scenery = scenery, onStop = {}, footRoom = footRoom)
+                AdhanScreen(tried, timeText, shown, control.look.showMeaning, control.look.effects, calling = true, scenery = scenery, onStop = null, footRoom = footRoom)
             }
             Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { expanded = !expanded } })
         }
         IconSymbolButton(LucideIcons.ChevronLeft, "Back", onBack, Modifier.align(Alignment.TopStart).windowInsetsPadding(WindowInsets.safeDrawing).padding(Spacing.xs), tint = scenery.ink)
-        ChoicesSheet(tabs, tabs.indexOf(tabName), onSelect = { tabName = tabs[it] }, expanded, { expanded = it }, onPeekHeight = {}, short = short, onCardTop = { cardTop = it }) { index ->
+        ChoicesSheet(tabs, tabs.indexOf(selectedTab), onSelect = { tabName = tabs[it] }, expanded, { expanded = it }, onPeekHeight = {}, short = short, onCardTop = { cardTop = it }) { index ->
             val picture = PictureTab.entries.firstOrNull { it.label == tabs[index] }
             if (picture != null) {
                 if (picture == PictureTab.Picture) SameAsHome(control)
@@ -129,7 +133,7 @@ internal fun AdhanLookEntry(wiring: ScreenWiring, onBack: () -> Unit) {
                 AdhanTabBody(AdhanTab.entries.first { it.label == tabs[index] }, control, call, onSound = { sheets.show(it) })
             }
         }
-        if (call?.audio != null && call.downloads != null) SoundSheetLayers(call, sheets)
+        if (call?.audio != null && call.downloads != null) SoundSheetLayers(call, sheets, wiring.prayerWindow())
     }
 }
 

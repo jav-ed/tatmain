@@ -9,25 +9,27 @@ callAsk: denied
 clock: settled
 downloads: instant
 downloaded: adhan:adam-synagda,adhan:atcovi
-see: 2 of 7 on this phone
+see: 2 of 10 on this phone
 tap: Adhan voices
-see: 5 voices are not on this phone
-see: Get all · 19.5 MB
+see: 8 voices are not on this phone
+see: Get all · 30.1 MB
 see: 2:34
 see: 1:27
 shot: list.png
 tap: Play Adam-synagda
 see: Pause Adam-synagda
+tap: Open player
 see: For Dhuhr, Asr, Maghrib and Isha
-see: Use for…
+see: Choose prayers
 missing: Allow notices
 shot: plays.png
 adhanat: 61
 see: 1:01
 shot: at_one_minute.png
-tap: Pause Adam-synagda #1
+tap: Pause Adam-synagda
 see: Play Adam-synagda
 shot: paused.png
+tap: Back to voices
 tap: Play Atcovi
 see: Pause Atcovi
 missing: Pause Adam-synagda
@@ -35,6 +37,6 @@ callvoices: none
 tap: Close the adhan voices
 tap: Adhan voices
 missing: Pause Atcovi
-missing: Use for…
+missing: Choose prayers
 see: Play Atcovi
 callvoices: none

@@ -1,13 +1,16 @@
 package com.example.quran.core.prayer.adhan
 
+import com.example.quran.core.prayer.model.Prayer
 import kotlinx.coroutines.flow.StateFlow
 
 enum class AdhanVolume(val label: String) { Alarm("Alarm volume"), Media("Media volume") }
 
 sealed interface AdhanPlayback {
+    /** Only an active scheduled call has a prayer. Never infer it from the time or the chosen recording. */
+    val activePrayer: Prayer? get() = null
     data object Idle : AdhanPlayback
-    data class Loading(val voiceId: String, val preview: Boolean = true) : AdhanPlayback
-    data class Playing(val voiceId: String, val preview: Boolean = true) : AdhanPlayback
+    data class Loading(val voiceId: String, override val activePrayer: Prayer? = null) : AdhanPlayback
+    data class Playing(val voiceId: String, override val activePrayer: Prayer? = null) : AdhanPlayback
     /** A preview the reader stopped for a moment: it keeps its place and goes on from it. A call at prayer time is never paused. */
     data class Paused(val voiceId: String) : AdhanPlayback
     data class Failed(val voiceId: String, val reason: String) : AdhanPlayback
@@ -42,14 +45,13 @@ interface AdhanPlayer {
 }
 
 val AdhanPlayback.isPreview: Boolean get() = when (this) {
-    is AdhanPlayback.Loading -> preview
-    is AdhanPlayback.Playing -> preview
+    is AdhanPlayback.Loading, is AdhanPlayback.Playing -> activePrayer == null
     is AdhanPlayback.Paused -> true
     else -> false
 }
 
 /** The phone is sounding a call at its time, or getting ready to: not a preview of the reader's, so it is never paused and its one control is Stop. */
-val AdhanPlayback.isCall: Boolean get() = !isPreview && (this is AdhanPlayback.Loading || this is AdhanPlayback.Playing)
+val AdhanPlayback.isCall: Boolean get() = activePrayer != null
 
 /** The voice a state is about, or null while nothing plays. */
 val AdhanPlayback.recordingId: String? get() = when (this) {

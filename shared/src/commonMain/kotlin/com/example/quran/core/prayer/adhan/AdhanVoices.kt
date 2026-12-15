@@ -23,6 +23,12 @@ data class AdhanVoice(val id: String, val name: String, val author: String, val 
 
     /** Prayer eligibility belongs to this exact reviewed recording, never to a performer's name or a filename guess. */
     fun supports(prayer: Prayer): Boolean = prayer in prayers
+
+    // Only this recording may be chosen separately for Fajr without the extra phrase.
+    // Keep the reviewed prayers intact for labels, downloads and bulk selection.
+    fun optionalForFajr(prayer: Prayer?): Boolean = prayer == Prayer.FAJR && id == AdhanVoices.AHMAD_ID && !supports(prayer)
+    fun canChooseFor(prayer: Prayer): Boolean = supports(prayer) || optionalForFajr(prayer)
+    val canBeDefault: Boolean get() = CallSettings.REGULAR.all { supports(it) }
 }
 
 /**
@@ -30,6 +36,17 @@ data class AdhanVoice(val id: String, val name: String, val author: String, val 
  * then the ones the reader downloads straight from AlAdhan ([AlAdhanVoices]).
  */
 object AdhanVoices {
+    internal const val AHMAD_ID = "aladhan-a1"
+    const val DEFAULT_ID = AHMAD_ID
+
+    fun defaultVoice(id: String, voices: List<AdhanVoice>): AdhanVoice =
+        checkNotNull(voices.singleOrNull { it.id == id && it.canBeDefault }) {
+            "Default adhan '$id' must be in the catalogue and cover all four regular prayers"
+        }
+
+    // Retired recordings can survive upgrades in preferences, alarms and the download queue.
+    // Only these exact IDs migrate. An unknown ID must still fail validation.
+    val retired = setOf("aladhan-a4", "aladhan-a7", "aladhan-a9")
     private val lock = Mutex()
     private var loaded: List<AdhanVoice>? = null
 
@@ -40,6 +57,8 @@ object AdhanVoices {
         }.also { voices ->
             val repeated = voices.groupingBy { it.id }.eachCount().filterValues { it > 1 }.keys
             require(repeated.isEmpty()) { "Adhan voice ids repeat across the hosted and AlAdhan lists: $repeated" }
+            check(voices.none { it.id in retired }) { "The adhan catalogue includes a retired recording" }
+            defaultVoice(DEFAULT_ID, voices)
             loaded = voices
         }
     }
@@ -75,11 +94,11 @@ object AdhanVoices {
 
     suspend fun byId(id: String): AdhanVoice = load().firstOrNull { it.id == id } ?: error("Unknown adhan voice '$id'; no replacement voice can be used")
 
-    /** Saved choices need the same eligibility check as the sheet; a settings file cannot make an ordinary recording a Fajr one. */
+    /** Saved choices and scheduled playback use the same explicit exceptions as the picker. */
     fun requireChoices(settings: CallSettings, voices: List<AdhanVoice>) {
         settings.voiceIds.forEach { (prayer, id) ->
             val voice = voices.firstOrNull { it.id == id } ?: error("Saved adhan '$id' for $prayer is absent from the reviewed catalogue")
-            check(voice.supports(prayer)) { "Saved adhan '$id' is not reviewed for $prayer; no replacement recording can be used" }
+            check(voice.canChooseFor(prayer)) { "Saved adhan '$id' is not reviewed for $prayer; no replacement recording can be used" }
         }
     }
 }

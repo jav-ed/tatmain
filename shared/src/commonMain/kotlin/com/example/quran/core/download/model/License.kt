@@ -33,9 +33,9 @@ enum class License(val short: String, val long: String, val address: String) {
         "mp3quran.net/eng/privacy",
     ),
     AlAdhan(
-        // Where it comes from, nothing on whose it is (owner, 2026-12-02), as for the recitations.
-        "Offered freely by AlAdhan",
-        "AlAdhan offers its adhan recordings openly on its download page. The app downloads each one from there, unchanged, and keeps it on the phone.",
+        // Direct delivery, with no hosting or editing of the recording by Tatmain.
+        "From AlAdhan",
+        "Tatmain downloads this recording directly from AlAdhan and keeps it unchanged on your phone. The rights remain with the recording’s owners.",
         "aladhan.com/download-adhans",
     ),
     ReciterFaces(

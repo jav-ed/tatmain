@@ -1,0 +1,12 @@
+route: prayer
+call: all
+clock: settled
+downloads: instant
+see: Default adhan
+see: Ahmad al-Nafees
+shot: setup.png
+tap: Default adhan
+shot: choices.png
+tap: Hafiz Mustafa Özcan
+see: Hafiz Mustafa Özcan
+callvoices: none

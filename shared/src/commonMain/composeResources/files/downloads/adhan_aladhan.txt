@@ -5,6 +5,3 @@
 aladhan-a1|Ahmad al-Nafees|Ahmad al-Nafees|Adhan by Ahmad al-Nafees|https://cdn.aladhan.com/audio/adhans/a1.mp3|3418938|213682|7900|DHUHR,ASR,MAGHRIB,ISHA
 aladhan-a2|Hafiz Mustafa Özcan|Hafiz Mustafa Özcan|Adhan by Hafiz Mustafa Özcan from Turkey|https://cdn.aladhan.com/audio/adhans/a2.mp3|3805132|237819|0|DHUHR,ASR,MAGHRIB,ISHA
 aladhan-a11|Mansour Al-Zahrani|Mansour Al-Zahrani|Adhan by Mansour Al-Zahrani|https://cdn.aladhan.com/audio/adhans/a11-mansour-al-zahrani.mp3|3358625|131516|0|DHUHR,ASR,MAGHRIB,ISHA
-aladhan-a4|Mishary Alafasy, Dubai One|Mishary Rashid Alafasy|Adhan from Dubai's One TV by Mishary Rashid Alafasy|https://cdn.aladhan.com/audio/adhans/a4.mp3|5375044|215210|0|DHUHR,ASR,MAGHRIB,ISHA
-aladhan-a7|Mishary Alafasy, long phrases|Mishary Rashid Alafasy|Another Adhan by Mishary Rashid Alafasy|https://cdn.aladhan.com/audio/adhans/a7.mp3|3881483|242573|4000|DHUHR,ASR,MAGHRIB,ISHA
-aladhan-a9|Mishary Alafasy, deeper voice|Mishary Rashid Alafasy|Yet Another Adhan by Mishary Rashid Alafasy|https://cdn.aladhan.com/audio/adhans/a9.mp3|4114842|257149|0|DHUHR,ASR,MAGHRIB,ISHA

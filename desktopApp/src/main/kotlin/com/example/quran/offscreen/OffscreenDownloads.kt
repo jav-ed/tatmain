@@ -1,5 +1,7 @@
 package com.example.quran.offscreen
 
+import com.example.quran.core.prayer.adhan.AdhanVoices
+import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.audio.faces.ReciterFaces
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.download.install.DownloadStore
@@ -77,6 +79,16 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
             parent.startsWith("portraits_") -> {
                 val name = URI(request.url).path.substringAfterLast('/')
                 File(assets, "Images/Reciters/Gallery/$name").readBytes()
+            }
+            parent.startsWith("adhan_aladhan-") -> {
+                // Direct-provider samples never enter the hosted catalogue or make a network request in this fixture.
+                val voice = AdhanVoices.load().singleOrNull { it.pack.provider == DataProvider.AlAdhan && it.pack.files.single().url == request.url }
+                    ?: error("No active AlAdhan recording for ${request.url}")
+                val sample = File(System.getProperty("quran.aladhan.samples"), "${voice.id}.mp3")
+                check(sample.isFile && sample.length() == voice.pack.bytes) {
+                    "Expected ${voice.pack.bytes} bytes for ${voice.id}. Prepare the samples with Code/Development/Assets/Adhan/aladhan.py."
+                }
+                sample.readBytes()
             }
             parent.startsWith("adhan_") -> {
                 val catalog = File(System.getProperty("quran.catalog")).parentFile.resolve("Adhan/catalog.txt").readLines().map { it.split('|') }

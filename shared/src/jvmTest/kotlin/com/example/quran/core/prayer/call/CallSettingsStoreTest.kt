@@ -1,5 +1,6 @@
 package com.example.quran.core.prayer.call
 
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -19,6 +20,76 @@ class CallSettingsStoreTest {
     private fun newDataStore(): DataStore<Preferences> {
         val file = File.createTempFile("calls", ".preferences_pb").apply { delete(); deleteOnExit() }
         return PreferenceDataStoreFactory.create(produceFile = { file })
+    }
+
+    @Test
+    fun retiringARecordingKeepsTheNoticeAndNeverEnablesAnOffPrayer() = runBlocking {
+        val store = SettingsStore(newDataStore()).call
+        val old = CallSettings().withVoice(Prayer.DHUHR, "aladhan-a4").withVoice(Prayer.ASR, "aladhan-a7")
+            .withEnabled(Prayer.ASR, false).withVoice(Prayer.ISHA, "aladhan-a9").withVoice(Prayer.FAJR, "malmo-2012")
+        store.save(old)
+        val current = store.load()
+        assertEquals(setOf(Prayer.DHUHR, Prayer.ISHA), current.retiredChoices)
+        assertEquals(CallKind.Notice, current.kindOf(Prayer.DHUHR))
+        assertEquals(CallKind.Off, current.kindOf(Prayer.ASR))
+        assertEquals(mapOf(Prayer.FAJR to "malmo-2012"), current.voiceIds)
+        store.save(current)
+        assertEquals(current, store.load())
+        assertEquals(emptySet(), current.withVoice(Prayer.ISHA, "atcovi").withEnabled(Prayer.DHUHR, false).retiredChoices)
+    }
+
+    @Test
+    fun favouritesAreSeparateFromPrayerAssignments() = runBlocking {
+        val store = SettingsStore(newDataStore()).call
+        store.save(CallSettings().toggleFavourite("atcovi"))
+        val loaded = store.load()
+        assertEquals(setOf("atcovi"), loaded.favouriteVoices)
+        assertEquals(CallSettings(), loaded.toggleFavourite("atcovi"))
+    }
+
+    @Test
+    fun retiredDownloadsCannotResumeAndUnrelatedRequestsArePreserved() {
+        val root = kotlin.io.path.createTempDirectory("retired-recordings").toFile()
+        try {
+            val store = com.example.quran.core.download.install.DownloadStore(root.absolutePath)
+            val unrelated = listOf("adhan:atcovi", "adhan:unknown", "audio:aladhan-a4")
+            store.saveQueue(unrelated + listOf("adhan:aladhan-a4", "adhan:aladhan-a7", "adhan:aladhan-a9"))
+            assertEquals(unrelated, store.savedQueue())
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun aNewDefaultPreservesOffQuietAndIndividuallyChosenCalls() = runBlocking {
+        val store = SettingsStore(newDataStore()).call
+        val first = store.load()
+        assertEquals("aladhan-a1", first.defaultVoiceId)
+        assertEquals(CallSettings.REGULAR, CallSettings.CALLED.filter { first.initialVoice(it) != null })
+        val saved = first.with(Prayer.DHUHR, CallKind.Notice).withEnabled(Prayer.DHUHR, false)
+            .withVoice(Prayer.FAJR, "aladhan-a1").withVoice(Prayer.ASR, "atcovi").withEnabled(Prayer.ASR, false)
+            .copy(defaultVoiceId = "aladhan-a2")
+        store.save(saved)
+        val restored = store.load()
+        assertEquals(saved, restored)
+        assertEquals(listOf(Prayer.MAGHRIB, Prayer.ISHA), CallSettings.CALLED.filter { restored.initialVoice(it) != null })
+        assertEquals(CallKind.Notice, restored.withEnabled(Prayer.DHUHR, true).kindOf(Prayer.DHUHR))
+        assertEquals("atcovi", restored.withEnabled(Prayer.ASR, true).voiceIds[Prayer.ASR])
+    }
+
+    @Test
+    fun versionTwoKeepsAllAssignmentsAndVersionThreeRequiresBothFields() = runBlocking<Unit> {
+        val data = newDataStore()
+        val store = SettingsStore(data).call
+        val settings = CallSettings().withVoice(Prayer.FAJR, "malmo-2012").with(Prayer.ASR, CallKind.Notice)
+        store.save(settings)
+        data.edit { it.remove(stringPreferencesKey("call_default_voice")) }
+        assertFailsWith<IllegalStateException> { store.load() }
+        data.edit {
+            it[intPreferencesKey("call_schema")] = 2
+            it.remove(stringSetPreferencesKey("call_quiet_when_off"))
+        }
+        assertEquals(settings, store.load())
     }
 
     private val chosen = CallSettings().with(Prayer.FAJR, CallKind.Notice).with(Prayer.MAGHRIB, CallKind.Notice).copy(reminderMinutes = 15)

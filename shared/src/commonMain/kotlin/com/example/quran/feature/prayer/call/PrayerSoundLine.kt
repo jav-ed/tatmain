@@ -19,10 +19,18 @@ import com.example.quran.feature.prayer.PrayerNames
 fun PrayerSoundLine(called: Prayer, call: CallControl, voices: List<AdhanVoice>?, installed: Map<String, PackState>?, onOpen: () -> Unit) {
     val adhan = call.settings.kindOf(called) == CallKind.Adhan
     val voiceId = call.settings.voiceIds[called]
-    val selected = if (adhan) voices?.let { list ->
-        checkNotNull(list.firstOrNull { it.id == voiceId }) { "Selected adhan voice $voiceId is absent from the catalogue" }.name
-    } ?: CallPageWords.LOADING_VOICE else "Quiet notice"
+    val voice = if (adhan) voices?.let { list ->
+        checkNotNull(list.firstOrNull { it.id == voiceId }) { "Selected adhan voice $voiceId is absent from the catalogue" }
+    } else null
+    val selected = if (adhan) voice?.name ?: CallPageWords.LOADING_VOICE else "Quiet notice"
     TextButton("${PrayerNames.title(called)} sound: $selected", onOpen, atStart = true)
+    if (voice?.optionalForFajr(called) == true) {
+        QuranText(CallPageWords.FAJR_NOTE, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+    }
+    if (called in call.settings.retiredChoices) {
+        QuranText("This recording is no longer available. You’ll get a quiet notice unless you choose another voice.",
+            QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+    }
     if (adhan && installed?.get("adhan:$voiceId") != PackState.Ready) {
         QuranText("Download $selected again before this prayer can play the adhan.", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
     }

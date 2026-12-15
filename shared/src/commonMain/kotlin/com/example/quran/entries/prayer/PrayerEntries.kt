@@ -1,5 +1,6 @@
 package com.example.quran.entries.prayer
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -39,13 +40,7 @@ import com.example.quran.entries.home.rememberHomeMoment
 internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<ScreenWiring>) {
     entry<PrayerTimesPage> {
         with(wiring.value) {
-            // The cropped card has no safe path for a bright sun or moon across the digits. Keep the landscape and the actual light of the hour.
-            val sky = rememberHomeMoment(prayer, calendar).sky
-            val light = with(sky.moment) { SkyMoment(tone, sun = null, moon = null, dayShare, dhuhrShare, asrShare) }
-            val clockSky = SkyNow(light, sky.moon, sky.day)
-            val window = SceneView.of(home.settings.scene, clockSky)
-                ?: checkNotNull(SceneView.of(FINISHED_LOOKS.first().scene, clockSky)) { "The first home scene must have a sky for the prayer times card" }
-            PrayerTimesScreen(prayer, window, onOpenSettings = { open(PrayerSettingsPage) }, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onOpenCalendar = { open(CalendarPage) }, onOpenMonth = { open(PrayerMonthPage) }, onOpenCall = { open(PrayerCallPage) }, onBack = { back() })
+            PrayerTimesScreen(prayer, prayerWindow(), onOpenSettings = { open(PrayerSettingsPage) }, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onOpenCalendar = { open(CalendarPage) }, onOpenMonth = { open(PrayerMonthPage) }, onOpenCall = { open(PrayerCallPage) }, onBack = { back() })
         }
     }
     entry<PrayerSettingsPage> {
@@ -67,7 +62,7 @@ internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<S
         with(wiring.value) {
             // The row that opens this page is only drawn where the phone can make a call, so a page opened without one is a mistake in the caller and stops with a message.
             val call = requireNotNull(prayer.call) { "The call to prayer page was opened on a device that cannot make a call to prayer" }
-            CallScreen(prayer, call, onOpenPlace = { open(PrayerPlacePage) }, onOpenAdhanLook = { open(AdhanLookPage) }, onBack = { back() })
+            CallScreen(prayer, call, prayerWindow(), onOpenPlace = { open(PrayerPlacePage) }, onOpenAdhanLook = { open(AdhanLookPage) }, onBack = { back() })
         }
     }
     entry<AdhanPage> { page ->
@@ -110,4 +105,14 @@ internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<S
             CalendarNoticesScreen(calendar, onOpenCalendarSettings = { open(CalendarSettingsPage) }, onBack = { back() })
         }
     }
+}
+
+@Composable
+internal fun ScreenWiring.prayerWindow(): SceneView {
+    // The cropped card has no safe path for a bright sun or moon across the digits. Keep the landscape and the actual light of the hour.
+    val sky = rememberHomeMoment(prayer, calendar).sky
+    val light = with(sky.moment) { SkyMoment(tone, sun = null, moon = null, dayShare, dhuhrShare, asrShare) }
+    val clockSky = SkyNow(light, sky.moon, sky.day)
+    return  SceneView.of(home.settings.scene, clockSky)
+        ?: checkNotNull(SceneView.of(FINISHED_LOOKS.first().scene, clockSky)) { "The first home scene must have a sky for the prayer times card" }
 }

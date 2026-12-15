@@ -21,7 +21,13 @@ data class CallNotice(val id: String, val utcSeconds: Long, val title: String, v
 }
 
 /** Notices and exact alarms gate every call; adhan also needs its independent visible-playback channel for Stop. */
-data class CallPermissions(val noticesAllowed: Boolean, val exactAlarmsAllowed: Boolean, val adhanAllowed: Boolean = true) {
+data class CallPermissions(
+    val noticesAllowed: Boolean,
+    val exactAlarmsAllowed: Boolean,
+    val adhanAllowed: Boolean = true,
+    /** The actual name shown by Android, only when the app has notifications but a required category is off. */
+    val blockedCategory: String? = null,
+) {
     val all: Boolean get() = noticesAllowed && exactAlarmsAllowed
 }
 

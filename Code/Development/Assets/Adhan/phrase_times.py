@@ -10,7 +10,7 @@ mina-n-nawm" twice. So 12 to 15 pieces fit an adhan and 14 to 17 a Fajr adhan, e
 no shape has phrases that run into each other (an echo, a reverb, a recording that is not one whole adhan) and gets no times.
 The times are drafts until the owner has heard them on the page this writes.
 
-    uv run Code/Development/Assets/Adhan/phrase_times.py              # the hosted voices and the six of AlAdhan
+    uv run Code/Development/Assets/Adhan/phrase_times.py              # the hosted voices and the active AlAdhan selection
     uv run Code/Development/Assets/Adhan/phrase_times.py --islamweb   # also Islamweb's candidates with good sound
 
 The times are measured from the start of the file, not from where the app starts playing it (some AlAdhan voices play from a few seconds in).
@@ -100,7 +100,12 @@ def voices(with_islamweb):
     for path in sorted(HOSTED.glob("*")):
         if path.suffix in {".ogg", ".mp3", ".webm"}:
             found.append((path.stem, f"hosted {path.stem}", path, path.stem in HOSTED_FAJR))
-    found += [(p.stem, f"AlAdhan {p.stem}", p, False) for p in sorted(ALADHAN.glob("*.mp3"))]
+    # Scratch can still hold recordings retired from the app. Follow the shipped catalogue.
+    catalogue = REPO / "shared/src/commonMain/composeResources/files/downloads/adhan_aladhan.txt"
+    for row in catalogue.read_text().splitlines():
+        if row and not row.startswith("#"):
+            key = row.split("|", 1)[0]
+            found.append((key, f"AlAdhan {key}", ALADHAN / f"{key}.mp3", False))
     if with_islamweb:
         rows = [line.split("\t") for line in (ISLAMWEB / "measured.tsv").read_text().splitlines()[1:]]
         for r in rows:

@@ -1,5 +1,10 @@
 package com.example.quran.feature.prayer.call.voices
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.theme.QuranTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
@@ -73,7 +78,14 @@ internal fun ringWords(voice: AdhanVoice, ring: PlayRingState): String = when (r
  * reader says what a press does, and then the row's line (how long the voice is, where it is in use, where its download stands) as the state of the row.
  */
 @Composable
-internal fun VoiceRow(voice: AdhanVoice, row: VoiceRowState, onPlay: () -> Unit, onGet: () -> Unit, onAction: () -> Unit) {
+internal fun VoiceRow(voice: AdhanVoice, row: VoiceRowState, canPlay: Boolean, onPlay: () -> Unit, onGet: () -> Unit, onAction: () -> Unit) {
+    if (!canPlay && row.ring != null) {
+        Column(Modifier.padding(vertical = Spacing.m)) {
+            QuranText(voice.name, QuranTheme.typography.body)
+            QuranText("Listen after the call", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+        }
+        return
+    }
     val ring = row.ring
     val description = if (ring == null) "Get ${voice.name}" else ringWords(voice, ring)
     PackRow(

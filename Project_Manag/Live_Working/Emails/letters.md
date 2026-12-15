@@ -19,7 +19,8 @@ A letter not sent yet has its draft in Quran_Assets, `Project_Manag/Docs/Permiss
 
 | To | About | Sent | Answer | What they said |
 | --- | --- | --- | --- | --- |
-| Islamweb | Its adhan recordings, written Muslim to Muslim: we assume they are fine with our use and still reach out; how they want credit | 2026-12-03, its contact form, sent by the owner (it asks for a verification code) | not yet | |
+| Islamweb | Direct CDN downloads of unchanged adhan recordings for offline listening and prayer-time playback, permitted links and credit. No bundling or hosting by Tatmain. | 2026-12-15, General contact form, verified and submitted. The 2026-12-03 attempt remains unconfirmed. | Awaiting reply | The submission confirmation does not grant permission. |
+| Islamweb | Personal introduction and the background to Tatmain, in case the first message did not reach the team. Explained the intended benefit to the Ummah, the free, ad-free app and the offer to remove the recordings on request. | 2026-12-15, second contact form submission. The owner confirmed the final “Message sent” notice. | Awaiting reply | [Send the app link when ready](tasks.md). |
 | TvQuran | May we use its recitations; how they want credit | 2026-12-03, email to `contact@tvquran.com` (sent id 77) | not yet | |
 | Tarteel (QUL) | May we use the recitations of QUL; how they want credit | 2026-12-03, email to `support@tarteel.ai` (sent id 78) | **not read:** 2026-12-03 an automatic answer, the inbox is not monitored; their help center `support.tarteel.ai` is the route | |
 | Quran Foundation, for QuranicAudio | May we use the recitations of QuranicAudio in the app (its site allows personal use); how they want credit; asked to pass it on if someone else looks after the site | 2026-12-03, email to `info@quran.foundation` (sent id 79) | not yet | |

@@ -207,7 +207,8 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
         check(text.endsWith('\n')) { "The saved download queue is incomplete: $queueFile" }
         val ids = text.dropLast(1).split('\n')
         check(ids.all { it.isNotBlank() && '\r' !in it } && ids.distinct().size == ids.size) { "The saved download queue has blank, duplicate or malformed pack IDs: $queueFile" }
-        return ids
+        // Old queued requests must not resurrect retired recordings. Reject all other unknown IDs as usual.
+        return ids.filterNot { it.startsWith("adhan:") && it.removePrefix("adhan:") in com.example.quran.core.prayer.adhan.AdhanVoices.retired }
     }
 
     fun saveQueue(ids: List<String>) {

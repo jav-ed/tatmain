@@ -4,16 +4,18 @@ The work on prayer times and the adhan that is still to do, by part (owner, 2026
 
 ## Adhan voices
 
-- **Better recordings (owner, 2026-12-03: the Commons voices sound poor).** Islamweb: 117 found and measured, our letter sent through its form on 2026-12-03; waits for its answer and for the owner's numbers from the listening page ([to hear](../../Live_Working/Owner_Checks/to_Hear.md)). No Islamweb file goes into the app or onto our server before its yes ([adhan voices](Adhan/adhan_Voices.md#the-search-of-2026-12-03)).
+- **Better recordings.** The 117 Islamweb recordings await written permission for direct downloads and the owner’s [listening choices](../../Live_Working/Owner_Checks/to_Hear.md). See [correspondence](../../Live_Working/Emails/letters.md) for the submission status.
 - **More sources, then a wider search:** what TvQuran, MP3Quran, Assabile and the Haramain publish as adhan, each with its terms; each source gets a provider page with its fact block in Quran_Assets (`Project_Manag/Docs/Providers/`).
 - **Drop the poor Commons voices** once better ones are in; the owner's ear decides which.
-- **The six voices of AlAdhan:** the owner's ear ([to hear](../../Live_Working/Owner_Checks/to_Hear.md)); one download and playback on a phone (the emulator check is done).
+- **AlAdhan listening review.** Ahmad al-Nafees is the chosen default. See [remaining listening checks](../../Live_Working/Owner_Checks/to_Hear.md).
 - **Audio processing:** one workflow for the recitations and the adhan (owner, 2026-12-03), owned by Quran_Assets (`Project_Manag/Docs/Audio_Processing/linker_Audio_Processing.md`). The owner allows any processing that makes the sound high end (2026-12-03); parked until the owner starts it.
 
 ## Words and phrase times
 
+Deferred until after the early release by the owner on 2026-12-15. The early release focuses on listening and choosing voices.
+
 - **The seven phrases:** the owner reads them once, then each row is approved ([to decide](../../Live_Working/Owner_Checks/to_Decide.md), [words of the adhan](Adhan/Words/linker_Words.md)).
-- **The phrase times of ten voices:** the owner hears them ([to hear](../../Live_Working/Owner_Checks/to_Hear.md)); each voice heard right is approved with `phrase_file.py --approve`.
+- **The phrase times of seven voices:** the owner hears them ([to hear](../../Live_Working/Owner_Checks/to_Hear.md)); each voice heard right is approved with `phrase_file.py --approve`.
 - **The voices without times:** Malmö and aladhan-a2 (doubtful cuts) and Makkah 2013 (no clean pauses). Later: times marked by ear, or the voice shows the quiet list for good.
 - **Islamweb's voices:** timed with `phrase_times.py --islamweb` once chosen and allowed.
 
@@ -24,5 +26,5 @@ Built so far ([screens](screens.md), "The adhan"): the screen with the prayer an
 - **More backgrounds and effects for the settings page** ([screens](screens.md), "The adhan's settings page"). The owner wants the choice wide: four drawn places are built ([drawn places](screens.md#drawn-places)); more effects follow, each hosted by us where it is downloaded.
 - **The settings page with TalkBack on a phone.** The labels and the order read well on the emulator (the preview is one line, then Back, the grip and the tabs, each choice named), and the sound tab works there with the real voices; the emulator has no TalkBack, so hearing it once on a phone is left.
 - **The drawn places on a phone.** Built and public ([screens](screens.md#drawn-places)); one download from our server and a call on a phone are left.
-- **Opening the screen from the call.** The notice of a call opens the adhan screen (route `AdhanPage`), and a call that begins while the app is open shows it; the start text `adhan:<prayer>` is for pictures only so far.
+- **On-device call check.** Verify the scheduled call in the foreground, the notification tap with Tatmain in the background and Stop on a physical phone. See [playback](Adhan/adhan_Playback.md).
 - **Large text and a wide window.** The settings page holds at the largest text (the phrase called stands alone, the tabs and the sheet scroll). On its side, a sheet that was open in portrait stays open and covers the screen it shows (the home's picture page shares it): in a short, wide window the choices could stand beside the screen instead of over it (`ChoicesSheet`). The call screen itself in a wide window is still to be pictured.

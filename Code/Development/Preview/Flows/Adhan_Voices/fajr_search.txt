@@ -1,0 +1,20 @@
+# Searching for Fajr keeps the listening library separate from assigning a call.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1,adhan:malmo-2012
+tap: Adhan voices
+tap: Search voices
+type: Fajr
+see: Play Malmö Fajr
+see: Play Ahmad al-Nafees
+shot: search.png
+tap: Play Ahmad al-Nafees
+see: Standard adhan · No extra Fajr phrase
+see: Choose prayers
+missing: Use for Fajr
+callvoices: none
+shot: preview.png

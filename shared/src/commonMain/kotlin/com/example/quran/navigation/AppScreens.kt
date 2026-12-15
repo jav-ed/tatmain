@@ -76,6 +76,12 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
                 NavigationRequest.AllSurahs -> backStack.showAllSurahs()
                 is NavigationRequest.Notice -> {
                     val route = when (request.destination) {
+                        com.example.quran.core.notifications.NoticeDestination.ActiveAdhan -> {
+                            // A call can finish while the app loads. Do not open a stale Stop button.
+                            val prayer = wiring.value.platform.adhanPlayer?.state?.value?.activePrayer ?: return@collect
+                            if (backStack.lastOrNull() is AdhanPage && backStack.last() != AdhanPage(prayer.name)) backStack.removeLastOrNull()
+                            AdhanPage(prayer.name)
+                        }
                         com.example.quran.core.notifications.NoticeDestination.PrayerTimes -> PrayerTimesPage
                         com.example.quran.core.notifications.NoticeDestination.Calendar -> CalendarPage
                     }

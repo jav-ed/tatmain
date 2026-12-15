@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call.voices
 
+import com.example.quran.feature.prayer.call.CallPageWords
 import com.example.quran.core.download.model.joinedWithAnd
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.call.CallKind
@@ -7,13 +8,9 @@ import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.PrayerNames
 
-/*
- * What choosing a voice means, apart from any screen: for which prayers a voice can be used, what each prayer has now, and the one change that uses a voice for some prayers. A voice is
- * reviewed for the prayers of its recording (a Fajr voice is not for Dhuhr and the other way round), so there is no voice for all five and "all" always means all it fits.
- */
-
-/** The prayers this voice is reviewed for, in the order of the day. */
-internal fun AdhanVoice.fits(): List<Prayer> = CallSettings.CALLED.filter { supports(it) }
+// Bulk actions use only the reviewed prayers. The separate Fajr option always requires an explicit choice.
+internal fun AdhanVoice.reviewedPrayers(): List<Prayer> = CallSettings.CALLED.filter { supports(it) }
+internal fun AdhanVoice.fits(): List<Prayer> = CallSettings.CALLED.filter { canChooseFor(it) }
 
 /** The prayers that use this voice now. */
 internal fun CallSettings.usingVoice(voice: AdhanVoice): List<Prayer> = voice.fits().filter { kindOf(it) == CallKind.Adhan && voiceIds[it] == voice.id }
@@ -28,16 +25,17 @@ internal fun CallSettings.nowWords(prayer: Prayer, voices: List<AdhanVoice>): St
     }
 }
 
-/** The one change of this page: these prayers use this voice. A prayer the voice is not reviewed for is a hard error, never skipped. */
+/** The one change of this page: these prayers use this voice. An ineligible prayer is a hard error, never skipped. */
 internal fun CallSettings.useVoice(voice: AdhanVoice, prayers: Collection<Prayer>): CallSettings {
     require(prayers.isNotEmpty()) { "A voice is used for at least one prayer" }
-    prayers.forEach { require(voice.supports(it)) { "Adhan '${voice.id}' is not reviewed for $it" } }
+    prayers.forEach { require(voice.canChooseFor(it)) { "Adhan '${voice.id}' is not reviewed for $it" } }
     return prayers.fold(this) { settings, prayer -> settings.withVoice(prayer, voice.id) }
 }
 
 /** What the voice in hand is for, said once above its buttons: the prayers it fits, and that the prayer in front of the reader is not one of them. */
 internal fun fitWords(voice: AdhanVoice, context: Prayer?): String {
-    val fits = voice.fits()
+    if (voice.optionalForFajr(context)) return "Standard adhan · ${CallPageWords.FAJR_NOTE}"
+    val fits = voice.reviewedPrayers()
     val names = fits.map { PrayerNames.title(it) }.joinedWithAnd()
     return if (context != null && context !in fits) "For $names, not ${PrayerNames.title(context)}" else "For $names"
 }
@@ -55,15 +53,15 @@ internal sealed interface BarUse {
 }
 
 internal fun barUse(voice: AdhanVoice, context: Prayer?, settings: CallSettings): BarUse = when {
-    context == null || !voice.supports(context) -> BarUse.Ask
+    context == null || !voice.canChooseFor(context) -> BarUse.Ask
     context in settings.usingVoice(voice) -> BarUse.InUse(context)
     else -> BarUse.Offer(context)
 }
 
-/** The prayers that are ticked when the step opens: the one in front of the reader if the voice fits it, otherwise, with none in front, every prayer it fits. */
+/** Opening the library never opts anyone into multiple calls. Only preselect an explicit prayer. */
 internal fun startingTicks(voice: AdhanVoice, context: Prayer?): Set<Prayer> = when {
-    context == null -> voice.fits().toSet()
-    voice.supports(context) -> setOf(context)
+    context == null -> emptySet()
+    voice.canChooseFor(context) -> setOf(context)
     else -> emptySet()
 }
 

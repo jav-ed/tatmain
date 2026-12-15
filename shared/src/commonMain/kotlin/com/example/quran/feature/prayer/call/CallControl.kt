@@ -26,7 +26,8 @@ class CallControl(val settings: CallSettings, val change: ((CallSettings) -> Cal
 @Composable
 fun KeepCallsSet(prayer: PrayerSettings, calls: CallSettings, scheduler: CallScheduler, clock: ZonedClock, availableVoices: Set<String> = emptySet()) {
     val permissions by scheduler.permissions.collectAsState()
-    LaunchedEffect(prayer, calls, permissions, clock, availableVoices) {
+    // Library preferences and future defaults do not change any scheduled call.
+    LaunchedEffect(prayer, calls.kinds, calls.voiceIds, calls.reminderMinutes, calls.volume, permissions, clock, availableVoices) {
         if (calls.voiceIds.isNotEmpty()) {
             val catalogue = com.example.quran.core.prayer.adhan.AdhanVoices
             catalogue.requireChoices(calls, catalogue.load())

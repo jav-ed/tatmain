@@ -199,10 +199,22 @@ fun main(args: Array<String>) {
                     val installed = File(support.root, pack.files.single().path)
                     check(installed.isFile && installed.delete()) { "Cannot remove the isolated installed adhan file: $installed" }
                 }
-                step.name == "adhanplay" -> {
-                    // A voice sounds in the silent adhan player, as while a call plays, for a picture of the adhan screen (route adhan:<prayer>).
-                    val audio = checkNotNull(platform.adhanPlayer as? com.example.quran.core.prayer.adhan.FixedAdhanPlayer) { "adhanplay needs captured audio (a call: line); it never operates a native player" }
-                    audio.preview(runBlocking { com.example.quran.core.prayer.adhan.AdhanVoices.byId(step.value).id })
+                step.name == "adhanplay" || step.name == "adhancall" -> {
+                    // Silent capture. Unlike a preview, a scheduled call has an explicit, eligible prayer.
+                    val audio = checkNotNull(platform.adhanPlayer as? com.example.quran.core.prayer.adhan.FixedAdhanPlayer) {
+                        "An adhan capture needs a simulated call scheduler"
+                    }
+                    val request = step.value.split('|').map { it.trim() }
+                    val voice = runBlocking { com.example.quran.core.prayer.adhan.AdhanVoices.byId(request.first()) }
+                    val route = setup.route?.takeIf { it.startsWith("adhan:") && it != "adhan:look" }
+                    val prayerName = if (step.name == "adhancall") request.getOrNull(1) ?: error("Use adhancall: voice | PRAYER") else route?.substringAfter(':')?.uppercase()
+                    if (prayerName == null) audio.preview(voice.id) else {
+                        val prayer = com.example.quran.core.prayer.model.Prayer.valueOf(prayerName)
+                        require(voice.canChooseFor(prayer)) { "${voice.id} is not a recording for $prayer" }
+                        audio.state.value = com.example.quran.core.prayer.adhan.AdhanPlayback.Playing(voice.id, prayer)
+                        audio.progress.value = com.example.quran.core.prayer.adhan.AdhanProgress(0, voice.lengthMs)
+                        noticeNavigation.open(com.example.quran.core.notifications.NoticeDestination.ActiveAdhan)
+                    }
                 }
                 step.name == "adhanat" -> {
                     // Holds the preview that plays at this second of its length, for a picture of the player.

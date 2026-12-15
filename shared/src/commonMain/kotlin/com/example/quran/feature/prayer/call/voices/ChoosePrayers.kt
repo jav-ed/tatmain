@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call.voices
 
+import com.example.quran.feature.prayer.call.CallPageWords
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -29,11 +30,7 @@ import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.PrayerNames
 
-/**
- * The second step of choosing, on its own so listening and choosing stay apart: for which prayers a voice is used. Only the prayers the voice is reviewed for are listed, each with what it has now, so
- * nothing is replaced without being seen; a prayer that already uses the voice says so and stays as it is. Its square marks are the marks of a choice among many. What is ticked when the step opens
- * is the prayer in front of the reader, or every prayer the voice fits when the reader came without one, and "all" always means all it fits: no recording is reviewed for all five prayers.
- */
+/** Show each current choice before replacing it. The group shortcut never ticks or clears an optional Fajr. */
 @Composable
 internal fun ColumnScope.ChoosePrayersStep(
     settings: CallSettings,
@@ -53,7 +50,9 @@ internal fun ColumnScope.ChoosePrayersStep(
     var ticks by rememberSaveable(voice.id, context) { mutableStateOf(startingTicks(voice, context).filter { it in pickable }.joinToString(",") { it.name }) }
     val ticked = ticks.split(',').filter(String::isNotEmpty).map(Prayer::valueOf)
     fun toggle(prayer: Prayer) { ticks = pickable.filter { (it in ticked) != (it == prayer) }.joinToString(",") { it.name } }
-    val allTicked = pickable.isNotEmpty() && pickable.all { it in ticked }
+    val group = voice.reviewedPrayers()
+    val remaining = group - usedNow.toSet()
+    val allTicked = remaining.isNotEmpty() && remaining.all { it in ticked }
     // The voice is the title and the question is under it: "Use Adam-synagda for" in the title left "for" alone on a second line.
     Row(verticalAlignment = Alignment.CenterVertically) {
         IconSymbolButton(LucideIcons.ArrowLeft, "Back to the voices", onBack)
@@ -62,17 +61,22 @@ internal fun ColumnScope.ChoosePrayersStep(
     }
     QuranText("Use it for which prayers?", typography.caption, color = colors.textSecondary)
     Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-        if (fits.size >= 2) {
+        if (group.size >= 2) {
             PickRow(
-                "All ${fits.size} prayers it fits", fits.map { PrayerNames.title(it) }.joinedWithAnd(), picked = allTicked,
-                onToggle = if (pickable.isEmpty()) null else { { ticks = if (allTicked) "" else pickable.joinToString(",") { it.name } } },
+                if (group.size < fits.size) "All except Fajr" else "All ${group.size} prayers it fits",
+                group.map { PrayerNames.title(it) }.joinedWithAnd(), picked = allTicked,
+                onToggle = if (remaining.isEmpty()) null else ({
+                    ticks = pickable.filter { if (it in remaining) !allTicked else it in ticked }.joinToString(",") { it.name }
+                }),
             )
             HairlineDivider()
         }
         fits.forEachIndexed { index, prayer ->
             val uses = prayer in usedNow
+            val current = if (uses) "Uses ${voice.name} now" else "Now: ${settings.nowWords(prayer, voices)}"
             PickRow(
-                PrayerNames.title(prayer), if (uses) "Uses ${voice.name} now" else "Now: ${settings.nowWords(prayer, voices)}", picked = uses || prayer in ticked,
+                PrayerNames.title(prayer), if (voice.optionalForFajr(prayer)) "${CallPageWords.FAJR_NOTE}\n$current" else current,
+                picked = uses || prayer in ticked,
                 onToggle = if (uses) null else { { toggle(prayer) } },
             )
             // The foot of the step has a hairline of its own, so the last row needs none.
@@ -82,5 +86,5 @@ internal fun ColumnScope.ChoosePrayersStep(
         if (without.isNotEmpty()) QuranText("${voice.name} is not for ${without.map { PrayerNames.title(it) }.joinedWithAnd()}.", typography.caption, color = colors.textSecondary, modifier = Modifier.padding(top = Spacing.m))
     }
     val (chosen, detail) = chosenWords(ticked, settings, voices)
-    PickBar(chosen, detail, "Use", enabled = ticked.isNotEmpty(), onGet = { onUse(ticked) }, sidePadding = 0.dp)
+    PickBar(chosen, detail, if (ticked.size > 1) "Use for ${ticked.size}" else "Use", enabled = ticked.isNotEmpty(), onGet = { onUse(ticked) }, sidePadding = 0.dp)
 }
