@@ -2,6 +2,7 @@ package com.example.quran.feature.home
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -28,6 +29,7 @@ import com.example.quran.core.home.HomeSettings
 import com.example.quran.core.time.JavaZonedClock
 import com.example.quran.navigation.parseStartRoute
 import com.example.quran.feature.home.slides.arrowTag
+import com.example.quran.feature.settings.about.news.EARLY_RELEASE
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -56,12 +58,12 @@ class HomeFlowTest : FlowTest() {
     }
 
     @Test
-    fun theCornerButtonLeadsToAllFeaturesAndTheHomePillBringsTheReaderBack() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
+    fun theDropLeadsToAllFeaturesAndTheHomeButtonBringsTheReaderBack() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
         onNodeWithContentDescription("All features").performClick()
         assertShown("All surahs")
-        assertShown("Home")
+        assertDescribed("Home")
 
-        onNodeWithText("Home").performClick()
+        onNodeWithContentDescription("Home").performClick()
 
         assertDescribed("All features")
         assertMissing("All surahs")
@@ -88,6 +90,24 @@ class HomeFlowTest : FlowTest() {
         assertShown("Saved ayat")
     }
 
+    @Test
+    fun closingTheReleaseNoteKeepsTheHomeMenuAtTheSameRow() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
+        onRoot().performTouchInput { swipeDown() }
+        assertShown("Feedback")
+        if (EARLY_RELEASE) {
+            onNodeWithText("About this release").performScrollTo().performClick()
+            assertShown("Close")
+            onNodeWithText("Close").performClick()
+            assertShown("About this release")
+            onNodeWithText("About this release").assertIsDisplayed()
+            onNodeWithContentDescription("Home").assertIsDisplayed()
+            onNodeWithContentDescription("Settings").assertIsDisplayed()
+            assertNotDescribed("Open in full screen")
+        } else {
+            assertMissing("About this release")
+        }
+    }
+
     // The reverse swipe must leave Home ready for the next direction, including after scrolling the menu.
     @Test
     fun theOppositeSwipeTakesAPageBackHomeInAllFourDirections() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
@@ -96,7 +116,7 @@ class HomeFlowTest : FlowTest() {
             assertShown(way.marker)
             // The menu scrolls up before any excess motion can take it Home.
             if (way.marker == "All features") {
-                onNodeWithText("Feedback").performScrollTo()
+                onNodeWithText(if (EARLY_RELEASE) "About this release" else "Feedback").performScrollTo()
             }
             onRoot().performTouchInput { way.back(this) }
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText(way.marker).isEmpty() }
@@ -124,7 +144,7 @@ class HomeFlowTest : FlowTest() {
             onRoot().performTouchInput { view.out(this) }
             assertShown(view.marker)
             assertNotDescribed("Open in full screen")
-            if (view.marker == "All features") onNodeWithText("Home").performClick() else onNodeWithContentDescription("Back").performClick()
+            if (view.marker == "All features") onNodeWithContentDescription("Home").performClick() else onNodeWithContentDescription("Back").performClick()
             assertDescribed("All features")
             assertMissing(view.marker)
         }
@@ -237,7 +257,7 @@ class HomeFlowTest : FlowTest() {
         runApp(storeWith(kept), ready = "All features", startRoutes = null) {
             onNodeWithTag(arrowTag(FingerDirection.Down), useUnmergedTree = true).performClick()
             assertShown("All features")
-            assertShown("Home")
+            assertDescribed("Home")
         }
     }
 

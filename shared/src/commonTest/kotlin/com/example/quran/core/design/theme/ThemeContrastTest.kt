@@ -54,6 +54,18 @@ class ThemeContrastTest {
         }
     }
 
+    @Test
+    fun readingPanelKeepsBothNamesAndLabelsReadable() {
+        for (theme in AppTheme.entries) {
+            val c = theme.colors
+            for (paper in listOf(c.tintedPaper, c.surface)) {
+                assertAtLeast(theme, "surah names on reading paper", contrast(c.text, paper), 7.0)
+                assertAtLeast(theme, "reading action on reading paper", contrast(c.ornamentText, paper), 4.5)
+                assertAtLeast(theme, "saved position on reading paper", contrast(over(c.textSecondary, paper), paper), 4.5)
+            }
+        }
+    }
+
     // The ornament gold is 3.35 on the paper of Light: enough for a line, not for the letters of a 14 sp label, which is why text takes its own gold. The highlighted ayah is the hardest
     // surface a gold caption can sit on (the line name under an ayah, the Hijri number of today in the calendar).
     @Test

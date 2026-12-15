@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,9 +20,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.rows.parts.RowChevron
+import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
@@ -30,40 +30,38 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 
-/**
- * One line of the main menu: the icon of the feature, its name in the voice face, under it the quiet line of what it has to say, and at the end the figure (or, for
- * something that fills up over the day, a small ring). There is no chevron: the whole line is the way in, and the end of the line is kept for the figure.
- * A screen reader hears the line as one button, name first. The quiet line is kept to one line, except at the larger text sizes, where it may take three ("Maghrib in..." was cut).
- */
+/** Keep the time with its label when larger text needs the full width of the row. */
 @Composable
 internal fun MenuLineRow(line: MenuLine, modifier: Modifier = Modifier) {
     val colors = QuranTheme.colors
-    val typography = QuranTheme.typography
+    val type = QuranTheme.typography
     val glance = line.glance
+    val inlineFigure = if (isLargeText()) null else glance.figure
+    val figureInk = if (line.live) colors.accent else colors.textSecondary
     Row(
-        modifier
-            .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = line.onOpen)
-            .semantics(mergeDescendants = true) {}
-            .heightIn(min = LINE_HEIGHT)
-            .padding(vertical = Spacing.m),
+        modifier.fillMaxWidth().clickable(role = Role.Button, onClick = line.onOpen)
+            .heightIn(min = Spacing.touchTarget)
+            .padding(start = Spacing.pageSide - Spacing.s, end = Spacing.pageSide)
+            .padding(vertical = Spacing.s + Spacing.xxs),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        when (val mark = line.mark) {
-            is MenuMark.Icon -> LucideIcon(mark.vector, colors.accent, size = IconSize.large)
-            // The portrait is wider than the column of the icons. It is centred on the column and hangs over its sides, so the names of all lines still start at the same place.
-            is MenuMark.Picture -> Box(Modifier.size(IconSize.large), contentAlignment = Alignment.Center) { PictureMark(mark.resource, Modifier.wrapContentSize(unbounded = true)) }
+        // Reserve the portrait’s actual width. Every label starts at the same place in both directions.
+        Box(Modifier.width(PORTRAIT_SIDE), contentAlignment = Alignment.Center) {
+            when (val mark = line.mark) {
+                is MenuMark.Icon -> LucideIcon(mark.vector, colors.accent, size = IconSize.action)
+                is MenuMark.Picture -> PictureMark(mark.resource)
+            }
         }
         Column(Modifier.weight(1f)) {
-            QuranText(line.name, typography.entry)
-            glance.caption?.let { QuranText(it, typography.caption, color = colors.textSecondary, maxLines = if (isLargeText()) LARGE_TEXT_CAPTION_LINES else 1, overflow = TextOverflow.Ellipsis) }
+            QuranText(line.name, type.compactEntry)
+            glance.caption?.let { NoWidowText(it, type.caption, color = colors.textSecondary) }
+            if (inlineFigure == null) glance.figure?.let { QuranText(it, type.figure, color = figureInk) }
         }
-        val progress = glance.progress
-        val figure = glance.figure
         when {
-            progress != null -> ProgressRing(progress, track = colors.divider, filled = colors.ornament)
-            figure != null -> QuranText(figure, typography.figure, color = if (line.live) colors.accent else colors.text)
+            glance.progress != null -> ProgressRing(glance.progress, track = colors.divider, filled = colors.ornament)
+            inlineFigure != null -> QuranText(inlineFigure, type.figure, color = figureInk)
+            else -> RowChevron()
         }
     }
 }
@@ -82,12 +80,7 @@ private fun ProgressRing(progress: Float, track: Color, filled: Color) {
     }
 }
 
-// The width every icon of the menu takes, so the names of the lines stand on one line.
-
-// High enough for a comfortable touch and for a line with a caption and a line without one to sit in the same rhythm.
-private val LINE_HEIGHT = 68.dp
 private val RING_SIZE = 26.dp
 private val RING_STROKE = 3.dp
-private const val LARGE_TEXT_CAPTION_LINES = 3
 private const val FULL_TURN = 360f
 private const val QUARTER_TURN = 90f

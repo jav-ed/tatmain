@@ -47,8 +47,9 @@ class ContinueReadingFlowTest : FlowTest() {
             onNodeWithContentDescription("Back").performClick()
             backToMainMenu()
 
-            assertShown("Continue reading · ayah 34 of 286")
-            onNodeWithText("Continue reading · ayah 34 of 286").performClick()
+            assertShown("Continue reading")
+            assertShown("Ayah 34 of 286")
+            onNodeWithText("Continue reading").performClick()
             assertShown("2. Al-Baqara")
         }
     }

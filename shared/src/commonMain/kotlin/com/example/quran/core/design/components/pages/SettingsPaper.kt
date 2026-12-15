@@ -21,9 +21,16 @@ import kotlin.math.sin
 /** Two cropped rosettes at the paper's edge. The spaces between the leaves form a second, finer flower. */
 @Composable
 internal fun SettingsPaper(modifier: Modifier = Modifier) {
+    RosettePaper(modifier)
+}
+
+/** A reading panel needs one large rosette near the outer edge, leaving its leading text clear. */
+@Composable
+internal fun RosettePaper(modifier: Modifier = Modifier, single: Boolean = false) {
     val ink = QuranTheme.colors.ornament
     Spacer(modifier.fillMaxSize().drawWithCache {
-        val radius = minOf(size.width * .39f, size.height * .32f, 182.dp.toPx())
+        val radius = if (single) minOf(size.width * .52f, size.height * .90f)
+        else minOf(size.width * .39f, size.height * .32f, 182.dp.toPx())
         val pen = Stroke(.78.dp.toPx())
         val hair = Stroke(.48.dp.toPx())
         val petals = Path()
@@ -61,9 +68,9 @@ internal fun SettingsPaper(modifier: Modifier = Modifier) {
         )
         val rtl = layoutDirection == LayoutDirection.Rtl
         onDrawBehind {
-            repeat(2) { i ->
+            repeat(if (single) 1 else 2) { i ->
                 val x = if ((i == 0) != rtl) size.width + radius * .07f else -radius * .07f
-                val y = if (i == 0) .16f * size.height else .88f * size.height
+                val y = size.height * (if (single) .39f else if (i == 0) .16f else .88f)
                 withTransform({
                     translate(x, y)
                     rotate(if (i == 0) 7.5f else -7.5f, Offset.Zero)

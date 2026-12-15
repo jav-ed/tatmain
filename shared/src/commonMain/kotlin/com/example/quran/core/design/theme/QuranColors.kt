@@ -2,6 +2,7 @@ package com.example.quran.core.design.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
 
 /**
  * Every color the app uses, by role. Screens ask for a role (text, accent, divider), never for a hex value,
@@ -63,6 +64,9 @@ data class QuranColors(
     val lensQuiet: Color,
     val lensGold: Color,
 ) {
+    /** Strongest end of a tinted paper gradient. Light papers need less ink under small gold labels. */
+    val tintedPaper = lerp(surface, accent, if (isDark) .115f else .065f)
+
     /** Quiet labels over the highlight need extra contrast on some palettes, including Sand. */
     val onHighlightSecondary = text.copy(alpha = maxOf(
         quietOpacity(text, highlight.compositeOver(background), textSecondary.alpha),

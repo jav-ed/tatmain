@@ -30,7 +30,7 @@ The large illustration reuses the cover, its gilding, the inside ornament, the b
 `QuranMark` in `core/design/marks/quran/QuranMark.kt`, 32 dp tall (`QURAN_MARK_HEIGHT`, the owner's pick, 2026-11-02), about 22 dp wide.
 
 - **The real cover, not a drawing of ours.** The cloth, the fine gilt lines and the small gold shapes of the book's cover.
-- **A picture whose colours come from the theme.** The cloth is the theme's deep colour (`heroDeep`), the gold is the gold that reads on it (`heroOrnament`), the edge line is the cloth turned dark. It is never tinted by the place it stands in, like the praying figure, and it is not mirrored.
+- **A picture whose colours come from the theme.** The cloth is the theme's deep colour (`heroDeep`), the gold is the gold that reads on it (`heroOrnament`), the edge line is the cloth turned dark. Keep the colours of the cover and its orientation wherever it stands.
 - **Why 32 dp.** The first mark here was a single-colour outline of a closed book with the medallion, in the style of the Lucide icons, and it did not read as a Quran at all: the frame, the border and the cloth are what make the cover recognisable. A solid cover with the ornament cut out was better, and the full cover is best. At 24 dp the fine lines blur into gold texture, at 32 dp the frame, the chain border and the medallion are still seen.
 - **Never mirrored.** The cover is the same from either side, and a right-to-left layout leaves the picture as it is.
 - **Where it stands today:** the "All surahs" line of the main menu (in a 24 dp column, so the words stay where they were), the same line on the player's page of places, the button in the top corner of the player sheet that opens All surahs (owner, 2026-12-04: the mark is the sign of All surahs, a list icon stood there before; the button's name says it to a screen reader), and the credits kind "Quran text". A row takes it in a slot (`MenuRow(mark = { QuranMark() })`) where an icon would stand. The Downloads hub has no row for the Arabic (Quran), because the app installs it itself, so its icon function stops with a clear message if one is asked for it.
@@ -60,7 +60,7 @@ In [the book folder](../../../shared/src/commonMain/kotlin/com/example/quran/cor
 
 ## Rules
 
-- "Icons are Lucide only" has two exceptions: the praying figure and this mark ([DESIGN.md](../../../DESIGN.md)). The owner gave the go on 2026-11-02.
+- See [Design](../../../DESIGN.md) for the difference between Tatmain’s marks and interface icons.
 - The lines in the book stand for words. No drawn imitation of Arabic letters, ever ([Quran text boundary](../Decisions/quran_Text_Boundary.md)).
 - The mark stands beside the name of the Quran section, the reading pack, a translation and the player. It does not stand on a destructive control (remove, delete, clear), as a bullet, a pattern or a badge, in a spinner, or smaller than a sign can be seen (32 dp beside a name, the height of the line inside a sentence). The book opens calmly once on the full-page wait for Arabic (Quran).
 - The mark never stands alone: the word is beside it, or it is in the accessible name ("Quran"), as the `mobile-app-quality` skill asks of every icon. The picture itself says nothing to a screen reader.

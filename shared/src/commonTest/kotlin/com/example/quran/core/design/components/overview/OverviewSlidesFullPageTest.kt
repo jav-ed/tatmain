@@ -3,6 +3,9 @@ package com.example.quran.core.design.components.overview
 import androidx.compose.animation.core.snap
 import androidx.compose.runtime.MonotonicFrameClock
 import androidx.compose.runtime.saveable.SaverScope
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.unit.Velocity
 import com.example.quran.core.design.gestures.FingerDirection
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
@@ -32,6 +35,30 @@ class OverviewSlidesFullPageTest {
         FingerDirection.Left to (-1f to 0f),
         FingerDirection.Down to (0f to 1f),
     )
+
+    @Test
+    fun aScrollThatReachesTheEndCannotAlsoDismissThePage() = runTest {
+        val state = OverviewSlides(pageOf) { true }
+        for (direction in listOf(FingerDirection.Down, FingerDirection.Up)) {
+            val fromBottom = direction == FingerDirection.Up
+            val sign = if (fromBottom) 1f else -1f
+            val pull = OverviewPull(state, fromBottom, snap())
+            state.restore(OpenSlide(direction, Shown.Menu, fullSize = true))
+            state.reportExtent(height)
+            state.reportReach(0f)
+            val drag = Offset(0f, sign * height / 2)
+            val fast = Velocity(0f, sign * 3000f)
+            val input = NestedScrollSource.UserInput
+            assertEquals(Offset.Zero, pull.onPostScroll(Offset(0f, 20f * sign), drag, input))
+            assertEquals(Offset.Zero, pull.onPostScroll(Offset.Zero, drag, input))
+            assertEquals(Velocity.Zero, pull.onPreFling(fast))
+            assertEquals(1f, state.progress)
+            // The very next drag starts at the boundary. Reverse dismissal still works.
+            assertEquals(drag, pull.onPostScroll(Offset.Zero, drag, input))
+            withContext(immediateFrames) { pull.onPreFling(fast) }
+            assertNull(state.slide)
+        }
+    }
 
     @Test
     fun directSlidesFollowTheScreenInEachDirectionWithoutASecondLayer() = runTest {

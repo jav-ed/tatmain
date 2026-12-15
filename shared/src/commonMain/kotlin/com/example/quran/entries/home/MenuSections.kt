@@ -17,6 +17,8 @@ import com.example.quran.feature.menu.MenuSection
 import com.example.quran.feature.personal.goals.goalGlance
 import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.prayerGlance
+import com.example.quran.feature.settings.about.news.APP_NEWS_TITLE
+import com.example.quran.navigation.AppNews
 import com.example.quran.navigation.CalendarPage
 import com.example.quran.navigation.CollectionsPage
 import com.example.quran.navigation.DuaPage
@@ -28,13 +30,7 @@ import com.example.quran.navigation.SavedAyahs
 import com.example.quran.resources.Res
 import com.example.quran.resources.prayer_figure
 
-/**
- * The features of the app as lines of the page of all features: which lines there are, in which section and order, and what each says now. The page and the view that brings the same
- * features over the home are both made from this, and the features do not know each other, so this is the one place where a feature is put on the menu: **a new feature is one more
- * [MenuLine] here**, in the section it belongs to, with a glance of its own when it has something to say. Settings and housekeeping (downloads, back up) are not features and are never
- * lines: they live behind the gear (Project_Manag/Docs/Design/Navigation/linker_Navigation.md). [open] puts a page on top. [duas] are the checked duas of this build, or null for a build
- * with none: the section has a line only when it has something to open.
- */
+/** Own the order and routes here. Both ways into All features share this list and one clock. */
 @Composable
 internal fun menuSections(
     state: AppState.Ready,
@@ -45,6 +41,7 @@ internal fun menuSections(
     today: () -> Long,
     open: (Route) -> Unit,
     duas: DuaCatalog?,
+    onOpenRelease: (() -> Unit)?,
 ): List<MenuSection> {
     // The lines that tell the time follow the minute, the others follow what the reader keeps.
     val now by rememberNowSeconds(calendar.clock)
@@ -56,7 +53,10 @@ internal fun menuSections(
             listOf(
                 MenuLine(MenuMark.Picture(Res.drawable.prayer_figure), "Prayer times", prayerNow, live = true) { open(PrayerTimesPage) },
                 MenuLine(LucideIcons.CalendarDays, "Calendar", calendarNow) { open(CalendarPage) },
-            ) + listOfNotNull(duas?.let { MenuLine(LucideIcons.HandHeart, "Duas", Glance(caption = "Each with the places it comes from", figure = it.duas.size.toString())) { open(DuaPage) } }),
+            ) + listOfNotNull(duas?.let {
+                val count = it.duas.size
+                MenuLine(LucideIcons.HandHeart, "Duas", Glance(caption = if (count == 1) "1 dua" else "$count duas")) { open(DuaPage) }
+            }),
         ),
         MenuSection(
             "Yours",
@@ -69,9 +69,12 @@ internal fun menuSections(
         ),
         MenuSection(
             "About the app",
-            listOf(MenuLine(LucideIcons.MessageCircle, com.example.quran.feature.settings.about.news.APP_NEWS_TITLE, Glance(caption = "Report a bug or suggest an improvement")) {
-                open(com.example.quran.navigation.AppNews)
-            }),
+            buildList {
+                add(MenuLine(LucideIcons.MessageCircle, APP_NEWS_TITLE, Glance(caption = "Report a bug or suggest an improvement")) { open(AppNews) })
+                if (onOpenRelease != null) {
+                    add(MenuLine(LucideIcons.ScrollText, "About this release", Glance(caption = "A note from the Tatmain team"), onOpen = onOpenRelease))
+                }
+            },
         ),
     )
 }

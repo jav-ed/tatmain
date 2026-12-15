@@ -30,7 +30,7 @@ def skin_material():
     return m
 
 
-def cotton(name, moon=False):
+def cotton(name, moon=None):
     """White cotton: matte with a soft sheen. With `moon` the green crescent is painted on by the rest position stored in the mesh."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -43,7 +43,7 @@ def cotton(name, moon=False):
     b.inputs["Subsurface Radius"].default_value = (0.4, 0.35, 0.3)
     b.inputs["Subsurface Scale"].default_value = 0.01
     b.inputs["Base Color"].default_value = WHITE
-    if not moon:
+    if moon is None:
         return m
     n = nt.nodes
     rest = _node(n, "ShaderNodeAttribute", attribute_name="rest", attribute_type="GEOMETRY")
@@ -79,9 +79,9 @@ def cotton(name, moon=False):
         nt.links.new(mul.outputs[0], add.inputs[0])
         return add.outputs[0]
 
-    cy, cz = MOON["centre"]
-    inside_outer = edge(dist(cy, cz), MOON["outer"], True)
-    outside_cut = edge(dist(cy + MOON["shift"][0], cz + MOON["shift"][1]), MOON["cut"], False)
+    cy, cz = moon["centre"]
+    inside_outer = edge(dist(cy, cz), moon["outer"], True)
+    outside_cut = edge(dist(cy + moon["shift"][0], cz + moon["shift"][1]), moon["cut"], False)
     front = _node(n, "ShaderNodeMath", operation="GREATER_THAN")
     front.inputs[1].default_value = 0.05
     nt.links.new(sep.outputs["X"], front.inputs[0])

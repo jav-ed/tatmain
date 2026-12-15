@@ -30,7 +30,7 @@ The app is one shared Compose Multiplatform interface (Android first, iOS when a
 
 - [Polish](../../Design/Polish/linker_Polish.md) and [Animations](../../Design/Polish/Animations/linker_Animations.md): responsive feedback, expressive motion suited to the activity, the inventory and the verification plan. Overrides a functional-only reading of motion: pleasure and personality are valid purposes alongside explanation and progress. Reduced motion, attention and performance remain requirements. Overrides the skill's line that live scenes pause in battery saver: ours keep moving there, and only the system setting that removes animations or the reader's own Still choice stills a picture (owner, 2026-11-04).
 - [UI helpers](../ui_Helpers.md): our own converter for Lucide icons, our own marks for what no set has, Compose's own animation instead of a Lottie player or a web view. Overrides the skill's open choice of an animated icon set.
-- [Prayer figure](../../Prayer_Figure/linker_Prayer_Figure.md): the faceless praying figure, the one picture beside Lucide icons, and the parked animation with what was tried. Adds to the skill's drawn-art page.
+- [Prayer figure](../../Prayer_Figure/linker_Prayer_Figure.md) covers the Blender portrait, its intended scale and the separate full-body animation study.
 
 ## Language
 

@@ -8,11 +8,18 @@ The app grew from a reader into a reader, a recitation player, a prayer times pa
 
 | Kind | What it is | How it looks |
 | --- | --- | --- |
-| **The main menu** (All features) | The Quran on top as one block: a "Continue reading" card and, joined to it, the row "All surahs". Under it every feature as one line, in sections: **Today** (Prayer times, Calendar), **Yours** (Saved ayat, Notes, Collections, Reading goal). | Like the contents page of a book: the app's name in the serif, the date, a gear for Settings. Each line has an icon, the feature's name in the serif, a quiet line under it when it has something to say, and its figure at the right (the next prayer's time, the day of the month, a count). A hairline between lines, a small gold label over a section. Nothing is boxed but the Quran's block. A Home pill stands where a back arrow would, because every way back ends at the home. |
+| **The main menu** (All features) | A place to continue reading the Quran and find any feature. | Home and Settings stay in reach above the scroll. One reading panel comes first, followed by Today, Yours and About the app. |
 | **A feature page** | The page of one feature: the Quran (the list, the search, the kinds of browsing), the prayer times, the calendar, the notes and so on. Each is its own world and looks like itself. | A back arrow and the title in the serif on top, one action at the right when the page has one. |
 | **Settings** | Every choice in groups (Reading, Look, Listening, Comfort), On this phone (Downloads, Back up and restore) and About (credits, the text check, privacy). | Opened by the gear only, never a line of the menu: choices and housekeeping are a different thing from features. |
 
-**Hierarchy and breathing room** (owner, 2026-10-12: "clean, tidy, and not pressed into each other"): the menu built here uses a clear focal point, content on the paper, hairlines and room between sections. The tile alternatives and their verdicts are in [Findings and options](findings_And_Options.md). **Scope clarified 2026-10-24:** these are the navigation choices of this pass; the current [design direction](../../../../DESIGN.md) gives each activity its own energy and room for expression.
+**All features, 2026-12-15.** The [Home gestures](../Home/home_Swipe_Views.md) and drop button share one `MainMenuEntry`. Keep the routes, availability and order in `entries/home/MenuSections.kt`. A new row belongs there. Keeping the list in one column gives long labels and larger type room to wrap. A grid gave all destinations equal weight, and a separate title and date occupied the space readers wanted for their own shortcuts.
+
+- `feature/menu/MainMenuScreen.kt` keeps the Home button, title and Settings in a fixed row. Feature pages still have Back. About this release follows Feedback in builds that offer the note.
+- `ReadingBlock` is the only tinted panel. Start or resume reading above the progress line, or browse all surahs below. Keep the two actions independent. Use both names from the existing metadata. Large text moves them onto separate lines.
+- Use the [prayer portrait](../../Prayer_Figure/linker_Prayer_Figure.md) beside Prayer times. Give every symbol the same column so that the labels align. The time and name of the next prayer use the existing schedule. Calendar shows each day beside its month, following the reader’s calendar order. Counts of saved items appear only when present. Duas appears only with a catalog.
+- Keep the theme’s shared press feedback and the original gesture or drop transition. The paper ornament is static and mirrors with the panel. This avoids starting another animation on each return.
+
+Earlier options are in [Findings and options](findings_And_Options.md).
 
 **How it grows:** a new feature is one more line in the section it belongs to, and a new section when it belongs to none (duas and search will inshallah open "Explore"). A line gets a figure at the right only when the feature has one to say. Nothing is added to the top block: it is the Quran's. Housekeeping never becomes a line: it goes to Settings.
 

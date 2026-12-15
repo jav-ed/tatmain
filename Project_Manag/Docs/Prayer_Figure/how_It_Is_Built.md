@@ -2,12 +2,25 @@
 
 Blender 5.2.1 LTS without a window, our own Python in `Code/Development/Models/Prayer_Figure/` (every file is under 300 lines). The general Blender way of working is in the `blender` skill; what is here is only what belongs to this figure.
 
-## Make the picture again
+## Make the portrait
+
+From the repository root, choose a fresh directory under Scratch. This CPU render writes the editable scene and a transparent still. The camera check uses the evaluated meshes to catch a hand or sleeve near the edge. Only the kameez may continue below the frame.
+
+```bash
+blender -t 4 --background --factory-startup --python-exit-code 1 --python Code/Development/Models/Prayer_Figure/portrait.py -- Scratch/Design/Figure/Takbeer
+cwebp -quiet -q 94 -m 6 -resize 180 175 Scratch/Design/Figure/Takbeer/portrait.png -o shared/src/commonMain/composeResources/drawable/prayer_figure.webp
+```
+
+Keep the complete camera frame when exporting. The transparent margin separates the hands and cap from the frame. Check the packaged WebP on the menu at phone size in both light and dark themes. Only this small still goes into the app.
+
+The portrait uses the existing takbeer pose with an adjusted elbow direction. The forearm and cuff profiles follow the posed bone axes. The crescent uses the same cotton shader with the badge positioned on the finished chest. Open the saved file to adjust the composition, then carry any lasting change into the script.
+
+## Make the full-body picture again
 
 ```bash
 # the cloth settles over the takbeer (about a minute), then Cycles draws the views (about a minute each at this size)
 blender -b --factory-startup --python-exit-code 1 -P Code/Development/Models/Prayer_Figure/still.py -- OUT_DIR NAME samples=96 size=1152x1536 views=front,three
-# the picture for the app: a bust, cut and shrunk, as WebP (and a preview on paper colour)
+# Optional crop of the simulated full-body study, with a preview on paper colour
 python3 Code/Development/Models/Prayer_Figure/finish.py OUT_DIR/NAME_front.png OUT_DIR/prayer_figure --bust --height 192
 ```
 

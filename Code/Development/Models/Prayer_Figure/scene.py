@@ -73,7 +73,7 @@ def dress_up(fig, even=False, smooth=True):
     cotton = look.cotton("Cotton")
     fig.cap.data.materials.append(cotton)
     fig.shalwar.data.materials.append(cotton)
-    fig.kameez.data.materials.append(look.cotton("Kameez", moon=True))
+    fig.kameez.data.materials.append(look.cotton("Kameez", moon=look.MOON))
     for g in (fig.kameez, fig.shalwar):
         look.finish_cloth(g, even, smooth)
 

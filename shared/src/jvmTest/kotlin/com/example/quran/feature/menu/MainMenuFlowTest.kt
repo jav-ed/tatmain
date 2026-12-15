@@ -30,7 +30,7 @@ class MainMenuFlowTest : FlowTest() {
     @Test
     fun thePageOfAllFeaturesShowsEveryFeatureAndTheGear() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
         // The day is told with the Hijri date first, and the Gregorian one beside it in the same line.
-        assertShown("Friday, 28 Rabi' al-Thani 1448 · 9 October", substring = true)
+        assertShown("28 Rabi' al-Thani 1448 · 9 October", substring = true)
         assertDescribed("Settings")
         assertShown("All surahs")
         assertShown("Prayer times")
@@ -52,8 +52,9 @@ class MainMenuFlowTest : FlowTest() {
         val store = newStore()
         runBlocking { store.savePosition(AyahRef(18, 10)) }
         runApp(store, ready = "All features", startRoutes = parseStartRoute("menu")) {
-            assertShown("Continue reading · ayah 10 of 110")
-            onNodeWithText("Continue reading · ayah 10 of 110").performClick()
+            assertShown("Continue reading")
+            assertShown("Ayah 10 of 110")
+            onNodeWithText("Continue reading").performClick()
             assertShown("18. Al-Kahf")
         }
     }
@@ -80,9 +81,9 @@ class MainMenuFlowTest : FlowTest() {
     }
 
     @Test
-    fun theCalendarLineSaysTheHijriMonthAndTheDay() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
-        assertShown("Rabi' al-Thani 1448")
-        assertShown("28")
+    fun theCalendarRowKeepsTheDayBesideItsMonth() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
+        assertShown("28 Rabi' al-Thani 1448 · 9 October")
+        assertMissing("28")
     }
 
     @Test
@@ -108,7 +109,7 @@ class MainMenuFlowTest : FlowTest() {
     fun withTheGregorianDateFirstTheDayLineLeadsWithItAndTheHijriDateFollows() {
         val store = newStore().also { runBlocking { it.calendar.save(CalendarSettings(lead = DateLead.Gregorian)) } }
         runApp(store, ready = "All features", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
-            assertShown("Friday, 9 October · 28 Rabi' al-Thani 1448", substring = true)
+            assertShown("9 October · 28 Rabi' al-Thani 1448", substring = true)
         }
     }
 
