@@ -1,6 +1,7 @@
 package com.example.quran.feature.reader.list
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -106,55 +107,59 @@ internal fun ReaderList(
     // The Madani text carries the Bismillah in the first ayah of a surah; the word times count it apart, so its words are left out there.
     val script = settings.arabicFont.script
     val bismillahWords = remember(quran, script) { if (script.bismillahInFirstAyah) wordRanges(quran.arabicIn(script).ayah(AyahRef(1, 1))).size else 0 }
-    TypographyPreview(type) {
-        val translations = shownTranslations(state, preview)
-        val choices = translations.sizeChoices
-        val gestures = modifier.widthIn(max = columnWidth).fillMaxSize().background(QuranTheme.colors.veil)
-            .closeOnTapOutsideCard(marked.tapped, listState, touches.onTapOutsideCard)
-            .pinchToZoom(onFinish = {
-                preview?.let { sizes ->
-                    choices?.commitZoom(sizes.additional)
-                    touches.onZoomText(sizes)
-                    preview = null
-                }
-            }) { factor ->
-                val sizes = preview ?: ReadingSizes(settings.arabicSize, settings.translationSize, choices?.state?.value ?: AdditionalTranslationSizes())
-                preview = sizes.zoomed(settings.extraTranslationIds, factor)
+    val translations = shownTranslations(state, preview)
+    val choices = translations.sizeChoices
+    val gestures = modifier.widthIn(max = columnWidth).fillMaxSize().background(QuranTheme.colors.veil)
+        .closeOnTapOutsideCard(marked.tapped, listState, touches.onTapOutsideCard)
+        .pinchToZoom(onFinish = { completed ->
+            val sizes = preview
+            preview = null
+            if (completed && sizes != null) {
+                choices?.commitZoom(sizes.additional)
+                touches.onZoomText(sizes)
             }
-        LazyColumn(state = listState, modifier = gestures) {
-            for (surah in sections.firstSurah..sections.lastSurah) {
-                val info = quran.metadata.surah(surah)
-                val arabicAyahs = quran.arabicIn(settings.arabicFont.script).surah(surah)
-                val translationTexts = translations.textsOf(state, surah)
-                val surahMarks = marksBySurah.getValue(surah)
-                item(key = "header:$surah") { SurahHeader(info, onOpenFacts = { touches.onOpenFacts(surah) }, bismillah = quran.cardBismillah(settings.arabicFont.script, surah)) }
-                items(arabicAyahs.size, key = { ayahItemKey(surah, it + 1) }) { index ->
-                    val ayah = index + 1
-                    val ref = AyahRef(surah, ayah)
-                    // The strip belongs to the item of the ayah, so an ayah is still one item.
-                    surahMarks.boundaries[ayah]?.let { BoundaryStrip(it) }
-                    AyahRow(
-                        // Stable metadata identity for headless/device automation; lazy-list neighbours are not fixed numeric indexes.
-                        modifier = Modifier.testTag("reader-ayah-$ref"),
-                        ayah = ayah,
-                        arabic = arabicAyahs[index],
-                        translations = translations.linesOf(translationTexts, index),
-                        layout = layout,
-                        highlighted = if (marked.selection != null) ref in marked.selection else if (marked.current != null) marked.current == ref else marked.startRange?.contains(ref) == true,
-                        playing = marked.current == ref,
-                        following = marked.current != null,
-                        light = if (marked.current == ref) WordLight(if (ayah == 1 && surah != 1 && surah != 9) bismillahWords else 0) { marked.word()?.takeIf { it.ayah == ref } } else null,
-                        saved = ref in marked.savedAyahs,
-                        mark = marked.highlights[ref],
-                        notes = marked.notes[ref] ?: emptyList(),
-                        onNotesClick = { touches.onNotesClick(ref) },
-                        sajdah = surahMarks.sajdahs[ayah],
-                        digits = state.settings.digits,
-                        onLongClick = { touches.onAyahLongClick(ref) },
-                        onClick = touches.onAyahClick?.let { click -> { click(ref) } },
-                        actions = { touches.actions(ref) },
-                        actionsShown = marked.tapped == ref,
-                    )
+        }) { factor ->
+            val sizes = preview ?: ReadingSizes(settings.arabicSize, settings.translationSize, choices?.state?.value ?: AdditionalTranslationSizes())
+            preview = sizes.zoomed(settings.extraTranslationIds, factor)
+        }
+    // Keep the touch surface outside the changing type preview so both fingers stay tracked across reflow.
+    Box(gestures) {
+        TypographyPreview(type) {
+            LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+                for (surah in sections.firstSurah..sections.lastSurah) {
+                    val info = quran.metadata.surah(surah)
+                    val arabicAyahs = quran.arabicIn(settings.arabicFont.script).surah(surah)
+                    val translationTexts = translations.textsOf(state, surah)
+                    val surahMarks = marksBySurah.getValue(surah)
+                    item(key = "header:$surah") { SurahHeader(info, onOpenFacts = { touches.onOpenFacts(surah) }, bismillah = quran.cardBismillah(settings.arabicFont.script, surah)) }
+                    items(arabicAyahs.size, key = { ayahItemKey(surah, it + 1) }) { index ->
+                        val ayah = index + 1
+                        val ref = AyahRef(surah, ayah)
+                        // The strip belongs to the item of the ayah, so an ayah is still one item.
+                        surahMarks.boundaries[ayah]?.let { BoundaryStrip(it) }
+                        AyahRow(
+                            // Stable metadata identity for headless/device automation; lazy-list neighbours are not fixed numeric indexes.
+                            modifier = Modifier.testTag("reader-ayah-$ref"),
+                            ayah = ayah,
+                            arabic = arabicAyahs[index],
+                            translations = translations.linesOf(translationTexts, index),
+                            layout = layout,
+                            highlighted = if (marked.selection != null) ref in marked.selection else if (marked.current != null) marked.current == ref else marked.startRange?.contains(ref) == true,
+                            playing = marked.current == ref,
+                            following = marked.current != null,
+                            light = if (marked.current == ref) WordLight(if (ayah == 1 && surah != 1 && surah != 9) bismillahWords else 0) { marked.word()?.takeIf { it.ayah == ref } } else null,
+                            saved = ref in marked.savedAyahs,
+                            mark = marked.highlights[ref],
+                            notes = marked.notes[ref] ?: emptyList(),
+                            onNotesClick = { touches.onNotesClick(ref) },
+                            sajdah = surahMarks.sajdahs[ayah],
+                            digits = state.settings.digits,
+                            onLongClick = { touches.onAyahLongClick(ref) },
+                            onClick = touches.onAyahClick?.let { click -> { click(ref) } },
+                            actions = { touches.actions(ref) },
+                            actionsShown = marked.tapped == ref,
+                        )
+                    }
                 }
             }
         }

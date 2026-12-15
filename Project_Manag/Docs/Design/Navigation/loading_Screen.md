@@ -6,7 +6,11 @@
 
 Android draws the launch window before Compose starts. The application defaults to the [water drop](../../Brand/app_Name.md#the-icon). The active launcher alias supplies its own icon, including Classic. Keep the system splash tied to these resources. A separate splash drawable would drift from the launcher. Opening from a link or notification targets the main activity directly.
 
-`Theme.Tatmain` in `androidApp/src/main/res/values` and `values-night` follows the device while preferences load. A light-only window flashes white on a dark launch. Keep the shared fade in `App.kt` opaque underneath. The Compose loading screen that follows has its own lettering. Leave the icon on the system launch screen.
+On Android 12 and later, `MainActivity.matchLaunchThemeTo` reports the loaded [theme choice](../../../../shared/src/commonMain/kotlin/com/example/quran/core/settings/ThemeChoice.kt) to [Android’s per-app night mode](https://developer.android.com/develop/ui/views/theming/darktheme). Android can then choose `Theme.Tatmain` from `values` or `values-night` before Compose opens. Follow the phone clears the explicit override. The saved choice stays in the existing settings store. Screen-specific bar contrast is independent.
+
+Until the app first reports the mode, and on older Android versions, the system launch window follows the device. Keep the loading fade opaque and let normal font verification run under the loading screen. Only a confirmed missing font needs the recovery page.
+
+For a regression check, use a light emulator with Always dark selected. Restart the app and watch the first frames before the book appears. Switch back to Follow the phone and check both system modes. Changing the mode should keep the active page open.
 
 ## Versions drawn
 

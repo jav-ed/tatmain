@@ -37,7 +37,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Tatmain">
+        <!-- Compose observes uiMode. Changing the launch theme should keep the current page and gesture. -->
         <activity
+            android:configChanges="uiMode"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize"

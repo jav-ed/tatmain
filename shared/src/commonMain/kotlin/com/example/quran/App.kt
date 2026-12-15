@@ -75,6 +75,7 @@ import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranTextState
 import com.example.quran.core.personal.PersonalData
 import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.core.settings.themeMode
 import com.example.quran.core.settings.translation.LocalTranslationSizeChoices
 import com.example.quran.core.settings.SettingsStore
 import com.example.quran.core.design.components.pages.SheetHost
@@ -129,12 +130,18 @@ fun App(
 
     // The reader's own choices dress the app as soon as they are read, the splash included. In the first moments before that nothing is known and the system's light or dark setting decides.
     val shown = state
-    val settings = when (shown) {
+    val chosen = when (shown) {
         is AppState.Ready -> shown.settings
-        is AppState.Loading -> shown.settings ?: ReadingSettings(followSystem = true)
+        is AppState.Loading -> shown.settings
     }
+    // Report only a loaded choice. Publishing a temporary Follow here would erase the next launch’s dark mode.
+    chosen?.themeMode?.let { mode ->
+        LaunchedEffect(platform, mode) { platform.onThemeMode(mode) }
+    }
+    val settings = chosen ?: ReadingSettings()
     CompositionLocalProvider(LocalDownloadedFonts provides fonts, LocalTranslationSizeChoices provides viewModel.translationSizes) {
-        val needsRecovery = !fonts.checked || fonts.missing(settings).isNotEmpty()
+        // The normal font check belongs to the loading screen. Only a verified missing choice needs recovery.
+        val needsRecovery = fonts.checked && fonts.missing(settings).isNotEmpty()
         // Only the explicitly labelled recovery page uses these bundled faces. No reading content enters this branch.
         val typography = if (needsRecovery) settings.copy(interfaceFont = LatinFont.Figtree, translationFont = LatinFont.System).typography() else settings.typography()
         val theme = settings.themeFor(platform.systemIsDark())

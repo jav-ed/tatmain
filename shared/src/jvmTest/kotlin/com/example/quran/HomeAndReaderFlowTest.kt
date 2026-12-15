@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
@@ -15,6 +16,7 @@ import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /** Recent searches on the home screen (N8) and pinching the reader to change the text size (R6). */
@@ -75,6 +77,49 @@ class HomeAndReaderFlowTest : FlowTest() {
             val saved = runBlocking { store.load() }.settings
             assertTrue(saved.translationSize > defaults.translationSize, "the translation grows with the Arabic")
             assertTrue(saved.arabicSize <= 52f && saved.translationSize <= 28f, "both stay inside their ranges")
+        }
+    }
+
+    @Test
+    fun zoomPreviewsAcrossFramesAndCommitsOnLastLift() {
+        val store = newStore()
+        runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
+            val list = onAllNodes(hasScrollAction())[0]
+            fun height() = onNodeWithTag("reader-ayah-2:34").fetchSemanticsNode().size.height
+            fun saved() = runBlocking { store.load() }.settings
+            val original = saved()
+            val initial = height()
+            list.performTouchInput {
+                down(0, Offset(centerX, centerY - 100f))
+                down(1, Offset(centerX, centerY + 100f))
+            }
+            // A batched pinch misses a detector that loses the pointers when the text reflows.
+            fun span(radius: Float) {
+                list.performTouchInput {
+                    updatePointerTo(0, Offset(centerX, centerY - radius))
+                    updatePointerTo(1, Offset(centerX, centerY + radius))
+                    move()
+                }
+                waitForIdle()
+            }
+            span(130f)
+            val larger = height()
+            assertTrue(larger > initial, "First spread: $initial -> $larger")
+            span(150f)
+            val bigger = height()
+            assertTrue(bigger > larger, "Second spread: $larger -> $bigger")
+            span(85f)
+            val smaller = height()
+            assertTrue(smaller < initial, "Reverse pinch: $initial -> $smaller")
+            list.performTouchInput { up(0) }
+            waitForIdle()
+            assertEquals(original.arabicSize, saved().arabicSize)
+            list.performTouchInput { up(1) }
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { saved().arabicSize < original.arabicSize }
+            val result = saved()
+            assertEquals(original.arabicSize * 0.85f, result.arabicSize, 0.01f)
+            assertEquals(original.translationSize * 0.85f, result.translationSize, 0.01f)
+            assertEquals(smaller, height())
         }
     }
 }

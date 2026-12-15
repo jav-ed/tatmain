@@ -8,6 +8,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 
 /**
@@ -16,7 +17,7 @@ import androidx.compose.ui.input.pointer.pointerInput
  * lands until the last one lifts, every event is consumed here: the list does not scroll, and the hold or tap the first finger
  * began on an ayah is cancelled instead of marking it under the pinch (owner, 2026-12-03).
  */
-fun Modifier.pinchToZoom(onFinish: () -> Unit, onZoom: (factor: Float) -> Unit): Modifier = composed {
+internal fun Modifier.pinchToZoom(onFinish: (completed: Boolean) -> Unit, onZoom: (factor: Float) -> Unit): Modifier = composed {
     // Keep pointer input alive through preview recompositions. Only a completed gesture commits the preview.
     val finish by rememberUpdatedState(onFinish)
     val latest by rememberUpdatedState(onZoom)
@@ -25,18 +26,24 @@ fun Modifier.pinchToZoom(onFinish: () -> Unit, onZoom: (factor: Float) -> Unit):
             // Initial pass: the pinch is seen before the list and the ayah get the events. Nothing is consumed until a second finger is down.
             awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
             var pinching = false
-            do {
-                val event = awaitPointerEvent(PointerEventPass.Initial)
-                if (event.changes.count { it.pressed } >= 2) pinching = true
-                if (!pinching) continue
-                if (event.changes.size >= 2) {
-                    val zoom = event.calculateZoom()
-                    if (zoom != 1f) latest(zoom)
-                }
-                // Also the lift of the last finger: one finger left after a pinch must not become a scroll or a tap.
-                event.changes.forEach { it.consume() }
-            } while (event.changes.any { it.pressed })
-            if (pinching) finish()
+            var completed = false
+            try {
+                do {
+                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                    val pressed = event.changes.count { it.pressed }
+                    if (pressed >= 2) {
+                        pinching = true
+                        val zoom = event.calculateZoom()
+                        if (zoom != 1f) latest(zoom)
+                    }
+                    if (!pinching) continue
+                    // Compose sends already-consumed lifts on cancellation. Check before consuming our own.
+                    if (pressed == 0) completed = event.changes.any { it.changedToUp() }
+                    event.changes.forEach { it.consume() }
+                } while (pressed > 0)
+            } finally {
+                if (pinching) finish(completed)
+            }
         }
     }
 }

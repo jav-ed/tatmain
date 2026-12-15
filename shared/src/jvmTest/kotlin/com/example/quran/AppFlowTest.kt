@@ -19,6 +19,7 @@ import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.settings.ReaderLayout
 import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.core.settings.ThemeMode
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
@@ -193,6 +194,22 @@ class AppFlowTest : FlowTest() {
             // The second juz begins in Al-Baqara.
             onNodeWithText("Juz 2").performClick()
             assertShown("2. Al-Baqara")
+        }
+    }
+
+    @Test
+    fun launchModeStartsWithTheSavedChoiceAndTracksOnlyTheReadersSelection() {
+        val store = newStore()
+        runBlocking { store.saveSettings(ReadingSettings(followSystem = false, theme = AppTheme.Night)) }
+        val modes = mutableListOf<ThemeMode>()
+        runApp(store, ready = "Always light", startRoutes = parseStartRoute("settings:theme"), onThemeMode = { modes.add(it) }) {
+            waitForIdle()
+            assertEquals(listOf(ThemeMode.Dark), modes)
+            onNodeWithText("Always light").performClick()
+            waitForIdle()
+            onNodeWithText("Follow the phone").performClick()
+            waitForIdle()
+            assertEquals(listOf(ThemeMode.Dark, ThemeMode.Light, ThemeMode.Follow), modes)
         }
     }
 

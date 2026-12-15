@@ -1,5 +1,6 @@
 package com.example.quran
 
+import android.app.UiModeManager
 import android.os.Build
 import android.content.Intent
 import android.graphics.Color
@@ -15,6 +16,7 @@ import androidx.compose.runtime.setValue
 import com.example.quran.call.AndroidCallScheduler
 import com.example.quran.core.audio.SecondPlayer
 import com.example.quran.core.model.EpochDay
+import com.example.quran.core.settings.ThemeMode
 import com.example.quran.navigation.parseStartRoute
 import java.util.TimeZone
 
@@ -58,6 +60,7 @@ class MainActivity : ComponentActivity() {
         val platform = PlatformServices(
             appIcons = com.example.quran.launcher.AndroidAppIcons(applicationContext),
             onThemeBrightness = ::matchSystemBarsTo,
+            onThemeMode = ::matchLaunchThemeTo,
             systemReducesMotion = { rememberSystemReducesMotion() },
             blursBackdrop = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
             shareText = ::shareText,
@@ -123,6 +126,18 @@ class MainActivity : ComponentActivity() {
     private fun shareText(text: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
         startActivity(Intent.createChooser(send, null))
+    }
+
+    // Android draws the splash before Compose can read the preferences. Keep its per-app override in sync.
+    private fun matchLaunchThemeTo(mode: ThemeMode) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        val nightMode = when (mode) {
+            ThemeMode.Light -> UiModeManager.MODE_NIGHT_NO
+            ThemeMode.Dark -> UiModeManager.MODE_NIGHT_YES
+            ThemeMode.Follow -> UiModeManager.MODE_NIGHT_AUTO // Release the override and follow the device again.
+        }
+        checkNotNull(getSystemService(UiModeManager::class.java)) { "Android UI mode service unavailable" }
+            .setApplicationNightMode(nightMode)
     }
 
     // The window flag that keeps the screen on while the reader is open (feature R13). It goes away with the reader, so the phone sleeps as usual elsewhere.

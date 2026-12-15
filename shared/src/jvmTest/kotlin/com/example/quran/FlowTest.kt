@@ -21,6 +21,7 @@ import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.core.settings.ThemeMode
 import com.example.quran.core.audio.SecondPlayer
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
@@ -90,6 +91,7 @@ open class FlowTest {
         systemDark: Boolean = false,
         reducedMotion: Boolean = false,
         onThemeBrightness: (Boolean) -> Unit = {},
+        onThemeMode: (ThemeMode) -> Unit = {},
         player: PlaybackController = PlaybackController(FakeAudioEngine(), FakeAudioLibrary(surahs = setOf(1, 2, 18))),
         shareText: ((String) -> Unit)? = null,
         shareImage: ImageSharer? = null,
@@ -118,6 +120,7 @@ open class FlowTest {
         val platform = PlatformServices(
             appIcons = appIcons,
             onThemeBrightness = onThemeBrightness,
+            onThemeMode = onThemeMode,
             systemIsDark = { systemDark },
             systemReducesMotion = { reducedMotion },
             shareText = shareText,
