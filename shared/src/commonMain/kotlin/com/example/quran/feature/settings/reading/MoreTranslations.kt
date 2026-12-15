@@ -22,6 +22,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.settings.isTransliteration
 import com.example.quran.core.settings.MAX_SHOWN_TRANSLATIONS
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.shownTranslationIds
@@ -55,7 +56,7 @@ fun MoreTranslations(settings: ReadingSettings, translations: List<TranslationCh
                 }
             }
         }
-        val addable = translations.filter { it.id !in shown }
+        val addable = translations.filter { it.id !in shown && !it.id.isTransliteration() }
         if (shown.size < MAX_SHOWN_TRANSLATIONS && addable.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 QuranText("Also show under the Arabic", typography.label, color = colors.ornamentText, modifier = Modifier.semantics { heading() })

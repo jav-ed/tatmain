@@ -100,20 +100,26 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     }
     entry<SettingsTopicPage> { route ->
         with(wiring.value) {
-            SettingsTopicScreen(route.topic, state.settings, state.translationChoices, actions.changeSettings, sample = textSample(state), onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onGetMoreTranslations = getMoreTranslations)
+            WithTranslationPicker { openTranslations ->
+                SettingsTopicScreen(route.topic, state.settings, state.translationChoices, actions.changeSettings, sample = textSample(state), onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onOpenTranslations = openTranslations)
+            }
         }
     }
     entry<ReadingAppearance> {
         with(wiring.value) {
-            ReadingAppearanceScreen(
-                state.settings, state.translationChoices, textSample(state), actions.changeSettings,
-                onOpenSettings = { open(SettingsPage) }, onGetMoreTranslations = getMoreTranslations, onBack = { back() },
-            )
+            WithTranslationPicker { openTranslations ->
+                ReadingAppearanceScreen(
+                    state.settings, state.translationChoices, textSample(state), actions.changeSettings,
+                    onOpenSettings = { open(SettingsPage) }, onOpenTranslations = openTranslations, onBack = { back() },
+                )
+            }
         }
     }
     entry<ReadingSettingsPage> {
         with(wiring.value) {
-            ReadingSettingsScreen(state.settings, state.translationChoices, actions.changeSettings, onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onGetMoreTranslations = getMoreTranslations)
+            WithTranslationPicker { openTranslations ->
+                ReadingSettingsScreen(state.settings, state.translationChoices, actions.changeSettings, onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onOpenTranslations = openTranslations)
+            }
         }
     }
     entry<DownloadsPage> {

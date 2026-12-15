@@ -8,7 +8,6 @@ import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
-import com.example.quran.core.settings.withChosenTranslation
 
 /**
  * The choices below the opening book are the translation (the picker of the settings, so the two never ask
@@ -20,10 +19,10 @@ import com.example.quran.core.settings.withChosenTranslation
 fun WelcomeChoices(
     settings: ReadingSettings,
     translations: List<TranslationChoice>,
-    onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
+    onOpenTranslations: () -> Unit,
     onOpenReciters: () -> Unit,
 ) {
-    TranslationPicker(translations, settings.translationId) { id -> onChange { it.withChosenTranslation(id) } }
+    TranslationPicker(translations, settings, onOpenTranslations)
     HairlineDivider()
     MenuRow("Reciter", Reciters.byId(settings.reciterId).name, onOpenReciters, icon = LucideIcons.MicVocal)
 }

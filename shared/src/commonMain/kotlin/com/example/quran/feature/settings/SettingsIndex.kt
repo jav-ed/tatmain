@@ -60,7 +60,7 @@ internal fun settingsIndex(
             add(SettingsItem("Calendar", calendar, LucideIcons.CalendarDays, links.openCalendar, "dates hijri gregorian"))
         }),
         SettingsGroup("Reading", listOf(
-            topic(SettingsTopic.Translation, LucideIcons.Languages, "languages translators"),
+            topic(SettingsTopic.Translation, LucideIcons.Languages, "languages translators transliteration Arabic only"),
             topic(SettingsTopic.View, LucideIcons.Columns2, "view spacing lines"),
             topic(SettingsTopic.Marks, LucideIcons.Bookmark, "juz prostration sajdah"),
             topic(SettingsTopic.ReadingAids, LucideIcons.BookOpenText, "keep screen on focus auto scroll speed"),

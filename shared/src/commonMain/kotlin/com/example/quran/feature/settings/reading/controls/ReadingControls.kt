@@ -10,13 +10,11 @@ import com.example.quran.core.design.layout.isWideScreen
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.pickers.TabsSection
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.pickers.ReciterPicker
 import com.example.quran.core.design.components.pickers.TranslationPicker
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.ReaderLayout
 import com.example.quran.core.settings.ReadingSettings
-import com.example.quran.core.settings.withChosenTranslation
 import com.example.quran.feature.settings.SettingsTopic
 import com.example.quran.feature.settings.reading.MoreTranslations
 import com.example.quran.feature.settings.reading.TextSample
@@ -37,10 +35,10 @@ fun ReadingControls(
     /** Opens the page of the reciters, where a voice is chosen. */
     onOpenReciters: () -> Unit,
     modifier: Modifier = Modifier,
-    onGetMoreTranslations: (() -> Unit)? = null,
+    onOpenTranslations: () -> Unit,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-        SettingsTopic.entries.forEach { TopicControls(it, settings, translations, onChange, onOpenReciters, onGetMoreTranslations) }
+        SettingsTopic.entries.forEach { TopicControls(it, settings, translations, onChange, onOpenReciters, onOpenTranslations) }
     }
 }
 
@@ -56,8 +54,8 @@ fun TopicControls(
     onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
     /** Opens the page of the reciters, where a voice is chosen. Null where the topic is not the reciter's, such as the tabs of the Aa page, which hold no reciter. */
     onOpenReciters: (() -> Unit)? = null,
-    /** Opens the downloads for more translations; null where the platform cannot download, and the picker then offers only what the app holds. */
-    onGetMoreTranslations: (() -> Unit)? = null,
+    /** Only the translation topic needs the language sheet. */
+    onOpenTranslations: (() -> Unit)? = null,
     alone: Boolean = false,
     sizeSample: TextSample? = null,
 ) {
@@ -78,9 +76,8 @@ fun TopicControls(
                 }
             }
             SettingsTopic.Translation -> {
-                TranslationPicker(translations, settings.translationId) { id -> onChange { it.withChosenTranslation(id) } }
+                TranslationPicker(translations, settings, checkNotNull(onOpenTranslations) { "The Translation topic needs a language sheet" })
                 MoreTranslations(settings, translations, onChange)
-                onGetMoreTranslations?.let { TextButton("Get more translations", it) }
             }
             SettingsTopic.Reciter -> ReciterPicker(settings.reciterId, checkNotNull(onOpenReciters) { "The reciter row needs the way to the reciters, none was given" })
             SettingsTopic.Fonts -> FontControls(settings, onChange)

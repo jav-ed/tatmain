@@ -14,9 +14,9 @@ fun ReadingSettingsScreen(
     onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
     onBack: () -> Unit,
     onOpenReciters: () -> Unit,
-    onGetMoreTranslations: (() -> Unit)? = null,
+    onOpenTranslations: () -> Unit,
 ) {
     PageScaffold(title = "How you read", onBack = onBack) {
-        ReadingControls(settings, translations, onChange, onOpenReciters, onGetMoreTranslations = onGetMoreTranslations)
+        ReadingControls(settings, translations, onChange, onOpenReciters, onOpenTranslations = onOpenTranslations)
     }
 }

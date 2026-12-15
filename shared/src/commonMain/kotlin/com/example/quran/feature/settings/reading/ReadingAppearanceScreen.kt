@@ -40,7 +40,7 @@ fun ReadingAppearanceScreen(
     sample: TextSample?,
     onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
     onOpenSettings: () -> Unit,
-    onGetMoreTranslations: (() -> Unit)?,
+    onOpenTranslations: () -> Unit,
     onBack: () -> Unit,
 ) {
     var tab by rememberSaveable { mutableStateOf(ReadingTab.Text) }
@@ -94,7 +94,7 @@ fun ReadingAppearanceScreen(
                     TopicControls(SettingsTopic.Theme, settings, translations, onChange, alone = true)
                     TopicControls(SettingsTopic.Background, settings, translations, onChange)
                 }
-                ReadingTab.Translations -> TopicControls(SettingsTopic.Translation, settings, translations, onChange, onGetMoreTranslations = onGetMoreTranslations)
+                ReadingTab.Translations -> TopicControls(SettingsTopic.Translation, settings, translations, onChange, onOpenTranslations = onOpenTranslations)
             }
         }
     }

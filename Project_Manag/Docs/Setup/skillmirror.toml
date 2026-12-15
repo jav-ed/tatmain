@@ -4,4 +4,4 @@ profiles = []
 groups = []
 skills = ["blender", "ci-cd", "design-md", "email-management", "playwright-cli", "web-app-quality", "web-comp-tools", "web-dev", "web-media"]
 # Skills that exist only in this project. They stay in git and are not fetched, replaced or removed.
-local = []
+local = ["compose-motion"]

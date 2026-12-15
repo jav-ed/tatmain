@@ -16,6 +16,15 @@ The Settings list and prayer preferences share the faint rosettes in `SettingsPa
 
 **Appearance → App icon** previews Water drop and Classic before applying the selection. Its value belongs to the [phone](../../Investigation/Ui_Assets/app_Icon_Choice.md). Keep this choice separate from the reading theme.
 
+## Choosing a translation
+
+Reading preferences, Settings and the reader’s **Translations** tab open the same [language sheet](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/translation/TranslationSheet.kt). The row shows the current choice. The old tabs showed only installed languages, which hid the rest of the catalogue on first use.
+
+- **Arabic only** clears the additional lines and selects the Arabic layout. Choosing an edition or enabling a reading aid from that layout shows it beneath the Arabic. **Transliteration** opens independent reading aids. The app preserves the original files, saved IDs, reading order and three-line limit.
+- The device language appears once when known. It never changes the selection. Search checks language, edition and translator names. A matching name narrows both the languages and the editions on the next step. Offline choices come from the verified reading list. The [index](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/translation/LanguageIndex.kt) merges the catalogue by ID and keeps transliteration out of translator lists.
+- Opening a language lets the reader browse. Choosing an installed edition applies it. Other editions open the [download confirmation](downloads_Pages.md). Only an explicit choice after verification changes what is read. Back restores the previous level and filter.
+- Settings retains the controls for ordering and comparing multiple installed editions. A selected reading aid occupies one of those places.
+
 ## Earlier options for the topic pages
 
 Three versions of each, light and Night, with the real palettes (the words are ours; the icons are stand-ins).
@@ -23,7 +32,7 @@ Three versions of each, light and Night, with the real palettes (the words are o
 | Part | A. Before | B | C | Verdict |
 | --- | --- | --- | --- | --- |
 | The list | eight groups for eighteen rows (four of them a gold name over one row), "How you read" a row of its own | four groups, a link under the reading choices, no word alone | B's groups with the value at the right and one line a row | **B.** C is short but a value like "Amiri Quran · Figtree · System" or "Saheeh International" does not fit at the right. |
-| The translation | chips in three groups | language as tabs, translators as rows with a ring, the extra ones as rows with a plus | one list of all translations under their language, the extra ones as ticks | **B.** A flat list grows long with every download and loses the question a first run asks (which language do you read). |
+| The translation | chips in three groups | installed languages as tabs | one list of all translations | Replaced by the searchable [language sheet](#choosing-a-translation). |
 | A page of switches | dark knob, narrow note, chips, no hairlines | outline and small knob when off, the note across the page, tabs for the speed, hairlines | B with a gold label over each choice | **B.** C's labels name what the titles already name. |
 | The cards | a box with a wash | a ring set outside the page, the name under it | no box, the chosen drawing underlined | **B.** It is what the themes already were, so one look serves every choice that is a picture of itself. |
 

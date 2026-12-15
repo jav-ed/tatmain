@@ -86,7 +86,8 @@ class WelcomeFlowTest : FlowTest() {
             onNodeWithContentDescription("Back").performClick()
             onNodeWithContentDescription("Back").performClick()
             assertShown("Start reading")
-            onNodeWithText("None").performScrollTo().performClick()
+            onNodeWithText("Translation language").performScrollTo().performClick()
+            onNodeWithText("Arabic only").performClick()
             onNodeWithText("Start reading").performClick()
             // "Start reading" opens the Quran at its first surah, in the place of the welcome page.
             assertShown("1. Al-Faatiha")

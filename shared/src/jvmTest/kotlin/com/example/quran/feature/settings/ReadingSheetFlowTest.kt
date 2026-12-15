@@ -88,7 +88,7 @@ class ReadingSheetFlowTest : FlowTest() {
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.layout == ReaderLayout.ArabicOnly }
             onNodeWithText("Translations").performClick()
             assertShown("Translation language")
-            assertShown("Translator")
+            assertShown("English · Saheeh International")
         }
     }
 

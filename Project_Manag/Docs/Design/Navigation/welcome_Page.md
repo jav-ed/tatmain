@@ -14,7 +14,7 @@ The [panel](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/w
 
 The Bismillah, greeting and wish lead the second step. On a narrow phone the Bismillah fits on one line using the existing [greeting card](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeCard.kt). The [opening book](../quran_Mark.md#the-book-built) rests between the greeting and the translation picker. Its space is reserved from the first frame so the controls stay still. The finished binding is visible immediately. The cover begins to move after a one-second pause. With reduced motion it is already open.
 
-The translation picker and reciter choice save each change immediately. Returning from the reciter page keeps the reader on this step. [About this release](../../Release/updates.md#feedback-and-releases) opens the optional note.
+The [translation picker](settings_Pages.md#choosing-a-translation) and reciter choice save each explicit selection. Returning from the reciter page keeps the reader on this step. [About this release](../../Release/updates.md#feedback-and-releases) opens the optional note.
 
 **Back** returns to the illustration. **Skip** opens Home. **Start reading** stays at the foot of the screen and opens the first ayah. No preference or release notice needs to be opened first.
 

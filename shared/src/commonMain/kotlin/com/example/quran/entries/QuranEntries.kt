@@ -69,17 +69,19 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
     }
     entry<Welcome> {
         with(wiring.value) {
-            WelcomeScreen(
-                text = state.text,
-                settings = state.settings,
-                translations = state.translationChoices,
-                onChange = actions.changeSettings,
-                onOpenReciters = { open(RecitersPage) },
-                onShown = actions.markWelcomed,
-                // "Start reading" does what it says: the Quran opens at its first ayah with the home under it. "Skip" goes to the home.
-                onStart = { replaceTop(Reader(surah = 1, ayah = 1)) },
-                onSkip = { back() },
-            )
+            WithTranslationPicker { openTranslations ->
+                WelcomeScreen(
+                    text = state.text,
+                    settings = state.settings,
+                    translations = state.translationChoices,
+                    onOpenTranslations = openTranslations,
+                    onOpenReciters = { open(RecitersPage) },
+                    onShown = actions.markWelcomed,
+                    // "Start reading" does what it says: the Quran opens at its first ayah with the home under it. "Skip" goes to the home.
+                    onStart = { replaceTop(Reader(surah = 1, ayah = 1)) },
+                    onSkip = { back() },
+                )
+            }
         }
     }
     entry<Reader> { route ->

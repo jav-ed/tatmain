@@ -17,6 +17,16 @@ The current tool choices are owned by [UI helpers](../../../Decisions/ui_Helpers
 
 Springs, brief overshoot and staggered arrivals can be compared with the current motion when a screen is selected for polish. Keep controls immediately usable, protect concentration during reading, and judge pace and personality from the moving result. The current loading treatment stays the reference until a replacement is designed and verified. Movement of the Quran text itself remains outside the design boundary.
 
+## Where motion could help
+
+These are candidates to compare, in order of everyday usefulness.
+
+1. **Reordering translations.** Compare an instant swap with the two names moving into place. Keep their controls steady and keyboard focus on the same edition. Test two long names at large text sizes before adopting it.
+2. **Choosing a font in Aa.** Compare the existing immediate change with the directional cue in the language picker. Only the list would move. Keep the sample legible and the selected tab steady.
+3. **Opening a surah.** For the travelling badge above, try the transition only when both the selected row and the destination header are visible. A return to a saved place should keep its position without a flourish.
+
+The existing play ring already signals waiting and playback. Search results need to respond immediately. Keep those quiet unless a specific missed cue appears.
+
 ## Recorded choices and open settings
 
 1. **The earlier bounce removal** is historical: on 2026-10-10 an agent replaced it with a breath without overshoot under the former motion restriction. The 2026-10-24 direction allows a new comparison; this documentation change does not restore or accept a particular animation.

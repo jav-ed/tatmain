@@ -6,6 +6,7 @@ import com.example.quran.core.settings.AutoScrollSpeed
 import com.example.quran.core.settings.ReaderMark
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.look
+import com.example.quran.core.settings.readingSummary
 import kotlinx.serialization.Serializable
 import kotlin.math.roundToInt
 
@@ -29,7 +30,7 @@ enum class SettingsTopic(val title: String) {
     /** The current choice of this topic in a few words, for the line under the title in the menu. */
     fun summary(settings: ReadingSettings, translations: List<TranslationChoice>): String = when (this) {
         View -> settings.layout.displayName + " · " + settings.lineSpacing.displayName + " spacing"
-        Translation -> translationSummary(settings, translations)
+        Translation -> settings.readingSummary(translations)
         Reciter -> settings.reciter.name
         // The three faces in the order of the page (Arabic, interface, translation), without their labels, so the line stays on one line.
         Fonts -> "${settings.arabicFont.displayName} · ${settings.interfaceFont.shortName} · ${settings.translationFont.shortName}"
@@ -55,10 +56,4 @@ private fun readingAidsSummary(settings: ReadingSettings): String {
         if (settings.focusMode) add("Focus mode")
     }
     return if (parts.isEmpty()) "None set" else parts.joinToString(" · ")
-}
-
-// The chosen translation, and how many more are shown under it (feature R7).
-private fun translationSummary(settings: ReadingSettings, translations: List<TranslationChoice>): String {
-    val chosen = translations.firstOrNull { it.id == settings.translationId }?.label ?: return "None"
-    return if (settings.extraTranslationIds.isEmpty()) chosen else "$chosen and ${settings.extraTranslationIds.size} more"
 }

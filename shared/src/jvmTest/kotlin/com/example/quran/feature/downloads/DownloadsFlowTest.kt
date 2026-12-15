@@ -33,6 +33,28 @@ import kotlin.test.assertTrue
  */
 @OptIn(ExperimentalTestApi::class)
 class DownloadsFlowTest : FlowTest() {
+    @Test
+    fun theLanguageSheetWaitsForConsentAndAnExplicitChoice() {
+        val store = newStore()
+        runApp(store, startRoutes = parseStartRoute("settings"), ready = "How you read", downloads = support, reducedMotion = true) {
+            onNodeWithText("Translation language").performClick()
+            onNodeWithContentDescription("Language or translator").performTextInput("Ahmeti")
+            onNodeWithText("Albanian").performClick()
+            onNodeWithText("Sherif Ahmeti").performClick()
+            assertShown("Get it")
+            assertEquals(false, File(root.toString(), "Downloads/translations/$id.txt").exists())
+            systemBack()
+            assertShown("Available to download")
+            onNodeWithText("Sherif Ahmeti").performClick()
+            onNodeWithText("Get it").performClick()
+            assertShown("Use this translation")
+            assertEquals("en.sahih", runBlocking { store.load() }.settings.translationId)
+            onNodeWithText("Use this translation").performClick()
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.translationId == id }
+            assertShown("Albanian · Sherif Ahmeti")
+        }
+    }
+
     private val files = FileSystem.SYSTEM
     private val root = newTestRoot()
 

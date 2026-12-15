@@ -33,7 +33,7 @@ fun WelcomeScreen(
     text: QuranTextState,
     settings: ReadingSettings,
     translations: List<TranslationChoice>,
-    onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
+    onOpenTranslations: () -> Unit,
     onOpenReciters: () -> Unit,
     onShown: () -> Unit,
     onStart: () -> Unit,
@@ -48,7 +48,7 @@ fun WelcomeScreen(
     Crossfade(choosing, animationSpec = motionSpec(), label = "Welcome steps") { preferences ->
         if (preferences) {
             EarlyReleaseNotice { onRelease ->
-                ReadingPreferences(quran?.bismillah, settings, translations, onChange, onOpenReciters,
+                ReadingPreferences(quran?.bismillah, settings, translations, onOpenTranslations, onOpenReciters,
                     onRelease, back, onStart, onSkip)
             }
         } else {
@@ -62,7 +62,7 @@ private fun ReadingPreferences(
     bismillah: String?,
     settings: ReadingSettings,
     translations: List<TranslationChoice>,
-    onChange: ((ReadingSettings) -> ReadingSettings) -> Unit,
+    onOpenTranslations: () -> Unit,
     onOpenReciters: () -> Unit,
     onRelease: (() -> Unit)?,
     onBack: () -> Unit,
@@ -86,7 +86,7 @@ private fun ReadingPreferences(
                     Modifier.align(Alignment.CenterHorizontally).width(QURAN_BOOK_WIDTH),
                     startDelaySeconds = QURAN_BOOK_WAIT_SECONDS,
                 )
-                WelcomeChoices(settings, translations, onChange, onOpenReciters)
+                WelcomeChoices(settings, translations, onOpenTranslations, onOpenReciters)
                 if (onRelease != null) {
                     MenuRow("About this release", "Tatmain’s first public release. Your feedback helps us improve it.",
                         onRelease, icon = LucideIcons.ScrollText)

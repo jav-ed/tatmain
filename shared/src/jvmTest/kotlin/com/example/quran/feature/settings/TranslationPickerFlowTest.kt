@@ -1,43 +1,47 @@
 package com.example.quran.feature.settings
 
-import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.*
 import com.example.quran.FlowTest
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** Picking a translation by its language first and then its translator (S1), on the page of all reading choices. */
+/** Browsing never changes what is read. An explicit choice updates the shared reading settings. */
 @OptIn(ExperimentalTestApi::class)
 class TranslationPickerFlowTest : FlowTest() {
     @Test
-    fun theLanguageIsPickedFirstAndThenTheTranslatorOfThatLanguageIsShown() {
+    fun searchAndBackKeepTheChoiceUntilAnEditionIsPicked() {
         val store = newStore()
         runApp(store, ready = "How you read", startRoutes = parseStartRoute("settings")) {
-            // The default is English with one translator, which is shown under its language.
-            assertShown("Translation language")
-            assertShown("Translator")
-            assertShown("Saheeh International")
-
+            assertShown("English · Saheeh International")
+            onNodeWithText("Translation language").performClick()
+            onNodeWithContentDescription("Language or translator").performTextInput("abu")
+            assertMissing("Urdu")
             onNodeWithText("German").performClick()
-            assertShown("Abu Rida")
-            assertMissing("Saheeh International")
+            assertShown("Available offline")
+            systemBack()
+            assertShown("German")
+            assertMissing("Urdu")
+            assertEquals("en.sahih", runBlocking { store.load() }.settings.translationId)
+            onNodeWithText("German").performClick()
+            onNodeWithText("Abu Rida").performClick()
+            assertShown("German · Abu Rida")
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.translationId == "de.aburida" }
-
-            // Tapping the language that is already chosen changes nothing.
-            onNodeWithText("German").performClick()
-            assertShown("Abu Rida")
         }
     }
 
     @Test
-    fun noneRemovesTheTranslatorChoice() {
+    fun transliterationIsIndependentAndArabicOnlyClearsBoth() {
         val store = newStore()
-        runApp(store, ready = "How you read", startRoutes = parseStartRoute("settings")) {
-            onNodeWithText("None").performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Translator").isEmpty() }
+        runApp(store, ready = "How you read", startRoutes = parseStartRoute("settings"), reducedMotion = true) {
+            onNodeWithText("Translation language").performClick()
+            onNodeWithText("Transliteration").performClick()
+            onNodeWithText("English").performClick()
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.extraTranslationIds == listOf("en.transliteration") }
+            systemBack()
+            onNodeWithText("Arabic only").performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.translationId == null }
         }
         assertNull(runBlocking { store.load() }.settings.translationId)

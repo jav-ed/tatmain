@@ -7,7 +7,6 @@ import com.example.quran.core.app.AppState
 import com.example.quran.core.app.PersonalState
 import com.example.quran.navigation.showAllSurahs
 import com.example.quran.navigation.Route
-import com.example.quran.navigation.DownloadKindPage
 import com.example.quran.navigation.SettingsTopicPage
 import com.example.quran.feature.settings.SettingsTopic
 import com.example.quran.core.audio.PlaybackController
@@ -100,7 +99,4 @@ internal class ScreenWiring(
             AssetKind.QuranText -> error("The Quran text is not something to choose, it is what the app reads: ${pack.id}")
         }
     }
-
-    /** The way from the translation choices to the translations that can be downloaded, where the platform can download. */
-    val getMoreTranslations: (() -> Unit)? = state.downloads?.let { { open(DownloadKindPage(AssetKind.Translation)) } }
 }
