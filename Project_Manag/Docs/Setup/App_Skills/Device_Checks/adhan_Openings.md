@@ -52,7 +52,7 @@ Start observation before the explicit preview, inspect native screens before fur
 
 ## Verified tooling findings, 2026-10-26
 
-- The agent accidentally attempted emulator startup during compilation. The child was stopped through `adb emu kill`; the APK later completed. Both helpers now use the same `/tmp/quran-gradle.lock`: startup holds it through boot, and Gradle rejects ready **or offline** emulator entries. A deliberate startup attempt while the real compile held the lock failed before launching a child. `emulator.py stop` also includes offline entries; previously it skipped them. The final verification run started after compilation completed and stopped cleanly.
+- Emulator startup shares the build lock through boot. Save the handle printed by the local `app-skills` helper for `emulator.py stop --session "$SESSION"`.
 - Nested device commands insert `Code/` on `sys.path` and import `Device.adb_tools`; importing `adb_tools` directly from that path failed before device use.
 - `logcat -t 300` limits all system traffic before tag filtering and dropped an older app start. The observer now filters the adhan tag first, then retains the last 300 lines locally.
 - Restore an empty diagnostic property with `adb -s SERIAL shell 'setprop log.tag.AdhanPlayback ""'`. A host-empty argument disappeared when adb rebuilt the remote command and produced usage instead. The correctly quoted restore passed before the final AVD stop.

@@ -1,0 +1,34 @@
+# The contrast of small text (N11, 2026-10-22), for pages.py: five pages that carry the roles the pass measured (the gold section labels and captions on a list, the rings and the
+# switches, the gold lines on the deep card, the reader). A pass over the colour roles takes them before and after a change, in the themes the table of theme_contrast.py names as weakest:
+#   pages.py pages_contrast.toml Scratch/Screenshots/contrast after --themes light,sepia,dark,contrast --trim
+common = []
+
+# A list with gold group labels ("Home and dates", "Reading").
+[[page]]
+name = "topics"
+height = 900
+lines = ["route: settings:topics"]
+
+# Every reading choice on one page: gold labels, the rings of the chosen row, the switches, the tabs.
+[[page]]
+name = "reading"
+height = 1500
+lines = ["route: settings"]
+
+# The deep card of a reciter with its gold line "Your reciter" and the quiet lines under the name.
+[[page]]
+name = "reciter"
+height = 780
+lines = ["downloads: instant", "reciter: ar.husary", "route: reciter:ar.husary"]
+
+# The credits open on a deep card; the groups under it have gold labels.
+[[page]]
+name = "credits"
+height = 1100
+lines = ["route: credits"]
+
+# The reader: the surah header on its deep card ("Facts about this surah") and the page strips in gold.
+[[page]]
+name = "reader"
+height = 780
+lines = ["route: reader:2:34"]

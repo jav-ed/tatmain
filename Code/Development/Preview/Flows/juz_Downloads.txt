@@ -1,0 +1,36 @@
+# Supply route: reciter:ar.alafasy:juz, downloads: instant, downloaded: recitation:ar.alafasy:114.
+# Existing exact audio originals only. No network and no audio editing; installation uses the normal hashes and shared store.
+scrollto: 31
+wait: 600
+tap: Juz 30
+wait: 800
+see: Get it
+shot: ask.png
+tap: Get it
+sleep: 1800
+wait: 1800
+see: Alhamdulillah, it is installed.
+shot: installed.png
+tap: Done
+wait: 800
+tap: Juz 30
+wait: 800
+tap: Remove this download
+wait: 500
+see: Remove this download? Other downloads keep the files they need.
+reveal: Remove
+shot: shared-removal.png
+tap: Remove
+sleep: 600
+wait: 900
+tap: Juz 30
+wait: 800
+see: Get it
+shot: released.png
+tap: Not now
+wait: 800
+tap: Back
+wait: 800
+scrollto: 117
+wait: 500
+shot: retained-surah.png

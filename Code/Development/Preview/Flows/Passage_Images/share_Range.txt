@@ -1,0 +1,25 @@
+see: Ayat 34 to 35
+shot: range_chosen.png
+tap: Share
+see: Share this passage
+shot: range_formats.png
+restore: local
+see: Share this passage
+tap: Share as an image
+see: Al-Baqara 2:34-35
+see: Ayah 34
+see: Ayah 35
+shot: range_card_top.png
+scroll: down #1
+tap: Paper
+restore: local
+see: Al-Baqara 2:34-35
+see: Translation: Saheeh International, tanzil.net/trans
+reveal: Share the image
+shot: range_card_controls.png
+tap: Share the image
+sharedimage: tatmain-2-34-35.png | Paper
+image: range_export.png
+missing: Share the image
+missing: Ayat 34 to 35
+shot: range_shared.png

@@ -1,0 +1,40 @@
+# A voice that was chosen and whose recording is gone from the phone: the door and the call page say so and the call is not set; the list offers it again, and once it is back the choice is whole again.
+# Run at size: 360x780.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:adam-synagda
+tap: Sound for Maghrib
+tap: Play Adam-synagda
+tap: Use for Maghrib
+callvoices: MAGHRIB=adam-synagda
+# Removes only the isolated installed file, keeping its receipt as an external deletion would. Originals remain untouched.
+adhanmissing: adam-synagda
+# Captured native validation failure, without a decoder, alarm or actual audio.
+adhanfailure: adam-synagda
+sleep: 250
+see: Adam-synagda is not on this phone
+shot: door_missing.png
+tap: Call to prayer
+see: Download Adam-synagda again before this prayer can play the adhan.
+callvoices: none
+shot: missing-selected.png
+tap: Maghrib sound: Adam-synagda
+missing: Play Adam-synagda
+tap: Get Adam-synagda
+tap: Get it
+sleep: 800
+see: Alhamdulillah, it is installed.
+tap: Close
+# The failure the phone reported is still the player's last word on this voice, so its ring offers another try, and the voice plays again at once.
+see: Try Adam-synagda again
+tap: Try Adam-synagda again
+see: Pause Adam-synagda
+tap: Close the adhan voices
+sleep: 250
+callvoices: MAGHRIB=adam-synagda
+missing: Download Adam-synagda again before this prayer can play the adhan.
+shot: recovered.png

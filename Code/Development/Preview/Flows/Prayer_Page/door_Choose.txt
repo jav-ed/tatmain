@@ -1,0 +1,27 @@
+# The door under the next prayer opens the voices with that prayer in front of the reader: Off and Quiet notice come first, a voice is heard and then used in one press, and each choice shows on the door.
+# Captured phone and player boundaries, no native audio. Run at size: 360x780, then with fontScale: 2.0, direction: rtl and theme: Dark.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:adam-synagda
+see: Sound for Maghrib
+see: Hear and choose
+tap: Sound for Maghrib
+see: Quiet notice
+shot: sheet.png
+tap: Quiet notice
+see: Change
+missing: Hear and choose
+shot: quiet.png
+tap: Sound for Maghrib
+tap: Play Adam-synagda
+tap: Use for Maghrib
+see: Adam-synagda
+shot: adhan.png
+tap: Sound for Maghrib
+tap: Off
+see: Hear and choose
+shot: off_again.png

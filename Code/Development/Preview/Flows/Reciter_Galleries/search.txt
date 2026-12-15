@@ -1,0 +1,20 @@
+route: reciter:ar.husary
+size: 375x667
+clock: settled
+downloads: instant
+shot: reciter-after.png
+tap: Back
+shot: reciters-after.png
+tap: Search other voices
+type: gHaMdI
+see: Saad Al-Ghamdi
+missing: Mohammed Siddiq Al-Minshawi
+restore: local
+see: Saad Al-Ghamdi
+clear:
+type: zzzzzzz
+see: No voices match this name. Try part of the name or clear the search.
+clear:
+type: yasser dosari
+see: Yasser Al-Dosari
+shot: reciter-search.png

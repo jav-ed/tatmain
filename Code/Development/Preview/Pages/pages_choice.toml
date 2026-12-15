@@ -1,0 +1,43 @@
+# The pages that hold choice controls (N11, 2026-10-22), for pages.py: the calendar settings, the converter, the prayer settings, the method, the call and the downloads of one kind,
+# and the reading settings that still hold chips. A design pass over choices takes them before and after a change: pages.py pages_choice.toml Scratch/Screenshots/choice after --trim
+common = ["now: 2026-10-21T13:10:00Z"]
+
+[[page]]
+name = "calsettings"
+height = 1500
+lines = ["route: calendar:settings"]
+
+[[page]]
+name = "calsettings2"
+height = 1500
+lines = ["calendar: count=TabularAstronomical;adjust=-1;week=Monday", "route: calendar:settings"]
+
+[[page]]
+name = "convert"
+height = 780
+lines = ["route: calendar:convert"]
+
+[[page]]
+name = "prayersettings"
+height = 1900
+lines = ["prayer: place=Makkah;method=UmmAlQura", "route: prayer:settings"]
+
+[[page]]
+name = "method"
+height = 1500
+lines = ["prayer: place=Makkah;method=MoonsightingCommittee", "route: prayer:method"]
+
+[[page]]
+name = "call"
+height = 1300
+lines = ["prayer: place=Makkah;method=UmmAlQura", "call: all", "callOn: FAJR,MAGHRIB", "callReminder: 10", "route: prayer:call"]
+
+[[page]]
+name = "downloads"
+height = 780
+lines = ["downloads: instant", "route: downloads:translations"]
+
+[[page]]
+name = "reading"
+height = 1700
+lines = ["route: settings"]

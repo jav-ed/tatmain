@@ -1,0 +1,17 @@
+# Supply downloads: interrupted and route: downloads:translations. The retained bytes are a synthetic binary fixture, never source text.
+type: Ahmeti
+wait: 400
+tap: Get
+wait: 800
+tap: Get it
+sleep: 400
+wait: 1500
+see: Throw away what was kept
+reveal: Throw away what was kept
+shot: retained.png
+tap: Throw away what was kept
+sleep: 200
+wait: 800
+see: Get it
+missing: Throw away what was kept
+shot: restart.png

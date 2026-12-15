@@ -1,0 +1,96 @@
+# The second slide of each swipe view, one way after the other: the view open, pulled on a little (it grows with the finger, short of a third of the way to the full screen), pulled past a third (the arrows of its button grown and in the accent colour), lifted so that its page opens, then Back, which lands on the open view, then pulled all the way (the view fills the screen under the finger) and lifted, then Back, and the opposite swipe, which takes the view home.
+# Run with --output-dir for the pictures, and join the six pictures of one way with montage.py. The share of a drag is of the screen, and the first 8 dp of a drag are the touch slop and move nothing: at 360x780 a sheet of the home is at most 84 % of the height deep and a panel 86 % of the width, so a sheet has about 125 dp left to grow and a panel 50 dp, and a third of that is the distance after which a lift opens the page. 0.03 of the height or 0.04 of the width is short of it, 0.08 and 0.09 are past it, and 0.30 goes beyond the room, so the view fills the screen. A sheet whose list is longer than its room (large text) scrolls first and grows only from the end of the list.
+# Add "direction: rtl", "fontScale: 2" or "theme: Dark" on the command line for the other looks. The row under the held finger shows a pressed colour: that is the held touch of the driver, a finger that has moved on has let go of it.
+size: 360x780
+route: home
+home: picture=Dunes
+now: 2026-11-01T10:30:00Z
+swipe: up
+shot: pull_up_0_open.png
+drag: up 0.03
+shot: pull_up_1_short.png
+lift:
+wait: 800
+drag: up 0.16
+shot: pull_up_2_past_a_third.png
+lift:
+wait: 800
+shot: pull_up_3_page.png
+tap: Back
+wait: 800
+shot: pull_up_4_back_on_view.png
+drag: up 0.45
+shot: pull_up_5_all_the_way.png
+lift:
+wait: 800
+tap: Back
+wait: 800
+swipe: down
+wait: 800
+swipe: right
+shot: pull_right_0_open.png
+drag: right 0.04
+shot: pull_right_1_short.png
+lift:
+wait: 800
+drag: right 0.09
+shot: pull_right_2_past_a_third.png
+lift:
+wait: 800
+shot: pull_right_3_page.png
+tap: Back
+wait: 800
+shot: pull_right_4_back_on_view.png
+drag: right 0.32
+shot: pull_right_5_all_the_way.png
+lift:
+wait: 800
+tap: Back
+wait: 800
+swipe: left
+wait: 800
+swipe: left
+shot: pull_left_0_open.png
+drag: left 0.04
+shot: pull_left_1_short.png
+lift:
+wait: 800
+drag: left 0.09
+shot: pull_left_2_past_a_third.png
+lift:
+wait: 800
+shot: pull_left_3_page.png
+tap: Back
+wait: 800
+shot: pull_left_4_back_on_view.png
+drag: left 0.32
+shot: pull_left_5_all_the_way.png
+lift:
+wait: 800
+tap: Back
+wait: 800
+swipe: right
+wait: 800
+swipe: down
+shot: pull_down_0_open.png
+drag: down 0.03
+shot: pull_down_1_short.png
+lift:
+wait: 800
+drag: down 0.08
+shot: pull_down_2_past_a_third.png
+lift:
+wait: 800
+shot: pull_down_3_page.png
+tap: Home
+wait: 800
+shot: pull_down_4_back_on_view.png
+drag: down 0.30
+shot: pull_down_5_all_the_way.png
+lift:
+wait: 800
+tap: Home
+wait: 800
+swipe: up
+wait: 800
+shot: pull_6_home.png

@@ -1,0 +1,26 @@
+# An older saved optional choice without its downloaded copy: explicit offline recovery, no replacement until tapped.
+route: settings:fonts
+downloads: offline
+interfaceFont: Literata
+translationFont: Literata
+see: A chosen font is missing
+shot: font_recovery.png
+tap: Get Literata
+wait: 500
+tap: Get font
+sleep: 400
+wait: 500
+see: Try again
+shot: font_recovery_offline.png
+tap: Cancel this download
+wait: 400
+see: Get font
+tap: Close
+wait: 500
+tap: Use Figtree instead
+sleep: 500
+wait: 500
+see: Fonts
+scroll: down
+scroll: down
+shot: font_recovery_explicit_choice.png

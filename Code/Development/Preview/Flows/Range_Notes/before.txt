@@ -1,0 +1,13 @@
+route: reader:1:1
+hold: 0
+wait: 500
+tap: Choose a range from here
+wait: 500
+shot: range_before.png
+tap: Cancel choosing a range
+wait: 500
+hold: 0
+wait: 500
+tap: Write a note
+wait: 500
+shot: note_before.png

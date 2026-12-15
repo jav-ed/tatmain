@@ -1,0 +1,35 @@
+# The ayah slider of the reader (owner, 2026-12-05, Project_Manag/Docs/Design/Navigation/ayah_Scrubber.md, "In the reader"): the gold thumb on the left edge, bounded by the surah, on a track the whole height of the edge with the thumb at its share of the surah; held, the text dims and the dark lens stands beside the finger, the whole surah when it moves fast and twenty ayat when it moves slowly.
+# Yaseen has 83 ayat; Al-Baqara (286) is the long case for the ruler. The thumb shows only after the reader's own finger moved the text, so every page swipes first. `fingerdown: Go to an ayah` presses the middle of the track, so the finger starts at the middle of the surah. A `fingerby:` is ten moves 16 ms apart, so 30 dp is a slow finger (190 dp a second) and 200 dp a fast one (1250). Pictures with pages.py, for example:
+#   pages.py pages_reader_slider.toml Scratch/Screenshots/reader_slider after --wait-lock 600   # the lock waits 600 s at most
+#   pages.py pages_reader_slider.toml Scratch/Screenshots/reader_slider large --themes light --extra "fontScale: 2.0"
+# Nothing here types a word of the Quran: the routes name a surah and an ayah, the steps name controls.
+
+# The thumb at rest, shown after a swipe: near the start of the surah, so at the top of the left edge.
+[[page]]
+name = "edge_shown"
+height = 780
+lines = ["route: reader:2:1", "swipe: up", "wait: 300"]
+
+# A slow finger: the text dims, and the lens shows twenty ayat around the finger with the whole surah as a line under them.
+[[page]]
+name = "edge_slow"
+height = 780
+lines = ["route: reader:2:1", "swipe: up", "wait: 300", "fingerdown: Go to an ayah | 8", "fingerby: 0 30", "wait: 300"]
+
+# A fast finger going up: the lens shows the whole surah, a mark at each ten, and the number goes by tens.
+[[page]]
+name = "edge_fast"
+height = 780
+lines = ["route: reader:2:1", "swipe: up", "wait: 300", "fingerdown: Go to an ayah | 8", "fingerby: 0 -250", "wait: 300"]
+
+# Fast, down into the end zone at the foot: the last ayah, the rim of the lens and the thumb turn gold.
+[[page]]
+name = "edge_end"
+height = 780
+lines = ["route: reader:2:1", "swipe: up", "wait: 300", "fingerdown: Go to an ayah | 8", "fingerby: 0 400", "wait: 300"]
+
+# A short surah: Yaseen, a slow finger.
+[[page]]
+name = "edge_short"
+height = 780
+lines = ["route: reader:36:1", "swipe: up", "wait: 300", "fingerdown: Go to an ayah | 8", "fingerby: 0 30", "wait: 300"]

@@ -1,0 +1,146 @@
+# The duas section (Z-D2, 2026-10-30), for pages.py, with the MADE-UP rows of Fixtures/made_up_duas.json (no real dua): the line on the page of all features, the categories, the duas of a category, and one dua in the cases that
+# stress the layout (one ayah, two ayat, the longest ayah, a dua of the Sunnah, a long title, a wide window, a narrow phone). Look at it light and Night, at `--extra "fontScale: 2.0"` and at `--extra "direction: rtl"`:
+#   pages.py pages_duas.toml Scratch/Screenshots/duas after --wait-ready 600
+# Why and what was seen: Project_Manag/Docs/Dua/screens.md. The pages need a duas file; `duas:` is the setup line of the offscreen driver. The topics of the fixture carry the nine REAL topic ids with made-up names
+# (the app draws an emblem for each id and stops on any other); to judge the real names, point `duas:` at the held list instead: --extra "duas: ../02_Quran_Assets/Duas/duas.json" (pictures stay in Scratch).
+common = ["duas: Code/Development/Preview/Fixtures/made_up_duas.json", "clock: hand"]
+
+[[page]]
+name = "menu"
+width = 375
+height = 812
+lines = ["route: menu"]
+
+[[page]]
+name = "categories"
+width = 375
+height = 812
+lines = ["route: duas"]
+
+[[page]]
+name = "list"
+width = 375
+height = 812
+lines = ["route: duas:essentials"]
+
+[[page]]
+name = "short"
+width = 375
+height = 812
+lines = ["route: duas:essentials:sample-short"]
+
+[[page]]
+name = "two"
+width = 375
+height = 812
+lines = ["route: duas:essentials:sample-two-ayahs"]
+
+[[page]]
+name = "long"
+width = 375
+height = 900
+lines = ["route: duas:essentials:sample-long"]
+
+[[page]]
+name = "sunnah"
+width = 375
+height = 812
+lines = ["route: duas:worship-reflection:sample-sunnah"]
+
+[[page]]
+name = "longtitle"
+width = 375
+height = 812
+lines = ["route: duas:protection-hardship:sample-long-title"]
+
+[[page]]
+name = "wide"
+width = 900
+height = 700
+lines = ["route: duas:essentials:sample-two-ayahs"]
+
+[[page]]
+name = "narrow"
+width = 320
+height = 640
+lines = ["route: duas:protection-hardship:sample-long-title"]
+
+# The first page (Z-D9): the search with a hit and with none, and the page in a wide window (three columns of tiles). The page itself is "categories" above; look at it at fontScale 1.5 (rows) and rtl too.
+# With the hand clock time passes only through `wait:`: a typed word is on the screen (and the list filtered) only after the wait that follows it, so every page that types ends with one.
+[[page]]
+name = "search_hit"
+width = 375
+height = 812
+lines = ["route: duas", "tap: Search the names of duas", "wait: 300", "type: dua", "wait: 500"]
+
+[[page]]
+name = "search_none"
+width = 375
+height = 812
+lines = ["route: duas", "tap: Search the names of duas", "wait: 300", "type: zzz", "wait: 900"]
+
+[[page]]
+name = "categories_wide"
+width = 900
+height = 700
+lines = ["route: duas"]
+
+# The page of a topic (Z-D10). "list" above is the first topic with nine made-up duas, so it has its field ("Search in ..."); "topic_short" is a topic of one dua, whose emblem rests under the row once it has faded in (the first picture of a
+# hand-clock run is taken before that, so the page waits 1500 ms). Look at the short one at fontScale 2.0
+# (the emblem leaves when the rows fill the screen), in a wide window and at rtl, and the long one at fontScale 1.5. To see the real list (28 duas in the longest topic, 4 in the shortest) point `duas:` at the held file, see the top.
+[[page]]
+name = "topic_short"
+width = 375
+height = 812
+lines = ["route: duas:forgiveness-mercy", "wait: 1500"]
+
+[[page]]
+name = "topic_wide"
+width = 900
+height = 700
+lines = ["route: duas:forgiveness-mercy", "wait: 1500"]
+
+[[page]]
+name = "topic_search_hit"
+width = 375
+height = 812
+lines = ["route: duas:essentials", "tap: Search in Made up: the first topic", "wait: 300", "type: fourth", "wait: 500"]
+
+[[page]]
+name = "topic_search_none"
+width = 375
+height = 812
+lines = ["route: duas:essentials", "tap: Search in Made up: the first topic", "wait: 300", "type: zzz", "wait: 900"]
+
+# Your duas (Z-D14): the section above the topics. `savedDuas:` is a setup line of the driver (the ids of the duas the reader saved, the first one the newest); these are ids of the made-up fixture. Three rows show, a
+# fourth makes "Show all 4". Look at the pages at fontScale 1.5 and 2.0 (the rows have no tiles to take room from) and in the three themes.
+[[page]]
+name = "yours_one"
+width = 375
+height = 812
+lines = ["savedDuas: sample-short", "route: duas", "wait: 1500"]
+
+[[page]]
+name = "yours_three"
+width = 375
+height = 812
+lines = ["savedDuas: sample-short,sample-sunnah,sample-forgiveness", "route: duas", "wait: 1500"]
+
+[[page]]
+name = "yours_four"
+width = 375
+height = 812
+lines = ["savedDuas: sample-short,sample-sunnah,sample-forgiveness,sample-family", "route: duas", "wait: 1500"]
+
+[[page]]
+name = "yours_four_all"
+width = 375
+height = 812
+lines = ["savedDuas: sample-short,sample-sunnah,sample-forgiveness,sample-family", "route: duas", "wait: 1500", "tap: Show all 4", "wait: 700"]
+
+# At a large text size the button is below the screen and a lazy list composes only what is in view, so the section is scrolled to first (the head of "Your duas" is the second item of the list).
+[[page]]
+name = "yours_four_all_scrolled"
+width = 375
+height = 812
+lines = ["savedDuas: sample-short,sample-sunnah,sample-forgiveness,sample-family", "route: duas", "wait: 1500", "scrollto: 1", "wait: 700", "tap: Show all 4", "wait: 700"]

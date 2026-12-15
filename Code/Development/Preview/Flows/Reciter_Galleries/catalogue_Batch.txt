@@ -1,0 +1,103 @@
+route: reciters
+size: 375x667
+clock: settled
+downloads: instant
+reduceMotion: on
+tap: Search other voices
+type: kanakeri
+see: Abdulhadi Kanakeri
+tap: Abdulhadi Kanakeri
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard.
+shot: kanakeri-downloads.png
+tap: Back
+clear:
+type: khalaf
+see: Abdullah Al-Khalaf
+tap: Abdullah Al-Khalaf
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in 4 surahs whose times do not fit their recording.
+shot: khalaf-downloads.png
+tap: Back
+clear:
+type: mattrod
+see: Abdullah Al-Mattrod
+tap: Abdullah Al-Mattrod
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard.
+tap: Back
+clear:
+type: mousa
+see: Abdullah Al-Mousa
+tap: Abdullah Al-Mousa
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in 23 surahs whose times do not fit their recording.
+shot: mousa-downloads.png
+tap: Back
+clear:
+type: basfer
+see: Abdullah Basfer
+tap: Abdullah Basfer
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in 112 surahs whose times do not fit their recording.
+shot: basfer-downloads.png
+tap: Back
+clear:
+type: nufais
+see: Ahmad Al Nufais
+tap: Ahmad Al Nufais
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in 3 surahs whose times do not fit their recording.
+shot: nufais-downloads.png
+tap: Back
+clear:
+type: nabil
+see: Nabil Al Rifay
+tap: Nabil Al Rifay
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in one surah whose times do not fit its recording.
+shot: nabil-downloads.png
+tap: Back
+clear:
+type: peshawa
+see: Peshawa Qadr Al-Kurdi
+tap: Peshawa Qadr Al-Kurdi
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in 19 surahs whose times do not fit their recording.
+shot: peshawa-downloads.png
+tap: Back
+clear:
+type: salah albudair
+see: Salah Albudair
+tap: Salah Albudair
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in 21 surahs whose times do not fit their recording.
+shot: albudair-before.png
+tap: Photographs
+see: Photograph 1 of 1
+see: This photograph is not on this phone yet. Get the photographs below to view it.
+tap: More photographs
+tap: Get it
+sleep: 1500
+see: Alhamdulillah, it is installed.
+tap: Close
+see: Photograph 1 of 1
+shot: albudair-gallery.png
+tap: Photo credits
+see: Photograph by Salah Al Budair
+see: CC BY-SA 4.0
+shot: albudair-credit.png
+restore: local
+see: Photograph by Salah Al Budair
+tap: Back
+see: Photograph 1 of 1
+shot: albudair-restored.png

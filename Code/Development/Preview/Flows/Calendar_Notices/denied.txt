@@ -1,0 +1,11 @@
+route: calendar:notices
+calendarNotices: denied
+now: 2026-10-26T10:00:00Z
+tap: Ashura
+sleep: 500
+see: You said no, so no calendar notice can appear. You can ask again.
+missing: Show a notice now
+shot: notices_denied.png
+tap: Turn all calendar notices off
+sleep: 500
+calendarplan: off

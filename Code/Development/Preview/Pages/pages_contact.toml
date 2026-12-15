@@ -1,0 +1,26 @@
+# The Contact us page (2026-10-30; Project_Manag/Docs/Contact/contact_Plan.md), for pages.py: the page as the reader first sees it, and the state after a tap on a reason where no email app opens.
+# The offscreen driver is headless, so a tap on a reason ends in the platform's "no email app" failure and the page shows its notice: that is the state a phone without an email app shows, and no
+# real email app opens on this machine.
+# pages.py pages_contact.toml Scratch/Screenshots/contact before --trim
+# pages.py pages_contact.toml Scratch/Screenshots/contact_large after --themes light --extra "fontScale: 2.0" --trim
+# pages.py pages_contact.toml Scratch/Screenshots/contact_rtl after --themes light --extra "direction: rtl" --trim
+# The heights leave room for the largest text size (2.0); --trim cuts the empty paper.
+common = ["now: 2026-10-21T13:10:00Z"]
+
+[[page]]
+name = "contact"
+height = 1800
+lines = ["route: contact"]
+
+# After a tap on a reason where no email app opens: the notice sits between the reasons and the address.
+[[page]]
+name = "contact_nomail"
+height = 1800
+lines = ["route: contact", "tap: Tell us about a mistake"]
+
+# A narrow phone (320 wide): the longest summary wraps to three lines and the address stays whole.
+[[page]]
+name = "contact_narrow"
+width = 320
+height = 2000
+lines = ["route: contact"]

@@ -1,0 +1,22 @@
+# Use --font-host with the current reviewed publication for actual HTTPS image transfers.
+route: reciter:mp3quran.102:photos
+size: 375x667
+clock: settled
+downloads: instant
+tap: Photo 2
+tap: More photographs
+shot: photos-download.png
+tap: Get it
+sleep: 1500
+see: Alhamdulillah, it is installed.
+tap: Close
+see: Photograph 2 of 4
+shot: gallery-downloaded-2.png
+tap: Photo 3
+shot: gallery-downloaded-3.png
+tap: Photo 4
+shot: gallery-downloaded-4.png
+tap: Photo credits
+see: Photograph by Sazwanmisuari
+see: CC0
+shot: photo-credit-downloaded.png

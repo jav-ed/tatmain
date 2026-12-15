@@ -1,0 +1,10 @@
+route: reciter:mp3quran.221
+size: 375x667
+clock: settled
+downloads: instant
+see: All 114 surahs
+missing: Juz downloads
+shot: raad-downloads.png
+tap: Hear a short recitation
+sleep: 600
+shot: raad-preview.png

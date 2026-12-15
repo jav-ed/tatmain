@@ -1,0 +1,14 @@
+# Large device text, long script metadata and ordinary gestures on a supported phone width.
+route: settings:textsize
+moreTranslations: de.aburida,ur.jalandhry
+scroll: down
+scroll: down
+scroll: down
+shot: sizes_large_inherited.png
+tap: Make German · Abu Rida larger
+see: Custom size
+shot: sizes_large_custom.png
+tap: Use translation size
+missing: Custom size
+scroll: down
+shot: sizes_large_reset.png

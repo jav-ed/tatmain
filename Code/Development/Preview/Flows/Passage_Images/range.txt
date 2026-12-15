@@ -1,0 +1,5 @@
+route: reader:2:34
+hold: 2:34
+tap: Choose a range from here
+scrollto: 2:35
+press: 2:35

@@ -1,0 +1,36 @@
+# The voices that are not on the phone: one question for all of them with what they come to, and one row each. Use --font-host with the verified local publication for actual Caddy HTTPS transfers.
+# Run at size: 360x780.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:adam-synagda,adhan:atcovi
+tap: Adhan voices
+see: 5 voices are not on this phone
+tap: Get all · 19.5 MB
+see: Get 5
+shot: ask_all.png
+tap: Not now
+see: 5 voices are not on this phone
+tap: Get Andrewler
+shot: ask_one.png
+tap: Get it
+sleep: 1500
+wait: 600
+see: Alhamdulillah, it is installed.
+see: Thank you, Andrewler and Wikimedia Commons.
+shot: installed.png
+tap: Close
+see: Play Andrewler
+see: 4 voices are not on this phone
+tap: Get all · 18.0 MB
+tap: Get 4
+sleep: 1500
+wait: 600
+missing: voices are not on this phone
+see: Play Shalqar mosque
+shot: all_here.png
+tap: Close the adhan voices
+see: All 7 on this phone

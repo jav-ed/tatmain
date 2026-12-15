@@ -1,0 +1,27 @@
+# Existing installed fonts load without a network; active choices must be replaced before removal.
+route: downloads:fonts
+downloads: offline
+downloaded: font:Literata
+interfaceFont: Literata
+tap: Literata
+wait: 500
+see: Choose where to use it
+missing: Remove from this phone
+shot: font_selected_protected.png
+tap: Choose where to use it
+wait: 500
+scroll: down
+scroll: down
+tap: Figtree
+sleep: 500
+wait: 500
+tap: Back
+wait: 500
+tap: Literata
+wait: 500
+tap: Remove from this phone
+wait: 400
+tap: Remove
+sleep: 500
+wait: 500
+shot: font_removed.png

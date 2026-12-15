@@ -1,0 +1,20 @@
+route: reciter:mp3quran.102
+size: 375x667
+clock: settled
+downloads: instant
+shot: profile.png
+tap: Photographs
+see: Photograph 1 of 4
+shot: gallery-primary.png
+tap: Photo 2
+see: This photograph is not on this phone yet. Get the photographs below to view it.
+tap: Photo credits
+see: Photograph by وليد أيوب
+see: CC BY-SA 3.0
+shot: photo-credit-offline.png
+restore: local
+see: Photograph by وليد أيوب
+tap: Back
+see: Photograph 2 of 4
+tap: Back
+see: Recitation and style: its source does not say

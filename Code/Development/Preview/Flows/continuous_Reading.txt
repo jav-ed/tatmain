@@ -1,0 +1,12 @@
+# Supply route: reader:3:1. No source text is typed or changed; only metadata labels and gestures are used.
+see: 3. Aal-i-Imraan
+shot: opened.png
+see: Facts about this surah ›
+scroll: up
+wait: 800
+shot: previous.png
+see: 2. Al-Baqara
+scroll: down
+wait: 800
+shot: returned.png
+see: 3. Aal-i-Imraan

@@ -1,0 +1,14 @@
+# Synthetic connection failure then a silent successful retry; not native transport proof.
+route: list
+size: 375x667
+clock: settled
+audio: retry
+reduceMotion: on
+tap: Listen to Al-Faatiha
+see: Try again
+see: Close the player
+shot: retry.png
+tap: Try again
+see: Pause
+missing: Try again
+shot: retried.png

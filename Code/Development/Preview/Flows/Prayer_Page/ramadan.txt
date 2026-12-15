@@ -1,0 +1,10 @@
+# On a day of Ramadan the card of the fast is the one deep card of the page, so the next prayer stands on the paper with the same door under it.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2027-02-18T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:adam-synagda
+see: Sound for Maghrib
+shot: ramadan.png

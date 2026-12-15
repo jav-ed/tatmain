@@ -1,0 +1,42 @@
+# The two pages that state what is known (N11, 2026-10-22), for pages.py: "Check Arabic (Quran)" (route textcheck) and the facts of a surah (route facts:<surah>).
+# The facts of Al-Baqara (2) have the longest numbers, Al-Faatiha (1) is the one surah whose Bismillah is counted, Al-Hajj (22) has two prostrations and so the longest value on the page.
+# A design pass over the two takes them before and after a change: pages.py pages_facts.toml Scratch/Screenshots/facts after --trim
+common = []
+
+[[page]]
+name = "textcheck"
+height = 1500
+lines = ["route: textcheck"]
+
+[[page]]
+name = "facts2"
+height = 900
+lines = ["route: facts:2"]
+
+[[page]]
+name = "facts1"
+height = 900
+lines = ["route: facts:1"]
+
+[[page]]
+name = "facts22"
+height = 900
+lines = ["route: facts:22"]
+
+[[page]]
+name = "facts22_narrow"
+width = 320
+height = 900
+lines = ["route: facts:22"]
+
+[[page]]
+name = "facts22_wide"
+width = 900
+height = 900
+lines = ["route: facts:22"]
+
+[[page]]
+name = "textcheck_narrow"
+width = 320
+height = 1500
+lines = ["route: textcheck"]

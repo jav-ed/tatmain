@@ -1,0 +1,7 @@
+route: reciter:ar.husary
+size: 375x667
+clock: settled
+downloads: instant
+shot: reciter-before.png
+tap: Back
+shot: reciters-before.png

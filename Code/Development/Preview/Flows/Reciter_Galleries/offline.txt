@@ -1,0 +1,16 @@
+route: reciter:mp3quran.102:photos
+size: 375x667
+clock: settled
+downloads: offline
+reduceMotion: on
+tap: Photo 2
+tap: More photographs
+tap: Get it
+sleep: 600
+shot: photographs-offline.png
+tap: Close
+see: This photograph is not on this phone yet. Get the photographs below to view it.
+tap: Photo credits
+see: Photograph by وليد أيوب
+see: CC BY-SA 3.0
+shot: credit-offline-reduced.png

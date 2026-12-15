@@ -1,11 +1,12 @@
 #!/usr/bin/env -S uv run --script
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = []
 # ///
 """Run fast, headless UI, or full JVM tests with one worker and an isolated single-use daemon."""
 
 import argparse
+from contextlib import contextmanager
 import fcntl
 import json
 import os
@@ -14,6 +15,7 @@ import re
 import signal
 import subprocess
 import time
+import tomllib
 import uuid
 import xml.etree.ElementTree as ET
 
@@ -27,7 +29,7 @@ BUILD_LOCK_POLL_SECONDS = 0.5
 MAX_LOCK_WAIT_SECONDS = 1800
 # The lock of compile.py, offscreen.py and the emulator tools (bounded_gradle.py of the app-skills skill). A compile or an offscreen run rewrites shared/build while a test JVM
 # reads its classes, and the tests then die with NoClassDefFoundError (seen 2026-11-02 with three sessions at work), so a test run holds this lock as well.
-BUILD_LOCK = "/tmp/quran-gradle.lock"
+BUILD_LOCK = tomllib.loads((ROOT / "app_skills.toml").read_text())["tools"]["build_lock"]
 # The thread dump of a run that hit its limit (see dump_test_workers): the most one dump may take, and the gap between the two.
 THREAD_DUMP_SECONDS = 30
 THREAD_DUMP_GAP_SECONDS = 3
@@ -42,9 +44,50 @@ def available_memory_mib():
     return int(memory["MemAvailable"].split()[0]) // 1024
 
 
-def wait_for_run(process, timeout):
+@contextmanager
+def termination_requests():
+    # Record the signal even while Popen is returning. Never interrupt cleanup between signalling and reaping.
+    received = []
+    def request(signum, frame):
+        if not received:
+            received.append(signum)
+    previous = {sig: signal.signal(sig, request) for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)}
+    try:
+        yield received
+    finally:
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
+
+
+def stop_owned_run(process, env, output):
+    # The private daemon can leave the client's process group. Its registry is isolated by the runner lock.
+    try:
+        os.killpg(process.pid, signal.SIGTERM)
+    except ProcessLookupError:
+        pass
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        process.poll()
+        try:
+            os.killpg(process.pid, 0)
+        except ProcessLookupError:
+            break
+        time.sleep(0.1)
+    else:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    process.wait()
+    subprocess.run([str(ROOT / "gradlew"), "--stop"], cwd=ROOT, env=env,
+                   stdout=output, stderr=subprocess.STDOUT, timeout=30, check=True)
+
+
+def wait_for_run(process, timeout, received):
     deadline = time.monotonic() + timeout
     while True:
+        if received:
+            raise RunLimit(f"Test run interrupted by {signal.Signals(received[0]).name}")
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise RunLimit(f"Test run exceeded {timeout}s")
@@ -153,10 +196,12 @@ def main():
         log = logs / f"{stem}.log"
         print(f"Running :shared:{TASKS[args.group]} with one Gradle worker, 1536 MiB daemon heap and 512 MiB test heap. Log: {log}", flush=True)
         start = time.monotonic()
-        with log.open("w") as output:
+        with log.open("w") as output, termination_requests() as received:
             process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
             try:
-                code = wait_for_run(process, timeout)
+                code = wait_for_run(process, timeout, received)
+                if received:
+                    raise RunLimit(f"Test run interrupted by {signal.Signals(received[0]).name}")
             except (RunLimit, KeyboardInterrupt) as interrupted:
                 # A run that stood still for its whole time limit leaves the thread dump of its test worker beside the log, taken before the run is stopped. The dump must never keep the run from being stopped.
                 dumped = ""
@@ -165,23 +210,18 @@ def main():
                         dumped = " " + dump_test_workers(process.pid, logs / f"{stem}.threads.txt")
                     except (OSError, subprocess.SubprocessError) as problem:
                         dumped = f" The thread dump of the test worker failed: {problem}."
-                try:
-                    os.killpg(process.pid, signal.SIGTERM)
-                except ProcessLookupError:
-                    pass  # The client already exited while cancellation was being requested.
-                try:
-                    process.wait(timeout=15)
-                except subprocess.TimeoutExpired:
-                    try:
-                        os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass  # Exit raced with the final signal; still collect the process below.
-                    process.wait()
-                # This registry is isolated and its lock is held; stop only our own remaining workers/daemon.
-                subprocess.run([str(ROOT / "gradlew"), "--stop"], cwd=ROOT, env=env,
-                               stdout=output, stderr=subprocess.STDOUT, timeout=30)
                 reason = str(interrupted) if isinstance(interrupted, RunLimit) else "Test run interrupted"
-                raise SystemExit(f"{reason}. See {log}; this is not a passing result.{dumped}")
+                code = 128 + received[0] if received else 1
+                try:
+                    stop_owned_run(process, env, output)
+                except (OSError, subprocess.SubprocessError) as problem:
+                    reason += f". Cleanup failed: {problem}"
+                result = {"group": args.group, "filter": args.tests, "fresh": args.fresh, "exit_code": code,
+                          "outcome": "INTERRUPTED", "reason": reason, "log": str(log),
+                          "seconds": round(time.monotonic() - start, 3)}
+                (logs / f"{stem}.json").write_text(json.dumps(result, indent=2) + "\n")
+                print(f"{reason}. See {log}. This is not a passing result.{dumped}", flush=True)
+                raise SystemExit(code)
         body = log.read_text(errors="replace")
         outcomes = dict(re.findall(r"^> Task (:\S+)(?: (UP-TO-DATE|FROM-CACHE|NO-SOURCE|SKIPPED|FAILED))?", body, re.M))
         task = f":shared:{TASKS[args.group]}"

@@ -43,7 +43,7 @@ shared/src/commonMain/kotlin/com/example/quran/
     DuaPassageText.kt       the reader's own Arabic and translations for a passage, handed to the feature as a slot
   navigation/Routes.kt      DuaPage, DuaCategoryPage(id), DuaDetailPage(id); StartRoute.kt: duas, duas:<category>, duas:<category>:<dua>
   PlatformServices.kt       duasFile: the text of the build's duas file, null for a build with none
-.agents/skills/app-skills/Code/Preview/Fixtures/made_up_duas.json   the made-up rows for pictures (the offscreen line `duas: path`)
+Code/Development/Preview/Fixtures/made_up_duas.json   the made-up rows for pictures (the offscreen line `duas: path`)
 Quran_Assets, Code/Duas/
     fetch_quran_com.py      reads the list on quran.com/duas (entries and the passages each points to) into the held assets folder: Duas/quran_com_duas.json, read-only, recorded in the manifest
     import_duas.py          turns it into the duas file (Duas/duas.json, format version 2) with the same checks as the app makes at load

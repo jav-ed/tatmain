@@ -1,0 +1,35 @@
+# A connection change holds an active transfer. Manual Pause then stays paused when Wi-Fi returns.
+route: downloads:fonts
+downloads: halfway
+downloadNetwork: Wifi
+wifiOnly: on
+tap: Literata
+wait: 500
+tap: Get font
+sleep: 400
+wait: 500
+see: Pause
+network: Other
+sleep: 300
+wait: 500
+see: Waiting for Wi-Fi
+shot: wifi_lost.png
+tap: Pause #1
+wait: 500
+see: Continue
+network: Wifi
+sleep: 300
+wait: 500
+see: Continue
+shot: wifi_manual_pause.png
+tap: Continue #1
+sleep: 400
+wait: 500
+see: Pause
+tap: Pause #1
+wait: 500
+tap: Throw away what was kept
+sleep: 400
+wait: 500
+see: Get font
+shot: wifi_discarded.png

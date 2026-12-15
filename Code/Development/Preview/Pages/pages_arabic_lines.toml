@@ -1,0 +1,31 @@
+# The Arabic lines that are 34 sp or more, on a phone of 320 dp (2026-10-22; the same list at twice the text size is `--extra "fontScale: 2.0"`), for pages.py. The Bismillah is about 245 dp wide at 34 sp, and the longest Arabic name of a
+# surah (63, nine letters) is the longest name a hero card has to hold, so these pages show whether a line wraps or is cut where a card is narrow. The routes are the places that draw such a line:
+# the card and the Bismillah that open a surah in the reader (`reader_*`, SurahHeader), the surah facts (`facts_*`) and "Continue reading" on the page of all features (`menu_*`, ReadingBlock).
+# Take them without --trim: they are the size of a phone.
+# pages.py pages_arabic_lines.toml Scratch/Screenshots/arabic_lines look --themes light
+# pages.py pages_arabic_lines.toml Scratch/Screenshots/arabic_lines look2x --themes light --extra "fontScale: 2.0"
+common = ["now: 2026-10-21T13:10:00Z"]
+
+[[page]]
+name = "reader_bismillah"
+width = 320
+height = 640
+lines = ["route: reader:2:1"]
+
+[[page]]
+name = "reader_long_name"
+width = 320
+height = 640
+lines = ["route: reader:63:1"]
+
+[[page]]
+name = "menu_long_name"
+width = 320
+height = 640
+lines = ["position: 63:1", "route: menu"]
+
+[[page]]
+name = "facts_long_name"
+width = 320
+height = 640
+lines = ["route: facts:63"]

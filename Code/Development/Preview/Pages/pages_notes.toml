@@ -1,0 +1,106 @@
+# The sheets of the reader's own things (N11, 2026-10-22), for pages.py: the notes on an ayah and the collections an ayah can be put in. Both are opened by holding the first ayah in view (2:34) and
+# choosing a row of its actions, so every page is the reader, one hold and one tap. The words of the notes and the names of the collections are the reader's own, never Quran text.
+# A design pass over the two sheets takes them before and after a change: pages.py pages_notes.toml Scratch/Screenshots/notes after
+common = []
+
+[[page]]
+name = "note_empty"
+height = 780
+lines = ["route: reader:2:34", "hold: 0", "tap: Write a note"]
+
+[[page]]
+name = "note_typed"
+height = 780
+lines = ["route: reader:2:34", "hold: 0", "tap: Write a note", "type: Ask my teacher what this means for how I treat people at work"]
+
+[[page]]
+name = "note_two"
+height = 780
+lines = [
+  "notes: 2:34=Remember to be humble | 2:34=Ask my teacher what the second part means, and write it here after the lesson on Friday so I do not lose it before the next one",
+  "route: reader:2:34", "hold: 0", "tap: Notes on this ayah (2)",
+]
+
+[[page]]
+name = "note_change"
+height = 780
+lines = [
+  "notes: 2:34=Remember to be humble | 2:34=Ask my teacher what the second part means, and write it here after the lesson on Friday so I do not lose it before the next one",
+  "route: reader:2:34", "hold: 0", "tap: Notes on this ayah (2)", "tap: Change #0",
+]
+
+# Words typed for a new note, then Change and Cancel: the new field is back with the words still in it.
+[[page]]
+name = "note_draft"
+height = 780
+lines = [
+  "notes: 2:34=Remember to be humble | 2:34=Ask my teacher what the second part means, and write it here after the lesson on Friday so I do not lose it before the next one",
+  "route: reader:2:34", "hold: 0", "tap: Notes on this ayah (2)",
+  "type: Ask my teacher what this means for how I treat people at work", "tap: Change #0", "tap: Cancel",
+]
+
+[[page]]
+name = "note_delete"
+height = 780
+lines = [
+  "notes: 2:34=Remember to be humble | 2:34=Ask my teacher what the second part means, and write it here after the lesson on Friday so I do not lose it before the next one",
+  "route: reader:2:34", "hold: 0", "tap: Notes on this ayah (2)", "tap: Delete this note #0",
+]
+
+[[page]]
+name = "note_narrow"
+width = 320
+height = 780
+lines = [
+  "notes: 2:34=Remember to be humble | 2:34=Ask my teacher what the second part means, and write it here after the lesson on Friday so I do not lose it before the next one",
+  "route: reader:2:34", "hold: 0", "tap: Notes on this ayah (2)",
+]
+
+[[page]]
+name = "note_wide"
+width = 900
+height = 780
+lines = [
+  "notes: 2:34=Remember to be humble | 2:34=Ask my teacher what the second part means, and write it here after the lesson on Friday so I do not lose it before the next one",
+  "route: reader:2:34", "hold: 0", "tap: Notes on this ayah (2)",
+]
+
+[[page]]
+name = "coll_empty"
+height = 780
+lines = ["route: reader:2:34", "hold: 0", "tap: Add to a collection"]
+
+[[page]]
+name = "coll_some"
+height = 780
+lines = [
+  "collections: Patience=2:34,18:10 | For my mother=2:255 | To learn by heart this Ramadan, one ayah every week with my teacher=2:34,3:190 | Questions for the imam=",
+  "route: reader:2:34", "hold: 0", "tap: In 2 collections",
+]
+
+# "New collection" at the end of the list opens the field for the name. Before 2026-10-22 the field stood under the list all the time, so this page fails on a build of that time (no "New collection" to tap).
+[[page]]
+name = "coll_new"
+height = 780
+lines = [
+  "collections: Patience=2:34,18:10 | For my mother=2:255 | To learn by heart this Ramadan, one ayah every week with my teacher=2:34,3:190 | Questions for the imam=",
+  "route: reader:2:34", "hold: 0", "tap: In 2 collections", "tap: New collection", "type: For my teacher",
+]
+
+[[page]]
+name = "coll_narrow"
+width = 320
+height = 780
+lines = [
+  "collections: Patience=2:34,18:10 | For my mother=2:255 | To learn by heart this Ramadan, one ayah every week with my teacher=2:34,3:190 | Questions for the imam=",
+  "route: reader:2:34", "hold: 0", "tap: In 2 collections",
+]
+
+[[page]]
+name = "coll_wide"
+width = 900
+height = 780
+lines = [
+  "collections: Patience=2:34,18:10 | For my mother=2:255 | To learn by heart this Ramadan, one ayah every week with my teacher=2:34,3:190 | Questions for the imam=",
+  "route: reader:2:34", "hold: 0", "tap: In 2 collections",
+]

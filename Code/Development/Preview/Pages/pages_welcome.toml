@@ -1,0 +1,49 @@
+# The first-run welcome page (N11, 2026-10-22), for pages.py: the page the very first start shows. `welcome` is the whole page in one tall picture, `first` and `small` are what a reader sees
+# before scrolling on a phone of 360x780 and of 320x640 (take these two without --trim, they are the size of a phone and the picture must keep it), `narrow` and `wide` are the page at
+# 320 and 900, `long` and `long_first` are the page with a long list of translations on the phone (all 17 English translators and ten more languages), to see where "Start reading" stands
+# when the page grows. The bar with "Start reading" is pinned to the foot of the screen, so a tall picture is as tall as it is asked and the bar stands at its foot, and --trim cuts nothing:
+# since the redraw judge the page by `first`, `small` and `long_first`, and use the tall ones only to see the whole list.
+# pages.py pages_welcome.toml Scratch/Screenshots/welcome before --trim --only welcome,long
+# pages.py pages_welcome.toml Scratch/Screenshots/welcome before --only first,small,long_first --themes light
+# pages.py pages_welcome.toml Scratch/Screenshots/welcome before --trim --only narrow,wide --themes light
+common = ["now: 2026-10-21T13:10:00Z"]
+
+[[page]]
+name = "welcome"
+height = 1700
+lines = ["route: welcome"]
+
+[[page]]
+name = "first"
+width = 360
+height = 780
+lines = ["route: welcome"]
+
+[[page]]
+name = "small"
+width = 320
+height = 640
+lines = ["route: welcome"]
+
+[[page]]
+name = "narrow"
+width = 320
+height = 1900
+lines = ["route: welcome"]
+
+[[page]]
+name = "wide"
+width = 900
+height = 1500
+lines = ["route: welcome"]
+
+[[page]]
+name = "long"
+height = 3600
+lines = ["downloads: instant", "downloaded: en.ahmedali,en.ahmedraza,en.arberry,en.daryabadi,en.hilali,en.itani,en.maududi,en.mubarakpuri,en.pickthall,en.qarai,en.qaribullah,en.sarwar,en.shakir,en.wahiduddin,en.yusufali,tr.ates,fr.hamidullah,id.indonesian,ru.abuadel,fa.ansarian,es.bornez,nl.keyzer,zh.jian,bn.bengali,hi.farooq", "route: welcome"]
+
+[[page]]
+name = "long_first"
+width = 360
+height = 780
+lines = ["downloads: instant", "downloaded: en.ahmedali,en.ahmedraza,en.arberry,en.daryabadi,en.hilali,en.itani,en.maududi,en.mubarakpuri,en.pickthall,en.qarai,en.qaribullah,en.sarwar,en.shakir,en.wahiduddin,en.yusufali,tr.ates,fr.hamidullah,id.indonesian,ru.abuadel,fa.ansarian,es.bornez,nl.keyzer,zh.jian,bn.bengali,hi.farooq", "route: welcome"]

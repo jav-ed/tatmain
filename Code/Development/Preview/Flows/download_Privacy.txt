@@ -1,0 +1,9 @@
+# The existing privacy layout, with the own-service and Wi-Fi-only claims visible.
+route: privacy
+shot: privacy_overview.png
+swipe: up
+wait: 500
+shot: privacy_download_source.png
+swipe: up
+wait: 500
+shot: privacy_download_policy.png

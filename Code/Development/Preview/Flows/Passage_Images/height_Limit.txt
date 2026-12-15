@@ -1,0 +1,17 @@
+route: reader:2:1
+hold: 0
+tap: Choose a range from here
+scrollto: 2:20
+press: 2:20
+see: Ayat 1 to 20
+tap: Share
+tap: Share as an image
+see: Too much for one image
+see: These ayat are too tall for one image. Leave off the translation or choose fewer ayat or share as text.
+sharedimage: none
+shot: height_limit.png
+restore: local
+see: Too much for one image
+tap: Close
+see: Ayat 1 to 20
+shot: height_limit_closed.png

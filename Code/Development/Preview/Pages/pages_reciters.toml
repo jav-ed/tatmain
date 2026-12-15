@@ -1,0 +1,100 @@
+# The reciters pages (N11, 2026-10-22), for pages.py: the list, the page of one reciter (one with a long name, one with a picture), and the page of one reciter with the downloads on.
+# A design pass over the reciters takes them before and after a change: pages.py pages_reciters.toml Scratch/Screenshots/reciters after --trim
+common = ["now: 2026-10-21T13:10:00Z"]
+
+[[page]]
+name = "list"
+height = 1500
+lines = ["route: reciters"]
+
+[[page]]
+name = "listdl"
+height = 1500
+lines = ["downloads: instant", "route: reciters"]
+
+[[page]]
+name = "husary"
+height = 1700
+lines = ["downloads: instant", "reciter: mp3quran.259", "route: reciter:ar.husary"]
+
+[[page]]
+name = "chosen"
+height = 1100
+lines = ["downloads: instant", "reciter: ar.husary", "route: reciter:ar.husary"]
+
+[[page]]
+name = "listhusary"
+height = 700
+lines = ["downloads: instant", "reciter: ar.husary", "route: reciters"]
+
+[[page]]
+name = "listraad"
+height = 700
+lines = ["downloads: instant", "reciter: mp3quran.221", "route: reciters"]
+
+[[page]]
+name = "raad"
+height = 1000
+lines = ["downloads: instant", "route: reciter:mp3quran.221"]
+
+[[page]]
+name = "nodl"
+height = 1000
+lines = ["route: reciter:ar.husary"]
+
+[[page]]
+name = "narrow"
+width = 320
+height = 760
+lines = ["downloads: instant", "reciter: ar.husary", "route: reciters"]
+
+[[page]]
+name = "narrowpage"
+width = 320
+height = 760
+lines = ["downloads: instant", "route: reciter:ar.abdurrahmaansudais"]
+
+[[page]]
+name = "wide"
+width = 900
+height = 760
+lines = ["downloads: instant", "route: reciters"]
+
+[[page]]
+name = "widepage"
+width = 900
+height = 760
+lines = ["downloads: instant", "route: reciter:ar.husary"]
+
+# The ask about the missing photographs (smart capture, 2026-10-30): the card at the top of the list, and the ask that follows it. `testAccess: empty` is a test build with no password saved yet.
+[[page]]
+name = "listask"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: reciters", "wait: 600"]
+
+[[page]]
+name = "listasksheet"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: reciters", "wait: 600", "tap: Get them", "wait: 800"]
+
+[[page]]
+name = "listasklarge"
+width = 390
+height = 1100
+lines = ["downloads: instant", "fontScale: 2.0", "route: reciters", "wait: 600"]
+
+[[page]]
+name = "listasktest"
+width = 390
+height = 844
+lines = ["downloads: instant", "testAccess: empty", "route: reciters", "wait: 600"]
+
+
+# A voice whose ayah times are QUD's (2026-12-01): the line under the facts names them.
+[[page]]
+name = "qudtimes"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: reciter:mp3quran.88"]

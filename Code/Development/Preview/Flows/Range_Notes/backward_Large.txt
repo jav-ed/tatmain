@@ -1,0 +1,28 @@
+# Choosing backwards keeps the earlier ayah above the large action bar; no tap is sent through the bar.
+route: reader:1:2
+notes: 1:2=Existing single note. | 1:3-4=Existing overlapping range note. | 1:6=Outside the chosen range.
+hold: 1
+wait: 500
+tap: Choose a range from here
+wait: 500
+press: 0
+wait: 500
+shot: range_chosen.png
+see: Ayat 2 to 3
+tap: Note
+wait: 500
+see: Notes on ayat 2 to 3
+see: Applies to ayah 2
+see: Applies to ayat 3 to 4
+missing: Applies to ayah 6
+shot: range_note_editor.png
+type: A note for the chosen range.
+restore: local
+wait: 500
+see: Notes on ayat 2 to 3
+see: A note for the chosen range.
+tap: Save note
+sleep: 300
+wait: 500
+see: A note for the chosen range.
+shot: range_note_saved.png

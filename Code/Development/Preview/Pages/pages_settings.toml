@@ -1,0 +1,89 @@
+# The settings pages (N11, 2026-10-22), for pages.py: the list of topics, the page of each topic that has one, the page "How you read", the home's settings and the more translations.
+# A design pass over the settings takes them before and after a change: pages.py pages_settings.toml Scratch/Screenshots/settings after --trim
+common = ["now: 2026-10-21T13:10:00Z"]
+
+[[page]]
+name = "topics"
+height = 2300
+lines = ["route: settings:topics"]
+
+[[page]]
+name = "translation"
+height = 1500
+lines = ["route: settings:topics", "tap: Translation"]
+
+[[page]]
+name = "view"
+height = 1500
+lines = ["route: settings:topics", "tap: View"]
+
+[[page]]
+name = "theme"
+height = 1500
+lines = ["route: settings:topics", "tap: Theme"]
+
+[[page]]
+name = "themefollow"
+height = 1900
+lines = ["systemDark: off", "route: settings:topics", "tap: Theme", "tap: Follow the system"]
+
+[[page]]
+name = "textsize"
+height = 1300
+lines = ["route: settings:topics", "tap: Text size"]
+
+[[page]]
+name = "fonts"
+height = 1500
+lines = ["route: settings:topics", "tap: Fonts"]
+
+[[page]]
+name = "fontstranslation"
+height = 1500
+lines = ["route: settings:topics", "tap: Fonts", "tap: Translation"]
+
+[[page]]
+name = "marks"
+height = 1300
+lines = ["route: settings:topics", "tap: Marks"]
+
+[[page]]
+name = "background"
+height = 1300
+lines = ["route: settings:topics", "tap: Background"]
+
+[[page]]
+name = "aids"
+height = 1100
+lines = ["route: settings:topics", "tap: Reading aids"]
+
+[[page]]
+name = "feedback"
+height = 900
+lines = ["route: settings:topics", "tap: Touch and feedback"]
+
+[[page]]
+name = "howyouread"
+height = 4200
+lines = ["route: settings"]
+
+[[page]]
+name = "home"
+height = 1500
+lines = ["route: settings:home"]
+
+# The page is the home itself with the sheet of choices over its foot, so it is looked at at the height of a phone.
+[[page]]
+name = "homepicture"
+height = 892
+lines = ["route: settings:home:picture"]
+
+[[page]]
+name = "call"
+height = 1300
+lines = ["prayer: place=Makkah;method=UmmAlQura", "call: all", "callOn: FAJR,MAGHRIB", "callReminder: 10", "route: prayer:call"]
+
+[[page]]
+name = "welcome"
+height = 1500
+lines = ["route: welcome"]

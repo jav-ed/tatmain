@@ -1,0 +1,11 @@
+# While Fajr is the prayer that has begun, the card says when it ends under the time left, and the door is the one of the prayer that comes next.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T03:00:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:adam-synagda
+see: Sound for Dhuhr
+see: Fajr time ends at sunrise, 06:24.
+shot: fajr.png

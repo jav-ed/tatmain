@@ -43,7 +43,7 @@ This extracts metadata from the views; it does not move or rename existing sourc
 
 ## Checking it
 
-The notices open and read in the app with the maintained walkthrough `Code/Preview/Flows/credit_Notices.txt` of app-skills. MP3Quran's terms are in the provider record (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/mp3quran_Net.md`); EveryAyah's scope is still unresolved.
+The notices open and read in the app with the maintained walkthrough `Code/Development/Preview/Flows/credit_Notices.txt`. MP3Quran's terms are in the provider record (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/mp3quran_Net.md`); EveryAyah's scope is still unresolved.
 
 ## Reusing the metadata
 

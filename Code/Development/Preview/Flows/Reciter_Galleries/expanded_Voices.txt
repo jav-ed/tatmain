@@ -1,0 +1,86 @@
+route: reciters
+size: 375x667
+clock: settled
+downloads: instant
+reduceMotion: on
+tap: Search other voices
+type: mansour
+see: Mansour Al-Salemi
+tap: Mansour Al-Salemi
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in 7 surahs whose times do not fit their recording.
+shot: mansour-downloads.png
+tap: Back
+see: Mansour Al-Salemi
+clear:
+type: abdulbasit
+see: Abdulbasit Abdulsamad
+tap: Abdulbasit Abdulsamad
+see: All 114 surahs
+missing: Juz downloads
+see: Each surah plays as one continuous recording. Ayah follow-along is unavailable for this recording.
+shot: abdulbasit-downloads.png
+tap: Back
+clear:
+type: hawashi
+see: Ahmad Al-Hawashi
+tap: Ahmad Al-Hawashi
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard.
+shot: hawashi-downloads.png
+tap: Back
+clear:
+type: nauina
+see: Ahmad Nauina
+tap: Ahmad Nauina
+see: All 114 surahs
+missing: Juz downloads
+see: Each surah plays as one continuous recording. Ayah follow-along is unavailable for this recording.
+shot: nauina-downloads.png
+tap: Back
+clear:
+type: bandar
+see: Bandar Balilah
+tap: Bandar Balilah
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard.
+shot: bandar-downloads.png
+tap: Back
+clear:
+type: ali jaber
+see: Ali Jaber
+tap: Ali Jaber
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in 10 surahs whose times do not fit their recording.
+shot: ali-jaber-downloads.png
+tap: Back
+clear:
+type: akdar
+see: Ibrahim Al-Akdar
+tap: Ibrahim Al-Akdar
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in 112 surahs whose times do not fit their recording.
+shot: akdar-downloads.png
+tap: Back
+clear:
+type: altunaiji
+see: Khalifa Altunaiji
+tap: Khalifa Altunaiji
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard.
+shot: altunaiji-downloads.png
+tap: Back
+clear:
+type: hasan saleh
+see: Hasan Saleh
+tap: Hasan Saleh
+see: All 114 surahs
+missing: Juz downloads
+see: The ayah that is recited is marked as it is heard, except in 65 surahs whose times do not fit their recording.
+shot: hasan-saleh-downloads.png

@@ -1,0 +1,25 @@
+# Optional font acquisition and explicit use through the existing settings page.
+# Supply size/theme/direction before --script; use downloads: instant.
+route: settings:fonts
+downloads: instant
+scroll: down
+scroll: down
+shot: fonts_available_to_get.png
+tap: Literata
+wait: 500
+see: Get font
+missing: Read more
+shot: font_consent.png
+tap: Get font
+sleep: 1000
+wait: 600
+see: Use for the interface
+missing: Thank you, Google Fonts.
+shot: font_installed.png
+tap: Use for the interface
+sleep: 500
+wait: 500
+tap: Translation
+tap: Literata
+wait: 500
+shot: font_both_selected.png

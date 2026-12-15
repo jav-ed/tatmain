@@ -1,0 +1,12 @@
+# Silent renderer waiting state; the native engine owns real buffering.
+route: list
+size: 375x667
+clock: settled
+audio: buffering
+reduceMotion: on
+tap: Listen to Al-Faatiha
+see: Loading audio · Ahmad Al Nufais
+shot: buffering.png
+tap: Pause
+missing: Loading audio · Ahmad Al Nufais
+shot: paused.png

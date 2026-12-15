@@ -32,7 +32,7 @@ feature/reader/
     └── PassageShareSheet.kt  range's text/image action choice
 ```
 
-Regression source mirrors `reader/share`; reusable headless walkthroughs belong to the app skill's `Code/Preview/Flows/Passage_Images/`, with one shared post-selection flow for forward/backward/tablet scenarios. `check.py` runs chosen cases sequentially, captures actual return codes and stops on failure. `OffscreenSharing` owns the desktop capture/check/write adapter, with no payload logging. The offscreen folder has ten small peer adapter/runner files; no further move is justified for this change. These are semantic extractions and new files, with no whole-file move for Refac. The shared reader remains independent of platform storage and other features.
+Regression source mirrors `reader/share`; reusable headless walkthroughs belong to `Code/Development/Preview/Flows/Passage_Images/`, with one shared post-selection flow for forward/backward/tablet scenarios. `check.py` runs chosen cases sequentially, captures actual return codes and stops on failure. `OffscreenSharing` owns the desktop capture/check/write adapter, with no payload logging. The offscreen folder has ten small peer adapter/runner files; no further move is justified for this change. These are semantic extractions and new files, with no whole-file move for Refac. The shared reader remains independent of platform storage and other features.
 
 ## Remaining native proof
 

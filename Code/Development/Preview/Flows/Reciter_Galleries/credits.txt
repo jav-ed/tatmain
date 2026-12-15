@@ -1,0 +1,21 @@
+route: credits
+size: 375x667
+clock: settled
+downloads: instant
+tap: Browse photographs
+see: Photograph credits
+tap: Maher Al-Muaiqly
+see: Photograph 4
+shot: credit-images.png
+tap: Photograph 2
+see: Photograph by وليد أيوب
+see: CC BY-SA 3.0
+restore: local
+see: Photograph by وليد أيوب
+tap: Back
+see: Photograph 4
+tap: Back
+see: Photograph credits
+shot: credit-reciters.png
+tap: Back
+see: Browse photographs

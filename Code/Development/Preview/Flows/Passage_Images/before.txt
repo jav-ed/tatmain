@@ -1,0 +1,10 @@
+size: 375x667
+route: reader:2:34
+hold: 0
+tap: Share as an image
+shot: before_card_Light.png
+tap: Close
+hold: 0
+tap: Choose a range from here
+press: 1
+shot: before_range_Light.png

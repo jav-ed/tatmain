@@ -92,7 +92,7 @@ The voice rules apply: Allah, ayat, JazakAllahu khairan for readers, no "verse",
 
 ## Proof owed before the owner is told it is done
 
-Pictures at real size in light and dark, at 360 dp, at text size 1.5, in a wide window and mirrored: the card, the list, one phrase and the counter at zero, mid-count and at the target. A filmstrip of one tap (the tick) and of the arrival ([look at the app without a window](../../../../.agents/skills/app-skills/Operations/look_Without_A_Window.md)). A walk on the emulator with a thumb, then breaking it on purpose: rotate, send the app away and back, the largest text, remove-animations. The screen-reader run only when the owner asks.
+Pictures at real size in light and dark, at 360 dp, at text size 1.5, in a wide window and mirrored: the card, the list, one phrase and the counter at zero, mid-count and at the target. A filmstrip of one tap (the tick) and of the arrival ([look at the app without a window](../../Setup/App_Skills/preview_Walkthroughs.md)). A walk on the emulator with a thumb, then breaking it on purpose: rotate, send the app away and back, the largest text, remove-animations. The screen-reader run only when the owner asks.
 
 ## What the screens must never become
 

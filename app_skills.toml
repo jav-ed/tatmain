@@ -8,6 +8,40 @@ activity = "com.example.quran.MainActivity"  # the stable activity for direct ro
 start_route_extra = "start_route"         # the intent extra the app reads to open a screen at launch
 audio_log_tag = "TatmainAudio"            # the logcat tag of the app's audio diagnostics
 
+[tools]
+# Host overrides use environment variables. These local defaults support the workstation's existing setup.
+sdk = "~/Progs/Android"
+jdk = "~/Progs/android-studio/jbr"
+kotlin_server = "~/Progs/kotlin-lsp/kotlin-server-271.3588.0"
+avd = "Pixel_8a"
+build_lock = "/tmp/quran-gradle.lock"
+memory_budget_mib = 15360
+refac_bridge = ".claude/skills"
+tree_counter = ".agents/skills/file-tree-optimization/Code/count_Tree.py"
+
+[kotlin]
+namespace = "com.example.quran"
+source_root = "shared/src"
+other_roots = ["androidApp/src", "desktopApp/src"]
+test_sets = ["commonTest", "jvmTest"]
+
+[kotlin.layers]
+core = ["core", "resources"]
+feature = ["core", "resources"]
+entries = ["core", "feature", "entries", "navigation", "shell", "resources"]
+navigation = ["entries", "core", "feature", "shell", "resources"]
+shell = ["core", "feature", "entries", "navigation", "shell", "resources"]
+
+[preview]
+task = ":desktopApp:offscreen"
+main_class = "com.example.quran.offscreen.OffscreenKt"
+file_inputs = ["duas"]
+themes = ["Light", "Sepia", "Olive", "Sand", "Dark", "Night", "Black", "Contrast", "ContrastDark"]
+default_themes = ["Light", "Night"]
+desktop_title = "Quran"
+desktop_class = "com.example.quran.MainKt"
+desktop_task = ":desktopApp:hotRun"
+
 [build]
 compile_tasks = [":androidApp:compileDebugKotlin", ":desktopApp:compileKotlin", ":shared:compileTestKotlinJvm"]
 apk_task = ":androidApp:assembleDebug"
@@ -18,6 +52,7 @@ debug_apk = "androidApp/build/outputs/apk/debug/androidApp-debug.apk"
 shrunk_apk = "androidApp/build/outputs/apk/releaseCheck/androidApp-releaseCheck.apk"
 
 [hosting]
+trust_property = "quran.preview.fontTrustStore"
 # The folder (relative to this file) whose publication.py has verified_root(folder): offscreen.py --font-host refuses a publication folder that is not exactly what was reviewed.
 publication_code = "../03_Quran_Hosting/Code/Publication"
 

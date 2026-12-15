@@ -1,0 +1,95 @@
+# The credits and privacy pages (N11, 2026-10-22), for pages.py: "Sources and credits" and "Privacy". Since 2026-10-30 the credits are a tree (Project_Manag/Docs/Thanks/credits_Tree.md): the hub, one page for each kind,
+# the page of one reciter. The hub and the kinds are short pages now; "text" has the longest block of the app (the translators), so it is the tall one. Privacy is still one tall picture. At 320 wide and at 900 for the
+# checks of a narrow phone and a wide window.
+# pages.py pages_credits.toml Scratch/Screenshots/credits before --trim
+# pages.py pages_credits.toml Scratch/Screenshots/credits after --trim --only credits,recitations,photographs,reciter,reciter_mark,fonts --themes light
+common = ["now: 2026-10-21T13:10:00Z"]
+
+# The hub: the thank you card, the seven kinds, what the name means.
+[[page]]
+name = "credits"
+height = 1300
+lines = ["route: credits"]
+
+# A kind that is a list of people, with its search (the recitations), the reciters that have photographs, and kinds of source blocks.
+[[page]]
+name = "recitations"
+height = 1300
+lines = ["route: credits:recitations"]
+
+[[page]]
+name = "photographs"
+height = 2000
+lines = ["route: credits:photographs"]
+
+[[page]]
+name = "fonts"
+height = 1900
+lines = ["route: credits:fonts"]
+
+[[page]]
+name = "text"
+height = 3800
+lines = ["route: credits:text"]
+
+# The other kinds of source blocks (adhan voices, prayer times, software and icons).
+[[page]]
+name = "adhan"
+height = 1900
+lines = ["route: credits:adhan"]
+
+[[page]]
+name = "prayer"
+height = 1500
+lines = ["route: credits:prayer"]
+
+[[page]]
+name = "software"
+height = 2200
+lines = ["route: credits:software"]
+
+# One reciter: with photographs and a second source (Muaiqly), and one with a mark in place of a photograph (Ahmad Al Nufais).
+[[page]]
+name = "reciter"
+height = 1700
+lines = ["route: credits:reciter:mp3quran.102"]
+
+[[page]]
+name = "reciter_mark"
+height = 1100
+lines = ["route: credits:reciter:mp3quran.259"]
+
+# The credit of one photograph (the last level; its file name is in the picture credits).
+[[page]]
+name = "photo"
+height = 1300
+lines = ["route: credits:photo:ar.saoodshuraym:ar.saoodshuraym.webp"]
+
+[[page]]
+name = "privacy"
+height = 4600
+lines = ["route: privacy"]
+
+[[page]]
+name = "credits_narrow"
+width = 320
+height = 1500
+lines = ["route: credits"]
+
+[[page]]
+name = "credits_wide"
+width = 900
+height = 1200
+lines = ["route: credits"]
+
+[[page]]
+name = "privacy_narrow"
+width = 320
+height = 5400
+lines = ["route: privacy"]
+
+[[page]]
+name = "privacy_wide"
+width = 900
+height = 4400
+lines = ["route: privacy"]

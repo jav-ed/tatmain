@@ -1,6 +1,6 @@
 # The downloads pages (N11, 2026-10-22)
 
-*The downloads: the list of one kind (translations), the sheet of one pack, the sheet of all the surahs of a reciter and the row (`PackRow`) that the page of a reciter shares with them. The hub is the [downloads center](downloads_Center.md). The versions drawn, the direction and what to know when building ([Navigation N11](linker_Navigation.md)). Every state of these pages is scripted for the offscreen driver in [`pages_downloads.toml`](../../../../.agents/skills/app-skills/Code/Preview/pages_downloads.toml).*
+*The downloads: the list of one kind (translations), the sheet of one pack, the sheet of all the surahs of a reciter and the row (`PackRow`) that the page of a reciter shares with them. The hub is the [downloads center](downloads_Center.md). The versions drawn, the direction and what to know when building ([Navigation N11](linker_Navigation.md)). Every state of these pages is scripted for the offscreen driver in [`pages_downloads.toml`](../../../../Code/Development/Preview/Pages/pages_downloads.toml).*
 
 ## Versions drawn
 

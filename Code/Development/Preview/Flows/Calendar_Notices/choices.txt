@@ -1,0 +1,27 @@
+# Real saved choices/plan and a captured permission/preview service, with no native notification or network.
+route: calendar:notices
+calendarNotices: ask
+now: 2026-10-26T10:00:00Z
+shot: notices_off.png
+missing: Show a notice now
+calendarplan: off
+tap: Ramadan begins
+sleep: 700
+calendarplan: on
+restart: saved
+see: Show a notice now
+tap: Show a notice now
+calendarsample: shown
+shot: notices_reloaded.png
+tap: Calendar settings
+tap: One day later
+tap: Back
+calendarplan: on
+shot: notices_adjusted.png
+tap: Turn all calendar notices off
+sleep: 700
+calendarplan: off
+restart: saved
+missing: Show a notice now
+missing: Turn all calendar notices off
+shot: notices_disabled.png

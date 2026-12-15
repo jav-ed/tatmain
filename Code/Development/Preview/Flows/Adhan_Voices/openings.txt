@@ -1,0 +1,52 @@
+# Downloads use the real common HTTPS installer when --font-host is supplied.
+# Preview/schedule adapters remain silent; native decoding and seeking are a separate check.
+# Three recordings with an opening of their own: what each says it is for is the prayers it was reviewed for, and a Fajr recording is only offered for Fajr.
+route: prayer
+size: 375x667
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+reduceMotion: on
+tap: Adhan voices
+see: 7 voices are not on this phone
+tap: Get Makkah 2013
+tap: Get it
+sleep: 1500
+see: Alhamdulillah, it is installed.
+see: Thank you, Seyfula Islam and Wikimedia Commons.
+shot: makkah-downloaded.png
+tap: Close
+tap: Play Makkah 2013
+see: Pause Makkah 2013
+see: For Dhuhr, Asr, Maghrib and Isha
+shot: makkah-heard.png
+tap: Close the adhan voices
+tap: Adhan voices
+tap: Get Malmö Fajr
+tap: Get it
+sleep: 1500
+see: Alhamdulillah, it is installed.
+see: Thank you, Islamic Center Malmö and Wikimedia Commons.
+shot: malmo-downloaded.png
+tap: Close
+tap: Play Malmö Fajr
+see: Pause Malmö Fajr
+see: For Fajr
+shot: fajr-heard.png
+tap: Close the adhan voices
+tap: Adhan voices
+swipein: Play Makkah 2013 | up 0.3
+tap: Get Shalqar mosque
+tap: Get it
+sleep: 1500
+see: Alhamdulillah, it is installed.
+see: Thank you, Esetok and Wikimedia Commons.
+shot: shalqar-downloaded.png
+tap: Close
+tap: Play Shalqar mosque
+see: Pause Shalqar mosque
+shot: shalqar-heard.png
+tap: Close the adhan voices
+see: 3 of 7 on this phone

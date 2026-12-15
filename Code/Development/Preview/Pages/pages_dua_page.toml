@@ -1,0 +1,142 @@
+# The page of one dua on the HELD list (the real 101 duas, so the real Arabic (Quran) and translations of the reader are drawn, exactly as imported; pictures stay in Scratch), for pages.py: the hero with its emblem,
+# the cards, the position pill, the sheet that jumps, the foot, the reader's "Aa" sheet and the layouts of the cards. Run it light, night and dark (the names of the themes are lower case), and at `--extra "fontScale: 1.5"` and 2.0:
+#   uv run .agents/skills/app-skills/Code/Preview/pages.py Code/Development/Preview/Pages/pages_dua_page.toml Scratch/Screenshots/dua_page after --themes light,night,dark --wait-ready 600
+# The routes of the cases come from `uv run Code/Development/Duas/dua_pick.py`; the pill appears from the fourth passage on, so the pages that show it scroll with `scrollto:` (the hero is item 0 and the card of passage n is item n,
+# the foot comes right after the last card). With the hand clock time passes only through `wait:`, so every page that taps or scrolls ends with one.
+# Why and what was seen: Project_Manag/Docs/Dua/Redesign/pages.md ("One dua").
+common = ["duas: ../02_Quran_Assets/Duas/duas.json", "clock: hand"]
+
+[[page]]
+name = "one"
+width = 375
+height = 812
+lines = ["route: duas:prophet-duas:adam-hawwa", "wait: 1500"]
+
+[[page]]
+name = "fifteen_top"
+width = 375
+height = 812
+lines = ["route: duas:forgiveness-mercy:forgiveness", "wait: 1500"]
+
+[[page]]
+name = "fifteen_mid"
+width = 375
+height = 812
+lines = ["route: duas:forgiveness-mercy:forgiveness", "wait: 1500", "scrollto: 8", "wait: 700"]
+
+[[page]]
+name = "fifteen_sheet"
+width = 375
+height = 812
+lines = ["route: duas:forgiveness-mercy:forgiveness", "wait: 1500", "scrollto: 8", "wait: 700", "tap: Passage 8 of 15", "wait: 700"]
+
+[[page]]
+name = "twentytwo_end"
+width = 375
+height = 812
+lines = ["route: duas:essentials:rabbana", "wait: 1500", "scrollto: 24", "wait: 900"]
+
+[[page]]
+name = "longest"
+width = 375
+height = 812
+lines = ["route: duas:prophet-duas:prophet-salih", "wait: 1500"]
+
+[[page]]
+name = "reading_sheet"
+width = 375
+height = 812
+lines = ["route: duas:forgiveness-mercy:forgiveness", "wait: 1500", "tap: Change how the Quran is shown", "wait: 700"]
+
+[[page]]
+name = "translation_only"
+width = 375
+height = 812
+lines = ["layout: TranslationOnly", "route: duas:forgiveness-mercy:forgiveness", "wait: 1500"]
+
+[[page]]
+name = "arabic_only"
+width = 375
+height = 812
+lines = ["layout: ArabicOnly", "route: duas:forgiveness-mercy:forgiveness", "wait: 1500"]
+
+[[page]]
+name = "wide"
+width = 900
+height = 700
+lines = ["route: duas:forgiveness-mercy:forgiveness", "wait: 1500"]
+
+# Listening (Z-D12): the driver's players make no sound and report at once what a real engine would; `audio:` says what the library holds (on, missing, preparing, buffering, retry).
+# A button of a dua of several passages is told apart by its description ("Listen, passage 2"), because its word is the same on every card.
+[[page]]
+name = "listen_ready"
+width = 375
+height = 812
+lines = ["audio: on", "route: duas:prophet-duas:adam-hawwa", "wait: 1500"]
+
+# The foot of the card on a narrow phone (320 dp): Listen and Share stand side by side and Open in the reader goes under them, its words on the same margin as the others.
+[[page]]
+name = "listen_narrow"
+width = 320
+height = 1000
+lines = ["audio: on", "route: duas:prophet-duas:adam-hawwa", "wait: 1500"]
+
+# The same card on a page tall enough for the whole card and its foot at the large text sizes (run it at --extra "fontScale: 1.5" and 2.0): the actions go under each other as the text grows.
+[[page]]
+name = "listen_tall"
+width = 375
+height = 2200
+lines = ["audio: on", "route: duas:prophet-duas:adam-hawwa", "wait: 1500"]
+
+[[page]]
+name = "listen_playing"
+width = 375
+height = 812
+lines = ["audio: on", "route: duas:prophet-duas:adam-hawwa", "wait: 1500", "tap: Listen", "wait: 800"]
+
+[[page]]
+name = "listen_paused"
+width = 375
+height = 812
+lines = ["audio: on", "route: duas:prophet-duas:adam-hawwa", "wait: 1500", "tap: Listen", "wait: 500", "tap: Pause", "wait: 800"]
+
+[[page]]
+name = "listen_missing"
+width = 375
+height = 812
+lines = ["audio: missing", "route: duas:prophet-duas:adam-hawwa", "wait: 1500", "tap: Listen", "wait: 800"]
+
+[[page]]
+name = "listen_whole"
+width = 375
+height = 812
+lines = ["audio: on", "route: duas:forgiveness-mercy:forgiveness", "wait: 1500", "tap: Listen to the whole dua", "wait: 900"]
+
+[[page]]
+name = "listen_second_card"
+width = 375
+height = 812
+lines = ["audio: on", "route: duas:forgiveness-mercy:forgiveness", "wait: 1500", "scrollto: 2", "wait: 700", "tap: Listen, passage 2", "wait: 900"]
+
+# Sending a passage out (Z-D12): the reader's own two sheets over the dua. The driver hands the app a text sender and a picture sender that do nothing, so every card shows Share and both sheets open.
+[[page]]
+name = "share_choice"
+width = 375
+height = 812
+lines = ["audio: on", "route: duas:prophet-duas:adam-hawwa", "wait: 1500", "tap: Share", "wait: 900"]
+
+[[page]]
+name = "share_card"
+width = 375
+height = 812
+lines = ["audio: on", "route: duas:prophet-duas:adam-hawwa", "wait: 1500", "tap: Share", "wait: 700", "tap: Share as an image", "wait: 1400"]
+
+# Save a dua (Z-D14, Z-D15): the heart on the bar, empty on the first look ("one" above) and full and gold once tapped; the wait is longer than the pop (300 ms) and the ring (520 ms) so the picture shows the state at rest.
+# The write goes to the store on a real thread while the app clock stands still, so the real `sleep:` after the tap lets the new state arrive before the clock moves (without it the picture shows the heart as it was).
+# The pop itself is a filmstrip of the right end of the bar (the pop lasts 300 ms and its ring 520 ms): filmstrip.py --at 0,60,120,180,240,300,420,600 --crop 450,0,300,120 --scale 1 --columns 4 --out Scratch/Screenshots/dua_motion/heart_pop.png
+#   "duas: ../02_Quran_Assets/Duas/duas.json" "clock: hand" "route: duas:prophet-duas:adam-hawwa" "wait: 1500" "tap: Save this dua" "sleep: 300".
+[[page]]
+name = "heart_saved"
+width = 375
+height = 812
+lines = ["route: duas:prophet-duas:adam-hawwa", "wait: 1500", "tap: Save this dua", "sleep: 300", "wait: 900"]

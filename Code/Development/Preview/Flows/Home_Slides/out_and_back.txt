@@ -1,0 +1,24 @@
+# The home's four swipe views: out and back in every direction, one picture after each swipe (the way back is the opposite swipe).
+# Run with --output-dir for the pictures, then cmp the four *_home.png with out_0_home.png: a clean return is byte-identical.
+# Down is given to Yours so the sheet that comes is a short one; add "direction: rtl", "fontScale: 2" or "theme: Dark" on the command line for the other looks.
+size: 360x780
+route: home
+home: picture=Dunes;down=Yours
+now: 2026-11-01T10:30:00Z
+shot: out_0_home.png
+swipe: up
+shot: out_1_up_open.png
+swipe: down
+shot: out_1_up_home.png
+swipe: right
+shot: out_2_right_open.png
+swipe: left
+shot: out_2_right_home.png
+swipe: left
+shot: out_3_left_open.png
+swipe: right
+shot: out_3_left_home.png
+swipe: down
+shot: out_4_down_open.png
+swipe: up
+shot: out_4_down_home.png

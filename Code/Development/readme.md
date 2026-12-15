@@ -4,6 +4,7 @@ Tools and studies for developing the app; none of it is part of the app. **Live*
 
 | Folder | What it is for | State |
 | --- | --- | --- |
+| [Preview/](../../Project_Manag/Docs/Setup/App_Skills/preview_Walkthroughs.md) | Tatmain page lists, walkthroughs, fixtures and design checks | live |
 | `Assets/` | reciter catalogue checks and the records the build reads (`Reciters/Verified/`), adhan acquisition, ayah timing (`Timing/`) | live; `Timing/` resting |
 | `Brand/` | draws the app icon for every platform | live |
 | `Calendar_Check/` | checks the Hijri tables against other sources and writes the Umm al-Qura table | live |

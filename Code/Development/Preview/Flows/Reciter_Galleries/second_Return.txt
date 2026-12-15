@@ -1,0 +1,82 @@
+# The four photographs of the colleague's second return (Ahmad Nauina x2, Ahmed Amer, Shirazad Taher), found through the voice search and installed through real local HTTPS.
+# Run with --font-host <publication that holds them> (Scratch/Audit/Asset_Host/Gallery_Nine_Reviewed_20261030 on 2026-10-30); the credit lines are the check: two are CC BY 4.0 by Khamenei.ir.
+route: reciters
+size: 375x667
+clock: settled
+downloads: instant
+reduceMotion: on
+tap: Search other voices
+type: nauina
+see: Ahmad Nauina
+tap: Ahmad Nauina
+tap: Photographs
+see: Photograph 1 of 2
+see: This photograph is not on this phone yet. Get the photographs below to view it.
+shot: nauina-before.png
+tap: More photographs
+shot: nauina-download.png
+tap: Get it
+sleep: 1500
+see: Alhamdulillah, it is installed.
+tap: Close
+see: Photograph 1 of 2
+shot: nauina-1.png
+tap: Photo credits
+see: Photograph by NeinaaQari
+see: CC BY-SA 4.0
+shot: nauina-1-credit.png
+tap: Back
+tap: Photo 2
+see: Photograph 2 of 2
+shot: nauina-2.png
+tap: Photo credits
+see: Photograph by Khamenei.ir
+see: CC BY 4.0
+shot: nauina-2-credit.png
+tap: Back
+tap: Back
+tap: Back
+clear:
+type: amer
+see: Ahmed Amer
+tap: Ahmed Amer
+tap: Photographs
+see: Photograph 1 of 1
+see: This photograph is not on this phone yet. Get the photographs below to view it.
+tap: More photographs
+tap: Get it
+sleep: 1500
+see: Alhamdulillah, it is installed.
+tap: Close
+see: Photograph 1 of 1
+shot: amer-1.png
+tap: Photo credits
+see: Photograph by Khamenei.ir
+see: CC BY 4.0
+shot: amer-credit.png
+tap: Back
+tap: Back
+tap: Back
+clear:
+type: shirazad
+see: Shirazad Taher
+tap: Shirazad Taher
+tap: Photographs
+see: Photograph 1 of 1
+see: This photograph is not on this phone yet. Get the photographs below to view it.
+tap: More photographs
+tap: Get it
+sleep: 1500
+see: Alhamdulillah, it is installed.
+tap: Close
+see: Photograph 1 of 1
+shot: taher-1.png
+tap: Photo credits
+see: Photograph by Sherzaad1
+see: CC BY-SA 4.0
+shot: taher-credit.png
+restore: local
+see: Photograph by Sherzaad1
+tap: Back
+see: Photograph 1 of 1
+shot: taher-restored.png

@@ -31,7 +31,7 @@ A stationary hold on a layered landscape opens the [full-screen scene](backgroun
 
 ## Tests
 
-The rules are tested with numbers, without a screen (`OverviewSlidesTest`, `OverviewSlidesFullPageTest`), the growth is laid out for real in a window of its own (`GrowingFrameTest`: the size, the grip's edge and the width of the content in all four directions, and a list that shows more as the sheet grows), and the whole is walked on the home (`HomeFlowTest`, `HomeSecondSlideFlowTest`). The pictures of a pull in all four directions come from `Flows/Home_Slides/pull_to_page.txt` of the driver ([look without a window](../../../../.agents/skills/app-skills/Operations/look_Without_A_Window.md)). What a pull feels like under a thumb is for the phone: [on the phone](../../../Live_Working/Owner_Checks/on_The_Phone.md).
+The rules are tested with numbers, without a screen (`OverviewSlidesTest`, `OverviewSlidesFullPageTest`), the growth is laid out for real in a window of its own (`GrowingFrameTest`: the size, the grip's edge and the width of the content in all four directions, and a list that shows more as the sheet grows), and the whole is walked on the home (`HomeFlowTest`, `HomeSecondSlideFlowTest`). The pictures of a pull in all four directions come from `Flows/Home_Slides/pull_to_page.txt` of the driver ([look without a window](../../Setup/App_Skills/preview_Walkthroughs.md)). What a pull feels like under a thumb is for the phone: [on the phone](../../../Live_Working/Owner_Checks/on_The_Phone.md).
 
 ## Every direction is a swipe view
 

@@ -1,0 +1,20 @@
+# A voice chosen while the phone holds back the adhan notices (notices on, that channel off): the choice is kept but nothing is scheduled (`callvoices: none`), the door says the phone must allow something, and the page of the call says what and where.
+# Run at size: 360x780.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: quiet
+clock: settled
+downloads: instant
+downloaded: adhan:atcovi
+tap: Sound for Maghrib
+tap: Play Atcovi
+tap: Use for Maghrib
+callchoices: MAGHRIB=Adhan
+callvoices: none
+see: Needs your phone's permission
+shot: door.png
+tap: Call to prayer
+see: Adhan playback notices are off
+reveal: Open the phone's settings
+shot: channel-blocked.png

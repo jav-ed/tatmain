@@ -1,0 +1,36 @@
+# The loading screen (N11, 2026-10-22), for pages.py: the first moment of the app, which the driver can only show on its own (`splash: on`; the clock is driven by hand, so `wait:` is app time).
+# A design pass over it takes it before and after a change: pages.py pages_loading.toml Scratch/Screenshots/loading after
+# The theme line of pages.py is the reader's saved theme, which dresses the splash as soon as it is read. `late` is a load that lasts longer than the 1.5 s after which the words come in;
+# `large` and `rtl` are the checks of DESIGN.md for large text and right-to-left.
+
+[[page]]
+name = "first"
+height = 780
+lines = ["splash: on", "wait: 700"]
+
+[[page]]
+name = "late"
+height = 780
+lines = ["splash: on", "wait: 2200"]
+
+[[page]]
+name = "narrow"
+width = 320
+height = 568
+lines = ["splash: on", "wait: 2200"]
+
+[[page]]
+name = "wide"
+width = 900
+height = 700
+lines = ["splash: on", "wait: 2200"]
+
+[[page]]
+name = "large"
+height = 780
+lines = ["splash: on", "fontScale: 2.0", "wait: 2200"]
+
+[[page]]
+name = "rtl"
+height = 780
+lines = ["splash: on", "direction: rtl", "wait: 2200"]

@@ -1,0 +1,20 @@
+# Supply the viewport, fontScale, theme and direction explicitly. Audio is not synthesized or fetched by this flow.
+route: reciter:mp3quran.10913
+clock: settled
+downloads: offline
+audio: downloaded
+reduceMotion: on
+see: Abdul Rahman bin Abdul Razzaq Al Badr
+see: Hear a short recitation
+shot: untimed-profile.png
+# Bring the lazy facts/whole rows into composition before targeting their text at large font sizes.
+scrollto: 1
+see: Each surah plays as one continuous recording. Ayah follow-along is unavailable for this recording.
+reveal: Each surah plays as one continuous recording. Ayah follow-along is unavailable for this recording.
+shot: untimed-follow-along.png
+scrollto: 3
+see: All 114 surahs
+missing: Juz downloads
+shot: untimed-downloads.png
+scrollto: 0
+see: Hear a short recitation

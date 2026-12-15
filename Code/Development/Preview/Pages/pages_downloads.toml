@@ -1,0 +1,243 @@
+# The downloads pages (N11, 2026-10-22), for pages.py: the hub, the list of a kind with a row in each of its states, the sheet of a pack in each of its phases, the list of recitations
+# and the sheet of the whole recitation of a reciter. A design pass over the downloads takes them before and after a change:
+# pages.py pages_downloads.toml Scratch/Screenshots/downloads after --trim
+#
+# The scripted network serves translations only (no audio), so every state is made with a translation: "halfway" is a download caught at 45%, "offline" has no connection, and
+# `downloaded:` puts translations on the phone before the run. `Close #0` is the cross at the top of a sheet (a sheet in some phases has a text button "Close" too).
+# A run with downloads drives the clock of the app by hand (Offscreen.kt): a typed word or a tap changes nothing on the picture until a `wait:` lets the app clock move, and a download in
+# the background needs real time first (`sleep:`) and then app time (`wait:`) before its state is on screen. That is why every step is followed by a wait.
+# The packs: de.aburida, de.bubenheim, de.khoury and de.zaidan are the German ones, sq.ahmeti is "Sherif Ahmeti", am.sadiq is the Amharic one (its title is in Ethiopic script).
+
+[[page]]
+name = "hub"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads"]
+
+[[page]]
+name = "hubhere"
+width = 390
+height = 844
+lines = ["downloads: instant", "downloaded: de.aburida,sq.ahmeti", "route: downloads"]
+
+[[page]]
+name = "hubbusy"
+height = 800
+lines = ["downloads: halfway", "route: downloads:translations", "type: Ahmeti", "wait: 400", "tap: Get", "wait: 800", "tap: Get it", "sleep: 1500", "wait: 1200", "tap: Close #0", "wait: 800", "tap: Back", "wait: 800"]
+
+# The downloads center (2026-10-29): a phone with downloads of three kinds, and the same without a connection (the notice says what still works). Free space and the listening cache are
+# fixed values of the offscreen driver (18.3 GB free, 96 MB cache); Clear empties the cache.
+[[page]]
+name = "centerrich"
+width = 390
+height = 900
+lines = ["downloads: instant", "downloadNetwork: Wifi", "downloaded: de.aburida,sq.ahmeti,font:Literata,font:Lora,recitation:ar.husary:114,recitation:ar.husary:113", "route: downloads"]
+
+[[page]]
+name = "centeroffline"
+width = 390
+height = 900
+lines = ["downloads: offline", "downloadNetwork: Offline", "downloaded: de.aburida,recitation:ar.husary:114", "route: downloads"]
+
+# The hub's paired choices stack at large text. Capture both ends of the real phone viewport.
+[[page]]
+name = "hubmediumtext"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads", "fontScale: 1.2"]
+
+[[page]]
+name = "hublarge"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads", "fontScale: 2.0"]
+
+[[page]]
+name = "hublargeend"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads", "fontScale: 2.0", "scroll: down", "wait: 400"]
+
+[[page]]
+name = "hubrtl"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads", "direction: rtl", "reduceMotion: on"]
+
+[[page]]
+name = "hubnavigation"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads", "tap: Browse", "wait: 600", "see: Translations", "tap: Back", "wait: 600", "see: Already yours", "tap: Explore", "wait: 600", "see: Reciters", "tap: Back", "wait: 600", "see: Already yours"]
+
+[[page]]
+name = "kind"
+height = 1500
+lines = ["downloads: instant", "route: downloads:translations"]
+
+[[page]]
+name = "kindhere"
+height = 1100
+lines = ["downloads: instant", "downloaded: de.aburida,sq.ahmeti", "route: downloads:translations", "tap: On this phone", "wait: 500"]
+
+[[page]]
+name = "kindbusy"
+height = 1100
+lines = ["downloads: halfway", "downloaded: de.aburida", "route: downloads:translations", "type: German", "wait: 400", "tap: Get #0", "wait: 800", "tap: Get it", "sleep: 1500", "wait: 1200", "tap: Close #0", "wait: 800"]
+
+[[page]]
+name = "kindfailed"
+height = 900
+lines = ["downloads: offline", "route: downloads:translations", "type: Ahmeti", "wait: 400", "tap: Get", "wait: 800", "tap: Get it", "sleep: 800", "wait: 1200", "tap: Close #0", "wait: 800"]
+
+[[page]]
+name = "amharic"
+height = 700
+lines = ["downloads: instant", "route: downloads:translations", "type: Amharic", "wait: 400"]
+
+[[page]]
+name = "sheetask"
+height = 760
+lines = ["downloads: instant", "route: downloads:translations", "type: Ahmeti", "wait: 400", "tap: Get", "wait: 800"]
+
+[[page]]
+name = "sheetbusy"
+height = 760
+lines = ["downloads: halfway", "route: downloads:translations", "type: Ahmeti", "wait: 400", "tap: Get", "wait: 800", "tap: Get it", "sleep: 1500", "wait: 1500"]
+
+[[page]]
+name = "sheetpaused"
+height = 760
+lines = ["downloads: halfway", "route: downloads:translations", "type: Ahmeti", "wait: 400", "tap: Get", "wait: 800", "tap: Get it", "sleep: 1500", "wait: 1500", "tap: Pause #1", "wait: 800"]
+
+[[page]]
+name = "sheetdone"
+height = 760
+lines = ["downloads: instant", "route: downloads:translations", "type: Ahmeti", "wait: 400", "tap: Get", "wait: 800", "tap: Get it", "sleep: 1500", "wait: 2500"]
+
+[[page]]
+name = "sheethere"
+height = 760
+lines = ["downloads: instant", "downloaded: sq.ahmeti", "route: downloads:translations", "type: Ahmeti", "wait: 400", "tap: Sherif Ahmeti", "wait: 800"]
+
+[[page]]
+name = "sheetfailed"
+height = 760
+lines = ["downloads: offline", "route: downloads:translations", "type: Ahmeti", "wait: 400", "tap: Get", "wait: 800", "tap: Get it", "sleep: 800", "wait: 1500"]
+
+[[page]]
+name = "recitations"
+height = 1100
+lines = ["downloads: instant", "route: downloads:recitations"]
+
+[[page]]
+name = "whole"
+height = 900
+lines = ["downloads: instant", "route: reciter:ar.husary", "tap: Download all", "wait: 800"]
+
+[[page]]
+name = "narrowhub"
+width = 320
+height = 700
+lines = ["downloads: instant", "downloaded: de.aburida", "route: downloads"]
+
+[[page]]
+name = "narrowkind"
+width = 320
+height = 1100
+lines = ["downloads: instant", "downloaded: de.aburida", "route: downloads:translations", "type: German", "wait: 400"]
+
+[[page]]
+name = "narrowsheet"
+width = 320
+height = 760
+lines = ["downloads: instant", "route: downloads:translations", "type: Ahmeti", "wait: 400", "tap: Get", "wait: 800"]
+
+[[page]]
+name = "widehub"
+width = 900
+height = 700
+lines = ["downloads: instant", "downloaded: de.aburida", "route: downloads"]
+
+[[page]]
+name = "widekind"
+width = 900
+height = 900
+lines = ["downloads: instant", "downloaded: de.aburida", "route: downloads:translations", "type: German", "wait: 400"]
+
+[[page]]
+name = "widesheet"
+width = 900
+height = 760
+lines = ["downloads: instant", "route: downloads:translations", "type: Ahmeti", "wait: 400", "tap: Get", "wait: 800"]
+
+# Pick several in a list of a kind (2026-10-30): translations stand in for any kind, because the scripted network serves translations only. "Select" turns the rows into a choice,
+# "Select all" takes what is in view (here the German ones, narrowed by the search), the bar at the foot says what is chosen and gets it after one ask.
+[[page]]
+name = "pickoff"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads:translations", "type: German", "wait: 400"]
+
+[[page]]
+name = "pickempty"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads:translations", "type: German", "wait: 400", "tap: Select", "wait: 400"]
+
+[[page]]
+name = "pickall"
+width = 390
+height = 844
+lines = ["downloads: instant", "downloaded: de.zaidan", "route: downloads:translations", "type: German", "wait: 400", "tap: Select", "wait: 400", "tap: Select all", "wait: 600"]
+
+[[page]]
+name = "pickask"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads:translations", "type: German", "wait: 400", "tap: Select", "wait: 400", "tap: Select all", "wait: 600", "tap: Get 3", "wait: 800"]
+
+[[page]]
+name = "picklarge"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads:translations", "type: German", "wait: 400", "tap: Select", "wait: 400", "tap: Select all", "wait: 600", "fontScale: 2.0"]
+
+# The same with the real photographs list (the three galleries, 218 KB): Select all and the ask before the three are got.
+[[page]]
+name = "pickphotos"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads:photographs", "wait: 400", "tap: Select", "wait: 400", "tap: Select all", "wait: 600"]
+
+[[page]]
+name = "pickphotosask"
+width = 390
+height = 844
+lines = ["downloads: instant", "route: downloads:photographs", "wait: 400", "tap: Select", "wait: 400", "tap: Select all", "wait: 600", "tap: Get 3", "wait: 800"]
+
+# Test access (2026-10-30), the row of a test build and its sheet: `testAccess: empty|saved` gives the offscreen app the row (a release build has none), with the password in memory only.
+# The row is the last in the hub, so the page is scrolled to its end first. The text typed into the field is a made-up word.
+[[page]]
+name = "testrow"
+width = 390
+height = 844
+lines = ["downloads: instant", "testAccess: empty", "route: downloads", "wait: 400", "scroll: down", "wait: 400"]
+
+[[page]]
+name = "testsheet"
+width = 390
+height = 844
+lines = ["downloads: instant", "testAccess: empty", "route: downloads", "wait: 400", "scroll: down", "wait: 400", "tap: Add", "wait: 800"]
+
+[[page]]
+name = "testtyped"
+width = 390
+height = 844
+lines = ["downloads: instant", "testAccess: empty", "route: downloads", "wait: 400", "scroll: down", "wait: 400", "tap: Add", "wait: 800", "tap: The password you were given", "wait: 300", "type: made-up-word", "wait: 400"]
+
+[[page]]
+name = "testsaved"
+width = 390
+height = 844
+lines = ["downloads: instant", "testAccess: saved", "route: downloads", "wait: 400", "scroll: down", "wait: 400", "tap: Change", "wait: 800"]

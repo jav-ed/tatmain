@@ -42,6 +42,8 @@ The app is one shared Compose Multiplatform interface (Android first, iOS when a
 
 ## Proof
 
+For launch changes, pair the `mobile-app-quality` page “Launch and app identity” with our [launcher icon check](../../Setup/App_Skills/Device_Checks/linker_Device_Checks.md).
+
 - [Run the desktop app](../../Setup/desktop_Setup.md): the offscreen driver looks at and tries the UI with no window and no focus; it is the default for a UI check. It shows neither the real system bars, nor the keyboard, nor a phone's fonts, so a phone or emulator check is still owed for those. Adds to the skill's captures page.
 - The `app-skills` skill, page "Drive an Android device": the scripts that build, install, tap, type, scroll and take annotated pictures on the emulator or the phone, and its page "Notices, alarms and permissions" (with [our device checks](../../Setup/App_Skills/Device_Checks/linker_Device_Checks.md)) for what the phone decides on its own (notices, alarms, permissions, restarts), read with `Code/Device/app_state.py`. Adds to the skill's device conditions page.
 - Machine rules that bind every check: never drive the owner's desktop with real clicks or keys while they work, and keep the tools an agent starts within the 15 GB the owner allowed (2026-11-06, `Code/machine.py` of the app-skills skill), stopping the emulator and the Gradle daemons when a stretch of work ends. Do not change settings on the owner's phone without asking, and use the emulator for conditions such as large text or no network.

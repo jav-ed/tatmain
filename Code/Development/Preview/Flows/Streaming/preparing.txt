@@ -1,0 +1,13 @@
+# Silent renderer only: cancellation of the real controller's pending preparation, no provider request.
+route: list
+size: 375x667
+clock: settled
+audio: preparing
+reduceMotion: on
+tap: Listen to Al-Faatiha
+see: Preparing the recitation
+see: Cancel the recitation
+shot: preparing.png
+tap: Cancel the recitation
+missing: Preparing the recitation
+shot: cancelled.png

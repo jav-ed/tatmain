@@ -1,0 +1,19 @@
+# Supply size/fontScale/theme/direction/reduceMotion as explicit setup arguments.
+route: reciter:mp3quran.102:photos
+clock: settled
+downloads: instant
+downloaded: portraits:mp3quran.102
+shot: gallery-accessible-start.png
+tap: Photo 4
+see: Photograph 4 of 4
+shot: gallery-accessible-selected.png
+reveal: Photo credits
+shot: gallery-accessible-author.png
+tap: Photo credits
+see: CC0
+reveal: Original photograph
+shot: credit-accessible.png
+restore: local
+see: Photograph by Sazwanmisuari
+tap: Back
+see: Photograph 4 of 4

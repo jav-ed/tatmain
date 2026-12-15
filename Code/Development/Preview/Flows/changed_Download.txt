@@ -1,0 +1,12 @@
+# Supply downloads: changed and route: downloads:translations.
+# Downloads use a hand-driven UI clock; real time lets the queue run, wait advances its UI.
+type: Ahmeti
+wait: 400
+tap: Get
+wait: 800
+tap: Get it
+sleep: 400
+wait: 1500
+see: Try again
+reveal: Try again #1
+shot: changed.png

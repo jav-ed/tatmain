@@ -1,0 +1,75 @@
+# The sheets that rise over the reader and the player (N11, 2026-10-22), for pages.py: the actions of an ayah, the translations side by side, the share card, the quick reading settings and the
+# player. They stand in one frame (SheetSurface), so a change of the frame is proved by taking them before and after: pages.py pages_sheets.toml Scratch/Screenshots/sheets before, then after,
+# then diff_pictures.py Scratch/Screenshots/sheets before after. The sheets of the notes and the collections are in pages_notes.toml (note_empty, note_typed, coll_some) and the sheets of the
+# downloads in pages_downloads.toml (sheetask, sheetbusy, sheetdone, whole). Every page is the reader at 2:34 (the Quran text is only ever read from the app, never typed here).
+common = ["now: 2026-10-21T13:10:00Z"]
+
+[[page]]
+name = "ayah"
+height = 780
+lines = ["route: reader:2:34", "hold: 0"]
+
+[[page]]
+name = "compare"
+height = 780
+lines = ["route: reader:2:34", "hold: 0", "tap: Compare translations"]
+
+[[page]]
+name = "share"
+height = 780
+lines = ["route: reader:2:34", "hold: 0", "tap: Share as an image"]
+
+[[page]]
+name = "reading"
+height = 780
+lines = ["route: reader:2:34", "tap: Change how the Quran is shown"]
+
+# The player in full: its face and the pages of its two doors (Go to, Options) since 2026-12-11, before that three tabs: a silent player that has every file, then the bar is opened.
+[[page]]
+name = "player"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais"]
+
+[[page]]
+name = "player_goto"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Go to"]
+
+[[page]]
+name = "player_options"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Options"]
+
+# The seek bar of the ayat under a finger (2026-11-06; the reader's own edge slider has the same words, so the sheet's is the second, #1: 2026-12-11, Project_Manag/Docs/Design/Navigation/ayah_Scrubber.md): Al-Baqara, the player open, one finger down on the slider at the foot. scrub_bar: along the bar
+# (the ruler reads in tenths), scrub_mid: half way up (ticks of single ayat appear), scrub_zoom: at the finest, from the first ayah to the tenth (nine ticks along). The finger stays down for the picture.
+[[page]]
+name = "scrub_bar"
+height = 780
+lines = ["audio: on", "reciter: ar.husary", "route: reader:2:1", "tap: Listen to this surah", "tap: Ayah 1 of 286 · Mahmoud Khalil Al-Husary", "fingerdown: Go to an ayah #1 | 8", "fingerby: 120 0"]
+
+[[page]]
+name = "scrub_mid"
+height = 780
+lines = ["audio: on", "reciter: ar.husary", "route: reader:2:1", "tap: Listen to this surah", "tap: Ayah 1 of 286 · Mahmoud Khalil Al-Husary", "fingerdown: Go to an ayah #1 | 8", "fingerby: 0 -38", "fingerby: 60 0"]
+
+[[page]]
+name = "scrub_zoom"
+height = 780
+lines = ["audio: on", "reciter: ar.husary", "route: reader:2:1", "tap: Listen to this surah", "tap: Ayah 1 of 286 · Mahmoud Khalil Al-Husary", "fingerdown: Go to an ayah #1 | 8", "fingerby: 0 -64", "fingerby: 126 0"]
+
+# A surah where QUD reports a fault of the recording (2026-12-01): the sheet says so under the headline. The player plays it whole, so the bar names no ayah.
+[[page]]
+name = "player_fault"
+height = 780
+lines = ["audio: on", "reciter: mp3quran.88", "route: reader:4:1", "tap: Listen to this surah", "tap: An-Nisaa · whole surah"]
+
+# The player bar while the times of a voice are fetched, and while a server that did not answer is asked again (2026-12-01): the words say which try it is.
+[[page]]
+name = "bar_preparing"
+height = 780
+lines = ["audio: preparing", "route: reader:2:34", "tap: Listen to this surah"]
+
+[[page]]
+name = "bar_again"
+height = 780
+lines = ["audio: again", "route: reader:2:34", "tap: Listen to this surah"]

@@ -1,0 +1,40 @@
+# Hearing needs no notices and changes nothing. With the phone's notices off, and the phone saying no if it were asked, a press on a voice plays it at once, a player stands at the foot of the list with
+# the voice's length, and no prayer is touched. Closing the sheet stops the voice.
+# Captured phone and player boundaries, never the phone's real question or native audio. Run at size: 360x780, then with theme: Dark, fontScale: 2.0, direction: rtl and size: 412x892.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: neither
+callAsk: denied
+clock: settled
+downloads: instant
+downloaded: adhan:adam-synagda,adhan:atcovi
+see: 2 of 7 on this phone
+tap: Adhan voices
+see: 5 voices are not on this phone
+see: Get all · 19.5 MB
+see: 2:34
+see: 1:27
+shot: list.png
+tap: Play Adam-synagda
+see: Pause Adam-synagda
+see: For Dhuhr, Asr, Maghrib and Isha
+see: Use for…
+missing: Allow notices
+shot: plays.png
+adhanat: 61
+see: 1:01
+shot: at_one_minute.png
+tap: Pause Adam-synagda #1
+see: Play Adam-synagda
+shot: paused.png
+tap: Play Atcovi
+see: Pause Atcovi
+missing: Pause Adam-synagda
+callvoices: none
+tap: Close the adhan voices
+tap: Adhan voices
+missing: Pause Atcovi
+missing: Use for…
+see: Play Atcovi
+callvoices: none

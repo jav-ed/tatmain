@@ -1,0 +1,34 @@
+# Prove the same source choice survives primary-role changes, removal and re-adding.
+route: reader:1:1
+moreTranslations: de.aburida,ur.jalandhry
+shot: reader_before.png
+tap: Settings
+tap: Text size
+scroll: down
+tap: Make German · Abu Rida larger
+tap: Make German · Abu Rida larger
+sleep: 500
+tap: Back
+tap: Back
+shot: reader_after.png
+tap: Settings
+tap: Translation
+tap: Move German · Abu Rida up
+tap: Back
+tap: Text size
+scroll: down
+missing: Make German · Abu Rida larger
+see: Make English · Saheeh International larger
+missing: Custom size
+shot: german_primary.png
+tap: Back
+tap: Translation
+tap: Move English · Saheeh International up
+tap: Remove German · Abu Rida
+tap: German · Abu Rida
+tap: Back
+tap: Text size
+scroll: down
+see: Custom size
+see: Use translation size
+shot: sizes_readded.png

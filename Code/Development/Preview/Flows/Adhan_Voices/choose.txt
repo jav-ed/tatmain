@@ -1,0 +1,64 @@
+# The voices are heard first and chosen after. At the door of the next prayer: one press for that prayer, then one voice for all the prayers it fits in a second step; then Fajr, which only a Fajr recording may have.
+# Captured phone and player boundaries, never native audio. Run at size: 360x780, then with theme: Dark, direction: rtl and size: 412x892. With fontScale: 2.0 the run ends at the Malmö Fajr step (the list is too tall for the swipe to reach that row); the pictures before it are the check.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:adam-synagda,adhan:atcovi,adhan:malmo-2012
+see: Hear and choose
+tap: Sound for Maghrib
+see: Quiet notice
+shot: sheet.png
+tap: Play Atcovi
+see: Pause Atcovi
+see: Use for Maghrib
+shot: bar.png
+callvoices: none
+tap: Use for Maghrib
+callvoices: MAGHRIB=atcovi
+see: Change
+shot: used.png
+# Reopened, the list says where a voice is in use; the second step puts one voice on all the prayers it fits and says what it replaces.
+tap: Sound for Maghrib
+see: 1:27 · In use for Maghrib
+tap: Play Adam-synagda
+tap: Other prayers
+see: Use it for which prayers?
+see: All 4 prayers it fits
+see: Now: Atcovi
+shot: all.png
+tap: All 4 prayers it fits
+see: 4 prayers
+shot: all_ticked.png
+tap: Use
+callvoices: DHUHR=adam-synagda,ASR=adam-synagda,MAGHRIB=adam-synagda,ISHA=adam-synagda
+see: Adam-synagda
+# Fajr is only for a recording reviewed for it: a day voice says so and offers no Fajr, the Fajr voice is used in one press.
+tap: Call to prayer
+tap: Fajr
+sleep: 250
+tap: Fajr sound: Quiet notice
+see: Sound for Fajr
+tap: Play Adam-synagda
+see: For Dhuhr, Asr, Maghrib and Isha, not Fajr
+shot: fajr_not.png
+swipein: Play Atcovi | up 0.3
+tap: Play Malmö Fajr
+see: For Fajr
+tap: Use for Fajr
+callvoices: FAJR=malmo-2012,DHUHR=adam-synagda,ASR=adam-synagda,MAGHRIB=adam-synagda,ISHA=adam-synagda
+see: Fajr sound: Malmö Fajr
+shot: saved.png
+restart: saved
+tap: Call to prayer
+see: Fajr sound: Malmö Fajr
+see: Maghrib sound: Adam-synagda
+callvoices: FAJR=malmo-2012,DHUHR=adam-synagda,ASR=adam-synagda,MAGHRIB=adam-synagda,ISHA=adam-synagda
+# Without a voice again, in one press from the same sheet.
+tap: Maghrib sound: Adam-synagda
+tap: Quiet notice
+sleep: 250
+see: Maghrib sound: Quiet notice
+callvoices: FAJR=malmo-2012,DHUHR=adam-synagda,ASR=adam-synagda,ISHA=adam-synagda

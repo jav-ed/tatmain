@@ -4,7 +4,7 @@ How the owner and agents work together in this repo. These came out of the first
 
 ## The owner's agreements
 
-- **Many tasks arrive during one job.** Keep a short bullet list in `Scratch/Agent_Tasks/<topic>_<unique-id>.md` (the `temp-task-file` skill): what is done, what is next, what to ask. It is a to-do list, not a log. Order tasks as makes sense, respecting any order the owner gives.
+- **Many tasks arrive during one job.** Keep a short bullet list in `Scratch/Agent_Tasks/<topic>_<unique-id>.md` (the `task` skill): what is done, what is next, what to ask. It is a to-do list, not a log. Order tasks as makes sense, respecting any order the owner gives.
 - **Installing is allowed, documenting is required.** The owner is fine with downloading and installing what the setup needs, so that others can help later. Every tool you install is recorded the same day in `Project_Manag/Docs/Setup/required_Tools.md` with version, purpose and install command. Ask first only for system-wide changes that need `sudo` or that alter other projects.
 - **Reference clones go in `Repos/`.** Shallow (`git clone --depth 1`), one entry in `Project_Manag/Docs/Setup/repos_List.md` per clone, same change. Never clone into source folders. The archived `JetBrains/compose-multiplatform-template` is deliberately not used.
 - **Demo first.** The owner wants a running demo app before further features. Run Android here, add iOS verification on a Mac later.

@@ -1,0 +1,53 @@
+# Supply route: reciter:ar.husary, downloads: offline, downloaded: juz:ar.husary:30, audio: downloaded.
+# A borrowed surah can acquire its own receipt while offline, without fetching or copying already verified recordings.
+shot: reciter.png
+scrollto: 117
+wait: 600
+tap: 114 · An-Naas
+wait: 800
+see: Keep this download
+missing: Remove this download
+missing: Remove from this phone
+reveal: Keep this download
+shot: borrowed.png
+tap: Keep this download
+sleep: 600
+wait: 1000
+tap: Close
+wait: 700
+tap: 114 · An-Naas
+wait: 700
+see: Remove this download
+shot: owned.png
+tap: Remove this download
+wait: 500
+tap: Remove
+sleep: 600
+wait: 800
+tap: 114 · An-Naas
+wait: 800
+see: Keep this download
+shot: borrowed-again.png
+tap: Close
+wait: 800
+scrollto: 3
+wait: 600
+tap: Juz downloads
+wait: 1000
+scrollto: 31
+wait: 500
+tap: Juz 30
+wait: 800
+tap: Listen with it
+sleep: 300
+wait: 800
+see: Pause
+missing: Close the player
+shot: playing.png
+tap: Juz 30 · Mahmoud Khalil Al-Husary
+wait: 800
+tap: Options
+wait: 300
+tap: Stop and close the player
+wait: 800
+missing: Pause

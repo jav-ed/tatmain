@@ -1,0 +1,10 @@
+route: calendar:notices
+calendarNotices: blocked
+now: 2026-10-26T10:00:00Z
+tap: Ashura
+sleep: 500
+see: Open the phone's settings and allow this app and its Calendar notices channel.
+tap: Open the phone's settings
+calendarnoticesettings: opened
+missing: Show a notice now
+shot: notices_blocked.png

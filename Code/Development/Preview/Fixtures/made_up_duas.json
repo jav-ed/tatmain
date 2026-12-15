@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "categories": [
+    {"id": "essentials", "title": "Made up: the first topic"},
+    {"id": "prophet-duas", "title": "Made up: two words"},
+    {"id": "worship-reflection", "title": "Made up: a topic with a name long enough to wrap in a tile"},
+    {"id": "family-community", "title": "Made up: family"},
+    {"id": "forgiveness-mercy", "title": "Made up: a name that needs two lines"},
+    {"id": "guidance-knowledge", "title": "Made up: guidance"},
+    {"id": "protection-hardship", "title": "Made up: protection and hardship"},
+    {"id": "provision-gratitude", "title": "Made up: provision"},
+    {"id": "hereafter-duas", "title": "Made up: the last topic"}
+  ],
+  "duas": [
+    {"id": "sample-short", "category": "essentials", "title": "Made up: one short ayah", "quran": ["1:2"]},
+    {"id": "sample-two-ayahs", "category": "essentials", "title": "Made up: two ayat", "quran": ["1:6-7"]},
+    {"id": "sample-long", "category": "essentials", "title": "Made up: the longest ayah, a layout check only", "quran": ["2:282"]},
+    {"id": "sample-first-4", "category": "essentials", "title": "Made up: the fourth dua of the first topic", "quran": ["112:1"]},
+    {"id": "sample-first-5", "category": "essentials", "title": "Made up: the fifth dua of the first topic", "quran": ["112:2"]},
+    {"id": "sample-first-6", "category": "essentials", "title": "Made up: the sixth dua of the first topic", "quran": ["112:3-4"]},
+    {"id": "sample-first-7", "category": "essentials", "title": "Made up: the seventh dua of the first topic", "quran": ["1:3"]},
+    {"id": "sample-first-8", "category": "essentials", "title": "Made up: the eighth dua of the first topic", "quran": ["1:4", "1:5"]},
+    {"id": "sample-first-9", "category": "essentials", "title": "Made up: the ninth dua of the first topic", "quran": ["1:2", "112:1-4", "2:255"]},
+    {"id": "sample-sunnah", "category": "worship-reflection", "title": "Made up: a dua of the Sunnah", "arabic": "نص تجريبي", "translation": "A made-up line, only to see the layout.", "source": {"collection": "Made-up book", "number": "1", "grading": "Made up, not a grading"}, "count": 3},
+    {"id": "sample-quran-in-two", "category": "worship-reflection", "title": "Made up: from the Quran", "quran": ["112:1-4"]},
+    {"id": "sample-several", "category": "worship-reflection", "title": "Made up: several passages under one name", "quran": ["1:2", "2:255", "112:1-4"]},
+    {"id": "sample-long-title", "category": "protection-hardship", "title": "Made up: a title that is long enough to need a second line on a narrow phone", "quran": ["3:8"]},
+    {"id": "sample-prophet", "category": "prophet-duas", "title": "Made up: a dua of a topic of two words", "quran": ["2:127"]},
+    {"id": "sample-family", "category": "family-community", "title": "Made up: a dua of family", "quran": ["3:38"]},
+    {"id": "sample-forgiveness", "category": "forgiveness-mercy", "title": "Made up: a dua of forgiveness", "quran": ["2:286"]},
+    {"id": "sample-guidance", "category": "guidance-knowledge", "title": "Made up: a dua of guidance", "quran": ["1:6-7"]},
+    {"id": "sample-provision", "category": "provision-gratitude", "title": "Made up: a dua of provision", "quran": ["2:201"]},
+    {"id": "sample-hereafter", "category": "hereafter-duas", "title": "Made up: a dua of the last topic", "quran": ["3:8"]}
+  ]
+}

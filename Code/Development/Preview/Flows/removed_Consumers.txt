@@ -1,0 +1,18 @@
+# Append after download_Removal.txt: source selection and loaded font families must follow physical removal, not just an early queue phase.
+tap: Back
+wait: 500
+see: None
+shot: removed_translation_selection.png
+swipe: up
+wait: 500
+shot: settings_font_target.png
+tap: Fonts
+wait: 500
+see: Latin script
+scroll: down
+scroll: down
+shot: fonts_after_removal.png
+tap: Lora
+wait: 500
+see: Get font
+shot: removed_font_needs_get.png

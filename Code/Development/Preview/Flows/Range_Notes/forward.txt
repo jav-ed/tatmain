@@ -1,0 +1,75 @@
+# Choose a range through the real reader and save only the reader's own note.
+route: reader:1:1
+notes: 1:1=Existing single note. | 1:2-3=Existing overlapping range note. | 1:6=Outside the chosen range.
+hold: 0
+wait: 500
+tap: Choose a range from here
+wait: 500
+swipe: up
+wait: 500
+press: 1
+wait: 500
+shot: range_chosen.png
+see: Ayat 1 to 2
+tap: Note
+wait: 500
+see: Notes on ayat 1 to 2
+see: Applies to ayah 1
+see: Applies to ayat 2 to 3
+missing: Applies to ayah 6
+shot: range_note_editor.png
+type: A note for the chosen range.
+restore: local
+wait: 500
+see: Notes on ayat 1 to 2
+see: A note for the chosen range.
+tap: Save note
+sleep: 300
+wait: 500
+see: A note for the chosen range.
+shot: range_note_saved.png
+type: Kept new draft.
+tap: Change #1
+wait: 500
+clear:
+type: Updated range note.
+restore: local
+wait: 500
+see: Notes on ayat 1 to 2
+see: Updated range note.
+see: Save changes
+tap: Save changes
+sleep: 300
+wait: 500
+see: Updated range note.
+see: Kept new draft.
+shot: range_note_edited.png
+tap: Close
+wait: 500
+swipe: down
+wait: 500
+hold: 0
+wait: 500
+tap: Notes on this ayah (2)
+wait: 500
+see: Notes on ayah 1
+see: Applies to ayat 1 to 2
+see: Updated range note.
+missing: Applies to ayat 2 to 3
+shot: range_note_from_single_ayah.png
+missing: Kept new draft.
+type: Single-ayah draft.
+tap: Close
+wait: 500
+hold: 0
+wait: 500
+tap: Notes on this ayah (2)
+wait: 500
+see: Notes on ayah 1
+see: Single-ayah draft.
+missing: Kept new draft.
+restore: local
+wait: 500
+see: Notes on ayah 1
+see: Single-ayah draft.
+shot: single_ayah_draft_restored.png

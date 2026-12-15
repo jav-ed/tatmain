@@ -1,0 +1,24 @@
+# The duas on a slide of the home on the HELD list (the real nine topics and the real 101 duas, so the names are the ones a reader sees), for pages.py: the slide up brings today's dua on the deep card
+# and the nine topics as medallions with their names. The day is fixed (`now:`), so today's dua is the same in every picture. Run it light, night and dark (the names of the themes are lower case), and at
+# `--extra "fontScale: 1.5"` and `2.0` for the large text sizes (the grid goes from three columns to two):
+#   uv run .agents/skills/app-skills/Code/Preview/pages.py Code/Development/Preview/Pages/pages_duas_slide.toml Scratch/Screenshots/duas_slide after --themes light,night,dark --wait-ready 600
+# With the hand clock time passes only through `wait:`, so the page ends with one. Why and what was seen: Project_Manag/Docs/Dua/Redesign/pages.md ("The home slide").
+common = ["duas: ../02_Quran_Assets/Duas/duas.json", "clock: hand", "home: up=Duas;hint=seen", "prayer: place=Makkah;method=UmmAlQura", "now: 2026-10-21T13:10:00Z"]
+
+[[page]]
+name = "slide"
+width = 390
+height = 844
+lines = ["route: home", "wait: 1500", "swipe: up", "wait: 1500"]
+
+[[page]]
+name = "slide_narrow"
+width = 320
+height = 640
+lines = ["route: home", "wait: 1500", "swipe: up", "wait: 1500"]
+
+[[page]]
+name = "slide_wide"
+width = 900
+height = 700
+lines = ["route: home", "wait: 1500", "swipe: up", "wait: 1500"]

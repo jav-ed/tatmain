@@ -1,0 +1,43 @@
+# Selected Literata stays; an unused face, overlapping audio requests, translation and active partial are removed.
+route: downloads:fonts
+downloads: halfway
+downloadNetwork: Wifi
+downloaded: font:Literata,font:Lora,sq.ahmeti,juz:ar.alafasy:30,recitation:ar.alafasy:114
+interfaceFont: Literata
+translation: sq.ahmeti
+tap: Atkinson Hyperlegible
+wait: 500
+tap: Get font
+sleep: 400
+wait: 500
+tap: Close
+wait: 500
+tap: Back
+wait: 500
+scroll: down
+scroll: down
+scroll: down
+scroll: down
+scroll: down
+tap: Remove downloads
+wait: 600
+see: Kept because you're using them: Literata.
+see: 5 downloads will be removed from this phone. Unfinished downloads will be cancelled. You can get them again.
+see: Playback will stop before recordings are removed.
+shot: removal_ask.png
+scroll: down #1
+scroll: down #1
+shot: removal_actions.png
+tap: Keep downloads
+wait: 500
+tap: Remove downloads
+wait: 500
+scroll: down #1
+scroll: down #1
+tap: Remove downloads #1
+sleep: 800
+wait: 800
+missing: Remove downloads
+see: Selected fonts stay on this phone: Literata.
+see: 1 download · 960 KB
+shot: removal_done.png

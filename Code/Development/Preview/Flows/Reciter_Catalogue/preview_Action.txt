@@ -1,0 +1,20 @@
+# Exercise caption and labelled-button selectors with the exact held sample and its original timings.
+route: reciter:mp3quran.221
+clock: settled
+downloads: instant
+downloaded: recitation:mp3quran.221:1
+audio: downloaded
+reduceMotion: on
+see: Hear a short recitation
+shot: preview-before.png
+tap: Hear a short recitation
+see: Playing, tap to stop
+see: Stop the recitation of Raad Al-Kurdi
+shot: preview-caption-playing.png
+tap: Playing, tap to stop
+see: Hear a short recitation
+tap: Hear a short recitation by Raad Al-Kurdi
+see: Playing, tap to stop
+tap: Stop the recitation of Raad Al-Kurdi
+see: Hear a short recitation
+shot: preview-stopped.png

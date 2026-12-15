@@ -74,9 +74,10 @@ uv run Code/Development/Search_Profiling/run.py jvm --samples 20
 uv run Code/Development/Search_Profiling/run.py jvm --samples 12 --jfr
 uv run Code/Development/Search_Profiling/run.py dex
 uv run .agents/skills/app-skills/Code/Device/emulator.py start
-uv run Code/Development/Search_Profiling/run.py android --device emulator-5554 --samples 8
-uv run Code/Development/Search_Profiling/run.py cleanup --device emulator-5554
-uv run .agents/skills/app-skills/Code/Device/emulator.py stop
+# Set SERIAL and SESSION from the start output.
+uv run Code/Development/Search_Profiling/run.py android --device "$SERIAL" --samples 8
+uv run Code/Development/Search_Profiling/run.py cleanup --device "$SERIAL"
+uv run .agents/skills/app-skills/Code/Device/emulator.py stop --session "$SESSION"
 uv run Code/Development/Search_Profiling/run.py verify
 uv run Code/Development/Search_Profiling/summarize.py Scratch/Profiling/Search
 ```

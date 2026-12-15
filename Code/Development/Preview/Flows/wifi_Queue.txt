@@ -1,0 +1,36 @@
+# Persisted Wi-Fi-only choice holds a consented font request until an explicit connection event.
+route: downloads
+downloads: instant
+downloadNetwork: Other
+wifiOnly: on
+scroll: down
+shot: wifi_controls.png
+tap: Fonts
+wait: 500
+tap: Literata
+wait: 500
+tap: Get font
+sleep: 300
+wait: 500
+see: Waiting for Wi-Fi
+shot: wifi_waiting.png
+network: Vpn
+sleep: 300
+wait: 400
+see: Wi-Fi-only downloads wait while a VPN is active. Turn Wi-Fi only off in Downloads to use your current connection.
+shot: wifi_vpn_waiting.png
+network: Wifi
+sleep: 1000
+wait: 800
+see: Choose where to use it
+shot: wifi_installed.png
+tap: Done
+wait: 500
+tap: Back
+wait: 500
+scroll: down
+tap: Download on Wi-Fi only
+sleep: 400
+wait: 400
+see: Uses your current connection, including mobile data.
+shot: wifi_explicit_off.png

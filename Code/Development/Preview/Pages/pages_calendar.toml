@@ -1,0 +1,23 @@
+# The calendar pages (N11, 2026-10-22), for pages.py: the month with today chosen, a day with a special day on it, the days that matter, the converter and a day the count cannot answer.
+# pages.py pages_calendar.toml Scratch/Screenshots/calendar before --trim
+common = ["now: 2026-10-21T13:10:00Z"]
+
+[[page]]
+name = "month"
+height = 1500
+lines = ["route: calendar"]
+
+[[page]]
+name = "days"
+height = 1700
+lines = ["route: calendar:days"]
+
+[[page]]
+name = "convert"
+height = 900
+lines = ["route: calendar:convert"]
+
+[[page]]
+name = "outside"
+height = 1100
+lines = ["now: 1800-01-01T12:30:00Z", "route: calendar"]

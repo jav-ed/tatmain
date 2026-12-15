@@ -1,0 +1,23 @@
+# Existing controls and per-source overrides, with a fresh view-model/preferences reload.
+route: settings:textsize
+moreTranslations: de.aburida,ur.jalandhry
+shot: sizes_after.png
+scroll: down
+shot: sizes_inherited.png
+tap: Make German · Abu Rida larger
+tap: Make German · Abu Rida larger
+see: Custom size
+shot: sizes_custom.png
+sleep: 1000
+restart: saved
+scroll: down
+see: Custom size
+see: Use translation size
+shot: sizes_reloaded.png
+tap: Use translation size
+missing: Custom size
+sleep: 500
+restart: saved
+scroll: down
+missing: Custom size
+shot: sizes_reset.png

@@ -36,7 +36,7 @@ Measured on a picture of the owner's phone, in dp and approximate.
 
 ## Where the code is
 
-`times/NextPrayerCard.kt` (the window, the door row), `times/DayLine.kt`, `times/NextPrayerHero.kt` (the face of the next prayer, shared with the home overview), `times/PrayerTimesScreen.kt`, `times/SunArc.kt`; `core/design/scene/window/SceneBand.kt`; `call/CallPageWords.kt` (`soundDoor`, the words), `call/SoundDoor.kt`, `call/voices/SoundSheets.kt`, `call/voices/VoicesSheet.kt`; `core/design/layout/BaselineEnd.kt`. The walkthroughs are `Prayer_Page/*.txt` in the app-skills `Code/Preview/Flows/`, and `SoundDoorWordsTest` holds the order of the door's states.
+`times/NextPrayerCard.kt` (the window, the door row), `times/DayLine.kt`, `times/NextPrayerHero.kt` (the face of the next prayer, shared with the home overview), `times/PrayerTimesScreen.kt`, `times/SunArc.kt`; `core/design/scene/window/SceneBand.kt`; `call/CallPageWords.kt` (`soundDoor`, the words), `call/SoundDoor.kt`, `call/voices/SoundSheets.kt`, `call/voices/VoicesSheet.kt`; `core/design/layout/BaselineEnd.kt`. The walkthroughs are `Prayer_Page/*.txt` in `Code/Development/Preview/Flows/`, and `SoundDoorWordsTest` holds the order of the door's states.
 
 ## Still to look at
 

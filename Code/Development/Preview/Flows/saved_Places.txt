@@ -1,0 +1,48 @@
+# Home #0 is the saved row; the manual name field also has a Home placeholder. Longitude #1 is the field, after its visible label.
+# Supply route: prayer:place and prayer: place=Makkah;method=UmmAlQura;adjust=0,0,3,0,0,0.
+tap: Rename
+clearinto: Name of saved place
+typeinto: Name of saved place | Home
+tap: Save name
+sleep: 150
+see: Home
+shot: single.png
+typeinto: Search a city or a country | Berlin
+enterinto: Search a city or a country
+sleep: 150
+see: Berlin, Germany
+tap: Place
+sleep: 150
+see: Home
+see: Berlin, Germany
+shot: places.png
+tap: Home #0
+sleep: 150
+tap: One minute more for Dhuhr
+sleep: 150
+see: +4 min
+shot: first-minutes.png
+tap: Place
+tap: Berlin, Germany
+sleep: 150
+tap: One minute more for Dhuhr
+sleep: 150
+see: +1 min
+tap: Place
+tap: Home #0
+sleep: 150
+tap: One minute more for Dhuhr
+sleep: 150
+see: +5 min
+tap: Place
+tap: Delete saved place Berlin, Germany
+tap: Delete
+sleep: 150
+missing: Berlin, Germany
+tap: Delete saved place Home
+tap: Delete
+sleep: 150
+missing: Saved places
+shot: empty.png
+reveal: Longitude #1
+shot: coordinates.png

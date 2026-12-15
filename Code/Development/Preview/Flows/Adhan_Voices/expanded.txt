@@ -1,0 +1,38 @@
+# --font-host uses actual loopback HTTPS for both new recordings. No native sound or alarm is generated here.
+# Two voices from the list of the door of Maghrib: got, heard and used for the prayer, and still there after a restart.
+route: prayer
+size: 375x667
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: settled
+downloads: instant
+reduceMotion: on
+tap: Sound for Maghrib
+tap: Get Andrewler
+tap: Get it
+sleep: 1500
+see: Alhamdulillah, it is installed.
+see: Thank you, Andrewler and Wikimedia Commons.
+tap: Close
+tap: Play Andrewler
+see: Pause Andrewler
+tap: Use for Maghrib
+callvoices: MAGHRIB=andrewler
+see: Andrewler
+tap: Sound for Maghrib
+tap: Get ejaz215
+tap: Get it
+sleep: 1500
+see: Alhamdulillah, it is installed.
+see: Thank you, ejaz215 and Wikimedia Commons.
+tap: Close
+tap: Play ejaz215
+see: Pause ejaz215
+tap: Use for Maghrib
+sleep: 200
+callvoices: MAGHRIB=ejaz215
+restart: saved
+see: ejaz215
+callvoices: MAGHRIB=ejaz215
+shot: expanded-prayer-choices.png

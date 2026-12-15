@@ -1,0 +1,13 @@
+# A call chosen at the door while the phone shows no notices asks the phone's question with the sheet still open; the phone says no, so the door says what is missing.
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: neither
+callAsk: denied
+clock: settled
+downloads: instant
+downloaded: adhan:adam-synagda
+tap: Sound for Maghrib
+tap: Quiet notice
+see: Needs your phone's permission
+shot: needs.png

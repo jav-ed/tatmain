@@ -1,0 +1,10 @@
+# The emblems of the duas (Z-D8, 2026-11-06), for pages.py: the gallery of the offscreen driver (`emblems: on`) at rest, the nine emblems at 24, 40 and 96 dp and the eight marks of the reciters beside them.
+# The draw-on is a film strip, not a page: filmstrip.py --at 0,80,160,260,380,520,700,1000 "emblems: on" (see the page of the emblems). Every theme of the app:
+#   pages.py pages_emblems.toml Scratch/Screenshots/emblems after --themes light,sepia,olive,sand,dark,night,black,contrast,contrastdark --wait-lock 300
+# The look of the emblems and what was decided: Project_Manag/Docs/Dua/Redesign/emblems_And_Motion.md.
+
+[[page]]
+name = "emblems"
+width = 360
+height = 900
+lines = ["emblems: on", "wait: 1500"]

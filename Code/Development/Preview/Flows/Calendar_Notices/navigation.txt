@@ -1,0 +1,17 @@
+# A notice opens over a retained reader entry. Back must restore the passage-specific draft.
+route: reader:1:1
+now: 2026-10-26T10:00:00Z
+hold: 0
+tap: Write a note
+type: A draft kept while opening a notice.
+notice: calendar
+see: Calendar
+shot: notice_opens_calendar.png
+tap: Back
+see: A draft kept while opening a notice.
+notice: prayer
+see: Prayer times
+shot: notice_opens_prayer.png
+tap: Back
+see: A draft kept while opening a notice.
+shot: notice_keeps_reader_draft.png

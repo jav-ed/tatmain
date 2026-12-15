@@ -38,7 +38,7 @@ The walk needs a reciter whose recording starts at an ayah ([start from an ayah]
 
 Sharing needs no sound. "Share as text" and "Share the image" (after the look: Green, Paper, Night, Sand, with or without the translation) both open the system share sheet (`com.android.intentresolver`). Check only which activity is in front (`adb shell dumpsys activity activities | rg topResumedActivity`) and press Back: the sheet lists the owner's contacts and its text holds the passage, so do not read or capture it, and never choose a recipient.
 
-The `Back` and `Home` of `device.py tap` can hit the phone's own navigation bar (the words match its buttons): `Home` left the app for the phone's home screen once. Tap the app's arrow by point (`tap --at 85,168`) when the app's own back is meant.
+The local `device.py tap` checks the focused app. Use `tap Back` for the app’s arrow and `key KEYCODE_BACK` for Android Back.
 
 ## Gotchas
 

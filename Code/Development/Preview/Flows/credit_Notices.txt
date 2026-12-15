@@ -1,0 +1,17 @@
+# The shared inventory must retain the existing expandable notices and their distinct actions.
+route: credits
+shot: credits_start.png
+tap: Read the Adhan license
+wait: 500
+see: Hide the Adhan license
+swipe: up
+wait: 500
+shot: adhan_notice.png
+tap: Hide the Adhan license
+wait: 500
+tap: Read the licenses
+wait: 500
+see: Hide the licenses
+swipe: up
+wait: 500
+shot: icon_notices.png

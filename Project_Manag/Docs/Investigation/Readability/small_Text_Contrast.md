@@ -1,6 +1,6 @@
 # The contrast of small text: the measurement
 
-*The numbers behind [the contrast of small text](../../Design/Navigation/theme_Contrast.md), the design record that holds the versions drawn, the direction and the rules. This is the first measurement, taken before the second gold (`ornamentText`) existed, and it is not kept up to date, because a palette changes it. `ThemeContrastTest` guards the limits for every theme, and `.agents/skills/app-skills/Code/Preview/theme_contrast.py` prints the current table of every theme and role (`--fails` for the weak rows only, `--md` for a Markdown table).*
+*The numbers behind [the contrast of small text](../../Design/Navigation/theme_Contrast.md), the design record that holds the versions drawn, the direction and the rules. This is the first measurement, taken before the second gold (`ornamentText`) existed, and it is not kept up to date, because a palette changes it. `ThemeContrastTest` guards the limits for every theme, and `Code/Development/Preview/theme_contrast.py` prints the current table of every theme and role (`--fails` for the weak rows only, `--md` for a Markdown table).*
 
 ## Method
 

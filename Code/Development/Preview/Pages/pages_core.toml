@@ -1,0 +1,55 @@
+# The screens a reader sees every day (N11, 2026-10-22), for pages.py: the checks of DESIGN.md over them, large text and right-to-left.
+#   pages.py pages_core.toml Scratch/Screenshots/checks large --themes light --trim --extra "fontScale: 2.0"
+#   pages.py pages_core.toml Scratch/Screenshots/checks rtl   --themes light --trim --extra "direction: rtl"
+# A page of large text is a tall page: the heights are generous and --trim cuts the paper under the content.
+common = ["now: 2026-10-21T13:10:00Z", "prayer: place=Makkah;method=UmmAlQura"]
+
+[[page]]
+name = "home"
+height = 780
+lines = ["route: home"]
+
+[[page]]
+name = "menu"
+height = 3000
+lines = ["route: menu"]
+
+[[page]]
+name = "list"
+height = 2200
+lines = ["route: list"]
+
+[[page]]
+name = "reader"
+height = 1600
+lines = ["route: reader:2:34"]
+
+[[page]]
+name = "prayer"
+height = 3000
+lines = ["route: prayer"]
+
+[[page]]
+name = "calendar"
+height = 3000
+lines = ["route: calendar"]
+
+[[page]]
+name = "saved"
+height = 1600
+lines = ["saved: 2:34,18:10", "route: saved"]
+
+[[page]]
+name = "goal"
+height = 2400
+lines = ["goal: 100", "goalStart: 7", "goalMarks: -2=100,-1=100,0=40", "route: goal"]
+
+[[page]]
+name = "settings"
+height = 4000
+lines = ["route: settings:topics"]
+
+[[page]]
+name = "downloads"
+height = 2400
+lines = ["downloads: instant", "route: downloads"]

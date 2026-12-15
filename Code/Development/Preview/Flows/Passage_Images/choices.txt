@@ -1,0 +1,19 @@
+route: reader:1:1
+hold: 0
+tap: Share as an image
+scroll: down #1
+tap: Night
+tap: With the translation
+missing: Translation: Saheeh International, tanzil.net/trans
+restore: local
+see: Arabic text: Tanzil Project, tanzil.net
+missing: Translation: Saheeh International, tanzil.net/trans
+reveal: Share the image
+shot: choices_restored.png
+tap: Share the image
+sharedimage: tatmain-1-1.png | Night
+image: arabic_export.png
+hold: 0
+tap: Share as an image
+missing: Translation: Saheeh International, tanzil.net/trans
+shot: choices_reopened.png

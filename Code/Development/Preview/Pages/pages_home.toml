@@ -1,0 +1,98 @@
+# The home over one day at Makkah (UTC+3, the prayer times of 2026-10-21: Fajr 05:02, sunrise 06:19, Dhuhr 12:05, Asr 15:24, Maghrib 17:52, Isha 19:22), for the design pass of the home
+# pictures (Project_Manag/Docs/Design/Home/backdrop_Layers.md) and for the contrast check of the date and the prayer line at every hour. The choices of the home come on the command line, so one
+# file serves every picture, light and place of the sun; the picture of a hour is OUT/PREFIX_<name>_light.png (the sky is the same in both themes, so ask for the light one):
+# pages.py pages_home.toml Scratch/Screenshots/home_hours dunes --themes light --extra "home: picture=Dunes;light=SunAndMoon;place=Behind" --wait-lock 300
+# montage.py --scale 0.5 --cols 7 Scratch/Screenshots/home_hours/dunes_hours.png Scratch/Screenshots/home_hours/dunes_*_light.png     # a contact sheet; judge at --scale 1
+# The names say the wall clock of Makkah; the lines say the same moment in UTC.
+common = ["prayer: place=Makkah;method=UmmAlQura"]
+
+[[page]]
+name = "h0200"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-20T23:00:00Z"]
+
+[[page]]
+name = "h0430"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T01:30:00Z"]
+
+[[page]]
+name = "h0520"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T02:20:00Z"]
+
+[[page]]
+name = "h0615"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T03:15:00Z"]
+
+[[page]]
+name = "h0700"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T04:00:00Z"]
+
+[[page]]
+name = "h0930"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T06:30:00Z"]
+
+[[page]]
+name = "h1205"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T09:05:00Z"]
+
+[[page]]
+name = "h1530"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T12:30:00Z"]
+
+[[page]]
+name = "h1730"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T14:30:00Z"]
+
+[[page]]
+name = "h1800"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T15:00:00Z"]
+
+[[page]]
+name = "h1850"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T15:50:00Z"]
+
+[[page]]
+name = "h2100"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T18:00:00Z"]
+
+[[page]]
+name = "h2330"
+width = 390
+height = 844
+lines = ["route: home", "now: 2026-10-21T20:30:00Z"]
+
+# The page where the picture, the light, the place of the sun and the movement are chosen: the home itself with the sheet of choices over its foot.
+[[page]]
+name = "settings_noon"
+width = 390
+height = 844
+lines = ["route: settings:home:picture", "now: 2026-10-21T09:05:00Z"]
+
+[[page]]
+name = "settings_night"
+width = 390
+height = 844
+lines = ["route: settings:home:picture", "now: 2026-10-21T20:30:00Z"]

@@ -1,0 +1,19 @@
+# The existing screen/control language with large device text, including a long source name and notes.
+route: calendar:notices
+calendarNotices: allowed
+now: 2026-10-26T10:00:00Z
+reveal: Eid-e-Shuja' (Eid-e-Zahra)
+shot: notices_large_sources.png
+tap: Ashura
+sleep: 700
+calendarplan: on
+restart: saved
+reveal: Notices
+swipe: up
+shot: notices_large_next.png
+tap: Show a notice now
+calendarsample: shown
+tap: Turn all calendar notices off
+sleep: 700
+calendarplan: off
+shot: notices_large_off.png

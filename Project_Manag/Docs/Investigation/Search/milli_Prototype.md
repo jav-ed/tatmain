@@ -38,10 +38,11 @@ uv run Code/Development/Milli_Prototype/run.py compare --output Scratch/Investig
 uv run Code/Development/Milli_Prototype/run.py build --target x86_64-linux-android
 uv run Code/Development/Milli_Prototype/run.py dex
 uv run .agents/skills/app-skills/Code/Device/emulator.py start
-uv run Code/Development/Milli_Prototype/run.py android --device emulator-5554 --samples 8 --rounds 2
+# Set SERIAL and SESSION from the start output.
+uv run Code/Development/Milli_Prototype/run.py android --device "$SERIAL" --samples 8 --rounds 2
 uv run Code/Development/Milli_Prototype/run.py compare --runtime android
-uv run Code/Development/Milli_Prototype/run.py cleanup --device emulator-5554
-uv run .agents/skills/app-skills/Code/Device/emulator.py stop
+uv run Code/Development/Milli_Prototype/run.py cleanup --device "$SERIAL"
+uv run .agents/skills/app-skills/Code/Device/emulator.py stop --session "$SESSION"
 ```
 
 `prepare --reuse-profile PATH` explicitly reuses a fingerprint-checked production profiler jar; otherwise preparation compiles it. `--expanded` prepares the eight-source corpus in a separate output folder. An existing index requires `profile --reuse-index`, which checks its corpus identity. Binaries, Cargo output, copied inputs and raw logs stay under `Scratch/Investigation/Milli_Prototype/`; production modules and their Gradle configuration do not depend on this tool.
