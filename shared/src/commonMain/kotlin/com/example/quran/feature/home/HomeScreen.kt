@@ -1,5 +1,6 @@
 package com.example.quran.feature.home
 
+import com.example.quran.core.design.components.overview.SwipePage
 import com.example.quran.core.design.scene.SceneCamera
 import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.design.theme.QuranTheme
@@ -19,8 +20,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -50,20 +49,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * The home (Project_Manag/Docs/Design/Home/linker_Home.md): a quiet picture, the day in words, and one line at the bottom that says which prayer comes next. Everything else is a
- * slide away: what each direction of the finger brings is the reader's choice ([settings]), and every direction opens a view over the picture that follows the finger, shown by [overview]
- * and taken back by the opposite swipe ([OverviewSlides], the swipe views of the app: [overviewFinger] and [OverviewHost] do the work, the home chooses). A view that has a full page is left for it by one button in its header ([fullScreen]) or by a second slide the same way; the page of
- * all features also has a button in the corner ([onOpenAllFeatures]), so no gesture is the only way. Back from a page lands on the view the reader left. For a screen reader the slides are
- * named actions on the home.
- *
- * What the home looks like is [HomeFace], which the page of the starting picture draws too; this screen is what answers a finger: the slides, the teaching and the player bar that floats over the
- * picture.
- *
- * The slides start inside the screen only: a finger that comes down in a strip the system keeps for its own gestures (Back, the shade, home) is left to the system. Until the reader has slid
- * the home with a finger, an arrow at each edge that brings something ([EdgeMarks]) says which way the slide goes (after that only if the reader keeps them), and each visit also
- * teaches for a few seconds: a hand shows each slide in turn, following a curve from its edge, with the sentence that says what the slide brings on top ([HandGuide]; a device that asks
- * for less motion gets the names under the arrows instead). The arrows themselves stand still; only the teaching moves, and it gives way at once: the first touch of any kind ends it, and so does
- * a view that opens. The reader can switch it off in the settings.
+ * One swipe opens a full destination. The prayer pill keeps a compact glance and Yours has only links.
+ * Buttons and accessibility actions use the same direction assignments as a finger.
  */
 @Composable
 fun HomeScreen(
@@ -80,21 +67,16 @@ fun HomeScreen(
     onChangeBackground: () -> Unit,
     /** The line at the bottom opens this when no direction brings the prayer times. */
     onOpenPrayerTimes: () -> Unit,
-    /** The full page of each view that has one: the button in the header of the open view opens it. A view that is not in the map has no such button. */
-    fullScreen: Map<HomeContent, () -> Unit>,
+    slides: OverviewSlides<HomeContent>,
+    page: @Composable (HomeContent, close: () -> Unit) -> Unit,
     /** A finger has slid the home with a slide that brings something: the reader has found the gesture, so the visits stop teaching and the reader's settings remember it. */
     onSlid: () -> Unit,
-    overview: @Composable (HomeContent) -> Unit,
+    overview: @Composable (HomeContent, expand: () -> Unit) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // The phone that asks for less motion gets names under the arrows when the home teaches, not a hand.
     val still = LocalSystemReducesMotion.current
     val scope = rememberCoroutineScope()
-    // The views that have a full page (the map is made again by the caller on every recomposition, so the state asks the latest one). The open view is kept when the home is left for a page and
-    // when the phone turns, so Back from a page, and the way into it by a second slide, land on the view again.
-    val currentFullScreen by rememberUpdatedState(fullScreen)
-    val pageOf = remember { { content: HomeContent -> currentFullScreen[content] } }
-    val slides = rememberSaveable(saver = remember(pageOf) { OverviewSlides.saver(pageOf, { it.name }, { HomeContent.valueOf(it) }) }) { OverviewSlides(pageOf) }
     val spec = motionSpec<Float>()
     // The home teaches each visit until a finger has slid it once (or the reader switched the teaching off in the settings): the hand shows each slide in turn, a few seconds in all.
     // The teaching never plays against the reader: the first touch of any kind ends it for the visit (watched below), and so does a view that opens by any way, so it is neither under a finger nor behind a view.
@@ -140,7 +122,7 @@ fun HomeScreen(
         val interactions = if (revealing) Modifier.clearAndSetSemantics {} else {
             Modifier
                 .semantics {
-                    customActions = FingerDirection.entries.map { settings.contentOf(it) }.filter { it != HomeContent.Nothing }.map { content ->
+                    customActions = if (slides.slide != null) emptyList() else FingerDirection.entries.map { settings.contentOf(it) }.filter { it != HomeContent.Nothing }.map { content ->
                         CustomAccessibilityAction(HomeWords.nameOf(content)) { scope.launch { slides.open(checkNotNull(settings.directionOf(content)), content, spec) }; true }
                     } + backgroundActions
                 }
@@ -162,17 +144,19 @@ fun HomeScreen(
                 }
         }
         Box(Modifier.fillMaxSize().then(interactions)) {
-            HomeFace(
+            // The page covers Home once settled. Release the animated scene and its accessibility tree.
+            val covered by remember(slides) { derivedStateOf { slides.slide?.fullSize == true && slides.progress >= 1f } }
+            if (!covered) HomeFace(
                 settings, sky, day, prayerLine,
                 marks = HomeMarks(visible = slides.slide == null, teaching = teaching, guide = guide),
-                modifier = surface,
+                modifier = if (slides.slide == null) surface else surface.clearAndSetSemantics {},
                 touch = HomeTouch(
                     onAllFeatures = onOpenAllFeatures,
                     onPrayerLine = {
                         val direction = settings.directionOf(HomeContent.Prayer)
-                        if (direction == null) onOpenPrayerTimes() else scope.launch { slides.open(direction, HomeContent.Prayer, spec) }
+                        if (direction == null) onOpenPrayerTimes() else scope.launch { slides.open(direction, HomeContent.Prayer, spec, compact = true) }
                     },
-                    // A tap on an arrow is a use of the slide: it brings what the slide brings, as the line at the bottom does for the prayer times.
+                    // Arrows follow the swipe assignment. Only the prayer pill asks for a glance.
                     onMark = { direction ->
                         scope.launch { slides.open(direction, checkNotNull(settings.bringing(direction)) { "A mark is drawn only for a way that brings a view, not for $direction" }, spec) }
                     },
@@ -186,7 +170,15 @@ fun HomeScreen(
                 look.barsDark?.let { SystemBarsFor(it) }
                 if (look.barsDark != null) BarOverPicture(if (sheetUnderBar) null else if (dimmed) PictureInk.dimmed else PictureInk(look.ink, look.inkQuiet), behind)
             }
-            slides.slide?.let { open -> OverviewHost(slides, open.direction, spec, HomeWords.CLOSE, fullScreen[open.content], foot) { overview(open.content) } }
+            slides.slide?.let { open ->
+                if (open.fullSize) {
+                    SwipePage(slides, open.direction, spec) { close -> page(open.content, close) }
+                } else {
+                    val expand = { slides.expand() }
+                    OverviewHost(slides, open.direction, spec, HomeWords.CLOSE,
+                        expand.takeIf { open.content == HomeContent.Prayer }, foot) { overview(open.content, expand) }
+                }
+            }
         }
     }
 }

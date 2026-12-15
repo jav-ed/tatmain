@@ -1,5 +1,6 @@
 package com.example.quran.entries
 
+import com.example.quran.core.home.HomeContent
 import androidx.navigation3.runtime.NavKey
 import com.example.quran.AppActions
 import com.example.quran.PlatformServices
@@ -74,7 +75,7 @@ internal class ScreenWiring(
     }
 
     /** Back to the page of all surahs when it lies below, otherwise on to it ([showAllSurahs]). */
-    fun showAllSurahs() = backStack.showAllSurahs()
+    fun showAllSurahs() = backStack.showAllSurahs(onHomeSlide = home.slides.slide?.content == HomeContent.Quran)
 
     /** The screen on top gives its place to [route] in one step, so back from it does not return to the screen that left (the welcome page that begins the reading). */
     fun replaceTop(route: Route) {

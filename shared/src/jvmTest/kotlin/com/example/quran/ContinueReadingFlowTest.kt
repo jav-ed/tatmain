@@ -9,19 +9,18 @@ import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 
-/**
- * The card of the main menu takes the reader back to where they stopped (P3), and the All surahs page no longer has a row for it. The card itself (its words and where it leads)
- * is tested with the rest of the main menu in `MainMenuFlowTest`. Only names and numbers are looked at.
- */
+/** Resume opens the saved position from the menu and the list. Search keeps its own results. */
 @OptIn(ExperimentalTestApi::class)
 class ContinueReadingFlowTest : FlowTest() {
     @Test
-    fun theQuranPageHasNoRowToContinueFromBecauseTheMenuCardIsTheWayBack() {
+    fun allSurahsOffersTheSavedPlaceAboveSearch() {
         val store = newStore()
         runBlocking { store.savePosition(AyahRef(18, 10)) }
         runApp(store) {
             assertShown("Al-Faatiha")
-            assertMissing("Continue reading")
+            assertShown("Continue reading")
+            onNodeWithText("Continue reading").performClick()
+            assertShown("18. Al-Kahf")
         }
     }
 

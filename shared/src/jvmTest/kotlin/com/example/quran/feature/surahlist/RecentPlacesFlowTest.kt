@@ -1,5 +1,8 @@
 package com.example.quran.feature.surahlist
 
+import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -22,13 +25,26 @@ class RecentPlacesFlowTest : FlowTest() {
     }
 
     @Test
+    fun theHomeSwipeOffersResumeAndHistoryWithoutADetour() = runApp(storeWithHistory(), startRoutes = parseStartRoute("home"), ready = "All features") {
+        onRoot().performTouchInput { swipeRight() }
+        assertShown("Continue reading")
+        assertShown("Recent")
+        onNodeWithText("Continue reading").performClick()
+        assertShown("2. Al-Baqara")
+        systemBack()
+        assertShown("Continue reading")
+        systemBack()
+        assertDescribed("All features")
+    }
+
+    @Test
     fun theQuranPageOffersTheEarlierPlacesAndATapOpensTheReaderThere() {
         runApp(storeWithHistory(), startRoutes = parseStartRoute("list")) {
             // The header opens the same history as search without displacing the list.
             assertMissing("Recent places")
             onNodeWithText("Recent").performClick()
             assertShown("Recent places")
-            // The place to continue from is the card of the main menu, so the history names only the others.
+            // Continue reading already offers the current place, so history only needs the others.
             assertShown("Al-Kahf · ayah 10")
             onNodeWithText("Al-Kahf · ayah 10").performClick()
             assertShown("18. Al-Kahf")

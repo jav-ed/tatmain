@@ -19,7 +19,9 @@ import com.example.quran.feature.home.settings.HomeSlideScreen
 /** The home and the pages of its choices: the picture, and what each slide brings. */
 internal fun EntryProviderScope<NavKey>.homeEntries(wiring: State<ScreenWiring>, onOpenMenu: (Offset) -> Unit) {
     entry<HomePage> {
-        with(wiring.value) { HomeEntry(state, position, recentPlaces, personal, prayer, calendar, home, platform.today, open = { open(it) }, duas = duaCatalogOrNull(this), onOpenMenu = onOpenMenu) }
+        with(wiring.value) {
+            HomeEntry(onOpenMenu)
+        }
     }
     entry<HomeSettingsPage> {
         with(wiring.value) {

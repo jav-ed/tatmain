@@ -38,11 +38,7 @@ import com.example.quran.entries.home.rememberHomeMoment
 
 /** The prayer times and the calendar with the pages of their choices. */
 internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<ScreenWiring>) {
-    entry<PrayerTimesPage> {
-        with(wiring.value) {
-            PrayerTimesScreen(prayer, prayerWindow(), onOpenSettings = { open(PrayerSettingsPage) }, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onOpenCalendar = { open(CalendarPage) }, onOpenMonth = { open(PrayerMonthPage) }, onOpenCall = { open(PrayerCallPage) }, onBack = { back() })
-        }
-    }
+    entry<PrayerTimesPage> { wiring.value.PrayerTimesContent { wiring.value.back() } }
     entry<PrayerSettingsPage> {
         with(wiring.value) {
             PrayerSettingsScreen(prayer, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onBack = { back() })
@@ -80,11 +76,7 @@ internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<S
             PrayerMonthScreen(prayer, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onSwapLead = { calendar.change { it.copy(lead = it.lead.other) } }, onBack = { back() })
         }
     }
-    entry<CalendarPage> {
-        with(wiring.value) {
-            CalendarScreen(calendar, onOpenDays = { open(SpecialDaysPage) }, onOpenConvert = { open(ConvertPage) }, onOpenSettings = { open(CalendarSettingsPage) }, onBack = { back() })
-        }
-    }
+    entry<CalendarPage> { wiring.value.CalendarContent { wiring.value.back() } }
     entry<SpecialDaysPage> {
         with(wiring.value) {
             SpecialDaysScreen(calendar, onOpenSettings = { open(CalendarSettingsPage) }, onBack = { back() })
@@ -115,4 +107,14 @@ internal fun ScreenWiring.prayerWindow(): SceneView {
     val clockSky = SkyNow(light, sky.moon, sky.day)
     return  SceneView.of(home.settings.scene, clockSky)
         ?: checkNotNull(SceneView.of(FINISHED_LOOKS.first().scene, clockSky)) { "The first home scene must have a sky for the prayer times card" }
+}
+
+@Composable
+internal fun ScreenWiring.CalendarContent(onReturn: () -> Unit) {
+    CalendarScreen(calendar, onOpenDays = { open(SpecialDaysPage) }, onOpenConvert = { open(ConvertPage) }, onOpenSettings = { open(CalendarSettingsPage) }, onBack = onReturn)
+}
+
+@Composable
+internal fun ScreenWiring.PrayerTimesContent(onReturn: () -> Unit) {
+    PrayerTimesScreen(prayer, prayerWindow(), onOpenSettings = { open(PrayerSettingsPage) }, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onOpenCalendar = { open(CalendarPage) }, onOpenMonth = { open(PrayerMonthPage) }, onOpenCall = { open(PrayerCallPage) }, onBack = onReturn)
 }

@@ -14,9 +14,6 @@ object HomeWords {
     const val PRAYER_TIMES = "Prayer times"
     const val CALENDAR = "Calendar"
 
-    /** The row under the card in the view the slide of the surahs brings. Its head already says "All surahs", so the row says what is done on that page. */
-    const val SURAHS_DOOR = "Find a surah"
-    const val SURAHS_DOOR_LINE = "By name, juz or page"
     const val YOURS = "Yours"
     const val DUAS = "Duas"
 
@@ -69,7 +66,7 @@ object HomeWords {
 
     /** What a content shows, in a line, for the page where the reader chooses it. */
     fun describe(content: HomeContent): String = when (content) {
-        HomeContent.Prayer -> "The next prayer, the arc and the six times"
+        HomeContent.Prayer -> "Today’s times and the call to prayer"
         HomeContent.Quran -> "Continue reading, all the surahs, recent places"
         HomeContent.Calendar -> "The month and the days that matter"
         HomeContent.Yours -> "Saved ayat, notes, collections and your goal"

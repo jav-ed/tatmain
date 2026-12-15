@@ -3,22 +3,35 @@
 # Down is given to Yours so the sheet that comes is a short one; add "direction: rtl", "fontScale: 2" or "theme: Dark" on the command line for the other looks.
 size: 360x780
 route: home
-home: picture=Dunes;down=Yours
+home: picture=Dunes;movement=None;down=Yours;hint=seen
 now: 2026-11-01T10:30:00Z
+clock: settled
 shot: out_0_home.png
 swipe: up
+wait: 800
 shot: out_1_up_open.png
 swipe: down
+wait: 800
+see: All features
 shot: out_1_up_home.png
 swipe: right
+wait: 800
 shot: out_2_right_open.png
 swipe: left
+wait: 800
+see: All features
 shot: out_2_right_home.png
 swipe: left
+wait: 800
 shot: out_3_left_open.png
 swipe: right
+wait: 800
+see: All features
 shot: out_3_left_home.png
 swipe: down
+wait: 800
 shot: out_4_down_open.png
 swipe: up
+wait: 800
+see: All features
 shot: out_4_down_home.png

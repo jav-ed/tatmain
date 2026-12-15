@@ -10,12 +10,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/**
- * The second slide the same way (owner, 2026-11-01: swiping two times in one direction gives the full screen too), without a screen: a finger that pulls an open view on past open makes it grow with
- * the finger (owner, 2026-11-02: holding the grip and pulling follows to the full screen) and opens its page when the view came a third of the way to the full screen, or a little when the finger was
- * quick; a view without a page stays open; the finger that brought a view never opens its page; a finger that turns back undoes the pull first; and the open view is what a screen keeps when it is
- * left for a page. The screen is 400 by 800 pixels, so a sheet is 672 pixels deep and has 128 to grow, and a side view is 344 deep and has 56.
- */
+/** Direct pages use the full screen. Compact views can grow or stay open according to their destination. */
 class OverviewSlidesFullPageTest {
     private val width = 400f
     private val height = 800f
@@ -37,6 +32,40 @@ class OverviewSlidesFullPageTest {
         FingerDirection.Left to (-1f to 0f),
         FingerDirection.Down to (0f to 1f),
     )
+
+    @Test
+    fun directSlidesFollowTheScreenInEachDirectionWithoutASecondLayer() = runTest {
+        val fills: (Shown) -> Boolean = { it != Shown.Saved }
+        val state = OverviewSlides(pageOf, fills)
+        val saver = OverviewSlides.saver(pageOf, { it.name }, Shown::valueOf, fills)
+        for ((direction, unit) in ways) {
+            val (x, y) = unit
+            state.beginDrag()
+            state.drag(x * width / 2, y * height / 2, width, height, bringsByDefault)
+            assertEquals(.5f, state.progress, .001f)
+            withContext(immediateFrames) { state.release(snap()) }
+            assertEquals(true, state.slide?.fullSize)
+            val saved = with(saver) { SaverScope { true }.save(state) }
+            val restored = checkNotNull(with(saver) { restore(checkNotNull(saved)) })
+            assertEquals(state.slide, restored.slide)
+            state.beginDrag()
+            state.drag(-x * width / 2, -y * height / 2, width, height, bringsByDefault)
+            withContext(immediateFrames) { state.release(snap()) }
+            assertNull(state.slide)
+        }
+        assertEquals(emptyList(), opened)
+    }
+
+    @Test
+    fun thePrayerGlanceCanBecomeThePageWithoutOpeningAnotherRoute() = runTest {
+        val state = OverviewSlides<Shown>({ null }, { true })
+        withContext(immediateFrames) { state.open(FingerDirection.Up, Shown.Times, snap(), compact = true) }
+        assertEquals(false, state.slide?.fullSize)
+        state.expand()
+        assertEquals(OpenSlide(FingerDirection.Up, Shown.Times, fullSize = true), state.slide)
+        withContext(immediateFrames) { state.close(snap()) }
+        assertNull(state.slide)
+    }
 
     private suspend fun open(direction: FingerDirection, content: Shown = Shown.Times) {
         withContext(immediateFrames) { slides.open(direction, content, snap()) }

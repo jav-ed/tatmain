@@ -1,5 +1,6 @@
 package com.example.quran.entries
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.navigation3.runtime.EntryProviderScope
@@ -30,35 +31,7 @@ import com.example.quran.feature.welcome.WelcomeScreen
 
 /** The Quran: the list of surahs and its search, the facts of a surah, the first-run page and the reader, with what the reader needs from the other features (the player, the quick sheet, the personal data) handed in here. */
 internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>) {
-    entry<SurahList> {
-        with(wiring.value) {
-            SurahListScreen(
-                metadata = state.metadata,
-                text = state.text,
-                continueFrom = position,
-                recentPlaces = recentPlaces,
-                onClearRecentPlaces = actions.clearRecentPlaces,
-                search = SearchControl(
-                    source = searchSourceOf(state),
-                    translations = actions.searchTranslations,
-                    onOpenTranslation = { hit ->
-                        actions.changeSettings { it.withChosenTranslation(hit.source.id) }
-                        open(Reader(hit.ref.surah, hit.ref.ayah))
-                    },
-                    recent = state.recentSearches,
-                    onSearched = actions.rememberSearch,
-                    onClearRecent = actions.clearRecentSearches,
-                ),
-                onOpen = { surah, ayah -> open(Reader(surah, ayah)) },
-                onBack = { back() },
-                onOpenFacts = { open(SurahFactsPage(it)) },
-                // The play buttons of the rows: what plays shows on its row, see ListenFromLists.kt.
-                onListen = { browseBy, index -> listenFromList(player, playerState, state.settings.reciter, state.metadata, browseBy, index) },
-                audioOf = { browseBy, index -> rowAudio(playerState, browseBy, index) },
-                playButtons = state.settings.playOnSurahRows,
-            )
-        }
-    }
+    entry<SurahList> { wiring.value.AllSurahsContent { wiring.value.back() } }
     entry<SurahFactsPage> { route ->
         with(wiring.value) {
             // The words of a surah are counted from the text, so the page waits for it.
@@ -158,4 +131,33 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
 private fun searchSourceOf(state: AppState.Ready): SearchSource {
     return if (state.translationChoices.isEmpty()) SearchSource.NoneInstalled
     else SearchSource.Ready(state.translationChoices, state.translation?.plain)
+}
+
+@Composable
+internal fun ScreenWiring.AllSurahsContent(onReturn: () -> Unit) {
+    SurahListScreen(
+        metadata = state.metadata,
+        text = state.text,
+        continueFrom = position,
+        recentPlaces = recentPlaces,
+        onClearRecentPlaces = actions.clearRecentPlaces,
+        search = SearchControl(
+            source = searchSourceOf(state),
+            translations = actions.searchTranslations,
+            onOpenTranslation = { hit ->
+                actions.changeSettings { it.withChosenTranslation(hit.source.id) }
+                open(Reader(hit.ref.surah, hit.ref.ayah))
+            },
+            recent = state.recentSearches,
+            onSearched = actions.rememberSearch,
+            onClearRecent = actions.clearRecentSearches,
+        ),
+        onOpen = { surah, ayah -> open(Reader(surah, ayah)) },
+        onBack = onReturn,
+        onOpenFacts = { open(SurahFactsPage(it)) },
+        // The play buttons of the rows: what plays shows on its row, see ListenFromLists.kt.
+        onListen = { browseBy, index -> listenFromList(player, playerState, state.settings.reciter, state.metadata, browseBy, index) },
+        audioOf = { browseBy, index -> rowAudio(playerState, browseBy, index) },
+        playButtons = state.settings.playOnSurahRows,
+    )
 }

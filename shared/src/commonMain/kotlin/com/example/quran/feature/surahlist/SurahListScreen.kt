@@ -34,17 +34,17 @@ import com.example.quran.feature.surahlist.search.SearchControl
 import com.example.quran.feature.surahlist.search.SearchView
 
 /**
- * The All surahs page: the way back to the main menu and the name of the page on top, the door to the search and the list of all 114 surahs, or by juz, hizb, page, ruku and manzil
- * ([BrowseList]). The door opens the search ([SearchView]) in place of the page, which holds what was read and searched lately, so none of it stands between the reader and the surahs.
+ * Continue reading and browse by surah, juz, hizb, page, ruku or manzil in [BrowseList].
+ * [SearchView] replaces the list while searching and includes earlier places and searches.
  */
 @Composable
 fun SurahListScreen(
     metadata: QuranMetadata,
-    /** The Quran text, for the search in the Arabic. It comes after the tables: the list and the quick jump work without it, and a search for words says that the text is on its way. */
+    /** Search in Arabic becomes available once the words of the Quran are ready. */
     text: QuranTextState,
-    /** Where the reader stopped, or null on the very first visit. The main menu's card continues from it, so its surah is left out of the recent places. */
+    /** A first visit has no saved place, so the list starts with search. */
     continueFrom: AyahRef?,
-    /** The places the reader was at lately, newest first (feature P7). The surah of [continueFrom] is left out of what is shown, the main menu's card is the way back to it. */
+    /** Newest first. Continue reading already offers the current surah. */
     recentPlaces: List<AyahRef>,
     onClearRecentPlaces: () -> Unit,
     search: SearchControl,
@@ -95,6 +95,7 @@ fun SurahListScreen(
                     )
                 } else {
                     BrowseList(
+                        continueFrom = continueFrom,
                         metadata = metadata,
                         browseBy = browseBy,
                         onRecent = if (earlier.isEmpty()) null else { { showRecent = true } },

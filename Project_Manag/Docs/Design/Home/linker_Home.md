@@ -7,7 +7,7 @@ The app opens on a quiet home: a picture that follows the day by the prayer time
 ## The idea (owner, 2026-10-21)
 
 - **The home is extremely clear and minimal.** A beautiful background and almost nothing else. The picture follows the day, and the reader chooses it in the settings.
-- **You slide to get an overview.** Slide up for the prayer times, right for all surahs, left for the calendar, down for all features. Each direction is one view, and the settings say what each brings.
+- **A swipe opens the page.** See [Home swipes](home_Swipe_Views.md) for the defaults, compact exceptions and return behavior.
 - **A separate page shows every feature.** Four directions are a limit, so the page of all features is one clear control away. **The home is the main menu now:** the app starts on it and the old main menu is the page behind it. This supersedes N1 of [Navigation](../Navigation/linker_Navigation.md).
 - The background is the feature of [Backgrounds and living scenes](../../Architecture/design_System.md#backgrounds-r16-r17) (R16, R17) reaching a new screen.
 
@@ -25,7 +25,7 @@ The app opens on a quiet home: a picture that follows the day by the prayer time
 
 - [Home arrows](home_Arrows.md): why the marks at the edges are a trail of chevrons and a hand that teaches the slides, the options weighed (rings, bars, names, a drawn finger), what never fights the reader and the switch in the settings.
 - [Home settings page](home_Settings_Page.md): why the Home page of the settings is the home in small with the four slides standing round it where they come from, the options weighed (the list, a bigger picture row, tabs, a pinned copy, names on the copy), what the copy and the map are built of, and the list that stands in for the chips at large text.
-- [Swipe views](home_Swipe_Views.md): the one rule for taking a view back in all four directions, every direction a view, the full-screen button, the second slide that opens the full page and the view that follows the finger to it, where the reader chooses each slide's content (the duas included), and the swipe view as a component any screen can use.
+- [Home swipes](home_Swipe_Views.md) covers the gesture, the destination pages and the compact prayer glance.
 - [Settings and the start](built_Settings_And_Start.md): what the reader meets: the app opening on the home, the page of all features, the Home page of the settings, the marks and the hint, and how to see each offscreen.
 - [Contents and pictures](brainstorm_Directions_And_Scenes.md): the owner's decisions of the first pass, what a slide can hold and the starting pictures, with the verdict on each.
 - [Options drawn](options_Drawn.md): the looks, overviews, readings of the slide, hints and controls weighed for the home, what was dropped and why, and the mixture that was chosen.
@@ -37,4 +37,4 @@ The app opens on a quiet home: a picture that follows the day by the prayer time
 - **H6 The rest of the slides.** The mirrored order for right to left (the sides stay physical, what sits where is open), wide windows, TalkBack tried by a person.
 - **H8 Tests and pictures:** light and dark, small and large text, right to left, both navigation modes on the emulator.
 - **H9 The layered backdrop.** The [15 pictures and nine looks](backdrop_Layers.md) include [Stillwater](background_Upgrades.md). Check frame times and contrast on target phones as the artwork changes (Q13).
-- What only a phone can say (how an edge arrow answers the thumb, how the hand reads at arm's length, how taking a view back and the second slide feel, whether a third of the way to the full screen is the right distance) is in [On the phone](../../../Live_Working/Owner_Checks/on_The_Phone.md).
+- What only a phone can say (how an edge arrow answers the thumb, how the hand reads at arm's length, how the swipe back feels after scrolling and whether the prayer glance expands too easily) is in [On the phone](../../../Live_Working/Owner_Checks/on_The_Phone.md).

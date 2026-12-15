@@ -47,8 +47,8 @@ internal fun rememberAppBackStack(startRoutes: List<Route>): MutableList<NavKey>
  * Shows the page of all surahs. It is where Back from the reader leads: when it lies below, what is above it is left, as if Back had been pressed to it, so a surah chosen there does not stack a
  * second list and a stale reader. From a place with no list below (the reader opened from the main menu) it opens over that place, and Back returns there.
  */
-internal fun MutableList<NavKey>.showAllSurahs() {
-    val list = lastIndexOf(SurahList)
+internal fun MutableList<NavKey>.showAllSurahs(onHomeSlide: Boolean = false) {
+    val list = lastIndexOf(SurahList).let { if (it < 0 && onHomeSlide) lastIndexOf(HomePage) else it }
     if (list < 0) add(SurahList) else repeat(size - list - 1) { removeAt(lastIndex) }
 }
 
@@ -73,7 +73,7 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
                     backStack.add(Reader(request.ref.surah, request.ref.ayah))
                 }
                 NavigationRequest.Reciters -> backStack.add(RecitersPage)
-                NavigationRequest.AllSurahs -> backStack.showAllSurahs()
+                NavigationRequest.AllSurahs -> wiring.value.showAllSurahs()
                 is NavigationRequest.Notice -> {
                     val route = when (request.destination) {
                         com.example.quran.core.notifications.NoticeDestination.ActiveAdhan -> {

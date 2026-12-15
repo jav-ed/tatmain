@@ -1,0 +1,20 @@
+# Tapping the pill still gives a glance. Expanding it takes one Back to get Home.
+size: 360x780
+density: 1
+route: home
+home: picture=Stillwater
+clock: settled
+tap: Choose a place for the prayer times
+wait: 800
+see: Open in full screen
+shot: glance.png
+tap: Open in full screen
+wait: 800
+see: Search by city or country
+missing: Open in full screen
+shot: full.png
+tap: Back
+wait: 800
+see: All features
+missing: Open in full screen
+shot: home.png

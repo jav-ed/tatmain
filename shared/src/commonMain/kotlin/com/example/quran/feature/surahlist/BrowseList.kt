@@ -1,5 +1,8 @@
 package com.example.quran.feature.surahlist
 
+import com.example.quran.core.model.AyahRef
+import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.components.rows.MenuRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,6 +33,7 @@ import com.example.quran.core.model.QuranMetadata
 @Composable
 internal fun BrowseList(
     metadata: QuranMetadata,
+    continueFrom: AyahRef?,
     browseBy: BrowseBy,
     onBrowseBy: (BrowseBy) -> Unit,
     listState: LazyListState,
@@ -52,6 +56,13 @@ internal fun BrowseList(
         Box(Modifier.fillMaxSize()) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
                 item(key = "search") {
+                    // One leading item keeps the quick-scroll indices stable with or without a saved place.
+                    if (continueFrom != null) {
+                        val chapter = metadata.surah(continueFrom.surah)
+                        MenuRow("Continue reading", "${chapter.transliteratedName} · Ayah ${continueFrom.ayah} of ${chapter.ayahCount}",
+                            { onOpen(continueFrom.surah, continueFrom.ayah) },
+                            Modifier.padding(horizontal = Spacing.pageSide), icon = LucideIcons.BookOpenText)
+                    }
                     SearchDoor(SURAH_SEARCH_HINT, onSearch, Modifier.padding(horizontal = Spacing.pageSide).padding(top = Spacing.l, bottom = Spacing.m), shortHint = SURAH_SEARCH_SHORT_HINT)
                 }
                 item(key = "tabs") {

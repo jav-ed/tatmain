@@ -14,30 +14,22 @@ import com.example.quran.core.design.gestures.SlideDecision
 import kotlin.coroutines.cancellation.CancellationException
 
 /** A view that is shown over a screen and the side of the finger that brought it (which is where the view comes in from, opposite to the finger). [content] is the screen's own name for the view. */
-data class OpenSlide<K : Any>(val direction: FingerDirection, val content: K)
+data class OpenSlide<K : Any>(val direction: FingerDirection, val content: K, val fullSize: Boolean = false)
 
 /**
- * Where the slides of a screen are (the swipe views, built for the home: Project_Manag/Docs/Design/Home/home_Swipe_Views.md). A view is [slide] while it is dragged, open or closing, and null when the
- * screen is alone; [progress] is how far it has come, 0 (not there) to 1 (open). The view follows the finger, and on letting go it opens when it has come a third of the way or the finger was quick
- * ([SlideDecision], the same numbers as the page sheets), and glides back otherwise. Every direction that brings a view brings one that follows the finger (owner, 2026-11-01: a swipe is always a swipe view). A slide that brings nothing does nothing at all.
+ * A drag on the bare screen locks to one destination. The reverse drag dismisses it.
+ * [progress] measures travel against the screen for a full page or the measured frame for a compact view.
+ * [SlideDecision] owns the distance and speed thresholds.
  *
- * One rule for the way in and the way back. A finger that comes down on the bare screen brings what the screen chose for its direction. A finger that comes down while a view is open (or still
- * gliding) takes that view back instead, wherever it touches (the view, its grip, the dim area around it): it goes the opposite of the way the view came in, and a movement across that way
- * moves nothing. So a slide and the slide back are the same gesture reversed, in all four directions, and an open view never starts a new slide of the screen under it (owner, 2026-11-01:
- * a swipe to the left and then back to the right must come home).
- *
- * A second slide the way the view came in opens its full page (owner, 2026-11-01: swiping two times in one direction gives the full screen too). The view is already fully open, so the finger
- * pulls it on and the view follows the finger one to one, [pulled] pixels past open, growing towards the full screen (the frame does it, [OverviewFrame]; owner, 2026-11-02: holding the grip and
- * pulling follows to the full screen, in all four directions). Lifting the finger opens the page of the view when the view came a third of the way to the full screen or a quick finger pulled a little,
- * and the view finishes filling the screen as the page arrives; short of that the view settles back to its open size. The view stays open
- * under the page, so Back from the page lands on it. One stroke is one view: the finger that brought a view never opens its page, only the next finger does. A view without a page
- * ([fullPageOf] is null for it) is not pulled on and stays open. The page itself is the caller's: [fullPageOf] gives what opens it.
- *
- * What a direction brings is the screen's choice and is asked with the first movement of a finger ([drag]: null for a direction that brings nothing). This holds the state and the decisions only, so a
- * test can drive it with numbers. [overviewFinger] feeds it the finger, its speed and the screen size, and [OverviewHost] draws what it says.
+ * [fillsScreen] opens a page on the first swipe. A compact shortcut to that page (the Home prayer pill)
+ * can grow in place so Back goes straight to Home. A standalone overview can instead supply [fullPageOf]
+ * to put a separate page above it. A compact view without either stays at its natural size.
  */
 @Stable
-class OverviewSlides<K : Any>(private val fullPageOf: (K) -> (() -> Unit)?) {
+class OverviewSlides<K : Any>(
+    private val fullPageOf: (K) -> (() -> Unit)?,
+    private val fillsScreen: (K) -> Boolean = { false },
+) {
     var slide: OpenSlide<K>? by mutableStateOf(null)
         private set
     var progress: Float by mutableFloatStateOf(0f)
@@ -123,7 +115,8 @@ class OverviewSlides<K : Any>(private val fullPageOf: (K) -> (() -> Unit)?) {
         takeOver()
         if (closing) {
             val open = slide ?: return
-            closeDrag(-open.direction.along(dx, dy), measuredExtent ?: extentOf(open.direction, width, height), measuredReach ?: reachOf(open.direction, width, height))
+            closeDrag(-open.direction.along(dx, dy), if (open.fullSize) pageExtent(open.direction, width, height) else measuredExtent ?: extentOf(open.direction, width, height),
+                if (open.fullSize) 0f else measuredReach ?: reachOf(open.direction, width, height))
             return
         }
         travelX += dx
@@ -133,8 +126,10 @@ class OverviewSlides<K : Any>(private val fullPageOf: (K) -> (() -> Unit)?) {
             brings = bringing(it)
         }
         val content = brings ?: return
-        slide = OpenSlide(direction, content)
-        progress = (direction.along(travelX, travelY) / (measuredExtent ?: extentOf(direction, width, height))).coerceIn(0f, 1f)
+        val page = fillsScreen(content)
+        slide = OpenSlide(direction, content, page)
+        val extent = if (page) pageExtent(direction, width, height) else measuredExtent ?: extentOf(direction, width, height)
+        progress = (direction.along(travelX, travelY) / extent).coerceIn(0f, 1f)
     }
 
     /**
@@ -157,8 +152,8 @@ class OverviewSlides<K : Any>(private val fullPageOf: (K) -> (() -> Unit)?) {
     }
 
     /** Opens [content] from the side of [direction] without a finger (a hint, a screen reader's action, a line of the screen). */
-    suspend fun open(direction: FingerDirection, content: K, spec: FiniteAnimationSpec<Float>) {
-        slide = OpenSlide(direction, content)
+    suspend fun open(direction: FingerDirection, content: K, spec: FiniteAnimationSpec<Float>, compact: Boolean = false) {
+        slide = OpenSlide(direction, content, !compact && fillsScreen(content))
         settleAt(1f, spec)
     }
 
@@ -182,7 +177,8 @@ class OverviewSlides<K : Any>(private val fullPageOf: (K) -> (() -> Unit)?) {
         progress = next.coerceIn(0f, 1f)
         val past = maxOf(next - 1f, 0f) * extent
         if (past == 0f) return delta
-        if (slide?.let { fullPageOf(it.content) } == null) return delta + past
+        val open = slide ?: return delta + past
+        if (open.fullSize || (!fillsScreen(open.content) && fullPageOf(open.content) == null)) return delta + past
         // The view follows the finger one to one until it fills the screen.
         val taken = minOf(past, maxOf(reach - pulled, 0f))
         pulled += taken
@@ -195,7 +191,12 @@ class OverviewSlides<K : Any>(private val fullPageOf: (K) -> (() -> Unit)?) {
      */
     suspend fun releaseClose(spec: FiniteAnimationSpec<Float>, openingSpeed: Float = 0f) {
         val open = slide ?: return
-        val page = fullPageOf(open.content)
+        if (!open.fullSize && fillsScreen(open.content) && opensFullPage(openingSpeed)) {
+            growToFull(spec)
+            expand()
+            return
+        }
+        val page = if (open.fullSize) null else fullPageOf(open.content)
         if (page != null && opensFullPage(openingSpeed)) {
             // The page comes over the view, which stays open under it and finishes filling the screen as the page arrives.
             page()
@@ -203,6 +204,15 @@ class OverviewSlides<K : Any>(private val fullPageOf: (K) -> (() -> Unit)?) {
             return
         }
         settleBy(spec, openingSpeed, staysOpen = progress > 1f - SlideDecision.SHARE)
+    }
+
+    /** Expand the compact view in place so Back needs only one step to reach Home. */
+    fun expand() {
+        val current = checkNotNull(slide) { "Cannot expand a closed slide" }
+        check(fillsScreen(current.content)) { "No page for ${current.content}" }
+        takeOver()
+        restore(current.copy(fullSize = true))
+        pulled = 0f
     }
 
     suspend fun close(spec: FiniteAnimationSpec<Float>) {
@@ -259,6 +269,11 @@ class OverviewSlides<K : Any>(private val fullPageOf: (K) -> (() -> Unit)?) {
     private class TakenOver : CancellationException("A finger took the overview over")
 
     companion object {
+        private fun pageExtent(direction: FingerDirection, width: Float, height: Float): Float = when (direction) {
+            FingerDirection.Up, FingerDirection.Down -> height
+            FingerDirection.Left, FingerDirection.Right -> width
+        }
+
         // An overview from above or below is as tall as its content and at most this share of the height (enough for the next prayer, the arc and all six times of the home), which leaves the rest of
         // the scene to be seen and tapped; a panel from the side takes this share of the width, up to a limit on a wide window (OverviewFrame).
         const val SHEET_HEIGHT_SHARE = 0.84f
@@ -285,11 +300,15 @@ class OverviewSlides<K : Any>(private val fullPageOf: (K) -> (() -> Unit)?) {
          * that is still being dragged, which has no place to come back to (an empty list is no value to keep, so the screen then starts alone). [fullPageOf] is the one of the new state;
          * [nameOf] and [contentOf] turn a view into the text that is kept and back.
          */
-        fun <K : Any> saver(fullPageOf: (K) -> (() -> Unit)?, nameOf: (K) -> String, contentOf: (String) -> K): Saver<OverviewSlides<K>, Any> = listSaver<OverviewSlides<K>, String>(
-            save = { slides -> slides.slide?.takeIf { slides.progress >= 1f }?.let { listOf(it.direction.name, nameOf(it.content)) } ?: emptyList() },
+        fun <K : Any> saver(fullPageOf: (K) -> (() -> Unit)?, nameOf: (K) -> String, contentOf: (String) -> K,
+            fillsScreen: (K) -> Boolean = { false }): Saver<OverviewSlides<K>, Any> = listSaver<OverviewSlides<K>, String>(
+            save = { slides -> slides.slide?.takeIf { slides.progress >= 1f }?.let { listOf(it.direction.name, nameOf(it.content), it.fullSize.toString()) } ?: emptyList() },
             restore = { saved ->
-                check(saved.size == 2) { "A saved open view is its direction and its content, not $saved" }
-                OverviewSlides(fullPageOf).also { it.restore(OpenSlide(FingerDirection.valueOf(saved[0]), contentOf(saved[1]))) }
+                check(saved.size in 2..3) { "Expected a direction, content and optional full-size flag for a saved slide, got $saved" }
+                val content = contentOf(saved[1])
+                // Older saves only kept the direction and destination.
+                val full = if (saved.size == 2) fillsScreen(content) else saved[2].toBooleanStrict()
+                OverviewSlides(fullPageOf, fillsScreen).also { it.restore(OpenSlide(FingerDirection.valueOf(saved[0]), content, full)) }
             },
         )
     }

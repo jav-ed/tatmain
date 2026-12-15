@@ -1,0 +1,41 @@
+# The first swipe leads to the page. Home or Back leaves no intermediate view.
+size: 360x780
+density: 1
+theme: Dark
+route: home
+home: picture=Stillwater
+now: 2026-11-02T13:30:00Z
+prayer: place=Makkah;method=UmmAlQura
+call: all
+position: 2:34
+clock: settled
+swipe: left
+wait: 800
+tap: Tuesday 3 November 2026, 23 Jumada al-Ula 1448
+see: 23 Jumada al-Ula 1448
+missing: Today, Monday
+shot: selected.png
+tap: Back
+wait: 800
+swipe: right
+wait: 800
+see: Continue reading
+missing: Open in full screen
+shot: reading.png
+tap: Back
+wait: 800
+swipe: up
+wait: 800
+see: Prayer times
+missing: Open in full screen
+shot: times.png
+tap: Back
+wait: 800
+swipe: down
+wait: 800
+see: Home
+shot: menu.png
+tap: Home
+wait: 800
+missing: Open in full screen
+shot: home.png

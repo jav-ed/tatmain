@@ -1,5 +1,7 @@
 package com.example.quran.entries
 
+import com.example.quran.core.design.components.overview.OverviewSlides
+import com.example.quran.core.home.HomeContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
@@ -34,6 +36,7 @@ internal fun rememberScreenWiring(
     player: PlaybackController,
     playerState: PlayerState,
     backStack: MutableList<NavKey>,
+    slides: OverviewSlides<HomeContent>,
 ): State<ScreenWiring> {
     val position by viewModel.places.position.collectAsState()
     val recentPlaces by viewModel.places.recent.collectAsState()
@@ -56,7 +59,7 @@ internal fun rememberScreenWiring(
     val calendar = remember(calendarSettings, clock, notices) { CalendarControl(calendarSettings, viewModel.calendar::update, clock, notices) }
     // The home and every page that draws it get the scene the drawings on the phone can draw; a change still goes to the saved choices.
     val drawn = LocalDrawings.current.keys
-    val home = remember(homeSettings, drawn) { HomeControl(homeSettings.drawableWith(drawn), viewModel.home::update) }
+    val home = remember(homeSettings, drawn, slides) { HomeControl(homeSettings.drawableWith(drawn), slides, viewModel.home::update) }
     val adhanLook = remember(adhanLookSettings) { com.example.quran.feature.prayer.adhan.AdhanLookControl(adhanLookSettings, viewModel.adhanLook::update) }
     return rememberUpdatedState(ScreenWiring(state, position, recentPlaces, personal, player, playerState, actions, platform, prayer, calendar, home, adhanLook, needs, { need, missing -> viewModel.needs.update { it.declining(need, missing) } }, backStack))
 }

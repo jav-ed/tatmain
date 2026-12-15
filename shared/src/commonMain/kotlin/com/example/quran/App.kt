@@ -1,5 +1,7 @@
 package com.example.quran
 
+import com.example.quran.feature.home.rememberHomeSlides
+import com.example.quran.core.home.HomeContent
 import com.example.quran.navigation.AdhanPage
 import com.example.quran.feature.surahsheet.SurahSheet
 import com.example.quran.feature.surahsheet.SurahDoor
@@ -260,13 +262,17 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         val backStack = rememberAppBackStack(startRoutes ?: routesAfterLaunch(state.lastPosition, state.firstRun))
         SecondPlayerStaysOnTheDuaPage(platform.secondPlayer, backStack.lastOrNull())
         val actions = remember(viewModel) { viewModel.actions() }
-        val wiring = rememberScreenWiring(state, viewModel, actions, platform, player, playerState, backStack)
+        val homeSlides = rememberHomeSlides()
+        val wiring = rememberScreenWiring(state, viewModel, actions, platform, player, playerState, backStack, homeSlides)
         // With a bar below, the bar itself sits above the system navigation bar, so the screen above must not. The first-install bar stands above the player.
+        // The Home entry also hosts pages that follow a swipe. Treat these like their standalone pages.
+        val slide = homeSlides.slide.takeIf { backStack.lastOrNull() == HomePage }
+        val onHome = backStack.lastOrNull() == HomePage && slide?.fullSize != true
         val onCall = backStack.lastOrNull() is AdhanPage
         val playerShown = !onCall && playerState !is PlayerState.Idle
         // Place search and prayer times work offline. A reading download error here looks like the place failed to save.
         // Leave the download running and show its status again when the reader leaves this flow.
-        val hideReadingBar = onCall || when (backStack.lastOrNull()) {
+        val hideReadingBar = onCall || (slide?.fullSize == true && slide.content == HomeContent.Prayer) || when (backStack.lastOrNull()) {
             Welcome, PrayerTimesPage, PrayerPlacePage, PrayerSettingsPage, PrayerMethodPage, PrayerMonthPage -> true
             else -> false
         }
@@ -276,7 +282,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         val loaderActive by remember(viewModel) { viewModel.readingLoader.load.map { it !is ReadingLoad.Quiet } }.collectAsState(false)
         val loaderShown = loaderActive && !hideReadingBar
         // On the home the bar floats over its picture (PlayerBarPlace); everywhere else it takes its own room under the screens.
-        val barPlace = rememberPlayerBarPlace(onHome = backStack.lastOrNull() == HomePage, barShown = playerShown && !loaderShown)
+        val barPlace = rememberPlayerBarPlace(onHome = onHome, barShown = playerShown && !loaderShown)
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f).then(if ((playerShown && !barPlace.floating) || loaderShown) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
@@ -293,7 +299,6 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
                 choosingSurah = false
                 playerSheetOpen = true
             }
-            val onHome = backStack.lastOrNull() == HomePage
             val inReader = backStack.lastOrNull() is Reader
             if (!onCall) PlayerBarHost(
                 playerState, { surah -> state.metadata.surah(surah).transliteratedName }, { reciter -> ReciterPortrait(reciter, 40.dp, round = true) }, player,
@@ -313,7 +318,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
             }
             if (platform.feedbackVersion != null) {
                 HomeNotice(
-                    eligible = backStack.lastOrNull() == HomePage && !playerShown && !loaderShown && link == null,
+                    eligible = onHome && slide == null && !playerShown && !loaderShown && link == null,
                     latest = { platform.githubVersion?.let { viewModel.availableUpdate(it, platform.today()) } },
                     markShown = viewModel.updates::markShown,
                     claim = { viewModel.feedback.claim(platform.today(), onHome = true) },

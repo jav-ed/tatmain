@@ -21,11 +21,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Instant
 
-/**
- * The second slide the same way (owner, 2026-11-01: swiping two times in one direction gives the full screen too), as a reader meets it: the first slide brings the view, the second the
- * full page of that view, Back from the page lands on the view and the opposite swipe takes it home. A short second slide leaves the view open, a view without a page stays open, and the phone
- * ticks once where lifting the finger would open the page.
- */
+/** The pill remains a glance. A swipe or the expand button opens the page in one step. */
 @OptIn(ExperimentalTestApi::class)
 class HomeSecondSlideFlowTest : FlowTest() {
     private val friday = JavaZonedClock(now = { Instant.parse("2026-10-09T12:30:00Z").epochSeconds })
@@ -39,25 +35,31 @@ class HomeSecondSlideFlowTest : FlowTest() {
     private fun SkikoComposeUiTest.waitForPage() = waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription("Open in full screen").isEmpty() }
 
     @Test
-    fun aSecondSlideTheSameWayOpensTheFullPageAndBackLandsOnTheViewInAllFourDirections() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
+    fun systemBackFromEachPageReturnsToHomeWithoutAnotherLayer() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
         for (way in homeWays()) {
             onRoot().performTouchInput { way.out(this) }
             assertShown(way.marker)
-            waitForView()
-            onRoot().performTouchInput { way.out(this) }
-            waitForPage()
-            // The page of all features leads home by its own pill, the other pages by Back; either lands on the view the reader left.
-            if (way.marker == "All features") onNodeWithText("Home").performClick() else onNodeWithContentDescription("Back").performClick()
-            waitForView()
-            assertShown(way.marker)
-            onRoot().performTouchInput { way.back(this) }
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText(way.marker).isEmpty() }
+            assertNotDescribed("Open in full screen")
+            systemBack()
+            assertDescribed("All features")
+            assertMissing(way.marker)
         }
     }
 
     @Test
+    fun thePillCanExpandOnceAndBackSkipsTheGlance() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
+        onNodeWithText("Choose a place for the prayer times").performClick()
+        waitForView()
+        onNodeWithContentDescription("Open in full screen").performClick()
+        waitForPage()
+        assertDescribed("Search by city or country")
+        systemBack()
+        assertDescribed("All features")
+    }
+
+    @Test
     fun aShortSecondSlideLeavesTheViewOpen() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
-        onRoot().performTouchInput { swipeUp() }
+        onNodeWithText("Choose a place for the prayer times").performClick()
         assertShown("Prayer times")
         waitForView()
         // A tall sheet has little room left to grow, so a third of the way to the full screen is not far: three per cent of the height stays short of it with room to spare.
@@ -81,7 +83,7 @@ class HomeSecondSlideFlowTest : FlowTest() {
     fun thePhoneTicksOnceWhereLiftingTheFingerWouldOpenThePage() {
         val haptics = RecordingHaptics()
         runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday, haptic = haptics) {
-            onRoot().performTouchInput { swipeUp() }
+            onNodeWithText("Choose a place for the prayer times").performClick()
             waitForView()
             // A second finger goes up in many small steps, as a finger does, and stays down.
             onRoot().performTouchInput {

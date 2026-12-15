@@ -21,19 +21,7 @@ import com.example.quran.navigation.ReadingAppearance
 
 /** The duas section: its categories, the duas of one category and one dua. The section is on the menu only while the build holds a duas file, see [duaCatalogOrNull]. */
 internal fun EntryProviderScope<NavKey>.duaEntries(wiring: State<ScreenWiring>) {
-    entry<DuaPage> {
-        with(wiring.value) {
-            DuaCategoriesScreen(
-                catalog = duaCatalogOf(this),
-                metadata = state.metadata,
-                epochDay = platform.today(),
-                saved = duaSavedOf(this),
-                onOpenDua = { id -> open(DuaDetailPage(id)) },
-                onOpenTopic = { id -> open(DuaCategoryPage(id)) },
-                onBack = { back() },
-            )
-        }
-    }
+    entry<DuaPage> { wiring.value.DuaContent { wiring.value.back() } }
     entry<DuaCategoryPage> { route ->
         with(wiring.value) {
             DuaListScreen(duaCatalogOf(this), state.metadata, route.id, onOpen = { id -> open(DuaDetailPage(id)) }, onBack = { back() })
@@ -78,3 +66,16 @@ internal fun duaCatalogOrNull(wiring: ScreenWiring): DuaCatalog? {
 @Composable
 private fun duaCatalogOf(wiring: ScreenWiring): DuaCatalog =
     checkNotNull(duaCatalogOrNull(wiring)) { "A page of the duas section was opened, but this build holds no duas file" }
+
+@Composable
+internal fun ScreenWiring.DuaContent(onReturn: () -> Unit) {
+    DuaCategoriesScreen(
+        catalog = duaCatalogOf(this),
+        metadata = state.metadata,
+        epochDay = platform.today(),
+        saved = duaSavedOf(this),
+        onOpenDua = { id -> open(DuaDetailPage(id)) },
+        onOpenTopic = { id -> open(DuaCategoryPage(id)) },
+        onBack = onReturn,
+    )
+}

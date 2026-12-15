@@ -71,13 +71,13 @@ class HomeFlowTest : FlowTest() {
     fun aSlideRightBringsTheQuranAndAnOverviewThatIsOnNoSlideIsNotThere() {
         runApp(storeWith(seen), ready = "All features", startRoutes = null) {
             onRoot().performTouchInput { swipeRight() }
-            assertShown("Recent places".takeIf { false } ?: "Start reading")
+            assertShown("All surahs")
         }
         // With nothing on the right the finger moves and the home stays as it is.
         runApp(storeWith(seen.assign(FingerDirection.Right, HomeContent.Nothing)), ready = "All features", startRoutes = null) {
             onRoot().performTouchInput { swipeRight() }
             waitForIdle()
-            assertMissing("Start reading")
+            assertMissing("All surahs")
         }
     }
 
@@ -88,26 +88,29 @@ class HomeFlowTest : FlowTest() {
         assertShown("Saved ayat")
     }
 
-    // Every way an overview comes in has the opposite swipe that takes it back (owner, 2026-11-01: left, and then right again, must come home). The swipes run from edge to edge, so they start on the
-    // dim area around the overview, and each one must leave a bare home for the next slide.
+    // The reverse swipe must leave Home ready for the next direction, including after scrolling the menu.
     @Test
-    fun theOppositeSwipeTakesAnOverviewBackHomeInAllFourDirections() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
+    fun theOppositeSwipeTakesAPageBackHomeInAllFourDirections() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
         for (way in homeWays()) {
             onRoot().performTouchInput { way.out(this) }
             assertShown(way.marker)
+            // The menu scrolls up before any excess motion can take it Home.
+            if (way.marker == "All features") {
+                onNodeWithText("Feedback").performScrollTo()
+            }
             onRoot().performTouchInput { way.back(this) }
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText(way.marker).isEmpty() }
         }
         assertMissing("All surahs")
     }
 
-    // The swipe back works from the overview itself too: a panel takes any horizontal drag, and the content of a sheet scrolls first and gives the sheet what it cannot use.
+    // Start inside the content to exercise a horizontal page and a scrolling vertical page.
     @Test
-    fun aSwipeBackThatStartsOnTheOverviewItselfTakesItBackToo() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
+    fun aReverseSwipeCanStartInsideThePage() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
         onRoot().performTouchInput { swipeRight() }
-        assertShown("Start reading")
+        assertShown("All surahs")
         onRoot().performTouchInput { swipeLeft(startX = width * 0.6f, endX = width * 0.05f) }
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Start reading").isEmpty() }
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("All surahs").isEmpty() }
 
         onRoot().performTouchInput { swipeUp() }
         assertShown("Prayer times")
@@ -115,22 +118,15 @@ class HomeFlowTest : FlowTest() {
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Prayer times").isEmpty() }
     }
 
-    // The button in the head of a view leads to the full page of that view, the same button in the same place in every view that has a page. Back (the pill of the menu on the page of all
-    // features) lands on the view the reader left, which the opposite swipe then takes back to the home.
     @Test
-    fun theButtonInTheHeaderOfAViewOpensItsFullPageAndTheWayBackLandsOnTheView() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
+    fun eachSwipeOpensThePageAndItsOwnBackActionGoesStraightHome() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
         for (view in homeWays()) {
             onRoot().performTouchInput { view.out(this) }
             assertShown(view.marker)
-            assertEquals(1, onAllNodesWithContentDescription("Open in full screen").size, "${view.marker} has one button in its head")
-            onNodeWithContentDescription("Open in full screen").performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription("Open in full screen").isEmpty() }
-            // The page of all features leads home by its own pill, the other pages by Back.
+            assertNotDescribed("Open in full screen")
             if (view.marker == "All features") onNodeWithText("Home").performClick() else onNodeWithContentDescription("Back").performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription("Open in full screen").size == 1 }
-            assertShown(view.marker)
-            onRoot().performTouchInput { view.back(this) }
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText(view.marker).isEmpty() }
+            assertDescribed("All features")
+            assertMissing(view.marker)
         }
     }
 
@@ -142,9 +138,9 @@ class HomeFlowTest : FlowTest() {
         assertNotDescribed("Open in full screen")
     }
 
-    // An open overview never starts a new slide of the home under it: a swipe down over the open sheet used to bring the page of all features (the slide down) instead of taking the sheet back.
+    // The closing gesture belongs to the page, even when Home assigns it to a different destination.
     @Test
-    fun aSwipeDownOverTheOpenPrayerSheetTakesItBackAndOpensNothingElse() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
+    fun aSwipeDownOverPrayerTimesReturnsHomeAndOpensNothingElse() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
         onRoot().performTouchInput { swipeUp() }
         assertShown("Prayer times")
         onRoot().performTouchInput { swipeDown() }
@@ -168,23 +164,17 @@ class HomeFlowTest : FlowTest() {
         }
     }
 
-    // A reader who put the duas on a slide gets their categories over the home, a category opens its duas, and the button in the head opens the whole section. Back lands on the view each time.
     @Test
-    fun aSlideOnTheDuasBringsTheirCategoriesAndTheWayIntoTheSection() = runApp(storeWith(seen.assign(FingerDirection.Up, HomeContent.Duas)), ready = "All features", startRoutes = null, duasFile = duasFile) {
+    fun customDuasSlideReturnsFromATopicToTheCategoriesAndThenHome() = runApp(storeWith(seen.assign(FingerDirection.Up, HomeContent.Duas)), ready = "All features", startRoutes = null, duasFile = duasFile) {
         onRoot().performTouchInput { swipeUp() }
         assertShown("Made up topic")
         onNodeWithText("Made up topic").performClick()
         assertShown("Made up one")
-        onNodeWithContentDescription("Back").performClick()
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription("Open in full screen").size == 1 }
+        systemBack()
         assertShown("Made up topic")
-
-        onNodeWithContentDescription("Open in full screen").performClick()
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription("Open in full screen").isEmpty() }
-        assertShown("Made up topic")
-        onNodeWithContentDescription("Back").performClick()
-        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription("Open in full screen").size == 1 }
-        assertShown("Made up topic")
+        assertNotDescribed("Open in full screen")
+        systemBack()
+        assertDescribed("All features")
     }
 
     @Test
@@ -241,13 +231,13 @@ class HomeFlowTest : FlowTest() {
         runApp(storeWith(kept), ready = "All features", startRoutes = null) {
             // The arrows are no node for a screen reader, so a test finds them by their tag.
             onNodeWithTag(arrowTag(FingerDirection.Right), useUnmergedTree = true).performClick()
-            assertShown("Start reading")
+            assertShown("All surahs")
         }
-        // Down brings all features, and it is a view over the home like the others, not the page: the page has the pill that leads back home.
+        // The arrow and the drop both lead to the page with a Home button.
         runApp(storeWith(kept), ready = "All features", startRoutes = null) {
             onNodeWithTag(arrowTag(FingerDirection.Down), useUnmergedTree = true).performClick()
             assertShown("All features")
-            assertMissing("Home")
+            assertShown("Home")
         }
     }
 
@@ -260,7 +250,7 @@ class HomeFlowTest : FlowTest() {
             repeat(12) { moveBy(Offset(width.toFloat(), 0f)) }
             up()
         }
-        assertShown("Start reading")
+        assertShown("All surahs")
     }
 
     @Test
