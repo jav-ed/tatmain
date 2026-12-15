@@ -7,6 +7,8 @@ import com.example.quran.core.model.PageNames
 
 /** The words of the home that are ours (the names of things come from the features). The actions are what a screen reader offers in place of the slides. */
 object HomeWords {
+    const val CHANGE_BACKGROUND = "Change background"
+
     const val ALL_FEATURES = "All features"
     const val CLOSE = "Close"
     const val PRAYER_TIMES = "Prayer times"

@@ -9,12 +9,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.layout.Spacing
 
-// The cards grow with the text up to this much, and no more: past it the sheet would be taller than the picture it is there to show.
-private const val MAX_TEXT_GROWTH = 1.5f
+// Let larger labels use more width without making the thumbnails push them below the sheet.
+private const val MAX_PREVIEW_HEIGHT_SCALE = 1.5f
+private const val MAX_CARD_WIDTH_SCALE = 1.8f
 
 /**
  * A row of small pictures that slides sideways, a card for each choice, drawn by the same code as the home ([preview]). The [chosen] card is ringed and the row opens with it in view, so a long
@@ -24,10 +23,12 @@ private const val MAX_TEXT_GROWTH = 1.5f
 @Composable
 internal fun <T> ChoiceCards(items: List<T>, chosen: T?, label: (T) -> String, onChoose: (T) -> Unit, preview: @Composable (T, Modifier) -> Unit) {
     val density = LocalDensity.current
-    val width: Dp = (CARD_WIDTH.value * density.fontScale.coerceIn(1f, MAX_TEXT_GROWTH)).dp
+    val scale = density.fontScale.coerceIn(1f, MAX_CARD_WIDTH_SCALE)
+    val width = CARD_WIDTH * scale
+    val ratio = PREVIEW_RATIO * (scale / scale.coerceAtMost(MAX_PREVIEW_HEIGHT_SCALE))
     // The row opens with one card before the chosen one in view, so the reader sees that the row goes on to both sides.
     val opensAt = with(density) { ((width + Spacing.m) * (items.indexOf(chosen) - 1).coerceAtLeast(0)).roundToPx() }
     Row(Modifier.horizontalScroll(rememberScrollState(opensAt)).padding(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        items.forEach { item -> PreviewCard(label(item), selected = item == chosen, onClick = { onChoose(item) }, modifier = Modifier.width(width)) { modifier -> preview(item, modifier) } }
+        items.forEach { item -> PreviewCard(label(item), selected = item == chosen, onClick = { onChoose(item) }, modifier = Modifier.width(width), ratio = ratio) { modifier -> preview(item, modifier) } }
     }
 }

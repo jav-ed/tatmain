@@ -42,8 +42,9 @@ internal fun HomeSceneHost(
     sky: SkyNow,
     use24Hours: Boolean,
     available: Boolean,
+    onChangeBackground: () -> Unit,
     modifier: Modifier,
-    home: @Composable (surface: Modifier, explore: CustomAccessibilityAction?, revealing: Boolean) -> Unit,
+    home: @Composable (surface: Modifier, backgroundActions: List<CustomAccessibilityAction>, revealing: Boolean) -> Unit,
 ) {
     var open by rememberSaveable(settings.picture) { mutableStateOf(false) }
     var origin by remember { mutableStateOf<Offset?>(null) }
@@ -57,13 +58,24 @@ internal fun HomeSceneHost(
     Box(modifier.fillMaxSize()) {
         // Release Home and its animation clock as soon as the viewer fills the screen.
         if (!open || !revealed) {
-            val enabled = available && settings.picture.hasSky && !open
-            val surface = if (enabled) Modifier.sceneHold { origin = it; open = true } else Modifier
-            home(surface, if (enabled) CustomAccessibilityAction("Explore background") {
-                origin = null
-                open = true
-                true
-            } else null, open)
+            val enabled = available && !open
+            val canExplore = settings.picture.hasSky
+            // A plain page has nothing to pan. A hold there goes straight to the same picker.
+            val surface = if (enabled) Modifier.sceneHold { point ->
+                if (canExplore) {
+                    origin = point
+                    open = true
+                } else onChangeBackground()
+            } else Modifier
+            val actions = if (enabled) buildList {
+                add(CustomAccessibilityAction(HomeWords.CHANGE_BACKGROUND) { onChangeBackground(); true })
+                if (canExplore) add(CustomAccessibilityAction("Explore background") {
+                    origin = null
+                    open = true
+                    true
+                })
+            } else emptyList()
+            home(surface, actions, open)
         }
         if (open) {
             LaunchedEffect(reveal, reduced) { reveal.animateTo(1f, spec) }
@@ -74,7 +86,11 @@ internal fun HomeSceneHost(
             } else null
             val mask = if (revealed) Modifier else Modifier.circularReveal(checkNotNull(origin)) { reveal.value }
             Box(Modifier.matchParentSize().then(mask)) {
-                ScenePreview(settings, shown, hour) { open = false }
+                ScenePreview(settings, shown, hour, onChangeBackground = {
+                    // Discard the temporary time and pan. Back from the picker returns to Home.
+                    open = false
+                    onChangeBackground()
+                }) { open = false }
             }
         }
     }
@@ -83,6 +99,7 @@ internal fun HomeSceneHost(
 // HomeFace receives the press after its children. The parent overview drag keeps priority on movement.
 @Composable
 private fun Modifier.sceneHold(open: (Offset) -> Unit): Modifier {
+    val openCurrent by rememberUpdatedState(open)
     val edges by rememberUpdatedState(WindowInsets.systemGestures)
     val direction = LocalLayoutDirection.current
     val timeout = LocalViewConfiguration.current.longPressTimeoutMillis
@@ -113,7 +130,7 @@ private fun Modifier.sceneHold(open: (Offset) -> Unit): Modifier {
                     }
                     true
                 }
-                if (cancelled == null) open(start)
+                if (cancelled == null) openCurrent(start)
             } finally {
                 point = null
             }

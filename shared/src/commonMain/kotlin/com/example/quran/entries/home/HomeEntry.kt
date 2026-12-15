@@ -3,6 +3,7 @@ package com.example.quran.entries.home
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Offset
 import com.example.quran.core.app.AppState
+import com.example.quran.navigation.HomePicturePage
 import com.example.quran.navigation.CalendarPage
 import com.example.quran.navigation.CollectionsPage
 import com.example.quran.navigation.DuaCategoryPage
@@ -68,6 +69,7 @@ internal fun HomeEntry(
         day = moment.day,
         prayerLine = moment.prayerLine,
         onOpenAllFeatures = onOpenMenu,
+        onChangeBackground = { open(HomePicturePage(startOnScene = true)) },
         onOpenPrayerTimes = { open(PrayerTimesPage) },
         // The full page of each view that has one. Yours is not here: its view already shows all four doors, and each door opens its own page. The duas have theirs only where the build holds them.
         fullScreen = mapOf(

@@ -51,7 +51,8 @@ import com.example.quran.feature.home.restingMarks
  * are on the phone; until then a row under the pictures fetches each from [downloads].
  */
 @Composable
-fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerLine: PrayerLineText, use24Hours: Boolean, downloads: DownloadCenter?, onBack: () -> Unit) {
+fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerLine: PrayerLineText, use24Hours: Boolean, downloads: DownloadCenter?,
+    startOnScene: Boolean, onBack: () -> Unit) {
     val settings = control.settings
     var previewing by rememberSaveable { mutableStateOf(false) }
     val drawn = LocalDrawings.current.keys
@@ -60,7 +61,8 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
     val tabs = PictureTab.offeredFor(settings)
     val hour = HourTry(sky.day, tried, use24Hours) { tried = it }
     val shownSky = remember(sky, tried) { sky.previewAt(tried) }
-    var tabName by rememberSaveable { mutableStateOf(PictureTab.Looks.name) }
+    // The Home shortcut opens the actual pictures. Settings still introduces the finished looks.
+    var tabName by rememberSaveable { mutableStateOf(if (startOnScene) PictureTab.Picture.name else PictureTab.Looks.name) }
     val tab = PictureTab.valueOf(tabName)
     check(tab in tabs) { "The sheet is on the tab $tab, but ${settings.picture} with the light ${settings.light} offers only $tabs" }
     // How far the lines of the home stand above the foot: the head of the sheet, once it is measured (until then the height of the head at the normal text size).
@@ -75,10 +77,10 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
     // Preserve the sheet and its scroll positions without rendering another window under the preview.
     holder.SaveableStateProvider("pictureChoices") {
         BoxWithConstraints(Modifier.fillMaxSize().semantics { paneTitle = "Starting picture" }) {
-            // A window too short to show the sheet and the picture together (a phone on its side) opens with the sheet put down. The face puts its lines where the date leaves them room, and the head
+            // A window too short to show the sheet and the picture together (a phone on its side) normally opens with the sheet down. The face puts its lines where the date leaves them room, and the head
             // floats over the foot ([HomeFace]).
             val short = maxHeight < COMPACT_HEIGHT
-            var expanded by rememberSaveable { mutableStateOf(!short) }
+            var expanded by rememberSaveable { mutableStateOf(startOnScene || !short) }
             HomeFace(settings, shownSky, day, prayerLine, restingMarks(), atOnce = true, barLift = lift, showMenu = false) { look ->
                 // The sky is behind the system bars here as on the home, so their icons follow the sky.
                 look.barsDark?.let { SystemBarsFor(it) }

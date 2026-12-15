@@ -31,7 +31,7 @@ data object HomeSettingsPage : Route
 
 /** The starting picture of the home, chosen from small pictures. */
 @Serializable
-data object HomePicturePage : Route
+data class HomePicturePage(val startOnScene: Boolean = false) : Route
 
 /** What one direction of the finger brings on the home. */
 @Serializable

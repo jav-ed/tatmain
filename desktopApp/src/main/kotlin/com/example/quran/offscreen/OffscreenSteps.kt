@@ -63,6 +63,7 @@ class Step(val name: String, val value: String)
  *   sleep: 300         lets that many real milliseconds pass, for work that runs in the background (a download) while the app clock stands still
  *   swipein: Play Atcovi | up 0.3   puts the finger on that element and moves it that share of the screen's height (0.3 when none is said) up or down, as a finger scrolls a list from inside it.
  *                      `left` and `right` move it that share of the screen's width, as a finger slides a row aside (the rows of the reader's own things uncover Delete or Remove so)
+ *   holdat: 0.5 0.64     hold an unlabelled surface at fractions of the root width and height
  *   holdon: Remember to be humble   holds (long press) the one element whose text or description is exactly this, as `tap:` finds it: for a row that is not an ayah (a note, a saved place)
  *                      A sheet merges its content into one node, so scroll: swipes from the edge of the whole sheet, which can be a button of its foot, and misses the list above it
  *   scrollinfo:        logs every scroll area with its bounds and how far it is scrolled of how far it can go, to tell a list that cannot scroll from a gesture that misses it
@@ -192,6 +193,13 @@ fun ComposeUiTest.perform(step: Step) {
                 }
                 swipe(start = center, end = center + along, durationMillis = SWIPE_MILLIS)
             }
+        }
+        "holdat" -> onRoot().performTouchInput {
+            val point = step.value.split(" ").map { it.toFloat() }
+            require(point.size == 2 && point.all { it > 0f && it < 1f }) {
+                "holdat needs x and y inside the screen as fractions, e.g. 0.5 0.64, got '${step.value}'"
+            }
+            longClick(Offset(width * point[0], height * point[1]))
         }
         "holdon" -> tapTarget(step.value).let { target ->
             if (!target.isDisplayed()) scrollIntoView(target)

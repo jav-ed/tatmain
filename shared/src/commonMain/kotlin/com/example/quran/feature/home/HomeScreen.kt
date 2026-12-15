@@ -77,6 +77,7 @@ fun HomeScreen(
     prayerLine: PrayerLineText,
     /** The button in the corner: the page of all features, whatever the slides bring. */
     onOpenAllFeatures: (Offset) -> Unit,
+    onChangeBackground: () -> Unit,
     /** The line at the bottom opens this when no direction brings the prayer times. */
     onOpenPrayerTimes: () -> Unit,
     /** The full page of each view that has one: the button in the header of the open view opens it. A view that is not in the map has no such button. */
@@ -133,14 +134,15 @@ fun HomeScreen(
     val sheetUnderBar by remember { derivedStateOf { slides.slide?.direction == FingerDirection.Up && slides.progress > SHEET_UNDER_BAR } }
     val dimmed by remember { derivedStateOf { slides.slide != null && slides.progress > HALF_DIMMED } }
 
-    HomeSceneHost(settings, sky, use24Hours, available = slides.slide == null, modifier = modifier) { surface, explore, revealing ->
+    HomeSceneHost(settings, sky, use24Hours, available = slides.slide == null,
+        onChangeBackground = onChangeBackground, modifier = modifier) { surface, backgroundActions, revealing ->
         // Cancel the original finger as soon as the viewer takes over, even during the circular reveal.
         val interactions = if (revealing) Modifier.clearAndSetSemantics {} else {
             Modifier
                 .semantics {
                     customActions = FingerDirection.entries.map { settings.contentOf(it) }.filter { it != HomeContent.Nothing }.map { content ->
                         CustomAccessibilityAction(HomeWords.nameOf(content)) { scope.launch { slides.open(checkNotNull(settings.directionOf(content)), content, spec) }; true }
-                    } + listOfNotNull(explore)
+                    } + backgroundActions
                 }
                 .pointerInput(Unit) {
                     // Watched on the way down, before any child takes the touch: a finger that is on the glass ends the teaching at once, not only after it has moved far enough to be a slide.

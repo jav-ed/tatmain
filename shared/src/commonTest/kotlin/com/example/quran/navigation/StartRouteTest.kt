@@ -48,7 +48,7 @@ class StartRouteTest {
         assertEquals(listOf(HomePage, MainMenu, SettingsPage, RecitersPage), parseStartRoute("reciters"))
         assertEquals(listOf(HomePage, MainMenu, SettingsPage, RecitersPage, ReciterPage("ar.husary")), parseStartRoute("reciter:ar.husary"))
         assertEquals(listOf(HomePage, MainMenu, SettingsPage, HomeSettingsPage), parseStartRoute("settings:home"))
-        assertEquals(listOf(HomePage, MainMenu, SettingsPage, HomeSettingsPage, HomePicturePage), parseStartRoute("settings:home:picture"))
+        assertEquals(listOf(HomePage, MainMenu, SettingsPage, HomeSettingsPage, HomePicturePage()), parseStartRoute("settings:home:picture"))
         assertEquals(listOf(HomePage, MainMenu, SettingsPage, HomeSettingsPage, HomeSlidePage(FingerDirection.Left)), parseStartRoute("settings:home:left"))
         // The recitations are the reciters page, not a list of their own.
         assertEquals(listOf(HomePage, MainMenu, SettingsPage, DownloadsPage, RecitersPage), parseStartRoute("downloads:recitations"))

@@ -25,14 +25,15 @@ internal fun EntryProviderScope<NavKey>.homeEntries(wiring: State<ScreenWiring>,
         with(wiring.value) {
             // The small home of the page is drawn with the moment of the home: its sky, its day and its pill at the bottom.
             val moment = rememberHomeMoment(prayer, calendar)
-            HomeSettingsScreen(home, moment.sky, moment.day, moment.prayerLine, onOpenPicture = { open(HomePicturePage) }, onOpenSlide = { open(HomeSlidePage(it)) }, onBack = { back() })
+            HomeSettingsScreen(home, moment.sky, moment.day, moment.prayerLine, onOpenPicture = { open(HomePicturePage()) }, onOpenSlide = { open(HomeSlidePage(it)) }, onBack = { back() })
         }
     }
-    entry<HomePicturePage> {
+    entry<HomePicturePage> { route ->
         with(wiring.value) {
             // The page shows the home itself, so it is given the moment of the home: its sky, its day and its line at the bottom.
             val moment = rememberHomeMoment(prayer, calendar)
-            HomePictureScreen(home, moment.sky, moment.day, moment.prayerLine, use24Hours = prayer.settings.clock == ClockStyle.Hours24, downloads = state.downloads, onBack = { back() })
+            HomePictureScreen(home, moment.sky, moment.day, moment.prayerLine, use24Hours = prayer.settings.clock == ClockStyle.Hours24, downloads = state.downloads,
+                startOnScene = route.startOnScene, onBack = { back() })
         }
     }
     entry<HomeSlidePage> { route ->

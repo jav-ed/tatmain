@@ -1,0 +1,22 @@
+# The current scene stays interactive until the reader asks to change it.
+route: home
+home: picture=Stillwater
+now: 2026-11-01T10:30:00Z
+clock: settled
+shot: home.png
+holdat: 0.5 0.64
+see: Change background
+see: Close preview
+shot: explore.png
+tap: Change background
+see: Quiet page
+shot: scenes.png
+tap: Quiet page
+tap: Back
+see: All features
+missing: Close preview
+shot: quiet.png
+holdat: 0.5 0.64
+see: Quiet page
+missing: Close preview
+shot: quiet_scenes.png

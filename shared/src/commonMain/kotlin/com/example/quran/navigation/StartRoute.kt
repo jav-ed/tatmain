@@ -78,7 +78,7 @@ private fun parseAboveHome(text: String): List<Route> {
     if (text == "settings:topics") return listOf(MainMenu, SettingsPage)
     if (text == "settings") return listOf(MainMenu, SettingsPage, ReadingSettingsPage)
     if (text == "settings:home") return listOf(MainMenu, SettingsPage, HomeSettingsPage)
-    if (text == "settings:home:picture") return listOf(MainMenu, SettingsPage, HomeSettingsPage, HomePicturePage)
+    if (text == "settings:home:picture") return listOf(MainMenu, SettingsPage, HomeSettingsPage, HomePicturePage())
     if (text == "textcheck") return listOf(MainMenu, SettingsPage, TextCheckPage)
     if (text == "credits") return listOf(MainMenu, SettingsPage, Credits)
     if (text == "news") return listOf(MainMenu, AppNews)

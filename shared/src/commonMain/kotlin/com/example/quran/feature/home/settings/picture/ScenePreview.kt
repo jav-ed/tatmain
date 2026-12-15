@@ -1,5 +1,7 @@
 package com.example.quran.feature.home.settings.picture
 
+import com.example.quran.core.design.components.controls.selection.ActionChip
+import com.example.quran.feature.home.HomeWords
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -29,7 +31,8 @@ import com.example.quran.core.scene.SceneMovement
 
 /** Render the selected layers without Home's text or its veils. Pause and hidden controls stay local. */
 @Composable
-internal fun ScenePreview(settings: HomeSettings, sky: SkyNow, hour: HourTry?, close: () -> Unit) {
+internal fun ScenePreview(settings: HomeSettings, sky: SkyNow, hour: HourTry?,
+    onChangeBackground: (() -> Unit)? = null, close: () -> Unit) {
     var controls by rememberSaveable { mutableStateOf(true) }
     var paused by rememberSaveable { mutableStateOf(false) }
     val colors = QuranTheme.colors
@@ -49,6 +52,10 @@ internal fun ScenePreview(settings: HomeSettings, sky: SkyNow, hour: HourTry?, c
             Box(Modifier.fillMaxSize().safeDrawingPadding().padding(bottom = barLift).padding(Spacing.m)) {
                 val button = Modifier.size(Spacing.touchTarget).background(surface, CircleShape)
                 IconSymbolButton(LucideIcons.X, "Close preview", close, button.align(Alignment.TopStart), tint = colors.text)
+                if (onChangeBackground != null) {
+                    ActionChip(HomeWords.CHANGE_BACKGROUND, onChangeBackground,
+                        Modifier.align(Alignment.TopCenter).padding(horizontal = Spacing.touchTarget + Spacing.s))
+                }
                 if (scene.picture.followsLight && scene.movement != SceneMovement.None) {
                     IconSymbolButton(
                         if (paused) LucideIcons.PlayFilled else LucideIcons.PauseFilled,

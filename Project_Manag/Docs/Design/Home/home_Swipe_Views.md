@@ -4,7 +4,7 @@
 
 ## The rule
 
-A stationary hold on a layered landscape opens the [full-screen scene](background_Upgrades.md#where-a-gesture-goes). The hold observes touches after the controls have handled them. A swipe, a second finger, a system edge or an open overview rules it out. Free panning begins with a fresh drag inside the viewer. Reduced motion keeps the shortcut and skips the ring, the reveal and camera movement.
+A stationary hold opens the [background controls](background_Upgrades.md#where-a-gesture-goes), with a full-screen viewer for landscapes and a direct route to the picker otherwise. The hold observes touches after the controls have handled them. A swipe, a second finger, a system edge or an open overview rules it out. Free panning begins with a fresh drag inside the viewer. Reduced motion keeps the shortcut and skips the ring, the reveal and camera movement.
 
 - **A finger that comes down on the bare home brings what the reader chose for its direction.** The first movement decides the direction and keeps it until the finger is lifted.
 - **A finger that comes down while a view is open, or still gliding, takes that view back.** The way back is the opposite of the way in, in all four directions. It works anywhere: on the view, on its grip, on the dim area around it. A movement across the way moves nothing, and a finger that goes on the way the view came in leaves it open. A tap on the dim area and Back close it as before.
