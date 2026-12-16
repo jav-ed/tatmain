@@ -1,15 +1,12 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["pillow"]
+# dependencies = ["pillow", "resvg-py==0.5.0"]
 # ///
 """Draw the default water drop and optional Classic icon from one source for each mark.
 
-The default icon is a drop drawn as one line, with a dot at its heart, in cream on black (owner, 2026-12-04): the Quran comes to the heart
-the way water comes to dead earth. The website draws the same drop from the same numbers (Tatmain_Web src/Utils/Brand/drop_Geometry.ts,
-its reasons in Tatmain_Web Project_Manag/Docs/Decisions/the_Mark.md); change both together. It carries no letters on purpose. The
-Arabic word of the name is shown inside the app, taken from the imported text, and not on a home screen icon
-(Project_Manag/Docs/Brand/app_Name.md).
+The default icon is Morning Dew, the same cream silhouette on black as the shared app mark.
+Only the platform tile and safe margins differ. See Project_Manag/Docs/Brand/app_Name.md.
 
     make_icons.py            # writes the Android resources, the iOS app icon and the desktop window icon
     make_icons.py --check    # check both launcher marks
@@ -20,7 +17,10 @@ plain pictures for Android 7, which has no adaptive icons. iOS gets one 1024 pic
 wants. Desktop gets one 512 picture for the window.
 """
 import argparse
-import math
+from io import BytesIO
+import re
+
+from resvg_py import svg_to_bytes
 import sys
 from pathlib import Path
 
@@ -33,52 +33,10 @@ ROOT = Path(__file__).resolve().parents[3]
 CREAM = "#F2EFE8"
 GROUND = "#0B0B0C"
 
-# The drop as shares of the icon's square tile (Tatmain_Web drop_Geometry.ts, DROP): the point, the round part's centre and
-# radius, the line's width, and the dot under the round part's centre.
-TIP = 10 / 64
-CENTRE = 34 / 64
-RADIUS = 13 / 64
-STROKE = 3.4 / 64
-DOT_Y = 35 / 64
-DOT_R = 4.6 / 64
-# How the sides run from the point into the round part (drop_Geometry.ts: SHOULDER, NECK, SIDE).
-SHOULDER = 0.45
-NECK = 0.35
-SIDE = 0.9
-
-VECTOR_SIZE = 108
-# An adaptive icon shows the middle 72 of its 108 (the rest is cut by the launcher's mask), so the tile of the drop is that middle.
-VECTOR_TILE = 72
-
-
-def drop_curves(cx: float, top: float, cy: float, r: float) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:
-    """The two cubic sides of the drop, from the point down to the round part's left and right ends, as four control points each."""
-    k = (cy - top) * SHOULDER
-    right = [(cx, top), (cx + k * NECK, top + k), (cx + r, cy - r * SIDE), (cx + r, cy)]
-    left = [(cx - r, cy), (cx - r, cy - r * SIDE), (cx - k * NECK, top + k), (cx, top)]
-    return right, left
-
-
-def drop_data(cx: float, top: float, cy: float, r: float) -> str:
-    """The drop's outline as path data, the same commands as drop_Outline in drop_Geometry.ts."""
-    right, left = drop_curves(cx, top, cy, r)
-    f = lambda p: f"{p[0]:.2f},{p[1]:.2f}"
-    return (f"M{f(right[0])} C{f(right[1])} {f(right[2])} {f(right[3])} A{r:.2f},{r:.2f} 0 0 1 {f(left[0])} "
-            f"C{f(left[1])} {f(left[2])} {f(left[3])} Z")
-
-
-def drop_points(cx: float, top: float, cy: float, r: float, steps: int = 96) -> list[tuple[float, float]]:
-    """The drop's outline as a closed run of points, for drawing a picture (Pillow draws no curves)."""
-    def bezier(p: list[tuple[float, float]], t: float) -> tuple[float, float]:
-        u = 1 - t
-        return (u**3 * p[0][0] + 3 * u * u * t * p[1][0] + 3 * u * t * t * p[2][0] + t**3 * p[3][0],
-                u**3 * p[0][1] + 3 * u * u * t * p[1][1] + 3 * u * t * t * p[2][1] + t**3 * p[3][1])
-    right, left = drop_curves(cx, top, cy, r)
-    points = [bezier(right, i / steps) for i in range(steps + 1)]
-    # The round part, from the right end through the bottom to the left end (angles 0 to pi, y grows downwards).
-    points += [(cx + r * math.cos(math.pi * i / steps), cy + r * math.sin(math.pi * i / steps)) for i in range(1, steps)]
-    points += [bezier(left, i / steps) for i in range(steps + 1)]
-    return points
+MARK = ROOT / "shared/src/commonMain/kotlin/com/example/quran/core/design/marks/TatmainDrop.kt"
+DROP, = re.findall(r'^private const val MORNING_DEW = "([^"]+)"$', MARK.read_text(), re.MULTILINE)
+# Preserve the launcher's existing visual weight inside its mask (48 of 72 visible units).
+SCALE = 2 / 3
 
 
 def circle_data(cx: float, cy: float, r: float) -> str:
@@ -86,21 +44,17 @@ def circle_data(cx: float, cy: float, r: float) -> str:
 
 
 def vector(color: str) -> str:
-    """The foreground as an Android vector drawable: the drop as a stroked line and the dot, on the middle 72 of the 108."""
-    o = (VECTOR_SIZE - VECTOR_TILE) / 2
-    t = VECTOR_TILE
-    drop = drop_data(o + t / 2, o + t * TIP, o + t * CENTRE, t * RADIUS)
-    dot = circle_data(o + t / 2, o + t * DOT_Y, t * DOT_R)
-    return (
-        '<?xml version="1.0" encoding="utf-8"?>\n'
-        '<!-- Written by Code/Development/Brand/make_icons.py, do not edit by hand. -->\n'
-        f'<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{VECTOR_SIZE}dp" android:height="{VECTOR_SIZE}dp" '
-        f'android:viewportWidth="{VECTOR_SIZE}" android:viewportHeight="{VECTOR_SIZE}">\n'
-        f'    <path android:fillColor="#00000000" android:strokeColor="{color}" android:strokeWidth="{t * STROKE:.2f}" '
-        f'android:strokeLineJoin="round" android:pathData="{drop}" />\n'
-        f'    <path android:fillColor="{color}" android:pathData="{dot}" />\n'
-        '</vector>\n'
-    )
+    """The adaptive icon shows the middle 72 of 108. Keep the 64-unit path unmodified."""
+    scale = 72 * SCALE / 64
+    inset = (108 - 64 * scale) / 2
+    return f'''<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Code/Development/Brand/make_icons.py, do not edit by hand. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="{scale}" android:scaleY="{scale}" android:translateX="{inset}" android:translateY="{inset}">
+        <path android:fillColor="{color}" android:fillType="evenOdd" android:pathData="{DROP}" />
+    </group>
+</vector>
+'''
 
 
 def adaptive(name: str) -> str:
@@ -125,20 +79,12 @@ def picture(size: int, corner: float, drop_scale: float) -> Image.Image:
         draw.rounded_rectangle((0, 0, big - 1, big - 1), radius=int(big * corner), fill=GROUND)
     else:
         draw.rectangle((0, 0, big, big), fill=GROUND)
-    # The drop on a tile of `t` centred in the picture, so a smaller drop stays centred.
-    t = big * drop_scale
-    o = (big - t) / 2
-    outline = drop_points(o + t / 2, o + t * TIP, o + t * CENTRE, t * RADIUS)
-    # The line as a round brush along the outline: Pillow's line joints leave ticks where many short segments meet, a brush
-    # leaves a smooth edge and a round join at the point, as the vector's strokeLineJoin does.
-    w = t * STROKE / 2
-    for (x0, y0), (x1, y1) in zip(outline, outline[1:] + outline[:1]):
-        steps = max(1, math.ceil(math.dist((x0, y0), (x1, y1)) / (w / 8)))
-        for i in range(steps):
-            x, y = x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps
-            draw.ellipse((x - w, y - w, x + w, y + w), fill=CREAM)
-    c, r = o + t * DOT_Y, t * DOT_R
-    draw.ellipse((big / 2 - r, c - r, big / 2 + r, c + r), fill=CREAM)
+    scale = SCALE * drop_scale
+    inset = 32 * (1 - scale)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{big}" height="{big}" viewBox="0 0 64 64">
+        <path transform="translate({inset} {inset}) scale({scale})" fill="{CREAM}" fill-rule="evenodd" d="{DROP}"/>
+    </svg>'''
+    image.alpha_composite(Image.open(BytesIO(svg_to_bytes(svg_string=svg))).convert("RGBA"))
     return image.resize((size, size), Image.Resampling.LANCZOS)
 
 
@@ -179,8 +125,6 @@ def files() -> dict[Path, bytes | Image.Image]:
 def encode(content: bytes | Image.Image) -> bytes:
     if isinstance(content, bytes):
         return content
-    from io import BytesIO
-
     buffer = BytesIO()
     # No metadata and a fixed compression, so the same picture is always the same bytes.
     content.save(buffer, "PNG", optimize=True)

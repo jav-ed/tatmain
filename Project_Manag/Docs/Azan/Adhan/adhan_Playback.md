@@ -8,7 +8,7 @@ The first Fajr switch opens the sound choices directly. Malmö is the dedicated 
 
 ## Scope and sources
 
-Use the explicitly reviewed [voice sources](adhan_Voices.md): four unchanged audio originals, three complete video-audio extractions with accepted openings or cues and three direct AlAdhan downloads. Record the exact source revision, author, licence, size and hash before adoption. Malmö is Fajr-only. The nine others cover the four regular prayers. The 42-second `Adhan.ogg` and rejected Makkah 2012 remain unselected. Owner content review remains outstanding for the older four originals; Makkah 2013, Malmö and Shalqar have separate source/opening acceptances.
+Use the reviewed [voice sources](adhan_Voices.md). Four original audio files and two video extracts come from Commons. Three recordings come directly from AlAdhan. Malmö is the dedicated Fajr recording. The other eight cover the four regular prayers. See [retired recordings](adhan_Voices.md#retired-recordings) for upgrade behaviour.
 
 Audio stays optional and outside the package. Use the shared download queue with each provider’s delivery and verification rules. Caddy remains the selected replaceable HTTP front end of the asset service. Rights/author information lives in credits and documentation; ordinary sound choices focus on listening, availability and selection.
 
@@ -20,7 +20,7 @@ Each prayer remembers its own Off / quiet notice / explicit voice choice. A prev
 
 Android observes the scheduled prayer only while the activity is resumed. Loading and playing the same call share a single destination. A notification returns to the active call, and a call that ends while the UI is loading leaves no stale player to open. Never start an activity over another app on an alarm. The playback notification retains its own Stop action. Viewing or closing a preview cannot stop the scheduled call.
 
-The screen shows only approved phrases in public builds. Without approved text it shows the recording name. The Words tab needs a real preview. Draft text and draft timings remain available for owner review in debug tools. Use `adhancall: ID | PRAYER` for silent navigation and `adhanplay: ID` for listening previews in the offscreen driver.
+The screen shows only approved phrases in public builds. Without approved text it shows the recording name. Display offers the meaning switch when the preview has imported words. Draft text and draft timings remain available for owner review in debug tools. Use `adhancall: ID | PRAYER` for silent navigation and `adhanplay: ID` for listening previews in the offscreen driver.
 
 ## Platform behavior
 
@@ -39,10 +39,10 @@ core/prayer/adhan/           # voice metadata, catalogue, preview contract and v
 core/prayer/call/            # versioned per-prayer sound choices and scheduled voice identities
 feature/prayer/call/voices/  # existing-style voice choices, preview/download controls
 androidApp/.../adhan/        # foreground playback, notification, focus and platform preview adapter
-Quran_Assets, Code/Adhan/     # reviewed selection, fetch and catalogue generation
+Quran_Resources, Code/Adhan/     # reviewed selection, fetch and catalogue generation
 ```
 
-Shared transfer/state components remain in `core/download`; publication belongs to Quran_Hosting (`Code/Publication/`). Tests mirror their owners. No new player library or broad file move is needed. Keep files under 300 code lines and new signatures at most 15 parameters.
+Shared transfer/state components remain in `core/download`; publication belongs to Quran_Resources (`Code/Publication/`). Tests mirror their owners. No new player library or broad file move is needed. Keep files under 300 code lines and new signatures at most 15 parameters.
 
 ## Proof still owed
 
@@ -50,4 +50,4 @@ The headless player is deliberately silent: it proves shared callbacks, state, i
 
 One earlier normal-motion recovery capture left the Dhuhr switch row undrawn despite correct saved/scheduled state and non-clipped semantics; the reduced-motion recovery rendered it. Retained artifact. Do not call native rendering accepted from that capture or change the established design speculatively. Check the row after download/sheet dismissal with normal animation on a phone.
 
-The [owner's ear](../../../Live_Working/Owner_Checks/to_Hear.md) still needs to approve the four earlier audio originals' public-release quality. The accepted Malmö source supplies Fajr; further famous voices need their own reviewed originals. iOS scheduling/audio needs its Mac/platform work. The password-protected g12 preview ([`Quran_Hosting`](../../Setup/internal_Repo_Paths.md): `Project_Manag/Docs/Setup/preview_Hosting.md`) is live; a general public download release and long-term backup/retention policy remain separate. The build's default loopback origin is for local development, not a service reachable from a phone; configure our reachable HTTPS publication for hardware download checks without embedding the preview password in the APK. Caddy remains replaceable. No public source-code upload was made.
+The [owner's ear](../../../Live_Working/Owner_Checks/to_Hear.md) still needs to approve the four earlier audio originals' public-release quality. The accepted Malmö source supplies Fajr; further famous voices need their own reviewed originals. iOS scheduling/audio needs its Mac/platform work. The password-protected g12 preview ([`Quran_Resources`](../../Setup/internal_Repo_Paths.md): `Project_Manag/Docs/Setup/preview_Hosting.md`) is live; a general public download release and long-term backup/retention policy remain separate. The build's default loopback origin is for local development, not a service reachable from a phone; configure our reachable HTTPS publication for hardware download checks without embedding the preview password in the APK. Caddy remains replaceable. No public source-code upload was made.

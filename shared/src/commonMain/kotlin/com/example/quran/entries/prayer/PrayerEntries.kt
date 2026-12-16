@@ -8,6 +8,7 @@ import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.entries.ScreenWiring
 import com.example.quran.navigation.AdhanLookPage
 import com.example.quran.navigation.AdhanPage
+import com.example.quran.navigation.AdhanTestPage
 import com.example.quran.navigation.CalendarPage
 import com.example.quran.navigation.CalendarSettingsPage
 import com.example.quran.navigation.CalendarNoticesPage
@@ -65,6 +66,9 @@ internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<S
         with(wiring.value) {
             AdhanEntry(Prayer.valueOf(page.prayer), this, onClose = { back() })
         }
+    }
+    entry<AdhanTestPage> {
+        AdhanEntry(prayer = null, wiring = wiring.value, onClose = {})
     }
     entry<AdhanLookPage> {
         with(wiring.value) {

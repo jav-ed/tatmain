@@ -28,12 +28,12 @@ internal typealias Change = ((HomeSettings) -> HomeSettings) -> Unit
  * [pictures] are the pictures offered: those in the app and the drawn places that are on the phone ([com.example.quran.core.scene.picturesWith]).
  */
 @Composable
-internal fun TabBody(tab: PictureTab, settings: HomeSettings, sky: SkyNow, change: Change, hour: HourTry, pictures: List<ScenePicture>) {
+internal fun TabBody(tab: PictureTab, settings: HomeSettings, sky: SkyNow, change: Change, hour: HourTry, pictures: List<ScenePicture>, adhan: Boolean = false, active: Boolean = true) {
     when (tab) {
         PictureTab.Looks -> LooksBody(settings, sky, change)
-        PictureTab.Picture -> PicturesBody(pictures, settings, sky, change)
-        PictureTab.Light -> LightBody(settings, sky, change)
-        PictureTab.Movement -> MovementBody(settings, sky, change)
+        PictureTab.Picture -> PicturesBody(pictures, settings, sky, change, active)
+        PictureTab.Light -> LightBody(settings, sky, change, adhan)
+        PictureTab.Movement -> MovementBody(settings, sky, change, adhan)
         PictureTab.Hour -> HourPanel(hour)
     }
 }
@@ -56,8 +56,8 @@ private fun LooksBody(settings: HomeSettings, sky: SkyNow, change: Change) {
 // No line under this row (owner, 2026-11-07): the card is the picture and its name stands under it, while the lines of the other tabs say what a still cannot show. The line of a picture
 // ([ScenePicture.line]) names the choice on the row of the Home page.
 @Composable
-private fun PicturesBody(pictures: List<ScenePicture>, settings: HomeSettings, sky: SkyNow, change: Change) {
-    ChoiceCards(pictures, settings.picture, { it.label }, { picture -> change { it.withPicture(picture) } }) { picture, modifier ->
+private fun PicturesBody(pictures: List<ScenePicture>, settings: HomeSettings, sky: SkyNow, change: Change, active: Boolean) {
+    ChoiceCards(pictures, settings.picture.takeIf { active }, { it.label }, { picture -> change { it.withPicture(picture) } }) { picture, modifier ->
         PicturePreview(settings.withPicture(picture).scene.still(), sky, modifier, CARD_CORNER)
     }
 }
@@ -65,15 +65,15 @@ private fun PicturesBody(pictures: List<ScenePicture>, settings: HomeSettings, s
 // The light of the picture, and where the sun and the moon stand when the light has them. Only the lights the picture can show are listed (a picture without a sky has no stars to turn), and the
 // place of the sun is only offered with a light that has a sun on a picture that has a sky, so nothing in the sheet does nothing.
 @Composable
-private fun LightBody(settings: HomeSettings, sky: SkyNow, change: Change) {
+private fun LightBody(settings: HomeSettings, sky: SkyNow, change: Change, adhan: Boolean) {
     val lights = SceneLight.entries.filter { settings.picture.offers(it) }
     ChoiceCards(lights, settings.light, { it.label }, { light -> change { it.copy(light = light) } }) { light, modifier -> PicturePreview(settings.scene.copy(light = light).still(), sky, modifier, CARD_CORNER) }
-    Caption(settings.light.line)
+    if (!adhan) Caption(settings.light.line)
     if (settings.light == SceneLight.Fixed || !settings.picture.hasSky) return
     // Behind and in front are a difference of what stands over what, so each is drawn: the horizon of the picture at dawn, with the sun half hidden by the land or whole above it.
     Caption("Where the sun and moon sit")
     PlaceCards(settings, sky, change)
-    Caption(settings.bodyPlace.line)
+    if (!adhan) Caption(settings.bodyPlace.line)
 }
 
 // The two places side by side, each half of the row: a window onto the horizon of the chosen picture in the chosen light, standing still, with the place as it would be drawn.
@@ -92,10 +92,18 @@ private fun PlaceCards(settings: HomeSettings, sky: SkyNow, change: Change) {
 // one is chosen, a choice between moving and still that keeps the movement for later. A phone that asks for less motion keeps the picture still whatever is chosen here, and the sheet says so.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun MovementBody(settings: HomeSettings, sky: SkyNow, change: Change) {
+private fun MovementBody(settings: HomeSettings, sky: SkyNow, change: Change, adhan: Boolean) {
     val movements = SceneMovement.entries.filter { settings.picture.offers(it) }
-    ChoiceCards(movements, settings.movement, { it.label }, { movement -> change { it.copy(movement = movement) } }) { movement, modifier ->
+    // Home can pause a layer. In the adhan editor None is the one way to choose a still scene.
+    val selected = if (adhan && !settings.moving) SceneMovement.None else settings.movement
+    ChoiceCards(movements, selected, { it.label }, { movement ->
+        change { it.copy(movement = movement, moving = adhan || it.moving) }
+    }) { movement, modifier ->
         PicturePreview(settings.scene.copy(movement = movement), sky, modifier, CARD_CORNER)
+    }
+    if (adhan) {
+        if (LocalSystemReducesMotion.current && selected != SceneMovement.None) Caption("Reduced motion is on.")
+        return
     }
     Caption(settings.movement.line)
     if (settings.movement == SceneMovement.None) return

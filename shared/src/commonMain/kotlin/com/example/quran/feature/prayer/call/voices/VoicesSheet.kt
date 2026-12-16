@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call.voices
 
+import androidx.compose.foundation.layout.fillMaxSize
 import com.example.quran.core.prayer.model.Prayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -11,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.layout.isLargeText
 import androidx.compose.foundation.layout.padding
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.scene.SkyNow
 import com.example.quran.core.design.scene.window.SceneView
 import com.example.quran.core.prayer.adhan.isPreview
 import androidx.compose.foundation.layout.Column
@@ -46,7 +48,7 @@ import kotlinx.coroutines.launch
 // The list, selection and expanded player share one preview lifetime. Closing a sheet never stops a scheduled call.
 @Composable
 internal fun VoicesSheet(call: CallControl, sheets: SoundSheets, voices: List<AdhanVoice>?,
-    visible: List<AdhanVoice>?, window: SceneView) {
+    visible: List<AdhanVoice>?, window: SceneView, listening: Boolean, previewSky: SkyNow) {
     val center = checkNotNull(call.downloads) { "The adhan voices need the download centre" }
     val player = checkNotNull(call.audio) { "The adhan voices need this platform's audio player" }
     // Leaving a preview stops only that preview; a newly started scheduled adhan keeps its own foreground lifetime.
@@ -59,7 +61,12 @@ internal fun VoicesSheet(call: CallControl, sheets: SoundSheets, voices: List<Ad
         val safeTop = with(LocalDensity.current) { WindowInsets.safeDrawing.getTop(this).toDp() }
         val height = (maxHeight - safeTop - Spacing.s).coerceAtLeast(0.dp)
         // Cap the whole sheet. SheetSurface adds bottom navigation insets outside its content height.
-        SheetSurface(modifier = Modifier.heightIn(max = height), scrolls = false, avoidKeyboard = true) {
+        val compact = height < 420.dp || isLargeText()
+        if (listening) {
+            Column(Modifier.fillMaxSize()) {
+                VoiceList(call, center, player, sheets, checkNotNull(visible), checkNotNull(heard), change, window, compact, previewSky)
+            }
+        } else SheetSurface(modifier = Modifier.heightIn(max = height), scrolls = false, avoidKeyboard = true) {
             when {
                 voices == null -> {
                     LibraryHeader(sheets, canSearch = false)
@@ -70,7 +77,7 @@ internal fun VoicesSheet(call: CallControl, sheets: SoundSheets, voices: List<Ad
                     call.settings, heard, voices, prayer, onBack = sheets::unchoose, onClose = sheets::close,
                     onUse = { chosen -> change { it.useVoice(heard, chosen) } },
                 )
-                else -> VoiceList(call, center, player, sheets, checkNotNull(visible), heard, change, window, height < 420.dp || isLargeText())
+                else -> VoiceList(call, center, player, sheets, checkNotNull(visible), heard, change, window, compact, previewSky)
             }
         }
     }
@@ -87,6 +94,7 @@ private fun ColumnScope.VoiceList(
     change: ((CallSettings) -> CallSettings) -> Unit,
     window: SceneView,
     compact: Boolean,
+    previewSky: SkyNow,
 ) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
@@ -121,6 +129,7 @@ private fun ColumnScope.VoiceList(
                     VoiceLandscape(window, ready = voices.any { states[it.pack.id] == PackState.Ready })
                 }
                 VoiceFilters(sheets)
+                center.timings?.let { com.example.quran.feature.downloads.hub.TimingNotice(it) }
             }
             if (voices.isEmpty()) {
                 val empty = when {
@@ -155,24 +164,24 @@ private fun ColumnScope.VoiceList(
         }
     }
     if (heard != null && !callPlaying) {
-        val use = barUse(heard, prayer, call.settings)
-        // The Fajr note follows the preview, but only an actual prayer opens a direct Use action.
+        // The Fajr filter supplies context for the note only. The picker preselects an explicit prayer.
         val previewContext = if (library.browsingFajr && heard.optionalForFajr(Prayer.FAJR)) Prayer.FAJR else prayer
         VoicePlayerBar(
-            heard, previewContext, use, playback, player.progress,
-            window = window, expanded = expanded, onExpand = sheets::expand,
+            heard, previewContext, playback, player, center, call, previewSky,
+            expanded = expanded, onExpand = sheets::expand,
             favourite = heard.id in call.settings.favouriteVoices,
             onFavourite = { call.change { it.toggleFavourite(heard.id) } },
             onToggle = { play(heard) },
             onSeek = { ms ->
                 val now = player.state.value
-                if (now.isPreview && now.recordingId == heard.id && now !is AdhanPlayback.Loading) player.seekTo(ms)
+                if (now.isPreview && now.recordingId == heard.id && now !is AdhanPlayback.Loading) {
+                    val options = player.options.value
+                    if (options.loop?.contains(ms) == false) player.configurePreview(options.copy(loop = null))
+                    player.seekTo(ms)
+                }
             },
-            onUse = {
-                check(use is BarUse.Offer) { "Only a voice that fits the prayer in front of the reader is used in one press, the bar offers $use" }
-                change { it.useVoice(heard, listOf(use.prayer)) }
-            },
-            onOtherPrayers = sheets::choose,
+            canAssign = call.settings.availablePrayers(heard).isNotEmpty(),
+            onChoosePrayers = sheets::choose,
         )
     }
 }

@@ -33,7 +33,21 @@ class CallStore(context: Context) {
         check(file.edit().putString(KEY, array.toString()).commit()) { "The calls to prayer could not be written to the app's file, so a restart would lose them" }
     }
 
+    // Same backup exclusion as regular calls, separate key. Replacing the week never cancels or rearms a test.
+    internal fun pendingTest(): Pair<CallNotice, Long>? {
+        val json = file.getString(TEST, null)?.let(::JSONObject) ?: return null
+        val notice = readCallNotice(json)
+        check(notice.isTest) { "Unexpected prayer id in test alarm: ${notice.id}" }
+        return notice to json.getLong("dueMillis")
+    }
+
+    internal fun saveTest(notice: CallNotice?, dueMillis: Long = 0) {
+        val value = notice?.let { writeCallNotice(it).put("dueMillis", dueMillis).toString() }
+        check(file.edit().putString(TEST, value).commit()) { "Could not save the pending prayer notification test" }
+    }
+
     private companion object {
+        const val TEST = "test"
         const val FILE = "call_notices"
         const val KEY = "notices"
     }

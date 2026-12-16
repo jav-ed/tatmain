@@ -14,7 +14,6 @@ import com.example.quran.call.CallNotifications
 import com.example.quran.call.readCallNotice
 import com.example.quran.call.writeCallNotice
 import com.example.quran.core.prayer.adhan.AdhanPlayback
-import com.example.quran.core.prayer.adhan.AdhanProgress
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.prayer.call.CallNotice
 import kotlinx.coroutines.CancellationException
@@ -24,6 +23,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import com.example.quran.core.prayer.call.PrayerTest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -36,21 +36,23 @@ class AdhanPlaybackService : Service() {
     private var source: ByteAudio? = null
     private var focus: AdhanFocus? = null
     private var playingVoice: String? = null
-    // Where the recording the reader hears begins (its reviewed opening), and the job that tells the screen where it is while a preview plays.
-    private var openingMs = 0
-    private var ticker: Job? = null
+    private var session: AdhanSession? = null
+    // Each media command is a service start. Completion must also retire the most recent command.
+    private var latestStart = 0
     private var token = -1L
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        latestStart = startId
         if (intent?.action == "stop") {
             if (intent.getLongExtra("token", -2) == token) stopCurrent(startId)
             else if (player == null && work == null) stopSelfResult(startId)
             return START_NOT_STICKY
         }
         if (intent != null && intent.action in PREVIEW_COMMANDS) {
-            control(intent, startId)
+            if (intent.getLongExtra("token", -2) == token) session?.control(intent)
+            if (player == null && work == null) stopSelfResult(startId)
             return START_NOT_STICKY
         }
         checkNotNull(intent) { "Adhan service must have an explicit request; sticky restarts are not supported" }
@@ -78,8 +80,12 @@ class AdhanPlaybackService : Service() {
                 if (!preview) check(CallNotifications(this@AdhanPlaybackService).adhanAllowed()) { "Allow Adhan playback notices in this app's phone settings so the Stop action stays available." }
                 if (!preview) com.example.quran.core.prayer.adhan.requireTimelyAdhan(notice.utcSeconds, System.currentTimeMillis() / 1000)
                 val voice = AdhanVoices.byId(voiceId)
-                check(preview || voice.canChooseFor(checkNotNull(notice.prayer))) { "Adhan '$voiceId' is not verified for ${notice.prayer}" }
-                val volume = if (preview) com.example.quran.core.prayer.adhan.AdhanVolume.Media else {
+                check(preview || notice.isTest || voice.canChooseFor(checkNotNull(notice.prayer))) { "Adhan '$voiceId' is not verified for ${notice.prayer}" }
+                val volume = if (preview) com.example.quran.core.prayer.adhan.AdhanVolume.Media
+                else if (notice.isTest) {
+                    check(voice.canBeDefault) { "Test recording $voiceId is not a valid default adhan" }
+                    notice.volume
+                } else {
                     val current = (application as QuranApplication).settingsStore.call.load()
                     val prayer = checkNotNull(notice.prayer)
                     check(current.kindOf(prayer) == com.example.quran.core.prayer.call.CallKind.Adhan && current.voiceIds[prayer] == voiceId) {
@@ -113,12 +119,18 @@ class AdhanPlaybackService : Service() {
                         Log.i("AdhanPlayback", "Starting $voiceId: reviewed=${voice.startMs}ms, reached=${ready.currentPosition}ms, duration=${ready.duration}ms")
                         ready.start()
                         playingVoice = voiceId
-                        openingMs = voice.startMs
-                        AdhanStatus.state.value = AdhanPlayback.Playing(voiceId, notice.prayer)
-                        if (preview) {
-                            // From here on a seek only moves the place; the screen is told where it landed, also while the preview waits.
-                            ready.setOnSeekCompleteListener { publishProgress(it) }
-                            ticker = scope.launch { while (true) { publishProgress(ready); delay(PROGRESS_MILLIS) } }
+                        // Every mode publishes the same media clock. Only library previews have seek, speed or repeat.
+                        val listening = AdhanSession(ready, voiceId, voice.startMs, requestedToken, preview) { reason ->
+                            fail(notice, reason, startId, requestedToken)
+                        }
+                        session = listening
+                        listening.start(scope)
+                        if (player !== ready) return
+                        AdhanStatus.state.value = AdhanPlayback.Playing(voiceId, notice.prayer, notice.isTest)
+                        if (notice.isTest) scope.launch {
+                            delay(PrayerTest.SOUND_SECONDS * 1000L)
+                            // A real prayer may have taken over the service during the sample.
+                            if (token == requestedToken && player === ready) stopCurrent(startId, completed = notice)
                         }
                         NotificationManagerCompat.from(this@AdhanPlaybackService).notify(ADHAN_NOTICE_ID,
                             adhanNotification(this@AdhanPlaybackService, notice, token, "${voice.name} · ${notice.text}"))
@@ -139,7 +151,10 @@ class AdhanPlaybackService : Service() {
                         fail(notice, "Adhan '$voiceId' could not reach its reviewed opening: ${problem.message ?: problem::class.simpleName}", startId, requestedToken)
                     }
                 }
-                media.setOnCompletionListener { if (requestedToken == token) stopCurrent(startId) }
+                media.setOnCompletionListener {
+                    if (requestedToken != token || token != AdhanStatus.generation || it !== player) return@setOnCompletionListener
+                    if (session?.repeatAtEnd() != true) stopCurrent(startId, completed = notice.takeUnless { preview })
+                }
                 media.setOnErrorListener { _, what, extra -> fail(notice, "The phone could not decode adhan '$voiceId' (player=$what, detail=$extra). Download it again or choose another voice.", startId, requestedToken); true }
                 media.prepareAsync()
             } catch (cancelled: CancellationException) {
@@ -151,61 +166,30 @@ class AdhanPlaybackService : Service() {
         return START_NOT_STICKY
     }
 
-    private fun publishProgress(media: MediaPlayer) {
-        val length = media.duration - openingMs
-        AdhanStatus.progress.value = AdhanProgress((media.currentPosition - openingMs).coerceIn(0, length), length)
-    }
-
-    // The commands of the open screen over a preview: pause, go on, move to a place. A press for a recording that is gone is dropped.
-    private fun control(intent: Intent, startId: Int) {
-        val media = player
-        val voiceId = playingVoice
-        if (intent.getLongExtra("token", -2) != token || media == null || voiceId == null) {
-            if (player == null && work == null) stopSelfResult(startId)
-            return
-        }
-        when (intent.action) {
-            "pause" -> if (media.isPlaying) {
-                media.pause()
-                AdhanStatus.state.value = AdhanPlayback.Paused(voiceId)
-            }
-            "resume" -> if (AdhanStatus.state.value is AdhanPlayback.Paused) {
-                media.start()
-                AdhanStatus.state.value = AdhanPlayback.Playing(voiceId)
-            }
-            "seek" -> {
-                val position = intent.getIntExtra("position", -1)
-                val length = media.duration - openingMs
-                check(position in 0..length) { "Adhan '$voiceId' cannot move to ${position}ms of its ${length}ms" }
-                if (Build.VERSION.SDK_INT >= 26) media.seekTo((openingMs + position).toLong(), MediaPlayer.SEEK_CLOSEST) else media.seekTo(openingMs + position)
-            }
-        }
-    }
-
     private fun fail(notice: CallNotice, reason: String, startId: Int, requestedToken: Long) {
         if (requestedToken != token || token != AdhanStatus.generation) return
         Log.e("AdhanPlayback", reason)
         AdhanStatus.state.value = AdhanPlayback.Failed(checkNotNull(notice.voiceId), reason)
         CallNotifications(this).show(notice.copy(id = "adhan-failed-${notice.id}", title = "Adhan could not play", text = reason, voiceId = null))
         cleanup()
-        stopSelfResult(startId)
+        stopSelfResult(maxOf(startId, latestStart))
     }
 
-    private fun stopCurrent(startId: Int) {
+    private fun stopCurrent(startId: Int, completed: CallNotice? = null) {
         if (token != AdhanStatus.generation) return
         AdhanStatus.generation++
+        val position = AdhanStatus.progress.value?.positionMs ?: 0
         cleanup()
-        AdhanStatus.state.value = AdhanPlayback.Idle
-        stopSelfResult(startId)
+        AdhanStatus.state.value = if (completed == null) AdhanPlayback.Idle else AdhanPlayback.Finished(completed, position)
+        stopSelfResult(maxOf(startId, latestStart))
     }
 
     private fun cleanup() {
         val previousWork = work
         work = null
         previousWork?.cancel()
-        ticker?.cancel()
-        ticker = null
-        AdhanStatus.progress.value = null
+        session?.close()
+        session = null
         val previousPlayer = player
         player = null
         val voiceId = playingVoice
@@ -230,16 +214,14 @@ class AdhanPlaybackService : Service() {
     }
 
     companion object {
-        private val PREVIEW_COMMANDS = setOf("pause", "resume", "seek")
-        // Four times a second moves the thumb of the seek bar smoothly and costs the phone next to nothing.
-        private const val PROGRESS_MILLIS = 250L
+        private val PREVIEW_COMMANDS = setOf("pause", "resume", "seek", "options")
 
         fun begin(context: Context, notice: CallNotice, preview: Boolean = false) {
             require(preview == (notice.id == "preview")) { "Adhan preview flag does not match request '${notice.id}'" }
             val voice = checkNotNull(notice.voiceId) { "Cannot start an adhan without a voice: ${notice.id}" }
             val generation = ++AdhanStatus.generation
-            require(preview == (notice.prayer == null)) { "Only a scheduled adhan may name a prayer: ${notice.id}" }
-            AdhanStatus.state.value = AdhanPlayback.Loading(voice, notice.prayer)
+            require((preview || notice.isTest) == (notice.prayer == null)) { "Only a scheduled adhan may name a prayer: ${notice.id}" }
+            AdhanStatus.state.value = AdhanPlayback.Loading(voice, notice.prayer, notice.isTest)
             val intent = Intent(context, AdhanPlaybackService::class.java).putExtra("notice", writeCallNotice(notice).toString())
                 .putExtra("preview", preview).putExtra("token", generation)
             try {

@@ -10,6 +10,7 @@ androidx-lifecycle = "2.11.0"
 androidx-media3 = "1.11.1"
 compose-multiplatform = "1.12.1"
 compose-unstyled = "2.11.0"
+brotli = "0.1.2"
 jlayer = "1.0.1"
 kotlin = "2.4.21"
 kotlinx-coroutines = "1.11.0"
@@ -37,6 +38,7 @@ compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", v
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-multiplatform" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+brotli-decoder = { module = "org.brotli:dec", version.ref = "brotli" }
 jlayer = { module = "javazoom:jlayer", version.ref = "jlayer" }
 okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }

@@ -86,6 +86,8 @@ fun SeekBar(
     onDrag: (Int?) -> Unit = {},
     ruler: SeekRuler? = null,
     keepsPlace: Boolean = false,
+    // Custom tracks share the same touch, keyboard and accessibility range. They draw their own playhead.
+    track: (@Composable (fraction: () -> Float) -> Unit)? = null,
 ) {
     require(max >= min) { "A seek bar needs a last step ($max) that is not before its first ($min)" }
     val colors = QuranTheme.colors
@@ -98,7 +100,7 @@ fun SeekBar(
     val ticker = remember { StepTicker() }
     // The tick of the phone is read when the finger passes a step, not when the drag began: the reader may switch the vibration while they hold the bar.
     val ticks by rememberUpdatedState(rememberTicks())
-    val thumbPx = with(density) { ThumbSize.toPx() }
+    val thumbPx = if (track == null) with(density) { ThumbSize.toPx() } else 0f
     val grabPx = with(density) { GrabRadius.toPx() }
     val steps = (max - min).coerceAtLeast(1)
 
@@ -179,6 +181,10 @@ fun SeekBar(
             },
         contentAlignment = Alignment.CenterStart,
     ) {
+        if (track != null) {
+            track { ((position() - min) / steps).coerceIn(0f, 1f) }
+            return@Box
+        }
         Box(Modifier.fillMaxWidth().height(TrackHeight).clip(RoundedCornerShape(TrackCorner)).background(colors.divider))
         // The played part ends under the middle of the thumb. It is drawn to that length (the drawing reads the position), not given it as a width, which would be a recomposition at every move.
         Box(Modifier.fillMaxWidth().height(TrackHeight).drawBehind { drawRoundRect(accent, size = Size(centre(), size.height), cornerRadius = CornerRadius(TrackCorner.toPx())) })

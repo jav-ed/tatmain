@@ -25,17 +25,24 @@ class CallSettingsStoreTest {
     @Test
     fun retiringARecordingKeepsTheNoticeAndNeverEnablesAnOffPrayer() = runBlocking {
         val store = SettingsStore(newDataStore()).call
-        val old = CallSettings().withVoice(Prayer.DHUHR, "aladhan-a4").withVoice(Prayer.ASR, "aladhan-a7")
+        val old = CallSettings(defaultVoiceId = "shalqar-2014", favouriteVoices = setOf("shalqar-2014", "makkah-2013", "atcovi"))
+            .withVoice(Prayer.DHUHR, "shalqar-2014").withVoice(Prayer.ASR, "aladhan-a7")
+            .withVoice(Prayer.MAGHRIB, "makkah-2013")
             .withEnabled(Prayer.ASR, false).withVoice(Prayer.ISHA, "aladhan-a9").withVoice(Prayer.FAJR, "malmo-2012")
         store.save(old)
         val current = store.load()
-        assertEquals(setOf(Prayer.DHUHR, Prayer.ISHA), current.retiredChoices)
+        assertEquals(CallSettings().defaultVoiceId, current.defaultVoiceId)
+        assertEquals(setOf("atcovi"), current.favouriteVoices)
+        assertEquals(setOf(Prayer.DHUHR, Prayer.MAGHRIB, Prayer.ISHA), current.retiredChoices)
+        assertEquals(CallKind.Notice, current.kindOf(Prayer.MAGHRIB))
         assertEquals(CallKind.Notice, current.kindOf(Prayer.DHUHR))
         assertEquals(CallKind.Off, current.kindOf(Prayer.ASR))
         assertEquals(mapOf(Prayer.FAJR to "malmo-2012"), current.voiceIds)
         store.save(current)
         assertEquals(current, store.load())
-        assertEquals(emptySet(), current.withVoice(Prayer.ISHA, "atcovi").withEnabled(Prayer.DHUHR, false).retiredChoices)
+        val chosen = current.withVoice(Prayer.ISHA, "atcovi").withEnabled(Prayer.DHUHR, false)
+        assertEquals(setOf(Prayer.MAGHRIB), chosen.retiredChoices)
+        assertEquals(emptySet(), chosen.withVoice(Prayer.MAGHRIB, "aladhan-a11").retiredChoices)
     }
 
     @Test
@@ -53,8 +60,15 @@ class CallSettingsStoreTest {
         try {
             val store = com.example.quran.core.download.install.DownloadStore(root.absolutePath)
             val unrelated = listOf("adhan:atcovi", "adhan:unknown", "audio:aladhan-a4")
-            store.saveQueue(unrelated + listOf("adhan:aladhan-a4", "adhan:aladhan-a7", "adhan:aladhan-a9"))
+            store.saveQueue(unrelated + listOf("adhan:aladhan-a4", "adhan:aladhan-a7", "adhan:aladhan-a9", "adhan:makkah-2013", "adhan:shalqar-2014"))
             assertEquals(unrelated, store.savedQueue())
+            val before = listOf("adhan/shalqar-2014.webm", "ready/adhan_shalqar-2014.ok", ".staging/adhan_shalqar-2014/0.part")
+            val retained = File(root, "Downloads/adhan/atcovi.mp3")
+            before.forEach { File(root, "Downloads/$it").apply { parentFile.mkdirs(); writeText("old") } }
+            retained.writeText("kept")
+            runBlocking { repeat(2) { store.removeWithdrawnAdhan() } }
+            assertEquals("kept", retained.readText())
+            assertEquals(emptyList(), before.filter { File(root, "Downloads/$it").exists() })
         } finally {
             root.deleteRecursively()
         }

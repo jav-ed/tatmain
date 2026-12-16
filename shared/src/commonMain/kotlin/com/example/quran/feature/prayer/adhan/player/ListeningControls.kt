@@ -1,0 +1,108 @@
+package com.example.quran.feature.prayer.adhan.player
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.SymbolButton
+import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.LucideIcon
+import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.layout.isLargeText
+import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.prayer.adhan.*
+import com.example.quran.core.prayer.adhan.words.ListeningTimeline
+import com.example.quran.feature.prayer.call.voices.ringOf
+import com.example.quran.feature.prayer.call.voices.ringWords
+
+@Composable
+internal fun ListeningControls(
+    voice: AdhanVoice, player: AdhanPlayer, playback: AdhanPlayback, position: Int, length: Int, ready: Boolean,
+    timeline: ListeningTimeline?, toggle: () -> Unit, seek: (Int) -> Unit, onDrag: (Int?) -> Unit,
+) {
+    val type = QuranTheme.typography
+    val options by player.options.collectAsState()
+    fun configure(value: PreviewOptions) {
+        val current = player.state.value
+        if (current.isPreview && current.recordingId == voice.id && current !is AdhanPlayback.Loading) player.configurePreview(value)
+    }
+    val index = timeline?.indexAt(position) ?: 0
+    val playing = playback is AdhanPlayback.Playing
+    val label = when (playback) {
+        is AdhanPlayback.Failed -> "Could not play · Try again"
+        is AdhanPlayback.Loading -> "Preparing…"
+        else -> adhanClock(position)
+    }
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        val large = isLargeText()
+        if (ready && large) VoiceTrack(voice, position, length, Dusk.gold, Dusk.quiet, onDrag, seek)
+        Row(Modifier.fillMaxWidth().heightIn(min = Spacing.touchTarget), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            QuranText(label, type.caption, color = Dusk.ink)
+            if (ready && !large) VoiceTrack(voice, position, length, Dusk.gold, Dusk.quiet, onDrag, seek, Modifier.weight(1f))
+            else Spacer(Modifier.weight(1f))
+            QuranText("−" + adhanClock((length - position).coerceAtLeast(0)), type.caption, color = Dusk.ink,
+                modifier = Modifier.clearAndSetSemantics { contentDescription = "${adhanClock((length - position).coerceAtLeast(0))} remaining" })
+        }
+        Row(Modifier.fillMaxWidth().padding(vertical = Spacing.xs), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceEvenly) {
+            SymbolButton("Playback speed ${options.rate.label}", { configure(options.copy(rate = options.rate.next())) },
+                Modifier.size(Spacing.touchTarget), enabled = ready) {
+                com.example.quran.core.design.components.text.FitText(options.rate.label, type.label, color = Dusk.quiet)
+            }
+            Step(-1, timeline, index, position, length, ready, seek)
+            Box(
+                Modifier.size(if (large) 58.dp else 72.dp).clip(CircleShape).background(Dusk.gold)
+                    .semantics { contentDescription = ringWords(voice, ringOf(voice.id, playback)) }
+                    .clickable(role = Role.Button, onClick = toggle),
+                contentAlignment = Alignment.Center,
+            ) {
+                LucideIcon(when (playback) {
+                    is AdhanPlayback.Loading -> LucideIcons.Square
+                    is AdhanPlayback.Failed -> LucideIcons.RefreshCw
+                    else -> if (playing) LucideIcons.PauseFilled else LucideIcons.PlayFilled
+                }, Dusk.lake, size = Spacing.xxl)
+            }
+            Step(1, timeline, index, position, length, ready, seek)
+            val repeat = options.loop != null
+            val canRepeat = ready && (repeat || timeline == null || index in timeline.cues.indices)
+            SymbolButton(if (timeline == null) "Repeat recording" else "Repeat phrase", {
+                val loop = if (repeat) null else timeline?.interval(index, length) ?: PreviewLoop(0, length)
+                configure(options.copy(loop = loop))
+            }, Modifier.size(Spacing.touchTarget).semantics { selected = repeat }, enabled = canRepeat) {
+                LucideIcon(LucideIcons.RefreshCw, when {
+                    !canRepeat -> Dusk.quiet.copy(alpha = .4f)
+                    repeat -> Dusk.gold
+                    else -> Dusk.quiet
+                })
+            }
+        }
+    }
+}
+
+@Composable
+private fun Step(
+    delta: Int, timeline: ListeningTimeline?, index: Int, position: Int, length: Int, ready: Boolean, seek: (Int) -> Unit,
+) {
+    val next = delta > 0
+    val phrase = timeline?.cues?.getOrNull(index + delta)
+    val label = if (timeline == null) {
+        if (next) "Forward 10 seconds" else "Back 10 seconds"
+    } else if (next) "Next phrase" else "Previous phrase"
+    val enabled = ready && (timeline == null || phrase != null)
+    SymbolButton(label, { seek(phrase?.startMs ?: (position + delta * 10_000).coerceIn(0, length)) },
+        Modifier.size(Spacing.touchTarget), enabled = enabled) {
+        val ink = if (enabled) Dusk.ink else Dusk.quiet.copy(alpha = .4f)
+        if (timeline == null) QuranText(if (next) "+10" else "−10", QuranTheme.typography.label, color = ink)
+        else LucideIcon(if (next) LucideIcons.SkipForwardFilled else LucideIcons.SkipBackFilled, ink)
+    }
+}

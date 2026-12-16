@@ -1,6 +1,6 @@
 package com.example.quran.feature.home
 
-import com.example.quran.core.design.components.overview.SwipePage
+import com.example.quran.core.design.components.overview.SwipePages
 import com.example.quran.core.design.scene.SceneCamera
 import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.design.theme.QuranTheme
@@ -90,21 +90,7 @@ fun HomeScreen(
     }
     LaunchedEffect(slides.slide != null) { if (slides.slide != null) teaching = false }
     // Observe the existing slide. No second drag recognizer on Home and no motion in an unassigned direction.
-    val camera = remember(slides) {
-        SceneCamera(vertical = {
-            when (slides.slide?.direction) {
-                FingerDirection.Up -> -.018f * slides.progress
-                FingerDirection.Down -> .018f * slides.progress
-                else -> 0f
-            }
-        }) {
-            when (slides.slide?.direction) {
-                FingerDirection.Left -> -.42f * slides.progress
-                FingerDirection.Right -> .42f * slides.progress
-                else -> 0f
-            }
-        }
-    }
+    val camera = remember(slides) { SceneCamera.following({ slides.slide?.direction }, { slides.progress }) }
     val guide = rememberHandGuide(shown, playing = teaching)
     // The player bar floats over the home whatever is open over it, so nothing under it moves (owner, 2026-12-11): it is glass over the picture, dimmed with it, and the theme's card once a
     // sheet from below stands under it. The views keep clear of it ([foot]).
@@ -163,21 +149,21 @@ fun HomeScreen(
                 ),
                 camera = if (still || !settings.moving || !settings.picture.hasSky || settings.movement == SceneMovement.None) SceneCamera.Fixed else camera,
                 barLift = barLift,
-                behind = behind,
+                behind = behind.takeIf { barLift > 0.dp },
                 wordsAlpha = { 1f - slides.progress },
             ) { look ->
                 // The system bars are over the sky, not over the theme's page, so their icons follow the sky; a picture on the theme's paper leaves them to the theme.
                 look.barsDark?.let { SystemBarsFor(it) }
                 if (look.barsDark != null) BarOverPicture(if (sheetUnderBar) null else if (dimmed) PictureInk.dimmed else PictureInk(look.ink, look.inkQuiet), behind)
             }
-            slides.slide?.let { open ->
-                if (open.fullSize) {
-                    SwipePage(slides, open.direction, spec) { close -> page(open.content, close) }
-                } else {
-                    val expand = { slides.expand() }
-                    OverviewHost(slides, open.direction, spec, HomeWords.CLOSE,
-                        expand.takeIf { open.content == HomeContent.Prayer }, foot) { overview(open.content, expand) }
-                }
+            val candidates = remember(settings) {
+                listOf(HomeContent.Calendar, HomeContent.Quran).filter { settings.directionOf(it) != null }
+            }
+            SwipePages(slides, candidates, spec, page)
+            slides.slide?.takeUnless { it.fullSize }?.let { open ->
+                val expand = { slides.expand() }
+                OverviewHost(slides, open.direction, spec, HomeWords.CLOSE,
+                    expand.takeIf { open.content == HomeContent.Prayer }, foot) { overview(open.content, expand) }
             }
         }
     }

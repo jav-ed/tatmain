@@ -14,7 +14,9 @@ callvoices: ASR=aladhan-a1
 shot: fajr.png
 tap: Play Ahmad al-Nafees
 shot: preview.png
-tap: Use for Fajr
+tap: Use this voice
+see: Use it for which prayers?
+tap: Use
 callvoices: FAJR=aladhan-a1,ASR=aladhan-a1
 shot: selected.png
 tap: Default adhan

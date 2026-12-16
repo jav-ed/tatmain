@@ -178,7 +178,14 @@ class CallFlowTest : FlowTest() {
         val scheduler = FixedCallScheduler(everything)
         runApp(storeWith(CallSettings().with(Prayer.ASR, CallKind.Notice)), startRoutes = parseStartRoute("prayer:call"), ready = "Prayers", zonedClock = friday, callScheduler = scheduler) {
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { scheduler.set.isNotEmpty() }
-            onNodeWithText("Show a notice now").performScrollTo().performClick()
+            onNodeWithText("Test prayer notifications").performScrollTo().performClick()
+            val now = onNodeWithText("Test now").performScrollTo()
+            val delayed = onNodeWithText("Test in 15 seconds").fetchSemanticsNode()
+            val immediate = now.fetchSemanticsNode()
+            assertEquals(delayed.size, immediate.size)
+            assertEquals(delayed.boundsInRoot.top, immediate.boundsInRoot.top)
+            assertTrue(delayed.boundsInRoot.right < immediate.boundsInRoot.left)
+            now.performClick()
             assertEquals(1, scheduler.shown.size)
             assertEquals("sample", scheduler.shown.single().id)
             assertTrue(scheduler.set.none { it.id == "sample" }, "the notice shown by hand is not one of the set calls")

@@ -17,7 +17,9 @@ see: Thank you, Andrewler and Wikimedia Commons.
 tap: Close
 tap: Play Andrewler
 see: Pause Andrewler
-tap: Use for Maghrib
+tap: Use this voice
+see: Use it for which prayers?
+tap: Use
 callvoices: MAGHRIB=andrewler
 see: Andrewler
 tap: Sound for Maghrib
@@ -29,7 +31,9 @@ see: Thank you, ejaz215 and Wikimedia Commons.
 tap: Close
 tap: Play ejaz215
 see: Pause ejaz215
-tap: Use for Maghrib
+tap: Use this voice
+see: Use it for which prayers?
+tap: Use
 sleep: 200
 callvoices: MAGHRIB=ejaz215
 restart: saved

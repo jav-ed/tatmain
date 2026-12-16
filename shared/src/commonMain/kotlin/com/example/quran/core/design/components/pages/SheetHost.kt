@@ -50,7 +50,7 @@ import com.example.quran.core.design.theme.QuranTheme
  * reaching on under it, and opens that place when let go high enough. The reader's sheets, the player sheet and the sheets of the downloads are hosted by this and draw their paper with [SheetSurface], so they all open, look, follow the finger and close alike.
  */
 @Composable
-fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<String, () -> Unit>? = null, content: @Composable () -> Unit) {
+fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<String, () -> Unit>? = null, showGrip: Boolean = true, content: @Composable () -> Unit) {
     // With less motion asked for the sheet appears and goes at once: no slide, no fade. Following the finger is not an animation, it stays.
     val reduced = LocalSystemReducesMotion.current
     val latestDismiss = rememberUpdatedState(onDismiss)
@@ -60,7 +60,7 @@ fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<S
     pull.onPullUp = onPullUp?.second
     pull.liftToOpen = with(LocalDensity.current) { LIFT_TO_OPEN.toPx() }
     // A sheet that was pulled away and is opened again sits where it belongs.
-    LaunchedEffect(visible) { if (visible) pull.reset() }
+    LaunchedEffect(visible, showGrip) { if (visible) pull.reset() }
 
     AnimatedVisibility(visible = visible, enter = fadeIn(if (reduced) snap() else spring()), exit = fadeOut(if (reduced) snap() else spring())) {
         // The dim layer lightens as the sheet is pulled down, so the way out is seen on the whole screen.
@@ -98,7 +98,7 @@ fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<S
         ) {
             content()
             // The grip at the top: it says the sheet can be pulled, and sits in the room that SheetSurface keeps above its first line (24 dp, the grip ends at 12).
-            Box(
+            if (showGrip) Box(
                 Modifier.align(Alignment.TopCenter).padding(top = GRIP_TOP).size(GRIP_WIDTH, GRIP_HEIGHT).clip(CircleShape).background(QuranTheme.colors.edge),
             )
         }

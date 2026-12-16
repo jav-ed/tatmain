@@ -38,6 +38,14 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
     internal val changes = _changes.asStateFlow()
     internal val availabilityChanges = _availabilityChanges.asStateFlow()
 
+    // Only the withdrawn catalogue entry owns these paths. A later upgrade must never resurrect its queue or receipt.
+    internal suspend fun removeWithdrawnAdhan() = changeFiles {
+        val id = "adhan_shalqar-2014"
+        files.delete(readyFolder / "$id.ok", mustExist = false)
+        files.deleteRecursively(stagingFolder / id, mustExist = false)
+        files.delete(base / "adhan" / "shalqar-2014.webm", mustExist = false)
+    }
+
     fun stagingOf(pack: DownloadPack): Path = stagingFolder / pack.stagingName
 
     fun pathOf(file: PackFile): Path = root / file.path

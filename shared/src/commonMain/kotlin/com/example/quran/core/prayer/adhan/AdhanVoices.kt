@@ -46,7 +46,7 @@ object AdhanVoices {
 
     // Retired recordings can survive upgrades in preferences, alarms and the download queue.
     // Only these exact IDs migrate. An unknown ID must still fail validation.
-    val retired = setOf("aladhan-a4", "aladhan-a7", "aladhan-a9")
+    val retired = setOf("aladhan-a4", "aladhan-a7", "aladhan-a9", "makkah-2013", "shalqar-2014")
     private val lock = Mutex()
     private var loaded: List<AdhanVoice>? = null
 

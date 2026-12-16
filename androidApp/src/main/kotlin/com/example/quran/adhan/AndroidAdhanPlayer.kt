@@ -1,5 +1,6 @@
 package com.example.quran.adhan
 
+import com.example.quran.core.prayer.adhan.PreviewOptions
 import android.content.Context
 import android.content.Intent
 import com.example.quran.core.prayer.adhan.AdhanPlayback
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 internal object AdhanStatus {
     val state = MutableStateFlow<AdhanPlayback>(AdhanPlayback.Idle)
     val progress = MutableStateFlow<AdhanProgress?>(null)
+    val options = MutableStateFlow(PreviewOptions())
     var generation = 0L
 }
 
@@ -22,9 +24,29 @@ class AndroidAdhanPlayer(context: Context) : AdhanPlayer {
     override val state = AdhanStatus.state
     override val progress = AdhanStatus.progress
 
+    override val options = AdhanStatus.options
+
+    override fun configurePreview(options: PreviewOptions) {
+        val now = state.value
+        check((now is AdhanPlayback.Playing && now.isPreview) || now is AdhanPlayback.Paused) {
+            "Only a playing or paused preview accepts listening controls, got $now"
+        }
+        options.checkedFor(checkNotNull(progress.value) { "Preview has no duration" }.lengthMs)
+        send("options") {
+            putExtra("rate", options.rate.name)
+            options.loop?.let { putExtra("from", it.startMs); putExtra("until", it.endMs) }
+        }
+    }
+
     override fun preview(voiceId: String) {
         val notice = CallNotice("preview", System.currentTimeMillis() / 1000, "Adhan preview", "Tap Stop to end the preview", false, voiceId, AdhanVolume.Media)
         AdhanPlaybackService.begin(context, notice, preview = true)
+    }
+
+    override fun replay(finished: AdhanPlayback.Finished) {
+        // Never enqueue a second alarm or replace a new call with a stale tap.
+        if (state.value !== finished) return
+        AdhanPlaybackService.begin(context, finished.notice.copy(utcSeconds = System.currentTimeMillis() / 1000))
     }
 
     override fun pause() {

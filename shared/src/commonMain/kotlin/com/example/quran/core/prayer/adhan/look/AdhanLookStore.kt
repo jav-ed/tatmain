@@ -17,6 +17,13 @@ import kotlinx.coroutines.flow.first
  */
 class AdhanLookStore(private val dataStore: DataStore<Preferences>) {
 
+    // Both players and the editor share one selection. Keep the custom scene intact when trying a preset.
+    internal suspend fun playerBackground(): String? = dataStore.data.first()[PLAYER]
+
+    internal suspend fun savePlayerBackground(id: String) {
+        dataStore.edit { it[PLAYER] = id }
+    }
+
     suspend fun load(): AdhanLook {
         val saved = dataStore.data.first()
         val words = WORDS_BLOCK.count { it in saved }
@@ -28,13 +35,14 @@ class AdhanLookStore(private val dataStore: DataStore<Preferences>) {
         val picture = if (scene == 0) null else AdhanPicture(
             ScenePicture.fromSavedName(saved[PICTURE]!!), SceneLight.valueOf(saved[LIGHT]!!), BodyPlace.valueOf(saved[PLACE]!!), SceneMovement.valueOf(saved[MOVEMENT]!!), saved[MOVING]!!,
         )
-        return AdhanLook(picture, effects, saved[MEANING]!!)
+        return AdhanLook(picture, effects, saved[MEANING]!!, saved[ANIMATE] ?: true)
     }
 
     suspend fun save(look: AdhanLook) {
         dataStore.edit { saved ->
             saved[EFFECTS] = look.effects.sortedBy { it.ordinal }.joinToString(SEPARATOR) { it.name }
             saved[MEANING] = look.showMeaning
+            saved[ANIMATE] = look.animatePresets
             val picture = look.picture
             if (picture == null) {
                 SCENE_BLOCK.forEach { saved.remove(it) }
@@ -50,6 +58,8 @@ class AdhanLookStore(private val dataStore: DataStore<Preferences>) {
 
     private companion object {
         const val SEPARATOR = ","
+        val ANIMATE = booleanPreferencesKey("adhan_animate_presets")
+        val PLAYER = stringPreferencesKey("adhan_player_background")
         val EFFECTS = stringPreferencesKey("adhan_effects")
         val MEANING = booleanPreferencesKey("adhan_meaning")
         val PICTURE = stringPreferencesKey("adhan_picture")

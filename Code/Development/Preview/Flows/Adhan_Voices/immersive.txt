@@ -1,0 +1,81 @@
+# Silent audio, a local copy of the CDN files and the review-only timing source.
+size: 390x844
+density: 1
+route: adhan:look
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: hand
+downloads: instant
+downloaded: adhan:aladhan-a1
+sleep: 1200
+wait: 500
+wait: 600
+shot: presets.png
+tap: Fjord
+wait: 550
+tap: Get it
+sleep: 1200
+wait: 500
+wait: 500
+tap: Use in player
+wait: 600
+shot: fjord.png
+tap: Sound
+wait: 600
+shot: sound.png
+tap: Preview adhan
+wait: 700
+adhanat: 61
+wait: 300
+see: 1:01
+shot: player.png
+tap: Player options
+wait: 500
+see: Phrases
+shot: options.png
+tap: Player options
+wait: 500
+tap: Back to voices
+wait: 500
+shot: compact.png
+tap: Close the adhan voices
+wait: 600
+callvoices: none
+tap: Scene
+wait: 550
+tap: Same as the home
+wait: 600
+tap: Motion
+wait: 500
+missing: Moving
+missing: Still
+shot: motion.png
+tap: None
+wait: 550
+tap: Clouds
+wait: 550
+tap: Light
+wait: 600
+shot: light.png
+tap: Presets
+wait: 550
+tap: Al-Aqsa at sunset
+wait: 600
+tap: Sound
+wait: 550
+tap: Preview adhan
+wait: 700
+adhancall: aladhan-a1 | MAGHRIB
+adhanat: 61
+wait: 700
+see: Show controls
+tap: Show controls
+wait: 400
+see: Stop and close
+missing: Use this voice
+shot: scheduled.png
+tap: Stop and close
+wait: 600
+missing: Stop and close
+callvoices: none

@@ -79,6 +79,7 @@ fun AssetKind.countWords(count: Int): String {
         AssetKind.Font -> "font" to "fonts"
         AssetKind.Adhan -> "voice" to "voices"
         AssetKind.Picture -> "photograph" to "photographs"
+        AssetKind.Background -> "background" to "backgrounds"
         AssetKind.Drawing -> "drawing" to "drawings"
         AssetKind.Recitation -> error("Recitations are picked on the page of their reciter, not in a list of a kind")
         AssetKind.QuranText -> "text" to "texts"

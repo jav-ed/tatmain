@@ -108,6 +108,11 @@ fun DownloadsScreen(
                     )
                 }
             }
+            center.timings?.let { updates ->
+                SectionLabel("Updates")
+                TimingNotice(updates)
+                AdhanTimings(updates)
+            }
             val cache = room?.listeningCache
             val clear = support?.clearListeningCache
             if (cache != null && clear != null) {
@@ -144,6 +149,7 @@ internal fun AssetKind.icon(): ImageVector = when (this) {
     AssetKind.Font -> LucideIcons.Type
     AssetKind.Adhan -> LucideIcons.BellRing
     AssetKind.Picture -> LucideIcons.Image
+    AssetKind.Background -> LucideIcons.Image
     AssetKind.Drawing -> LucideIcons.Palette
     AssetKind.QuranText -> error("The Arabic (Quran) has no row in the Downloads hub, so it has no icon; the Quran mark (QuranMark) is its sign where it gets one.")
 }

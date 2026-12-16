@@ -7,7 +7,7 @@ downloads: instant
 downloaded: adhan:aladhan-a1,adhan:malmo-2012
 tap: Adhan voices
 tap: Play Ahmad al-Nafees
-tap: Choose prayers
+tap: Use this voice
 tap: All except Fajr
 shot: four.png
 tap: Use for 4

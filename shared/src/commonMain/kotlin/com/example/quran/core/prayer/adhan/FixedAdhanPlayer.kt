@@ -10,9 +10,25 @@ class FixedAdhanPlayer(private val lengthOf: (String) -> Int) : AdhanPlayer {
     override val state = MutableStateFlow<AdhanPlayback>(AdhanPlayback.Idle)
     override val progress = MutableStateFlow<AdhanProgress?>(null)
 
+    override val options = MutableStateFlow(PreviewOptions())
+
+    override fun configurePreview(options: PreviewOptions) {
+        check(state.value.isPreview) { "Preview options require a preview, got ${state.value}" }
+        this.options.value = options.checkedFor(checkNotNull(progress.value).lengthMs)
+    }
+
     override fun preview(voiceId: String) {
+        options.value = PreviewOptions()
         state.value = AdhanPlayback.Playing(voiceId)
         progress.value = AdhanProgress(0, lengthOf(voiceId))
+    }
+
+    override fun replay(finished: AdhanPlayback.Finished) {
+        if (state.value !== finished) return
+        val notice = finished.notice
+        val id = checkNotNull(notice.voiceId)
+        state.value = AdhanPlayback.Playing(id, notice.prayer, notice.isTest)
+        progress.value = AdhanProgress(0, lengthOf(id))
     }
 
     override fun pause() {
@@ -35,6 +51,7 @@ class FixedAdhanPlayer(private val lengthOf: (String) -> Int) : AdhanPlayer {
     override fun stop() {
         state.value = AdhanPlayback.Idle
         progress.value = null
+        options.value = PreviewOptions()
     }
 
     override fun stopPreview() { if (state.value.isPreview) stop() }

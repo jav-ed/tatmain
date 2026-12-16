@@ -14,8 +14,9 @@ import com.example.quran.core.scene.drawing.OurDrawing
  */
 data class AdhanLook(
     val picture: AdhanPicture? = null,
-    val effects: Set<AdhanEffect> = setOf(AdhanEffect.LightFromTheCall, AdhanEffect.LightsAnswer),
-    val showMeaning: Boolean = false,
+    val effects: Set<AdhanEffect> = setOf(AdhanEffect.LightsAnswer),
+    val showMeaning: Boolean = true,
+    val animatePresets: Boolean = true,
 ) {
     /**
      * The home's choices with the adhan's own scene in them, for the drawing and for the cards of the scenes, which read the home's choices. A drawn place we serve stands in the scene only

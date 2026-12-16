@@ -40,23 +40,9 @@ internal fun fitWords(voice: AdhanVoice, context: Prayer?): String {
     return if (context != null && context !in fits) "For $names, not ${PrayerNames.title(context)}" else "For $names"
 }
 
-/** What the pill of the player says about the voice in hand and the prayer in front of the reader. */
-internal sealed interface BarUse {
-    /** The prayer already has this voice. */
-    data class InUse(val prayer: Prayer) : BarUse
-
-    /** One press uses it for the prayer in front of the reader. */
-    data class Offer(val prayer: Prayer) : BarUse
-
-    /** There is no prayer in front of the reader, or the voice is not for it: the press asks which prayers. */
-    data object Ask : BarUse
-}
-
-internal fun barUse(voice: AdhanVoice, context: Prayer?, settings: CallSettings): BarUse = when {
-    context == null || !voice.canChooseFor(context) -> BarUse.Ask
-    context in settings.usingVoice(voice) -> BarUse.InUse(context)
-    else -> BarUse.Offer(context)
-}
+/** Existing assignments stay checked. Only an unassigned prayer can be added in the picker. */
+internal fun CallSettings.availablePrayers(voice: AdhanVoice): List<Prayer> =
+    voice.fits() - usingVoice(voice).toSet()
 
 /** Opening the library never opts anyone into multiple calls. Only preselect an explicit prayer. */
 internal fun startingTicks(voice: AdhanVoice, context: Prayer?): Set<Prayer> = when {

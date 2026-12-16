@@ -37,7 +37,12 @@ class CallNotifications(context: Context) {
 
     fun adhanAllowed(): Boolean = allowed() && manager.getNotificationChannelCompat(ADHAN_CHANNEL)?.importance != NotificationManagerCompat.IMPORTANCE_NONE
 
-    // Called by the receiver and by "Show a notice now". When the reader has switched notices off since, the phone drops the notice, and the page says so the next time it is opened.
+    internal fun permissions(alarms: CallAlarms) = com.example.quran.core.prayer.call.CallPermissions(
+        noticesAllowed = allowed(), exactAlarmsAllowed = alarms.canSetExact(), adhanAllowed = adhanAllowed(),
+        blockedCategory = blockedCategory()?.name?.toString(),
+    )
+
+    // Called by the receiver and by "Test now". When the reader has switched notices off since, the phone drops the notice, and the page says so the next time it is opened.
     @android.annotation.SuppressLint("MissingPermission")
     fun show(notice: CallNotice) {
         val channel = if (notice.reminder) REMINDER_CHANNEL else CALL_CHANNEL

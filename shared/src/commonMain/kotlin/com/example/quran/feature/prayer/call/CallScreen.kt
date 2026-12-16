@@ -6,16 +6,20 @@ import com.example.quran.core.download.model.PackState
 import com.example.quran.core.design.scene.window.SceneView
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.example.quran.feature.prayer.call.setup.PrayerTestSheet
+import com.example.quran.feature.prayer.call.setup.TEST_TITLE
+import com.example.quran.core.prayer.call.PrayerTest
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.produceState
-import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
@@ -36,6 +40,9 @@ import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.rememberNowSeconds
 import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.PrayerNames
+import com.example.quran.feature.prayer.call.setup.CallSetupCard
+import com.example.quran.feature.prayer.call.setup.SetupAction
+import com.example.quran.feature.prayer.call.setup.nextSetup
 import com.example.quran.feature.prayer.call.voices.CallStatusLine
 import com.example.quran.feature.prayer.call.voices.SoundSheetLayers
 import com.example.quran.feature.prayer.call.voices.rememberSoundSheets
@@ -44,12 +51,14 @@ import kotlinx.coroutines.launch
 /**
  * The call to prayer (Z12/Z13): which prayers get a quiet notice or an installed voice, and how long before a prayer a quiet reminder comes. Under the choices the page says,
  * in words, what the phone still has to allow (notices, alarms at an exact minute), because a call that cannot come at the minute is never replaced by a late one, and
- * what the next call is. "Show a notice now" lets the reader see one and know the phone lets it through.
+ * what the next call is. A one-time test is available even before the first prayer is enabled.
  */
 @Composable
 fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOpenPlace: () -> Unit, onOpenAdhanLook: () -> Unit, onBack: () -> Unit) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
+    // Prepare the selected scene during setup. The alarm and its screen only read local files.
+    call.downloads?.let { com.example.quran.feature.prayer.adhan.player.RequestPresets(it) }
     val scheduler = call.scheduler
     val permissions by scheduler.permissions.collectAsState()
     val installed = call.downloads?.states?.collectAsState()?.value
@@ -64,24 +73,31 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOp
     val voices by produceState<List<com.example.quran.core.prayer.adhan.AdhanVoice>?>(null) { value = com.example.quran.core.prayer.adhan.AdhanVoices.load() }
 
     val setup = call.settings.nextSetup(prayer.settings.place != null, permissions, answer)
+    var testing by rememberSaveable { mutableStateOf(false) }
+    val test by scheduler.test.state.collectAsState()
+    fun resolve(action: SetupAction) {
+        when (action) {
+            SetupAction.Place -> onOpenPlace()
+            SetupAction.Ask -> scope.launch { answer = scheduler.askNotices() }
+            SetupAction.Notifications, SetupAction.Playback -> scheduler.openNoticeSettings()
+            SetupAction.Alarms -> scheduler.openExactAlarmSettings()
+        }
+    }
+
     Box {
     // When the first choice is far down the page, bring its next step into view.
-    PageScaffold(title = CallPageWords.TITLE, onBack = onBack, panelKey = setup?.action) {
+    PageScaffold(title = CallPageWords.TITLE, onBack = onBack, panelKey = setup?.action,
+        modifier = if (testing) Modifier.clearAndSetSemantics {} else Modifier) {
         if (setup != null) {
-            CallSetupCard(setup) {
-                when (setup.action) {
-                    SetupAction.Place -> onOpenPlace()
-                    SetupAction.Ask -> scope.launch { answer = scheduler.askNotices() }
-                    SetupAction.Notifications, SetupAction.Playback -> scheduler.openNoticeSettings()
-                    SetupAction.Alarms -> scheduler.openExactAlarmSettings()
-                }
-            }
+            CallSetupCard(setup) { resolve(setup.action) }
         } else {
             QuranText(CallPageWords.INTRO, typography.caption, color = colors.textSecondary)
         }
 
         val hasVoices = call.audio != null && call.downloads != null
         if (hasVoices) DefaultVoiceRow(call, sheets::chooseDefault)
+        MenuRow(TEST_TITLE, if (test is PrayerTest.Pending) "Test scheduled · View or cancel" else "Check permissions and try a notification",
+            { scheduler.refresh(); testing = true }, icon = LucideIcons.BellRing)
         PageSection("Prayers") {
             CallSettings.CALLED.forEach { called ->
                 val today = (outlook as? PrayerOutlook.Ready)?.let { TimeText.clockText(it.timeOf(called).secondOfDay, use24) }
@@ -149,16 +165,11 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOp
             }
         }
 
-        if (permissions.noticesAllowed) {
-            HairlineDivider()
-            plan.let { (it as? CallOutlook.Planned)?.calls?.firstOrNull() }?.let { next ->
-                TextButton("Show a notice now", { scheduler.showNow(CallWords.notice(next, prayer.settings.clock).copy(id = SAMPLE_ID, voiceId = null)) }, atStart = true)
-            }
-        }
     }
+    PrayerTestSheet(testing, call, voices, answer, ::resolve, onClose = { testing = false }, onVoices = {
+        testing = false
+        sheets.show(null)
+    })
     if (call.audio != null && call.downloads != null) SoundSheetLayers(call, sheets, window)
     }
 }
-
-// A notice that was asked for by hand has an id of its own, so it never replaces a call that is set.
-private const val SAMPLE_ID = "sample"

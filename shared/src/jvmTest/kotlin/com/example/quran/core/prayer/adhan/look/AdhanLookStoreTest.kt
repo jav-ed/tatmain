@@ -57,6 +57,17 @@ class AdhanLookStoreTest {
     }
 
     @Test
+    fun changingPresetPreservesCustomSceneAndMotionPreference() = runBlocking {
+        val data = newDataStore()
+        val store = AdhanLookStore(data)
+        store.save(own.copy(animatePresets = false))
+        store.savePlayerBackground("background:fjord")
+        assertEquals(own.copy(animatePresets = false), AdhanLookStore(data).load())
+        store.save(own.copy(showMeaning = false))
+        assertEquals("background:fjord", AdhanLookStore(data).playerBackground())
+    }
+
+    @Test
     fun halfASavedSceneStopsTheLoad() = runBlocking {
         val dataStore = newDataStore()
         SettingsStore(dataStore).adhanLook.save(AdhanLook())

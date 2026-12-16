@@ -1,0 +1,34 @@
+# The two Fajr occurrences are distinct. Later speech is outside the highlight and repeat range.
+size: 390x844
+density: 1
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T18:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:malmo-2012
+tap: Sound for Fajr
+tap: Play Malmö Fajr
+wait: 600
+adhanat: 186
+wait: 600
+see: 3:06
+tap: Player options
+wait: 500
+see: Phrases
+tap: Player options
+wait: 500
+shot: first.png
+tap: Next phrase
+wait: 600
+see: 3:14
+shot: second.png
+adhanat: 238
+wait: 600
+see: End of adhan
+shot: end.png
+tap: Previous phrase
+wait: 600
+missing: End of adhan
+callvoices: none

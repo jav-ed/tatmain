@@ -3,6 +3,7 @@ package com.example.quran.feature.prayer.call.voices
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
+import com.example.quran.core.design.scene.SkyNow
 import com.example.quran.core.design.scene.window.SceneView
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
@@ -76,6 +77,17 @@ class SoundSheets internal constructor(private val state: MutableState<SheetStat
     /** Opens the voices with [prayer] in front of the reader, or without one. A voice is in hand only once the reader presses one. */
     fun show(prayer: Prayer?) { state.value = SheetState(open = true, prayer = prayer) }
 
+    /** Enter the same listening session straight from Sound. A missing file still needs explicit confirmation. */
+    internal fun listen(voice: AdhanVoice, call: CallControl) {
+        val audio = checkNotNull(call.audio)
+        val center = checkNotNull(call.downloads)
+        if (audio.state.value.isCall || voice.pack.id in center.removalState.value?.ids.orEmpty()) return
+        if (center.stateOf(voice.pack.id) == com.example.quran.core.download.model.PackState.Ready) {
+            state.value = SheetState(open = true, heard = voice.id, expanded = true)
+            audio.preview(voice.id)
+        } else state.value = SheetState(pack = voice.pack.id, expanded = true)
+    }
+
     fun chooseDefault() { state.value = SheetState(open = true, selectingDefault = true) }
 
     internal fun close() { state.value = state.value.copy(open = false, heard = null, choosing = false) }
@@ -83,7 +95,11 @@ class SoundSheets internal constructor(private val state: MutableState<SheetStat
     internal fun choose() { state.value = state.value.copy(choosing = true) }
     internal fun unchoose() { state.value = state.value.copy(choosing = false) }
     internal fun openPack(id: String) { state.value = state.value.copy(open = false, pack = id) }
-    internal fun closePack() { state.value = state.value.copy(pack = null, open = true) }
+    internal fun closePack() {
+        // Only Sound can open a download straight into full screen. Cancelling returns to Sound.
+        val now = state.value
+        state.value = if (now.expanded && now.heard == null) SheetState() else now.copy(pack = null, open = true)
+    }
     internal fun askAll() { state.value = state.value.copy(open = false, asking = true) }
     internal fun stopAsking() { state.value = state.value.copy(asking = false, open = true) }
 
@@ -111,7 +127,7 @@ fun rememberSoundSheets(): SoundSheets {
 
 /** Draws the sheets over the page that holds [sheets], for a call control that has the downloads and the phone's player (the voices need both). */
 @Composable
-fun BoxScope.SoundSheetLayers(call: CallControl, sheets: SoundSheets, window: SceneView) {
+fun BoxScope.SoundSheetLayers(call: CallControl, sheets: SoundSheets, window: SceneView, previewSky: SkyNow = window.sky) {
     val center = checkNotNull(call.downloads) { "The sound sheets need the download centre" }
     val voices by produceState<List<AdhanVoice>?>(null) { value = AdhanVoices.load() }
     val states by center.states.collectAsState()
@@ -121,8 +137,13 @@ fun BoxScope.SoundSheetLayers(call: CallControl, sheets: SoundSheets, window: Sc
     val browsing = sheets.open || sheets.asking || sheets.pack != null
     LaunchedEffect(browsing) { if (!browsing) sheets.scroll.scrollTo(0) }
     val visible = voices?.let { sheets.library.visibleVoices(it, call.settings, states, removing?.ids.orEmpty()) }
-    SheetHost(sheets.open, onDismiss = sheets::close) { VoicesSheet(call, sheets, voices, visible, window) }
     val player = checkNotNull(call.audio) { "The sound sheets need this platform's audio player" }
+    val playback by player.state.collectAsState()
+    val listening = sheets.library.expanded && !sheets.choosing && !playback.isCall && sheets.heard != null && voices != null
+    // Keep one host alive across both sizes. Removing the host would stop the preview.
+    SheetHost(sheets.open, onDismiss = { if (listening) sheets.expand(false) else sheets.close() }, showGrip = !listening) {
+        VoicesSheet(call, sheets, voices, visible, window, listening, previewSky)
+    }
     // A voice that has just come is heard next: back in the list with it in hand and playing, where the bar under it offers its prayers. A call that sounds at its time is not interrupted.
     PackSheetLayer(
         center, sheets.pack, onClose = sheets::closePack,

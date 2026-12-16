@@ -165,17 +165,22 @@ class AppViewModel(
     private suspend fun openDownloadCenter(readingPack: DownloadPack): DownloadCenter? {
         val support = downloadSupport ?: return null
         val store = downloadStore ?: return null
+        store.removeWithdrawnAdhan()
         val builtIn = repository.bundledTranslations().map { TranslationPacks.ID_PREFIX + it.id }.toSet()
         val policy = DownloadPolicy(settingsStore.downloads, support.network, viewModelScope).also { it.load() }
         support.qudTimes?.configure(policy)
-        val installer = PackInstaller(PolicyFileFetcher(support.fetcher, policy), store, freeBytes = support.freeBytes, alongside = { pack, onRetry -> support.qudTimes?.prepareFor(pack, onRetry) })
-        val center = DownloadCenter(repository.downloadCatalog() + fonts.catalog.map { it.pack } + OurDrawing.entries.map { it.pack } + readingPack, installer, store,
-            viewModelScope, builtIn, policy, catalogueComplete = false)
+        val transport = PolicyFileFetcher(support.fetcher, policy)
+        val backgrounds = com.example.quran.core.prayer.adhan.background.PlayerBackgrounds(
+            store, transport, settingsStore.adhanLook, viewModelScope)
+        val installer = PackInstaller(transport, store, freeBytes = support.freeBytes, alongside = { pack, onRetry -> support.qudTimes?.prepareFor(pack, onRetry) })
+        val center = DownloadCenter(repository.downloadCatalog() + fonts.catalog.map { it.pack } + OurDrawing.entries.map { it.pack } + backgrounds.restore() + readingPack, installer, store,
+            viewModelScope, builtIn, policy, catalogueComplete = false, backgrounds = backgrounds, timingSource = support.timingSource?.invoke())
+        center.timings?.start(center, transport, viewModelScope)
         // The app reads this text: a removal of all downloads leaves it, and the page says why.
         center.protect(mapOf(readingPack.id to "The app reads this text"), owner = "reading")
         downloadCenter = center
         // The faces of the reciters arrive by themselves, once (owner, 2026-12-02); the reader sees them in Downloads.
-        ReciterFacesUpdate(ReciterFaceFiles(store), PolicyFileFetcher(support.fetcher, policy), center, viewModelScope) { _facesRevision.value += 1 }.start()
+        ReciterFacesUpdate(ReciterFaceFiles(store), transport, center, viewModelScope) { _facesRevision.value += 1 }.start()
         return center
     }
 

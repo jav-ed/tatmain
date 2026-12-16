@@ -16,7 +16,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
-import com.example.quran.core.design.marks.DROP_DOT_FRACTION
+import com.example.quran.core.design.marks.DROP_ANCHOR_FRACTION
 import com.example.quran.core.design.marks.TatmainDrop
 
 private const val WIDTH = 400f
@@ -67,7 +67,7 @@ internal fun SignatureArtwork(
             scaleX = if (scene == WelcomeScene.Dawn) 1f else .82f + .18f * reveal
             scaleY = scaleX
             translationY =
-                (dot - HEIGHT / 2 - mark * scaleY * (DROP_DOT_FRACTION - .5f)) * size.width / mark
+                (dot - HEIGHT / 2 - mark * scaleY * (DROP_ANCHOR_FRACTION - .5f)) * size.width / mark
         })
     }
 }

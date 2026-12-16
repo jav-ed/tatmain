@@ -30,7 +30,7 @@ import okio.Path.Companion.toOkioPath
 import java.io.File
 import java.nio.file.Files
 
-/** The font catalogue the build checks (Quran_Assets, `Code/Fonts/catalog.txt`); the offscreen Gradle task passes its path. */
+/** The font catalogue the build checks (Quran_Resources, `Code/Fonts/catalog.txt`); the offscreen Gradle task passes its path. */
 private fun fontCatalogText(): String =
     File(System.getProperty("quran.font.catalog") ?: error("The offscreen task needs the quran.font.catalog property")).readText()
 
@@ -49,7 +49,7 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
         require(holders.size == 1) { "This offscreen fixture needs $relative in exactly one of $assets and $providerCopies, found in ${holders.size}." }
         return holders.single()
     }
-    /** The held file of the Quran text that an address of the reading list names (Quran_Assets, `Code/download_catalog_reading.txt`). */
+    /** The held file of the Quran text that an address of the reading list names (Quran_Resources, `Code/download_catalog_reading.txt`). */
     private fun readingFile(url: String): File {
         val line = File(assets, "Code/download_catalog_reading.txt").readLines().filter { it.isNotEmpty() }.map { it.split('|') }.single { it[3] == url }
         return translationFile("Text/Tanzil/${line[1]}")
@@ -94,9 +94,11 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
                 val catalog = File(System.getProperty("quran.catalog")).parentFile.resolve("Adhan/catalog.txt").readLines().map { it.split('|') }
                 File(assets, catalog.single { request.url.endsWith("/${it[7]}") || request.url == it[6] }[3]).readBytes()
             }
-            // The reciter faces and their list, which the app asks for at every start, from the tree Quran_Assets makes for our server (Code/Reciters/Pictures/Faces/faces.py).
+            // The reciter faces and their list, which the app asks for at every start, from the tree Quran_Resources makes for our server (Code/Reciters/Pictures/Faces/faces.py).
+            request.url.startsWith("${ReciterFaces.ORIGIN}/adhan/backgrounds/") ->
+                File(assets, "Images/Adhan/Hosted" + URI(request.url).path).readBytes()
             request.url.startsWith("${ReciterFaces.ORIGIN}/reciters/faces/") -> File(assets, "Images/Reciters/Faces/Hosted" + URI(request.url).path).readBytes()
-            // Our drawings, from the tree Quran_Assets makes for our server (Code/Drawings/<name>.py).
+            // Our drawings, from the tree Quran_Resources makes for our server (Code/Drawings/<name>.py).
             parent.startsWith("drawing_") -> File(assets, "Images/Drawings/Hosted" + URI(request.url).path).readBytes()
             parent.startsWith("recitation_") || parent.startsWith("juz_") -> audio.bytes(request)
             parent.startsWith("reading_") -> readingFile(request.url).readBytes()
@@ -154,6 +156,7 @@ fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.
     var cacheBytes = 96_000_000L
     return DownloadSupport(
         root.absolutePath, ScriptedFetcher(assets, providerCopies, mode, audio), freeBytes = { 18_300_000_000L }, network = network,
+        timingSource = { com.example.quran.core.prayer.adhan.words.ReviewTimings(assets) },
         listeningCacheBytes = { cacheBytes }, clearListeningCache = { cacheBytes = 0L },
         testAccess = testAccess?.let { TestAccess(MemoryVault(if (it == "saved") "offscreen-only" else null)) { "https://127.0.0.1:18470" } },
     )

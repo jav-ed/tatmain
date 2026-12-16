@@ -268,7 +268,10 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         // The Home entry also hosts pages that follow a swipe. Treat these like their standalone pages.
         val slide = homeSlides.slide.takeIf { backStack.lastOrNull() == HomePage }
         val onHome = backStack.lastOrNull() == HomePage && slide?.fullSize != true
-        val onCall = backStack.lastOrNull() is AdhanPage
+        val testingAdhan = platform.adhanPlayer?.let { audio ->
+            remember(audio) { audio.state.map { it.testing } }.collectAsState(audio.state.value.testing).value
+        } == true
+        val onCall = testingAdhan || backStack.lastOrNull() is AdhanPage
         val playerShown = !onCall && playerState !is PlayerState.Idle
         // Place search and prayer times work offline. A reading download error here looks like the place failed to save.
         // Leave the download running and show its status again when the reader leaves this flow.
@@ -286,7 +289,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f).then(if ((playerShown && !barPlace.floating) || loaderShown) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
-                    CompositionLocalProvider(LocalBarStandSink provides barPlace.sink, LocalBarLift provides barPlace.lift) { Screens(wiring, backStack, requests) }
+                    CompositionLocalProvider(LocalBarStandSink provides barPlace.sink, LocalBarLift provides barPlace.lift) { Screens(wiring, backStack, requests, testingAdhan) }
                 }
                 ReadingLoaderBar(viewModel.readingLoader, onOpenDownloads = { wiring.value.open(DownloadsPage) }, hidden = hideReadingBar, aboveSystemBar = !playerShown)
                 barPlace.Reserve()

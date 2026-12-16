@@ -36,6 +36,7 @@ class QuranApplication : Application() {
     val settingsStore: SettingsStore by lazy { createSettingsStore(File(filesDir, "reading.preferences_pb").absolutePath) }
 
     val calendarNotices by lazy { com.example.quran.calendar.notices.CalendarNoticeDelivery(this, settingsStore) }
+    internal val prayerTest by lazy { com.example.quran.call.AndroidPrayerTest(this) }
     val adhanPlayer by lazy { com.example.quran.adhan.AndroidAdhanPlayer(this) }
 
     override fun onCreate() {
@@ -70,6 +71,10 @@ class QuranApplication : Application() {
         val folder = checkNotNull(getExternalFilesDir(null)) { "The app's folder on shared storage is not available" }
         DownloadSupport(folder.absolutePath, downloadFetcher, freeBytes = { folder.usableSpace }, fontCacheRoot = cacheDir.absolutePath,
             network = downloadNetwork.state, recitationStreaming = recitationStreaming, qudTimes = qudTimes,
+            // Draft adhan timings are for review only. Never enable other draft content through this switch.
+            timingSource = if (BuildConfig.TEST_ACCESS) ({
+                com.example.quran.core.prayer.adhan.timing.AdhanTimingUpdates(noBackupFilesDir.absolutePath)
+            }) else null,
             onCatalogueTiming = com.example.quran.download.catalogueDiagnostics(),
             listeningCacheBytes = { com.example.quran.audio.streaming.listeningCacheBytes(this) },
             clearListeningCache = { recitationStreaming.clearListeningCache() }, testAccess = testAccess)

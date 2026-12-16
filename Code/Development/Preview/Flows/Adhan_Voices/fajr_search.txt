@@ -14,7 +14,7 @@ see: Play Ahmad al-Nafees
 shot: search.png
 tap: Play Ahmad al-Nafees
 see: Standard adhan · No extra Fajr phrase
-see: Choose prayers
+see: Use this voice
 missing: Use for Fajr
 callvoices: none
 shot: preview.png

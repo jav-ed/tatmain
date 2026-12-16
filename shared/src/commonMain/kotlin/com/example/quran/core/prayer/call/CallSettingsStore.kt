@@ -40,11 +40,13 @@ class CallSettingsStore(private val dataStore: DataStore<Preferences>) {
         }
         check(validDefaults && VOICES in saved && VOLUME in saved) { "Incomplete/unsupported adhan settings schema: version=$version" }
         val voices = saved[VOICES]!!.split(',').also { check(it.size == CallSettings.CALLED.size) { "Saved adhan voices must have one slot per prayer" } }
+        // A retired default resets only the suggestion for future choices. Existing calls migrate separately.
+        val defaultId = if (version == 2) AdhanVoices.DEFAULT_ID else saved[DEFAULT]!!
         val original = CallSettings(CallSettings.CALLED.zip(kinds).toMap(), saved[REMINDER]!!,
             CallSettings.CALLED.zip(voices).filter { it.second.isNotEmpty() }.toMap(), com.example.quran.core.prayer.adhan.AdhanVolume.valueOf(saved[VOLUME]!!),
             saved[FAVOURITES].orEmpty() - AdhanVoices.retired,
             saved[RETIRED].orEmpty().mapTo(mutableSetOf(), Prayer::valueOf),
-            defaultVoiceId = if (version == 2) AdhanVoices.DEFAULT_ID else saved[DEFAULT]!!,
+            defaultVoiceId = if (defaultId in AdhanVoices.retired) AdhanVoices.DEFAULT_ID else defaultId,
             quietWhenOff = if (version == 2) emptySet() else saved[QUIET]!!.mapTo(mutableSetOf(), Prayer::valueOf))
         // Preserve the request for a notice. Never play a replacement or turn a disabled prayer on.
         val removed = original.voiceIds.filterValues { it in AdhanVoices.retired }.keys

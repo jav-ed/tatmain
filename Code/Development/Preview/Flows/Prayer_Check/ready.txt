@@ -1,0 +1,43 @@
+# The fixed scheduler never delivers a real alarm. A second press after cancellation is silent again.
+size: 390x844
+density: 1
+route: prayer:call
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: hand
+downloads: instant
+downloaded: adhan:aladhan-a1
+wait: 350
+shot: entry.png
+tap: Test prayer notifications
+wait: 650
+see: Test in 15 seconds
+see: Test now
+shot: test.png
+tap: Include adhan sound
+wait: 450
+see: Adhan playback
+see: Play now
+shot: sound.png
+tap: Test in 15 seconds
+wait: 350
+see: Cancel
+see: Play now
+shot: timer.png
+tap: Cancel
+wait: 500
+see: Test now
+tap: Test in 15 seconds
+wait: 400
+see: Silent notification
+tap: Close
+wait: 700
+tap: Test prayer notifications
+wait: 600
+see: Cancel
+tap: Test now
+wait: 350
+see: Notification sent. Check your notification panel.
+missing: Cancel
+callvoices: none

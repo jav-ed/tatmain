@@ -18,6 +18,8 @@ enum class AssetKind(val label: String, val plural: String, val useWords: String
 
     Picture("Photograph", "Photographs", useWords = "View photographs"),
 
+    Background("Background", "Adhan backgrounds", useWords = "Use in player"),
+
     /** Drawings of ours that a screen stands on: the town of the adhan screen (core/home/drawing). They are used on the adhan's page, where the reader chooses them. */
     Drawing("Drawing", "Drawings", useWords = "Choose it for the adhan"),
 
@@ -28,7 +30,7 @@ enum class AssetKind(val label: String, val plural: String, val useWords: String
 /**
  * One file of a pack: where it comes from, where it lands, and the bytes it must have. [path] is relative to the root of the app's files.
  * [bytes] always comes from the catalog; a file of another size is not installed. [sha256] is there for what we host or make, where we stand
- * behind the exact bytes (Quran_Assets, `Project_Manag/Docs/Decisions/hash_Policy.md`). It is null for what another provider serves and may change
+ * behind the exact bytes (Quran_Resources, `Project_Manag/Docs/Decisions/hash_Policy.md`). It is null for what another provider serves and may change
  * without telling us: such a file is held by its size, and its pack checks the content in its own way.
  * A provider that makes the file on request (Tanzil's Quran text) gives no length that stays the same: with [sizeIsHint] the [bytes] are only a guess
  * for the progress bar and the room check, and the pack's [DownloadPack.check] is the only judge of what arrives.

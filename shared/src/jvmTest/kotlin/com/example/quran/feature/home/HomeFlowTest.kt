@@ -108,6 +108,30 @@ class HomeFlowTest : FlowTest() {
         }
     }
 
+    @Test
+    fun preparingPagesLeavesHomeAndBackInChargeUntilOpening() = runApp(
+        storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday,
+    ) {
+        mainClock.advanceTimeBy(1800)
+        waitForIdle()
+        assertMissing("All surahs")
+        assertNotDescribed("Calendar settings")
+        onRoot().performTouchInput { swipeLeft() }
+        assertDescribed("Calendar settings")
+        systemBack()
+        waitForIdle()
+        assertNotDescribed("Calendar settings")
+        onRoot().performTouchInput { swipeRight() }
+        assertOnAllSurahs()
+        openSurahSearch()
+        systemBack()
+        waitForIdle()
+        assertOnAllSurahs()
+        systemBack()
+        waitForIdle()
+        assertMissing("All surahs")
+    }
+
     // The reverse swipe must leave Home ready for the next direction, including after scrolling the menu.
     @Test
     fun theOppositeSwipeTakesAPageBackHomeInAllFourDirections() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {

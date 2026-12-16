@@ -50,14 +50,16 @@ import com.example.quran.core.design.scene.time.SkyMoment
  * (the adhan's phrase).
  */
 @Composable
-internal fun SceneBackdrop(scene: Scene, sky: SkyMoment, moon: MoonShape, look: SceneLook, wordsBottom: Float, animate: Boolean = true, barLift: Dp = 0.dp, foot: Dp? = null, modifier: Modifier = Modifier, landDrop: Float = 0f, bodiesUnder: Float = wordsBottom, preservePhase: Boolean = false, camera: SceneCamera = SceneCamera.Fixed) {
+internal fun SceneBackdrop(scene: Scene, sky: SkyMoment, moon: MoonShape, look: SceneLook, wordsBottom: Float, animate: Boolean = true, barLift: Dp = 0.dp, foot: Dp? = null, modifier: Modifier = Modifier, landDrop: Float = 0f, bodiesUnder: Float = wordsBottom, preservePhase: Boolean = false, camera: SceneCamera = SceneCamera.Fixed, settleBreeze: Boolean = false) {
     val picture = scene.picture
-    val time = rememberFrameSeconds(animate && picture.followsLight && scene.movement != SceneMovement.None, preservePhase)
+    val time = rememberFrameSeconds(
+        animate && picture.followsLight && scene.movement != SceneMovement.None, preservePhase,
+        settleWhenIdle = settleBreeze && scene.movement == SceneMovement.Breeze,
+    )
     Box(modifier.fillMaxSize()) {
         // The bodies are placed in the drawing, which is lowered: the line they keep under is lowered with it.
         Box(Modifier.fillMaxSize().graphicsLayer {
-            // Keep the frame covered as the picture follows a vertical overview. Text and controls stay put.
-            panWithinFrame(vertical = camera.vertical())
+            panWithinFrame(horizontal = camera.horizontal(), vertical = camera.vertical())
             translationY += size.height * landDrop
         }) {
             when (picture) {
@@ -83,7 +85,8 @@ private fun SkyPicture(spec: SkyScene, scene: Scene, sky: SkyMoment, moon: MoonS
     val inFront = scene.place == BodyPlace.InFront
     val body = sky.lead(inFront)
     val style = if (scene.light == SceneLight.LightOnly) BodyStyle.LightOnly else BodyStyle.Glow
-    SkyLayer(sky, spec.horizon, time, wordsBottom, turning = scene.light == SceneLight.TurningSky)
+    SkyLayer(sky, spec.horizon, time, wordsBottom, turning = scene.light == SceneLight.TurningSky,
+        opaqueBelowHorizon = scene.picture == ScenePicture.Stillwater)
     if (!inFront) BodyLayer(body, sky.tone, moon, spec.path, style, inFront = false, bodiesUnder, time)
     // Rain and snow bring heavy clouds of their own, whatever else the reader chose.
     val clouds = scene.movement == SceneMovement.Clouds

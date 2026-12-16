@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.call
+package com.example.quran.feature.prayer.call.setup
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -25,6 +25,11 @@ internal fun CallSettings.nextSetup(
     !anyOn -> null
     !hasPlace -> CallSetup(SetupAction.Place, "Choose your place first",
         "Tatmain needs your location to work out prayer times.", "Choose your place")
+    else -> permissionSetup(permissions, answer, CallKind.Adhan in kinds.values)
+}
+
+// A test has no place or enabled-prayer requirement. Share every Android permission decision with setup.
+internal fun permissionSetup(permissions: CallPermissions, answer: NoticeAnswer?, sound: Boolean): CallSetup? = when {
     !permissions.noticesAllowed && permissions.blockedCategory != null ->
         CallSetup(SetupAction.Notifications, "Prayer calls are paused",
             "Turn on “${permissions.blockedCategory}” in your notification settings.", "Open notification settings")
@@ -38,7 +43,7 @@ internal fun CallSettings.nextSetup(
     }, "Allow notifications")
     !permissions.exactAlarmsAllowed -> CallSetup(SetupAction.Alarms, "Prayer calls are paused",
         "Turn on “Alarms & reminders” for Tatmain so calls arrive at the prayer time.", "Allow alarms")
-    !permissions.adhanAllowed && CallKind.Adhan in kinds.values -> CallSetup(SetupAction.Playback, "Adhan playback is paused",
+    !permissions.adhanAllowed && sound -> CallSetup(SetupAction.Playback, "Adhan playback is paused",
         "Turn on “Adhan playback” so you can stop the adhan from its notification.", "Open playback settings")
     else -> null
 }

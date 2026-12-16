@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.call
 
+import com.example.quran.core.dua.ours.Drafts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,7 +17,9 @@ import com.example.quran.core.time.ZonedClock
  * notices. There is none on a device that cannot (the desktop), and the prayer pages then offer no call.
  */
 class CallControl(val settings: CallSettings, val change: ((CallSettings) -> CallSettings) -> Unit, val scheduler: CallScheduler,
-    val downloads: com.example.quran.core.download.install.DownloadCenter? = null, val audio: com.example.quran.core.prayer.adhan.AdhanPlayer? = null)
+    val downloads: com.example.quran.core.download.install.DownloadCenter? = null, val audio: com.example.quran.core.prayer.adhan.AdhanPlayer? = null,
+    val drafts: Drafts = Drafts.Refused, val look: com.example.quran.core.prayer.adhan.look.AdhanLook = com.example.quran.core.prayer.adhan.look.AdhanLook(),
+    val home: com.example.quran.core.home.HomeSettings = com.example.quran.core.home.HomeSettings())
 
 /**
  * Keeps the notices that are set on the phone equal to the plan of the reader's choices: the next seven days, made again whenever the place, the method, an adjustment, the calls

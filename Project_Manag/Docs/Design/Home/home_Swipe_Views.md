@@ -26,7 +26,9 @@ A stationary hold opens the [background controls](background_Upgrades.md#where-a
 ## Owners in the code
 
 - `feature/home/HomeControl.kt` remembers the slide independently of setting changes. `core/design/components/overview/OverviewSlides.kt` stores its direction, destination and presentation. A partial drag is transient.
-- `HomeScreen` uses `SwipePage` for full destinations and `OverviewHost` for compact views. `OverviewFinger` handles unconsumed drags and `OverviewPull` receives movement from scrolling content. Motion follows the shared reduced-motion setting.
+- `HomeScreen` uses `SwipePages` for full destinations and `OverviewHost` for compact views. `OverviewFinger` handles unconsumed drags and `OverviewPull` receives movement from scrolling content. Motion follows the shared reduced-motion setting.
+- [PreparedPages](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/overview/PreparedPages.kt) prepares only assigned Calendar and All surahs pages after Home settles. Composition is spread over frames. Each page is measured at the current viewport size and stays unplaced with its semantics cleared until selected. A gesture that arrives early can still open the page directly. Closing releases the visited slot so the next visit starts fresh.
+- Preparation runs composition effects and uses memory. Keep the candidate list small. Avoid preparing pages that would start a network request, take focus, prompt for a permission or activate a sensor. Compare first use, repeated visits and the idle period after closing with [the device checks](../../Investigation/Performance/how_To_Measure.md#the-phone).
 - `entries/home/HomeEntry.kt` uses the same content functions as the standalone navigation entries. Keep changes there and in the destination screens. A second calendar, menu or list implementation would drift.
 - The Home entry holds the swipe while child routes use the app back stack. `ScreenWiring.showAllSurahs` returns to an existing list before adding a new one. `App.kt` accounts for the open page when placing the player, download and feedback controls.
 

@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -45,8 +45,9 @@ import com.example.quran.feature.calendar.MonthView
 fun CalendarScreen(control: CalendarControl, onOpenDays: () -> Unit, onOpenConvert: () -> Unit, onOpenSettings: () -> Unit, onBack: () -> Unit) {
     val now by rememberNowSeconds(control.clock)
     val today = remember(now) { control.todayAt(now) }
-    var selectedEpoch by rememberSaveable { mutableLongStateOf(today.epochDay) }
-    val selected = CalendarDay.fromEpochDay(selectedEpoch)
+    // A prepared page may first be opened after midnight. Follow today until the reader selects a day.
+    var selectedEpoch by rememberSaveable { mutableStateOf<Long?>(null) }
+    val selected = selectedEpoch?.let { CalendarDay.fromEpochDay(it) } ?: today
     val settings = control.settings
     val view = remember(selected, settings) { CalendarView.monthOf(selected, settings) }
     val coming = remember(today, settings) { CalendarView.comingFrom(today, settings) }
@@ -77,7 +78,7 @@ fun CalendarScreen(control: CalendarControl, onOpenDays: () -> Unit, onOpenConve
                     transitionSpec = { fadeIn(fadeInSpec) togetherWith fadeOut(fadeOutSpec) },
                     label = "month",
                 ) { month ->
-                    val shown = remember(month, settings) { CalendarView.show(month, settings) }
+                    val shown = if (month == view.grid.month) view else remember(month, settings) { CalendarView.show(month, settings) }
                     MonthGridView(shown.grid, shown.special, today, selected, settings.weekStart, select)
                 }
                 val cell = requireNotNull(view.grid.cellOf(selected)) { "The selected day $selected is not in the month it chose" }

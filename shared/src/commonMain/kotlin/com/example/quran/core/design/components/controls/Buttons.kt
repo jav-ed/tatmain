@@ -1,5 +1,6 @@
 package com.example.quran.core.design.components.controls
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,17 +29,21 @@ import com.example.quran.core.design.theme.QuranTheme
 
 /** One main action in the palette's foot colors. Several actions in a list use [quiet] hairlines. */
 @Composable
-fun PrimaryButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null, quiet: Boolean = false) {
+fun PrimaryButton(
+    label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+    icon: ImageVector? = null, quiet: Boolean = false,
+    containerColor: Color = QuranTheme.colors.foot, contentColor: Color = QuranTheme.colors.onFoot,
+) {
     val colors = QuranTheme.colors
     val ink = when {
         !enabled -> colors.disabled
         quiet -> colors.text
-        else -> colors.onFoot
+        else -> contentColor
     }
     val surface = if (quiet) {
         Modifier.drawBehind { drawLine(colors.divider, Offset.Zero, Offset(size.width, 0f), HAIRLINE.toPx()) }
     } else {
-        Modifier.clip(ControlStyle.standard).background(if (enabled) colors.foot else colors.highlight)
+        Modifier.clip(ControlStyle.standard).background(if (enabled) containerColor else colors.highlight)
     }
     Row(
         modifier = modifier.then(surface)

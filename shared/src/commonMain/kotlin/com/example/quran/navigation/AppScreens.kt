@@ -58,7 +58,7 @@ internal fun MutableList<NavKey>.showAllSurahs(onHomeSlide: Boolean = false) {
  * The others ask the back stack for a place through [requests] (the player going on to another surah, the player sheet asking for the reciters, a link from outside).
  */
 @Composable
-internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>, requests: NavigationRequests) {
+internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>, requests: NavigationRequests, testingAdhan: Boolean) {
     LaunchedEffect(requests) {
         requests.incoming.collect { request ->
             when (request) {
@@ -100,8 +100,12 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
     LaunchedEffect(current) { if (current != MainMenu) menuDot = null }
     val origin = menuDot.takeUnless { reducedMotion }
     NavDisplay(
-        backStack = backStack,
-        onBack = { backStack.removeLastOrNull() },
+        // The test follows playback, even when it starts in the background. Stop reveals the same page.
+        backStack = if (testingAdhan) backStack + AdhanTestPage else backStack,
+        onBack = {
+            if (testingAdhan) wiring.value.platform.adhanPlayer?.let { if (it.state.value.testing) it.stop() }
+            else backStack.removeLastOrNull()
+        },
         transitionSpec = { screenArrives(reducedMotion) },
         popTransitionSpec = { screenReturns(reducedMotion) },
         predictivePopTransitionSpec = { screenReturns(reducedMotion) },

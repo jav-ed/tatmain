@@ -1,0 +1,29 @@
+size: 390x844
+density: 1
+route: adhan:look
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: hand
+downloads: instant
+wait: 500
+tap: Sound
+wait: 700
+tap: Get voice to preview
+wait: 700
+shot: confirm.png
+tap: Close
+wait: 700
+see: Get voice to preview
+callvoices: none
+tap: Get voice to preview
+wait: 800
+tap: Get it
+sleep: 1800
+wait: 1400
+shot: fetched.png
+tap: Hear it
+wait: 900
+see: Pause Ahmad al-Nafees
+shot: playing.png
+callvoices: none

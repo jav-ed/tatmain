@@ -9,7 +9,9 @@ downloads: instant
 downloaded: adhan:atcovi
 tap: Sound for Maghrib
 tap: Play Atcovi
-tap: Use for Maghrib
+tap: Use this voice
+see: Use it for which prayers?
+tap: Use
 callchoices: MAGHRIB=Adhan
 callvoices: none
 see: Needs your phone's permission

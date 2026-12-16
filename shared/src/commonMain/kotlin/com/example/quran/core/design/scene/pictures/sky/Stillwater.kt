@@ -25,6 +25,8 @@ import com.example.quran.core.design.scene.stillwater.Light
 import com.example.quran.core.design.scene.time.Body
 import com.example.quran.core.design.scene.time.SkyTone
 
+private const val BASIN_TOP = .36f
+
 internal val STILLWATER_SCENE = SkyScene(
     horizon = HORIZON,
     path = BodyPath(base = .48f, apex = .351f, frontBase = .452f),
@@ -59,7 +61,8 @@ private fun StillwaterLand(tone: SkyTone, body: Body?, time: FloatState, swaying
         // The ambient picture keeps the detailed vector work out of the frame loop.
         // Each set of highlights travels at its own speed beneath the trees.
         val opacity = body?.opacity ?: 0f
-        var basin = cacheStrip(.25f) { landscape.basin(this, light, camera, x, opacity) }
+        // Home lowers the ridges around the horizon. Start just above the highest distant peak.
+        var basin = cacheStrip(BASIN_TOP) { landscape.basin(this, light, camera, x, opacity) }
         val marks = Highlights(
             cacheStrip(HORIZON) { landscape.glints(this, light, x, opacity * .70f, 0f) },
             cacheStrip(HORIZON) { landscape.glints(this, light, x, opacity * .46f, 2.3f) },
@@ -75,7 +78,7 @@ private fun StillwaterLand(tone: SkyTone, body: Body?, time: FloatState, swaying
                 camera = Parallax(pan, size.minDimension / 400f)
                 settled = 0
             } else if (cached != pan && ++settled == 3) {
-                basin = cacheStrip(.25f) { landscape.basin(this, light, camera, x, opacity) }
+                basin = cacheStrip(BASIN_TOP) { landscape.basin(this, light, camera, x, opacity) }
                 trees = cacheStrip(.30f) { landscape.foreground(this, light, camera, 0f, 0f) }
                 cached = pan
             }

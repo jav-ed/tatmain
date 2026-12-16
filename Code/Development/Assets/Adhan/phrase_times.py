@@ -114,7 +114,7 @@ def voices(with_islamweb):
     # The id is the voice's id in the app (the hosted catalog's and adhan_aladhan.txt's), so the times can be joined to it.
     for _, name, path, _ in found:
         if not path.exists():
-            raise SystemExit(f"{name}: {path} is missing; fetch it first (aladhan.py, islamweb.py, or the Quran_Assets fetcher).")
+            raise SystemExit(f"{name}: {path} is missing; fetch it first (aladhan.py, islamweb.py, or the Quran_Resources fetcher).")
     return found
 
 

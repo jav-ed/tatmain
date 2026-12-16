@@ -38,13 +38,13 @@ class VoiceChoicesTest {
         assertFalse(ahmad.supports(Prayer.FAJR))
         assertEquals(emptySet(), startingTicks(ahmad, null))
         assertTrue(fitWords(ahmad, Prayer.FAJR).contains(CallPageWords.FAJR_NOTE))
-        assertEquals(BarUse.Offer(Prayer.FAJR), barUse(ahmad, Prayer.FAJR, settings))
+        assertEquals(setOf(Prayer.FAJR), startingTicks(ahmad, Prayer.FAJR))
         for (sheet in listOf(SheetState(prayer = Prayer.FAJR), SheetState(filter = VoiceFilter.Fajr))) {
             assertEquals(listOf("malmo-2012", ahmad.id), sheet.visibleVoices(catalogue, settings, emptyMap(), emptySet()).map { it.id })
         }
         val chosen = settings.useVoice(ahmad, listOf(Prayer.FAJR))
         AdhanVoices.requireChoices(chosen, catalogue)
-        assertEquals(BarUse.InUse(Prayer.FAJR), barUse(ahmad, Prayer.FAJR, chosen))
+        assertFalse(Prayer.FAJR in chosen.availablePrayers(ahmad))
         assertFailsWith<IllegalStateException> { AdhanVoices.requireChoices(settings.withVoice(Prayer.FAJR, "aladhan-a2"), catalogue) }
         assertFailsWith<IllegalStateException> { AdhanVoices.defaultVoice("malmo-2012", catalogue) }
     }
@@ -59,7 +59,7 @@ class VoiceChoicesTest {
             val shown = sheet.visibleVoices(catalogue, settings, emptyMap(), emptySet())
             assertEquals(listOf("malmo-2012", ahmad.id), shown.map { it.id })
             assertEquals(CallPageWords.FAJR_NOTE, sheet.voiceHint(ahmad, settings))
-            assertEquals(BarUse.Ask, barUse(ahmad, sheet.prayer, settings))
+            assertEquals(emptySet(), startingTicks(ahmad, sheet.prayer))
         }
         assertEquals("Default", SheetState(query = "Ahmad").voiceHint(ahmad, settings))
     }
@@ -114,12 +114,13 @@ class VoiceChoicesTest {
     }
 
     @Test
-    fun theBarOffersOnePressOnlyForAPrayerInFrontOfTheReaderThatTheVoiceFits() {
-        val nothing = CallSettings()
-        assertEquals(BarUse.Offer(Prayer.MAGHRIB), barUse(day, Prayer.MAGHRIB, nothing))
-        assertEquals(BarUse.Ask, barUse(day, Prayer.FAJR, nothing))
-        assertEquals(BarUse.Ask, barUse(day, null, nothing))
-        assertEquals(BarUse.InUse(Prayer.MAGHRIB), barUse(day, Prayer.MAGHRIB, nothing.withVoice(Prayer.MAGHRIB, "day-voice")))
+    fun savingAVoiceKeepsEveryPrayerAvailableUntilConfirmed() {
+        val saved = CallSettings().toggleFavourite(day.id)
+        assertEquals(day.fits(), saved.availablePrayers(day))
+        val chosen = saved.useVoice(day, listOf(Prayer.ASR))
+        assertEquals(day.fits() - Prayer.ASR, chosen.availablePrayers(day))
+        assertEquals(listOf(Prayer.ASR), chosen.toggleFavourite(day.id).usingVoice(day))
+        assertTrue(chosen.useVoice(day, day.fits()).availablePrayers(day).isEmpty())
     }
 
     @Test

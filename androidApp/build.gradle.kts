@@ -54,7 +54,7 @@ android {
         // One place for the version: tatmain.version in gradle.properties (Project_Manag/Docs/Release/build_A_Release.md).
         versionName = appVersion
         versionCode = appVersionCode
-        // Whether this build has the "Test access" row for the password of the hosted files in the testing phase (Quran_Hosting: Decisions/object_Access.md). Only a release build
+        // Whether this build has the "Test access" row for the password of the hosted files in the testing phase (Quran_Resources: Decisions/object_Access.md). Only a release build
         // is without it: it is never given a TestAccess, so it has neither the row nor any code path that sends a password.
         buildConfigField("boolean", "TEST_ACCESS", "false")
         // Whether this build holds the duas file of the held assets (see localDuas below). Only the builds for our own phones do.
@@ -115,7 +115,7 @@ kotlin {
 
 // The duas file (Project_Manag/Docs/Dua/plan.md) is copied from the held assets into the debug and releaseCheck builds only. The list of duas is not cleared by its provider yet, so a
 // release build has neither the file nor the flag until Project_Manag/Live_Working/open_Issues.md ("Duas need the providers' yes") is closed. Make the file with
-// Quran_Assets, Code/Duas/fetch_quran_com.py and import_duas.py.
+// Quran_Resources, Code/Duas/fetch_quran_com.py and import_duas.py.
 abstract class CopyLocalDuas : DefaultTask() {
     // Optional on purpose: a missing file is reported by the action below with what to run, not with Gradle's general message.
     @get:InputFiles
@@ -128,13 +128,13 @@ abstract class CopyLocalDuas : DefaultTask() {
     @TaskAction
     fun copy() {
         val file = source.singleFile
-        check(file.isFile) { "The debug and releaseCheck builds carry the duas file, but $file is missing: run fetch_quran_com.py and import_duas.py in Code/Duas of Quran_Assets first" }
+        check(file.isFile) { "The debug and releaseCheck builds carry the duas file, but $file is missing: run fetch_quran_com.py and import_duas.py in Code/Duas of Quran_Resources first" }
         file.copyTo(outputDir.get().file("duas.json").asFile, overwrite = true)
     }
 }
 
 val duasFile = providers.gradleProperty("quran.assets.dir")
-    .orElse(rootDir.parentFile.resolve("02_Quran_Assets").path)
+    .orElse(rootDir.parentFile.resolve("02_Quran_Resources").path)
     .map { file("$it/Duas/duas.json") }
 val copyLocalDuas = tasks.register<CopyLocalDuas>("copyLocalDuas") {
     source.from(duasFile)

@@ -54,7 +54,7 @@ shrunk_apk = "androidApp/build/outputs/apk/releaseCheck/androidApp-releaseCheck.
 [hosting]
 trust_property = "quran.preview.fontTrustStore"
 # The folder (relative to this file) whose publication.py has verified_root(folder): offscreen.py --font-host refuses a publication folder that is not exactly what was reviewed.
-publication_code = "../03_Quran_Hosting/Code/Publication"
+publication_code = "../02_Quran_Resources/Code/Publication"
 
 [watch]
 # What live_phone.py watches: a change in these is built and installed again.

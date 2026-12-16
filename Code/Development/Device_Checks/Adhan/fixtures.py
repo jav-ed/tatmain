@@ -23,8 +23,8 @@ sys.path.extend([str(SKILL_CODE), str(SKILL_CODE / "Device")])
 from adb_tools import adb, remote_file_sha256, verify_installed_apk
 from machine import ADB, REPO, app
 
-# The adhan catalogue and the manifest tools are in the Quran_Assets repo beside this one.
-sys.path.insert(0, str(REPO.parent / "02_Quran_Assets/Code"))
+# The adhan catalogue and the manifest tools are in the Quran_Resources repo beside this one.
+sys.path.insert(0, str(REPO.parent / "02_Quran_Resources/Code"))
 from Adhan.catalog import publication_entries
 from assets_manifest import sha256_file
 
@@ -66,7 +66,7 @@ def main():
     parser.add_argument("--device", required=True, help="explicit emulator serial; phones are refused")
     parser.add_argument("--apk", type=Path, required=True, help="exact already-installed APK from the completed build")
     parser.add_argument("--voice", action="append", required=True, help="selected voice ID; repeat for more")
-    parser.add_argument("--assets", type=Path, default=REPO.parent / "02_Quran_Assets")
+    parser.add_argument("--assets", type=Path, default=REPO.parent / "02_Quran_Resources")
     parser.add_argument("--report", type=Path, required=True, help="new JSON audit output")
     args = parser.parse_args()
     if not re.fullmatch(r"emulator-\d+", args.device) or adb(args.device, "shell", "getprop", "ro.kernel.qemu").strip() != "1":
@@ -75,7 +75,7 @@ def main():
         parser.error(f"Fixture evidence must not overwrite an earlier report: {args.report}")
     if len(args.voice) != len(set(args.voice)):
         parser.error("Select each voice only once")
-    subprocess.run([sys.executable, str(REPO.parent / "02_Quran_Assets/Code/Adhan/check_apk.py"), str(args.apk)], check=True)
+    subprocess.run([sys.executable, str(REPO.parent / "02_Quran_Resources/Code/Adhan/check_apk.py"), str(args.apk)], check=True)
     apk_hash = verify_installed_apk(args.device, args.apk, PACKAGE)
     entries = {entry["voice_id"]: entry for entry in publication_entries()}
     chosen = []

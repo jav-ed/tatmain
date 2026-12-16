@@ -50,7 +50,11 @@ class DownloadCenter(
     builtIn: Set<String> = emptySet(),
     val policy: DownloadPolicy? = null,
     catalogueComplete: Boolean = true,
+    val backgrounds: com.example.quran.core.prayer.adhan.background.PlayerBackgrounds? = null,
+    val timingSource: com.example.quran.core.prayer.adhan.words.TimingSource? = null,
 ) {
+    internal val timings = timingSource as? com.example.quran.core.prayer.adhan.words.TimingUpdates
+
     /** Every pack the center knows. It grows with [add], and a screen that reads it again after [states] changed sees the new ones. */
     var packs: List<DownloadPack> = packs
         private set
@@ -324,6 +328,7 @@ class DownloadCenter(
         // first byte, before the line after the launch, and a state set there would take the place of the true one.
         val attempt = PackState.Working(InstallProgress.Starting)
         set(pack.id, attempt)
+        var installed = false
         val job = launch(start = CoroutineStart.LAZY) {
             try {
                 val updates = ProgressUpdates()
@@ -332,8 +337,7 @@ class DownloadCenter(
                     if (updates.shouldPublish(progress)) attempt.progress = progress
                 }
                 coroutineContext.ensureActive()
-                set(pack.id, PackState.Ready)
-                _arrived.tryEmit(pack)
+                installed = true
             } catch (held: WifiRequired) {
                 if (stateOf(pack.id) is PackState.Working) {
                     waiting.addFirst(pack)
@@ -355,7 +359,11 @@ class DownloadCenter(
                 running = null
                 if (discardAfterStop.remove(pack.id)) store.remove(pack)
                 // A pause can meet publication just before the installer returns. The completed on-disk record decides availability.
-                else if (pack.id !in removalState.value?.ids.orEmpty() && store.owns(pack) && store.isReady(pack)) set(pack.id, PackState.Ready)
+                else if (pack.id !in removalState.value?.ids.orEmpty() && store.owns(pack) && store.isReady(pack)) {
+                    // Publish after clearing running: an immediate Remove must await disk cleanup, not discard an active transfer.
+                    set(pack.id, PackState.Ready)
+                    if (installed) _arrived.tryEmit(pack)
+                }
                 saveQueue()
             }
         }

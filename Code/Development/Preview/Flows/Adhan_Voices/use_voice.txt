@@ -1,0 +1,38 @@
+# The heart only saves. Both player sizes lead to the same selection, and Back changes no prayer.
+size: 390x844
+density: 1
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T11:30:00Z
+call: all
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1,adhan:malmo-2012
+tap: Sound for Asr
+tap: Play Ahmad al-Nafees
+adhanat: 61
+tap: Save Ahmad al-Nafees
+see: Use this voice
+missing: Use for Asr
+missing: Other prayers
+callvoices: none
+wait: 500
+shot: compact.png
+tap: Use this voice
+see: Use it for which prayers?
+callvoices: none
+tap: Back to the voices
+tap: Open player
+wait: 700
+see: Use this voice
+missing: Use for Asr
+missing: Other prayers
+see: 1:01
+shot: expanded.png
+tap: Use this voice
+see: Use it for which prayers?
+callvoices: none
+wait: 600
+shot: picker.png
+tap: Use
+callvoices: ASR=aladhan-a1

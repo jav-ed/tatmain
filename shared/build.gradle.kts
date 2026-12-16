@@ -18,7 +18,7 @@ plugins {
 // copies the ones the app uses into generated resources after proving each one against the tracked
 // manifest. Details: Project_Manag/Docs/Architecture/asset_Import.md
 val assetsDirectory = providers.gradleProperty("quran.assets.dir")
-    .orElse(rootDir.parentFile.resolve("02_Quran_Assets").path)
+    .orElse(rootDir.parentFile.resolve("02_Quran_Resources").path)
 // What other providers serve (recitations, the translations readers download, files held for study) is a working copy beside the repos, not part of the app.
 // Only tests and the offscreen run read it. Project_Manag/Docs/Architecture/asset_Import.md
 val providerCopiesDirectory = providers.gradleProperty("quran.providerCopies.dir")
@@ -124,6 +124,25 @@ kotlin {
             }
         }
         tasks.named("jvmUiTest") { mustRunAfter("jvmFastTest") }
+        // This local HTTPS probe uses only the review process's temporary trust store.
+        tasks.register<JavaExec>("brotliReview") {
+            group = "verification"
+            description = "Run Code/Development/Downloads/brotli_review.py to provide the local signed asset stage"
+            dependsOn(testCompilation.compileTaskProvider)
+            classpath = completeTestTask.get().classpath
+            mainClass.set("com.example.quran.core.download.brotli.BrotliReviewKt")
+            maxHeapSize = "256m"
+            // Tooling and task discovery configure this task without running the HTTPS fixture.
+            val review = listOf("port", "stage", "trust", "trustPassword").map { providers.gradleProperty("quran.review.$it") }
+            doFirst {
+                val (port, stage, trust, password) = review.map {
+                    it.orNull ?: error("Start the local HTTPS fixture with uv run Code/Development/Downloads/brotli_review.py")
+                }
+                args(port, stage)
+                systemProperty("javax.net.ssl.trustStore", trust)
+                systemProperty("javax.net.ssl.trustStorePassword", password)
+            }
+        }
     }
 
     // AGP 9 forbids the Android application plugin in this module, so the app lives in :androidApp
@@ -176,6 +195,11 @@ kotlin {
             implementation(libs.sqldelight.native.driver)
             implementation(libs.ktor.client.darwin)
         }
+        // The Brotli stream and signature verifier use Java APIs shared by Android and desktop.
+        for (target in listOf(androidMain.get(), jvmMain.get())) {
+            target.kotlin.srcDir("src/androidJvmMain/kotlin")
+            target.dependencies { implementation(libs.brotli.decoder) }
+        }
         androidMain.dependencies {
             implementation(libs.ktor.client.okhttp)
         }
@@ -217,6 +241,9 @@ tasks.withType<Test>().configureEach {
     maxParallelForks = 1
     maxHeapSize = "512m"
     systemProperty("quran.assets.dir", assetsDirectory.get())
+    inputs.dir(File(assetsDirectory.get(), "Timings/Adhan")).withPropertyName("adhanTimingFixtures")
+    inputs.dir(File(assetsDirectory.get(), "Images/Adhan/Hosted/adhan/backgrounds"))
+        .withPropertyName("adhanBackgroundFixtures").withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("quran.providerCopies.dir", providerCopiesDirectory.get())
     // ArabicFold/ArabicSearch also compare the unbundled simple script directly.
     inputs.files(QuranAssetImports.all.keys.map { File(assetsDirectory.get(), it) })

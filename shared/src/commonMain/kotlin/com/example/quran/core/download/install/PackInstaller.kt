@@ -135,7 +135,7 @@ class PackInstaller(
                     expectedBytes = file.bytes,
                     resumeFrom = resumeFrom,
                     ifRange = if (resumeFrom > 0) validator else null,
-                    allowRedirects = pack.kind != AssetKind.Font,
+                    allowRedirects = pack.kind != AssetKind.Font && pack.kind != AssetKind.Background,
                     sizeIsHint = file.sizeIsHint,
                     onRetry = { onProgress(InstallProgress.TryingAgain(it)) },
                     onStart = { next -> if (next != null) files.writeAtomically(validatorFile, next) else files.delete(validatorFile, mustExist = false) },

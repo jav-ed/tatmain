@@ -4,27 +4,48 @@ The work on prayer times and the adhan that is still to do, by part (owner, 2026
 
 ## Adhan voices
 
+Start with [Adding an adhan voice](Adhan/add_A_Voice.md) when reviewing a new recording or replacing one. The guide will change as we learn.
+
+- **Next listening review.** Confirm the complete call by Hafiz Mustafa Özcan. See [the remaining AlAdhan listening check](../../Live_Working/Owner_Checks/to_Hear.md). Ahmad remains the default.
+- **A clearer Fajr recording.** Look for a complete call with a clean opening. Malmö’s opening has a cough. See [Fajr sources](Adhan/adhan_Voices.md#the-search-of-2026-12-03).
+
 - **Better recordings.** The 117 Islamweb recordings await written permission for direct downloads and the owner’s [listening choices](../../Live_Working/Owner_Checks/to_Hear.md). See [correspondence](../../Live_Working/Emails/letters.md) for the submission status.
-- **More sources, then a wider search:** what TvQuran, MP3Quran, Assabile and the Haramain publish as adhan, each with its terms; each source gets a provider page with its fact block in Quran_Assets (`Project_Manag/Docs/Providers/`).
+- **The colleague's plan for better recordings (2026-12-15):** 15 to 25 very beautiful recordings, at least five good Fajr ones.
+  - **Sources, researched (2026-12-16):** Assabile's 259 adhans (allowed under our stance; the list beside its provider page), TvQuran's 12 with 4 Fajr, AlAdhan (its forum allows bundling), and new names from dethar's search (Ahmed Khalaf, the Quba Mosque muezzins, Nasser al-Qatami). All in Quran_Resources: `Project_Manag/Docs/External/Providers/Recitations/` (assabile, tv_Quran), `External/Providers/Collections/islamic_Network.md`, `External/Open_Source/adhan_Apps.md`. Still open: MP3Quran and the Haramain.
+  - **Choose the best:** listen through these and find the Fajr ones by ear (Assabile marks none).
+  - **My recordings:** the reader adds their own file; it stays on their phone, so no permission is needed. Not started.
+  - **Recordings made for Tatmain:** a muezzin records a regular and a Fajr adhan for us. Not started.
 - **Drop the poor Commons voices** once better ones are in; the owner's ear decides which.
-- **AlAdhan listening review.** Ahmad al-Nafees is the chosen default. See [remaining listening checks](../../Live_Working/Owner_Checks/to_Hear.md).
-- **Audio processing:** one workflow for the recitations and the adhan (owner, 2026-12-03), owned by Quran_Assets (`Project_Manag/Docs/Audio_Processing/linker_Audio_Processing.md`). The owner allows any processing that makes the sound high end (2026-12-03); parked until the owner starts it.
+- **Recording quality.** Review Ahmad al-Nafees's proposed grade with the owner. Assess each further copy before timing it and look for a better source where needed. Quran_Resources, `Project_Manag/Docs/Internal/Categories/Adhan/linker_Adhan.md`, holds the grading guide and recording reviews.
+- **Audio processing:** one workflow for the recitations and the adhan (owner, 2026-12-03), owned by Quran_Resources (`Project_Manag/Docs/Internal/Audio_Processing/linker_Audio_Processing.md`). The owner allows any processing that makes the sound high end (2026-12-03); parked until the owner starts it.
+
+## Timing downloads
+
+- Assess separate delivery of waveforms and Dusk under [Q7](../Descr/Features/design_And_Quality.md). The [word timings](Adhan/listening_Player.md#timing-updates) already arrive independently.
 
 ## Words and phrase times
 
-Deferred until after the early release by the owner on 2026-12-15. The early release focuses on listening and choosing voices.
+Public use of the draft wording and timings still needs owner review. The [listening player](Adhan/listening_Player.md) supports reviewing the word starts offline.
 
 - **The seven phrases:** the owner reads them once, then each row is approved ([to decide](../../Live_Working/Owner_Checks/to_Decide.md), [words of the adhan](Adhan/Words/linker_Words.md)).
-- **The phrase times of seven voices:** the owner hears them ([to hear](../../Live_Working/Owner_Checks/to_Hear.md)); each voice heard right is approved with `phrase_file.py --approve`.
-- **The voices without times:** Malmö and aladhan-a2 (doubtful cuts) and Makkah 2013 (no clean pauses). Later: times marked by ear, or the voice shows the quiet list for good.
+- **The phrase times of six voices:** the owner hears them ([to hear](../../Live_Working/Owner_Checks/to_Hear.md)); each voice heard right is approved with `phrase_file.py --approve`.
+- **Malmö and aladhan-a2.** Their automatic phrase cuts were doubtful. Check the word-level drafts before deriving phrase boundaries for the scheduled call.
 - **Islamweb's voices:** timed with `phrase_times.py --islamweb` once chosen and allowed.
+
+### Word by word
+
+The [wording and approval rules](Adhan/Words/linker_Words.md) apply separately to wording and timing.
+
+1. **Check phrase boundaries.** Resolve the discrepancy with the automatic phrase draft before approval. The source list and alignment rules are in Quran_Resources, `Project_Manag/Docs/Internal/Categories/Adhan/timings.md`.
+2. **Use approved timings in public playback.** Check approval, recording identity, caption alignment and speech exclusions before enabling a revision. Keep audio usable without timings and report mismatched files explicitly.
+3. **List the public drafts.** Quran_Resources’s `Project_Manag/Docs/Setup/static_Hosting.md` links the public index and explains versioned corrections. The owner chose the app’s ISL-C 1.2 for our timings only. In Tatmain_Web's Resources section, explain coverage, source, format, licence and corrections, link the files and consider a listening demo once audio use is settled. Keep the provider's audio out of the timing download.
 
 ## The adhan screen
 
-Built so far ([screens](screens.md), "The adhan"): the screen with the prayer and its time over the reader's home scene in the sky of the hour, the light of the call, Stop, the head dropped, and the words: the phrase called between the one before and the one after where a voice has checked times, the whole adhan as a quiet list otherwise; and its own settings page with the screen live ("The adhan's settings page"). Pictures first for every part ([DESIGN.md](../../../DESIGN.md)); option pictures of the first round in `Scratch/Design/Doc_References/Adhan/`.
+See the [shared adhan player](Adhan/listening_Player.md) for what is available.
 
-- **More backgrounds and effects for the settings page** ([screens](screens.md), "The adhan's settings page"). The owner wants the choice wide: four drawn places are built ([drawn places](screens.md#drawn-places)); more effects follow, each hosted by us where it is downloaded.
+- **Du’a after the adhan.** Explore an optional “Listen to the du’a” action after a complete scheduled adhan. Keep it silent until chosen. Exclude stopped or interrupted calls, tests and voice previews. Check the [short du’a register](../Dua/Short_Duas/linker_Short_Duas.md) for approved wording and confirm recording permission before offering audio.
 - **The settings page with TalkBack on a phone.** The labels and the order read well on the emulator (the preview is one line, then Back, the grip and the tabs, each choice named), and the sound tab works there with the real voices; the emulator has no TalkBack, so hearing it once on a phone is left.
 - **The drawn places on a phone.** Built and public ([screens](screens.md#drawn-places)); one download from our server and a call on a phone are left.
 - **On-device call check.** Verify the scheduled call in the foreground, the notification tap with Tatmain in the background and Stop on a physical phone. See [playback](Adhan/adhan_Playback.md).
-- **Large text and a wide window.** The settings page holds at the largest text (the phrase called stands alone, the tabs and the sheet scroll). On its side, a sheet that was open in portrait stays open and covers the screen it shows (the home's picture page shares it): in a short, wide window the choices could stand beside the screen instead of over it (`ChoicesSheet`). The call screen itself in a wide window is still to be pictured.
+- **Large text and a wide window.** The settings page holds at the largest text (the phrase called stands alone, the tabs and the sheet scroll). On its side, a sheet that was open in portrait stays open and covers the screen it shows (the home's picture page shares it): in a short, wide window the choices could stand beside the screen instead of over it (`ChoicesSheet`).

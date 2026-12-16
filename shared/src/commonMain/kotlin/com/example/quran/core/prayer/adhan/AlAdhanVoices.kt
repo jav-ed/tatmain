@@ -11,7 +11,7 @@ import com.example.quran.core.prayer.model.Prayer
 
 /**
  * The adhan voices the reader downloads straight from AlAdhan, read from `files/downloads/adhan_aladhan.txt` (its head says the format). Unlike the voices we host, these carry no
- * hash: we neither host nor make them, so each file is held by its exact size (Quran_Assets, `Project_Manag/Docs/Decisions/hash_Policy.md`).
+ * hash: we neither host nor make them, so each file is held by its exact size (Quran_Resources, `Project_Manag/Docs/Decisions/hash_Policy.md`).
  */
 object AlAdhanVoices {
     const val FILE = "files/downloads/adhan_aladhan.txt"

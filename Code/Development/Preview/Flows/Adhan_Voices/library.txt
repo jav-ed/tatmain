@@ -13,7 +13,7 @@ shot: preview.png
 tap: Save Ahmad al-Nafees
 tap: Open player
 shot: player.png
-tap: Choose prayers
+tap: Use this voice
 shot: select.png
 tap: Dhuhr #1
 tap: Use
@@ -29,7 +29,7 @@ missing: Play Ahmad al-Nafees
 shot: search.png
 tap: Close search
 tap: On device
-missing: Get Makkah 2013
+missing: Get Shalqar mosque
 see: Play Atcovi
 tap: Close the adhan voices
 callvoices: DHUHR=aladhan-a1

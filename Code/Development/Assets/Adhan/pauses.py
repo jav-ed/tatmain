@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import assets_library  # noqa: F401,E402  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401,E402  (puts the tools of Quran_Resources on the import path)
 from check_timings import HOP, loudness  # noqa: E402
 
 # A pause between two phrases: this long below the floor. Shorter dips are breaths inside a phrase.

@@ -12,9 +12,11 @@ import com.example.quran.core.notifications.NoticeAnswer
 data class CallNotice(val id: String, val utcSeconds: Long, val title: String, val text: String, val reminder: Boolean,
     val voiceId: String? = null, val volume: com.example.quran.core.prayer.adhan.AdhanVolume = com.example.quran.core.prayer.adhan.AdhanVolume.Alarm,
     val prayer: com.example.quran.core.prayer.model.Prayer? = null) {
+    val isTest: Boolean get() = id.startsWith(PrayerTest.PREFIX) && prayer == null && !reminder
+
     init {
         require(!reminder || voiceId == null) { "Reminder '$id' must never play an adhan voice" }
-        require(voiceId == null || id == "preview" || prayer in CallSettings.CALLED) {
+        require(voiceId == null || id == "preview" || isTest || prayer in CallSettings.CALLED) {
             "Scheduled adhan '$id' must name a called prayer (prayer=$prayer); recording-specific eligibility is checked before delivery"
         }
     }
@@ -29,6 +31,8 @@ data class CallPermissions(
     val blockedCategory: String? = null,
 ) {
     val all: Boolean get() = noticesAllowed && exactAlarmsAllowed
+    fun permitsTest(voiceId: String?, scheduled: Boolean = true) =
+        noticesAllowed && (!scheduled || exactAlarmsAllowed) && (voiceId == null || adhanAllowed)
 }
 
 /**
@@ -37,6 +41,8 @@ data class CallPermissions(
  * It never sets an inexact alarm instead of an exact one, and never shows less than it was asked to: what the phone does not allow is said on the page, in words.
  */
 interface CallScheduler {
+    val test: PrayerTestControl
+
     /** What the phone allows now. It changes when the reader comes back from the phone's settings, which is why the page follows the flow and does not ask once. */
     val permissions: StateFlow<CallPermissions>
 
@@ -54,17 +60,33 @@ interface CallScheduler {
 
     /** Replaces every call that is set with [notices]. Taking every call away (an empty list) is always allowed; setting any stops with a message when the phone does not allow all of [permissions], so the caller checks first. */
     fun replace(notices: List<CallNotice>)
-
-    /** Shows one notice now, so the reader can see what a call looks like and that the phone lets it through. */
-    fun showNow(notice: CallNotice)
 }
 
 /** A scheduler that only remembers what it was told: for the offscreen driver and for tests. The phones have their own. */
 class FixedCallScheduler(permissions: CallPermissions, private val askAnswer: NoticeAnswer = NoticeAnswer.Allowed) : CallScheduler {
+    override val test: PrayerTestControl = object : PrayerTestControl {
+        private var nextId = 0
+        override val state = MutableStateFlow<PrayerTest>(PrayerTest.Idle)
+        override fun start(voiceId: String?, volume: com.example.quran.core.prayer.adhan.AdhanVolume, scheduled: Boolean) {
+            check(this@FixedCallScheduler.permissions.value.permitsTest(voiceId, scheduled))
+            check(state.value !is PrayerTest.Pending)
+            val now = kotlin.time.Clock.System.now().toEpochMilliseconds()
+            if (scheduled) {
+                state.value = PrayerTest.Pending("fixture-${++nextId}", now + PrayerTest.DELAY_SECONDS * 1000L, voiceId, volume)
+            } else {
+                shown = shown + PrayerTest.notification(if (voiceId == null) PrayerTest.SAMPLE_ID else PrayerTest.PREFIX + "fixture", now, voiceId, volume, scheduled)
+                state.value = PrayerTest.Sent(voiceId != null, scheduled = false)
+            }
+        }
+        override fun cancel(id: String) {
+            if ((state.value as? PrayerTest.Pending)?.id == id) state.value = PrayerTest.Idle
+        }
+        override fun refresh() = Unit
+    }
     private val state = MutableStateFlow(permissions)
     override val permissions: StateFlow<CallPermissions> = state.asStateFlow()
 
-    /** What was last set with [replace], and what was shown with [showNow], for a test to read. */
+    /** What was last set with [replace], and what was shown by the immediate test, for a test to read. */
     var set: List<CallNotice> = emptyList()
         private set
     var shown: List<CallNotice> = emptyList()
@@ -90,10 +112,6 @@ class FixedCallScheduler(permissions: CallPermissions, private val askAnswer: No
     override fun replace(notices: List<CallNotice>) {
         check(notices.isEmpty() || state.value.all) { "The phone does not allow ${state.value}, so no call can be set" }
         set = notices
-    }
-
-    override fun showNow(notice: CallNotice) {
-        shown = shown + notice
     }
 
     /** What the reader does in the phone's settings, for a test. */

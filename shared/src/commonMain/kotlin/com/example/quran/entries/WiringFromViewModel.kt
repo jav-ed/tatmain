@@ -50,7 +50,13 @@ internal fun rememberScreenWiring(
     val adhanLookSettings by viewModel.adhanLook.state.collectAsState()
     val needs by viewModel.needs.state.collectAsState()
     val clock = platform.zonedClock
-    val call = remember(callSettings, platform.callScheduler, state.downloads, platform.adhanPlayer) { platform.callScheduler?.let { CallControl(callSettings, viewModel.call::update, it, state.downloads, platform.adhanPlayer) } }
+    val drawn = LocalDrawings.current.keys
+    val call = remember(callSettings, platform.callScheduler, state.downloads, platform.adhanPlayer, platform.oursDrafts, adhanLookSettings, homeSettings, drawn) {
+        platform.callScheduler?.let {
+            CallControl(callSettings, viewModel.call::update, it, state.downloads, platform.adhanPlayer,
+                platform.oursDrafts, adhanLookSettings, homeSettings.drawableWith(drawn))
+        }
+    }
     val savedPlaces = remember(prayerPlaces, viewModel) { SavedPlacesControl(prayerPlaces, viewModel.prayer::add, viewModel.prayer::select, viewModel.prayer::rename, viewModel.prayer::remove) }
     val prayer = remember(prayerSettings, savedPlaces, clock, platform.placeLocator, calendarSettings, call) { PrayerControl(prayerSettings, viewModel.prayer::update, clock, savedPlaces, platform.placeLocator, calendarSettings, call) }
     val notices = remember(calendarNoticeSettings, platform.calendarNotices) { platform.calendarNotices?.let {
@@ -58,7 +64,6 @@ internal fun rememberScreenWiring(
     } }
     val calendar = remember(calendarSettings, clock, notices) { CalendarControl(calendarSettings, viewModel.calendar::update, clock, notices) }
     // The home and every page that draws it get the scene the drawings on the phone can draw; a change still goes to the saved choices.
-    val drawn = LocalDrawings.current.keys
     val home = remember(homeSettings, drawn, slides) { HomeControl(homeSettings.drawableWith(drawn), slides, viewModel.home::update) }
     val adhanLook = remember(adhanLookSettings) { com.example.quran.feature.prayer.adhan.AdhanLookControl(adhanLookSettings, viewModel.adhanLook::update) }
     return rememberUpdatedState(ScreenWiring(state, position, recentPlaces, personal, player, playerState, actions, platform, prayer, calendar, home, adhanLook, needs, { need, missing -> viewModel.needs.update { it.declining(need, missing) } }, backStack))

@@ -9,7 +9,9 @@ downloads: instant
 downloaded: adhan:adam-synagda
 tap: Sound for Maghrib
 tap: Play Adam-synagda
-tap: Use for Maghrib
+tap: Use this voice
+see: Use it for which prayers?
+tap: Use
 callvoices: MAGHRIB=adam-synagda
 # Removes only the isolated installed file, keeping its receipt as an external deletion would. Originals remain untouched.
 adhanmissing: adam-synagda

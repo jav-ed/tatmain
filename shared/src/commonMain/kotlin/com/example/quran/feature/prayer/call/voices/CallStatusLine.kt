@@ -25,6 +25,7 @@ import com.example.quran.core.prayer.adhan.isCall
 internal fun CallStatusLine(player: AdhanPlayer, withFailure: Boolean) {
     val status by player.state.collectAsState()
     val (words, action) = when {
+        status.testing -> "Testing adhan sound" to "Stop test"
         status.isCall -> (if (status is AdhanPlayback.Loading) "Preparing the adhan of a call…" else "The adhan of a call is playing") to "Stop adhan"
         withFailure && status is AdhanPlayback.Failed -> (status as AdhanPlayback.Failed).reason to "Dismiss"
         else -> return

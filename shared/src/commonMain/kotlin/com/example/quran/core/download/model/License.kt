@@ -44,6 +44,11 @@ enum class License(val short: String, val long: String, val address: String) {
         "These faces are taken from the reciter's own account, his mosque's page or the Bayaan app, and none of them carries a licence. Each one names its source in Sources and credits, and is delivered from our own server, cut to a square around the face. A reciter, his family or the owner of a picture who asks gets it taken out.",
         "assets.tatmain.javedab.com",
     ),
+    PlayerArtwork(
+        "Illustrated for Tatmain",
+        "Made for Tatmain with OpenAI image generation. Each scene includes portrait and wide artwork for the adhan player.",
+        "assets.tatmain.javedab.com",
+    ),
     OurDrawings(
         "Drawn by us for this app",
         "This drawing is our own, made for this app and delivered from our own server. The app paints and lights it on the phone.",

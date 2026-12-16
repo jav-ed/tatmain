@@ -24,15 +24,8 @@ import kotlin.math.max
 @Composable
 internal fun LightFromTheCall(center: Offset?, color: Color, moving: Boolean, modifier: Modifier = Modifier) {
     if (!moving || center == null) return
-    // One clock for the rings, at most about 30 updates a second (the motion budget Q13); a screen that is not seen gets no frames, so the clock waits with it.
-    val seconds = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) {
-        val start = withFrameMillis { it }
-        while (isActive) {
-            withFrameMillis { seconds.floatValue = (it - start) / 1000f }
-            delay(FRAME_MILLIS)
-        }
-    }
+    val seconds = com.example.quran.core.design.motion.canvas.rememberFrameSeconds(
+        running = true, preservePhase = true, settleWhenIdle = true)
     Canvas(modifier.fillMaxSize()) {
         val now = seconds.floatValue
         val reach = max(size.width, size.height) * REACH_SHARE
@@ -56,7 +49,6 @@ internal fun LightFromTheCall(center: Offset?, color: Color, moving: Boolean, mo
 // A ring leaves this often, and lives for RINGS_ALIVE periods: slow enough to read as breath, not as a signal.
 private const val RING_SECONDS = 4.2f
 private const val RINGS_ALIVE = 3
-private const val FRAME_MILLIS = 33L
 
 // The rings start just outside the phrase and widen to this share of the longer side of the screen.
 private val START_RADIUS = 70.dp
@@ -65,5 +57,5 @@ private const val REACH_SHARE = 0.7f
 // A wide faint band with a fine line in it, so a ring is a glow and not a drawn circle.
 private val GLOW_WIDTH = 14.dp
 private val LINE_WIDTH = 1.dp
-private const val GLOW_ALPHA = 0.10f
-private const val LINE_ALPHA = 0.32f
+private const val GLOW_ALPHA = 0.032f
+private const val LINE_ALPHA = 0.09f

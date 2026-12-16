@@ -23,7 +23,7 @@ dependencies {
 }
 
 // The offscreen driver and the typography comparison install from the same verified local files.
-val previewAssets = providers.gradleProperty("quran.assets.dir").orElse(rootDir.parentFile.resolve("02_Quran_Assets").path)
+val previewAssets = providers.gradleProperty("quran.assets.dir").orElse(rootDir.parentFile.resolve("02_Quran_Resources").path)
 val previewCopies = providers.gradleProperty("quran.providerCopies.dir").orElse(rootDir.parentFile.resolve("04_Quran_Provider_Copies").path)
 
 // Runs the app with no window and no real input and takes pictures (see offscreen/Offscreen.kt). Used through

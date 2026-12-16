@@ -24,11 +24,13 @@ import kotlin.math.sin
  * sky only changes with the hour. The stars twinkle only while the picture moves ([time] runs); stood still they are drawn as they are at second 0.
  */
 @Composable
-internal fun SkyLayer(sky: SkyMoment, horizonShare: Float, time: FloatState, wordsBottom: Float, turning: Boolean, modifier: Modifier = Modifier) {
+internal fun SkyLayer(sky: SkyMoment, horizonShare: Float, time: FloatState, wordsBottom: Float, turning: Boolean, modifier: Modifier = Modifier, opaqueBelowHorizon: Boolean = false) {
     val faintStars = remember { Atmosphere(9147L, 72) }
     Canvas(modifier.fillMaxSize()) {
         val tone = sky.tone
-        drawRect(Brush.verticalGradient(0f to tone.top, HAZE_STOP to tone.haze, GLOW_STOP to tone.afterglow, 1f to tone.horizon, startY = 0f, endY = size.height * horizonShare), size = size)
+        // An opaque lake already fills every pixel below the horizon. Overlap the sampling edge.
+        val extent = if (opaqueBelowHorizon) size.copy(height = size.height * horizonShare + 2f) else size
+        drawRect(Brush.verticalGradient(0f to tone.top, HAZE_STOP to tone.haze, GLOW_STOP to tone.afterglow, 1f to tone.horizon, startY = 0f, endY = size.height * horizonShare), size = extent)
         if (tone.stars < FIRST_NIGHT) return@Canvas
         if (turning) {
             drawTurningStars(tone.stars, sky.dayShare, size.height * horizonShare, wordsBottom, time.floatValue)

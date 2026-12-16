@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * Its shared NoticeAccess is made while the activity is being created, because the activity wants the permission result handler before it starts.
  */
 class AndroidCallScheduler(private val activity: ComponentActivity, private val access: com.example.quran.notifications.NoticeAccess) : CallScheduler {
+    override val test: com.example.quran.core.prayer.call.PrayerTestControl = (activity.application as com.example.quran.QuranApplication).prayerTest
     private val alarms = CallAlarms(activity)
     private val store = CallStore(activity)
     private val notifications = CallNotifications(activity)
@@ -30,6 +31,7 @@ class AndroidCallScheduler(private val activity: ComponentActivity, private val 
 
     override fun refresh() {
         state.value = read()
+        test.refresh()
     }
 
     override suspend fun askNotices(): NoticeAnswer = access.ask(notifications::allowed).also { refresh() }
@@ -61,12 +63,6 @@ class AndroidCallScheduler(private val activity: ComponentActivity, private val 
         store.save(armed)
     }
 
-    override fun showNow(notice: CallNotice) {
-        check(state.value.noticesAllowed) { "The phone does not allow notices, so none can be shown" }
-        notifications.show(notice)
-    }
-
-    private fun read() = CallPermissions(noticesAllowed = notifications.allowed(), exactAlarmsAllowed = alarms.canSetExact(), adhanAllowed = notifications.adhanAllowed(),
-        blockedCategory = notifications.blockedCategory()?.name?.toString())
+    private fun read() = notifications.permissions(alarms)
 
 }

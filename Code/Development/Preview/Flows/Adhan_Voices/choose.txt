@@ -1,4 +1,4 @@
-# The voices are heard first and chosen after. At the door of the next prayer: one press for that prayer, then one voice for all the prayers it fits in a second step; then the dedicated Fajr recording.
+# The voices are heard first and chosen after. At the door of the next prayer: confirm that prayer, then one voice for all the prayers it fits in a second step; then the dedicated Fajr recording.
 # Captured phone and player boundaries, never native audio. Run at size: 360x780, then with theme: Dark, direction: rtl and size: 412x892.
 route: prayer
 prayer: place=Makkah;method=UmmAlQura
@@ -13,10 +13,12 @@ see: Quiet notice
 shot: sheet.png
 tap: Play Atcovi
 see: Pause Atcovi
-see: Use for Maghrib
+see: Use this voice
 shot: bar.png
 callvoices: none
-tap: Use for Maghrib
+tap: Use this voice
+see: Use it for which prayers?
+tap: Use
 callvoices: MAGHRIB=atcovi
 see: Change
 shot: used.png
@@ -25,7 +27,7 @@ tap: Sound for Maghrib
 see: 1:27 · In use for Maghrib
 tap: Play Adam-synagda
 tap: Open player
-tap: Other prayers
+tap: Use this voice
 see: Use it for which prayers?
 see: All 4 prayers it fits
 see: Now: Atcovi
@@ -36,7 +38,7 @@ shot: all_ticked.png
 tap: Use for 4
 callvoices: DHUHR=adam-synagda,ASR=adam-synagda,MAGHRIB=adam-synagda,ISHA=adam-synagda
 see: Adam-synagda
-# The two unrelated daytime recordings stay excluded. Choose the dedicated Fajr recording in one press.
+# The two unrelated daytime recordings stay excluded. Choose the dedicated Fajr recording after checking Fajr.
 tap: Call to prayer
 tap: Fajr
 see: Sound for Fajr
@@ -45,7 +47,9 @@ missing: Play Atcovi
 shot: fajr_choices.png
 tap: Play Malmö Fajr
 see: For Fajr
-tap: Use for Fajr
+tap: Use this voice
+see: Use it for which prayers?
+tap: Use
 callvoices: FAJR=malmo-2012,DHUHR=adam-synagda,ASR=adam-synagda,MAGHRIB=adam-synagda,ISHA=adam-synagda
 see: Fajr sound: Malmö Fajr
 shot: saved.png

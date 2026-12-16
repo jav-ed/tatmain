@@ -56,7 +56,7 @@ class FetchRequest(
     ) = FetchRequest(url, target, expectedBytes, resumeFrom, ifRange, allowRedirects, onStart, onBytes, requiresWifi, sizeIsHint, onRetry, beforeSend)
 }
 
-private const val HINT_LIMIT_FACTOR = 8L
+internal const val HINT_LIMIT_FACTOR = 8L
 
 /** [bytes] is the size of [FetchRequest.target] when the transfer ended, [resumed] says the server continued the old file instead of sending it again. */
 class FetchResult(val bytes: Long, val resumed: Boolean)

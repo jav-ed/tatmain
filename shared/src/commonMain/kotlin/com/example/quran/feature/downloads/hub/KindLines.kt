@@ -9,7 +9,7 @@ import com.example.quran.core.model.plural
 internal class KindSummary(val kind: AssetKind, val line: String, val hasContent: Boolean, val pending: Boolean = false)
 
 /** The kinds in the order the center lists them. */
-private val KIND_ORDER = listOf(AssetKind.Translation, AssetKind.Recitation, AssetKind.Font, AssetKind.Adhan, AssetKind.Picture, AssetKind.Drawing)
+private val KIND_ORDER = listOf(AssetKind.Translation, AssetKind.Recitation, AssetKind.Font, AssetKind.Adhan, AssetKind.Background, AssetKind.Picture, AssetKind.Drawing)
 
 /**
  * One summary per kind the platform can offer. [catalogue] is every pack the center knows, [downloaded] the packs the reader owns (shared files are counted by the storage
@@ -19,6 +19,7 @@ private val KIND_ORDER = listOf(AssetKind.Translation, AssetKind.Recitation, Ass
  */
 internal fun kindSummaries(catalogue: Map<AssetKind, List<DownloadPack>>, downloaded: List<DownloadPack>, included: Int, complete: Boolean): List<KindSummary> = KIND_ORDER.mapNotNull { kind ->
     val total = catalogue[kind].orEmpty().size
+    if (kind == AssetKind.Background && total == 0) return@mapNotNull null
     if (total == 0) return@mapNotNull if (complete) null else KindSummary(kind, "Getting the list ready", hasContent = false, pending = true)
     val own = downloaded.filter { it.kind == kind }
     KindSummary(kind, kindLine(kind, total, own, included), own.isNotEmpty())
@@ -35,6 +36,7 @@ private fun kindLine(kind: AssetKind, total: Int, own: List<DownloadPack>, inclu
     AssetKind.Font -> if (own.isEmpty()) "${plural(total, "face", "faces")} to choose from" else "${own.size} of $total on this phone"
     AssetKind.Adhan -> if (own.isEmpty()) plural(total, "voice", "voices") else "${own.size} of $total on this phone"
     AssetKind.Picture -> if (own.isEmpty()) plural(total, "reciter", "reciters") else "${own.size} of ${plural(total, "reciter", "reciters")} on this phone"
+    AssetKind.Background -> if (own.isEmpty()) plural(total, "background", "backgrounds") else "${own.size} of $total on this phone"
     AssetKind.Drawing -> if (own.isEmpty()) plural(total, "drawing", "drawings") else "${own.size} of $total on this phone"
     AssetKind.QuranText -> error("The Quran text has no row in the list of kinds")
 }

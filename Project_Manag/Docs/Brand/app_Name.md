@@ -10,13 +10,15 @@
 
 ## What the name means to us
 
-The [first welcome and replay in About](../Design/Navigation/welcome_Page.md#replay-and-selection) give the Arabic ayah and its reference their own place. The heading **Our reflection** identifies our words about the heart, mind and soul (owner, 2026-12-14). The reader shows the published translation the reader chooses.
+The owner's teaching (2026-12-03), and how every text of ours speaks of the name: the rest the word names is not a feeling and not the heart as the seat of emotion alone. It is the rest of the whole human being, as a living person: the body, the mind, the soul and the inner state, what is seen and what is unseen, at every level a person can think of and at levels people cannot think of. Illness, pain, sadness and depression, a worry about money, a mind pulled away all the time: in every one of them a person turns to Ar‑Rahman, and in His remembrance the whole person comes to rest. It is a completeness.
+
+The [first welcome and replay in About](../Design/Navigation/welcome_Page.md#replay-and-selection) give the Arabic ayah and its reference their own place. The heading **Our reflection** identifies our words about the heart, mind and soul (owner, 2026-12-14). The reader shows the published translation the reader chooses. The website opens with 13:28 and its translation (owner, 2026-12-03).
 
 ## The icon
 
-**Water drop is the default app icon.** A single cream line on black surrounds a dot. The owner chose it on 2026-12-04. The Quran comes to the heart the way water comes to dead earth. We keep the mark free of lettering so the Arabic name stays in the app, where it is shown with care. Tatmain_Web records the design in `Project_Manag/Docs/Decisions/the_Mark.md`.
+**Water drop is the default app icon.** Morning Dew (Cb) is a cream silhouette on black. The reflection cuts through the shape so the surface behind it shows through. The Quran comes to the heart the way water comes to dead earth. We keep the mark free of lettering so the Arabic name stays in the app, where it is shown with care. Tatmain_Web records the design in `Project_Manag/Docs/Decisions/the_Mark.md`.
 
-[make_icons.py](../../../Code/Development/Brand/make_icons.py) writes both designs, using [the original star geometry](../../../Code/Development/Brand/classic_star.py) for Classic. It writes the Android adaptive, round, monochrome and older launcher files, the iOS app icon and the desktop window icon. Keep its geometry aligned with Tatmain_Web `src/Utils/Brand/drop_Geometry.ts`. Android takes its [launch icon](../Design/Navigation/loading_Screen.md#the-android-launch-window) from the launcher resources.
+[make_icons.py](../../../Code/Development/Brand/make_icons.py) writes both designs, using [the original star geometry](../../../Code/Development/Brand/classic_star.py) for Classic. It writes the Android adaptive, round, monochrome and older launcher files, the iOS app icon and the desktop window icon. [TatmainDrop](../../../shared/src/commonMain/kotlin/com/example/quran/core/design/marks/TatmainDrop.kt) holds the approved 64-unit path. The icon generator reads it directly. Keep the even-odd fill on the launcher, Home, the welcome and the chapter ornament. Android takes its [launch icon](../Design/Navigation/loading_Screen.md#the-android-launch-window) from the launcher resources.
 
 **Classic** is the original gold star on green. Choose it under **Settings → Appearance → App icon**. The Home menu button keeps its water drop in either case. The [artwork rule](../../../Code/Development/Brand/README.md) keeps old versions out of the app. See [launcher behavior](../Investigation/Ui_Assets/app_Icon_Choice.md) before changing any entry point.
 

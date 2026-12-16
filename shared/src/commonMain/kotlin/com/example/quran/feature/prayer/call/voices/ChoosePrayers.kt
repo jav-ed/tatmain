@@ -45,7 +45,7 @@ internal fun ColumnScope.ChoosePrayersStep(
     val colors = QuranTheme.colors
     val fits = voice.fits()
     val usedNow = settings.usingVoice(voice)
-    val pickable = fits - usedNow.toSet()
+    val pickable = settings.availablePrayers(voice)
     // The ticks are kept as the names of the prayers, so they survive a turn of the phone.
     var ticks by rememberSaveable(voice.id, context) { mutableStateOf(startingTicks(voice, context).filter { it in pickable }.joinToString(",") { it.name }) }
     val ticked = ticks.split(',').filter(String::isNotEmpty).map(Prayer::valueOf)

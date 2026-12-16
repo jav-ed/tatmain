@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.call
+package com.example.quran.feature.prayer.call.setup
 
 import com.example.quran.core.notifications.NoticeAnswer
 import com.example.quran.core.prayer.call.CallKind

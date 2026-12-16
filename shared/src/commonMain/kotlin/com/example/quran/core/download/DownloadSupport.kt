@@ -32,6 +32,7 @@ class DownloadSupport(
     val clearListeningCache: (() -> Unit)? = null,
     /** Only a test build has one: the password of the hosted files in the testing phase, typed on the phone. Null in a release build, which then shows no row for it. */
     val testAccess: TestAccess? = null,
+    val timingSource: (() -> com.example.quran.core.prayer.adhan.words.TimingSource)? = null,
 ) {
     /** One disk owner per platform support instance, shared by the UI queue and background audio validation. */
     val store: com.example.quran.core.download.install.DownloadStore by lazy { com.example.quran.core.download.install.DownloadStore(root) }

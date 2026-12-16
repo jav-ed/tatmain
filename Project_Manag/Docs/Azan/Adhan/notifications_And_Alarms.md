@@ -4,9 +4,22 @@ A call to prayer must come at the minute, even when the phone sleeps. What the p
 
 ## Permission status
 
-**2026-12-15.** A switch keeps a person’s choice even when Android cannot deliver it. `CallSettings.nextSetup` in `feature/prayer/call/CallSetup.kt` selects the next action above the switches. No selected prayers means no permission request. With a selection, resolve the place first, then notifications, then exact alarms. Only show the playback category when a voice is selected and the other permissions are available. An unavailable playback channel still allows quiet notices and reminders.
+**2026-12-15.** A switch keeps a person’s choice even when Android cannot deliver it. `CallSettings.nextSetup` in `feature/prayer/call/setup/CallSetup.kt` selects the next action above the switches. With no prayers selected the page makes no automatic permission request. With a selection, resolve the place first, then notifications, then exact alarms. Only show the playback category when a voice is selected and the other permissions are available. An unavailable playback channel still allows quiet notices and reminders.
 
 Use one card because Android can report all channels as unavailable when notifications are off. A stack of warnings made one problem look like three, while a separate setup page would hide the saved choices. The first call can request notifications. After a denial the reader can try again or go to settings when Android no longer offers the question. A disabled category opens its own settings. The scheduler checks access again when the activity resumes. Keep access checks in the scheduler even when the page explains them.
+
+## Test prayer notifications
+
+Open **Call to prayer → Test prayer notifications** even before choosing a place or enabling a prayer. The sheet uses the same permission checks as setup. When both tests are available, [ActionPair](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/controls/ActionPair.kt) gives them equal width and stacks them if either label needs more room.
+
+- **Test now** sends a silent notification immediately. With **Include adhan sound** on, the button reads **Play now**. Either action works without exact alarms.
+- **Test in 15 seconds** also checks Android’s exact alarm delivery. Leave the app to test background delivery. Closing the sheet keeps the test running. **Cancel** clears the test. Choosing the immediate action during the countdown cancels the alarm and delivers the same test once.
+
+Each attempt starts silent. A sound test plays the installed default recording at the chosen prayer volume for up to eight seconds. In Tatmain, the [full-screen player](listening_Player.md) opens as **Adhan test** without naming a prayer. Tap the scene to reveal **Stop and close**. Stop and Back return to the previous screen. A completed sample offers **Replay** and **Done**. Outside Tatmain the playback notification offers Stop. An active adhan prevents a sound test. A real prayer takes priority over a test. Only the listener can confirm that a sound was audible.
+
+The [shared test contract](../../../../shared/src/commonMain/kotlin/com/example/quran/core/prayer/call/PrayerTest.kt) defines the time window. [AndroidPrayerTest](../../../../androidApp/src/main/kotlin/com/example/quran/call/AndroidPrayerTest.kt) uses the regular alarm and receiver with a unique, single-use ticket stored separately from the weekly schedule. Cancellation invalidates that ticket before cancelling the alarm. Late or duplicate broadcasts cannot start audio. A reboot never rearms a test. The timer never reports delivery by itself.
+
+See [device checks](../../Setup/App_Skills/Device_Checks/call_To_Prayer_Alarm.md) for what a short test can establish.
 
 ## Android
 

@@ -6,39 +6,28 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.PathParser
 
-/** The launcher's outline and dot in a tight 36 × 48 view of its 108-unit canvas. */
+// Morning Dew (Cb). make_icons.py reads this exact path for every platform. The reflection is a hole.
+private const val MORNING_DEW = "M32 1C30 15 17 32 17 46A15 15 0 0 0 47 46C47 32 34 15 32 1ZM28 32C22 38 20 49 26 51C30 52 25 44 28 32Z"
+
+// Anchor the menu reveal and welcome motion at the heart of the bowl in the 64-unit view.
+internal const val DROP_ANCHOR_FRACTION = 42f / 64f
+
 @Composable
 internal fun TatmainDrop(ink: Color, modifier: Modifier) {
-    val drop = remember { PathParser().parsePathString(DROP).toPath() }
-    val stroke = remember { Stroke(STROKE, join = StrokeJoin.Round) }
+    val drop = remember {
+        PathParser().parsePathString(MORNING_DEW).toPath().apply { fillType = PathFillType.EvenOdd }
+    }
     Canvas(modifier) {
-        val k = minOf(size.width / VIEW_WIDTH, size.height / VIEW_HEIGHT)
+        val k = minOf(size.width / 32f, size.height / 64f)
         translate(center.x, center.y) {
             scale(k, k, pivot = Offset.Zero) {
-                translate(-DOT_X, -VIEW_CENTER_Y) {
-                    drawPath(drop, ink, style = stroke)
-                    drawCircle(ink, radius = DOT_RADIUS, center = Offset(DOT_X, DOT_Y))
-                }
+                translate(-32f, -32f) { drawPath(drop, ink) }
             }
         }
     }
 }
-
-private const val DROP = "M54,29.25 C58.25,41.40 68.62,43.09 68.62,56.25 A14.62,14.62 0 0 1 39.38,56.25 C39.38,43.09 49.75,41.40 54,29.25 Z"
-private const val DOT_X = 54f
-private const val DOT_Y = 57.38f
-private const val DOT_RADIUS = 5.17f
-// The part of the icon's viewport the drop stands in, with room for its line.
-private const val VIEW_WIDTH = 36f
-private const val VIEW_CENTER_Y = 50f
-private const val VIEW_HEIGHT = 48f
-private const val STROKE = 3.82f
-
-/** On the square Home mark, the dot sits just below the middle. */
-internal const val DROP_DOT_FRACTION = .5f + (DOT_Y - VIEW_CENTER_Y) / VIEW_HEIGHT

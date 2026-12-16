@@ -12,6 +12,10 @@ import android.content.Intent
 class CallReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val id = checkNotNull(intent.data?.takeIf { it.scheme == CallAlarms.SCHEME }?.schemeSpecificPart) { "A call alarm came without the address of its notice: ${intent.data}" }
+        if (id.startsWith(com.example.quran.core.prayer.call.PrayerTest.PREFIX)) {
+            (context.applicationContext as com.example.quran.QuranApplication).prayerTest.receive(id)
+            return
+        }
         val store = CallStore(context)
         val notices = store.load()
         val notice = notices.firstOrNull { it.id == id } ?: return

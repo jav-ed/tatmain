@@ -167,6 +167,7 @@ private fun AssetKind.searchHint(): String = when (this) {
     AssetKind.Font -> "Font name or style"
     AssetKind.Adhan -> "Voice name"
     AssetKind.Picture -> "Reciter's name"
+    AssetKind.Background -> "Background name"
     AssetKind.Drawing -> "Drawing name"
     AssetKind.Recitation -> error("Recitations are listed on the page of their reciters, not in a list of a kind")
     AssetKind.QuranText -> error("The Quran text has no list of its own")

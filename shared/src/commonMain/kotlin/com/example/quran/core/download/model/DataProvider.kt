@@ -24,7 +24,7 @@ enum class DataProvider(val displayName: String, val address: String, val gave: 
     // The faces of the reciters come from our own server (core/audio/faces/ReciterFaces.kt); each face names the page it was taken from. Not an institution, so no du'a.
     ReciterFaces("our own server", "assets.tatmain.javedab.com", "the faces of the reciters, each taken from the page named in its credit", islamicInstitution = false, creditInApp = false),
     // The drawings we make ourselves (the drawn places of the adhan screen, core/home/drawing/OurDrawing.kt), served from the same server. Ours, so nobody is thanked and there is no credit line.
-    OurDrawings("our own server", "assets.tatmain.javedab.com", "the drawings of the app, made by us", islamicInstitution = false, creditInApp = false),
+    OurDrawings("our own server", "assets.tatmain.javedab.com", "the drawings and illustrations made for Tatmain", islamicInstitution = false, creditInApp = false),
     // An Islamic institution (Brand/thanks_And_Dua.md): the pictures of its imams that a face is taken from are thanked with the du'a.
     TwoHolyMosques("Presidency of Religious Affairs at the Two Holy Mosques", "prh.gov.sa", "the pictures of its imams", islamicInstitution = true),
 }

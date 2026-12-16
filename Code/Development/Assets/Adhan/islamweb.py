@@ -30,7 +30,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "Code/Development/Assets"))
-import assets_library  # noqa: F401,E402  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401,E402  (puts the tools of Quran_Resources on the import path)
 from Sound.probe import facts  # noqa: E402
 from pauses import pieces as phrases  # noqa: E402
 

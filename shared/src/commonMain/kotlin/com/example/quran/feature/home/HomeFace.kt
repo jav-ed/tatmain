@@ -118,6 +118,8 @@ internal fun HomeFace(
         // The veil under the foot reaches up to the top of it, from the bottom of the screen: the bar of the system stands under the foot, so its height is part of it.
         SceneBackdrop(
             scene, pictureSky, sky.moon, look, wordsBottom, camera = camera, barLift = lift, foot = linesHeight + with(density) { insets.getBottom(density).toDp() },
+            // The idle Home breeze can settle. Keep the picker and touch-driven viewer at their usual cadence.
+            settleBreeze = touch != null,
             modifier = if (behind == null) Modifier else Modifier.recordedAsBehind(behind),
         )
         // What stands on the scene fades as a view comes over it, so the edge of the view never cuts a line of it in half.

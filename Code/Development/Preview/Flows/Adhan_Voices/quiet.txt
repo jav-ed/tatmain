@@ -1,0 +1,40 @@
+# The offscreen fetcher serves the same catalogue and full-size WebPs as the CDN.
+size: 390x844
+density: 1
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: all
+clock: hand
+downloads: instant
+downloaded: adhan:aladhan-a1
+tap: Adhan voices
+wait: 850
+tap: Play Ahmad al-Nafees
+wait: 600
+tap: Open player
+wait: 700
+adhanat: 61
+sleep: 1200
+wait: 450
+see: 1:01
+shot: aqsa.png
+wait: 3700
+shot: quiet.png
+missing: Use this voice
+tap: Show controls
+wait: 500
+see: Pause Ahmad al-Nafees
+see: 1:01
+tap: Player options
+wait: 500
+shot: menu.png
+wait: 3200
+see: Player backgrounds
+tap: Player options
+wait: 500
+tap: Pause Ahmad al-Nafees
+wait: 3600
+see: Play Ahmad al-Nafees
+shot: paused.png
+callvoices: none

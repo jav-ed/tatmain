@@ -13,5 +13,7 @@ downloaded: adhan:aladhan-a1,adhan:malmo-2012
 tap: Sound for Fajr
 tap: Play Ahmad al-Nafees
 shot: preview.png
-tap: Use for Fajr
+tap: Use this voice
+see: Use it for which prayers?
+tap: Use
 callvoices: FAJR=aladhan-a1

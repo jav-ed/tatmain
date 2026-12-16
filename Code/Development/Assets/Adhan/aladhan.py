@@ -5,7 +5,7 @@
 """Check the adhan voices of AlAdhan against our list: each file is fetched into Scratch, and its size, its length and where its sound begins are compared.
 
 The list is the app's own resource (shared/src/commonMain/composeResources/files/downloads/adhan_aladhan.txt). There is no hash on purpose: we neither host nor make
-these files (Quran_Assets, Project_Manag/Docs/Decisions/hash_Policy.md), so a changed size or length means AlAdhan changed the file, and the list is updated by
+these files (Quran_Resources, Project_Manag/Docs/Decisions/hash_Policy.md), so a changed size or length means AlAdhan changed the file, and the list is updated by
 hand after a listen. A start above zero must stay before the first sound, and the first sound must not come long after it. Needs ffmpeg.
 
     uv run Code/Development/Assets/Adhan/aladhan.py            # files kept from an earlier run are used again
@@ -19,7 +19,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "Code/Development/Assets"))
-import assets_library  # noqa: F401,E402  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401,E402  (puts the tools of Quran_Resources on the import path)
 from Acquisition.transfer import download  # noqa: E402
 from Sound.probe import facts  # noqa: E402
 from check_timings import HOP, loudness  # noqa: E402

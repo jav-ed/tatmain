@@ -179,6 +179,10 @@ data object PrayerCallPage : Route
 @Serializable
 data class AdhanPage(val prayer: String) : Route
 
+/** Displayed only while the test service is playing. Never persist this in the navigation stack. */
+@Serializable
+internal data object AdhanTestPage : Route
+
 /** The adhan's own settings page: the adhan screen at full size with the choices of its picture, effects, words and sound floating over it (Project_Manag/Docs/Azan/screens.md). */
 @Serializable
 data object AdhanLookPage : Route

@@ -50,6 +50,10 @@ def frames(serial, package):
     if "Total frames rendered" not in dump:
         sys.exit(f"The system has no frame counters for {package}: the app is not running. Open it first.\n{dump[:300]}")
     print("Frames (dumpsys gfxinfo):")
+    # Android reports the last histogram bucket as its percentile when the window was completely still.
+    if re.search(r"^Total frames rendered:\s+0$", dump, re.MULTILINE):
+        print("  frames                     0")
+        return
     for text, label in FRAME_LINES:
         match = re.search(rf"^\s*{re.escape(text)}:\s*(.+)$", dump, re.MULTILINE)
         if match:

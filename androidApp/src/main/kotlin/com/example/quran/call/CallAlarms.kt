@@ -24,13 +24,21 @@ class CallAlarms(context: Context) {
     fun arm(notices: List<CallNotice>, nowMillis: Long): List<CallNotice> {
         check(canSetExact()) { "The phone does not allow exact alarms, so no call can be set (the page asks the reader to allow them)" }
         val coming = notices.filter { it.utcSeconds * MILLIS > nowMillis }
-        coming.forEach { manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, it.utcSeconds * MILLIS, pendingIntent(it.id, PendingIntent.FLAG_UPDATE_CURRENT)!!) }
+        coming.forEach { armOnce(it.id, it.utcSeconds * MILLIS) }
         return coming
+    }
+
+    fun armOnce(id: String, dueMillis: Long) {
+        manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, dueMillis, pendingIntent(id, PendingIntent.FLAG_UPDATE_CURRENT)!!)
     }
 
     /** Takes the alarms of these calls away. One that is not set is skipped: the intent is only looked up, never made. */
     fun cancel(notices: List<CallNotice>) {
-        notices.forEach { notice -> pendingIntent(notice.id, PendingIntent.FLAG_NO_CREATE)?.let { manager.cancel(it); it.cancel() } }
+        notices.forEach { cancelOne(it.id) }
+    }
+
+    fun cancelOne(id: String) {
+        pendingIntent(id, PendingIntent.FLAG_NO_CREATE)?.let { manager.cancel(it); it.cancel() }
     }
 
     private fun pendingIntent(id: String, flag: Int): PendingIntent? {

@@ -8,12 +8,12 @@ clock: settled
 downloads: instant
 downloaded: adhan:adam-synagda,adhan:atcovi
 tap: Adhan voices
-see: 8 voices are not on this phone
-tap: Get all · 30.1 MB
-see: Get 8
+see: 6 voices are not on this phone
+tap: Get all · 19.3 MB
+see: Get 6
 shot: ask_all.png
 tap: Close
-see: 8 voices are not on this phone
+see: 6 voices are not on this phone
 tap: Get Andrewler
 shot: ask_one.png
 tap: Get it
@@ -24,13 +24,14 @@ see: Thank you, Andrewler and Wikimedia Commons.
 shot: installed.png
 tap: Close
 see: Play Andrewler
-see: 7 voices are not on this phone
-tap: Get all · 28.6 MB
-tap: Get 7
+see: 5 voices are not on this phone
+tap: Get all · 17.8 MB
+tap: Get 5
 sleep: 1500
 wait: 600
 missing: voices are not on this phone
-see: Play Shalqar mosque
+missing: Play Shalqar mosque
+see: Play Malmö Fajr
 shot: all_here.png
 tap: Close the adhan voices
-see: All 10 on this phone
+see: All 8 on this phone
