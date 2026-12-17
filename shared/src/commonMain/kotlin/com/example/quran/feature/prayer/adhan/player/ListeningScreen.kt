@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.adhan.player
 
+import com.example.quran.core.design.theme.ClaimFullScreen
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,6 +47,8 @@ internal fun ListeningScreen(
     onToggle: () -> Unit, onSeek: (Int) -> Unit, action: @Composable () -> Unit, onCollapse: () -> Unit,
 ) = key(voice.id) {
     RequestPresets(downloads)
+    // The player takes the whole window: the recitation's reciter bar of the pages under it must not show here.
+    ClaimFullScreen()
     val timeline by produceState<ListeningTimeline?>(null, downloads.timingSource, voice.id) { value = ListeningTimeline.load(voice, downloads.timingSource) }
     val progress by player.progress.collectAsState()
     val current = progress.takeIf { playback.recordingId == voice.id }
@@ -82,10 +85,21 @@ internal fun ListeningScreen(
             val large = isLargeText()
             val short = maxHeight < 560.dp || large
             val landscape = maxWidth >= 540.dp && maxHeight < 500.dp && !large
-            val controls: @Composable () -> Unit = {
-                if (cues != null) QuranText(fit, type.caption, color = Dusk.quiet, textAlign = TextAlign.Center)
-                ListeningControls(voice, player, playback, position, length, ready, cues, onToggle, onSeek) { drag = it }
-                Box(Modifier.padding(vertical = Spacing.m)) { action() }
+            // One title throughout the fade. Keep the phrase centred once the controls leave.
+            val enter = fadeIn(motionSpec()) + expandVertically(motionSpec(), expandFrom = Alignment.Bottom)
+            val exit = fadeOut(motionSpec(Motion.SLOW_MILLIS)) + shrinkVertically(motionSpec(Motion.TRAVEL_MILLIS), shrinkTowards = Alignment.Bottom)
+            // The waveform stays when the controls rest; the rest fades with them.
+            val controls: @Composable ColumnScope.() -> Unit = {
+                AnimatedVisibility(!quiet && cues != null, enter = enter, exit = exit) {
+                    QuranText(fit, type.caption, color = Dusk.quiet, textAlign = TextAlign.Center)
+                }
+                ListeningTrack(voice, playback, position, length, ready, onSeek) { drag = it }
+                AnimatedVisibility(!quiet, enter = enter, exit = exit) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        ListeningControls(voice, player, playback, position, length, ready, cues, onToggle, onSeek)
+                        Box(Modifier.padding(vertical = Spacing.m)) { action() }
+                    }
+                }
             }
             Column(Modifier.fillMaxSize()) {
                 Row(Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight), verticalAlignment = Alignment.CenterVertically) {
@@ -112,13 +126,10 @@ internal fun ListeningScreen(
                     val title: @Composable (Boolean) -> Unit = { scrolls ->
                         ListeningTitle(voice.name, fit, cues, position, call.look.showMeaning, scrolls, minimal = quiet)
                     }
-                    // One title throughout the fade. Keep the phrase centred once the controls leave.
-                    val enter = fadeIn(motionSpec()) + expandVertically(motionSpec(), expandFrom = Alignment.Bottom)
-                    val exit = fadeOut(motionSpec(Motion.SLOW_MILLIS)) + shrinkVertically(motionSpec(Motion.TRAVEL_MILLIS), shrinkTowards = Alignment.Bottom)
                     if (landscape) {
                         Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.weight(1f)) { title(true) }
-                            if (!quiet) Column(Modifier.weight(1.1f).verticalScroll(rememberScrollState()),
+                            Column(Modifier.weight(1.1f).verticalScroll(rememberScrollState()),
                                 horizontalAlignment = Alignment.CenterHorizontally) { controls() }
                         }
                     } else {
@@ -127,9 +138,7 @@ internal fun ListeningScreen(
                         Column(body, horizontalAlignment = Alignment.CenterHorizontally) {
                             val room = if (scroll) Modifier.padding(vertical = Spacing.xl) else Modifier.weight(1f)
                             Box(room.fillMaxWidth(), contentAlignment = BiasAlignment(0f, if (quiet) -.18f else -.21f)) { title(!scroll) }
-                            AnimatedVisibility(!quiet, enter = enter, exit = exit) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) { controls() }
-                            }
+                            controls()
                         }
                     }
                 }

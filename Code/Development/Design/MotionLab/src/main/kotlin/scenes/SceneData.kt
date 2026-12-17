@@ -5,7 +5,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * One adhan scene of Tatmain_Web as exported by art/web_scenes.ts: shader text and geometry, never retyped.
+ * One adhan scene of Tatmain_Web as exported by Design/Web_Scenes/export.ts: shader text and geometry, never retyped.
  * `frame` is the shape the web gives its canvas (the painting's, or the screen's for Al-Aqsa); `composite` is how
  * the canvas meets the page (screened over the painting, or copied whole). `reference` holds Al-Aqsa's cloth frames.
  */

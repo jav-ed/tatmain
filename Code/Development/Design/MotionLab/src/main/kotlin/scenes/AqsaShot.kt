@@ -132,7 +132,7 @@ internal class AqsaShot(private val twilight: Boolean, paintingW: Int, paintingH
     }
 
     /**
-     * Proves the port before the scene draws: the website's own update() made these frames (art/web_scenes.ts),
+     * Proves the port before the scene draws: the website's own update() made these frames (Design/Web_Scenes/export.ts),
      * and every number must agree. A Float rounding apart is allowed; anything more is a wrong port.
      */
     fun check(reference: JSONObject) {

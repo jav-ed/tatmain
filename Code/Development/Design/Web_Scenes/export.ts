@@ -1,14 +1,20 @@
-// Writes the adhan scenes of Tatmain_Web as plain data for the GL prototype in Motion Lab:
-//   bun art/web_scenes.ts <Tatmain_Web root> <output folder>
-// Run by web_scenes.py, which resolves the website. The website is only read, never written.
+// Writes the adhan scenes of Tatmain_Web as plain data for a GL renderer on the phone:
+//   bun export.ts <Tatmain_Web root> <output folder> <lab|app>
+// Run by import_into_app.py (the app) and MotionLab/art/web_scenes.py (the prototype), which resolve the website.
+// The website is only read, never written. "app" rounds every number to the Float the GPU gets anyway and keeps
+// a sample of Al-Aqsa's reference cloth (for the app's test), so the files stay small in git and the APK.
 //
 // The shaders and the geometry come from the website's own modules, so the phone draws exactly
 // what the web draws and nothing is retyped (Investigation/Ui_Assets/Animation/Web_Scenes).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const [web, out] = process.argv.slice(2);
-if (!web || !out) throw Error("Usage: bun art/web_scenes.ts <Tatmain_Web root> <output folder>");
+const [web, out, mode] = process.argv.slice(2);
+if (!web || !out || (mode !== "lab" && mode !== "app")) throw Error("Usage: bun export.ts <Tatmain_Web root> <output folder> <lab|app>");
+const app = mode === "app";
+// Every 17th cloth point: enough to catch a wrong port anywhere on the cloth, a few kilobytes instead of 3 MB.
+const SAMPLE = 17;
+const sampled = (values: ArrayLike<number>) => Array.from(values).filter((_, i) => Math.floor(i / 3) % SAMPLE === 0);
 const adhan = join(web, "src/Scripts/Browser_Client/Adhan");
 
 const three = await import(join(web, "node_modules/three/build/three.module.js"));
@@ -39,9 +45,13 @@ function blending(material: any) {
 
 function mesh(object: any) {
   const geometry = object.geometry;
-  const attributes: Record<string, { size: number; data: number[] }> = {};
+  const attributes: Record<string, { size: number; count: number; data: number[] }> = {};
+  // DynamicDrawUsage is Three.js's own mark for a geometry rewritten every frame (the Al-Aqsa cloth).
+  const live = geometry.attributes.position.usage === three.DynamicDrawUsage;
   for (const [name, attribute] of Object.entries<any>(geometry.attributes)) {
-    attributes[name] = { size: attribute.itemSize, data: Array.from(attribute.array as ArrayLike<number>) };
+    // The app computes a live cloth's points and normals itself every frame, so it needs only their count.
+    const computed = app && live && (name === "position" || name === "normal");
+    attributes[name] = { size: attribute.itemSize, count: attribute.count, data: computed ? [] : Array.from(attribute.array as ArrayLike<number>) };
   }
   if (!geometry.index) throw Error("Every scene mesh is indexed in the website; this one is not.");
   const material = object.material;
@@ -54,8 +64,7 @@ function mesh(object: any) {
     depthWrite: material.depthWrite as boolean,
     uniforms: uniforms(material.uniforms),
     attributes,
-    // DynamicDrawUsage is Three.js's own mark for a geometry rewritten every frame (the Al-Aqsa cloth).
-    live: geometry.attributes.position.usage === three.DynamicDrawUsage,
+    live,
     index: Array.from(geometry.index.array as ArrayLike<number>),
   };
 }
@@ -78,7 +87,7 @@ function paintingScene(place: string) {
 
 // Al-Aqsa draws the whole picture itself, at the screen's shape, with the cloth in front (renderer.ts draw).
 // Its cloth moves by JavaScript every frame, so the phone ports that code; the reference frames below,
-// made here by the website's own update(), let the phone prove its port before it draws.
+// made here by the website's own update(), let the port prove itself (the motion lab before it draws, the app in AqsaClothTest).
 function aqsa() {
   // Both Al-Aqsa portraits are 863×1823 (backgrounds.json); the phone checks its painting against this.
   const portrait = { naturalWidth: 863, naturalHeight: 1823 };
@@ -92,8 +101,9 @@ function aqsa() {
       seconds, width, height, twilight,
       crop: u.crop.value.toArray(), hoist: u.hoist.value.toArray(), vertical: u.vertical.value,
       anchor: o.anchor.value.toArray(), ratio: o.ratio.value,
-      position: Array.from(cloth.geometry.attributes.position.array as Float32Array),
-      normal: Array.from(cloth.geometry.attributes.normal.array as Float32Array),
+      every: app ? SAMPLE : 1,
+      position: app ? sampled(cloth.geometry.attributes.position.array) : Array.from(cloth.geometry.attributes.position.array as Float32Array),
+      normal: app ? sampled(cloth.geometry.attributes.normal.array) : Array.from(cloth.geometry.attributes.normal.array as Float32Array),
     });
   }
   return { frame: "screen", composite: "copy", reference: cases, passes: [{ target: "frame", mipmaps: false, depth: true, meshes: ordered(shot.scene) }] };
@@ -130,5 +140,7 @@ function fjord() {
 mkdirSync(out, { recursive: true });
 const painted = ["makkah", "madinah", "java", "sahel", "andalusia", "dusk"];
 const scenes: Record<string, object> = { ...Object.fromEntries(painted.map((p) => [p, paintingScene(p)])), fjord: fjord(), aqsa: aqsa() };
-for (const [name, scene] of Object.entries(scenes)) writeFileSync(join(out, `${name}.json`), JSON.stringify({ source: "Tatmain_Web", ...scene }));
+// Float32 written as its shortest decimal: the same value on the GPU, half the characters of a double.
+const float32 = (_: string, v: unknown) => (app && typeof v === "number" && !Number.isInteger(v) ? Number(Math.fround(v).toPrecision(9)) : v);
+for (const [name, scene] of Object.entries(scenes)) writeFileSync(join(out, `${name}.json`), JSON.stringify({ source: "Tatmain_Web", ...scene }, float32));
 console.log(`web_scenes: wrote ${Object.keys(scenes).join(", ")} to ${out}`);

@@ -14,7 +14,7 @@
 
 Al-Aqsa is the one scene with JavaScript that runs every frame: the cloth of `Aqsa/flag.ts`, the crop and hoist of `Aqsa/scene.ts` and Three.js's normals. `scenes/AqsaShot.kt` ports those lines. The exporter also saves three frames made by the website's own code (0 s, 20 s, and 31.5 s at blue hour), and the screen refuses to open unless the port agrees with them to a Float's rounding.
 
-The shaders, the geometry the web builds for them and the paintings come by script, never by hand: `art/web_scenes.py` runs `art/web_scenes.ts` on the website's own modules (the website is only read), copies the hosted WebPs from Quran_Resources and checks their SHA-256 against the website's list, bundles the WebView script and writes the AGSL. `generate.sh` runs it with the other artwork.
+The shaders, the geometry the web builds for them and the paintings come by script, never by hand: `art/web_scenes.py` runs `Code/Development/Design/Web_Scenes/export.ts` on the website's own modules (the website is only read), copies the hosted WebPs from Quran_Resources and checks their SHA-256 against the website's list, bundles the WebView script and writes the AGSL. `generate.sh` runs it with the other artwork.
 
 ## Run it again
 

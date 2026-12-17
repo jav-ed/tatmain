@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,6 +50,7 @@ import com.example.quran.core.design.feedback.rememberGatedHaptics
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.LocalBarLift
+import com.example.quran.core.design.theme.LocalFullScreenClaims
 import com.example.quran.core.design.theme.LocalBarStandSink
 import com.example.quran.core.design.theme.LocalSystemBarsOverride
 import com.example.quran.core.design.theme.QuranTheme
@@ -272,10 +274,13 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
             remember(audio) { audio.state.map { it.testing } }.collectAsState(audio.state.value.testing).value
         } == true
         val onCall = testingAdhan || backStack.lastOrNull() is AdhanPage
-        val playerShown = !onCall && playerState !is PlayerState.Idle
+        // A call, or a screen that claims the whole window (the full-screen adhan player), hides the bars that belong to the pages under it.
+        val fullScreenClaims = remember { mutableIntStateOf(0) }
+        val fullScreen = onCall || fullScreenClaims.intValue > 0
+        val playerShown = !fullScreen && playerState !is PlayerState.Idle
         // Place search and prayer times work offline. A reading download error here looks like the place failed to save.
         // Leave the download running and show its status again when the reader leaves this flow.
-        val hideReadingBar = onCall || (slide?.fullSize == true && slide.content == HomeContent.Prayer) || when (backStack.lastOrNull()) {
+        val hideReadingBar = fullScreen || (slide?.fullSize == true && slide.content == HomeContent.Prayer) || when (backStack.lastOrNull()) {
             Welcome, PrayerTimesPage, PrayerPlacePage, PrayerSettingsPage, PrayerMethodPage, PrayerMonthPage -> true
             else -> false
         }
@@ -289,7 +294,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f).then(if ((playerShown && !barPlace.floating) || loaderShown) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
-                    CompositionLocalProvider(LocalBarStandSink provides barPlace.sink, LocalBarLift provides barPlace.lift) { Screens(wiring, backStack, requests, testingAdhan) }
+                    CompositionLocalProvider(LocalBarStandSink provides barPlace.sink, LocalBarLift provides barPlace.lift, LocalFullScreenClaims provides fullScreenClaims) { Screens(wiring, backStack, requests, testingAdhan) }
                 }
                 ReadingLoaderBar(viewModel.readingLoader, onOpenDownloads = { wiring.value.open(DownloadsPage) }, hidden = hideReadingBar, aboveSystemBar = !playerShown)
                 barPlace.Reserve()
@@ -303,7 +308,9 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
                 playerSheetOpen = true
             }
             val inReader = backStack.lastOrNull() is Reader
-            if (!onCall) PlayerBarHost(
+            // A bar that is not drawn leaves no room behind it either.
+            LaunchedEffect(fullScreen) { if (fullScreen) barPlace.height.intValue = 0 }
+            if (!fullScreen) PlayerBarHost(
                 playerState, { surah -> state.metadata.surah(surah).transliteratedName }, { reciter -> ReciterPortrait(reciter, 40.dp, round = true) }, player,
                 onOpen = openPlayer,
                 onOpenReader = if (onHome) showPlayingInReader else null,

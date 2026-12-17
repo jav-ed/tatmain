@@ -24,19 +24,13 @@ import com.example.quran.core.prayer.adhan.words.ListeningTimeline
 import com.example.quran.feature.prayer.call.voices.ringOf
 import com.example.quran.feature.prayer.call.voices.ringWords
 
+/** The time and the waveform. They stay while the other controls rest, because the waveform shows the adhan's way (owner, 2026-12-17). */
 @Composable
-internal fun ListeningControls(
-    voice: AdhanVoice, player: AdhanPlayer, playback: AdhanPlayback, position: Int, length: Int, ready: Boolean,
-    timeline: ListeningTimeline?, toggle: () -> Unit, seek: (Int) -> Unit, onDrag: (Int?) -> Unit,
+internal fun ListeningTrack(
+    voice: AdhanVoice, playback: AdhanPlayback, position: Int, length: Int, ready: Boolean,
+    seek: (Int) -> Unit, onDrag: (Int?) -> Unit,
 ) {
     val type = QuranTheme.typography
-    val options by player.options.collectAsState()
-    fun configure(value: PreviewOptions) {
-        val current = player.state.value
-        if (current.isPreview && current.recordingId == voice.id && current !is AdhanPlayback.Loading) player.configurePreview(value)
-    }
-    val index = timeline?.indexAt(position) ?: 0
-    val playing = playback is AdhanPlayback.Playing
     val label = when (playback) {
         is AdhanPlayback.Failed -> "Could not play · Try again"
         is AdhanPlayback.Loading -> "Preparing…"
@@ -53,6 +47,25 @@ internal fun ListeningControls(
             QuranText("−" + adhanClock((length - position).coerceAtLeast(0)), type.caption, color = Dusk.ink,
                 modifier = Modifier.clearAndSetSemantics { contentDescription = "${adhanClock((length - position).coerceAtLeast(0))} remaining" })
         }
+    }
+}
+
+/** Speed, the phrase steps, play and repeat. */
+@Composable
+internal fun ListeningControls(
+    voice: AdhanVoice, player: AdhanPlayer, playback: AdhanPlayback, position: Int, length: Int, ready: Boolean,
+    timeline: ListeningTimeline?, toggle: () -> Unit, seek: (Int) -> Unit,
+) {
+    val type = QuranTheme.typography
+    val options by player.options.collectAsState()
+    fun configure(value: PreviewOptions) {
+        val current = player.state.value
+        if (current.isPreview && current.recordingId == voice.id && current !is AdhanPlayback.Loading) player.configurePreview(value)
+    }
+    val index = timeline?.indexAt(position) ?: 0
+    val playing = playback is AdhanPlayback.Playing
+    val large = isLargeText()
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(Modifier.fillMaxWidth().padding(vertical = Spacing.xs), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceEvenly) {
             SymbolButton("Playback speed ${options.rate.label}", { configure(options.copy(rate = options.rate.next())) },

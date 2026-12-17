@@ -6,7 +6,7 @@
 
     uv run Code/Development/Design/MotionLab/art/web_scenes.py
 
-The shaders and geometry are exported by web_scenes.ts from Tatmain_Web's own modules. The paintings are the
+The shaders and geometry are exported by Web_Scenes/export.ts from Tatmain_Web's own modules. The paintings are the
 hosted WebPs the app downloads, copied from Quran_Resources and checked against the website's list of them.
 Both sibling repositories are only read.
 """
@@ -68,7 +68,7 @@ def main() -> None:
     web = sibling("Tatmain_Web")
     resources = sibling("Quran_Resources")
     OUT.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["bun", str(LAB / "art/web_scenes.ts"), str(web), str(OUT)], check=True)
+    subprocess.run(["bun", str(LAB.parent / "Web_Scenes/export.ts"), str(web), str(OUT), "lab"], check=True)
     copy_paintings(web, resources)
     bundle_webview(web)
     to_agsl(OUT / "makkah.json", OUT / "makkah.agsl")

@@ -1,6 +1,6 @@
 # The web adhan scenes on the phone
 
-*Asked by the owner on 2026-12-17: the adhan player of Tatmain_Web (Three.js) looks far more beautiful than the one in the app. Can we reuse Three.js, or what it does, in the Kotlin app?* Verdict: **the same shader text on an OpenGL ES surface (option B), proven on the phone on 2026-12-17; the owner's look on the phone is still open.** The [prototype](prototype.md) draws the website's scenes unchanged, picture for picture, at half the CPU and memory of Three.js in a WebView. See [options](options.md).
+*Asked by the owner on 2026-12-17: the adhan player of Tatmain_Web (Three.js) looks far more beautiful than the one in the app. Can we reuse Three.js, or what it does, in the Kotlin app?* Verdict: **the same shader text on an OpenGL ES surface (option B). The owner saw the prototype and asked for it in the app (2026-12-17); the Android adhan player draws all nine scenes this way.** The [prototype](prototype.md) draws the website's scenes unchanged, picture for picture, at half the CPU and memory of Three.js in a WebView. See [options](options.md).
 
 **In short.** Three.js is not what makes the web scenes beautiful. The beauty is about 1,000 lines of our own GLSL shaders: small programs that the graphics chip runs for every pixel, and they read the painting underneath. Three.js only carries them to the screen. The app copies the scenes with Compose Canvas lines and dots drawn over the painting, and no amount of Canvas craft reaches per-pixel light. Compose can host the same kind of GPU program, so the real question is how to run our shaders on the phone, not how to run Three.js.
 
@@ -16,3 +16,11 @@
 - The web scenes: Tatmain_Web, `src/Scripts/Browser_Client/Adhan/` (`Landscapes/renderer.ts` is the whole Three.js part; the shaders are in `Fjord/`, `Landscapes/Light/`, `Landscapes/details.ts` and `Landscapes/Aqsa/`). Its `Project_Manag/Docs/Setup/adhan_Review.md` says which file owns what.
 - The app's player: [LandscapeLight.kt](../../../../../../shared/src/commonMain/kotlin/com/example/quran/feature/prayer/adhan/player/LandscapeLight.kt) and [AqsaFlag.kt](../../../../../../shared/src/commonMain/kotlin/com/example/quran/feature/prayer/adhan/player/AqsaFlag.kt); the decision for native drawing is in [listening player](../../../../Azan/Adhan/listening_Player.md).
 - The place to try things on the phone: [Tatmain Motion](../motion_Lab.md).
+
+## In the app
+
+- **Import.** `uv run Code/Development/Design/Web_Scenes/import_into_app.py` exports every scene from Tatmain_Web (through `Web_Scenes/export.ts`, the same exporter the lab uses) into `shared/src/commonMain/composeResources/files/web_scenes/`. Run it after any change to a web scene; the files are never edited by hand.
+- **Code.** [scene/](../../../../../../shared/src/commonMain/kotlin/com/example/quran/feature/prayer/adhan/player/scene) holds the scene file reader with its checks, the places with their framing, the Al-Aqsa cloth port and `PaintedLandscape`; the Android drawing is in its `gl/` beside the Android source (an OpenGL ES 3 context on its own thread, 30 frames a second, on a TextureView-backed surface so sheets can fade over it). Desktop and iOS keep the Compose studies.
+- **Proof.** `AqsaClothTest` holds the cloth port to frames the website's own code wrote into `aqsa.json`.
+- **Flag rooms.** The full-screen player keeps the website's flag place; the listener and editor screens pass their own room (`FlagRoom.kt`), as AqsaFlag did.
+- **Cost.** The scene thread takes about 14% of one core on the Galaxy S24+ while the adhan plays and nothing while it is paused or the app is in the background.

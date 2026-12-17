@@ -1,7 +1,6 @@
 package com.example.quran.feature.prayer.adhan.player
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -14,7 +13,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
@@ -28,6 +26,7 @@ import com.example.quran.core.home.HomeSettings
 import com.example.quran.core.prayer.adhan.background.PlayerBackgrounds
 import com.example.quran.core.prayer.adhan.look.AdhanLook
 import com.example.quran.core.scene.drawing.LocalDrawings
+import com.example.quran.feature.prayer.adhan.player.scene.PaintedLandscape
 import kotlinx.coroutines.CancellationException
 
 /** These inks belong to the illustrated night sky, independently of the library's paper theme. */
@@ -78,10 +77,7 @@ internal fun AdhanStage(
                     art.reportUnreadable(pack, failure)
                 }
             }
-            image?.let {
-                Image(it, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                LandscapeLight(pack.id, running && look.animatePresets, flag)
-            }
+            image?.let { PaintedLandscape(pack.id, it, running && look.animatePresets, flag) }
         }
         // A permanent veil protects the words. Only the extra shade beneath controls fades away.
         Spacer(Modifier.fillMaxSize().drawWithCache {
