@@ -1,0 +1,19 @@
+# Keep the time on one line and Review reachable at large text in a narrow mirrored layout.
+size: 320x700
+density: 1
+fontScale: 1.65
+direction: rtl
+theme: Dark
+route: prayer
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: notices
+callOn: ASR,MAGHRIB
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1,adhan:malmo-2012,adhan:aladhan-a2
+wait: 600
+shot: page.png
+tap: Review
+see: Allow alarms
+shot: setup.png

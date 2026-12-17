@@ -72,6 +72,34 @@ class CallFlowTest : FlowTest() {
     }
 
     @Test
+    fun reviewForALaterPrayerOpensSetupAndClearsAfterGrant() {
+        val scheduler = FixedCallScheduler(CallPermissions(true, false))
+        val store = storeWith(CallSettings().with(Prayer.ISHA, CallKind.Notice))
+        runApp(store, startRoutes = parseStartRoute("prayer"), ready = "The month", zonedClock = friday, callScheduler = scheduler) {
+            assertShown("Alarms & reminders disabled")
+            onNodeWithText("Review").performClick()
+            assertShown("Allow alarms")
+            assertTrue(scheduler.settingsOpened.isEmpty())
+            scheduler.allow(exactAlarms = true, notices = true)
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { scheduler.set.isNotEmpty() }
+            backToPrayerPage()
+            assertMissing("Review")
+            assertMissing("Prayer calls are paused")
+            assertEquals(CallKind.Notice, store.savedCalls().kindOf(Prayer.ISHA))
+        }
+    }
+
+    @Test
+    fun callsOffNeverPromptEvenWhenAllAccessIsMissing() {
+        runApp(storeWith(), startRoutes = parseStartRoute("prayer"), ready = "The month",
+            zonedClock = friday, callScheduler = FixedCallScheduler(CallPermissions(false, false, false))) {
+            assertMissing("Review")
+            assertMissing("Prayer calls are paused")
+            assertShown("Off")
+        }
+    }
+
+    @Test
     fun aPhoneThatCannotMakeACallOffersNoRowOnThePrayerPage() = runApp(storeWith(), startRoutes = parseStartRoute("prayer"), ready = "The month", zonedClock = friday) {
         assertShown("The month")
         assertMissing("Call to prayer")

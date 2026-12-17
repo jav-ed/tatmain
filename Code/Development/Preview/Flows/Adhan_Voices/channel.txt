@@ -1,4 +1,4 @@
-# A voice chosen while the phone holds back the adhan notices (notices on, that channel off): the choice is kept but nothing is scheduled (`callvoices: none`), the door says the phone must allow something, and the page of the call says what and where.
+# A disabled playback channel blocks the scheduled adhan. Keep the saved voice and offer Review separately.
 # Run at size: 360x780.
 route: prayer
 prayer: place=Makkah;method=UmmAlQura
@@ -14,9 +14,10 @@ see: Use it for which prayers?
 tap: Use
 callchoices: MAGHRIB=Adhan
 callvoices: none
-see: Needs your phone's permission
+see: Playback notifications are off
+see: Atcovi
 shot: door.png
-tap: Call to prayer
-see: Adhan playback notices are off
-reveal: Open the phone's settings
+tap: Review
+see: Adhan playback is paused
+reveal: Open playback settings
 shot: channel-blocked.png

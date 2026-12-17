@@ -42,6 +42,7 @@ import com.example.quran.core.time.rememberNowSeconds
 import com.example.quran.feature.prayer.call.AdhanVoicesRow
 import com.example.quran.feature.prayer.call.CallControl
 import com.example.quran.feature.prayer.call.CallRow
+import com.example.quran.feature.prayer.call.setup.CallPermissionNotice
 import com.example.quran.feature.prayer.call.soundDoorWords
 import com.example.quran.feature.prayer.call.voices.SoundSheetLayers
 import com.example.quran.feature.prayer.call.voices.SoundSheets
@@ -104,7 +105,9 @@ private fun ColumnScope.ReadyBlock(
     ramadan?.let { RamadanBlock(it, use24Hours) }
     val nextPrayer = outlook.next?.prayer
     val door = if (soundCall != null && nextPrayer != null) soundDoorWords(soundCall, nextPrayer) else null
-    NextPrayerCard(outlook, use24Hours, window, door = door, onOpenDoor = { sheets.show(checkNotNull(nextPrayer) { "The door to the sound is only drawn while a prayer is next" }) })
+    NextPrayerCard(outlook, use24Hours, window, door = door,
+        onOpenDoor = { sheets.show(checkNotNull(nextPrayer) { "A sound choice needs a next prayer" }) },
+        notice = { CallPermissionNotice(call, onOpenCall) })
     MethodRow(outlook.method, onOpenMethod)
     // The date heads the list of the day it is the date of: the row's own room above and the gap of the page set it apart from the card, and a hairline under it from the times.
     Column(Modifier.fillMaxWidth()) {

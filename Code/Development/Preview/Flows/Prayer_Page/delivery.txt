@@ -1,0 +1,21 @@
+size: 390x844
+density: 1
+theme: Dark
+route: home
+prayer: place=Makkah;method=UmmAlQura
+now: 2026-11-02T13:30:00Z
+call: notices
+callOn: ISHA
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1,adhan:malmo-2012,adhan:aladhan-a2
+home: picture=Stillwater
+wait: 600
+tap: Maghrib 17:44
+wait: 700
+# The next prayer is off but the later Isha notice needs access.
+see: Alarms & reminders disabled
+shot: overview.png
+tap: Review
+see: Allow alarms
+shot: setup.png

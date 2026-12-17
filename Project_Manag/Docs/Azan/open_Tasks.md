@@ -19,10 +19,6 @@ Start with [Adding an adhan voice](Adhan/add_A_Voice.md) when reviewing a new re
 - **Recording quality.** Review Ahmad al-Nafees's proposed grade with the owner. Assess each further copy before timing it and look for a better source where needed. Quran_Resources, `Project_Manag/Docs/Internal/Categories/Adhan/linker_Adhan.md`, holds the grading guide and recording reviews.
 - **Audio processing:** one workflow for the recitations and the adhan (owner, 2026-12-03), owned by Quran_Resources (`Project_Manag/Docs/Internal/Audio_Processing/linker_Audio_Processing.md`). The owner allows any processing that makes the sound high end (2026-12-03); parked until the owner starts it.
 
-## Timing downloads
-
-- Assess separate delivery of waveforms and Dusk under [Q7](../Descr/Features/design_And_Quality.md). The [word timings](Adhan/listening_Player.md#timing-updates) already arrive independently.
-
 ## Words and phrase times
 
 Public use of the draft wording and timings still needs owner review. The [listening player](Adhan/listening_Player.md) supports reviewing the word starts offline.
@@ -46,6 +42,5 @@ See the [shared adhan player](Adhan/listening_Player.md) for what is available.
 
 - **Du’a after the adhan.** Explore an optional “Listen to the du’a” action after a complete scheduled adhan. Keep it silent until chosen. Exclude stopped or interrupted calls, tests and voice previews. Check the [short du’a register](../Dua/Short_Duas/linker_Short_Duas.md) for approved wording and confirm recording permission before offering audio.
 - **The settings page with TalkBack on a phone.** The labels and the order read well on the emulator (the preview is one line, then Back, the grip and the tabs, each choice named), and the sound tab works there with the real voices; the emulator has no TalkBack, so hearing it once on a phone is left.
-- **The drawn places on a phone.** Built and public ([screens](screens.md#drawn-places)); one download from our server and a call on a phone are left.
-- **On-device call check.** Verify the scheduled call in the foreground, the notification tap with Tatmain in the background and Stop on a physical phone. See [playback](Adhan/adhan_Playback.md).
+- **The drawn places on a phone.** Built and public ([screens](screens.md#drawn-places)); check a fresh scene download and offline reuse on a phone.
 - **Large text and a wide window.** The settings page holds at the largest text (the phrase called stands alone, the tabs and the sheet scroll). On its side, a sheet that was open in portrait stays open and covers the screen it shows (the home's picture page shares it): in a short, wide window the choices could stand beside the screen instead of over it (`ChoicesSheet`).

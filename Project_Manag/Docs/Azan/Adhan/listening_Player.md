@@ -20,12 +20,18 @@ On Android, `AdhanSession` publishes the playback position for calls and preview
 
 A recording without timings has ten-second steps and whole-recording repeat. With reviewed timings it has phrase steps, a list and phrase repeat. The [words](Words/linker_Words.md) are shared with the call. A word highlight colors existing Arabic and Latin spans without rebuilding either line. The meaning follows the reader’s existing preference.
 
+## Waveform delivery
+
+Keep the measured amplitudes with the recording catalogue under [Q7](../../Descr/Features/design_And_Quality.md). The eight waveforms together occupy 4,675 compressed bytes in the Android review APK (2026-12-17). They depend on the recording, its opening and its duration. A correction to a word start does not change the waveform. The same bars work offline for previews, calls and short tests, including recordings without approved timings.
+
+A separate download would need its own version and offline state. Decoding the full recording on the phone would delay the first waveform and still need a cache. Revisit delivery if recordings become independently updatable or the catalogue grows substantially.
+
 ## Preparing the measurements
 
 Run these from the app root. Both commands compare the generated resources with their sources. Use `--write` after reviewing a source change, then run the checks again.
 
 - `uv run Code/Development/Assets/Adhan/waveforms.py` measures each recording from its reviewed opening. Prepare the AlAdhan cache with `uv run Code/Development/Assets/Adhan/aladhan.py` and use the audio held by Quran_Resources for the other recordings. Recheck when changing the catalogue, audio bytes, opening or duration. Only the amplitude measurements belong in the app.
-- `uv run Code/Development/Assets/Adhan/listening_cues.py` checks the app’s Latin span lengths and public key against Quran_Resources. Add `--live` to compare the published index and every fingerprinted file with the selected local exports. Add `--apk PATH` to check what ships. Use `--write` after a reviewed key or alignment change. A timing correction alone needs no app rebuild.
+- `uv run Code/Development/Assets/Adhan/listening_cues.py` checks the app’s Latin span lengths and public key against Quran_Resources. Add `--live` to compare the published index and every fingerprinted file with the selected local exports. Add `--apk PATH` to verify the packaged resources, including one matching waveform per voice, and see their compressed sizes. Use `--write` after a reviewed key or alignment change. A timing correction alone needs no app rebuild.
 
 ## Timing updates
 

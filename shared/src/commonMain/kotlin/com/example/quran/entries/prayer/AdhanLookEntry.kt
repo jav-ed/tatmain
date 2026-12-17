@@ -135,14 +135,16 @@ internal fun AdhanLookEntry(wiring: ScreenWiring, onBack: () -> Unit) {
         var expanded by rememberSaveable { mutableStateOf(!short) }
         var cardTop by remember { mutableStateOf<Float?>(null) }
         val footRoom = cardTop?.let { maxHeight - with(density) { it.toDp() } } ?: 0.dp
+        val flag = remember { FlagLayout.Editor() }
         // The preview is one picture to a screen reader: there is no playback button here, and the sheet's grip puts the sheet down for a reader who cannot tap the picture.
         Box(Modifier.fillMaxSize().clearAndSetSemantics { contentDescription = AdhanLookWords.PREVIEW }) {
             // The preview is a moment in the middle of a call, as its words are: a place that answers it has half its windows lit.
             val middle = remember { mutableFloatStateOf(PREVIEW_SHARE) }
             CompositionLocalProvider(LocalCallShare provides middle.takeIf { AdhanEffect.LightsAnswer in control.look.effects }) {
-                AdhanStage(AdhanScene(center, control.look, home, sky), running = !sheets.open && details == null, compactFlag = true) {
+                AdhanStage(AdhanScene(center, control.look, home, sky), running = !sheets.open && details == null, flag = flag) {
                     AdhanScreen(tried, timeText, shown, control.look.showMeaning, control.look.effects.takeUnless { sheets.open || details != null }.orEmpty(), calling = true,
-                        onStop = null, footRoom = footRoom, voice = voice, position = position, showWave = !expanded)
+                        onStop = null, footRoom = footRoom, voice = voice, position = position, showWave = !expanded,
+                        editorFlag = flag.takeIf { selected?.startsWith("background:aqsa") == true })
                 }
             }
             Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { expanded = !expanded } })

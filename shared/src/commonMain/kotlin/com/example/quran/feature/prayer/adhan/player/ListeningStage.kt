@@ -53,7 +53,7 @@ internal data class AdhanScene(val center: DownloadCenter?, val look: AdhanLook,
 @Composable
 internal fun AdhanStage(
     scene: AdhanScene, quiet: Boolean = false, running: Boolean = true, modifier: Modifier = Modifier,
-    compactFlag: Boolean = false, content: @Composable BoxScope.() -> Unit,
+    flag: FlagLayout = FlagLayout.Full, content: @Composable BoxScope.() -> Unit,
 ) {
     SystemBarsFor(true)
     val (center, look, home, sky) = scene
@@ -80,7 +80,7 @@ internal fun AdhanStage(
             }
             image?.let {
                 Image(it, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                LandscapeLight(pack.id, running && look.animatePresets, compactFlag)
+                LandscapeLight(pack.id, running && look.animatePresets, flag)
             }
         }
         // A permanent veil protects the words. Only the extra shade beneath controls fades away.

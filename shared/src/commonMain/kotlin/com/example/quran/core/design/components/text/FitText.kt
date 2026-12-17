@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -24,6 +25,17 @@ import com.example.quran.core.design.theme.QuranTheme
 @Composable
 fun FitText(
     text: String,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+    color: Color = QuranTheme.colors.text,
+    textAlign: TextAlign = TextAlign.Unspecified,
+    smallest: Dp = SMALLEST,
+) = FitText(AnnotatedString(text), style, modifier, color, textAlign, smallest)
+
+/** Fit the whole line while keeping explicit span sizes, for example the AM/PM suffix. */
+@Composable
+fun FitText(
+    text: AnnotatedString,
     style: TextStyle,
     modifier: Modifier = Modifier,
     color: Color = QuranTheme.colors.text,

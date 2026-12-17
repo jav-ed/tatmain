@@ -29,7 +29,9 @@ import com.example.quran.core.prayer.adhan.look.AdhanEffect
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.PrayerNames
 import com.example.quran.feature.prayer.adhan.player.Dusk
+import com.example.quran.feature.prayer.adhan.player.FlagLayout
 import com.example.quran.feature.prayer.adhan.player.ListeningTitle
+import com.example.quran.feature.prayer.adhan.player.PhraseLayout
 import com.example.quran.feature.prayer.adhan.player.Waveform
 
 /** The editor, a real call and a sound check share this stage. Stop stays outside any scrolling words. */
@@ -39,6 +41,7 @@ internal fun AdhanScreen(
     effects: Set<AdhanEffect>, calling: Boolean, onStop: (() -> Unit)?,
     footRoom: Dp = 0.dp, voice: AdhanVoice? = null, position: Int = 0, showWave: Boolean = true,
     quiet: Boolean = false, withFlag: Boolean = false, onReplay: (() -> Unit)? = null,
+    editorFlag: FlagLayout.Editor? = null,
 ) {
     val type = QuranTheme.typography
     var center by remember { mutableStateOf<Offset?>(null) }
@@ -46,6 +49,13 @@ internal fun AdhanScreen(
         LightFromTheCall(center, Dusk.gold, !LocalSystemReducesMotion.current)
     BoxWithConstraints(Modifier.fillMaxSize().padding(bottom = footRoom).safeDrawingPadding()) {
         val compact = maxHeight < 500.dp || isLargeText()
+        // A short editor preview shows one complete phrase. Collapse the choices for the full reading.
+        val layout = when {
+            onStop != null && !compact -> PhraseLayout.Spacious
+            onStop == null && !showWave && (isLargeText() || maxHeight < 320.dp || maxWidth < Spacing.narrowScreenBelow) ->
+                PhraseLayout.PreviewLine
+            else -> PhraseLayout.Standard
+        }
         // The hoist is on the physical left, even when the interface reads right to left.
         val wide = maxWidth > maxHeight && withFlag
         val clear = when {
@@ -57,7 +67,9 @@ internal fun AdhanScreen(
         Column(Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize().align(Alignment.TopCenter)
             .padding(horizontal = Spacing.l), horizontalAlignment = Alignment.CenterHorizontally) {
             val pageName = if (prayer == null) "Adhan test" else PrayerNames.title(prayer)
-            if (onStop == null) Row(Modifier.heightIn(min = Spacing.controlHeight).padding(vertical = Spacing.s),
+            if (onStop == null) Row(Modifier.heightIn(min = Spacing.controlHeight)
+                .onGloballyPositioned { editorFlag?.headingBottom = it.boundsInRoot().bottom }
+                .padding(vertical = Spacing.s),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 QuranText(pageName, if (compact) type.entry else type.brand,
                     Modifier.semantics { heading() }, color = Dusk.ink)
@@ -69,12 +81,17 @@ internal fun AdhanScreen(
                     Modifier.clickable(role = Role.Button, onClick = onStop).heightIn(min = Spacing.touchTarget)
                         .padding(Spacing.m), color = Dusk.ink)
             }
-            Box(Modifier.weight(1f).fillMaxWidth().then(clear).onGloballyPositioned { center = it.boundsInRoot().center },
+            // The editor always measures the words first. Only the gap above them belongs to the flag.
+            val preview = if (editorFlag == null) Modifier else Modifier
+                .wrapContentHeight(BiasAlignment.Vertical(if (compact) .9f else .1f))
+                .onGloballyPositioned { editorFlag.wordsTop = it.boundsInRoot().top }
+            Box(Modifier.weight(1f).fillMaxWidth().then(clear).then(preview)
+                .onGloballyPositioned { center = it.boundsInRoot().center },
                 contentAlignment = BiasAlignment(0f, when { wide -> -.56f; onStop == null -> -.08f; withFlag -> -.50f; else -> .05f })) {
                 when {
                     !calling && onReplay == null -> QuranText(AdhanWords.ENDED, type.entry, color = Dusk.ink)
                     shown is AdhanShown.Timed -> ListeningTitle("", "", shown.timeline, position, showMeaning,
-                        scrolls = true, minimal = true, finished = !calling, spacious = !compact && onStop != null)
+                        scrolls = true, minimal = true, finished = !calling, layout = layout)
                     shown is AdhanShown.Whole -> Column(Modifier.verticalScroll(rememberScrollState()),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                         for (line in shown.lines) {

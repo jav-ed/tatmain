@@ -16,7 +16,6 @@ import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
@@ -27,9 +26,7 @@ import com.example.quran.feature.prayer.call.CallPageWords
 internal fun DefaultVoiceRow(call: CallControl, onOpen: () -> Unit) {
     val voices by produceState<List<AdhanVoice>?>(null) { value = AdhanVoices.load() }
     val name = voices?.let { AdhanVoices.defaultVoice(call.settings.defaultVoiceId, it).name }
-    MenuRow(CallPageWords.DEFAULT_VOICE, name ?: CallPageWords.LOADING_VOICE, onOpen, icon = LucideIcons.AudioLines, preview = {
-        if (!isLargeText()) QuranText("Change", QuranTheme.typography.label, color = QuranTheme.colors.accent)
-    })
+    MenuRow(CallPageWords.DEFAULT_VOICE, name ?: CallPageWords.LOADING_VOICE, onOpen, icon = LucideIcons.AudioLines)
 }
 
 // A preference alone never downloads a file, requests notification access or changes a call.

@@ -31,6 +31,7 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
@@ -55,6 +56,29 @@ fun SwitchRow(title: String, checked: Boolean, onCheckedChange: (Boolean) -> Uni
         }
         // Labels follow their written language even when the page's controls run right to left.
         if (description != null) NoWidowText(description, QuranTheme.typography.caption.copy(textDirection = TextDirection.ContentOrLtr), color = QuranTheme.colors.textSecondary)
+    }
+}
+
+/** A separate action can change the selection without toggling it. Keep the two touch targets apart. */
+@Composable
+internal fun SwitchActionRow(
+    title: String, description: String?, checked: Boolean, onCheckedChange: (Boolean) -> Unit,
+    action: (@Composable () -> Unit)?,
+) {
+    val type = QuranTheme.typography
+    val stacked = isLargeText()
+    Column {
+        Row(Modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = onCheckedChange)
+            .heightIn(min = Spacing.controlHeight).padding(vertical = Spacing.xs),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                QuranText(title, type.body)
+                if (description != null) QuranText(description, type.caption, color = QuranTheme.colors.textSecondary)
+            }
+            if (!stacked && action != null) Box(Modifier.weight(1.4f), contentAlignment = Alignment.CenterEnd) { action() }
+            SwitchTrack(checked)
+        }
+        if (stacked) action?.invoke()
     }
 }
 

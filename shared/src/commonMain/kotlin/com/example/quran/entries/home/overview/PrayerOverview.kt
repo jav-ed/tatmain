@@ -22,6 +22,7 @@ import com.example.quran.feature.home.HomeWords
 import com.example.quran.core.design.components.overview.OverviewHeader
 import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.call.CallRow
+import com.example.quran.feature.prayer.call.setup.CallPermissionNotice
 import com.example.quran.feature.prayer.PrayerWords
 import com.example.quran.feature.prayer.times.DayTimes
 import com.example.quran.feature.prayer.times.NextPrayerHero
@@ -56,6 +57,7 @@ fun PrayerOverview(control: PrayerControl, onOpenPrayerTimes: () -> Unit, onOpen
                 val use24Hours = control.settings.clock == ClockStyle.Hours24
                 OverviewHeader(HomeWords.PRAYER_TIMES, outlook.place.title)
                 NextPrayerHero(outlook, use24Hours)
+                CallPermissionNotice(control.call, onOpenCall)
                 SunArc(outlook)
                 MethodRow(outlook.method, onOpenMethod)
                 DayTimes(outlook, use24Hours)

@@ -29,6 +29,19 @@ class CallSetupTest {
     }
 
     @Test
+    fun onlyAffectedSchedulesShowAReviewAction() {
+        assertNull(CallSettings().deliveryIssue(none))
+        assertEquals("Notifications are off", quiet.deliveryIssue(none)?.summary)
+        assertEquals("Alarms & reminders disabled", mixed.deliveryIssue(CallPermissions(true, false, false))?.summary)
+        val quietOnly = CallPermissions(true, true, false)
+        assertNull(quiet.deliveryIssue(quietOnly))
+        assertEquals("Playback notifications are off", mixed.deliveryIssue(quietOnly)?.summary)
+        assertEquals("“Reminder before the prayer” notifications are off",
+            quiet.deliveryIssue(none.copy(blockedCategory = "Reminder before the prayer"))?.summary)
+        assertNull(mixed.deliveryIssue(CallPermissions(true, true, true)))
+    }
+
+    @Test
     fun disabledCategoryGoesStraightToItsOwnSetting() {
         val step = checkNotNull(quiet.nextSetup(true, none.copy(blockedCategory = "Call to prayer"), null))
         assertEquals(SetupAction.Notifications, step.action)

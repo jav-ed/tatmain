@@ -8,12 +8,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalDensity
+import com.example.quran.core.design.layout.forTextScale
+import com.example.quran.core.design.components.text.FitText
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.text.QuranText
@@ -66,14 +66,13 @@ internal fun NextPrayerFace(outlook: PrayerOutlook.Ready, use24Hours: Boolean, l
         ) { face ->
             Column {
                 QuranText(PrayerWords.nextHeading(face.prayer, face.tomorrow, outlook.friday), typography.entry, color = look.name)
-                // The figure is as large as the page allows: a reader who made all text very large still has the time on one line.
-                val density = LocalDensity.current
-                CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(MAX_FIGURE_FONT_SCALE))) {
-                    QuranText(
-                        clockFace(face.time, typography.display.fontSize / 3), typography.display, color = look.time,
-                        modifier = if (look.tight) Modifier.endAtBaseline(ROOM_UNDER_DIGITS) else Modifier,
-                    )
-                }
+                // A fixed font-scale cap still splits the last digit in narrow windows.
+                // Keep AM/PM legible while the digits shrink. A relative span shrinks again during auto-sizing.
+                val suffix = typography.display.forTextScale(LocalDensity.current.fontScale).fontSize / 3
+                FitText(
+                    clockFace(face.time, suffix), typography.display, color = look.time,
+                    modifier = if (look.tight) Modifier.endAtBaseline(ROOM_UNDER_DIGITS) else Modifier,
+                )
             }
         }
         QuranText(TimeText.timeLeftText(next.secondsLeft), typography.body, color = look.quiet)
@@ -82,9 +81,6 @@ internal fun NextPrayerFace(outlook: PrayerOutlook.Ready, use24Hours: Boolean, l
         }
     }
 }
-
-// Past this the figure of 80 sp would not fit a phone's width.
-private const val MAX_FIGURE_FONT_SCALE = 1.3f
 
 // A tight figure ends this far under its baseline, so the words under it stand close to its digits.
 private val ROOM_UNDER_DIGITS = 4.dp

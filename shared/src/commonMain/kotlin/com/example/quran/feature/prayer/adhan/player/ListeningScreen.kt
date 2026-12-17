@@ -75,7 +75,7 @@ internal fun ListeningScreen(
     val type = QuranTheme.typography
     NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = panel || options, onBackCompleted = ::back)
     val observe = controlsState.observe.semantics { paneTitle = "Listening" }
-    AdhanStage(AdhanScene(downloads, call.look, call.home, sky), quiet, playing && !panel, observe, compactFlag = true) {
+    AdhanStage(AdhanScene(downloads, call.look, call.home, sky), quiet, playing && !panel, observe, flag = FlagLayout.Listener) {
         if (panel) Spacer(Modifier.fillMaxSize().background(Dusk.sky.copy(alpha = .91f)))
         BoxWithConstraints(Modifier.safeDrawingPadding().widthIn(max = Spacing.readingColumn).fillMaxSize()
             .align(Alignment.TopCenter).padding(horizontal = Spacing.l)) {

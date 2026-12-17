@@ -32,7 +32,7 @@ import com.example.quran.feature.prayer.call.CallPageWords.SoundDoorWords
  * the sheet of the sounds). On a day of Ramadan the card of the fast stands above it. Project_Manag/Docs/Design/Navigation/prayer_Page.md.
  */
 @Composable
-fun NextPrayerCard(outlook: PrayerOutlook.Ready, use24Hours: Boolean, window: SceneView, door: SoundDoorWords?, onOpenDoor: () -> Unit) {
+fun NextPrayerCard(outlook: PrayerOutlook.Ready, use24Hours: Boolean, window: SceneView, door: SoundDoorWords?, onOpenDoor: () -> Unit, notice: @Composable () -> Unit = {}) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         SceneBand(window, sides = 0.dp, top = 0.dp, land = LAND, modifier = Modifier.clip(ControlStyle.featureCard), intoPaper = false) { ink ->
             Column(Modifier.fillMaxWidth().padding(start = Spacing.xl, top = Spacing.xl, end = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -41,6 +41,7 @@ fun NextPrayerCard(outlook: PrayerOutlook.Ready, use24Hours: Boolean, window: Sc
                 if (outlook.next != null) DayLine(outlook, ink.ink, Modifier.padding(top = Spacing.m))
             }
         }
+        notice()
         if (door != null) DoorRow(door, onOpenDoor)
     }
 }
@@ -60,7 +61,7 @@ private fun DoorRow(door: SoundDoorWords, onOpen: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         LucideIcon(LucideIcons.Volume2, colors.text, size = IconSize.regular)
-        // A state that wraps (the phone's permission is the long one) makes the row taller, and the words then keep their room from the line above.
+        // A state that wraps makes the row taller, and the words then keep their room from the line above.
         Column(Modifier.weight(1f).padding(vertical = Spacing.s)) {
             QuranText(door.title, typography.body)
             if (large) {

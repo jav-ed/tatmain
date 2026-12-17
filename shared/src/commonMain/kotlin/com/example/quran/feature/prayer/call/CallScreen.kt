@@ -24,7 +24,7 @@ import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.MenuRow
-import com.example.quran.core.design.components.rows.SwitchRow
+import com.example.quran.core.design.components.rows.SwitchActionRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.ClockStyle
@@ -49,9 +49,8 @@ import com.example.quran.feature.prayer.call.voices.rememberSoundSheets
 import kotlinx.coroutines.launch
 
 /**
- * The call to prayer (Z12/Z13): which prayers get a quiet notice or an installed voice, and how long before a prayer a quiet reminder comes. Under the choices the page says,
- * in words, what the phone still has to allow (notices, alarms at an exact minute), because a call that cannot come at the minute is never replaced by a late one, and
- * what the next call is. A one-time test is available even before the first prayer is enabled.
+ * Show the first unmet requirement above the saved choices. A test is available even before
+ * the first prayer is enabled. Keep sound selection independent of the switch for each prayer.
  */
 @Composable
 fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOpenPlace: () -> Unit, onOpenAdhanLook: () -> Unit, onBack: () -> Unit) {
@@ -88,22 +87,26 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOp
     // When the first choice is far down the page, bring its next step into view.
     PageScaffold(title = CallPageWords.TITLE, onBack = onBack, panelKey = setup?.action,
         modifier = if (testing) Modifier.clearAndSetSemantics {} else Modifier) {
+        val hasVoices = call.audio != null && call.downloads != null
         if (setup != null) {
             CallSetupCard(setup) { resolve(setup.action) }
-        } else {
+        } else if (!hasVoices) {
             QuranText(CallPageWords.INTRO, typography.caption, color = colors.textSecondary)
         }
 
-        val hasVoices = call.audio != null && call.downloads != null
         if (hasVoices) DefaultVoiceRow(call, sheets::chooseDefault)
         MenuRow(TEST_TITLE, if (test is PrayerTest.Pending) "Test scheduled · View or cancel" else "Check permissions and try a notification",
             { scheduler.refresh(); testing = true }, icon = LucideIcons.BellRing)
         PageSection("Prayers") {
             CallSettings.CALLED.forEach { called ->
                 val today = (outlook as? PrayerOutlook.Ready)?.let { TimeText.clockText(it.timeOf(called).secondOfDay, use24) }
-                SwitchRow(
-                    title = PrayerNames.title(called),
-                    checked = call.settings.kindOf(called) != CallKind.Off,
+                val enabled = call.settings.kindOf(called) != CallKind.Off
+                val sound = if (enabled && hasVoices) call.settings.soundChoice(called, voices, installed) else null
+                SwitchActionRow(
+                    title = PrayerNames.title(called), description = today, checked = enabled,
+                    action = if (sound == null) null else ({
+                        PrayerSoundPicker(called, sound) { sheets.show(called) }
+                    }),
                     onCheckedChange = { on ->
                         if (on && hasVoices && call.settings.needsSoundChoice(called)) {
                             val id = call.settings.initialVoice(called)
@@ -112,7 +115,7 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOp
                             if (id == null || pack == null || installed?.get(pack) != PackState.Ready ||
                                 pack in call.downloads.removalState.value?.ids.orEmpty()) {
                                 sheets.show(called)
-                                return@SwitchRow
+                                return@SwitchActionRow
                             }
                             call.change { it.withVoice(called, id) }
                         } else {
@@ -122,9 +125,8 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOp
                         if (on && !call.settings.anyOn && prayer.settings.place != null && !permissions.noticesAllowed &&
                             permissions.blockedCategory == null && answer == null) scope.launch { answer = scheduler.askNotices() }
                     },
-                    description = CallPageWords.prayerLine(today),
                 )
-                if (call.audio != null && call.downloads != null && call.settings.kindOf(called) != CallKind.Off) PrayerSoundLine(called, call, voices, installed) { sheets.show(called) }
+                sound?.note?.let { QuranText(it, typography.caption, color = colors.textSecondary) }
             }
         }
 

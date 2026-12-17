@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
+import com.example.quran.core.design.components.text.FitText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.forTextScale
@@ -30,8 +31,14 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.adhan.adhanClock
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
 
+internal enum class PhraseLayout { PreviewLine, Standard, Spacious }
+
 @Composable
-internal fun ListeningTitle(name: String, fit: String, timeline: ListeningTimeline?, position: Int, showMeaning: Boolean, scrolls: Boolean, minimal: Boolean = false, finished: Boolean = false, spacious: Boolean = false) {
+internal fun ListeningTitle(
+    name: String, fit: String, timeline: ListeningTimeline?, position: Int, showMeaning: Boolean,
+    scrolls: Boolean, minimal: Boolean = false, finished: Boolean = false,
+    layout: PhraseLayout = PhraseLayout.Standard,
+) {
     val type = QuranTheme.typography
     val scale = LocalDensity.current.fontScale
     val index = timeline?.indexAt(position) ?: 0
@@ -49,15 +56,19 @@ internal fun ListeningTitle(name: String, fit: String, timeline: ListeningTimeli
             Crossfade(index, animationSpec = motionSpec(), label = "Adhan phrase") { at ->
                 val cue = timeline.cues[at]
                 val word = if (finished) -1 else cue.wordAt(position)
-                val short = spacious && cue.arabicRanges.size <= 3
+                val short = layout == PhraseLayout.Spacious && cue.arabicRanges.size <= 3
                 val arabic = type.surahTitle
                 val title = if (short) arabic.copy(fontSize = arabic.fontSize * 1.25f, lineHeight = arabic.lineHeight * 1.25f) else arabic
                 val shadow = androidx.compose.ui.graphics.Shadow(Dusk.lake, blurRadius = 6f)
                 val latin = type.entry.copy(fontSize = if (short) type.entry.fontSize * 1.14f else type.entry.fontSize, shadow = shadow)
                 val ink = if (word < 0) Dusk.ink else Dusk.line
-                Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    QuranText(illuminate(cue.phrase.arabic, cue.arabicRanges.getOrNull(word)), title.forTextScale(scale),
-                        color = ink, textAlign = TextAlign.Center)
+                Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) lines@{
+                    val words = illuminate(cue.phrase.arabic, cue.arabicRanges.getOrNull(word))
+                    if (layout == PhraseLayout.PreviewLine) {
+                        FitText(words, title, color = ink, textAlign = TextAlign.Center)
+                        return@lines
+                    }
+                    QuranText(words, title.forTextScale(scale), color = ink, textAlign = TextAlign.Center)
                     QuranText(illuminate(cue.phrase.transliteration, cue.latinRanges.getOrNull(word)), latin,
                         color = ink, textAlign = TextAlign.Center)
                     if (showMeaning) QuranText(cue.phrase.meaning, type.body.copy(shadow = shadow), color = Dusk.line, textAlign = TextAlign.Center)

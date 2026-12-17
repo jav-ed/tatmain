@@ -87,9 +87,16 @@ def check_apk(path: Path, pin: Path, ids: set[str]) -> None:
             if compressed or name.endswith("/listening_cues.json") or (
                     name.endswith(".json") and b'"word_starts_ms"' in apk.read(name)):
                 raise ValueError(f"{path}: unexpected bundled download {name}")
-        for name in ("phrase_times.json", "waveforms.txt"):
-            if b"shalqar-2014" in apk.read(entry("adhan/" + name)):
-                raise ValueError(f"{path}: withdrawn recording in {name}")
+        if b"shalqar-2014" in apk.read(entry("adhan/phrase_times.json")):
+            raise ValueError(f"{path}: withdrawn recording in phrase_times.json")
+        waves = entry("adhan/waveforms.txt")
+        envelopes = apk.read(waves)
+        wave_ids = [line.split("|", 1)[0] for line in envelopes.decode().splitlines()]
+        if set(wave_ids) != ids or len(wave_ids) != len(ids):
+            raise ValueError(f"{path}: expected one waveform for each packaged recording")
+        if envelopes != OUTPUT.with_name("waveforms.txt").read_bytes():
+            raise ValueError(f"{path}: packaged waveforms differ from the measured file")
+        print(f"Waveforms for {len(ids)} recordings: {waves.file_size} bytes, {waves.compress_size} in the APK")
         size = 0
         for source in (OUTPUT, pin):
             item = entry("adhan/" + source.name)

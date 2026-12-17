@@ -2,6 +2,7 @@ package com.example.quran.feature.prayer.call
 
 import com.example.quran.core.prayer.call.CallKind
 import com.example.quran.core.prayer.call.CallPermissions
+import com.example.quran.feature.prayer.call.setup.deliveryIssue
 import com.example.quran.core.prayer.call.CallSettings
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.PrayerNames
@@ -17,13 +18,12 @@ object CallPageWords {
 
     const val SET_NOTE = "The app sets the next 7 days again whenever you open it or change a choice, so open it at least once a week and the calls keep coming."
 
-    /** What is under a prayer's switch: the time today where the place and the method give one. */
-    fun prayerLine(time: String?): String? = time?.let { "Today $it" }
+    /** Settings has room for one line. Show a blocking permission before the saved choices. */
+    fun rowLine(settings: CallSettings, permissions: CallPermissions): String =
+        settings.deliveryIssue(permissions)?.summary ?: choices(settings)
 
-    /** The line of the row on the prayer times page: what is on, or that it is off, or what the phone must allow first. */
-    fun rowLine(settings: CallSettings, permissions: CallPermissions): String {
+    fun choices(settings: CallSettings): String {
         if (!settings.anyOn) return "Off"
-        if (!permissions.all || (!permissions.adhanAllowed && settings.kinds.values.any { it == CallKind.Adhan })) return "Needs your phone's permission"
         val names = CallSettings.CALLED.filter { settings.kindOf(it) != CallKind.Off }.joinToString(", ") { PrayerNames.title(it) }
         return if (settings.reminderMinutes == 0) names else "$names, a reminder ${reminderText(settings.reminderMinutes)} before"
     }
@@ -64,13 +64,12 @@ object CallPageWords {
     data class SoundDoorWords(val title: String, val state: String, val action: String)
 
     /**
-     * What the door says about [prayer]: Off, or what the phone must allow first, or the quiet notice, or the voice (its name once the catalogue has said it, and that it is not on
-     * this phone where its recording is gone). The word on its end says what a tap does: Hear and choose where nothing is chosen yet (the voices open for listening first), Change where something is.
+     * Show the saved sound, including a missing recording. Permission recovery has its own Review action
+     * so Change always leads to the choice it describes.
      */
-    fun soundDoor(prayer: Prayer, kind: CallKind, voiceName: String?, voiceReady: Boolean, permissions: CallPermissions): SoundDoorWords {
+    fun soundDoor(prayer: Prayer, kind: CallKind, voiceName: String?, voiceReady: Boolean): SoundDoorWords {
         val state = when {
             kind == CallKind.Off -> "Off"
-            !permissions.all || (kind == CallKind.Adhan && !permissions.adhanAllowed) -> "Needs your phone's permission"
             kind == CallKind.Notice -> "Quiet notice"
             voiceName == null -> LOADING_VOICE
             !voiceReady -> "$voiceName is not on this phone"

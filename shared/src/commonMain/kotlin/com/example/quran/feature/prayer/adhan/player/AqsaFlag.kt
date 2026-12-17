@@ -5,15 +5,30 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.layout.Spacing
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
+internal sealed interface FlagLayout {
+    data object Full : FlagLayout
+    data object Listener : FlagLayout
+
+    // Read only during drawing. A moving sheet should never remeasure the captions to fit the flag.
+    class Editor : FlagLayout {
+        var headingBottom by mutableFloatStateOf(0f)
+        var wordsTop by mutableFloatStateOf(0f)
+    }
+}
+
 /** Tatmain Web's Aqsa/flag.ts projected into the canvas. Integrating each fold keeps the hoist
  * fixed and shortens the visible cloth as it curls. The painting stays in its own static layer. */
-internal class AqsaFlag(private val compactFlag: Boolean) {
+internal class AqsaFlag(private val layout: FlagLayout) {
     private val path = Path()
     private val x = FloatArray(STEPS + 1)
     private val y = FloatArray(STEPS + 1)
@@ -25,15 +40,19 @@ internal class AqsaFlag(private val compactFlag: Boolean) {
 
     fun draw(scope: DrawScope, t: Float, blue: Boolean) = with(scope) {
         val tall = size.height > size.width
-        // The library controls and editor sheet move the words higher. Keep the cloth clear of that line.
-        val inset = compactFlag && tall
+        val editor = layout as? FlagLayout.Editor
+        val room = if (editor == null) 0f else editor.wordsTop - editor.headingBottom
+        if (editor != null && (editor.headingBottom <= 0f || room < Spacing.xl.toPx())) return@with
+        val inset = layout == FlagLayout.Listener && tall
         height = when {
+            // The lowest moving corner reaches almost one and a half cloth heights.
+            editor != null -> min(size.width * .19f, room / 1.6f)
             inset -> min(size.width * .19f, size.height * .099f)
             tall -> min(size.width * .255f, size.height * .137f)
             else -> min(size.width * .14f, size.height * .24f)
         }
-        mast = Offset(size.width * (if (tall) .046f else if (blue) .072f else .059f),
-            size.height * (if (inset) .11f else if (tall) .158f else if (blue) .265f else .215f))
+        val top = editor?.headingBottom ?: size.height * (if (inset) .11f else if (tall) .158f else if (blue) .265f else .215f)
+        mast = Offset(size.width * (if (tall || editor != null) .046f else if (blue) .072f else .059f), top)
         val end = Offset(mast.x, size.height)
         drawLine(Color(0xff291b20), mast, end, 3.dp.toPx())
         drawLine(Color(0xffba8553), mast, end, .7.dp.toPx())

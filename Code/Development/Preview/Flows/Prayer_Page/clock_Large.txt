@@ -1,0 +1,17 @@
+# A four-digit time and its suffix must fit together on a narrow phone.
+size: 320x700
+density: 1
+fontScale: 2
+direction: ltr
+theme: Dark
+route: prayer
+prayer: place=Makkah;method=UmmAlQura;clock=Hours12
+now: 2026-11-02T08:30:00Z
+call: notices
+callOn: ASR,MAGHRIB
+clock: settled
+downloads: instant
+downloaded: adhan:aladhan-a1,adhan:malmo-2012,adhan:aladhan-a2
+wait: 600
+see: 12:04 PM
+shot: page.png

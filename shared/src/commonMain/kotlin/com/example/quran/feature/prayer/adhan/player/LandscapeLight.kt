@@ -19,7 +19,7 @@ import kotlin.math.sin
 
 /** Native studies of Tatmain Web's skies. Only the overlay reads time. The WebP stays in its own layer. */
 @Composable
-internal fun LandscapeLight(id: String, moving: Boolean, compactFlag: Boolean = false) {
+internal fun LandscapeLight(id: String, moving: Boolean, flag: FlagLayout = FlagLayout.Full) {
     val clock = rememberFrameSeconds(moving && !LocalSystemReducesMotion.current, preservePhase = true, settleWhenIdle = true)
     Spacer(Modifier.fillMaxSize().drawWithCache {
         val w = size.width
@@ -31,7 +31,7 @@ internal fun LandscapeLight(id: String, moving: Boolean, compactFlag: Boolean = 
             else -> Dusk.gold
         }
         val glow = Brush.radialGradient(listOf(ink, Color.Transparent), center = Offset.Zero, radius = w * .52f)
-        val cloth = if (id.startsWith("background:aqsa")) AqsaFlag(compactFlag) else null
+        val cloth = if (id.startsWith("background:aqsa")) AqsaFlag(flag) else null
         val aurora = Brush.verticalGradient(listOf(Color.Transparent, ink.copy(alpha = .46f), Color.Transparent), -.22f * h, .025f * h)
         val bright = Dusk.ink
         val dot = .9.dp.toPx()
