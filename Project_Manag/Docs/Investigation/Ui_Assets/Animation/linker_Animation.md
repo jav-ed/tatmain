@@ -14,6 +14,7 @@
 | An interactive drawing with reusable states or rigging | [Rive authoring](Rive/authoring.md) | Check which features travel through the intended workflow before committing to the art. |
 | Local CLI preview or a signed export | [Rive CLI check](Rive/official_CLI.md) | Preview stayed in memory. The signed script-only export showed a splash on the web. |
 | A Rive file on Android or the web | [Rive playback](Rive/playback.md) | Use the current state machine API for autonomous playback. Direct timeline seeking needs separate design. |
+| A shader scene from Tatmain_Web (the adhan landscapes) | [Web scenes on the phone](Web_Scenes/linker_Web_Scenes.md) | A GL surface with the web's own GLSL: same picture, proven in a prototype on the phone. |
 | A movable 3D object, simulated cloth or a whole interactive scene | [Blender and Filament](blender_And_Filament.md) | Choose among a pre-render, a GLB with Kotlin controls and an embedded engine such as Godot. |
 
 ## What worked on the phone?

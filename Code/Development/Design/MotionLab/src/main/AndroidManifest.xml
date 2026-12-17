@@ -7,5 +7,12 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity android:name=".scenes.ScenesActivity" android:exported="true" android:label="Tatmain Scenes"
+            android:screenOrientation="portrait" android:taskAffinity="com.javedab.motionlab.scenes">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

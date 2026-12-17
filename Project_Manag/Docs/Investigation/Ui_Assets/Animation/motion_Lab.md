@@ -31,6 +31,8 @@ The three 2D views use the same [original artwork](../../../../../Code/Developme
 | Dawn | [Rive](Rive/playback.md) | The comparison seeks directly. A separate mode plays the authored state machine. See [how the file is made](Rive/authoring.md). |
 | Journal | [Blender and Filament](blender_And_Filament.md) | Samples a hinged cover while the camera responds to touch. |
 
+A second launcher icon, Tatmain Scenes, holds the [web scenes prototype](Web_Scenes/prototype.md): the adhan scenes of Tatmain_Web drawn three ways, with its own run and compare commands.
+
 [Device measurements](performance.md) include CPU, memory, window timing, asset and native library sizes, and the limits of the comparison.
 
 ## Run it again

@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Option C of the web scenes prototype: Tatmain_Web's own renderer.ts with Three.js, bundled into night.js by
+     web_scenes.py. This page is ours and mirrors Landscapes/display.ts: the painting as an <img>, the light on a
+     canvas screened over it, the same size rules and 30 frames a second. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- No icon, so the WebView does not ask for /favicon.ico, which the lab refuses to serve. -->
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  #sky{position:fixed;inset:0;isolation:isolate}
+  #sky img,#sky canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #lights{mix-blend-mode:screen}
+  #error{position:fixed;inset:auto 1em 40% 1em;color:#fff;font:16px sans-serif}
+</style>
+<div id="sky"><img id="still" alt=""><canvas id="lights"></canvas></div>
+<p id="error" hidden></p>
+<script src="night.js"></script>
+<script>
+  const query = new URLSearchParams(location.search);
+  const place = query.get("place"), painting = query.get("painting"), position = query.get("position");
+  if (!place || !painting || !position) throw Error("index.html needs place, painting and position");
+  const image = document.getElementById("still"), canvas = document.getElementById("lights");
+  image.style.objectPosition = canvas.style.objectPosition = position;
+  function fail(reason) {
+    const error = document.getElementById("error");
+    error.hidden = false;
+    error.textContent = String(reason);
+    throw reason;
+  }
+  (async () => {
+    const photo = new Image();
+    photo.src = painting + ".webp";
+    await photo.decode();
+    image.src = photo.src;
+    const sky = new Night(canvas, true);
+    sky.setImage(photo, place);
+    // Al-Aqsa includes opaque cloth in the same frame as the painting, so its canvas takes the screen's shape
+    // and covers the page whole (display.ts size(), landscapes.css #lights for data-place^=aqsa).
+    const fullFrame = place.startsWith("aqsa");
+    if (fullFrame) Object.assign(canvas.style, { objectFit: "fill", mixBlendMode: "normal" });
+    const aspect = fullFrame ? innerWidth / innerHeight : photo.naturalWidth / photo.naturalHeight;
+    // display.ts size() at quality 1.
+    const scale = Math.min(devicePixelRatio, 1.65);
+    const long = Math.min(1640, Math.max(800, Math.round(Math.max(innerWidth, innerHeight) * scale)));
+    sky.resize(Math.round(long * Math.min(aspect, 1)), Math.round(long * Math.min(1 / aspect, 1)));
+    // at= holds the clock still, so the ways can be compared picture against picture.
+    const held = query.get("at");
+    let time = held === null ? 0 : Number(held), last = 0;
+    function tick(now) {
+      const dt = now - last;
+      if (!last || dt >= 1000 / 30 - 1) {
+        if (last && held === null) time += Math.min(dt, 140) * 0.001;
+        const start = performance.now();
+        sky.draw(time, 1);
+        lab.frame(performance.now() - start);
+        last = now;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })().catch(fail);
+</script>

@@ -32,10 +32,11 @@ dependencies {
 val verifyMotionArt = tasks.register("verifyMotionArt") {
     val art = layout.buildDirectory.dir("art")
     doLast {
-        for (name in listOf("canvas.json", "dawn.lottie", "dawn.riv", "journal.glb")) {
+        val scenes = (listOf("aqsa", "makkah", "madinah", "java", "sahel", "andalusia", "dusk", "fjord").map { "$it.json" } + listOf("makkah.agsl", "aqsa-blue-portrait.webp", "makkah-portrait.webp", "webview/night.js")).map { "web_scenes/$it" }
+        for (name in listOf("canvas.json", "dawn.lottie", "dawn.riv", "journal.glb") + scenes) {
             val file = art.get().file(name).asFile
             check(file.isFile && file.length() > 0) {
-                "Missing or empty scene $file. Run bash Code/Development/Design/MotionLab/generate.sh from the repository root."
+                "Missing or empty scene $file. Run bash Code/Development/Design/MotionLab/generate.sh from the repository root (web_scenes/ alone: uv run Code/Development/Design/MotionLab/art/web_scenes.py)."
             }
         }
     }
@@ -47,6 +48,8 @@ val canvasSources = layout.buildDirectory.dir("generated/landscape")
 val syncCanvas = tasks.register<Sync>("syncCanvas") {
     from("../../../../shared/src/commonMain/kotlin/com/example/quran/core/design") {
         include("motion/canvas/**", "motion/ReduceMotion.kt", "motion/Motion.kt", "scene/Lcg.kt", "scene/stillwater/**")
+        // The app's own sunrise reads QuranTheme, which the lab does not carry, and no lab scene draws it.
+        exclude("motion/canvas/DawnLandscape.kt")
     }
     into(canvasSources)
 }
