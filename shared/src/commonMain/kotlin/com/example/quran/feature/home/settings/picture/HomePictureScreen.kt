@@ -35,7 +35,7 @@ import com.example.quran.core.design.scene.choice.TabBody
 import com.example.quran.core.design.scene.time.previewAt
 import com.example.quran.core.design.theme.SystemBarsFor
 import com.example.quran.core.download.install.DownloadCenter
-import com.example.quran.core.scene.drawing.LocalDrawings
+import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.core.scene.picturesWith
 import com.example.quran.feature.home.HomeControl
 import com.example.quran.feature.home.HomeFace
@@ -55,7 +55,7 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
     startOnScene: Boolean, onBack: () -> Unit) {
     val settings = control.settings
     var previewing by rememberSaveable { mutableStateOf(false) }
-    val drawn = LocalDrawings.current.keys
+    val drawn = readyPlaces()
     // The minute of the wall clock of the place that is tried, or null for the hour it is now.
     var tried by rememberSaveable { mutableStateOf<Int?>(null) }
     val tabs = PictureTab.offeredFor(settings)

@@ -41,6 +41,8 @@ class SkyMoment(
     val asrShare: Float = 0.72f,
     // How grey the weather has made this sky (0 to 1): the sun and the moon show less under it.
     private val dull: Float = 0f,
+    /** The hour a painted landscape's shader is drawn in, 0 to 24 ([paintedHour]); the wall clock where no prayer times stand behind the moment. */
+    val paintedHour: Float = dayShare * 24f,
 ) {
     /** The one body that is drawn, the sun or the moon, whichever shows more (the sun when they show the same), or null when none shows. */
     fun lead(inFront: Boolean): Body? {
@@ -51,17 +53,17 @@ class SkyMoment(
         return shown?.takeIf { it.opacity >= MIN_OPACITY }
     }
 
-    internal fun withTone(light: SkyTone) = SkyMoment(light, sun, moon, dayShare, dhuhrShare, asrShare, dull)
+    internal fun withTone(light: SkyTone) = SkyMoment(light, sun, moon, dayShare, dhuhrShare, asrShare, dull, paintedHour)
 
     /** The same moment under a sky of weather ([grayness], 0 to 1, see [SkyTone.overcast]): grey sky and lands, no stars, a dim sun and moon. */
-    fun overcast(grayness: Float): SkyMoment = if (grayness <= 0f) this else SkyMoment(tone.overcast(grayness), sun, moon, dayShare, dhuhrShare, asrShare, grayness)
+    fun overcast(grayness: Float): SkyMoment = if (grayness <= 0f) this else SkyMoment(tone.overcast(grayness), sun, moon, dayShare, dhuhrShare, asrShare, grayness, paintedHour)
 
     companion object {
         /** The sky of a reader whose prayer times are not known: no calculated sun or moon. Only the landscape illustration supplies its own sunset. */
-        val Unset = SkyMoment(SkyTone.Unset, sun = null, moon = null, dayShare = 0f)
+        val Unset = SkyMoment(SkyTone.Unset, sun = null, moon = null, dayShare = 0f, paintedHour = NOON)
 
         /** The light that stays: a bright day sky with no sun and no moon, whatever the hour is. */
-        val Fixed = SkyMoment(SkyTone.Day, sun = null, moon = null, dayShare = 0f)
+        val Fixed = SkyMoment(SkyTone.Day, sun = null, moon = null, dayShare = 0f, paintedHour = NOON)
 
         /** The night of the picture "Moon of the month": the sky of the dark of the night, with the moon drawn by the picture itself. */
         val Night = SkyMoment(SkyTone.Night, sun = null, moon = null, dayShare = 0f)
@@ -78,6 +80,7 @@ class SkyMoment(
                 dayShare = (nowUtcSeconds - times.midnight).mod(SECONDS_PER_DAY) / SECONDS_PER_DAY.toFloat(),
                 dhuhrShare = (times.dhuhr - times.sunrise).toFloat() / (times.maghrib - times.sunrise),
                 asrShare = (times.asr - times.sunrise).toFloat() / (times.maghrib - times.sunrise),
+                paintedHour = paintedHour(times, nowUtcSeconds),
             )
         }
 

@@ -17,7 +17,7 @@ import com.example.quran.core.scene.ScenePicture
  * of their own. Nothing saved is the first launch and gives the defaults of [HomeSettings]. Once anything is saved the whole first block is there: a part of it, a name that no longer
  * exists or two slides that bring the same overview is broken data and stops the load, like the other settings. Two things are allowed, both named here and nowhere else (the upgrades
  * of a store that has no version): the choices that came after the first block ([LIGHT], [PLACE], [MOVEMENT], [MOVING], [ARROWS_ALWAYS]) may be missing from a block saved before them and then keep their defaults, and a
- * picture that was taken out of the app is replaced by the one named in [ScenePicture.fromSavedName].
+ * picture that was taken out of the app is replaced by the one named in [ScenePicture.fromSavedName], and a drawn picture that became a painting drops what it cannot show ([ScenePicture.savedLight]).
  */
 class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
 
@@ -27,8 +27,9 @@ class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
         if (present == 0) return HomeSettings()
         check(present == FIRST_BLOCK.size) { "The saved choices of the home are incomplete ($present of ${FIRST_BLOCK.size} values)" }
         val standard = HomeSettings()
+        val picture = ScenePicture.fromSavedName(saved[PICTURE]!!)
         return HomeSettings(
-            picture = ScenePicture.fromSavedName(saved[PICTURE]!!),
+            picture = picture,
             up = HomeContent.valueOf(saved[UP]!!),
             right = HomeContent.valueOf(saved[RIGHT]!!),
             left = HomeContent.valueOf(saved[LEFT]!!),
@@ -36,9 +37,9 @@ class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
             showPrayerLine = saved[PRAYER_LINE]!!,
             showArrows = saved[ARROWS_ALWAYS] ?: standard.showArrows,
             hintSeen = saved[HINT_SEEN]!!,
-            light = saved[LIGHT]?.let(SceneLight::valueOf) ?: standard.light,
+            light = ScenePicture.savedLight(picture, saved[LIGHT]?.let(SceneLight::valueOf) ?: standard.light),
             bodyPlace = saved[PLACE]?.let(BodyPlace::valueOf) ?: standard.bodyPlace,
-            movement = saved[MOVEMENT]?.let(SceneMovement::valueOf) ?: SceneMovement.None,
+            movement = ScenePicture.savedMovement(picture, saved[MOVEMENT]?.let(SceneMovement::valueOf) ?: SceneMovement.None),
             moving = saved[MOVING] ?: standard.moving,
         )
     }

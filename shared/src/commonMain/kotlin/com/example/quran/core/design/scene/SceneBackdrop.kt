@@ -22,18 +22,14 @@ import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.Scene
 import com.example.quran.core.design.scene.light.BodyLayer
 import com.example.quran.core.design.scene.light.BodyStyle
-import com.example.quran.core.design.scene.light.LargeMoonLayer
 import com.example.quran.core.design.scene.light.SkyLayer
-import com.example.quran.core.design.scene.light.StarDust
 import com.example.quran.core.design.scene.movement.CloudLayer
 import com.example.quran.core.design.scene.light.HorizonLayer
 import com.example.quran.core.design.scene.movement.MovementLayer
 import com.example.quran.core.design.scene.movement.fireflyBrightness
-import com.example.quran.core.design.scene.pictures.sky.DUNES_HORIZON
-import com.example.quran.core.design.scene.pictures.sky.DunesLand
-import com.example.quran.core.design.scene.pictures.whole.LatticePicture
 import com.example.quran.core.design.scene.pictures.SkyScene
-import com.example.quran.core.design.scene.pictures.whole.SundialPicture
+import com.example.quran.core.design.scene.pictures.painted.PAINTED_WEATHER
+import com.example.quran.core.design.scene.pictures.painted.PaintedPicture
 import com.example.quran.core.design.scene.pictures.skyScene
 import com.example.quran.core.design.scene.time.SkyMoment
 
@@ -47,13 +43,15 @@ import com.example.quran.core.design.scene.time.SkyMoment
  * slide up and the pill on it, from the bottom of the screen): the veil under them holds its whole strength up to it. A preview has none (null) and a veil of its own height. [landDrop] lowers the
  * whole drawing of the picture by that share of the height, under the veil and what falls (the adhan screen, whose words stand in the middle: [landDropUnder]); the sky's top color fills the room it
  * leaves, from the background under the backdrop. [bodiesUnder] is where the sun and the moon (and the pool of light of the lattice) keep clear of on the screen, when that is lower than the date
- * (the adhan's phrase).
+ * (the adhan's phrase). A [card] is one of the small pictures of the choices: a painted landscape shows its painting there, without its shader.
  */
 @Composable
-internal fun SceneBackdrop(scene: Scene, sky: SkyMoment, moon: MoonShape, look: SceneLook, wordsBottom: Float, animate: Boolean = true, barLift: Dp = 0.dp, foot: Dp? = null, modifier: Modifier = Modifier, landDrop: Float = 0f, bodiesUnder: Float = wordsBottom, preservePhase: Boolean = false, camera: SceneCamera = SceneCamera.Fixed, settleBreeze: Boolean = false) {
+internal fun SceneBackdrop(scene: Scene, sky: SkyMoment, moon: MoonShape, look: SceneLook, wordsBottom: Float, animate: Boolean = true, barLift: Dp = 0.dp, foot: Dp? = null, modifier: Modifier = Modifier, landDrop: Float = 0f, bodiesUnder: Float = wordsBottom, preservePhase: Boolean = false, camera: SceneCamera = SceneCamera.Fixed, settleBreeze: Boolean = false, card: Boolean = false) {
     val picture = scene.picture
+    // A painted landscape's shader draws its own breeze and rain on its own clock; only the app's movements over it need this one.
+    val overlay = picture.painted == null || scene.movement !in PAINTED_WEATHER
     val time = rememberFrameSeconds(
-        animate && picture.followsLight && scene.movement != SceneMovement.None, preservePhase,
+        animate && picture.followsLight && scene.movement != SceneMovement.None && overlay, preservePhase,
         settleWhenIdle = settleBreeze && scene.movement == SceneMovement.Breeze,
     )
     Box(modifier.fillMaxSize()) {
@@ -63,17 +61,17 @@ internal fun SceneBackdrop(scene: Scene, sky: SkyMoment, moon: MoonShape, look: 
             translationY += size.height * landDrop
         }) {
             when (picture) {
-                ScenePicture.Dunes, ScenePicture.Stillwater, ScenePicture.Oasis, ScenePicture.Tree, ScenePicture.OliveTree, ScenePicture.Town, ScenePicture.Valley,
-                ScenePicture.Coast, ScenePicture.Courtyard -> SkyPicture(picture.skyScene(), scene, sky, moon, wordsBottom, bodiesUnder - landDrop, time, camera)
-                ScenePicture.Sundial -> SundialPicture(sky)
-                ScenePicture.Lattice -> LatticePicture(sky, bodiesUnder - landDrop)
-                ScenePicture.Moon -> MoonPicture(sky, moon, time, wordsBottom)
+                ScenePicture.Stillwater, ScenePicture.Courtyard ->
+                    SkyPicture(picture.skyScene(), scene, sky, moon, wordsBottom, bodiesUnder - landDrop, time, camera)
+                ScenePicture.Dunes, ScenePicture.Oasis, ScenePicture.OliveTree, ScenePicture.Coast, ScenePicture.MountainLake, ScenePicture.SunlitCourtyard,
+                ScenePicture.DistantStorm, ScenePicture.Grotto, ScenePicture.RainOnGlass, ScenePicture.Lattice, ScenePicture.Moon, ScenePicture.Ebru ->
+                    PaintedPicture(checkNotNull(picture.painted) { "${picture.name} is listed as painted but has no landscape" }, sky.paintedHour, moon, scene.movement, animate, card)
                 ScenePicture.Grove -> GroveLook()
                 ScenePicture.Pattern -> PatternLook()
                 ScenePicture.Quiet -> QuietLook()
             }
         }
-        if (picture.followsLight) MovementLayer(scene.movement, sky.tone, fireflyBrightness(scene.light == SceneLight.Fixed, sky.tone), wordsBottom, time)
+        if (picture.followsLight && overlay) MovementLayer(scene.movement, sky.tone, fireflyBrightness(scene.light == SceneLight.Fixed, sky.tone), wordsBottom, time)
         look.veil?.let { WordsVeil(it, barLift, foot) }
     }
 }
@@ -97,15 +95,6 @@ private fun SkyPicture(spec: SkyScene, scene: Scene, sky: SkyMoment, moon: MoonS
     }
     spec.land(sky.tone, body, time, scene.movement == SceneMovement.Breeze, camera)
     if (inFront) BodyLayer(body, sky.tone, moon, spec.path, style, inFront = true, bodiesUnder, time)
-}
-
-// One large moon in the middle of the night sky and nothing else that competes with it: the moon of the picture is its own, whatever the hour is.
-@Composable
-private fun MoonPicture(sky: SkyMoment, moon: MoonShape, time: FloatState, clearance: Float) {
-    SkyLayer(sky, DUNES_HORIZON, time, wordsBottom = clearance, turning = false)
-    StarDust(clearance)
-    LargeMoonLayer(sky.tone, moon)
-    DunesLand(sky.tone, body = null)
 }
 
 // The veil is the color that is the opposite of the ink, as strong under the date as its words need down to where the date ends and gone before the center of the sun, and as strong under

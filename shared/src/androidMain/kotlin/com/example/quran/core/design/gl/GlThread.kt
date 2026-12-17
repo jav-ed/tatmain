@@ -1,6 +1,5 @@
-package com.example.quran.feature.prayer.adhan.player.scene.web.gl
+package com.example.quran.core.design.gl
 
-import android.graphics.Bitmap
 import android.opengl.EGL14
 import android.opengl.EGLConfig
 import android.opengl.EGLContext
@@ -11,30 +10,36 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.view.Choreographer
 import android.view.Surface
-import com.example.quran.feature.prayer.adhan.player.scene.web.SceneFile
-import com.example.quran.feature.prayer.adhan.player.scene.web.WebPlace
 import kotlin.math.min
 
+/** What a [GlThread] draws: made, resized and drawn on that thread only, with the context current. */
+internal interface GlDrawing {
+    fun resize(width: Int, height: Int)
+
+    /** One frame at [seconds] of the scene's own clock, which runs only while the scene moves. */
+    fun draw(seconds: Float)
+}
+
 /**
- * One OpenGL ES 3 context on its own thread, drawing one scene into one Surface. Frames follow the display's vsync
- * (Choreographer of this thread) and are drawn at display.ts's pace: 30 a second, a frame once at least the
- * interval less a millisecond has passed. The clock advances by the real time between drawn frames, at most
- * 140 ms, only while [moving]; a still scene draws once after every change. Every call returns at once.
+ * One OpenGL ES 3 context on its own thread, drawing one [GlDrawing] into one Surface (the adhan player's website scenes and the painted Home
+ * landscapes). Frames follow the display's vsync (Choreographer of this thread) at 30 a second: a frame once at least the interval less a
+ * millisecond has passed. The clock advances by the real time between drawn frames, at most 140 ms, only while [moving]; a still scene draws once
+ * after every change. Every call returns at once.
  */
-internal class SceneThread(
-    place: WebPlace, data: SceneFile, painting: Bitmap, density: Float, surface: Surface,
+internal class GlThread<D : GlDrawing>(
+    name: String, surface: Surface,
     /** Called once on this thread after the first frame reached the surface. */
     private val onFirstFrame: () -> Unit,
+    make: () -> D,
 ) {
-    private val thread = HandlerThread("Adhan scene ${place.file}").apply { start() }
+    private val thread = HandlerThread(name).apply { start() }
     private val handler = Handler(thread.looper)
     private lateinit var egl: Egl
-    private lateinit var renderer: SceneRenderer
+    private lateinit var drawing: D
     private lateinit var choreographer: Choreographer
 
-    // Read and written on the scene thread only.
+    // Read and written on the GL thread only.
     private var moving = false
-    private var hoist: FloatArray? = null
     private var seconds = 0f
     private var last = 0L
     private var scheduled = false
@@ -43,14 +48,14 @@ internal class SceneThread(
 
     init {
         handler.post {
-            egl = Egl(surface)
-            renderer = SceneRenderer(place, data, painting, density)
+            egl = Egl(surface, name)
+            drawing = make()
             choreographer = Choreographer.getInstance()
         }
     }
 
     fun resize(width: Int, height: Int) = handler.post {
-        renderer.resize(width, height)
+        drawing.resize(width, height)
         schedule()
     }
 
@@ -60,9 +65,9 @@ internal class SceneThread(
         schedule()
     }
 
-    /** The app screen's own room for the flag (FlagLayout), or null for the website's own placement. */
-    fun hoist(room: FloatArray?) = handler.post {
-        hoist = room
+    /** Changes what the drawing shows (the hour, the weather, the flag's room) on its thread, then draws it once. */
+    fun update(change: (D) -> Unit) = handler.post {
+        change(drawing)
         schedule()
     }
 
@@ -82,7 +87,7 @@ internal class SceneThread(
         if (!due) return@FrameCallback schedule()
         if (moving && last != 0L) seconds += min(now - last, 140L) * .001f
         last = now
-        renderer.draw(seconds, hoist)
+        drawing.draw(seconds)
         egl.swap()
         if (first) {
             first = false
@@ -100,30 +105,35 @@ internal class SceneThread(
 
 private const val INTERVAL_MILLIS = 1000L / 30
 
-/** An EGL display, an OpenGL ES 3 context and a window surface, as GLSurfaceView would make them. */
-private class Egl(surface: Surface) {
+/**
+ * An EGL display, an OpenGL ES 3 context and a window surface, as GLSurfaceView would make them; with no [surface], a 1×1 pbuffer for drawing
+ * into framebuffers only (the stills of the cards).
+ */
+internal class Egl(surface: Surface?, name: String) {
     private val display: EGLDisplay = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
     private val context: EGLContext
     private val window: EGLSurface
 
     init {
         val version = IntArray(2)
-        check(EGL14.eglInitialize(display, version, 0, version, 1)) { "EGL did not start: ${EGL14.eglGetError()}" }
+        check(EGL14.eglInitialize(display, version, 0, version, 1)) { "EGL did not start for $name: ${EGL14.eglGetError()}" }
         val configs = arrayOfNulls<EGLConfig>(1)
         val count = IntArray(1)
         val wanted = intArrayOf(
             EGL14.EGL_RED_SIZE, 8, EGL14.EGL_GREEN_SIZE, 8, EGL14.EGL_BLUE_SIZE, 8, EGL14.EGL_ALPHA_SIZE, 8,
-            EGL14.EGL_RENDERABLE_TYPE, EGLExt.EGL_OPENGL_ES3_BIT_KHR, EGL14.EGL_NONE,
+            EGL14.EGL_RENDERABLE_TYPE, EGLExt.EGL_OPENGL_ES3_BIT_KHR,
+            EGL14.EGL_SURFACE_TYPE, EGL14.EGL_WINDOW_BIT or EGL14.EGL_PBUFFER_BIT, EGL14.EGL_NONE,
         )
         check(EGL14.eglChooseConfig(display, wanted, 0, configs, 0, 1, count, 0) && count[0] == 1) {
-            "This phone offers no OpenGL ES 3 RGBA8888 configuration, which the adhan scenes need: ${EGL14.eglGetError()}"
+            "This phone offers no OpenGL ES 3 RGBA8888 configuration, which $name needs: ${EGL14.eglGetError()}"
         }
         val config = checkNotNull(configs[0])
         context = EGL14.eglCreateContext(display, config, EGL14.EGL_NO_CONTEXT, intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 3, EGL14.EGL_NONE), 0)
-        check(context != EGL14.EGL_NO_CONTEXT) { "No OpenGL ES 3 context: ${EGL14.eglGetError()}" }
-        window = EGL14.eglCreateWindowSurface(display, config, surface, intArrayOf(EGL14.EGL_NONE), 0)
-        check(window != EGL14.EGL_NO_SURFACE) { "No EGL surface for the adhan scene: ${EGL14.eglGetError()}" }
-        check(EGL14.eglMakeCurrent(display, window, window, context)) { "The adhan scene's context did not start: ${EGL14.eglGetError()}" }
+        check(context != EGL14.EGL_NO_CONTEXT) { "No OpenGL ES 3 context for $name: ${EGL14.eglGetError()}" }
+        window = if (surface == null) EGL14.eglCreatePbufferSurface(display, config, intArrayOf(EGL14.EGL_WIDTH, 1, EGL14.EGL_HEIGHT, 1, EGL14.EGL_NONE), 0)
+            else EGL14.eglCreateWindowSurface(display, config, surface, intArrayOf(EGL14.EGL_NONE), 0)
+        check(window != EGL14.EGL_NO_SURFACE) { "No EGL surface for $name: ${EGL14.eglGetError()}" }
+        check(EGL14.eglMakeCurrent(display, window, window, context)) { "The context of $name did not start: ${EGL14.eglGetError()}" }
     }
 
     fun swap() {

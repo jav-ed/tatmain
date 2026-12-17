@@ -23,8 +23,7 @@ internal fun HorizonLayer(
         val camera = Parallax(0f, size.minDimension / 400f)
         val flight = maxOf(clearance + .020f, horizon * .61f)
         val shift = maxOf(clearance - .186f, (horizon - .57f) * .46f)
-        val flock = picture == ScenePicture.Stillwater || picture == ScenePicture.Oasis ||
-            picture == ScenePicture.Coast || picture == ScenePicture.Valley
+        val flock = picture == ScenePicture.Stillwater
         onDrawBehind {
             if (shift + .21f < horizon) {
                 val seconds = time.floatValue

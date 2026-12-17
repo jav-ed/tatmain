@@ -25,16 +25,9 @@ class SceneDropTest {
 
     @Test
     fun aPictureWithNoSkyIsNotLowered() {
-        listOf(ScenePicture.Sundial, ScenePicture.Lattice, ScenePicture.Grove, ScenePicture.Pattern, ScenePicture.Quiet).forEach { picture ->
+        // The painted pictures draw their own sky in their shader and are never lowered either.
+        (listOf(ScenePicture.Grove, ScenePicture.Pattern, ScenePicture.Quiet) + ScenePicture.entries.filter { it.painted != null }).forEach { picture ->
             assertEquals(0f, picture.landDropUnder(wordsBottom), "$picture has no sky to fill the room it would leave")
         }
     }
-
-    @Test
-    fun theLargeMoonIsLoweredUnderTheWords() {
-        assertTrue(picturesMoonTop + ScenePicture.Moon.landDropUnder(wordsBottom) > wordsBottom)
-    }
-
-    // Where the large moon of "Moon of the month" begins on a phone (LargeMoonLayer).
-    private val picturesMoonTop = 0.39f
 }

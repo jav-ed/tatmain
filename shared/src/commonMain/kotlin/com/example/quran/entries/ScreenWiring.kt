@@ -97,7 +97,9 @@ internal class ScreenWiring(
             AssetKind.Picture -> if (pack.id == com.example.quran.core.audio.faces.ReciterFaces.PACK_ID) open(com.example.quran.navigation.RecitersPage)
                 else open(com.example.quran.navigation.ReciterPortraitsPage(pack.id.removePrefix("portraits:")))
             AssetKind.Background -> checkNotNull(state.downloads?.backgrounds) { "No player background library" }.choose(pack.id)
-            AssetKind.Drawing -> open(com.example.quran.navigation.AdhanLookPage)
+            // A painted landscape is a picture of the home (its pack id begins with landscape:); the drawn places were made for the adhan first.
+            AssetKind.Drawing -> if (pack.id.startsWith("landscape:")) open(com.example.quran.navigation.HomePicturePage())
+                else open(com.example.quran.navigation.AdhanLookPage)
             AssetKind.QuranText -> error("The Quran text is not something to choose, it is what the app reads: ${pack.id}")
         }
     }

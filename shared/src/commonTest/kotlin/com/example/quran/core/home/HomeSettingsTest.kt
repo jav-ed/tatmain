@@ -101,13 +101,13 @@ class HomeSettingsTest {
     // Choosing a picture keeps the light and the movement it can show and drops the rest, so the settings never say something the picture cannot draw (the constructor would stop the run).
     @Test
     fun aNewPictureKeepsWhatItCanShowAndDropsWhatItCannot() {
-        val oasis = defaults.withPicture(ScenePicture.Oasis).copy(light = SceneLight.TurningSky, movement = SceneMovement.Breeze)
-        val tree = oasis.withPicture(ScenePicture.Tree)
-        assertEquals(SceneLight.TurningSky to SceneMovement.Breeze, tree.light to tree.movement)
-        val sundial = oasis.withPicture(ScenePicture.Sundial)
-        assertEquals(SceneLight.SunAndMoon to SceneMovement.None, sundial.light to sundial.movement)
-        val dunes = oasis.withPicture(ScenePicture.Dunes)
-        assertEquals(SceneLight.TurningSky to SceneMovement.None, dunes.light to dunes.movement)
+        val lake = defaults.withPicture(ScenePicture.Stillwater).copy(light = SceneLight.TurningSky, movement = SceneMovement.Breeze)
+        // The courtyard has a sky but nothing that sways.
+        val courtyard = lake.withPicture(ScenePicture.Courtyard)
+        assertEquals(SceneLight.TurningSky to SceneMovement.None, courtyard.light to courtyard.movement)
+        // A painting has no drawn sky to turn, and its shader draws the breeze itself.
+        val dunes = lake.withPicture(ScenePicture.Dunes)
+        assertEquals(SceneLight.SunAndMoon to SceneMovement.Breeze, dunes.light to dunes.movement)
     }
 
     @Test

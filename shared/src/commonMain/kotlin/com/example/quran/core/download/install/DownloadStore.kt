@@ -18,6 +18,7 @@ import okio.Path
 import okio.Path.Companion.toPath
 import okio.blackholeSink
 import okio.buffer
+import okio.use
 
 /**
  * What is on the phone, kept on the disk and nowhere else: the disk is the truth (Project_Manag/Docs/Investigation/Downloads/processing_And_State.md).
@@ -44,6 +45,15 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
         files.delete(readyFolder / "$id.ok", mustExist = false)
         files.deleteRecursively(stagingFolder / id, mustExist = false)
         files.delete(base / "adhan" / "shalqar-2014.webm", mustExist = false)
+    }
+
+    // The same for the drawn places taken out of the catalogue: only they own these paths.
+    internal suspend fun removeWithdrawnDrawings() = changeFiles {
+        for (id in com.example.quran.core.scene.drawing.OurDrawing.withdrawn) {
+            files.delete(readyFolder / "drawing_$id.ok", mustExist = false)
+            files.deleteRecursively(stagingFolder / "drawing_$id", mustExist = false)
+            files.delete(root / "Pictures" / "Drawings" / "$id.json", mustExist = false)
+        }
     }
 
     fun stagingOf(pack: DownloadPack): Path = stagingFolder / pack.stagingName
@@ -215,8 +225,11 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
         check(text.endsWith('\n')) { "The saved download queue is incomplete: $queueFile" }
         val ids = text.dropLast(1).split('\n')
         check(ids.all { it.isNotBlank() && '\r' !in it } && ids.distinct().size == ids.size) { "The saved download queue has blank, duplicate or malformed pack IDs: $queueFile" }
-        // Old queued requests must not resurrect retired recordings. Reject all other unknown IDs as usual.
-        return ids.filterNot { it.startsWith("adhan:") && it.removePrefix("adhan:") in com.example.quran.core.prayer.adhan.AdhanVoices.retired }
+        // Old queued requests must not resurrect retired recordings or withdrawn drawings. Reject all other unknown IDs as usual.
+        return ids.filterNot {
+            it.startsWith("adhan:") && it.removePrefix("adhan:") in com.example.quran.core.prayer.adhan.AdhanVoices.retired ||
+                it.startsWith("drawing:") && it.removePrefix("drawing:") in com.example.quran.core.scene.drawing.OurDrawing.withdrawn
+        }
     }
 
     fun saveQueue(ids: List<String>) {

@@ -34,6 +34,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import com.example.quran.core.audio.faces.ReciterFaceFiles
 import com.example.quran.core.scene.drawing.OurDrawing
+import com.example.quran.core.scene.painted.PaintedLandscape
+import com.example.quran.core.scene.painted.pack
 import kotlinx.coroutines.launch
 import kotlin.time.Duration
 import kotlin.time.measureTimedValue
@@ -166,6 +168,7 @@ class AppViewModel(
         val support = downloadSupport ?: return null
         val store = downloadStore ?: return null
         store.removeWithdrawnAdhan()
+        store.removeWithdrawnDrawings()
         val builtIn = repository.bundledTranslations().map { TranslationPacks.ID_PREFIX + it.id }.toSet()
         val policy = DownloadPolicy(settingsStore.downloads, support.network, viewModelScope).also { it.load() }
         support.qudTimes?.configure(policy)
@@ -173,7 +176,7 @@ class AppViewModel(
         val backgrounds = com.example.quran.core.prayer.adhan.background.PlayerBackgrounds(
             store, transport, settingsStore.adhanLook, viewModelScope)
         val installer = PackInstaller(transport, store, freeBytes = support.freeBytes, alongside = { pack, onRetry -> support.qudTimes?.prepareFor(pack, onRetry) })
-        val center = DownloadCenter(repository.downloadCatalog() + fonts.catalog.map { it.pack } + OurDrawing.entries.map { it.pack } + backgrounds.restore() + readingPack, installer, store,
+        val center = DownloadCenter(repository.downloadCatalog() + fonts.catalog.map { it.pack } + OurDrawing.entries.map { it.pack } + PaintedLandscape.entries.mapNotNull { it.pack } + backgrounds.restore() + readingPack, installer, store,
             viewModelScope, builtIn, policy, catalogueComplete = false, backgrounds = backgrounds, timingSource = support.timingSource?.invoke())
         center.timings?.start(center, transport, viewModelScope)
         // The app reads this text: a removal of all downloads leaves it, and the page says why.

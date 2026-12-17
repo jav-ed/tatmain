@@ -31,10 +31,11 @@ The app opens on a quiet home: a picture that follows the day by the prayer time
 - [Options drawn](options_Drawn.md): the looks, overviews, readings of the slide, hints and controls weighed for the home, what was dropped and why, and the mixture that was chosen.
 - [Home redrawn](home_Redrawn.md): the N11 redraw: the versions weighed, the mix chosen, and what a name over a photograph needs.
 - [Backdrop layers](backdrop_Layers.md): the picture, the light that follows the hour and the movement chosen apart (what the reader chooses, the rules each layer keeps, the options weighed for building it, the mix the owner approved and the blocks it is built in).
+- [Painted landscapes](painted_Landscapes.md): the painter's scenes drawn by their own shaders, where their masters, hosted files, shaders and pins live, and the steps to add, replace or remove one when a new package comes.
 
 ## Open
 
 - **H6 The rest of the slides.** The mirrored order for right to left (the sides stay physical, what sits where is open), wide windows, TalkBack tried by a person.
 - **H8 Tests and pictures:** light and dark, small and large text, right to left, both navigation modes on the emulator.
-- **H9 The layered backdrop.** The [15 pictures and nine looks](backdrop_Layers.md) include [Stillwater](background_Upgrades.md). Check frame times and contrast on target phones as the artwork changes (Q13).
+- **H9 The layered backdrop.** The [17 pictures and nine looks](backdrop_Layers.md) include [Stillwater](background_Upgrades.md). Check frame times and contrast on target phones as the artwork changes (Q13).
 - What only a phone can say (how an edge arrow answers the thumb, how the hand reads at arm's length, how the swipe back feels after scrolling and whether the prayer glance expands too easily) is in [On the phone](../../../Live_Working/Owner_Checks/on_The_Phone.md).

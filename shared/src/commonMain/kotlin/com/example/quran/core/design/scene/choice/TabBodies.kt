@@ -1,13 +1,10 @@
 package com.example.quran.core.design.scene.choice
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.example.quran.core.design.components.controls.selection.ChoiceChip
-import com.example.quran.core.design.components.controls.selection.ChoiceChips
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
@@ -24,16 +21,17 @@ import com.example.quran.core.scene.ScenePicture
 internal typealias Change = ((HomeSettings) -> HomeSettings) -> Unit
 
 /**
- * The body of the sheet for [tab]: a row of cards for each part, with a line under it that says what the choice does over time (the pictures have none: a card shows its picture and its name says which). [sky] is the one the home is drawn in, so every card shows the same moment.
+ * The body of the sheet for [tab], the same for the home and the adhan: a row of cards for each part and no line that repeats them (owner, 2026-12-17: a card shows its choice and its name says
+ * which). [sky] is the one the home is drawn in, so every card shows the same moment.
  * [pictures] are the pictures offered: those in the app and the drawn places that are on the phone ([com.example.quran.core.scene.picturesWith]).
  */
 @Composable
-internal fun TabBody(tab: PictureTab, settings: HomeSettings, sky: SkyNow, change: Change, hour: HourTry, pictures: List<ScenePicture>, adhan: Boolean = false, active: Boolean = true) {
+internal fun TabBody(tab: PictureTab, settings: HomeSettings, sky: SkyNow, change: Change, hour: HourTry, pictures: List<ScenePicture>, active: Boolean = true) {
     when (tab) {
-        PictureTab.Looks -> LooksBody(settings, sky, change)
+        PictureTab.Looks -> LooksBody(settings, sky, change, pictures)
         PictureTab.Picture -> PicturesBody(pictures, settings, sky, change, active)
-        PictureTab.Light -> LightBody(settings, sky, change, adhan)
-        PictureTab.Movement -> MovementBody(settings, sky, change, adhan)
+        PictureTab.Light -> LightBody(settings, sky, change)
+        PictureTab.Movement -> MovementBody(settings, sky, change)
         PictureTab.Hour -> HourPanel(hour)
     }
 }
@@ -47,9 +45,11 @@ internal fun Caption(text: String) {
 // The finished looks, each a picture, a light, a place of the sun and a movement chosen together. A look is only a way to start: it sets the four choices, and the reader changes each of them
 // afterwards in the other tabs. The look that the choices are now is ringed, and a custom combination has no ring.
 @Composable
-private fun LooksBody(settings: HomeSettings, sky: SkyNow, change: Change) {
-    val current = FINISHED_LOOKS.firstOrNull { it.scene == settings.scene }
-    ChoiceCards(FINISHED_LOOKS, current, { it.label }, { look -> change { it.withScene(look.scene) } }) { look, modifier -> PicturePreview(look.scene, sky, modifier, CARD_CORNER) }
+private fun LooksBody(settings: HomeSettings, sky: SkyNow, change: Change, pictures: List<ScenePicture>) {
+    // A look whose picture waits for its download is offered once it is here, like the picture itself.
+    val looks = FINISHED_LOOKS.filter { it.scene.picture in pictures }
+    val current = looks.firstOrNull { it.scene == settings.scene }
+    ChoiceCards(looks, current, { it.label }, { look -> change { it.withScene(look.scene) } }) { look, modifier -> PicturePreview(look.scene, sky, modifier, CARD_CORNER) }
 }
 
 // Every picture, drawn in the light and the place of the sun the reader chose (a picture that cannot show that light is drawn in the light of sun and moon, as it will be once chosen), standing still.
@@ -63,17 +63,16 @@ private fun PicturesBody(pictures: List<ScenePicture>, settings: HomeSettings, s
 }
 
 // The light of the picture, and where the sun and the moon stand when the light has them. Only the lights the picture can show are listed (a picture without a sky has no stars to turn), and the
-// place of the sun is only offered with a light that has a sun on a picture that has a sky, so nothing in the sheet does nothing.
+// place of the sun is only offered with a light that has a sun on a picture that has a sky, so nothing in the sheet does nothing. No line under the cards (owner, 2026-12-17): the card and
+// its name say the choice, a line repeating them is clutter.
 @Composable
-private fun LightBody(settings: HomeSettings, sky: SkyNow, change: Change, adhan: Boolean) {
+private fun LightBody(settings: HomeSettings, sky: SkyNow, change: Change) {
     val lights = SceneLight.entries.filter { settings.picture.offers(it) }
     ChoiceCards(lights, settings.light, { it.label }, { light -> change { it.copy(light = light) } }) { light, modifier -> PicturePreview(settings.scene.copy(light = light).still(), sky, modifier, CARD_CORNER) }
-    if (!adhan) Caption(settings.light.line)
     if (settings.light == SceneLight.Fixed || !settings.picture.hasSky) return
     // Behind and in front are a difference of what stands over what, so each is drawn: the horizon of the picture at dawn, with the sun half hidden by the land or whole above it.
     Caption("Where the sun and moon sit")
     PlaceCards(settings, sky, change)
-    if (!adhan) Caption(settings.bodyPlace.line)
 }
 
 // The two places side by side, each half of the row: a window onto the horizon of the chosen picture in the chosen light, standing still, with the place as it would be drawn.
@@ -88,28 +87,18 @@ private fun PlaceCards(settings: HomeSettings, sky: SkyNow, change: Change) {
     }
 }
 
-// What moves in the picture, and whether it moves: the movements the picture can show (clouds need a sky, a breeze needs something that sways) drawn as the one frame they stand still in, and, once
-// one is chosen, a choice between moving and still that keeps the movement for later. A phone that asks for less motion keeps the picture still whatever is chosen here, and the sheet says so.
-@OptIn(ExperimentalLayoutApi::class)
+// What moves in the picture: the movements the picture can show (clouds need a sky, a breeze needs something that sways) drawn as the one frame they stand still in. None is the one way to a
+// still picture, on the home as in the adhan editor (owner, 2026-12-17: no Moving and Still buttons and no line under the cards); choosing a movement sets it moving. A phone that asks for
+// less motion keeps the picture still whatever is chosen here, and the sheet says so.
 @Composable
-private fun MovementBody(settings: HomeSettings, sky: SkyNow, change: Change, adhan: Boolean) {
+private fun MovementBody(settings: HomeSettings, sky: SkyNow, change: Change) {
     val movements = SceneMovement.entries.filter { settings.picture.offers(it) }
-    // Home can pause a layer. In the adhan editor None is the one way to choose a still scene.
-    val selected = if (adhan && !settings.moving) SceneMovement.None else settings.movement
+    // A reader who once chose Still with the old buttons sees None chosen, which is what the picture shows.
+    val selected = if (!settings.moving) SceneMovement.None else settings.movement
     ChoiceCards(movements, selected, { it.label }, { movement ->
-        change { it.copy(movement = movement, moving = adhan || it.moving) }
+        change { it.copy(movement = movement, moving = true) }
     }) { movement, modifier ->
         PicturePreview(settings.scene.copy(movement = movement), sky, modifier, CARD_CORNER)
     }
-    if (adhan) {
-        if (LocalSystemReducesMotion.current && selected != SceneMovement.None) Caption("Reduced motion is on.")
-        return
-    }
-    Caption(settings.movement.line)
-    if (settings.movement == SceneMovement.None) return
-    ChoiceChips(Modifier.padding(horizontal = Spacing.l)) {
-        ChoiceChip("Moving", selected = settings.moving, onClick = { change { it.copy(moving = true) } })
-        ChoiceChip("Still", selected = !settings.moving, onClick = { change { it.copy(moving = false) } })
-    }
-    if (LocalSystemReducesMotion.current) Caption("Your phone asks for less motion, so the picture stays still for now.")
+    if (LocalSystemReducesMotion.current && selected != SceneMovement.None) Caption("Reduced motion is on.")
 }

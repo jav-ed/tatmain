@@ -43,11 +43,11 @@ internal class SceneLook(val ink: Color, val inkQuiet: Color, val background: Co
 private val PAINTED_SUNSET = illustratedSky(SAMPLE_SUNSET)
 
 /**
- * The sky a picture is drawn in. The picture "Moon of the month" is always the night; the other pictures take the light the reader chose: the fixed light is a bright day sky whatever the
+ * The sky a picture is drawn in. The picture "Moon of the month" is always the night (its tone, for the ink; its painting still takes the hour, which turns its stars); the other pictures take the light the reader chose: the fixed light is a bright day sky whatever the
  * hour is, and the other lights are the sky of the [live] moment (the paper pictures draw no sky and ignore it). Rain and snow bring a grey sky of their own over whichever it is.
  */
 internal fun shownSky(scene: Scene, live: SkyMoment): SkyMoment {
-    if (scene.picture == ScenePicture.Moon) return SkyMoment.Night
+    if (scene.picture == ScenePicture.Moon) return live.withTone(SkyTone.Night)
     val light = when {
         scene.light == SceneLight.Fixed -> SkyMoment.Fixed
         live === SkyMoment.Unset && scene.picture.hasSky -> PAINTED_SUNSET
@@ -65,8 +65,13 @@ internal fun shownSky(scene: Scene, live: SkyMoment): SkyMoment {
  * then answered in the same frame, and only the home, where the clock moves the sky, takes its time.
  */
 @Composable
-internal fun sceneLook(picture: ScenePicture, sky: SkyMoment, wordsBottom: Float, atOnce: Boolean = false): SceneLook =
-    if (picture.usesTheme) paperLook() else skyLook(picture.ground(), sky.tone, wordsBottom, atOnce)
+internal fun sceneLook(picture: ScenePicture, sky: SkyMoment, wordsBottom: Float, atOnce: Boolean = false): SceneLook {
+    if (picture.usesTheme) return paperLook()
+    val look = skyLook(picture.ground(), sky.tone, wordsBottom, atOnce)
+    // A painted landscape calms itself behind the date and the prayer line (its shader's `home`, tuned to each painting by its designer, whose text
+    // contrast was measured with it), so the app lays no veil of its own over it.
+    return if (picture.painted == null) look else SceneLook(look.ink, look.inkQuiet, look.background, look.barsDark, veil = null)
+}
 
 @Composable
 private fun paperLook(): SceneLook {

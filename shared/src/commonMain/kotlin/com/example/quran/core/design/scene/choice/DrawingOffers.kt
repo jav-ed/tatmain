@@ -15,16 +15,16 @@ import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.rowWords
 import com.example.quran.core.scene.ScenePicture
-import com.example.quran.core.scene.drawing.OurDrawing
+import com.example.quran.core.scene.ReadyPlaces
 
 /**
- * The drawn places that are not on the phone yet (owner, 2026-12-03: our own drawings, served from our server), on every page that chooses a scene (the home's and the adhan's): one row each
+ * The drawn places and painted landscapes that are not on the phone yet (owner, 2026-12-03: our own drawings, served from our server; 2026-12-17: the paintings), on every page that chooses a scene (the home's and the adhan's): one row each
  * under the pictures that fetches it, with its size, and where it stands while it comes. Once a drawing is here and read ([drawn]), its place is a card among the pictures and its row is gone.
  * A device that cannot download ([center] null) says so in one line.
  */
 @Composable
-fun DrawingOffers(center: DownloadCenter?, drawn: Set<OurDrawing>) {
-    val missing = ScenePicture.entries.filter { it.drawing != null && it.drawing !in drawn }
+fun DrawingOffers(center: DownloadCenter?, ready: ReadyPlaces) {
+    val missing = ScenePicture.entries.filter { it.pack != null && !ready.has(it) }
     if (missing.isEmpty()) return
     if (center == null) {
         Caption(DRAWINGS_UNAVAILABLE)
@@ -32,7 +32,7 @@ fun DrawingOffers(center: DownloadCenter?, drawn: Set<OurDrawing>) {
     }
     val states by center.states.collectAsState()
     missing.forEach { picture ->
-        val pack = (picture.drawing ?: error("${picture.name} is in the app itself and is never offered for download")).pack
+        val pack = picture.pack ?: error("${picture.name} is in the app itself and is never offered for download")
         val state = states.getValue(pack.id)
         fun act() = when (state) {
             PackState.NotYet, is PackState.Paused, is PackState.Failed -> center.get(pack.id)
@@ -49,4 +49,4 @@ fun DrawingOffers(center: DownloadCenter?, drawn: Set<OurDrawing>) {
     }
 }
 
-private const val DRAWINGS_UNAVAILABLE = "The town, the valley, the sea and the courtyard are downloaded from our server, which this device cannot do."
+private const val DRAWINGS_UNAVAILABLE = "The drawn and painted places are downloaded from our server, which this device cannot do."

@@ -19,7 +19,6 @@ import com.example.quran.core.design.motion.canvas.RipplePlayback
 import com.example.quran.core.design.scene.SceneCamera
 import com.example.quran.core.design.scene.WaterSurface
 import com.example.quran.core.scene.ScenePicture
-import com.example.quran.core.scene.drawing.LocalDrawings
 
 /** This layer sits below the controls. A drag consumes the tap, leaving both chrome and weather alone. */
 @Composable
@@ -32,8 +31,7 @@ internal fun BoxScope.PreviewGestures(
 ) {
     val reduced = LocalSystemReducesMotion.current
     val canPan = picture.hasSky && !reduced
-    val drawing = picture.drawing?.let { LocalDrawings.current[it] }
-    val surface = remember(picture, drawing) { WaterSurface.of(picture, drawing) }
+    val surface = remember(picture) { WaterSurface.of(picture) }
     val rings = remember(surface) { surface?.let { RipplePlayback() } }
     rings?.Play(paused, reduced)
     var pan by rememberSaveable(picture) { mutableFloatStateOf(0f) }
@@ -69,7 +67,7 @@ internal fun BoxScope.PreviewGestures(
                     if (pan != 0f) add(CustomAccessibilityAction("Center scene") { pan = 0f; true })
                 }
                 if (surface != null) {
-                    val point = Offset(viewport.width * .5f, viewport.height * if (picture == ScenePicture.Coast) .82f else .69f)
+                    val point = Offset(viewport.width * .5f, viewport.height * .69f)
                     if (surface.point(point, viewport, camera.position()) != null) {
                         add(CustomAccessibilityAction("Ripple the water") { splash(point) })
                     }

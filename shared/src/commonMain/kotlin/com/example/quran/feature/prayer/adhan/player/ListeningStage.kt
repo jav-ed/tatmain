@@ -25,7 +25,7 @@ import com.example.quran.core.download.model.PackState
 import com.example.quran.core.home.HomeSettings
 import com.example.quran.core.prayer.adhan.background.PlayerBackgrounds
 import com.example.quran.core.prayer.adhan.look.AdhanLook
-import com.example.quran.core.scene.drawing.LocalDrawings
+import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.feature.prayer.adhan.player.scene.FlagLayout
 import com.example.quran.feature.prayer.adhan.player.scene.PaintedLandscape
 import com.example.quran.feature.prayer.adhan.player.scene.canvas.CustomScene
@@ -68,7 +68,7 @@ internal fun AdhanStage(
     BoxWithConstraints(modifier.fillMaxSize().background(Dusk.sky)) {
         val portrait = maxHeight > maxWidth
         val extended = isLargeText() || maxWidth < Spacing.narrowScreenBelow
-        if (custom) CustomScene(look.sceneOf(home, LocalDrawings.current.keys), sky.moment, sky.moon, running)
+        if (custom) CustomScene(look.sceneOf(home, readyPlaces()), sky.moment, sky.moon, running)
         if (art != null && pack != null) key(pack.id, portrait) {
             val image by produceState<ImageBitmap?>(null) {
                 try {

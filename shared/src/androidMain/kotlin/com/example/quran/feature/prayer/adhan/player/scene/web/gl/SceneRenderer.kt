@@ -2,6 +2,8 @@ package com.example.quran.feature.prayer.adhan.player.scene.web.gl
 
 import android.graphics.Bitmap
 import android.opengl.GLES30.*
+import com.example.quran.core.design.gl.GlDrawing
+import com.example.quran.core.design.gl.paintingTexture
 import com.example.quran.feature.prayer.adhan.player.scene.web.AqsaCloth
 import com.example.quran.feature.prayer.adhan.player.scene.web.SceneFile
 import com.example.quran.feature.prayer.adhan.player.scene.web.WebPlace
@@ -16,7 +18,10 @@ import kotlin.math.roundToInt
  * (`#lights{mix-blend-mode:screen}`) or, for Al-Aqsa, shown whole. Only that last step and Al-Aqsa's per-frame
  * JavaScript (AqsaCloth) are ours; every scene shader is the website's text. Lives on the GL thread only.
  */
-internal class SceneRenderer(private val place: WebPlace, private val data: SceneFile, private val painting: Bitmap, private val density: Float) {
+internal class SceneRenderer(private val place: WebPlace, private val data: SceneFile, private val painting: Bitmap, private val density: Float) : GlDrawing {
+    /** The app screen's own room for the flag (FlagLayout), or null for the website's own placement. */
+    var hoist: FloatArray? = null
+
     private val passes: List<Pair<RenderTarget, List<GlMesh>>>
     private val composite: GlMesh
     private val paintingId: Int
@@ -44,7 +49,7 @@ internal class SceneRenderer(private val place: WebPlace, private val data: Scen
     }
 
     /** display.ts size(): the long side in CSS pixels times at most 1.65, between 800 and 1640, in the canvas's shape. */
-    fun resize(width: Int, height: Int) {
+    override fun resize(width: Int, height: Int) {
         screenW = width
         screenH = height
         // The painting's shape, or the screen's for Al-Aqsa (at quality 1, above its floor of .8).
@@ -56,8 +61,8 @@ internal class SceneRenderer(private val place: WebPlace, private val data: Scen
         for (target in targets.values) target.resize(w, h)
     }
 
-    /** One frame at [seconds] of the web's clock; [hoist] is the app screen's own room for the flag, if it keeps one. */
-    fun draw(seconds: Float, hoist: FloatArray?) {
+    /** One frame at [seconds] of the web's clock, with the flag in [hoist] if the screen keeps a room for it. */
+    override fun draw(seconds: Float) {
         check(screenW > 0) { "The scene was drawn before it knew its size" }
         val frame = frameUniforms(seconds, hoist)
         for ((target, meshes) in passes) {

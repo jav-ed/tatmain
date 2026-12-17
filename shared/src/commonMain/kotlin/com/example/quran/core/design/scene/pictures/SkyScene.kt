@@ -5,10 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.FloatState
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.design.scene.light.BodyPath
-import com.example.quran.core.design.scene.pictures.sky.DUNES_SCENE
-import com.example.quran.core.design.scene.pictures.sky.OASIS_SCENE
-import com.example.quran.core.design.scene.pictures.sky.OLIVE_SCENE
-import com.example.quran.core.design.scene.pictures.sky.TREE_SCENE
 import com.example.quran.core.design.scene.pictures.sky.STILLWATER_SCENE
 import com.example.quran.core.design.scene.pictures.drawn.drawnScene
 import com.example.quran.core.design.scene.time.Body
@@ -29,13 +25,11 @@ internal class SkyScene(
     val cutShare: Float,
 )
 
-/** The scene of a picture that has a sky; the moon of the month is the dunes under the night. */
+/** The scene of a drawn picture that has a sky. The painted pictures draw their own sky in their shader and have none here. */
 internal fun ScenePicture.skyScene(): SkyScene = when (this) {
-    ScenePicture.Dunes, ScenePicture.Moon -> DUNES_SCENE
     ScenePicture.Stillwater -> STILLWATER_SCENE
-    ScenePicture.Oasis -> OASIS_SCENE
-    ScenePicture.Tree -> TREE_SCENE
-    ScenePicture.OliveTree -> OLIVE_SCENE
-    ScenePicture.Town, ScenePicture.Valley, ScenePicture.Coast, ScenePicture.Courtyard -> drawnScene(checkNotNull(drawing))
-    ScenePicture.Sundial, ScenePicture.Lattice, ScenePicture.Grove, ScenePicture.Pattern, ScenePicture.Quiet -> error("$this has no sky to build a scene from")
+    ScenePicture.Courtyard -> drawnScene(checkNotNull(drawing))
+    ScenePicture.Dunes, ScenePicture.Oasis, ScenePicture.OliveTree, ScenePicture.Coast, ScenePicture.MountainLake, ScenePicture.SunlitCourtyard,
+    ScenePicture.DistantStorm, ScenePicture.Grotto, ScenePicture.RainOnGlass, ScenePicture.Lattice, ScenePicture.Moon, ScenePicture.Ebru,
+    ScenePicture.Grove, ScenePicture.Pattern, ScenePicture.Quiet -> error("$this has no sky to build a scene from")
 }

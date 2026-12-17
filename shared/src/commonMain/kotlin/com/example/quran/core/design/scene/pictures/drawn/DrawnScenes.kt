@@ -12,15 +12,12 @@ private const val DRAWN_HORIZON = 0.70f
 
 /**
  * What the app must know of a drawn place before its drawing is read: the ink finder needs the ground at once. [subjectTone] is the layer of the minaret, the subject the words keep clear of,
- * and [reach] how far its cap stands above the horizon, in units of the sheet, as the drawing script of Quran_Assets builds it; a remade drawing with a taller minaret changes it. [sunFoot] is
+ * and [reach] how far its cap stands above the horizon, in units of the sheet, as the drawing script of Quran_Resources builds it; a remade drawing with a taller minaret changes it. [sunFoot] is
  * how far under the horizon the sun and the moon set, so the land hides their foot.
  */
 private class Place(val subjectTone: Float, val reach: Float, val sunFoot: Float)
 
 private val PLACES = mapOf(
-    OurDrawing.Town to Place(subjectTone = 0.45f, reach = 41f, sunFoot = 8f),
-    OurDrawing.Valley to Place(subjectTone = 0.9f, reach = 24f, sunFoot = -6f),
-    OurDrawing.Coast to Place(subjectTone = 0.45f, reach = 58f, sunFoot = 1f),
     OurDrawing.Courtyard to Place(subjectTone = 0.18f, reach = 55f, sunFoot = 4f),
 )
 

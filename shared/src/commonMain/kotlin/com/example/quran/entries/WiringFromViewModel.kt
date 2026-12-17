@@ -14,7 +14,7 @@ import com.example.quran.PlatformServices
 import com.example.quran.core.app.AppState
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.PlayerState
-import com.example.quran.core.scene.drawing.LocalDrawings
+import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.feature.calendar.CalendarControl
 import com.example.quran.feature.home.HomeControl
 import com.example.quran.feature.prayer.PrayerControl
@@ -50,7 +50,7 @@ internal fun rememberScreenWiring(
     val adhanLookSettings by viewModel.adhanLook.state.collectAsState()
     val needs by viewModel.needs.state.collectAsState()
     val clock = platform.zonedClock
-    val drawn = LocalDrawings.current.keys
+    val drawn = readyPlaces()
     val call = remember(callSettings, platform.callScheduler, state.downloads, platform.adhanPlayer, platform.oursDrafts, adhanLookSettings, homeSettings, drawn) {
         platform.callScheduler?.let {
             CallControl(callSettings, viewModel.call::update, it, state.downloads, platform.adhanPlayer,

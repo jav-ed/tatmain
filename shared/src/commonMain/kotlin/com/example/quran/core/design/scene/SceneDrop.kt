@@ -10,11 +10,9 @@ import com.example.quran.core.design.scene.pictures.skyScene
  * not lowered: it has no sky to fill the room above it. Lowering only takes away ground at the foot, which the screen covers least.
  */
 internal fun ScenePicture.landDropUnder(wordsBottom: Float): Float {
-    if (!hasSky && this != ScenePicture.Moon) return 0f
+    if (!hasSky) return 0f
     val spec = skyScene()
-    // The large moon of "Moon of the month" is its subject; on a phone it begins at this share of the height (LargeMoonLayer: its middle at 0.47, a third of the width across).
-    val subjectTop = if (this == ScenePicture.Moon) LARGE_MOON_TOP else spec.ground.subjectTop
-    return maxOf(0f, wordsBottom + ARCH_ROOM - spec.horizon, wordsBottom + SUBJECT_GAP - subjectTop)
+    return maxOf(0f, wordsBottom + ARCH_ROOM - spec.horizon, wordsBottom + SUBJECT_GAP - spec.ground.subjectTop)
 }
 
 // The least room between the words and the horizon, so the path of the sun and the moon is still an arch (its foot lies a little under the land).
@@ -22,5 +20,3 @@ private const val ARCH_ROOM = 0.18f
 
 // The room between the foot of the words and the top of the subject.
 private const val SUBJECT_GAP = 0.04f
-
-private const val LARGE_MOON_TOP = 0.39f

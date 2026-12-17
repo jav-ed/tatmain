@@ -34,7 +34,7 @@ class PreviewGesturesTest {
     }
 
     @Test
-    fun reducedMotionKeepsTheCameraStillAndWaterStillRecognizesATap() = preview(ScenePicture.Oasis, reduced = true) {
+    fun reducedMotionKeepsTheCameraStillAndWaterStillRecognizesATap() = preview(ScenePicture.Stillwater, reduced = true) {
         dragRight()
         assertEquals(0f, camera.position())
         tap(150f, 410f)

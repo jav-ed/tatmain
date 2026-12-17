@@ -75,8 +75,6 @@ internal fun HomeScenePreview(scene: Scene, sky: SkyNow, modifier: Modifier = Mo
                 val height = if (picture.usesTheme) h else maxOf(h, (w * 1.48f).roundToInt())
                 val focus = when {
                     picture.hasSky -> picture.skyScene().horizon - .075f
-                    picture == ScenePicture.Sundial -> .63f
-                    picture == ScenePicture.Moon -> .49f
                     else -> .55f
                 }
                 val top = (h * .5f - height * focus).roundToInt().coerceIn(h - height, 0)

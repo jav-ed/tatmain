@@ -19,15 +19,12 @@
 
 ## Inventory for the visual review
 
-[ScenePicture](../../../../shared/src/commonMain/kotlin/com/example/quran/core/scene/ScenePicture.kt) defines 15 choices. Poster and Plant repeated motifs with less depth. Both settings stores read saved Poster as Dunes and Plant as Stillwater, retaining light, placement and motion. Four depend on installed drawings. Several pictures are static or theme-based. The first eight layered pictures in the original [layer design](backdrop_Layers.md) are only part of the current inventory.
+[ScenePicture](../../../../shared/src/commonMain/kotlin/com/example/quran/core/scene/ScenePicture.kt) defines 17 choices. Poster and Plant repeated motifs with less depth. Both settings stores read saved Poster as Dunes and Plant as Stillwater, retaining light, placement and motion. The courtyard and the painted landscapes but Ebru depend on downloads. Several pictures are static or theme-based. The first eight layered pictures in the original [layer design](backdrop_Layers.md) are only part of the current inventory.
 
 | Family | Existing choices | What to look at |
 |---|---|---|
-| Water and sand | Dunes by the hour, Oasis, Stillwater | Light along dune crests, reflections, the palm silhouette and ripples that follow perspective. |
-| Orchards | Tree, Olive tree | Terraces, cypresses, highlights, leaf silhouettes and gentle wind with the branches moving together. |
-| Downloaded places | Town, Valley, By the sea, Courtyard | Distance, lit windows, the sail and its reflection and light through arches. Keep availability tied to installed drawings and respect the original artwork. |
-| Architecture | Sundial, Lattice light | Contact shadows, stone texture and projected light. |
-| Moon | Moon of the month | Phase, glow, arc of starlight and separation from the sky. |
+| Drawn | Stillwater, Courtyard (downloaded drawing) | Reflections, ripples that follow perspective, lit windows and light through arches. |
+| Painted | The twelve [painted landscapes](painted_Landscapes.md) | Each is the painter's shader: judge the hours, the weather and the text bands on the phone, and send changes back to the painter. |
 | On the theme's paper | Olive grove, Faint pattern, Quiet page | Restrained texture, spacing, edge detail and contrast across palettes. Quiet page should still feel empty. |
 
 [ReaderBackground](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/backdrop/ReaderBackground.kt) offers Plain, Pattern, Olive grove and Stillwater. Plain draws nothing. The pattern uses cached geometry and the grove keeps its branches near the edges. Compare reading focus and scrolling against Plain before adding more detail.

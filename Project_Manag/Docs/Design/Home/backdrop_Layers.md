@@ -8,15 +8,15 @@ The home used to hold one fixed sun for each prayer period, five fixed skies tha
 
 | Layer | Choices | Follows the hour |
 | --- | --- | --- |
-| Scene | Stillwater (the Home default), Dunes, Oasis, Tree, Olive tree, Town, Valley, By the sea, Courtyard, Sundial, Lattice light, Moon of the month, Olive grove, Faint pattern, Quiet page | no |
+| Scene | Stillwater (the Home default) and Courtyard, drawn; twelve [painted landscapes](painted_Landscapes.md) (Dunes by the hour, Oasis, Olive tree, By the sea, Mountain lake, Sunlit courtyard, Distant storm, Blue grotto, Rain on glass, Lattice light, Moon of the month, Ebru); Olive grove, Faint pattern, Quiet page on the theme | no |
 | Light | Fixed light, Sun and moon, Turning sky, Light only | yes |
 | Where the sun and moon sit | Behind the picture, In front of it | no |
-| Motion | None, Clouds, Falling leaves, Rain, Snow, Fireflies, Breeze, and Moving or Still | no |
+| Motion | None, Clouds, Falling leaves, Rain, Snow, Fireflies, Breeze | no |
 | Presets | Nine combinations that set the four choices above at once (the first is the starting choice) | no |
 
-A picture offers only what it can draw, so no row of the page does nothing: Turning sky and Light only need a sky (the Sundial and the Lattice light have none), the place of the sun is offered for the pictures that have a sky and a light that has a sun, Clouds need a sky and Breeze needs something that sways (the palms, the Tree, the Olive tree, Stillwater). Choosing a picture keeps the light and the movement it can show and drops the rest (`HomeSettings.withPicture`), and a saved block that asks a picture for what it cannot draw stops the load with the names.
+A picture offers only what it can draw, so no row of the page does nothing: Turning sky and Light only need a sky (the painted pictures draw their own and have none), the place of the sun is offered for the pictures that have a sky and a light that has a sun, Clouds need a sky and Breeze needs something that sways (Stillwater, and the paintings whose shader has weather: all but Ebru). Choosing a picture keeps the light and the movement it can show and drops the rest (`HomeSettings.withPicture`), and a saved block that asks a picture for what it cannot draw stops the load with the names.
 
-The three pictures that sit on the paper of the theme (Olive grove, Faint pattern, Quiet page) and Moon of the month stay as they are, outside the layers (agent): light and movement belong to the drawn pictures. The Sundial and the Lattice light are whole pictures with no sky of their own: the Sundial is a stone floor seen from above whose shadow turns with the hour, with a dotted line for the way of its tip and a ring at Dhuhr and one at Asr; the Lattice light is a wall with the soft patch of light that comes through a screen of overlapping circles. Dropped: Contours, Day ring, and the photographs. The Poster stays (agent): it is the one flat, graphic picture (a banded sky, flat hills, a flat round sun) where all the others are soft, and it carries rain, snow and leaves as well as they do; if the owner drops it, it is one picture file, the flat body style and the banded sky.
+The three pictures that sit on the paper of the theme (Olive grove, Faint pattern, Quiet page) stay as they are, outside the layers (agent): light and movement belong to the drawn pictures. Dropped: Contours, Day ring, the photographs, and (owner, 2026-12-17, when the paintings came) the drawn Tree, Town, Valley and Sundial; a saved choice of one of them becomes Stillwater with its light and movement. The Poster stays (agent): it is the one flat, graphic picture (a banded sky, flat hills, a flat round sun) where all the others are soft, and it carries rain, snow and leaves as well as they do; if the owner drops it, it is one picture file, the flat body style and the banded sky.
 
 ## Stillwater and ink
 
@@ -117,8 +117,8 @@ core/design/scene/
   time/       the day from the prayer times, the sky colours, the paths of the sun and moon, the ink finder (SceneInk)
   light/      the sky layer, sun and moon (glow, flat, light only), the turning stars
   pictures/   what every picture shares: the stack of layers of a picture with a sky (SkyScene), the ground each gives the ink finder, the helpers of the sheet
-    sky/      the pictures that stand under a sky, one file each: Dunes, Oasis (with its Palms), Tree, OliveTree, Stillwater
-    whole/    the two pictures that draw everything themselves: Sundial, LatticeLight
+    sky/      Stillwater, and the Escarpment behind the drawn places
+    painted/  the painted landscapes: the picture over its shader, the ground the ink reads (the GL surface is in androidMain)
     drawn/    the drawn places painted from a downloaded drawing: DrawnLand, DrawnShapes, DrawnScenes, Doves
   movement/   Clouds, Falling (leaves, rain, snow, fireflies), MovementLayer (what comes in under the date)
   choice/     the sheet of choices any scene page uses: its tabs, the rows of cards for looks, pictures, lights and movements, the hour panel, the small picture of a card (PicturePreview, HorizonPreview, PreviewCard)

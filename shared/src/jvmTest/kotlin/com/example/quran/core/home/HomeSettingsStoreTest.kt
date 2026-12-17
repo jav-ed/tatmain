@@ -122,11 +122,31 @@ class HomeSettingsStoreTest {
         val dataStore = newDataStore()
         SettingsStore(dataStore).home.save(chosen)
         dataStore.edit {
-            it[stringPreferencesKey("home_picture")] = ScenePicture.Dunes.name
+            it[stringPreferencesKey("home_picture")] = ScenePicture.Courtyard.name
             it[stringPreferencesKey("home_movement")] = SceneMovement.Breeze.name
         }
         val message = assertFailsWith<IllegalArgumentException> { SettingsStore(dataStore).home.load() }.message.orEmpty()
-        assertTrue("Dunes" in message && "Breeze" in message, message)
+        assertTrue("Courtyard" in message && "Breeze" in message, message)
+    }
+
+    // The pictures taken out when the paintings came become the lake with all their choices, and a drawn picture that became a painting drops the sky it no longer has (owner, 2026-12-17).
+    @Test
+    fun removedPicturesBecomeTheLakeAndRepaintedOnesDropWhatTheyCannotShow() = runBlocking {
+        val dataStore = newDataStore()
+        SettingsStore(dataStore).home.save(chosen)
+        dataStore.edit {
+            it[stringPreferencesKey("home_picture")] = "Tree"
+            it[stringPreferencesKey("home_light")] = SceneLight.TurningSky.name
+            it[stringPreferencesKey("home_movement")] = SceneMovement.Fireflies.name
+        }
+        val tree = SettingsStore(dataStore).home.load()
+        assertEquals(Triple(ScenePicture.Stillwater, SceneLight.TurningSky, SceneMovement.Fireflies), Triple(tree.picture, tree.light, tree.movement))
+        dataStore.edit {
+            it[stringPreferencesKey("home_picture")] = ScenePicture.Dunes.name
+            it[stringPreferencesKey("home_movement")] = SceneMovement.Clouds.name
+        }
+        val dunes = SettingsStore(dataStore).home.load()
+        assertEquals(Triple(ScenePicture.Dunes, SceneLight.SunAndMoon, SceneMovement.None), Triple(dunes.picture, dunes.light, dunes.movement))
     }
 
     @Test

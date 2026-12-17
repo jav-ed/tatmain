@@ -7,7 +7,7 @@ import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.Scene
-import com.example.quran.core.scene.drawing.OurDrawing
+import com.example.quran.core.scene.ReadyPlaces
 import com.example.quran.core.model.PageNames
 
 /**
@@ -75,11 +75,11 @@ data class HomeSettings(
     fun withScene(chosen: Scene): HomeSettings = copy(picture = chosen.picture, light = chosen.light, bodyPlace = chosen.place, movement = chosen.movement)
 
     /**
-     * What the home can draw with the drawings of [ready]: these choices, or, while the chosen drawn place is not on the phone (the file was taken off it because it changed at our server,
+     * What the home can draw with the drawings of [ready]: these choices, or, while the chosen drawn place is not on the phone or painted (the file was taken off it because it changed at our server,
      * and the picture page offers it again), the starting look. The choice stays saved, so the place comes back once it is fetched. The app reads the drawings before the home shows, so a
      * place that is on the phone never flashes the starting look.
      */
-    fun drawableWith(ready: Set<OurDrawing>): HomeSettings = if (picture.drawing.let { it == null || it in ready }) this else withScene(FINISHED_LOOKS.first().scene)
+    fun drawableWith(ready: ReadyPlaces): HomeSettings = if (ready.has(picture)) this else withScene(FINISHED_LOOKS.first().scene)
 
     fun contentOf(direction: FingerDirection): HomeContent = when (direction) {
         FingerDirection.Up -> up

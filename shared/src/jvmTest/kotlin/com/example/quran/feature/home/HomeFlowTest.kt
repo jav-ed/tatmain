@@ -316,8 +316,9 @@ class HomeFlowTest : FlowTest() {
             onNodeWithText("Stillwater").performClick()
             // The page is the home with a sheet of choices over it: the pictures are the cards of its Scene tab.
             onNodeWithText("Scene").performClick()
-            onNodeWithText("Moon of the month").performScrollTo().performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.picture == ScenePicture.Moon }
+            // A picture inside the app: the painted ones wait for their download, which a test never makes.
+            onNodeWithText("Faint pattern").performScrollTo().performClick()
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.picture == ScenePicture.Pattern }
         }
     }
 
@@ -362,7 +363,8 @@ class HomeFlowTest : FlowTest() {
 
     @Test
     fun fullScreenAlsoOpensOnAStaticSceneWithoutTimeOrPlaybackControls() {
-        val store = storeWith(seen.withPicture(ScenePicture.Moon))
+        // A picture on the paper of the theme does not follow the hour, so it has nothing to play.
+        val store = storeWith(seen.withPicture(ScenePicture.Pattern))
         runApp(store, ready = "Choices", startRoutes = parseStartRoute("settings:home:picture")) {
             onNodeWithContentDescription("Full-screen preview").performClick()
             assertDescribed("Close preview")

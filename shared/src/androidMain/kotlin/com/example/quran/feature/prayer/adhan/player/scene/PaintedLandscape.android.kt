@@ -25,7 +25,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
-import com.example.quran.feature.prayer.adhan.player.scene.web.gl.SceneThread
+import com.example.quran.core.design.gl.GlThread
+import com.example.quran.feature.prayer.adhan.player.scene.web.gl.SceneRenderer
 import com.example.quran.feature.prayer.adhan.player.scene.web.SceneFile
 import com.example.quran.feature.prayer.adhan.player.scene.web.WebPlace
 import com.example.quran.feature.prayer.adhan.player.scene.web.loadSceneFile
@@ -53,7 +54,9 @@ internal actual fun PaintedLandscape(pack: String, image: ImageBitmap, moving: B
         AndroidEmbeddedExternalSurface(Modifier.fillMaxSize(), isOpaque = true) {
             onSurface { surface, width, height ->
                 val main = Handler(Looper.getMainLooper())
-                val thread = SceneThread(place, data, painting, density.density, surface, onFirstFrame = { main.post { drawn = true } })
+                val thread = GlThread("Adhan scene ${place.file}", surface, onFirstFrame = { main.post { drawn = true } }) {
+                    SceneRenderer(place, data, painting, density.density)
+                }
                 thread.resize(width, height)
                 var size by mutableStateOf(width to height)
                 surface.onChanged { w, h ->
@@ -64,7 +67,7 @@ internal actual fun PaintedLandscape(pack: String, image: ImageBitmap, moving: B
                 snapshotFlow { running }.combine(snapshotFlow { flagRoom(flag, size.first.toFloat(), size.second.toFloat(), smallestRoom) }) { on, room -> on to room }
                     .collect { (on, room) ->
                         thread.moving(on)
-                        thread.hoist(room)
+                        thread.update { it.hoist = room }
                     }
             }
         }

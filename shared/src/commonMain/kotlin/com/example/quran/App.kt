@@ -46,6 +46,8 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.layout.InterfaceLayoutDirection
 import com.example.quran.core.scene.drawing.LocalDrawings
 import com.example.quran.core.scene.drawing.rememberDrawings
+import com.example.quran.core.scene.painted.LocalPainted
+import com.example.quran.core.scene.painted.rememberPainted
 import com.example.quran.core.design.feedback.rememberGatedHaptics
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.motionSpec
@@ -232,11 +234,13 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
     val quran = (state.text as? QuranTextState.Available)?.quran
     // The home may stand on a drawn place: the drawings are read (a few kilobytes, a frame or two) before the screens show, so it never shows the starting look first.
     val drawings = rememberDrawings(state.downloads, platform.downloads?.store).value
+    // The painted landscapes are ready with their packs; their images are read only where a picture draws them.
+    val painted = rememberPainted(state.downloads, platform.downloads?.store)
     if (drawings == null) {
         LoadingScreen()
         return
     }
-    CompositionLocalProvider(LocalDrawings provides drawings, LocalBismillah provides quran?.bismillah, LocalReciterPictures provides reciterPictures, LocalArabicSamples provides quran?.let { rememberArabicSamples(it) }, LocalReadingLoader provides viewModel.readingLoader) {
+    CompositionLocalProvider(LocalDrawings provides drawings, LocalPainted provides painted, LocalBismillah provides quran?.bismillah, LocalReciterPictures provides reciterPictures, LocalArabicSamples provides quran?.let { rememberArabicSamples(it) }, LocalReadingLoader provides viewModel.readingLoader) {
         val playerState by player.state.collectAsState()
         FollowPosition(playerState, player::followPosition)
         PlayerFollowsReciter(state.settings.reciter, state.metadata, player)

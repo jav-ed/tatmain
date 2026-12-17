@@ -7,7 +7,6 @@ import com.example.quran.core.scene.FINISHED_LOOKS
 import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.design.scene.shownSky
-import com.example.quran.core.design.scene.pictures.sky.DUNES_HORIZON
 import com.example.quran.core.design.scene.pictures.ground
 import com.example.quran.core.design.scene.pictures.skyScene
 import kotlin.test.Test
@@ -148,11 +147,14 @@ class SceneInkTest {
     @Test
     fun aBrightDayGetsDarkInkWithoutAVeilAndTheNightLightInk() {
         val noon = momentAt(SAMPLE_DAY, 728).tone
-        val day = SceneInk.choose({ share -> noon.skyAt(share, DUNES_HORIZON) }, noon.nearLand, wordsBottom = 0f)
+        val day = SceneInk.choose({ share -> noon.skyAt(share, SKY_ENDS) }, noon.nearLand, wordsBottom = 0f)
         assertTrue(!day.isLight && day.topVeil == 0f && day.bottomVeil == 0f, "the bright day needs dark ink and no veil")
 
         val midnight = momentAt(SAMPLE_DAY, 0).tone
-        val night = SceneInk.choose({ share -> midnight.skyAt(share, DUNES_HORIZON) }, midnight.nearLand, wordsBottom = 0f)
+        val night = SceneInk.choose({ share -> midnight.skyAt(share, SKY_ENDS) }, midnight.nearLand, wordsBottom = 0f)
         assertTrue(night.isLight && night.topVeil == 0f && night.bottomVeil == 0f, "the night needs light ink and no veil")
     }
 }
+
+// Where the sky of the picture ends in these cases, as a share of the height.
+private const val SKY_ENDS = 0.64f

@@ -33,6 +33,6 @@ internal fun PicturePreview(scene: Scene, sky: SkyNow, modifier: Modifier = Modi
         // The sky, the veil and the place of the sun are chosen here exactly as the home chooses them.
         val shown = shownSky(scene, sky.moment)
         val look = sceneLook(scene.picture, shown, wordsBottom = 0f, atOnce = true)
-        SceneBackdrop(scene, shown, sky.moon, if (veiled) look else SceneLook(look.ink, look.inkQuiet, look.background, look.barsDark, veil = null), wordsBottom = 0f, animate = false)
+        SceneBackdrop(scene, shown, sky.moon, if (veiled) look else SceneLook(look.ink, look.inkQuiet, look.background, look.barsDark, veil = null), wordsBottom = 0f, animate = false, card = true)
     }
 }

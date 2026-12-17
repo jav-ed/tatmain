@@ -42,13 +42,10 @@ internal fun DrawnLand(place: OurDrawing, horizon: Float, tone: SkyTone, time: F
     val seconds = rememberSceneSeconds(flying && !LocalSystemReducesMotion.current)
     Canvas(modifier.fillMaxSize()) {
         when (place) {
-            OurDrawing.Town -> escarpment(tone, size.height * (horizon + .04f), size.height * .17f)
-            OurDrawing.Coast -> escarpment(tone, size.height * (horizon + .09f), size.height * .12f, mirrored = true)
-            OurDrawing.Valley -> escarpment(tone, size.height * horizon, size.height * .24f)
             OurDrawing.Courtyard -> escarpment(tone, size.height * (horizon + .035f), size.height * .11f)
         }
         val unit = size.width / drawing.width
-        val pan = view.position() * WaterSurface.COAST_TRAVEL
+        val pan = view.position() * PAN_TRAVEL
         val day = ((tone.lit - DAY_FROM) / (1f - DAY_FROM)).coerceIn(0f, 1f)
         val dark = ((DARK_FROM - tone.lit) / DARK_FROM).coerceIn(0f, 1f)
         // During the call the windows light from a few to as many as at night; the share is read here, in the drawing, so the call composes nothing.
@@ -77,7 +74,6 @@ internal fun DrawnLand(place: OurDrawing, horizon: Float, tone: SkyTone, time: F
                     drawWater(shapes, tone, asked, day)
                     val sea = Size(drawing.width, (size.height * (1f - horizon)) / unit)
                     view.water?.draw(this, shapes.water.y, tone.body, sea)
-                    drawSailboat(tone, shapes.water.y, time.floatValue)
                 }
             }
             translate(left = pan) {
@@ -146,7 +142,7 @@ internal const val GROUND_FOOT = 400f
 // How much of the horizon's color the farthest layer takes.
 private const val HAZE = 0.35f
 
-// The nearest layer, darkest: the color of the doves against the sky (the drawing scripts of Quran_Assets write the same tone).
+// The nearest layer, darkest: the color of the doves against the sky (the drawing scripts of Quran_Resources write the same tone).
 internal const val FOREGROUND_TONE = 1.3f
 
 // From this light of the sky the walls take the light of the day; under the other the windows begin to light, and at night this share of them burns.
@@ -180,3 +176,6 @@ private val WINDOW_LIT = Color(0xFFFFD08A)
 private val WINDOW_GLOW = Color(0xFFFFC370)
 private val LAMP = Color(0xFFFFE6B8)
 private val LAMP_GLOW = Color(0xFFFFD79A)
+
+// How far, in units of the sheet, the near houses of a drawn place cross the far ridge as the reader pans.
+private const val PAN_TRAVEL = 9f

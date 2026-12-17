@@ -2,6 +2,7 @@ package com.example.quran.feature.prayer.adhan.player.scene.web.gl
 
 import android.opengl.GLES30.*
 import com.example.quran.feature.prayer.adhan.player.scene.web.SceneMesh
+import com.example.quran.core.design.gl.GlProgram
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer

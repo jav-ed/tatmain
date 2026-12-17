@@ -58,7 +58,9 @@ import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.schedule.prayerOutlook
 import com.example.quran.core.scene.drawing.LocalCallShare
-import com.example.quran.core.scene.drawing.LocalDrawings
+import com.example.quran.core.scene.ReadyPlaces
+import com.example.quran.core.scene.painted.PaintedLandscape
+import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.core.scene.drawing.OurDrawing
 import com.example.quran.core.scene.picturesWith
 import com.example.quran.core.time.TimeText
@@ -93,7 +95,7 @@ internal fun AdhanLookEntry(wiring: ScreenWiring, onBack: () -> Unit) {
     val day = moment.sky.day
     val sky = if (ready != null && day != null) SkyNow(day.skyAt(day.minuteOf(ready.timeOf(tried).utcSeconds)), moment.sky.moon, day) else moment.sky
     val timeText = ready?.let { TimeText.clockText(it.timeOf(tried).secondOfDay, use24Hours) }
-    val drawn = LocalDrawings.current.keys
+    val drawn = readyPlaces()
     val scene = control.look.sceneOf(home, drawn)
     val center = wiring.state.downloads
     val art = center?.backgrounds
@@ -159,7 +161,7 @@ internal fun AdhanLookEntry(wiring: ScreenWiring, onBack: () -> Unit) {
                 if (picture == PictureTab.Picture) SameAsHome(control, custom, ::useScene)
                 if (picture == PictureTab.Light) PrayerTry(tried, ready != null) { triedName = it.name }
                 TabBody(picture, scene, sky, { edit -> useScene(); sceneChange(control, home)(edit) },
-                    HourTry(day, null, use24Hours) {}, pictures = picturesWith(drawn), adhan = true, active = custom)
+                    HourTry(day, null, use24Hours) {}, pictures = picturesWith(drawn), active = custom)
                 if (picture == PictureTab.Picture) DrawingOffers(center, drawn)
             } else {
                 AdhanTabBody(AdhanTab.entries.first { it.label == tabs[index] }, control, call, sheets, tried, voice, custom,
@@ -172,8 +174,8 @@ internal fun AdhanLookEntry(wiring: ScreenWiring, onBack: () -> Unit) {
 }
 
 // A change made in the home's tabs is made to the adhan's scene: the first one takes the scene the adhan stood on (the home's) as its own, and the home keeps its picture. It is made to the
-// reader's own choice, a drawn place included while it is not on the phone, so a change of the light does not lose it.
-private fun sceneChange(control: AdhanLookControl, home: HomeSettings): Change = { change -> control.change { it.copy(picture = AdhanPicture.of(change(it.sceneOf(home, ready = OurDrawing.entries.toSet())))) } }
+// reader's own choice, a drawn or painted place included while it is not on the phone, so a change of the light does not lose it.
+private fun sceneChange(control: AdhanLookControl, home: HomeSettings): Change = { change -> control.change { it.copy(picture = AdhanPicture.of(change(it.sceneOf(home, ready = ReadyPlaces(OurDrawing.entries.toSet(), PaintedLandscape.entries.toSet()))))) } }
 
 // Trying an illustration keeps the previously edited scene available.
 @OptIn(ExperimentalLayoutApi::class)

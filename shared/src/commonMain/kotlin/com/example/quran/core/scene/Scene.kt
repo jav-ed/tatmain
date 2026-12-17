@@ -18,10 +18,10 @@ val FINISHED_LOOKS: List<FinishedLook> = listOf(
     FinishedLook("Lake breeze", Scene(ScenePicture.Stillwater, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Breeze)),
     FinishedLook("Calm dunes", Scene(ScenePicture.Dunes, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
     FinishedLook("Palms in the breeze", Scene(ScenePicture.Oasis, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Breeze)),
-    FinishedLook("Stars and fireflies", Scene(ScenePicture.Tree, SceneLight.TurningSky, BodyPlace.Behind, SceneMovement.Fireflies)),
-    FinishedLook("Autumn leaves", Scene(ScenePicture.Tree, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Leaves)),
+    FinishedLook("Stars and fireflies", Scene(ScenePicture.Stillwater, SceneLight.TurningSky, BodyPlace.Behind, SceneMovement.Fireflies)),
+    FinishedLook("Autumn leaves", Scene(ScenePicture.SunlitCourtyard, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Leaves)),
     FinishedLook("Rain on the olive tree", Scene(ScenePicture.OliveTree, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Rain)),
     FinishedLook("Snow on the lake", Scene(ScenePicture.Stillwater, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.Snow)),
-    FinishedLook("The shadow of the hour", Scene(ScenePicture.Sundial, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
+    FinishedLook("Light in the grotto", Scene(ScenePicture.Grotto, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
     FinishedLook("Light through the lattice", Scene(ScenePicture.Lattice, SceneLight.SunAndMoon, BodyPlace.Behind, SceneMovement.None)),
 )

@@ -45,21 +45,6 @@ internal fun BodyLayer(
     Canvas(modifier.fillMaxSize()) { drawBody(body, tone, moon, path, style, inFront, wordsBottom, time.floatValue) }
 }
 
-/** The large moon of the picture "Moon of the month": a third of the width across, in the middle of the sky under the date, with a soft halo. */
-@Composable
-internal fun LargeMoonLayer(tone: SkyTone, moon: MoonShape, modifier: Modifier = Modifier) {
-    Canvas(modifier.fillMaxSize()) {
-        val center = Offset(size.width * 0.5f, size.height * 0.47f)
-        val radius = size.width * 0.17f
-        val halo = radius * 3.1f
-        drawCircle(Brush.radialGradient(listOf(tone.body.copy(alpha = 0.55f), tone.body.copy(alpha = 0f)), center, halo), halo, center)
-        // Earthshine outlines the dark limb without changing the phase.
-        drawCircle(tone.body.copy(alpha = .18f), radius, center,
-            style = androidx.compose.ui.graphics.drawscope.Stroke(radius * .014f))
-        drawMoon(center, radius, tone.body, moon)
-    }
-}
-
 /** How far across the screen a body stands at [share] of its path: from 12 % of the width at the rise to 88 % at the set. */
 internal fun bodyX(share: Float): Float = 0.12f + 0.76f * share
 
