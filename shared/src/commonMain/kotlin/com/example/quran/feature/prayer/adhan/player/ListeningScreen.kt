@@ -36,6 +36,11 @@ import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.prayer.adhan.*
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
 import com.example.quran.core.prayer.model.Prayer
+import com.example.quran.feature.prayer.adhan.player.controls.ListeningControls
+import com.example.quran.feature.prayer.adhan.player.controls.ListeningTrack
+import com.example.quran.feature.prayer.adhan.player.controls.PlayerOptions
+import com.example.quran.feature.prayer.adhan.player.controls.rememberPlayerVisibility
+import com.example.quran.feature.prayer.adhan.player.scene.FlagLayout
 import com.example.quran.feature.prayer.call.CallControl
 import com.example.quran.feature.prayer.call.voices.fitWords
 

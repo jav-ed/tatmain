@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player
+package com.example.quran.feature.prayer.adhan.player.controls
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height

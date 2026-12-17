@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player.scene.gl
+package com.example.quran.feature.prayer.adhan.player.scene.web.gl
 
 import android.opengl.GLES30.*
 

@@ -2,7 +2,6 @@ package com.example.quran.feature.prayer.adhan.player.scene
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.ImageBitmap
-import com.example.quran.feature.prayer.adhan.player.FlagLayout
 
 /**
  * The chosen painting with its light, full size behind the adhan's words. On Android the website's own shaders draw

@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player.scene.gl
+package com.example.quran.feature.prayer.adhan.player.scene.web.gl
 
 import android.graphics.Bitmap
 import android.opengl.EGL14
@@ -11,8 +11,8 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.view.Choreographer
 import android.view.Surface
-import com.example.quran.feature.prayer.adhan.player.scene.SceneFile
-import com.example.quran.feature.prayer.adhan.player.scene.WebPlace
+import com.example.quran.feature.prayer.adhan.player.scene.web.SceneFile
+import com.example.quran.feature.prayer.adhan.player.scene.web.WebPlace
 import kotlin.math.min
 
 /**

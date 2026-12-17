@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player
+package com.example.quran.feature.prayer.adhan.player.controls
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.Animatable
@@ -28,6 +28,7 @@ import com.example.quran.core.design.marks.TatmainDrop
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
+import com.example.quran.feature.prayer.adhan.player.Dusk
 import kotlin.math.sin
 
 /** Tatmain Web's phone layout. Anchor the drop, unfold toward the start edge and keep each target full size. */

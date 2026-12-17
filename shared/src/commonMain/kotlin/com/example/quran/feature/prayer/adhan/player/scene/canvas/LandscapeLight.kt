@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player
+package com.example.quran.feature.prayer.adhan.player.scene.canvas
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +13,8 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.canvas.rememberFrameSeconds
+import com.example.quran.feature.prayer.adhan.player.Dusk
+import com.example.quran.feature.prayer.adhan.player.scene.FlagLayout
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin

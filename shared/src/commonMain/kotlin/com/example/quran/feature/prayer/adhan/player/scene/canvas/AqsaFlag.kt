@@ -1,30 +1,17 @@
-package com.example.quran.feature.prayer.adhan.player
+package com.example.quran.feature.prayer.adhan.player.scene.canvas
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.feature.prayer.adhan.player.scene.FlagLayout
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
-
-internal sealed interface FlagLayout {
-    data object Full : FlagLayout
-    data object Listener : FlagLayout
-
-    // Read only during drawing. A moving sheet should never remeasure the captions to fit the flag.
-    class Editor : FlagLayout {
-        var headingBottom by mutableFloatStateOf(0f)
-        var wordsTop by mutableFloatStateOf(0f)
-    }
-}
 
 /** Tatmain Web's Aqsa/flag.ts projected into the canvas. Integrating each fold keeps the hoist
  * fixed and shortens the visible cloth as it curls. The painting stays in its own static layer. */

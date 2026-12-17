@@ -1,6 +1,6 @@
 package com.example.quran.feature.prayer.adhan
 
-import com.example.quran.feature.prayer.adhan.player.CallControls
+import com.example.quran.feature.prayer.adhan.player.controls.CallControls
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -29,10 +29,10 @@ import com.example.quran.core.prayer.adhan.look.AdhanEffect
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.PrayerNames
 import com.example.quran.feature.prayer.adhan.player.Dusk
-import com.example.quran.feature.prayer.adhan.player.FlagLayout
+import com.example.quran.feature.prayer.adhan.player.scene.FlagLayout
 import com.example.quran.feature.prayer.adhan.player.ListeningTitle
 import com.example.quran.feature.prayer.adhan.player.PhraseLayout
-import com.example.quran.feature.prayer.adhan.player.Waveform
+import com.example.quran.feature.prayer.adhan.player.controls.Waveform
 
 /** The editor, a real call and a sound check share this stage. Stop stays outside any scrolling words. */
 @Composable

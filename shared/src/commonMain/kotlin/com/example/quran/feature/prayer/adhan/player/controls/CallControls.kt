@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player
+package com.example.quran.feature.prayer.adhan.player.controls
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -28,6 +28,7 @@ import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.adhanClock
 import com.example.quran.core.prayer.call.PrayerTest
 import com.example.quran.feature.prayer.adhan.AdhanWords
+import com.example.quran.feature.prayer.adhan.player.Dusk
 
 /** Leave the same room while listening and after completion so a tap never shifts the words. */
 @Composable

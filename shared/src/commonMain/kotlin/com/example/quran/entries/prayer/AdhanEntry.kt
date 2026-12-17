@@ -18,8 +18,8 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.feature.prayer.adhan.AdhanWords
 import com.example.quran.feature.prayer.adhan.player.Dusk
-import com.example.quran.feature.prayer.adhan.player.PlayerDock
-import com.example.quran.feature.prayer.adhan.player.rememberPlayerVisibility
+import com.example.quran.feature.prayer.adhan.player.controls.PlayerDock
+import com.example.quran.feature.prayer.adhan.player.controls.rememberPlayerVisibility
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices

@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player
+package com.example.quran.feature.prayer.adhan.player.scene.canvas
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -17,6 +17,7 @@ import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.prayer.adhan.background.PlayerBackgrounds
+import com.example.quran.feature.prayer.adhan.player.Dusk
 import kotlin.math.sin
 
 /** Tiny ink silhouettes instead of decoding every full-size painting to open the picker. */

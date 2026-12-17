@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player
+package com.example.quran.feature.prayer.adhan.player.controls
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.SymbolButton
+import com.example.quran.core.design.components.text.FitText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
@@ -21,6 +22,7 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.adhan.*
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
+import com.example.quran.feature.prayer.adhan.player.Dusk
 import com.example.quran.feature.prayer.call.voices.ringOf
 import com.example.quran.feature.prayer.call.voices.ringWords
 
@@ -70,7 +72,7 @@ internal fun ListeningControls(
             horizontalArrangement = Arrangement.SpaceEvenly) {
             SymbolButton("Playback speed ${options.rate.label}", { configure(options.copy(rate = options.rate.next())) },
                 Modifier.size(Spacing.touchTarget), enabled = ready) {
-                com.example.quran.core.design.components.text.FitText(options.rate.label, type.label, color = Dusk.quiet)
+                FitText(options.rate.label, type.label, color = Dusk.quiet)
             }
             Step(-1, timeline, index, position, length, ready, seek)
             Box(

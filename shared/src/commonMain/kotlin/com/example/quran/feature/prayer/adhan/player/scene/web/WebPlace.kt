@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player.scene
+package com.example.quran.feature.prayer.adhan.player.scene.web
 
 /**
  * The adhan backgrounds that have a scene of Tatmain_Web, by the id of their download pack, with the scene file and

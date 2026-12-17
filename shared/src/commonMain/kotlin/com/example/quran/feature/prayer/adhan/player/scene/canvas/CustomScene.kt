@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player
+package com.example.quran.feature.prayer.adhan.player.scene.canvas
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

@@ -25,8 +25,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
-import com.example.quran.feature.prayer.adhan.player.FlagLayout
-import com.example.quran.feature.prayer.adhan.player.scene.gl.SceneThread
+import com.example.quran.feature.prayer.adhan.player.scene.web.gl.SceneThread
+import com.example.quran.feature.prayer.adhan.player.scene.web.SceneFile
+import com.example.quran.feature.prayer.adhan.player.scene.web.WebPlace
+import com.example.quran.feature.prayer.adhan.player.scene.web.loadSceneFile
 import kotlinx.coroutines.flow.combine
 
 /**

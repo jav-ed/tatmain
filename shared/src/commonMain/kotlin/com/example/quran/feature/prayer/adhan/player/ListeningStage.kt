@@ -26,7 +26,9 @@ import com.example.quran.core.home.HomeSettings
 import com.example.quran.core.prayer.adhan.background.PlayerBackgrounds
 import com.example.quran.core.prayer.adhan.look.AdhanLook
 import com.example.quran.core.scene.drawing.LocalDrawings
+import com.example.quran.feature.prayer.adhan.player.scene.FlagLayout
 import com.example.quran.feature.prayer.adhan.player.scene.PaintedLandscape
+import com.example.quran.feature.prayer.adhan.player.scene.canvas.CustomScene
 import kotlinx.coroutines.CancellationException
 
 /** These inks belong to the illustrated night sky, independently of the library's paper theme. */

@@ -69,6 +69,7 @@ import com.example.quran.feature.prayer.adhan.AdhanLookControl
 import com.example.quran.feature.prayer.adhan.AdhanScreen
 import com.example.quran.feature.prayer.adhan.AdhanShown
 import com.example.quran.feature.prayer.adhan.player.*
+import com.example.quran.feature.prayer.adhan.player.scene.FlagLayout
 import com.example.quran.feature.prayer.adhan.settings.AdhanLookWords
 import com.example.quran.feature.prayer.adhan.settings.AdhanTab
 import com.example.quran.feature.prayer.adhan.settings.AdhanTabBody

@@ -1,8 +1,8 @@
-package com.example.quran.feature.prayer.adhan.player.scene.gl
+package com.example.quran.feature.prayer.adhan.player.scene.web.gl
 
-import com.example.quran.feature.prayer.adhan.player.scene.SceneAttribute
-import com.example.quran.feature.prayer.adhan.player.scene.SceneMesh
-import com.example.quran.feature.prayer.adhan.player.scene.SceneUniforms
+import com.example.quran.feature.prayer.adhan.player.scene.web.SceneAttribute
+import com.example.quran.feature.prayer.adhan.player.scene.web.SceneMesh
+import com.example.quran.feature.prayer.adhan.player.scene.web.SceneUniforms
 
 // Our own last step, how the web canvas meets the page. Neither is a website shader: the browser does this in CSS.
 

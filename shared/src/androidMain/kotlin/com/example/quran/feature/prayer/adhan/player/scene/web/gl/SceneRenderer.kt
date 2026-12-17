@@ -1,10 +1,10 @@
-package com.example.quran.feature.prayer.adhan.player.scene.gl
+package com.example.quran.feature.prayer.adhan.player.scene.web.gl
 
 import android.graphics.Bitmap
 import android.opengl.GLES30.*
-import com.example.quran.feature.prayer.adhan.player.scene.AqsaCloth
-import com.example.quran.feature.prayer.adhan.player.scene.SceneFile
-import com.example.quran.feature.prayer.adhan.player.scene.WebPlace
+import com.example.quran.feature.prayer.adhan.player.scene.web.AqsaCloth
+import com.example.quran.feature.prayer.adhan.player.scene.web.SceneFile
+import com.example.quran.feature.prayer.adhan.player.scene.web.WebPlace
 import kotlin.math.PI
 import kotlin.math.max
 import kotlin.math.min

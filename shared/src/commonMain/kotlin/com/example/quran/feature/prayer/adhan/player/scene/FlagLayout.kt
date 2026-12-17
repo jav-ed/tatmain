@@ -1,7 +1,21 @@
 package com.example.quran.feature.prayer.adhan.player.scene
 
-import com.example.quran.feature.prayer.adhan.player.FlagLayout
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import kotlin.math.min
+
+/** Which screen shows the Al-Aqsa flag, and so where it may wave: the full-screen player, the listener or the editor. */
+internal sealed interface FlagLayout {
+    data object Full : FlagLayout
+    data object Listener : FlagLayout
+
+    // Read only during drawing. A moving sheet should never remeasure the captions to fit the flag.
+    class Editor : FlagLayout {
+        var headingBottom by mutableFloatStateOf(0f)
+        var wordsTop by mutableFloatStateOf(0f)
+    }
+}
 
 /**
  * Where an app screen keeps its own room for the Al-Aqsa flag, as the cloth's hoist uniform: the pole's x and y and

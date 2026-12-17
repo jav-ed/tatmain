@@ -6,8 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import com.example.quran.feature.prayer.adhan.player.FlagLayout
-import com.example.quran.feature.prayer.adhan.player.LandscapeLight
+import com.example.quran.feature.prayer.adhan.player.scene.canvas.LandscapeLight
 
 // No OpenGL scene here yet: the painting and the Compose studies of the website's light.
 @Composable

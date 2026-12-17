@@ -46,7 +46,7 @@ import com.example.quran.core.prayer.adhan.recordingId
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.adhan.player.Dusk
 import com.example.quran.feature.prayer.adhan.player.ListeningScreen
-import com.example.quran.feature.prayer.adhan.player.VoiceTrack
+import com.example.quran.feature.prayer.adhan.player.controls.VoiceTrack
 
 /** One preview and one clock. Expanding it never restarts audio or moves the library. */
 @Composable

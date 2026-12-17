@@ -1,4 +1,4 @@
-package com.example.quran.feature.prayer.adhan.player.scene
+package com.example.quran.feature.prayer.adhan.player.scene.web
 
 import com.example.quran.resources.Res
 import kotlinx.serialization.Serializable

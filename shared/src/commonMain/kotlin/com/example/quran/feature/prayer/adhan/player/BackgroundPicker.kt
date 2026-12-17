@@ -31,6 +31,7 @@ import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.prayer.adhan.background.PlayerBackgrounds
+import com.example.quran.feature.prayer.adhan.player.scene.canvas.PresetArt
 
 @Composable
 internal fun BackgroundPicker(center: DownloadCenter, close: () -> Unit) {
