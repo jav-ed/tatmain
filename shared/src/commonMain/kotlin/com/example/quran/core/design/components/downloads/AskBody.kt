@@ -7,6 +7,7 @@ import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.License
 
 /**
@@ -20,8 +21,27 @@ import com.example.quran.core.download.model.License
  * The note under every offer to download (owner, 2026-12-02): we are not the provider, the app only fetches each file from its source and does not change it, and a
  * problem is welcome under Contact us. It promises no check: a file whose source gives no hash is only held to its size (PackInstaller).
  */
-internal const val FROM_THEIR_SOURCE = "Files already on this phone are used again. These files are not ours: the app only fetches them from their source, unchanged. " +
-    "If you notice a problem with one, please tell us under Contact us in the menu."
+private const val REUSED = "Files already on this phone are used again."
+private const val THEIRS = "These files are not ours: the app only fetches them from their source, unchanged."
+private const val TELL_US = "If you notice a problem with one, please tell us under Contact us in the menu."
+internal const val FROM_THEIR_SOURCE = "$REUSED $THEIRS $TELL_US"
+
+/**
+ * The note under an offer, true to who made the files (owner, 2026-12-17: a drawing of ours said "These files are not ours").
+ * Every provider answers here, so a new one cannot inherit words that are wrong for it; a pick across several sources names each origin once.
+ */
+internal fun downloadNote(providers: Collection<DataProvider>): String {
+    require(providers.isNotEmpty()) { "A download note needs the provider of at least one pack" }
+    return (listOf(REUSED) + providers.map(::origin).distinct() + TELL_US).joinToString(" ")
+}
+
+private fun origin(provider: DataProvider): String = when (provider) {
+    DataProvider.OurDrawings -> "These drawings are our own, made for Tatmain and sent from our own server."
+    // Each face is cut to a square on our server, so "unchanged" would not be true here.
+    DataProvider.ReciterFaces -> "These pictures are not ours: our own server sends each one cut around the face, with the page it was taken from named in its credit."
+    DataProvider.Tanzil, DataProvider.IslamicNetwork, DataProvider.MP3Quran, DataProvider.AlAdhan,
+    DataProvider.GoogleFonts, DataProvider.Commons, DataProvider.TwoHolyMosques -> THEIRS
+}
 
 @Composable
 internal fun AskBody(facts: String, licenses: List<License>, note: String) {

@@ -29,14 +29,18 @@ import com.example.quran.feature.prayer.call.voices.ringWords
 /** The time and the waveform. They stay while the other controls rest, because the waveform shows the adhan's way (owner, 2026-12-17). */
 @Composable
 internal fun ListeningTrack(
-    voice: AdhanVoice, playback: AdhanPlayback, position: Int, length: Int, ready: Boolean,
+    voice: AdhanVoice, playback: AdhanPlayback, position: () -> Int, length: Int, ready: Boolean,
     seek: (Int) -> Unit, onDrag: (Int?) -> Unit,
 ) {
     val type = QuranTheme.typography
+    // The clock changes once a second, the position ten times: only a new second recomposes the times.
+    val read by rememberUpdatedState(position)
+    val elapsed by remember { derivedStateOf { adhanClock(read()) } }
+    val left by remember(length) { derivedStateOf { adhanClock((length - read()).coerceAtLeast(0)) } }
     val label = when (playback) {
         is AdhanPlayback.Failed -> "Could not play · Try again"
         is AdhanPlayback.Loading -> "Preparing…"
-        else -> adhanClock(position)
+        else -> elapsed
     }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         val large = isLargeText()
@@ -46,8 +50,7 @@ internal fun ListeningTrack(
             QuranText(label, type.caption, color = Dusk.ink)
             if (ready && !large) VoiceTrack(voice, position, length, Dusk.gold, Dusk.quiet, onDrag, seek, Modifier.weight(1f))
             else Spacer(Modifier.weight(1f))
-            QuranText("−" + adhanClock((length - position).coerceAtLeast(0)), type.caption, color = Dusk.ink,
-                modifier = Modifier.clearAndSetSemantics { contentDescription = "${adhanClock((length - position).coerceAtLeast(0))} remaining" })
+            QuranText("−$left", type.caption, color = Dusk.ink, modifier = Modifier.clearAndSetSemantics { contentDescription = "$left remaining" })
         }
     }
 }
@@ -55,7 +58,7 @@ internal fun ListeningTrack(
 /** Speed, the phrase steps, play and repeat. */
 @Composable
 internal fun ListeningControls(
-    voice: AdhanVoice, player: AdhanPlayer, playback: AdhanPlayback, position: Int, length: Int, ready: Boolean,
+    voice: AdhanVoice, player: AdhanPlayer, playback: AdhanPlayback, position: () -> Int, length: Int, ready: Boolean,
     timeline: ListeningTimeline?, toggle: () -> Unit, seek: (Int) -> Unit,
 ) {
     val type = QuranTheme.typography
@@ -64,7 +67,9 @@ internal fun ListeningControls(
         val current = player.state.value
         if (current.isPreview && current.recordingId == voice.id && current !is AdhanPlayback.Loading) player.configurePreview(value)
     }
-    val index = timeline?.indexAt(position) ?: 0
+    val read by rememberUpdatedState(position)
+    // The buttons change only when the phrase does.
+    val index by remember(timeline) { derivedStateOf { timeline?.indexAt(read()) ?: 0 } }
     val playing = playback is AdhanPlayback.Playing
     val large = isLargeText()
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -106,7 +111,7 @@ internal fun ListeningControls(
 
 @Composable
 private fun Step(
-    delta: Int, timeline: ListeningTimeline?, index: Int, position: Int, length: Int, ready: Boolean, seek: (Int) -> Unit,
+    delta: Int, timeline: ListeningTimeline?, index: Int, position: () -> Int, length: Int, ready: Boolean, seek: (Int) -> Unit,
 ) {
     val next = delta > 0
     val phrase = timeline?.cues?.getOrNull(index + delta)
@@ -114,7 +119,7 @@ private fun Step(
         if (next) "Forward 10 seconds" else "Back 10 seconds"
     } else if (next) "Next phrase" else "Previous phrase"
     val enabled = ready && (timeline == null || phrase != null)
-    SymbolButton(label, { seek(phrase?.startMs ?: (position + delta * 10_000).coerceIn(0, length)) },
+    SymbolButton(label, { seek(phrase?.startMs ?: (position() + delta * 10_000).coerceIn(0, length)) },
         Modifier.size(Spacing.touchTarget), enabled = enabled) {
         val ink = if (enabled) Dusk.ink else Dusk.quiet.copy(alpha = .4f)
         if (timeline == null) QuranText(if (next) "+10" else "−10", QuranTheme.typography.label, color = ink)

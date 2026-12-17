@@ -8,7 +8,7 @@ clock: settled
 downloads: instant
 downloaded: adhan:adam-synagda
 tap: Sound for Maghrib
-tap: Play Adam-synagda
+tap: Play Muezzin
 tap: Use this voice
 see: Use it for which prayers?
 tap: Use
@@ -18,25 +18,25 @@ adhanmissing: adam-synagda
 # Captured native validation failure, without a decoder, alarm or actual audio.
 adhanfailure: adam-synagda
 sleep: 250
-see: Adam-synagda is not on this phone
+see: Muezzin is not on this phone
 shot: door_missing.png
 tap: Call to prayer
-see: Download Adam-synagda again before this prayer can play the adhan.
+see: Download Muezzin again before this prayer can play the adhan.
 callvoices: none
 shot: missing-selected.png
-tap: Maghrib sound: Adam-synagda
-missing: Play Adam-synagda
-tap: Get Adam-synagda
+tap: Maghrib sound: Muezzin
+missing: Play Muezzin
+tap: Get Muezzin
 tap: Get it
 sleep: 800
 see: Alhamdulillah, it is installed.
 tap: Close
 # The failure the phone reported is still the player's last word on this voice, so its ring offers another try, and the voice plays again at once.
-see: Try Adam-synagda again
-tap: Try Adam-synagda again
-see: Pause Adam-synagda
+see: Try Muezzin again
+tap: Try Muezzin again
+see: Pause Muezzin
 tap: Close the adhan voices
 sleep: 250
 callvoices: MAGHRIB=adam-synagda
-missing: Download Adam-synagda again before this prayer can play the adhan.
+missing: Download Muezzin again before this prayer can play the adhan.
 shot: recovered.png

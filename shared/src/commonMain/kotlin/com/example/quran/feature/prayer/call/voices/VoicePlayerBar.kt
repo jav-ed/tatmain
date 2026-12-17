@@ -118,7 +118,7 @@ internal fun VoicePlayerBar(
         heart()
         FullScreenButton { onExpand(true) }
     }
-    if (canSeek) VoiceTrack(voice, shown, length, colors.accent, colors.textSecondary, {}, onSeek)
+    if (canSeek) VoiceTrack(voice, { shown }, length, colors.accent, colors.textSecondary, {}, onSeek)
     if (voice.optionalForFajr(context)) QuranText(fit, typography.caption, color = colors.textSecondary)
     action()
 }

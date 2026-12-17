@@ -54,7 +54,7 @@ internal fun Controls(names: Boolean) {
             }
         }
         ComponentName(names, "SeekBar")
-        SeekBar(minutes, 1, 60, { minutes = it }, "Minutes", ::duration, Modifier.fillMaxWidth())
+        SeekBar({ minutes }, 1, 60, { minutes = it }, "Minutes", ::duration, Modifier.fillMaxWidth())
         ComponentName(names, "StepperRow · Stepper")
         StepperRow(
             "Minutes per day", minutes.toString(), 40.dp,

@@ -14,7 +14,7 @@ see: Get 6
 shot: ask_all.png
 tap: Close
 see: 6 voices are not on this phone
-tap: Get Andrewler
+tap: Get Muezzin, with dua
 shot: ask_one.png
 tap: Get it
 sleep: 1500
@@ -23,7 +23,7 @@ see: Alhamdulillah, it is installed.
 see: Thank you, Andrewler and Wikimedia Commons.
 shot: installed.png
 tap: Close
-see: Play Andrewler
+see: Play Muezzin, with dua
 see: 5 voices are not on this phone
 tap: Get all · 17.8 MB
 tap: Get 5

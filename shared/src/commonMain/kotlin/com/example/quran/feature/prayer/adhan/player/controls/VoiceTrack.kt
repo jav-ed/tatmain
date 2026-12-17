@@ -21,11 +21,11 @@ import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.VoiceWaveform
 import com.example.quran.core.prayer.adhan.adhanClock
 
-/** Media time advances left to right. Only the playhead and the ink of passed bars change on a tick. */
+/** Media time advances left to right. Only the playhead and the ink of passed bars change on a tick; the bar reads [position] while it lays out and draws, so a tick composes nothing. */
 @Composable
 internal fun VoiceTrack(
     voice: AdhanVoice,
-    position: Int,
+    position: () -> Int,
     length: Int,
     played: Color,
     ahead: Color,
@@ -36,7 +36,7 @@ internal fun VoiceTrack(
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         SeekBar(
             value = position, min = 0, max = length, onSeek = onSeek, modifier = modifier.height(Spacing.touchTarget),
-            description = "Move through ${voice.name}", stateText = { "${adhanClock(it)} of ${adhanClock(length)}" },
+            description = "Move through ${voice.name}", spokenStep = 1000, stateText = { "${adhanClock(it)} of ${adhanClock(length)}" },
             onDrag = onDrag,
         ) { fraction ->
             Waveform(voice, played, ahead, fraction = fraction)

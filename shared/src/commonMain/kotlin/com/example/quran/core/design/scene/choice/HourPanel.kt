@@ -51,7 +51,7 @@ internal fun PreviewClock(hour: HourTry) {
     }
     // The time ruler measures physical x from the left. Keep thumb, fill and input on the same axis.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        SeekBar(minute, 0, MINUTES_PER_DAY - 1, onSeek = { hour.onTry(it) }, description = "Preview time",
+        SeekBar({ minute }, 0, MINUTES_PER_DAY - 1, onSeek = { hour.onTry(it) }, description = "Preview time",
             stateText = ::clock, modifier = Modifier.padding(horizontal = Spacing.l).height(Spacing.touchTarget),
             onDrag = { if (it != null) hour.onTry(it) })
     }

@@ -11,8 +11,8 @@ see: Hear and choose
 tap: Sound for Maghrib
 see: Quiet notice
 shot: sheet.png
-tap: Play Atcovi
-see: Pause Atcovi
+tap: Play Aaqib Azeez
+see: Pause Aaqib Azeez
 see: Use this voice
 shot: bar.png
 callvoices: none
@@ -25,25 +25,25 @@ shot: used.png
 # Reopened, the list says where a voice is in use; the second step puts one voice on all the prayers it fits and says what it replaces.
 tap: Sound for Maghrib
 see: 1:27 · In use for Maghrib
-tap: Play Adam-synagda
+tap: Play Muezzin
 tap: Open player
 tap: Use this voice
 see: Use it for which prayers?
 see: All 4 prayers it fits
-see: Now: Atcovi
+see: Now: Aaqib Azeez
 shot: all.png
 tap: All 4 prayers it fits
 see: 4 prayers
 shot: all_ticked.png
 tap: Use for 4
 callvoices: DHUHR=adam-synagda,ASR=adam-synagda,MAGHRIB=adam-synagda,ISHA=adam-synagda
-see: Adam-synagda
+see: Muezzin
 # The two unrelated daytime recordings stay excluded. Choose the dedicated Fajr recording after checking Fajr.
 tap: Call to prayer
 tap: Fajr
 see: Sound for Fajr
-missing: Play Adam-synagda
-missing: Play Atcovi
+missing: Play Muezzin
+missing: Play Aaqib Azeez
 shot: fajr_choices.png
 tap: Play Malmö Fajr
 see: For Fajr
@@ -56,10 +56,10 @@ shot: saved.png
 restart: saved
 tap: Call to prayer
 see: Fajr sound: Malmö Fajr
-see: Maghrib sound: Adam-synagda
+see: Maghrib sound: Muezzin
 callvoices: FAJR=malmo-2012,DHUHR=adam-synagda,ASR=adam-synagda,MAGHRIB=adam-synagda,ISHA=adam-synagda
 # Without a voice again, in one press from the same sheet.
-tap: Maghrib sound: Adam-synagda
+tap: Maghrib sound: Muezzin
 tap: Quiet notice
 sleep: 250
 see: Maghrib sound: Quiet notice

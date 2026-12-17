@@ -53,7 +53,7 @@ internal fun RecordingControls(state: PlayerState.Playing, actions: PlayerAction
     var dragged by remember { mutableStateOf<Int?>(null) }
     val length = timeLabel(duration)
     SeekBar(
-        value = position, min = 0, max = duration,
+        value = { position }, min = 0, max = duration,
         onSeek = ::seek,
         description = "Move through the recording",
         stateText = { "${timeLabel(it)} of $length" },

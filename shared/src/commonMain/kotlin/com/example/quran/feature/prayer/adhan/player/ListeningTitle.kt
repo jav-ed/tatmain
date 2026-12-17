@@ -11,6 +11,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -35,13 +39,15 @@ internal enum class PhraseLayout { PreviewLine, Standard, Spacious }
 
 @Composable
 internal fun ListeningTitle(
-    name: String, fit: String, timeline: ListeningTimeline?, position: Int, showMeaning: Boolean,
+    name: String, fit: String, timeline: ListeningTimeline?, position: () -> Int, showMeaning: Boolean,
     scrolls: Boolean, minimal: Boolean = false, finished: Boolean = false,
     layout: PhraseLayout = PhraseLayout.Standard,
 ) {
     val type = QuranTheme.typography
     val scale = LocalDensity.current.fontScale
-    val index = timeline?.indexAt(position) ?: 0
+    // Read through derived states: a tick recomposes the title only when the phrase or the lit word changes.
+    val read by rememberUpdatedState(position)
+    val index by remember(timeline) { derivedStateOf { timeline?.indexAt(read()) ?: 0 } }
     Column(
         Modifier.fillMaxWidth().then(if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier)
             .padding(horizontal = Spacing.m, vertical = Spacing.s),
@@ -55,7 +61,7 @@ internal fun ListeningTitle(
         } else {
             Crossfade(index, animationSpec = motionSpec(), label = "Adhan phrase") { at ->
                 val cue = timeline.cues[at]
-                val word = if (finished) -1 else cue.wordAt(position)
+                val word by remember(cue, finished) { derivedStateOf { if (finished) -1 else cue.wordAt(read()) } }
                 val short = layout == PhraseLayout.Spacious && cue.arabicRanges.size <= 3
                 val arabic = type.surahTitle
                 val title = if (short) arabic.copy(fontSize = arabic.fontSize * 1.25f, lineHeight = arabic.lineHeight * 1.25f) else arabic

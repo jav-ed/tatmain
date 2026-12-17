@@ -20,14 +20,14 @@ That paragraph records the earlier investigation, before acquisition. The table 
 
 ## Adopted originals, 2026-10-26
 
-| In-app name / Commons author | Exact original | Terms | Verified size / duration |
-| --- | --- | --- | --- |
-| Adam-synagda | [Beautiful adhan.ogg](https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg) | CC0 1.0 | 1,229,032 bytes / 154.018 seconds |
-| Atcovi | [The Adhan - Muslim Call to Prayer - Aaqib Azeez.mp3](https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3) | CC BY-SA 4.0 | 1,448,294 bytes / 86.544 seconds |
-| Andrewler | [Azan.ogg](https://commons.wikimedia.org/wiki/File:Azan.ogg) | CC BY-SA 4.0 | 1,473,809 bytes / 183.484 seconds |
-| ejaz215 | [33937 ejaz215 call-to-prayer-from-the-prophet-s-mo.ogg](https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg) | CC BY 3.0 | 2,974,689 bytes / 186.553 seconds |
+| In-app name | Commons author | Exact original | Terms | Verified size / duration |
+| --- | --- | --- | --- | --- |
+| Muezzin | Adam-synagda | [Beautiful adhan.ogg](https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg) | CC0 1.0 | 1,229,032 bytes / 154.018 seconds |
+| Aaqib Azeez | Atcovi | [The Adhan - Muslim Call to Prayer - Aaqib Azeez.mp3](https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3) | CC BY-SA 4.0 | 1,448,294 bytes / 86.544 seconds |
+| Muezzin, with dua | Andrewler | [Azan.ogg](https://commons.wikimedia.org/wiki/File:Azan.ogg) | CC BY-SA 4.0 | 1,473,809 bytes / 183.484 seconds |
+| Al-Masjid an-Nabawi | ejaz215 | [33937 ejaz215 call-to-prayer-from-the-prophet-s-mo.ogg](https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg) | CC BY 3.0 | 2,974,689 bytes / 186.553 seconds |
 
-The original Commons API evidence and unchanged files live in Quran_Resources, `Audio/Adhan` (the source videos in `Video/Adhan`), with SHA-256 entries in the code repository's asset manifest. The fetcher also matched the API's SHA-1 and fully decoded each file with FFmpeg. Atcovi's current original was replaced in December 2025; the older 235-second revision is not the adopted 87-second file. The title is not proof of the performer's identity, so the app credits the stated author.
+The original Commons API evidence and unchanged files live in Quran_Resources, `Audio/Adhan` (the source videos in `Video/Adhan`), with SHA-256 entries in the code repository's asset manifest. The fetcher also matched the API's SHA-1 and fully decoded each file with FFmpeg. Atcovi's current original was replaced in December 2025; the older 235-second revision is not the adopted 87-second file. The name a reader sees is what the source itself says about the recording, and the uploader stays the credited author, as the licence asks (owner, 2026-12-17: account names as voice names read as noise). Atcovi's file is titled with the muezzin, Aaqib Azeez; ejaz215's page describes a call from the Prophet's Mosque. The pages of Adam-synagda and Andrewler say only "Adhan", and neither the Wikipedia pages that use them nor the web names the muezzin, so they are named "Muezzin" and "Muezzin, with dua" (a spoken dua follows that call); the owner chose this over a guessed name. Both accounts are marked on Commons as sockpuppets of one blocked user (Hadysylmy), so their "own work" claim is weaker than the other files'. The names live in Quran_Resources `Code/Adhan/selection.json`; the app's catalogue and the website's player list both read them from there.
 
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) supports unchanged redistribution with attribution, a licence link and the change statement; the original remains under that licence without extra restrictions. The permission register (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`) records the selected sources and their delivery conditions. The app's code licence is separate. All four recordings are self-hosted as immutable objects; the catalogue, download receipt and player require the same exact hashes. The APK contains metadata, not this audio.
 

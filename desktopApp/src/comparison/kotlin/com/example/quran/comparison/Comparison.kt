@@ -148,7 +148,7 @@ private fun Example(state: ComparisonState, prototype: Boolean, modifier: Modifi
         // Keep the English duration scale in the app's direction even in a mirrored preview.
         CompositionLocalProvider(LocalLayoutDirection provides InterfaceLayoutDirection) {
             if (prototype) ValueRuler(goal.minutes, 5..60, "Reading duration", "${goal.minutes} minutes", changeMinutes, slider, graduated = custom)
-            else SeekBar(goal.minutes, 5, 60, changeMinutes, "Reading duration", { "$it minutes" }, slider.height(48.dp))
+            else SeekBar({ goal.minutes }, 5, 60, changeMinutes, "Reading duration", { "$it minutes" }, slider.height(48.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 for (end in listOf("5 min", "60 min")) QuranText(end, type.caption.copy(textDirection = TextDirection.Ltr), color = c.textSecondary)
             }

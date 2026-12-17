@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -76,7 +77,8 @@ private val GrabRadius = 24.dp
  */
 @Composable
 fun SeekBar(
-    value: Int,
+    // Read in layout, drawing and semantics only: a playing recording moves the thumb without composing the bar again.
+    value: () -> Int,
     min: Int,
     max: Int,
     onSeek: (Int) -> Unit,
@@ -86,6 +88,9 @@ fun SeekBar(
     onDrag: (Int?) -> Unit = {},
     ruler: SeekRuler? = null,
     keepsPlace: Boolean = false,
+    // The steps a screen reader hears. A bar over milliseconds speaks whole seconds: each change it reports makes Android
+    // re-check the whole screen for every accessibility service (a password manager too), ten times a second while it plays.
+    spokenStep: Int = 1,
     // Custom tracks share the same touch, keyboard and accessibility range. They draw their own playhead.
     track: (@Composable (fraction: () -> Float) -> Unit)? = null,
 ) {
@@ -112,7 +117,8 @@ fun SeekBar(
     fun coarseDpPerStep() = with(density) { (span() / steps).toDp().value }
 
     // Where the bar stands, in steps: under the finger while it holds the bar, otherwise where the recitation is. Only the layout, the drawing and the screen reader read this, never the composition.
-    fun position(): Float = if (scrub.holding) scrub.position else latestValue.toFloat()
+    fun position(): Float = if (scrub.holding) scrub.position else latestValue().toFloat()
+    val spoken by remember(spokenStep) { derivedStateOf { position().roundToInt() / spokenStep * spokenStep } }
 
     // The middle of the thumb, and so the end of the played part, in pixels from the start of the bar.
     fun centre(): Float = thumbPx / 2 + (position().coerceIn(min.toFloat(), max.toFloat()) - min) / steps * span()
@@ -139,11 +145,11 @@ fun SeekBar(
         )
     }
     // Where the thumb stands while nothing holds it, in pixels from the start of the bar.
-    fun restingCentre(): Float = thumbPx / 2 + (latestValue - min).toFloat() / steps * span()
+    fun restingCentre(): Float = thumbPx / 2 + (latestValue() - min).toFloat() / steps * span()
 
     // A finger that starts near the thumb keeps the thumb where it was and moves it from there; one that starts elsewhere takes the step under it.
     fun begin(x: Float): Float {
-        val start = if (abs(x - restingCentre()) <= grabPx) latestValue else stepAt(x)
+        val start = if (abs(x - restingCentre()) <= grabPx) latestValue() else stepAt(x)
         ticker.reset(start.toFloat(), Ruler.finestUnit(ScrubGear.dpPerStep(0f, coarseDpPerStep())))
         return start.toFloat()
     }
@@ -173,7 +179,7 @@ fun SeekBar(
             // A node of its own: the sheet around it merges everything that does not stand alone, which would hide the bar from a screen reader. The position is read here as state, so the screen reader
             // hears the steps a finger passes without the bar being composed again for them.
             .semantics(mergeDescendants = true) {
-                val shown = position().roundToInt()
+                val shown = spoken
                 contentDescription = description
                 stateDescription = stateText(shown)
                 progressBarRangeInfo = ProgressBarRangeInfo(shown.toFloat(), min.toFloat()..max.toFloat())

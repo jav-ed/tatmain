@@ -3,15 +3,13 @@ package com.example.quran.feature.prayer.adhan.player.scene.web
 import com.example.quran.resources.Res
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonObject
 
 /**
  * One adhan scene of Tatmain_Web as Code/Development/Design/Web_Scenes/import_into_app.py brought it in: the
  * website's shader text and the geometry its modules build, never retyped. `frame` is the shape of the web canvas
  * ("painting", or "screen" for Al-Aqsa); `composite` is how the canvas meets the page ("screen" blends its light
- * over the painting as the CSS does, "copy" shows it whole). Only Al-Aqsa has a `reference`, its cloth made by the
- * website's own update(), which the cloth port is tested against.
+ * over the painting as the CSS does, "copy" shows it whole). Al-Aqsa's reference cloth, made by the website's own
+ * update(), lives with its test, not in the app (jvmTest resources, web_scenes/aqsa_reference.json).
  */
 @Serializable
 internal class SceneFile(
@@ -20,7 +18,6 @@ internal class SceneFile(
     val composite: String,
     val passes: List<ScenePass>,
     val projection: List<Float>? = null,
-    val reference: JsonArray? = null,
 )
 
 @Serializable
@@ -78,8 +75,6 @@ internal fun checkScene(path: String, scene: SceneFile) {
         }
     }
     val live = scene.passes.flatMap { it.meshes }.count { it.live }
-    check(live == if (scene.reference != null) 1 else 0) { "$path has $live live meshes; only Al-Aqsa has one, with its reference cloth" }
+    val expected = if (path == "files/web_scenes/${WebPlace.Aqsa.file}.json") 1 else 0
+    check(live == expected) { "$path has $live live meshes; only Al-Aqsa has one, its cloth" }
 }
-
-/** The reference frames of Al-Aqsa's cloth, as plain objects for the test of the port. */
-internal fun SceneFile.referenceFrames(): List<JsonObject> = reference.orEmpty().map { it as JsonObject }

@@ -90,7 +90,7 @@ internal fun AdhanScreen(
                 contentAlignment = BiasAlignment(0f, when { wide -> -.56f; onStop == null -> -.08f; withFlag -> -.50f; else -> .05f })) {
                 when {
                     !calling && onReplay == null -> QuranText(AdhanWords.ENDED, type.entry, color = Dusk.ink)
-                    shown is AdhanShown.Timed -> ListeningTitle("", "", shown.timeline, position, showMeaning,
+                    shown is AdhanShown.Timed -> ListeningTitle("", "", shown.timeline, { position }, showMeaning,
                         scrolls = true, minimal = true, finished = !calling, layout = layout)
                     shown is AdhanShown.Whole -> Column(Modifier.verticalScroll(rememberScrollState()),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {

@@ -6,7 +6,7 @@ now: 2026-11-02T13:30:00Z
 call: all
 clock: settled
 tap: Adhan voices
-tap: Get Adam-synagda
+tap: Get Muezzin
 tap: Get it
 sleep: 500
 wait: 500
@@ -14,7 +14,7 @@ see: Try again
 missing: Alhamdulillah, it is installed.
 shot: blocked.png
 tap: Close
-missing: Play Adam-synagda
-see: Get Adam-synagda
+missing: Play Muezzin
+see: Get Muezzin
 callvoices: none
 shot: unavailable.png

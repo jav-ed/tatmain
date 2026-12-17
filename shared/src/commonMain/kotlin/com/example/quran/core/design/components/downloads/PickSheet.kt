@@ -51,7 +51,7 @@ fun BoxScope.PickSheetLayer(
                 AskBody(
                     facts = shown.askWords(),
                     licenses = shown.map { it.license }.distinct(),
-                    note = "They come one after the other. $FROM_THEIR_SOURCE",
+                    note = "They come one after the other. ${downloadNote(shown.map { it.provider })}",
                 )
             }
         }

@@ -8,14 +8,14 @@ clock: settled
 downloads: instant
 downloaded: adhan:atcovi
 tap: Sound for Maghrib
-tap: Play Atcovi
+tap: Play Aaqib Azeez
 tap: Use this voice
 see: Use it for which prayers?
 tap: Use
 callchoices: MAGHRIB=Adhan
 callvoices: none
 see: Playback notifications are off
-see: Atcovi
+see: Aaqib Azeez
 shot: door.png
 tap: Review
 see: Adhan playback is paused

@@ -17,11 +17,11 @@ see: Change
 missing: Hear and choose
 shot: quiet.png
 tap: Sound for Maghrib
-tap: Play Adam-synagda
+tap: Play Muezzin
 tap: Use this voice
 see: Use it for which prayers?
 tap: Use
-see: Adam-synagda
+see: Muezzin
 shot: adhan.png
 tap: Sound for Maghrib
 tap: Off

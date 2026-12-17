@@ -9,34 +9,34 @@ clock: settled
 downloads: instant
 reduceMotion: on
 tap: Sound for Maghrib
-tap: Get Andrewler
+tap: Get Muezzin, with dua
 tap: Get it
 sleep: 1500
 see: Alhamdulillah, it is installed.
 see: Thank you, Andrewler and Wikimedia Commons.
 tap: Close
-tap: Play Andrewler
-see: Pause Andrewler
+tap: Play Muezzin, with dua
+see: Pause Muezzin, with dua
 tap: Use this voice
 see: Use it for which prayers?
 tap: Use
 callvoices: MAGHRIB=andrewler
-see: Andrewler
+see: Muezzin, with dua
 tap: Sound for Maghrib
-tap: Get ejaz215
+tap: Get Al-Masjid an-Nabawi
 tap: Get it
 sleep: 1500
 see: Alhamdulillah, it is installed.
 see: Thank you, ejaz215 and Wikimedia Commons.
 tap: Close
-tap: Play ejaz215
-see: Pause ejaz215
+tap: Play Al-Masjid an-Nabawi
+see: Pause Al-Masjid an-Nabawi
 tap: Use this voice
 see: Use it for which prayers?
 tap: Use
 sleep: 200
 callvoices: MAGHRIB=ejaz215
 restart: saved
-see: ejaz215
+see: Al-Masjid an-Nabawi
 callvoices: MAGHRIB=ejaz215
 shot: expanded-prayer-choices.png

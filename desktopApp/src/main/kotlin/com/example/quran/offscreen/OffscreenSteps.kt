@@ -61,7 +61,7 @@ class Step(val name: String, val value: String)
  *   missing: Text      stops the run if one has
  *   wait: 500          lets the app run for that many milliseconds (with a hand-driven clock, see Offscreen.kt, it moves the app clock only)
  *   sleep: 300         lets that many real milliseconds pass, for work that runs in the background (a download) while the app clock stands still
- *   swipein: Play Atcovi | up 0.3   puts the finger on that element and moves it that share of the screen's height (0.3 when none is said) up or down, as a finger scrolls a list from inside it.
+ *   swipein: Play Aaqib Azeez | up 0.3   puts the finger on that element and moves it that share of the screen's height (0.3 when none is said) up or down, as a finger scrolls a list from inside it.
  *                      `left` and `right` move it that share of the screen's width, as a finger slides a row aside (the rows of the reader's own things uncover Delete or Remove so)
  *   holdat: 0.5 0.64     hold an unlabelled surface at fractions of the root width and height
  *   holdon: Remember to be humble   holds (long press) the one element whose text or description is exactly this, as `tap:` finds it: for a row that is not an ayah (a note, a saved place)

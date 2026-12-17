@@ -3,8 +3,8 @@ package com.example.quran.feature.prayer.adhan.player.scene
 import com.example.quran.feature.prayer.adhan.player.scene.web.AqsaCloth
 import com.example.quran.feature.prayer.adhan.player.scene.web.WebPlace
 import com.example.quran.feature.prayer.adhan.player.scene.web.loadSceneFile
-import com.example.quran.feature.prayer.adhan.player.scene.web.referenceFrames
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.double
@@ -19,7 +19,8 @@ import kotlin.test.assertTrue
 
 /**
  * Al-Aqsa's cloth is the only scene code we wrote ourselves (flag.ts, scene.ts and olives.ts ported to Kotlin).
- * The website's own update() wrote reference frames into aqsa.json (every 17th point); a port that drifts from them
+ * The website's own update() wrote reference frames (every 17th point), which import_into_app.py keeps here in the
+ * test's resources (web_scenes/aqsa_reference.json), out of the app; a port that drifts from them
  * would wave a different flag than Tatmain_Web, so this holds it to the website's numbers.
  */
 class AqsaClothTest {
@@ -28,8 +29,10 @@ class AqsaClothTest {
 
     @Test
     fun clothFollowsTheWebsiteFrameByFrame() {
-        val frames = scene.referenceFrames()
-        assertEquals(3, frames.size, "aqsa.json should carry three reference frames; run import_into_app.py again")
+        val file = javaClass.getResource("/web_scenes/aqsa_reference.json")
+            ?: error("web_scenes/aqsa_reference.json is missing from the test resources; run Code/Development/Design/Web_Scenes/import_into_app.py")
+        val frames = Json.parseToJsonElement(file.readText()).jsonArray.map { it as JsonObject }
+        assertEquals(3, frames.size, "aqsa_reference.json should carry three reference frames; run import_into_app.py again")
         for (frame in frames) check(frame)
     }
 

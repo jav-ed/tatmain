@@ -133,8 +133,10 @@ private data class Identity(
         if (bytes != voice.pack.bytes || duration != voice.durationMs || opening != voice.startMs ||
             provider != voice.pack.provider.displayName) return false
         // Commons identifies its source page. AlAdhan identifies the original media URL.
+        // A Commons file's label is only the name it had when the timings were made: the reader's name lives in the reviewed
+        // selection alone, so a corrected name (owner, 2026-12-17) needs no new timing release and older apps keep matching.
         return when (voice.pack.provider) {
-            DataProvider.Commons -> label == voice.name && muezzin == null && url == voice.sourcePage
+            DataProvider.Commons -> label != null && muezzin == null && url == voice.sourcePage
             DataProvider.AlAdhan -> muezzin == voice.author && label == null && url == voice.pack.files.single().url
             else -> false
         }

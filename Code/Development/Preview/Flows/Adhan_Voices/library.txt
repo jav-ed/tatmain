@@ -30,6 +30,6 @@ shot: search.png
 tap: Close search
 tap: On device
 missing: Get Shalqar mosque
-see: Play Atcovi
+see: Play Aaqib Azeez
 tap: Close the adhan voices
 callvoices: DHUHR=aladhan-a1

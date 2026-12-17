@@ -55,17 +55,21 @@ internal fun ListeningScreen(
     // The player takes the whole window: the recitation's reciter bar of the pages under it must not show here.
     ClaimFullScreen()
     val timeline by produceState<ListeningTimeline?>(null, downloads.timingSource, voice.id) { value = ListeningTimeline.load(voice, downloads.timingSource) }
-    val progress by player.progress.collectAsState()
-    val current = progress.takeIf { playback.recordingId == voice.id }
-    val length = current?.lengthMs ?: voice.lengthMs
+    // The clock ticks ten times a second. Only what shows the time reads it (title, track, buttons), through `position`;
+    // reading it here rebuilt the whole screen on every tick (about a fifth of the main thread, 2026-12-17).
+    val progress = player.progress.collectAsState()
+    val recording by rememberUpdatedState(playback.recordingId)
+    val current: () -> AdhanProgress? = { progress.value?.takeIf { recording == voice.id } }
+    val length by remember { derivedStateOf { current()?.lengthMs ?: voice.lengthMs } }
     var drag by remember { mutableStateOf<Int?>(null) }
-    val position = drag ?: current?.positionMs ?: 0
+    val position: () -> Int = remember { { drag ?: current()?.positionMs ?: 0 } }
+    val dragging by remember { derivedStateOf { drag != null } }
     var browsing by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }
     var options by remember { mutableStateOf(false) }
     val panel = browsing || choosing
     val playing = playback is AdhanPlayback.Playing && playback.recordingId == voice.id
-    val controlsState = rememberPlayerVisibility(!playing || options || panel || drag != null)
+    val controlsState = rememberPlayerVisibility(!playing || options || panel || dragging)
     val quiet = controlsState.quiet
     fun back() {
         when {
@@ -78,7 +82,7 @@ internal fun ListeningScreen(
     val ready = playing || (playback is AdhanPlayback.Paused && playback.voiceId == voice.id)
     LaunchedEffect(ready) { if (!ready) browsing = false }
     val cues = timeline
-    val index = cues?.indexAt(position) ?: 0
+    val index by remember(cues) { derivedStateOf { cues?.indexAt(position()) ?: 0 } }
     val fit = fitWords(voice, context)
     val type = QuranTheme.typography
     NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = panel || options, onBackCompleted = ::back)
@@ -118,9 +122,10 @@ internal fun ListeningScreen(
                             SymbolButton(closeLabel, { if (panel) back() else onCollapse() }, Modifier.size(Spacing.touchTarget)) {
                                 LucideIcon(if (panel) LucideIcons.ChevronLeft else LucideIcons.ChevronDown, Dusk.ink, size = IconSize.large)
                             }
-                            if (!options) Column(Modifier.weight(1f).padding(end = if (panel) 0.dp else Spacing.touchTarget).padding(vertical = Spacing.s)) {
-                                QuranText(if (choosing) "Presets" else if (browsing) "Phrases" else "Adhan",
-                                    type.entry, Modifier.semantics { heading() }, color = Dusk.ink)
+                            // The player itself needs no title: the arrow says it closes and the adhan's words say what plays (owner, 2026-12-17).
+                            // A panel is another page, so it names itself.
+                            if (panel && !options) Column(Modifier.weight(1f).padding(vertical = Spacing.s)) {
+                                QuranText(if (choosing) "Presets" else "Phrases", type.entry, Modifier.semantics { heading() }, color = Dusk.ink)
                             }
                         }
                     }

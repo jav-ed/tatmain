@@ -61,7 +61,7 @@ internal fun PackAsk(pack: DownloadPack) {
         QuranText("Available offline after download", QuranTheme.typography.body.copy(textDirection = TextDirection.ContentOrLtr), Modifier.fillMaxWidth())
         return
     }
-    AskBody(pack.askWords(), listOf(pack.license), FROM_THEIR_SOURCE)
+    AskBody(pack.askWords(), listOf(pack.license), downloadNote(listOf(pack.provider)))
 }
 
 // While it runs: the Bismillah banner says the step, and the foot of the sheet fills with the bytes and says the numbers.

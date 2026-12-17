@@ -16,8 +16,8 @@ see: Get all · 19.3 MB
 see: 2:34
 see: 1:27
 shot: list.png
-tap: Play Adam-synagda
-see: Pause Adam-synagda
+tap: Play Muezzin
+see: Pause Muezzin
 tap: Open player
 see: For Dhuhr, Asr, Maghrib and Isha
 see: Use this voice
@@ -26,17 +26,17 @@ shot: plays.png
 adhanat: 61
 see: 1:01
 shot: at_one_minute.png
-tap: Pause Adam-synagda
-see: Play Adam-synagda
+tap: Pause Muezzin
+see: Play Muezzin
 shot: paused.png
 tap: Back to voices
-tap: Play Atcovi
-see: Pause Atcovi
-missing: Pause Adam-synagda
+tap: Play Aaqib Azeez
+see: Pause Aaqib Azeez
+missing: Pause Muezzin
 callvoices: none
 tap: Close the adhan voices
 tap: Adhan voices
-missing: Pause Atcovi
+missing: Pause Aaqib Azeez
 missing: Use this voice
-see: Play Atcovi
+see: Play Aaqib Azeez
 callvoices: none
