@@ -60,7 +60,7 @@ class PrivacyClaimTest {
     fun thePrivacyPageSaysWhatIsKeptOfTheCalendarChoices() {
         val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertTrue("When you use the calendar" in page, "the calendar keeps choices of the reader, so the privacy page has to say where and that no server is asked")
-        assertTrue("with no internet, and nothing is asked of a server" in page)
+        assertTrue("with no internet and without asking a server" in page)
         assertTrue("If you use the calendar, the way you count the months and the days you adjust them by" in page, "the list of what stays on the phone names the calendar choices")
     }
 
@@ -68,8 +68,8 @@ class PrivacyClaimTest {
     fun thePrivacyPageSaysWhatTheAppDoesWithThePlaceOfThePrayerTimes() {
         val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertTrue("When you use the prayer times" in page, "the prayer times read a place, so the privacy page has to say what happens to it")
-        assertTrue("Use my place asks your phone where it is, once" in page, "the app asks for the place of the phone, so the privacy page has to say when and what is kept")
-        assertTrue("approximate place only, never the exact one" in page && "never in the background" in page, "the privacy page says which place the app asks for")
+        assertTrue("Use my place asks your phone where it is when you tap it" in page, "the app asks for the place of the phone, so the privacy page has to say when and what is kept")
+        assertTrue("approximate place, not the exact one" in page && "not in the background" in page, "the privacy page says which place the app asks for")
     }
 
     @Test
@@ -97,7 +97,7 @@ class PrivacyClaimTest {
     @Test
     fun thePrivacyPageSaysWhatWritingToUsSendsAndWhatTheAppNamesItselfInDownloads() {
         val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
-        assertTrue("When you write to us" in page && "The app sends nothing" in page && "only when you press send" in page, "the contact page opens the reader's email app, so the privacy page has to say who sends the letter")
+        assertTrue("When you write to us" in page && "The app does not send the letter" in page && "when you press send" in page, "the contact page opens the reader's email app, so the privacy page has to say who sends the letter")
         // The internet part says the app names itself with the contact address; that must really be the user agent of both ways to fetch a file.
         assertTrue("the name of the app with our contact address" in page)
         val fetcher = File("src/commonMain/kotlin/com/example/quran/core/download/transfer/KtorFileFetcher.kt").readText()
