@@ -57,7 +57,7 @@ internal fun SceneBackdrop(scene: Scene, sky: SkyMoment, moon: MoonShape, look: 
     Box(modifier.fillMaxSize()) {
         // The bodies are placed in the drawing, which is lowered: the line they keep under is lowered with it.
         Box(Modifier.fillMaxSize().graphicsLayer {
-            panWithinFrame(horizontal = camera.horizontal(), vertical = camera.vertical())
+            panWithinFrame(horizontal = camera.horizontal(), vertical = camera.vertical(), margin = camera.margin)
             translationY += size.height * landDrop
         }) {
             when (picture) {

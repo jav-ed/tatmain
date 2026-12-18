@@ -99,7 +99,19 @@ fun HomeScreen(
     val foot = if (barLift > 0.dp) barLift + navigationBottom else 0.dp
     val scrim = QuranTheme.colors.scrim
     val behind = rememberPictureBehind { scrim.copy(alpha = scrim.alpha * slides.progress) }
-    val sheetUnderBar by remember { derivedStateOf { slides.slide?.direction == FingerDirection.Up && slides.progress > SHEET_UNDER_BAR } }
+    // The bar is the theme's card once what comes is under it, and its colors take a moment to change (rememberBarPalette): a sheet from below early, a page from the side (which the bar floats
+    // over until it covers the home) from halfway, a page from above at once, since it reaches the bar only at the end of its way and the card must be there by then (owner, 2026-12-18).
+    val sheetUnderBar by remember {
+        derivedStateOf {
+            val open = slides.slide
+            when {
+                open == null -> false
+                open.direction == FingerDirection.Up -> slides.progress > SHEET_UNDER_BAR
+                open.direction == FingerDirection.Down -> open.fullSize && slides.progress > 0f
+                else -> open.fullSize && slides.progress > HALF_DIMMED
+            }
+        }
+    }
     val dimmed by remember { derivedStateOf { slides.slide != null && slides.progress > HALF_DIMMED } }
 
     HomeSceneHost(settings, sky, use24Hours, available = slides.slide == null,

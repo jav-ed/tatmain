@@ -9,6 +9,9 @@ internal class SceneCamera(
     // Navigation moves the existing graphics layer. Only the interactive viewer needs new scene geometry.
     val horizontal: () -> Float = { 0f },
     val vertical: () -> Float = { 0f },
+    // The picture is enlarged by this share on each side for as long as it is shown, not by the share it has travelled: an enlargement that followed the finger read as a stretch from one
+    // pinned edge (owner, 2026-12-18), a fixed one leaves a pure slide. It must cover the largest share [horizontal] and [vertical] can reach, or panWithinFrame fails.
+    val margin: Float = 0f,
     val position: () -> Float = { 0f },
 ) {
     companion object {
@@ -18,7 +21,7 @@ internal class SceneCamera(
         fun following(direction: () -> FingerDirection?, progress: () -> Float): SceneCamera {
             val travel = .018f
             fun shift(x: Float, y: Float) = (direction()?.along(x, y) ?: 0f) * progress()
-            return SceneCamera(horizontal = { shift(travel, 0f) }, vertical = { shift(0f, travel) })
+            return SceneCamera(horizontal = { shift(travel, 0f) }, vertical = { shift(0f, travel) }, margin = travel)
         }
     }
 }

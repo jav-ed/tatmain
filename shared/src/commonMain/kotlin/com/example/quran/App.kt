@@ -22,6 +22,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -271,9 +272,12 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         val homeSlides = rememberHomeSlides()
         val wiring = rememberScreenWiring(state, viewModel, actions, platform, player, playerState, backStack, homeSlides)
         // With a bar below, the bar itself sits above the system navigation bar, so the screen above must not. The first-install bar stands above the player.
-        // The Home entry also hosts pages that follow a swipe. Treat these like their standalone pages.
+        // The Home entry also hosts pages that follow a swipe. Once one covers the home, treat it like its standalone page.
         val slide = homeSlides.slide.takeIf { backStack.lastOrNull() == HomePage }
-        val onHome = backStack.lastOrNull() == HomePage && slide?.fullSize != true
+        // The home stays the home until its page covers it whole: the player bar keeps floating over it while the page slides, so nothing on the home moves (owner, 2026-12-11, 2026-12-18).
+        // Derived, so the app recomposes when the page covers the home or leaves it, not on every frame of the slide.
+        val homeCovered by remember(homeSlides) { derivedStateOf { homeSlides.slide?.fullSize == true && homeSlides.progress >= 1f } }
+        val onHome = backStack.lastOrNull() == HomePage && !(slide != null && homeCovered)
         val testingAdhan = platform.adhanPlayer?.let { audio ->
             remember(audio) { audio.state.map { it.testing } }.collectAsState(audio.state.value.testing).value
         } == true
@@ -294,7 +298,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         val loaderActive by remember(viewModel) { viewModel.readingLoader.load.map { it !is ReadingLoad.Quiet } }.collectAsState(false)
         val loaderShown = loaderActive && !hideReadingBar
         // On the home the bar floats over its picture (PlayerBarPlace); everywhere else it takes its own room under the screens.
-        val barPlace = rememberPlayerBarPlace(onHome = onHome, barShown = playerShown && !loaderShown)
+        val barPlace = rememberPlayerBarPlace(onHome = onHome, barShown = playerShown && !loaderShown, behindPage = slide?.fullSize == true)
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f).then(if ((playerShown && !barPlace.floating) || loaderShown) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {

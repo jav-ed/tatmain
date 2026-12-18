@@ -1,11 +1,12 @@
 package com.example.quran
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -49,10 +50,11 @@ internal class PlayerBarPlace(
 
 /**
  * The place of the bar while the screen on top is the home ([onHome]) and the bar shows ([barShown]). The bar floats only when the home has said how it stands: a home on the theme's paper
- * says nothing, and the bar is the card of the theme under it.
+ * says nothing, and the bar is the card of the theme under it. [behindPage] is true while a page that followed a swipe on the home covers it or is about to: the room under the screens then
+ * changes in one step, hidden under that page, instead of at the pace of the screens.
  */
 @Composable
-internal fun rememberPlayerBarPlace(onHome: Boolean, barShown: Boolean): PlayerBarPlace {
+internal fun rememberPlayerBarPlace(onHome: Boolean, barShown: Boolean, behindPage: Boolean): PlayerBarPlace {
     val stand = remember { mutableStateOf<BarStand?>(null) }
     val height = remember { mutableIntStateOf(0) }
     val sink = remember { { said: BarStand? -> stand.value = said } }
@@ -63,7 +65,14 @@ internal fun rememberPlayerBarPlace(onHome: Boolean, barShown: Boolean): PlayerB
     val density = LocalDensity.current
     // The system navigation bar's room is already kept by the home itself (its safe area), so the lift is the bar without it.
     val lift = remember { derivedStateOf { if (floatingNow.value) with(density) { (height.intValue - navigationBottom.value).coerceAtLeast(0).toDp() } else 0.dp } }
-    val reserve = animateFloatAsState(if (floating) 0f else 1f, motionSpec())
+    // A room that grew or shrank at the pace of the screens while the home shows would squeeze its picture and make its lines jump (owner, 2026-12-18), so under a page of the home it snaps.
+    val reserve = remember { Animatable(if (floating) 0f else 1f) }
+    val snap = rememberUpdatedState(behindPage)
+    val spec = motionSpec<Float>()
+    LaunchedEffect(floating) {
+        val target = if (floating) 0f else 1f
+        if (snap.value) reserve.snapTo(target) else reserve.animateTo(target, spec)
+    }
     val standForBar = remember { { if (floatingNow.value) stand.value else null } }
-    return PlayerBarPlace(floating, sink, standForBar, lift, height, reserve)
+    return PlayerBarPlace(floating, sink, standForBar, lift, height, reserve.asState())
 }
