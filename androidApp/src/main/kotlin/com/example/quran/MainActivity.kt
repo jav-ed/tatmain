@@ -79,9 +79,9 @@ class MainActivity : ComponentActivity() {
             backupFiles = backupFiles,
             keepScreenOn = ::keepScreenOn,
             today = ::localToday,
-            githubVersion = BuildConfig.VERSION_NAME.takeUnless { BuildConfig.TEST_ACCESS },
+            githubVersion = BuildConfig.VERSION_NAME.takeUnless { BuildConfig.TEST_BUILD },
             // Another app may start ours with any extra, so a published build never reads this one.
-            updatePreview = intent.getStringExtra(UPDATE_PREVIEW_EXTRA).takeIf { BuildConfig.TEST_ACCESS },
+            updatePreview = intent.getStringExtra(UPDATE_PREVIEW_EXTRA).takeIf { BuildConfig.TEST_BUILD },
             feedbackVersion = "Tatmain ${BuildConfig.VERSION_NAME} · Android ${Build.VERSION.RELEASE}",
             downloads = downloads,
             placeLocator = placeLocator,

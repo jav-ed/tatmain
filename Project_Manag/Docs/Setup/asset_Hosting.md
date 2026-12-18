@@ -4,7 +4,7 @@ The [asset delivery decision](../Decisions/asset_Delivery.md) compares layouts a
 
 For shared SHA-256 guidance see Hosting (`Project_Manag/Docs/Architecture/file_Verification.md`). For Tatmain’s export, timing uploads and access decisions see Quran_Resources (`Project_Manag/Docs/Delivery/linker_Delivery.md`). Web_Runtime owns Caddy, DNS and TLS. Resolve these [repository shortcuts](internal_Repo_Paths.md) on the current machine.
 
-Quran_Resources owns selections and permissions. This repo owns download checks, package measurements and installation. The app carries no preview credentials. See the [downloads center](../Design/Navigation/downloads_Center.md#open) for test access.
+Quran_Resources owns selections and permissions. This repo owns download checks, package measurements and installation. The hosted files are public since 2026-12-18, so no build of the app carries or asks for a password.
 
 ## Where the app gets the expected bytes
 
@@ -79,25 +79,24 @@ uv run .agents/skills/app-skills/Code/Preview/offscreen.py --font-host Scratch/A
 
 The HTTPS server defaults to `127.0.0.1:18470`; its disposable certificate and truststore are described in Quran_Resources's local publication page. `--font-host` validates the publication and endpoint, configures the app catalogue and **only that offscreen JVM's** truststore, then uses the real common fetcher for fonts, adhan and optional portraits through Caddy. Recitation/translation kinds remain local fixtures in that UI adapter. The font UI shows no legal gate or Google address, while the installer still verifies and stores the original notice. Android/iOS local trust/addressing and production HTTPS remain separate platform/deployment work.
 
-## End to end on an emulator, behind a throwaway password (verified 2026-10-30)
+## End to end on an emulator
 
-For the test build's "Test access" row ([downloads center, Block 4](../Design/Navigation/downloads_Center.md)) the whole path can be walked on the machine without the real preview password, which only the owner types: the same Caddy serves over HTTPS and asks for the login `preview`, a **throwaway** password made for the experiment.
+A test build's hosted download can be walked on the machine: the same Caddy serves the publication over HTTPS on loopback. Last walked on 2026-10-30, still with a first step that typed a throwaway password in "Test access"; that step and the row were removed on 2026-12-18 and the walk has not run since.
 
 ```bash
-uv run "<Quran_Resources>/Code/Publication/publish.py" --into Scratch/Audit/Asset_Host/E2E_Gate
-uv run "<Quran_Resources>/Code/Publication/serve.py" --experiment Scratch/Audit/Asset_Host/E2E_Gate --https --gate   # foreground, 127.0.0.1:18470
+uv run "<Quran_Resources>/Code/Publication/publish.py" --into Scratch/Audit/Asset_Host/E2E
+uv run "<Quran_Resources>/Code/Publication/serve.py" --experiment Scratch/Audit/Asset_Host/E2E --https   # foreground, 127.0.0.1:18470
 python3 .agents/skills/app-skills/Code/Build/compile.py --apk --wait-lock 240      # default origin https://127.0.0.1:18470; runs beside an emulator since 2026-11-06, within the memory budget of machine.py
 uv run .agents/skills/app-skills/Code/Device/emulator.py start --wait-lock 240 Tatmain_A8_Root
-uv run .agents/skills/app-skills/Code/Device/trust_cert.py Scratch/Audit/Asset_Host/E2E_Gate/runtime/tls/localhost.crt   # once per boot
-uv run Code/Development/Downloads/gated_download_e2e.py --experiment Scratch/Audit/Asset_Host/E2E_Gate
+uv run .agents/skills/app-skills/Code/Device/trust_cert.py Scratch/Audit/Asset_Host/E2E/runtime/tls/localhost.crt   # once per boot
+uv run Code/Development/Downloads/hosted_download_e2e.py --experiment Scratch/Audit/Asset_Host/E2E
 ```
 
 What each part is:
 
-- **`serve.py --gate`** (needs `--https`; how it works is in Quran_Resources's local publication page) asks for the login `preview` and a throwaway password kept in `runtime/gate/password.txt` of the experiment. It is never the real preview password.
 - **`Tatmain_A8_Root`** is an `android-34` **`google_apis`** image (not `google_apis_playstore`: a Play Store image refuses `adb root`), made with `avdmanager create avd --name Tatmain_A8_Root --package 'system-images;android-34;google_apis;x86_64' --device pixel_8a` and `hw.ramSize=2G`. The phone's own `Tatmain_A8` stays untouched.
 - **`trust_cert.py`** makes this emulator trust the experiment's disposable certificate **in memory only**: a tmpfs over `/system/etc/security/cacerts`, bound into the conscrypt APEX folder in init's and the zygotes' mount namespaces, the file named by `openssl x509 -subject_hash_old` plus `.0`. A restart forgets it and the APK is unchanged. Trusting the certificate inside the APK instead (a network-security config) was refused on purpose: the owner's phone would trust it too, and the key sits on this machine.
-- **`adb reverse tcp:18470 tcp:18470`** (done by the e2e script) lets the emulator reach the host's loopback server at the app's default origin, so no build flag is needed. The e2e script then installs with `adb install -r`, wipes the app's data (`pm clear`: that also wipes the vault and the downloads), skips the welcome, and walks Settings → Downloads → Test access → Add → types the password from the experiment's file → Save → Photographs → Select → Select all → Get 3 → Get 3 and waits for "3 of 3 on this phone".
+- **`adb reverse tcp:18470 tcp:18470`** (done by the e2e script) lets the emulator reach the host's loopback server at the app's default origin, so no build flag is needed. The e2e script then installs with `adb install -r`, wipes the app's data (`pm clear`: that also wipes the downloads), skips the welcome, and walks Settings → Downloads → Photographs → Select → Select all → Get 3 → Get 3 and waits for "3 of 3 on this phone".
 - Stop the server, remove its mapping with `adb -s "$SERIAL" reverse --remove tcp:18470`, then use `emulator.py stop --session "$SESSION"` with the handle printed at startup.
 
 **Gotchas:** the first boot after installing a 27 MB debug APK may show "Process system isn't responding" while the host is busy (another chat's test run held a core); stopping and restarting the emulator helped, waiting did not (the page "Drive an Android device" of the `app-skills` skill). A build made with the default origin points at the loopback server, so it must not be the one installed on the owner's phone: that one is built with `--origin https://tatmain.javedab.com` ([Android setup](android_Setup.md)).

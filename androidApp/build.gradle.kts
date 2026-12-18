@@ -54,9 +54,10 @@ android {
         // One place for the version: tatmain.version in gradle.properties (Project_Manag/Docs/Release/build_A_Release.md).
         versionName = appVersion
         versionCode = appVersionCode
-        // Whether this build has the "Test access" row for the password of the hosted files in the testing phase (Quran_Resources: Decisions/object_Access.md). Only a release build
-        // is without it: it is never given a TestAccess, so it has neither the row nor any code path that sends a password.
-        buildConfigField("boolean", "TEST_ACCESS", "false")
+        // Whether this is a test build (debug, releaseCheck): it shows the draft adhan timings for review, keeps the GitHub
+        // update check quiet and can preview an update. A release build is never one. Until 2026-12-18 it also held the
+        // password of the hosted files, which are public since.
+        buildConfigField("boolean", "TEST_BUILD", "false")
         // Whether this build holds the duas file of the held assets (see localDuas below). Only the builds for our own phones do.
         buildConfigField("boolean", "LOCAL_DUAS", "false")
     }
@@ -79,7 +80,7 @@ android {
     }
     buildTypes {
         getByName("debug") {
-            buildConfigField("boolean", "TEST_ACCESS", "true")
+            buildConfigField("boolean", "TEST_BUILD", "true")
             buildConfigField("boolean", "LOCAL_DUAS", "true")
         }
         // The shrunk build that readers get, on GitHub and on Play. Signed with our release key, which the build gets
@@ -96,8 +97,8 @@ android {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += "release"
-            // A test build like the debug one: it is for trying on a phone, so the tester can reach the hosted files from it.
-            buildConfigField("boolean", "TEST_ACCESS", "true")
+            // A test build like the debug one: it is for trying on a phone.
+            buildConfigField("boolean", "TEST_BUILD", "true")
             buildConfigField("boolean", "LOCAL_DUAS", "true")
         }
     }

@@ -1,6 +1,5 @@
 package com.example.quran.core.download
 
-import com.example.quran.core.download.access.TestAccess
 import com.example.quran.core.download.transfer.FileFetcher
 import com.example.quran.core.download.policy.DownloadNetwork
 import kotlinx.coroutines.flow.StateFlow
@@ -30,8 +29,6 @@ class DownloadSupport(
     val listeningCacheBytes: (() -> Long)? = null,
     /** Removes what the listening cache holds, or null where the platform keeps none. Reads and writes the disk, so call it off the main thread. */
     val clearListeningCache: (() -> Unit)? = null,
-    /** Only a test build has one: the password of the hosted files in the testing phase, typed on the phone. Null in a release build, which then shows no row for it. */
-    val testAccess: TestAccess? = null,
     val timingSource: (() -> com.example.quran.core.prayer.adhan.words.TimingSource)? = null,
 ) {
     /** One disk owner per platform support instance, shared by the UI queue and background audio validation. */

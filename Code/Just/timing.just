@@ -48,17 +48,7 @@ timing-preview-provider out:
 timing-preview-build receipt out:
     uv run {{quote(timing_preview_code / 'build.py')}} --provider-receipt {{quote(receipt)}} --out {{quote(out)}}
 
-# Local browser verification with the same strict resource CSP as the protected HTTPS preview.
+# Local browser verification with a strict resource CSP. The preview is local only since 2026-12-18 (Setup/protected_Phone_Preview.md).
 [group('timing')]
 timing-preview-serve bundle port='18480':
     uv run {{quote(timing_preview_code / 'serve.py')}} --bundle {{quote(bundle)}} --port {{quote(port)}}
-
-# Private static review transfer, separate from approved app objects; nothing is activated or reloaded.
-[group('timing')]
-timing-preview-stage bundle:
-    uv run {{quote(timing_preview_code / 'Delivery/client.py')}} stage --bundle {{quote(bundle)}}
-
-# Select only a verified preview and exact deployed Caddy route commit; dirty runtime work blocks activation.
-[group('timing')]
-timing-preview-activate bundle runtime_commit:
-    uv run {{quote(timing_preview_code / 'Delivery/client.py')}} activate --bundle {{quote(bundle)}} --runtime-commit {{quote(runtime_commit)}}

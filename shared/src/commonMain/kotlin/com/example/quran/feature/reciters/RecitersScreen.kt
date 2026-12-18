@@ -59,9 +59,6 @@ fun RecitersScreen(
     /** The asks the reader declined, and the way to decline one: the page asks about the missing photographs once (smart capture). */
     needs: NeedMemory = NeedMemory(),
     onDeclineNeed: (ResourceNeed, List<DownloadPack>) -> Unit = { _, _ -> },
-    /** A test build that has no password saved yet: the ask then leads to Downloads, where it is typed. */
-    needsTestPassword: Boolean = false,
-    onOpenDownloads: () -> Unit = {},
 ) {
     // The large local catalogue joins after startup; an unfinished list does not mean a voice is unavailable.
     if (center?.catalogueReady?.collectAsState()?.value == false) {
@@ -80,7 +77,7 @@ fun RecitersScreen(
         Reciters.all.filter { reciter -> reciter.id != chosenId && words.all { reciter.name.contains(it, ignoreCase = true) } }
     }
 
-    val ask = rememberPhotographAsk(center, needs, needsTestPassword)
+    val ask = rememberPhotographAsk(center, needs)
     var asking by rememberSaveable { mutableStateOf(false) }
 
     Box {
@@ -93,7 +90,7 @@ fun RecitersScreen(
                     color = colors.textSecondary,
                 )
             }
-            ask?.let { photographAskItem(it, onAction = { if (it.needsTestPassword) onOpenDownloads() else asking = true }, onNotNow = { onDeclineNeed(it.need, it.missing) }) }
+            ask?.let { photographAskItem(it, onAction = { asking = true }, onNotNow = { onDeclineNeed(it.need, it.missing) }) }
             item(key = "chosen") {
                 val (sample, lines) = rowStatus(chosen, center, states, samples, playerState)
                 ChosenReciterCard(chosen, lines, sample, { samples.press(chosen, playerState) }, { onOpen(chosen) })

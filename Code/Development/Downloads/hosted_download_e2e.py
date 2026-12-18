@@ -3,14 +3,14 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""End to end on a ROOTABLE emulator: a test build types the throwaway password of a local gated HTTPS server in "Test access", picks the three photographs, gets them and shows them on the phone.
+"""End to end on a ROOTABLE emulator: a test build gets the three photographs from a local HTTPS server, checks them and shows them on the phone.
 
-    gated_download_e2e.py --experiment Scratch/Audit/Asset_Host/E2E_Gate [--device emulator-5554]
+    hosted_download_e2e.py --experiment Scratch/Audit/Asset_Host/E2E [--device emulator-5554]
 
-Before it: `publish.py --into <experiment>` once, `serve.py --experiment <experiment> --https --gate` running (both are Quran_Resources's, Code/Publication/), a debug APK built WITHOUT --origin (its origin is https://127.0.0.1:18470), the rootable
-emulator (Tatmain_A8_Root) started, and `trust_cert.py <experiment>/runtime/tls/localhost.crt` run once per emulator boot. This script does `adb reverse`, wipes the app's data, installs the APK, types the
-password from the experiment's own file (a throwaway made by serve.py, never the real preview password) and walks the screens by their words. It stops with the screen's texts when a step finds nothing.
-Recipe and findings: Project_Manag/Docs/Setup/asset_Hosting.md (end-to-end test of a test build).
+Before it: `publish.py --into <experiment>` once, `serve.py --experiment <experiment> --https` running (both are Quran_Resources's, Code/Publication/), a debug APK built WITHOUT --origin (its origin is https://127.0.0.1:18470), the rootable
+emulator (Tatmain_A8_Root) started, and `trust_cert.py <experiment>/runtime/tls/localhost.crt` run once per emulator boot. This script does `adb reverse`, wipes the app's data, installs the APK and walks the
+screens by their words. Until 2026-12-18 it first typed a throwaway password in "Test access"; the hosted files are public since, and the row is gone. It stops with the screen's texts when a step finds nothing.
+Recipe and findings: Project_Manag/Docs/Setup/asset_Hosting.md (end to end on an emulator).
 """
 import argparse
 import subprocess
@@ -72,7 +72,6 @@ def main():
     parser.add_argument("--experiment", type=Path, required=True)
     parser.add_argument("--device", default="emulator-5554")
     args = parser.parse_args()
-    password = (args.experiment / "runtime/gate/password.txt").read_text(encoding="utf-8").strip()
     phone = Phone(args.device)
     phone.adb("reverse", "tcp:18470", "tcp:18470")
     phone.adb("install", "-r", str(APK))
@@ -88,18 +87,6 @@ def main():
     phone.tap("Settings")
     phone.scroll_to("Downloads")
     phone.tap("Downloads")
-    phone.scroll_to("Test access")
-    phone.tap("Add")
-    phone.tap("The password you were given")
-    phone.adb("shell", "input", "text", password)
-    time.sleep(1)
-    phone.tap("Save")
-    phone.wait_for("Password saved on this phone", 10)
-    print("1. the password was typed and saved on the phone")
-    phone.adb("shell", "input", "keyevent", "KEYCODE_BACK")
-    time.sleep(1.5)
-    phone.scroll_to("Downloads")
-    phone.tap("Downloads")
     phone.wait_for("Photographs")
     phone.tap("Photographs")
     phone.wait_for("Select")
@@ -109,11 +96,11 @@ def main():
     phone.wait_for("in total from", 10)
     phone.tap("Get 3")
     phone.wait_for("3 of 3 on this phone", 60)
-    print("2. three photographs were fetched through the password gate, checked and are on the phone")
+    print("1. three photographs were fetched from the local server, checked and are on the phone")
     phone.tap("Maher Al-Muaiqly")
     phone.tap("View photographs")
     phone.wait_for("Photograph 1 of 4", 20)
-    print("3. a downloaded photograph is shown with its credit")
+    print("2. a downloaded photograph is shown with its credit")
 
 
 if __name__ == "__main__":

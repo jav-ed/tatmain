@@ -12,8 +12,6 @@ import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 import com.example.quran.core.download.DownloadSupport
 import com.example.quran.core.download.transfer.pace.PacedFileFetcher
 import com.example.quran.core.download.transfer.pace.RequestPace
-import com.example.quran.core.download.access.TestAccess
-import com.example.quran.download.AndroidCredentialVault
 import com.example.quran.download.AndroidDownloadNetwork
 import com.example.quran.download.AndroidDownloadFetcher
 import com.example.quran.core.personal.PersonalData
@@ -53,11 +51,9 @@ class QuranApplication : Application() {
     // `adb push` can fill it, and a later download can fill it the same way. Code/Development/Device_Checks/install_audio.py does the push.
     // The one ExoPlayer of the process. The playback service puts a media session around it, see PlaybackService.
     private val downloadNetwork by lazy { AndroidDownloadNetwork(this) }
-    // Only a test build (debug, releaseCheck) has the password of the hosted files in the testing phase; a release build has none and never sends one.
-    private val testAccess: TestAccess? by lazy { if (BuildConfig.TEST_ACCESS) TestAccess(AndroidCredentialVault(this)) else null }
     // One pace for the downloads and the player: the server of some recitations counts both together.
     private val requestPace = RequestPace()
-    private val downloadFetcher by lazy { PacedFileFetcher(AndroidDownloadFetcher(downloadNetwork, testAccess), requestPace) }
+    private val downloadFetcher by lazy { PacedFileFetcher(AndroidDownloadFetcher(downloadNetwork), requestPace) }
     // One store for the player and the downloads, so a voice's times are fetched once.
     private val qudTimes by lazy { QudTimesStore(checkNotNull(getExternalFilesDir(null)) { "The app's folder on shared storage is not available" }.absolutePath, downloadFetcher) }
     val recitationStreaming by lazy {
@@ -72,12 +68,12 @@ class QuranApplication : Application() {
         DownloadSupport(folder.absolutePath, downloadFetcher, freeBytes = { folder.usableSpace }, fontCacheRoot = cacheDir.absolutePath,
             network = downloadNetwork.state, recitationStreaming = recitationStreaming, qudTimes = qudTimes,
             // Draft adhan timings are for review only. Never enable other draft content through this switch.
-            timingSource = if (BuildConfig.TEST_ACCESS) ({
+            timingSource = if (BuildConfig.TEST_BUILD) ({
                 com.example.quran.core.prayer.adhan.timing.AdhanTimingUpdates(noBackupFilesDir.absolutePath)
             }) else null,
             onCatalogueTiming = com.example.quran.download.catalogueDiagnostics(),
             listeningCacheBytes = { com.example.quran.audio.streaming.listeningCacheBytes(this) },
-            clearListeningCache = { recitationStreaming.clearListeningCache() }, testAccess = testAccess)
+            clearListeningCache = { recitationStreaming.clearListeningCache() })
     }
 
     val player: PlaybackController by lazy {

@@ -20,7 +20,7 @@ import kotlinx.serialization.json.Json
 object ReciterFaces {
     const val PACK_ID = "faces"
 
-    // A public address of its own: everything else of the app on g12 stays behind the preview password (Quran_Resources, Decisions/object_Access.md).
+    // The faces have an address of their own; the other app files are public under /objects/ on tatmain.javedab.com (Quran_Resources, Decisions/object_Access.md).
     const val ORIGIN = "https://assets.tatmain.javedab.com"
     const val LIST_URL = "$ORIGIN/reciters/faces/manifest.json"
     const val FOLDER = "Pictures/Reciters/Faces"

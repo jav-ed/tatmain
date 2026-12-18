@@ -215,29 +215,3 @@ name = "pickphotosask"
 width = 390
 height = 844
 lines = ["downloads: instant", "route: downloads:photographs", "wait: 400", "tap: Select", "wait: 400", "tap: Select all", "wait: 600", "tap: Get 3", "wait: 800"]
-
-# Test access (2026-10-30), the row of a test build and its sheet: `testAccess: empty|saved` gives the offscreen app the row (a release build has none), with the password in memory only.
-# The row is the last in the hub, so the page is scrolled to its end first. The text typed into the field is a made-up word.
-[[page]]
-name = "testrow"
-width = 390
-height = 844
-lines = ["downloads: instant", "testAccess: empty", "route: downloads", "wait: 400", "scroll: down", "wait: 400"]
-
-[[page]]
-name = "testsheet"
-width = 390
-height = 844
-lines = ["downloads: instant", "testAccess: empty", "route: downloads", "wait: 400", "scroll: down", "wait: 400", "tap: Add", "wait: 800"]
-
-[[page]]
-name = "testtyped"
-width = 390
-height = 844
-lines = ["downloads: instant", "testAccess: empty", "route: downloads", "wait: 400", "scroll: down", "wait: 400", "tap: Add", "wait: 800", "tap: The password you were given", "wait: 300", "type: made-up-word", "wait: 400"]
-
-[[page]]
-name = "testsaved"
-width = 390
-height = 844
-lines = ["downloads: instant", "testAccess: saved", "route: downloads", "wait: 400", "scroll: down", "wait: 400", "tap: Change", "wait: 800"]

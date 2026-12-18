@@ -28,22 +28,20 @@ import com.example.quran.core.model.plural
  * What the reciters page notices about its faces: the photographs of reciters that are not on this phone yet and were not declined. The page asks once, in a card at its top, and the ask that
  * follows names the size, the source and the terms (smart capture, Project_Manag/Docs/Design/Navigation/downloads_Center.md). Nothing here starts a download by itself.
  */
-internal class PhotographAsk(val need: ResourceNeed, val missing: List<DownloadPack>, val needsTestPassword: Boolean) {
+internal class PhotographAsk(val need: ResourceNeed, val missing: List<DownloadPack>) {
     val photographs: Int get() = missing.sumOf { it.files.size }
     val detail: String
-        get() = if (needsTestPassword) "Add the test password in Downloads first, then come back."
-        else "${missing.countWords()} of ${plural(missing.size, "reciter", "reciters")} ·\u00A0${formatBytes(missing.sumOf { it.bytes })}"
-    val actionWords: String get() = if (needsTestPassword) "Open Downloads" else "Get them"
+        get() = "${missing.countWords()} of ${plural(missing.size, "reciter", "reciters")} ·\u00A0${formatBytes(missing.sumOf { it.bytes })}"
+    val actionWords: String get() = "Get them"
 }
 
 internal const val PHOTOGRAPHS_NEED = "reciters-photographs"
 
 /**
  * The ask, or null when there is nothing to ask: no way to download here, no connection (an ask would lead nowhere), every photograph already got or on its way, or what is left was declined.
- * [needsTestPassword] is a test build that has no password saved: the card then leads to Downloads, where it is typed, rather than to a download the server would refuse.
  */
 @Composable
-internal fun rememberPhotographAsk(center: DownloadCenter?, memory: NeedMemory, needsTestPassword: Boolean): PhotographAsk? {
+internal fun rememberPhotographAsk(center: DownloadCenter?, memory: NeedMemory): PhotographAsk? {
     center ?: return null
     val states = center.states.collectAsState()
     val network = center.policy?.state?.collectAsState()?.value?.network
@@ -52,7 +50,7 @@ internal fun rememberPhotographAsk(center: DownloadCenter?, memory: NeedMemory, 
     if (network == DownloadNetwork.Offline) return null
     val missing = remember(need, states) { derivedStateOf(structuralEqualityPolicy()) { need.missing(states.value) } }.value
     if (missing.isEmpty() || memory.isQuiet(need, missing)) return null
-    return PhotographAsk(need, missing, needsTestPassword)
+    return PhotographAsk(need, missing)
 }
 
 internal fun LazyListScope.photographAskItem(ask: PhotographAsk, onAction: () -> Unit, onNotNow: () -> Unit) {

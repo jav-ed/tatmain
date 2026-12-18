@@ -253,32 +253,10 @@ def layout_pick(theme, step="P0", bar_style="two"):
     return f'<div class="body">{body}</div>', bottom
 
 
-def layout_test(theme, step="T0"):
-    """Test access, test builds only. T0: the end of the hub with its own small section. T1: the sheet where the password is typed. T2: the same sheet when one is saved already."""
-    tail = (f'<div class="label">How it downloads</div>{wifi_row()}'
-            f'<div class="label">Clean up</div>{kind_row("trash", "Remove downloads", "Extra files and unfinished downloads", "Clear").replace("Clear", "")}'
-            f'<div class="label">For testers</div>')
-    saved = step == "T2"
-    row = kind_row("key-round", "Test access", "Password saved on this phone" if saved else "Needed to download from the test server", "Change" if saved else "Add")
-    row = row.replace('<span class="size">Change</span>', '<span class="act">Change</span>').replace('<span class="size">Add</span>', '<span class="act">Add</span>')
-    row = row.replace(m.icon("chevron-right", 22, "chev", 1.8), "")
-    body = f'{m.bar("Downloads")}<div class="body">{tail}{row}<div class="cap" style="padding:14px 0">Tatmain, a test build. This row is not in the app people install.</div></div>'
-    if step == "T0":
-        return body, ""
-    field = ('<div class="lab">Password</div><div class="field"><span class="ph">The password you were given</span>' + m.icon("eye", 22, "", 1.8) + '</div>' if not saved else
-             '<div class="lab">New password</div><div class="field"><span class="ph">Only to replace it</span>' + m.icon("eye", 22, "", 1.8) + '</div>')
-    sheet = (f'<div class="dim"></div><div class="sheet"><div class="grip"></div><div class="head"><span class="t">Test access</span><span class="x">{m.icon("x", 26, "", 1.8)}</span></div>'
-             f'<p>This test build downloads from a server that asks for a password. Type it once. It stays on this phone and goes only to that server.</p>'
-             f'{"<div class=status>" + m.icon("check", 20, "", 2.4) + "Saved on this phone</div>" if saved else ""}{field}'
-             f'<span class="btn off">Save</span><div class="quiet">{"Forget it" if saved else "Not now"}</div></div>')
-    return body, sheet
-
-
 LAYOUTS = {"A": layout_a, "B": layout_b, "C": layout_c, "D": layout_d,
            "D_empty": lambda theme: layout_d(theme, "empty"), "D_offline": lambda theme: layout_d(theme, "offline"),
            "P0": lambda theme: layout_pick(theme, "P0"), "P1": lambda theme: layout_pick(theme, "P1", "two"), "P1_empty": lambda theme: layout_pick(theme, "P1_empty", "two"),
-           "P2": lambda theme: layout_pick(theme, "P2", "wide"),
-           "T0": lambda theme: layout_test(theme, "T0"), "T1": lambda theme: layout_test(theme, "T1"), "T2": lambda theme: layout_test(theme, "T2")}
+           "P2": lambda theme: layout_pick(theme, "P2", "wide")}
 
 
 def render(name, theme):

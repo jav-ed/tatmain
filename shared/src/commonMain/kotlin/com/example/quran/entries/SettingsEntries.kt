@@ -147,8 +147,6 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                 onBack = { back() },
                 needs = needs,
                 onDeclineNeed = declineNeed,
-                needsTestPassword = platform.downloads?.testAccess?.isSaved?.collectAsState()?.value == false,
-                onOpenDownloads = { open(DownloadsPage) },
             )
         }
     }

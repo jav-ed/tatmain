@@ -102,7 +102,7 @@ fun main(args: Array<String>) {
         }
     }
     require(setup.readingText || setup.downloads != null) { "text: none needs a downloads mode, the app has no way to bring the text without one" }
-    val downloads = setup.downloads?.let { offscreenDownloads(it, setup.downloaded, OffscreenNetwork.configure(setup.downloadNetwork), setup.testAccess, setup.readingText) }
+    val downloads = setup.downloads?.let { offscreenDownloads(it, setup.downloaded, OffscreenNetwork.configure(setup.downloadNetwork), setup.readingText) }
     // The app does not carry the Quran text: a run without downloads reads it from a store of its own, installed from the held files.
     val readingText = if (downloads == null) offscreenReadingStore() else null
     val library = if (setup.audioFromDownloads) {

@@ -66,7 +66,7 @@ width = 900
 height = 760
 lines = ["downloads: instant", "route: reciter:ar.husary"]
 
-# The ask about the missing photographs (smart capture, 2026-10-30): the card at the top of the list, and the ask that follows it. `testAccess: empty` is a test build with no password saved yet.
+# The ask about the missing photographs (smart capture, 2026-10-30): the card at the top of the list, and the ask that follows it.
 [[page]]
 name = "listask"
 width = 390
@@ -84,13 +84,6 @@ name = "listasklarge"
 width = 390
 height = 1100
 lines = ["downloads: instant", "fontScale: 2.0", "route: reciters", "wait: 600"]
-
-[[page]]
-name = "listasktest"
-width = 390
-height = 844
-lines = ["downloads: instant", "testAccess: empty", "route: reciters", "wait: 600"]
-
 
 # A voice whose ayah times are QUD's (2026-12-01): the line under the facts names them.
 [[page]]

@@ -109,6 +109,6 @@ The retained decision file binds the strict packet, diagnostic packet and raw re
 uv run Code/Development/Assets/Timing/Review/Listening/prepare.py --ayahs 1 65 --out Local_Data/Audio_Timing/Cloudflare/Whisper_Turbo/CACHE_ID/Reviews/Owner_Listening/NEW_PACKET
 ```
 
-## Protected phone preview
+## Phone preview
 
-The read-only phone preview of the unapproved drafts, its staging on the server and its live route are in [Protected phone preview](protected_Phone_Preview.md).
+The read-only phone preview of the unapproved drafts is in [Phone preview of the timing drafts](protected_Phone_Preview.md). It runs on this machine; its page on g12 was removed on 2026-12-18.

@@ -54,23 +54,14 @@ class Packs(private val context: Context) {
     }
 
     private fun download(url: URL, file: File, limit: Long): Long {
-        // Plain HTTP is loopback-only. Live preview uses Android's normal trusted HTTPS, with no TLS override.
+        // Plain HTTP is loopback-only. The live object route (public, no password) uses Android's normal trusted HTTPS, with no TLS override.
         val local = host.getValue("allow_loopback").jsonPrimitive.boolean && url.protocol == "http" && url.host == "127.0.0.1"
-        val preview = url.protocol == "https" && url.host == "tatmain.javedab.com" && url.port in listOf(-1, 443)
+        val objects = url.protocol == "https" && url.host == "tatmain.javedab.com" && url.port in listOf(-1, 443)
             && url.path.matches(Regex("/objects/[0-9a-f]{64}/[A-Za-z0-9][A-Za-z0-9._-]*"))
-        need((local || preview) && url.userInfo == null && url.query == null && url.ref == null, "PROBE_TRANSPORT")
-        val authorization = if (preview) {
-            // Injected through stdin into this debug app's private directory, never into APK/assets/arguments.
-            val credential = File(context.filesDir, "preview-authorization")
-            need(credential.isFile && credential.length() in 7..1024, "PREVIEW_AUTH_FILE")
-            credential.readText().also { value ->
-                need(value.startsWith("Basic ") && value.none { it == '\r' || it == '\n' }, "PREVIEW_AUTH")
-            }
-        } else null
+        need((local || objects) && url.userInfo == null && url.query == null && url.ref == null, "PROBE_TRANSPORT")
         val connection = url.openConnection() as HttpURLConnection
         connection.instanceFollowRedirects = false; connection.connectTimeout = 15000; connection.readTimeout = 30000
         connection.setRequestProperty("Accept-Encoding", "identity")
-        if (authorization != null) connection.setRequestProperty("Authorization", authorization)
         try {
             need(connection.responseCode == 200, "HTTP_STATUS_${connection.responseCode}")
             need(connection.getHeaderField("Content-Encoding") in listOf(null, "identity"), "HTTP_ENCODING")

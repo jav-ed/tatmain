@@ -1,7 +1,6 @@
 package com.example.quran.download
 
 import android.net.Network
-import com.example.quran.core.download.access.TestAccess
 import com.example.quran.core.download.policy.WifiRequired
 import com.example.quran.core.download.transfer.FetchRequest
 import com.example.quran.core.download.transfer.FetchResult
@@ -14,10 +13,8 @@ import okhttp3.ConnectionPool
 import okhttp3.OkHttpClient
 
 /** Wi-Fi-only calls never borrow a cellular connection from the ordinary client's pool or its DNS route. */
-class AndroidDownloadFetcher(private val network: AndroidDownloadNetwork, private val testAccess: TestAccess? = null) : FileFetcher {
-    // Both transports carry the password of a test build the same way: to our own origin only, never across a redirect (KtorFileFetcher).
-    private val authorize: suspend (String) -> String? = { url -> testAccess?.credential()?.authorizationFor(url) }
-    private val ordinary = KtorFileFetcher(authorize = authorize)
+class AndroidDownloadFetcher(private val network: AndroidDownloadNetwork) : FileFetcher {
+    private val ordinary = KtorFileFetcher()
     private val lock = Mutex()
     private var wifiClient: WifiClient? = null
 
@@ -40,7 +37,7 @@ class AndroidDownloadFetcher(private val network: AndroidDownloadNetwork, privat
             .dns { host -> route.getAllByName(host).toList() }
             .connectionPool(ConnectionPool())
             .build()
-        val fetcher = KtorFileFetcher.using(OkHttp, authorize) { engine { preconfigured = client } }
+        val fetcher = KtorFileFetcher.using(OkHttp) { engine { preconfigured = client } }
         return WifiClient(route, client, fetcher)
     }
 

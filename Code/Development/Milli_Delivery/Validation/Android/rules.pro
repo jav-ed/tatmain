@@ -1,6 +1,5 @@
 # Manifest entry points and the fixed JNI ABI retain their names; other reachable code is obfuscated.
 -keep class quran.delivery.Probe { *; }
--keep class quran.delivery.ShellCredentialInput { *; }
 -keep class quran.milli.JniBridge { *; }
 -keep class quran.milli.ImportBridge { *; }
 # Dictionary computes its own package name before loading DictionaryData through reflection.

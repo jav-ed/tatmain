@@ -97,22 +97,8 @@ class KtorFileFetcherTest {
     }
 
     @Test
-    fun aRequestThatCarriesALoginSendsItAndNeverFollowsARedirect() = runBlocking {
-        // 9/10: the test password must reach our own origin and nothing else, so with a login a redirect is an error, not a second request.
-        val withLogin = KtorFileFetcher(files, authorize = { "Basic dGVzdA==" })
-        try {
-            withLogin.fetch(FetchRequest("$base/shows-login", root / "login.bin", body.size.toLong()))
-            assertEquals("Basic dGVzdA==", authorizationSeen.get())
-            val failure = assertFailsWith<DownloadFailure.ServerSaid> { withLogin.fetch(FetchRequest("$base/font-redirect", root / "redirected.bin", body.size.toLong())) }
-            assertEquals(302, failure.code)
-            assertEquals(0, fontTargetCalls.get())
-        } finally {
-            withLogin.close()
-        }
-    }
-
-    @Test
-    fun aRequestWithoutALoginSendsNoAuthorizationHeader() = runBlocking {
+    // The hosted files are public (2026-12-18): no request of the app carries a login.
+    fun aRequestSendsNoAuthorizationHeader() = runBlocking {
         authorizationSeen.set("not touched")
         fetcher.fetch(FetchRequest("$base/shows-login", root / "plain.bin", body.size.toLong()))
         assertEquals(null, authorizationSeen.get())

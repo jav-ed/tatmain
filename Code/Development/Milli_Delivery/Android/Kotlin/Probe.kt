@@ -3,7 +3,6 @@ package quran.delivery
 import android.app.Instrumentation
 import android.net.ConnectivityManager
 import android.content.pm.ApplicationInfo
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Process
@@ -51,24 +50,9 @@ class Probe : Instrumentation() {
                     check(packs.selection == "kotlin"); put("cases", search(packs, "kotlin"))
                 }
                 "environment" -> put("active_network", context.getSystemService(ConnectivityManager::class.java).activeNetwork != null)
-                "credential-check" -> {
-                    val value = File(context.filesDir, "preview-authorization").readText()
-                    check(value.length in 7..1024 && value.startsWith("Basic ") && value.none { it == '\r' || it == '\n' })
-                    put("credential_present", true)
-                }
-                "credential-clear" -> {
-                    check(File(context.filesDir, "preview-authorization").delete())
-                    put("credential_removed", true)
-                }
                 "storage" -> {
                     check(packs.active.isDirectory)
                     put("allocated_bytes", packs.active.walkTopDown().sumOf { Os.lstat(it.absolutePath).st_blocks * 512L })
-                }
-                "provider-reject" -> {
-                    try {
-                        context.contentResolver.openOutputStream(Uri.parse("content://${context.packageName}.validation/auth"), "w")?.close()
-                        error("Non-shell caller wrote the private validation input")
-                    } catch (_: SecurityException) { put("non_shell_write_rejected", true) }
                 }
                 "reject" -> {
                     check(!packs.active.exists())
@@ -97,7 +81,6 @@ class Probe : Instrumentation() {
                 }
                 "offline" -> {
                     check((context.getSystemService(ConnectivityManager::class.java)).activeNetwork == null)
-                    check(!File(context.filesDir, "preview-authorization").exists())
                     check(packs.selection == "ranked")
                     phase = "offline_search"; put("cases", search(packs, packs.selection))
                     put("active_network", false)
@@ -126,7 +109,6 @@ class Probe : Instrumentation() {
             put("device_abis", Build.SUPPORTED_ABIS.joinToString(",")); put("process_64bit", Process.is64Bit())
             put("page_bytes", Os.sysconf(OsConstants._SC_PAGESIZE))
             put("debuggable", context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0)
-            put("credential_present", File(context.filesDir, "preview-authorization").exists())
         }
     }
 

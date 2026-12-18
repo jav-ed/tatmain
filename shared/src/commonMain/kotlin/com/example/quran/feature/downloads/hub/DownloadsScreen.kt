@@ -28,8 +28,6 @@ import com.example.quran.core.download.policy.DownloadNetwork
 import com.example.quran.core.download.storage.DiskRoom
 import com.example.quran.core.download.storage.readDiskRoom
 import com.example.quran.core.download.storage.storageByKind
-import com.example.quran.feature.downloads.access.TestAccessRow
-import com.example.quran.feature.downloads.access.TestAccessSheet
 import com.example.quran.feature.downloads.controls.DownloadControls
 import com.example.quran.feature.downloads.controls.DownloadRemovalSheet
 import kotlinx.coroutines.Dispatchers
@@ -59,7 +57,6 @@ fun DownloadsScreen(
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     // A confirmation may shrink when a request becomes protected. New requests need their own consent.
     var requested by remember(center) { mutableStateOf<Set<String>?>(null) }
-    var testAccessOpen by rememberSaveable { mutableStateOf(false) }
     val complete by center.catalogueReady.collectAsState()
     val active = remember(center, states) { center.activePacks().filter { it.id in states } }
     // The card and confirmation share one plan. Never read a receipt from composition.
@@ -129,16 +126,10 @@ fun DownloadsScreen(
                 )
             }
             DownloadControls(center, plan) { requested = it.packs.mapTo(mutableSetOf()) { pack -> pack.id } }
-            // Only a test build has this (the hosted files are behind the testing-phase password); the release build is never given a TestAccess.
-            support?.testAccess?.let { access ->
-                SectionLabel("For testers")
-                TestAccessRow(access) { testAccessOpen = true }
-            }
             DownloadSourceNote()
         }
         PackSheetLayer(center, openId, onClose = { openId = null }, onUse = onUse)
         DownloadRemovalSheet(center, confirmation, requested != null, { requested = null }, onBeforeAudioRemoval)
-        support?.testAccess?.let { TestAccessSheet(it, testAccessOpen) { testAccessOpen = false } }
     }
 }
 

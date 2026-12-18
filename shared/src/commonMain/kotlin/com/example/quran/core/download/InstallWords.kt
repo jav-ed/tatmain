@@ -9,10 +9,6 @@ import com.example.quran.core.download.model.InstallProgress
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.transfer.DownloadFailure
 
-/** What the test server's "no" means for a tester: nothing was changed and the way on is the Test access row of the Downloads page. */
-const val TEST_PASSWORD_WORDS = "The test server asks for its password, so nothing was changed. Add or check it under Test access in Downloads, then try again."
-
-private const val UNAUTHORIZED = 401
 
 const val WIFI_VPN_WORDS = "Wi-Fi-only downloads wait while a VPN is active. Turn Wi-Fi only off in Downloads to use your current connection."
 
@@ -130,8 +126,7 @@ fun PackState.Paused.words(): String = if (keptBytes > 0) "Paused, ${formatBytes
 fun DownloadFailure.words(pack: DownloadPack): String = if (pack.kind == AssetKind.Font) fontWords() else when (this) {
     is DownloadFailure.NoConnection -> "No connection, so nothing was changed. May Ar-Rahman make it easy for you. Try again when you are online."
     is DownloadFailure.TimedOut -> "${pack.provider.displayName} did not answer in time, so nothing was changed. May Ar-Rahman make it easy for you. Try again in a moment."
-    // Only a test build meets this: the hosted files are behind the testing-phase password (Test access in Downloads).
-    is DownloadFailure.ServerSaid -> if (code == UNAUTHORIZED) TEST_PASSWORD_WORDS else
+    is DownloadFailure.ServerSaid ->
         "${pack.provider.displayName} could not give the file just now (answer $code), so nothing was changed. May Ar-Rahman make it easy for you. Try again later."
     is DownloadFailure.NoRoom -> "There is not enough room on the phone: ${formatBytes(neededBytes)} are needed. Nothing was started. May Ar-Rahman make it easy for you."
     // A text we hold only by its size has no verified copy to differ from: what arrived failed the checks of its own shape. It says "could not be used", never a word about the Quran itself.
@@ -143,7 +138,7 @@ fun DownloadFailure.words(pack: DownloadPack): String = if (pack.kind == AssetKi
 
 private fun DownloadFailure.fontWords(): String = when (this) {
     is DownloadFailure.NoConnection -> "No connection right now. Your font choice is unchanged. Try again when you are online."
-    is DownloadFailure.ServerSaid -> if (code == UNAUTHORIZED) TEST_PASSWORD_WORDS else "The font could not be downloaded just now. Your choice is unchanged. Try again in a moment."
+    is DownloadFailure.ServerSaid -> "The font could not be downloaded just now. Your choice is unchanged. Try again in a moment."
     is DownloadFailure.TimedOut -> "The font could not be downloaded just now. Your choice is unchanged. Try again in a moment."
     is DownloadFailure.NoRoom -> "There is not enough space for this font. ${formatBytes(neededBytes)} is needed. Free some space, then try again."
     is DownloadFailure.ChangedAtSource -> "The font download could not be verified. It has not been installed. Please try again."
@@ -161,7 +156,7 @@ fun DownloadPack.rowWords(state: PackState, builtIn: Boolean): String = when (st
     is PackState.Working -> state.progress.shortWords()
     is PackState.Paused -> state.words()
     PackState.Ready -> if (builtIn) "Part of the app" else "On this phone · ${formatBytes(bytes)}"
-    is PackState.Failed -> if ((state.failure as? DownloadFailure.ServerSaid)?.code == UNAUTHORIZED) "Needs the test password" else "Did not work, nothing was changed"
+    is PackState.Failed -> "Did not work, nothing was changed"
 }
 
 /** The one word of the action on the right of a row, or null when a tap on the row is the way on (a pack that is here is looked at, not acted on). */

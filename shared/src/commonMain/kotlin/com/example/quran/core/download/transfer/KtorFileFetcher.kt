@@ -1,7 +1,6 @@
 package com.example.quran.core.download.transfer
 
 import com.example.quran.core.contact.SupportContact
-import com.example.quran.core.download.access.OriginCredential
 import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.HttpClientEngineConfig
@@ -27,20 +26,12 @@ import okio.use
  * The body is streamed in chunks straight into the file, so a recording of 100 MB never sits in memory. The providers are volunteers, so the
  * client says who it is and asks for one file at a time (the installer fetches in order).
  *
- * The password of a test build (the testing phase of the hosted files) is attached here and nowhere else: only to a request for our own origin, and such a request never follows a redirect, so the
- * header cannot be forwarded to another host.
- *
  * A server that answers a range request with 206 continues the partial file. A server that answers 200 sends all of it, and the partial
  * file is written again from the start: nothing is assumed (Project_Manag/Docs/Investigation/Downloads/transfer_Options.md).
  */
 class KtorFileFetcher(
     private val files: FileSystem = FileSystem.SYSTEM,
     private val client: HttpClient = defaultClient(),
-    /**
-     * The value of an Authorization header for an address, or null for none: a test build answers with its password for the address of our own origin only ([OriginCredential.authorizationFor]),
-     * a build without one passes nothing. A request that gets a header never follows a redirect.
-     */
-    private val authorize: suspend (url: String) -> String? = { null },
 ) : FileFetcher, AutoCloseable {
     private val directClient = lazy { client.config { followRedirects = false } }
 
@@ -58,12 +49,10 @@ class KtorFileFetcher(
             }
             writing = false
             var result: FetchResult? = null
-            val authorization = authorize(request.url)
-            val transport = if (request.allowRedirects && authorization == null) client else directClient.value
+            val transport = if (request.allowRedirects) client else directClient.value
             transport.prepareGet(request.url) {
                 // Range offsets and catalogue hashes describe the original bytes, not a compressed representation chosen in transit.
                 header(HttpHeaders.AcceptEncoding, "identity")
-                if (authorization != null) header(HttpHeaders.Authorization, authorization)
                 if (request.resumeFrom > 0) {
                     header(HttpHeaders.Range, "bytes=${request.resumeFrom}-")
                     request.ifRange?.let { header(HttpHeaders.IfRange, it) }
@@ -127,8 +116,8 @@ class KtorFileFetcher(
 
     companion object {
         /** A managed platform engine keeps the same transfer identity/timeouts while selecting its network-specific sockets. */
-        fun <T : HttpClientEngineConfig> using(factory: HttpClientEngineFactory<T>, authorize: suspend (url: String) -> String? = { null }, configure: HttpClientConfig<T>.() -> Unit): KtorFileFetcher =
-            KtorFileFetcher(client = HttpClient(factory) { downloadOptions(); configure() }, authorize = authorize)
+        fun <T : HttpClientEngineConfig> using(factory: HttpClientEngineFactory<T>, configure: HttpClientConfig<T>.() -> Unit): KtorFileFetcher =
+            KtorFileFetcher(client = HttpClient(factory) { downloadOptions(); configure() })
 
         private fun defaultClient(): HttpClient = HttpClient { downloadOptions() }
 

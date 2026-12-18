@@ -31,22 +31,11 @@ class ReleasePhoneAccess:
         if denied.returncode == 0 or "not debuggable" not in (denied.stdout + denied.stderr).lower():
             raise RuntimeError("Expected run-as to be rejected specifically because this host is non-debuggable")
         result["run_as_rejected"] = True
-        return [result, probe(adb, "provider-reject", output=output)]
-
-    def credential(self, adb, auth, output):
-        if not 7 <= len(auth) <= 1024 or "\n" in auth or "\r" in auth:
-            raise RuntimeError("Private preview input violates its bounded format")
-        command = adb + ["shell", "content", "write", "--uri", f"content://{PACKAGE}.validation/auth"]
-        result = subprocess.run(command, input=auth, text=True, capture_output=True, timeout=30)
-        if result.returncode or "[ERROR]" in result.stdout or "Error" in result.stderr:
-            raise RuntimeError("Private release-test input failed; no credential value was logged")
-        probe(adb, "credential-check", output=output)
+        return [result]
 
     def online(self, adb):
         # Preserve the phone's current Wi-Fi/mobile-data choice; enable no new radio or network.
         run(adb + ["shell", "cmd", "connectivity", "airplane-mode", "disable"])
-
-    def clear_credential(self, adb, output): probe(adb, "credential-clear", output=output)
 
     def storage(self, adb, output):
         return probe(adb, "storage", output=output)["details"]["allocated_bytes"]

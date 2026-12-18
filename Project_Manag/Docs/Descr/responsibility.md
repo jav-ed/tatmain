@@ -49,7 +49,7 @@ It owns the pages, their words, the drawn screens and the motion, and its own co
 
 ## Web_Runtime
 
-The Caddy configuration, DNS and TLS on g12, with the preview gate of the hosted files. Start at its `Project_Manag/Docs/doc_Start.md`. The host names (the preview at `tatmain.javedab.com`, the site's own name once chosen) are written there.
+The Caddy configuration, DNS and TLS on g12, with the public route of the hosted files (`/objects/` on `tatmain.javedab.com`, no password since 2026-12-18). Start at its `Project_Manag/Docs/doc_Start.md`. The host `tatmain.javedab.com` (the Tatmain website and the app's files) is written there.
 
 ## Quran_Provider_Copies
 

@@ -6,8 +6,6 @@ import com.example.quran.core.audio.faces.ReciterFaces
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.DownloadSupport
-import com.example.quran.core.download.access.CredentialVault
-import com.example.quran.core.download.access.TestAccess
 import com.example.quran.core.download.transfer.FetchRequest
 import com.example.quran.core.download.transfer.FetchResult
 import com.example.quran.core.download.transfer.FileFetcher
@@ -123,7 +121,7 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
 }
 
 /** The downloads of an offscreen run: a disposable folder, scripted transport, and translation IDs or full audio pack IDs seeded through the installer. */
-fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.coroutines.flow.StateFlow<com.example.quran.core.download.policy.DownloadNetwork>? = null, testAccess: String? = null, readingText: Boolean = true): DownloadSupport {
+fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.coroutines.flow.StateFlow<com.example.quran.core.download.policy.DownloadNetwork>? = null, readingText: Boolean = true): DownloadSupport {
     val assets = File(System.getProperty("quran.assets.dir") ?: error("The offscreen task needs the quran.assets.dir property"))
     val providerCopies = File(System.getProperty("quran.providerCopies.dir") ?: error("The offscreen task needs the quran.providerCopies.dir property"))
     val catalog = File(System.getProperty("quran.catalog") ?: error("The offscreen task needs the quran.catalog property")).readText()
@@ -154,7 +152,6 @@ fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.
         root.absolutePath, ScriptedFetcher(assets, providerCopies, mode, audio), freeBytes = { 18_300_000_000L }, network = network,
         timingSource = { com.example.quran.core.prayer.adhan.words.ReviewTimings(assets) },
         listeningCacheBytes = { cacheBytes }, clearListeningCache = { cacheBytes = 0L },
-        testAccess = testAccess?.let { TestAccess(MemoryVault(if (it == "saved") "offscreen-only" else null)) { "https://127.0.0.1:18470" } },
     )
 }
 
@@ -182,11 +179,4 @@ fun offscreenReadingStore(): DownloadStore {
     val root = Files.createTempDirectory("offscreen-reading").toFile()
     Runtime.getRuntime().addShutdownHook(Thread { root.deleteRecursively() })
     return DownloadStore(root.toOkioPath()).also { installReadingText(it, assets, providerCopies, ScriptedAudio(assets, providerCopies)) }
-}
-
-/** A password kept in memory only, so the pictures of the "Test access" row show it empty (`testAccess: empty`) or saved (`testAccess: saved`) without touching a disk. */
-private class MemoryVault(private var secret: String?) : CredentialVault {
-    override fun read(): String? = secret
-    override fun write(secret: String) { this.secret = secret }
-    override fun erase() { secret = null }
 }

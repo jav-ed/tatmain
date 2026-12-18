@@ -19,7 +19,7 @@ def audit():
         raise RuntimeError("Release candidate hash/obfuscation/debug/transport gate failed")
     mapping = ARM / "Apk/mapping.txt"
     entries = dict(re.findall(r"^(\S+) -> (\S+):$", mapping.read_text(), re.MULTILINE))
-    fixed = ("quran.delivery.Probe", "quran.delivery.ShellCredentialInput", "quran.milli.JniBridge", "quran.milli.ImportBridge",
+    fixed = ("quran.delivery.Probe", "quran.milli.JniBridge", "quran.milli.ImportBridge",
              "org.brotli.dec.Dictionary", "org.brotli.dec.DictionaryData")
     if any(entries.get(name) != name for name in fixed):
         raise RuntimeError("R8 changed an entry point, JNI name or computed dictionary lookup name")
