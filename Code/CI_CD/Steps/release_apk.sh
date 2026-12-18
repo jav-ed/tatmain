@@ -56,13 +56,19 @@ git worktree add --quiet --detach "$work" "$commit"
 printf 'sdk.dir=%s\n' "$TATMAIN_ANDROID_SDK" >"$work/local.properties"
 
 # The shared build lock of this machine, the same one app-skills' bounded_gradle.py takes, so no two builds overlap.
-echo "Building $tag from $commit (waits up to 10 minutes for the shared build lock)."
+# A push build runs unattended beside the sessions' builds, so it waits longer than a release started by hand.
+lock_wait=600; [[ "$mode" == latest ]] && lock_wait=2700
+echo "Building $tag from $commit (waits up to $((lock_wait / 60)) minutes for the shared build lock)."
+exec 9>/tmp/quran-gradle.lock
+flock -w "$lock_wait" 9 || fail "The shared build lock (/tmp/quran-gradle.lock) stayed taken for $((lock_wait / 60)) minutes: another build is running. Run the job again once it is done."
 (
     cd "$work"
-    TATMAIN_KEYSTORE_FILE="$keystore" flock -w 600 /tmp/quran-gradle.lock \
+    TATMAIN_KEYSTORE_FILE="$keystore" \
         ./gradlew :androidApp:assembleRelease --console=plain \
-        -Pquran.assets.dir="$TATMAIN_ASSETS_DIR" -Pquran.assets.fontBaseUrl="$TATMAIN_ASSET_ORIGIN"
+        -Pquran.assets.dir="$TATMAIN_ASSETS_DIR" -Pquran.assets.fontBaseUrl="$TATMAIN_ASSET_ORIGIN" 9>&-
 )
+# Released at once: the checks and the upload need no lock. Gradle got no copy of it (9>&- above), so its daemon cannot keep it.
+exec 9>&-
 
 apk_built="$work/androidApp/build/outputs/apk/release/androidApp-release.apk"
 [[ -f "$apk_built" ]] || fail "The build finished without $apk_built"
