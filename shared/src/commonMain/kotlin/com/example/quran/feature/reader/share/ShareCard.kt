@@ -34,12 +34,15 @@ import com.example.quran.core.design.components.loading.rosettePath
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.translationFace
 import com.example.quran.core.design.typography.translationStyle
-import com.example.quran.core.model.BrandName
+import com.example.quran.core.design.marks.tatmain.TatmainWordmark
 
 /** The card is 360 dp wide at a density of 3, so the picture is 1080 pixels wide on every phone, whatever its screen. */
 const val CARD_WIDTH_DP = 360
 const val CARD_MIN_HEIGHT_DP = 450
 const val CARD_DENSITY = 3f
+
+// The website's lettering of the name closes the card, about as wide as the 11 sp name it replaced (owner, 2026-12-18).
+private val SHARE_WORDMARK_WIDTH = 52.dp
 
 /**
  * The card of an ayah (feature P9), drawn as it will be sent: the Arabic as imported, the translation under it when there is one, the place
@@ -108,7 +111,7 @@ fun ShareCard(content: CardContent, look: CardLook, layer: GraphicsLayer, modifi
             Spacer(Modifier.height(10.dp))
             cardCredits(content.arabicSource, content.translation).forEach { QuranText(it, typography.caption.copy(fontSize = 9.sp, textDirection = TextDirection.ContentOrLtr), color = look.secondary, textAlign = TextAlign.Center) }
             Spacer(Modifier.height(10.dp))
-            QuranText(BrandName.LATIN, typography.caption.copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold), color = look.ornament)
+            TatmainWordmark(look.ornament, SHARE_WORDMARK_WIDTH)
         }
     }
 }

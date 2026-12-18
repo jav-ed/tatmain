@@ -96,7 +96,7 @@ def main():
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     sys.path.insert(0, str(RECITERS.parent))
-    import assets_library  # noqa: F401  (puts the tools of Quran_Assets on the import path)
+    import assets_library  # noqa: F401  (puts the tools of Quran_Resources on the import path)
     from assets_manifest import REPO as ASSETS
     from fetch_audio import ayah_counts
 

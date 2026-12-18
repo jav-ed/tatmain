@@ -199,83 +199,90 @@ vec3 skyOver(vec2 p,vec3 ink){
     return c;
 }
 
-// A twig bends as a cantilever. Its leaves roll separately around the midrib.
-// Coordinates here are in units of portrait height, so lighting and width survive a taller crop.
-vec3 sprig(vec3 c,vec2 p,vec2 start,vec2 tip,float seed){
-    vec2 metric=vec2(ratio,1.);
-    vec2 q=(p-start)*metric;
-    vec2 branch=(tip-start)*metric;
-    float px=abs(dyPixel.y);
-    float push=gust(start.x,.1*seed);
-    vec2 bend=vec2(-.0069*push-.0036*cos(3.*seed),.0026*push-.0048*sin(seed))+wind*.0017*vec2(sin(t*2.08+seed),cos(t*1.72+seed));
-    float a=sat(dot(q,branch)/dot(branch,branch));
-    vec2 tangent=branch+2.*a*bend;
-    a=sat(a+dot(q-branch*a-bend*a*a,tangent)/dot(tangent,tangent));
-    float d=length(q-branch*a-bend*a*a);
-    vec3 green=vec3(.117,.139,.111)*(.62+.52*day+.62*low);
-    vec3 tint=vec3(.713,.746,.475)*day+vec3(.94,.695,.305)*low
-             +vec3(.199,.287,.189)*blueHour+vec3(.292,.431,.497)*night;
-    tint*=1.-.28*overcast;
-    c=mix(c,green+.41*tint,1.-smoothstep(.00023,.00058+.48*px,d));
-    for(int j=0;j<7;j++){
-        float i=float(j);
-        float s=.12+.143*i+.025*sin(i*2.35);
-        vec2 joint=s*branch+bend*s*s;
-        vec2 leaf=q-joint;
-        float id=seed*13.+i;
-        float phase=t*(2.32+.51*sin(id))+1.68*id;
-        float gustAngle=wind*.17*sin(phase)+.29*push;
-        float side=mod(i,2.)*2.-1.;
-        float angle=side*(i==6.?.05:.84+.30*sin(id))+gustAngle;
-        vec2 axis=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*normalize(branch+2.*bend*s);
-        float len=.009+.003*(.5+.5*sin(id*3.1));
-        float v=dot(leaf,axis)/len;
-        if(v<0.||v>1.) continue;
-        float u=dot(leaf,vec2(-axis.y,axis.x));
-        float roll=.66+.23*sin(id+.61*push)+.11*wind*sin(phase*1.53);
-        float curve=sin(v*PI);
-        u-=side*.0014*curve;
-        float width=curve*.0037*roll;
-        float shape=1.-smoothstep(max(.0,width-.55*px),width+.55*px,abs(u));
-        float vein=bell(u/.00038)*curve;
-        float sunlit=.16+.16*roll+.24*smoothstep(-.0004,.0004,u)+.21*vein;
-        float lip=smoothstep(.66,1.,abs(u)/max(.0003,width));
-        c=mix(c,green+tint*(sunlit+.39*lip+.13*v),shape);
+// Branch joints are in the painting's native pixel coordinates, before the portrait crop.
+const vec2 artSize=vec2(862.,1825.);
+
+// Each shoot turns around its woody joint. The load builds toward the tip.
+// Blend overlapping foliage instead of adding the displacements at crossings.
+void shoot(inout vec4 acc, vec2 pos, vec2 joint, vec2 endPoint, float width, float phase, float force){
+    vec2 span=endPoint-joint;
+    vec2 q=pos-joint;
+    float along=dot(q,span)/dot(span,span);
+    vec2 d=q-span*clamp(along,0.,1.);
+    float weight=1.-smoothstep(.085,1.,dot(d,d)/(width*width));
+    if(weight<=0.||along<=0.)return;
+    float u=sat(along);
+    float flex=u*(1.55-.55*u);
+    float sway=force+.095*wind*sin(2.41*t+phase-.65*u);
+    // Shoots that point into the breeze lift. Upright ones bend downwind.
+    float turn=sign(span.y)*(.031*sway+.005*wind*sin(3.13*t+phase-.83*u));
+    vec2 tangent=vec2(-q.y,q.x);
+    vec2 travel=turn*tangent+vec2(-1.65,-.25)*sway;
+    float roll=sin(phase+2.67*t+1.4*sway-u);
+    acc+=weight*vec4(flex*travel,flex*roll,1.);
+}
+
+vec3 crown(vec2 pos){
+    vec4 acc=vec4(0.);
+    float force=gust(pos.x/artSize.x,.24)-.31*wind;
+    if(pos.y>900. && pos.x<540.){
+        shoot(acc,pos,vec2(348,1064),vec2(124,1030),61.,1.4,force);
+        shoot(acc,pos,vec2(275,1062),vec2(177,990),51.,3.1,force);
+        shoot(acc,pos,vec2(338,1057),vec2(165,1104),45.,4.7,force);
+        shoot(acc,pos,vec2(345,1056),vec2(242,1130),40.,2.2,force);
+        shoot(acc,pos,vec2(487,1106),vec2(353,1190),50.,.6,force);
     }
-    return c;
+    if(pos.y<1030. && pos.x<700.){
+        shoot(acc,pos,vec2(437,966),vec2(242,929),53.,.4,force);
+        shoot(acc,pos,vec2(409,952),vec2(292,852),55.,2.9,force);
+        shoot(acc,pos,vec2(419,934),vec2(365,812),50.,3.6,force);
+        shoot(acc,pos,vec2(412,961),vec2(414,783),52.,1.7,force);
+        shoot(acc,pos,vec2(434,946),vec2(461,802),40.,2.8,force);
+        shoot(acc,pos,vec2(468,955),vec2(526,785),65.,4.9,force);
+        shoot(acc,pos,vec2(495,951),vec2(592,843),53.,.8,force);
+    }
+    if(pos.x>540. && pos.y<1040.){
+        shoot(acc,pos,vec2(761,822),vec2(615,774),50.,2.1,force);
+        shoot(acc,pos,vec2(779,881),vec2(671,727),52.,3.4,force);
+        shoot(acc,pos,vec2(754,874),vec2(748,702),53.,5.3,force);
+        shoot(acc,pos,vec2(777,857),vec2(819,688),58.,3.9,force);
+        shoot(acc,pos,vec2(785,935),vec2(867,767),62.,1.1,force);
+        shoot(acc,pos,vec2(738,921),vec2(635,858),48.,.35,force);
+    }
+    return acc.xyz/max(1.,acc.w);
 }
 
 vec3 landscape(vec2 p){
     vec3 plate=pigment(p);
     if(p.y<.353)return skyOver(p,plate)+overcast*rainVeil(p);
-    float trunk=smoothstep(.552,.676,p.y)*smoothstep(.413,.71,p.x);
-    float tip=(1.-trunk)*smoothstep(.348,.413,p.y)*(1.-smoothstep(.599,.656,p.y));
-    float flex=.42+.58*noise(vec2(12.,23.)*p);
-    float flutter=sin(28.*p.x+63.*p.y+3.1*t);
-    float s=gust(p.x,.17+flex*.38)-.29*wind;
-    vec2 uv=p+tip*flex*vec2(.019*s+.0028*flutter*wind,-.005*s+.0013*wind*flutter);
-    // Stems bend most at the level of the flowers. Anchor roots and the stone terraces.
-    float grass=smoothstep(.742,.843,p.y)*(1.-smoothstep(.894,.988,p.y));
-    float blade=sin(p.x*63.+p.y*41.+t*2.7);
-    uv+=grass*vec2(.019*s+.003*blade*wind,.003*s);
+    vec2 pos=p*artSize;
+    vec3 leaf=vec3(0.);
+    if(pos.y<1250.)leaf=crown(pos);
+    vec2 uv=p-leaf.xy/artSize;
+
+    // The dry meadow leans with the same gust. Keep its movement off rocks and roots.
+    float grass=smoothstep(.745,.841,p.y)*(1.-smoothstep(.903,.986,p.y));
+    if(grass>0.){
+        float strip=smoothstep(.768,.826,p.y-.093*smoothstep(.34,.67,p.x));
+        float flowers=smoothstep(.79,.875,p.y)*smoothstep(.72,.9,p.x);
+        float sweep=gust(p.x,.44+1.45*(1.-p.y))-.27*wind;
+        float bend=3.7*sweep+.62*wind*sin(27.*p.x+19.*p.y+2.34*t);
+        uv-=grass*max(strip,flowers)*vec2(-bend,.33*bend)/artSize;
+    }
     vec3 ink=pigment(uv);
     float v=luma(ink);
     float alpha=smoothstep(.331,.561,ink.b)*smoothstep(-.046,.043,ink.b-ink.g+.053);
     alpha=max(alpha,smoothstep(.569,.719,ink.b)*smoothstep(.633,.79,v));
     float sky=mix(1.,alpha,smoothstep(.353,.367,p.y))*(1.-smoothstep(.611,.625,p.y));
-    // The limb below the open sky is dark enough to show in silhouette at night.
     sky*=1.-smoothstep(.13,.281,ink.g-ink.b);
     float light=shade(p);
     vec3 c=lightOn(ink,.846+.26*light);
-    float glint=tip*smoothstep(.147,.56,v)*(1.-sky);
-    float face=noise(p*vec2(88.,165.)+vec2(.67*t,flutter*.07));
-    c+=vec3(.236,.252,.173)*glint*face*(.37+wind*.27)*(day+low);
+    // A leaf catches the light as it turns. Keep highlights attached to the painted leaf.
+    float silver=smoothstep(.17,.5,v)*(1.-sky)*(1.-.6*overcast);
+    c+=vec3(.084,.098,.079)*silver*(.32+.56*wind*leaf.z)*(day+low)*smoothstep(.05,.17,ink.g-ink.b)*(1.-smoothstep(.53,.61,p.y));
     float gold=smoothstep(.07,.31,ink.r-ink.b);
     c+=vec3(.128,.078,.026)*gold*(.18+light)*grass*(day+low);
-    if(sky>.001) c=mix(c,skyOver(p,plate),sky);
-    if(p.x<.34&&p.y>.47&&p.y<.63)c=sprig(c,p,vec2(.217,.576),vec2(.189,.568),1.69);
-    if(p.x>.23&&p.x<.6&&p.y>.38&&p.y<.51)c=sprig(c,p,vec2(.431,.48),vec2(.416,.465),3.7);
-    if(p.x>.68&&p.y<.485)c=sprig(c,p,vec2(.814,.446),vec2(.797,.43),.72);
+    if(sky>.001)c=mix(c,skyOver(p,plate),sky);
     return c+overcast*rainVeil(p);
 }
 

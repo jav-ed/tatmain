@@ -56,6 +56,6 @@
 ## What waits for the owner
 
 - **A new dependency family (Ktor).** It is the one thing the verdict adds. The owner said to decide, so it is decided and recorded, and the owner may overrule it. How to go back: [Transfer](transfer_Options.md).
-- **Free and non-commercial for good?** Tanzil's translations are for non-commercial use (Translations (Quran_Assets, `Project_Manag/Docs/Categories/translations.md`), open decision 2). The downloads show that term plainly and name the translator. If the app ever earns money, the question must be answered first.
-- **MP3Quran.net audio:** the site's copying/use permission was found on 2026-10-25. Its catalogue integration and timing checks remain open; the provider page (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/mp3quran_Net.md`) owns the current scope.
+- **Free and non-commercial for good?** Tanzil's translations are for non-commercial use (Translations (Quran_Resources, `Project_Manag/Docs/Internal/Categories/translations.md`), open decision 2). The downloads show that term plainly and name the translator. If the app ever earns money, the question must be answered first.
+- **MP3Quran.net audio:** the site's copying/use permission was found on 2026-10-25. Its catalogue integration and timing checks remain open; the provider page (Quran_Resources, `Project_Manag/Docs/External/Providers/Recitations/mp3quran_Net.md`) owns the current scope.
 - **iOS** (`NSURLSession` engine of Ktor, file placing, backup flag) is checked on the first Mac build ([Open issues](../../../Live_Working/open_Issues.md)).

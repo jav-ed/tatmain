@@ -29,7 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
 LUCIDE = REPO / "Repos/lucide/icons"
-FONTS = REPO.parent / "02_Quran_Assets/Fonts"
+FONTS = REPO.parent / "02_Quran_Resources/Fonts"
 W, H = 412, 892  # dp of the phone the pictures are drawn for, shot at two pixels per dp
 TALL = {"home_grown": 1250, "settings_tall": 1420}
 

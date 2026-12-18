@@ -16,7 +16,7 @@ interface CredentialVault {
 }
 
 /**
- * The test access of a test build (Quran_Hosting: Decisions/object_Access.md): during the testing phase the hosted files are behind the shared preview password, which is typed once on the
+ * The test access of a test build (Quran_Resources: Decisions/object_Access.md): during the testing phase the hosted files are behind the shared preview password, which is typed once on the
  * phone, kept on that device only ([vault]) and sent to our own origin only, by [com.example.quran.core.download.transfer.KtorFileFetcher]. A release build is never given a [TestAccess], so
  * it has neither the row that asks for the password nor any code path that sends one. [origin] is the address of our asset service, read when it is first needed.
  */
@@ -43,7 +43,7 @@ class TestAccess(private val vault: CredentialVault, private val origin: suspend
     suspend fun credential(): OriginCredential? = vault.read()?.let { OriginCredential(origin(), LOGIN, it) }
 
     companion object {
-        /** The login of the preview gate (HTTP Basic), see Quran_Hosting: Project_Manag/Docs/Decisions/object_Access.md. */
+        /** The login of the preview gate (HTTP Basic), see Quran_Resources: Project_Manag/Docs/Decisions/object_Access.md. */
         const val LOGIN = "preview"
     }
 }

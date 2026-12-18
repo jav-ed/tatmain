@@ -25,7 +25,7 @@
 - [Speaker consistency check](speaker_Consistency.md): the local voice-vector comparison (two models, same-reciter and other-reciter controls, a codec control) that tests whether a recording keeps one voice, with the Al-Ma'idah result (three sound switches at ayahs 12, 51 and 65), what it cannot show (a sound is not a speaker) and the commands. Read it before trusting that a downloaded recording is one reciter, or before choosing a surah for a full pass.
 - [Liquid LFM3 comparison](liquid_Lfm3.md): the owner's 2026-10-28 local trials, checked licence, pinned acquisition and complete private output. Full Jinja rendering improves the initial 5/19 unambiguous anchors to 11/19; the native original-weight CPU float32 reference returns 9/19 versus Whisper's saved 18/19. Owns exact resource measurements, offline tokenizer-warning checks and the bounded Arabic-adapter search. No LFM3 timestamps were exposed; the result applies to this clip and configurations.
 
-The source's rights review (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/assabile.md`) and model accuracy are separate gates. Check for published recording-matched timings first. A failed run of one model/configuration does not reject forced alignment or all other Arabic models.
+The source's rights review (Quran_Resources, `Project_Manag/Docs/External/Providers/Recitations/assabile.md`) and model accuracy are separate gates. Check for published recording-matched timings first. A failed run of one model/configuration does not reject forced alignment or all other Arabic models.
 
 ## The intended pipeline
 
@@ -45,7 +45,7 @@ The upstream [WhisperX project](https://github.com/m-bain/whisperX) demonstrates
 
 The older [Whisper model](https://developers.cloudflare.com/workers-ai/models/whisper/) was considered first and had only an offline preflight here. The owner then selected Turbo; its documented nested word array and two successful live calls are recorded in the pilot. Missing timings remain a capability failure, never a reason to invent boundaries or silently switch models.
 
-[Workers AI data usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/) describes no training and standard stateless-inference retention commitments, with exceptions; that does not grant rights to upload someone else's recordings. The Assabile review (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/assabile.md`) remains a separate permission gate; none of its recordings was used by this pilot.
+[Workers AI data usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/) describes no training and standard stateless-inference retention commitments, with exceptions; that does not grant rights to upload someone else's recordings. The Assabile review (Quran_Resources, `Project_Manag/Docs/External/Providers/Recitations/assabile.md`) remains a separate permission gate; none of its recordings was used by this pilot.
 
 ## Pilot and code ownership
 

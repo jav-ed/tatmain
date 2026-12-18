@@ -26,13 +26,13 @@ Sizes come from the evidence (`uv run Code/Development/Assets/Reciters/Catalogue
 | Emad Hafez (`mp3quran.78`) | 112 | 605 MB | 90 (20 ayat) | 100% / 85% | no match, a hair under the margin |
 | Together | 1,130 | 11,668 MB | | | |
 
-"At the times" is the share of the table's boundaries between ayat that lie on a pause of the recording. "Elsewhere" is the same share for the table moved by 3 and 5.5 seconds either way (the controls of the gate). The gate says *ok* from 65% and 30 points over the controls, *weak* from 15 points, otherwise *no match* (`check_timings.py`, Quran_Assets). Today's pipeline accepts *ok* and *weak*: 1,563 recordings are accepted as *weak* already.
+"At the times" is the share of the table's boundaries between ayat that lie on a pause of the recording. "Elsewhere" is the same share for the table moved by 3 and 5.5 seconds either way (the controls of the gate). The gate says *ok* from 65% and 30 points over the controls, *weak* from 15 points, otherwise *no match* (`check_timings.py`, Quran_Resources). Today's pipeline accepts *ok* and *weak*: 1,563 recordings are accepted as *weak* already.
 
 ## What the table looks like
 
 The Timing API of MP3Quran sends one object per ayah with `ayah`, `start_time` and `end_time` in milliseconds, and a page rectangle and link that the player does not use. For these voices the list has N + 1 rows: the first is numbered 0, starts at 0 ms, has no page data and ends exactly where ayah 1 starts, and then come the ayat 1 to N in order. Example, Abdulbasit Abdulsamad, surah 1: 8 rows for 7 ayat, the lead-in runs from 0 to 4.5 seconds. In the ten proof surahs the lead-in lasts 2.6 to 8.4 seconds and is mostly sound (58% to 88% of its 20 ms frames are louder than a quarter of the usual loudness of the recitation). What is recited in it was not listened to.
 
-`check_times` (Quran_Assets, `Code/fetch_mp3quran.py`) refused every table that is not exactly the ayat 1 to N with "lists 8 ayahs, the surah has 7, or they are not 1 to 7 in order", as the first gate of `inspect_audio.py`, so the length gate and the pause gate never ran on these tables. That is the state of the adopted evidence.
+`check_times` (Quran_Resources, `Code/fetch_mp3quran.py`) refused every table that is not exactly the ayat 1 to N with "lists 8 ayahs, the surah has 7, or they are not 1 to 7 in order", as the first gate of `inspect_audio.py`, so the length gate and the pause gate never ran on these tables. That is the state of the adopted evidence.
 
 ## What was established
 
@@ -47,7 +47,7 @@ All downloads were made with the owner's yes, checked against the evidence (size
 
 A first row numbered 0, with `start_time` 0 and an `end_time` above 0 that equals the `start_time` of ayah 1: this row is set aside and the rest is used exactly as published. Every other shape stays refused whole with its numbers (a row 0 that does not meet ayah 1, that is not first, that comes twice, a gap in the numbers, a row after the last ayah). Nothing is shifted, renumbered or stretched. It is written once on each side, and **both sides must accept exactly the same tables**:
 
-- **Pipeline:** `without_lead_in` in Quran_Assets, `Code/Reciters/lead_in_row.py`, used by `check_times`, `check_timings.py`, `inspect_audio.py` and `timing_diagnosis.py`. The hash and the size in the evidence stay those of the published bytes.
+- **Pipeline:** `without_lead_in` in Quran_Resources, `Code/Reciters/lead_in_row.py`, used by `check_times`, `check_timings.py`, `inspect_audio.py` and `timing_diagnosis.py`. The hash and the size in the evidence stay those of the published bytes.
 - **App:** `AyahTimesParser.withoutLeadIn`, tested for the shape and for each refused one. The player needed no change: `AyahTimes.startOf(1)` is 0, so the opening is heard, and before the first start `ayahAt` names ayah 1.
 
 ## What is left
@@ -81,7 +81,7 @@ The size is the check: 1,130 recordings, 11.7 GB from `cdn.mp3quran.net` (8.5 GB
 
 - All ten voices (11.7 GB, each voice gets an honest answer) or the seven that passed the proof (8.5 GB). The recommendation is all ten.
 - What is recited in the lead-in: one listen by the owner would tell. The rule does not depend on it, because the player already counts the opening as part of ayah 1.
-- Whether MP3Quran confirms that row 0 is meant as a lead-in: a question for the letters, which wait (Quran_Assets, `Project_Manag/Docs/Permissions/`).
+- Whether MP3Quran confirms that row 0 is meant as a lead-in: a question for the letters, which wait (Quran_Resources, `Project_Manag/Docs/External/Permissions/`).
 
 ## Repeating the proof
 
@@ -99,7 +99,7 @@ uv run Code/Development/Assets/Reciters/timing_diagnosis.py discard --recording 
 ## Where the pieces are
 
 - Counting the causes and the proof set: `Code/Development/Assets/Reciters/Catalogue/timing_gaps.py`. The verdict per surah: `Code/Development/Assets/Reciters/inspect_audio.py`. Looking at one surah: `Code/Development/Assets/Reciters/timing_diagnosis.py`.
-- The rule (Quran_Assets): `Code/Reciters/lead_in_row.py`. The count and order gate and the pause gate: `Code/fetch_mp3quran.py` (`check_times`) and `Code/check_timings.py` (`assess`, `MIN_BOUNDARIES`).
+- The rule (Quran_Resources): `Code/Reciters/lead_in_row.py`. The count and order gate and the pause gate: `Code/fetch_mp3quran.py` (`check_times`) and `Code/check_timings.py` (`assess`, `MIN_BOUNDARIES`).
 - The pins: `Code/Development/Assets/Reciters/Catalogue/selection.json`, `Catalogue/adopt.py`, `Catalogue/repin.py` and `buildSrc/src/main/kotlin/quran/build/GenerateReciterCatalogue.kt`.
 - The app: `core/audio/timing/AyahTimesParser.kt` and `AyahTimes.kt`, `core/audio/streaming/StreamingAudioLibrary.kt` (a surah without accepted times fetches no table), `core/audio/Reciter.kt` (`startsAtAyah`), `core/download/kinds/SurahRecitationPacks.kt`.
 - Why a surah plays whole, whatever the cause: [Known reciter issues](known_Issues.md#a-surah-that-plays-whole-with-no-ayah-shown).

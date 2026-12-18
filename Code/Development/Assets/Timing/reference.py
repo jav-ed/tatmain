@@ -5,10 +5,10 @@ from pathlib import Path
 import re
 
 REPO = Path(__file__).resolve().parents[4]
-ASSETS = REPO.parent / '02_Quran_Assets'
+ASSETS = REPO.parent / '02_Quran_Resources'
 # The recordings are other providers' files, held in the provider copies folder; the Arabic text we ship is in the assets folder.
 COPIES = REPO.parent / '04_Quran_Provider_Copies'
-# The records of the media are tracked in the Quran_Assets repo (Manifest/).
+# The records of the media are tracked in the Quran_Resources repo (Manifest/).
 MANIFESTS = ASSETS / 'Manifest'
 
 
@@ -32,7 +32,7 @@ def file_sha256(path):
 def recorded(relative):
     path = asset(relative)
     if path.is_symlink() or not any(path.resolve().is_relative_to(root.resolve()) for root in (ASSETS, COPIES)) or not path.is_file():
-        raise ValueError('Pilot source must be a regular recorded asset below 02_Quran_Assets or 04_Quran_Provider_Copies')
+        raise ValueError('Pilot source must be a regular recorded asset below 02_Quran_Resources or 04_Quran_Provider_Copies')
     text = json.loads((MANIFESTS / 'assets_manifest.json').read_text())['files']
     audio = json.loads((MANIFESTS / 'audio_manifest.json').read_text())['sets']
     entry = text.get(relative)
@@ -46,7 +46,7 @@ def recorded(relative):
         raise ValueError('Pilot asset size differs from its manifest: ' + relative)
     if path.stat().st_mode & 0o222:
         raise ValueError('Pilot originals must remain read-only: ' + relative)
-    # Other providers' files carry no hash in the manifests (Quran_Assets: Project_Manag/Docs/Decisions/hash_Policy.md). The identity that an analysis cites
+    # Other providers' files carry no hash in the manifests (Quran_Resources: Project_Manag/Docs/Decisions/hash_Policy.md). The identity that an analysis cites
     # is then the hash of the exact bytes it reads now, so the evidence still names the recording it was made from.
     return path, {'path': relative, 'sha256': entry.get('sha256') or file_sha256(path), 'bytes': entry['bytes']}
 

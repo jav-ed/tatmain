@@ -45,7 +45,7 @@ def text(selection=None):
         lines.append(f"| {source['name']} | `{source['id']}` | {len(accepted)}/114 | {qud_cell} | {len(accepted | from_qud)}/114 | {sum(row['bytes'] for row in rows):,} |")
     lines += ["", "Only accepted timing responses (MP3Quran's own or QUD's) enable ayah follow-along. A zero or partial count does not create guessed timestamps. "
               "Every selected recording has 114 distinct decoded/hashed original audio files; audio stays optional at its permitted provider. "
-              "The original nine voices and the provider terms (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/mp3quran_Net.md`) retain their separately documented source records.", ""]
+              "The original nine voices and the provider terms (Quran_Resources, `Project_Manag/Docs/External/Providers/Recitations/mp3quran_Net.md`) retain their separately documented source records.", ""]
     return "\n".join(lines)
 
 

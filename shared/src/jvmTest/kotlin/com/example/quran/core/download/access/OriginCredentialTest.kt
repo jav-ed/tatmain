@@ -7,7 +7,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 
 /**
- * The password of a test build must reach our own origin and no other address (Quran_Hosting: Decisions/object_Access.md). 9/10: a leak here is a leak of the shared preview password,
+ * The password of a test build must reach our own origin and no other address (Quran_Resources: Decisions/object_Access.md). 9/10: a leak here is a leak of the shared preview password,
  * which no screen would show.
  */
 class OriginCredentialTest {

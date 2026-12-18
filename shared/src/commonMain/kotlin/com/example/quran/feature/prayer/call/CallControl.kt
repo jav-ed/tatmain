@@ -19,7 +19,9 @@ import com.example.quran.core.time.ZonedClock
 class CallControl(val settings: CallSettings, val change: ((CallSettings) -> CallSettings) -> Unit, val scheduler: CallScheduler,
     val downloads: com.example.quran.core.download.install.DownloadCenter? = null, val audio: com.example.quran.core.prayer.adhan.AdhanPlayer? = null,
     val drafts: Drafts = Drafts.Refused, val look: com.example.quran.core.prayer.adhan.look.AdhanLook = com.example.quran.core.prayer.adhan.look.AdhanLook(),
-    val home: com.example.quran.core.home.HomeSettings = com.example.quran.core.home.HomeSettings())
+    val home: com.example.quran.core.home.HomeSettings = com.example.quran.core.home.HomeSettings(),
+    // The way to change the adhan's look from a player (its background), or null where the look is only shown.
+    val changeLook: (((com.example.quran.core.prayer.adhan.look.AdhanLook) -> com.example.quran.core.prayer.adhan.look.AdhanLook) -> Unit)? = null)
 
 /**
  * Keeps the notices that are set on the phone equal to the plan of the reader's choices: the next seven days, made again whenever the place, the method, an adjustment, the calls

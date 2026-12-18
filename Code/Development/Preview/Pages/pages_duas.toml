@@ -2,7 +2,7 @@
 # stress the layout (one ayah, two ayat, the longest ayah, a dua of the Sunnah, a long title, a wide window, a narrow phone). Look at it light and Night, at `--extra "fontScale: 2.0"` and at `--extra "direction: rtl"`:
 #   pages.py pages_duas.toml Scratch/Screenshots/duas after --wait-ready 600
 # Why and what was seen: Project_Manag/Docs/Dua/screens.md. The pages need a duas file; `duas:` is the setup line of the offscreen driver. The topics of the fixture carry the nine REAL topic ids with made-up names
-# (the app draws an emblem for each id and stops on any other); to judge the real names, point `duas:` at the held list instead: --extra "duas: ../02_Quran_Assets/Duas/duas.json" (pictures stay in Scratch).
+# (the app draws an emblem for each id and stops on any other); to judge the real names, point `duas:` at the held list instead: --extra "duas: ../02_Quran_Resources/Duas/duas.json" (pictures stay in Scratch).
 common = ["duas: Code/Development/Preview/Fixtures/made_up_duas.json", "clock: hand"]
 
 [[page]]

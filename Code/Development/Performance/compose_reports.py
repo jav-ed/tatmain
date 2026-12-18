@@ -73,7 +73,7 @@ def compile_with_reports(wait_lock: float) -> None:
     # The helper runs Gradle in the folder it is given as REPO: here the worktree, whose build folders are its own.
     bounded_gradle.REPO = WORKTREE
     # The build looks for the assets and the provider copies beside the repo folder; beside the worktree there are none, so it is told where the real ones are.
-    folders = [f"-Pquran.assets.dir={REPO.parent / '02_Quran_Assets'}", f"-Pquran.providerCopies.dir={REPO.parent / '04_Quran_Provider_Copies'}"]
+    folders = [f"-Pquran.assets.dir={REPO.parent / '02_Quran_Resources'}", f"-Pquran.providerCopies.dir={REPO.parent / '04_Quran_Provider_Copies'}"]
     # The compile must really run: from the build cache or as up to date it writes no reports (seen 2026-11-06: "compileKotlinJvm FROM-CACHE" and an empty folder). `--rerun` belongs to the task before it.
     code = bounded_gradle.run_gradle([":shared:compileKotlinJvm", "--rerun"], ["--no-build-cache", "-I", str(INIT), *folders], lock_wait_seconds=wait_lock)
     if code != 0:

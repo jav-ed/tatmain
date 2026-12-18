@@ -20,7 +20,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
- * A file that another provider serves has no hash in the catalog (Quran_Assets, `Project_Manag/Docs/Decisions/hash_Policy.md`): it can change at
+ * A file that another provider serves has no hash in the catalog (Quran_Resources, `Project_Manag/Docs/Decisions/hash_Policy.md`): it can change at
  * the source without telling us, so it is held by its size only. These tests fix that contract: what is checked, what is not, and that the receipt
  * of such a pack reads back.
  */

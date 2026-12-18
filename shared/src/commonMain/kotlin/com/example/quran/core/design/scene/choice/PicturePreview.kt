@@ -10,10 +10,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.scene.Scene
-import com.example.quran.core.design.scene.SceneLook
 import com.example.quran.core.design.scene.SceneBackdrop
 import com.example.quran.core.design.scene.SkyNow
-import com.example.quran.core.design.scene.sceneLook
 import com.example.quran.core.design.scene.shownSky
 
 /**
@@ -23,16 +21,13 @@ import com.example.quran.core.design.scene.shownSky
 internal const val PHONE_RATIO = 0.46f
 
 /**
- * A scene in small, drawn by the same code as the home with the sky and the moon of this moment, so a choice shows what the home would look like now. It has no words, so nothing keeps clear
- * of them, and it stands still: the small pictures of the choices never move. A change of the hour or of the choice shows at once ([sceneLook]). A [veiled] picture has the veil the home
- * lays under its words; a window onto a part of a picture has no words, and its part may lie where the veil is.
+ * A scene in small, drawn by the same code as the home with the sky and the moon of this moment, so a choice shows what the home would look like now. It has no words and it stands still:
+ * the small pictures of the choices never move, and a painting shows one still frame of its shader. A change of the hour or of the choice shows at once.
  */
 @Composable
-internal fun PicturePreview(scene: Scene, sky: SkyNow, modifier: Modifier = Modifier, corner: Dp = 14.dp, veiled: Boolean = true) {
+internal fun PicturePreview(scene: Scene, sky: SkyNow, modifier: Modifier = Modifier, corner: Dp = 14.dp) {
     Box(modifier.clip(RoundedCornerShape(corner)).background(QuranTheme.colors.background)) {
-        // The sky, the veil and the place of the sun are chosen here exactly as the home chooses them.
-        val shown = shownSky(scene, sky.moment)
-        val look = sceneLook(scene.picture, shown, wordsBottom = 0f, atOnce = true)
-        SceneBackdrop(scene, shown, sky.moon, if (veiled) look else SceneLook(look.ink, look.inkQuiet, look.background, look.barsDark, veil = null), wordsBottom = 0f, animate = false, card = true)
+        // The sky is chosen here exactly as the home chooses it.
+        SceneBackdrop(scene, shownSky(scene, sky.moment), sky.moon, animate = false, card = true)
     }
 }

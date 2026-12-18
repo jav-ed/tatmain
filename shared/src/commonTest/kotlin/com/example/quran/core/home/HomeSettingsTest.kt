@@ -1,7 +1,7 @@
 package com.example.quran.core.home
 
 import com.example.quran.core.design.gestures.FingerDirection
-import com.example.quran.core.scene.FINISHED_LOOKS
+import com.example.quran.core.scene.STARTING_SCENE
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.ScenePicture
@@ -21,7 +21,7 @@ class HomeSettingsTest {
         assertEquals(HomeContent.Quran, defaults.contentOf(FingerDirection.Right))
         assertEquals(HomeContent.Calendar, defaults.contentOf(FingerDirection.Left))
         assertEquals(HomeContent.AllFeatures, defaults.contentOf(FingerDirection.Down))
-        assertEquals(ScenePicture.Stillwater, defaults.picture)
+        assertEquals(ScenePicture.Ebru, defaults.picture, "the marbling needs no download, so a new reader sees it at once")
         assertEquals(SceneMovement.Breeze, defaults.movement)
         assertTrue(defaults.showPrayerLine)
         assertEquals(false, defaults.showArrows, "the arrows are there while the home is learned, not for ever")
@@ -98,29 +98,34 @@ class HomeSettingsTest {
         }
     }
 
-    // Choosing a picture keeps the light and the movement it can show and drops the rest, so the settings never say something the picture cannot draw (the constructor would stop the run).
+    // Choosing a picture keeps the light and brings the picture's own movement, as its finished look did (owner, 2026-12-18), so the settings never say something the picture cannot
+    // draw (the constructor would stop the run).
     @Test
-    fun aNewPictureKeepsWhatItCanShowAndDropsWhatItCannot() {
-        val lake = defaults.withPicture(ScenePicture.Stillwater).copy(light = SceneLight.TurningSky, movement = SceneMovement.Breeze)
-        // The courtyard has a sky but nothing that sways.
-        val courtyard = lake.withPicture(ScenePicture.Courtyard)
-        assertEquals(SceneLight.TurningSky to SceneMovement.None, courtyard.light to courtyard.movement)
-        // A painting has no drawn sky to turn, and its shader draws the breeze itself.
-        val dunes = lake.withPicture(ScenePicture.Dunes)
-        assertEquals(SceneLight.SunAndMoon to SceneMovement.Breeze, dunes.light to dunes.movement)
+    fun aNewPictureKeepsTheLightAndBringsItsOwnMovement() {
+        val olive = defaults.withPicture(ScenePicture.OliveTree).copy(light = SceneLight.Fixed)
+        assertEquals(SceneMovement.Rain, olive.movement)
+        // Ebru has no weather of its own, only its slow breeze.
+        val ebru = olive.withPicture(ScenePicture.Ebru)
+        assertEquals(SceneLight.Fixed to SceneMovement.Breeze, ebru.light to ebru.movement)
+        val dunes = olive.copy(movement = SceneMovement.None).withPicture(ScenePicture.Dunes)
+        assertEquals(SceneLight.Fixed to SceneMovement.Breeze, dunes.light to dunes.movement)
     }
 
     @Test
     fun theHomeDrawsNoMovementForAReaderWhoLetsNothingMoveOrAPhoneThatAsksForLessMotion() {
-        val raining = defaults.copy(movement = SceneMovement.Rain)
+        val raining = defaults.withPicture(ScenePicture.Dunes).copy(movement = SceneMovement.Rain)
         assertEquals(SceneMovement.Rain, raining.sceneShown(systemStill = false).movement)
         assertEquals(SceneMovement.None, raining.sceneShown(systemStill = true).movement)
         assertEquals(SceneMovement.None, raining.copy(moving = false).sceneShown(systemStill = false).movement)
     }
 
+    // The finished looks were folded into the pictures (owner, 2026-12-18): a picture is chosen with the movement its look had, and every picture can draw its own.
     @Test
-    fun theFirstFinishedLookIsTheStartingChoiceAndEveryLookIsOneItsPictureCanDraw() {
-        assertEquals(defaults.scene, FINISHED_LOOKS.first().scene)
-        FINISHED_LOOKS.forEach { defaults.withScene(it.scene) }
+    fun theStartingSceneIsTheDefaultAndEveryPictureIsChosenWithItsOwnMovement() {
+        assertEquals(defaults.scene, STARTING_SCENE)
+        assertEquals(SceneMovement.Rain, defaults.withPicture(ScenePicture.OliveTree).movement)
+        assertEquals(SceneMovement.Breeze, defaults.withPicture(ScenePicture.Makkah).movement)
+        assertEquals(SceneMovement.None, defaults.withPicture(ScenePicture.PlainSky).movement)
+        ScenePicture.entries.forEach { assertEquals(it.ownMovement, defaults.withPicture(it).movement) }
     }
 }

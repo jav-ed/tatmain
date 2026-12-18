@@ -46,11 +46,10 @@ The large illustration reuses the cover, its gilding, the inside ornament, the b
 
 | Surface | Timing |
 | --- | --- |
-| [Regular startup](Navigation/welcome_Page.md#loading) | Motion starts immediately. The app can open at any point in the turn. |
 | [Reading preferences](Navigation/welcome_Page.md#reading-preferences) | The closed book rests below the greeting for one second before opening. All choices remain usable. |
 | Full-page wait for Arabic (Quran) | The same one-second pause follows the Bismillah. The page opens as soon as the verified reading pack is ready. |
 
-The default width is 176 dp. The compact loading layout uses 106 dp to leave room for larger text. Small loading banners and menu labels keep the small mark.
+The default width is 176 dp. The regular startup shows the drop instead (owner, 2026-12-18, [the loading screen](Navigation/loading_Screen.md#one-moment-not-two-owner-2026-12-18)). Small loading banners and menu labels keep the small mark.
 
 ### How the movement is drawn
 

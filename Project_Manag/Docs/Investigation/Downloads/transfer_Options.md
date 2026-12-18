@@ -4,7 +4,7 @@
 
 ## What the transfer layer has to do
 
-Fetch one address into a file, report bytes as they arrive, stop at once when cancelled, say what went wrong in a few kinds (no connection, timeout, server answered with a number, no room), follow redirects over https only, send our identifying User-Agent (the providers are volunteers, see fetch scripts (Quran_Assets, `Project_Manag/Docs/Descr/inventory.md`)), and continue a cut transfer from the byte where it stopped when the server allows it.
+Fetch one address into a file, report bytes as they arrive, stop at once when cancelled, say what went wrong in a few kinds (no connection, timeout, server answered with a number, no room), follow redirects over https only, send our identifying User-Agent (the providers are volunteers, see fetch scripts (Quran_Resources, `Project_Manag/Docs/Descr/inventory.md`)), and continue a cut transfer from the byte where it stopped when the server allows it.
 
 ## The options
 

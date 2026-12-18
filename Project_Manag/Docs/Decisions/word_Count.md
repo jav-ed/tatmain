@@ -6,7 +6,7 @@
 
 - Split the ayah at the space character. Every piece that holds at least one letter (a Unicode letter, which includes the small letters and the stretch character the text uses inside words) is one word.
 - The small stop and prostration signs (U+06D6 to U+06DC and U+06E9) stand alone between two spaces in Tanzil's text. They hold no letter, so they are not words. Checked on 2026-10-09: 4,379 such pieces, and no other kind of letterless piece exists.
-- **The Bismillah is not counted** where it sits in front of the first ayah of a surah (surahs 2 to 8 and 10 to 114), because the usual counts leave it out. It is the first four words of that ayah, which a test proves against the text of 1:1 for all 112 of them (the letters match also in 95 and 97, whose marks differ, see Arabic text (Quran_Assets, `Project_Manag/Docs/Categories/arabic_Text.md`)). In Al-Faatiha it is the first ayah and is counted. Surah 9 has none.
+- **The Bismillah is not counted** where it sits in front of the first ayah of a surah (surahs 2 to 8 and 10 to 114), because the usual counts leave it out. It is the first four words of that ayah, which a test proves against the text of 1:1 for all 112 of them (the letters match also in 95 and 97, whose marks differ, see Arabic text (Quran_Resources, `Project_Manag/Docs/Internal/Categories/arabic_Text.md`)). In Al-Faatiha it is the first ayah and is counted. Surah 9 has none.
 
 ## What it gives and how it was checked
 

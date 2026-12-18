@@ -1,5 +1,6 @@
 package com.example.quran.feature.prayer.adhan.player
 
+import com.example.quran.core.design.scene.web.Dusk
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxScope
@@ -18,74 +19,61 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.scene.SkyNow
+import com.example.quran.core.design.scene.WithAtmosphere
+import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.SystemBarsFor
 import com.example.quran.core.download.install.DownloadCenter
-import com.example.quran.core.download.model.AssetKind
-import com.example.quran.core.download.model.PackState
 import com.example.quran.core.home.HomeSettings
-import com.example.quran.core.prayer.adhan.background.PlayerBackgrounds
+import com.example.quran.core.scene.web.LocalPlaces
+import com.example.quran.core.scene.web.WebPlace
 import com.example.quran.core.prayer.adhan.look.AdhanLook
 import com.example.quran.core.scene.painted.readyPlaces
-import com.example.quran.feature.prayer.adhan.player.scene.FlagLayout
-import com.example.quran.feature.prayer.adhan.player.scene.PaintedLandscape
-import com.example.quran.feature.prayer.adhan.player.scene.canvas.CustomScene
+import com.example.quran.core.design.scene.web.flag.FlagLayout
+import com.example.quran.core.design.scene.web.WebScene
 import kotlinx.coroutines.CancellationException
-
-/** These inks belong to the illustrated night sky, independently of the library's paper theme. */
-internal object Dusk {
-    val sky = Color(0xFF022128)
-    val lake = Color(0xFF00171E)
-    val ink = Color(0xFFFFFAF0)
-    val line = Color(0xFFD4E3E4)
-    val quiet = Color(0xFFC2D8D8)
-    val gold = Color(0xFFFFDA90)
-}
-
-/** Only user-initiated screens request art. The call always reads local state, even on first launch. */
-@Composable
-internal fun RequestPresets(center: DownloadCenter) {
-    val policy = center.policy?.state?.collectAsState()?.value
-    LaunchedEffect(center, policy) { center.backgrounds?.open(center) }
-}
 
 internal data class AdhanScene(val center: DownloadCenter?, val look: AdhanLook, val home: HomeSettings, val sky: SkyNow)
 
-/** One edge-to-edge surface for a call, the editor and a voice. Keep decoding out of the playback clock. */
+/**
+ * One edge-to-edge surface for a call, the editor and a voice: the adhan's background from the list it shares with the home (owner, 2026-12-18), or the home's while the adhan has none of its
+ * own or its own is not on the phone. A website background is drawn here under the adhan's own shades; every other picture through the home's renderer. Keep decoding out of the playback clock.
+ */
 @Composable
 internal fun AdhanStage(
     scene: AdhanScene, quiet: Boolean = false, running: Boolean = true, modifier: Modifier = Modifier,
     flag: FlagLayout = FlagLayout.Full, content: @Composable BoxScope.() -> Unit,
 ) {
     SystemBarsFor(true)
-    val (center, look, home, sky) = scene
-    val art = center?.backgrounds
-    val chosen = art?.selection?.collectAsState()?.value
-    val states = center?.states?.collectAsState()
-    val installed by remember(chosen, center) { derivedStateOf { chosen != null && states?.value?.get(chosen) == PackState.Ready } }
-    val pack = if (installed) center?.packsByKind?.get(AssetKind.Background)?.singleOrNull { it.id == chosen } else null
-    val custom = art == null || chosen == PlayerBackgrounds.CUSTOM
+    val (_, look, home, sky) = scene
+    val choices = look.sceneOf(home, readyPlaces())
+    val place = choices.picture.place
+    val shelf = LocalPlaces.current
     val shadeStrength by animateFloatAsState(if (quiet) 0f else 1f, motionSpec(if (quiet) Motion.TRAVEL_MILLIS else Motion.STANDARD_MILLIS))
     BoxWithConstraints(modifier.fillMaxSize().background(Dusk.sky)) {
         val portrait = maxHeight > maxWidth
         val extended = isLargeText() || maxWidth < Spacing.narrowScreenBelow
-        if (custom) CustomScene(look.sceneOf(home, readyPlaces()), sky.moment, sky.moon, running)
-        if (art != null && pack != null) key(pack.id, portrait) {
+        if (place == null) PaintedStage(choices, sky.moment, sky.moon, running)
+        else key(place, portrait) {
             val image by produceState<ImageBitmap?>(null) {
-                try {
-                    value = art.bitmap(pack, portrait)
+                value = try {
+                    shelf.frame(place, portrait)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (failure: Exception) {
-                    art.reportUnreadable(pack, failure)
+                    // A frame that no longer reads: the shelf reported it to the catalogue, which offers the background again.
+                    null
                 }
             }
-            image?.let { PaintedLandscape(pack.id, it, running && look.animatePresets, flag) }
+            val shown = choices.sceneShown(LocalSystemReducesMotion.current)
+            WithAtmosphere(shown) {
+                image?.let { WebScene(place.pack, it, running && shown.moves, flag) }
+            }
         }
         // A permanent veil protects the words. Only the extra shade beneath controls fades away.
         Spacer(Modifier.fillMaxSize().drawWithCache {
             val ink = Dusk.lake
             // Al-Aqsa needs contrast behind the words without tinting the flag or the stone below.
-            if (chosen?.startsWith("background:aqsa") == true && installed) {
+            if (place?.aqsa == true) {
                 val shade = Brush.radialGradient(listOf(Color(0xb5090f2b), Color.Transparent),
                     center = androidx.compose.ui.geometry.Offset(size.width * (if (portrait) .52f else .60f), size.height * (if (portrait) .48f else .37f)),
                     radius = minOf(size.width * .8f, size.height * (if (portrait) .46f else .70f)))
@@ -98,7 +86,7 @@ internal fun AdhanStage(
                     if (horizon != null) drawRect(horizon)
                 }
             }
-            val bright = custom || chosen !in DARK_SKIES
+            val bright = place == null || place !in DARK_SKIES
             val contrast = if (bright) .68f else .32f
             val skyShade = Brush.verticalGradient(
                 0f to ink.copy(alpha = if (bright) .42f else .26f),
@@ -120,4 +108,4 @@ internal fun AdhanStage(
     }
 }
 
-private val DARK_SKIES = setOf("background:dusk", "background:fjord", "background:java")
+private val DARK_SKIES = setOf(WebPlace.Dusk, WebPlace.Fjord, WebPlace.Java)

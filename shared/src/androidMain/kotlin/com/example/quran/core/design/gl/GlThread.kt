@@ -1,5 +1,8 @@
 package com.example.quran.core.design.gl
 
+import com.example.quran.core.design.scene.AtmosphereFrame
+import com.example.quran.core.scene.Atmosphere
+import com.example.quran.core.scene.FallingKind
 import android.opengl.EGL14
 import android.opengl.EGLConfig
 import android.opengl.EGLContext
@@ -17,7 +20,7 @@ internal interface GlDrawing {
     fun resize(width: Int, height: Int)
 
     /** One frame at [seconds] of the scene's own clock, which runs only while the scene moves. */
-    fun draw(seconds: Float)
+    fun draw(seconds: Float, replacePetals: Boolean = false)
 }
 
 /**
@@ -39,6 +42,15 @@ internal class GlThread<D : GlDrawing>(
     private lateinit var choreographer: Choreographer
 
     // Read and written on the GL thread only.
+    private var weather: AtmosphereFrame? = null
+    private var effectSeconds = 0f
+    private val snow by lazy(LazyThreadSafetyMode.NONE) { ParticlePass.snow() }
+    private val leaves by lazy(LazyThreadSafetyMode.NONE) { ParticlePass.leaves() }
+    private val petals by lazy(LazyThreadSafetyMode.NONE) { ParticlePass.petals() }
+    private val fireflies by lazy(LazyThreadSafetyMode.NONE) { ParticlePass.fireflies() }
+    private val rainPass by lazy(LazyThreadSafetyMode.NONE) { RainPass() }
+    private var width = 0
+    private var height = 0
     private var moving = false
     private var seconds = 0f
     private var last = 0L
@@ -55,13 +67,16 @@ internal class GlThread<D : GlDrawing>(
     }
 
     fun resize(width: Int, height: Int) = handler.post {
+        this.width = width
+        this.height = height
         drawing.resize(width, height)
         schedule()
     }
 
-    fun moving(on: Boolean) = handler.post {
+    fun moving(on: Boolean, atmosphere: AtmosphereFrame?) = handler.post {
+        if (moving != on) last = 0L
         moving = on
-        last = 0L
+        weather = atmosphere
         schedule()
     }
 
@@ -85,9 +100,26 @@ internal class GlThread<D : GlDrawing>(
         val now = nanos / 1_000_000
         val due = last == 0L || now - last >= INTERVAL_MILLIS - 1
         if (!due) return@FrameCallback schedule()
-        if (moving && last != 0L) seconds += min(now - last, 140L) * .001f
+        val frame = weather
+        val delta = if (moving && last != 0L) min(now - last, 140L) * .001f else 0f
+        if (delta > 0f) {
+            if (frame?.animateLandscape != false) seconds += delta
+            if (frame != null) effectSeconds += delta
+        }
         last = now
-        drawing.draw(seconds)
+        val falling = frame != null && Atmosphere.Leaves in frame.layers
+        drawing.draw(seconds, replacePetals = falling)
+        if (frame != null) {
+            // Reduce density when layering to keep the picture legible and the draw budget bounded.
+            val share = 1f / (1f + .38f * (frame.layers.size - 1))
+            if (Atmosphere.Rain in frame.layers) rainPass.draw(effectSeconds, width, height, frame.tuning.rain, share)
+            if (Atmosphere.Snow in frame.layers) snow.draw(delta, width, height, share, frame.tuning.snow)
+            if (falling) when (frame.tuning.falling) {
+                FallingKind.Leaves -> leaves.draw(delta, width, height, share, frame.tuning.leaves)
+                FallingKind.Petals -> petals.draw(delta, width, height, share, frame.tuning.petals)
+            }
+            if (Atmosphere.Fireflies in frame.layers) fireflies.draw(delta, width, height, share, frame.tuning.fireflies)
+        }
         egl.swap()
         if (first) {
             first = false

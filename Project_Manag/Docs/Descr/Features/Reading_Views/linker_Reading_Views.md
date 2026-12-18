@@ -1,6 +1,6 @@
 # Features: Reading and Views
 
-The reader is the heart of the app: the place where the Arabic text and its translations are shown, and where most of the time is spent. It has two ways to show the Quran (ayah by ayah, or page by page like the printed Mushaf), four layouts for Arabic and translation, and a quick way to change the view without leaving the text. Data behind it: Arabic text (Quran_Assets, `Project_Manag/Docs/Categories/arabic_Text.md`), fonts (Quran_Assets, `Project_Manag/Docs/Categories/Fonts/linker_Fonts.md`), Mushaf pages (Quran_Assets, `Project_Manag/Docs/Categories/mushaf_Pages.md`), metadata (Quran_Assets, `Project_Manag/Docs/Categories/metadata.md`).
+The reader is the heart of the app: the place where the Arabic text and its translations are shown, and where most of the time is spent. It has two ways to show the Quran (ayah by ayah, or page by page like the printed Mushaf), four layouts for Arabic and translation, and a quick way to change the view without leaving the text. Data behind it: Arabic text (Quran_Resources, `Project_Manag/Docs/Internal/Categories/arabic_Text.md`), fonts (Quran_Resources, `Project_Manag/Docs/Internal/Categories/Fonts/linker_Fonts.md`), Mushaf pages (Quran_Resources, `Project_Manag/Docs/Internal/Categories/mushaf_Pages.md`), metadata (Quran_Resources, `Project_Manag/Docs/Internal/Categories/metadata.md`).
 
 ## Features by topic
 

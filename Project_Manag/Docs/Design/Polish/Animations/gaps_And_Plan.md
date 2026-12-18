@@ -10,20 +10,15 @@ Value is what the reader feels (low, medium, high). Cost is the work, with the t
 
 | # | Gap | What it gives the reader | Value | Cost | Risk | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 10 | The surah number travelling into its header | The star badge of a row grows into the star of the reader's header | high (the one "wow" of navigation) | high | `SharedTransitionLayout` is still experimental, iOS cannot be run here | Later, with the first Mac build. |
 | 12 | The muezzin of the adhan | A head and a nose that turn to the right and to the left, no eyes, no eyebrows, no mouth | high | high | the drawing must be dignified | Its own task in the [feature queue](../../../../Live_Working/feature_Queue.md) with the prayer times, built after them. |
 
 The current tool choices are owned by [UI helpers](../../../Decisions/ui_Helpers.md); the dated evidence is in the [animation investigation](../../../Investigation/Ui_Assets/Animation/linker_Animation.md). Choose the tool for the selected moment through that decision, rather than treating this older plan as a library prohibition.
 
 Springs, brief overshoot and staggered arrivals can be compared with the current motion when a screen is selected for polish. Keep controls immediately usable, protect concentration during reading, and judge pace and personality from the moving result. The current loading treatment stays the reference until a replacement is designed and verified. Movement of the Quran text itself remains outside the design boundary.
 
-## Where motion could help
+## What stays quiet
 
-These are candidates to compare, in order of everyday usefulness.
-
-1. **Reordering translations.** Compare an instant swap with the two names moving into place. Keep their controls steady and keyboard focus on the same edition. Test two long names at large text sizes before adopting it.
-2. **Choosing a font in Aa.** Compare the existing immediate change with the directional cue in the language picker. Only the list would move. Keep the sample legible and the selected tab steady.
-3. **Opening a surah.** For the travelling badge above, try the transition only when both the selected row and the destination header are visible. A return to a saved place should keep its position without a flourish.
+The [current inventory](current_Animations.md) covers reading order, font choices and the surah number. The same gold ring belongs in the list and the reader header. The star stays with the ayat. Only tapping a visible number’s row in All surahs starts the movement. A playing row has audio bars instead. Juz and page jumps, searches, deep links, resumed reading and a header reached by scrolling keep the ordinary behavior. Back cancels the effect.
 
 The existing play ring already signals waiting and playback. Search results need to respond immediately. Keep those quiet unless a specific missed cue appears.
 

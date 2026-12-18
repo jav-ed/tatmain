@@ -44,7 +44,7 @@ shared/src/commonMain/kotlin/com/example/quran/
   navigation/Routes.kt      DuaPage, DuaCategoryPage(id), DuaDetailPage(id); StartRoute.kt: duas, duas:<category>, duas:<category>:<dua>
   PlatformServices.kt       duasFile: the text of the build's duas file, null for a build with none
 Code/Development/Preview/Fixtures/made_up_duas.json   the made-up rows for pictures (the offscreen line `duas: path`)
-Quran_Assets, Code/Duas/
+Quran_Resources, Code/Duas/
     fetch_quran_com.py      reads the list on quran.com/duas (entries and the passages each points to) into the held assets folder: Duas/quran_com_duas.json, read-only, recorded in the manifest
     import_duas.py          turns it into the duas file (Duas/duas.json, format version 2) with the same checks as the app makes at load
 Code/Development/Duas/dua_facts.py   counts the held file for the design (passages, ayat, topics, titles; `uv run`), the numbers of Redesign/ratings.md
@@ -62,7 +62,7 @@ One block at a time, each shown and tested before the next. "Needs" is what must
 | Z-D1 | **The model.** `Dua`, `DuaCategory`, `DuaSource`, `DuaCatalog`, the parser and the checks that stop a broken file (unknown category, a passage that leaves its surah, a Sunnah dua without a source, a duplicate id). Tests with made-up rows that are plainly not duas. | nothing | **built 2026-10-30** (`core/dua`, five files; `DuaCatalogTest`, 7 tests) |
 | Z-D2 | **The screens:** categories, the list of a category, one dua. Pictures first, at real size, light and dark, narrow, large text, RTL. | Z-D1, the pictures | **built 2026-10-30** with made-up rows, see [screens](screens.md) |
 | Z-D3 | **The way in:** the line on the page of all features, the three routes, `DuaEntries`, the release gate. | Z-D2 | **built 2026-10-30** with Z-D2: routes, entries and the line "Duas" on the page of all features, shown only when the build holds a duas file |
-| Z-D4 | **Clear the English and the transliteration** of the Morning and Evening database (hisnmuslim.com and sunnah.com wording behind an MIT repository). Letter, then a choice of the owner. | owner | open, asked on 2026-11-28 through IslamHouse ([letters](../../Live_Working/Emails/letters.md)) |
+| Z-D4 | **Check the exact edition and visible credits.** IslamHouse approved its Arabic and English editions for Tatmain. Keep the Morning and Evening database and its transliteration separate. | Translator confirmation and source review | Conditional grant 2026-12-13. See [sources](sources.md). |
 | Z-D5 | **The list of Quranic duas:** `fetch_quran_com.py` reads the list, `import_duas.py` writes the file, the owner looks over the categories. **For the public: our own list** (owner, 2026-11-28), which replaces it and waits for no reply. | the owner's check of our list (public only) | **local part built 2026-10-30** (our own test builds carry the Quran.com list); our own list is deferred ([open issues](../../Live_Working/open_Issues.md)) |
 | Z-D6 | **The duas of the Sunnah:** one source chosen, wording checked word for word against it, grading, count. | owner, Z-D4 | later (D5); a small first step of our own, the short duas, is being built block by block in [Short duas](Short_Duas/linker_Short_Duas.md) |
 | Z-D7 | **Open in the Quran, save, share** (D2, D6) and the small mark in the reader (D3). | Z-D3 | open in the reader is built (D2); share and save are planned as Z-D12 and Z-D14 of [the redesign](Redesign/blocks_And_Decisions.md#building-blocks); the mark in the reader is later |
@@ -70,10 +70,10 @@ One block at a time, each shown and tested before the next. "Needs" is what must
 
 ## Letters
 
-Both were sent on 2026-11-28. Their status is in [letters](../../Live_Working/Emails/letters.md), what they allow in the register (Quran_Assets, `Project_Manag/Docs/Permissions/register.md`):
+Both were sent on 2026-11-28. Their status is in [letters](../../Live_Working/Emails/letters.md), what they allow in the register (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`):
 
 - Quran Foundation, the list of duas from the Quran: asked 2026-11-28, and not asked again (owner, 2026-12-03: we do not ask Quran.com). Our own list is the public way.
-- IslamHouse, Hisn al-Muslim in Arabic and in its English translation (Z-D4 and Z-D6): these wait for the answer.
+- IslamHouse approved the Arabic and the IslamHouse English edition of Hisn al-Muslim on 2026-12-13. For Z-D4 and Z-D6 follow Quran_Resources, `Project_Manag/Docs/External/Permissions/Granted/islam_House.md`.
 
 ## State
 

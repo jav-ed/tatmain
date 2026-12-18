@@ -42,7 +42,7 @@ A surah that does not end alike is not used with QUD's times.
 
 ## Islamic Network against MP3Quran
 
-Whether a voice that both have is one recording, on the sound: every ayah file of the Islamic Network is looked for inside MP3Quran's surah file (`Code/Development/Assets/Reciters/ayah_files_vs_surah.py`, downloads into Scratch; its decoding and matching are the shared sound helpers in Quran_Assets, `Code/Sound/`). The same recording finds each ayah with a match near 1, in order. Checked 2026-12-02 on surahs 1, 103 and 112:
+Whether a voice that both have is one recording, on the sound: every ayah file of the Islamic Network is looked for inside MP3Quran's surah file (`Code/Development/Assets/Reciters/ayah_files_vs_surah.py`, downloads into Scratch; its decoding and matching are the shared sound helpers in Quran_Resources, `Code/Sound/`). The same recording finds each ayah with a match near 1, in order. Checked 2026-12-02 on surahs 1, 103 and 112:
 
 | Voice | Islamic Network | MP3Quran | Match | Verdict |
 | --- | --- | --- | ---: | --- |

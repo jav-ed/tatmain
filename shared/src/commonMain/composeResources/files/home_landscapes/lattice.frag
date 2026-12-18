@@ -219,35 +219,50 @@ float trellis(vec2 q,float penumbra){
     return smoothstep(.003,.023+blur,dist);
 }
 vec3 landscape(vec2 p){
-    float stem=smoothstep(.64,.766,p.x)*smoothstep(.397,.441,p.y)*(1.-smoothstep(.462,.601,p.y));
-    vec3 ink=pigment(p+stem*vec2(.006,.002)*(gust(p.x,.07)-.31*wind));
+    // Two stems share the opening of the vase. Their tips have different lengths and lags.
+    vec2 d=(p-vec2(.801,.604))*vec2(ratio,1.);
+    float left=1.-smoothstep(-.012,.013,d.x);
+    float u=sat(-d.y/mix(.169,.092,left));
+    float load=gust(p.x,.18+.34*left)-.30*wind;
+    float angle=(.021*load+.0026*wind*sin(2.64*t+left*3.-.72*u))*u;
+    vec2 from=angle*vec2(-d.y,d.x)/vec2(ratio,1.);
+    float stem=smoothstep(.587,.668,p.x)*smoothstep(.39,.429,p.y);
+    vec3 ink=pigment(p+from*stem);
     float pot=smoothstep(.578,.712,p.x)*smoothstep(.401,.549,p.y);
     float wall=(1.-smoothstep(.74,.752,p.y))*(1.-pot);
     vec3 c=lightOn(ink,.69+.13*day);
     // The projected panel crosses the wall and shortens at noon.
-    float angle=mix(-.27,.28,arc);
-    vec2 center=vec2(.183+.302*arc,.555+.042*cos(arc*PI*2.));
+    // The daylight projection fades into a softer, centered night projection.
+    // Avoid moving the entire pattern from right to left at the midnight wrap.
+    float path=.5+(arc-.5)*smoothstep(-.16,.045,altitude);
+    float slant=mix(-.27,.28,path);
+    vec2 center=vec2(.183+.302*path,.555+.042*cos(path*PI*2.));
     vec2 v=(p-center)*vec2(ratio,1.);
-    vec2 q=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*v;
-    q.x+=q.y*(.29-.54*arc);
-    vec2 u=q/vec2(.146,.169-.027*day);
-    float arch=length(vec2(u.x,min(0.,u.y+.1)));
-    float aperture=(1.-smoothstep(.887,1.143,arch))*(1.-smoothstep(.7,1.1,u.y));
+    vec2 q=mat2(cos(slant),sin(slant),-sin(slant),cos(slant))*v;
+    q.x+=q.y*(.29-.54*path);
+    vec2 archPos=q/vec2(.146,.169-.027*day);
+    float arch=length(vec2(archPos.x,min(0.,archPos.y+.1)));
+    float aperture=(1.-smoothstep(.887,1.143,arch))*(1.-smoothstep(.7,1.1,archPos.y));
     float breeze=gust(.76,.43);
-    float foliage=cloud(vec2(21.*q.x+breeze*.36,q.y*27.+.23*sin(.86*t)));
-    float cover=smoothstep(.11,.907,u.x+.71*u.y)*smoothstep(.301,.694,foliage);
-    float sunlit=1.-.67*overcast;
+    // Leaves outside the opening cast soft moving shadows at different depths.
+    float foliage=cloud(vec2(19.*q.x+breeze*.73,q.y*24.+.44*sin(.73*t)));
+    float lower=cloud(vec2(13.*q.x-.37*sin(.82*t),q.y*32.+.25*t));
+    float cover=smoothstep(-.19,.942,archPos.x+.71*archPos.y)*smoothstep(.301,.694,foliage);
+    cover+=.47*smoothstep(.47,.95,-archPos.x-.42*archPos.y)*smoothstep(.34,.667,lower);
+    float sunlit=(1.-.67*overcast)*(1.-.81*blueHour-.26*night)*(.917+.083*cloud(vec2(.22*t,2.4)));
     float beam=aperture*wall*sunlit*(1.-.86*cover);
-    float edgeLight=bell((arch-.86)/.024)*(1.-smoothstep(.56,.959,u.y));
+    float edgeLight=bell((arch-.86)/.024)*(1.-smoothstep(.56,.959,archPos.y));
     float design=trellis(q*vec2(12.4,11.8),.043+.072*overcast);
     vec3 tone=day*vec3(1.,.828,.473)+low*vec3(1.,.602,.219)+blueHour*vec3(.451,.346,.478)+night*vec3(.258,.439,.66);
     float rough=.82+.246*luma(ink)+.039*noise(571.*p);
-    c+=tone*rough*(beam*(.095+.59*design)+.124*bell(length(u)*.91));
+    c+=tone*rough*(beam*(.095+.59*design)+.124*bell(length(archPos)*.91));
     c+=tone*wall*edgeLight*.22*sunlit;
     c+=tone*pot*pool(p,vec2(.856,.673),vec2(.064,.041))*(.098+.118*day);
-    c+=tone*.108*bell((p.y-.755)/.012)*bell(u.x)*sunlit;
+    c+=tone*.108*bell((p.y-.755)/.012)*bell(archPos.x)*sunlit;
     // Sparse dust only where the beam can catch it.
     c+=tone*beam*stars(p+vec2(.003*t,-.004*t),32.)*.78;
+    float glaze=pool(p,vec2(.859,.665),vec2(.022,.023));
+    c+=tone*glaze*(.075+.164*foliage);
     return c;
 }
 

@@ -6,7 +6,7 @@
 
 - Audio: the MP3Quran copy of Al-Kurdi already held as `Audio/MP3Quran/raad-kurdi-r1/036.mp3` (729.5 s, 83 ayahs). Arabic: the one imported Tanzil text. The provider's published times for the same file (`raad-kurdi-r1-timings/036.json`) are only a locating reference, never the truth.
 - Al-Ma'idah was a poor first surah: the [speaker check](speaker_Consistency.md) found three sound switches in its file. The same check's single-surah control finds Ya-Sin one steady sound (split cosine 0.98 with WeSpeaker, 0.95 with ERes2Net, against 0.93 and 0.52 for Al-Ma'idah). That is consistency of sound, not proof of one speaker, and the whole Ya-Sin file was not run through it yet.
-- The Quran Central (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/quran_Central.md`) copy was not used: it states no terms and mixes recordings.
+- The Quran Central (Quran_Resources, `Project_Manag/Docs/External/Providers/Recitations/quran_Central.md`) copy was not used: it states no terms and mixes recordings.
 
 ## What was run
 

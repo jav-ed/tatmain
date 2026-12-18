@@ -10,8 +10,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.selection.ChoiceChip
-import com.example.quran.core.design.components.controls.selection.ChoiceChips
+import com.example.quran.core.design.scene.choice.PreviewTime
+import com.example.quran.core.design.scene.choice.PreviewTimes
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
@@ -38,12 +38,12 @@ import com.example.quran.feature.prayer.call.voices.SoundSheets
 @Composable
 internal fun AdhanTabBody(
     tab: AdhanTab, control: AdhanLookControl, call: CallControl?, sheets: SoundSheets,
-    tried: Prayer, voice: AdhanVoice?, custom: Boolean, animatedArt: Boolean, hasWords: Boolean,
+    tried: Prayer, voice: AdhanVoice?, hasWords: Boolean,
 ) {
     when (tab) {
         AdhanTab.Display -> {
             if (hasWords) WordsBody(control)
-            EffectsBody(control, custom, animatedArt)
+            EffectsBody(control)
         }
         AdhanTab.Sound -> SoundBody(call, sheets, tried, voice)
     }
@@ -55,15 +55,12 @@ fun SheetLine(text: String) {
     QuranText(text, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary, modifier = Modifier.padding(horizontal = Spacing.l))
 }
 
-// Every effect on its own switch, so they are chosen apart and combined (owner, 2026-12-03); each says what it does, because a still cannot show light that moves. An effect of one picture
-// (the drawn places') is offered only while the adhan stands on such a picture, so no switch does nothing.
+// Every effect on its own switch, so they are chosen apart and combined (owner, 2026-12-03); each says what it does, because a still cannot show light that moves. Whether the
+// background moves is its Motion tab, as on the home (the "Animate landscape" switch of the old presets went with them, 2026-12-18).
 @Composable
-private fun EffectsBody(control: AdhanLookControl, custom: Boolean, animatedArt: Boolean) {
+private fun EffectsBody(control: AdhanLookControl) {
     Column(Modifier.padding(horizontal = Spacing.l)) {
-        if (animatedArt) SwitchRow("Animate landscape", control.look.animatePresets, { on ->
-            control.change { it.copy(animatePresets = on) }
-        })
-        AdhanEffect.entries.filter { it.offeredOn(control.look.picture?.picture.takeIf { custom }) }.forEach { effect ->
+        AdhanEffect.entries.forEach { effect ->
             SwitchRow(effect.label, effect in control.look.effects, { on -> control.change { it.withEffect(effect, on) } }, description = effect.line)
         }
     }
@@ -105,10 +102,9 @@ private fun SoundBody(call: CallControl?, sheets: SoundSheets, tried: Prayer, vo
 /** The five prayers to try the screen in, under the light: each in the sky of its own time today ([tried] is the one shown). Trying changes nothing that is kept. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PrayerTry(tried: Prayer, hasTimes: Boolean, onTry: (Prayer) -> Unit) {
-    if (!hasTimes) return SheetLine(AdhanLookWords.NO_TIMES_LINE)
-    ChoiceChips(Modifier.padding(horizontal = Spacing.l)) {
-        CallSettings.CALLED.forEach { prayer -> ChoiceChip(PrayerNames.title(prayer), selected = prayer == tried, onClick = { onTry(prayer) }) }
+fun PrayerTry(tried: Prayer, onTry: (Prayer) -> Unit) {
+    PreviewTimes {
+        CallSettings.CALLED.forEach { prayer -> PreviewTime(PrayerNames.title(prayer), prayer == tried) { onTry(prayer) } }
     }
 }
 

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written from AppTheme by SplashThemesTest (shared jvmTest), do not edit by hand. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Splash_Follow_Ink_InkNight" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_InkNight</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_InkNight</item>
+        <item name="splashDrop">@color/splash_ink_InkNight</item>
+    </style>
+    <style name="Splash_Follow_Ink_Dark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Dark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Dark</item>
+        <item name="splashDrop">@color/splash_ink_Dark</item>
+    </style>
+    <style name="Splash_Follow_Ink_Night" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Night</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Night</item>
+        <item name="splashDrop">@color/splash_ink_Night</item>
+    </style>
+    <style name="Splash_Follow_Ink_Black" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Black</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Black</item>
+        <item name="splashDrop">@color/splash_ink_Black</item>
+    </style>
+    <style name="Splash_Follow_Ink_ContrastDark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_ContrastDark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_ContrastDark</item>
+        <item name="splashDrop">@color/splash_ink_ContrastDark</item>
+    </style>
+    <style name="Splash_Follow_Light_InkNight" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_InkNight</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_InkNight</item>
+        <item name="splashDrop">@color/splash_ink_InkNight</item>
+    </style>
+    <style name="Splash_Follow_Light_Dark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Dark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Dark</item>
+        <item name="splashDrop">@color/splash_ink_Dark</item>
+    </style>
+    <style name="Splash_Follow_Light_Night" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Night</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Night</item>
+        <item name="splashDrop">@color/splash_ink_Night</item>
+    </style>
+    <style name="Splash_Follow_Light_Black" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Black</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Black</item>
+        <item name="splashDrop">@color/splash_ink_Black</item>
+    </style>
+    <style name="Splash_Follow_Light_ContrastDark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_ContrastDark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_ContrastDark</item>
+        <item name="splashDrop">@color/splash_ink_ContrastDark</item>
+    </style>
+    <style name="Splash_Follow_Sepia_InkNight" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_InkNight</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_InkNight</item>
+        <item name="splashDrop">@color/splash_ink_InkNight</item>
+    </style>
+    <style name="Splash_Follow_Sepia_Dark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Dark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Dark</item>
+        <item name="splashDrop">@color/splash_ink_Dark</item>
+    </style>
+    <style name="Splash_Follow_Sepia_Night" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Night</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Night</item>
+        <item name="splashDrop">@color/splash_ink_Night</item>
+    </style>
+    <style name="Splash_Follow_Sepia_Black" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Black</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Black</item>
+        <item name="splashDrop">@color/splash_ink_Black</item>
+    </style>
+    <style name="Splash_Follow_Sepia_ContrastDark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_ContrastDark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_ContrastDark</item>
+        <item name="splashDrop">@color/splash_ink_ContrastDark</item>
+    </style>
+    <style name="Splash_Follow_Olive_InkNight" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_InkNight</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_InkNight</item>
+        <item name="splashDrop">@color/splash_ink_InkNight</item>
+    </style>
+    <style name="Splash_Follow_Olive_Dark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Dark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Dark</item>
+        <item name="splashDrop">@color/splash_ink_Dark</item>
+    </style>
+    <style name="Splash_Follow_Olive_Night" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Night</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Night</item>
+        <item name="splashDrop">@color/splash_ink_Night</item>
+    </style>
+    <style name="Splash_Follow_Olive_Black" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Black</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Black</item>
+        <item name="splashDrop">@color/splash_ink_Black</item>
+    </style>
+    <style name="Splash_Follow_Olive_ContrastDark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_ContrastDark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_ContrastDark</item>
+        <item name="splashDrop">@color/splash_ink_ContrastDark</item>
+    </style>
+    <style name="Splash_Follow_Sand_InkNight" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_InkNight</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_InkNight</item>
+        <item name="splashDrop">@color/splash_ink_InkNight</item>
+    </style>
+    <style name="Splash_Follow_Sand_Dark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Dark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Dark</item>
+        <item name="splashDrop">@color/splash_ink_Dark</item>
+    </style>
+    <style name="Splash_Follow_Sand_Night" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Night</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Night</item>
+        <item name="splashDrop">@color/splash_ink_Night</item>
+    </style>
+    <style name="Splash_Follow_Sand_Black" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Black</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Black</item>
+        <item name="splashDrop">@color/splash_ink_Black</item>
+    </style>
+    <style name="Splash_Follow_Sand_ContrastDark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_ContrastDark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_ContrastDark</item>
+        <item name="splashDrop">@color/splash_ink_ContrastDark</item>
+    </style>
+    <style name="Splash_Follow_Contrast_InkNight" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_InkNight</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_InkNight</item>
+        <item name="splashDrop">@color/splash_ink_InkNight</item>
+    </style>
+    <style name="Splash_Follow_Contrast_Dark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Dark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Dark</item>
+        <item name="splashDrop">@color/splash_ink_Dark</item>
+    </style>
+    <style name="Splash_Follow_Contrast_Night" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Night</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Night</item>
+        <item name="splashDrop">@color/splash_ink_Night</item>
+    </style>
+    <style name="Splash_Follow_Contrast_Black" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_Black</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_Black</item>
+        <item name="splashDrop">@color/splash_ink_Black</item>
+    </style>
+    <style name="Splash_Follow_Contrast_ContrastDark" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_ContrastDark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_ContrastDark</item>
+        <item name="splashDrop">@color/splash_ink_ContrastDark</item>
+    </style>
+    <style name="Splash_Default" parent="Theme.Tatmain.Window">
+        <item name="android:windowBackground">@color/splash_paper_InkNight</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/splash_paper_InkNight</item>
+        <item name="splashDrop">@color/splash_ink_InkNight</item>
+    </style>
+</resources>

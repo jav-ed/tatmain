@@ -50,7 +50,7 @@ class DownloadCenter(
     builtIn: Set<String> = emptySet(),
     val policy: DownloadPolicy? = null,
     catalogueComplete: Boolean = true,
-    val backgrounds: com.example.quran.core.prayer.adhan.background.PlayerBackgrounds? = null,
+    val backgrounds: com.example.quran.core.scene.web.WebBackgrounds? = null,
     val timingSource: com.example.quran.core.prayer.adhan.words.TimingSource? = null,
 ) {
     internal val timings = timingSource as? com.example.quran.core.prayer.adhan.words.TimingUpdates

@@ -12,8 +12,8 @@
 | Arabic text, search text | 2.2 MB | **reading pack** | Tanzil, downloaded from tanzil.net. |
 | Default Arabic font | 0.2 MB | **reading pack** | See the font row below. |
 | One default translation | about 1 MB | **reading pack** | The reader sees the meaning from the first moment. The other three that ship today become ordinary translation downloads, which exist already. |
-| Indo-Pak text and font | 1.6 MB | **its own pack** (FR8), installed when the reader chooses that script | Not everyone reads it. The link it comes from is held by Quran_Assets. |
-| Arabic fonts (Amiri Quran; the King Fahd Uthmanic Hafs and Hafs Nastaleeq) | 0.7 MB | **hosted by us, hashed** | Amiri is OFL; the King Fahd licence lets us copy and distribute the font unchanged. What we host gets a hash (Quran_Assets, `Project_Manag/Docs/Decisions/hash_Policy.md`). |
+| Indo-Pak text and font | 1.6 MB | **its own pack** (FR8), installed when the reader chooses that script | Not everyone reads it. The link it comes from is held by Quran_Resources. |
+| Arabic fonts (Amiri Quran; the King Fahd Uthmanic Hafs and Hafs Nastaleeq) | 0.7 MB | **hosted by us, hashed** | Amiri is OFL; the King Fahd licence lets us copy and distribute the font unchanged. What we host gets a hash (Quran_Resources, `Project_Manag/Docs/Decisions/hash_Policy.md`). |
 
 The reading pack is about 4 to 5 MB on the phone. It is plain text on disk: the transfer may be compressed, but nothing is compressed at rest, so there is no decode step and nothing to go wrong between the checks and the inclusion. Today it holds the Arabic text and the search text; the default translation, the Arabic fonts and the Indo-Pak text still ship until FR7, FR5 and FR8 ([overview](linker_First_Run.md)).
 

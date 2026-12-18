@@ -14,7 +14,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.RingButton
 import com.example.quran.core.design.components.controls.RingMark
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
@@ -27,8 +26,6 @@ import com.example.quran.core.settings.MAX_SHOWN_TRANSLATIONS
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.shownTranslationIds
 import com.example.quran.core.settings.withTranslationAdded
-import com.example.quran.core.settings.withTranslationMovedUp
-import com.example.quran.core.settings.withTranslationRemoved
 
 /**
  * Several translations under the Arabic (feature R7): the ones shown in the order they are shown, each with a ring that moves it up and one that takes it away, and the translations that can
@@ -45,15 +42,7 @@ fun MoreTranslations(settings: ReadingSettings, translations: List<TranslationCh
         if (shown.size > 1) {
             Column {
                 QuranText("Shown under the Arabic, in this order", typography.caption, color = colors.textSecondary)
-                shown.forEachIndexed { index, id ->
-                    val label = translations.first { it.id == id }.label
-                    if (index > 0) HairlineDivider()
-                    Row(Modifier.fillMaxWidth().heightIn(min = Spacing.controlHeight), verticalAlignment = Alignment.CenterVertically) {
-                        QuranText("${index + 1}. $label", typography.body, modifier = Modifier.weight(1f))
-                        if (index > 0) RingButton(LucideIcons.ChevronUp, "Move $label up", { onChange { it.withTranslationMovedUp(id) } })
-                        RingButton(LucideIcons.X, "Remove $label", { onChange { it.withTranslationRemoved(id) } }, atEnd = true)
-                    }
-                }
+                ReadingOrder(shown, translations, onChange)
             }
         }
         val addable = translations.filter { it.id !in shown && !it.id.isTransliteration() }

@@ -9,4 +9,4 @@ layout (androidApp/, desktopApp/, shared/). They have been changed since.
 
 The Quran text, its translations, the fonts, the recitations and the other content the app
 shows are not part of this repository and not under its licence. Each keeps its own source
-and terms, named in the app's credits and in the Quran_Assets repository.
+and terms, named in the app's credits and in the Quran_Resources repository.

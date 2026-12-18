@@ -16,7 +16,7 @@ from reference import asset, REPO, verified, words
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--recording', required=True, help='manifest path relative to 02_Quran_Assets')
+    parser.add_argument('--recording', required=True, help='manifest path relative to 02_Quran_Resources')
     parser.add_argument('--timings', required=True, help='manifest path of recording-matched ayah timings')
     parser.add_argument('--reference', required=True, help='manifest path of the unchanged imported pipe-delimited Arabic')
     parser.add_argument('--surah', required=True, type=int)

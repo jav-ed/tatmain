@@ -22,7 +22,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-import assets_library  # noqa: F401,E402  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401,E402  (puts the tools of Quran_Resources on the import path)
 from Sound.decode import cut_mp3  # noqa: E402
 from qud_zip import canonical, missing, open_zip  # noqa: E402
 AUDIO = REPO / "Scratch/Audit/Qud/Audio"

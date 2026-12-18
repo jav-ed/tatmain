@@ -16,7 +16,7 @@ The historical runtime proof above is x86-64. For the [ARM64/release candidate](
 
 ## Compressed protocol 2
 
-Verified on the installed API 34 host on 2026-10-27; observed numbers and reproduction live in the compressed HTTPS proof (Quran_Hosting, `Project_Manag/Docs/Investigation/Compression/compressed_Pack_Proof.md`). Protocol 1 remains explicitly supported for historical raw reproduction. Protocol 2, module version 1, keeps the same decoded-file allowlist and corpus identity. Each signed file entry adds a `download` descriptor containing its fixed transport filename, `encoding`, exact byte length and SHA-256. The current host accepts only XZ for protocol 2; other measured codecs are not silently accepted or substituted.
+Verified on the installed API 34 host on 2026-10-27; observed numbers and reproduction live in the compressed HTTPS proof (Quran_Resources, `Project_Manag/Docs/Investigation/Compression/compressed_Pack_Proof.md`). Protocol 1 remains explicitly supported for historical raw reproduction. Protocol 2, module version 1, keeps the same decoded-file allowlist and corpus identity. Each signed file entry adds a `download` descriptor containing its fixed transport filename, `encoding`, exact byte length and SHA-256. The current host accepts only XZ for protocol 2; other measured codecs are not silently accepted or substituted.
 
 The consumer authenticates metadata before following descriptors, downloads a bounded encoded file, verifies its exact compressed length/hash, then decodes with a 64 KiB copy buffer. XZ for Java's memory-limit argument is in **KiB**: `65536` bounds its decoder allocation estimate at 64 MiB, not the complete process's RSS. Output is capped at the signed decoded length, must end at that exact length, and must pass the decoded SHA-256 before being made read-only. Encoded temporary files are deleted; the complete verified payload directory is then renamed into place. Index readiness remains a separate successful-import marker.
 
@@ -28,7 +28,7 @@ The preview credential is runtime-only private debug-app data supplied through s
 
 ## Fixed-codec Brotli protocol 3
 
-The selected Brotli follow-up (Quran_Hosting, `Project_Manag/Docs/Investigation/Compression/Codecs/brotli_Delivery.md`) owns current installed-proof status and reproduction. Protocol 3 preserves version 1, decoded identities, signature verification and private publication, using fixed `brotli` descriptors and `.br` filenames. Its exact payloads come from the verified shared Rust producer and are independently decoded/hashed before signing. The existing decoded-file, import, readiness and selection contracts apply.
+The selected Brotli follow-up (Quran_Resources, `Project_Manag/Docs/Investigation/Compression/Codecs/brotli_Delivery.md`) owns current installed-proof status and reproduction. Protocol 3 preserves version 1, decoded identities, signature verification and private publication, using fixed `brotli` descriptors and `.br` filenames. Its exact payloads come from the verified shared Rust producer and are independently decoded/hashed before signing. The existing decoded-file, import, readiness and selection contracts apply.
 
 Each base build contains exactly one `PackDecoder` adapter. The XZ build accepts protocols 1/2; the Brotli build accepts 1/3. A signed incompatible protocol, encoding or transport name fails before payload decoding/loading. Adding protocol 3 does not make an older XZ base host understand Brotli, bundle multiple decoders or change the product's Kotlin default.
 

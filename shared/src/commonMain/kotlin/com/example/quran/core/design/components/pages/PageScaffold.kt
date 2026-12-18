@@ -1,5 +1,6 @@
 package com.example.quran.core.design.components.pages
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,6 +43,9 @@ fun PageScaffold(
     pinned: @Composable () -> Unit = {},
     /** A new panel starts at the top without disposing the pinned controls that still own keyboard focus. */
     panelKey: Any? = Unit,
+    /** Optional state for an inner level that returns to the same scroll position. The header stays anchored. */
+    panelScroll: ScrollState? = null,
+    panelModifier: Modifier = Modifier,
     /** Static page art stays behind the controls and out of the scroll and accessibility order. */
     decoration: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
@@ -57,7 +61,7 @@ fun PageScaffold(
             pinned()
             key(panelKey) {
                 Column(
-                    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.pageSide, vertical = Spacing.l),
+                    modifier = panelModifier.fillMaxSize().verticalScroll(panelScroll ?: rememberScrollState()).padding(horizontal = Spacing.pageSide, vertical = Spacing.l),
                     verticalArrangement = Arrangement.spacedBy(Spacing.l),
                     content = content,
                 )

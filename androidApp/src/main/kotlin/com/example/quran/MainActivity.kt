@@ -68,6 +68,7 @@ class MainActivity : ComponentActivity() {
             appIcons = com.example.quran.launcher.AndroidAppIcons(applicationContext),
             onThemeBrightness = ::matchSystemBarsTo,
             onThemeMode = ::matchLaunchThemeTo,
+            onLaunchTheme = ::matchSplashTo,
             systemReducesMotion = { rememberSystemReducesMotion() },
             blursBackdrop = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
             shareText = ::shareText,
@@ -155,6 +156,20 @@ class MainActivity : ComponentActivity() {
         }
         checkNotNull(getSystemService(UiModeManager::class.java)) { "Android UI mode service unavailable" }
             .setApplicationNightMode(nightMode)
+    }
+
+    // Android draws its splash before the app can read the settings. From Android 13 it keeps the style named here for the next start, so the drop
+    // stands on the reader's own page and the loading screen takes over on the same colours (Design/Navigation/loading_Screen.md).
+    private fun matchSplashTo(launch: com.example.quran.core.settings.LaunchTheme) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val name = when (launch) {
+            is com.example.quran.core.settings.LaunchTheme.Chosen -> "Splash_${launch.theme.name}"
+            is com.example.quran.core.settings.LaunchTheme.Follow -> "Splash_Follow_${launch.light.name}_${launch.dark.name}"
+        }
+        // The resources live under the build's namespace, not the application id, so the package is asked of a style we know.
+        val style = resources.getIdentifier(name, "style", resources.getResourcePackageName(R.style.Theme_Tatmain))
+        check(style != 0) { "No splash style $name in splash_themes.xml; run SplashThemesTest and copy the files it writes" }
+        splashScreen.setSplashScreenTheme(style)
     }
 
     // The window flag that keeps the screen on while the reader is open (feature R13). It goes away with the reader, so the phone sleeps as usual elsewhere.

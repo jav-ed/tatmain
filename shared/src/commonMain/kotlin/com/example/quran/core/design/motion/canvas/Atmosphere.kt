@@ -4,7 +4,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import com.example.quran.core.design.scene.Lcg
 import kotlin.math.sin
 
 /** A field of fixed positions with independent phase and depth, allocated once per scene. */

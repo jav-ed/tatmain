@@ -20,7 +20,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-import assets_library  # noqa: F401  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401  (puts the tools of Quran_Resources on the import path)
 from Acquisition.state import write_json
 from records import SELECTION, selected_records
 from report import text as catalogue_report, write_document

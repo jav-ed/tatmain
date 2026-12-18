@@ -1,12 +1,12 @@
 # Native-module delivery pipeline
 
-Status, 2026-10-27: project design and acceptance contract. The isolated milli producer and its compressed Android/HTTPS proof passed; observed evidence (Quran_Hosting, `Project_Manag/Docs/Investigation/Compression/compressed_Pack_Proof.md`) is separate from the proposed CI integration. No production module catalogue, Woodpecker trigger or automatic deployment is enabled by this document. Kotlin remains the default search.
+Status, 2026-10-27: project design and acceptance contract. The isolated milli producer and its compressed Android/HTTPS proof passed; observed evidence (Quran_Resources, `Project_Manag/Docs/Investigation/Compression/compressed_Pack_Proof.md`) is separate from the proposed CI integration. No production module catalogue, Woodpecker trigger or automatic deployment is enabled by this document. Kotlin remains the default search.
 
-The Android decoder comparison (Quran_Hosting, `Project_Manag/Docs/Investigation/Compression/Codecs/android_Comparison.md`) subsequently selected Brotli provisionally for the producer. The shared-producer R8/HTTPS follow-up (Quran_Hosting, `Project_Manag/Docs/Investigation/Compression/Codecs/brotli_Delivery.md`) now proves its separate protocol-3 host, private import and new-process offline search. The historical protocol-2 host remains XZ-only. Product adoption needs a compatible base release/catalogue binding; format selection is not a search-engine replacement or automatic client migration.
+The Android decoder comparison (Quran_Resources, `Project_Manag/Docs/Investigation/Compression/Codecs/android_Comparison.md`) subsequently selected Brotli provisionally for the producer. The shared-producer R8/HTTPS follow-up (Quran_Resources, `Project_Manag/Docs/Investigation/Compression/Codecs/brotli_Delivery.md`) now proves its separate protocol-3 host, private import and new-process offline search. The historical protocol-2 host remains XZ-only. Product adoption needs a compatible base release/catalogue binding; format selection is not a search-engine replacement or automatic client migration.
 
 The [ARM64/release follow-up](Validation/linker_Validation.md) built and statically checked an ARM64 pack plus an obfuscated, non-debuggable test host on 2026-10-27. It also installed the separate shrunk Quran app. The owner deferred physical native execution; no ARM64 runtime or 16 KiB-kernel pass is claimed.
 
-The owner asked for source-controlled delivery through our hosting, with documentation carrying the design before a reusable installer is built. This page owns that workflow. The [protocol](module_Protocol.md) owns the app's verification/loading contract; compression and Caddy (Quran_Hosting, `Project_Manag/Docs/Investigation/Compression/compression_And_Caddy.md`) owns codec evidence and transport choices. Engine relevance and speed belong to the separate search investigation.
+The owner asked for source-controlled delivery through our hosting, with documentation carrying the design before a reusable installer is built. This page owns that workflow. The [protocol](module_Protocol.md) owns the app's verification/loading contract; compression and Caddy (Quran_Resources, `Project_Manag/Docs/Investigation/Compression/compression_And_Caddy.md`) owns codec evidence and transport choices. Engine relevance and speed belong to the separate search investigation.
 
 ## Reuse and ownership
 
@@ -15,7 +15,7 @@ The owner asked for source-controlled delivery through our hosting, with documen
 | This app repository | Crate/ABI adapter, pinned build inputs, module compatibility, pack producer, Android consumer and component evidence. |
 | Existing `ci-cd` skill | Local-backend Woodpecker entry points, absolute checkout paths, explicit toolchains, staged deployment and rollback principles. |
 | Existing `web-comp-tools` skill and shared Rust Compressor | Compression-tool operation and maintenance. The verified `--include-extension` / `--report` extension now handles explicit native/data inputs while preserving website defaults; see the shared-producer record before adoption. |
-| Quran_Hosting | Immutable object storage and approved asset publication/service contracts. The module experiment must not replace its asset catalogue. |
+| Quran_Resources | Immutable object storage and approved asset publication/service contracts. The module experiment must not replace its asset catalogue. |
 | Web_Runtime | Caddy, TLS, DNS, preview access and route configuration. A pack producer does not reconfigure the web server. |
 | `app-skills/Rust_Integration` | Short operational routes to these project records and runners. Measurements and project protocol details live here once. |
 
@@ -73,7 +73,7 @@ With the existing Woodpecker local backend, `skip_clone` does not select this ch
 
 ## Existing HTTPS preview as the first delivery target
 
-The approved preview is `https://tatmain.javedab.com`, using Quran_Hosting's object store and Web_Runtime's existing password gate. The [hosting setup](../../Setup/asset_Hosting.md) routes to those owners. Temporary module folders use the existing `/objects/<64-hex-id>/<safe-filename>` route. That route excludes `+`, so the network name `libcxx_shared.so.xz` is distinct from the fixed installed name `libc++_shared.so`; both are authenticated by the manifest.
+The approved preview is `https://tatmain.javedab.com`, using Quran_Resources's object store and Web_Runtime's existing password gate. The [hosting setup](../../Setup/asset_Hosting.md) routes to those owners. Temporary module folders use the existing `/objects/<64-hex-id>/<safe-filename>` route. That route excludes `+`, so the network name `libcxx_shared.so.xz` is distinct from the fixed installed name `libc++_shared.so`; both are authenticated by the manifest.
 
 The preview proof has a narrower lifecycle than production release activation:
 

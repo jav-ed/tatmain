@@ -9,7 +9,14 @@ from brotli import OUT as BROTLI_OUT, REJECTIONS, ARM_REJECTIONS
 from device import device, installed, probe
 from android import wifi, wifi_enabled
 from Edge import store
-from Edge.transport import HOST, authorization, health, request
+from Edge.transport import HOST, authorization, check_edge, request
+
+
+def captured(command):
+    result = run(command)
+    if result is None:
+        raise RuntimeError("The edge proof requires captured command output")
+    return result.stdout
 
 
 def verify_inputs(output=OPT):
@@ -44,7 +51,7 @@ class DebugDeviceAccess:
         wifi(adb, True)
     def clear_credential(self, adb, output): run(adb + ["shell", "run-as", PACKAGE, "rm", "files/preview-authorization"])
     def storage(self, adb, output):
-        return int(run(adb + ["shell", "run-as", PACKAGE, "du", "-sk", "files/packs/v1"]).stdout.split()[0]) * 1024
+        return int(captured(adb + ["shell", "run-as", PACKAGE, "du", "-sk", "files/packs/v1"]).split()[0]) * 1024
 
 
 def prove(serial, output=OPT, access=DebugDeviceAccess()):
@@ -62,22 +69,22 @@ def prove(serial, output=OPT, access=DebugDeviceAccess()):
     if installed(adb):
         raise RuntimeError("Probe is already installed; run explicit cleanup before a fresh HTTPS proof")
     auth = authorization()
-    initial = health(auth)
-    request("/api/healthz", status=401)
-    request("/api/healthz", "Basic cHJldmlldzpkZWxpYmVyYXRlbHktd3Jvbmc=", status=401)
-    request("/api/healthz", auth, status=405, method="POST")
-    original_airplane = run(adb + ["shell", "cmd", "connectivity", "airplane-mode"]).stdout.strip()
+    initial = check_edge(auth)
+    request("/objects/", status=401)
+    request("/objects/", "Basic cHJldmlldzpkZWxpYmVyYXRlbHktd3Jvbmc=", status=401)
+    request("/objects/", auth, status=405, method="POST")
+    original_airplane = captured(adb + ["shell", "cmd", "connectivity", "airplane-mode"]).strip()
     if original_airplane not in ("enabled", "disabled"):
         raise RuntimeError("Unknown probe airplane state; refusing connectivity changes")
     original_wifi = wifi_enabled(adb)
     manifest = read(output / "Serve/good/manifest.json")
     evidence = {"date": access.proof_date, "origin": "https://" + HOST, "device_kind": access.kind,
                 "avd": AVD if access.kind == "emulator" else None, "abi": manifest["abi"],
-                "model": run(adb + ["shell", "getprop", "ro.product.model"]).stdout.strip(),
-                "page_bytes": int(run(adb + ["shell", "getconf", "PAGE_SIZE"]).stdout), "storage_method": access.storage_method,
-                "android_api": int(run(adb + ["shell", "getprop", "ro.build.version.sdk"]).stdout),
-                "android_release": run(adb + ["shell", "getprop", "ro.build.version.release"]).stdout.strip(),
-                "health_before": initial, "transport": pack["transport"], "protocol": pack["protocol"], "steps": [], "proof_source_sha256": {
+                "model": captured(adb + ["shell", "getprop", "ro.product.model"]).strip(),
+                "page_bytes": int(captured(adb + ["shell", "getconf", "PAGE_SIZE"])), "storage_method": access.storage_method,
+                "android_api": int(captured(adb + ["shell", "getprop", "ro.build.version.sdk"])),
+                "android_release": captured(adb + ["shell", "getprop", "ro.build.version.release"]).strip(),
+                "edge_before": initial, "transport": pack["transport"], "protocol": pack["protocol"], "steps": [], "proof_source_sha256": {
                     str(path.relative_to(REPO)): sha(path) for path in [HERE / "run.py", *sorted((HERE / "Tools").rglob("*.py"))]}}
     leases = []
     try:
@@ -89,7 +96,7 @@ def prove(serial, output=OPT, access=DebugDeviceAccess()):
         base = f"/objects/{good['id']}"
         request(base + "/manifest.json", status=401)
         evidence["https_verified_files"] = [request(base + "/" + row["name"], auth, expected=row) for row in good["files"]]
-        evidence["access"] = {"anonymous_health": 401, "anonymous_object": 401, "wrong_password": 401, "write": 405,
+        evidence["access"] = {"anonymous_directory": 401, "anonymous_object": 401, "wrong_password": 401, "write": 405,
                               "normal_tls": True, "http_encoding": "identity", "cache": "private, no-store"}
         run(adb + ["install", "--no-streaming", apk], log=output / "install-apk.log", timeout=180)
         evidence["steps"].extend(access.preflight(adb, output))
@@ -107,7 +114,7 @@ def prove(serial, output=OPT, access=DebugDeviceAccess()):
         access.clear_credential(adb, output)
         run(adb + ["shell", "cmd", "connectivity", "airplane-mode", "enable"])
         wifi(adb, False)
-        if run(adb + ["shell", "cmd", "connectivity", "airplane-mode"]).stdout.strip() != "enabled":
+        if captured(adb + ["shell", "cmd", "connectivity", "airplane-mode"]).strip() != "enabled":
             raise RuntimeError("Offline phase requires airplane mode enabled")
         offline = probe(adb, "offline", output=output); evidence["steps"].append(offline)
         previous = next(step for step in evidence["steps"] if step["action"] == "native")
@@ -135,13 +142,13 @@ def prove(serial, output=OPT, access=DebugDeviceAccess()):
                 errors.append({"stage": name, "class": type(error).__name__})
         evidence["cleanup_errors"] = errors
         evidence["leases"] = read(output / "edge-leases.json") if (output / "edge-leases.json").exists() else []
-        evidence["connectivity_restored"] = not errors and run(adb + ["shell", "cmd", "connectivity", "airplane-mode"]).stdout.strip() == original_airplane and wifi_enabled(adb) == original_wifi
+        evidence["connectivity_restored"] = not errors and captured(adb + ["shell", "cmd", "connectivity", "airplane-mode"]).strip() == original_airplane and wifi_enabled(adb) == original_wifi
         try:
-            evidence["health_after"] = health(auth)
-            evidence["service_unchanged"] = evidence["health_after"] == initial
+            evidence["edge_after"] = check_edge(auth)
+            evidence["edge_unchanged"] = evidence["edge_after"] == initial
         finally:
             write(output / "device-proof.json", evidence)
-        if errors or not evidence["connectivity_restored"] or not evidence["service_unchanged"]:
+        if errors or not evidence["connectivity_restored"] or not evidence["edge_unchanged"]:
             raise RuntimeError("Preview cleanup/restoration failed; inspect compressed device-proof.json and ownership receipts")
     verify_base(BASE)
     print("Verified Caddy HTTPS compressed delivery, private native load and 26 offline native cases; temporary objects and APK removed", flush=True)
@@ -149,7 +156,7 @@ def prove(serial, output=OPT, access=DebugDeviceAccess()):
 
 def archive(output=OPT):
     evidence = read(output / "device-proof.json")
-    if not all(evidence.get(key) for key in ("complete", "connectivity_restored", "service_unchanged")) or evidence.get("cleanup_errors"):
+    if not all(evidence.get(key) for key in ("complete", "connectivity_restored", "edge_unchanged")) or evidence.get("cleanup_errors"):
         raise RuntimeError("Refusing to archive an incomplete compressed HTTPS proof as successful")
     if output == ROOT / "Validation/arm64-release":
         day = date.fromisoformat(evidence["date"]).isoformat()

@@ -20,7 +20,7 @@ see: 1:01
 shot: playing.png
 tap: Player options
 wait: 600
-tap: Player backgrounds
+tap: Backgrounds
 wait: 600
 see: Plain sky
 shot: menu.png

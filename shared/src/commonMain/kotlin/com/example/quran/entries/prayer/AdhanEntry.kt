@@ -1,5 +1,6 @@
 package com.example.quran.entries.prayer
 
+import com.example.quran.core.scene.painted.readyPlaces
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
@@ -17,7 +18,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.feature.prayer.adhan.AdhanWords
-import com.example.quran.feature.prayer.adhan.player.Dusk
+import com.example.quran.core.design.scene.web.Dusk
 import com.example.quran.feature.prayer.adhan.player.controls.PlayerDock
 import com.example.quran.feature.prayer.adhan.player.controls.rememberPlayerVisibility
 import com.example.quran.core.prayer.ClockStyle
@@ -30,7 +31,6 @@ import com.example.quran.core.prayer.adhan.words.ListeningTimeline
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.schedule.prayerOutlook
-import com.example.quran.core.scene.drawing.LocalCallShare
 import com.example.quran.core.time.TimeText
 import com.example.quran.core.time.rememberNowSeconds
 import com.example.quran.entries.ScreenWiring
@@ -70,12 +70,8 @@ internal fun AdhanEntry(prayer: Prayer?, wiring: ScreenWiring, onClose: () -> Un
             else AdhanShown.untimed(AdhanText.load(wiring.platform.oursDrafts), prayer, recording.supports(Prayer.FAJR))
         }
     }
-    val share = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(audio.progress) {
-        audio.progress.collect { place -> share.floatValue = place?.let { it.positionMs.toFloat() / it.lengthMs } ?: 0f }
-    }
     var options by remember { mutableStateOf(false) }
-    var moving by rememberSaveable { mutableStateOf(look.animatePresets) }
+    var moving by rememberSaveable { mutableStateOf(true) }
     var meaning by rememberSaveable { mutableStateOf(look.showMeaning) }
     val controls = key(finished) { rememberPlayerVisibility(!calling || options, startQuiet = calling) }
     val quiet = controls.quiet && calling
@@ -86,31 +82,30 @@ internal fun AdhanEntry(prayer: Prayer?, wiring: ScreenWiring, onClose: () -> Un
     }
     NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = options,
         onBackCompleted = { options = false })
-    val withFlag = center?.backgrounds?.selection?.collectAsState()?.value?.startsWith("background:aqsa") == true
-    val scene = AdhanScene(center, look.copy(animatePresets = moving), wiring.home.settings, moment.sky)
-    CompositionLocalProvider(LocalCallShare provides share.takeIf { calling && AdhanEffect.LightsAnswer in look.effects }) {
-        AdhanStage(scene, quiet, running = calling, modifier = controls.observe) {
-            val progress by audio.progress.collectAsState()
-            AdhanScreen(prayer, timeText, shown, meaning, look.effects, calling,
-                voice = voice, position = finished?.positionMs ?: progress?.positionMs ?: 0,
-                onStop = ::close, quiet = quiet, withFlag = withFlag, onReplay = finished?.let { done ->
-                    { options = false; audio.replay(done) }
-                })
-            // Keep the hidden Stop available to screen readers without a visible transport bar.
-            if (quiet || options) Box(Modifier.fillMaxSize().semantics {
-                contentDescription = if (quiet) "Show controls" else "Close options"
-                if (calling) customActions = listOf(CustomAccessibilityAction(AdhanWords.STOP) { close(); true })
-            }.clickable(role = Role.Button) { controls.reveal(); options = false })
-            PlayerDock(options, quiet, { options = !options; controls.reveal() },
-                Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = Spacing.s, end = Spacing.l)) {
-                SymbolButton(if (meaning) "Hide meaning" else "Show meaning", { meaning = !meaning },
-                    Modifier.size(Spacing.touchTarget)) {
-                    LucideIcon(LucideIcons.Languages, if (meaning) Dusk.gold else Dusk.ink, size = IconSize.action)
-                }
-                SymbolButton(if (moving) "Still landscape" else "Animate landscape", { moving = !moving },
-                    Modifier.size(Spacing.touchTarget)) {
-                    LucideIcon(LucideIcons.Image, if (moving) Dusk.gold else Dusk.ink, size = IconSize.action)
-                }
+    val home = wiring.home.settings
+    val withFlag = look.sceneOf(home, readyPlaces()).picture.place?.aqsa == true
+    // The button that stills the background stills it for this call only; the movement chosen for the adhan stays.
+    AdhanStage(AdhanScene(center, look, home, moment.sky), quiet, running = calling && moving, modifier = controls.observe) {
+        val progress by audio.progress.collectAsState()
+        AdhanScreen(prayer, timeText, shown, meaning, look.effects, calling,
+            voice = voice, position = finished?.positionMs ?: progress?.positionMs ?: 0,
+            onStop = ::close, quiet = quiet, withFlag = withFlag, onReplay = finished?.let { done ->
+                { options = false; audio.replay(done) }
+            })
+        // Keep the hidden Stop available to screen readers without a visible transport bar.
+        if (quiet || options) Box(Modifier.fillMaxSize().semantics {
+            contentDescription = if (quiet) "Show controls" else "Close options"
+            if (calling) customActions = listOf(CustomAccessibilityAction(AdhanWords.STOP) { close(); true })
+        }.clickable(role = Role.Button) { controls.reveal(); options = false })
+        PlayerDock(options, quiet, { options = !options; controls.reveal() },
+            Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = Spacing.s, end = Spacing.l)) {
+            SymbolButton(if (meaning) "Hide meaning" else "Show meaning", { meaning = !meaning },
+                Modifier.size(Spacing.touchTarget)) {
+                LucideIcon(LucideIcons.Languages, if (meaning) Dusk.gold else Dusk.ink, size = IconSize.action)
+            }
+            SymbolButton(if (moving) "Still landscape" else "Animate landscape", { moving = !moving },
+                Modifier.size(Spacing.touchTarget)) {
+                LucideIcon(LucideIcons.Image, if (moving) Dusk.gold else Dusk.ink, size = IconSize.action)
             }
         }
     }

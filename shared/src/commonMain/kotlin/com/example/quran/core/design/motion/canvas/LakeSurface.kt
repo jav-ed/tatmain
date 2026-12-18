@@ -2,7 +2,6 @@ package com.example.quran.core.design.motion.canvas
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import com.example.quran.core.design.scene.Lcg
 import kotlin.math.sin
 
 /** Horizontal glints get wider nearer the viewer. Keep the random marks stable as the light moves. */

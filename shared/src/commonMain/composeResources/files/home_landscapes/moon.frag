@@ -128,14 +128,19 @@ vec3 landscape(vec2 p){
         c+=vec3(.285,.516,.841)*(.042+.28*moonLit)*haze;
         c+=vec3(.694,.846,.986)*bell((r-1.)/.18)*moonLit*.16;
         if(r<1.028)c=mix(c,lunarDisc(q,r),1.-smoothstep(.987,1.012,r));
-        float wisp=cloud(vec2(p.x*4.+drift*4.,p.y*43.2+1.7*p.x));
-        c=mix(c,vec3(.393,.542,.673),smoothstep(.52,.81,wisp)*bell((p.y-.545)/.04)*(.17+.16*overcast));
+        float wisp=cloud(vec2(p.x*4.+drift*5.+.035*t,p.y*43.2+1.7*p.x));
+        c=mix(c,vec3(.393,.542,.673),smoothstep(.52,.81,wisp)*bell((p.y-.545)/.04)*(.22+.16*overcast));
     }
     if(p.y>.529){
         float billow=cloud(vec2(6.*p.x+drift*5.,49.*p.y));
         float fog=cloud(vec2(3.9*p.x+drift*3.,21.*p.y+billow));
         float bank=smoothstep(.091,.31,luma(ink))*smoothstep(.608,.668,p.y);
-        c+=vec3(.42,.64,.87)*bank*(.133+.27*moonLit)*(fog-.26);
+        float edge=cloud(vec2(4.1*p.x+.145*t,38.*p.y+.87*billow));
+        float mist=bell((p.y-.697+.052*sin(4.*p.x)+.041*(billow-.5))/.036);
+        float front=bell((p.y-.804+.055*p.x+.038*(edge-.5))/.045);
+        float layer=mist*smoothstep(.26,.705,edge)+front*smoothstep(.27,.674,billow);
+        c=mix(c,vec3(.496,.676,.847),.36*layer*(.39+.61*bank)*(.58+.42*moonLit));
+        c+=vec3(.42,.64,.87)*bank*(.19+.28*moonLit)*(fog-.26);
         c+=vec3(.193,.361,.53)*bell((p.y-.72+.086*(fog-.5))/.086)*billow*bank;
     }
     return c;

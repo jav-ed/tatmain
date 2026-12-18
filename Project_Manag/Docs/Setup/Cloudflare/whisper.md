@@ -14,7 +14,7 @@ Credentials are injected only into the child process. The authenticated request 
 
 ## Run a bounded experiment
 
-From the app repository, choose **new** output folders. The example uses our existing, permitted Raad Al-Kurdi recording and published ayah times; MP3Quran's rights review (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/mp3quran_Net.md`) owns permission. This performs no source download or asset adoption:
+From the app repository, choose **new** output folders. The example uses our existing, permitted Raad Al-Kurdi recording and published ayah times; MP3Quran's rights review (Quran_Resources, `Project_Manag/Docs/External/Providers/Recitations/mp3quran_Net.md`) owns permission. This performs no source download or asset adoption:
 
 ```sh
 uv run Code/Development/Assets/Timing/prepare.py \

@@ -7,7 +7,7 @@
 
     gated_download_e2e.py --experiment Scratch/Audit/Asset_Host/E2E_Gate [--device emulator-5554]
 
-Before it: `publish.py --into <experiment>` once, `serve.py --experiment <experiment> --https --gate` running (both are Quran_Hosting's, Code/Publication/), a debug APK built WITHOUT --origin (its origin is https://127.0.0.1:18470), the rootable
+Before it: `publish.py --into <experiment>` once, `serve.py --experiment <experiment> --https --gate` running (both are Quran_Resources's, Code/Publication/), a debug APK built WITHOUT --origin (its origin is https://127.0.0.1:18470), the rootable
 emulator (Tatmain_A8_Root) started, and `trust_cert.py <experiment>/runtime/tls/localhost.crt` run once per emulator boot. This script does `adb reverse`, wipes the app's data, installs the APK, types the
 password from the experiment's own file (a throwaway made by serve.py, never the real preview password) and walks the screens by their words. It stops with the screen's texts when a step finds nothing.
 Recipe and findings: Project_Manag/Docs/Setup/asset_Hosting.md (end-to-end test of a test build).

@@ -28,10 +28,14 @@ const toneVertex = "varying vec2 coord; void main(){coord=uv; gl_Position=vec4(p
 
 type Uniforms = Record<string, { value: unknown }>;
 
-// Uniforms the phone feeds every frame are named only; a fixed number (a curtain's layer) travels as its value.
+// Uniforms the phone feeds every frame are named only; a fixed number (a curtain's layer) travels as its value,
+// and so does `overlay`, which the website chooses once per scene (light only, or the whole picture).
 function uniforms(all: Uniforms) {
   const fixed: Record<string, number> = {};
-  for (const [name, u] of Object.entries(all)) if (typeof u.value === "number" && name === "layer") fixed[name] = u.value;
+  for (const [name, u] of Object.entries(all)) {
+    if (typeof u.value === "number" && name === "layer") fixed[name] = u.value;
+    if (typeof u.value === "boolean" && name === "overlay") fixed[name] = u.value ? 1 : 0;
+  }
   return { names: Object.keys(all), fixed };
 }
 
@@ -79,10 +83,20 @@ function ordered(scene: any) {
   return [...opaque, ...transparent].map(mesh);
 }
 
+// renderer.ts decides which painting scenes draw only their light (screened over the painting, as the page's CSS
+// does) and which draw the whole picture, because their leaves move (Andalusia's garden, 2026-12-18). Its rule is
+// read from its own line, so a scene the colleague gives moving leaves follows here; a changed line fails loudly.
+const renderer = await Bun.file(join(adhan, "Landscapes/renderer.ts")).text();
+const rule = renderer.match(/const lightOnly = this\.overlay((?: && place !== "[\w-]+")*);/);
+if (!rule) throw Error("Landscapes/renderer.ts no longer says `const lightOnly = this.overlay && place !== \"…\"`; teach export.ts its new rule.");
+const wholePicture = new Set([...rule[1].matchAll(/place !== "([\w-]+)"/g)].map((m) => m[1]));
+
 function paintingScene(place: string) {
   const fake = { value: new three.Texture() };
-  const { scene } = createPainting(place, fake, { value: 1 }, true);
-  return { frame: "painting", composite: "screen", passes: [{ target: "light", mipmaps: false, depth: false, meshes: ordered(scene) }] };
+  const lightOnly = !wholePicture.has(place);
+  const { scene } = createPainting(place, fake, { value: 1 }, lightOnly);
+  const target = lightOnly ? "light" : "frame";
+  return { frame: "painting", composite: lightOnly ? "screen" : "copy", passes: [{ target, mipmaps: false, depth: false, meshes: ordered(scene) }] };
 }
 
 // Al-Aqsa draws the whole picture itself, at the screen's shape, with the cloth in front (renderer.ts draw).

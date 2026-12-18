@@ -1,7 +1,6 @@
 package com.example.quran.core.design.motion.canvas
 
 import androidx.compose.ui.graphics.Path
-import com.example.quran.core.design.scene.Lcg
 
 /** Seeded fir silhouette for a wooded shoreline, with fewer branches on distant trees. */
 internal fun Path.fir(rng: Lcg, x: Float, base: Float, height: Float) {

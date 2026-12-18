@@ -114,12 +114,17 @@ class WelcomeFlowTest : FlowTest() {
             assertMissing("Skip")
             assertMissing("Report a bug on GitHub")
             onNodeWithContentDescription("All features").performClick()
+            assertShown("Feedback")
+            assertMissing("Early release")
             if (EARLY_RELEASE) {
-                assertShown("Early release")
-                onNodeWithText("Early release").performClick()
+                onNodeWithText("About this release").performScrollTo().performClick()
                 assertShown("Report a bug on GitHub")
+                assertShown("Close")
+                assertMissing("Continue")
                 systemBack()
-                assertShown("Early release")
+                assertShown("About this release")
+            } else {
+                assertMissing("About this release")
             }
         }
     }

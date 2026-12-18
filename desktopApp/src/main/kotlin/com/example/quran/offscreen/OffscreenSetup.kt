@@ -15,7 +15,6 @@ import com.example.quran.core.calendar.DateLead
 import com.example.quran.core.calendar.count.HijriCount
 import com.example.quran.core.calendar.WeekStart
 import com.example.quran.core.design.gestures.FingerDirection
-import com.example.quran.core.scene.BodyPlace
 import com.example.quran.core.home.HomeContent
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.scene.SceneMovement
@@ -270,7 +269,7 @@ private fun parseCalendar(text: String): CalendarSettings {
 }
 
 /**
- * The choices of the home of a run, written as `key=value` pairs separated by semicolons: `picture=Moon` (a name of ScenePicture), `light=Fixed` (a name of SceneLight), `place=InFront` (a name of BodyPlace), `movement=Rain` (a name of SceneMovement) and `moving=off` (the movement stands still), `up=Prayer`, `right=Quran`, `left=Calendar`, `down=AllFeatures`
+ * The choices of the home of a run, written as `key=value` pairs separated by semicolons: `picture=Moon` (a name of ScenePicture), `light=Fixed` (a name of SceneLight), `movement=Rain` (a name of SceneMovement) and `moving=off` (the movement stands still), `up=Prayer`, `right=Quran`, `left=Calendar`, `down=AllFeatures`
  * (a name of HomeContent each; one content on two directions stops the run, as the settings do), `line=off` (the next prayer line, on when the line says nothing), `arrows=on` (keep the edge arrows after the home is
  * learned, off when the line says nothing) and `hint=unseen` (the hint of the first start still to be shown; a run without the word has seen it, so the pictures of the other pages stay calm).
  */
@@ -278,7 +277,6 @@ private fun parseHome(text: String): HomeSettings {
     val standard = HomeSettings()
     var picture = standard.picture
     var light = standard.light
-    var place = standard.bodyPlace
     var movement = standard.movement
     var moving = standard.moving
     val contents = FingerDirection.entries.associateWith(standard::contentOf).toMutableMap()
@@ -292,7 +290,6 @@ private fun parseHome(text: String): HomeSettings {
         when (key) {
             "picture" -> picture = ScenePicture.valueOf(value)
             "light" -> light = SceneLight.valueOf(value)
-            "place" -> place = BodyPlace.valueOf(value)
             "movement" -> movement = SceneMovement.valueOf(value)
             "moving" -> moving = parseOnOff(key, value)
             "up", "right", "left", "down" -> contents[FingerDirection.valueOf(key.replaceFirstChar { it.uppercase() })] = HomeContent.valueOf(value)
@@ -303,11 +300,11 @@ private fun parseHome(text: String): HomeSettings {
                 "unseen" -> false
                 else -> error("hint is seen or unseen, not '$value'")
             }
-            else -> error("Unknown home choice '$key', it is picture, light, place, movement, moving, up, right, left, down, line, arrows or hint")
+            else -> error("Unknown home choice '$key', it is picture, light, movement, moving, up, right, left, down, line, arrows or hint")
         }
     }
     return HomeSettings(
-        picture, contents.getValue(FingerDirection.Up), contents.getValue(FingerDirection.Right), contents.getValue(FingerDirection.Left), contents.getValue(FingerDirection.Down), line, arrows, hintSeen = seen, light = light, bodyPlace = place, movement = movement, moving = moving,
+        picture, contents.getValue(FingerDirection.Up), contents.getValue(FingerDirection.Right), contents.getValue(FingerDirection.Left), contents.getValue(FingerDirection.Down), line, arrows, hintSeen = seen, light = light, movement = movement, moving = moving,
     )
 }
 

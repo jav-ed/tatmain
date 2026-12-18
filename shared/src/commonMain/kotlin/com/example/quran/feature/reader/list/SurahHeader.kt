@@ -1,6 +1,9 @@
 package com.example.quran.feature.reader.list
 
 import com.example.quran.core.design.components.cards.PageCard
+import com.example.quran.core.design.components.HEADER_NUMBER_SIZE
+import com.example.quran.core.design.components.SurahHeaderNumber
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,8 +27,11 @@ import com.example.quran.core.model.SurahInfo
  */
 @Composable
 fun SurahHeader(surah: SurahInfo, onOpenFacts: () -> Unit, modifier: Modifier = Modifier, bismillah: String? = null) {
-    Column(modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        SurahCard(surah, onOpenFacts)
+    Column(modifier.fillMaxWidth().padding(horizontal = Spacing.l).padding(top = Spacing.xs, bottom = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+        Box(Modifier.fillMaxWidth()) {
+            Box(Modifier.padding(top = HEADER_NUMBER_SIZE / 2)) { SurahCard(surah, onOpenFacts) }
+            SurahHeaderNumber(surah.number, Modifier.align(Alignment.TopCenter))
+        }
         if (bismillah != null) QuranText(bismillah, QuranTheme.typography.bismillah, modifier = Modifier.fillMaxWidth(), color = QuranTheme.colors.ornament, textAlign = TextAlign.Center)
     }
 }

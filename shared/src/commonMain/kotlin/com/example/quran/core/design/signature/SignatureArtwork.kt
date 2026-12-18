@@ -16,8 +16,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
-import com.example.quran.core.design.marks.DROP_ANCHOR_FRACTION
-import com.example.quran.core.design.marks.TatmainDrop
+import com.example.quran.core.design.marks.tatmain.DROP_ANCHOR_FRACTION
+import com.example.quran.core.design.marks.tatmain.TatmainDrop
 
 private const val WIDTH = 400f
 private const val HEIGHT = 354f

@@ -1,6 +1,6 @@
 # Alignment models and tools
 
-Models that are given the known ayat, or only the sound, and say where something sits in time. Read 2026-11-30, none run here. What has a page in Quran_Assets (`Project_Manag/Docs/Providers/`) is only named here; its terms are there. What is not helpful: [set aside](set_Aside.md).
+Models that are given the known ayat, or only the sound, and say where something sits in time. Read 2026-11-30, none run here. What has a page in Quran_Resources (`Project_Manag/Docs/External/Providers/`) is only named here; its terms are there. What is not helpful: [set aside](set_Aside.md).
 
 ## Tools and finished times
 

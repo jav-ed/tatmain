@@ -7,7 +7,7 @@
 For each surah asked, the MP3Quran file and the ayah files are downloaded into --folder (Scratch), decoded to 8 kHz mono, and each ayah file
 is looked for inside the surah file. The same recording finds every ayah with a match near 1, in order; another recording finds none
 (a match under about 0.5). Also prints the bitrate of both and how far the first ayah sits from the start of the surah file.
-Islamic Network is asked at most four times a second, well below its limit (Decisions/audio_Route.md). The sound helpers are Quran_Assets' Code/Sound.
+Islamic Network is asked at most four times a second, well below its limit (Decisions/audio_Route.md). The sound helpers are Quran_Resources' Code/Sound.
 
     uv run Code/Development/Assets/Reciters/ayah_files_vs_surah.py ar.abdulsamad/64=53 ar.ibrahimakhbar/32=1 --surahs 1 103 112
 """
@@ -19,7 +19,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "Code/Development/Assets"))
-import assets_library  # noqa: F401,E402  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401,E402  (puts the tools of Quran_Resources on the import path)
 from Acquisition.transfer import download  # noqa: E402
 from Sound.decode import RATE, samples  # noqa: E402
 from Sound.match import find, verdict  # noqa: E402

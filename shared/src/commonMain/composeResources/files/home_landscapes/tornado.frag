@@ -91,7 +91,9 @@ float eddy(vec2 p,float turn){
 vec3 funnel(vec3 background,vec2 p,vec3 shadow,vec3 light){
     float z=(.725-p.y)/.177;
     float h=sat(z);
-    float axis=.443+.128*h+.024*sin(6.7*h-.53*t)+.024*sin(.37*t)+.018*sin(2.6*h+.51*t);
+    // Let the column lean under shear while keeping its track across the ground gradual.
+    float track=.443+.021*sin(.29*t)+.009*sin(.47*t+.5);
+    float axis=track+.128*h+.041*sin(3.9*h+.47*t)*sin(PI*h)+.013*h*sin(.34*t);
     float radius=.021+.021*h+.077*h*h+.189*pow(h,7.);
     float x=(p.x-axis)/radius;
     float band=cloud(vec2(p.x*7.+t*.21,p.y*39.+.23*t));
@@ -105,8 +107,8 @@ vec3 funnel(vec3 background,vec2 p,vec3 shadow,vec3 light){
         if(abs(u)>1.24) continue;
         float angle=asin(clamp(u,-1.,1.));
         float spin=angle-t*(.964+.41*k)+5.6*h+2.6*k;
-        float strands=eddy(vec2(.73*k,z*7.+t*.56),spin);
-        float fiber=eddy(vec2(.6*k,z*19.+t*1.15),spin*2.+strands);
+        float strands=eddy(vec2(.73*k,z*7.-t*.56),spin);
+        float fiber=eddy(vec2(.6*k,z*19.-t*1.15),spin*2.+strands);
         float field=.71*strands+.29*fiber;
         float layer=1.-smoothstep(.41,1.21,abs(u)+.45*(.5-field));
         layer*=smoothstep(.28,.65,field+.33*k)*(.48+.22*k);
@@ -124,17 +126,18 @@ vec3 funnel(vec3 background,vec2 p,vec3 shadow,vec3 light){
     float spiral=cloud(vec2((p.x-axis)*6.-.49*t,ring*23.+band*1.2));
     c=mix(c,mix(shadow,light,.075+.31*spiral),crown*(.32+.51*spiral));
     float dusty=cloud(vec2(p.x*19.+t*.91,p.y*112.+band*2.+t*.4));
-    float plume=pool(p,vec2(axis,.715+.011*(dusty-.5)),vec2(.064+.119*dusty,.008+.021*band));
+    float plume=pool(p,vec2(track,.715+.011*(dusty-.5)),vec2(.058+.088*dusty,.007+.017*band));
     c=mix(c,mix(shadow,light,.14+.39*dusty),sat(plume*(.51+.74*dusty)));
     return c;
 }
 vec3 landscape(vec2 p){
     vec3 ink=pigment(p);
-    float depth=smoothstep(.758,.963,p.y);
+    // The creek and hills are further away than the grasses. Wind only moves the meadow.
+    float depth=smoothstep(.805,.944,p.y+.012*sin(6.4*p.x));
     float grass=noise(vec2(11.*p.x+1.23*t,p.y*57.));
     if(depth>0.){
-        float tilt=sin(t*3.1+19.*p.x+4.*grass);
-        ink=pigment(p+depth*vec2(.006*tilt+.005*gust(p.x,0.),.002*grass));
+        float tilt=sin(t*2.35+15.*p.x+.76*(grass-.5));
+        ink=pigment(p+depth*vec2(.0038*tilt+.008*gust(p.x,.4),-.0014*tilt));
     }
     float v=luma(ink);
     vec3 shadow=vec3(.039,.071,.112)*(.63+.57*day);

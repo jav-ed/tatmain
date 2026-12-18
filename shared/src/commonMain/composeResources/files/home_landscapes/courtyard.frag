@@ -146,66 +146,50 @@ vec3 heavens(vec2 p,vec3 brush){
     return mix(bg,wet*(.39+.72*n+.27*thin+.29*h),overcast*.86);
 }
 
-// A twig bends as a cantilever. Its leaves roll separately around the midrib.
-// Coordinates here are in units of portrait height, so lighting and width survive a taller crop.
-vec3 sprig(vec3 c,vec2 p,vec2 start,vec2 tip,float seed){
-    vec2 metric=vec2(ratio,1.);
-    vec2 q=(p-start)*metric;
-    vec2 branch=(tip-start)*metric;
-    float px=abs(dyPixel.y);
-    float push=gust(start.x,.1*seed);
-    vec2 bend=vec2(-.0069*push-.0036*cos(3.*seed),.0026*push-.0048*sin(seed))+wind*.0017*vec2(sin(t*2.08+seed),cos(t*1.72+seed));
-    float a=sat(dot(q,branch)/dot(branch,branch));
-    vec2 tangent=branch+2.*a*bend;
-    a=sat(a+dot(q-branch*a-bend*a*a,tangent)/dot(tangent,tangent));
-    float d=length(q-branch*a-bend*a*a);
-    vec3 green=vec3(.028,.057,.037)*(.55+.45*day);
-    vec3 tint=vec3(.497,.61,.173)*day+vec3(.644,.475,.104)*low
-             +vec3(.199,.287,.189)*blueHour+vec3(.081,.154,.14)*night;
-    tint*=1.-.28*overcast;
-    c=mix(c,green+.14*tint,1.-smoothstep(.00023,.00058+.48*px,d));
-    for(int j=0;j<7;j++){
-        float i=float(j);
-        float s=.12+.143*i+.025*sin(i*2.35);
-        vec2 joint=s*branch+bend*s*s;
-        vec2 leaf=q-joint;
-        float id=seed*13.+i;
-        float phase=t*(2.32+.51*sin(id))+1.68*id;
-        float gustAngle=wind*.17*sin(phase)+.29*push;
-        float side=mod(i,2.)*2.-1.;
-        float angle=side*(i==6.?.05:.84+.30*sin(id))+gustAngle;
-        vec2 axis=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*normalize(branch+2.*bend*s);
-        float len=.012+.006*(.5+.5*sin(id*3.1));
-        float v=dot(leaf,axis)/len;
-        if(v<0.||v>1.) continue;
-        float u=dot(leaf,vec2(-axis.y,axis.x));
-        float roll=.66+.23*sin(id+.61*push)+.11*wind*sin(phase*1.53);
-        float curve=sin(v*PI);
-        u-=side*.0014*curve;
-        float width=curve*.0059*roll;
-        float shape=1.-smoothstep(max(.0,width-.55*px),width+.55*px,abs(u));
-        float vein=bell(u/.00038)*curve;
-        float sunlit=.16+.16*roll+.24*smoothstep(-.0004,.0004,u)+.21*vein;
-        float lip=smoothstep(.66,1.,abs(u)/max(.0003,width));
-        c=mix(c,green+tint*(sunlit+.39*lip+.13*v),shape);
-    }
-    return c;
+// The courtyard tree grows from the right. Fruit loads the inner branches while
+// the shoots at the skyline follow the breeze. Axes are in the original painting.
+void bough(inout vec3 field,vec2 pos,vec2 joint,vec2 endPoint,float radius,float phase,float force){
+    vec2 span=endPoint-joint;
+    vec2 q=pos-joint;
+    float u=sat(dot(q,span)/dot(span,span));
+    vec2 d=q-span*u;
+    float weight=1.-smoothstep(.06,1.,dot(d,d)/(radius*radius));
+    if(weight*u<=0.)return;
+    float lag=phase-.74*u;
+    float load=force+.104*wind*sin(2.06*t+lag)+.047*wind*sin(3.21*t+lag*1.41);
+    float turn=.032*load;
+    vec2 motion=turn*vec2(q.y,-q.x)+vec2(-1.6,.38)*load;
+    field+=weight*vec3(motion*u,1.);
 }
-vec3 shoots(vec3 c,vec2 p){
-    if(p.x<.515||p.y<.392||p.y>.616) return c;
-    // Keep these four tips nestled among the painted branches and leave the sun room.
-    if(p.x>.90 && p.y<.487) return sprig(c,p,vec2(.975,.457),vec2(.964,.425),4.);
-    if(p.x>.713 && p.y<.49) return sprig(c,p,vec2(.853,.479),vec2(.811,.447),1.);
-    if(p.x<.713 && p.y<.532) return sprig(c,p,vec2(.68,.517),vec2(.639,.492),2.);
-    if(p.x<.707 && p.y>=.532) return sprig(c,p,vec2(.659,.565),vec2(.59,.578),3.);
-    return c;
+vec2 citrus(vec2 p){
+    vec2 size=vec2(863.,1823.);
+    vec2 pos=p*size;
+    if(pos.x<465.||pos.y<705.||pos.y>1240.)return p;
+    float force=gust(p.x,.17)-.29*wind;
+    vec3 field=vec3(0.);
+    if(pos.y<1030.){
+        bough(field,pos,vec2(752,922),vec2(628,855),46.,1.4,force);
+        bough(field,pos,vec2(789,960),vec2(739,824),44.,4.7,force);
+        bough(field,pos,vec2(817,914),vec2(811,793),45.,.4,force);
+        bough(field,pos,vec2(853,910),vec2(864,775),41.,3.8,force);
+        bough(field,pos,vec2(683,964),vec2(570,913),46.,2.8,force);
+    }
+    if(pos.y>880.){
+        bough(field,pos,vec2(688,1002),vec2(564,992),44.,.91,force);
+        bough(field,pos,vec2(646,1016),vec2(527,1042),46.,3.7,force);
+        bough(field,pos,vec2(720,1047),vec2(575,1078),53.,5.4,force*.74);
+        bough(field,pos,vec2(738,1092),vec2(625,1155),40.,2.,force*.82);
+        bough(field,pos,vec2(809,1104),vec2(691,1182),39.,.46,force*.61);
+        bough(field,pos,vec2(811,1048),vec2(809,948),59.,3.1,force*.58);
+    }
+    return p-field.xy/max(1.,field.z)/size;
 }
 
 // The longer the chain, the slower its response. Use an underdamped swing driven by the passing gust.
 float swing(float x,float lengthScale){
     float s=t+1.6*x;
-    float angle=.103*gust(x,.56*lengthScale)-.068*gust(x,1.51*lengthScale);
-    return angle+.033*wind*sin(3.21*s/sqrt(lengthScale)+.68*sin(.86*s))*(.21+gust(x,.73));
+    float angle=.085*gust(x,.56*lengthScale)-.057*gust(x,1.51*lengthScale);
+    return angle+.027*wind*sin(3.21*s/sqrt(lengthScale)+.68*sin(.86*s))*(.21+gust(x,.73));
 }
 float lantern(inout vec3 ink,vec2 p,vec2 anchor,float len,float radius){
     float angle=swing(anchor.x,len/.038);
@@ -298,10 +282,12 @@ vec3 tiledCourt(vec2 p,vec3 ink,float tree){
 }
 // A loose leaf rolls around its stem as it follows the recirculation under the arches.
 vec3 passingLeaf(vec3 c,vec2 p,float seed){
-    float age=fract((t+seed)/12.);
-    float a=age*2.16;
+    float cycle=floor((t+seed)/16.);
+    float driftX=hash(vec2(cycle,seed))-.5;
+    float age=fract((t+seed)/16.);
+    float a=age*(3.04+.56*driftX);
     if(a>=1.||weather==0.)return c;
-    float x=.745-.401*a+.071*sin(9.*a+seed);
+    float x=.745-(.345+.21*driftX)*a+.052*sin(9.*a+seed+driftX);
     float y=.572+.251*a-.018*sin(12.*a);
     vec2 d=(p-vec2(x,y))*vec2(ratio,1.);
     float turn=sin(a*16.)*.96+.35;
@@ -316,19 +302,16 @@ vec3 passingLeaf(vec3 c,vec2 p,float seed){
 vec3 landscape(vec2 p){
     vec3 ink=pigment(p);
     if(p.y<.392) return heavens(p,ink)+overcast*rainVeil(p);
-    float reach=smoothstep(.569,.881,p.x)*(1.-smoothstep(.526,.68,p.y));
-    float s=gust(p.x,.057);
-    float branch=sin(21.*p.x+12.*p.y+2.17*t);
-    float tip=sin(41.*p.x-51.*p.y+3.83*t);
-    vec2 flex=vec2(.017*(s-.29*wind)+wind*(.0024*branch+.0014*tip),-.004*s+.0019*branch*wind);
-    vec2 uv=p+flex*reach*smoothstep(.386,.441,p.y);
+    vec2 uv=citrus(p);
     vec3 moved=pigment(uv);
     float green=smoothstep(-.024,.048,moved.g-moved.b);
     float fruit=smoothstep(.064,.36,moved.r-moved.g);
     float tree=marks(uv).g;
     float crown=max(tree,smoothstep(.587,.704,p.x)*smoothstep(.413,.455,p.y)*(1.-smoothstep(.517,.567,p.y)));
     float leaves=crown*max(green,fruit)*(1.-smoothstep(.3,.49,moved.b));
-    ink=mix(ink,moved,max(leaves,tree));
+    // Include both sides of the silhouette so the previous edge cannot linger.
+    float outline=max(marks(p).g,tree);
+    ink=mix(ink,moved,max(outline,crown));
     float sky=marks(p).r;
     if(p.x>.606&&p.y>.398){
         float openSky=smoothstep(.277,.418,moved.b);
@@ -346,9 +329,10 @@ vec3 landscape(vec2 p){
     float lamps=bloom(p,vec2(.072+a,.595),.024)+.76*bloom(p,vec2(.186+b,.624),.016);
     lamps+=.58*bloom(p,vec2(.263+d,.642),.013)+bloom(p,vec2(.415+e,.647),.022);
     lamps+=bloom(p,vec2(.622+f,.638),.022)+.43*bloom(p,vec2(.846,.649),.014);
-    c=shoots(c,p);
+
     float on=1.-smoothstep(.02,.426,altitude);
-    float flicker=.88+.048*sin(5.1*t)+.042*sin(7.*t+1.2);
+    // Independent small variations keep the five lights from pulsing in unison.
+    float flicker=.88+.012*sin(3.91*t+17.*p.x)+.013*sin(5.7*t-8.*p.x);
     float polish=0.;
     if(p.y>.748){
         float r=rings(p)*overcast*smoothstep(.762,.82,p.y);

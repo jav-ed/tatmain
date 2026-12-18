@@ -18,6 +18,7 @@ import com.example.quran.core.design.components.pages.SheetSurface
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.motion.levelArrival
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.kinds.TranslationPacks
@@ -88,7 +89,7 @@ internal fun BoxScope.TranslationSheet(
                 QuranText(title, QuranTheme.typography.barTitle, Modifier.weight(1f).semantics { heading() })
                 IconSymbolButton(LucideIcons.X, "Close", close, Modifier.size(Spacing.touchTarget))
             }
-            Box(Modifier.weight(1f).levelArrival(level)) {
+            Box(Modifier.weight(1f).levelArrival(inDetail = level != null)) {
                 if (level == null) {
                     LanguageList(index, settings, list, query, onQuery = {
                         query = it

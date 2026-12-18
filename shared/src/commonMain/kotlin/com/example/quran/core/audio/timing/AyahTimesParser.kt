@@ -38,7 +38,7 @@ object AyahTimesParser {
 
     /**
      * The rows of the ayat. A first row numbered 0 that runs from 0 ms exactly to where ayah 1 starts is set aside; nothing else is ever dropped, renumbered or moved. What sounds in it still belongs
-     * to ayah 1 for the player ([AyahTimes.startOf], [AyahTimes.ayahAt]). The same rule accepts the table before it is offered (Quran_Assets, Code/Reciters/lead_in_row.py): keep both equal.
+     * to ayah 1 for the player ([AyahTimes.startOf], [AyahTimes.ayahAt]). The same rule accepts the table before it is offered (Quran_Resources, Code/Reciters/lead_in_row.py): keep both equal.
      */
     private fun withoutLeadIn(rows: JsonArray): List<JsonElement> {
         if (rows.size < 2) return rows

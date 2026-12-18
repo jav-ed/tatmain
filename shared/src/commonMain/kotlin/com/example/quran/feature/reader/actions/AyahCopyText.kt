@@ -6,7 +6,7 @@ import com.example.quran.core.model.SurahInfo
  * The text that goes to the clipboard when an ayah is copied (feature R15) and to the share sheet when it is shared (P8): the Arabic as imported, the
  * translation as imported when one is shown, then the place and where the text comes from. The Arabic and the
  * translation are put in as they are, nothing is trimmed or changed. Only the lines after them are our own words,
- * and they carry the credit that the Tanzil license asks for (Quran_Assets: Project_Manag/Docs/Providers/tanzil_Project.md).
+ * and they carry the credit that the Tanzil license asks for (Quran_Resources: Project_Manag/Docs/External/Providers/Text_And_Fonts/tanzil_Project.md).
  *
  * [arabicSource] is who published the Arabic (ArabicScript.source). [translation] and [translationName] belong together: both are given or both are null.
  */

@@ -96,10 +96,11 @@ internal class ScreenWiring(
             // The faces of all reciters are one pack: they show in the list of reciters, not on one reciter's photographs.
             AssetKind.Picture -> if (pack.id == com.example.quran.core.audio.faces.ReciterFaces.PACK_ID) open(com.example.quran.navigation.RecitersPage)
                 else open(com.example.quran.navigation.ReciterPortraitsPage(pack.id.removePrefix("portraits:")))
-            AssetKind.Background -> checkNotNull(state.downloads?.backgrounds) { "No player background library" }.choose(pack.id)
-            // A painted landscape is a picture of the home (its pack id begins with landscape:); the drawn places were made for the adhan first.
-            AssetKind.Drawing -> if (pack.id.startsWith("landscape:")) open(com.example.quran.navigation.HomePicturePage())
-                else open(com.example.quran.navigation.AdhanLookPage)
+            // A background, our painting or the website's, is chosen where every background is: on the home's Background tab (the adhan's page offers the same list, owner 2026-12-18).
+            AssetKind.Background -> {
+                check(pack.id.startsWith("background:") || pack.id.startsWith("landscape:")) { "A pack of the kind Background is a painting (landscape:) or a website background (background:), not ${pack.id}" }
+                open(com.example.quran.navigation.HomePicturePage())
+            }
             AssetKind.QuranText -> error("The Quran text is not something to choose, it is what the app reads: ${pack.id}")
         }
     }

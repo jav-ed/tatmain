@@ -30,7 +30,7 @@ tap: Player options
 wait: 500
 shot: menu.png
 wait: 3200
-see: Player backgrounds
+see: Backgrounds
 tap: Player options
 wait: 500
 tap: Pause Ahmad al-Nafees

@@ -11,7 +11,7 @@ import sys
 from preview_bundle import verify
 
 ROOT = Path('/srv/hosting/tatmain/preview/store/reviews/maidah')
-RUNTIME = Path('/home/javed/Desk/Zetun_Web/10_Web_Runtime')
+RUNTIME = Path('/home/javed/Desk/Code/01_Infrastruc/10_Web_Runtime')
 MARKER = {'format':'private-review-store/v1','purpose':'owner-evaluation; unapproved timing drafts'}
 
 

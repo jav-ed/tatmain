@@ -36,7 +36,7 @@ The app is one shared Compose Multiplatform interface (Android first, iOS when a
 
 - [Quran text boundary](../quran_Text_Boundary.md): the Quran and its translations are never edited, normalized, generated or retyped. Overrides the skill's translating page wherever it says to fix an obvious wording error: that never applies to the Quran or its translations. Our own words and the app's interface strings are separate, and follow the natural voice.
 - [Place names](../place_Names.md): how places are named in lists (Palestine, Al-Quds). Adds to the skill's translating page.
-- Fonts (Quran_Assets, `Project_Manag/Docs/Categories/Fonts/latin_Faces.md`) and Translations (Quran_Assets, `Project_Manag/Docs/Categories/translations.md`): which faces carry which scripts, which letters each face has, and the translation list. Adds to the skill's right-to-left page.
+- Fonts (Quran_Resources, `Project_Manag/Docs/Internal/Categories/Fonts/latin_Faces.md`) and Translations (Quran_Resources, `Project_Manag/Docs/Internal/Categories/translations.md`): which faces carry which scripts, which letters each face has, and the translation list. Adds to the skill's right-to-left page.
 - [Design system](../../Architecture/design_System.md): Arabic is always right to left, a translation takes the direction of its own language. Adds to the skill's right-to-left page.
 - [Calendar screens](../../Calendar/screens.md): the Hijri date leads and the Gregorian date stays beside it, built with the date-line helper. Adds to the skill's translating page for dates.
 

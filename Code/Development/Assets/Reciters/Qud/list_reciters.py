@@ -12,7 +12,7 @@ The list is written to Scratch only: QUD's catalogue is under its license and no
     uv run Code/Development/Assets/Reciters/Qud/list_reciters.py --folder Scratch/Audit/Qud/Zip --out Scratch/Audit/Qud/reciters.md
 
 The folder holds QUD's `catalog.json` and MP3Quran's reciters in Arabic and English (`mp3quran_ar.json`, `mp3quran_eng.json`),
-see Quran_Assets, Project_Manag/Docs/Providers/qud_Technologies.md, "How to get it".
+see Quran_Resources, Project_Manag/Docs/External/Providers/qud_Technologies.md, "How to get it".
 """
 import argparse
 import json

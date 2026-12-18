@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The colour of the drop on Android's splash: each theme's ink (splash_themes.xml, written from AppTheme). -->
+    <attr name="splashDrop" format="color" />
+</resources>

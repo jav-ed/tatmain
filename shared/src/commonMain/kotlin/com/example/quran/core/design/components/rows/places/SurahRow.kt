@@ -22,6 +22,7 @@ fun SurahRow(
     /** Starts the recitation of this surah from a bare play glyph at the end of the row, or null where the row has none. */
     onListen: (() -> Unit)? = null,
     audio: RowAudio = RowAudio.None,
+    numberModifier: Modifier = Modifier,
     /** What stands at the end of a row that has no Arabic name and no play glyph (the star of a saved place), see [PlaceRow]. */
     trailing: (@Composable () -> Unit)? = null,
 ) {
@@ -36,6 +37,7 @@ fun SurahRow(
         longClickLabel = longClickLabel,
         onListen = onListen,
         audio = audio,
+        numberModifier = numberModifier,
         trailing = trailing,
     )
 }

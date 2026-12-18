@@ -8,7 +8,7 @@
 Resumes completed surahs from an atomic job record and interrupted audio only with a strong validator.
 The disposable cache is bounded to one audio file (512 MiB). It is never the held-original asset tree.
 Only a fully verified 114-surah recording enters --verified; a failed recording stays explicitly rejected.
-See Quran_Assets: Project_Manag/Docs/Categories/audio.md. This job imports no Quran text or translations.
+See Quran_Resources: Project_Manag/Docs/Internal/Categories/audio.md. This job imports no Quran text or translations.
 """
 import argparse
 from datetime import datetime, timezone
@@ -23,7 +23,7 @@ import urllib.request
 from candidates import candidates, check_job
 from inspect_audio import inspect
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import assets_library  # noqa: F401  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401  (puts the tools of Quran_Resources on the import path)
 from Acquisition.state import write_json
 from Acquisition.transfer import download, discard_verified_cache
 from assets_manifest import DEFAULT_ASSETS, load, sha256_file

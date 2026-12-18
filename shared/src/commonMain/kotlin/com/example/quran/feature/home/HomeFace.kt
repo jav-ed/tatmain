@@ -1,6 +1,5 @@
 package com.example.quran.feature.home
 
-import com.example.quran.core.design.scene.SceneCamera
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -80,7 +79,6 @@ internal fun HomeFace(
     atOnce: Boolean = false,
     barLift: Dp = 0.dp,
     showMenu: Boolean = true,
-    camera: SceneCamera = SceneCamera.Fixed,
     wordsAlpha: () -> Float = { 1f },
     behind: PictureBehind? = null,
     insets: WindowInsets = WindowInsets.safeDrawing,
@@ -115,13 +113,7 @@ internal fun HomeFace(
     val pictureSky = shownSky(scene, sky.moment)
     val look = sceneLook(settings.picture, pictureSky, wordsBottom, atOnce)
     Box(modifier.fillMaxSize().background(look.background).onSizeChanged { faceHeight = it.height; faceWidth = with(density) { it.width.toDp() } }) {
-        // The veil under the foot reaches up to the top of it, from the bottom of the screen: the bar of the system stands under the foot, so its height is part of it.
-        SceneBackdrop(
-            scene, pictureSky, sky.moon, look, wordsBottom, camera = camera, barLift = lift, foot = linesHeight + with(density) { insets.getBottom(density).toDp() },
-            // The idle Home breeze can settle. Keep the picker and touch-driven viewer at their usual cadence.
-            settleBreeze = touch != null,
-            modifier = if (behind == null) Modifier else Modifier.recordedAsBehind(behind),
-        )
+        SceneBackdrop(scene, pictureSky, sky.moon, modifier = if (behind == null) Modifier else Modifier.recordedAsBehind(behind))
         // What stands on the scene fades as a view comes over it, so the edge of the view never cuts a line of it in half.
         Box(Modifier.fillMaxSize().windowInsetsPadding(insets).padding(bottom = lift).graphicsLayer { alpha = wordsAlpha() }) {
             if (showMenu) MenuDrop(touch, look.ink)

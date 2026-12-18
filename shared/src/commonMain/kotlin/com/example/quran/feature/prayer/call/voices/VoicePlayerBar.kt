@@ -44,7 +44,7 @@ import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.adhanClock
 import com.example.quran.core.prayer.adhan.recordingId
 import com.example.quran.core.prayer.model.Prayer
-import com.example.quran.feature.prayer.adhan.player.Dusk
+import com.example.quran.core.design.scene.web.Dusk
 import com.example.quran.feature.prayer.adhan.player.ListeningScreen
 import com.example.quran.feature.prayer.adhan.player.controls.VoiceTrack
 

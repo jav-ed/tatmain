@@ -1,6 +1,6 @@
 # Decision: QUD's ayah times in the app
 
-**Owner, 2026-12-01: MP3Quran gives the audio, QUD gives the times wherever it has the same recording, and the app fetches them itself by a link.** This page holds how the app does that, what was chosen and why, and what a listener sees. Which voices fit and what was measured: [recitation sources](../Investigation/Recitation_Sources/linker_Recitation_Sources.md). QUD's conditions: Quran_Assets, `Project_Manag/Docs/Permissions/Granted/qud_Technologies.md`.
+**Owner, 2026-12-01: MP3Quran gives the audio, QUD gives the times wherever it has the same recording, and the app fetches them itself by a link.** This page holds how the app does that, what was chosen and why, and what a listener sees. Which voices fit and what was measured: [recitation sources](../Investigation/Recitation_Sources/linker_Recitation_Sources.md). QUD's conditions: Quran_Resources, `Project_Manag/Docs/External/Permissions/Granted/qud_Technologies.md`.
 
 ## How it works
 
@@ -11,7 +11,7 @@
 
 ## The scripts
 
-They lie in `Code/Development/Assets/Reciters/Qud/`, and QUD's zips they read stay in `Scratch/Audit/Qud/Zip/`. `qud_zip.py` reads a zip for all of them (catalog, times, the canonical rows, the ayat left out): a new script uses it rather than its own copy (2026-12-02). Sound is read and compared with the shared helpers of Quran_Assets (`Code/Sound/`).
+They lie in `Code/Development/Assets/Reciters/Qud/`, and QUD's zips they read stay in `Scratch/Audit/Qud/Zip/`. `qud_zip.py` reads a zip for all of them (catalog, times, the canonical rows, the ayat left out): a new script uses it rather than its own copy (2026-12-02). Sound is read and compared with the shared helpers of Quran_Resources (`Code/Sound/`).
 
 - `select_voices.py`: which voices and surahs take QUD's times; writes `selection.json`, with the places that were heard (`HEARD`).
 - `check_recitation.py`, `same_recording.py`, `start_offset.py`: whether a recitation of QUD fits our recording, by its rows, its lengths and its pauses.

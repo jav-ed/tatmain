@@ -81,7 +81,7 @@ sealed interface AudioShape {
     /**
      * One file per surah, and a list of the start of every ayah in it (see [AyahTimes]). The surah is one continuous
      * recording and the ayah is read off the playing position. [withoutTimes] are the surahs whose times were found not to
-     * belong to their file (Quran_Assets: Project_Manag/Docs/Categories/audio.md): they play from the start of the file and nothing
+     * belong to their file (Quran_Resources: Project_Manag/Docs/Internal/Categories/audio.md): they play from the start of the file and nothing
      * follows along, because times are never guessed. The build writes the set from `timing_rejected` of the verification evidence (`GenerateReciterCatalogue.kt`); only Raad Al-Kurdi's is written by hand.
      * A surah lands in it when its table is missing, lists another count of ayat (nine voices have one row too many in nearly every surah and wait to be checked again with the lead-in rule; Abdulbasit's were taken in 2026-12-02), ends far from the end of the file or does not match the pauses:
      * the causes, the count and what is open are in Project_Manag/Docs/Assets/Reciters/known_Issues.md.
@@ -226,7 +226,7 @@ object Reciters {
     private val formerIds = mapOf("ar.mahermuaiqly" to "mp3quran.102")
 
     /**
-     * The voices that are not offered ([Alafasy], owner, 2026-12-11) but that the lists we read still name: the recitation catalogue of Quran_Assets and the hosted list of faces.
+     * The voices that are not offered ([Alafasy], owner, 2026-12-11) but that the lists we read still name: the recitation catalogue of Quran_Resources and the hosted list of faces.
      * Those two skip exactly these ids ([isWithdrawn]); any other id they name that is not in [all] still stops the app ([byId]).
      */
     private val withdrawnIds = setOf(Alafasy.id)

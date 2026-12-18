@@ -94,6 +94,9 @@ data class ReadingSettings(
 
     val reciter: Reciter get() = Reciters.byId(reciterId)
 
+    /** What the platform's splash wears at the next start: the theme chosen, or the pair the phone's own setting picks from. */
+    val launchTheme: LaunchTheme get() = if (followSystem) LaunchTheme.Follow(lightTheme, darkTheme) else LaunchTheme.Chosen(theme)
+
     /** The theme to draw: the one chosen, or what the system's setting picks when the reader follows the system. */
     fun themeFor(systemIsDark: Boolean): AppTheme = when {
         !followSystem -> theme

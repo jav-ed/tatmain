@@ -39,7 +39,7 @@ In this order, always:
 
 - **The thanks** comes from `thanksWords` and nowhere else. An Islamic institution gets the du'a, everyone else a plain "Thank you, X." A person is thanked plainly. The King Fahd Glorious Quran Printing Complex (an Islamic institution by the owner's table, but not a provider yet) is said with the flag set in the code and a comment that points at the table.
 - **The line to everyone** at the top is a plain "Thank you to everyone whose work is in this app.", because it also reaches people and companies, and the du'a is only for Islamic institutions. (The page said "JazakAllahu khairan to everyone" before, which was the du'a words for everyone. The owner decides if he wants it back, see [to decide](../../Live_Working/Owner_Checks/to_Decide.md).)
-- **No status of ours** on a page for the reader. "For development only until we have asked" is a fact of the project, not of the reader, and it lives in the register (Quran_Assets, `Project_Manag/Docs/Permissions/register.md`) where the release gate is. The page says the plain fact: "This site states no terms for its recordings."
+- **No status of ours** on a page for the reader. "For development only until we have asked" is a fact of the project, not of the reader, and it lives in the register (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`) where the release gate is. The page says the plain fact: "This site states no terms for its recordings."
 - **No claim a licence does not give.** Nothing is added to what the sources say.
 
 ### The pictures

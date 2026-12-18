@@ -10,7 +10,7 @@ The Arabic recitation exists. The translations have no audio. A TTS voice reads 
 
 ## First test
 
-- **Text:** `en.sahih` (Saheeh International), surah 112, 4 ayahs. It is the English translation the app ships (Translations (Quran_Assets, `Project_Manag/Docs/Categories/translations.md`)).
+- **Text:** `en.sahih` (Saheeh International), surah 112, 4 ayahs. It is the English translation the app ships (Translations (Quran_Resources, `Project_Manag/Docs/Internal/Categories/translations.md`)).
 - **Brackets:** in this surah `en.sahih` has one ayah with a bracketed insertion (two bracket characters), so the bracket question is tested for real. Other English files: `en.ahmedraza` and `en.hilali` have it in two ayahs, `en.sarwar` in one, the other 13 files (twelve translations and the transliteration) in none (checked 2026-10-29).
 - **Voice and model:** `heygen/heygen-voice-1-turbo:free` (the free listing, not the paid one, see the results log) through OpenRouter's [speech endpoint](https://openrouter.ai/docs/api/api-reference/tts/create-speech), ten voices (`nadine`, `tabitha`, `bram`, `gareth`, `noelle`, `meredith`, `sabrina`, `lucian`, `weston`, `vincent`). The page does not say which are male or female, listening will.
 - **The text is not changed.** It is sent exactly as imported, brackets included, and the receipt keeps only hashes, never the text. If the brackets sound wrong, a spoken-form copy would be a separate derived text and needs the owner's explicit yes first: a translation is never edited ([Quran text boundary](../../Decisions/quran_Text_Boundary.md)).

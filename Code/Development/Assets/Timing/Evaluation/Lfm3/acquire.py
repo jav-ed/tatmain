@@ -17,7 +17,7 @@ import tarfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE.parents[2]))
-import assets_library  # noqa: F401  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401  (puts the tools of Quran_Resources on the import path)
 from Acquisition.transfer import download
 from Acquisition.state import write_json
 from Archive.cache import ROOT, digest, private_directory

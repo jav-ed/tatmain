@@ -25,7 +25,7 @@ private val PACKS: Map<PaintedLandscape, DownloadPack> by lazy {
         val picture = ScenePicture.entries.singleOrNull { it.painted == landscape }
             ?: error("The painted landscape '${landscape.id}' has no picture in ScenePicture; give it one or drop it from Quran_Resources' selection")
         DownloadPack(
-            id = landscape.packId, kind = AssetKind.Drawing, title = picture.label, detail = "1 painting",
+            id = landscape.packId, kind = AssetKind.Background, title = picture.label, detail = "1 painting",
             provider = DataProvider.OurDrawings, license = License.OurDrawings, files = landscape.files, thanked = emptyList(),
             check = ContentCheck { staged -> staged.forEach { webpSize(it.bytes, it.path, landscape.width, landscape.height) } },
         )

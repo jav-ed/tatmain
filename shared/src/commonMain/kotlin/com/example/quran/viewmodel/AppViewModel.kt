@@ -33,7 +33,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import com.example.quran.core.audio.faces.ReciterFaceFiles
-import com.example.quran.core.scene.drawing.OurDrawing
 import com.example.quran.core.scene.painted.PaintedLandscape
 import com.example.quran.core.scene.painted.pack
 import kotlinx.coroutines.launch
@@ -173,10 +172,15 @@ class AppViewModel(
         val policy = DownloadPolicy(settingsStore.downloads, support.network, viewModelScope).also { it.load() }
         support.qudTimes?.configure(policy)
         val transport = PolicyFileFetcher(support.fetcher, policy)
-        val backgrounds = com.example.quran.core.prayer.adhan.background.PlayerBackgrounds(
-            store, transport, settingsStore.adhanLook, viewModelScope)
+        val backgrounds = com.example.quran.core.scene.web.WebBackgrounds(
+            store, transport, settingsStore.adhanLook, viewModelScope,
+            // First use: the adhan stands on Al-Aqsa at sunset, as on the website.
+            firstChoice = { place ->
+                val picture = com.example.quran.core.scene.ScenePicture.entries.single { it.place == place }
+                adhanLook.update { it.copy(picture = com.example.quran.core.prayer.adhan.look.AdhanPicture.of(picture)) }
+            })
         val installer = PackInstaller(transport, store, freeBytes = support.freeBytes, alongside = { pack, onRetry -> support.qudTimes?.prepareFor(pack, onRetry) })
-        val center = DownloadCenter(repository.downloadCatalog() + fonts.catalog.map { it.pack } + OurDrawing.entries.map { it.pack } + PaintedLandscape.entries.mapNotNull { it.pack } + backgrounds.restore() + readingPack, installer, store,
+        val center = DownloadCenter(repository.downloadCatalog() + fonts.catalog.map { it.pack } + PaintedLandscape.entries.mapNotNull { it.pack } + backgrounds.restore() + readingPack, installer, store,
             viewModelScope, builtIn, policy, catalogueComplete = false, backgrounds = backgrounds, timingSource = support.timingSource?.invoke())
         center.timings?.start(center, transport, viewModelScope)
         // The app reads this text: a removal of all downloads leaves it, and the page says why.

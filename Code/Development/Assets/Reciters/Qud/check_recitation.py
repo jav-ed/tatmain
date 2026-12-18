@@ -22,7 +22,7 @@ from pathlib import Path
 from qud_zip import open_zip
 
 REPO = Path(__file__).resolve().parents[5]
-ASSETS = REPO.parent / "02_Quran_Assets"
+ASSETS = REPO.parent / "02_Quran_Resources"
 # A recording that goes on longer than this after its last ayah is named.
 LOOSE_END_SECONDS = 15
 
@@ -35,7 +35,7 @@ def main():
     args = parser.parse_args()
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    import assets_library  # noqa: F401  (puts the tools of Quran_Assets on the import path)
+    import assets_library  # noqa: F401  (puts the tools of Quran_Resources on the import path)
     from fetch_audio import ayah_counts
 
     catalog, times = open_zip(args.zip)

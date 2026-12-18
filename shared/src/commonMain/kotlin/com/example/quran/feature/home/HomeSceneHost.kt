@@ -59,8 +59,9 @@ internal fun HomeSceneHost(
         // Release Home and its animation clock as soon as the viewer fills the screen.
         if (!open || !revealed) {
             val enabled = available && !open
-            val canExplore = settings.picture.hasSky
-            // A plain page has nothing to pan. A hold there goes straight to the same picker.
+            // A painting opens in the viewer, at full size and in any hour (since 2026-12-18 every picture with a sky is one). The quiet page has nothing to show there, so a hold goes
+            // straight to the picker.
+            val canExplore = settings.picture.painted != null
             val surface = if (enabled) Modifier.sceneHold { point ->
                 if (canExplore) {
                     origin = point
@@ -81,13 +82,13 @@ internal fun HomeSceneHost(
             LaunchedEffect(reveal, reduced) { reveal.animateTo(1f, spec) }
             var tried by rememberSaveable { mutableStateOf<Int?>(null) }
             val shown = remember(sky, tried) { sky.previewAt(tried) }
-            val hour = if (PictureTab.Hour in PictureTab.offeredFor(settings)) {
+            val hour = if (PictureTab.previewsTime(settings)) {
                 HourTry(sky.day, tried, use24Hours) { tried = it }
             } else null
             val mask = if (revealed) Modifier else Modifier.circularReveal(checkNotNull(origin)) { reveal.value }
             Box(Modifier.matchParentSize().then(mask)) {
                 ScenePreview(settings, shown, hour, onChangeBackground = {
-                    // Discard the temporary time and pan. Back from the picker returns to Home.
+                    // Discard the temporary time. Back from the picker returns to Home.
                     open = false
                     onChangeBackground()
                 }) { open = false }

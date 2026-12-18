@@ -17,15 +17,15 @@ Another job than timing a recording (a person recites, the app follows). Listed 
 
 | Software | What to know | Verdict |
 | --- | --- | --- |
-| **TajweedFormer V4** (Quran Lab) | On the device, Kotlin SDK. Page: Quran_Assets, `Project_Manag/Docs/Providers/Speech/quran_Lab.md` | **Keep** for a recitation check; not for timing recordings in bulk without their written approval |
-| **Tilawa 2** | Open models of 25 and 68 MB, CC BY 4.0. Page: Quran_Assets, `Project_Manag/Docs/Providers/Speech/tilawa.md` | **Keep**: the open second way |
+| **TajweedFormer V4** (Quran Lab) | On the device, Kotlin SDK. Page: Quran_Resources, `Project_Manag/Docs/External/Providers/Speech/quran_Lab.md` | **Keep** for a recitation check; not for timing recordings in bulk without their written approval |
+| **Tilawa 2** | Open models of 25 and 68 MB, CC BY 4.0. Page: Quran_Resources, `Project_Manag/Docs/External/Providers/Speech/tilawa.md` | **Keep**: the open second way |
 
 ## Announced, to look for again
 
-The [Tadabur site](https://fherran.github.io/tadabur/#models) lists two larger models as "Coming Soon", without a date: **Tadabur-Whisper-Medium** (on Whisper Medium) and **Tadabur-Whisper-Large** (on Whisper Large V3). They will inshallah come; on 2026-11-30 its Hugging Face page (`huggingface.co/FaisaI`) held only the Small one and an embedding model. Voltaro Studio decided on 2026-11-30 to train a successor of quran-asr-tiny. Project pages: Quran_Assets, `Project_Manag/Docs/Providers/`.
+The [Tadabur site](https://fherran.github.io/tadabur/#models) lists two larger models as "Coming Soon", without a date: **Tadabur-Whisper-Medium** (on Whisper Medium) and **Tadabur-Whisper-Large** (on Whisper Large V3). They will inshallah come; on 2026-11-30 its Hugging Face page (`huggingface.co/FaisaI`) held only the Small one and an embedding model. Voltaro Studio decided on 2026-11-30 to train a successor of quran-asr-tiny. Project pages: Quran_Resources, `Project_Manag/Docs/External/Providers/`.
 
 ## Why the numbers cannot be compared
 
-Each maker measures on other data, mostly on recitations of the ayat the model learned from. A student project shows the effect on one model: 0.33% on familiar data, 4.46% on surahs it never heard. The ayat are a closed set, so a model can know the words by heart and write the expected one where the reciter said another or repeated himself. For anchors that is fine; for judging a recitation it is not. The one comparison on the same recordings that was found, the Tadabur paper, shows that tuning on recitation matters more than size (Quran_Assets, `Project_Manag/Docs/Providers/tadabur.md`).
+Each maker measures on other data, mostly on recitations of the ayat the model learned from. A student project shows the effect on one model: 0.33% on familiar data, 4.46% on surahs it never heard. The ayat are a closed set, so a model can know the words by heart and write the expected one where the reciter said another or repeated himself. For anchors that is fine; for judging a recitation it is not. The one comparison on the same recordings that was found, the Tadabur paper, shows that tuning on recitation matters more than size (Quran_Resources, `Project_Manag/Docs/External/Providers/tadabur.md`).
 
 Whisper also gives times only roughly and can write words into silence (both seen in [our runs](../full_Yasin_Run.md)), so an [alignment](alignment.md) step follows.

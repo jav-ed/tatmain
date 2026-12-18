@@ -11,14 +11,12 @@ downloaded: adhan:aladhan-a1
 sleep: 1200
 wait: 500
 wait: 600
-shot: presets.png
+shot: backgrounds.png
+tap: View all
+wait: 500
+see: Follow Home
 tap: Fjord
-wait: 550
-tap: Get it
 sleep: 1200
-wait: 500
-wait: 500
-tap: Use in player
 wait: 600
 shot: fjord.png
 tap: Sound
@@ -42,24 +40,28 @@ shot: compact.png
 tap: Close the adhan voices
 wait: 600
 callvoices: none
-tap: Scene
+tap: Background
 wait: 550
-tap: Same as the home
+tap: View all
+wait: 500
+tap: Follow Home
 wait: 600
 tap: Motion
 wait: 500
 missing: Moving
-missing: Still
+see: Still
 shot: motion.png
-tap: None
+tap: Still
 wait: 550
-tap: Clouds
+tap: Animated
 wait: 550
 tap: Light
 wait: 600
 shot: light.png
-tap: Presets
+tap: Background
 wait: 550
+tap: View all
+wait: 500
 tap: Al-Aqsa at sunset
 wait: 600
 tap: Sound

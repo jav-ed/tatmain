@@ -15,7 +15,7 @@ A Quran app that reads, sounds and feels as good as we can make it, inshallah. T
 - **Level**: **Core** means the first release we are proud of needs it. **Next** means right after that release. **Later** means wanted, but it needs research, a bigger data source or a decision first.
 - **From**: **Owner** means the owner named it. **Added** means an agent proposed it to complete the list, and the owner decides.
 - **Status**: the tables define features and record built behavior ("Built <date>" or "Partly built: what is missing"), sometimes in a separate "Where it stands" table. The initial code audit was 2026-10-09; later dated records take precedence over older wording in the same row. The central implementation backlog is [Open features](Open/linker_Open.md), reconciled on 2026-10-24 and grouped by purpose with explicit blockers. Completed work leaves that backlog and keeps its built mark here. Standards Q1 to Q14 are ongoing quality requirements, not automatically unbuilt features.
-- **Needs**: the data or capability behind it. A feature whose data is missing or unclear says so, and the matching row in Needs from the owner (Quran_Assets, `Project_Manag/Live_Working/needs_Owner.md`) or the asset page tracks it.
+- **Needs**: the data or capability behind it. A feature whose data is missing or unclear says so, and the matching row in Needs from the owner (Quran_Resources, `Project_Manag/Live_Working/needs_Owner.md`) or the asset page tracks it.
 
 ## Rules every feature follows
 
@@ -35,6 +35,6 @@ A Quran app that reads, sounds and feels as good as we can make it, inshallah. T
 - [Duas](duas.md): the duas section, how a dua that comes from the Quran opens the Quran at its exact ayah and returns, and what is needed for duas that are not from the Quran.
 - [Settings and downloads](Settings_And_Downloads/linker_Settings_And_Downloads.md): the quick switch panel inside the reader, the settings screen, the downloads manager, first run, interface languages, the sources and credits screen, privacy.
 - [Design and quality](design_And_Quality.md): the design language, performance, accessibility, adaptive layouts, offline use, app size and the tests that protect the text. The bar the other pages are measured against.
-- [Prayer times and the adhan](../../Azan/features.md): the feature table of its own (Z1 to Z18): the times with several methods, the place, the qibla, the call to prayer and the muezzin. Times, methods, place and qibla are built (2026-10-11). It lives in the Azan folder with its calculations, sources and screens.
+- [Prayer times and the adhan](../../Azan/features.md) covers calculations, location, the qibla, reminders, scheduled playback, voice selection and synchronized listening.
 - [The Islamic calendar](../../Calendar/linker_Calendar.md): the feature table of its own (C1 to C12): the Hijri date by several countings, the reader's adjustment and the days that matter. The core and the screens are built (2026-10-11): the month page, the days that matter, the choice of the count and the adjustment, and the Hijri date on the prayer page.
 - [Later ideas](later_Ideas.md): memorization mode, widgets, sync across devices, hadith links and other wishes that need a decision before they become features.

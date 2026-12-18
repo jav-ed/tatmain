@@ -9,6 +9,7 @@ import com.example.quran.core.audio.queue.PlaybackRequest
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.SURAH_COUNT
 import kotlinx.coroutines.CoroutineScope
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob

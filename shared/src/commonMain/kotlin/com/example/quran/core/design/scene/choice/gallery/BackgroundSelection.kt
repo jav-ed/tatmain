@@ -1,0 +1,103 @@
+package com.example.quran.core.design.scene.choice.gallery
+
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.example.quran.core.download.formatBytes
+import com.example.quran.core.download.install.DownloadCenter
+import com.example.quran.core.download.model.PackState
+import com.example.quran.core.design.components.downloads.fraction
+import com.example.quran.core.scene.ReadyPlaces
+import com.example.quran.core.scene.ScenePicture
+import com.example.quran.core.scene.painted.readyPlaces
+import com.example.quran.core.scene.web.RequestBackgrounds
+
+internal class BackgroundSelection(
+    val selected: ScenePicture?,
+    val ready: ReadyPlaces,
+    val center: DownloadCenter?,
+    val states: Map<String, PackState>,
+    val expanded: MutableState<Boolean>,
+    private val pending: MutableState<String?>,
+    private val onChoose: (ScenePicture) -> Unit,
+) {
+    fun dismiss() {
+        expanded.value = false
+        pending.value = null
+    }
+
+    fun tap(picture: ScenePicture) {
+        if (ready.has(picture)) {
+            dismiss()
+            onChoose(picture)
+            return
+        }
+        val store = checkNotNull(center) { "Downloading $picture requires a download center" }
+        val id = checkNotNull(picture.packId) { "Built-in picture $picture cannot need a download" }
+        when (states[id]) {
+            null -> checkNotNull(store.backgrounds) { "Missing catalogue for $id" }.open(store)
+            PackState.NotYet, is PackState.Paused, is PackState.Failed -> {
+                pending.value = picture.name
+                store.get(id)
+            }
+            PackState.Waiting, PackState.WaitingForWifi, is PackState.Working -> {
+                if (pending.value == picture.name) pending.value = null
+                store.pause(id)
+            }
+            PackState.Ready -> Unit // The shelf publishes the verified picture on the next composition.
+        }
+    }
+
+    @Composable
+    fun status(picture: ScenePicture): String? {
+        if (ready.has(picture)) return null
+        val id = checkNotNull(picture.packId) { "Built-in picture $picture is missing" }
+        if (center == null) return "Unavailable"
+        val state = states[id]
+        if (state == null) {
+            val catalogue = center.backgrounds ?: return "Unavailable"
+            val problem by catalogue.problem.collectAsState()
+            return if (problem == null) "Loading…" else "Retry"
+        }
+        val pack = center.pack(id)
+        return when (state) {
+            PackState.NotYet -> formatBytes(pack.bytes)
+            PackState.Waiting -> "Queued"
+            PackState.WaitingForWifi -> "Waiting for Wi-Fi"
+            is PackState.Working -> state.fraction(pack)?.let { "${(it * 100).toInt()}%" } ?: "Preparing…"
+            is PackState.Paused -> "Continue"
+            is PackState.Failed -> "Retry"
+            PackState.Ready -> "Preparing…"
+        }
+    }
+}
+
+/** Only an explicit tap in this picker can select an arriving picture. A later choice or
+ * dismissal cancels that intent without cancelling the download itself. */
+@Composable
+internal fun rememberBackgroundSelection(
+    center: DownloadCenter?, selected: ScenePicture?, onChoose: (ScenePicture) -> Unit,
+): BackgroundSelection {
+    val ready = readyPlaces()
+    val states = center?.states?.collectAsState()?.value.orEmpty()
+    val expanded = rememberSaveable { mutableStateOf(false) }
+    val pending = rememberSaveable { mutableStateOf<String?>(null) }
+    val selection = BackgroundSelection(selected, ready, center, states, expanded, pending, onChoose)
+    val wanted = pending.value?.let(ScenePicture::valueOf)
+    if (wanted != null && ready.has(wanted)) {
+        LaunchedEffect(wanted) {
+            if (pending.value == wanted.name) selection.tap(wanted)
+        }
+    }
+    return selection
+}
+
+@Composable
+internal fun CatalogueNotice(selection: BackgroundSelection) {
+    val center = selection.center ?: return
+    RequestBackgrounds(center)
+    val catalogue = center.backgrounds ?: return
+    val error by catalogue.problem.collectAsState()
+    if (error != null && ScenePicture.entries.any { it.place != null && it.packId !in selection.states }) {
+        com.example.quran.core.design.scene.choice.Caption(checkNotNull(error))
+    }
+}

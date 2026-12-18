@@ -100,11 +100,14 @@ vec4 bead(vec2 pos,float gridSize,float speed,float seed){
     uv.y+=hash(vec2(floor(uv.x),seed));
     vec2 cell=floor(uv);
     float id=hash(cell+seed);
-    float path=fract(t*speed*(.67+.55*id)+7.*id);
+    float cycle=t*speed*(.67+.55*id)+7.*id;
+    float path=fract(cycle);
+    // Pick a different landing point after the previous bead has faded.
+    float landing=hash(cell+floor(cycle)+7.);
     float growth=smoothstep(.0,.28,path)*(1.-smoothstep(.907,1.,path));
-    float drop=smoothstep(.63,.98,path);
-    float slip=.08*sin(path*11.+69.*id)*drop;
-    vec2 center=vec2(.27+.46*hash(cell+7.)+slip,.268+.453*drop);
+    float drop=smoothstep(.56+.20*landing,.98,path);
+    float slip=.048*sin(path*11.+69.*id)*drop;
+    vec2 center=vec2(.28+.44*landing+slip,.253+.427*drop);
     vec2 d=fract(uv)-center;
     float size=(.059+.128*sq(id))*(.61+.39*growth);
     d.x+=.094*sin(15.*d.y+seed)*d.y;
@@ -129,16 +132,25 @@ vec3 glass(vec3 c,vec2 p,vec4 lens,float scale){
 }
 // A heavy drop slowly lets go. Surface tension leaves a thin track and a few tiny beads.
 vec3 runoff(vec3 c,vec2 p,vec2 pos,float x,float offset){
-    float age=fract(t*.088+offset);
-    float head=.315+.654*smoothstep(.22,.91,age);
+    // Independent release times and paths prevent paired drops repeating like clockwork.
+    float cycle=t*(.073+.024*offset)+offset;
+    float age=fract(cycle);
+    float seed=hash(vec2(floor(cycle),offset));
+    float onset=.13+.13*seed;
+    float run=smoothstep(onset,.95,age);
+    // A brief hesitation as the contact line catches on the glass.
+    float stick=.26+.38*seed;
+    run-=.053*smoothstep(stick,stick+.09,run)*(1.-smoothstep(stick+.09,stick+.26,run));
+    float head=mix(.255+.11*seed,1.055,run);
+    x+=.118*(seed-.5);
     float tail=head-p.y;
-    float lane=x+.0047*sin(22.*p.y+offset*11.)+.0018*sin(56.*p.y);
+    float lane=x+.0047*sin(22.*p.y+offset*11.+seed*4.)+.0018*sin(56.*p.y);
     float across=(pos.x-lane);
-    float speed=sin(smoothstep(.22,.91,age)*PI);
+    float speed=sin(run*PI);
     vec2 delta=vec2(across,tail/(1.+speed*.56));
     vec2 q=delta/.0076;
     float r=length(q);
-    float alpha=smoothstep(.0,.21,age)*(1.-smoothstep(.88,1.,age));
+    float alpha=smoothstep(.0,onset,age)*(1.-smoothstep(.88,1.,age));
     float path=smoothstep(0.,.019,tail)*(1.-smoothstep(.037,.21,tail));
     float beadlets=pow(.5+.5*cos(p.y*326.+sin(226.*p.y)),6.);
     float wet=path*bell(across/(.0012+.0016*beadlets));
@@ -148,7 +160,7 @@ vec3 runoff(vec3 c,vec2 p,vec2 pos,float x,float offset){
 vec3 landscape(vec2 p){
     float breeze=gust(.167,.34);
     float branch=pool(p,vec2(.404,.554),vec2(.25,.041));
-    vec3 ink=pigment(p+vec2(-.008,.007)*branch*breeze);
+    vec3 ink=pigment(p+vec2(.006,.0025)*branch*breeze);
     vec3 c=ink*mix(vec3(.49,.673,.829),vec3(1.04,1.14,1.11),day+.73*low);
     float lamp=pool(p,vec2(.768,.654),vec2(.104,.063));
     c+=vec3(1.,.431,.091)*lamp*(.24+.32*night+.04*sin(t*1.78));

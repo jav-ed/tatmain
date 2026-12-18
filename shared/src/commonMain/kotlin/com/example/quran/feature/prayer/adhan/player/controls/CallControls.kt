@@ -28,7 +28,7 @@ import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.adhanClock
 import com.example.quran.core.prayer.call.PrayerTest
 import com.example.quran.feature.prayer.adhan.AdhanWords
-import com.example.quran.feature.prayer.adhan.player.Dusk
+import com.example.quran.core.design.scene.web.Dusk
 
 /** Leave the same room while listening and after completion so a tap never shifts the words. */
 @Composable

@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.design.scene.Lcg
 import com.example.quran.core.design.theme.QuranTheme
 
 /** A decorative sunrise on the host's paper. A moving sun is read at draw time, with the hills cached. */

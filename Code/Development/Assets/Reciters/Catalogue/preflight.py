@@ -12,7 +12,7 @@ import sys
 import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-import assets_library  # noqa: F401  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401  (puts the tools of Quran_Resources on the import path)
 from Acquisition.transfer import download, discard_verified_cache
 
 

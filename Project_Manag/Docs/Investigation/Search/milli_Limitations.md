@@ -1,6 +1,6 @@
 # Milli limitations and possible remedies
 
-Investigated 2026-10-27 after the compressed Caddy delivery proof (Quran_Hosting, `Project_Manag/Docs/Investigation/Compression/compressed_Pack_Proof.md`). Delivery works on the tested Android host; matching still differs from Kotlin. This page separates source-supported options from implemented remedies. Production search and Arabic highlighting remain unchanged.
+Investigated 2026-10-27 after the compressed Caddy delivery proof (Quran_Resources, `Project_Manag/Docs/Investigation/Compression/compressed_Pack_Proof.md`). Delivery works on the tested Android host; matching still differs from Kotlin. This page separates source-supported options from implemented remedies. Production search and Arabic highlighting remain unchanged.
 
 The reference is the existing clean Meilisearch clone, pinned at `731937cf5231e3e9ebbb858b94f65f9469b0f494`, workspace 1.55.0. The existing Installations/Refac_Docs notes concern a server for documentation search, not an Android library benchmark. This investigation used that source and those notes. A separate official-documentation clone was not found in the inspected reference registries/folders; do not claim one was read.
 

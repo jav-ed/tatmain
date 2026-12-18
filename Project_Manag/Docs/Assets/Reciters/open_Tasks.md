@@ -1,6 +1,6 @@
 # Reciters: open tasks
 
-The work on recitations, their sources, their times and the reciters' pictures that is still to do (owner, 2026-12-03: each topic keeps its own open tasks in its folder, and an agent's task file only points here). The catalogue itself is [current catalogue](current_Catalogue.md), the sources are compared in [Recitation sources](../../Investigation/Recitation_Sources/linker_Recitation_Sources.md), the problems of single recordings are in [known issues](known_Issues.md), and the stance we take on openly published recitations is in Quran_Assets (`Project_Manag/Docs/Permissions/Recitation_Access/our_Stance.md`). What needs the owner's ear is in [to hear](../../../Live_Working/Owner_Checks/to_Hear.md) and only linked here. A finished task leaves this page.
+The work on recitations, their sources, their times and the reciters' pictures that is still to do (owner, 2026-12-03: each topic keeps its own open tasks in its folder, and an agent's task file only points here). The catalogue itself is [current catalogue](current_Catalogue.md), the sources are compared in [Recitation sources](../../Investigation/Recitation_Sources/linker_Recitation_Sources.md), the problems of single recordings are in [known issues](known_Issues.md), and the stance we take on openly published recitations is in Quran_Resources (`Project_Manag/Docs/External/Permissions/Recitation_Access/our_Stance.md`). What needs the owner's ear is in [to hear](../../../Live_Working/Owner_Checks/to_Hear.md) and only linked here. A finished task leaves this page.
 
 ## Times and sources
 
@@ -22,7 +22,7 @@ The work on recitations, their sources, their times and the reciters' pictures t
 
 ## Pictures
 
-- **Handed to the session "dua feature" by the owner's word (2026-12-02):** download every reciter picture we may use now into Quran_Assets' held pictures, with source and photographer; pictures only on social media are fetched with the web-dev skill, and a message to the person goes from the Rishta Yaqeen account only after the owner's yes to its text.
-- **The rule for those pictures:** our stance covers the reciter, but a photograph belongs to its photographer. Pictures from the reciter's own, his mosque's or his family's pages fit; news agency photographs do not (Quran_Assets, `Project_Manag/Docs/Categories/Reciter_Pictures/linker_Reciter_Pictures.md`).
+- **Handed to the session "dua feature" by the owner's word (2026-12-02):** download every reciter picture we may use now into Quran_Resources' held pictures, with source and photographer; pictures only on social media are fetched with the web-dev skill, and a message to the person goes from the Rishta Yaqeen account only after the owner's yes to its text.
+- **The rule for those pictures:** our stance covers the reciter, but a photograph belongs to its photographer. Pictures from the reciter's own, his mosque's or his family's pages fit; news agency photographs do not (Quran_Resources, `Project_Manag/Docs/Internal/Categories/Reciter_Pictures/linker_Reciter_Pictures.md`).
 - **Way2Quran's pictures:** the letter waits for a route that works, its form refused it ([letters](../../../Live_Working/Emails/letters.md)).
 - **The open choices about pictures** were deferred by the owner ([open issues](../../../Live_Working/open_Issues.md)).

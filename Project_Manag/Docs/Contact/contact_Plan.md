@@ -9,8 +9,8 @@
 The plan must not claim more than this, and it builds on it:
 
 - Every picture, recording, font and text has a credit page with its maker, its licence and its source, and a missing credit is a hard error ([credit tree](../Thanks/credits_Tree.md)).
-- A resource is used when its licence clearly permits our exact use. Otherwise the restriction is recorded and a question to the provider is prepared and left for the owner to send (Permissions (Quran_Assets, `Project_Manag/Docs/Permissions/linker_Permissions.md`)).
-- Reciter photographs come one by one from Wikimedia Commons, each with its own licence, its identity checked against the page it came from, and a recheck of the colleague's returns before anything is adopted (reciter pictures (Quran_Assets, `Project_Manag/Docs/Categories/Reciter_Pictures/linker_Reciter_Pictures.md`)).
+- A resource is used when its licence clearly permits our exact use. Otherwise the restriction is recorded and a question to the provider is prepared and left for the owner to send (Permissions (Quran_Resources, `Project_Manag/Docs/External/Permissions/linker_Permissions.md`)).
+- Reciter photographs come one by one from Wikimedia Commons, each with its own licence, its identity checked against the page it came from, and a recheck of the colleague's returns before anything is adopted (reciter pictures (Quran_Resources, `Project_Manag/Docs/Internal/Categories/Reciter_Pictures/linker_Reciter_Pictures.md`)).
 - A file the reader downloads is used only if its bytes are exactly what we recorded.
 
 ## Options, part by part

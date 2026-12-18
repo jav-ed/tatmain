@@ -1,6 +1,6 @@
 # Features: Duas
 
-A section just for duas. The owner's picture: you see the duas, and for a dua that is known to come from a specific place in the Quran there is a link, and tapping it opens the Quran right there. Data behind it: duas source (Quran_Assets, `Project_Manag/Docs/Categories/duas_Source.md`) (our own list, owner 2026-11-28, not built yet).
+A section just for duas. The owner's picture: you see the duas, and for a dua that is known to come from a specific place in the Quran there is a link, and tapping it opens the Quran right there. Data behind it: duas source (Quran_Resources, `Project_Manag/Docs/Internal/Categories/duas_Source.md`) (our own list, owner 2026-11-28, not built yet).
 
 Two kinds of dua must be kept apart, because they have different rules:
 
@@ -20,4 +20,4 @@ Two kinds of dua must be kept apart, because they have different rules:
 
 ## Where the list comes from
 
-The Quranic duas get **our own list** (owner, 2026-11-28, deferred): our own selection of passages, categories and titles, with Quran.com and other lists only as witnesses, never copied, and checked by the owner before it is public. The duas of the Sunnah need one chosen source and its yes. Evidence, plan, file tree and building blocks are in the topic [Duas](../../Dua/linker_Dua.md). See also Needs from the owner (Quran_Assets, `Project_Manag/Live_Working/needs_Owner.md`).
+The Quranic duas get **our own list** (owner, 2026-11-28, deferred): our own selection of passages, categories and titles, with Quran.com and other lists only as witnesses, never copied, and checked by the owner before it is public. The duas of the Sunnah need one chosen source and its yes. Evidence, plan, file tree and building blocks are in the topic [Duas](../../Dua/linker_Dua.md). See also Needs from the owner (Quran_Resources, `Project_Manag/Live_Working/needs_Owner.md`).

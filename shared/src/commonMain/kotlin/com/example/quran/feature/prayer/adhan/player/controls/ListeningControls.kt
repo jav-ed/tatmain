@@ -22,7 +22,7 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.adhan.*
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
-import com.example.quran.feature.prayer.adhan.player.Dusk
+import com.example.quran.core.design.scene.web.Dusk
 import com.example.quran.feature.prayer.call.voices.ringOf
 import com.example.quran.feature.prayer.call.voices.ringWords
 

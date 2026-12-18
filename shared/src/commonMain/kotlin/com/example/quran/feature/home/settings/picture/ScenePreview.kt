@@ -18,7 +18,6 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.scene.SceneBackdrop
-import com.example.quran.core.design.scene.SceneLook
 import com.example.quran.core.design.scene.SkyNow
 import com.example.quran.core.design.scene.choice.HourTry
 import com.example.quran.core.design.scene.choice.PreviewClock
@@ -27,9 +26,8 @@ import com.example.quran.core.design.theme.LocalBarLift
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.theme.SystemBarsFor
 import com.example.quran.core.home.HomeSettings
-import com.example.quran.core.scene.SceneMovement
 
-/** Render the selected layers without Home's text or its veils. Pause and hidden controls stay local. */
+/** Render the chosen picture without Home's text. Pause and hidden controls stay local. */
 @Composable
 internal fun ScenePreview(settings: HomeSettings, sky: SkyNow, hour: HourTry?,
     onChangeBackground: (() -> Unit)? = null, close: () -> Unit) {
@@ -41,11 +39,10 @@ internal fun ScenePreview(settings: HomeSettings, sky: SkyNow, hour: HourTry?,
     val background = if (scene.picture.usesTheme) colors.background else moment.tone.top
     val dark = background.luminance() < .18f
     SystemBarsFor(dark)
-    val look = SceneLook(colors.text, colors.textSecondary, background, dark, veil = null)
     val surface = colors.background.copy(alpha = .94f)
     Box(Modifier.fillMaxSize().background(background).semantics { paneTitle = scene.picture.label }) {
-        PreviewGestures(scene.picture, paused, controls, { controls = !controls }) { camera ->
-            SceneBackdrop(scene, moment, sky.moon, look, wordsBottom = 0f, animate = !paused, preservePhase = true, camera = camera)
+        PreviewGestures(scene.picture, controls, { controls = !controls }) {
+            SceneBackdrop(scene, moment, sky.moon, animate = !paused)
         }
         if (controls) {
             val barLift by LocalBarLift.current
@@ -56,7 +53,7 @@ internal fun ScenePreview(settings: HomeSettings, sky: SkyNow, hour: HourTry?,
                     ActionChip(HomeWords.CHANGE_BACKGROUND, onChangeBackground,
                         Modifier.align(Alignment.TopCenter).padding(horizontal = Spacing.touchTarget + Spacing.s))
                 }
-                if (scene.picture.followsLight && scene.movement != SceneMovement.None) {
+                if (scene.moves) {
                     IconSymbolButton(
                         if (paused) LucideIcons.PlayFilled else LucideIcons.PauseFilled,
                         if (paused) "Resume preview" else "Pause preview",

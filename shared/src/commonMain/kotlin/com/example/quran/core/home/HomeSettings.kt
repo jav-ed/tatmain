@@ -1,9 +1,11 @@
 package com.example.quran.core.home
 
 import com.example.quran.core.design.gestures.FingerDirection
-import com.example.quran.core.scene.BodyPlace
-import com.example.quran.core.scene.FINISHED_LOOKS
+import com.example.quran.core.scene.STARTING_SCENE
 import com.example.quran.core.scene.SceneLight
+import com.example.quran.core.scene.Atmosphere
+import com.example.quran.core.scene.AtmosphereSettings
+import com.example.quran.core.scene.checkEffects
 import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.Scene
@@ -27,7 +29,7 @@ enum class HomeContent(val label: String) {
 }
 
 /**
- * What the reader chose for the home: the starting picture, the light over it ([SceneLight]), where the sun and the moon stand ([BodyPlace]) and what moves in it ([SceneMovement], which the reader can let stand still with [moving]), what each direction of the finger brings, the two quiet extras (the line that names the next prayer, and keeping the arrows at the
+ * What the reader chose for the home: the starting picture, the light over it ([SceneLight]) and what moves in it ([SceneMovement], which the reader can let stand still with [moving]), what each direction of the finger brings, the two quiet extras (the line that names the next prayer, and keeping the arrows at the
  * edges that show which way each slide goes: [showArrows]) and whether the home has done teaching ([hintSeen], saved under its old name from when it only meant that the hint had been
  * shown): it turns true when a finger slides the home once, or when the reader switches "Show how to slide" off in the settings, and false again when the reader switches it back on. While it is
  * false each visit teaches, with a hand that shows each slide in turn (the names under the arrows where the device asks for less motion). A content other than [HomeContent.Nothing] sits on one direction at most:
@@ -35,7 +37,7 @@ enum class HomeContent(val label: String) {
  * slides: up the prayer times, right the Quran, left the calendar, down all features (Project_Manag/Docs/Design/Home/brainstorm_Directions_And_Scenes.md).
  */
 data class HomeSettings(
-    val picture: ScenePicture = FINISHED_LOOKS.first().scene.picture,
+    val picture: ScenePicture = STARTING_SCENE.picture,
     val up: HomeContent = HomeContent.Prayer,
     val right: HomeContent = HomeContent.Quran,
     val left: HomeContent = HomeContent.Calendar,
@@ -45,41 +47,50 @@ data class HomeSettings(
     val showArrows: Boolean = false,
     val hintSeen: Boolean = false,
     val light: SceneLight = SceneLight.SunAndMoon,
-    val bodyPlace: BodyPlace = BodyPlace.Behind,
-    val movement: SceneMovement = if (picture == FINISHED_LOOKS.first().scene.picture) FINISHED_LOOKS.first().scene.movement else SceneMovement.None,
+    val movement: SceneMovement = if (picture == STARTING_SCENE.picture) STARTING_SCENE.movement else SceneMovement.None,
     val moving: Boolean = true,
+    val tuning: AtmosphereSettings = AtmosphereSettings(),
+    val effects: Set<Atmosphere> = emptySet(),
 ) {
     init {
         val used = FingerDirection.entries.map(::contentOf).filter { it != HomeContent.Nothing }
         require(used.size == used.toSet().size) { "A content sits on one direction at most, but the directions say up=$up right=$right left=$left down=$down" }
-        require(picture.offers(light) && picture.offers(movement)) { "The picture $picture cannot be drawn in the light $light with the movement $movement; a picture is chosen with withPicture, which drops what the new one cannot show" }
+        picture.checkEffects(effects, movement)
+        require(picture.offers(movement)) { "The picture $picture cannot show the movement $movement; a picture is chosen with withPicture, which drops what the new one cannot show" }
     }
 
     /** Whether the arrows stand at the edges: until a finger has slid the home once ([hintSeen]), and from then on only where the reader keeps them ([showArrows]). */
     val arrowsShown: Boolean get() = showArrows || !hintSeen
 
-    /** The four choices that draw the picture. */
-    val scene: Scene get() = Scene(picture, light, bodyPlace, movement)
+    /** The three choices that draw the picture. */
+    val scene: Scene get() = Scene(picture, light, movement, tuning, effects)
 
     /** The scene the home draws: with its movement only when the reader lets it move ([moving]) and the phone does not ask for less motion ([systemStill]). */
     fun sceneShown(systemStill: Boolean): Scene = if (moving && !systemStill) scene else scene.still()
 
-    /** [chosen] is the starting picture from now on. The light and the movement stay when the new picture can show them, and are dropped (sun and moon, no movement) when it cannot. */
-    fun withPicture(chosen: ScenePicture): HomeSettings = copy(
-        picture = chosen,
-        light = if (chosen.offers(light)) light else SceneLight.SunAndMoon,
-        movement = if (chosen.offers(movement)) movement else SceneMovement.None,
-    )
+    /**
+     * [chosen] is the starting picture from now on, with its own movement ([ScenePicture.ownMovement]), as a finished look brought it before the looks were folded into the pictures
+     * (owner, 2026-12-18). The light stays.
+     */
+    fun withPicture(chosen: ScenePicture): HomeSettings {
+        if (chosen == picture) return this
+        val kept = effects.filterTo(mutableSetOf()) { it.availableOn(chosen) }
+        val motion = when {
+            kept.isEmpty() -> chosen.ownMovement
+            movement == SceneMovement.None -> SceneMovement.None
+            else -> SceneMovement.Breeze
+        }
+        return copy(picture = chosen, movement = motion, effects = kept)
+    }
 
-    /** A finished look: its picture, light, place of the sun and movement, all at once. */
-    fun withScene(chosen: Scene): HomeSettings = copy(picture = chosen.picture, light = chosen.light, bodyPlace = chosen.place, movement = chosen.movement)
+    /** A whole scene: its picture, light and movement, all at once. */
+    fun withScene(chosen: Scene): HomeSettings = copy(picture = chosen.picture, light = chosen.light, movement = chosen.movement, tuning = chosen.tuning, effects = chosen.effects)
 
     /**
-     * What the home can draw with the drawings of [ready]: these choices, or, while the chosen drawn place is not on the phone or painted (the file was taken off it because it changed at our server,
-     * and the picture page offers it again), the starting look. The choice stays saved, so the place comes back once it is fetched. The app reads the drawings before the home shows, so a
-     * place that is on the phone never flashes the starting look.
+     * What the home can draw with the paintings of [ready]: these choices, or, while the chosen painting is not on the phone (not fetched yet, or taken off it because it changed at our
+     * server, and the picture page offers it again), the starting scene, Ebru, which is in the app. The choice stays saved, so the painting comes back once it is fetched.
      */
-    fun drawableWith(ready: ReadyPlaces): HomeSettings = if (ready.has(picture)) this else withScene(FINISHED_LOOKS.first().scene)
+    fun drawableWith(ready: ReadyPlaces): HomeSettings = if (ready.has(picture)) this else withScene(STARTING_SCENE)
 
     fun contentOf(direction: FingerDirection): HomeContent = when (direction) {
         FingerDirection.Up -> up

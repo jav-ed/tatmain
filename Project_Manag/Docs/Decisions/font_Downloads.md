@@ -7,8 +7,8 @@
 The existing typography folder keeps font choices and drawing rules. Shared installation and verified font loading belong together in `core/fonts/`, because the app shell, font settings and downloads all need them. Platform-specific font construction mirrors that package. The settings controls stay in their existing files; no source move or broad refactor is needed.
 
 ```text
-Quran_Assets, Code/Fonts/              # reviewed selection, generated font catalogue
-Quran_Hosting, Code/Publication/       # immutable copies of the reviewed files
+Quran_Resources, Code/Fonts/              # reviewed selection, generated font catalogue
+Quran_Resources, Code/Publication/       # immutable copies of the reviewed files
 buildSrc/.../quran/build/             # catalogue/manifest validation and resource import
 shared/src/commonMain/.../quran/
   core/fonts/                        # catalogue, verified families and availability

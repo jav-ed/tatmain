@@ -3,7 +3,7 @@
 # `--extra "fontScale: 1.5"` and `2.0` for the large text sizes (the grid goes from three columns to two):
 #   uv run .agents/skills/app-skills/Code/Preview/pages.py Code/Development/Preview/Pages/pages_duas_slide.toml Scratch/Screenshots/duas_slide after --themes light,night,dark --wait-ready 600
 # With the hand clock time passes only through `wait:`, so the page ends with one. Why and what was seen: Project_Manag/Docs/Dua/Redesign/pages.md ("The home slide").
-common = ["duas: ../02_Quran_Assets/Duas/duas.json", "clock: hand", "home: up=Duas;hint=seen", "prayer: place=Makkah;method=UmmAlQura", "now: 2026-10-21T13:10:00Z"]
+common = ["duas: ../02_Quran_Resources/Duas/duas.json", "clock: hand", "home: up=Duas;hint=seen", "prayer: place=Makkah;method=UmmAlQura", "now: 2026-10-21T13:10:00Z"]
 
 [[page]]
 name = "slide"

@@ -5,7 +5,7 @@ import io.ktor.http.Url
 import io.ktor.util.encodeBase64
 
 /**
- * The login of the testing phase for one exact origin (Quran_Hosting: Decisions/object_Access.md). It answers with the Basic header for an address that is on that origin and for no other:
+ * The login of the testing phase for one exact origin (Quran_Resources: Decisions/object_Access.md). It answers with the Basic header for an address that is on that origin and for no other:
  * the same scheme (https only), the same host written out in full and the same port. A recitation provider, a look-alike name ("tatmain.example.com.other.org"), an address that hides another
  * host behind a user name ("https://tatmain.example.com@other.org") and a plain http address all get null, so the password cannot leave for them. The password is held in this object only; it is not
  * in its [toString], and nothing here writes it anywhere.

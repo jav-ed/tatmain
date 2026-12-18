@@ -64,7 +64,7 @@ def held(relative, roots):
 
 def prepare(output, roots, bundled=False, baseline=False, reuse_from=None):
     output.mkdir(parents=True, exist_ok=True)
-    manifest = json.loads((REPO.parent / "02_Quran_Assets/Manifest/assets_manifest.json").read_text())["files"]
+    manifest = json.loads((REPO.parent / "02_Quran_Resources/Manifest/assets_manifest.json").read_text())["files"]
     ids = IDS
     if bundled:
         index = REPO / "shared/build/generated/appResources/files/quran/translations/index.txt"
@@ -208,7 +208,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["prepare", "jvm", "dex", "android", "verify", "cleanup"])
     parser.add_argument("--output", type=Path, default=REPO / "Scratch/Profiling/Search")
-    parser.add_argument("--assets", type=Path, default=REPO.parent / "02_Quran_Assets")
+    parser.add_argument("--assets", type=Path, default=REPO.parent / "02_Quran_Resources")
     parser.add_argument("--provider-copies", type=Path, default=REPO.parent / "04_Quran_Provider_Copies")
     parser.add_argument("--samples", type=int, default=12)
     parser.add_argument("--jfr", action="store_true")

@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -28,15 +29,17 @@ import com.example.quran.core.design.components.pages.ChoicesSheet
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.scene.SkyNow
-import com.example.quran.core.design.scene.choice.DrawingOffers
+import com.example.quran.core.design.scene.AtmosphereEditor
+import com.example.quran.core.design.scene.choice.gallery.BackgroundGallery
+import com.example.quran.core.design.scene.choice.gallery.BackgroundStrip
+import com.example.quran.core.design.scene.choice.gallery.rememberBackgroundSelection
+import com.example.quran.core.design.scene.choice.HourPanel
 import com.example.quran.core.design.scene.choice.HourTry
 import com.example.quran.core.design.scene.choice.PictureTab
 import com.example.quran.core.design.scene.choice.TabBody
 import com.example.quran.core.design.scene.time.previewAt
 import com.example.quran.core.design.theme.SystemBarsFor
 import com.example.quran.core.download.install.DownloadCenter
-import com.example.quran.core.scene.painted.readyPlaces
-import com.example.quran.core.scene.picturesWith
 import com.example.quran.feature.home.HomeControl
 import com.example.quran.feature.home.HomeFace
 import com.example.quran.feature.home.PrayerLineText
@@ -45,25 +48,26 @@ import com.example.quran.feature.home.restingMarks
 /**
  * The starting picture, its light and its movement (Project_Manag/Docs/Design/Home/backdrop_Layers.md), chosen on the home itself: the page is the face of the home ([HomeFace], the code the
  * home is drawn with, so nothing here is a stand-in) at full size, with the sheet of the choices floating over its foot ([ChoicesSheet], shared with the adhan's settings page). A choice changes the home at once and is kept as it is made,
- * so the reader can go back to the home and see it. The finished looks come first as a way to start. The hour of the picture can be tried in the last tab; that is the page's own and is forgotten
+ * so the reader can go back to the home and see it. The finished looks come first as a way to start. The hour of the picture can be tried in Light; that is the page's own and is forgotten
  * with the page, the home keeps the hour it is. The face answers no touch: a tap on the picture puts the sheet down or brings it up, so the whole home can be looked at, with the lines at the foot
- * standing above the head of the sheet as they stand above the player bar. [day] and [prayerLine] are the lines of the home as they are now. The drawn places of ours are cards once they
- * are on the phone; until then a row under the pictures fetches each from [downloads].
+ * standing above the head of the sheet as they stand above the player bar. [day] and [prayerLine] are the lines of the home as they are now. The gallery fetches each missing picture through [downloads] when its card is chosen.
  */
 @Composable
 fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerLine: PrayerLineText, use24Hours: Boolean, downloads: DownloadCenter?,
-    startOnScene: Boolean, onBack: () -> Unit) {
+    startOnScene: Boolean, onBack: () -> Unit) = AtmosphereEditor {
     val settings = control.settings
     var previewing by rememberSaveable { mutableStateOf(false) }
-    val drawn = readyPlaces()
+    val gallery = rememberBackgroundSelection(downloads, settings.picture) { picture ->
+        control.change { it.withPicture(picture) }
+    }
     // The minute of the wall clock of the place that is tried, or null for the hour it is now.
     var tried by rememberSaveable { mutableStateOf<Int?>(null) }
     val tabs = PictureTab.offeredFor(settings)
     val hour = HourTry(sky.day, tried, use24Hours) { tried = it }
     val shownSky = remember(sky, tried) { sky.previewAt(tried) }
-    // The Home shortcut opens the actual pictures. Settings still introduces the finished looks.
-    var tabName by rememberSaveable { mutableStateOf(if (startOnScene) PictureTab.Picture.name else PictureTab.Looks.name) }
-    val tab = PictureTab.valueOf(tabName)
+    // Every way in opens on the backgrounds: the finished looks that Settings opened on are the backgrounds themselves since 2026-12-18.
+    var tabName by rememberSaveable { mutableStateOf(PictureTab.Picture.name) }
+    val tab = if (tabName == "Hour") PictureTab.Light else PictureTab.valueOf(tabName)
     check(tab in tabs) { "The sheet is on the tab $tab, but ${settings.picture} with the light ${settings.light} offers only $tabs" }
     // How far the lines of the home stand above the foot: the head of the sheet, once it is measured (until then the height of the head at the normal text size).
     var lift by remember { mutableStateOf(PEEK_BEFORE_MEASURED) }
@@ -71,8 +75,8 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
     NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = previewing,
         onBackCompleted = { previewing = false })
     if (previewing) {
-        ScenePreview(settings, shownSky, hour.takeIf { PictureTab.Hour in tabs }) { previewing = false }
-        return
+        ScenePreview(settings, shownSky, hour.takeIf { PictureTab.previewsTime(settings) }) { previewing = false }
+        return@AtmosphereEditor
     }
     // Preserve the sheet and its scroll positions without rendering another window under the preview.
     holder.SaveableStateProvider("pictureChoices") {
@@ -85,16 +89,18 @@ fun HomePictureScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayerL
                 // The sky is behind the system bars here as on the home, so their icons follow the sky.
                 look.barsDark?.let { SystemBarsFor(it) }
                 // A tap on the picture puts the sheet down or brings it up. It sits under the button, and has no node for a screen reader, which has the grip of the sheet for the same thing.
-                Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { expanded = !expanded } })
+                Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { gallery.dismiss(); expanded = !expanded } })
                 val button = Modifier.padding(Spacing.xs).size(Spacing.touchTarget)
                 IconSymbolButton(LucideIcons.ChevronLeft, "Back", onBack, button.align(Alignment.TopStart), tint = look.ink)
-                IconSymbolButton(LucideIcons.Maximize2, "Full-screen preview", { previewing = true }, button.align(Alignment.TopEnd), tint = look.ink)
+                IconSymbolButton(LucideIcons.Maximize2, "Full-screen preview", { gallery.dismiss(); previewing = true }, button.align(Alignment.TopEnd), tint = look.ink)
             }
-            ChoicesSheet(tabs.map { it.label }, tabs.indexOf(tab), onSelect = { tabName = tabs[it].name }, expanded, { expanded = it }, onPeekHeight = { lift = it }, short = short) { index ->
-                TabBody(tabs[index], settings, shownSky, control.change, hour, pictures = picturesWith(drawn))
-                // Under the cards, so the pictures stay the first thing of the tab.
-                if (tabs[index] == PictureTab.Picture) DrawingOffers(downloads, drawn)
+            ChoicesSheet(tabs.map { it.label }, tabs.indexOf(tab), onSelect = { gallery.dismiss(); tabName = tabs[it].name }, expanded, { if (!it) gallery.dismiss(); expanded = it }, onPeekHeight = { lift = it }, short = short,
+                modifier = if (gallery.expanded.value) Modifier.clearAndSetSemantics {} else Modifier) { index ->
+                TabBody(tabs[index], settings, control.change,
+                    backgrounds = { BackgroundStrip(settings.picture, gallery, shownSky) },
+                    previewTime = { HourPanel(hour) })
             }
+            BackgroundGallery(gallery, shownSky, maxHeight)
         }
     }
 }

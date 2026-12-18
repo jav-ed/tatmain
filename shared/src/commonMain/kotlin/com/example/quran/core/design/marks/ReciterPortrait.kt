@@ -28,7 +28,7 @@ import com.example.quran.core.design.theme.QuranTheme
 
 /**
  * The face of a reciter in the lists and on the reciter's page, a square [side] wide. A reviewed photograph is shown in a rounded square.
- * Every other reciter has a mark. Portrait sources and grants are recorded in Quran_Assets: Project_Manag/Docs/Categories/Reciter_Pictures/rules_And_Pipeline.md.
+ * Every other reciter has a mark. Portrait sources and grants are recorded in Quran_Resources: Project_Manag/Docs/Internal/Categories/Reciter_Pictures/rules_And_Pipeline.md.
  * A reciter is a person, so the mark is never a building or a face but something from the world of the Quran: the Quran on its stand, the Kaaba, the moon,
  * Islamic geometry or a plant (see [MarkKind]), and none of them claims anything about who the reciter is or how a person looks.
  * [round] is for the player bar: the same in a circle.

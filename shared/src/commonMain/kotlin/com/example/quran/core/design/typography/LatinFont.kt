@@ -14,7 +14,7 @@ import org.jetbrains.compose.resources.Font
 /**
  * The faces for Latin text that the reader can choose between (feature R19), once for the interface and once for the translations.
  * [System] is the phone's own font. All the others are SIL Open Font License faces kept exactly as published,
- * licenses and the reasons for each: Quran_Assets: Project_Manag/Docs/Categories/Fonts/latin_Faces.md
+ * licenses and the reasons for each: Quran_Resources: Project_Manag/Docs/Internal/Categories/Fonts/latin_Faces.md
  */
 enum class LatinFont(val displayName: String) {
     System("System font"),
@@ -48,7 +48,7 @@ enum class LatinFont(val displayName: String) {
     /**
      * The Latin-script languages (the code before the dot of a translation id) whose letters this face does not all have, so a translation in
      * one keeps the system font instead of showing a letter from another face in the middle of a word. Found on 2026-10-11 by checking the
-     * face's character table for the letters of each language of the translation list (Quran_Assets: Project_Manag/Docs/Categories/Fonts/latin_Faces.md).
+     * face's character table for the letters of each language of the translation list (Quran_Resources: Project_Manag/Docs/Internal/Categories/Fonts/latin_Faces.md).
      */
     val lacksLettersOf: Set<String>
         get() = when (this) {

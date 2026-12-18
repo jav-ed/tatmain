@@ -98,11 +98,22 @@ float rainVeil(vec2 p){
 vec3 waves(vec2 p,float d){
     float z=log(1.+d*12.);
     vec2 q=vec2(34.*p.x,z*46.);
-    float a=noise(q*vec2(.54,.65)+vec2(.81,-.59)*t);
-    float b=noise(q+vec2(.64,1.08)*t+2.6*a);
-    float slope=sin(q.y*4.6+a*8.+b*4.-3.73*t);
-    float chop=(.18+.82*gust(p.x,.39+4.*d))*smoothstep(.0,.023,d);
-    return vec3(vec2(.019*(a-.5),.003*slope+.002*(b-.5))*chop,smoothstep(.37,.99,.67*(slope+b))*a);
+    // Open water takes a longer swell. Short ripples in the sheltered pools lose energy.
+#ifdef COAST
+    float clock=t*(.72+.21*wind);
+    float strength=.93;
+#else
+    float clock=t*(.47+.18*wind);
+    float strength=.77;
+#endif
+    float a=noise(q*vec2(.54,.65)+vec2(.72,-.51)*clock);
+    float b=noise(q*vec2(.94,.89)+vec2(.53,.87)*clock+1.32*a);
+    float phase=q.y*3.84+a*5.2+b*2.7-3.54*clock;
+    float slope=.75*sin(phase)+.25*sin(1.38*phase+.61*q.x+2.03*clock);
+    float reach=smoothstep(.002,.035,d);
+    float chop=(.18+.82*gust(p.x,.39+4.*d))*reach*strength;
+    float gleam=smoothstep(.34,.98,.69*(slope+b))*a;
+    return vec3(vec2(.019*(a-.5),.0026*slope+.0016*(b-.5))*chop,gleam*strength*reach);
 }
 // Small moving caustic cells on the stone under shallow water.
 float caustic(vec2 p){
@@ -118,35 +129,59 @@ float caustic(vec2 p){
     return bell((sqrt(second)-sqrt(near))/.069);
 }
 
+// A moving canopy above the opening gates bands of sunlight. Average light also
+// reaches the steps below and the blue bounce on the opposite wall.
+float slit(float lane,float air){
+    float wide=noise(vec2(5.2*lane+air,.415));
+    float fine=noise(vec2(17.3*lane+.59*air,2.1+.27*wide));
+    return smoothstep(.18,.79,.64*wide+.36*fine);
+}
 vec3 landscape(vec2 p){
     vec3 ink=pigment(p);
-    float d=max(.0,p.y-.699);
+    float depth=max(.0,p.y-.699);
     float water=smoothstep(.689,.708,p.y)*smoothstep(.043,.203,ink.b-ink.r);
     vec3 wave=vec3(0.);
     if(water>.0){
-        wave=waves(p,d);
-        ink=mix(ink,pigment(p+wave.xy*.81),water);
+        wave=waves(p,depth);
+        ink=mix(ink,pigment(p+wave.xy*.52),water);
     }
     float light=day+.67*low+.21*blueHour+.117*night;
-    float opening=smoothstep(.67,.92,luma(ink))*smoothstep(.615,.784,p.x);
     vec3 c=ink*(vec3(.69,.86,.992)+light*vec3(.32,.147,.053))*(.37+.63*light);
     if(p.y<.313)return c;
-    // The entrance and submerged limestone feed different reflections.
-    vec2 origin=vec2(.805,.445);
-    vec2 delta=(p-origin)*vec2(ratio,1.);
-    float a=atan(delta.y,-delta.x);
-    float ray=cloud(vec2(a*22.+drift*4.,1.24));
-    float cone=bell((a-.688-.098*(arc-.5))/.214)*smoothstep(.42,.52,p.y)*(1.-smoothstep(.595,.725,p.y));
-    float shaft=cone*(.07+.24*ray)*light*(1.-.49*overcast);
-    vec3 white=mix(vec3(.67,.896,1.),vec3(1.,.823,.53),evening*low);
-    c+=white*(shaft+.16*opening*light);
-    c+=white*2.7*shaft*stars(p+vec2(.0028*t,-.0046*t),34.);
-    float stone=pool(p,vec2(.179,.602),vec2(.181,.068))*smoothstep(.04,.202,ink.g-ink.r);
-    if(water+stone>.01){
-        float cells=caustic(vec2(12.,38.)*p+wave.yx*28.+vec2(.084*t,.162*t));
-        float shelf=smoothstep(.11,.431,ink.g)*smoothstep(.043,.151,d);
-        c+=vec3(.185,.447,.42)*cells*(shelf*water+stone)*(.29+.71*light);
-        c+=vec3(.246,.658,.79)*water*wave.z*(.11+.39*bell((p.x-.274)/.206));
+    float air=.26*t+.109*sin(.68*t)+.057*sin(.97*t);
+    float pass=slit(.18,air);
+    float mixLight=(.31+.69*light)*(1.-.39*overcast);
+    vec3 white=mix(vec3(.74,.906,1.),vec3(1.,.858,.63),evening*low);
+    // The projected ray coordinate stays continuous from the lip to the waterline.
+    vec2 src=vec2(.876,.416);
+    vec2 d=(p-src)*vec2(ratio,1.);
+    float travel=dot(d,vec2(-.795,.607));
+    float side=dot(d,vec2(.607,.795));
+    float spread=.022+.141*max(0.,travel);
+    float lane=side/spread+.074*sin(t*.43)-.22*(arc-.5)*smoothstep(-.16,.045,altitude);
+    float window=smoothstep(.405,.486,p.y)*(1.-smoothstep(.646,.708,p.y));
+    float beam=bell(lane)*window*smoothstep(.018,.104,travel);
+    float rays=.68*slit(lane,air)+.32*slit(lane+.079,air);
+    float glow=.34*pass+.66*rays;
+    float veil=cloud(vec2(p.x*3.+t*.046,p.y*16.+.06*t));
+    // Take light out of the baked beam before adding the moving rays. Avoid clipped white.
+    float litStone=smoothstep(.14,.46,luma(ink));
+    float shaft=beam*(.47+.53*litStone);
+    c*=1.-shaft*(.327-.234*glow);
+    c+=white*mixLight*beam*(.039+.292*glow)*(.64+.63*veil);
+    float motes=stars(p+vec2(.0046*t,-.006*t),43.)+stars(p+vec2(.0023*t,-.0031*t),73.);
+    c+=white*beam*mixLight*motes*(.38+.52*glow);
+    float aperture=pool(p,vec2(.838,.441),vec2(.128,.057))*litStone;
+    c*=1.-aperture*.253*(1.-pass);
+    float stone=pool(p,vec2(.169,.602),vec2(.19,.084))*smoothstep(.036,.16,ink.g-ink.r);
+    if(water+stone>.005){
+        float cells=caustic(vec2(11.,33.)*p+wave.yx*9.+vec2(.074*t,.092*t));
+        float shelf=smoothstep(.11,.431,ink.g)*smoothstep(.043,.151,depth);
+        float poolLight=pool(p,vec2(.223+.029*sin(.64*t),.736),vec2(.271,.046))*water;
+        c*=1.-.32*poolLight*(1.-pass);
+        c+=vec3(.126,.316,.39)*cells*(shelf*water+.95*stone)*(.32+.68*mixLight);
+        c+=vec3(.19,.433,.61)*water*wave.z*(.08+.31*bell((p.x-.274)/.206));
+        c+=vec3(.074,.21,.23)*stone*pass;
         if(overcast>.5)c+=vec3(.12,.29,.32)*rings(p)*water;
     }
     return c;

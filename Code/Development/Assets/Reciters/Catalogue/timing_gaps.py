@@ -17,7 +17,7 @@ from report import qud_taken
 
 CAUSES = ("accepted", "no table at the source", "table has one row too many", "table lists another count of ayat",
           "pause check says no match", "table ends far from the end of the file")
-# The wording check_times of Quran_Assets gives for a table whose rows are not the ayat 1 to N: how many rows, how many ayat.
+# The wording check_times of Quran_Resources gives for a table whose rows are not the ayat 1 to N: how many rows, how many ayat.
 COUNT = re.compile(r"lists (\d+) ayahs, the surah has (\d+)")
 # The pause gate needs 8 boundaries to judge at all (MIN_BOUNDARIES in check_timings.py), and a recitation that pauses often says little over a few: a proof takes a surah of about 20 ayat.
 PROOF_LEAST_AYAT = 20

@@ -15,7 +15,7 @@ object AssetFiles {
 
     fun file(relative: String): File {
         val holders = roots.map { File(it, relative) }.filter { it.exists() }
-        check(holders.size == 1) { "$relative must be in exactly one of $roots, found in ${holders.size}. Fetch it with the scripts in Quran_Assets (Code/)." }
+        check(holders.size == 1) { "$relative must be in exactly one of $roots, found in ${holders.size}. Fetch it with the scripts in Quran_Resources (Code/)." }
         return holders.single()
     }
 

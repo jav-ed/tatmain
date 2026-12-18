@@ -25,7 +25,7 @@ The menu uses the static portrait exported by [the portrait recipe](how_It_Is_Bu
 | Blender scripts (tracked) | `Code/Development/Models/Prayer_Figure/`, described in [How it is built](how_It_Is_Built.md) |
 | Menu asset | `shared/src/commonMain/composeResources/drawable/prayer_figure.webp` is the only portrait shipped. Use the same asset for both ways into the menu. |
 | Editable still | `portrait.py` writes `portrait.blend` and `portrait.png` together in a fresh output directory outside the app resources. |
-| Full size renders, outside git | `../02_Quran_Assets/Images/Renders/Prayer_Figure/` (transparent PNG, 1152 by 1536: the front and the three-quarter view) |
+| Full size renders, outside git | Quran_Resources, `Images/Renders/Prayer_Figure/` (transparent PNG, 1152 by 1536: the front and the three-quarter view) |
 | Drafts and tests, disposable | `Scratch/Design/Figure/` |
 
 ## Read next

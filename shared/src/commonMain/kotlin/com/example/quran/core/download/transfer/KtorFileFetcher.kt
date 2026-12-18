@@ -20,6 +20,7 @@ import kotlinx.coroutines.CancellationException
 import okio.FileSystem
 import okio.IOException
 import okio.buffer
+import okio.use
 
 /**
  * The transfer, made by the Ktor client: one engine per platform (OkHttp on Android and desktop, Darwin on iOS), the same code above it.

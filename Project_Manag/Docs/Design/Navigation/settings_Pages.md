@@ -23,7 +23,7 @@ Reading preferences, Settings and the reader’s **Translations** tab open the s
 - **Arabic only** clears the additional lines and selects the Arabic layout. Choosing an edition or enabling a reading aid from that layout shows it beneath the Arabic. **Transliteration** opens independent reading aids. The app preserves the original files, saved IDs, reading order and three-line limit.
 - The device language appears once when known. It never changes the selection. Search checks language, edition and translator names. A matching name narrows both the languages and the editions on the next step. Offline choices come from the verified reading list. The [index](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/translation/LanguageIndex.kt) merges the catalogue by ID and keeps transliteration out of translator lists.
 - Opening a language lets the reader browse. Choosing an installed edition applies it. Other editions open the [download confirmation](downloads_Pages.md). Only an explicit choice after verification changes what is read. Back restores the previous level and filter.
-- Settings retains the controls for ordering and comparing multiple installed editions. A selected reading aid occupies one of those places.
+- Settings retains the controls for ordering and comparing multiple installed editions. A selected reading aid occupies one of those places. Moving a row changes the setting immediately. The names move while the controls keep their places. The raised name briefly takes the accent color.
 
 ## Earlier options for the topic pages
 

@@ -203,11 +203,22 @@ vec3 skyOver(vec2 p,vec3 ink){
 vec3 waves(vec2 p,float d){
     float z=log(1.+d*12.);
     vec2 q=vec2(34.*p.x,z*46.);
-    float a=noise(q*vec2(.54,.65)+vec2(.81,-.59)*t);
-    float b=noise(q+vec2(.64,1.08)*t+2.6*a);
-    float slope=sin(q.y*4.6+a*8.+b*4.-3.73*t);
-    float chop=(.18+.82*gust(p.x,.39+4.*d))*smoothstep(.0,.023,d);
-    return vec3(vec2(.019*(a-.5),.003*slope+.002*(b-.5))*chop,smoothstep(.37,.99,.67*(slope+b))*a);
+    // Open water takes a longer swell. Short ripples in the sheltered pools lose energy.
+#ifdef COAST
+    float clock=t*(.72+.21*wind);
+    float strength=.93;
+#else
+    float clock=t*(.47+.18*wind);
+    float strength=.77;
+#endif
+    float a=noise(q*vec2(.54,.65)+vec2(.72,-.51)*clock);
+    float b=noise(q*vec2(.94,.89)+vec2(.53,.87)*clock+1.32*a);
+    float phase=q.y*3.84+a*5.2+b*2.7-3.54*clock;
+    float slope=.75*sin(phase)+.25*sin(1.38*phase+.61*q.x+2.03*clock);
+    float reach=smoothstep(.002,.035,d);
+    float chop=(.18+.82*gust(p.x,.39+4.*d))*reach*strength;
+    float gleam=smoothstep(.34,.98,.69*(slope+b))*a;
+    return vec3(vec2(.019*(a-.5),.0026*slope+.0016*(b-.5))*chop,gleam*strength*reach);
 }
 // Small moving caustic cells on the stone under shallow water.
 float caustic(vec2 p){
@@ -223,45 +234,103 @@ float caustic(vec2 p){
     return bell((sqrt(second)-sqrt(near))/.069);
 }
 
-// Rotation around the crown keeps each trunk fixed. Finer fronds lag on the outside.
-vec2 palm(vec2 p,vec2 base,float span,float seed){
-    vec2 d=(p-base)*vec2(ratio,1.);
-    float r=length(d)/span;
-    float shaft=smoothstep(-.05,.012,d.y)*(1.-smoothstep(.005,.037,abs(d.x-.26*d.y)));
-    float tip=smoothstep(.016,.86,r)*(1.-smoothstep(.84,1.1,r))*(1.-shaft);
-    float s=gust(base.x,.24*seed+.28*r);
-    float twist=tip*(.083*(s-.27*wind)+.018*wind*sin(t*2.7+seed+d.x*62.));
-    return (mat2(cos(twist),sin(twist),-sin(twist),cos(twist))*d-d)/vec2(ratio,1.);
+// The ribs are quadratic arcs in the original 863 x 1823 painting. The root
+// is clamped, flex increases along the rib, and the trailing leaflets lag.
+void frond(inout vec3 field,vec2 pos,vec2 root,vec2 tip,vec2 bow,float radius,float seed,float windNow){
+    vec2 span=tip-root;
+    vec2 local=pos-root;
+    float u=sat(dot(local,span)/dot(span,span));
+    vec2 tangent=span+4.*(1.-2.*u)*bow;
+    vec2 delta=local-u*span-4.*u*(1.-u)*bow;
+    u=sat(u+dot(delta,tangent)/dot(tangent,tangent));
+    delta=local-u*span-4.*u*(1.-u)*bow;
+    float w=1.-smoothstep(.29,1.,length(delta)/radius);
+    vec2 normal=normalize(vec2(-span.y,span.x));
+    float side=dot(normal,delta)/radius;
+    float phase=t*(1.87+.19*sin(seed))-.83*u-abs(side)*.49+seed;
+    float ripple=.63*sin(phase)+.27*sin(phase*1.72+seed);
+    // Air pushes in one direction. The arched ribs convert some of that load into lift.
+    float travel=u*u*(1.55-.55*u);
+    float scale=clamp(length(span)/205.,.39,1.22);
+    float push=windNow*(.83+.18*cos(seed))+.13*wind*ripple;
+    vec2 lift=vec2(1.,.04)-normal*normal.x*.35+vec2(.0,.36*sign(span.x));
+    vec2 flow=scale*travel*(lift*(7.4*push)+normal*(1.97*ripple+.62*side)*wind);
+    field+=vec3(flow,1.)*w;
 }
+vec2 palms(vec2 p){
+    vec2 pos=p*vec2(863.,1823.);
+    if(pos.x>480.||pos.y<619.||pos.y>1239.)return vec2(0.);
+    vec3 field=vec3(0.);
+    if(pos.y<1068.){
+        vec2 a=vec2(137.,866.);
+        float g=gust(p.x,.27)-.27*wind;
+        frond(field,pos,a,vec2(48.,699.),vec2(26.,-34.),38.,1.,g);
+        frond(field,pos,a,vec2(173.,678.),vec2(-7.,-23.),31.,2.8,g);
+        frond(field,pos,a,vec2(269.,691.),vec2(-18.,-38.),41.,3.7,g);
+        frond(field,pos,a,vec2(327.,738.),vec2(-2.,-50.),43.,5.3,g);
+        frond(field,pos,a,vec2(370.,806.),vec2(17.,-49.),39.,.23,g);
+        frond(field,pos,a,vec2(385.,914.),vec2(34.,-48.),47.,2.1,g);
+        frond(field,pos,a,vec2(16.,753.),vec2(-3.,-43.),36.,4.7,g);
+        frond(field,pos,a,vec2(-28.,809.),vec2(-2.,-41.),35.,3.2,g);
+        frond(field,pos,a,vec2(-12.,929.),vec2(-32.,-44.),42.,1.4,g);
+        frond(field,pos,a,vec2(23.,1026.),vec2(-40.,-17.),35.,1.9,g);
+    }
+    if(pos.y>824.&&pos.y<1141.){
+        vec2 b=vec2(248.,1015.);
+        float g=gust(p.x,.48)-.27*wind;
+        frond(field,pos,b,vec2(231.,873.),vec2(21.,-9.),32.,.37,g);
+        frond(field,pos,b,vec2(353.,909.),vec2(-7.,-29.),32.,2.11,g);
+        frond(field,pos,b,vec2(426.,974.),vec2(16.,-41.),33.,.88,g);
+        frond(field,pos,b,vec2(422.,1058.),vec2(23.,-48.),32.,4.64,g);
+        frond(field,pos,b,vec2(158.,952.),vec2(-2.,-18.),25.,1.13,g);
+        frond(field,pos,b,vec2(148.,1082.),vec2(-22.,-30.),29.,5.24,g);
+    }
+    if(pos.y>1012.){
+        vec2 c=vec2(319.,1123.);
+        float g=gust(p.x,.62)-.27*wind;
+        frond(field,pos,c,vec2(351.,1054.),vec2(-8.,-10.),22.,1.1,g);
+        frond(field,pos,c,vec2(409.,1097.),vec2(1.,-23.),26.,2.8,g);
+        frond(field,pos,c,vec2(415.,1152.),vec2(7.,-21.),25.,4.4,g);
+        frond(field,pos,c,vec2(392.,1183.),vec2(15.,-15.),25.,.3,g);
+        frond(field,pos,c,vec2(240.,1139.),vec2(-8.,-17.),26.,5.6,g);
+    }
+    // Normalize overlaps. No rotation of the crown or displacement of adjacent rock.
+    return field.xy/max(1.,field.z)/vec2(863.,1823.);
+}
+
 vec3 landscape(vec2 p){
     vec3 original=pigment(p);
     if(p.y<.356)return skyOver(p,original)+overcast*rainVeil(p);
-    vec2 uv=p;
-    if(p.y<.652){
-        uv+=palm(p,vec2(.162,.48),.137,.13);
-        uv+=palm(p,vec2(.287,.551),.082,1.41);
-        uv+=palm(p,vec2(.389,.616),.056,2.78);
-    }
-    vec3 ink=pigment(uv);
+    vec2 uv=p+palms(p);
+    vec3 moved=pigment(uv);
+    // Only the foreground foliage moves at cliff height. Amber sandstone is stationary.
+    float leaf=smoothstep(.002,.083,max(moved.g-moved.r,original.g-original.r));
+    float keep=smoothstep(.532,.574,p.y)*(1.-leaf);
+    vec3 ink=mix(moved,original,keep);
+    float fan=length(uv-p)*114.;
     float crown=1.-smoothstep(.45,.526,p.x);
-    float sky=1.-smoothstep(.546,.579,uv.y);
+    float sky=1.-smoothstep(.546,.579,p.y);
     float key=smoothstep(.021,.162,ink.b-ink.r)*smoothstep(.108,.32,ink.g);
     key=max(key,smoothstep(.413,.618,ink.b)*smoothstep(.42,.736,ink.g));
     sky*=mix(1.,key,crown*smoothstep(.356,.377,p.y));
     float sunPath=bell((p.x-sun.x)/.29);
     vec3 c=lightOn(ink,.887+.14*shade(p)+.094*sunPath);
+    c+=vec3(.11,.104,.032)*leaf*fan*(day+.52*low);
     if(sky>.001)c=mix(c,skyOver(p,ink),sky);
     float water=marks(p).g;
     if(water>.001){
         float d=max(.0,p.y-.666);
         vec3 wave=waves(p,d);
-        vec3 poolInk=pigment(p+wave.xy);
+        // Reduce the high frequency refraction on an otherwise sheltered pool.
+        float reeds=smoothstep(.815,.94,p.x)*smoothstep(.79,.894,p.y);
+        vec3 poolInk=pigment(p+wave.xy*vec2(.42,.36)*(1.-reeds));
+        water*=1.-reeds;
         float shallow=smoothstep(.745,.824,p.y)*smoothstep(.01,.13,poolInk.g-poolInk.r);
         vec3 surface=lightOn(poolInk,.927+.093*sunPath);
-        float light=caustic(vec2(p.x*14.,p.y*63.)+wave.yx*24.);
+        float light=caustic(vec2(p.x*14.,p.y*55.)+wave.yx*7.);
         surface+=vec3(.145,.259,.188)*light*shallow*(.53+.47*shade(p))*(.16+.84*day+.44*low)*(1.-.7*overcast);
         float sheen=bell((p.x-sun.x+wave.y*16.)/(.063+d*.32));
-        surface+=edgeColor()*wave.z*(.067+.68*sheen);
+        surface+=edgeColor()*wave.z*(.027+.34*sheen);
         surface+=overcast*.24*rings(p)*vec3(.73,.97,.92);
         c=mix(c,surface,water);
     }

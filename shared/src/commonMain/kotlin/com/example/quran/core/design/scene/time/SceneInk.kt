@@ -23,15 +23,13 @@ class SceneInk private constructor(
         /**
          * The ink for a picture whose sky at [share] of the height of the screen is [skyAt] and whose land under the prayer line is [ground]. Both inks are tried with the lightest veil
          * that makes the text read; the one that needs the lighter veil wins, and where both read equally well the one that reads better. [wordsBottom] is where the date ends as laid out, as a
-         * share of the height (0 before it is laid out): a date that ends lower than the layout of a phone is assumed to (a larger text size, a short screen) has its foot checked as well, and
-         * then it may lie over the [subject] of the picture (its tree, its palms), so every place from where the subject begins is checked against that too.
+         * share of the height (0 before it is laid out): a date that ends lower than the layout of a phone is assumed to (a larger text size, a short screen) has its foot checked as well.
          */
-        fun choose(skyAt: (Float) -> Color, ground: Color, wordsBottom: Float, subject: InkSubject? = null): SceneInk {
+        fun choose(skyAt: (Float) -> Color, ground: Color, wordsBottom: Float): SceneInk {
             val spots = spotsFor(wordsBottom)
-            val overSubject = subject?.takeIf { wordsBottom >= it.top }
             val best = listOf(DARK, LIGHT)
                 .map { option ->
-                    val top = lightestVeil { topMargin(option, it, skyAt, spots, overSubject) }
+                    val top = lightestVeil { topMargin(option, it, skyAt, spots) }
                     val bottom = lightestVeil { bottomMargin(option, it, ground) }
                     Candidate(option, top.veil, bottom.veil, minOf(top.margin, bottom.margin))
                 }
@@ -43,14 +41,14 @@ class SceneInk private constructor(
 
         /**
          * The ink for words that stand on a band of a picture rather than on the whole screen (the head of the player): [shares] are where the lines stand, as shares of the height of the whole
-         * picture, each checked in the quiet ink at the size of small text, and over the [subject] where it rises behind them. There is no prayer line, so there is no veil at the bottom.
+         * picture, each checked in the quiet ink at the size of small text. There is no prayer line, so there is no veil at the bottom.
          */
-        fun chooseOver(skyAt: (Float) -> Color, shares: List<Float>, subject: InkSubject? = null): SceneInk {
+        fun chooseOver(skyAt: (Float) -> Color, shares: List<Float>): SceneInk {
             require(shares.isNotEmpty()) { "The ink of a band is chosen for the lines that stand on it, and none were given" }
             val spots = shares.map { Spot(it, READABLE_CONTRAST, QUIET_SHARE) }
             val best = listOf(DARK, LIGHT)
                 .map { option ->
-                    val top = lightestVeil { topMargin(option, it, skyAt, spots, subject) }
+                    val top = lightestVeil { topMargin(option, it, skyAt, spots) }
                     Candidate(option, top.veil, 0f, top.margin)
                 }
                 .minWith(compareBy<Candidate>({ !it.reads }, { if (it.reads) it.top else 0f }, { -it.margin }))
@@ -59,9 +57,6 @@ class SceneInk private constructor(
         }
     }
 }
-
-/** The main thing a picture draws, a tree or the palms: its [color] under the light of the moment and the share of the height [top] where it begins. */
-class InkSubject(val color: Color, val top: Float)
 
 /** An ink and the veil that lifts it, the opposite color of the ink. */
 private class Option(val ink: Color, val veil: Color)
@@ -83,7 +78,7 @@ private val LIGHT = Option(ink = Color(0xFFF7EFDC), veil = Color(0xFF080E1A))
 private const val LARGE_CONTRAST = 3.1
 private const val QUIET_SHARE = 0.9f
 private const val VEIL_STEP = 0.04f
-// A pale dawn over dark firs can need more than half shade under a tall date or the player.
+// A pale sky can need more than half shade under a tall date or the player.
 private const val VEIL_MAX = 0.68f
 
 // The text of the home as the layout of a phone puts it (a status bar of 32 dp, the date from 108 dp below it with a figure of 96 sp, a screen of 852 dp), as shares of the height of the
@@ -102,10 +97,7 @@ private val TOP_SPOTS = listOf(
 private fun spotsFor(wordsBottom: Float): List<Spot> =
     if (wordsBottom > TOP_SPOTS.last().share) TOP_SPOTS + Spot(wordsBottom, READABLE_CONTRAST, QUIET_SHARE) else TOP_SPOTS
 
-private fun topMargin(option: Option, veil: Float, skyAt: (Float) -> Color, spots: List<Spot>, subject: InkSubject?): Double = spots.minOf { spot ->
-    val onSky = marginOver(option, veil, skyAt(spot.share), spot)
-    if (subject != null && spot.share >= subject.top) minOf(onSky, marginOver(option, veil, subject.color, spot)) else onSky
-}
+private fun topMargin(option: Option, veil: Float, skyAt: (Float) -> Color, spots: List<Spot>): Double = spots.minOf { spot -> marginOver(option, veil, skyAt(spot.share), spot) }
 
 private fun marginOver(option: Option, veil: Float, background: Color, spot: Spot): Double {
     val behind = mixed(background, option.veil, veil)

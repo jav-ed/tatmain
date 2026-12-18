@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.scale
 import com.example.quran.core.design.motion.canvas.fir
-import com.example.quran.core.design.scene.Lcg
+import com.example.quran.core.design.motion.canvas.Lcg
 import com.example.quran.core.design.theme.QuranTheme
 import kotlin.math.sin
 

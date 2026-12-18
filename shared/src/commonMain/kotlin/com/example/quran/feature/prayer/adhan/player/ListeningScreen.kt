@@ -1,5 +1,7 @@
 package com.example.quran.feature.prayer.adhan.player
 
+import com.example.quran.core.design.scene.web.Dusk
+import com.example.quran.core.scene.web.RequestBackgrounds
 import com.example.quran.core.design.theme.ClaimFullScreen
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
@@ -40,7 +42,7 @@ import com.example.quran.feature.prayer.adhan.player.controls.ListeningControls
 import com.example.quran.feature.prayer.adhan.player.controls.ListeningTrack
 import com.example.quran.feature.prayer.adhan.player.controls.PlayerOptions
 import com.example.quran.feature.prayer.adhan.player.controls.rememberPlayerVisibility
-import com.example.quran.feature.prayer.adhan.player.scene.FlagLayout
+import com.example.quran.core.design.scene.web.flag.FlagLayout
 import com.example.quran.feature.prayer.call.CallControl
 import com.example.quran.feature.prayer.call.voices.fitWords
 
@@ -51,7 +53,7 @@ internal fun ListeningScreen(
     downloads: DownloadCenter, call: CallControl, sky: SkyNow, favourite: Boolean, onFavourite: () -> Unit,
     onToggle: () -> Unit, onSeek: (Int) -> Unit, action: @Composable () -> Unit, onCollapse: () -> Unit,
 ) = key(voice.id) {
-    RequestPresets(downloads)
+    RequestBackgrounds(downloads)
     // The player takes the whole window: the recitation's reciter bar of the pages under it must not show here.
     ClaimFullScreen()
     val timeline by produceState<ListeningTimeline?>(null, downloads.timingSource, voice.id) { value = ListeningTimeline.load(voice, downloads.timingSource) }
@@ -125,12 +127,12 @@ internal fun ListeningScreen(
                             // The player itself needs no title: the arrow says it closes and the adhan's words say what plays (owner, 2026-12-17).
                             // A panel is another page, so it names itself.
                             if (panel && !options) Column(Modifier.weight(1f).padding(vertical = Spacing.s)) {
-                                QuranText(if (choosing) "Presets" else "Phrases", type.entry, Modifier.semantics { heading() }, color = Dusk.ink)
+                                QuranText(if (choosing) "Backgrounds" else "Phrases", type.entry, Modifier.semantics { heading() }, color = Dusk.ink)
                             }
                         }
                     }
                 }
-                if (choosing) BackgroundPicker(downloads) { choosing = false }
+                if (choosing) BackgroundPicker(downloads, call.look, call.home, sky, checkNotNull(call.changeLook)) { choosing = false }
                 else if (browsing && cues != null && ready) PhraseList(cues, index) { ms -> onSeek(ms); browsing = false }
                 else {
                     val title: @Composable (Boolean) -> Unit = { scrolls ->
@@ -161,7 +163,7 @@ internal fun ListeningScreen(
                 options = false
             })
             if (!panel) PlayerOptions(options, quiet, { options = !options; controlsState.reveal() },
-                backgrounds = if (downloads.backgrounds != null) ({ options = false; choosing = true }) else null,
+                backgrounds = if (call.changeLook != null) ({ options = false; choosing = true }) else null,
                 phrases = if (cues != null && ready) ({ options = false; browsing = true }) else null,
                 saved = favourite, saveLabel = if (favourite) "Remove ${voice.name} from saved voices" else "Save ${voice.name}",
                 onSave = { onFavourite(); options = false },

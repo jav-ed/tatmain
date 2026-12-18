@@ -13,14 +13,14 @@ import kotlinx.serialization.json.Json
 
 /**
  * One picture per reciter that we host ourselves, publicly, so the reciter lists show a face instead of a mark (owner, 2026-12-02: one picture per reciter, hosted
- * by us, a take-down on request). Quran_Assets picks and makes them (`Code/Reciters/Pictures/Faces/faces.py`), Quran_Hosting uploads them to g12 (`Code/Static_Hosting/`).
+ * by us, a take-down on request). Quran_Resources picks and makes them (`Code/Reciters/Pictures/Faces/faces.py`), Quran_Resources uploads them to g12 (`Code/Static_Hosting/`).
  * The list of faces is read from the server, not shipped in the app, so a face that is taken down leaves every phone without an app update ([ReciterFaceFiles]).
  * All faces are one small pack that the app fetches by itself once; the reader sees it in Downloads and can remove it there ([ReciterFacesUpdate]).
  */
 object ReciterFaces {
     const val PACK_ID = "faces"
 
-    // A public address of its own: everything else of the app on g12 stays behind the preview password (Quran_Hosting, Decisions/object_Access.md).
+    // A public address of its own: everything else of the app on g12 stays behind the preview password (Quran_Resources, Decisions/object_Access.md).
     const val ORIGIN = "https://assets.tatmain.javedab.com"
     const val LIST_URL = "$ORIGIN/reciters/faces/manifest.json"
     const val FOLDER = "Pictures/Reciters/Faces"

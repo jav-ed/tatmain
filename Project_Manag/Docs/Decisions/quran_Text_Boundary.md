@@ -19,7 +19,7 @@ A translation is someone's published work. It is shown exactly as published, and
 
 **Safeguards.** The owner's direction (2026-10-08): once we have the assets, the Arabic text and the translations are tracked in git, and we inshallah ensure that not one word ever changes. They are tracked files, never ignored files, so every byte has a history. The mechanisms below are our proposal for the "ensure" part and still need the owner's confirmation.
 
-**Built so far (2026-10-08).** The assets we hold are kept outside git for now (the owner chose to keep them and not push). The first safeguard exists: a manifest with the SHA-256, size, source URL and retrieval time of each file (Quran_Assets, `Manifest/assets_manifest.json`, tracked in git), read-only files, a fetch script that never overwrites, and `verify_assets.py` (Quran_Assets, `Code/`), which fails if any byte differs, a file is missing, writable or unknown. How it works and how to add files: The local copy (Quran_Assets, `Project_Manag/Docs/Descr/inventory.md`). Not built yet: the git hook, the CI run, `CODEOWNERS`, `.gitattributes`, and the display test.
+**Built so far (2026-10-08).** The assets we hold are kept outside git for now (the owner chose to keep them and not push). The first safeguard exists: a manifest with the SHA-256, size, source URL and retrieval time of each file (Quran_Resources, `Manifest/assets_manifest.json`, tracked in git), read-only files, a fetch script that never overwrites, and `verify_assets.py` (Quran_Resources, `Code/`), which fails if any byte differs, a file is missing, writable or unknown. How it works and how to add files: The local copy (Quran_Resources, `Project_Manag/Docs/Descr/inventory.md`). Not built yet: the git hook, the CI run, `CODEOWNERS`, `.gitattributes`, and the display test.
 
 The rest of the proposal, which would inshallah be built when the first text goes into the app:
 
@@ -30,4 +30,4 @@ The rest of the proposal, which would inshallah be built when the first text goe
 - Test that what the app displays equals the imported source, byte for byte.
 - The `.gitignore` never lists the asset folder or its file types.
 
-**Still open:** which verified source to use (research is written, Tanzil is suggested, see Arabic text (Quran_Assets, `Project_Manag/Docs/Categories/arabic_Text.md`)) and under which license. See [Open issues](../../Live_Working/open_Issues.md).
+**Still open:** which verified source to use (research is written, Tanzil is suggested, see Arabic text (Quran_Resources, `Project_Manag/Docs/Internal/Categories/arabic_Text.md`)) and under which license. See [Open issues](../../Live_Working/open_Issues.md).

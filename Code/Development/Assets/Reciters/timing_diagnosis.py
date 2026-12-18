@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import assets_library  # noqa: F401  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401  (puts the tools of Quran_Resources on the import path)
 from Acquisition.transfer import download
 from check_timings import CONTROL_SHIFTS, HOP, assess, loudness
 from Reciters.lead_in_row import without_lead_in

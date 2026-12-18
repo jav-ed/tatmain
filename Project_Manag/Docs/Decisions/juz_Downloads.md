@@ -35,7 +35,7 @@ Keep every file below 300 code lines and inspect the tree before any move. Refac
 
 ## Pack and UI boundaries
 
-Use `juzSpan` from the imported metadata; never infer boundaries from text. Select the existing checked ayah files within those parts and include only a required existing lead-in recording where the player needs it. Files keep their original URL/hash/size and the player's existing `Audio/<reciter>/…` path. Preserve all provider/secondary-source and licence information. Current public-release permission gaps remain in the register (Quran_Assets, `Project_Manag/Docs/Permissions/register.md`); this feature does not clear them.
+Use `juzSpan` from the imported metadata; never infer boundaries from text. Select the existing checked ayah files within those parts and include only a required existing lead-in recording where the player needs it. Files keep their original URL/hash/size and the player's existing `Audio/<reciter>/…` path. Preserve all provider/secondary-source and licence information. Current public-release permission gaps remain in the register (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`); this feature does not clear them.
 
 The reciter screen's 375×667 Light baseline rated 8/10 on 2026-10-25. Its composition is retained, with a Juz downloads route using the existing rows and consent/progress/removal sheet. Sizes name total bytes or an upper bound, because verified shared files are reused. A juz is not ready until every required file is verified. Surah, juz and whole-recitation state agree with the same disk data. Native playback/removal and the source regressions require their own evidence; do not treat compiling them as execution.
 

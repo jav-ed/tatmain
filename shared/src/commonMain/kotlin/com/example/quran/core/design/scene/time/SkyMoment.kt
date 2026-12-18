@@ -39,24 +39,18 @@ class SkyMoment(
     /** Where Dhuhr and Asr stand on the path of the sun, as shares of it (the marks of the sundial). */
     val dhuhrShare: Float = 0.5f,
     val asrShare: Float = 0.72f,
-    // How grey the weather has made this sky (0 to 1): the sun and the moon show less under it.
-    private val dull: Float = 0f,
     /** The hour a painted landscape's shader is drawn in, 0 to 24 ([paintedHour]); the wall clock where no prayer times stand behind the moment. */
     val paintedHour: Float = dayShare * 24f,
 ) {
     /** The one body that is drawn, the sun or the moon, whichever shows more (the sun when they show the same), or null when none shows. */
     fun lead(inFront: Boolean): Body? {
-        val brightness = 1f - DULL_DIMMING * dull
-        val bySun = sun?.let { Body(isSun = true, arc = it, opacity = it.opacity(inFront) * brightness) }
-        val byMoon = moon?.let { Body(isSun = false, arc = it, opacity = it.opacity(inFront) * brightness) }
+        val bySun = sun?.let { Body(isSun = true, arc = it, opacity = it.opacity(inFront)) }
+        val byMoon = moon?.let { Body(isSun = false, arc = it, opacity = it.opacity(inFront)) }
         val shown = if (bySun != null && (byMoon == null || bySun.opacity >= byMoon.opacity)) bySun else byMoon
         return shown?.takeIf { it.opacity >= MIN_OPACITY }
     }
 
-    internal fun withTone(light: SkyTone) = SkyMoment(light, sun, moon, dayShare, dhuhrShare, asrShare, dull, paintedHour)
-
-    /** The same moment under a sky of weather ([grayness], 0 to 1, see [SkyTone.overcast]): grey sky and lands, no stars, a dim sun and moon. */
-    fun overcast(grayness: Float): SkyMoment = if (grayness <= 0f) this else SkyMoment(tone.overcast(grayness), sun, moon, dayShare, dhuhrShare, asrShare, grayness, paintedHour)
+    internal fun withTone(light: SkyTone) = SkyMoment(light, sun, moon, dayShare, dhuhrShare, asrShare, paintedHour = paintedHour)
 
     companion object {
         /** The sky of a reader whose prayer times are not known: no calculated sun or moon. Only the landscape illustration supplies its own sunset. */
@@ -98,6 +92,3 @@ class SkyMoment(
 private const val FADE_SHARE = 0.07f
 private const val EARLIER_PATH_SECONDS = 12_000L
 private const val MIN_OPACITY = 0.01f
-
-// Under a fully grey sky the sun and the moon show a quarter of what they show under a clear one.
-private const val DULL_DIMMING = 0.75f

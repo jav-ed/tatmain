@@ -1,6 +1,6 @@
 # Decision: more than one Arabic script, the Indo-Pak first (R18, R5)
 
-**Status (2026-10-21):** the agent's choice after weighing the options below, owner may overrule. **Built the same day** (blocks 1 to 4 below, and block 5 looked at offscreen at 360 by 780 dp, the Madani text beside it). The owner asked on 2026-10-10 for the Indo-Pak script ("we also need indopak") and said on 2026-10-21 that the choices need not exclude each other: where both can be kept, both are kept and the reader chooses in the settings. The text boundary applies in full ([Quran text boundary](quran_Text_Boundary.md)): one verified source per text, imported 1:1 with a checksum, shown exactly as imported. What was found about the sources is in QUL and Tarteel (Quran_Assets, `Project_Manag/Docs/Providers/Collections/qul_Tarteel.md`) and the [feature queue](../../Live_Working/feature_Queue.md).
+**Status (2026-10-21):** the agent's choice after weighing the options below, owner may overrule. **Built the same day** (blocks 1 to 4 below, and block 5 looked at offscreen at 360 by 780 dp, the Madani text beside it). The owner asked on 2026-10-10 for the Indo-Pak script ("we also need indopak") and said on 2026-10-21 that the choices need not exclude each other: where both can be kept, both are kept and the reader chooses in the settings. The text boundary applies in full ([Quran text boundary](quran_Text_Boundary.md)): one verified source per text, imported 1:1 with a checksum, shown exactly as imported. What was found about the sources is in QUL and Tarteel (Quran_Resources, `Project_Manag/Docs/External/Providers/Collections/qul_Tarteel.md`) and the [feature queue](../../Live_Working/feature_Queue.md).
 
 **Current decision, 2026-12-14.** The app offers the Madani edition from Tanzil and the Indo-Pak edition from QuranWBW. The [Nastaleeq JSON was retired](king_Fahd_Style_Removed.md). The earlier options below explain how we chose the editions.
 
@@ -41,7 +41,7 @@ An Indo-Pak text is **not the Madani text in another font**: its orthography dif
 
 ## The second Indo-Pak text: QuranWBW.com with AlQuran Neo (2026-11-30)
 
-QuranWBW gave permission on 2026-11-29 with conditions (Quran_Assets, `Project_Manag/Docs/Permissions/Granted/quran_Wbw.md`). Its edition is read by `KeyedTextParser` and displayed with `ArabicFont.AlQuranNeo`.
+QuranWBW gave permission on 2026-11-29 with conditions (Quran_Resources, `Project_Manag/Docs/External/Permissions/Granted/quran_Wbw.md`). Its edition is read by `KeyedTextParser` and displayed with `ArabicFont.AlQuranNeo`.
 
 - **The font stays with its edition.** Use `typography.arabic` for the chosen edition, `arabicWords` and `arabicTitle` for names and headings, and `bismillah` for the standalone opening. `ArabicFont.wordsFamily` supplies the supporting face. Madani search results use `arabicMadani`.
 - **Its text closes each ayah with its own sign and number** (private characters that only its font draws), so the reader draws no star beside it (`ArabicScript.endsAyah`). A saved ayah has a small gold star without a number after the sign. The sign is kept on the line of the last word, as the star is.

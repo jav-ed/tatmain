@@ -5,7 +5,7 @@
 """Capture public reciter metadata for source review, without fetching Quran text, recordings or portraits.
 
 Writes a new research snapshot only. Source permission, complete audio hashes and timing validation still gate adoption.
-Owner: Quran_Assets: Project_Manag/Docs/Categories/audio.md.
+Owner: Quran_Resources: Project_Manag/Docs/Internal/Categories/audio.md.
 """
 import argparse
 from datetime import datetime, timezone

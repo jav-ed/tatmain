@@ -26,8 +26,8 @@ A release build without the key in its environment stops at `preReleaseBuild` an
 
 Nobody sees a draft. Before the first one is published, three gates (open issues, [going public](../../Live_Working/open_Issues.md)):
 
-- each text, translation and font the APK carries has a yes for public bundling in the Quran_Assets register;
-- our asset service has its public path (Quran_Hosting, `Project_Manag/Docs/Decisions/object_Access.md`, "Before the public launch"), and `TATMAIN_ASSET_ORIGIN` names it;
+- each text, translation and font the APK carries has a yes for public bundling in the Quran_Resources register;
+- our asset service has its public path (Quran_Resources, `Project_Manag/Docs/Decisions/object_Access.md`, "Before the public launch"), and `TATMAIN_ASSET_ORIGIN` names it;
 - the application id is `com.javedab.tatmain`.
 
 Then, on the owner's yes: `gh release edit v<version> --repo jav-ed/tatmain --draft=false`.

@@ -18,10 +18,11 @@ enum class AssetKind(val label: String, val plural: String, val useWords: String
 
     Picture("Photograph", "Photographs", useWords = "View photographs"),
 
-    Background("Background", "Adhan backgrounds", useWords = "Use in player"),
-
-    /** Drawings of ours that a screen stands on: the town of the adhan screen (core/home/drawing). They are used on the adhan's page, where the reader chooses them. */
-    Drawing("Drawing", "Drawings", useWords = "Choose it for the adhan"),
+    /**
+     * The backgrounds of the home and the adhan, one list since 2026-12-18 (owner): our paintings (ids landscape:…) and the website's backgrounds (ids background:…). The drawings
+     * that had a kind of their own left the app the same day.
+     */
+    Background("Background", "Backgrounds", useWords = "Choose it as a background"),
 
     /** The Arabic text and the text the search looks in, from Tanzil. The app installs it by itself on the first start (Project_Manag/Docs/First_Run) and keeps it while it reads. */
     QuranText("Arabic (Quran)", "Arabic (Quran)", useWords = null),

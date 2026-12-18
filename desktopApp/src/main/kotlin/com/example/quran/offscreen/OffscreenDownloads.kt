@@ -19,7 +19,6 @@ import com.example.quran.core.download.kinds.RecitationPacks
 import com.example.quran.core.download.kinds.JuzPacks
 import com.example.quran.core.fonts.FontCatalog
 import com.example.quran.core.download.transfer.KtorFileFetcher
-import com.example.quran.core.scene.drawing.OurDrawing
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import java.net.URI
@@ -98,8 +97,6 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
             request.url.startsWith("${ReciterFaces.ORIGIN}/adhan/backgrounds/") ->
                 File(assets, "Images/Adhan/Hosted" + URI(request.url).path).readBytes()
             request.url.startsWith("${ReciterFaces.ORIGIN}/reciters/faces/") -> File(assets, "Images/Reciters/Faces/Hosted" + URI(request.url).path).readBytes()
-            // Our drawings, from the tree Quran_Resources makes for our server (Code/Drawings/<name>.py).
-            parent.startsWith("drawing_") -> File(assets, "Images/Drawings/Hosted" + URI(request.url).path).readBytes()
             parent.startsWith("recitation_") || parent.startsWith("juz_") -> audio.bytes(request)
             parent.startsWith("reading_") -> readingFile(request.url).readBytes()
             parent.startsWith("font_") -> {
@@ -145,7 +142,6 @@ fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.
                 val pack = if (id.startsWith(RecitationPacks.ID_PREFIX) || id.startsWith(JuzPacks.ID_PREFIX)) audio.pack(id)
                     else if (id.startsWith(FontCatalog.ID_PREFIX)) fonts.getValue(id)
                     else if (id.startsWith("adhan:")) com.example.quran.core.prayer.adhan.AdhanVoices.byId(id.removePrefix("adhan:")).pack
-                    else if (id.startsWith("drawing:")) OurDrawing.ofPack(id).pack
                     else if (id.startsWith("portraits:")) checkNotNull(com.example.quran.core.audio.ReciterPictures.load().packOf(id.removePrefix("portraits:")))
                     else packs.getValue(TranslationPacks.ID_PREFIX + id)
                 installer.install(pack) {}

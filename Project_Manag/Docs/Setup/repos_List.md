@@ -24,7 +24,7 @@ Convention: every clone uses `git clone --depth 1` and lands inside `/Repos/`. T
   - URL: https://github.com/snakers4/silero-vad
   - Clone: `git clone --depth 1 --filter=blob:none --sparse https://github.com/snakers4/silero-vad.git Repos/silero-vad`, then `git -C Repos/silero-vad sparse-checkout set src/silero_vad`
 
-- **brotli**: Google's Java decoder source for the isolated Android codec comparison, checked 2026-10-27 at tag `v1.2.0`, commit `028fb5a23661f123017c060daa546b55cf4bde29`, MIT. The comparison compiles only unchanged non-test decoder sources to Java 8; it does not bundle the upstream native wrapper or alter the app. Android codec comparison (Quran_Hosting, `Project_Manag/Docs/Investigation/Compression/Codecs/linker_Codecs.md`).
+- **brotli**: Google's Java decoder source for the isolated Android codec comparison, checked 2026-10-27 at tag `v1.2.0`, commit `028fb5a23661f123017c060daa546b55cf4bde29`, MIT. The comparison compiles only unchanged non-test decoder sources to Java 8; it does not bundle the upstream native wrapper or alter the app. Android codec comparison (Quran_Resources, `Project_Manag/Docs/Investigation/Compression/Codecs/linker_Codecs.md`).
   - URL: https://github.com/google/brotli
   - Clone: `git clone --depth 1 --single-branch --branch v1.2.0 --filter=blob:none https://github.com/google/brotli.git Repos/brotli`
 

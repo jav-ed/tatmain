@@ -16,8 +16,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
 import com.example.quran.core.design.components.controls.selection.ActionChip
-import com.example.quran.core.design.components.controls.selection.ChoiceChip
-import com.example.quran.core.design.components.controls.selection.ChoiceChips
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.scene.time.DayNow
@@ -63,12 +70,30 @@ internal fun HourPanel(hour: HourTry) {
     PreviewClock(hour)
     val day = hour.day ?: return
     // The six prayers wrap onto a second line where they do not fit: a row that slid sideways would hide the last of them (Isha) beyond the edge, with nothing to say that it goes on.
-    ChoiceChips(Modifier.padding(horizontal = Spacing.l)) {
+    PreviewTimes {
         val times = day.times
         listOf("Fajr" to times.fajr, "Sunrise" to times.sunrise, "Dhuhr" to times.dhuhr, "Asr" to times.asr, "Maghrib" to times.maghrib, "Isha" to times.isha).forEach { (name, instant) ->
             val at = day.minuteOf(instant)
-            ChoiceChip(name, selected = hour.tried == at, onClick = { hour.onTry(at) })
+            PreviewTime(name, hour.tried == at) { hour.onTry(at) }
         }
+    }
+}
+
+/** Quiet shortcuts below Light. Let the names wrap together instead of clipping the last prayer. */
+@Composable
+internal fun PreviewTimes(content: @Composable () -> Unit) {
+    FlowRow(Modifier.fillMaxWidth().padding(horizontal = Spacing.s).selectableGroup(),
+        horizontalArrangement = Arrangement.SpaceEvenly) { content() }
+}
+
+@Composable
+internal fun PreviewTime(label: String, selected: Boolean, onClick: () -> Unit) {
+    val colors = QuranTheme.colors
+    Box(Modifier.clip(ControlStyle.compact).background(if (selected) colors.highlight else Color.Transparent)
+        .selectable(selected, role = Role.RadioButton, onClick = onClick)
+        .sizeIn(minHeight = Spacing.touchTarget, minWidth = Spacing.touchTarget).padding(horizontal = Spacing.xs),
+        contentAlignment = Alignment.Center) {
+        QuranText(label, QuranTheme.typography.caption, color = if (selected) colors.ornamentText else colors.text)
     }
 }
 

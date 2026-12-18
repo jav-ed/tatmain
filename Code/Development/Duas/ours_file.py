@@ -14,7 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 OURS_FILE = REPO / "shared/src/commonMain/composeResources/files/dua/short_duas.json"
 # The held assets live beside this repository (the same rule as dua_facts.py in this folder).
-PROVIDER_FILE = REPO.parent / "02_Quran_Assets" / "Duas" / "duas.json"
+PROVIDER_FILE = REPO.parent / "02_Quran_Resources" / "Duas" / "duas.json"
 REGISTER = REPO / "Project_Manag/Docs/Dua/Short_Duas/register.md"
 SHEET = REPO / "Scratch/Handoff/short_duas_wording.txt"
 MARKER = "ORIGIN: ours"

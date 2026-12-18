@@ -7,6 +7,7 @@
 - [Translation audio (English first)](translation_Audio.md): a TTS voice (OpenRouter, HeyGen Voice Turbo) reads an imported translation ayah by ayah, so our own audio exists where only the Arabic recitation does today. First test: Saheeh International, surah 112, two voices. The 8 clips exist and sounded very good, but the free listing cannot carry a whole translation.
 - [Licences for translation audio](licences.md): the four layers (our code, the translation's words, the voice output, the free listing that ends 2026-11-30), what was read and what is still open, for the owner's decision of fully open audio: public-domain text and a local open-weight voice instead of the HeyGen free listing.
 - [Local LFM3 speech samples](../lfm3_Speech.md): the owner's local Arabic, German and English comparison with the LFM3 model. It sits one level up for now and may move into this folder later.
+- **Recordings that already exist (2026-12-16):** QuranEnc offers 13 translations read aloud, one MP3 per ayah, under a policy that allows apps (Quran_Resources, `Project_Manag/Docs/External/Providers/Collections/islamic_Content_Association.md`). EveryAyah and Al Quran Cloud have a few more. Weigh them before making speech ourselves when TTS resumes.
 - **Outside this repo:** the multi-model TTS repo (`01_Text_2_Speech`) owns the Kokoro investigation and the note on HeyGen's own API allowance (`heygen_Tts.md`). It is not copied here, so the facts stay in one place.
 
 ## Separate from Audio timing

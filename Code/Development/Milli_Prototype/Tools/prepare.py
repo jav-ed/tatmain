@@ -10,7 +10,7 @@ from environment import HERE, REPO, profile, run, sha
 
 def prepare(output, expanded, reuse):
     base = output / "Base"
-    profile.prepare(base, [REPO.parent / "02_Quran_Assets", REPO.parent / "04_Quran_Provider_Copies"], bundled=not expanded, reuse_from=reuse)
+    profile.prepare(base, [REPO.parent / "02_Quran_Resources", REPO.parent / "04_Quran_Provider_Copies"], bundled=not expanded, reuse_from=reuse)
     state = json.loads((base / "build.json").read_text())
     versions = tomllib.loads((REPO / "gradle/libs.versions.toml").read_text())["versions"]
     kotlin = state["kotlin"]
@@ -38,7 +38,7 @@ def prepare(output, expanded, reuse):
 
 def verify(output):
     build = json.loads((output / "comparison-build.json").read_text())
-    profile.verify_originals(output / "Base", [REPO.parent / "02_Quran_Assets", REPO.parent / "04_Quran_Provider_Copies"])
+    profile.verify_originals(output / "Base", [REPO.parent / "02_Quran_Resources", REPO.parent / "04_Quran_Provider_Copies"])
     for path, expected in build["harness_sha256"].items():
         if sha(REPO / path) != expected:
             raise RuntimeError(f"Comparison source changed after compilation: {path}; prepare a fresh output")

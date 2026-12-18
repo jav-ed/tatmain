@@ -1,17 +1,24 @@
 package com.example.quran.core.scene
 
-import com.example.quran.core.scene.drawing.OurDrawing
 import com.example.quran.core.scene.painted.PaintedLandscape
+import com.example.quran.core.scene.web.WebPlace
 
 /**
- * The places of ours that are on the phone and can be drawn: the drawn places read from their files ([drawn]) and the painted landscapes whose files are
- * installed ([painted]). Every page that offers or draws a picture asks [has], so a picture that waits for its download is never shown half made.
+ * The painted landscapes ([painted]) and the website backgrounds ([places]) whose files are installed on the phone. Every page that offers or draws a picture asks [has], so a picture that
+ * waits for its download is never shown half made.
  */
-data class ReadyPlaces(val drawn: Set<OurDrawing>, val painted: Set<PaintedLandscape>) {
-    fun has(picture: ScenePicture): Boolean = picture.drawing?.let { it in drawn } ?: picture.painted?.let { it.painting == null || it in painted } ?: true
+data class ReadyPlaces(val painted: Set<PaintedLandscape>, val places: Set<WebPlace>) {
+    fun has(picture: ScenePicture): Boolean = when {
+        picture.painted != null -> picture.painted.painting == null || picture.painted in painted
+        picture.place != null -> picture.place in places
+        else -> true
+    }
 
     companion object {
         /** No download is here: only the pictures inside the app. */
         val None = ReadyPlaces(emptySet(), emptySet())
+
+        /** Every download is here: for a choice that is kept while its picture is not on the phone. */
+        val All = ReadyPlaces(PaintedLandscape.entries.toSet(), WebPlace.entries.toSet())
     }
 }

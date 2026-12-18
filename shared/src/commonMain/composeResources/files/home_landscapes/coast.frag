@@ -203,11 +203,22 @@ vec3 skyOver(vec2 p,vec3 ink){
 vec3 waves(vec2 p,float d){
     float z=log(1.+d*12.);
     vec2 q=vec2(34.*p.x,z*46.);
-    float a=noise(q*vec2(.54,.65)+vec2(.81,-.59)*t);
-    float b=noise(q+vec2(.64,1.08)*t+2.6*a);
-    float slope=sin(q.y*4.6+a*8.+b*4.-3.73*t);
-    float chop=(.18+.82*gust(p.x,.39+4.*d))*smoothstep(.0,.023,d);
-    return vec3(vec2(.019*(a-.5),.003*slope+.002*(b-.5))*chop,smoothstep(.37,.99,.67*(slope+b))*a);
+    // Open water takes a longer swell. Short ripples in the sheltered pools lose energy.
+#ifdef COAST
+    float clock=t*(.72+.21*wind);
+    float strength=.93;
+#else
+    float clock=t*(.47+.18*wind);
+    float strength=.77;
+#endif
+    float a=noise(q*vec2(.54,.65)+vec2(.72,-.51)*clock);
+    float b=noise(q*vec2(.94,.89)+vec2(.53,.87)*clock+1.32*a);
+    float phase=q.y*3.84+a*5.2+b*2.7-3.54*clock;
+    float slope=.75*sin(phase)+.25*sin(1.38*phase+.61*q.x+2.03*clock);
+    float reach=smoothstep(.002,.035,d);
+    float chop=(.18+.82*gust(p.x,.39+4.*d))*reach*strength;
+    float gleam=smoothstep(.34,.98,.69*(slope+b))*a;
+    return vec3(vec2(.019*(a-.5),.0026*slope+.0016*(b-.5))*chop,gleam*strength*reach);
 }
 // Small moving caustic cells on the stone under shallow water.
 float caustic(vec2 p){
@@ -225,12 +236,15 @@ float caustic(vec2 p){
 
 // A curved sail and its shadow turn together about a rocking keel.
 vec3 felucca(vec3 c,vec2 p,vec3 water){
-    vec2 center=vec2(.788+.014*sin(.22*t),.734+.00156*sin(1.82*t));
+    // One swell lifts the keel and then rolls the hull. The sail follows with a slight lag.
+    float swell=1.61*t+.26*sin(.57*t);
+    float amplitude=.55+.45*wind;
+    vec2 center=vec2(.788+.009*sin(.22*t),.734+amplitude*(.00131*sin(swell)+.00031*sin(2.42*t)));
     vec2 q=(p-center)*vec2(ratio,1.);
     bool reflected=q.y>.0028;
-    if(reflected) q=vec2(q.x+water.x*1.83,-q.y*1.39+water.y*2.);
+    if(reflected) q=vec2(q.x+water.x*1.34,-q.y*1.39+water.y*1.53);
     q*=1.17;
-    float roll=.032*sin(1.8*t)+.019*sin(2.74*t)+.052*gust(.74,.37);
+    float roll=amplitude*(.023*sin(swell-1.21)+.009*sin(2.42*t-.63))+.043*gust(.74,.37);
     q=mat2(cos(roll),-sin(roll),sin(roll),cos(roll))*q;
     float px=abs(dyPixel.y);
     float high=-q.y;
@@ -269,7 +283,7 @@ vec3 landscape(vec2 p){
     vec3 wave=vec3(0.);
     if(map.g>.0){
         wave=waves(p,d);
-        ink=pigment(p+wave.xy*map.g);
+        ink=pigment(p+wave.xy*map.g*vec2(.73,.59));
     }
     float gold=smoothstep(.119,.44,ink.r-ink.b)*smoothstep(.401,.932,ink.r);
     float shadeLevel=shade(p);
@@ -285,7 +299,8 @@ vec3 landscape(vec2 p){
     if(map.r>.0)c=mix(c,skyOver(p,ink),map.r);
     c+=pool(p,vec2(.252,.675),vec2(.224,.056))*vec3(.134,.048,.009)*dusk;
     if(map.g>.0){
-        float glitter=bell((p.x-.79+wave.y*16.)/(.048+.34*d));
+        // Account for the horizontal offset of the sun in this sky.
+        float glitter=bell((p.x-sun.x-.044/ratio+wave.y*16.)/(.048+.34*d));
         c+=edgeColor()*wave.z*(.086+.398*glitter)*map.g;
         c+=overcast*.17*rings(p)*vec3(.63,.77,.94)*map.g;
     }

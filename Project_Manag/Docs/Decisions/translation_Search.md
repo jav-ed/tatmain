@@ -2,6 +2,14 @@
 
 The owner chose native forgiving search for N5 on 2026-10-25, after the [CPU-only engine investigation](../Investigation/Search/linker_Search.md). It searches verified installed translations offline, independently of which translation the reader shows. The current screen, typography, colors and controls stay in place. This decision adds no engine service, embedding model, dependency or asset download.
 
+## Direct semantic search is shelved
+
+**Owner decision, 2026-12-13.** Keep offline word and reference lookup. Pause work on direct semantic search, including further model tuning and mobile integration. The tested methods too often missed relevant ayat when readers described a subject in their own words. Matching the same reference across translations was a different task.
+
+**Query expansion, 2026-12-14.** Keep QMD 0.6B and Gemma 3 270M IT out of the app. Adding their suggested terms to the strongest conversational search lost more top-three matches than it gained. Both models also added delay and memory use on the phone. The [Android experiment](../Investigation/Search/query_Expansion.md) points to the results in Installations.
+
+Reconsider this if a substantially different retrieval method or better training data becomes available. Judge it on fresh searches from independent readers, including difficult near matches and searches with no suitable result. The [search investigation](../Investigation/Search/linker_Search.md) points to the evidence. Browsing reviewed topics and finding similar ayat remain separate [later features](../Descr/Features/Open/study_And_Duas.md).
+
 ## Matching and source text
 
 `core/search/translation` owns the matching engine; `feature/surahlist/search` owns the existing result rows. The view model supplies installed source IDs and loads their verified files. Arabic search keeps its existing index and Madani display; an Arabic-script query also searches translations so an Urdu keyboard is not excluded.

@@ -79,7 +79,7 @@ fun DownloadKindScreen(kind: AssetKind, center: DownloadCenter, onUse: ((Downloa
         }
         wanted && pack.matches(query)
     }
-    val groups = shown.groupBy { it.detail }.toSortedMap()
+    val groups = shown.groupBy { it.detail }.entries.sortedBy { it.key }
     val picked = pick.picked(ofKind, states)
     // "Select all" is for what is in view: a search that narrows the list narrows it too.
     val inView = shown.filter { states.getValue(it.id).canBePicked() }
@@ -168,7 +168,6 @@ private fun AssetKind.searchHint(): String = when (this) {
     AssetKind.Adhan -> "Voice name"
     AssetKind.Picture -> "Reciter's name"
     AssetKind.Background -> "Background name"
-    AssetKind.Drawing -> "Drawing name"
     AssetKind.Recitation -> error("Recitations are listed on the page of their reciters, not in a list of a kind")
     AssetKind.QuranText -> error("The Quran text has no list of its own")
 }

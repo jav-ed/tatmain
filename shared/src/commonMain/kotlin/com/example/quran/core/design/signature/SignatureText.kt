@@ -4,22 +4,20 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.NoWidowText
-import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.marks.tatmain.TatmainWordmark
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.model.BrandName
+
+// The width the brand font gave the name at 40 sp, so the wordmark of the website takes the same place (owner, 2026-12-18).
+private val NAME_WIDTH = 148.dp
 
 @Composable
 internal fun TatmainName(ink: Color) {
-    QuranText(BrandName.LATIN, QuranTheme.typography.brand.copy(fontSize = 40.sp, lineHeight = 45.sp, letterSpacing = (-1.1).sp),
-        Modifier.semantics { heading() }, ink)
+    TatmainWordmark(ink, NAME_WIDTH, heading = true)
 }
 
 /** Our own reflection. Welcome and About label it separately beneath the imported ayah. */

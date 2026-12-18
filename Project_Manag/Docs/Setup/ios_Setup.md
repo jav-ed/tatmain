@@ -1,6 +1,8 @@
 # Setup: iOS
 
-**The full app still needs an Xcode build on a Mac.** On Linux, Kotlin/Native can check a self-contained iOS adapter against the UIKit declarations by producing a Kotlin library. This does not link the app or run the simulator.
+**The app has not yet run on iOS.** On Linux, Gradle compiles all our iOS Kotlin (below); the link into a framework, the app and the iPhone install go through omarchy-apple-dev.
+
+Without a Mac, the Mac steps can run on Linux or in the cloud: [iOS from Linux](../Investigation/Tooling/ios_From_Linux.md).
 
 ## What a Mac needs
 
@@ -14,6 +16,22 @@
 - `iosApp/iosApp/ContentView.swift` imports `Shared` and shows the Compose screen through `MainViewControllerKt.MainViewController()`.
 - `iosApp/Configuration/Config.xcconfig` holds `TEAM_ID` (empty, stays empty in git), `BUNDLE_ID` (`com.javedab.tatmain`, the same id as the Android app, see [Android setup](android_Setup.md#the-application-id)) and `APP_NAME`. A personal override goes into the gitignored `Config.local.xcconfig`.
 - Deployment target is iOS 15.3, the same as the template.
+
+## Compiling the iOS Kotlin on Linux
+
+Gradle compiles all of `shared/` for iOS on Linux (not the link into a framework). Run it after changing shared or iOS code, since the Android build does not see what only fails on iOS:
+
+```bash
+uv run .agents/skills/app-skills/Code/Build/bounded_gradle.py :shared:compileKotlinIosArm64 -Pkotlin.native.enableKlibsCrossCompilation=true
+```
+
+What compiles on Android and fails here (2026-12-17):
+
+- `@Volatile` needs `import kotlin.concurrent.Volatile`; `Dispatchers.IO` needs `import kotlinx.coroutines.IO`.
+- `.use { }` on an Okio source or sink needs `import okio.use` (on Android it is Java's `Closeable`).
+- Java-only collection calls such as `toSortedMap()`; sort the entries instead.
+- An Objective-C method from a category (`AVAudioSession.setActive`, `AVPlayerItem.forwardPlaybackEndTime`, `UIViewController.popoverPresentationController`) is a Kotlin extension and needs its own `platform.*` import; a plain class method (`AVQueuePlayer.removeAllItems`) needs none. To look up a name: `klib dump-metadata-signatures` on the library in `~/.konan/kotlin-native-prebuilt-linux-x86_64-<version>/klib/platform/ios_arm64/`.
+- `PlatformServices.systemReducesMotion` is a `@Composable` lambda, so pass `{ systemReducesMotion() }`, not a function reference.
 
 ## Checking the app icon
 

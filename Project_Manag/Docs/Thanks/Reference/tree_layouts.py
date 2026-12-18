@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "Design/Navigation/Reference"))
 import mockups as m  # noqa: E402  (the shared frame: css, icon, bar, status, THEMES, W, H)
 
-PICTURES = m.REPO.parent / "02_Quran_Assets/Images/Reciters"
+PICTURES = m.REPO.parent / "02_Quran_Resources/Images/Reciters"
 PHOTO = {"husary": PICTURES / "Portraits/ar.husary.webp", "shuraim": PICTURES / "Portraits/ar.saoodshuraym.webp", "muaiqly": PICTURES / "Portraits/ar.mahermuaiqly.webp", "ajamy": PICTURES / "Portraits/ar.ahmedajamy.webp",
          "hudhaify": PICTURES / "Portraits/ar.hudhaify.webp", "ghamdi": PICTURES / "Gallery/ghamdi-portrait.webp", "budair": PICTURES / "Gallery/albudair-portrait.webp"}
 

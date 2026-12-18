@@ -33,8 +33,8 @@ ROOT = Path(__file__).resolve().parents[3]
 CREAM = "#F2EFE8"
 GROUND = "#0B0B0C"
 
-MARK = ROOT / "shared/src/commonMain/kotlin/com/example/quran/core/design/marks/TatmainDrop.kt"
-DROP, = re.findall(r'^private const val MORNING_DEW = "([^"]+)"$', MARK.read_text(), re.MULTILINE)
+MARK = ROOT / "shared/src/commonMain/kotlin/com/example/quran/core/design/marks/tatmain/TatmainDrop.kt"
+DROP, = re.findall(r'^internal const val MORNING_DEW = "([^"]+)"$', MARK.read_text(), re.MULTILINE)
 # Preserve the launcher's existing visual weight inside its mask (48 of 72 visible units).
 SCALE = 2 / 3
 
@@ -99,6 +99,9 @@ def files() -> dict[Path, bytes | Image.Image]:
     out: dict[Path, bytes | Image.Image] = {
         ROOT / "desktopApp/src/main/resources/icon.png": picture(512, corner=0.22, drop_scale=1.0),
     }
+    # Android's splash draws the drop of the launcher icon at the same place and size whichever icon the reader chose, in the ink of the
+    # theme it will open in (splash_themes.xml); the loading screen puts its own drop on the same pixels (LoadingScreen.kt).
+    out[res / "drawable/splash_drop.xml"] = vector("?attr/splashDrop").encode()
     # Keep both the chooser and the platform artwork in step with the same two drawings.
     for name, asset, preview, ground, foreground, draw, scale, rounded in (
         ("ic_launcher", "AppIcon", "drop", GROUND, vector, picture, 1.0, 0.88),

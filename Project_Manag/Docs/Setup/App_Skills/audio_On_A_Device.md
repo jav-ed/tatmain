@@ -1,6 +1,6 @@
 # Audio on a device
 
-How recitations get onto a phone, an emulator or the desktop tool before the downloads exist, or when a check needs the files at once. The files are fetched first by `fetch_audio.py` (Quran_Assets, `Code/`) into the assets folder outside the repository (the local copy (Quran_Assets, `Project_Manag/Docs/Descr/inventory.md`)); `Code/Development/Device_Checks/install_audio.py` puts them where the app looks.
+How recitations get onto a phone, an emulator or the desktop tool before the downloads exist, or when a check needs the files at once. The files are fetched first by `fetch_audio.py` (Quran_Resources, `Code/`) into the assets folder outside the repository (the local copy (Quran_Resources, `Project_Manag/Docs/Descr/inventory.md`)); `Code/Development/Device_Checks/install_audio.py` puts them where the app looks.
 
 ```bash
 uv run Code/Development/Device_Checks/install_audio.py ar.alafasy-64kbps                       # the recitations into the app's folder on the ready device

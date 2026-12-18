@@ -40,19 +40,18 @@ import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.motion.panWithinFrame
 import com.example.quran.core.design.scene.SkyNow
 import com.example.quran.core.design.scene.choice.PicturePreview
-import com.example.quran.core.design.scene.pictures.skyScene
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.scene.Scene
 import com.example.quran.core.scene.ScenePicture
 import kotlin.math.roundToInt
 
-/** A short camera drift over the chosen drawing. A new minute repaints it without replaying the entrance. */
+/** A short camera drift over the chosen picture. A new minute repaints it without replaying the entrance. */
 @Composable
 internal fun HomeScenePreview(scene: Scene, sky: SkyNow, modifier: Modifier = Modifier) {
     val reduced = LocalSystemReducesMotion.current
     // Navigation restores saveable state after a trip to Home settings. Compare the saved selection itself on return.
     val seen = rememberSaveable { mutableStateOf<String?>(null) }
-    val selection = remember(scene) { listOf(scene.picture.name, scene.light.name, scene.place.name, scene.movement.name).joinToString() }
+    val selection = remember(scene) { listOf(scene.picture.name, scene.light.name, scene.movement.name).joinToString() }
     val drift = remember(scene) { Animatable(if (seen.value == selection || reduced) 0f else 1f) }
     val settle = motionSpec<Float>(Motion.SLOW_MILLIS)
     LaunchedEffect(scene, reduced) {
@@ -73,16 +72,12 @@ internal fun HomeScenePreview(scene: Scene, sky: SkyNow, modifier: Modifier = Mo
                 val h = bounds.maxHeight
                 // Keep the landscape tall enough to see the tops of the trees and the water below.
                 val height = if (picture.usesTheme) h else maxOf(h, (w * 1.48f).roundToInt())
-                val focus = when {
-                    picture.hasSky -> picture.skyScene().horizon - .075f
-                    else -> .55f
-                }
+                val focus = .55f
                 val top = (h * .5f - height * focus).roundToInt().coerceIn(h - height, 0)
                 val image = measurable.measure(Constraints.fixed(w, height))
                 layout(w, h) { image.place(0, top) }
             },
             corner = 0.dp,
-            veiled = false,
         )
     }
 }

@@ -39,7 +39,7 @@ On this older image, `capture_page.py`'s requested 375-dp viewport was letterbox
 ```bash
 uv run Code/Development/Device_Checks/Adhan/fixtures.py \
   --device emulator-5554 --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk \
-  --voice makkah-2013 --voice malmo-2012 \
+  --voice shalqar-2014 --voice malmo-2012 \
   --report Scratch/Audit/Adhan/fixtures.json
 adb -s emulator-5554 shell setprop log.tag.AdhanPlayback DEBUG
 uv run Code/Development/Device_Checks/Adhan/observe.py \

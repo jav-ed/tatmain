@@ -35,5 +35,5 @@ Plain Whisper large-v3-turbo on Cloudflare (18 of 19 anchors in the first pilot)
 - The work is on hold (owner, 2026-10-29); a list is not a go-ahead. A download or a run needs the owner's yes.
 - Every time a model makes is checked against the recording and heard before the app uses it ([reviewed ayah timing](../../../Setup/reviewed_Ayah_Timing.md)).
 - **License of the model and license of what it makes are two questions.** With CC BY-NC models, ask the maker whether the times may go into a public app.
-- **Two families are not used to judge or check our own times until cleared:** QUD's data and Quran Lab's No-Profit models reach what is compared with them. Their terms: QUD and Quran Lab pages (Quran_Assets, `Project_Manag/Docs/Providers/`).
+- **Two families are not used to judge or check our own times until cleared:** QUD's data and Quran Lab's No-Profit models reach what is compared with them. Their terms: QUD and Quran Lab pages (Quran_Resources, `Project_Manag/Docs/External/Providers/`).
 - Riwayah: all are for Hafs unless it says otherwise.

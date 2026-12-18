@@ -14,8 +14,8 @@ from Build.bounded_gradle import run_gradle
 INPUTS = ["androidApp", "shared", "buildSrc", "gradle", "gradlew", "gradle.properties", "settings.gradle.kts", "build.gradle.kts", "Code/Development/Assets"]
 
 
-# The records, selections and catalogues that the build imports are tracked in the Quran_Assets repo beside this one.
-ASSETS = REPO.parent / "02_Quran_Assets"
+# The records, selections and catalogues that the build imports are tracked in the Quran_Resources repo beside this one.
+ASSETS = REPO.parent / "02_Quran_Resources"
 ASSET_INPUTS = ["Manifest", "Code"]
 
 
@@ -25,7 +25,7 @@ def sources():
         raise RuntimeError("Product source is modified; build from the isolated committed app revision")
     names = run(["git", "-C", REPO, "ls-files", "-z", "--", *INPUTS]).stdout.split("\0")
     held = run(["git", "-C", ASSETS, "ls-files", "-z", "--", *ASSET_INPUTS]).stdout.split("\0")
-    return {**{name: sha(REPO / name) for name in names if name}, **{f"Quran_Assets/{name}": sha(ASSETS / name) for name in held if name}}
+    return {**{name: sha(REPO / name) for name in names if name}, **{f"Quran_Resources/{name}": sha(ASSETS / name) for name in held if name}}
 
 
 def signer(apk):
@@ -62,7 +62,7 @@ def build(variant, wait_seconds, origin):
     PRODUCT.mkdir(parents=True, exist_ok=True)
     write(PRODUCT / f"{variant}-inputs.json", before)
     task = {"debug": "assembleDebug", "release": "assembleReleaseCheck"}[variant]
-    assets = (REPO.parent / "02_Quran_Assets").resolve(strict=True)
+    assets = (REPO.parent / "02_Quran_Resources").resolve(strict=True)
     arguments = [f"-Pquran.assets.dir={assets}", f"-Pquran.assets.fontBaseUrl={origin}"]
     print(f"Building committed app {variant}; bounded Gradle output: {PRODUCT / (variant + '-build.log')}", flush=True)
     # Capture only this child process and its Gradle descendants, including the bounded helper's queue messages.

@@ -1,4 +1,8 @@
-<resources>
-    <!-- Android draws this window before the reader's saved theme is available. -->
-    <style name="Theme.Tatmain" parent="@android:style/Theme.Material.Light.NoActionBar" />
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Android draws this window and its splash before the reader's saved theme is available. The splash shows the drop on the page of the
+         theme the app will open in: Splash_Default is a new install's pair, and the app names the reader's own for the next start (splash_themes.xml). -->
+    <style name="Theme.Tatmain.Window" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/splash_drop</item>
+    </style>
+    <style name="Theme.Tatmain" parent="Splash_Default" />
 </resources>

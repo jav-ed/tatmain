@@ -7,6 +7,8 @@ import com.example.quran.core.download.transfer.FetchRequest
 import com.example.quran.core.download.transfer.FileFetcher
 import com.example.quran.core.download.transfer.DownloadFailure
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext

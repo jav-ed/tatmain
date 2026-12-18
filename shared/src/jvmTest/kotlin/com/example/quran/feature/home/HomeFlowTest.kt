@@ -20,7 +20,6 @@ import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.swipeUp
 import com.example.quran.FlowTest
 import com.example.quran.core.design.gestures.FingerDirection
-import com.example.quran.core.scene.BodyPlace
 import com.example.quran.core.home.HomeContent
 import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.SceneLight
@@ -200,7 +199,7 @@ class HomeFlowTest : FlowTest() {
     fun theDuasAreOfferedAsAChoiceOnlyWhereTheBuildHoldsThem() {
         for ((file, offered) in listOf(duasFile to true, null to false)) {
             runApp(newStore(), ready = "About", startRoutes = parseStartRoute("settings:topics"), duasFile = file) {
-                onNodeWithText("Stillwater · 4 slides").performClick()
+                onNodeWithText("Ebru · 4 slides").performClick()
                 onNodeWithText("Slide up").performClick()
                 assertShown("Nothing")
                 assertEquals(offered, onAllNodesWithText("Duas").isNotEmpty(), "the duas on the choice page of a build ${if (file == null) "without" else "with"} the file")
@@ -259,7 +258,7 @@ class HomeFlowTest : FlowTest() {
     fun theTeachingCanBeSwitchedOffAndOnInTheSettings() {
         val store = newStore()
         runApp(store, ready = "About", startRoutes = parseStartRoute("settings:topics")) {
-            onNodeWithText("Stillwater · 4 slides").performClick()
+            onNodeWithText("Ebru · 4 slides").performClick()
             onNodeWithText("Show how to slide").performScrollTo().assertIsOn().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.hintSeen }
             onNodeWithText("Show how to slide").assertIsOff().performClick()
@@ -301,8 +300,8 @@ class HomeFlowTest : FlowTest() {
     fun theSettingsSayWhatTheHomeIsAndTheChoicesAreKept() {
         val store = newStore()
         runApp(store, ready = "About", startRoutes = parseStartRoute("settings:topics")) {
-            assertShown("Stillwater · 4 slides")
-            onNodeWithText("Stillwater · 4 slides").performClick()
+            assertShown("Ebru · 4 slides")
+            onNodeWithText("Ebru · 4 slides").performClick()
             assertShown("Slide up")
 
             // The Quran is on the right; putting it up swaps the two, and the page of the slide says so.
@@ -313,27 +312,28 @@ class HomeFlowTest : FlowTest() {
             assertEquals(HomeContent.Prayer, runBlocking { store.home.load() }.right)
 
             onNodeWithContentDescription("Back").performClick()
-            onNodeWithText("Stillwater").performClick()
-            // The page is the home with a sheet of choices over it: the pictures are the cards of its Scene tab.
-            onNodeWithText("Scene").performClick()
-            // A picture inside the app: the painted ones wait for their download, which a test never makes.
-            onNodeWithText("Faint pattern").performScrollTo().performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.picture == ScenePicture.Pattern }
+            onNodeWithText("Ebru").performClick()
+            // The page is the home with a sheet of choices over it: the backgrounds are the cards of its Background tab.
+            onNodeWithText("Background").performClick()
+            // A picture inside the app: the painted landscapes wait for their download, which a test never makes.
+            onNodeWithText("Quiet page").performScrollTo().performClick()
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.picture == ScenePicture.Quiet }
         }
     }
 
-    // The lake follows the light of the hour, so its Light tab offers the light and, with the sun and the moon, the place they stand in; a fixed light has no sun, so no place is offered then.
+    // The marbling follows the light of the hour, so its Light tab offers the light; a fixed light has no hour, so its preview ruler disappears.
     // The page is the home with a sheet over it, which has no title text: its grip, "Choices", is what shows that it is there.
     @Test
-    fun theLightAndThePlaceOfTheSunAreChosenOnThePicturePage() {
+    fun theLightIsChosenOnThePicturePage() {
         val store = newStore()
         runApp(store, ready = "Choices", startRoutes = parseStartRoute("settings:home:picture")) {
+            assertMissing("Time")
             onNodeWithText("Light").performClick()
-            onNodeWithText("In front of it").performScrollTo().performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.bodyPlace == BodyPlace.InFront }
+            assertShown("Follow the day")
+            assertDescribed("Preview time")
             onNodeWithText("Fixed light").performScrollTo().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.light == SceneLight.Fixed }
-            assertMissing("In front of it")
+            assertNotDescribed("Preview time")
         }
     }
 
@@ -341,13 +341,14 @@ class HomeFlowTest : FlowTest() {
     fun fullScreenUsesTheChosenMotionAndDoesNotSaveThePreviewTime() {
         val store = storeWith(seen)
         runApp(store, ready = "Choices", startRoutes = parseStartRoute("settings:home:picture")) {
-            assertShown("Presets")
-            assertShown("Lake breeze")
-            assertMissing("Explore Stillwater")
-            assertMissing("A mountain lake in a gentle breeze")
+            // One list of backgrounds (owner, 2026-12-18): a test downloads nothing, so the cards are those inside the app, the adhan's plain sky among them.
+            assertShown("Background")
+            assertMissing("Presets")
+            assertShown("Ebru")
+            assertShown("Plain sky")
             onNodeWithText("Motion").performClick()
-            onNodeWithText("Snow").performScrollTo().performClick()
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.movement == SceneMovement.Snow }
+            onNodeWithText("Still").performScrollTo().performClick()
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.movement == SceneMovement.None }
             val saved = runBlocking { store.home.load() }
             onNodeWithContentDescription("Full-screen preview").performClick()
             assertDescribed("Close preview")
@@ -356,15 +357,15 @@ class HomeFlowTest : FlowTest() {
             onNodeWithContentDescription("Preview time").performSemanticsAction(SemanticsActions.SetProgress) { it(60f) }
             systemBack()
             assertDescribed("Choices")
-            assertShown("Snow")
+            assertShown("Still")
             assertEquals(saved, runBlocking { store.home.load() })
         }
     }
 
     @Test
     fun fullScreenAlsoOpensOnAStaticSceneWithoutTimeOrPlaybackControls() {
-        // A picture on the paper of the theme does not follow the hour, so it has nothing to play.
-        val store = storeWith(seen.withPicture(ScenePicture.Pattern))
+        // The quiet page is the paper of the theme and does not follow the hour, so it has nothing to play.
+        val store = storeWith(seen.withPicture(ScenePicture.Quiet))
         runApp(store, ready = "Choices", startRoutes = parseStartRoute("settings:home:picture")) {
             onNodeWithContentDescription("Full-screen preview").performClick()
             assertDescribed("Close preview")
@@ -379,10 +380,10 @@ class HomeFlowTest : FlowTest() {
     fun theChosenPictureIsNamedOnTheHomePageAndInTheSettingsRow() {
         val store = newStore()
         runApp(store, ready = "About", startRoutes = parseStartRoute("settings:topics")) {
-            onNodeWithText("Stillwater · 4 slides").performClick()
-            onNodeWithText("Stillwater").performClick()
+            onNodeWithText("Ebru · 4 slides").performClick()
+            onNodeWithText("Ebru").performClick()
             // The picture page is drawn by the same code as the home, and so is every card of its sheet, so this also draws the sky of the hour once.
-            onNodeWithText("Scene").performClick()
+            onNodeWithText("Background").performClick()
             onNodeWithText("Quiet page").performScrollTo().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.picture == ScenePicture.Quiet }
             // The Home page names the choice with its line, and the settings row of the topics page says it with the number of slides.

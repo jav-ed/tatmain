@@ -28,8 +28,8 @@ import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.look.AdhanEffect
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.PrayerNames
-import com.example.quran.feature.prayer.adhan.player.Dusk
-import com.example.quran.feature.prayer.adhan.player.scene.FlagLayout
+import com.example.quran.core.design.scene.web.Dusk
+import com.example.quran.core.design.scene.web.flag.FlagLayout
 import com.example.quran.feature.prayer.adhan.player.ListeningTitle
 import com.example.quran.feature.prayer.adhan.player.PhraseLayout
 import com.example.quran.feature.prayer.adhan.player.controls.Waveform

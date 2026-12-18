@@ -80,7 +80,7 @@ The current corpus selects the word-position path for 5,873 references and lette
 | Highlight all first 50 hits, three frequent query cases | 0.89–1.25 ms | 1.34–1.62 ms |
 | Arabic full-corpus substring scan, those cases | 1.08–1.57 ms | 1.79–2.66 ms |
 
-The single full-corpus alignment pass had a maximum of 4.25 ms. These distributions mix references of different sizes, whereas the largest-matrix measurements repeat the same input. The 50-hit batches include more highlight work than a screen necessarily composes at once. None includes text layout, drawing or actual frame deadlines. The [composition call site](../../../shared/src/commonMain/kotlin/com/example/quran/feature/surahlist/search/ArabicHitsSection.kt) still matters if a phone frame trace identifies stalls; no threading or caching change was made.
+The single full-corpus alignment pass had a maximum of 4.25 ms. These distributions mix references of different sizes, whereas the largest-matrix measurements repeat the same input. The 50-hit batches include more highlight work than a screen necessarily composes at once. None includes text layout, drawing or actual frame deadlines. The [composition call site](../../../shared/src/commonMain/kotlin/com/example/quran/feature/surahlist/search/results/ArabicHitsSection.kt) still matters if a phone frame trace identifies stalls; no threading or caching change was made.
 
 ## Android ART check
 

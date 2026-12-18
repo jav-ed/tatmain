@@ -31,4 +31,4 @@ The standing rule that comes out of it is [Prayer and calendar code](../../Decis
 The tasks live in the two sub-folders (each page ends with its own list) so each stays next to its evidence. The shared ones:
 
 - [ ] When the Azan and Calendar tasks start, **first** take over the code as the verdicts say, then repeat the checks on our code and write the result next to the old one.
-- [ ] Send the letters (Batoul Apps, KACST) once the owner has read the drafts: Permissions (Quran_Assets, `Project_Manag/Docs/Permissions/linker_Permissions.md`).
+- [ ] Send the letters (Batoul Apps, KACST) once the owner has read the drafts: Permissions (Quran_Resources, `Project_Manag/Docs/External/Permissions/linker_Permissions.md`).

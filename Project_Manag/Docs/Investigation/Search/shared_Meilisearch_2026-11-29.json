@@ -1,0 +1,1843 @@
+{
+  "version": {
+    "commitSha": "420ff1362801adb58c938aec89700e8f7e32e566",
+    "commitDate": "2026-10-12T08:45:13.000000000Z",
+    "pkgVersion": "1.55.0"
+  },
+  "quality": {
+    "original": {
+      "direct": {
+        "positive": 23,
+        "hit_at_1": 19,
+        "hit_at_3": 20,
+        "unrelated_with_hits": 2
+      },
+      "0.0": {
+        "positive": 23,
+        "hit_at_1": 10,
+        "hit_at_3": 10,
+        "unrelated_with_hits": 0,
+        "ranking_differences_vs_direct": 25,
+        "ranks": {
+          "exact-1": [
+            "timer-en"
+          ],
+          "exact-2": [
+            "remove-en",
+            "bookmark-en"
+          ],
+          "exact-3": [
+            "location-en"
+          ],
+          "accent-1": [
+            "cafe-de"
+          ],
+          "accent-2": [
+            "remove-de"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en"
+          ],
+          "typo-2": [
+            "offline-en",
+            "wifi-en",
+            "remove-en"
+          ],
+          "semantic-1": [],
+          "semantic-2": [],
+          "semantic-3": [
+            "fontsize-en",
+            "brightness-en",
+            "timer-en"
+          ],
+          "semantic-4": [],
+          "semantic-5": [],
+          "semantic-6": [],
+          "semantic-7": [],
+          "semantic-8": [],
+          "negation-1": [],
+          "negation-2": [],
+          "de-1": [],
+          "ur-1": [
+            "offline-ur"
+          ],
+          "ur-2": [
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "ar-1": [],
+          "cross-1": [],
+          "cross-2": [],
+          "absent-1": [],
+          "absent-2": []
+        }
+      },
+      "0.2": {
+        "positive": 23,
+        "hit_at_1": 20,
+        "hit_at_3": 20,
+        "unrelated_with_hits": 2,
+        "ranking_differences_vs_direct": 3,
+        "ranks": {
+          "exact-1": [
+            "timer-en",
+            "timer-ur",
+            "notify-en"
+          ],
+          "exact-2": [
+            "remove-en",
+            "bookmark-en",
+            "fontsize-de"
+          ],
+          "exact-3": [
+            "location-en",
+            "fontsize-ur",
+            "remove-en"
+          ],
+          "accent-1": [
+            "cafe-de",
+            "fontsize-ur",
+            "notify-en"
+          ],
+          "accent-2": [
+            "remove-de",
+            "fontsize-ur",
+            "timer-ur"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en",
+            "fontsize-ur"
+          ],
+          "typo-2": [
+            "offline-en",
+            "wifi-en",
+            "remove-en"
+          ],
+          "semantic-1": [
+            "offline-ur",
+            "offline-en",
+            "offline-ar"
+          ],
+          "semantic-2": [
+            "remove-en",
+            "offline-ur",
+            "timer-ur"
+          ],
+          "semantic-3": [
+            "fontsize-en",
+            "fontsize-ur",
+            "fontsize-de"
+          ],
+          "semantic-4": [
+            "resume-de",
+            "resume-en",
+            "fontsize-ur"
+          ],
+          "semantic-5": [
+            "timer-ur",
+            "offline-ur",
+            "resume-de"
+          ],
+          "semantic-6": [
+            "fontsize-ur",
+            "resume-de",
+            "offline-ur"
+          ],
+          "semantic-7": [
+            "resume-de",
+            "timer-ur",
+            "resume-en"
+          ],
+          "semantic-8": [
+            "offline-ur",
+            "remove-en",
+            "offline-ar"
+          ],
+          "negation-1": [
+            "silent-en",
+            "notify-en",
+            "timer-ur"
+          ],
+          "negation-2": [
+            "notify-en",
+            "fontsize-ur",
+            "resume-de"
+          ],
+          "de-1": [
+            "offline-de",
+            "offline-en",
+            "offline-ur"
+          ],
+          "ur-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "ur-2": [
+            "fontsize-ar",
+            "fontsize-ur",
+            "fontsize-en"
+          ],
+          "ar-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "cross-1": [
+            "fontsize-ur",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "cross-2": [
+            "resume-de",
+            "fontsize-ur",
+            "remove-de"
+          ],
+          "absent-1": [
+            "location-en",
+            "remove-en",
+            "offline-en"
+          ],
+          "absent-2": [
+            "remove-en",
+            "location-en",
+            "fontsize-ar"
+          ]
+        }
+      },
+      "0.5": {
+        "positive": 23,
+        "hit_at_1": 19,
+        "hit_at_3": 20,
+        "unrelated_with_hits": 2,
+        "ranking_differences_vs_direct": 0,
+        "ranks": {
+          "exact-1": [
+            "timer-en",
+            "timer-ur",
+            "notify-en"
+          ],
+          "exact-2": [
+            "bookmark-en",
+            "remove-en",
+            "fontsize-de"
+          ],
+          "exact-3": [
+            "location-en",
+            "fontsize-ur",
+            "remove-en"
+          ],
+          "accent-1": [
+            "cafe-de",
+            "fontsize-ur",
+            "notify-en"
+          ],
+          "accent-2": [
+            "remove-de",
+            "fontsize-ur",
+            "timer-ur"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en",
+            "fontsize-ur"
+          ],
+          "typo-2": [
+            "offline-de",
+            "timer-ur",
+            "remove-en"
+          ],
+          "semantic-1": [
+            "offline-ur",
+            "offline-en",
+            "offline-ar"
+          ],
+          "semantic-2": [
+            "remove-en",
+            "offline-ur",
+            "timer-ur"
+          ],
+          "semantic-3": [
+            "fontsize-ur",
+            "fontsize-de",
+            "fontsize-en"
+          ],
+          "semantic-4": [
+            "resume-de",
+            "resume-en",
+            "fontsize-ur"
+          ],
+          "semantic-5": [
+            "timer-ur",
+            "offline-ur",
+            "resume-de"
+          ],
+          "semantic-6": [
+            "fontsize-ur",
+            "resume-de",
+            "offline-ur"
+          ],
+          "semantic-7": [
+            "resume-de",
+            "timer-ur",
+            "resume-en"
+          ],
+          "semantic-8": [
+            "offline-ur",
+            "remove-en",
+            "offline-ar"
+          ],
+          "negation-1": [
+            "silent-en",
+            "notify-en",
+            "timer-ur"
+          ],
+          "negation-2": [
+            "notify-en",
+            "fontsize-ur",
+            "resume-de"
+          ],
+          "de-1": [
+            "offline-de",
+            "offline-en",
+            "offline-ur"
+          ],
+          "ur-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "ur-2": [
+            "fontsize-ar",
+            "fontsize-ur",
+            "fontsize-en"
+          ],
+          "ar-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "cross-1": [
+            "fontsize-ur",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "cross-2": [
+            "resume-de",
+            "fontsize-ur",
+            "remove-de"
+          ],
+          "absent-1": [
+            "location-en",
+            "remove-en",
+            "offline-en"
+          ],
+          "absent-2": [
+            "remove-en",
+            "location-en",
+            "fontsize-ar"
+          ]
+        }
+      },
+      "1.0": {
+        "positive": 23,
+        "hit_at_1": 19,
+        "hit_at_3": 20,
+        "unrelated_with_hits": 2,
+        "ranking_differences_vs_direct": 0,
+        "ranks": {
+          "exact-1": [
+            "timer-en",
+            "timer-ur",
+            "notify-en"
+          ],
+          "exact-2": [
+            "bookmark-en",
+            "remove-en",
+            "fontsize-de"
+          ],
+          "exact-3": [
+            "location-en",
+            "fontsize-ur",
+            "remove-en"
+          ],
+          "accent-1": [
+            "cafe-de",
+            "fontsize-ur",
+            "notify-en"
+          ],
+          "accent-2": [
+            "remove-de",
+            "fontsize-ur",
+            "timer-ur"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en",
+            "fontsize-ur"
+          ],
+          "typo-2": [
+            "offline-de",
+            "timer-ur",
+            "remove-en"
+          ],
+          "semantic-1": [
+            "offline-ur",
+            "offline-en",
+            "offline-ar"
+          ],
+          "semantic-2": [
+            "remove-en",
+            "offline-ur",
+            "timer-ur"
+          ],
+          "semantic-3": [
+            "fontsize-ur",
+            "fontsize-de",
+            "fontsize-en"
+          ],
+          "semantic-4": [
+            "resume-de",
+            "resume-en",
+            "fontsize-ur"
+          ],
+          "semantic-5": [
+            "timer-ur",
+            "offline-ur",
+            "resume-de"
+          ],
+          "semantic-6": [
+            "fontsize-ur",
+            "resume-de",
+            "offline-ur"
+          ],
+          "semantic-7": [
+            "resume-de",
+            "timer-ur",
+            "resume-en"
+          ],
+          "semantic-8": [
+            "offline-ur",
+            "remove-en",
+            "offline-ar"
+          ],
+          "negation-1": [
+            "silent-en",
+            "notify-en",
+            "timer-ur"
+          ],
+          "negation-2": [
+            "notify-en",
+            "fontsize-ur",
+            "resume-de"
+          ],
+          "de-1": [
+            "offline-de",
+            "offline-en",
+            "offline-ur"
+          ],
+          "ur-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "ur-2": [
+            "fontsize-ar",
+            "fontsize-ur",
+            "fontsize-en"
+          ],
+          "ar-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "cross-1": [
+            "fontsize-ur",
+            "fontsize-de",
+            "fontsize-ar"
+          ],
+          "cross-2": [
+            "resume-de",
+            "fontsize-ur",
+            "remove-de"
+          ],
+          "absent-1": [
+            "location-en",
+            "remove-en",
+            "offline-en"
+          ],
+          "absent-2": [
+            "remove-en",
+            "location-en",
+            "fontsize-ar"
+          ]
+        }
+      }
+    },
+    "compact": {
+      "direct": {
+        "positive": 23,
+        "hit_at_1": 16,
+        "hit_at_3": 21,
+        "unrelated_with_hits": 2
+      },
+      "0.0": {
+        "positive": 23,
+        "hit_at_1": 10,
+        "hit_at_3": 10,
+        "unrelated_with_hits": 0,
+        "ranking_differences_vs_direct": 25,
+        "ranks": {
+          "exact-1": [
+            "timer-en"
+          ],
+          "exact-2": [
+            "remove-en",
+            "bookmark-en"
+          ],
+          "exact-3": [
+            "location-en"
+          ],
+          "accent-1": [
+            "cafe-de"
+          ],
+          "accent-2": [
+            "remove-de"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en"
+          ],
+          "typo-2": [
+            "offline-en",
+            "wifi-en",
+            "remove-en"
+          ],
+          "semantic-1": [],
+          "semantic-2": [],
+          "semantic-3": [
+            "fontsize-en",
+            "brightness-en",
+            "timer-en"
+          ],
+          "semantic-4": [],
+          "semantic-5": [],
+          "semantic-6": [],
+          "semantic-7": [],
+          "semantic-8": [],
+          "negation-1": [],
+          "negation-2": [],
+          "de-1": [],
+          "ur-1": [
+            "offline-ur"
+          ],
+          "ur-2": [
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "ar-1": [],
+          "cross-1": [],
+          "cross-2": [],
+          "absent-1": [],
+          "absent-2": []
+        }
+      },
+      "0.2": {
+        "positive": 23,
+        "hit_at_1": 16,
+        "hit_at_3": 21,
+        "unrelated_with_hits": 2,
+        "ranking_differences_vs_direct": 1,
+        "ranks": {
+          "exact-1": [
+            "timer-en",
+            "timer-ur",
+            "repeat-en"
+          ],
+          "exact-2": [
+            "remove-en",
+            "bookmark-en",
+            "fontsize-ar"
+          ],
+          "exact-3": [
+            "location-en",
+            "wifi-en",
+            "notify-en"
+          ],
+          "accent-1": [
+            "cafe-de",
+            "fontsize-ar",
+            "offline-ar"
+          ],
+          "accent-2": [
+            "remove-de",
+            "cafe-de",
+            "resume-de"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en",
+            "fontsize-ar"
+          ],
+          "typo-2": [
+            "offline-en",
+            "wifi-en",
+            "remove-en"
+          ],
+          "semantic-1": [
+            "offline-en",
+            "offline-ar",
+            "offline-ur"
+          ],
+          "semantic-2": [
+            "wifi-en",
+            "offline-en",
+            "resume-de"
+          ],
+          "semantic-3": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur"
+          ],
+          "semantic-4": [
+            "resume-en",
+            "repeat-en",
+            "bookmark-en"
+          ],
+          "semantic-5": [
+            "resume-de",
+            "timer-en",
+            "bookmark-en"
+          ],
+          "semantic-6": [
+            "voice-en",
+            "silent-en",
+            "location-en"
+          ],
+          "semantic-7": [
+            "resume-en",
+            "timer-en",
+            "resume-de"
+          ],
+          "semantic-8": [
+            "remove-en",
+            "repeat-en",
+            "offline-en"
+          ],
+          "negation-1": [
+            "silent-en",
+            "notify-en",
+            "repeat-en"
+          ],
+          "negation-2": [
+            "silent-en",
+            "notify-en",
+            "repeat-en"
+          ],
+          "de-1": [
+            "offline-de",
+            "resume-de",
+            "cafe-de"
+          ],
+          "ur-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "ur-2": [
+            "fontsize-ar",
+            "fontsize-ur",
+            "resume-de"
+          ],
+          "ar-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "cross-1": [
+            "fontsize-ar",
+            "fontsize-de",
+            "resume-de"
+          ],
+          "cross-2": [
+            "offline-ar",
+            "fontsize-ar",
+            "resume-de"
+          ],
+          "absent-1": [
+            "cafe-de",
+            "location-en",
+            "fontsize-ar"
+          ],
+          "absent-2": [
+            "timer-en",
+            "silent-en",
+            "fontsize-ar"
+          ]
+        }
+      },
+      "0.5": {
+        "positive": 23,
+        "hit_at_1": 16,
+        "hit_at_3": 21,
+        "unrelated_with_hits": 2,
+        "ranking_differences_vs_direct": 0,
+        "ranks": {
+          "exact-1": [
+            "timer-en",
+            "timer-ur",
+            "repeat-en"
+          ],
+          "exact-2": [
+            "remove-en",
+            "bookmark-en",
+            "fontsize-ar"
+          ],
+          "exact-3": [
+            "location-en",
+            "wifi-en",
+            "notify-en"
+          ],
+          "accent-1": [
+            "cafe-de",
+            "fontsize-ar",
+            "offline-ar"
+          ],
+          "accent-2": [
+            "remove-de",
+            "cafe-de",
+            "resume-de"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en",
+            "fontsize-ar"
+          ],
+          "typo-2": [
+            "wifi-en",
+            "offline-en",
+            "offline-de"
+          ],
+          "semantic-1": [
+            "offline-en",
+            "offline-ar",
+            "offline-ur"
+          ],
+          "semantic-2": [
+            "wifi-en",
+            "offline-en",
+            "resume-de"
+          ],
+          "semantic-3": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur"
+          ],
+          "semantic-4": [
+            "resume-en",
+            "repeat-en",
+            "bookmark-en"
+          ],
+          "semantic-5": [
+            "resume-de",
+            "timer-en",
+            "bookmark-en"
+          ],
+          "semantic-6": [
+            "voice-en",
+            "silent-en",
+            "location-en"
+          ],
+          "semantic-7": [
+            "resume-en",
+            "timer-en",
+            "resume-de"
+          ],
+          "semantic-8": [
+            "remove-en",
+            "repeat-en",
+            "offline-en"
+          ],
+          "negation-1": [
+            "silent-en",
+            "notify-en",
+            "repeat-en"
+          ],
+          "negation-2": [
+            "silent-en",
+            "notify-en",
+            "repeat-en"
+          ],
+          "de-1": [
+            "offline-de",
+            "resume-de",
+            "cafe-de"
+          ],
+          "ur-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "ur-2": [
+            "fontsize-ar",
+            "fontsize-ur",
+            "resume-de"
+          ],
+          "ar-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "cross-1": [
+            "fontsize-ar",
+            "fontsize-de",
+            "resume-de"
+          ],
+          "cross-2": [
+            "offline-ar",
+            "fontsize-ar",
+            "resume-de"
+          ],
+          "absent-1": [
+            "cafe-de",
+            "location-en",
+            "fontsize-ar"
+          ],
+          "absent-2": [
+            "timer-en",
+            "silent-en",
+            "fontsize-ar"
+          ]
+        }
+      },
+      "1.0": {
+        "positive": 23,
+        "hit_at_1": 16,
+        "hit_at_3": 21,
+        "unrelated_with_hits": 2,
+        "ranking_differences_vs_direct": 0,
+        "ranks": {
+          "exact-1": [
+            "timer-en",
+            "timer-ur",
+            "repeat-en"
+          ],
+          "exact-2": [
+            "remove-en",
+            "bookmark-en",
+            "fontsize-ar"
+          ],
+          "exact-3": [
+            "location-en",
+            "wifi-en",
+            "notify-en"
+          ],
+          "accent-1": [
+            "cafe-de",
+            "fontsize-ar",
+            "offline-ar"
+          ],
+          "accent-2": [
+            "remove-de",
+            "cafe-de",
+            "resume-de"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en",
+            "fontsize-ar"
+          ],
+          "typo-2": [
+            "wifi-en",
+            "offline-en",
+            "offline-de"
+          ],
+          "semantic-1": [
+            "offline-en",
+            "offline-ar",
+            "offline-ur"
+          ],
+          "semantic-2": [
+            "wifi-en",
+            "offline-en",
+            "resume-de"
+          ],
+          "semantic-3": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur"
+          ],
+          "semantic-4": [
+            "resume-en",
+            "repeat-en",
+            "bookmark-en"
+          ],
+          "semantic-5": [
+            "resume-de",
+            "timer-en",
+            "bookmark-en"
+          ],
+          "semantic-6": [
+            "voice-en",
+            "silent-en",
+            "location-en"
+          ],
+          "semantic-7": [
+            "resume-en",
+            "timer-en",
+            "resume-de"
+          ],
+          "semantic-8": [
+            "remove-en",
+            "repeat-en",
+            "offline-en"
+          ],
+          "negation-1": [
+            "silent-en",
+            "notify-en",
+            "repeat-en"
+          ],
+          "negation-2": [
+            "silent-en",
+            "notify-en",
+            "repeat-en"
+          ],
+          "de-1": [
+            "offline-de",
+            "resume-de",
+            "cafe-de"
+          ],
+          "ur-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "ur-2": [
+            "fontsize-ar",
+            "fontsize-ur",
+            "resume-de"
+          ],
+          "ar-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-en"
+          ],
+          "cross-1": [
+            "fontsize-ar",
+            "fontsize-de",
+            "resume-de"
+          ],
+          "cross-2": [
+            "offline-ar",
+            "fontsize-ar",
+            "resume-de"
+          ],
+          "absent-1": [
+            "cafe-de",
+            "location-en",
+            "fontsize-ar"
+          ],
+          "absent-2": [
+            "timer-en",
+            "silent-en",
+            "fontsize-ar"
+          ]
+        }
+      }
+    },
+    "fitted": {
+      "direct": {
+        "positive": 23,
+        "hit_at_1": 14,
+        "hit_at_3": 18,
+        "unrelated_with_hits": 2
+      },
+      "0.0": {
+        "positive": 23,
+        "hit_at_1": 10,
+        "hit_at_3": 10,
+        "unrelated_with_hits": 0,
+        "ranking_differences_vs_direct": 25,
+        "ranks": {
+          "exact-1": [
+            "timer-en"
+          ],
+          "exact-2": [
+            "remove-en",
+            "bookmark-en"
+          ],
+          "exact-3": [
+            "location-en"
+          ],
+          "accent-1": [
+            "cafe-de"
+          ],
+          "accent-2": [
+            "remove-de"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en"
+          ],
+          "typo-2": [
+            "offline-en",
+            "wifi-en",
+            "remove-en"
+          ],
+          "semantic-1": [],
+          "semantic-2": [],
+          "semantic-3": [
+            "fontsize-en",
+            "brightness-en",
+            "timer-en"
+          ],
+          "semantic-4": [],
+          "semantic-5": [],
+          "semantic-6": [],
+          "semantic-7": [],
+          "semantic-8": [],
+          "negation-1": [],
+          "negation-2": [],
+          "de-1": [],
+          "ur-1": [
+            "offline-ur"
+          ],
+          "ur-2": [
+            "fontsize-ur",
+            "fontsize-ar"
+          ],
+          "ar-1": [],
+          "cross-1": [],
+          "cross-2": [],
+          "absent-1": [],
+          "absent-2": []
+        }
+      },
+      "0.2": {
+        "positive": 23,
+        "hit_at_1": 16,
+        "hit_at_3": 18,
+        "unrelated_with_hits": 2,
+        "ranking_differences_vs_direct": 5,
+        "ranks": {
+          "exact-1": [
+            "timer-en",
+            "timer-ur",
+            "silent-en"
+          ],
+          "exact-2": [
+            "remove-en",
+            "bookmark-en",
+            "fontsize-de"
+          ],
+          "exact-3": [
+            "location-en",
+            "silent-en",
+            "wifi-en"
+          ],
+          "accent-1": [
+            "cafe-de",
+            "location-en",
+            "brightness-en"
+          ],
+          "accent-2": [
+            "remove-de",
+            "contrast-en",
+            "brightness-en"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en",
+            "wifi-en"
+          ],
+          "typo-2": [
+            "offline-en",
+            "wifi-en",
+            "remove-en"
+          ],
+          "semantic-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-de"
+          ],
+          "semantic-2": [
+            "wifi-en",
+            "timer-en",
+            "resume-de"
+          ],
+          "semantic-3": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur"
+          ],
+          "semantic-4": [
+            "resume-en",
+            "repeat-en",
+            "bookmark-en"
+          ],
+          "semantic-5": [
+            "voice-en",
+            "remove-en",
+            "location-en"
+          ],
+          "semantic-6": [
+            "resume-en",
+            "voice-en",
+            "offline-en"
+          ],
+          "semantic-7": [
+            "timer-en",
+            "resume-en",
+            "timer-ur"
+          ],
+          "semantic-8": [
+            "remove-de",
+            "remove-en",
+            "offline-en"
+          ],
+          "negation-1": [
+            "silent-en",
+            "notify-en",
+            "resume-en"
+          ],
+          "negation-2": [
+            "notify-en",
+            "silent-en",
+            "resume-en"
+          ],
+          "de-1": [
+            "offline-de",
+            "offline-ur",
+            "brightness-en"
+          ],
+          "ur-1": [
+            "offline-ur",
+            "resume-en",
+            "offline-en"
+          ],
+          "ur-2": [
+            "fontsize-ur",
+            "fontsize-ar",
+            "fontsize-de"
+          ],
+          "ar-1": [
+            "offline-ur",
+            "offline-ar",
+            "resume-en"
+          ],
+          "cross-1": [
+            "fontsize-de",
+            "fontsize-ur",
+            "resume-de"
+          ],
+          "cross-2": [
+            "offline-ar",
+            "offline-ur",
+            "offline-de"
+          ],
+          "absent-1": [
+            "cafe-de",
+            "notify-en",
+            "repeat-en"
+          ],
+          "absent-2": [
+            "timer-en",
+            "timer-ur",
+            "silent-en"
+          ]
+        }
+      },
+      "0.5": {
+        "positive": 23,
+        "hit_at_1": 16,
+        "hit_at_3": 18,
+        "unrelated_with_hits": 2,
+        "ranking_differences_vs_direct": 2,
+        "ranks": {
+          "exact-1": [
+            "timer-en",
+            "timer-ur",
+            "silent-en"
+          ],
+          "exact-2": [
+            "remove-en",
+            "fontsize-de",
+            "fontsize-en"
+          ],
+          "exact-3": [
+            "location-en",
+            "silent-en",
+            "wifi-en"
+          ],
+          "accent-1": [
+            "cafe-de",
+            "location-en",
+            "brightness-en"
+          ],
+          "accent-2": [
+            "remove-de",
+            "contrast-en",
+            "brightness-en"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en",
+            "wifi-en"
+          ],
+          "typo-2": [
+            "wifi-en",
+            "offline-en",
+            "remove-en"
+          ],
+          "semantic-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-de"
+          ],
+          "semantic-2": [
+            "wifi-en",
+            "timer-en",
+            "resume-de"
+          ],
+          "semantic-3": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur"
+          ],
+          "semantic-4": [
+            "resume-en",
+            "repeat-en",
+            "bookmark-en"
+          ],
+          "semantic-5": [
+            "voice-en",
+            "remove-en",
+            "location-en"
+          ],
+          "semantic-6": [
+            "resume-en",
+            "voice-en",
+            "offline-en"
+          ],
+          "semantic-7": [
+            "timer-en",
+            "resume-en",
+            "timer-ur"
+          ],
+          "semantic-8": [
+            "remove-de",
+            "remove-en",
+            "offline-en"
+          ],
+          "negation-1": [
+            "silent-en",
+            "notify-en",
+            "resume-en"
+          ],
+          "negation-2": [
+            "notify-en",
+            "silent-en",
+            "resume-en"
+          ],
+          "de-1": [
+            "offline-de",
+            "offline-ur",
+            "brightness-en"
+          ],
+          "ur-1": [
+            "offline-ur",
+            "resume-en",
+            "offline-en"
+          ],
+          "ur-2": [
+            "fontsize-ur",
+            "fontsize-de",
+            "fontsize-en"
+          ],
+          "ar-1": [
+            "offline-ur",
+            "offline-ar",
+            "resume-en"
+          ],
+          "cross-1": [
+            "fontsize-de",
+            "fontsize-ur",
+            "resume-de"
+          ],
+          "cross-2": [
+            "offline-ar",
+            "offline-ur",
+            "offline-de"
+          ],
+          "absent-1": [
+            "cafe-de",
+            "notify-en",
+            "repeat-en"
+          ],
+          "absent-2": [
+            "timer-en",
+            "timer-ur",
+            "silent-en"
+          ]
+        }
+      },
+      "1.0": {
+        "positive": 23,
+        "hit_at_1": 14,
+        "hit_at_3": 18,
+        "unrelated_with_hits": 2,
+        "ranking_differences_vs_direct": 0,
+        "ranks": {
+          "exact-1": [
+            "timer-ur",
+            "timer-en",
+            "silent-en"
+          ],
+          "exact-2": [
+            "remove-en",
+            "fontsize-de",
+            "fontsize-en"
+          ],
+          "exact-3": [
+            "location-en",
+            "silent-en",
+            "wifi-en"
+          ],
+          "accent-1": [
+            "cafe-de",
+            "location-en",
+            "brightness-en"
+          ],
+          "accent-2": [
+            "contrast-en",
+            "brightness-en",
+            "remove-de"
+          ],
+          "typo-1": [
+            "notify-en",
+            "silent-en",
+            "wifi-en"
+          ],
+          "typo-2": [
+            "wifi-en",
+            "offline-en",
+            "remove-en"
+          ],
+          "semantic-1": [
+            "offline-ur",
+            "offline-ar",
+            "offline-de"
+          ],
+          "semantic-2": [
+            "wifi-en",
+            "timer-en",
+            "resume-de"
+          ],
+          "semantic-3": [
+            "fontsize-en",
+            "fontsize-de",
+            "fontsize-ur"
+          ],
+          "semantic-4": [
+            "resume-en",
+            "repeat-en",
+            "bookmark-en"
+          ],
+          "semantic-5": [
+            "voice-en",
+            "remove-en",
+            "location-en"
+          ],
+          "semantic-6": [
+            "resume-en",
+            "voice-en",
+            "offline-en"
+          ],
+          "semantic-7": [
+            "timer-en",
+            "resume-en",
+            "timer-ur"
+          ],
+          "semantic-8": [
+            "remove-de",
+            "remove-en",
+            "offline-en"
+          ],
+          "negation-1": [
+            "silent-en",
+            "notify-en",
+            "resume-en"
+          ],
+          "negation-2": [
+            "notify-en",
+            "silent-en",
+            "resume-en"
+          ],
+          "de-1": [
+            "offline-de",
+            "offline-ur",
+            "brightness-en"
+          ],
+          "ur-1": [
+            "offline-ur",
+            "resume-en",
+            "offline-en"
+          ],
+          "ur-2": [
+            "fontsize-ur",
+            "fontsize-de",
+            "fontsize-en"
+          ],
+          "ar-1": [
+            "offline-ur",
+            "offline-ar",
+            "resume-en"
+          ],
+          "cross-1": [
+            "fontsize-de",
+            "fontsize-ur",
+            "resume-de"
+          ],
+          "cross-2": [
+            "offline-ar",
+            "offline-ur",
+            "offline-de"
+          ],
+          "absent-1": [
+            "cafe-de",
+            "notify-en",
+            "repeat-en"
+          ],
+          "absent-2": [
+            "timer-en",
+            "timer-ur",
+            "silent-en"
+          ]
+        }
+      }
+    }
+  },
+  "memory": {
+    "hybrid_1": {
+      "baseline": {
+        "warm_idle_mib": {
+          "Rss": 142.61,
+          "Pss": 140.19,
+          "Pss_Anon": 115.84,
+          "Pss_File": 24.35
+        },
+        "warm_search_peak_mib": {
+          "Rss": 142.85,
+          "Pss": 140.44,
+          "Pss_Anon": 116.09,
+          "Pss_File": 24.35
+        },
+        "median_search_ms": {
+          "background_0": 0.54,
+          "background_1": 0.53,
+          "background_2": 0.55
+        },
+        "disk_allocated_bytes": 2863104
+      },
+      "24944": {
+        "index_elapsed_s": 44.3,
+        "build_peak_mib": {
+          "Rss": 418.15,
+          "Pss": 415.31,
+          "Pss_Anon": 294.54,
+          "Pss_File": 120.77
+        },
+        "warm_idle_no_restart_mib": {
+          "Rss": 405.86,
+          "Pss": 403.02,
+          "Pss_Anon": 285.69,
+          "Pss_File": 117.33
+        },
+        "warm_idle_mib": {
+          "Rss": 209.28,
+          "Pss": 206.87,
+          "Pss_Anon": 117.06,
+          "Pss_File": 89.81
+        },
+        "warm_search_peak_mib": {
+          "Rss": 209.28,
+          "Pss": 206.87,
+          "Pss_Anon": 117.06,
+          "Pss_File": 89.81
+        },
+        "median_search_ms": {
+          "background_0": 0.68,
+          "background_1": 0.54,
+          "background_2": 0.53,
+          "tatmain": 2.42
+        },
+        "disk_allocated_bytes": 97574912
+      },
+      "49888": {
+        "index_elapsed_s": 80.51,
+        "build_peak_mib": {
+          "Rss": 510.55,
+          "Pss": 507.68,
+          "Pss_Anon": 311.74,
+          "Pss_File": 198.98
+        },
+        "warm_idle_no_restart_mib": {
+          "Rss": 497.14,
+          "Pss": 494.27,
+          "Pss_Anon": 297.33,
+          "Pss_File": 196.93
+        },
+        "warm_idle_mib": {
+          "Rss": 270.76,
+          "Pss": 268.36,
+          "Pss_Anon": 122.06,
+          "Pss_File": 146.3
+        },
+        "warm_search_peak_mib": {
+          "Rss": 270.77,
+          "Pss": 268.37,
+          "Pss_Anon": 122.07,
+          "Pss_File": 146.3
+        },
+        "median_search_ms": {
+          "background_0": 0.98,
+          "background_1": 0.86,
+          "background_2": 0.81,
+          "tatmain": 3.48
+        },
+        "disk_allocated_bytes": 183513088
+      }
+    },
+    "lexical_1": {
+      "baseline": {
+        "warm_idle_mib": {
+          "Rss": 142.79,
+          "Pss": 140.46,
+          "Pss_Anon": 116.41,
+          "Pss_File": 24.05
+        },
+        "warm_search_peak_mib": {
+          "Rss": 142.79,
+          "Pss": 140.46,
+          "Pss_Anon": 116.41,
+          "Pss_File": 24.05
+        },
+        "median_search_ms": {
+          "background_0": 0.75,
+          "background_1": 0.75,
+          "background_2": 0.75
+        },
+        "disk_allocated_bytes": 2859008
+      },
+      "24944": {
+        "index_elapsed_s": 2.15,
+        "build_peak_mib": {
+          "Rss": 260.29,
+          "Pss": 257.48,
+          "Pss_Anon": 206.74,
+          "Pss_File": 51.88
+        },
+        "warm_idle_no_restart_mib": {
+          "Rss": 260.41,
+          "Pss": 257.6,
+          "Pss_Anon": 204.2,
+          "Pss_File": 53.4
+        },
+        "warm_idle_mib": {
+          "Rss": 149.5,
+          "Pss": 147.17,
+          "Pss_Anon": 118.23,
+          "Pss_File": 28.94
+        },
+        "warm_search_peak_mib": {
+          "Rss": 149.82,
+          "Pss": 147.48,
+          "Pss_Anon": 118.54,
+          "Pss_File": 28.94
+        },
+        "median_search_ms": {
+          "background_0": 0.61,
+          "background_1": 0.6,
+          "background_2": 0.6,
+          "tatmain": 0.63
+        },
+        "disk_allocated_bytes": 32710656
+      },
+      "49888": {
+        "index_elapsed_s": 2.27,
+        "build_peak_mib": {
+          "Rss": 278.39,
+          "Pss": 275.59,
+          "Pss_Anon": 210.52,
+          "Pss_File": 69.44
+        },
+        "warm_idle_no_restart_mib": {
+          "Rss": 269.11,
+          "Pss": 266.3,
+          "Pss_Anon": 196.61,
+          "Pss_File": 69.69
+        },
+        "warm_idle_mib": {
+          "Rss": 151.06,
+          "Pss": 148.62,
+          "Pss_Anon": 118.3,
+          "Pss_File": 30.32
+        },
+        "warm_search_peak_mib": {
+          "Rss": 151.3,
+          "Pss": 148.86,
+          "Pss_Anon": 118.54,
+          "Pss_File": 30.32
+        },
+        "median_search_ms": {
+          "background_0": 0.75,
+          "background_1": 0.68,
+          "background_2": 0.68,
+          "tatmain": 0.73
+        },
+        "disk_allocated_bytes": 57044992
+      }
+    },
+    "lexical_2": {
+      "baseline": {
+        "warm_idle_mib": {
+          "Rss": 143.19,
+          "Pss": 140.78,
+          "Pss_Anon": 116.44,
+          "Pss_File": 24.34
+        },
+        "warm_search_peak_mib": {
+          "Rss": 143.19,
+          "Pss": 140.78,
+          "Pss_Anon": 116.44,
+          "Pss_File": 24.34
+        },
+        "median_search_ms": {
+          "background_0": 0.52,
+          "background_1": 0.48,
+          "background_2": 0.49
+        },
+        "disk_allocated_bytes": 2859008
+      },
+      "24944": {
+        "index_elapsed_s": 1.61,
+        "build_peak_mib": {
+          "Rss": 249.45,
+          "Pss": 246.64,
+          "Pss_Anon": 196.21,
+          "Pss_File": 51.93
+        },
+        "warm_idle_no_restart_mib": {
+          "Rss": 249.92,
+          "Pss": 247.11,
+          "Pss_Anon": 193.67,
+          "Pss_File": 53.44
+        },
+        "warm_idle_mib": {
+          "Rss": 149.86,
+          "Pss": 147.45,
+          "Pss_Anon": 118.11,
+          "Pss_File": 29.33
+        },
+        "warm_search_peak_mib": {
+          "Rss": 149.86,
+          "Pss": 147.45,
+          "Pss_Anon": 118.11,
+          "Pss_File": 29.33
+        },
+        "median_search_ms": {
+          "background_0": 1.32,
+          "background_1": 1.31,
+          "background_2": 1.29,
+          "tatmain": 1.37
+        },
+        "disk_allocated_bytes": 32710656
+      },
+      "49888": {
+        "index_elapsed_s": 2.04,
+        "build_peak_mib": {
+          "Rss": 294.53,
+          "Pss": 291.73,
+          "Pss_Anon": 222.67,
+          "Pss_File": 69.33
+        },
+        "warm_idle_no_restart_mib": {
+          "Rss": 279.62,
+          "Pss": 276.83,
+          "Pss_Anon": 207.13,
+          "Pss_File": 69.69
+        },
+        "warm_idle_mib": {
+          "Rss": 151.57,
+          "Pss": 149.23,
+          "Pss_Anon": 118.48,
+          "Pss_File": 30.75
+        },
+        "warm_search_peak_mib": {
+          "Rss": 152.12,
+          "Pss": 149.79,
+          "Pss_Anon": 119.04,
+          "Pss_File": 30.75
+        },
+        "median_search_ms": {
+          "background_0": 0.59,
+          "background_1": 0.56,
+          "background_2": 0.52,
+          "tatmain": 0.59
+        },
+        "disk_allocated_bytes": 57036800
+      }
+    },
+    "hybrid_2": {
+      "baseline": {
+        "warm_idle_mib": {
+          "Rss": 142.71,
+          "Pss": 140.29,
+          "Pss_Anon": 115.74,
+          "Pss_File": 24.56
+        },
+        "warm_search_peak_mib": {
+          "Rss": 142.71,
+          "Pss": 140.29,
+          "Pss_Anon": 116.02,
+          "Pss_File": 24.56
+        },
+        "median_search_ms": {
+          "background_0": 0.58,
+          "background_1": 0.59,
+          "background_2": 0.56
+        },
+        "disk_allocated_bytes": 2863104
+      },
+      "24944": {
+        "index_elapsed_s": 48.28,
+        "build_peak_mib": {
+          "Rss": 417.11,
+          "Pss": 414.31,
+          "Pss_Anon": 293.02,
+          "Pss_File": 121.29
+        },
+        "warm_idle_no_restart_mib": {
+          "Rss": 400.27,
+          "Pss": 397.47,
+          "Pss_Anon": 279.74,
+          "Pss_File": 117.72
+        },
+        "warm_idle_mib": {
+          "Rss": 210.96,
+          "Pss": 208.62,
+          "Pss_Anon": 118.55,
+          "Pss_File": 90.07
+        },
+        "warm_search_peak_mib": {
+          "Rss": 210.96,
+          "Pss": 208.62,
+          "Pss_Anon": 118.55,
+          "Pss_File": 90.07
+        },
+        "median_search_ms": {
+          "background_0": 0.84,
+          "background_1": 0.71,
+          "background_2": 0.7,
+          "tatmain": 2.68
+        },
+        "disk_allocated_bytes": 97529856
+      },
+      "49888": {
+        "index_elapsed_s": 78.12,
+        "build_peak_mib": {
+          "Rss": 511.63,
+          "Pss": 508.83,
+          "Pss_Anon": 309.97,
+          "Pss_File": 198.85
+        },
+        "warm_idle_no_restart_mib": {
+          "Rss": 491.25,
+          "Pss": 488.44,
+          "Pss_Anon": 291.64,
+          "Pss_File": 196.8
+        },
+        "warm_idle_mib": {
+          "Rss": 266.99,
+          "Pss": 264.57,
+          "Pss_Anon": 118.32,
+          "Pss_File": 146.25
+        },
+        "warm_search_peak_mib": {
+          "Rss": 267.23,
+          "Pss": 264.81,
+          "Pss_Anon": 118.56,
+          "Pss_File": 146.25
+        },
+        "median_search_ms": {
+          "background_0": 0.59,
+          "background_1": 0.54,
+          "background_2": 0.53,
+          "tatmain": 2.35
+        },
+        "disk_allocated_bytes": 183611392
+      }
+    }
+  },
+  "encoder": {
+    "compact": {
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "dimensions": 384,
+      "model_sha256": "8ec83446482a69210a6c2a805dda37a988deb6bc1b9b915d0012eddb9eec4d5f",
+      "source_model_sha256": "c9a161d6d2c12eeceb21be5be1630e6cd5f665105955e6ef167e17d78ac5d2dc",
+      "tokenizer_sha256": "2767bcd6ab95bd0b272d248bec3ddb6f6cf7723af224ced6d3f16b5caa60690d",
+      "model_bytes": 33970400,
+      "tokenizer_bytes": 760206,
+      "load_ms": 280.9251360004055,
+      "median_query_ms": 4.487132000576821,
+      "process_high_water_mib": 281.23046875
+    },
+    "fitted": {
+      "fixture_sha256": "8a615c957589945b651b8bc4f8cafc78f5a6f0c70a5a3d27777786de4940e139",
+      "dimensions": 437,
+      "model_sha256": "0b21ec5f645c971ed837509801db90a618a3be4ddf250f128c0f89146da8b46b",
+      "source_model_sha256": "0b21ec5f645c971ed837509801db90a618a3be4ddf250f128c0f89146da8b46b",
+      "tokenizer_sha256": "2767bcd6ab95bd0b272d248bec3ddb6f6cf7723af224ced6d3f16b5caa60690d",
+      "model_bytes": 34053682,
+      "tokenizer_bytes": 760206,
+      "load_ms": 171.23450399958529,
+      "median_query_ms": 4.910663000373461,
+      "process_high_water_mib": 140.40625
+    },
+    "compact_runtime": {
+      "before_load_mib": {
+        "Rss": 60.4296875,
+        "Pss": 49.576171875,
+        "Pss_Anon": 31.22265625,
+        "Pss_File": 18.353515625
+      },
+      "warm_mib": {
+        "Rss": 119.109375,
+        "Pss": 108.119140625,
+        "Pss_Anon": 79.96875,
+        "Pss_File": 28.150390625
+      },
+      "peak_rss_mib": 125.41796875,
+      "load_ms": 195.78363100026763,
+      "median_query_ms": 6.0543999998117215,
+      "samples": 75,
+      "maximum_vector_error": 0.0
+    }
+  },
+  "exact_scan": {
+    "24944": {
+      "matrix_bytes": 38313984,
+      "median_ms": 1.856,
+      "p95_ms": 2.318,
+      "samples": 300
+    },
+    "49888": {
+      "matrix_bytes": 76627968,
+      "median_ms": 4.002,
+      "p95_ms": 5.007,
+      "samples": 300
+    }
+  }
+}

@@ -54,7 +54,7 @@ internal fun rememberScreenWiring(
     val call = remember(callSettings, platform.callScheduler, state.downloads, platform.adhanPlayer, platform.oursDrafts, adhanLookSettings, homeSettings, drawn) {
         platform.callScheduler?.let {
             CallControl(callSettings, viewModel.call::update, it, state.downloads, platform.adhanPlayer,
-                platform.oursDrafts, adhanLookSettings, homeSettings.drawableWith(drawn))
+                platform.oursDrafts, adhanLookSettings, homeSettings.drawableWith(drawn), viewModel.adhanLook::update)
         }
     }
     val savedPlaces = remember(prayerPlaces, viewModel) { SavedPlacesControl(prayerPlaces, viewModel.prayer::add, viewModel.prayer::select, viewModel.prayer::rename, viewModel.prayer::remove) }

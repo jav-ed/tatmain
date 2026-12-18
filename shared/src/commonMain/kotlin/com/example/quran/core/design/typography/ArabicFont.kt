@@ -14,7 +14,7 @@ import org.jetbrains.compose.resources.Font
 /**
  * The Arabic styles the reader can choose between (features R5 and R18): a font and the [script] it is made for. A font only changes how the imported text
  * looks, never what it says, but a script is a text of its own, so a style is always the pair and a font can never meet the wrong text
- * ([Decisions](Project_Manag/Docs/Decisions/arabic_Scripts.md)). Licenses: Quran_Assets: Project_Manag/Docs/Categories/Fonts/quranic_Register.md
+ * ([Decisions](Project_Manag/Docs/Decisions/arabic_Scripts.md)). Licenses: Quran_Resources: Project_Manag/Docs/Internal/Categories/Fonts/quranic_Register.md
  */
 enum class ArabicFont(val displayName: String, val script: ArabicScript) {
     /** Amiri Quran, SIL Open Font License: the Naskh face made for Quranic text. */

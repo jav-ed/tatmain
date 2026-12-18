@@ -45,10 +45,11 @@ import com.example.quran.feature.settings.about.news.HomeNotice
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.layout.InterfaceLayoutDirection
-import com.example.quran.core.scene.drawing.LocalDrawings
-import com.example.quran.core.scene.drawing.rememberDrawings
 import com.example.quran.core.scene.painted.LocalPainted
+import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.core.scene.painted.rememberPainted
+import com.example.quran.core.scene.web.LocalPlaces
+import com.example.quran.core.scene.web.rememberPlaces
 import com.example.quran.core.design.feedback.rememberGatedHaptics
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.motionSpec
@@ -146,6 +147,9 @@ fun App(
     chosen?.themeMode?.let { mode ->
         LaunchedEffect(platform, mode) { platform.onThemeMode(mode) }
     }
+    chosen?.launchTheme?.let { launch ->
+        LaunchedEffect(platform, launch) { platform.onLaunchTheme(launch) }
+    }
     val settings = chosen ?: ReadingSettings()
     CompositionLocalProvider(LocalDownloadedFonts provides fonts, LocalTranslationSizeChoices provides viewModel.translationSizes) {
         // The normal font check belongs to the loading screen. Only a verified missing choice needs recovery.
@@ -233,15 +237,10 @@ private fun AppContent(state: AppState, viewModel: AppViewModel, platform: Platf
 private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: PlatformServices, player: PlaybackController, startRoutes: List<Route>?, link: String?, onLinkHandled: () -> Unit, reciterPictures: ReciterPictures) {
     // Once the Quran text is here every loading banner shows the Bismillah as the text of the chosen script has it, ayah 1:1 exactly as imported. Until then the banners say the word in our own letters and the Arabic styles have no sample.
     val quran = (state.text as? QuranTextState.Available)?.quran
-    // The home may stand on a drawn place: the drawings are read (a few kilobytes, a frame or two) before the screens show, so it never shows the starting look first.
-    val drawings = rememberDrawings(state.downloads, platform.downloads?.store).value
     // The painted landscapes are ready with their packs; their images are read only where a picture draws them.
     val painted = rememberPainted(state.downloads, platform.downloads?.store)
-    if (drawings == null) {
-        LoadingScreen()
-        return
-    }
-    CompositionLocalProvider(LocalDrawings provides drawings, LocalPainted provides painted, LocalBismillah provides quran?.bismillah, LocalReciterPictures provides reciterPictures, LocalArabicSamples provides quran?.let { rememberArabicSamples(it) }, LocalReadingLoader provides viewModel.readingLoader) {
+    val places = rememberPlaces(state.downloads)
+    CompositionLocalProvider(LocalPainted provides painted, LocalPlaces provides places, LocalBismillah provides quran?.bismillah, LocalReciterPictures provides reciterPictures, LocalArabicSamples provides quran?.let { rememberArabicSamples(it) }, LocalReadingLoader provides viewModel.readingLoader) {
         val playerState by player.state.collectAsState()
         FollowPosition(playerState, player::followPosition)
         PlayerFollowsReciter(state.settings.reciter, state.metadata, player)
@@ -362,7 +361,8 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
                 } else {
                     // The head of the player stands on the home's own picture at this hour (owner, 2026-12-05): one library of scenes for every screen that shows one. Made only while the sheet is open.
                     val homeMoment = rememberHomeMoment(wiring.value.prayer, wiring.value.calendar)
-                    val homeScene = SceneView.of(wiring.value.home.settings.scene, homeMoment.sky)
+                    // A chosen picture that is not on the phone yet shows the starting scene, as on the home.
+                    val homeScene = SceneView.of(wiring.value.home.settings.drawableWith(readyPlaces()).scene, homeMoment.sky)
                     PlayerSheetContent(
                         state = playerState,
                         metadata = state.metadata,

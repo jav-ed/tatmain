@@ -11,21 +11,28 @@ Quran_Code is Tatmain, the app: Kotlin Multiplatform for Android and iOS, with i
 - The app's name, icon and voice: [Brand](../Brand/linker_Brand.md). The one support address: [Contact](../Contact/linker_Contact.md).
 - Build, tests, device checks and the agent skills: [Setup](../Setup/linker_Setup.md).
 
-## Quran_Assets
+## Quran_Resources
 
 The media of the app and their licences. Start at its `Project_Manag/Docs/doc_Start.md`.
 
-It owns the media files, their licences, the permission register, the provider pages, which media we host, what stays deferred and which files get a hash; none of that is written here.
+It owns source permissions, Tatmain’s [resource selections](../Assets/linker_Assets.md), the export and the decision about which files receive hashes. See Quran_Resources (`Project_Manag/Docs/Decisions/hash_Policy.md`).
+
+- **The publication.** Quran_Resources (`Project_Manag/Docs/Delivery/linker_Delivery.md`) owns the Tatmain-specific export and signing workflow. Check the app’s pinned addresses and local fixtures against a changed export. `hosting.publication_code` in `app_skills.toml` points to its publication writer.
 
 - **What the app may show and fetch.** The register there says what is allowed; the app's catalogues of addresses here follow it. Check the register before adding a source to a catalogue.
 
-## Quran_Hosting
+## Auxiliary_Tools
 
-The server side of the app's downloads. Start at its `Project_Manag/Docs/Delivery/linker_Delivery.md`.
+The local CLI reads the adhan drafts through Quran_Resources. The validator uses this app's catalogue and imported wording. The app owns playback and highlighting. Its build does not depend on the CLI.
 
-It owns how a file is compressed, served and protected, the recipes for images, fonts and audio, how hashing works, syncing with g12 and the releases of the hosted files. The app's own releases (the APK) are not those: they are [here](../Release/linker_Release.md).
+From the root of Auxiliary_Tools run `just adhan --help` for queries. The examples live in Auxiliary_Tools (`Project_Manag/Docs/Descr/adhan_Cli.md`).
 
-- **The hosted objects and their manifest.** The installer here reads what the publication there writes. A change to the manifest's form is made there first, then here, and an old app that can no longer read it gets the minimum-version notice ([updates](../Release/updates.md)).
+## Hosting
+
+Hosting (`Project_Manag/Docs/Architecture/file_Verification.md`) owns the shared SHA-256 explanation, including how signatures, byte counts and cache names differ. Its `Project_Manag/Docs/Architecture/static_Publication.md` owns the shared publication checks and Brotli tools.
+
+- **The phone.** [Asset hosting](../Setup/asset_Hosting.md#where-the-app-gets-the-expected-bytes) covers where this app gets each expected hash and what it checks before installation.
+- **The shared format.** Check the [local Brotli review](../Setup/asset_Hosting.md#local-brotli-review) when Hosting changes the catalogue or compressed file format. Resolve [Hosting and other shortcuts](../Setup/internal_Repo_Paths.md) on the current machine.
 
 ## Tatmain_Web
 
@@ -50,4 +57,4 @@ A plain folder, not a repository: working copies of what other providers serve (
 
 ## Writing a fact that touches two repositories
 
-Some pages here still belong to Quran_Assets or Quran_Hosting and are moving out in batches ([open issues](../../Live_Working/open_Issues.md)). When a fact seems to belong in two places, write it in the repository that owns it according to this page, and leave one sentence and a pointer by the shortcut name in the other. The names resolve in [internal repo paths](../Setup/internal_Repo_Paths.md).
+Some pages here still belong to Quran_Resources and are moving out in batches ([open issues](../../Live_Working/open_Issues.md)). When a fact seems to belong in two places, write it in the repository that owns it according to this page, and leave one sentence and a pointer by the shortcut name in the other. The names resolve in [internal repo paths](../Setup/internal_Repo_Paths.md).

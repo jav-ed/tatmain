@@ -20,9 +20,9 @@ The [translation picker](settings_Pages.md#choosing-a-translation) and reciter c
 
 ## Loading
 
-The [regular loading screen](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/loading/LoadingScreen.kt) opens with the Bismillah, the [opening book](../quran_Mark.md#the-book-built), Tatmain’s name and [our reflection](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/signature/SignatureText.kt). The book also appears on Reading preferences, giving both screens a shared illustration. The [first welcome](#the-greeting-and-the-name-tatmain) keeps its own landscape.
+The [regular loading screen](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/components/loading/LoadingScreen.kt) keeps the drop of Android's splash where it stands and brings the Bismillah above it and Tatmain's name and [our reflection](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/signature/SignatureText.kt) below it ([one moment, not two](loading_Screen.md#one-moment-not-two-owner-2026-12-18)). The [opening book](../quran_Mark.md#the-book-built) appears on Reading preferences and on the full-page wait for Arabic (Quran). The [first welcome](#the-greeting-and-the-name-tatmain) keeps its own landscape.
 
-The words stay still from the first frame. The gilded cover appears on the first frame. The book opens once, or appears fully open with reduced motion. On short screens with larger text the illustration gets smaller first. The status message appears after 1.5 seconds in space reserved for it. The app proceeds as soon as it is ready, even mid-animation.
+The drop stands still from the first frame; the words fade in at once, or are simply there with reduced motion. In a wide window the Bismillah stands left of the drop and the words right of it. The status message appears after 1.5 seconds in space reserved for it. The app proceeds as soon as it is ready, even mid-fade.
 
 ## Replay and selection
 

@@ -22,6 +22,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
+@org.junit.experimental.categories.Category(com.example.quran.testing.UiTests::class)
 class SignaturePlaybackTest {
     @Test
     fun theClockWaitsForVisibilityPausesReplaysAndStopsAtSevenSeconds() = runSkikoComposeUiTest {

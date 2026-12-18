@@ -107,4 +107,4 @@ A surah follows along when it has QUD's times or an accepted MP3Quran table; QUD
 | Ahmed Al-Swailem | `mp3quran.252` | 0/114 | 114/114 | 114/114 | 2,262,743,764 |
 | Maher Al Meaqli | `mp3quran.102` | 0/114 | 114/114 | 114/114 | 709,059,785 |
 
-Only accepted timing responses (MP3Quran's own or QUD's) enable ayah follow-along. A zero or partial count does not create guessed timestamps. Every selected recording has 114 distinct decoded/hashed original audio files; audio stays optional at its permitted provider. The original nine voices and the provider terms (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/mp3quran_Net.md`) retain their separately documented source records.
+Only accepted timing responses (MP3Quran's own or QUD's) enable ayah follow-along. A zero or partial count does not create guessed timestamps. Every selected recording has 114 distinct decoded/hashed original audio files; audio stays optional at its permitted provider. The original nine voices and the provider terms (Quran_Resources, `Project_Manag/Docs/External/Providers/Recitations/mp3quran_Net.md`) retain their separately documented source records.

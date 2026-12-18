@@ -8,7 +8,7 @@
 
 ## What this means for resource decisions
 
-Review intended **public distribution**, not merely development use. The permission register (Quran_Assets, `Project_Manag/Docs/Permissions/register.md`) is the single place for each resource's exact scope: public APK/store bundling, direct user downloads/caching, source-repository redistribution and website use where needed. Public availability of a file or an API does not establish those rights. Ask only where the published terms do not cover the use; keep questions/drafts unsent until the owner chooses to contact the provider.
+Review intended **public distribution**, not merely development use. The permission register (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`) is the single place for each resource's exact scope: public APK/store bundling, direct user downloads/caching, source-repository redistribution and website use where needed. Public availability of a file or an API does not establish those rights. Ask only where the published terms do not cover the use; keep questions/drafts unsent until the owner chooses to contact the provider.
 
 The code licence and third-party content licences remain separate. Open source permits code redistribution and modification, including business use ([Open Source Definition](https://opensource.org/osd)); we cannot grant those rights for another maker's content. A non-commercial translation or an unchanged-only font keeps its own restrictions and notice. Do not describe the entire asset collection as open source merely because our code becomes open source. The Quran text boundary remains absolute.
 
@@ -19,5 +19,5 @@ Public installation does not settle the release's bundled translations or the fi
 **Checklist before the first public release:**
 
 - Inshallah send the link to those we told so: [Emails, tasks](../../Live_Working/Emails/tasks.md).
-- Check each dependency and resource against the distribution scopes above. Current originals live in the sibling assets folder and enter through the verified build import; the Quran text rule governs any later decision to track source text here. Keep content licences and notices distinct from the code licence, and do not publish unresolved development-only assets. The register (Quran_Assets, `Project_Manag/Docs/Permissions/register.md`) owns current terms; [Assets](../Assets/linker_Assets.md) owns per-resource evidence.
+- Check each dependency and resource against the distribution scopes above. Current originals live in the sibling assets folder and enter through the verified build import; the Quran text rule governs any later decision to track source text here. Keep content licences and notices distinct from the code licence, and do not publish unresolved development-only assets. The register (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`) owns current terms; [Assets](../Assets/linker_Assets.md) owns per-resource evidence.
 - The application id is `com.javedab.tatmain`, not the `com.example.*` of the scaffold, which Google Play rejects ([app name](../Brand/app_Name.md)).

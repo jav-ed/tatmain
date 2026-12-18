@@ -5,7 +5,7 @@ import com.example.quran.core.model.AyahRef
 /**
  * The recitation of QUD Technologies (Qur'anic Universal Audio) whose times a voice takes. [recitation] is its name in the download link. The build writes this from
  * `Code/Development/Assets/Reciters/Qud/selection.json`; QUD's data itself is never in the app, in git or on our hosting, the phone fetches it from QUD's own release (its license, section 6a:
- * Quran_Assets, `Project_Manag/Docs/Permissions/Granted/qud_Technologies.md`).
+ * Quran_Resources, `Project_Manag/Docs/External/Permissions/Granted/qud_Technologies.md`).
  *
  * [addresses] is the SHA-256 of the folder address of the recordings QUD timed (ours, or a copy measured to be the same), so times made for another recording are refused.
  * [notTaken] are the surahs whose times do not fit our file or are not whole, they keep the voice's published times. [faulty] are those of them where QUD left ayat out because the recording has a fault.

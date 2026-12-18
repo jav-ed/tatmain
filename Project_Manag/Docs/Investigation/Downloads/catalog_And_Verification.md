@@ -11,7 +11,7 @@
 | 3 | A mutable list we host | one place to change | accepting new fingerprints at run time would let the server replace the bytes an installed app trusts | Drop as the trust source. Hosting verified files is now permitted by the [asset delivery decision](../../Decisions/asset_Delivery.md); the app's tracked catalogue still defines accepted hashes. |
 | 4 | Lists typed in Kotlin | no script | duplicates the manifest and drifts from it | Drop |
 
-Written so far (the translation lines lost their hash on 2026-11-01, they are held by size: Quran_Assets, `Project_Manag/Docs/Decisions/hash_Policy.md`): `download_catalog.py` (Quran_Assets, `Code/`) makes `download_catalog.txt` (115 translations) from the manifest and the footers of the files. `verify_assets.py` checks the catalog is current and the Gradle import refuses a line whose hash is not the manifest's. A new kind adds one function to that script and one catalog file.
+Written so far (the translation lines lost their hash on 2026-11-01, they are held by size: Quran_Resources, `Project_Manag/Docs/Decisions/hash_Policy.md`): `download_catalog.py` (Quran_Resources, `Code/`) makes `download_catalog.txt` (115 translations) from the manifest and the footers of the files. `verify_assets.py` checks the catalog is current and the Gradle import refuses a line whose hash is not the manifest's. A new kind adds one function to that script and one catalog file.
 
 ## What happens when a provider changes a file
 

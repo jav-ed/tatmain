@@ -164,8 +164,8 @@ vec3 reeds(vec3 under,vec2 p){
         if(a<0.||a>1.12) continue;
         float lengthAbove=min(1.,a);
         float force=gust(r,seed*.21);
-        float rebound=.0021*sin(t*(2.5+.62*seed)+11.*r+seed*3.)*wind;
-        float bend=-.017-.025*hash(vec2(k,8.))-.016*force+rebound;
+        float rebound=.0013*sin(t*(2.5+.62*seed)+11.*r+seed*3.)*wind;
+        float bend=-.017-.025*hash(vec2(k,8.))-.009*force+rebound;
         float lean=.056*(r-.86)+.052*(hash(vec2(k,22.))-.48);
         float axis=root.x+lengthAbove*lean+bend*sq(lengthAbove);
         float taper=mix(.00086,.00026,lengthAbove);
@@ -245,12 +245,15 @@ vec3 water(vec2 p){
     float w=gust(p.x,.43+depth*4.6);
     float z=log(1.+depth*11.);
     vec2 q=vec2(36.*p.x,z*46.);
-    float a=noise(q*vec2(.45,.7)+vec2(1.19,-.68)*t);
-    float b=noise(q+vec2(.64,.99)*t+2.6*a);
-    float ripple=sin(q.y*5.1+a*7.7+b*4.-3.94*t);
-    float slope=ripple*.35+.93*(b-.5)+.57*(a-.5);
-    float chop=(.19+.78*w)*smoothstep(0.,.022,depth);
-    vec2 offset=vec2(.019*(a-.5),.004*slope)*chop;
+    // Two wave trains pass through one another. Attenuate fine light near the far shore.
+    float a=noise(q*vec2(.45,.59)+vec2(.65,-.42)*t);
+    float b=noise(q*vec2(.86,.74)+vec2(.41,.64)*t+1.14*a);
+    float fineness=smoothstep(.003,.051,depth);
+    float phase=q.y*3.52+4.4*a+1.76*b-2.67*t;
+    float ripple=.71*sin(phase)+.29*sin(1.43*phase+2.34*t+q.x*.47);
+    float slope=ripple*.34+.71*(b-.5)+.46*(a-.5);
+    float chop=(.18+.64*w)*smoothstep(0.,.03,depth);
+    vec2 offset=vec2(.014*(a-.5),.003*slope)*chop;
     vec2 samplePoint=p+offset;
     vec3 lake=pigment(samplePoint);
     // Suppress the painted sunset streak using the diffuse lake on either side.
@@ -275,11 +278,15 @@ vec3 water(vec2 p){
     float broken=smoothstep(.18,.69,noise(q*vec2(.46,2.4)+vec2(.39*t,.74*t)));
     float shine=trail*(.103+(.31+.48*broken)*glint+.25*smoothstep(.56,.94,a)*glint);
     shine+=.19*bell(x/.216)*glint*w;
-    shine*=1.-smoothstep(.136,.293,depth);
+    // Snow peaks occlude the light before the sun comes into view.
+    // Average the skyline across the disk so the reflection fades behind a peak.
+    float visible=textureGrad(guide,vec2(sun.x,1.-sun.y),vec2(.064,0.),vec2(0.,.03)).r;
+    float direct=smoothstep(.018,.134,abs(altitude))*(.29+.71*visible);
+    shine*=direct*(.13+.87*fineness)*(1.-smoothstep(.136,.293,depth));
     vec3 light=day*vec3(.89,.99,1.)+low*vec3(1.,.538,.179)+night*vec3(.46,.704,.95)+blueHour*vec3(.59,.418,.52);
     c+=light*shine*(.72-.55*overcast)*sq(1.-blueHour);
-    c+=low*vec3(.228,.072,.013)*bell(x/.128)*(1.-smoothstep(.06,.246,depth))*(1.-overcast);
-    if(overcast>.5)c+=vec3(.37,.52,.67)*rings(p)*smoothstep(.04,.12,depth);
+    c+=low*(.41+.59*direct)*vec3(.228,.072,.013)*bell(x/.128)*(1.-smoothstep(.06,.246,depth))*(1.-overcast);
+    if(overcast>.5)c+=vec3(.16,.244,.326)*rings(p)*smoothstep(.04,.12,depth);
     return c;
 }
 vec3 landscape(vec2 p){
@@ -292,12 +299,12 @@ vec3 landscape(vec2 p){
     float left=(1.-smoothstep(.19,.33,p.x))*smoothstep(.734,.782,p.y);
     float right=smoothstep(.696,.935,p.x)*smoothstep(.748,.847,p.y);
     float stems=right*(1.-smoothstep(.795,.942,p.y));
-    float reach=left*smoothstep(.0,.246,p.x);
+    float reach=left*smoothstep(.0,.238,p.x)*(1.-smoothstep(.842,.905,p.y));
     float s=gust(p.x,0.)-.31*wind;
     float flutter=sin(t*3.3+p.x*39.+p.y*18.)*wind;
     float fan=sin(9.3*p.y+34.*p.x+sin(t*1.7))*.0016*wind;
-    vec2 bend=vec2(.024*s+.0027*flutter+fan,-.005*s)*stems;
-    bend+=vec2(.0016*flutter,.011*s+.0012*flutter)*reach;
+    vec2 bend=vec2(.014*s+.0018*flutter+fan,-.003*s)*stems;
+    bend+=vec2(.001*flutter,.0054*s+.00058*flutter)*reach;
     vec2 uv=p+bend;
     vec3 leaf=pigment(uv);
     // Gold in the lake should ripple with the water even where it shines through the grasses.

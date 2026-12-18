@@ -3,13 +3,14 @@ package com.example.quran.core.audio.streaming
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackFile
 import com.example.quran.core.download.kinds.RecitationPacks
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeout
 import okio.ByteString.Companion.encodeUtf8
 
 /**
  * A stream is an app-pinned original, never a URL supplied by a screen or discovered during playback. It is pinned by its address and its size:
- * [sha256] is null for the recordings of other providers, which may change them without telling us (Quran_Assets, `Project_Manag/Docs/Decisions/hash_Policy.md`).
+ * [sha256] is null for the recordings of other providers, which may change them without telling us (Quran_Resources, `Project_Manag/Docs/Decisions/hash_Policy.md`).
  */
 data class StreamSource(val url: String, val sha256: String?, val bytes: Long) {
     init {

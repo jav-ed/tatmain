@@ -31,8 +31,8 @@ Code/Development/Assets/Reciters/
     records.py, report.py    # shared pinned-evidence reader and current documentation
     repin.py                 # takes new verdicts on lead-in tables into adopted evidence, and nothing else (timing_Lead_In_Row.md)
     timing_gaps.py           # which surahs have no usable ayah times and why, per cause and voice (read-only)
-  (the photograph intake, derivation and rights moved to Quran_Assets, Code/Reciters/Pictures/)
-Quran_Assets, Code/Acquisition/
+  (the photograph intake, derivation and rights moved to Quran_Resources, Code/Reciters/Pictures/)
+Quran_Resources, Code/Acquisition/
   transfer.py, state.py      # shared resumable source transfer and atomic checkpoints
 buildSrc/.../GenerateReciterCatalogue.kt
                              # checked Kotlin choices and surah download metadata
@@ -48,7 +48,7 @@ The [catalogue-startup record](catalogue_Startup.md) owns A4's repeatable profil
 
 `Catalogue/check_apk.py` compares a named rebuilt APK directly with the pinned source evidence and held Raad manifest, including the two existing timing exclusions. It requires exact catalogue bytes, 114 distinct audio hashes per remote set and no bundled audio. It never selects an APK implicitly or accepts newly completed sources. The held manifest owns its `<SSS>` / `<surah>` URL templates; the audit expands those rather than guessing an address suffix.
 
-After checkpoint `03dfec0`, `records.py` became the shared selected-evidence reader for the package audit and `report.py`; the catalogue folder has six direct files. Adoption validates the next report before publishing selection, then refreshes `current_Catalogue.md`. `report.py --write` regenerates it independently. The central backlog and listening checks link to that current record instead of repeating voice counts that drift after each batch. This small helper extraction needs no file or symbol rename; the earlier supported moves remain the Refac batch recorded above. The later source-intake grouping (Quran_Assets, `Project_Manag/Docs/Architecture/source_Intake.md`) moved the resumable transfer/checkpoint helpers to `Assets/Acquisition/` for reciter and adhan-source review; active job state and pinned selections keep their existing paths.
+After checkpoint `03dfec0`, `records.py` became the shared selected-evidence reader for the package audit and `report.py`; the catalogue folder has six direct files. Adoption validates the next report before publishing selection, then refreshes `current_Catalogue.md`. `report.py --write` regenerates it independently. The central backlog and listening checks link to that current record instead of repeating voice counts that drift after each batch. This small helper extraction needs no file or symbol rename; the earlier supported moves remain the Refac batch recorded above. The later source-intake grouping (Quran_Resources, `Project_Manag/Docs/Architecture/source_Intake.md`) moved the resumable transfer/checkpoint helpers to `Assets/Acquisition/` for reciter and adhan-source review; active job state and pinned selections keep their existing paths.
 
 ## Repeating the job
 
@@ -74,7 +74,7 @@ uv run Code/Development/Assets/Reciters/Catalogue/report.py
 uv run Code/Development/Assets/Reciters/Catalogue/check_apk.py androidApp/build/outputs/apk/debug/androidApp-debug.apk
 ```
 
-The checked snapshot lists **243 people, 115 timing reads and 96 complete Hafs sets whose exact source folder matches a timing read**. After deduplicating people already represented, this job has **88 candidates**. A person ID, recording-set ID and timing-read ID are different identities; never assume their numbers are equal. Match the folder and retain each ID. Published source: [reciter API](https://www.mp3quran.net/eng/api), [timing reads](https://www.mp3quran.net/api/v3/ayat_timing/reads). The provider record (Quran_Assets, `Project_Manag/Docs/Providers/Recitations/mp3quran_Net.md`) owns published use permission.
+The checked snapshot lists **243 people, 115 timing reads and 96 complete Hafs sets whose exact source folder matches a timing read**. After deduplicating people already represented, this job has **88 candidates**. A person ID, recording-set ID and timing-read ID are different identities; never assume their numbers are equal. Match the folder and retain each ID. Published source: [reciter API](https://www.mp3quran.net/eng/api), [timing reads](https://www.mp3quran.net/api/v3/ayat_timing/reads). The provider record (Quran_Resources, `Project_Manag/Docs/External/Providers/Recitations/mp3quran_Net.md`) owns published use permission.
 
 The same snapshot contains **155 complete Hafs sets in total**, including **59 without an exact timing-folder match**. After excluding Maher (person 102, already a native ayah-file voice) and Mohammed Ayyub (already represented by a complete timed set), the explicit absent phase has **57 further people**. Its source job started on 2026-10-27 in a separate `untimed-verification` directory. These metadata entries are not playable app choices: all 114 originals must pass before deliberate adoption. A recording without published timings advertises whole-surah playback only.
 

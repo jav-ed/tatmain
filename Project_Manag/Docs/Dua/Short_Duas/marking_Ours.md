@@ -9,7 +9,7 @@
 | **Ours** | which phrases, their titles and order, the plain meaning, the line on a phrase's worth, the page and its counter | the app's maker | an agent may propose; the owner reads every word, since a claim about the religion is never a guess |
 | **The wording** | the Arabic of a phrase, as the named hadith gives it | a named hadith (collection and number), pasted by the owner | only the owner, by pasting again; an agent never types, retypes, trims or "fixes" it |
 | **The Quran** | a dua of the Quran, where one is listed | a reference (surah and ayat); the Arabic and the translation are read from the reader's verified Quran text | nobody ([Quran text boundary](../../Decisions/quran_Text_Boundary.md)) |
-| *A provider's, for contrast* | the 101 duas of Quran.com: ids, titles, nine topics, order | the file imported into Quran_Assets | the importer, on a refresh; ours never goes into it |
+| *A provider's, for contrast* | the 101 duas of Quran.com: ids, titles, nine topics, order | the file imported into Quran_Resources | the importer, on a refresh; ours never goes into it |
 
 ## Where the difference must show
 
@@ -32,7 +32,7 @@ Seven moments, and each gets a signal that cannot be missed:
 | A. Rows in the provider's file with an `origin` field | one file for all duas | Dropped. The file is held outside git and rewritten by the importer on a refresh, so our rows would be overwritten or lost. The parser reads a fixed set of fields and stops on an unknown one. The difference would hide in a field. |
 | **B. A second file in the repository, tracked** | `shared/src/commonMain/composeResources/files/dua/short_duas.json`, small, with its own parser and its own role | **Recommended.** A change to ours is a diff in git. A refresh of the provider's list cannot touch it. The precedent is the table of place names: ours, tracked, with a script ([place names](../../Decisions/place_Names.md)). |
 | C. Rows written in Kotlin | constants in a source file | Dropped. The plan's rule is data, not code ([plan](../plan.md)), and Arabic in a source file is where a retype hides. |
-| D. A file in Quran_Assets, held like the provider's | | Dropped. Git there tracks only docs, scripts and lists, so ours would not be diffable where the work is done. |
+| D. A file in Quran_Resources, held like the provider's | | Dropped. Git there tracks only docs, scripts and lists, so ours would not be diffable where the work is done. |
 | E. A separate Gradle module | a hard wall | Dropped. A module for a handful of files; the folder name and the check do the same job. |
 
 **Built: B.** The file does not exist until the first wording is pasted and imported, because a row cannot be in it without its wording. **Size.** About ten rows: a few KB. Bundled in the app, so there is no download and no hosting.
@@ -131,7 +131,7 @@ Numbers follow sunnah.com, which adds a letter to some (2137a); the notice of th
 
 Both are built (2026-11-06) and small.
 
-- **A fingerprint of the checked wording.** When the owner marks a row `checked`, `ours_import.py --approve` stores a SHA-256 of its Arabic string in the row (`wording.checked_sha256`). `ours_check.py` recomputes it, and a wording that changed afterwards fails with "changed after the owner's check". It catches a retype and a tool that normalises the text. The hash policy allows it, because we make this file ourselves (hash policy (Quran_Assets, `Project_Manag/Docs/Decisions/hash_Policy.md`)).
+- **A fingerprint of the checked wording.** When the owner marks a row `checked`, `ours_import.py --approve` stores a SHA-256 of its Arabic string in the row (`wording.checked_sha256`). `ours_check.py` recomputes it, and a wording that changed afterwards fails with "changed after the owner's check". It catches a retype and a tool that normalises the text. The hash policy allows it, because we make this file ourselves (hash policy (Quran_Resources, `Project_Manag/Docs/Decisions/hash_Policy.md`)).
 - **No Arabic letters outside the data file.** The script scans our documentation, the `ours` code folders and their tests for Arabic-script characters and lists the file and line. It turns the rule that Arabic wording is not typed into code, tests or docs ([AGENTS.md](../../../../AGENTS.md) rule 1 for the Quran, kept here in the same spirit) from a promise into a check. The scan covers this folder's pages, the `ours` code with its tests and readmes, and the `ours_*` scripts, where no Arabic is expected.
 
 ## What the reader sees of all this

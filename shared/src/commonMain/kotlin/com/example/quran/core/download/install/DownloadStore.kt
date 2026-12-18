@@ -49,7 +49,7 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
 
     // The same for the drawn places taken out of the catalogue: only they own these paths.
     internal suspend fun removeWithdrawnDrawings() = changeFiles {
-        for (id in com.example.quran.core.scene.drawing.OurDrawing.withdrawn) {
+        for (id in WITHDRAWN_DRAWINGS) {
             files.delete(readyFolder / "drawing_$id.ok", mustExist = false)
             files.deleteRecursively(stagingFolder / "drawing_$id", mustExist = false)
             files.delete(root / "Pictures" / "Drawings" / "$id.json", mustExist = false)
@@ -228,7 +228,7 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
         // Old queued requests must not resurrect retired recordings or withdrawn drawings. Reject all other unknown IDs as usual.
         return ids.filterNot {
             it.startsWith("adhan:") && it.removePrefix("adhan:") in com.example.quran.core.prayer.adhan.AdhanVoices.retired ||
-                it.startsWith("drawing:") && it.removePrefix("drawing:") in com.example.quran.core.scene.drawing.OurDrawing.withdrawn
+                it.startsWith("drawing:") && it.removePrefix("drawing:") in WITHDRAWN_DRAWINGS
         }
     }
 

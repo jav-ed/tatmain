@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.heightIn
+import com.example.quran.core.design.components.rememberSurahOrigin
 import com.example.quran.core.design.components.controls.TextButton
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -70,13 +71,20 @@ internal fun BrowseList(
                 }
                 if (browseBy == BrowseBy.Surah) {
                     items(metadata.surahs, key = { it.number }) { surah ->
+                        val origin = rememberSurahOrigin(surah.number)
+                        val audio = audioOf(BrowseBy.Surah, surah.number - 1)
                         SurahRow(
                             surah = surah,
-                            onClick = { onOpen(surah.number, 1) },
+                            numberModifier = origin.anchor,
+                            onClick = {
+                                // A playing row shows audio bars in place of its number.
+                                if (audio == RowAudio.None) origin.begin()
+                                onOpen(surah.number, 1)
+                            },
                             onLongClick = { onHold(HeldPlace(BrowseBy.Surah, surah.number - 1)) },
                             longClickLabel = HOLD_LABEL,
                             onListen = { onListen(BrowseBy.Surah, surah.number - 1) }.takeIf { playButtons },
-                            audio = audioOf(BrowseBy.Surah, surah.number - 1),
+                            audio = audio,
                         )
                     }
                 } else {

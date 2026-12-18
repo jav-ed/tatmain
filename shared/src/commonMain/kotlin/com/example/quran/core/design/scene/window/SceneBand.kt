@@ -26,21 +26,20 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.scene.choice.PHONE_RATIO
 import com.example.quran.core.design.scene.choice.PicturePreview
-import com.example.quran.core.design.scene.pictures.skyScene
+import com.example.quran.core.design.scene.behindWords
 import com.example.quran.core.design.scene.shownSky
 import com.example.quran.core.design.scene.time.SceneInk
 import com.example.quran.core.design.theme.QuranTheme
 import kotlin.math.roundToInt
 
 /**
- * The head of a sheet standing on the land of a scene (the player, owner 2026-12-05): the scene fills the band behind [content], its horizon at the foot of the band, so the sky stands behind
- * the words and the land rises under them, and the band ends in a short step into the paper of the sheet. The band reaches out over the padding of the sheet by [sides] and [top], so it fills
- * the sheet to its edges and its corners are the sheet's own. With [intoPaper] false the band is a card that ends at its own edge. [land] is the room under the words where the land shows. The words are written in the ink the band gives them, chosen for the
- * sky where they stand ([SceneInk.chooseOver]), with the veil it asks for laid under them.
+ * The head of a sheet standing on the home's picture (the player, owner 2026-12-05; a painting since 2026-12-18): the top of the painting fills the band behind [content], as the home shows it
+ * behind its date, and the band ends in a short step into the paper of the sheet. The band reaches out over the padding of the sheet by [sides] and [top], so it fills the sheet to its edges
+ * and its corners are the sheet's own. With [intoPaper] false the band is a card that ends at its own edge. [land] is the room under the words. The words are written in the ink the band
+ * gives them, chosen for the painting where they stand ([SceneInk.chooseOver]), with the veil it asks for laid under them.
  */
 @Composable
 fun SceneBand(view: SceneView, sides: Dp, top: Dp, land: Dp, modifier: Modifier = Modifier, intoPaper: Boolean = true, content: @Composable (SceneInk) -> Unit) {
-    val drawn = view.scene.picture.skyScene()
     val tone = shownSky(view.scene, view.sky.moment).tone
     val density = LocalDensity.current
     // The height of the words, known after their first layout; until then the head of a phone at the normal text size, so the first frame already has its ink.
@@ -51,13 +50,15 @@ fun SceneBand(view: SceneView, sides: Dp, top: Dp, land: Dp, modifier: Modifier 
         val pictureHeight = width / PHONE_RATIO
         val words = if (wordsHeight > 0) wordsHeight.toFloat() else with(density) { WORDS_GUESS.toPx() }
         val bandHeight = topPx + words + landPx
-        // The foot of the band stands just under the horizon, so the land rises into it and its own foot is under the paper.
-        val foot = drawn.horizon + FOOT_UNDER_HORIZON
+        // The band is the top of the home's picture, where the home's date stands: the painting calms itself there behind words (its shader's `home`) and a website background has its
+        // dark sky there, so the band's words read as the home's do, in the same ink.
+        val foot = BAND_FOOT
         val bandTop = foot - bandHeight / pictureHeight
         // The lines are checked from the top of the words to their foot, as shares of the whole picture.
         val shares = List(SPOTS) { bandTop + (topPx + words * it / (SPOTS - 1)) / pictureHeight }
         val ink = remember(view.scene.picture, tone, shares) {
-            SceneInk.chooseOver({ drawn.ground.behind(tone, it) }, shares, drawn.ground.subjectIn(tone))
+            val behind = behindWords(view.scene.picture, tone).first
+            SceneInk.chooseOver({ behind }, shares)
         }
         val paper = QuranTheme.colors.surface
         Box(
@@ -74,7 +75,6 @@ fun SceneBand(view: SceneView, sides: Dp, top: Dp, land: Dp, modifier: Modifier 
                     layout(constraints.maxWidth, constraints.maxHeight) { picture.place(0, (constraints.maxHeight - foot * pictureHeight).roundToInt()) }
                 },
                 corner = 0.dp,
-                veiled = false,
             )
             if (ink.topVeil > 0f) Box(Modifier.fillMaxSize().background(ink.veil.copy(alpha = ink.topVeil)))
             // The land ends in a short step into the paper of the sheet: short enough that the picture has an edge and no haze lies over it. A band that is a card of its own ends at its edge.
@@ -90,8 +90,8 @@ fun SceneBand(view: SceneView, sides: Dp, top: Dp, land: Dp, modifier: Modifier 
 // The head of the player at the normal text size: the name of the surah over the line of where it is.
 private val WORDS_GUESS = 56.dp
 
-// How far under the horizon the foot of the band stands, a share of the picture.
-private const val FOOT_UNDER_HORIZON = 0.01f
+// Where the foot of the band stands on the picture, a share of its height: about where the home's date ends on a phone at the normal text size, inside the part the painting calms.
+private const val BAND_FOOT = 0.30f
 
 // The lines are checked at this many places, evenly from the top of the words to their foot.
 private const val SPOTS = 4

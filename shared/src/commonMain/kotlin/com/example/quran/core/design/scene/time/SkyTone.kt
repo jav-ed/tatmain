@@ -18,9 +18,6 @@ class SkyTone(
     val body: Color,
     val night: Float,
     val lit: Float,
-    /** How much of the stars shows: the night, less what a cloudy sky hides ([overcast]). */
-    val stars: Float = night,
-    internal val cloudCover: Float = 0f,
     private val middle: Color? = null,
     private val lowerSky: Color? = null,
 ) {
@@ -29,7 +26,7 @@ class SkyTone(
         if (middle != null) return@lazy middle
         val warmth = ((horizon.red - horizon.blue) * 2f).coerceIn(0f, 1f)
         val glow = mixed(Color(0xff91d8eb), Color(0xffed8593), warmth)
-        mixed(mixed(top, horizon, .60f), glow, (.16f + .27f * warmth) * (1f - night) * (1f - cloudCover))
+        mixed(mixed(top, horizon, .60f), glow, (.16f + .27f * warmth) * (1f - night))
     }
 
     internal val afterglow: Color by lazy { lowerSky ?: mixed(haze, horizon, .5f) }
@@ -40,25 +37,6 @@ class SkyTone(
         return if (at <= HAZE_STOP) mixed(top, haze, at / HAZE_STOP)
         else if (at <= GLOW_STOP) mixed(haze, afterglow, (at - HAZE_STOP) / (GLOW_STOP - HAZE_STOP))
         else mixed(afterglow, horizon, (at - GLOW_STOP) / (1f - GLOW_STOP))
-    }
-
-    /**
-     * A color of a picture's own (a tree, a hill) under this light: the less lit the day, the more it sinks toward the near land, and a little of the horizon's glow lies over it while
-     * it is not night. The dunes and the oasis take their land colors from the tone itself and need no shading.
-     */
-    fun shade(color: Color): Color = mixed(mixed(color, nearLand, DARKEN_TOWARDS_NEAR * (1f - lit)), horizon, GLOW_FROM_HORIZON * (1f - night))
-
-    /**
-     * The same light under a sky of weather ([grayness], 0 to 1): the color goes out of the sky and the lands and they sink toward a blue grey, the stars are hidden, and the sun and the moon keep
-     * their color (the picture dims them). Rain and snow bring their own sky this way, so they never fall under a bright one.
-     */
-    fun overcast(grayness: Float): SkyTone {
-        if (grayness <= 0f) return this
-        fun grey(color: Color): Color {
-            val luma = LUMA_RED * color.red + LUMA_GREEN * color.green + LUMA_BLUE * color.blue
-            return mixed(mixed(color, Color(luma, luma, luma), GRAY_SHARE * grayness), OVERCAST_BLUE, BLUE_SHARE * grayness * (1f - night))
-        }
-        return SkyTone(grey(top), grey(horizon), grey(farLand), grey(nearLand), body, night, lit, stars * (1f - grayness), cloudCover = grayness, middle = middle?.let(::grey), lowerSky = lowerSky?.let(::grey))
     }
 
     companion object {
@@ -83,21 +61,10 @@ internal fun mixed(a: SkyTone, b: SkyTone, share: Float): SkyTone = SkyTone(
     body = mixed(a.body, b.body, share),
     night = a.night + (b.night - a.night) * share,
     lit = a.lit + (b.lit - a.lit) * share,
-    stars = a.stars + (b.stars - a.stars) * share,
-    cloudCover = a.cloudCover + (b.cloudCover - a.cloudCover) * share,
     middle = mixed(a.haze, b.haze, share),
     lowerSky = mixed(a.afterglow, b.afterglow, share),
 )
 
 internal const val HAZE_STOP = .50f
 internal const val GLOW_STOP = .72f
-private const val DARKEN_TOWARDS_NEAR = 0.8f
-private const val GLOW_FROM_HORIZON = 0.15f
 
-// The grey of a cloudy sky: the share of the color that becomes a grey of the same lightness, the share that sinks toward a blue grey (less at night, when the sky is dark anyway), and the weights of the lightness.
-private const val GRAY_SHARE = 0.7f
-private const val BLUE_SHARE = 0.2f
-private const val LUMA_RED = 0.3f
-private const val LUMA_GREEN = 0.59f
-private const val LUMA_BLUE = 0.11f
-private val OVERCAST_BLUE = Color(0xFF586270)

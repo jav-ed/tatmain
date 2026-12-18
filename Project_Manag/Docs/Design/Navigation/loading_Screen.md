@@ -4,13 +4,21 @@
 
 ## The Android launch window
 
-Android draws the launch window before Compose starts. The application defaults to the [water drop](../../Brand/app_Name.md#the-icon). The active launcher alias supplies its own icon, including Classic. Keep the system splash tied to these resources. A separate splash drawable would drift from the launcher. Opening from a link or notification targets the main activity directly.
+Android draws its own splash before Compose starts, and since Android 12 every app has one. Ours shows the [water drop](../../Brand/app_Name.md#the-icon) on the page of the theme the app will open in, whichever launcher icon the reader chose (Classic included): `splash_drop.xml` is written by `make_icons.py` from the same path as the icon, in the colour `?attr/splashDrop`.
 
-On Android 12 and later, `MainActivity.matchLaunchThemeTo` reports the loaded [theme choice](../../../../shared/src/commonMain/kotlin/com/example/quran/core/settings/ThemeChoice.kt) to [Android’s per-app night mode](https://developer.android.com/develop/ui/views/theming/darktheme). Android can then choose `Theme.Tatmain` from `values` or `values-night` before Compose opens. Follow the phone clears the explicit override. The saved choice stays in the existing settings store. Screen-specific bar contrast is independent.
+- **The colours are the themes' own.** `splash_themes.xml` (in `values` and `values-night`) has one style per theme (`Splash_<Theme>`) and one per light and dark pair of a reader who follows the phone (`Splash_Follow_<Light>_<Dark>`, light in `values`, dark in `values-night`), each with the theme's paper and ink. `SplashThemesTest` writes them from `AppTheme`; when a theme is added or retuned it fails and leaves the new files in `shared/build/splash_themes/`, to be copied over the old ones. `Splash_Default` is a new install's pair and the parent of `Theme.Tatmain`.
+- **The app names the reader's style for the next start.** On Android 13 and later `MainActivity.matchSplashTo` passes it to `splashScreen.setSplashScreenTheme`, which Android keeps; the first start after a change still wears the one before. Android 12 shows `Splash_Default`, and `MainActivity.matchLaunchThemeTo` still sets the per-app night mode, so it picks the light or dark face. A style name missing from the file stops the app with its name.
+- Opening from a link or notification targets the main activity directly and shows the same splash.
 
-Until the app first reports the mode, and on older Android versions, the system launch window follows the device. Keep the loading fade opaque and let normal font verification run under the loading screen. Only a confirmed missing font needs the recovery page.
+Keep the loading fade opaque and let normal font verification run under the loading screen. Only a confirmed missing font needs the recovery page.
 
-For a regression check, use a light emulator with Always dark selected. Restart the app and watch the first frames before the book appears. Switch back to Follow the phone and check both system modes. Changing the mode should keep the active page open.
+For a regression check, film a cold start on the phone with `uv run Code/Development/Device_Checks/Performance/cold_film.py --device SERIAL Scratch/Screenshots/Cold` after the app has been opened once in the theme to check: the drop must stand on the same pixels and the page keep its colour from the splash to the loading screen.
+
+## One moment, not two (owner, 2026-12-18)
+
+The reader saw two screens in a row: Android's drop on black, then the book with Bismillah and Tatmain on the theme's page. Nothing held either of them; the start simply took about 1.9 s on the debug build (0.8 s to the first frame, 0.9 s of loading). Options weighed: keep Android's splash until the app is ready and drop our screen (one picture, but the words are lost), put the book into Android's splash (its round cut-out fights the book), or keep the drop and let the words come in around it.
+
+**Chosen: the drop stays, the words come.** The loading screen draws the drop on the pixels where Android drew it (the 108-unit icon at 288 dp, so the drop's square is 128 dp tall, centred in the whole window), in the same ink on the same page, and Bismillah above it, Tatmain and the sentence below it fade in. The book is no longer on this screen; it stays on the first-run loader and the welcome. A warm return (the app still in memory) shows the page at once, with no splash and no loading screen. Making the loading itself shorter is separate work.
 
 ## Versions drawn
 
@@ -22,7 +30,7 @@ Three versions, light and Night, with the real palettes (the word is Latin lette
 | B. Only the word | The word larger, with the light crossing it, and nothing else; the sentence fades in under it when the wait lasts longer than 1.5 s | Calm: most starts show one gold word. The sentence is there for the slow start. **Chosen.** |
 | C. The rosette first | The six-petal rosette outline above the word, the sentence late | The rosette is the scene of work that has a size (the install sheet). Here it is a scene for a wait of a second. Kept for the install. |
 
-**Direction: B.** The rules that came out of it: **a wait that is usually short says nothing until it is not short**, **the first screen is dressed in the reader's own theme and never flashes the wrong one**, and **a screen gives way to the next with a fade, at once when less motion is asked for**. The gold word on the paper is large text, which needs 3: it measures 3.35 in Light, 9.32 in Night and 8.76 in Dark.
+**Direction: B** (2026-10-22; the screen since became the drop with the words around it, above). The rules that came out of it: **a wait that is usually short says nothing until it is not short**, **the first screen is dressed in the reader's own theme and never flashes the wrong one**, and **a screen gives way to the next with a fade, at once when less motion is asked for**. The gold word on the paper is large text, which needs 3: it measures 3.35 in Light, 9.32 in Night and 8.76 in Dark.
 
 ## Gotchas
 

@@ -2,7 +2,7 @@
 
 The owner requested proof of downloading milli only when chosen and using it offline, then preferred a source-owned route over Play Feature Delivery (2026-10-27). This page owns observed delivery results. Engine performance and matching differences remain in the [milli search experiment](../Search/milli_Prototype.md).
 
-This is the original raw/loopback run. The later compressed Caddy HTTPS proof (Quran_Hosting, `Project_Manag/Docs/Investigation/Compression/compressed_Pack_Proof.md`) owns stripping, codec sizes and real preview delivery; these historical measurements are retained rather than overwritten.
+This is the original raw/loopback run. The later compressed Caddy HTTPS proof (Quran_Resources, `Project_Manag/Docs/Investigation/Compression/compressed_Pack_Proof.md`) owns stripping, codec sizes and real preview delivery; these historical measurements are retained rather than overwritten.
 
 ## Reproduction and boundary
 
@@ -56,6 +56,6 @@ After the run, connectivity was restored, the separate APK/data uninstalled and 
 
 ## Limits still requiring a decision or proof
 
-The follow-up (Quran_Hosting, `Project_Manag/Docs/Investigation/Compression/compressed_Pack_Proof.md`) establishes compressed internet HTTPS delivery through our existing Caddy preview. Mirror delivery, a physical ARM64 phone, other Android versions (including current Android), release/R8 packaging and 16 KiB-page devices remain separate validation. The earlier engine has an ARM64 build, but this new delivery adapter is not thereby proved on ARM64. This probe uses a debuggable APK with a large heap and test keys; no product performance conclusion follows from its import time.
+The follow-up (Quran_Resources, `Project_Manag/Docs/Investigation/Compression/compressed_Pack_Proof.md`) establishes compressed internet HTTPS delivery through our existing Caddy preview. Mirror delivery, a physical ARM64 phone, other Android versions (including current Android), release/R8 packaging and 16 KiB-page devices remain separate validation. The earlier engine has an ARM64 build, but this new delivery adapter is not thereby proved on ARM64. This probe uses a debuggable APK with a large heap and test keys; no product performance conclusion follows from its import time.
 
 Production lifecycle/update security, interrupted import recovery, cancellation, parallel searches/install, consent/progress, low-storage behavior and robust version/key management remain listed in the [protocol](module_Protocol.md). TUF, Wasm, APK split delivery and iOS delivery are source-researched options, not installed dependencies or completed mobile prototypes.

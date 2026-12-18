@@ -31,10 +31,10 @@ class HomeWordsTest {
 
     @Test
     fun theSettingsRowNamesThePictureAndHowManySlidesThereAre() {
-        assertEquals("Stillwater · 4 slides", HomeWords.summaryOf(defaults))
-        assertEquals("Stillwater · 3 slides", HomeWords.summaryOf(defaults.assign(FingerDirection.Down, HomeContent.Nothing)))
+        assertEquals("Ebru · 4 slides", HomeWords.summaryOf(defaults))
+        assertEquals("Ebru · 3 slides", HomeWords.summaryOf(defaults.assign(FingerDirection.Down, HomeContent.Nothing)))
         val one = HomeSettings(up = HomeContent.Prayer, right = HomeContent.Nothing, left = HomeContent.Nothing, down = HomeContent.Nothing)
-        assertEquals("Stillwater · 1 slide", HomeWords.summaryOf(one))
-        assertEquals("Stillwater · no slides", HomeWords.summaryOf(one.assign(FingerDirection.Up, HomeContent.Nothing)))
+        assertEquals("Ebru · 1 slide", HomeWords.summaryOf(one))
+        assertEquals("Ebru · no slides", HomeWords.summaryOf(one.assign(FingerDirection.Up, HomeContent.Nothing)))
     }
 }

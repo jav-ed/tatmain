@@ -31,10 +31,9 @@ import com.example.quran.feature.prayer.month.PrayerMonthScreen
 import com.example.quran.feature.prayer.place.PrayerPlaceScreen
 import com.example.quran.feature.prayer.settings.PrayerSettingsScreen
 import com.example.quran.feature.prayer.times.PrayerTimesScreen
-import com.example.quran.core.design.scene.SkyNow
-import com.example.quran.core.design.scene.time.SkyMoment
 import com.example.quran.core.design.scene.window.SceneView
-import com.example.quran.core.scene.FINISHED_LOOKS
+import com.example.quran.core.scene.STARTING_SCENE
+import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.entries.home.rememberHomeMoment
 
 /** The prayer times and the calendar with the pages of their choices. */
@@ -103,14 +102,13 @@ internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<S
     }
 }
 
+// The home's picture in the light of this hour (a painting's shader draws its own sun or moon), or the starting scene while it is not on the phone. The quiet page and the plain sky
+// have no view, so the card then shows the starting scene, the marbling, which is part of the app and always there.
 @Composable
 internal fun ScreenWiring.prayerWindow(): SceneView {
-    // The cropped card has no safe path for a bright sun or moon across the digits. Keep the landscape and the actual light of the hour.
     val sky = rememberHomeMoment(prayer, calendar).sky
-    val light = with(sky.moment) { SkyMoment(tone, sun = null, moon = null, dayShare, dhuhrShare, asrShare) }
-    val clockSky = SkyNow(light, sky.moon, sky.day)
-    return  SceneView.of(home.settings.scene, clockSky)
-        ?: checkNotNull(SceneView.of(FINISHED_LOOKS.first().scene, clockSky)) { "The first home scene must have a sky for the prayer times card" }
+    return SceneView.of(home.settings.drawableWith(readyPlaces()).scene, sky)
+        ?: checkNotNull(SceneView.of(STARTING_SCENE, sky)) { "The starting scene must be a painting, so the prayer times card has a picture when the home shows the quiet page" }
 }
 
 @Composable

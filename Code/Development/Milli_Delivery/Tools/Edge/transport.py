@@ -2,7 +2,6 @@
 import base64
 import hashlib
 import http.client
-import json
 import os
 import re
 import ssl
@@ -24,8 +23,8 @@ def authorization():
 
 
 def request(path, auth=None, *, status=200, expected=None, method="GET"):
-    if path != "/api/healthz" and not re.fullmatch(r"/objects/[0-9a-f]{64}/[A-Za-z0-9][A-Za-z0-9._-]*", path):
-        raise RuntimeError("Preview request is outside the fixed health/object route")
+    if path != "/objects/" and not re.fullmatch(r"/objects/[0-9a-f]{64}/[A-Za-z0-9][A-Za-z0-9._-]*", path):
+        raise RuntimeError("Preview request is outside the fixed object route")
     connection = http.client.HTTPSConnection(HOST, timeout=45, context=ssl.create_default_context())
     headers = {"Accept-Encoding": "identity"}
     if auth is not None:
@@ -55,8 +54,9 @@ def request(path, auth=None, *, status=200, expected=None, method="GET"):
         connection.close()
 
 
-def health(auth):
-    record = json.loads(request("/api/healthz", auth))
-    if record["status"] != "ready" or any(not re.fullmatch("[0-9a-f]{64}", record[key]) for key in ("release_id", "publication_sha256")):
-        raise RuntimeError("Preview health did not report a ready, immutable service identity")
-    return {key: record[key] for key in ("status", "release_id", "publication_sha256")}
+def check_edge(auth):
+    """Check the gate and a real approved file without depending on a backend process."""
+    request("/objects/", auth, status=404)
+    digest = "7fb917c89019896d0b52ee84b7cbb3304c18cb90b19a62f5e32712bd23e97669"
+    name = "AtkinsonHyperlegible-Regular.ttf"
+    return request(f"/objects/{digest}/{name}", expected={"name": name, "bytes": 54348, "sha256": digest})

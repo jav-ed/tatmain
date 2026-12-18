@@ -14,6 +14,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
+import com.example.quran.core.design.components.SurahNumberHost
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.model.AyahRef
 import com.example.quran.entries.ScreenWiring
@@ -99,34 +100,37 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
     val current = backStack.lastOrNull()
     LaunchedEffect(current) { if (current != MainMenu) menuDot = null }
     val origin = menuDot.takeUnless { reducedMotion }
-    NavDisplay(
-        // The test follows playback, even when it starts in the background. Stop reveals the same page.
-        backStack = if (testingAdhan) backStack + AdhanTestPage else backStack,
-        onBack = {
-            if (testingAdhan) wiring.value.platform.adhanPlayer?.let { if (it.state.value.testing) it.stop() }
-            else backStack.removeLastOrNull()
-        },
-        transitionSpec = { screenArrives(reducedMotion) },
-        popTransitionSpec = { screenReturns(reducedMotion) },
-        predictivePopTransitionSpec = { screenReturns(reducedMotion) },
-        entryProvider = entryProvider {
-            entry<MainMenu>(metadata = if (origin != null) menuArrival else emptyMap()) {
-                MenuArrival(origin) {
-                    with(wiring.value) { MainMenuEntry(state, position, personal, prayer, calendar, platform.today, open = { open(it) }, back = { back() }, duas = duaCatalogOrNull(this)) }
+    val opening = (current as? Reader)?.takeIf { it.ayah == 1 }?.surah
+    SurahNumberHost(opening) { fromNumber ->
+        NavDisplay(
+            // The test follows playback, even when it starts in the background. Stop reveals the same page.
+            backStack = if (testingAdhan) backStack + AdhanTestPage else backStack,
+            onBack = {
+                if (testingAdhan) wiring.value.platform.adhanPlayer?.let { if (it.state.value.testing) it.stop() }
+                else backStack.removeLastOrNull()
+            },
+            transitionSpec = { if (fromNumber) surahArrives() else screenArrives(reducedMotion) },
+            popTransitionSpec = { screenReturns(reducedMotion) },
+            predictivePopTransitionSpec = { screenReturns(reducedMotion) },
+            entryProvider = entryProvider {
+                entry<MainMenu>(metadata = if (origin != null) menuArrival else emptyMap()) {
+                    MenuArrival(origin) {
+                        with(wiring.value) { MainMenuEntry(state, position, personal, prayer, calendar, platform.today, open = { open(it) }, back = { back() }, duas = duaCatalogOrNull(this)) }
+                    }
                 }
-            }
-            homeEntries(wiring) { dot ->
-                check(dot.isSpecified) { "All features opened before the Home drop had a position" }
-                menuDot = dot
-                wiring.value.open(MainMenu)
-            }
-            quranEntries(wiring)
-            settingsEntries(wiring)
-            prayerAndCalendarEntries(wiring)
-            personalEntries(wiring)
-            duaEntries(wiring)
-        },
-    )
+                homeEntries(wiring) { dot ->
+                    check(dot.isSpecified) { "All features opened before the Home drop had a position" }
+                    menuDot = dot
+                    wiring.value.open(MainMenu)
+                }
+                quranEntries(wiring)
+                settingsEntries(wiring)
+                prayerAndCalendarEntries(wiring)
+                personalEntries(wiring)
+                duaEntries(wiring)
+            },
+        )
+    }
 }
 
 // The home is under everything, so Back always ends there: under the first-run page on the very first launch, and under the reader when the app opens where the reader stopped

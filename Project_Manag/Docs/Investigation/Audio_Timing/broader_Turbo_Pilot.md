@@ -8,7 +8,7 @@
 
 ## Fixed cohort and bounds
 
-Use the already held Islamic Network 64 kbps per-ayah originals for `ar.alafasy`, `ar.husary`, `ar.abdurrahmaansudais`, `ar.ahmedajamy`, `ar.hudhaify` and `ar.shaatree`. Every input must match its committed hash and remain read-only. The provider review (Quran_Assets, `Project_Manag/Docs/Providers/Collections/islamic_Network.md`) permits the private educational/development use; this does not select commercial redistribution or own audio hosting. No new recordings or Quran text need to be downloaded.
+Use the already held Islamic Network 64 kbps per-ayah originals for `ar.alafasy`, `ar.husary`, `ar.abdurrahmaansudais`, `ar.ahmedajamy`, `ar.hudhaify` and `ar.shaatree`. Every input must match its committed hash and remain read-only. The provider review (Quran_Resources, `Project_Manag/Docs/External/Providers/Collections/islamic_Network.md`) permits the private educational/development use; this does not select commercial redistribution or own audio hosting. No new recordings or Quran text need to be downloaded.
 
 Each reciter supplies the same three complete ayahs: **1:7**, **2:14** and **55:13**. The unchanged imported reference has respectively 9, 16 and 4 words. The first two contain repeated exact words; the third offers a short passage with extended recitation across the cohort. Local metadata shows whole-file durations from about 6 to 32 seconds. Keep every complete file, including the slower Husary 2:14 recording, rather than silently truncating it to the first pilot's 30-second bound.
 

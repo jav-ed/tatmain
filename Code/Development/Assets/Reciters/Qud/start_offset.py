@@ -21,7 +21,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-import assets_library  # noqa: F401,E402  (puts the tools of Quran_Assets on the import path)
+import assets_library  # noqa: F401,E402  (puts the tools of Quran_Resources on the import path)
 import numpy as np  # noqa: E402
 from Acquisition.transfer import download  # noqa: E402
 from check_timings import HOP, loudness  # noqa: E402

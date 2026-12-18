@@ -12,7 +12,7 @@ import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.transfer.DownloadFailure
 import com.example.quran.core.scene.ReadyPlaces
-import com.example.quran.core.scene.drawing.LocalDrawings
+import com.example.quran.core.scene.web.LocalPlaces
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.jetbrains.compose.resources.decodeToImageBitmap
@@ -25,7 +25,7 @@ class PaintedImages(val painting: ImageBitmap?, val guide: ImageBitmap?)
 
 /**
  * The painted landscapes whose files are installed ([ready]), and their images, read when a picture draws them (a few hundred KB each), not at the
- * start like the small drawings. Each is read, proven against its pin and decoded once, and the last [KEPT] stay decoded (about 13 MB each in
+ * start. Each is read, proven against its pin and decoded once, and the last [KEPT] stay decoded (about 13 MB each in
  * memory): the cards of the choices and the picture behind them share one copy.
  */
 class PaintedShelf(val ready: Set<PaintedLandscape>, private val cache: PaintedCache) {
@@ -89,6 +89,6 @@ fun rememberPainted(center: DownloadCenter?, store: DownloadStore?): PaintedShel
     return remember(ready, cache) { PaintedShelf(ready, cache) }
 }
 
-/** The drawn and painted places on the phone, as every page that offers or draws a picture needs them. */
+/** The paintings and the website backgrounds on the phone, as every page that offers or draws a picture needs them. */
 @Composable
-fun readyPlaces(): ReadyPlaces = ReadyPlaces(LocalDrawings.current.keys, LocalPainted.current.ready)
+fun readyPlaces(): ReadyPlaces = ReadyPlaces(LocalPainted.current.ready, LocalPlaces.current.ready)

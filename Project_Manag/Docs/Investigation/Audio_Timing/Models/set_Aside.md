@@ -4,7 +4,7 @@ Models, tools and data that were looked at and are not followed, with the reason
 
 | What | Reason | Instead |
 | --- | --- | --- |
-| **quran-align** (`github.com/cpfair/quran-align`, 2016) | **Too old**, cannot be run on new audio, repeats never marked. Its finished times stay only as a second witness for five voices. Page: Quran_Assets, `Project_Manag/Docs/Providers/Recitations/quran_Align.md` | quran-word-align |
+| **quran-align** (`github.com/cpfair/quran-align`, 2016) | **Too old**, cannot be run on new audio, repeats never marked. Its finished times stay only as a second witness for five voices. Page: Quran_Resources, `Project_Manag/Docs/External/Providers/Recitations/quran_Align.md` | quran-word-align |
 | Plain Whisper large-v3-turbo, Liquid LFM3-Audio | **Tried here**, not tuned on recitation ([first pilot](../linker_Audio_Timing.md), [LFM3](../liquid_Lfm3.md)) | quran-asr-tiny |
 | `IJyad/whisper-large-v3-Tarteel` | **Too inexact:** about 48% by its own page, at 1.54 billion values | Tarteel Base |
 | `tarteel-ai/whisper-tiny-ar-quran` (2022) | **Replaced:** its point was to be small, and 19 MB with fewer errors exists now | quran-asr-tiny |
@@ -15,7 +15,7 @@ Models, tools and data that were looked at and are not followed, with the reason
 | **Real-Time-Quran-recitation-tracker** (`github.com/yayaiu6/Real-Time-Quran-recitation-tracker-System`, MIT) | **No times of recordings.** Follows a live voice through a server: the audio goes to a cloud service, or to a general Arabic model; skips found in 80 to 90% by its own words | Tilawa 2, TajweedFormer |
 | **AyahTracker, "Ayah Live"** (`github.com/ahrusasim-web/AyahTracker`) | **No times of recordings.** Finds the ayah of a live prayer on the phone, well measured, but its model is Quran Lab's and protected, and no license file was found. Worth reading for how it finds the place again after a jump | Tilawa 2 |
 | **Quran Timing Helper** (`gitea.com/quraniio/quran-timing-helper`) | **License and size:** what it makes may only be used in products that are wholly free and have no paid part at all, about 10 GB of models, and its default model is the one with 48% | quran-word-align |
-| QuranReciteToText, Zipformer Quran 3 and 3.2, earlier Tilawa models, `Muno459/fastconformer-quran` | **License:** Quran Lab's protected family, or its terms not clear. Page: Quran_Assets, `Project_Manag/Docs/Providers/Speech/quran_Lab.md` | quran-word-align |
+| QuranReciteToText, Zipformer Quran 3 and 3.2, earlier Tilawa models, `Muno459/fastconformer-quran` | **License:** Quran Lab's protected family, or its terms not clear. Page: Quran_Resources, `Project_Manag/Docs/External/Providers/Speech/quran_Lab.md` | quran-word-align |
 | `BXR7/HybridQuranAligner-` | A copy of munajjam with an experiment that needs a Quran Lab model | munajjam |
 | `baklarrrr/quran-timings`, `spa5k/quran-timings-api` | **No license** | quran-word-align |
 | `its3li/quran-word-timings` (CC0) | One reciter (Al-Luhaidan) only | quran-word-align |

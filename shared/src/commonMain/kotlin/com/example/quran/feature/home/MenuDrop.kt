@@ -13,8 +13,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.SymbolButton
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.design.marks.DROP_ANCHOR_FRACTION
-import com.example.quran.core.design.marks.TatmainDrop
+import com.example.quran.core.design.marks.tatmain.DROP_ANCHOR_FRACTION
+import com.example.quran.core.design.marks.tatmain.TatmainDrop
 
 /** Home and its miniature share the mark. Only the live button can open All features. */
 @Composable

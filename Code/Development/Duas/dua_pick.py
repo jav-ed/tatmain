@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 # The held assets live beside this repository (the same rule as dua_facts.py).
-HELD_FILE = Path(__file__).resolve().parents[3].parent / "02_Quran_Assets" / "Duas" / "duas.json"
+HELD_FILE = Path(__file__).resolve().parents[3].parent / "02_Quran_Resources" / "Duas" / "duas.json"
 SUPPORTED_VERSION = 2
 # The cases that the pictures of the page of one dua owe.
 CASES = (1, 15, 22)

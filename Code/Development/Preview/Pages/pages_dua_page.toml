@@ -4,7 +4,7 @@
 # The routes of the cases come from `uv run Code/Development/Duas/dua_pick.py`; the pill appears from the fourth passage on, so the pages that show it scroll with `scrollto:` (the hero is item 0 and the card of passage n is item n,
 # the foot comes right after the last card). With the hand clock time passes only through `wait:`, so every page that taps or scrolls ends with one.
 # Why and what was seen: Project_Manag/Docs/Dua/Redesign/pages.md ("One dua").
-common = ["duas: ../02_Quran_Assets/Duas/duas.json", "clock: hand"]
+common = ["duas: ../02_Quran_Resources/Duas/duas.json", "clock: hand"]
 
 [[page]]
 name = "one"
@@ -134,7 +134,7 @@ lines = ["audio: on", "route: duas:prophet-duas:adam-hawwa", "wait: 1500", "tap:
 # Save a dua (Z-D14, Z-D15): the heart on the bar, empty on the first look ("one" above) and full and gold once tapped; the wait is longer than the pop (300 ms) and the ring (520 ms) so the picture shows the state at rest.
 # The write goes to the store on a real thread while the app clock stands still, so the real `sleep:` after the tap lets the new state arrive before the clock moves (without it the picture shows the heart as it was).
 # The pop itself is a filmstrip of the right end of the bar (the pop lasts 300 ms and its ring 520 ms): filmstrip.py --at 0,60,120,180,240,300,420,600 --crop 450,0,300,120 --scale 1 --columns 4 --out Scratch/Screenshots/dua_motion/heart_pop.png
-#   "duas: ../02_Quran_Assets/Duas/duas.json" "clock: hand" "route: duas:prophet-duas:adam-hawwa" "wait: 1500" "tap: Save this dua" "sleep: 300".
+#   "duas: ../02_Quran_Resources/Duas/duas.json" "clock: hand" "route: duas:prophet-duas:adam-hawwa" "wait: 1500" "tap: Save this dua" "sleep: 300".
 [[page]]
 name = "heart_saved"
 width = 375

@@ -31,7 +31,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.download.access.TestAccess
 
 /**
- * Where the tester types the password of the hosted files (Quran_Hosting: Decisions/object_Access.md). It is typed once, kept on this phone only and sent to our own server only; the sheet says so
+ * Where the tester types the password of the hosted files (Quran_Resources: Decisions/object_Access.md). It is typed once, kept on this phone only and sent to our own server only; the sheet says so
  * in one plain sentence, since the tester should know where a password goes. What was typed lives in memory only: it is not in the saved state of the screen, and it is gone when the sheet closes.
  * "Forget it" takes the saved password off the phone.
  */

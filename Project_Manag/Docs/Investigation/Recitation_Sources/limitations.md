@@ -13,7 +13,7 @@ What stands in the way of a voice, of its times, or of something the listener ma
 
 ## What a site does not allow
 
-The table for each site is in recitation access (Quran_Assets, `Project_Manag/Docs/Permissions/Recitation_Access/sites.md`).
+The table for each site is in recitation access (Quran_Resources, `Project_Manag/Docs/External/Permissions/Recitation_Access/sites.md`).
 
 - **Way2Quran:** streaming only. No download in the app, no change of the sound, so no offline packs and no filters for its voices. We asked for downloads (2026-12-01).
 - **QuranicAudio:** personal use only, and the site does not own all of its files. **TvQuran:** nothing commercial. **QUL:** the rights are each author's. **archive.org:** for scholarship and research, and the items QUD uses name no license. **YouTube, Google Drive:** no source for an app; a Drive file has already vanished.
@@ -31,7 +31,7 @@ The table for each site is in recitation access (Quran_Assets, `Project_Manag/Do
 - **Its times cannot lie in our git or on our hosting,** so the app fetches them from QUD's newest release when it runs ([how](../../Decisions/qud_Times.md)). Old releases are taken down, so a link with a version in it dies. GitHub answers with 500 now and then.
 - **A feature built on its times stays free for everyone, for good**, and the app stays free to get.
 - **Comparing our lists with QUD's times** may bring ours under its license, so a voice has one source of times at a time.
-- **No license was offered for anything else of it** (its website's own interfaces are not a way to get data). All of it: Quran_Assets, `Project_Manag/Docs/Permissions/Granted/qud_Technologies.md`.
+- **No license was offered for anything else of it** (its website's own interfaces are not a way to get data). All of it: Quran_Resources, `Project_Manag/Docs/External/Permissions/Granted/qud_Technologies.md`.
 
 ## Our own limits
 

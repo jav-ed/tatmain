@@ -24,11 +24,11 @@ import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.design.marks.TatmainDrop
+import com.example.quran.core.design.marks.tatmain.TatmainDrop
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
-import com.example.quran.feature.prayer.adhan.player.Dusk
+import com.example.quran.core.design.scene.web.Dusk
 import kotlin.math.sin
 
 /** Tatmain Web's phone layout. Anchor the drop, unfold toward the start edge and keep each target full size. */
@@ -45,7 +45,7 @@ internal fun PlayerOptions(
         if (phrases != null) SymbolButton("Phrases", phrases, Modifier.size(Spacing.touchTarget)) {
             LucideIcon(LucideIcons.ListChecks, ink, size = IconSize.action)
         }
-        if (backgrounds != null) SymbolButton("Player backgrounds", backgrounds, Modifier.size(Spacing.touchTarget)) {
+        if (backgrounds != null) SymbolButton("Backgrounds", backgrounds, Modifier.size(Spacing.touchTarget)) {
             LucideIcon(LucideIcons.Image, ink, size = IconSize.action)
         }
     }

@@ -18,8 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
-import com.example.quran.core.design.marks.quran.book.QURAN_BOOK_WIDTH
-import com.example.quran.core.design.marks.quran.book.QuranBook
+import com.example.quran.core.design.marks.tatmain.TatmainDrop
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.signature.TatmainName
 import com.example.quran.core.design.signature.TatmainReflection
@@ -29,51 +28,62 @@ import kotlinx.coroutines.delay
 private const val MESSAGE = "Getting everything ready"
 private const val LATE_MILLIS = 1_500L
 
+// Android's splash draws the drop (splash_drop.xml) in the middle of the window, its 108-unit icon at 288 dp. The drop's 64-unit square is
+// 48 of those units, so 128 dp tall and half as wide. The loading screen draws its drop on the same pixels in the same ink on the same page
+// (splash_themes.xml), so the splash gives way without a move and only the words come in (owner, 2026-12-18).
+private val DROP_HEIGHT = 288.dp * 48 / 108
+private val DROP_WIDTH = DROP_HEIGHT / 2
+
 /** Only the status waits. The app can leave this screen on any frame. */
 @Composable
 fun LoadingScreen(modifier: Modifier = Modifier) {
     val colors = QuranTheme.colors
-    BoxWithConstraints(modifier.fillMaxSize().background(colors.background).safeDrawingPadding()) {
+    // The words come in around the drop at once; with less motion they are simply there.
+    var arrived by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { arrived = true }
+    val words by animateFloatAsState(if (arrived) 1f else 0f, motionSpec(), label = "Loading words")
+    BoxWithConstraints(modifier.fillMaxSize().background(colors.background)) {
         val landscape = maxWidth >= Spacing.wideScreenFrom && maxHeight < 540.dp
         // Give enlarged text the room first. Very short windows can still scroll.
         val compact = maxHeight < 720.dp && (isLargeText() || !landscape && maxHeight < 540.dp)
-        Column(
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight)
-                .padding(vertical = if (compact) Spacing.s else Spacing.xl),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            if (landscape) {
-                Row(Modifier.widthIn(max = 780.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    LoadingMark(compact, Modifier.weight(1f))
-                    LoadingWords(compact, Modifier.weight(1f))
+        // No insets here: the splash centres its drop in the whole window, so this one is centred in the whole window too.
+        TatmainDrop(colors.text, Modifier.align(Alignment.Center).size(DROP_WIDTH, DROP_HEIGHT))
+        val fade = Modifier.graphicsLayer { alpha = words }
+        if (landscape) {
+            Row(Modifier.fillMaxSize().safeDrawingPadding(), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f).padding(end = Spacing.xl), contentAlignment = Alignment.CenterEnd) { Bismillah(fade) }
+                Spacer(Modifier.width(DROP_WIDTH))
+                Column(Modifier.weight(1f).padding(start = Spacing.xl).then(fade), horizontalAlignment = Alignment.CenterHorizontally) {
+                    LoadingWords(compact)
                 }
-            } else {
-                LoadingMark(compact)
-                Spacer(Modifier.height(if (compact) Spacing.s else Spacing.l))
-                LoadingWords(compact)
             }
-            LoadingStatus(compact)
+        } else {
+            // Equal halves above and below the drop keep it where the splash drew it; only the sides keep clear of the system's cut-outs.
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
+                Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = if (compact) Spacing.m else Spacing.xl), contentAlignment = Alignment.BottomCenter) {
+                    Bismillah(fade)
+                }
+                Spacer(Modifier.height(DROP_HEIGHT))
+                Column(
+                    Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = if (compact) Spacing.m else Spacing.xl).then(fade),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) { LoadingWords(compact) }
+            }
         }
     }
 }
 
 @Composable
-private fun LoadingMark(compact: Boolean, modifier: Modifier = Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        QuranText("Bismillah", QuranTheme.typography.title, color = QuranTheme.colors.ornamentText)
-        Spacer(Modifier.height(if (compact) Spacing.m else Spacing.xxl))
-        QuranBook(Modifier.width(if (compact) 106.dp else QURAN_BOOK_WIDTH))
-    }
+private fun Bismillah(modifier: Modifier) {
+    QuranText("Bismillah", QuranTheme.typography.title, modifier, color = QuranTheme.colors.ornamentText)
 }
 
 @Composable
-private fun LoadingWords(compact: Boolean, modifier: Modifier = Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        TatmainName(QuranTheme.colors.text)
-        Spacer(Modifier.height(if (compact) Spacing.m else Spacing.xl))
-        TatmainReflection(QuranTheme.colors.text)
-    }
+private fun ColumnScope.LoadingWords(compact: Boolean) {
+    TatmainName(QuranTheme.colors.text)
+    Spacer(Modifier.height(if (compact) Spacing.m else Spacing.xl))
+    TatmainReflection(QuranTheme.colors.text)
+    LoadingStatus(compact)
 }
 
 @Composable

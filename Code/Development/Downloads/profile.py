@@ -40,8 +40,8 @@ def main():
     audit = (REPO / "Scratch/Audit").resolve()
     if not output.is_relative_to(audit) or output == audit or args.into.is_symlink() or output.exists():
         parser.error("Profiling needs a new directory strictly beneath this repository's Scratch/Audit")
-    metadata = REPO.parent / "02_Quran_Assets/Text/Tanzil/quran-data.xml"
-    expected = json.loads((REPO.parent / "02_Quran_Assets/Manifest/assets_manifest.json").read_text())["files"]["Text/Tanzil/quran-data.xml"]["sha256"]
+    metadata = REPO.parent / "02_Quran_Resources/Text/Tanzil/quran-data.xml"
+    expected = json.loads((REPO.parent / "02_Quran_Resources/Manifest/assets_manifest.json").read_text())["files"]["Text/Tanzil/quran-data.xml"]["sha256"]
     if metadata.is_symlink() or digest(metadata) != expected:
         raise ValueError(f"Metadata original differs from its verified manifest identity: {metadata}")
     sources = [
@@ -77,7 +77,7 @@ def main():
         raise ValueError("Profiling samples are missing, reordered or identify different catalogue bytes")
     catalogues = ["shared/build/generated/reciterCatalogue/resources/files/downloads/surah_recitations.txt",
                   "shared/build/generated/reciterCatalogue/kotlin/com/example/quran/core/audio/catalogue/ExpandedReciters.kt"]
-    state["catalogues"] = {"Quran_Assets/Code/download_catalog_recitations.txt": digest(REPO.parent / "02_Quran_Assets/Code/download_catalog_recitations.txt"),
+    state["catalogues"] = {"Quran_Resources/Code/download_catalog_recitations.txt": digest(REPO.parent / "02_Quran_Resources/Code/download_catalog_recitations.txt"),
                            **{path: digest(REPO / path) for path in catalogues}}
     (output / "inputs.json").write_text(json.dumps(state, indent=2) + "\n")
     summary = {"samples": len(rows), "identity": rows[0]["identity"], "packs": rows[0]["packs"], "files": rows[0]["files"],

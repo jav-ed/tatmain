@@ -57,7 +57,7 @@ fun CallScreen(prayer: PrayerControl, call: CallControl, window: SceneView, onOp
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     // Prepare the selected scene during setup. The alarm and its screen only read local files.
-    call.downloads?.let { com.example.quran.feature.prayer.adhan.player.RequestPresets(it) }
+    call.downloads?.let { com.example.quran.core.scene.web.RequestBackgrounds(it) }
     val scheduler = call.scheduler
     val permissions by scheduler.permissions.collectAsState()
     val installed = call.downloads?.states?.collectAsState()?.value

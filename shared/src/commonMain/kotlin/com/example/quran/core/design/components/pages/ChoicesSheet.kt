@@ -41,7 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.cards.paper
-import com.example.quran.core.design.components.controls.selection.UnderlineTabs
+import com.example.quran.core.design.components.controls.selection.UnderlinedStrip
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
@@ -118,16 +118,16 @@ private fun Header(tabs: List<String>, selected: Int, expanded: Boolean, onSelec
             )
         },
     ) {
-        Grip(expanded) { onExpandedChange(!expanded) }
+        Grip(expanded, tabs.size == 1) { onExpandedChange(!expanded) }
         // A tap on a tab chooses it and brings the sheet up, so the tabs of a sheet that is put down are the way back to the choices. The room under them keeps their line off the edge of the card.
-        UnderlineTabs(tabs, selected, onSelect = { index -> onSelect(index); onExpandedChange(true) }, modifier = Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s))
+        if (tabs.size > 1) UnderlinedStrip(tabs, selected, navigation = false, onSelect = { index -> onSelect(index); onExpandedChange(true) }, modifier = Modifier.padding(start = Spacing.m, end = Spacing.m, bottom = Spacing.s))
     }
 }
 
 @Composable
-private fun Grip(expanded: Boolean, onToggle: () -> Unit) {
+private fun Grip(expanded: Boolean, alone: Boolean, onToggle: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().height(GRIP_AREA)
+        Modifier.fillMaxWidth().height(if (alone) Spacing.touchTarget else GRIP_AREA)
             .semantics { contentDescription = "Choices" }
             .clickable(onClickLabel = if (expanded) "Hide the choices" else "Show the choices", role = Role.Button, onClick = onToggle),
         contentAlignment = Alignment.Center,

@@ -7,7 +7,7 @@
 
 The audio is not inside the app package (about 0.9 to 1.2 GB per reciter would be pushed again with every code change,
 and a store build could not carry it). The app reads it from its own folder on shared storage, one subfolder per
-reciter, which this script fills from the provider copies folder that Code/fetch_audio.py of Quran_Assets filled:
+reciter, which this script fills from the provider copies folder that Code/fetch_audio.py of Quran_Resources filled:
 
     install_audio.py ar.alafasy-64kbps                     # a ready device, the whole reciter
     install_audio.py ar.alafasy-64kbps --surahs 1,2,18     # only these surahs, a quick start
@@ -17,7 +17,7 @@ reciter, which this script fills from the provider copies folder that Code/fetch
 The reciter folders are the ones in `<provider copies>/Audio/AlQuranCloud/` (one file per ayah, filled by fetch_audio.py) and
 `<provider copies>/Audio/MP3Quran/` (one file per surah, filled by fetch_mp3quran.py, which also has a `<folder>-timings` folder
 of ayah times that goes along). Where the app looks: AudioLibrary.kt and QuranApplication.kt (Android), main.kt (desktop).
-Background: Quran_Assets: Project_Manag/Docs/Descr/inventory.md
+Background: Quran_Resources: Project_Manag/Docs/Descr/inventory.md
 """
 import argparse
 import os
@@ -54,7 +54,7 @@ def main():
             folders = [(args.reciter_folder, audio, "mp3")] + ([(f"{args.reciter_folder}-timings", times, "json")] if times.is_dir() else [])
             break
     if folders is None:
-        sys.exit(f"{args.reciter_folder} is in neither <provider copies>/Audio/AlQuranCloud nor <provider copies>/Audio/MP3Quran. Fetch it first with Code/fetch_audio.py or Code/fetch_mp3quran.py of Quran_Assets.")
+        sys.exit(f"{args.reciter_folder} is in neither <provider copies>/Audio/AlQuranCloud nor <provider copies>/Audio/MP3Quran. Fetch it first with Code/fetch_audio.py or Code/fetch_mp3quran.py of Quran_Resources.")
 
     if args.desktop:
         DESKTOP_AUDIO.mkdir(parents=True, exist_ok=True)

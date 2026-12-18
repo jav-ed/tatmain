@@ -8,6 +8,7 @@ import com.example.quran.core.model.EpochDay
 import com.example.quran.core.prayer.call.CallScheduler
 import com.example.quran.core.prayer.place.PlaceLocator
 import com.example.quran.core.settings.ThemeMode
+import com.example.quran.core.settings.LaunchTheme
 import com.example.quran.core.time.ZonedClock
 import com.example.quran.core.time.deviceZonedClock
 import com.example.quran.feature.personal.backup.BackupFiles
@@ -40,6 +41,8 @@ class PlatformServices(
     val onThemeBrightness: (isDark: Boolean) -> Unit = {},
     /** The app-wide choice for platform windows. A screen can override the bar brightness independently. */
     val onThemeMode: (ThemeMode) -> Unit = {},
+    /** The reader's themes for the next start, so the platform's own splash already wears them: the one chosen, or the light and dark pair the phone picks from. */
+    val onLaunchTheme: (LaunchTheme) -> Unit = {},
     val systemIsDark: @Composable () -> Boolean = { isSystemInDarkTheme() },
     val systemReducesMotion: @Composable () -> Boolean = { false },
     /** Whether the device can blur what lies behind a surface (Android 12 and later can): without it the glass over the home is a stronger tint. */

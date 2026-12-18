@@ -17,15 +17,15 @@ BRACKETS = '[](){}'
 def translation_path(translation_id):
     """Path of a held translation, verified against assets_manifest.json, and the SHA-256 of its bytes as the identity of the source.
 
-    A translation of Tanzil's is not hashed in the manifest (Quran_Assets: Project_Manag/Docs/Decisions/hash_Policy.md), so its size is checked
+    A translation of Tanzil's is not hashed in the manifest (Quran_Resources: Project_Manag/Docs/Decisions/hash_Policy.md), so its size is checked
     against the manifest and the hash is taken from the file now. Any mismatch is a hard error."""
     relative = f'Translations/Tanzil/{translation_id}.txt'
     record = load()['files'].get(relative)
     if record is None:
-        raise ValueError(f'{relative} is not in assets_manifest.json; held translations are listed in Quran_Assets: Project_Manag/Docs/Categories/translations.md')
+        raise ValueError(f'{relative} is not in assets_manifest.json; held translations are listed in Quran_Resources: Project_Manag/Docs/Internal/Categories/translations.md')
     path = locate(relative, DEFAULT_ASSETS, DEFAULT_PROVIDER_COPIES)
     if not path.is_file():
-        raise FileNotFoundError(f'{path} is missing; restore it with Code/fetch_tanzil.py of Quran_Assets, never by hand')
+        raise FileNotFoundError(f'{path} is missing; restore it with Code/fetch_tanzil.py of Quran_Resources, never by hand')
     found = sha256_file(path)
     if path.stat().st_size != record['bytes'] or ('sha256' in record and found != record['sha256']):
         raise ValueError(f'{path} differs from its manifest record. Change nothing and tell the owner.')

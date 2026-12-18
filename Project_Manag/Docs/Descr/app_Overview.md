@@ -8,14 +8,14 @@ What the owner wants to be true of it, in short: the Arabic Quran, translations 
 
 ## Status
 
-The Android/shared implementation includes the reader, recitation player, personal tools, prayer times and calendar. Android/desktop compilation is verified; iOS compilation waits for a Mac. The [catalogue](Features/linker_Features.md) records built behavior and the [central open list](Features/Open/linker_Open.md) records remaining implementation and proof. The local asset copy (Quran_Assets, `Project_Manag/Docs/Descr/inventory.md`) and permission register remain distinct from publication readiness.
+The Android/shared implementation includes the reader, recitation player, personal tools, prayer times and calendar. Android/desktop compilation is verified; iOS compilation waits for a Mac. The [catalogue](Features/linker_Features.md) records built behavior and the [central open list](Features/Open/linker_Open.md) records remaining implementation and proof. The local asset copy (Quran_Resources, `Project_Manag/Docs/Descr/inventory.md`) and permission register remain distinct from publication readiness.
 
 ## Not decided yet
 
 - Application id. The app is [Tatmain](../Brand/app_Name.md) and its id is `com.javedab.tatmain`, held in `gradle.properties` ([Android setup](../Setup/android_Setup.md#the-application-id)); the Kotlin package stays `com.example.quran`.
 - Which features make the first release (the catalogue proposes levels, the owner decides).
-- Which verified Quran text source to use, and under which license it may be shipped (Tanzil is suggested, see Arabic text (Quran_Assets, `Project_Manag/Docs/Categories/arabic_Text.md`)).
-- Which translations and languages, which reciters, and the route for audio (Needs from the owner (Quran_Assets, `Project_Manag/Live_Working/needs_Owner.md`)).
+- Which verified Quran text source to use, and under which license it may be shipped (Tanzil is suggested, see Arabic text (Quran_Resources, `Project_Manag/Docs/Internal/Categories/arabic_Text.md`)).
+- Which translations and languages, which reciters, and the route for audio (Needs from the owner (Quran_Resources, `Project_Manag/Live_Working/needs_Owner.md`)).
 - Additional interface languages and approved wording. Product/design direction lives in [PRODUCT.md](../../../PRODUCT.md) and [DESIGN.md](../../../DESIGN.md).
 - Release setup for the selected channels: signing, developer accounts and listings; whether to add App Store distribution and the project website. The intended channels are recorded above, not undecided from scratch.
 

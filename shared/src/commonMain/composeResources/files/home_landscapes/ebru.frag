@@ -112,18 +112,22 @@ vec3 landscape(vec2 p){
     float marble=cloud(q*vec2(12.,18.)+flow*.37);
     float vein=q.y+.36*q.x+.023*(marble-.5);
     float bands=.5+.5*cos(vein*91.+2.*sin(vein*19.)+1.23);
-    float fine=.5+.5*cos(vein*443.);
+    float footprint=fwidth(vein);
+    float fine=.5+.5*cos(vein*443.)*(1.-smoothstep(1.7,4.2,443.*footprint));
     float broad=.5+.5*cos(vein*28.+1.7);
     vec3 ground=mix(vec3(.009,.051,.082),vec3(.026,.144,.159),day+.46*low);
     vec3 pigment=mix(vec3(.022,.174,.198),vec3(.044,.593,.526),bands*.67+fine*.15+.18*marble);
     vec3 jade=mix(pigment,vec3(.781,.861,.742),smoothstep(.48,.98,broad)*(.21+.73*bands));
     vec3 ink=mix(ground,jade,smoothstep(.18,.79,bands+.14*marble)*(.41+.59*broad));
     float gilded=abs(fract(vein*7.+.21)-.5);
-    float width=clamp(fwidth(vein)*7.,.002,.066);
+    float width=clamp(footprint*7.,.002,.089);
     float gold=1.-smoothstep(.003,.011+width,gilded);
     gold+=.57*(1.-smoothstep(.0,.004+.58*width,abs(gilded-.039)));
-    float particles=hash(floor(p*vec2(779.,1669.)));
-    gold+=smoothstep(.97,.997,particles)*bell(gilded/.098);
+    // Gold travels with the combed pigment. Reduce contrast below a pixel.
+    gold*=.022/(.022+.59*width);
+    float fleck=noise(q*vec2(241.,275.));
+    float particles=smoothstep(.32,.92,fleck);
+    gold+=.68*smoothstep(.91,.995,fleck)*bell(gilded/.098)*(1.-smoothstep(.015,.048,width));
     vec3 foil=mix(vec3(.585,.319,.117),vec3(1.,.857,.509),.51+.33*cos(flow*2.+7.*p.x+12.*p.y)+.16*particles);
     vec3 c=mix(ink,foil,sat(gold));
     float edge=.315+.131*cos(p.x*3.1-1.42);

@@ -14,7 +14,7 @@ import statistics
 from pathlib import Path
 
 # The held assets live beside this repository (the same rule as assets_library.py in Code/Development/Assets).
-HELD_FILE = Path(__file__).resolve().parents[3].parent / "02_Quran_Assets" / "Duas" / "duas.json"
+HELD_FILE = Path(__file__).resolve().parents[3].parent / "02_Quran_Resources" / "Duas" / "duas.json"
 SUPPORTED_VERSION = 2
 # A topic with more duas than this gets a search field in the redesign (Redesign/pages.md).
 SEARCH_ABOVE = 8

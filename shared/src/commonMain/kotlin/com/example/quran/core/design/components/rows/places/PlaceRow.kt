@@ -54,6 +54,7 @@ fun PlaceRow(
     onListen: (() -> Unit)? = null,
     /** What the player does with this place: the bars stand where the figure was, and the glyph shows pause on the one that plays and says so to a screen reader. */
     audio: RowAudio = RowAudio.None,
+    numberModifier: Modifier = Modifier,
     /** What stands at the end of a row that has no Arabic name and no play glyph: the star that takes a saved place out of its list, a symbol button of 44 dp. */
     trailing: (@Composable () -> Unit)? = null,
 ) {
@@ -78,7 +79,7 @@ fun PlaceRow(
     ) {
         // Playing and paused keep the same ring and alignment as the number.
         if (audio == RowAudio.None) {
-            RingNumeral(badge)
+            RingNumeral(badge, numberModifier)
         } else {
             RingNumeral(badge) {
                 LucideIcon(LucideIcons.AudioLines, if (audio == RowAudio.Playing) colors.accent else colors.textSecondary, size = IconSize.inline)

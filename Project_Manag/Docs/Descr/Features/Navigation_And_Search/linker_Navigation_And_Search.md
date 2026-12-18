@@ -1,6 +1,6 @@
 # Features: Navigation and Search
 
-Finding a place must be faster than thinking about it. The owner's example: you type `2`, then `34`, and you stand at Al-Baqarah ayah 34. This page covers that quick jump, the lists to browse by surah, juz, page or ruku, searching the text, and links that open the Quran at an exact place. Data behind it: metadata (Quran_Assets, `Project_Manag/Docs/Categories/metadata.md`) (surah names, juz, hizb, page, ruku boundaries), Arabic text (Quran_Assets, `Project_Manag/Docs/Categories/arabic_Text.md`), translations (Quran_Assets, `Project_Manag/Docs/Categories/translations.md`), study data (Quran_Assets, `Project_Manag/Docs/Categories/study_Data.md`).
+Finding a place must be faster than thinking about it. The owner's example: you type `2`, then `34`, and you stand at Al-Baqarah ayah 34. This page covers that quick jump, the lists to browse by surah, juz, page or ruku, searching the text, and links that open the Quran at an exact place. Data behind it: metadata (Quran_Resources, `Project_Manag/Docs/Internal/Categories/metadata.md`) (surah names, juz, hizb, page, ruku boundaries), Arabic text (Quran_Resources, `Project_Manag/Docs/Internal/Categories/arabic_Text.md`), translations (Quran_Resources, `Project_Manag/Docs/Internal/Categories/translations.md`), study data (Quran_Resources, `Project_Manag/Docs/Internal/Categories/study_Data.md`).
 
 ## Features by topic
 

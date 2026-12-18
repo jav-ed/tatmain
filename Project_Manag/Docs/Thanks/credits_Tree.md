@@ -39,7 +39,7 @@ Sources and credits               the hub: the thank you card, then seven kinds
 4. **The thanks are the install sheet's.** A voice is thanked with the sentence of its pack (the source and the reciter, the du'a only when the source is an Islamic institution). The flag stays on `DataProvider`; the tree never decides it.
 5. **Back goes up one level, everywhere.** Each level is a route with ids only (`Credits`, `CreditCategoryPage(category)`, `CreditReciterPage(reciter)`, `PhotoCreditPage(reciter, file)`), so Back, rotation and a killed app keep the place. Start routes for the proofs: `credits`, `credits:<category>`, `credits:reciter:<id>`, `credits:photo:<id>:<file>`.
 6. **No Quran text on these pages**, only where it comes from (the name card with its word of the app's name is the one existing exception and keeps its rule).
-7. **Honest about gaps.** The photographs list says how many reciters show a mark instead ("93 more reciters show a mark instead of a photograph"); more photographs arrive through the hand-off (Quran_Assets, `Project_Manag/Docs/Categories/Reciter_Pictures/linker_Reciter_Pictures.md`), reviewed one by one.
+7. **Honest about gaps.** The photographs list says how many reciters show a mark instead ("93 more reciters show a mark instead of a photograph"); more photographs arrive through the hand-off (Quran_Resources, `Project_Manag/Docs/Internal/Categories/Reciter_Pictures/linker_Reciter_Pictures.md`), reviewed one by one.
 
 ## Building blocks and tasks
 
@@ -59,4 +59,4 @@ Each block is built, looked at and tested before the next one (owner: options an
 ## Where it connects
 
 - [Linker of this folder](linker_Thanks.md), [Provider and asset inventory](credit_Inventory.md) (the data the tree is built from), [Target spec](target_Spec.md) (the anatomy of a source block).
-- [Thanks and du'a](../Brand/thanks_And_Dua.md): who gets a du'a. Reciter pictures (Quran_Assets, `Project_Manag/Docs/Categories/Reciter_Pictures/linker_Reciter_Pictures.md`): the photographs and the hand-off for finding more.
+- [Thanks and du'a](../Brand/thanks_And_Dua.md): who gets a du'a. Reciter pictures (Quran_Resources, `Project_Manag/Docs/Internal/Categories/Reciter_Pictures/linker_Reciter_Pictures.md`): the photographs and the hand-off for finding more.

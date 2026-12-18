@@ -3,6 +3,7 @@ package com.example.quran.navigation
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -35,3 +36,8 @@ private fun <S> AnimatedContentTransitionScope<S>.hand(reducedMotion: Boolean, t
     return (fadeIn(tween(Motion.STANDARD_MILLIS, easing = FastOutSlowInEasing)) + slideInHorizontally(slide) { direction * it / SLIDE_DISTANCE_DIVISOR }) togetherWith
         (fadeOut(tween(Motion.QUICK_MILLIS + 40)) + slideOutHorizontally(slide) { -direction * it / SLIDE_DISTANCE_DIVISOR })
 }
+
+// The number provides the movement. Leave the two text columns still and let the list clear first.
+internal fun surahArrives(): ContentTransform =
+    fadeIn(tween(Motion.STANDARD_MILLIS, delayMillis = Motion.QUICK_MILLIS / 2, easing = LinearEasing)) togetherWith
+        fadeOut(tween(Motion.QUICK_MILLIS))

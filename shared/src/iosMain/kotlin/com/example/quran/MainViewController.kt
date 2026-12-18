@@ -22,6 +22,7 @@ import platform.Foundation.NSUserDomainMask
 import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
 import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIApplication
+import platform.UIKit.popoverPresentationController
 
 // One store for the whole process: Swift may ask for a new view controller more than once, two stores on one file would fail.
 private val settingsStore by lazy {
@@ -55,7 +56,7 @@ fun MainViewController() = ComposeUIViewController { App(settingsStore, personal
 
 // What the phone brings to the app, made once for the whole process like the things above.
 private val phoneServices by lazy {
-    PlatformServices(appIcons = iosAppIcons(), systemReducesMotion = ::systemReducesMotion, shareText = ::shareText, keepScreenOn = ::keepScreenOn, today = ::localToday, placeLocator = placeLocator, secondPlayer = secondPlayer)
+    PlatformServices(appIcons = iosAppIcons(), systemReducesMotion = { systemReducesMotion() }, shareText = ::shareText, keepScreenOn = ::keepScreenOn, today = ::localToday, placeLocator = placeLocator, secondPlayer = secondPlayer)
 }
 
 // Less motion is asked for by the accessibility setting only; the low power mode does not remove the app's animations (owner, 2026-11-04). Read each time the app composes, not observed:

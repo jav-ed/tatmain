@@ -8,6 +8,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
+import com.example.quran.core.design.icons.LucideIcon
+import com.example.quran.core.design.icons.LucideIcons
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.selection.selectable
@@ -61,23 +67,30 @@ fun ChoiceChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: 
     Chip(label, selected, modifier, fontFamily, Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick))
 }
 
+/** Reserve the tick's width so selecting multiple effects cannot move the next target. */
+@Composable
+fun ToggleChip(label: String, checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    Chip(label, checked, modifier, null, Modifier.toggleable(checked, role = Role.Checkbox, onValueChange = onChange), tick = true)
+}
+
 @Composable
 fun ActionChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Chip(label, false, modifier, null, Modifier.clickable(role = Role.Button, onClick = onClick))
 }
 
 @Composable
-private fun Chip(label: String, selected: Boolean, modifier: Modifier, fontFamily: FontFamily?, interaction: Modifier) {
+private fun Chip(label: String, selected: Boolean, modifier: Modifier, fontFamily: FontFamily?, interaction: Modifier, tick: Boolean = false) {
     val colors = QuranTheme.colors
     val shape = ControlStyle.compact
     // The ring and the name glide to the new choice instead of jumping, which also shows the reader which chip took over. The ring grows from the hairline, so it is the only thing that changes.
-    val outline by animateColorAsState(if (selected) colors.accent else colors.divider, motionSpec<Color>(Motion.QUICK_MILLIS))
-    val ink by animateColorAsState(if (selected) colors.accent else colors.text, motionSpec<Color>(Motion.QUICK_MILLIS))
-    val ringWidth by animateDpAsState(if (selected) ControlStyle.emphasisWidth else HAIRLINE, motionSpec<Dp>(Motion.QUICK_MILLIS))
+    val active = if (tick) colors.ornamentText else colors.accent
+    val outline by animateColorAsState(if (selected) active else colors.divider, motionSpec<Color>(Motion.QUICK_MILLIS))
+    val ink by animateColorAsState(if (selected) active else colors.text, motionSpec<Color>(Motion.QUICK_MILLIS))
+    val ringWidth by animateDpAsState(if (selected && !tick) ControlStyle.emphasisWidth else HAIRLINE, motionSpec<Dp>(Motion.QUICK_MILLIS))
     Box(
         modifier = modifier
             .clip(shape)
-            .background(colors.surface)
+            .background(if (tick && selected) colors.highlight else colors.surface)
             .border(ringWidth, outline, shape)
             .then(interaction)
             .sizeIn(minWidth = Spacing.touchTarget, minHeight = Spacing.touchTarget)
@@ -86,6 +99,11 @@ private fun Chip(label: String, selected: Boolean, modifier: Modifier, fontFamil
     ) {
         // Keep a number with its unit in a mirrored row. The first strong character still decides the script direction.
         val style = QuranTheme.typography.label.copy(textDirection = TextDirection.ContentOrLtr)
-        QuranText(label, if (fontFamily == null) style else style.copy(fontFamily = fontFamily, lineHeightStyle = SPECIMEN_LINE), color = ink)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            if (tick) Box(Modifier.size(14.dp)) {
+                LucideIcon(if (selected) LucideIcons.Check else LucideIcons.Plus, ink, size = 14.dp)
+            }
+            QuranText(label, if (fontFamily == null) style else style.copy(fontFamily = fontFamily, lineHeightStyle = SPECIMEN_LINE), color = ink)
+        }
     }
 }

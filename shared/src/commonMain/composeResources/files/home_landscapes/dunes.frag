@@ -225,6 +225,12 @@ vec3 landscape(vec2 p){
     float plume=bell((rise-.014*windField-.012*veil)/(.007+.011*windField))*lip*smoothstep(.16,.53,p.x);
     float trail=.699+.201*pow(max(0.,.72-p.x),.65)-.072*(.72-p.x);
     plume+=bell((p.y-trail+.017*veil)/.012)*(1.-smoothstep(.56,.74,p.x));
+    // Grains skim the crest in short bursts. Keep the dune itself fixed.
+    float sandFlow=.59*t+.094*sin(1.71*t);
+    float driftLine=rise+.019*(veil-.63);
+    float plumeTip=noise(vec2(30.*p.x+sandFlow,driftLine*335.-t*.76));
+    float spray=bell((driftLine-.009*windField)/.009)*smoothstep(.24,.683,p.x)*lip;
+    plume+=.638*spray*smoothstep(.24,.748,plumeTip);
     float dust=plume*smoothstep(.245,.73,.62*veil+.38*streak)+edge*streak*.32;
     vec3 lit=mix(vec3(1.,.61,.192),vec3(.24,.43,.66),night+.65*blueHour);
     c+=lit*dust*windField*.43;

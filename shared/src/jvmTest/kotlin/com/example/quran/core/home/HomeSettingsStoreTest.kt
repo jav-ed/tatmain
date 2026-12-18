@@ -7,7 +7,6 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.example.quran.core.design.gestures.FingerDirection
-import com.example.quran.core.scene.BodyPlace
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.ScenePicture
@@ -28,7 +27,7 @@ class HomeSettingsStoreTest {
 
     private val chosen = HomeSettings(
         picture = ScenePicture.Moon, up = HomeContent.Yours, right = HomeContent.Nothing, left = HomeContent.Prayer, down = HomeContent.AllFeatures,
-        showPrayerLine = false, showArrows = true, hintSeen = true, light = SceneLight.Fixed, bodyPlace = BodyPlace.InFront, movement = SceneMovement.Rain, moving = false,
+        showPrayerLine = false, showArrows = true, hintSeen = true, light = SceneLight.Fixed, movement = SceneMovement.Rain, moving = false,
     )
 
     @Test
@@ -47,7 +46,7 @@ class HomeSettingsStoreTest {
     fun retiredScenesKeepTheOtherChoicesAndOldStillPicturesStayStill() = runBlocking {
         val data = newDataStore()
         val store = SettingsStore(data).home
-        for ((old, picture) in mapOf("Poster" to ScenePicture.Dunes, "Plant" to ScenePicture.Stillwater)) {
+        for ((old, picture) in mapOf("Poster" to ScenePicture.Dunes, "Plant" to ScenePicture.MountainLake)) {
             val expected = HomeSettings(picture = picture, movement = com.example.quran.core.scene.SceneMovement.None, moving = false)
             store.save(expected)
             data.edit {
@@ -122,28 +121,29 @@ class HomeSettingsStoreTest {
         val dataStore = newDataStore()
         SettingsStore(dataStore).home.save(chosen)
         dataStore.edit {
-            it[stringPreferencesKey("home_picture")] = ScenePicture.Courtyard.name
-            it[stringPreferencesKey("home_movement")] = SceneMovement.Breeze.name
+            it[stringPreferencesKey("home_picture")] = ScenePicture.Ebru.name
+            it[stringPreferencesKey("home_movement")] = SceneMovement.Rain.name
         }
         val message = assertFailsWith<IllegalArgumentException> { SettingsStore(dataStore).home.load() }.message.orEmpty()
-        assertTrue("Courtyard" in message && "Breeze" in message, message)
+        assertTrue("Ebru" in message && "Rain" in message, message)
     }
 
-    // The pictures taken out when the paintings came become the lake with all their choices, and a drawn picture that became a painting drops the sky it no longer has (owner, 2026-12-17).
+    // The pictures taken out when the paintings came become the painted lake, and the lights and movements only the drawn pictures had become the nearest the paintings draw: a sky
+    // that turned is the sun and the moon, a falling or floating movement none (owner, 2026-12-17 and 2026-12-18).
     @Test
     fun removedPicturesBecomeTheLakeAndRepaintedOnesDropWhatTheyCannotShow() = runBlocking {
         val dataStore = newDataStore()
         SettingsStore(dataStore).home.save(chosen)
         dataStore.edit {
             it[stringPreferencesKey("home_picture")] = "Tree"
-            it[stringPreferencesKey("home_light")] = SceneLight.TurningSky.name
-            it[stringPreferencesKey("home_movement")] = SceneMovement.Fireflies.name
+            it[stringPreferencesKey("home_light")] = "TurningSky"
+            it[stringPreferencesKey("home_movement")] = "Fireflies"
         }
         val tree = SettingsStore(dataStore).home.load()
-        assertEquals(Triple(ScenePicture.Stillwater, SceneLight.TurningSky, SceneMovement.Fireflies), Triple(tree.picture, tree.light, tree.movement))
+        assertEquals(Triple(ScenePicture.MountainLake, SceneLight.SunAndMoon, SceneMovement.None), Triple(tree.picture, tree.light, tree.movement))
         dataStore.edit {
             it[stringPreferencesKey("home_picture")] = ScenePicture.Dunes.name
-            it[stringPreferencesKey("home_movement")] = SceneMovement.Clouds.name
+            it[stringPreferencesKey("home_movement")] = "Clouds"
         }
         val dunes = SettingsStore(dataStore).home.load()
         assertEquals(Triple(ScenePicture.Dunes, SceneLight.SunAndMoon, SceneMovement.None), Triple(dunes.picture, dunes.light, dunes.movement))

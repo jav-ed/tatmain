@@ -23,7 +23,7 @@ internal fun fontCredits() = CreditSection("fonts", "The fonts", listOf(
         notice = CreditNotice("It may be used and copied free of cost, and it may not be sold or changed."),
     ),
     CreditEntry(
-        // Every name below and the sentence about the permission are a condition of it (Quran_Assets: Project_Manag/Docs/Permissions/Granted/quran_Wbw.md), copied from the README of the package: never shorten them.
+        // Every name below and the sentence about the permission are a condition of it (Quran_Resources: Project_Manag/Docs/External/Permissions/Granted/quran_Wbw.md), copied from the README of the package: never shorten them.
         id = "font:alquran-neo", name = "AlQuran Neo font and its Indo-Pak text", providerId = "quranwbw",
         facts = listOf(
             "The Indo-Pak text of the Quran (Madinah version, IndoPak v5.4) with the font made for it, by Ayman Siddiqui and R. Siddiqua of QuranWBW.com.",

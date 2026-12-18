@@ -66,7 +66,7 @@ The words of Ar-Rahman stand at the highest place ([honoring the words of Ar-Rah
 | --- | --- | --- |
 | X1. The reader's chosen Quran script, no sign | simplest | Dropped: the Quran and a hadith would look the same. |
 | **X2. A label and a different treatment** | the reader's script, a quiet label "Taught by the Prophet, peace be upon him" on the page, and none of the Quran's marks (no ayah ends, no gold frame) | **Recommended now.** Free, and it tells. |
-| X3. A second, plain Naskh font for the wording | Noto Naskh Arabic or the plain Amiri, both OFL and free to use (the Fonts page of Quran_Assets) | After pictures, if X2 is not clear enough. One more font to download and to credit, as a Quranic font is credited. |
+| X3. A second, plain Naskh font for the wording | Noto Naskh Arabic or the plain Amiri, both OFL and free to use (the Fonts page of Quran_Resources) | After pictures, if X2 is not clear enough. One more font to download and to credit, as a Quranic font is credited. |
 
 Gap: the app holds only the three Quran fonts (Amiri Quran, King Fahd Uthmanic Hafs, King Fahd Hafs Nastaleeq); no plain Arabic font is in it. The Arabic here needs the installed Arabic (Quran) pack like every Arabic text of the app.
 

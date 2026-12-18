@@ -5,7 +5,7 @@
 # ///
 """Inspect the real common fetcher against a running verified local asset publication, using bounded Gradle.
 
-Start serve.py of Quran_Hosting (Code/Publication/) first. Synthetic by default; --resource selects a reviewed, already-held font copy, never a new remote acquisition.
+Start serve.py of Quran_Resources (Code/Publication/) first. Synthetic by default; --resource selects a reviewed, already-held font copy, never a new remote acquisition.
 No emulator/window is opened.
 Workflow and scope: Project_Manag/Docs/Setup/asset_Hosting.md.
 """
@@ -20,14 +20,14 @@ SKILL_CODE = Path(__file__).resolve().parents[3] / ".agents/skills/app-skills/Co
 sys.path.append(str(SKILL_CODE))
 from Build.bounded_gradle import run_gradle  # noqa: E402
 from machine import REPO, app  # noqa: E402
-# The publication writer and its local server are Quran_Hosting's; app_skills.toml says where (hosting.publication_code).
+# The publication writer and its local server are Quran_Resources's; app_skills.toml says where (hosting.publication_code).
 sys.path.insert(0, str((REPO / app("hosting", "publication_code")).resolve()))
 from serve import verified_root  # noqa: E402
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--experiment", type=Path, required=True, help="directory made by fixture.py or publish.py of Quran_Hosting (Code/Publication/)")
+    parser.add_argument("--experiment", type=Path, required=True, help="directory made by fixture.py or publish.py of Quran_Resources (Code/Publication/)")
     parser.add_argument("--resource", help="explicit selected font source path, for example Fonts/Latin/Literata/Literata.ttf")
     parser.add_argument("--port", type=int, default=18469, help="local server's explicit loopback port")
     parser.add_argument("--output-dir", type=Path, help="new output directory; default is a unique folder in Scratch/Audit/Asset_Host")

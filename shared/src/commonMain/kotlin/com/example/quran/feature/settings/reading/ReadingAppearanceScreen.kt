@@ -1,5 +1,6 @@
 package com.example.quran.feature.settings.reading
 
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -19,6 +20,7 @@ import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.rows.SettingRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.motion.levelArrival
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.settings.SettingsTopic
@@ -48,9 +50,14 @@ fun ReadingAppearanceScreen(
     val choosing = font
     val returnToText = { font = null }
     NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = choosing != null, onBackCompleted = returnToText)
+    // Keep the text controls at the same position while the typeface list owns its own scroll.
+    val textScroll = rememberScrollState()
+    val arrival = Modifier.levelArrival(inDetail = choosing != null)
     key(choosing) {
         PageScaffold(
             panelKey = tab,
+            panelScroll = textScroll.takeIf { choosing == null && tab == ReadingTab.Text },
+            panelModifier = arrival,
             title = choosing?.title ?: "How you read",
             onBack = if (choosing == null) onBack else returnToText,
             actions = {

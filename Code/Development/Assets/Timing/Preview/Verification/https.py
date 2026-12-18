@@ -62,7 +62,6 @@ def main():
     for name in ('private.json','Reviews/events.jsonl','incoming/manifest.json','Response/response.raw'):
         request(PREFIX+name,404)
     request(PREFIX+'data.json',405,method='POST')
-    request('/api/healthz',200)
     result={'format':'private-preview-https-proof/v1','checked_utc':datetime.now(timezone.utc).isoformat(),
             'url':ORIGIN+PREFIX,'revision':args.bundle.name,'files':checks,'anonymous':401,'private_paths':404,
             'write':405,'same_origin_bytes_exact':True,'credential_printed':False,'manual_listening_approvals':0}

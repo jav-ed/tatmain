@@ -3,9 +3,9 @@ package com.example.quran.core.prayer.adhan.look
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.example.quran.core.scene.BodyPlace
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.scene.ScenePicture
@@ -23,14 +23,14 @@ class AdhanLookStoreTest {
         return PreferenceDataStoreFactory.create(produceFile = { file })
     }
 
-    private val own = AdhanLook(AdhanPicture(ScenePicture.Moon, SceneLight.Fixed, BodyPlace.InFront, SceneMovement.Rain, moving = false), effects = emptySet(), showMeaning = true)
+    private val own = AdhanLook(AdhanPicture(ScenePicture.Moon, SceneLight.Fixed, SceneMovement.Rain, moving = false), effects = emptySet(), showMeaning = true)
 
     @Test
     fun olderPicturesUseTheSameReplacementsAsHome() = runBlocking {
         val data = newDataStore()
         val store = SettingsStore(data).adhanLook
         store.save(own)
-        for ((name, replacement) in mapOf("Poster" to ScenePicture.Dunes, "Plant" to ScenePicture.Stillwater)) {
+        for ((name, replacement) in mapOf("Poster" to ScenePicture.Dunes, "Plant" to ScenePicture.MountainLake)) {
             data.edit { it[stringPreferencesKey("adhan_picture")] = name }
             assertEquals(own.copy(picture = checkNotNull(own.picture).copy(picture = replacement)), store.load())
         }
@@ -56,15 +56,28 @@ class AdhanLookStoreTest {
         assertEquals(own.copy(picture = null), store.load())
     }
 
+    // Until 2026-12-18 a website background was a preset saved beside the scene, and "Animate landscape" stilled the presets: such a choice loads as the picture of that background,
+    // still where the presets were stilled; the plain sky is a picture too, and "custom" keeps the adhan's own scene. A save marks the adhan as chosen, so the first use never returns.
     @Test
-    fun changingPresetPreservesCustomSceneAndMotionPreference() = runBlocking {
-        val data = newDataStore()
-        val store = AdhanLookStore(data)
-        store.save(own.copy(animatePresets = false))
-        store.savePlayerBackground("background:fjord")
-        assertEquals(own.copy(animatePresets = false), AdhanLookStore(data).load())
-        store.save(own.copy(showMeaning = false))
-        assertEquals("background:fjord", AdhanLookStore(data).playerBackground())
+    fun theOldPresetsLoadAsPicturesOfTheSameList() = runBlocking {
+        suspend fun loaded(preset: String, animate: Boolean?): AdhanLook {
+            val data = newDataStore()
+            AdhanLookStore(data).save(own)
+            data.edit {
+                it[stringPreferencesKey("adhan_player_background")] = preset
+                if (animate != null) it[booleanPreferencesKey("adhan_animate_presets")] = animate
+            }
+            return AdhanLookStore(data).load()
+        }
+        assertEquals(AdhanPicture(ScenePicture.Fjord, SceneLight.SunAndMoon, SceneMovement.None, moving = true), loaded("background:fjord", animate = false).picture)
+        assertEquals(AdhanPicture.of(ScenePicture.AqsaBlue), loaded("background:aqsa-blue", animate = null).picture)
+        assertEquals(AdhanPicture.of(ScenePicture.PlainSky), loaded("plain", animate = true).picture)
+        assertEquals(own, loaded("custom", animate = true))
+        assertFailsWith<IllegalStateException> { loaded("background:nowhere", animate = null) }
+        val fresh = AdhanLookStore(newDataStore())
+        assertEquals(false, fresh.chosenBefore())
+        fresh.save(AdhanLook())
+        assertEquals(true, fresh.chosenBefore())
     }
 
     @Test

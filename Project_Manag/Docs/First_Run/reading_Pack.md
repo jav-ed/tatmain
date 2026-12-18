@@ -12,7 +12,7 @@ The rule of the owner (2026-11-01): the app keeps only the code that downloads; 
 
 | Part | Where |
 | --- | --- |
-| The addresses and sizes | Quran_Assets, `Code/download_catalog_reading.txt`, written by `download_catalog.py` from the manifest, which records the address each held file was fetched from. `download_catalog.py --check` says when the list fell behind. |
+| The addresses and sizes | Quran_Resources, `Code/download_catalog_reading.txt`, written by `download_catalog.py` from the manifest, which records the address each held file was fetched from. `download_catalog.py --check` says when the list fell behind. |
 | Held against the manifest, shipped | The build: `ReadingCatalogCheck` refuses a list that names another file, size or address than the manifest, and `ImportQuranAssets` ships it as `files/downloads/reading.txt`. |
 | Read as a pack | `ReadingPacks` (`core/download/kinds`): exactly the two files, in order. Any other shape is broken data and stops the app. |
 | Installed | The same `DownloadCenter` and `PackInstaller` as every download: queue, states, the row in Downloads, the policy. |

@@ -26,7 +26,7 @@ A model that recognises more words exactly does not by itself give better times:
 
 1. **Published times of the recording's own provider.** MP3Quran's, in use today. Ten voices only fail on a lead-in row ([lead-in row](../../Assets/Reciters/timing_Lead_In_Row.md): the rule is built, their audio is to be checked again).
 2. **Published times of others.** For each voice, the source that has the same recording:
-   - **QUD**: ayah, word and letter times, repeats followed, partly reviewed by people. 11 of our 16 voices without times by name and site, and 1,739 of the 2,761 surah recordings without times (63%, an upper limit, table on the QUD page). **QUD said yes on 2026-12-01, within its license** (Quran_Assets, `Project_Manag/Docs/Permissions/Granted/qud_Technologies.md`: every condition and what it means for the app).
+   - **QUD**: ayah, word and letter times, repeats followed, partly reviewed by people. 11 of our 16 voices without times by name and site, and 1,739 of the 2,761 surah recordings without times (63%, an upper limit, table on the QUD page). **QUD said yes on 2026-12-01, within its license** (Quran_Resources, `Project_Manag/Docs/External/Permissions/Granted/qud_Technologies.md`: every condition and what it means for the app).
    - **quran-word-align dataset**: CC BY 4.0, all ten lead-in voices by name, 6 of the 16. Two points of its model are open.
    - **Together they name 15 of the 16 at MP3Quran**; only Abdullah Kamel is left, whom QUD has from another site (Known issues). Which voice is where: the table on the QUD page and the list on the quran-word-align page.
 3. **Ask a service.** For a voice nobody has, QUD takes requests for a recitation, and it lists far more reciters (1,215) than it has timed. This is the way for lesser-known reciters before any tool of our own. Asking costs nothing. The first to ask for, once its license is accepted: Abdullah Kamel's MP3Quran recording, the only one of the ten voices without a list that it has from another site alone.
@@ -40,7 +40,7 @@ Whatever the way, the app shows a time only after our own checks against the rec
 | --- | --- |
 | QUD | An issue in `github.com/QUD-Technologies/quranic-universal-audio`; its README invites them and reports are answered. Or correct it in its editor, after signing in with Hugging Face |
 | quran-word-align | An issue in `github.com/voltarostudio/quran-word-align`; none were read there yet |
-| MP3Quran | Its contact page (Quran_Assets, `Project_Manag/Docs/Permissions/register.md`) |
+| MP3Quran | Its contact page (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`) |
 
 **An issue is made by the agent with `gh`** (owner, 2026-11-30), a fault or a request for a recitation alike. It goes out as `jav-ed`. Before writing, read the `muslim-voice` and `inshallah` skills; look through the open and closed issues first, so nothing is asked twice. Show the whole text in the chat; an issue is public, so **each one leaves only on the owner's yes** to that text. Then its line goes into [letters](../../../Live_Working/Emails/letters.md).
 
@@ -64,9 +64,9 @@ An issue says what was heard in the recording (recitation, surah, ayah, the seco
 
 ## To continue from here
 
-1. The fetching is built for all voices that fit; a hearing on a phone is still to come. The addresses of all voices were compared (`Code/Development/Assets/Reciters/Qud/match_addresses.py`, the result is on the QUD page); run it again on a new release. The license is accepted, its conditions: Quran_Assets, `Project_Manag/Docs/Permissions/Granted/qud_Technologies.md`.
+1. The fetching is built for all voices that fit; a hearing on a phone is still to come. The addresses of all voices were compared (`Code/Development/Assets/Reciters/Qud/match_addresses.py`, the result is on the QUD page); run it again on a new release. The license is accepted, its conditions: Quran_Resources, `Project_Manag/Docs/External/Permissions/Granted/qud_Technologies.md`.
 2. For each of the 16 voices: which source holds its recording, by address and size.
 3. One voice first, checked and heard; then the rest.
 4. What no source holds: request at QUD, then our own tool.
 
-Pages: QUD, quran-word-align, MP3Quran (Quran_Assets, `Project_Manag/Docs/Providers/`: `qud_Technologies.md`, `Recitations/quran_Word_Align.md`, `Recitations/mp3quran_Net.md`).
+Pages: QUD, quran-word-align, MP3Quran (Quran_Resources, `Project_Manag/Docs/External/Providers/`: `Recitations/qud_Technologies.md`, `Recitations/quran_Word_Align.md`, `Recitations/mp3quran_Net.md`).

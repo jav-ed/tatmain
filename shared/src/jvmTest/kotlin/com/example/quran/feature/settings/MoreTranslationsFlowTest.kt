@@ -63,6 +63,25 @@ class MoreTranslationsFlowTest : FlowTest() {
     }
 
     @Test
+    fun aSecondTapCanReverseTheMoveWhileTheNamesAreCrossing() {
+        val store = newStore()
+        runBlocking { store.saveSettings(ReadingSettings(extraTranslationIds = listOf("de.aburida", "ur.jalandhry"))) }
+        runApp(store, ready = "How you read", startRoutes = parseStartRoute("settings")) {
+            mainClock.autoAdvance = false
+            try {
+                onNodeWithContentDescription("Move German · Abu Rida up").performClick()
+                mainClock.advanceTimeBy(112)
+                // Tap the newly available action while the two labels still overlap.
+                onNodeWithContentDescription("Move English · Saheeh International up").performClick()
+            } finally {
+                mainClock.autoAdvance = true
+            }
+            assertShown("1. English · Saheeh International")
+            assertShown("2. German · Abu Rida")
+        }
+    }
+
+    @Test
     fun nothingCanBeAddedWhileNoTranslationIsChosen() {
         val store = newStore()
         runBlocking { store.saveSettings(ReadingSettings(translationId = null)) }

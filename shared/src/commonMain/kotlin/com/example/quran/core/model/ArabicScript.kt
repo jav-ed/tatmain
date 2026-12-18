@@ -14,7 +14,7 @@ enum class ArabicScript(val displayName: String, val bismillahInFirstAyah: Boole
     /**
      * The Indo-Pak text of QuranWBW.com with the pause and end signs of the printed copies. Those signs are characters that only the font made for it draws, and the provider allows the two only together:
      * keep this edition with its font in the reader and image cards. Plain text and the standalone Bismillah use Tanzil.
-     * The conditions: Quran_Assets: Project_Manag/Docs/Permissions/Granted/quran_Wbw.md
+     * The conditions: Quran_Resources: Project_Manag/Docs/External/Permissions/Granted/quran_Wbw.md
      */
     IndoPakSigns("Indo-Pak", bismillahInFirstAyah = false, endsAyah = true, source = "QuranWBW.com"),
 }

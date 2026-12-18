@@ -13,17 +13,15 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.scene.choice.PHONE_RATIO
 import com.example.quran.core.design.scene.choice.PicturePreview
-import com.example.quran.core.design.scene.pictures.skyScene
 import kotlin.math.roundToInt
 
 /**
- * A framed window onto the horizon of a scene at this hour, for a page that has room and no words to keep clear of (the player's page of a recording played whole, owner 2026-12-05). The
- * horizon stands a little above the middle, so the sky and the land both have room; the picture is drawn at the shape of a phone, as on the home, so its land stands to the sky as it does
- * there. It is a picture only, so a screen reader passes over it.
+ * A framed window onto the middle of a painting at this hour, for a page that has room and no words to keep clear of (the player's page of a recording played whole, owner 2026-12-05).
+ * The painting is drawn at the shape of a phone, as on the home, and its middle, where each painting has its subject, stands in the middle of the window. It is a picture only, so a
+ * screen reader passes over it.
  */
 @Composable
 fun SceneWindow(view: SceneView, modifier: Modifier = Modifier) {
-    val horizon = view.scene.picture.skyScene().horizon
     Box(modifier.fillMaxWidth().aspectRatio(WINDOW_RATIO).clip(RoundedCornerShape(CORNER)).clearAndSetSemantics {}) {
         PicturePreview(
             view.scene, view.sky,
@@ -32,17 +30,15 @@ fun SceneWindow(view: SceneView, modifier: Modifier = Modifier) {
                 val height = (width / PHONE_RATIO).roundToInt()
                 val picture = measurable.measure(Constraints.fixed(width, height))
                 val x = (constraints.maxWidth - width) / 2
-                val y = (constraints.maxHeight * HORIZON_AT - height * horizon).roundToInt().coerceIn(constraints.maxHeight - height, 0)
+                val y = ((constraints.maxHeight - height) / 2f).roundToInt()
                 layout(constraints.maxWidth, constraints.maxHeight) { picture.place(x, y) }
             },
             corner = 0.dp,
-            veiled = false,
         )
     }
 }
 
-// A window a half wider than tall, its horizon at this share of its height from the top, the picture this many times as wide as the window so its land fills it at the sides.
+// A window a half wider than tall, the picture this many times as wide as the window so it fills it at the sides.
 private const val WINDOW_RATIO = 1.5f
-private const val HORIZON_AT = 0.45f
 private const val ZOOM = 1.08f
 private val CORNER = 18.dp

@@ -28,7 +28,7 @@ Scratch/
 # "Scratch/" above would hide it, so that one directory is re-included. Only the root Scratch/ stays ignored.
 !/Code/Development/Scratch/
 
-# Pictures are never committed (owner, 2026-10-30): screenshots and design pictures live in Scratch, assets in ../02_Quran_Assets. The logo, icons and pictures of the app itself sit outside Project_Manag/Docs and stay tracked. This also stops a script that draws a picture next to its page from committing it.
+# Pictures are never committed (owner, 2026-10-30): screenshots and design pictures live in Scratch, assets in ../02_Quran_Resources. The logo, icons and pictures of the app itself sit outside Project_Manag/Docs and stay tracked. This also stops a script that draws a picture next to its page from committing it.
 Project_Manag/Docs/**/*.png
 Project_Manag/Docs/**/*.webp
 Project_Manag/Docs/**/*.jpg

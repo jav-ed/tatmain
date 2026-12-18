@@ -19,28 +19,26 @@ see: 1:01
 shot: aqsa.png
 tap: Player options
 wait: 500
-tap: Player backgrounds
+tap: Backgrounds
+see: Follow Home
 see: Plain sky
 see: Dusk
 shot: pictures.png
 tap: Fjord
 shot: download.png
-tap: Get it
 sleep: 1500
-wait: 500
-tap: Use in player
 wait: 500
 see: 1:01
 shot: fjord.png
 tap: Player options
 wait: 500
-tap: Player backgrounds
+tap: Backgrounds
 tap: Plain sky
 wait: 300
 shot: plain.png
 tap: Player options
 wait: 500
-tap: Player backgrounds
+tap: Backgrounds
 tap: Al-Aqsa at sunset
 see: 1:01
 tap: Back to voices

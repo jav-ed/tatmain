@@ -1,8 +1,6 @@
 package com.example.quran.feature.home
 
 import com.example.quran.core.design.components.overview.SwipePages
-import com.example.quran.core.design.scene.SceneCamera
-import com.example.quran.core.scene.SceneMovement
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.glass.rememberPictureBehind
 import androidx.compose.ui.unit.dp
@@ -89,8 +87,6 @@ fun HomeScreen(
         teaching = false
     }
     LaunchedEffect(slides.slide != null) { if (slides.slide != null) teaching = false }
-    // Observe the existing slide. No second drag recognizer on Home and no motion in an unassigned direction.
-    val camera = remember(slides) { SceneCamera.following({ slides.slide?.direction }, { slides.progress }) }
     val guide = rememberHandGuide(shown, playing = teaching)
     // The player bar floats over the home whatever is open over it, so nothing under it moves (owner, 2026-12-11): it is glass over the picture, dimmed with it, and the theme's card once a
     // sheet from below stands under it. The views keep clear of it ([foot]).
@@ -159,7 +155,6 @@ fun HomeScreen(
                         scope.launch { slides.open(direction, checkNotNull(settings.bringing(direction)) { "A mark is drawn only for a way that brings a view, not for $direction" }, spec) }
                     },
                 ),
-                camera = if (still || !settings.moving || !settings.picture.hasSky || settings.movement == SceneMovement.None) SceneCamera.Fixed else camera,
                 barLift = barLift,
                 behind = behind.takeIf { barLift > 0.dp },
                 wordsAlpha = { 1f - slides.progress },
