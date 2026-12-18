@@ -3,8 +3,13 @@
 # A draft is seen by nobody; publishing it is a separate step on the owner's word
 # (Project_Manag/Docs/Release/build_A_Release.md). Run it with the key from fnox:
 #   fnox exec -c Code/Secrets/app_signing.toml -- Code/CI_CD/Steps/release_apk.sh
-# or `just release-apk`. Our CI calls the same script later.
+# or `just release-apk`.
+# `release_apk.sh latest` is what a push runs (push_build.sh, the GitHub runner on javPc): it replaces the one draft
+# "Latest build" with this commit's APK, and adds the numbered draft only when the version is new and its notes exist.
 set -euo pipefail
+
+mode="${1:-release}"
+[[ "$mode" == release || "$mode" == latest ]] || { echo "release_apk: unknown mode '$mode' (release or latest)" >&2; exit 1; }
 
 repo_root="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 cd "$repo_root"
@@ -20,6 +25,7 @@ done
 gh auth status >/dev/null 2>&1 || fail "gh is not signed in to GitHub."
 [[ -d "$TATMAIN_ASSETS_DIR" ]] || fail "The assets folder is missing: $TATMAIN_ASSETS_DIR"
 [[ -x "$TATMAIN_BUILD_TOOLS/apksigner" ]] || fail "apksigner is missing in $TATMAIN_BUILD_TOOLS"
+[[ -d "$TATMAIN_ANDROID_SDK" ]] || fail "The Android SDK is missing: $TATMAIN_ANDROID_SDK"
 
 # The release is built from what readers can see: the commit on GitHub, never the working tree with unfinished work.
 git fetch --quiet origin main
@@ -28,12 +34,14 @@ version="$(git show "$commit:gradle.properties" | sed -n 's/^tatmain.version=//p
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "gradle.properties at $commit has no tatmain.version=major.minor.patch"
 tag="v$version"
 notes="Project_Manag/Docs/Release/Notes/$version.md"
-git cat-file -e "$commit:$notes" 2>/dev/null || fail "No release notes for $version at $commit: write $notes, commit and push it first."
-if gh release view "$tag" --repo "$TATMAIN_GITHUB_REPO" >/dev/null 2>&1; then
-    fail "$tag exists already on GitHub. Raise tatmain.version in gradle.properties for a new release."
+has_notes=false; git cat-file -e "$commit:$notes" 2>/dev/null && has_notes=true
+has_release=false; gh release view "$tag" --repo "$TATMAIN_GITHUB_REPO" >/dev/null 2>&1 && has_release=true
+if [[ "$mode" == release ]]; then
+    $has_notes || fail "No release notes for $version at $commit: write $notes, commit and push it first."
+    ! $has_release || fail "$tag exists already on GitHub. Raise tatmain.version in gradle.properties for a new release."
 fi
 
-work="$repo_root/Scratch/Release/$tag"
+work="$repo_root/Scratch/Release/$tag-${commit:0:7}"
 out="$repo_root/Scratch/Release/Out"
 [[ ! -e "$work" ]] || fail "$work exists from an earlier run: remove it with git worktree remove --force $work"
 mkdir -p "$out"
@@ -44,7 +52,8 @@ printf '%s' "$TATMAIN_KEYSTORE_B64" | base64 -d >"$keystore"
 chmod 600 "$keystore"
 
 git worktree add --quiet --detach "$work" "$commit"
-cp local.properties "$work/local.properties"
+# The SDK path from env.env, not a copy of local.properties: the runner's checkout has none.
+printf 'sdk.dir=%s\n' "$TATMAIN_ANDROID_SDK" >"$work/local.properties"
 
 # The shared build lock of this machine, the same one app-skills' bounded_gradle.py takes, so no two builds overlap.
 echo "Building $tag from $commit (waits up to 10 minutes for the shared build lock)."
@@ -67,6 +76,24 @@ signed_with="$("$TATMAIN_BUILD_TOOLS/apksigner" verify --print-certs "$apk_built
 apk="$out/tatmain-$version.apk"
 cp "$apk_built" "$apk"
 (cd "$out" && sha256sum "$(basename "$apk")" >"$(basename "$apk").sha256")
+
+if [[ "$mode" == latest ]]; then
+    # One draft that every push replaces, so the newest APK is always in the same place. Only the owner sees it.
+    latest="$out/tatmain-$version-${commit:0:7}.apk"
+    cp "$apk_built" "$latest"
+    (cd "$out" && sha256sum "$(basename "$latest")" >"$(basename "$latest").sha256")
+    printf 'The APK of %s, built when it was pushed: %s\n\nA draft for testing; it is replaced by the next push and never published.\n' \
+        "$commit" "$(git log -1 --format=%s "$commit")" >"$out/notes-latest.md"
+    if previous="$(gh release view "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --json isDraft --jq .isDraft 2>/dev/null)"; then
+        [[ "$previous" == true ]] || fail "$TATMAIN_LATEST_TAG is a published release; it must stay a draft, so it is left alone."
+        gh release delete "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --yes
+    fi
+    gh release create "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --draft --target "$commit" \
+        --title "Tatmain $version, latest build (${commit:0:7})" --notes-file "$out/notes-latest.md" "$latest" "$latest.sha256"
+    echo "Draft $TATMAIN_LATEST_TAG now holds $(basename "$latest")."
+    if $has_release; then echo "$tag has its release already; raise tatmain.version for a new numbered draft."; exit 0; fi
+    if ! $has_notes; then echo "$tag is new but $notes is missing at $commit: write it for the numbered draft."; exit 0; fi
+fi
 
 git show "$commit:$notes" >"$out/notes-$version.md"
 gh release create "$tag" --repo "$TATMAIN_GITHUB_REPO" --draft --target "$commit" \

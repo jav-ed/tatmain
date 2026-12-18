@@ -17,4 +17,4 @@ GitHub comes first. The Play test can run alongside it when the testers are avai
 - **Developer verification.** The owner enters his own identity in Play Console and registers the package with the signing key fingerprint. See [developer verification](channels.md#developer-verification).
 - **Play.** Recruit the 12 testers for the closed test and prepare the AAB. GitHub does not depend on filling those places.
 - **First update.** Check the notice with the first published version, add the short account of changes (E) and keep the minimum version gate (D) for an actual incompatibility. See [updates](updates.md).
-- **Outreach and automation.** Follow the [outreach plan](../Outreach/linker_Outreach.md) once the release is available. The local Woodpecker runner can later call the same release script.
+- **Outreach and automation.** Follow the [outreach plan](../Outreach/linker_Outreach.md) once the release is available. Every push already builds the APK into the draft "Latest build" ([Build a release](build_A_Release.md)).

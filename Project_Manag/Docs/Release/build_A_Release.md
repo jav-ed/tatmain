@@ -1,6 +1,6 @@
 # Build a release
 
-How an APK for readers is made (owner, 2026-12-11: a script first, our own CI later calls the same script). One command builds the signed APK of what is pushed and puts it into a **draft** release on GitHub; publishing it is a separate step on the owner's word.
+How an APK for readers is made (owner, 2026-12-11: a script first; since 2026-12-18 every push runs the same script). One command builds the signed APK of what is pushed and puts it into a **draft** release on GitHub; publishing it is a separate step on the owner's word.
 
 ## The version
 
@@ -32,6 +32,12 @@ Nobody sees a draft. Before the first one is published, three gates (open issues
 
 Then, on the owner's yes: `gh release edit v<version> --repo jav-ed/tatmain --draft=false`.
 
-## Later: our CI
+## Every push builds (owner, 2026-12-18)
 
-The script is the execution layer, as the `ci-cd` skill wants, so CI only calls it. The repository is on GitHub, but the build needs the assets folder and the key, which only our machines hold, so the runner is ours (Woodpecker with a local backend), not GitHub's. The `ci-cd` skill has no Android shape yet (Gap).
+A push to `main` on GitHub builds the signed APK by itself and puts it into the draft release **Latest build** (tag `latest-build`, the APK named `tatmain-<version>-<commit>.apk`), replacing the one before. Like every draft, only the owner sees it. When the version in `gradle.properties` has no release yet and its notes are in the commit, the same build also makes the numbered draft `v<version>`; publishing stays the owner's word, as above.
+
+- **Where it runs:** on javPc, by a GitHub runner of our own (`javpc-tatmain`, label `tatmain-apk`), because only javPc holds Quran_Resources and the signing key. GitHub's own machines cannot build the app. The workflow is `.github/workflows/build_apk.yml`; it calls `Code/CI_CD/Steps/push_build.sh`, which runs `release_apk.sh latest` inside fnox with the key file of the owner's checkout (`TATMAIN_SIGNING_CONFIG` in `env.env`). One build at a time, under the shared build lock.
+- **When javPc is off,** the job waits on GitHub and runs when the PC is back. The Actions tab of the repository shows each run.
+- **Strangers' code never runs on javPc:** the workflow has no pull request trigger, and the repository requires the owner's approval before any outside contributor's workflow runs (Settings, Actions, "Require approval for all external contributors").
+- **The runner:** installed in `/home/jav/Progs/actions-runner-tatmain` (GitHub's official runner, checksum checked), run by the user service `tatmain-runner` that starts at login: `systemctl --user status|stop|start tatmain-runner`, its log in `journalctl --user -u tatmain-runner`. Its environment is in `.env` and `.path` there (the fnox key file, Java, the Android SDK, the tools' folders). To update it, download the new release, stop the service, unpack over it and start it again. To remove it: stop the service, `./config.sh remove --token <token from the repository's runner settings>`, delete the folder and the unit.
+- Woodpecker was the earlier plan and is dropped: with the code on GitHub it needed a copy on Forgejo for the same result (owner, 2026-12-18).
