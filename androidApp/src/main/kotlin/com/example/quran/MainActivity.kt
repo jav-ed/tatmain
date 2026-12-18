@@ -167,6 +167,7 @@ class MainActivity : ComponentActivity() {
             is com.example.quran.core.settings.LaunchTheme.Follow -> "Splash_Follow_${launch.light.name}_${launch.dark.name}"
         }
         // The resources live under the build's namespace, not the application id, so the package is asked of a style we know.
+        // A name built at run time is invisible to the release build's resource shrinker: res/raw/keep_splash.xml keeps the styles.
         val style = resources.getIdentifier(name, "style", resources.getResourcePackageName(R.style.Theme_Tatmain))
         check(style != 0) { "No splash style $name in splash_themes.xml; run SplashThemesTest and copy the files it writes" }
         splashScreen.setSplashScreenTheme(style)

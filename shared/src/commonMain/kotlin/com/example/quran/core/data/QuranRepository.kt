@@ -18,6 +18,7 @@ import com.example.quran.core.model.Translation
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.resources.Res
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 
 /**
@@ -46,11 +47,12 @@ class QuranRepository(
     suspend fun loadQuran(metadata: QuranMetadata, reading: DownloadPack): Quran = withContext(Dispatchers.Default) {
         val store = checkNotNull(downloads) { "The Quran text is installed through the downloads, and this platform has no way to download" }
         suspend fun installed(name: String) = store.readVerified(reading, ReadingPacks.fileOf(reading, name)).decodeToString(throwOnInvalidSequence = true)
-        val arabic = TanzilTextParser.parse(installed(ReadingPacks.ARABIC_FILE)).passages
+        // The three files are read side by side: the app waits for this at every start, and none of them needs another.
+        val arabic = async { TanzilTextParser.parse(installed(ReadingPacks.ARABIC_FILE)).passages }
         // The clean script is only for finding words: it is folded once here, and nothing of it is ever shown.
-        val searchText = TanzilTextParser.parse(installed(ReadingPacks.SEARCH_FILE)).passages.map(ArabicFold::fold)
-        val indoPakSigns = KeyedTextParser.parse(readText("$QURAN_DIR/indopak-quranwbw.txt"), metadata)
-        Quran(metadata, arabic, searchText, indoPakSigns)
+        val searchText = async { TanzilTextParser.parse(installed(ReadingPacks.SEARCH_FILE)).passages.map(ArabicFold::fold) }
+        val indoPakSigns = async { KeyedTextParser.parse(readText("$QURAN_DIR/indopak-quranwbw.txt"), metadata) }
+        Quran(metadata, arabic.await(), searchText.await(), indoPakSigns.await())
     }
 
     /** The translations bundled in this build, from the index the build writes (`id|Language|Name` per line). */

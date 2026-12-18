@@ -104,12 +104,14 @@ class AppViewModel(
 
     init {
         viewModelScope.launch {
+            // The Quran's metadata needs none of the saved choices, so it is read beside them from the first moment.
+            val metadataLoad = async { repository.loadMetadata() }
             // The saved choices are small and come first, so the splash already has the reader's theme while the Quran is read.
             val stored = settingsStore.load()
             translationSizes.load()
             fonts.load(stored.settings)
             holder.show(AppState.Loading(stored.settings))
-            val metadata = repository.loadMetadata()
+            val metadata = metadataLoad.await()
             val readingPack = repository.readingPack(metadata)
             // An installed text is read beside the rest of the start, not after it, and awaited before the app is shown: the reader who comes back sees no "on its way" card flash.
             // One that is not installed is installed by itself once the app is shown, the home view first (First run: Project_Manag/Docs/First_Run).

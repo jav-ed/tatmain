@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MainActivity.matchSplashTo names the splash styles by building their name at run time (getIdentifier), which the
+     resource shrinker of the release build cannot see: without this list it removes them and the app stops at start with
+     "No splash style …". The shrinker reads this file and drops it from the APK. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@style/Splash_*,@color/splash_paper_*,@color/splash_ink_*" />
