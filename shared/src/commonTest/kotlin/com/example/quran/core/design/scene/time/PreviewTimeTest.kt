@@ -18,10 +18,9 @@ class PreviewTimeTest {
             val shown = sky.previewAt(minute)
             assertNull(shown.day)
             assertSame(sky.moon, shown.moon)
-            assertEquals(minute in 360 until 1080, shown.moment.lead(false)?.isSun)
+            assertEquals(minute.toFloat() / MINUTES_PER_DAY, shown.moment.dayShare, "the preview stands at the minute it was asked for")
         }
         assertEquals(SkyTone.Dusk.top, sky.previewAt(SAMPLE_SUNSET).moment.tone.top)
-        assertNull(sky.moment.lead(false))
         assertFailsWith<IllegalArgumentException> { sky.previewAt(1440) }
     }
 

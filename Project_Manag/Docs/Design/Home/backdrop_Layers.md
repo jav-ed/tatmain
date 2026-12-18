@@ -50,7 +50,7 @@ Run `uv run Code/Development/Design/Home_Landscapes/check_atmosphere.py` with `g
 
 - **The sky is one continuous day** made from the six prayer times of the place: the hour a painting is drawn in comes from them (`SkyMoment.paintedHour`), so its sun follows the hour wherever the reader is. Until a place is chosen a painting shows noon. Fixed light keeps a bright noon.
 - **The date stays readable on every painting at every hour.** Each shader calms itself behind the date and the prayer line (its `home` uniform, tuned by the painting's designer): it caps the brightness there, so the light ink reads at 3 : 1 for the big figure and 4.5 : 1 for the lines and the pill about the next prayer at every minute of the day, with no veil of the app's own. The ink is chosen from what stands behind the words (`paintedBehindWords`); if it ever asked for a veil the home stops with a message, because then the shaders and that color no longer agree. A test measures it over whole days.
-- **A view onto the picture is the painting too.** The head of the player and the window of a recording played whole show the top and the middle of the home's painting as one still frame of its shader, in the same ink (`SceneBand`, `SceneWindow`); the prayer times card shows it in the light of the hour. Behind the quiet page they show the marbling.
+- **A view onto the picture is the painting too.** The head of the player shows the top of the home's painting as one still frame of its shader, in the same ink (`SceneBand`); the prayer times card shows it in the light of the hour. Behind the quiet page they show the marbling.
 - **Nothing moves unless a movement is chosen and allowed.** For a completely still picture, choose Still and turn off each atmosphere effect. The system setting that removes animations also stops all motion, while the battery saver and the low power mode do not (owner, 2026-11-04, [Polish](../Polish/linker_Polish.md)). The small pictures of the choices are drawn still.
 - **Android scenes.** The OpenGL thread schedules frames only as needed and limits continuous animation to 30 frames per second. It advances the clocks by the time between frames, capped at 140 ms after a delay.
 - **A long press opens the painting in the viewer** at full size, with the hour to try and a pause; the quiet page has nothing to show there, so a press goes straight to the choices.
@@ -93,7 +93,7 @@ core/design/scene/
   painted/    the painting over its shader, a still frame for cards, what stands behind the words (the GL surface is in androidMain)
   web/        a website background over the website's own shader (WebScene, the GL surface in androidMain), what stands behind the words (PlaceInk); flag/ holds the flag of Al-Aqsa (its cloth, its canvas, its room on each screen)
   choice/     the sheet, the hour panel and atmosphere controls. gallery/ owns the compact row, full gallery, thumbnails and pending selection
-  window/     views onto the scene beside other content (SceneView, SceneBand, SceneWindow)
+  window/     views onto the scene beside other content (SceneView, SceneBand)
 core/home/    HomeSettings.kt (the slides and the home's scene), HomeSettingsStore.kt
 feature/home/                   HomeScreen.kt (what answers a finger), HomeFace.kt (what the home looks like: picture, words, marks)
 feature/home/settings/picture/  the page of the starting picture: the home itself (HomeFace) with the sheet of choices over its foot

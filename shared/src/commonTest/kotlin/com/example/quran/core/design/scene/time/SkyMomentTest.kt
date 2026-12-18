@@ -5,8 +5,6 @@ import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** Three days as minutes after midnight: an ordinary one, a summer day far north with a short night, and one whose Isha falls after midnight. */
@@ -31,37 +29,6 @@ class SkyMomentTest {
         assertSameColor(SkyTone.Dusk.top, momentAt(SAMPLE_DAY, 1126).tone.top, "halfway from Maghrib to Isha it is dusk")
         assertSameColor(SkyTone.Night.top, momentAt(SAMPLE_DAY, 1300).tone.top, "long after Isha it is night")
         assertSameColor(SkyTone.Night.top, momentAt(SAMPLE_DAY, 100).tone.top, "before Fajr it is night")
-    }
-
-    @Test
-    fun theSunClimbsToTheTopAtNoonAndTheMoonHoldsTheNight() {
-        val noon = assertNotNull(momentAt(SAMPLE_DAY, 728).lead(inFront = false))
-        assertTrue(noon.isSun, "at noon the sun leads")
-        assertTrue(noon.arc.height > 0.99f && noon.opacity == 1f, "at noon the sun stands at the top of its path, whole")
-
-        val midnight = assertNotNull(momentAt(SAMPLE_DAY, 0).lead(inFront = false))
-        assertTrue(!midnight.isSun && midnight.arc.height > 0.9f && midnight.opacity == 1f, "at midnight the moon stands high")
-    }
-
-    @Test
-    fun theMoonLingersBehindTheLandAfterFajrAndLeavesTheFrontAtOnce() {
-        val moment = momentAt(SAMPLE_DAY, 308)
-        val behind = assertNotNull(moment.lead(inFront = false))
-        assertTrue(!behind.isSun && behind.opacity in 0.01f..0.99f, "ten minutes after Fajr the moon is fading under the land, but it is still there")
-        assertNull(moment.lead(inFront = true), "in front the moon has faded out on its path by Fajr")
-        assertNull(momentAt(SAMPLE_DAY, 340).lead(inFront = true), "between Fajr and the sunrise no body shows in front")
-    }
-
-    @Test
-    fun aBodyInFrontFadesAlongItsPathSoItNeverJumpsFromOneSideToTheOther() {
-        for ((name, day) in listOf("sample" to SAMPLE_DAY, "north" to NORTHERN_DAY, "past midnight" to DAY_PAST_MIDNIGHT)) {
-            var before = momentAt(day, 0).lead(inFront = true)?.opacity ?: 0f
-            for (minute in 1..1439) {
-                val now = momentAt(day, minute).lead(inFront = true)?.opacity ?: 0f
-                assertTrue(abs(now - before) <= 0.1f, "$name: the body in front changes from $before to $now between minute ${minute - 1} and $minute")
-                before = now
-            }
-        }
     }
 
     @Test

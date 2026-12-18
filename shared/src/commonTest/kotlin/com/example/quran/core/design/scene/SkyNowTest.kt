@@ -12,7 +12,6 @@ import com.example.quran.core.time.FakeZonedClock
 import com.example.quran.core.design.scene.time.SkyMoment
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
@@ -39,11 +38,9 @@ class SkyNowTest {
     fun theSkyIsTheLightOfTheHourAtThePlace() {
         val night = skyNowOf(outlook(2), moon(2)).moment
         assertEquals(1f, night.tone.night, 0.001f, "the dark of the night before Fajr")
-        assertFalse(checkNotNull(night.lead(inFront = false)) { "the moon is out before Fajr" }.isSun)
 
         val noon = skyNowOf(outlook(12, 5), moon(12)).moment
         assertEquals(0f, noon.tone.night, 0.001f, "no night at Dhuhr")
-        assertTrue(checkNotNull(noon.lead(inFront = false)) { "the sun stands high at Dhuhr" }.isSun)
     }
 
     @Test

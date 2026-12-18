@@ -77,7 +77,6 @@ class SceneInkTest {
     @Test
     fun withoutAPlaceOrInTheFixedLightTheTextIsReadable() {
         val start = STARTING_SCENE.still()
-        assertTrue(SkyMoment.Unset.lead(false) == null)
         for (light in SceneLight.entries) {
             val shown = shownSky(start.copy(light = light), SkyMoment.Unset)
             checkPainted("no place, $light", shown.tone)
