@@ -18,4 +18,4 @@ GitHub comes first. The Play test can run alongside it when the testers are avai
 - **Play.** Recruit the 12 testers for the closed test and prepare the AAB. GitHub does not depend on filling those places.
 - **First update.** Check the notice with the first published version, add the short account of changes (E) and keep the minimum version gate (D) for an actual incompatibility. See [updates](updates.md).
 - **App Store.** After the app has run on the iPhone: the owner chooses individual or organisation and joins the Apple program, then the app record, the key in fnox, a first TestFlight upload. See [App Store](app_Store.md).
-- **Outreach and automation.** Follow the [outreach plan](../Outreach/linker_Outreach.md) once the release is available. Every push already builds the APK into the draft "Latest build" ([Build a release](build_A_Release.md)).
+- **Outreach and automation.** Follow the [outreach plan](../Outreach/linker_Outreach.md) once the release is available. Every push already builds the APK into the public pre-release "Latest build" ([Build a release](build_A_Release.md)).

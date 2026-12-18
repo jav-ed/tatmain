@@ -4,8 +4,9 @@
 # (Project_Manag/Docs/Release/build_A_Release.md). Run it with the key from fnox:
 #   fnox exec -c Code/Secrets/app_signing.toml -- Code/CI_CD/Steps/release_apk.sh
 # or `just release-apk`.
-# `release_apk.sh latest` is what a push runs (push_build.sh, the GitHub runner on javPc): it replaces the one draft
-# "Latest build" with this commit's APK, and adds the numbered draft only when the version is new and its notes exist.
+# `release_apk.sh latest` is what a push runs (push_build.sh, the GitHub runner on javPc): it replaces the public
+# pre-release "Latest build" with this commit's APK (owner, 2026-12-18), and adds the numbered draft only when the
+# version is new and its notes exist.
 set -euo pipefail
 
 mode="${1:-release}"
@@ -84,19 +85,20 @@ cp "$apk_built" "$apk"
 (cd "$out" && sha256sum "$(basename "$apk")" >"$(basename "$apk").sha256")
 
 if [[ "$mode" == latest ]]; then
-    # One draft that every push replaces, so the newest APK is always in the same place. Only the owner sees it.
+    # One public pre-release that every push replaces, so the newest APK is always in the same place on Releases (owner, 2026-12-18).
     latest="$out/tatmain-$version-${commit:0:7}.apk"
     cp "$apk_built" "$latest"
     (cd "$out" && sha256sum "$(basename "$latest")" >"$(basename "$latest").sha256")
-    printf 'The APK of %s, built when it was pushed: %s\n\nA draft for testing; it is replaced by the next push and never published.\n' \
+    printf 'A test build of Tatmain, made when %s was pushed: %s\n\nThe app is still in development. This build is replaced by the next push; numbered versions follow.\n' \
         "$commit" "$(git log -1 --format=%s "$commit")" >"$out/notes-latest.md"
-    if previous="$(gh release view "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --json isDraft --jq .isDraft 2>/dev/null)"; then
-        [[ "$previous" == true ]] || fail "$TATMAIN_LATEST_TAG is a published release; it must stay a draft, so it is left alone."
-        gh release delete "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --yes
+    # Only a pre-release (or the draft of before) is replaced: a full release under this tag would be someone's real version.
+    if previous="$(gh release view "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease' 2>/dev/null)"; then
+        [[ "$previous" == true ]] || fail "$TATMAIN_LATEST_TAG is a full release; only a pre-release is replaced, so it is left alone."
+        gh release delete "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --yes --cleanup-tag
     fi
-    gh release create "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --draft --target "$commit" \
+    gh release create "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --prerelease --latest=false --target "$commit" \
         --title "Tatmain $version, latest build (${commit:0:7})" --notes-file "$out/notes-latest.md" "$latest" "$latest.sha256"
-    echo "Draft $TATMAIN_LATEST_TAG now holds $(basename "$latest")."
+    echo "Pre-release $TATMAIN_LATEST_TAG now holds $(basename "$latest")."
     if $has_release; then echo "$tag has its release already; raise tatmain.version for a new numbered draft."; exit 0; fi
     if ! $has_notes; then echo "$tag is new but $notes is missing at $commit: write it for the numbered draft."; exit 0; fi
 fi
