@@ -56,6 +56,8 @@ internal class ScreenWiring(
     /** The asks about missing downloads the reader said "Not now" to, and the way to say it (smart capture, Project_Manag/Docs/Design/Navigation/downloads_Center.md). */
     val needs: NeedMemory,
     val declineNeed: (ResourceNeed, List<DownloadPack>) -> Unit,
+    /** A newer published version of the app, for its line in About the app, or null ([com.example.quran.feature.settings.about.news.waitingUpdate]). */
+    val update: String?,
     private val backStack: MutableList<NavKey>,
 ) {
     fun open(route: Route) {

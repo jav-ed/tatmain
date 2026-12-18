@@ -15,6 +15,8 @@ import okio.Path
 
 private const val REPOSITORY = "jav-ed/tatmain"
 const val RELEASE_PAGE = "github.com/$REPOSITORY/releases"
+/** The page of one published version, without the scheme, as the app's links are written. */
+fun releasePage(version: String) = "$RELEASE_PAGE/tag/v$version"
 const val ISSUES_PAGE = "github.com/$REPOSITORY/issues"
 const val REPORT_BUG = "$ISSUES_PAGE/new?template=bug.md"
 const val SUGGEST_CHANGE = "$ISSUES_PAGE/new?template=suggestion.md"

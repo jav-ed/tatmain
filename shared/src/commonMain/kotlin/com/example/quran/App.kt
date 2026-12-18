@@ -336,7 +336,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
             if (platform.feedbackVersion != null) {
                 HomeNotice(
                     eligible = onHome && slide == null && !playerShown && !loaderShown && link == null,
-                    latest = { platform.githubVersion?.let { viewModel.availableUpdate(it, platform.today()) } },
+                    latest = { platform.updatePreview ?: platform.githubVersion?.let { viewModel.availableUpdate(it, platform.today()) } },
                     markShown = viewModel.updates::markShown,
                     claim = { viewModel.feedback.claim(platform.today(), onHome = true) },
                     onOpen = { wiring.value.open(com.example.quran.navigation.AppNews) },

@@ -16,6 +16,10 @@ On Android, the first visit to the home screen after three days offers feedback 
 
 On a quiet Home screen the Android release checks the [latest GitHub release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) at most once per day under the download network policy. The app compares the published version with its own and offers each newer version once. Debug builds skip the check. Only the version number is used. The destination is fixed in the app. No file is installed by the check. See `core/release/`.
 
+The notice waits for a quiet Home: no page over it, no loader and no recitation loaded, even a paused one, so it never interrupts listening. After "Not now" the update stays as the first line of **All features → About the app** ("Tatmain 0.9.1 is ready", "View the update on GitHub") until the app is updated (owner, 2026-12-18). Both use the words and the address of `feature/settings/about/news/WaitingUpdate.kt` and `releasePage` in `core/release/GitHubRelease.kt`.
+
+**Seeing it before a release.** Debug and release-check builds never ask GitHub, so start one with a version it treats as published: `adb shell am start -n com.javedab.tatmain/com.example.quran.MainActivity --es start_route home --es update_preview 0.9.1`. The notice comes on Home and the line stands in About the app for as long as that start lasts. A plain start from the launcher shows nothing again. A published build ignores the extra, because another app could send it.
+
 ## Why at all
 
 - **We are early.** Every version fixes and adds a lot, and a reader on an old one meets bugs we already fixed and judges the app by them.

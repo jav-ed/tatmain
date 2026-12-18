@@ -56,6 +56,11 @@ class PlatformServices(
     val feedbackVersion: String? = null,
     /** Set only by the public GitHub build. A local preview never checks for releases. */
     val githubVersion: String? = null,
+    /**
+     * Test builds only: a version the app treats as published, so the update notice and its line in About the app can be seen before a release
+     * (`adb shell am start -n <activity> --es update_preview 0.9.1`). A build that checks GitHub never has one.
+     */
+    val updatePreview: String? = null,
     val downloads: DownloadSupport? = null,
     val zonedClock: ZonedClock = deviceZonedClock(),
     val placeLocator: PlaceLocator? = null,
@@ -69,7 +74,12 @@ class PlatformServices(
     val secondPlayer: com.example.quran.core.audio.SecondPlayer? = null,
     val appIcons: com.example.quran.core.settings.AppIcons? = null,
     val quranTextStore: com.example.quran.core.download.install.DownloadStore? = null,
-)
+) {
+    init {
+        require(updatePreview == null || githubVersion == null) { "update_preview $updatePreview was given to a build that checks GitHub; only test builds take a preview" }
+        updatePreview?.let { com.example.quran.core.release.versionCode(it) }
+    }
+}
 
 /** The day in UTC, which is the default of [PlatformServices.today] for the tests and the tools. A phone gives its own time zone's day instead. */
 fun utcToday(): Long = EpochDay.of(kotlin.time.Clock.System.now().toEpochMilliseconds(), offsetMillis = 0)

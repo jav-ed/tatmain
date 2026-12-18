@@ -29,6 +29,9 @@ import java.util.TimeZone
 
 // `adb shell am start -n <activity> --es start_route reader:2:34` opens that screen, see parseStartRoute. A tap on a notice of the call to prayer opens the prayer times the same way.
 internal const val START_ROUTE_EXTRA = "start_route"
+
+// `--es update_preview 0.9.1` makes a test build treat that version as published, to see the update notice and its line in About the app.
+internal const val UPDATE_PREVIEW_EXTRA = "update_preview"
 internal const val OPEN_NOTICE_ACTION = "com.example.quran.OPEN_NOTICE"
 
 class MainActivity : ComponentActivity() {
@@ -77,6 +80,8 @@ class MainActivity : ComponentActivity() {
             keepScreenOn = ::keepScreenOn,
             today = ::localToday,
             githubVersion = BuildConfig.VERSION_NAME.takeUnless { BuildConfig.TEST_ACCESS },
+            // Another app may start ours with any extra, so a published build never reads this one.
+            updatePreview = intent.getStringExtra(UPDATE_PREVIEW_EXTRA).takeIf { BuildConfig.TEST_ACCESS },
             feedbackVersion = "Tatmain ${BuildConfig.VERSION_NAME} · Android ${Build.VERSION.RELEASE}",
             downloads = downloads,
             placeLocator = placeLocator,

@@ -32,12 +32,14 @@ internal fun MainMenuEntry(
     back: () -> Unit,
     /** The checked duas of this build, or null for a build with none: the section has a line only when it has something to open. */
     duas: DuaCatalog? = null,
+    /** A newer published version of the app, or null: About the app then leads with a line to it. */
+    update: String?,
 ) {
     EarlyReleaseNotice { onOpenRelease ->
         MainMenuScreen(
             reading = readingPlace(state.metadata, position, open),
             onOpenQuran = { open(SurahList) },
-            sections = menuSections(state, personal, prayer, calendar, today, open, duas, onOpenRelease),
+            sections = menuSections(state, personal, prayer, calendar, today, open, duas, onOpenRelease, update),
             onOpenSettings = { open(SettingsPage) },
             onOpenHome = back,
         )

@@ -48,7 +48,7 @@ internal fun ScreenWiring.HomeEntry(onOpenMenu: (Offset) -> Unit) {
                 HomeContent.Calendar -> CalendarContent(close)
                 HomeContent.Duas -> DuaContent(close)
                 HomeContent.AllFeatures -> MainMenuEntry(state, position, personal, prayer, calendar,
-                    platform.today, open = { open(it) }, back = close, duas = duaCatalogOrNull(this))
+                    platform.today, open = { open(it) }, back = close, duas = duaCatalogOrNull(this), update = update)
                 HomeContent.Yours, HomeContent.Nothing -> error("$content has no full Home page")
             }
         },

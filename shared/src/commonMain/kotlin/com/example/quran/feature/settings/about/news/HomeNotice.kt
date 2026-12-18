@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.example.quran.core.release.RELEASE_PAGE
+import com.example.quran.core.release.releasePage
 import com.example.quran.feature.settings.about.credits.source.LinkText
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.controls.TextButton
@@ -48,8 +48,8 @@ fun BoxScope.HomeNotice(
         SheetSurface {
             val update = version
             if (update != null) {
-                NoWidowText("Tatmain $update is ready", QuranTheme.typography.entry)
-                LinkText("$RELEASE_PAGE/tag/v$update", label = "View the update on GitHub")
+                NoWidowText(updateReady(update), QuranTheme.typography.entry)
+                LinkText(releasePage(update), label = UPDATE_LINK)
             } else {
                 NoWidowText("How has Tatmain been for you?", QuranTheme.typography.entry)
                 NoWidowText("We would love to hear what helped and what was difficult.", QuranTheme.typography.body)

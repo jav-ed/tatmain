@@ -9,6 +9,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okio.FileSystem
 import okio.Path.Companion.toPath
@@ -27,6 +28,16 @@ class UpdateStoreTest {
         assertNull(store.available("0.9.0", 13) { "0.10.0" })
         assertEquals("1.0.0", store.available("0.9.0", 14) { "1.0.0" })
         assertNull(store.available("1.0.0", 14) { error("Repeated check after install") })
+    }
+
+    // The line in About the app must outlive "Not now" and leave once the app is updated.
+    @Test
+    fun aShownUpdateStillWaitsUntilItIsInstalled() = runBlocking {
+        assertNull(store.waiting("0.9.0").first())
+        assertEquals("0.10.0", store.available("0.9.0", 12) { "0.10.0" })
+        store.markShown("0.10.0")
+        assertEquals("0.10.0", store.waiting("0.9.0").first())
+        assertNull(store.waiting("0.10.0").first())
     }
 
     @Test

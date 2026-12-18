@@ -17,7 +17,11 @@ import com.example.quran.feature.menu.MenuSection
 import com.example.quran.feature.personal.goals.goalGlance
 import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.prayerGlance
+import androidx.compose.ui.platform.LocalUriHandler
+import com.example.quran.core.release.releasePage
 import com.example.quran.feature.settings.about.news.APP_NEWS_TITLE
+import com.example.quran.feature.settings.about.news.UPDATE_LINK
+import com.example.quran.feature.settings.about.news.updateReady
 import com.example.quran.navigation.AppNews
 import com.example.quran.navigation.CalendarPage
 import com.example.quran.navigation.CollectionsPage
@@ -42,7 +46,9 @@ internal fun menuSections(
     open: (Route) -> Unit,
     duas: DuaCatalog?,
     onOpenRelease: (() -> Unit)?,
+    update: String?,
 ): List<MenuSection> {
+    val uriHandler = LocalUriHandler.current
     // The lines that tell the time follow the minute, the others follow what the reader keeps.
     val now by rememberNowSeconds(calendar.clock)
     val prayerNow = remember(prayer.settings, prayer.calendar, now) { prayerGlance(prayer, now) }
@@ -70,6 +76,8 @@ internal fun menuSections(
         MenuSection(
             "About the app",
             buildList {
+                // The update leads while one waits: the notice on Home asks once, this line stays until the app is updated.
+                if (update != null) add(MenuLine(LucideIcons.Download, updateReady(update), Glance(caption = UPDATE_LINK)) { uriHandler.openUri("https://${releasePage(update)}") })
                 add(MenuLine(LucideIcons.MessageCircle, APP_NEWS_TITLE, Glance(caption = "Report a bug or suggest an improvement")) { open(AppNews) })
                 if (onOpenRelease != null) {
                     add(MenuLine(LucideIcons.ScrollText, "About this release", Glance(caption = "A note from the Tatmain team"), onOpen = onOpenRelease))

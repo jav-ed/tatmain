@@ -115,7 +115,7 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
             entryProvider = entryProvider {
                 entry<MainMenu>(metadata = if (origin != null) menuArrival else emptyMap()) {
                     MenuArrival(origin) {
-                        with(wiring.value) { MainMenuEntry(state, position, personal, prayer, calendar, platform.today, open = { open(it) }, back = { back() }, duas = duaCatalogOrNull(this)) }
+                        with(wiring.value) { MainMenuEntry(state, position, personal, prayer, calendar, platform.today, open = { open(it) }, back = { back() }, duas = duaCatalogOrNull(this), update = update) }
                     }
                 }
                 homeEntries(wiring) { dot ->
