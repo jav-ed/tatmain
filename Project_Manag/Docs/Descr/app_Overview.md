@@ -8,7 +8,7 @@ What the owner wants to be true of it, in short: the Arabic Quran, translations 
 
 ## Status
 
-The Android/shared implementation includes the reader, recitation player, personal tools, prayer times and calendar. Android/desktop compilation is verified; iOS compilation waits for a Mac. The [catalogue](Features/linker_Features.md) records built behavior and the [central open list](Features/Open/linker_Open.md) records remaining implementation and proof. The local asset copy (Quran_Resources, `Project_Manag/Docs/Descr/inventory.md`) and permission register remain distinct from publication readiness.
+The Android/shared implementation includes the reader, recitation player, personal tools, prayer times and calendar. Android/desktop compilation is verified; the iOS app compiles and builds on Linux without a Mac but has not yet run on an iPhone ([iOS setup](../Setup/Ios/linker_Ios.md)). The [catalogue](Features/linker_Features.md) records built behavior and the [central open list](Features/Open/linker_Open.md) records remaining implementation and proof. The local asset copy (Quran_Resources, `Project_Manag/Docs/Descr/inventory.md`) and permission register remain distinct from publication readiness.
 
 ## Not decided yet
 

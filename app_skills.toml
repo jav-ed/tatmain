@@ -18,6 +18,7 @@ build_lock = "/tmp/quran-gradle.lock"
 memory_budget_mib = 15360
 refac_bridge = ".claude/skills"
 tree_counter = ".agents/skills/file-tree-optimization/Code/count_Tree.py"
+swift_bin = "~/.local/share/mise/installs/swift/6.4.4/usr/bin"   # Swift 6.4 for the iOS build (mise, no sudo); SWIFT_BIN wins
 
 [kotlin]
 namespace = "com.example.quran"
@@ -31,6 +32,16 @@ feature = ["core", "resources"]
 entries = ["core", "feature", "entries", "navigation", "shell", "resources"]
 navigation = ["entries", "core", "feature", "shell", "resources"]
 shell = ["core", "feature", "entries", "navigation", "shell", "resources"]
+
+[ios]
+# Read by Code/Build/ios_app.py of the app-skills skill: the iOS app built on Linux with omarchy-apple-dev, no Mac.
+xcodeproj = "iosApp/iosApp.xcodeproj"     # the one source of the app's iOS settings; the xtool package is generated from it
+bundle_id = "com.javedab.tatmain"         # the same id as the Android app (Project_Manag/Docs/Setup/android_Setup.md)
+module = ":shared"                        # the Gradle module that declares binaries.framework
+framework = "Shared"                      # its baseName, imported in Swift as "import Shared"
+compile_task = ":shared:compileKotlinIosArm64"
+toolkit = "Repos/omarchy-apple-dev"       # the omarchy-apple-dev checkout (Project_Manag/Docs/Setup/repos_List.md)
+package_dir = "Scratch/Ios_Xtool"         # the generated xtool package and the built .app, disposable
 
 [preview]
 task = ":desktopApp:offscreen"

@@ -30,7 +30,7 @@ private val settingsStore by lazy {
     createSettingsStore("$documents/reading.preferences_pb")
 }
 
-// One database of the reader's own data for the whole process, for the same reason. Unbuilt like the engine: no Mac here to compile it.
+// One database of the reader's own data for the whole process, for the same reason. Compiles on Linux (2026-12-17) but has never run, like the engine.
 private val personalData by lazy { SqlPersonalData(PersonalDatabase(NativeSqliteDriver(PersonalDatabase.Schema, "personal.db"))) }
 
 // One player for the whole process too, for the same reason. The recitations are in the Audio folder of the app's documents.
@@ -41,7 +41,7 @@ private val player by lazy {
 }
 
 // The second player, for a passage of a dua heard beside the recitation (Project_Manag/Docs/Dua/Redesign/listening_To_A_Dua.md): a queue player of its own over the same folder, and one for the whole process like the first.
-// Unbuilt like the engine: no Mac here to compile it. Gap: nothing stops it when the app goes to the background yet, which MainActivity does on Android (`SecondPlayer.stop()`); that waits for the first Mac, see open_Issues.md.
+// Compiles on Linux (2026-12-17) but has never run, like the engine. Gap: nothing stops it when the app goes to the background yet, which MainActivity does on Android (`SecondPlayer.stop()`); that waits for the first Mac, see open_Issues.md.
 private val secondPlayer by lazy {
     val documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, true).first() as String
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -60,15 +60,15 @@ private val phoneServices by lazy {
 }
 
 // Less motion is asked for by the accessibility setting only; the low power mode does not remove the app's animations (owner, 2026-11-04). Read each time the app composes, not observed:
-// unbuilt like the engine, see Project_Manag/Live_Working/open_Issues.md.
+// it compiles but has never run, like the engine, see Project_Manag/Live_Working/open_Issues.md.
 private fun systemReducesMotion(): Boolean = UIAccessibilityIsReduceMotionEnabled()
 
-// While the reader is open and the reader asked for it, the screen does not dim (feature R13). Unbuilt like the engine: no Mac here to compile it.
+// While the reader is open and the reader asked for it, the screen does not dim (feature R13). Compiles on Linux (2026-12-17) but has never run, like the engine.
 private fun keepScreenOn(on: Boolean) {
     UIApplication.sharedApplication.idleTimerDisabled = on
 }
 
-// The system's share sheet with a plain text (feature P8). Unbuilt like the engine: no Mac here to compile it, see Project_Manag/Live_Working/open_Issues.md.
+// The system's share sheet with a plain text (feature P8). Compiles on Linux (2026-12-17) but has never run, like the engine, see Project_Manag/Live_Working/open_Issues.md.
 // On an iPad the sheet is a popover and needs a view to hang from, or it stops the app.
 @Suppress("DEPRECATION")
 private fun shareText(text: String) {
@@ -78,5 +78,5 @@ private fun shareText(text: String) {
     root.presentViewController(sheet, animated = true, completion = null)
 }
 
-// The day it is now in the phone's own time zone, for the reading goal (feature P6). Unbuilt like the engine: no Mac here to compile it.
+// The day it is now in the phone's own time zone, for the reading goal (feature P6). Compiles on Linux (2026-12-17) but has never run, like the engine.
 private fun localToday(): Long = EpochDay.of(kotlin.time.Clock.System.now().toEpochMilliseconds(), NSTimeZone.localTimeZone.secondsFromGMT * 1000L)

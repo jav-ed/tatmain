@@ -21,8 +21,8 @@ import platform.darwin.NSObject
 
 /**
  * One reading of the phone's approximate place for "Use my place" (feature Z7), made with CoreLocation and no library: the question of the phone about the place while the app
- * is in use, then one reading at the accuracy of a kilometre, which is all the prayer times need and what the phone can give without the exact place. Not built or run yet: there
- * is no Mac here, only the klib compile on Linux (Project_Manag/Docs/Azan/Prayer_Times/place_Sources.md). The delegate is made and driven on the main thread, where CoreLocation delivers.
+ * is in use, then one reading at the accuracy of a kilometre, which is all the prayer times need and what the phone can give without the exact place. Built on Linux
+ * (2026-12-17) but not run yet (Project_Manag/Docs/Azan/Prayer_Times/place_Sources.md). The delegate is made and driven on the main thread, where CoreLocation delivers.
  */
 @OptIn(ExperimentalForeignApi::class)
 class IosPlaceLocator : PlaceLocator {

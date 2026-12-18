@@ -1,6 +1,6 @@
 # Investigation: building and publishing for iOS from Linux
 
-*Can we build the iOS app, put it in the App Store and hand it out like an APK, without owning a Mac? Checked online on 2026-12-17. How the Xcode project and Gradle fit together is in [iOS setup](../../Setup/ios_Setup.md).*
+*Can we build the iOS app, put it in the App Store and hand it out like an APK, without owning a Mac? Checked online on 2026-12-17. How we build today is in [iOS setup](../../Setup/Ios/linker_Ios.md), publishing in [App Store](../../Release/app_Store.md).*
 
 **Verdict: build locally on Linux with omarchy-apple-dev, test on the owner's iPhone, publish to the App Store; no APK-like route for readers.** Apple's own tools (Xcode) run only on macOS, but a community toolchain now does every Mac step on Linux, including linking a Compose Multiplatform app on our exact versions. A cloud Mac stays the fallback if it breaks.
 

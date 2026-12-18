@@ -1,6 +1,6 @@
 # Setup
 
-*Everything needed to bring a machine up to work on the app and to run it: the tools, the Android demo steps, iOS on a Mac, the reference repos kept locally, the Cloudflare and audio-timing tools, and the disposable Scratch folder. The Android demo is proven on `javPc`, iOS is written but not yet built because it needs a Mac.*
+*Everything needed to bring a machine up to work on the app and to run it: the tools, the Android demo steps, the iOS build on Linux, the reference repos kept locally, the Cloudflare and audio-timing tools, and the disposable Scratch folder. The Android demo is proven on `javPc`; the iOS app builds there too, without a Mac, and has not yet run on an iPhone.*
 
 - [The app-skills skill here](App_Skills/linker_App_Skills.md): the override map of the generic `app-skills` skill (phones, emulators, builds, docs checks): the rules that apply here, where things are, which page or script serves which job, the working agreements, the device checks of the app (the call to prayer, adhan openings, a recitation outlives the app, streaming, catalogue preparation) and how recitations get onto a device. Read it before relying on the skill for anything that names the app.
 - [Required tools](required_Tools.md): JDK, Android SDK and the optional extras (Android CLI, Android Studio, `just`, `scrcpy`) with the reason for each and whether we verified it. Read it before installing anything.
@@ -11,7 +11,7 @@
 - [Run the Android demo](android_Setup.md): the four steps from `local.properties` to the app on a phone or emulator, with the exact commands that worked on 2026-10-08.
 - [Run the desktop app](desktop_Setup.md): the Compose Hot Reload loop (edit, save, the window updates), why a second JDK (JetBrains Runtime 25, fetched by Gradle) appears, how to run the app with no window and drive it (tap, type, scroll, pictures) with `offscreen.py` (the default way for agents to check the UI, no desktop focus), the live Hot Reload window for the owner, and why scripted clicks and keys through xdotool were removed.
 - [Run and cache tests](testing.md): separate fast, headless UI and full JVM commands, focused/fresh runs, bounded memory, report locations, and the external fixture inputs that keep cached results correct.
-- [iOS setup](ios_Setup.md): what a Mac needs, how the Xcode project and the Gradle build fit together, and the first-build checklist. Status: never built.
+- [iOS](Ios/linker_Ios.md): the iOS app built on this Linux machine with no Mac (omarchy-apple-dev, `ios_app.py` of the `app-skills` skill): the four commands, what is set up on javPc (Swift through mise, the iOS 27.3 SDK, the Apple sign-in), and how the Xcode project, the `Shared` framework and the generated xtool package fit together. Status: it builds; not yet run on the iPhone.
 - [External reference repos](repos_List.md): the shallow clones in `Repos/` (Compose Multiplatform examples, official KMP docs, JetBrains' app template, Google's Android skills) with clone commands.
 - [Internal repo paths](internal_Repo_Paths.md): first-party repo shortcut names and host-scoped checkout paths.
 - [Scratch cleanup](scratch.md): what `Scratch/` is for and the `just scratch-clean` command, which is never run automatically.

@@ -31,6 +31,6 @@ A scan protects already cached requested sources, so a catalogue larger than the
 
 ## Still owed
 
-Phone latency, rapid-query and source-removal behavior, translator selection, large text and right-to-left presentation still need the [owner's phone check](../../Live_Working/Owner_Checks/on_The_Phone.md). The Foundation adapter and the native regressions need a Mac build, tracked in [Open issues](../../Live_Working/open_Issues.md#deferred). Automated test execution is paused under the owner's standing instruction, so the regression sources are compiled but not run.
+Phone latency, rapid-query and source-removal behavior, translator selection, large text and right-to-left presentation still need the [owner's phone check](../../Live_Working/Owner_Checks/on_The_Phone.md). The Foundation adapter and the native regressions need an iOS run (iPhone or simulator), tracked in [Open issues](../../Live_Working/open_Issues.md#deferred). Automated test execution is paused under the owner's standing instruction, so the regression sources are compiled but not run.
 
 The [component profile](../Research/search_Profiling.md) (cache and index churn, allocation and CPU) and the [cache and allocation fix](../Research/translation_Search_Optimization.md) are research; neither replaces the phone checks.

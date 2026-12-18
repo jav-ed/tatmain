@@ -8,7 +8,7 @@ import platform.Foundation.timeZoneWithName
 
 /**
  * The clock of an iPhone: the moment from Kotlin's clock and the time zones of Foundation. `NSTimeZone.timeZoneWithName` answers null for a name it does not know,
- * so a wrong name stops with the message of every platform. Written without a Mac to build it on (Project_Manag/Docs/Setup), so the first build on one checks it.
+ * so a wrong name stops with the message of every platform. It compiles on Linux (Project_Manag/Docs/Setup/Ios) but has not run yet, so the first run on the iPhone checks it.
  */
 class IosZonedClock : ZonedClock {
     override fun nowUtcSeconds(): Long = kotlin.time.Clock.System.now().epochSeconds

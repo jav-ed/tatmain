@@ -8,6 +8,10 @@ Convention: every clone uses `git clone --depth 1` and lands inside `/Repos/`. T
 
 ## Repos
 
+- **omarchy-apple-dev**: the toolkit that builds, signs, installs and uploads our iOS app from Linux with no Mac (xtool, the Swift SDK made from Xcode.xip, `kmp/build-app.sh` for the Kotlin framework). Used as a tool, not only read: `install-toolchain.sh` builds into `~/.local` and `~/.cache` from this checkout, so keep it in place. Cloned 2026-12-17 at `7ca1530` under MIT. See [iOS setup](Ios/linker_Ios.md).
+  - URL: https://github.com/joshuaswarren/omarchy-apple-dev
+  - Clone: `git clone --depth 1 https://github.com/joshuaswarren/omarchy-apple-dev.git Repos/omarchy-apple-dev`
+
 - **RikkaUi**: source reference for theme presets, tab selection, button variants and slider interaction. Reviewed 2026-12-14 at `43ac1bcb2534a3f292a652cdaf3754b476350bc0` under Apache-2.0. See [Control libraries](../Investigation/Ui_Assets/control_Libraries.md).
   - URL: https://github.com/rainxchzed/RikkaUi
   - Clone: `git clone --depth 1 --single-branch https://github.com/rainxchzed/RikkaUi.git Repos/RikkaUi`

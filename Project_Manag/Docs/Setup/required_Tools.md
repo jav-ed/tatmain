@@ -41,7 +41,7 @@ The higher-precision control used a separate locked `Reference/infer.py` environ
 
 ## For iOS (macOS only)
 
-Kotlin/Native cannot build the iOS targets on Linux or Windows. A Mac with Xcode is required, see [iOS setup](ios_Setup.md).
+Gradle alone cannot link the iOS app on Linux; the iOS build runs through omarchy-apple-dev instead, see [iOS](Ios/linker_Ios.md).
 
 ## Desktop
 
