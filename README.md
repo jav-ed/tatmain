@@ -10,7 +10,7 @@
   <a href="https://tatmain.javedab.com/en/">Website</a> · <a href="https://tatmain.javedab.com/en/features/">All features</a> · <a href="https://tatmain.javedab.com/en/reciters/">Reciters</a> · <a href="https://github.com/jav-ed/tatmain/issues">Share an idea</a>
 </p>
 
-The name comes from [Ar-Ra'd 13:28](https://quran.com/13/28): in the remembrance of Allah, hearts find rest.
+The name comes from [Ar-Ra'd 13:28](https://quran.com/13/28).
 
 ## A moment to remember Allah
 
