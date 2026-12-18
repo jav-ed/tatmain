@@ -94,7 +94,12 @@ if [[ "$mode" == latest ]]; then
     # Only a pre-release (or the draft of before) is replaced: a full release under this tag would be someone's real version.
     if previous="$(gh release view "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease' 2>/dev/null)"; then
         [[ "$previous" == true ]] || fail "$TATMAIN_LATEST_TAG is a full release; only a pre-release is replaced, so it is left alone."
-        gh release delete "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --yes --cleanup-tag
+        gh release delete "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --yes
+    fi
+    # A published pre-release leaves its tag on the old commit (a draft has none), and a kept tag would pin the new
+    # release there, so it goes too. `--cleanup-tag` fails on a draft with no tag, hence this check.
+    if gh api "repos/$TATMAIN_GITHUB_REPO/git/ref/tags/$TATMAIN_LATEST_TAG" >/dev/null 2>&1; then
+        gh api -X DELETE "repos/$TATMAIN_GITHUB_REPO/git/refs/tags/$TATMAIN_LATEST_TAG"
     fi
     gh release create "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --prerelease --latest=false --target "$commit" \
         --title "Tatmain $version, latest build (${commit:0:7})" --notes-file "$out/notes-latest.md" "$latest" "$latest.sha256"
