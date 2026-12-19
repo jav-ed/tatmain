@@ -43,4 +43,4 @@ If Android reports a signing mismatch, stop and check the installed build. See [
 
 ## The application id
 
-[`gradle.properties`](../../../gradle.properties) sets `tatmain.applicationId` to `com.javedab.tatmain`. The Kotlin namespace remains `com.example.quran`, so the launch command uses the full activity name. The Android build checks the ID against `android.package` in `app_skills.toml`. Keep the iOS bundle ID in `iosApp/Configuration/Config.xcconfig` in sync when changing it.
+[`gradle.properties`](../../../gradle.properties) sets `tatmain.applicationId` to `com.javedab.tatmain`. The Kotlin namespace remains `com.example.quran`, so the launch command uses the full activity name. The Android build checks the ID against `android.package` in [app_skills.toml](App_Skills/app_skills.toml). Keep the iOS bundle ID in `iosApp/Configuration/Config.xcconfig` in sync when changing it.

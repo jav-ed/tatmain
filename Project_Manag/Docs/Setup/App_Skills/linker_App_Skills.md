@@ -1,6 +1,12 @@
 # The app-skills skill in this repository
 
-*The `app-skills` skill (`.agents/skills/app-skills/`) holds the generic working memory for driving phones and emulators, building and checking docs on this machine. This folder is where this repository changes and extends it: the skill names this page as its override map. What is written here overrides the skill where it speaks; where it is silent, the skill applies. The app's own facts for the skill's scripts are in [app_skills.toml](../../../../app_skills.toml) at the repository root; the keys and the agreements between the scripts and this repository are in the skill's page "Repository: what must hold".*
+*The `app-skills` skill (`.agents/skills/app-skills/`) holds the generic working memory for driving phones and emulators, building and checking docs on this machine. This folder is where this repository changes and extends it: the skill names this page as its override map. What is written here overrides the skill where it speaks; where it is silent, the skill applies. The app's own facts for the skill's scripts are in [app_skills.toml](app_skills.toml) beside this page. The keys and the agreements between the scripts and this repository are in the skill's page "Repository: what must hold".*
+
+## Installing the tools
+
+Run `skillmirror install` from the repository root with the team vault configured. Then run `skillmirror check`. The [skill list](../skillmirror.toml) names the additional skills. The vault supplies the mandatory ones. Keep every installed copy under `.agents/skills/` ignored, including new skills. Adopt a new skill into the vault before adding it to the list.
+
+The Android build and release checks read [app_skills.toml](app_skills.toml) directly. Building the app does not require the vault. Paths in the file are relative to the repository root unless marked otherwise.
 
 ## The rules that apply here
 
@@ -24,7 +30,7 @@ The first four are also in [AGENTS.md](../../../../AGENTS.md); they are repeated
 - Feature definitions and built behavior: [Feature catalogue](../../Descr/Features/linker_Features.md). The one implementation backlog, grouped by purpose: [Open features](../../Descr/Features/Open/linker_Open.md). Keep pending features there, not in Scratch or a second Live Working list.
 - GitHub: `jav-ed/quran_App`, private, no license.
 - **Builds at full speed (owner, 2026-12-02: "use all the memory that you need").** The skill's `Build/bounded_gradle.py` builds with one worker, no daemon and 1.5 GB, about 5 minutes for `assembleDebug`. When nothing asks for the small build, run `./gradlew <task> --parallel -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC" -q` instead: 1 minute 42 on 2026-12-02. Only the emulator still waits for room (`available` in `free -m`).
-- **Two `Code/` folders, do not mix them up.** The repository's own `Code/` holds the project's pipelines (`Assets/` for the reciter catalogue and the timing study, `Icons/`, `Prayer_Check/`, `Brand/`, `Downloads/`) and the app's own device checks (`Code/Development/Device_Checks/`, which import the skill's tools). The skill's `Code/` (`.agents/skills/app-skills/Code/`, written there as `Code/Device/`, `Code/Build/`, `Code/Docs/`, `Code/Git/`, `Code/Preview/` and `Code/Tree/`) holds the generic agent tools: driving a device, reading what the phone says, building with a bounded Gradle, checking docs, looking at the app without a window, looking at and moving the folders of the Kotlin code. `Code/machine.py` reads host settings from the environment and [app_skills.toml](../../../../app_skills.toml). The shared helpers come from the vault’s `Mobile_Skills` group.
+- **Two `Code/` folders, do not mix them up.** The repository's own `Code/` holds the project's pipelines (`Assets/` for the reciter catalogue and the timing study, `Icons/`, `Prayer_Check/`, `Brand/`, `Downloads/`) and the app's own device checks (`Code/Development/Device_Checks/`, which import the skill's tools). The skill's `Code/` (`.agents/skills/app-skills/Code/`, written there as `Code/Device/`, `Code/Build/`, `Code/Docs/`, `Code/Git/`, `Code/Preview/` and `Code/Tree/`) holds the generic agent tools: driving a device, reading what the phone says, building with a bounded Gradle, checking docs, looking at the app without a window, looking at and moving the folders of the Kotlin code. `Code/machine.py` reads host settings from the environment and [app_skills.toml](app_skills.toml). The shared helpers come from the vault’s `Mobile_Skills` group.
 
 ## Which page or script for which job
 

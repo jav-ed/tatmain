@@ -64,7 +64,7 @@ shrunk_apk = "androidApp/build/outputs/apk/releaseCheck/androidApp-releaseCheck.
 
 [hosting]
 trust_property = "quran.preview.fontTrustStore"
-# The folder (relative to this file) whose publication.py has verified_root(folder): offscreen.py --font-host refuses a publication folder that is not exactly what was reviewed.
+# The folder (relative to the repository root) whose publication.py has verified_root(folder): offscreen.py --font-host refuses a publication folder that is not exactly what was reviewed.
 publication_code = "../02_Quran_Resources/Code/Publication"
 
 [watch]

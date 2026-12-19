@@ -34,10 +34,11 @@ Project_Manag/Docs/**/*.webp
 Project_Manag/Docs/**/*.jpg
 Project_Manag/Docs/**/*.jpeg
 
-# Per-machine agent state. .agents/, .claude/skills (a symlink to ../.agents/skills), AGENTS.md
-# and skills-lock.json stay tracked.
-**/.claude/settings.local.json
-.claude/worktrees/
+# Keep the doc-start baseline and ignore the entire directory, including project-specific skills.
+.agents/skills/*
+.agents/skills/
+.claude/
+/skills-lock.json
 AGENTS.local.md
 
 # Per-machine working folders of the agent tools: impeccable (surface briefs, mock-ups, notes, local config) and playwright-cli (console logs, snapshots).
@@ -56,8 +57,7 @@ AGENTS.local.md
 fnox.local.toml
 # The repository is public (owner, 2026-12-11): encrypted logins stay on this machine, outside git.
 /Code/Secrets/
-# The ci-cd skill copy carries the CI platform's encrypted secrets; the platform keeps its own copy.
-.agents/skills/ci-cd/Platform/Secrets/fnox.toml
+
 
 
 # -----------------------------------------------------------------------------
@@ -175,5 +175,3 @@ __pycache__/
 # A pasted "*.jar" rule would hide the Gradle wrapper and the build could not start on a fresh clone.
 !gradle-wrapper.jar
 !gradle-wrapper.properties
-.agents/skills/*
-.claude/

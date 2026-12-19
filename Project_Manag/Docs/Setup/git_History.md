@@ -33,3 +33,9 @@ The owner took the repository public on 2026-12-11, in this one repository and w
 | Bundle of every ref before the second restart (72 commits of `main`) | `/home/jav/Backups/Quran_Code_2026-12-11_before_public.bundle` |
 
 Clone it into Scratch the same way as the older bundle to read that history. The public repository and its address: [Release channels](../Release/channels.md).
+
+## Skillmirror cleanup (2026-12-19)
+
+The cleanup removes the obsolete root `skills-lock.json` from the commit history. Earlier builds still read the config at the root. The [current config](App_Skills/app_skills.toml) moved with its consumers in a separate commit.
+
+On javPc, `~/Backups/Tatmain_cleanup_2026-12-19_85b7/` holds `tatmain-before.bundle`, `vault-before.bundle`, the old-to-new `commit-map` and `SHA256SUMS`. To inspect the previous branch without changing a checkout, clone the corresponding bundle into a new directory with `git clone -b main`.

@@ -68,7 +68,7 @@ def main():
     parser.add_argument("--aapt2", type=Path, required=True)
     args = parser.parse_args()
     properties = dict(line.split("=", 1) for line in (args.source / "gradle.properties").read_text().splitlines() if line.startswith("tatmain."))
-    android = tomllib.loads((args.source / "app_skills.toml").read_text())["android"]
+    android = tomllib.loads((args.source / "Project_Manag/Docs/Setup/App_Skills/app_skills.toml").read_text())["android"]
     version = properties["tatmain.version"]
     major, minor, patch = map(int, version.split("."))
     expected = {

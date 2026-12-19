@@ -23,7 +23,7 @@ def prepare(root):
             raise ValueError(f"Expected exactly one unmodified {old!r} in {path}")
         changes[path] = original.replace(old, new)
 
-    for name, prefix in [('app_skills.toml', 'package = "'), ('gradle.properties', 'tatmain.applicationId=')]:
+    for name, prefix in [('Project_Manag/Docs/Setup/App_Skills/app_skills.toml', 'package = "'), ('gradle.properties', 'tatmain.applicationId=')]:
         package = prefix + "com.javedab.tatmain"
         change(name, package, package + ".scrollbench")
     change("androidApp/src/main/res/values/strings.xml", 'name="app_name">Tatmain<', 'name="app_name">Scroll check<')

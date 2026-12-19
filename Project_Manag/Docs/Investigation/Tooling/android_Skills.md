@@ -30,11 +30,7 @@ Cloned on 2026-10-08 to `Repos/android-skills` at "Bump plugin version to v1.0.1
 
 ## How to install one later
 
-The owner's command works: `npx skills add https://github.com/android/skills --skill <name> -y --copy`. It copies the skill into `.agents/skills/` and writes a `skills-lock.json` entry.
-
-**Watch out:** without `-a` the installer also wrote identical copies into `skills/`, `.crush/` and `.windsurf/` at the repo root, for agents this project does not use. They were removed on 2026-10-08 after a `diff` showed they were exact duplicates. After every install run `git status` and delete such folders. Passing `-a` to name the agent is untested here.
-
-The CLI has its own installer for the same repo: `android skills add <id>`, `android skills list`, `android skills find <keyword>`. Not tried, because `npx skills` already records the lock entry we keep.
+Follow the [Skillmirror setup](../../Setup/App_Skills/linker_App_Skills.md#installing-the-tools). Review upstream changes before adopting them into the vault. Running `npx skills add` here can create extra copies for other agents and a redundant lockfile.
 
 ## Safety notes
 

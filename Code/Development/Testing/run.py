@@ -29,7 +29,7 @@ BUILD_LOCK_POLL_SECONDS = 0.5
 MAX_LOCK_WAIT_SECONDS = 1800
 # The lock of compile.py, offscreen.py and the emulator tools (bounded_gradle.py of the app-skills skill). A compile or an offscreen run rewrites shared/build while a test JVM
 # reads its classes, and the tests then die with NoClassDefFoundError (seen 2026-11-02 with three sessions at work), so a test run holds this lock as well.
-BUILD_LOCK = tomllib.loads((ROOT / "app_skills.toml").read_text())["tools"]["build_lock"]
+BUILD_LOCK = tomllib.loads((ROOT / "Project_Manag/Docs/Setup/App_Skills/app_skills.toml").read_text())["tools"]["build_lock"]
 # The thread dump of a run that hit its limit (see dump_test_workers): the most one dump may take, and the gap between the two.
 THREAD_DUMP_SECONDS = 30
 THREAD_DUMP_GAP_SECONDS = 3

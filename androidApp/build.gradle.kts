@@ -34,7 +34,7 @@ val appVersionCode: Int = run {
 // a copy that differs stops the build here, naming both files, so the two can never drift apart unseen.
 val appId: String = providers.gradleProperty("tatmain.applicationId").get()
 val mirroredAppId: String? = Regex("""(?m)^package\s*=\s*"([^"]+)"""")
-    .find(providers.fileContents(rootProject.layout.projectDirectory.file("app_skills.toml")).asText.get())?.groupValues?.get(1)
+    .find(providers.fileContents(rootProject.layout.projectDirectory.file("Project_Manag/Docs/Setup/App_Skills/app_skills.toml")).asText.get())?.groupValues?.get(1)
 check(mirroredAppId == appId) { "app_skills.toml says android.package = $mirroredAppId but gradle.properties says tatmain.applicationId = $appId: make them the same (gradle.properties is the source)" }
 
 // The release key: a decoded keystore file and its password and alias, set only by release_apk.sh.
