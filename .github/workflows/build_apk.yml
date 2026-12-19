@@ -1,4 +1,5 @@
-# Every push to main builds the signed APK on the owner's PC and puts it into the draft release "Latest build".
+# A successful build on main replaces the signed APK and checksum in the public latest-build pre-release.
+# The script can also create a numbered draft. Publishing that draft is a separate step.
 # The build needs Quran_Resources and the signing key, which only javPc holds, so the job runs there on our own runner
 # (Project_Manag/Docs/Release/build_A_Release.md). It never runs for pull requests: a stranger's code must not reach that PC.
 name: Build the APK

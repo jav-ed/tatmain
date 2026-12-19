@@ -1,6 +1,6 @@
 # Setup: Required Tools
 
-What a machine needs to build and run the Quran app, checked on `javPc` (Manjaro Linux) on 2026-10-08. The machine-specific paths live in the javPc environment page of the `app-skills` skill. This page says what is needed and why, so a contributor can install the same things on any machine.
+For an Android debug build, start with [Android setup](android_Setup.md). It covers the separate build resources, SDK location, downloads and installation.
 
 ## For Android and desktop (Linux, macOS or Windows)
 
@@ -11,14 +11,16 @@ What a machine needs to build and run the Quran app, checked on `javPc` (Manjaro
 | Android SDK | platform `android-37.0` (our `compileSdk`), platform-tools, licenses accepted | Compiles the Android app and installs it | verified |
 | `local.properties` | `sdk.dir=<path to the SDK>` | Tells Gradle where the SDK is. The file is per machine and gitignored. | verified |
 | Gradle | none to install | The wrapper (`./gradlew`) downloads Gradle 9.7.1 itself | verified |
-| Git, `gh` | any recent | Clone, and the private GitHub repo `jav-ed/quran_App` | installed |
-| Node (`npx`) | any recent | Installs agent skills with `npx skills add` | installed |
+| Git | any recent | Clone [jav-ed/tatmain](https://github.com/jav-ed/tatmain). | installed |
+| `Quran_Resources` | prepared files and catalogues | Gradle reads these from a separate directory. See [Android setup](android_Setup.md). | required |
 
 ## Optional
 
 | Tool | Why |
 | --- | --- |
-| Android CLI (`android`) | Lets an agent or a developer install, launch and screenshot the app from the terminal. Install on Linux: `curl -fsSL https://dl.google.com/android/cli/latest/linux_x86_64/install.sh \| bash` (Google's script, read it first; Mac builds have their own line in the `android-cli` skill). Findings and the SDK path pitfall: [Android CLI](../Investigation/Tooling/android_Cli.md). |
+| GitHub CLI (`gh`) | Used by the [release scripts](../Release/build_A_Release.md). |
+| Node (`npx`) | Used for installing agent skills. |
+| Android CLI (`android`) | Optional device control and screen inspection. See [Android CLI](../Investigation/Tooling/android_Cli.md). |
 | Android Studio Otter 2025.2.1 or newer, or IntelliJ IDEA 2025.2.2 or newer | The Kotlin Multiplatform plugin (iOS launching, previews in common code, Compose Hot Reload). The command-line build does not need it. |
 | `just` | Runs `just scratch-clean`, see [Scratch cleanup](scratch.md). Do not run that casually. |
 | `scrcpy` | Mirrors a phone screen to the computer |
@@ -39,7 +41,7 @@ The LFM3 research command used the checksum-pinned official llama.cpp `b11960` L
 
 The higher-precision control used a separate locked `Reference/infer.py` environment: Python 3.12.14, torch 2.15.0+cpu, transformers 5.20.2, accelerate 1.15.0, librosa 1.0.0, soundfile 0.14.0 and safetensors 0.8.0. The isolated environment was removed with the local models; shared Python/package caches were preserved. Its specification/lock, executed source and outputs remain available for audit. Returning to Cloudflare does not require reacquiring these dependencies.
 
-## For iOS (macOS only)
+## For iOS
 
 Gradle alone cannot link the iOS app on Linux; the iOS build runs through omarchy-apple-dev instead, see [iOS](Ios/linker_Ios.md).
 

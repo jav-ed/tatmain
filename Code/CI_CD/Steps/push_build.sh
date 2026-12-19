@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# What the GitHub runner on javPc runs for every push to main (.github/workflows/build_apk.yml): the signed APK of the
-# pushed commit into the draft "Latest build" (Project_Manag/Docs/Release/build_A_Release.md). The key file lives
-# outside git, so fnox reads it from the owner's checkout; it reaches only the release script's process.
+# The GitHub runner on javPc replaces the public latest-build pre-release on each successful main build.
+# Numbered releases stay in draft until published. See Project_Manag/Docs/Release/build_A_Release.md.
+# fnox reads the signing key outside git and passes it only to the release script.
 set -euo pipefail
 repo_root="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 # shellcheck source=../Config/env.env

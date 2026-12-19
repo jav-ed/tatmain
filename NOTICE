@@ -7,6 +7,15 @@ Parts of this project started from JetBrains' KMP-App-Template
 version 2.0 (LICENSES/Apache-2.0.txt): the iosApp/ project and the first module
 layout (androidApp/, desktopApp/, shared/). They have been changed since.
 
-The Quran text, its translations, the fonts, the recitations and the other content the app
-shows are not part of this repository and not under its licence. Each keeps its own source
-and terms, named in the app's credits and in the Quran_Resources repository.
+Tatmain keeps the original files for the Arabic (Quran), translations, fonts,
+recitations and photographs outside this repository. Some of these works
+appear in the README screenshots. Each retains its own terms. The code
+licence does not extend to these works.
+
+The Madani edition of the Quran shown in the reader comes from the Tanzil
+Project (https://tanzil.net/). Its notice is at https://tanzil.net/docs/Text_License.
+The English translation shown is by Saheeh International. The portrait of
+Ahmad Al Nufais comes from the Bayaan app, linked in the README.
+
+For individual sources and terms, open Settings > Sources and credits in
+Tatmain. The project also records them in the Quran_Resources repository.

@@ -4,6 +4,8 @@ This file states the intent and points to the files that own each decision. It d
 
 ## Intent
 
+Ar-Rahman is beautiful. As Muslims, we have a natural love of beauty. We want that love to show in everything we make, including the [public README](README.md). Someone opening the repository on a phone deserves the same care as someone opening Tatmain for the first time.
+
 Tatmain should be beautiful at first sight and a pleasure to use every day. Give the same care to a single button, a full page and the moments when something is loading, empty, offline or has gone wrong. Explore genuinely different options with the `think-in-options` skill and choose the strongest one.
 
 Judge the result in this order (owner, 2026-12-14).
@@ -38,6 +40,7 @@ Before adding a number, check whether a shared size, shape or text style already
 
 ## Where things live
 
+- [Public README design](Project_Manag/Docs/Design/public_Readme.md) covers the welcome, the two main links, the artwork and the review in both themes. Apply this design standard to the whole page, down to the last line of the credits.
 - [Colors](shared/src/commonMain/kotlin/com/example/quran/core/design/theme/ThemePalette.kt): the palettes, with [`QuranColors.kt`](shared/src/commonMain/kotlin/com/example/quran/core/design/theme/QuranColors.kt) and [`AppTheme.kt`](shared/src/commonMain/kotlin/com/example/quran/core/design/theme/AppTheme.kt). A screen never picks its own color.
 - [Typography](shared/src/commonMain/kotlin/com/example/quran/core/design/typography/QuranTypography.kt) and the files beside it. Arabic leads; the faces for Latin text and why: [The two voices](Project_Manag/Docs/Architecture/design_System.md#the-two-voices-for-latin-text).
 - [Spacing](shared/src/commonMain/kotlin/com/example/quran/core/design/layout/Spacing.kt) owns the spacing scale, page widths, control heights and touch targets. [ControlStyle](shared/src/commonMain/kotlin/com/example/quran/core/design/layout/ControlStyle.kt) owns shared shapes and emphasis strokes. Give a repeated value one name when it serves the same purpose. If layout, interaction or accessibility behavior repeats, share a component. Keep the values in code so the catalogue and screens read the same source.

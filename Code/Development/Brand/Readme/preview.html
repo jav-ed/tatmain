@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tatmain · README preview</title>
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: light;
+      --paper: #fff; --edge: #d1d9e0; --ink: #1f2328; --link: #0969da; --ground: #f6f8fa;
+    }
+    :root.dark {
+      color-scheme: dark;
+      --paper: #0d1117; --edge: #3d444d; --ink: #f0f6fc; --link: #4493f8; --ground: #010409;
+    }
+    body { margin: 0; color: var(--ink); background: var(--ground); font: 16px/1.5 system-ui, sans-serif }
+    nav, article { max-width: 904px; margin: auto }
+    nav { padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px }
+    nav span { margin-right: auto }
+    article, button { background: var(--paper); border: 1px solid var(--edge); border-radius: 8px }
+    button { font: inherit; color: inherit; padding: 7px 10px }
+    button[aria-pressed=true] { color: var(--paper); background: var(--ink) }
+    article { padding: 32px; overflow-wrap: break-word; margin-bottom: 32px }
+    article.phone { max-width: 390px }
+    article > :first-child { margin-top: 0 }
+    article > :last-child { margin-bottom: 0 }
+    h1, h2 { margin: 24px 0 16px; line-height: 1.25; padding-bottom: .3em; border-bottom: 1px solid var(--edge) }
+    p, details { margin: 0 0 16px }
+    a { color: var(--link); text-underline-offset: 2px }
+    code { background: #818b9826; padding: .2em .4em; border-radius: 6px }
+    img { max-width: 100%; height: auto; vertical-align: middle }
+    summary, button { cursor: pointer }
+    a[data-zoom] { cursor: zoom-in }
+    dialog { background: transparent; padding: 0; border: 0 }
+    dialog::backdrop { background: #030908ee }
+    dialog img { max-height: 93vh; max-width: 90vw; cursor: zoom-out }
+    @media (max-width: 680px) {
+      nav span, #phone { display: none }
+      article { border-radius: 0; padding: 24px 18px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Local preview">
+    <span>Tatmain · README preview</span>
+    <button id="theme" aria-pressed="false">Dark mode</button>
+    <button id="phone" aria-pressed="false">Phone width</button>
+    <button id="expand">Expand all</button>
+  </nav>
+  <article><!-- README --></article>
+  <dialog aria-label="Full screenshot"><img alt=""></dialog>
+  <script>
+    const theme = document.querySelector('#theme')
+    const phone = document.querySelector('#phone')
+    const expand = document.querySelector('#expand')
+    const dialog = document.querySelector('dialog')
+    const details = [...document.querySelectorAll('article details')]
+
+    const sources = [...document.querySelectorAll('article picture source')].map(source => ({
+      source, media: source.media
+    }))
+
+    function showTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark)
+      theme.setAttribute('aria-pressed', dark)
+      // Override the theme only. The browser still evaluates the reader's motion preference.
+      for (const {source, media} of sources) {
+        source.media = media.replaceAll('(prefers-color-scheme: dark)', dark ? '(min-width: 0px)' : '(max-width: 0px)')
+      }
+    }
+
+    showTheme(matchMedia('(prefers-color-scheme: dark)').matches)
+    theme.onclick = () => showTheme(!document.documentElement.classList.contains('dark'))
+    phone.onclick = () => phone.setAttribute('aria-pressed', document.querySelector('article').classList.toggle('phone'))
+
+    const allOpen = () => details.every(item => item.open)
+    expand.onclick = () => {
+      const open = !allOpen()
+      for (const item of details) item.open = open
+    }
+    for (const item of details) {
+      item.ontoggle = () => { expand.textContent = allOpen() ? 'Collapse all' : 'Expand all' }
+    }
+
+    for (const link of document.querySelectorAll('a[data-zoom]')) {
+      link.onclick = event => {
+        event.preventDefault()
+        const photo = dialog.querySelector('img')
+        photo.src = link.href
+        photo.alt = link.querySelector('img').alt
+        dialog.showModal()
+      }
+    }
+    dialog.onclick = () => dialog.close()
+  </script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 # Build a release
 
-How an APK for readers is made (owner, 2026-12-11: a script first; since 2026-12-18 every push runs the same script). One command builds the signed APK of what is pushed and puts it into a **draft** release on GitHub; publishing it is a separate step on the owner's word.
+A successful build on `main` replaces the signed Android test APK and checksum in the public [Latest build pre-release](https://github.com/jav-ed/tatmain/releases/tag/latest-build). A numbered release starts as a **draft**. Only publish it with the owner's approval.
 
 ## The version
 
 One place: `tatmain.version` in `gradle.properties`, as `major.minor.patch` (0.9.0 now; 0.x while the app is young). The build derives the version code from it (`major * 10000 + minor * 100 + patch`), so a higher version always has a higher code, which Android and the update check compare. Raise it in the commit that prepares a release; the script refuses a version that already has a release on GitHub.
 
-## The command
+## Prepare a numbered draft
 
 ```bash
 just release-apk
@@ -24,7 +24,7 @@ A release build without the key in its environment stops at `preReleaseBuild` an
 
 ## Publishing a draft
 
-Nobody sees a draft. Before the first one is published, three gates (open issues, [going public](../../Live_Working/open_Issues.md)):
+Numbered drafts are private. Before publishing the first one, check the three [release requirements](../../Live_Working/open_Issues.md).
 
 - each text, translation and font the APK carries has a yes for public bundling in the Quran_Resources register;
 - our asset service has its public path (Quran_Resources, `Project_Manag/Docs/Decisions/object_Access.md`, "Before the public launch"), and `TATMAIN_ASSET_ORIGIN` names it;
