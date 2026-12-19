@@ -188,7 +188,7 @@ private fun Page.contours(green: Int) {
 // Strips and empty states leave the centre clear for the full text.
 internal fun Page.paperAccent() {
     when (look.paper) {
-        PaperStyle.Olive -> olive(min(w*.24f, 70f), h*.24f, corner = true)
+        PaperStyle.Olive -> olive(min(w*.24f, 70f), min(h*.21f, 14f), corner = true)
         PaperStyle.Bookplate -> binding(h/2, h, false)
         PaperStyle.Meridian -> {
             val length = min(w*.35f, 96f)

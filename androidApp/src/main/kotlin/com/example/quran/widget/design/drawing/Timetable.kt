@@ -27,7 +27,11 @@ internal fun Page.timetable(times: List<WidgetTime>, top: Float, height: Float, 
             if (full) {
                 val wash = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = gold; alpha = 32 }
                 canvas.drawRoundRect(25f,y-step*.47f,w-25,y+step*.47f,9f,9f,wash)
-            } else dot(split,y,3.3f,gold)
+            } else {
+                val wash = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = gold; alpha = 24 }
+                canvas.drawRoundRect(split+4,y-step*.47f,end+6,y+step*.47f,6f,6f,wash)
+                dot(split,y,3.3f,gold)
+            }
         }
         val size = min(if(full) 16.5f else 13.4f,step*.68f)
         word(item.name,inset,y,size,if(arabic) clockWidth else end-inset-clockWidth-4,c,bold=item.next)

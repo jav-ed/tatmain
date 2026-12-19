@@ -78,7 +78,7 @@ internal class Transport(private val page: Page, private val card: PlayerCard) {
     }
 
     fun ring(x: Float, y: Float, r: Float, marks: Boolean = false) = with(page) {
-        if (!look.progress || !card.following) return@with
+        if (!look.progress || !card.following || card.action == null) return@with
         val count = card.surah.ayahCount
         if (marks && count <= 140) {
             canvas.save()

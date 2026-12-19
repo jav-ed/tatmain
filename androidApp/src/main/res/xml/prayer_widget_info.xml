@@ -3,6 +3,7 @@
      updatePeriodMillis is 0: the widget sets its own redraw at the next prayer and at midnight, see widget/redraw/WidgetRedraw.kt. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/prayer_widget_description"
+    android:previewImage="@drawable/widget_preview_prayer"
     android:initialLayout="@layout/glance_default_loading_layout"
     android:minWidth="110dp"
     android:minHeight="40dp"

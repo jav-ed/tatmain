@@ -1,6 +1,11 @@
 package com.example.quran.widget
 
 import android.app.Application
+import com.example.quran.core.data.QuranRepository
+import com.example.quran.widget.design.drawing.WidgetDrawing
+import com.example.quran.widget.design.pickerFace
+import com.example.quran.widget.design.sampleData
+import kotlinx.coroutines.runBlocking
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Handler
@@ -40,10 +45,24 @@ class WidgetBoardPictures {
         val themes = listProperty("widgetBoard.themes")
         val scales = listProperty("widgetBoard.scales")
         val parts = listProperty("widgetBoard.parts")
-        for (theme in themes) for (scale in scales) for (part in parts) {
+        if ("picker" in parts) drawPicker(folder)
+        for (theme in themes) for (scale in scales) for (part in parts - "picker") {
             val file = File(folder, "board_${theme}_${scale}_$part.png")
             drawOne(theme, scale.toFloat(), part, file)
             println("widget board: $file")
+        }
+    }
+
+    // The packaged previews use the same sample day in every build.
+    private fun drawPicker(folder: File) = runBlocking {
+        val drawing = WidgetDrawing(RuntimeEnvironment.getApplication())
+        val sample = sampleData(QuranRepository().loadMetadata(), now = 1797678000L)
+        for (kind in WidgetKind.entries) {
+            val face = drawing.pickerFace(kind, sample)
+            val file = File(folder, "widget_preview_${kind.name.lowercase()}.webp")
+            file.outputStream().use {
+                check(face.bitmap.compress(Bitmap.CompressFormat.WEBP_LOSSY, 92, it)) { "Could not write $file" }
+            }
         }
     }
 

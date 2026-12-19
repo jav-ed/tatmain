@@ -101,7 +101,7 @@ internal fun WidgetEditor(
                     })
                     BackgroundStrip(picture ?: look.picture,selection,sky)
                 }
-                2 -> DetailPanel(kind,look,change)
+                2 -> DetailPanel(kind,look,data.exactRedraw,change)
             }
         }
         if(expanded) {
@@ -138,11 +138,15 @@ private fun LayoutPanel(data: WidgetData, kind: WidgetKind, look: Appearance, ch
 }
 
 @Composable
-private fun DetailPanel(kind: WidgetKind, look: Appearance, change: (Appearance) -> Unit) {
+private fun DetailPanel(kind: WidgetKind, look: Appearance, exactRedraw: Boolean, change: (Appearance) -> Unit) {
     Column {
         when (kind) {
             WidgetKind.Next,WidgetKind.Prayer -> {
                 SwitchRow("Time left",look.countdown,{change(look.copy(countdown=it))})
+                if (look.countdown && !exactRedraw) {
+                    QuranText("To show time left, allow Alarms & reminders for Tatmain in Android settings.",
+                        QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+                }
                 SwitchRow("Date",look.date,{change(look.copy(date=it))})
                 SwitchRow("Place",look.place,{change(look.copy(place=it))})
                 SwitchRow("Arabic prayer names",look.arabic,{change(look.copy(arabic=it))})

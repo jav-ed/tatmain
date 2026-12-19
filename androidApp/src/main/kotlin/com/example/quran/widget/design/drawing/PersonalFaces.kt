@@ -19,7 +19,11 @@ internal fun Page.day(state: DateWidgetState): String {
     }
     val d = state.date
     val arch = look.treatment == Treatment.Arch
-    if (h < 100) {
+    if (h < 100 && w < 205f) {
+        val twoLines = h >= 50f
+        center(d.lead, if (twoLines) h*.36f else h/2, 19f, w-30)
+        if (twoLines) center(d.other ?: d.weekday, h*.71f, 13f, w-28, quiet, type.sans)
+    } else if (h < 100) {
         word(d.leadDay,16f,h*.49f,30f,38f,ink,voice)
         word(d.leadRest,60f,if (h<47) h/2 else h*.33f,16f,w-75,ink,voice)
         if (h>=47) word(d.other ?: d.weekday,60f,h*.7f,12f,w-75,quiet)

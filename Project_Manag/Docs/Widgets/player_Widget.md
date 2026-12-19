@@ -6,7 +6,7 @@ In Settings → Appearance → Widgets, open **Listen**. Halo is the default. Ch
 
 - Play starts at the saved reading position with the selected reciter when nothing is loaded. On first use it starts at the first ayah. A paused session resumes at its exact playback position. The widget keeps no separate listening history.
 - Tap the body to open Tatmain. The buttons use the same commands as the app and headset. A second pause request cannot start playback.
-- Halo has previous and next controls when they fit. Wide Folio has them too. A short strip can omit them to keep a long reciter name readable. A whole recording without ayah timing has no ayah controls or progress ring.
+- Square Halo shows the current ayah below the reciter. On shorter squares the position takes priority over the reciter name. Halo has previous and next controls when they fit. Wide Folio has them too. A short strip can omit them to keep a long reciter name readable. A whole recording without ayah timing has no ayah controls or progress ring.
 - The ring and line indicate the current ayah within the surah. A wide Halo adds a mark per ayah up to 140 marks. The line is a position indicator. Tapping it opens the app.
 - A square stop button cancels loading. A retryable failure offers retry. The adhan takes precedence over a request to start a recitation.
 - Madinah uses the existing background download. The editor offers the download if it is missing. A voice without an installed photo uses the same mark as its reciter page.
@@ -32,3 +32,7 @@ uv run Code/Development/Device_Checks/Widgets/player_controls.py --device emulat
 ```
 
 **Launcher details (2026-12-19).** On a Samsung five-column grid, four columns gave only 320 dp. Test that width in addition to the wider preview. Android can reuse the previous remote view hierarchy, so hide obsolete control slots explicitly on every redraw. Check playback before opening any activity after an update. Opening the app first can conceal a missing catalogue initialization.
+
+**Interruption checks (2026-12-19).** After the cold playback check, open Tatmain once before starting an adhan preview from a test fixture. This creates the adhan notification channel. Calling the service directly before setup can make Android reject its foreground notification. Try the preview during playback and again while paused. Both copies should hide the controls during the adhan and return to the previous playback state afterwards.
+
+For two copies, place `Player Player` together and give the second one a different design. Start from one and pause from the other. The single-widget script deliberately refuses ambiguous taps. On a disposable emulator, check that losing a Madinah frame removes the old controls on redraw and restoring it brings them back. When supplying artwork from the shell, ensure the app can still create sibling folders under `Pictures`.

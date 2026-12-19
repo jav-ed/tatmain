@@ -16,6 +16,7 @@ import argparse
 import html
 from pathlib import Path
 import sys
+import shutil
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -24,7 +25,7 @@ from Build.bounded_gradle import run_gradle  # noqa: E402
 
 OUT = ROOT / "Scratch/Screenshots/Widget/Board"
 TEST = "com.example.quran.widget.WidgetBoardPictures"
-PARTS = ["times", "states", "reading", "date", "large", "olive", "bookplate", "meridian", "plain", "player"]
+PARTS = ["times", "states", "reading", "date", "large", "olive", "bookplate", "meridian", "plain", "player", "bounds"]
 # The board is drawn at xxhdpi (the test's @Config); the page divides by it so a face shows at its size in dp, as on a phone.
 DENSITY = 2.625
 
@@ -35,7 +36,9 @@ def main() -> None:
     parser.add_argument("--scale", nargs="+", default=["1", "1.3", "2"], help="the reader's text sizes (font scale)")
     parser.add_argument("--part", nargs="+", default=PARTS, choices=PARTS, help="times: the prayer faces with times; states: the short prayer sizes and the Ask and Quiet faces; reading: Continue reading; date: the date")
     parser.add_argument("--wait-lock", type=float, default=300, help="seconds to wait for the shared build lock, 0-600")
+    parser.add_argument("--write-picker", action="store_true", help="Refresh the five packaged picker previews from the same renderer")
     args = parser.parse_args()
+    parts = args.part + (["picker"] if args.write_picker else [])
 
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("board_*.png"):
@@ -43,10 +46,18 @@ def main() -> None:
     started = time.monotonic()
     code = run_gradle([":androidApp:testDebugUnitTest", "--tests", TEST], [
         f"-PwidgetBoard.out={OUT}", f"-PwidgetBoard.themes={','.join(args.theme)}",
-        f"-PwidgetBoard.scales={','.join(args.scale)}", f"-PwidgetBoard.parts={','.join(args.part)}",
+        f"-PwidgetBoard.scales={','.join(args.scale)}", f"-PwidgetBoard.parts={','.join(parts)}",
     ], lock_wait_seconds=args.wait_lock)
     if code != 0:
         sys.exit(f"Gradle failed ({code}); the test report is androidApp/build/reports/tests/testDebugUnitTest/index.html")
+    if args.write_picker:
+        target = ROOT / "androidApp/src/main/res/drawable-xhdpi"
+        target.mkdir(exist_ok=True)
+        for name in ("prayer", "next", "reading", "date", "player"):
+            image = OUT / f"widget_preview_{name}.webp"
+            if image.stat().st_mtime < started:
+                sys.exit(f"Renderer did not refresh {image.name}")
+            shutil.copyfile(image, target / image.name)
     pictures = sorted(OUT.glob("board_*.png"))
     expected = len(args.theme) * len(args.scale) * len(args.part)
     if len(pictures) != expected:

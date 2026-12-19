@@ -29,4 +29,6 @@ The widget is not redrawn every minute: the time left is an Android `Chronometer
 
 How the alarm, the receivers and the "nothing runs without a widget" rule work for every widget is in [Building a widget](building_Widgets.md).
 
-**Without the exact-alarm permission** the redraw comes up to about ten minutes late; until then the countdown shows a negative time (open in [Open tasks](open_Tasks.md)).
+**Time left (2026-12-19).** Android’s launcher clock continues below zero while an inexact redraw is pending. When exact alarms are unavailable, the widget shows the prayer name and full clock time with the space for the timer removed. The editor explains how to enable Alarms & reminders. The reader’s Time left preference survives this change. Granting access triggers a redraw.
+
+On narrow strips, a 12-hour time or a heading such as “Fajr tomorrow” uses a second line. A long place name can end with an ellipsis. Its full name remains in the spoken description.

@@ -29,9 +29,9 @@ The editor swatches and launcher share the drawing code in `design/drawing/paper
 
 Arch draws its own border and ornament. Landscape can follow Home or use a separate scene. The editor uses Home’s background picker and downloads. Gallery thumbnails can illustrate an uninstalled picture. A placed widget uses installed artwork and asks for a missing download explicitly. `WidgetPaintings` reuses Home’s painting code to make a still at redraw time. No shader runs continuously on the launcher.
 
-The renderer draws Newsreader or Figtree on a canvas and caps pixels per host size. The native countdown stays live over the image. Preview sizes in `WidgetSize.kt` show proportions. Android chooses the cells when adding or resizing and `SizeMode.Exact` follows the bounds it supplies.
+The renderer draws Newsreader or Figtree on a canvas and caps pixels per host size. With exact alarms enabled, the launcher runs the [countdown](prayer_Widget.md) over the image. Preview sizes in `WidgetSize.kt` show proportions. Android chooses the cells when adding or resizing and `SizeMode.Exact` follows the bounds it supplies.
 
-On Android 15 and later, `PickerPreviews` supplies missing launcher previews at app launch using samples without personal place or reading history. The gallery labels example prayer times when no place is set. The launcher widget itself always uses the reader’s settings.
+On Android 15 and later, `PickerPreviews` supplies missing launcher previews at app launch using samples without personal place or reading history. The five providers also supply packaged `previewImage` resources for launchers without generated previews. Neither picker image includes a frozen countdown. The gallery labels example prayer times when no place is set. The launcher widget itself always uses the reader’s settings.
 
 ## Seeing the faces
 
@@ -41,6 +41,10 @@ Run [Widget pictures](../../../Code/Development/Widgets/widget_pictures.py) and 
 uv run Code/Development/Widgets/widget_pictures.py
 uv run Code/Development/Widgets/widget_pictures.py --theme Ink InkNight --scale 1 2
 ```
+
+Use `--write-picker` to regenerate the five WebP resources in `androidApp/src/main/res/drawable-xhdpi` from the same renderer. The fixed sample day keeps these images independent of personal data. Build the APK again after generating the resources.
+
+Use `--part bounds` for compact faces, Fajr tomorrow, a long place, a right-to-left place and a 12-hour clock without exact alarms. The device board (2026-12-19) captures each example with its own view configuration. It leaves the phone’s settings and logs intact. Use `build_and_run.py --no-launch` from the app-skills device tools for phone updates.
 
 For one Paper style, use `--part olive`, `--part bookplate`, `--part meridian` or `--part plain`. Each includes a 12-hour clock, a compact Next prayer, reading and calendar faces. On an unlocked phone, open the editor’s Layout tab and run [Paper choices](../../../Code/Development/Device_Checks/Widgets/paper_choices.py) with `uv run Code/Development/Device_Checks/Widgets/paper_choices.py --device SERIAL prayer`. It captures the four designs without tapping Add or Save. Back discards the preview. The selected Paper tab can be visible without being clickable (2026-12-19), so check for the swatches before tapping it.
 

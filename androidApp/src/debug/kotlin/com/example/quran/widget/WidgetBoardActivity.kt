@@ -50,7 +50,9 @@ class WidgetBoardActivity : Activity() {
         val scaled = createConfigurationContext(Configuration(resources.configuration).apply { fontScale = scale })
         val board = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(px(16), px(32), px(16), px(32))
+            val widest = samples.maxOf { px(it.cells.width.value) }
+            val inset = ((resources.displayMetrics.widthPixels - widest) / 2).coerceIn(0, px(16))
+            setPadding(inset, px(32), inset, px(32))
             // A neutral wallpaper grey between light and dark, so both kinds of theme stand out from it like on a home screen.
             setBackgroundColor(WALLPAPER)
         }
@@ -60,12 +62,18 @@ class WidgetBoardActivity : Activity() {
             board.addView(caption("${theme.displayName} · text ${scale}x · $part"))
             val quran = metadata.loadMetadata()
             samples.forEach { sample ->
-                val data = sampleData(quran,sample.place,CalendarSettings(lead = sample.lead),sample.position,theme,sample.clockStyle)
+                val data = if (part == "bounds") {
+                    // After Isha in Dresden. Suppress ticking on this fixed date.
+                    sampleData(quran, sample.place, position = sample.position, theme = theme,
+                        clockStyle = ClockStyle.Hours12, now = 1797706800L).copy(exactRedraw = false)
+                } else sampleData(quran,sample.place,CalendarSettings(lead = sample.lead),sample.position,theme,sample.clockStyle)
                 val width = sample.cells.width.value
                 val height = sample.cells.height.value
                 val face = drawing.render(sample.kind,data,sample.design,width,height,sample.design.treatment != Treatment.Madinah,resources.displayMetrics.density,scale,thumbnail = sample.design.treatment == Treatment.Madinah)
                 board.addView(caption("${sample.name}, ${width.toInt()} × ${height.toInt()} dp"))
-                board.addView(face.views(scaled,height).apply(scaled,board),
+                val rendered = face.views(scaled,height).apply(scaled,board)
+                if (sample.rtl) rendered.layoutDirection = android.view.View.LAYOUT_DIRECTION_RTL
+                board.addView(rendered,
                     LinearLayout.LayoutParams(px(width),px(height)).apply { bottomMargin = px(12) })
             }
             // widget_board.py waits for this line before it takes the picture.
@@ -93,7 +101,7 @@ class WidgetBoardActivity : Activity() {
 
     private class Sample(val name: String, val cells: DpSize, val kind: WidgetKind, val place: PrayerPlace? = samplePlace,
                          val lead: DateLead = DateLead.Hijri, val position: AyahRef? = null, val design: Appearance = Appearance.initial(kind),
-                         val clockStyle: ClockStyle = ClockStyle.Hours24)
+                         val clockStyle: ClockStyle = ClockStyle.Hours24, val rtl: Boolean = false)
 
     private companion object {
         const val WALLPAPER = 0xFF5B6168.toInt()
@@ -122,6 +130,16 @@ class WidgetBoardActivity : Activity() {
         }
 
         val PARTS = mapOf(
+            "bounds" to listOf(
+                Sample("Tomorrow", DpSize(132.dp,58.dp), WidgetKind.Next),
+                Sample("Square", DpSize(146.dp,159.dp), WidgetKind.Next, design = Appearance()),
+                Sample("Long place", DpSize(320.dp,164.dp), WidgetKind.Prayer,
+                    DRESDEN.copy(name = "Dresden Neustadt am Albertplatz")),
+                Sample("RTL place", DpSize(360.dp,183.dp), WidgetKind.Prayer,
+                    DRESDEN.copy(name = "دريسدن المدينة الجديدة"), design = Appearance(paper = PaperStyle.Bookplate), rtl = true),
+                Sample("Narrow reading", DpSize(152.dp,64.dp), WidgetKind.Reading, position = AyahRef(2,255)),
+                Sample("Narrow date", DpSize(152.dp,64.dp), WidgetKind.Date),
+            ),
             "player" to listOf(Treatment.Halo, Treatment.Madinah, Treatment.Folio).flatMap { style ->
                 listOf(DpSize(360.dp, 64.dp), DpSize(320.dp, 93.dp), DpSize(170.dp, 183.dp), DpSize(360.dp, 183.dp)).map { size ->
                     Sample(style.title, size, WidgetKind.Player, design = Appearance(style))

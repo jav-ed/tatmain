@@ -68,7 +68,9 @@ internal class WidgetDrawing(private val app: Context) {
             scene != null && scene != ScenePicture.Quiet -> Inks(0xfffff8eb.toInt(),0xffdce2ed.toInt(),0xffffd78d.toInt(),0xff09182c.toInt())
             else -> Inks(colors.text.toArgb(),colors.textSecondary.toArgb(),colors.ornamentText.toArgb(),colors.background.toArgb())
         }
-        val page = Page(canvas,width,height,look,inks,type,fontScale.coerceAtLeast(1f),live)
+        // A launcher Chronometer keeps counting below zero until the host receives the next view.
+        val layout = if (data.exactRedraw) look else look.copy(countdown = false)
+        val page = Page(canvas,width,height,layout,inks,type,fontScale.coerceAtLeast(1f),live)
         canvas.drawColor(inks.ground)
         if (arch) page.arch()
         if (look.printedPaper) page.paperStock()

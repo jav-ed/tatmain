@@ -17,7 +17,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / ".agents/skills/app-skills/Code/Device"))
-from adb_tools import pick_serial  # noqa: E402
+from adb_tools import ensure_awake, pick_serial  # noqa: E402
 from machine import app  # noqa: E402
 
 ACTIVITY = "com.example.quran.widget.WidgetBoardActivity"
@@ -26,7 +26,7 @@ OUT = ROOT / "Scratch/Screenshots/Widget"
 # The board logs this tag when every face is drawn; Glance composes them one after the other, and a fixed wait was too short on the second run (2026-12-19).
 LOG_TAG = "WidgetBoard"
 WAIT_SECONDS = 30
-PARTS = ["times", "states", "reading", "date", "large", "olive", "bookplate", "meridian", "plain", "player"]
+PARTS = ["times", "states", "reading", "date", "large", "olive", "bookplate", "meridian", "plain", "player", "bounds"]
 
 
 def adb(serial: str, *args: str, binary: bool = False):
@@ -47,6 +47,8 @@ def main():
     serial = pick_serial(args.serial)
     package = app("android", "package")
     if args.install:
+        if not serial.startswith("emulator-"):
+            parser.error("Use build_and_run.py --no-launch for a verified phone update, then run the board without --install")
         if not APK.is_file():
             raise SystemExit(f"No debug APK at {APK}: build it with .agents/skills/app-skills/Code/Build/compile.py --apk")
         print(adb(serial, "install", "-r", str(APK)).strip().splitlines()[-1])
@@ -54,18 +56,24 @@ def main():
     for theme in args.theme:
         for scale in args.scale:
             for part in args.part:
-                adb(serial, "logcat", "-c")
-                adb(serial, "shell", "am", "start", "-W", "-S", "-n", f"{package}/{ACTIVITY}", "--es", "theme", theme, "--ef", "scale", str(scale), "--es", "part", part)
-                wait_drawn(serial, f"{theme} {scale:g}")
+                ensure_awake(serial)
+                # Keep the phone's logs and playback session intact between boards.
+                since = adb(serial, "shell", "date", "+%s.%3N").strip()
+                adb(serial, "shell", "am", "start", "-W", "-n", f"{package}/{ACTIVITY}", "--es", "theme", theme, "--ef", "scale", str(scale), "--es", "part", part)
+                wait_drawn(serial, f"{theme} {scale:g} {part}", since)
+                focus = adb(serial, "shell", "dumpsys", "window")
+                if not any("mCurrentFocus=" in line and ACTIVITY in line for line in focus.splitlines()):
+                    raise SystemExit("Widget board lost focus. Capture stopped.")
                 target = OUT / f"board_{theme}_{scale:g}_{part}.png"
                 target.write_bytes(adb(serial, "exec-out", "screencap", "-p", binary=True))
+                adb(serial, "shell", "input", "keyevent", "BACK")
                 print(target.relative_to(ROOT))
 
 
-def wait_drawn(serial: str, what: str):
+def wait_drawn(serial: str, what: str, since: str):
     deadline = time.monotonic() + WAIT_SECONDS
     while time.monotonic() < deadline:
-        log = adb(serial, "logcat", "-d", "-s", f"{LOG_TAG}:I", "AndroidRuntime:E")
+        log = adb(serial, "logcat", "-d", "-T", since, "-s", f"{LOG_TAG}:I", "AndroidRuntime:E")
         if "FATAL EXCEPTION" in log:
             raise SystemExit(f"The widget board crashed for {what}:\n{log}")
         if "drawn" in log:

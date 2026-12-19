@@ -4,6 +4,8 @@ import android.graphics.LinearGradient
 import android.graphics.Shader
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.text.TextPaint
+import android.text.TextUtils
 import com.example.quran.core.time.TimeText
 import com.example.quran.feature.prayer.widget.PrayerWidgetState
 import com.example.quran.feature.prayer.widget.WidgetNextPrayer
@@ -20,7 +22,7 @@ internal fun Page.prayer(state: PrayerWidgetState, nextOnly: Boolean): String {
         }
         if (look.printedPaper) paperAccent()
         val room = if (look.treatment == Treatment.Arch) w*.66f else w-28
-        if (h>84) center(title,h*.42f,14f,room,gold,type.sans)
+        if (h>84) center(placeLabel(title, room),h*.42f,14f,room,gold,type.sans)
         center(message,if(h>84) h*.64f else h/2,min(26f,h*.31f),room)
         return "$title. $message"
     }
@@ -62,6 +64,12 @@ internal fun Page.remaining(next: WidgetNextPrayer, x: Float, y: Float, room: Fl
 }
 
 internal fun Page.strip(next: WidgetNextPrayer) {
+    // Give the full heading and a 12-hour clock separate lines on the smallest strips.
+    if (w < 210f && (next.heading != next.name || next.clock.length > 5)) {
+        center(next.heading,h*.29f,min(15f,h*.28f),w-26,gold,type.sans)
+        center(next.clock,h*.69f,min(26f,h*.39f),w-26)
+        return
+    }
     val wide = w >= 274 && look.countdown
     val end = if (wide) w*.62f else w-14
     val name = end*.45f
@@ -71,8 +79,22 @@ internal fun Page.strip(next: WidgetNextPrayer) {
     if (wide) remaining(next,end+10,h/2,w-end-19)
 }
 
-internal fun Page.details(state: PrayerWidgetState.Ready) =
-    listOfNotNull(state.place.takeIf { look.place },state.date.lead.takeIf { look.date }).joinToString("  ·  ")
+private fun Page.detailPaint() = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+    typeface = type.sans
+    textSize = 12f * min(scale, 1.15f)
+}
+
+// Only the place may be shortened. The spoken description always has the full name.
+internal fun Page.placeLabel(place: String, room: Float): String =
+    TextUtils.ellipsize(place, detailPaint(), room, TextUtils.TruncateAt.END).toString()
+
+internal fun Page.details(state: PrayerWidgetState.Ready, room: Float = w): String {
+    if (!look.place) return if (look.date) state.date.lead else ""
+    if (!look.date) return placeLabel(state.place, room)
+    val suffix = "  ·  " + state.date.lead
+    val space = room - detailPaint().measureText(suffix)
+    return if (space >= 44f) placeLabel(state.place, space) + suffix else state.date.lead
+}
 
 private fun Page.focus(state: PrayerWidgetState.Ready, height: Float = h) {
     val next = state.next
@@ -80,10 +102,10 @@ private fun Page.focus(state: PrayerWidgetState.Ready, height: Float = h) {
     val room = if (arch) w*.66f else w-28
     val compactScene = w < 246 && (look.treatment == Treatment.Picture || look.treatment == Treatment.Home)
     val start = if (arch) min(50f,min(h,w*.61f)*.24f) else 5f
-    val showDetail = details(state).isNotBlank() && height-start>=136 && w>215
+    val showDetail = (look.place || look.date) && height-start>=136 && w>215
     val bottom = when { showDetail -> height-38; compactScene -> height*.77f; else -> height-9 }
     val band = bottom-start
-    val y = start+band*.18f
+    val y = start+band*(if (look.countdown) .18f else .255f)
     val showArabic = look.arabic && room > 195 && next.heading == next.name
     if (showArabic) {
         word(next.heading,w*.516f,y,26f,room*.48f,ink,voice,Paint.Align.RIGHT)
@@ -93,7 +115,7 @@ private fun Page.focus(state: PrayerWidgetState.Ready, height: Float = h) {
     remaining(next,w/2,start+band*.86f,room,true)
     if (showDetail) {
         line(w*.31f,bottom,w*.69f,bottom,gold,alpha=130)
-        center(details(state),bottom+16,13f,room,quiet,type.sans)
+        center(details(state, room),bottom+16,13f,room,quiet,type.sans)
     }
 }
 
@@ -104,7 +126,10 @@ internal fun Page.heading(next: WidgetNextPrayer,x: Float,y: Float,room: Float,s
 }
 
 internal fun Page.meta(state: PrayerWidgetState.Ready, y: Float) {
-    if (look.place) word(state.place,20f,y,13.4f,if (look.date) w*.43f else w-42,quiet)
+    if (look.place) {
+        val room = if (look.date) w*.43f else w-42
+        word(placeLabel(state.place, room),20f,y,13.4f,room,quiet)
+    }
     if (look.date) word(state.date.lead,w-20,y,13.4f,if (look.place) w*.42f else w-42,quiet,align=Paint.Align.RIGHT)
 }
 
@@ -130,7 +155,7 @@ private fun Page.paperList(state: PrayerWidgetState.Ready) {
         }
         canvas.drawRect(0f,0f,w,h,veil)
     }
-    val details = details(state)
+    val details = details(state, if (arch) w*.46f else w)
     val top = when {
         arch -> if (details.isBlank()) h*.25f else h*.33f
         details.isNotBlank() -> 43f
@@ -146,8 +171,8 @@ private fun Page.paperList(state: PrayerWidgetState.Ready) {
     val band = h-top-8
     val inset = if (arch) archInset+15f else 18f
     val room = split-inset-13f
-    heading(state.next,inset,top+band*.17f,room,min(27f,band*.2f))
-    word(state.next.clock,inset-3,top+band*.51f,min(70f,band*.44f),room,ink,voice)
+    heading(state.next,inset,top+band*(if (look.countdown) .17f else .26f),room,min(27f,band*.2f))
+    word(state.next.clock,inset-3,top+band*(if (look.countdown) .51f else .64f),min(70f,band*.44f),room,ink,voice)
     remaining(state.next,inset,top+band*.835f,room)
     line(split,top+15,split,h-20,gold,alpha=104)
     timetable(state.times,top+5,band-6,split)

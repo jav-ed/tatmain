@@ -3,6 +3,7 @@
      updatePeriodMillis is 0: the widget sets its own redraw at midnight, see widget/redraw/WidgetRedraw.kt. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/date_widget_description"
+    android:previewImage="@drawable/widget_preview_date"
     android:initialLayout="@layout/glance_default_loading_layout"
     android:minWidth="110dp"
     android:minHeight="40dp"

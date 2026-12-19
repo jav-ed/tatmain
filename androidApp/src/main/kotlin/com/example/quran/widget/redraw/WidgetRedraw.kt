@@ -7,7 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.os.Build
+import com.example.quran.call.CallAlarms
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.updateAppWidgetState
 import com.example.quran.widget.WidgetKind
@@ -48,7 +48,7 @@ internal object WidgetRedraw {
     /**
      * Sets the one alarm of [kind] to [utcSeconds], or takes it away for null. It does not wake the phone: on a dark screen nobody sees the widget, and the alarm comes
      * when the screen is on again. Where the reader allowed exact alarms (asked for the call to prayer) it comes at the minute; without that Android gives it a window
-     * of up to ten minutes, and a countdown stands below zero until then.
+     * for delivery. Only an exact redraw enables the ticking clock.
      */
     fun scheduleNext(context: Context, kind: WidgetKind, utcSeconds: Long?) {
         val alarms = checkNotNull(context.getSystemService(AlarmManager::class.java)) { "This phone has no alarm service to draw the ${kind.name} widget again" }
@@ -58,7 +58,7 @@ internal object WidgetRedraw {
             return
         }
         val millis = utcSeconds * 1000
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) alarms.setExact(AlarmManager.RTC, millis, pending)
+        if (CallAlarms(context).canSetExact()) alarms.setExact(AlarmManager.RTC, millis, pending)
         else alarms.setWindow(AlarmManager.RTC, millis, INEXACT_WINDOW_MILLIS, pending)
     }
 

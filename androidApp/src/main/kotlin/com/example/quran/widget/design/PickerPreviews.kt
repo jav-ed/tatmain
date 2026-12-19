@@ -24,6 +24,7 @@ import com.example.quran.feature.calendar.widget.dateWidgetState
 import com.example.quran.feature.prayer.widget.prayerWidgetState
 import com.example.quran.feature.reader.widget.readingWidgetState
 import com.example.quran.widget.WidgetKind
+import com.example.quran.widget.design.drawing.WidgetDrawing
 import com.example.quran.widget.player.PlayerCard
 import com.example.quran.widget.appearance.Appearance
 import kotlinx.coroutines.Dispatchers
@@ -34,14 +35,19 @@ internal val samplePlace = PrayerPlace("Dresden","Germany",Coordinates(51.05,13.
 
 internal fun sampleData(metadata: QuranMetadata, place: PrayerPlace? = samplePlace, calendar: CalendarSettings = CalendarSettings(),
                         position: AyahRef? = null, theme: AppTheme = AppTheme.Ink,
-                        clockStyle: ClockStyle = ClockStyle.Hours24): WidgetData {
+                        clockStyle: ClockStyle = ClockStyle.Hours24, now: Long = deviceZonedClock().nowUtcSeconds()): WidgetData {
     val clock = deviceZonedClock()
-    val now = clock.nowUtcSeconds()
     val prayer = PrayerSettings(place = place, clock = clockStyle)
     return WidgetData(prayerWidgetState(prayer, calendar, clock, now),dateWidgetState(calendar,clock,now),
         readingWidgetState(metadata,position),ScenePicture.Quiet,skyNowOf(prayerOutlook(prayer,clock,now,calendar),MoonPhase.of(now)),theme.colors,
         PlayerCard.example(metadata, position))
 }
+
+// A saved picker image cannot tick or follow a personal reading position.
+internal suspend fun WidgetDrawing.pickerFace(kind: WidgetKind, sample: WidgetData) =
+    kind.sizes.first().let { size ->
+        render(kind, sample, Appearance.initial(kind).copy(countdown = false), size.width, size.height, false, 2f, 1f)
+    }
 
 internal suspend fun publishPickerPreviews(app: QuranApplication) {
     if (Build.VERSION.SDK_INT < 35) return
@@ -55,8 +61,7 @@ internal suspend fun publishPickerPreviews(app: QuranApplication) {
         if (pending.isEmpty()) return@withContext
         val sample = sampleData(QuranRepository().loadMetadata())
         for(kind in pending) {
-            val size = kind.sizes.first()
-            val picture = app.widgetDrawing.render(kind,sample,Appearance.initial(kind),size.width,size.height,false,2f,1f)
+            val picture = app.widgetDrawing.pickerFace(kind, sample)
             if(!manager.setWidgetPreview(ComponentName(app,kind.receiverClass),home,picture.pickerViews(app))) {
                 Log.w("WidgetPreview","Android limited picker updates for $kind. Retry the missing preview on the next launch.")
             }

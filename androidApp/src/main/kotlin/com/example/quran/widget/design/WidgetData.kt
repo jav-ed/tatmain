@@ -27,6 +27,7 @@ internal data class WidgetData(
     val sky: SkyNow,
     val colors: QuranColors,
     val player: PlayerCard? = null,
+    val exactRedraw: Boolean = true,
 ) {
     fun redraw(kind: WidgetKind) = when (kind) {
         WidgetKind.Prayer, WidgetKind.Next -> prayer.redrawAtUtcSeconds
@@ -49,5 +50,6 @@ internal suspend fun widgetData(context: Context, includeReading: Boolean): Widg
         if (includeReading) loadReadingLook(context) else null, store.home.load().picture,
         skyNowOf(prayerOutlook(place,clock,now,calendar), MoonPhase.of(now)),
         store.load().settings.themeFor(systemIsDark = dark).colors,
+        exactRedraw = com.example.quran.call.CallAlarms(context).canSetExact(),
     )
 }

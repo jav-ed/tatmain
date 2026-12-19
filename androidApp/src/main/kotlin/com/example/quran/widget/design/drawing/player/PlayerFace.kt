@@ -39,7 +39,7 @@ internal class PlayerFace(private val page: Page, private val card: PlayerCard, 
         val start = if (showFace) side*2+24 else 13f
         val x = w - if (skip) 76f else min(48f,button+17)
         val end = when {
-            folio && w >= 315 -> w*.615f
+            folio && w >= 315 -> w*.60f
             skip -> x-74
             else -> x-button-13
         }
@@ -56,7 +56,7 @@ internal class PlayerFace(private val page: Page, private val card: PlayerCard, 
             word(reciter, start, h*.514f, 14f, room, quiet)
             word(card.position, start, h*.75f, 13f, room, gold)
             controls.play(x,middle,button,if (skip) 49f else null)
-            return
+            return@with
         }
         val showAyah = status == null && showFace && room > 106f
         val annotation = min(room*.425f, measure.measureText(ayah)*1.24f)
@@ -70,19 +70,23 @@ internal class PlayerFace(private val page: Page, private val card: PlayerCard, 
 
     private fun square() = with(page) {
         if (look.treatment == Treatment.Halo) {
-            val r = min(w*.173f,h*.156f)
-            portrait(portrait,w/2,h*.234f,r)
-            controls.ring(w/2,h*.234f,r+5)
-            center(name,h*.524f,min(30f,h*.145f),w-24)
-            center(card.status ?: reciter,h*.66f,min(15f,h*.08f),w-20,quiet,type.sans)
-            val gap = if (w >= 149 && h >= 154) min(54f,w*.321f) else null
-            controls.play(w/2,h*.843f,min(23f,h*.116f),gap)
+            val position = card.status ?: if (card.following) "Ayah ${card.ref.ayah}" else card.position
+            val detailed = h >= 163f
+            val r = min(w*.169f,h*(if (detailed) .135f else .143f))
+            val y = h*(if (detailed) .203f else .226f)
+            portrait(portrait,w/2,y,r)
+            controls.ring(w/2,y,r+5)
+            center(name,h*(if (detailed) .456f else .51f),min(28f,h*.132f),w-22)
+            if (detailed) center(reciter,h*.577f,min(15f,h*.076f),w-20,quiet,type.sans)
+            center(position,h*(if (detailed) .68f else .645f),min(14f,h*.073f),w-24,gold,type.sans)
+            val gap = if (w >= 150 && h >= 154) min(54f,w*.321f) else null
+            controls.play(w/2,min(h*.854f,h-24f),min(23f,h*.109f),gap)
         } else {
             portrait(portrait,w*.205f,h*.196f,min(24f,h*.116f))
             word(name,15f,h*.449f,min(35f,h*.17f),w-30,ink,voice)
             word(reciter,16f,h*.586f,min(16f,h*.09f),w-30,quiet)
             val x = w-min(45f,w*.25f)
-            val y = h*.80f
+            val y = min(h*.80f,h-24f)
             val radius = min(24f,h*.121f)
             word(card.status ?: if (card.following) "Ayah ${card.ref.ayah}" else card.position,
                 15f,y,min(17f,h*.105f),x-radius-25,gold)

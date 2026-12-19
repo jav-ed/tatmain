@@ -37,7 +37,7 @@ internal fun Page.printedPrayer(state: Ready, schedule: Boolean) {
         PaperStyle.Bookplate -> bookplate(state, head)
         PaperStyle.Olive -> oliveHeading(state, head)
         PaperStyle.Meridian -> {
-            val showMeta = head >= 164f && w >= 275f && details(state).isNotBlank()
+            val showMeta = head >= 164f && w >= 275f && (look.place || look.date)
             val top = if (showMeta) 32f else 0f
             if (showMeta) meta(state, 20f)
             prayerDial(state.next, w, top, head-top)
@@ -53,7 +53,7 @@ private fun Page.twoColumns(state: Ready) {
     val bound = look.paper == PaperStyle.Bookplate
     if (bound) binding(h/2, h, false)
     val pad = if (bound) 12f else 4f
-    val header = details(state).isNotBlank()
+    val header = look.place || look.date
     val top = pad + if (header) 32f else 0f
     val height = h-top-pad
     if (header) {
@@ -73,8 +73,8 @@ private fun Page.twoColumns(state: Ready) {
             olive(room*.32f, height*.32f, corner = true)
             canvas.restore()
         }
-        heading(state.next, x, top+height*.19f, if (bound) room else room*.68f, min(25f,height*.19f))
-        word(state.next.clock, x, top+height*.52f, min(70f,height*.43f), room, ink, voice)
+        heading(state.next, x, top+height*(if (look.countdown) .19f else .27f), if (bound) room else room*.68f, min(25f,height*.19f))
+        word(state.next.clock, x, top+height*(if (look.countdown) .52f else .65f), min(70f,height*.43f), room, ink, voice)
         remaining(state.next, x, top+height*.84f, room)
     }
 }
@@ -118,7 +118,7 @@ private fun Page.bookplate(state: Ready, height: Float) {
     val middle = if (header) w*.348f else room
     if (header) {
         val side = w*.30f - 25f
-        if (look.place) word(state.place, 24f, height*.235f, 13f, side, quiet)
+        if (look.place) word(placeLabel(state.place, side), 24f, height*.235f, 13f, side, quiet)
         if (look.date) word(state.date.lead, w-24, height*.235f, 13f, side, quiet, align = Paint.Align.RIGHT)
     }
     bilingual(state.next, w/2, height*.235f, middle, min(26f,height*.173f))
@@ -138,18 +138,18 @@ private fun Page.bookplate(state: Ready, height: Float) {
 
 private fun Page.oliveHeading(state: Ready, height: Float) {
     if (w < 248f) {
-        val art = min(w*.47f, height*.49f)
+        val art = min(w*(if (state.next.heading == state.next.name) .47f else .29f), height*.49f)
         olive(art, height*.30f, corner = true)
         val room = w-28f
-        word(state.next.heading, 14f, height*.232f, min(23f,height*.16f), w-art-18, ink, voice)
-        center(state.next.clock, height*.54f, min(74f,height*.35f), room)
+        word(state.next.heading, 14f, height*(if (look.countdown) .232f else .30f), min(23f,height*.16f), w-art-18, ink, voice)
+        center(state.next.clock, height*(if (look.countdown) .54f else .63f), min(74f,height*.35f), room)
         remaining(state.next, w/2, height*.82f, room, centered = true)
         return
     }
     olive(w*.475f, height)
     val x = min(w*.056f, 25f)
     val room = w*.51f-x
-    val meta = details(state)
+    val meta = details(state, room+8)
     val top = if (meta.isNotBlank() && height>116f) height*.207f else 0f
     if (top > 0) word(meta, x, top*.58f, 13.6f, room+8, quiet)
     val band = height-top

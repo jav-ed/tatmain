@@ -114,7 +114,8 @@ internal fun Page.printedDate(state: DateWidgetState) {
     val room = when { left -> w*.52f-x; bound -> w*.68f; else -> w-25 }
     if (bound) binding(h*.43f, band, true)
     if (olive) olive(if (wide) w*.475f else w*.31f, if (wide) bottom else h*.21f, corner = !wide)
-    word(d.weekday,x,top+band*.105f,min(16f,band*.13f),room,quiet,type.sans,align)
+    val weekdayRoom = if (olive && !wide) w*.56f else room
+    word(d.weekday,x,top+band*.105f,min(16f,band*.13f),weekdayRoom,quiet,type.sans,align)
     word(d.leadDay,x,top+band*.394f,min(79f,band*.41f),room,ink,voice,align)
     word(d.leadRest,x,top+band*.676f,min(24f,band*.144f),room,ink,voice,align)
     d.other?.let { word(it,x,top+band*.88f,min(18f,band*.12f),room,gold,type.sans,align) }

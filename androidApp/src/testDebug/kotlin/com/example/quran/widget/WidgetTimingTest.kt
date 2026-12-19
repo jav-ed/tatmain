@@ -1,0 +1,59 @@
+package com.example.quran.widget
+
+import android.app.Application
+import com.example.quran.core.calendar.CalendarSettings
+import com.example.quran.core.data.QuranRepository
+import com.example.quran.core.time.ZonedClock
+import com.example.quran.core.time.deviceZonedClock
+import com.example.quran.feature.calendar.widget.dateWidgetState
+import com.example.quran.feature.prayer.widget.PrayerWidgetState
+import com.example.quran.widget.appearance.Appearance
+import com.example.quran.widget.design.drawing.WidgetDrawing
+import com.example.quran.widget.design.sampleData
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.time.Instant
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], application = Application::class)
+class WidgetTimingTest {
+    @Test
+    fun inexactRedrawKeepsTheTimeWithoutStartingATimer() = runBlocking {
+        val renderer = WidgetDrawing(RuntimeEnvironment.getApplication())
+        val data = sampleData(QuranRepository().loadMetadata(), now = seconds("2026-12-19T10:00:00Z"))
+        val next = (data.prayer as PrayerWidgetState.Ready).next
+        for (kind in listOf(WidgetKind.Prayer, WidgetKind.Next)) {
+            suspend fun face(exact: Boolean, enabled: Boolean) = renderer.render(kind, data.copy(exactRedraw = exact),
+                Appearance.initial(kind).copy(countdown = enabled), 360f, 183f, true, 1f, 1f)
+            val fixed = face(false, true)
+            assertTrue(fixed.description.contains(next.clock))
+            assertNull(fixed.timer)
+            assertNull(face(true, false).timer)
+            assertEquals(next.utcSeconds, face(true, true).timer?.target)
+        }
+    }
+
+    @Test
+    fun localMidnightUsesTheNewZoneAndDaylightSavingOffset() {
+        val clock = deviceZonedClock()
+        fun day(zone: String, now: String) = dateWidgetState(CalendarSettings(),
+            object : ZonedClock by clock { override val deviceZoneId = zone }, seconds(now))
+        val before = day("Europe/Berlin", "2026-03-28T22:59:59Z")
+        val after = day("Europe/Berlin", "2026-03-28T23:00:00Z")
+        assertNotEquals(before.date.lead, after.date.lead)
+        assertEquals(seconds("2026-03-28T23:00:00Z"), before.redrawAtUtcSeconds)
+        assertEquals(seconds("2026-03-29T22:00:00Z"), after.redrawAtUtcSeconds)
+        val moved = day("America/New_York", "2026-03-28T23:00:00Z")
+        assertEquals(before.date.lead, moved.date.lead)
+        assertEquals(seconds("2026-03-29T04:00:00Z"), moved.redrawAtUtcSeconds)
+    }
+
+    private fun seconds(iso: String) = Instant.parse(iso).epochSecond
+}
