@@ -1,8 +1,8 @@
 # Release: how the app reaches readers
 
-The [public Android test build](https://github.com/jav-ed/tatmain/releases/tag/latest-build) contains a signed APK and its checksum. A successful build on `main` replaces that pre-release. Numbered releases start as drafts and need the owner's approval for publication.
+Readers can install the signed APK from the [latest Android release](https://github.com/jav-ed/tatmain/releases/latest). Each numbered release keeps its APK and checksum. The [development build](https://github.com/jav-ed/tatmain/releases/tag/latest-build) follows `main` separately. Publishing a numbered release requires the owner's approval.
 
-This folder covers app signing, version numbers, update notices and store plans. Quran_Resources handles publication of the separate assets. See [open issues](../../Live_Working/open_Issues.md) for the remaining checks before the first numbered release.
+This folder covers app signing, version numbers, update notices and store plans. Quran_Resources handles publication of the separate assets.
 
 - [Channels](channels.md): GitHub Releases and the Play Store side by side: what each needs, the Play rule for a new personal account (a closed test, 12 testers, 14 days), the one signing key that lets a GitHub install and a Play install update each other, Google's coming developer verification, and where the version number lives today. Read it before the first public build or before touching signing.
 - [Telling readers of an update](updates.md): why we want it, the options (the store alone, Play's in-app update, our own quiet check against GitHub's latest release, a minimum version, "what's new" after an update), what each costs and rules out, and the mix the owner chose. Read it before building any update notice.

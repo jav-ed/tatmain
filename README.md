@@ -21,18 +21,18 @@
 <p align="center"><b>Free. No account. No ads. No&nbsp;tracking.</b></p>
 
 <p align="center">
-  <a href="https://github.com/jav-ed/tatmain/releases/tag/latest-build"><img alt="Get the Android test APK" width="396" src=".github/assets/opening/android.svg"></a>
+  <a href="https://github.com/jav-ed/tatmain/releases/latest"><img alt="Get the Android APK" width="396" src=".github/assets/opening/android.svg"></a>
   <a href="https://tatmain.javedab.com/en/"><img alt="Visit the Tatmain website" width="396" src=".github/assets/opening/website.svg"></a>
 </p>
 
-**Android only.** This is a test build. Tatmain isn’t available on Google Play or the Apple App Store.
+**Android only.** Tatmain isn’t available on Google Play or the Apple App Store.
 
 <details>
 <summary>How do I install Tatmain?</summary>
 
-On the [test build page](https://github.com/jav-ed/tatmain/releases/tag/latest-build), open **Assets**, download the file ending in `.apk` and open it on your Android device.
+On the [latest release page](https://github.com/jav-ed/tatmain/releases/latest), open **Assets**, download the file ending in `.apk` and open it on your Android device.
 
-The `.sha256` file lets you check the APK. The source code archives are for developers. Each new test build replaces the previous one at the same link.
+The `.sha256` file lets you check the APK. The source code archives are for developers.
 
 Having trouble? Please [write to us](https://tatmain.javedab.com/en/contact/). We’d be glad to help.
 
@@ -155,7 +155,7 @@ Have a question or an idea for Tatmain? [Send us an email](https://tatmain.javed
 
 ## For developers
 
-Tatmain shares Kotlin Multiplatform and Compose code across Android, iOS and desktop. The public test build is available for Android only.
+Tatmain shares Kotlin Multiplatform and Compose code across Android, iOS and desktop. The [development build](https://github.com/jav-ed/tatmain/releases/tag/latest-build) follows the latest changes on `main`.
 
 Building from source requires the separate `Quran_Resources` files and catalogues, which are outside this repository.
 

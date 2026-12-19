@@ -24,13 +24,17 @@ A release build without the key in its environment stops at `preReleaseBuild` an
 
 ## Publishing a draft
 
-Numbered drafts are private. Before publishing the first one, check the three [release requirements](../../Live_Working/open_Issues.md).
+Numbered drafts are private. Check the [release requirements](../../Live_Working/open_Issues.md) and review any new files or permissions before publishing.
 
 - each text, translation and font the APK carries has a yes for public bundling in the Quran_Resources register;
 - our asset service has its public path (Quran_Resources, `Project_Manag/Docs/Decisions/object_Access.md`, "Before the public launch"), and `TATMAIN_ASSET_ORIGIN` names it;
 - the application id is `com.javedab.tatmain`.
 
-Then, on the owner's yes: `gh release edit v<version> --repo jav-ed/tatmain --draft=false`.
+A push updates `latest-build` but leaves an existing numbered draft untouched. Before publication compare the draft target and assets with the reviewed commit. When a draft is stale, save its files and metadata, then replace the target, notes, APK and checksum together while it is still private. A signed APK from the successful workflow for that exact commit can be reused. Give it the numbered filename and regenerate the checksum line for that filename.
+
+Run `Code/CI_CD/Steps/verify_release.sh draft` from the reviewed checkout. This checks the commit, APK checksum, signing certificate, package, version and launcher without installing anything. Reserve a fresh installation for first launch or changes to onboarding, signing, storage or delivery.
+
+With the owner's approval, publish with `gh release edit v<version> --repo jav-ed/tatmain --draft=false --prerelease=false --latest`. Run `Code/CI_CD/Steps/verify_release.sh latest` to verify the published files and the tag used by the README. Never promote the rolling `latest-build` tag in place.
 
 ## Every push builds (owner, 2026-12-18)
 
@@ -40,5 +44,5 @@ A push to `main` on GitHub builds the signed APK by itself and puts it into the 
 - **When javPc is off,** the job waits on GitHub and runs when the PC is back. The Actions tab of the repository shows each run.
 - **Strangers' code never runs on javPc:** the workflow has no pull request trigger, and the repository requires the owner's approval before any outside contributor's workflow runs (Settings, Actions, "Require approval for all external contributors").
 - **The runner:** installed in `/home/jav/Progs/actions-runner-tatmain` (GitHub's official runner, checksum checked), run by the user service `tatmain-runner` that starts at login: `systemctl --user status|stop|start tatmain-runner`, its log in `journalctl --user -u tatmain-runner`. Its environment is in `.env` and `.path` there (the fnox key file, Java, the Android SDK, the tools' folders). To update it, download the new release, stop the service, unpack over it and start it again. To remove it: stop the service, `./config.sh remove --token <token from the repository's runner settings>`, delete the folder and the unit.
-- The three gates above stay for the numbered releases; the owner chose to let the test build be public before them (2026-12-18).
+- The numbered release stays available when the next development build replaces the pre-release.
 - Woodpecker was the earlier plan and is dropped: with the code on GitHub it needed a copy on Forgejo for the same result (owner, 2026-12-18).

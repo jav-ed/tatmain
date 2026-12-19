@@ -1,6 +1,6 @@
 # Build and run Tatmain on Android
 
-To try Tatmain without building it, install the signed APK from the [latest Android test build](https://github.com/jav-ed/tatmain/releases/tag/latest-build). The steps below are for a local debug build. Run the commands from the repository root.
+To try Tatmain without building it, install the signed APK from the [latest Android release](https://github.com/jav-ed/tatmain/releases/latest). The steps below are for a local debug build. Run the commands from the repository root.
 
 ## 1. Check the build inputs
 
