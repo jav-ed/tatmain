@@ -155,7 +155,7 @@ Have a question or an idea for Tatmain? [Send us an email](https://tatmain.javed
 
 ## For developers
 
-Tatmain shares Kotlin Multiplatform and Compose code across Android, iOS and desktop. The [development build](https://github.com/jav-ed/tatmain/releases/tag/latest-build) follows the latest changes on `main`.
+Tatmain shares Kotlin Multiplatform and Compose code across Android, iOS and desktop. The [development build](https://github.com/jav-ed/tatmain/releases/tag/latest-build) updates after [app or build changes](Project_Manag/Docs/Release/build_A_Release.md#when-github-builds-the-apk) on `main`.
 
 Building from source requires the separate `Quran_Resources` files and catalogues, which are outside this repository.
 
