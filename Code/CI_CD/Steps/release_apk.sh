@@ -4,7 +4,7 @@
 # (Project_Manag/Docs/Release/build_A_Release.md). Run it with the key from fnox:
 #   fnox exec -c Code/Secrets/app_signing.toml -- Code/CI_CD/Steps/release_apk.sh
 # or `just release-apk`.
-# `release_apk.sh latest` is what a push runs (push_build.sh, the GitHub runner on javPc): it replaces the public
+# `release_apk.sh latest` runs through push_build.sh on javPc. It replaces the public
 # pre-release "Latest build" with this commit's APK (owner, 2026-12-18), and adds the numbered draft only when the
 # version is new and its notes exist.
 set -euo pipefail
@@ -85,7 +85,7 @@ cp "$apk_built" "$apk"
 (cd "$out" && sha256sum "$(basename "$apk")" >"$(basename "$apk").sha256")
 
 if [[ "$mode" == latest ]]; then
-    # One public pre-release that every push replaces, so the newest APK is always in the same place on Releases (owner, 2026-12-18).
+    # One rolling pre-release keeps the newest development APK at a stable link.
     latest="$out/tatmain-$version-${commit:0:7}.apk"
     cp "$apk_built" "$latest"
     (cd "$out" && sha256sum "$(basename "$latest")" >"$(basename "$latest").sha256")

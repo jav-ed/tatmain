@@ -7,6 +7,23 @@ name: Build the APK
 on:
   push:
     branches: [main]
+    paths:
+      # Build by default. A mixed push still builds if any changed file is included.
+      - '**'
+      - '!**/*.md'
+      - '!.github/assets/**'
+      - '!.github/ISSUE_TEMPLATE/**'
+      - '!LICENSE'
+      - '!LICENSES/**'
+      - '!NOTICE'
+      - '!Project_Manag/Docs/**'
+      - '!Project_Manag/Live_Working/**'
+      # Keep build inputs after the exclusions. The last matching rule wins.
+      - 'Project_Manag/Docs/Setup/App_Skills/app_skills.toml'
+      - 'Project_Manag/Docs/Release/Notes/**'
+      - '**/src/**/assets/**'
+      - '**/src/**/composeResources/**'
+      - '**/src/**/resources/**'
   workflow_dispatch:
 
 permissions:
