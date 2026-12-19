@@ -123,7 +123,7 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
                     }
                 }
                 homeEntries(wiring) { dot ->
-                    check(dot.isSpecified) { "All features opened before the Home drop had a position" }
+                    check(dot.isSpecified) { "Overview opened before the Home drop had a position" }
                     menuDot = dot
                     wiring.value.open(MainMenu)
                 }

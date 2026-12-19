@@ -7,6 +7,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.example.quran.core.app.AppState
 import com.example.quran.core.design.components.loading.QuranTextPage
+import com.example.quran.navigation.AppNews
 import com.example.quran.navigation.Reader
 import com.example.quran.navigation.RecitersPage
 import com.example.quran.navigation.ReadingAppearance
@@ -50,6 +51,7 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                     onOpenTranslations = openTranslations,
                     onOpenReciters = { open(RecitersPage) },
                     onShown = actions.markWelcomed,
+                    onFeedback = { open(AppNews) },
                     // "Start reading" does what it says: the Quran opens at its first ayah with the home under it. "Skip" goes to the home.
                     onStart = { replaceTop(Reader(surah = 1, ayah = 1)) },
                     onSkip = { back() },

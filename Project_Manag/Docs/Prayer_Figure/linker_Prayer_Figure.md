@@ -2,7 +2,7 @@
 
 Everything about the 3D figure of a man praying lives in this folder (owner, 2026-10-12). It began as a wish for the line "Prayer times" on the main menu: a figure who makes takbeer with the hands at the ears. The owner then asked for realistic clothes, a white shalwar kameez with a green crescent, and later for the two fard rak'ahs of Fajr as an animation. The figure is made in Blender with our own scripts, so every picture of it can be made again.
 
-**Portrait, 2026-12-15.** The still in takbeer has its own fitted sleeves, cuffs and collar, with the original rig, head and hands. The owner chose this portrait for the Prayer times row in [All features](../Design/Navigation/linker_Navigation.md). An editable Blender scene and transparent render can be generated with [the portrait recipe](how_It_Is_Built.md#make-the-portrait).
+**Portrait, 2026-12-15.** The still in takbeer has its own fitted sleeves, cuffs and collar, with the original rig, head and hands. The owner chose this portrait for the Prayer times row in [Overview](../Design/Navigation/linker_Navigation.md). An editable Blender scene and transparent render can be generated with [the portrait recipe](how_It_Is_Built.md#make-the-portrait).
 
 **Animation remains parked.** The full-body model has a separate cloth solver. The fitted portrait is specific to one pose and does not resolve the problems in [Cloth and the animation](cloth_And_Animation.md).
 

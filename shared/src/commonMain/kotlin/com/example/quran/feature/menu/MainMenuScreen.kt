@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -28,39 +29,44 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.model.PageNames
 
 /** The drop and the swipe both bring this page. Keep the two exits in reach as the contents scroll. */
 @Composable
 fun MainMenuScreen(
     reading: ReadingPlace,
     onOpenQuran: () -> Unit,
-    sections: List<MenuSection>,
+    sections: MenuSections,
     onOpenSettings: () -> Unit,
     onOpenHome: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = QuranTheme.colors
     val scroll = rememberScrollState()
-    Box(modifier.fillMaxSize().background(colors.background).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
+    Box(
+        modifier.fillMaxSize().background(if (colors.isDark) colors.heroDeep else colors.background)
+            .statusBarsPadding().background(colors.background).safeDrawingPadding(),
+        contentAlignment = Alignment.TopCenter,
+    ) {
         Column(Modifier.widthIn(max = Spacing.readingColumn).fillMaxSize()) {
             Row(
-                Modifier.fillMaxWidth().drawBehind {
+                Modifier.fillMaxWidth().background(colors.heroDeep).drawBehind {
                     if (scroll.canScrollBackward) {
                         val edge = size.height - HAIRLINE.toPx() / 2
                         drawLine(colors.divider, Offset(0f, edge), Offset(size.width, edge), HAIRLINE.toPx())
                     }
-                }.padding(horizontal = Spacing.m, vertical = Spacing.s),
+                }.padding(horizontal = Spacing.m, vertical = Spacing.xxs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 SymbolButton(MenuWords.HOME, onOpenHome, Modifier.size(Spacing.touchTarget)) {
-                    LucideIcon(LucideIcons.House, colors.accent, size = IconSize.action)
+                    LucideIcon(LucideIcons.House, colors.onHero, size = IconSize.action)
                 }
                 FitText(
                     MenuWords.TITLE, QuranTheme.typography.entry,
-                    Modifier.weight(1f).semantics { heading() }, textAlign = TextAlign.Center,
+                    Modifier.weight(1f).semantics { heading() }, color = colors.onHero, textAlign = TextAlign.Center,
                 )
                 SymbolButton("Settings", onOpenSettings, Modifier.size(Spacing.touchTarget)) {
-                    LucideIcon(LucideIcons.Settings, colors.text, size = IconSize.action)
+                    LucideIcon(LucideIcons.Settings, colors.onHero, size = IconSize.action)
                 }
             }
             MenuBody(
@@ -72,6 +78,6 @@ fun MainMenuScreen(
 }
 
 object MenuWords {
-    const val TITLE = "All features"
+    const val TITLE = PageNames.OVERVIEW
     const val HOME = "Home"
 }

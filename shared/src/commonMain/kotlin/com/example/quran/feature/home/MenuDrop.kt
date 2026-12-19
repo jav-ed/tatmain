@@ -16,7 +16,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.tatmain.DROP_ANCHOR_FRACTION
 import com.example.quran.core.design.marks.tatmain.TatmainDrop
 
-/** Home and its miniature share the mark. Only the live button can open All features. */
+/** Home and its miniature share the mark. Only the live button can open Overview. */
 @Composable
 internal fun BoxScope.MenuDrop(touch: HomeTouch?, ink: Color) {
     val place = Modifier.align(Alignment.TopEnd).padding(Spacing.m).size(Spacing.touchTarget)

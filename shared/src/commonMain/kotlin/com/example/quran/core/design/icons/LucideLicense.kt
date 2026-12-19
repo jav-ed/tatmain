@@ -46,5 +46,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE."""
 
     /** The icons of the app that come from Feather, by their Lucide names. */
-    val featherIconsUsed: List<String> = listOf("arrow-down", "arrow-left", "arrow-right", "arrow-up", "arrow-up-left", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chevrons-down", "clock", "code", "compass", "download", "external-link", "minus", "moon", "plus", "search", "square", "target", "trash", "type", "x")
+    val featherIconsUsed: List<String> = listOf("arrow-down", "arrow-left", "arrow-right", "arrow-up", "arrow-up-left", "arrow-up-right", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chevrons-down", "clock", "code", "compass", "download", "external-link", "minus", "moon", "plus", "search", "square", "target", "trash", "type", "x")
 }

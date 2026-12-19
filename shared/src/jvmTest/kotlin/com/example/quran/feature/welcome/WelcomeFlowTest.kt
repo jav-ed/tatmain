@@ -36,7 +36,7 @@ class WelcomeFlowTest : FlowTest() {
         val store = newStore(firstRun = true)
         firstLaunch(store) {
             assertShown("Skip")
-            assertShown("Tatmain")
+            assertDescribed("Tatmain")
             assertShown("Our reflection")
             assertNotDescribed("Pause animation")
             onNodeWithText("Continue").performClick()
@@ -47,6 +47,12 @@ class WelcomeFlowTest : FlowTest() {
                 assertShown("Report a bug on GitHub")
                 onNodeWithText("Close").performClick()
                 assertShown("Reading preferences")
+                onNodeWithText("About this release").performScrollTo().performClick()
+                onNodeWithText("Open Feedback").performScrollTo().performClick()
+                assertShown("Write to us")
+                onNodeWithContentDescription("Back").performClick()
+                assertShown("Reading preferences")
+                assertMissing("Open Feedback")
             }
             // The Bismillah is the imported text of 1:1, read from the file here, nothing is typed.
             val imported = File(System.getProperty("quran.assets.dir"), "Text/Tanzil/quran-uthmani.txt").readLines(Charsets.UTF_8)
@@ -61,7 +67,7 @@ class WelcomeFlowTest : FlowTest() {
         firstLaunch(store) {
             onNodeWithText("Skip").performClick()
             // The home has the corner button that opens the page of all features: the welcome page is known by its Skip.
-            assertDescribed("All features")
+            assertDescribed("Overview")
             assertMissing("Skip")
         }
         val saved = runBlocking { store.load() }
@@ -108,12 +114,12 @@ class WelcomeFlowTest : FlowTest() {
         val store = newStore(firstRun = true)
         firstLaunch(store) {
             onNodeWithText("Skip").performClick()
-            assertDescribed("All features")
+            assertDescribed("Overview")
         }
-        runApp(store, ready = "All features", startRoutes = null) {
+        runApp(store, ready = "Overview", startRoutes = null) {
             assertMissing("Skip")
             assertMissing("Report a bug on GitHub")
-            onNodeWithContentDescription("All features").performClick()
+            onNodeWithContentDescription("Overview").performClick()
             assertShown("Feedback")
             assertMissing("Early release")
             if (EARLY_RELEASE) {

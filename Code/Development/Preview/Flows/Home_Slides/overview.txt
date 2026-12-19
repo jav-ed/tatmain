@@ -1,0 +1,28 @@
+# Use with a chosen size, theme, text scale, reading position and optional prayer place.
+route: menu
+clock: settled
+now: 2026-10-09T12:30:00Z
+see: Overview
+shot: overview.png
+reveal: Prayer times
+checkcontrol: button | Prayer times
+reveal: Calendar
+checkcontrol: button | Calendar
+shot: today.png
+reveal: Reading goal
+checkcontrol: button | Reading goal
+shot: yours.png
+reveal: About this release
+tap: About this release
+wait: 800
+shot: release.png
+reveal: Open Feedback
+tap: Open Feedback
+wait: 800
+see: Write to us
+shot: feedback.png
+reveal: Releases
+shot: github.png
+tap: Back
+wait: 800
+see: Overview

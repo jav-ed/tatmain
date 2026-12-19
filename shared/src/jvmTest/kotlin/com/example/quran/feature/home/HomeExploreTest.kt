@@ -19,24 +19,24 @@ class HomeExploreTest : FlowTest() {
     @Test
     fun aHoldOpensTheViewerAndBackRestoresTheSwipe() {
         val store = home()
-        runApp(store, ready = "All features", startRoutes = null) {
+        runApp(store, ready = "Overview", startRoutes = null) {
             onRoot().performTouchInput { longClick(Offset(centerX, height * .64f)) }
             assertDescribed("Close preview")
             onNodeWithContentDescription("Preview time").performSemanticsAction(SemanticsActions.SetProgress) { it(60f) }
             onRoot().performTouchInput { swipeLeft() }
             assertDescribed("Close preview")
             systemBack()
-            assertDescribed("All features")
+            assertDescribed("Overview")
             assertEquals(landscape, runBlocking { store.home.load() })
             onRoot().performTouchInput { swipeDown() }
-            assertShown("All features")
+            assertShown("Overview")
         }
     }
 
     @Test
     fun changeFromTheViewerOpensScenesAndBackSkipsTheViewer() {
         val store = home()
-        runApp(store, ready = "All features", startRoutes = null) {
+        runApp(store, ready = "Overview", startRoutes = null) {
             onRoot().performTouchInput { longClick(Offset(centerX, height * .64f)) }
             onNodeWithContentDescription("Preview time").performSemanticsAction(SemanticsActions.SetProgress) { it(60f) }
             onNodeWithText("Change background").performClick()
@@ -48,51 +48,51 @@ class HomeExploreTest : FlowTest() {
             onNodeWithText("Quiet page").performScrollTo().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.picture == ScenePicture.Quiet }
             systemBack()
-            assertDescribed("All features")
+            assertDescribed("Overview")
             assertNotDescribed("Close preview")
             // A plain background must still offer a way out.
             onRoot().performTouchInput { longClick(Offset(centerX, height * .64f)) }
             assertShown("Quiet page")
             assertNotDescribed("Close preview")
             systemBack()
-            assertDescribed("All features")
+            assertDescribed("Overview")
         }
     }
 
     @Test
-    fun accessibilityCanOpenTheScenePickerDirectly() = runApp(home(), ready = "All features", startRoutes = null) {
+    fun accessibilityCanOpenTheScenePickerDirectly() = runApp(home(), ready = "Overview", startRoutes = null) {
         val action = onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions))
             .fetchSemanticsNode().config[SemanticsActions.CustomActions].single { it.label == "Change background" }
         runOnIdle { action.action() }
         assertShown("Quiet page")
         systemBack()
-        assertDescribed("All features")
+        assertDescribed("Overview")
     }
 
     @Test
-    fun tappingTheDropOpensAllFeaturesAndBackRestoresTheButton() = runApp(home(), ready = "All features", startRoutes = null) {
-        val drop = onNodeWithContentDescription("All features")
+    fun tappingTheDropOpensAllFeaturesAndBackRestoresTheButton() = runApp(home(), ready = "Overview", startRoutes = null) {
+        val drop = onNodeWithContentDescription("Overview")
         drop.assertHasClickAction().assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
         drop.performTouchInput { click() }
         assertShown("All surahs")
         systemBack()
-        assertDescribed("All features")
+        assertDescribed("Overview")
         assertMissing("All surahs")
     }
 
     @Test
-    fun aHoldOnAButtonStillBelongsToTheButton() = runApp(home(), ready = "All features", startRoutes = null) {
-        onNodeWithContentDescription("All features").performTouchInput { longClick() }
+    fun aHoldOnAButtonStillBelongsToTheButton() = runApp(home(), ready = "Overview", startRoutes = null) {
+        onNodeWithContentDescription("Overview").performTouchInput { longClick() }
         assertNotDescribed("Close preview")
-        assertShown("All features")
+        assertShown("Overview")
     }
 
     @Test
-    fun theViewerIsAlsoAvailableWithoutHolding() = runApp(home(), ready = "All features", startRoutes = null) {
+    fun theViewerIsAlsoAvailableWithoutHolding() = runApp(home(), ready = "Overview", startRoutes = null) {
         val action = onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions))
             .fetchSemanticsNode().config[SemanticsActions.CustomActions].single { it.label == "Explore background" }
         runOnIdle { action.action() }
         onNodeWithContentDescription("Close preview").performClick()
-        assertDescribed("All features")
+        assertDescribed("Overview")
     }
 }

@@ -14,5 +14,5 @@ internal fun homeWays(): List<Way> = listOf(
     Way("Prayer times", { swipeUp() }, { swipeDown() }),
     Way("All surahs", { swipeRight() }, { swipeLeft() }),
     Way("Calendar", { swipeLeft() }, { swipeRight() }),
-    Way("All features", { swipeDown() }, { swipeUp() }),
+    Way("Overview", { swipeDown() }, { swipeUp() }),
 )

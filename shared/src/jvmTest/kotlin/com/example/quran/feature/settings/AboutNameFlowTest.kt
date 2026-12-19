@@ -9,7 +9,7 @@ import com.example.quran.navigation.parseStartRoute
 import java.io.File
 import kotlin.test.Test
 
-/** The name of the app (Project_Manag/Docs/Brand/app_Name.md): explained on the credits page with the Arabic word from the imported text. The home and the page of all features carry the day and "All features", not the name. */
+/** The name of the app (Project_Manag/Docs/Brand/app_Name.md): explained on the credits page with the Arabic word from the imported text. The home and the page of all features carry the day and "Overview", not the name. */
 @OptIn(ExperimentalTestApi::class)
 class AboutNameFlowTest : FlowTest() {
     // The word of 13:28 as the imported file has it: the eleventh, read from the file, not typed.
@@ -17,8 +17,8 @@ class AboutNameFlowTest : FlowTest() {
         .first { it.startsWith("13|28|") }.substringAfter("13|28|").split(' ')[10]
 
     @Test
-    fun thePageOfAllFeaturesIsTitledByWhatItIsAndNotWithTheName() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu")) {
-        assertShown("All features")
+    fun thePageOfAllFeaturesIsTitledByWhatItIsAndNotWithTheName() = runApp(newStore(), ready = "Overview", startRoutes = parseStartRoute("menu")) {
+        assertShown("Overview")
         assertMissing("Tatmain")
         assertMissing("Quran")
     }

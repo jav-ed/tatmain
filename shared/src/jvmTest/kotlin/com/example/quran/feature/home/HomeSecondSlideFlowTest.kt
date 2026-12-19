@@ -35,30 +35,30 @@ class HomeSecondSlideFlowTest : FlowTest() {
     private fun SkikoComposeUiTest.waitForPage() = waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription("Open in full screen").isEmpty() }
 
     @Test
-    fun systemBackFromEachPageReturnsToHomeWithoutAnotherLayer() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
+    fun systemBackFromEachPageReturnsToHomeWithoutAnotherLayer() = runApp(storeWith(seen), ready = "Overview", startRoutes = null, zonedClock = friday) {
         for (way in homeWays()) {
             onRoot().performTouchInput { way.out(this) }
             assertShown(way.marker)
             assertNotDescribed("Open in full screen")
             systemBack()
-            assertDescribed("All features")
+            assertDescribed("Overview")
             assertMissing(way.marker)
         }
     }
 
     @Test
-    fun thePillCanExpandOnceAndBackSkipsTheGlance() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
+    fun thePillCanExpandOnceAndBackSkipsTheGlance() = runApp(storeWith(seen), ready = "Overview", startRoutes = null) {
         onNodeWithText("Choose a place for the prayer times").performClick()
         waitForView()
         onNodeWithContentDescription("Open in full screen").performClick()
         waitForPage()
         assertDescribed("Search by city or country")
         systemBack()
-        assertDescribed("All features")
+        assertDescribed("Overview")
     }
 
     @Test
-    fun aShortSecondSlideLeavesTheViewOpen() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
+    fun aShortSecondSlideLeavesTheViewOpen() = runApp(storeWith(seen), ready = "Overview", startRoutes = null, zonedClock = friday) {
         onNodeWithText("Choose a place for the prayer times").performClick()
         assertShown("Prayer times")
         waitForView()
@@ -70,7 +70,7 @@ class HomeSecondSlideFlowTest : FlowTest() {
     }
 
     @Test
-    fun aViewWithoutAFullPageStaysOpenWhenItIsSlidAgain() = runApp(storeWith(seen.assign(FingerDirection.Up, HomeContent.Yours)), ready = "All features", startRoutes = null) {
+    fun aViewWithoutAFullPageStaysOpenWhenItIsSlidAgain() = runApp(storeWith(seen.assign(FingerDirection.Up, HomeContent.Yours)), ready = "Overview", startRoutes = null) {
         onRoot().performTouchInput { swipeUp() }
         assertShown("What you saved and wrote")
         onRoot().performTouchInput { swipeUp() }
@@ -82,7 +82,7 @@ class HomeSecondSlideFlowTest : FlowTest() {
     @Test
     fun thePhoneTicksOnceWhereLiftingTheFingerWouldOpenThePage() {
         val haptics = RecordingHaptics()
-        runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday, haptic = haptics) {
+        runApp(storeWith(seen), ready = "Overview", startRoutes = null, zonedClock = friday, haptic = haptics) {
             onNodeWithText("Choose a place for the prayer times").performClick()
             waitForView()
             // A second finger goes up in many small steps, as a finger does, and stays down.

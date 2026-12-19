@@ -5,6 +5,8 @@ package com.example.quran.core.model
  * whoever works on the app can point at a page by one name (owner, 2026-12-04). The features cannot import each other, so the name lives here once.
  */
 object PageNames {
+    const val OVERVIEW = "Overview"
+
     /** The page of the surahs, with the other ways to browse (juz, hizb, page, ruku) and the search. Once called "Quran", which the owner did not want (2026-12-04). */
     const val ALL_SURAHS = "All surahs"
 

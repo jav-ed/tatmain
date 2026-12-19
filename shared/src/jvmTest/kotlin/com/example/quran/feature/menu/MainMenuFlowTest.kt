@@ -16,6 +16,7 @@ import com.example.quran.core.time.JavaZonedClock
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
+import kotlin.test.assertTrue
 import kotlin.time.Instant
 
 /**
@@ -28,9 +29,10 @@ class MainMenuFlowTest : FlowTest() {
     private val friday = JavaZonedClock(now = { Instant.parse("2026-10-09T12:30:00Z").epochSeconds })
 
     @Test
-    fun thePageOfAllFeaturesShowsEveryFeatureAndTheGear() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
-        // The day is told with the Hijri date first, and the Gregorian one beside it in the same line.
-        assertShown("28 Rabi' al-Thani 1448 · 9 October", substring = true)
+    fun overviewShowsEveryFeatureAndTheGear() = runApp(newStore(), ready = "Overview", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
+        val hijri = onNodeWithText("28 Rabi' al-Thani", useUnmergedTree = true).fetchSemanticsNode()
+        val gregorian = onNodeWithText("9 October", useUnmergedTree = true).fetchSemanticsNode()
+        assertTrue(hijri.boundsInRoot.top < gregorian.boundsInRoot.top)
         assertDescribed("Settings")
         assertShown("All surahs")
         assertShown("Prayer times")
@@ -42,7 +44,7 @@ class MainMenuFlowTest : FlowTest() {
     }
 
     @Test
-    fun aReaderWhoHasNotReadYetIsOfferedTheStartOfTheQuran() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu")) {
+    fun aReaderWhoHasNotReadYetIsOfferedTheStartOfTheQuran() = runApp(newStore(), ready = "Overview", startRoutes = parseStartRoute("menu")) {
         assertShown("Start reading")
         assertShown("Al-Faatiha")
     }
@@ -51,7 +53,7 @@ class MainMenuFlowTest : FlowTest() {
     fun theCardTakesAReaderBackToWhereTheyStopped() {
         val store = newStore()
         runBlocking { store.savePosition(AyahRef(18, 10)) }
-        runApp(store, ready = "All features", startRoutes = parseStartRoute("menu")) {
+        runApp(store, ready = "Overview", startRoutes = parseStartRoute("menu")) {
             assertShown("Continue reading")
             assertShown("Ayah 10 of 110")
             onNodeWithText("Continue reading").performClick()
@@ -60,34 +62,35 @@ class MainMenuFlowTest : FlowTest() {
     }
 
     @Test
-    fun theQuranRowOpensTheQuranPageAndBackReturnsToTheMenu() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu")) {
+    fun theQuranRowOpensTheQuranPageAndBackReturnsToTheMenu() = runApp(newStore(), ready = "Overview", startRoutes = parseStartRoute("menu")) {
         onNodeWithText("All surahs").performClick()
         assertOnAllSurahs()
         assertShown("Al-Faatiha")
 
         onNodeWithContentDescription("Back").performClick()
 
-        assertShown("All features")
+        assertShown("Overview")
     }
 
     @Test
-    fun theGearOpensTheSettingsAndBackReturnsToTheMenu() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu")) {
+    fun theGearOpensTheSettingsAndBackReturnsToTheMenu() = runApp(newStore(), ready = "Overview", startRoutes = parseStartRoute("menu")) {
         onNodeWithContentDescription("Settings").performClick()
         assertShown("About")
 
         onNodeWithContentDescription("Back").performClick()
 
-        assertShown("All features")
+        assertShown("Overview")
     }
 
     @Test
-    fun theCalendarRowKeepsTheDayBesideItsMonth() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
-        assertShown("28 Rabi' al-Thani 1448 · 9 October")
+    fun theCalendarRowKeepsTheDayBesideItsMonth() = runApp(newStore(), ready = "Overview", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
+        assertShown("28 Rabi' al-Thani")
+        assertShown("9 October")
         assertMissing("28")
     }
 
     @Test
-    fun withNoPlaceChosenThePrayerLineSaysWhatIsNeededAndNoTime() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
+    fun withNoPlaceChosenThePrayerLineSaysWhatIsNeededAndNoTime() = runApp(newStore(), ready = "Overview", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
         assertShown("Choose your place")
         assertMissing("18:01")
     }
@@ -97,7 +100,7 @@ class MainMenuFlowTest : FlowTest() {
         val store = newStore()
         val makkah = PrayerSettings(place = runBlocking { WorldPlaces.load() }.search("makkah").single(), method = CalculationMethod.UmmAlQura)
         runBlocking { store.prayer.save(makkah) }
-        runApp(store, ready = "All features", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
+        runApp(store, ready = "Overview", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
             assertShown("Maghrib in 2 h 31 min")
             assertShown("18:01")
             onNodeWithText("Prayer times").performClick()
@@ -108,13 +111,15 @@ class MainMenuFlowTest : FlowTest() {
     @Test
     fun withTheGregorianDateFirstTheDayLineLeadsWithItAndTheHijriDateFollows() {
         val store = newStore().also { runBlocking { it.calendar.save(CalendarSettings(lead = DateLead.Gregorian)) } }
-        runApp(store, ready = "All features", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
-            assertShown("9 October · 28 Rabi' al-Thani 1448", substring = true)
+        runApp(store, ready = "Overview", startRoutes = parseStartRoute("menu"), zonedClock = friday) {
+            val hijri = onNodeWithText("28 Rabi' al-Thani", useUnmergedTree = true).fetchSemanticsNode()
+            val gregorian = onNodeWithText("9 October", useUnmergedTree = true).fetchSemanticsNode()
+            assertTrue(gregorian.boundsInRoot.top < hijri.boundsInRoot.top)
         }
     }
 
     @Test
-    fun theLinesOfYoursOpenTheirPages() = runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu")) {
+    fun theLinesOfYoursOpenTheirPages() = runApp(newStore(), ready = "Overview", startRoutes = parseStartRoute("menu")) {
         onNodeWithText("Reading goal").performScrollTo().performClick()
         assertShown("Duration")
     }
@@ -125,7 +130,7 @@ class MainMenuFlowTest : FlowTest() {
             personalData.replaceSavedPassages(setOf(com.example.quran.core.model.SavedPassage(AyahRef(2, 34)), com.example.quran.core.model.SavedPassage(AyahRef(18, 10))))
             personalData.addNote(com.example.quran.core.model.SavedPassage(AyahRef(2, 34)), "a note")
         }
-        runApp(newStore(), ready = "All features", startRoutes = parseStartRoute("menu")) {
+        runApp(newStore(), ready = "Overview", startRoutes = parseStartRoute("menu")) {
             // Two saved places, one note, and no collection: a count of nothing is not shown.
             assertShown("2")
             assertShown("1")

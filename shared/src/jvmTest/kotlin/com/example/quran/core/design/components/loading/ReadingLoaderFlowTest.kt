@@ -37,7 +37,7 @@ class ReadingLoaderFlowTest : FlowTest() {
     fun theTextComesWithItsThreeStepsAndTheBarLeavesWithThanks() {
         val release = CompletableDeferred<Unit>()
         fetcher.beforeAnswer = { release.await() }
-        runApp(newStore(), startRoutes = listOf(HomePage), ready = "All features", downloads = support, textInstalled = false) {
+        runApp(newStore(), startRoutes = listOf(HomePage), ready = "Overview", downloads = support, textInstalled = false) {
             assertShown("Bismillah")
             assertShown("Downloading Arabic (Quran)")
             assertShown("Downloaded")
@@ -55,7 +55,7 @@ class ReadingLoaderFlowTest : FlowTest() {
     fun aStopSaysWhyAndTryAgainBringsTheText() {
         var offline = true
         fetcher.beforeAnswer = { if (offline) throw DownloadFailure.NoConnection() }
-        runApp(newStore(), startRoutes = listOf(HomePage), ready = "All features", downloads = support, textInstalled = false) {
+        runApp(newStore(), startRoutes = listOf(HomePage), ready = "Overview", downloads = support, textInstalled = false) {
             assertShown("No connection", substring = true)
             assertShown("Try again")
 

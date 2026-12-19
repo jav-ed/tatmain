@@ -13,7 +13,7 @@ see: Quiet page
 shot: scenes.png
 tap: Quiet page
 tap: Back
-see: All features
+see: Overview
 missing: Close preview
 shot: quiet.png
 holdat: 0.5 0.64

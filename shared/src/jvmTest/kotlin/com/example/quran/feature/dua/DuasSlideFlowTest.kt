@@ -29,7 +29,7 @@ class DuasSlideFlowTest : FlowTest() {
     // The reader put the duas on the slide up, and has slid the home before (so the hint does not stand in the way).
     private fun runSlide(flow: SkikoComposeUiTest.() -> Unit) {
         val store = newStore().also { runBlocking { it.home.save(HomeSettings(hintSeen = true).assign(FingerDirection.Up, HomeContent.Duas)) } }
-        runApp(store, ready = "All features", startRoutes = null, duasFile = file) {
+        runApp(store, ready = "Overview", startRoutes = null, duasFile = file) {
             onRoot().performTouchInput { swipeUp() }
             flow()
         }

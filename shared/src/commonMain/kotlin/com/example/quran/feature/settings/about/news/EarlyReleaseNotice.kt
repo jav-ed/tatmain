@@ -2,6 +2,7 @@ package com.example.quran.feature.settings.about.news
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -14,6 +15,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.pages.FootAction
 import com.example.quran.core.design.components.pages.SheetHost
 import com.example.quran.core.design.components.pages.SheetSurface
@@ -26,9 +28,9 @@ import com.example.quran.feature.settings.about.credits.source.LinkText
 // This describes the public app. It has no bearing on which GitHub releases we check.
 internal const val EARLY_RELEASE = true
 
-/** The same optional details open from reading preferences and All features. */
+/** The same optional details open from reading preferences and Overview. */
 @Composable
-internal fun EarlyReleaseNotice(content: @Composable (onOpenRelease: (() -> Unit)?) -> Unit) {
+internal fun EarlyReleaseNotice(onFeedback: () -> Unit, content: @Composable (onOpenRelease: (() -> Unit)?) -> Unit) {
     if (!EARLY_RELEASE) {
         content(null)
         return
@@ -42,16 +44,20 @@ internal fun EarlyReleaseNotice(content: @Composable (onOpenRelease: (() -> Unit
         }
         NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = open, onBackCompleted = dismiss)
         SheetHost(visible = open, onDismiss = dismiss) {
-            val action = FootAction.Ready("Close", dismiss, icon = LucideIcons.X)
+            val action = FootAction.Ready("Close", dismiss, icon = LucideIcons.X, quiet = true)
             SheetSurface(foot = action) {
                 val type = QuranTheme.typography
                 ReleaseDawn()
                 NoWidowText("Tatmain’s first public release", type.title, Modifier.semantics { heading() })
-                NoWidowText("We’re still refining the layout, and you may come across bugs. If anything breaks or feels confusing, please tell us.", type.body)
-                NoWidowText("You can report a bug or suggest a change anytime under All features → Feedback.", type.body)
-                NoWidowText("JazakAllahu khairan for helping us improve Tatmain.", type.body)
-                NoWidowText(PUBLIC_REPORTS, type.caption, color = QuranTheme.colors.textSecondary)
+                NoWidowText("We’re still refining the layout. If anything breaks or feels confusing, please tell us.", type.body)
+                NoWidowText("We welcome your ideas for Tatmain, too.", type.body)
+                NoWidowText("JazakAllahu khairan for helping us improve Tatmain.", type.compactEntry, color = QuranTheme.colors.ornamentText)
+                PrimaryButton("Open Feedback", {
+                    dismiss()
+                    onFeedback()
+                }, Modifier.fillMaxWidth(), icon = LucideIcons.Mail)
                 LinkText(REPORT_BUG, label = BUG_LABEL)
+                NoWidowText(PUBLIC_REPORTS, type.caption, color = QuranTheme.colors.textSecondary)
             }
         }
     }

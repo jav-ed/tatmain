@@ -4,20 +4,21 @@
 
 ## The decision: a main menu that shows the features
 
-The app grew from a reader into a reader, a recitation player, a prayer times page and a calendar, and more will inshallah come (duas, search, memorization). A bottom bar holds five places at most, so it was drawn, liked for its look and dropped for its limit (owner, 2026-10-12: "if you have all the icons at the bottom, then you would end up with too many icons"). The features are shown by **one main page that lists them**, now the page of **All features** behind the home, where the app opens ([the home](../Home/linker_Home.md)). Three kinds of page are kept apart:
+The app grew from a reader into a reader, a recitation player, a prayer times page and a calendar, and more will inshallah come (duas, search, memorization). A bottom bar holds five places at most, so it was drawn, liked for its look and dropped for its limit (owner, 2026-10-12: "if you have all the icons at the bottom, then you would end up with too many icons"). The features are shown by **one main page that lists them**, now the page of **Overview** behind the home, where the app opens ([the home](../Home/linker_Home.md)). Three kinds of page are kept apart:
 
 | Kind | What it is | How it looks |
 | --- | --- | --- |
-| **The main menu** (All features) | A place to continue reading the Quran and find any feature. | Home and Settings stay in reach above the scroll. One reading panel comes first, followed by Today, Yours and About the app. |
+| **The main menu** (Overview) | A place to continue reading the Quran and find any feature. | Home and Settings stay in reach above the scroll. One reading panel comes first, followed by Today, Yours and About the app. |
 | **A feature page** | The page of one feature: the Quran (the list, the search, the kinds of browsing), the prayer times, the calendar, the notes and so on. Each is its own world and looks like itself. | A back arrow and the title in the serif on top, one action at the right when the page has one. |
 | **Settings** | Every choice in groups (Reading, Look, Listening, Comfort), On this phone (Downloads, Back up and restore) and About (credits, the text check, privacy). | Opened by the gear only, never a line of the menu: choices and housekeeping are a different thing from features. |
 
-**All features, 2026-12-15.** The [Home gestures](../Home/home_Swipe_Views.md) and drop button share one `MainMenuEntry`. Keep the routes, availability and order in `entries/home/MenuSections.kt`. A new row belongs there. Keeping the list in one column gives long labels and larger type room to wrap. A grid gave all destinations equal weight, and a separate title and date occupied the space readers wanted for their own shortcuts.
+**Overview, 2026-12-19.** The [Home gestures](../Home/home_Swipe_Views.md) and drop button share one `MainMenuEntry`. The name reflects what readers can see before they tap, including their place, the next prayer and today’s dates. Keep the saved `HomeContent.AllFeatures` identifier for existing swipe assignments. The visible name lives in `PageNames.OVERVIEW`.
 
-- `feature/menu/MainMenuScreen.kt` keeps the Home button, title and Settings in a fixed row. Feature pages still have Back. About this release follows Feedback in builds that offer the note.
-- `ReadingBlock` is the only tinted panel. Start or resume reading above the progress line, or browse all surahs below. Keep the two actions independent. Use both names from the existing metadata. Large text moves them onto separate lines.
-- Use the [prayer portrait](../../Prayer_Figure/linker_Prayer_Figure.md) beside Prayer times. Give every symbol the same column so that the labels align. The time and name of the next prayer use the existing schedule. Calendar shows each day beside its month, following the reader’s calendar order. Counts of saved items appear only when present. Duas appears only with a catalog.
-- Keep the theme’s shared press feedback and the original gesture or drop transition. The paper ornament is static and mirrors with the panel. This avoids starting another animation on each return.
+- Keep routes, availability and order in `entries/home/MenuSections.kt`. Home, the title and Settings stay above the scroll. The existing drop and swipe transitions still bring the page into view.
+- The Horizon reading panel gives the two actions separate targets. Start or resume reading above the progress line, or browse all surahs below. Both names come from the existing metadata. The Dusk scene faces away from the words and is available offline. Run `uv run Code/Development/Design/Home_Landscapes/overview_art.py` to make the wide resource from the verified publication.
+- Daybook’s paired summary keeps prayer times beside Calendar. The [prayer portrait](../../Prayer_Figure/linker_Prayer_Figure.md) marks the live schedule, including its place setup action. Calendar keeps the reader’s date order and adjustment. It shows day and month here and full dates inside. Duas appears only with a catalog.
+- Horizon’s paired shortcuts keep saved counts and reading progress beside their destinations. Larger type and narrow windows give each shortcut and daily summary its own row. About the app keeps the update link when available, [Feedback and the release note](../../Release/updates.md#feedback-and-releases).
+- Use `uv run .agents/skills/app-skills/Code/Preview/offscreen.py "size: 384x832" "theme: Light" --script Code/Development/Preview/Flows/Home_Slides/overview.txt --output-dir Scratch/Screenshots/Overview` to check the controls and return from Feedback in builds with the release note. Include `"fontScale: 2" "direction: rtl"` for larger mirrored layouts.
 
 Earlier options are in [Findings and options](findings_And_Options.md).
 

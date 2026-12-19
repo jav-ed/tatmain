@@ -49,33 +49,33 @@ class HomeFlowTest : FlowTest() {
     private val seen = HomeSettings(hintSeen = true)
 
     @Test
-    fun theAppOpensOnTheHomeWithTheDayAndTheLineThatAsksForAPlace() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
+    fun theAppOpensOnTheHomeWithTheDayAndTheLineThatAsksForAPlace() = runApp(storeWith(seen), ready = "Overview", startRoutes = null, zonedClock = friday) {
         // The figure, the month and the year are one date for a screen reader: the day is told in one sentence.
         assertDescribed("28 Rabi' al-Thani 1448, Friday, 9 October")
         assertShown("Choose a place for the prayer times")
-        assertDescribed("All features")
+        assertDescribed("Overview")
     }
 
     @Test
-    fun theDropLeadsToAllFeaturesAndTheHomeButtonBringsTheReaderBack() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
-        onNodeWithContentDescription("All features").performClick()
+    fun theDropLeadsToAllFeaturesAndTheHomeButtonBringsTheReaderBack() = runApp(storeWith(seen), ready = "Overview", startRoutes = null) {
+        onNodeWithContentDescription("Overview").performClick()
         assertShown("All surahs")
         assertDescribed("Home")
 
         onNodeWithContentDescription("Home").performClick()
 
-        assertDescribed("All features")
+        assertDescribed("Overview")
         assertMissing("All surahs")
     }
 
     @Test
     fun aSlideRightBringsTheQuranAndAnOverviewThatIsOnNoSlideIsNotThere() {
-        runApp(storeWith(seen), ready = "All features", startRoutes = null) {
+        runApp(storeWith(seen), ready = "Overview", startRoutes = null) {
             onRoot().performTouchInput { swipeRight() }
             assertShown("All surahs")
         }
         // With nothing on the right the finger moves and the home stays as it is.
-        runApp(storeWith(seen.assign(FingerDirection.Right, HomeContent.Nothing)), ready = "All features", startRoutes = null) {
+        runApp(storeWith(seen.assign(FingerDirection.Right, HomeContent.Nothing)), ready = "Overview", startRoutes = null) {
             onRoot().performTouchInput { swipeRight() }
             waitForIdle()
             assertMissing("All surahs")
@@ -83,14 +83,14 @@ class HomeFlowTest : FlowTest() {
     }
 
     @Test
-    fun aSlideUpBringsWhatTheReaderPutThere() = runApp(storeWith(seen.assign(FingerDirection.Up, HomeContent.Yours)), ready = "All features", startRoutes = null) {
+    fun aSlideUpBringsWhatTheReaderPutThere() = runApp(storeWith(seen.assign(FingerDirection.Up, HomeContent.Yours)), ready = "Overview", startRoutes = null) {
         onRoot().performTouchInput { swipeUp() }
         assertShown("What you saved and wrote")
         assertShown("Saved ayat")
     }
 
     @Test
-    fun closingTheReleaseNoteKeepsTheHomeMenuAtTheSameRow() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
+    fun closingTheReleaseNoteKeepsTheHomeMenuAtTheSameRow() = runApp(storeWith(seen), ready = "Overview", startRoutes = null, zonedClock = friday) {
         onRoot().performTouchInput { swipeDown() }
         assertShown("Feedback")
         if (EARLY_RELEASE) {
@@ -109,7 +109,7 @@ class HomeFlowTest : FlowTest() {
 
     @Test
     fun preparingPagesLeavesHomeAndBackInChargeUntilOpening() = runApp(
-        storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday,
+        storeWith(seen), ready = "Overview", startRoutes = null, zonedClock = friday,
     ) {
         mainClock.advanceTimeBy(1800)
         waitForIdle()
@@ -133,12 +133,12 @@ class HomeFlowTest : FlowTest() {
 
     // The reverse swipe must leave Home ready for the next direction, including after scrolling the menu.
     @Test
-    fun theOppositeSwipeTakesAPageBackHomeInAllFourDirections() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
+    fun theOppositeSwipeTakesAPageBackHomeInAllFourDirections() = runApp(storeWith(seen), ready = "Overview", startRoutes = null, zonedClock = friday) {
         for (way in homeWays()) {
             onRoot().performTouchInput { way.out(this) }
             assertShown(way.marker)
             // The menu scrolls up before any excess motion can take it Home.
-            if (way.marker == "All features") {
+            if (way.marker == "Overview") {
                 onNodeWithText(if (EARLY_RELEASE) "About this release" else "Feedback").performScrollTo()
             }
             onRoot().performTouchInput { way.back(this) }
@@ -149,7 +149,7 @@ class HomeFlowTest : FlowTest() {
 
     // Start inside the content to exercise a horizontal page and a scrolling vertical page.
     @Test
-    fun aReverseSwipeCanStartInsideThePage() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
+    fun aReverseSwipeCanStartInsideThePage() = runApp(storeWith(seen), ready = "Overview", startRoutes = null) {
         onRoot().performTouchInput { swipeRight() }
         assertShown("All surahs")
         onRoot().performTouchInput { swipeLeft(startX = width * 0.6f, endX = width * 0.05f) }
@@ -162,20 +162,20 @@ class HomeFlowTest : FlowTest() {
     }
 
     @Test
-    fun eachSwipeOpensThePageAndItsOwnBackActionGoesStraightHome() = runApp(storeWith(seen), ready = "All features", startRoutes = null, zonedClock = friday) {
+    fun eachSwipeOpensThePageAndItsOwnBackActionGoesStraightHome() = runApp(storeWith(seen), ready = "Overview", startRoutes = null, zonedClock = friday) {
         for (view in homeWays()) {
             onRoot().performTouchInput { view.out(this) }
             assertShown(view.marker)
             assertNotDescribed("Open in full screen")
-            if (view.marker == "All features") onNodeWithContentDescription("Home").performClick() else onNodeWithContentDescription("Back").performClick()
-            assertDescribed("All features")
+            if (view.marker == "Overview") onNodeWithContentDescription("Home").performClick() else onNodeWithContentDescription("Back").performClick()
+            assertDescribed("Overview")
             assertMissing(view.marker)
         }
     }
 
     // Yours shows all four doors itself and each door is a page of its own, so its head has no button.
     @Test
-    fun aViewWithoutAFullPageHasNoButton() = runApp(storeWith(seen.assign(FingerDirection.Up, HomeContent.Yours)), ready = "All features", startRoutes = null) {
+    fun aViewWithoutAFullPageHasNoButton() = runApp(storeWith(seen.assign(FingerDirection.Up, HomeContent.Yours)), ready = "Overview", startRoutes = null) {
         onRoot().performTouchInput { swipeUp() }
         assertShown("What you saved and wrote")
         assertNotDescribed("Open in full screen")
@@ -183,13 +183,13 @@ class HomeFlowTest : FlowTest() {
 
     // The closing gesture belongs to the page, even when Home assigns it to a different destination.
     @Test
-    fun aSwipeDownOverPrayerTimesReturnsHomeAndOpensNothingElse() = runApp(storeWith(seen), ready = "All features", startRoutes = null) {
+    fun aSwipeDownOverPrayerTimesReturnsHomeAndOpensNothingElse() = runApp(storeWith(seen), ready = "Overview", startRoutes = null) {
         onRoot().performTouchInput { swipeUp() }
         assertShown("Prayer times")
         onRoot().performTouchInput { swipeDown() }
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Prayer times").isEmpty() }
         assertMissing("All surahs")
-        assertDescribed("All features")
+        assertDescribed("Overview")
     }
 
     // The duas are a choice of the slides only where the build holds a duas file (made-up rows): the page of the choice lists them then, and a build without the file does not.
@@ -208,7 +208,7 @@ class HomeFlowTest : FlowTest() {
     }
 
     @Test
-    fun customDuasSlideReturnsFromATopicToTheCategoriesAndThenHome() = runApp(storeWith(seen.assign(FingerDirection.Up, HomeContent.Duas)), ready = "All features", startRoutes = null, duasFile = duasFile) {
+    fun customDuasSlideReturnsFromATopicToTheCategoriesAndThenHome() = runApp(storeWith(seen.assign(FingerDirection.Up, HomeContent.Duas)), ready = "Overview", startRoutes = null, duasFile = duasFile) {
         onRoot().performTouchInput { swipeUp() }
         assertShown("Made up topic")
         onNodeWithText("Made up topic").performClick()
@@ -217,7 +217,7 @@ class HomeFlowTest : FlowTest() {
         assertShown("Made up topic")
         assertNotDescribed("Open in full screen")
         systemBack()
-        assertDescribed("All features")
+        assertDescribed("Overview")
     }
 
     @Test
@@ -225,15 +225,15 @@ class HomeFlowTest : FlowTest() {
         val store = newStore()
         val hint = "Slide up for prayer times, right for all surahs"
         // The names under the arrows at the edges are for the eye; the sentence is what a screen reader is told. Looking is not learning, so it comes again on the next start.
-        runApp(store, ready = "All features", startRoutes = null) { assertDescribed(hint) }
-        runApp(store, ready = "All features", startRoutes = null) {
+        runApp(store, ready = "Overview", startRoutes = null) { assertDescribed(hint) }
+        runApp(store, ready = "Overview", startRoutes = null) {
             assertDescribed(hint)
             onNodeWithTag(arrowTag(FingerDirection.Right), useUnmergedTree = true).assertExists()
             onRoot().performTouchInput { swipeRight() }
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.home.load() }.hintSeen }
         }
         // Once slid there is nothing left to learn, so the arrows are gone with the hand (owner, 2026-12-11).
-        runApp(store, ready = "All features", startRoutes = null) {
+        runApp(store, ready = "Overview", startRoutes = null) {
             assertNotDescribed(hint)
             onNodeWithTag(arrowTag(FingerDirection.Right), useUnmergedTree = true).assertDoesNotExist()
         }
@@ -244,13 +244,13 @@ class HomeFlowTest : FlowTest() {
     fun aTouchThatIsNoSlideEndsTheTeachingOfThisStartAndTheNextStartTeachesAgain() {
         val store = newStore()
         val hint = "Slide up for prayer times, right for all surahs"
-        runApp(store, ready = "All features", startRoutes = null) {
+        runApp(store, ready = "Overview", startRoutes = null) {
             assertDescribed(hint)
             onRoot().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription(hint).isEmpty() }
             assertEquals(false, runBlocking { store.home.load() }.hintSeen)
         }
-        runApp(store, ready = "All features", startRoutes = null) { assertDescribed(hint) }
+        runApp(store, ready = "Overview", startRoutes = null) { assertDescribed(hint) }
     }
 
     // The switch of the settings says it the other way round to what is saved ("the home has done teaching"): on for a new reader, off for one who has slid, and on again teaches again.
@@ -271,22 +271,22 @@ class HomeFlowTest : FlowTest() {
 
     @Test
     fun aTapOnAnArrowAtAnEdgeBringsWhatTheSlideBrings() {
-        runApp(storeWith(kept), ready = "All features", startRoutes = null) {
+        runApp(storeWith(kept), ready = "Overview", startRoutes = null) {
             // The arrows are no node for a screen reader, so a test finds them by their tag.
             onNodeWithTag(arrowTag(FingerDirection.Right), useUnmergedTree = true).performClick()
             assertShown("All surahs")
         }
         // The arrow and the drop both lead to the page with a Home button.
-        runApp(storeWith(kept), ready = "All features", startRoutes = null) {
+        runApp(storeWith(kept), ready = "Overview", startRoutes = null) {
             onNodeWithTag(arrowTag(FingerDirection.Down), useUnmergedTree = true).performClick()
-            assertShown("All features")
+            assertShown("Overview")
             assertDescribed("Home")
         }
     }
 
     // The arrow takes a tap and lies over the surface the home is slid on, so a finger that comes down on it and goes on must still be the slide of the home.
     @Test
-    fun aSlideThatStartsOnAnArrowStillSlidesTheHome() = runApp(storeWith(kept), ready = "All features", startRoutes = null) {
+    fun aSlideThatStartsOnAnArrowStillSlidesTheHome() = runApp(storeWith(kept), ready = "Overview", startRoutes = null) {
         onNodeWithTag(arrowTag(FingerDirection.Right), useUnmergedTree = true).performTouchInput {
             down(center)
             // A finger moves in many small steps, not in one jump.

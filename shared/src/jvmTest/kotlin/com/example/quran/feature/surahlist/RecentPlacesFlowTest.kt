@@ -25,7 +25,7 @@ class RecentPlacesFlowTest : FlowTest() {
     }
 
     @Test
-    fun theHomeSwipeOffersResumeAndHistoryWithoutADetour() = runApp(storeWithHistory(), startRoutes = parseStartRoute("home"), ready = "All features") {
+    fun theHomeSwipeOffersResumeAndHistoryWithoutADetour() = runApp(storeWithHistory(), startRoutes = parseStartRoute("home"), ready = "Overview") {
         onRoot().performTouchInput { swipeRight() }
         assertShown("Continue reading")
         assertShown("Recent")
@@ -34,7 +34,7 @@ class RecentPlacesFlowTest : FlowTest() {
         systemBack()
         assertShown("Continue reading")
         systemBack()
-        assertDescribed("All features")
+        assertDescribed("Overview")
     }
 
     @Test

@@ -9,7 +9,7 @@ A completed swipe takes the reader to the destination in one gesture. Back, the 
 | Up | Prayer times | The full daily schedule, place and sound controls |
 | Right | All surahs | Continue reading when a place is saved, search, browsing and Recent when earlier places exist |
 | Left | Calendar | A selectable month and the details of the selected day |
-| Down | All features | The same menu as the drop, including Home and Settings |
+| Down | Overview | The same menu as the drop, including Home and Settings |
 
 The directions are physical even in a mirrored layout. The [Home settings](home_Settings_Page.md) assign destinations. Swapping directions moves the whole behavior. Nothing disables a direction. Yours has no separate page, so it remains a compact group of links. Duas opens its full categories page when available.
 
@@ -20,7 +20,7 @@ A stationary hold opens the [background controls](background_Upgrades.md#where-a
 ## Where a gesture goes
 
 - A direction locks on the first drag past touch slop, away from system edges. The page follows the finger. `SlideDecision` owns the distance and speed thresholds. The arrows and screen-reader actions open the same destination.
-- A reverse swipe can take an open page Home. A swipe that moves the list stays with the list, even if it reaches the end. For example, in All features, scroll to the bottom, then swipe up again to go Home. A swipe over the fixed header can return directly. Back always gives a direct way out of the page.
+- A reverse swipe can take an open page Home. A swipe that moves the list stays with the list, even if it reaches the end. For example, in Overview, scroll to the bottom, then swipe up again to go Home. A swipe over the fixed header can return directly. Back always gives a direct way out of the page.
 - A full page uses the actual screen dimensions. Only compact views use the smaller panel or sheet measurements, grip, scrim and outside tap. When a full page settles, the landscape leaves composition. It returns as the page is dismissed.
 
 ## Owners in the code

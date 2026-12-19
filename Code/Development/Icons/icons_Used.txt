@@ -80,3 +80,9 @@ heart
 heart:filled
 square
 arrow-up-left
+
+# Feedback topics and external links
+arrow-up-right
+bug
+lightbulb
+library

@@ -17,11 +17,13 @@ object LucideIcons {
     val ArrowRight: ImageVector by lazy { lucideIcon("arrow-right") { stroke("M5 12h14"); stroke("m12 5 7 7-7 7") } }
     val ArrowUp: ImageVector by lazy { lucideIcon("arrow-up") { stroke("m5 12 7-7 7 7"); stroke("M12 19V5") } }
     val ArrowUpLeft: ImageVector by lazy { lucideIcon("arrow-up-left") { stroke("M7 17V7h10"); stroke("M17 17 7 7") } }
+    val ArrowUpRight: ImageVector by lazy { lucideIcon("arrow-up-right") { stroke("M7 7h10v10"); stroke("M7 17 17 7") } }
     val AudioLines: ImageVector by lazy { lucideIcon("audio-lines") { stroke("M2 10v3"); stroke("M6 6v11"); stroke("M10 3v18"); stroke("M14 8v7"); stroke("M18 5v13"); stroke("M22 10v3") } }
     val Bell: ImageVector by lazy { lucideIcon("bell") { stroke("M10.268 21a2 2 0 0 0 3.464 0"); stroke("M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326") } }
     val BellRing: ImageVector by lazy { lucideIcon("bell-ring") { stroke("M10.268 21a2 2 0 0 0 3.464 0"); stroke("M22 8c0-2.3-.8-4.3-2-6"); stroke("M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"); stroke("M4 2C2.8 3.7 2 5.7 2 8") } }
     val BookOpenText: ImageVector by lazy { lucideIcon("book-open-text") { stroke("M12 5v16"); stroke("M16 13h2"); stroke("M16 9h2"); stroke("M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"); stroke("M6 13h2"); stroke("M6 9h2") } }
     val Bookmark: ImageVector by lazy { lucideIcon("bookmark") { stroke("M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z") } }
+    val Bug: ImageVector by lazy { lucideIcon("bug") { stroke("M12 20v-9"); stroke("M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"); stroke("M14.12 3.88 16 2"); stroke("M21 21a4 4 0 0 0-3.81-4"); stroke("M21 5a4 4 0 0 1-3.55 3.97"); stroke("M22 13h-4"); stroke("M3 21a4 4 0 0 1 3.81-4"); stroke("M3 5a4 4 0 0 0 3.55 3.97"); stroke("M6 13H2"); stroke("m8 2 1.88 1.88"); stroke("M9 7.13V6a3 3 0 1 1 6 0v1.13") } }
     val CalendarDays: ImageVector by lazy { lucideIcon("calendar-days") { stroke("M8 2v3"); stroke("M16 2v3"); stroke("M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z"); stroke("M3 9h18"); stroke("M8 13h.01"); stroke("M12 13h.01"); stroke("M16 13h.01"); stroke("M8 17h.01"); stroke("M12 17h.01"); stroke("M16 17h.01") } }
     val Check: ImageVector by lazy { lucideIcon("check") { stroke("M20 6 9 17l-5-5") } }
     val ChevronDown: ImageVector by lazy { lucideIcon("chevron-down") { stroke("m6 9 6 6 6-6") } }
@@ -47,6 +49,8 @@ object LucideIcons {
     val Image: ImageVector by lazy { lucideIcon("image") { stroke("M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z"); stroke("M7 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z"); stroke("m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21") } }
     val KeyRound: ImageVector by lazy { lucideIcon("key-round") { stroke("M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"); filledStroke("M16 7.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0z") } }
     val Languages: ImageVector by lazy { lucideIcon("languages") { stroke("m5 8 6 6"); stroke("m4 14 6-6 2-3"); stroke("M2 5h12"); stroke("M7 2h1"); stroke("m22 22-5-10-5 10"); stroke("M14 18h6") } }
+    val Library: ImageVector by lazy { lucideIcon("library") { stroke("m16 6 4 14"); stroke("M12 6v14"); stroke("M8 8v12"); stroke("M4 4v16") } }
+    val Lightbulb: ImageVector by lazy { lucideIcon("lightbulb") { stroke("M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"); stroke("M9 18h6"); stroke("M10 22h4") } }
     val ListChecks: ImageVector by lazy { lucideIcon("list-checks") { stroke("M13 5h8"); stroke("M13 12h8"); stroke("M13 19h8"); stroke("m3 17 2 2 4-4"); stroke("m3 7 2 2 4-4") } }
     val Mail: ImageVector by lazy { lucideIcon("mail") { stroke("m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"); stroke("M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2z") } }
     val MapPin: ImageVector by lazy { lucideIcon("map-pin") { stroke("M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"); stroke("M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z") } }

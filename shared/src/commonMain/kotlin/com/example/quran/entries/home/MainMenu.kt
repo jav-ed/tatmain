@@ -1,13 +1,8 @@
 package com.example.quran.entries.home
 
-import com.example.quran.feature.settings.about.news.EarlyReleaseNotice
 import androidx.compose.runtime.Composable
 import com.example.quran.core.app.AppState
 import com.example.quran.core.app.PersonalState
-import com.example.quran.navigation.Reader
-import com.example.quran.navigation.Route
-import com.example.quran.navigation.SettingsPage
-import com.example.quran.navigation.SurahList
 import com.example.quran.core.dua.DuaCatalog
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
@@ -16,6 +11,12 @@ import com.example.quran.feature.calendar.CalendarControl
 import com.example.quran.feature.menu.MainMenuScreen
 import com.example.quran.feature.menu.ReadingPlace
 import com.example.quran.feature.prayer.PrayerControl
+import com.example.quran.feature.settings.about.news.EarlyReleaseNotice
+import com.example.quran.navigation.AppNews
+import com.example.quran.navigation.Reader
+import com.example.quran.navigation.Route
+import com.example.quran.navigation.SettingsPage
+import com.example.quran.navigation.SurahList
 
 /** The drop and the swipe use this entry, including the same reading position and release note. */
 @Composable
@@ -36,7 +37,7 @@ internal fun MainMenuEntry(
     /** A newer published version of the app, or null: About the app then leads with a line to it. */
     update: String?,
 ) {
-    EarlyReleaseNotice { onOpenRelease ->
+    EarlyReleaseNotice(onFeedback = { open(AppNews) }) { onOpenRelease ->
         MainMenuScreen(
             reading = readingPlace(state.metadata, position, open),
             onOpenQuran = { open(SurahList) },

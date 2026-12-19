@@ -9,20 +9,23 @@ sealed interface MenuMark {
     class Picture(val resource: DrawableResource) : MenuMark
 }
 
-/** A live time uses the accent. Counts and progress stay quiet beside the feature they describe. */
 class MenuLine(
     val mark: MenuMark,
     val name: String,
     val glance: Glance = Glance(),
-    val live: Boolean = false,
     val onOpen: () -> Unit,
 ) {
     constructor(icon: ImageVector, name: String, glance: Glance = Glance(), onOpen: () -> Unit) :
         this(MenuMark.Icon(icon), name, glance, onOpen = onOpen)
 }
 
-/** The lines that belong together under one name ("Today", "Yours"). */
-class MenuSection(val title: String, val lines: List<MenuLine>)
+class MenuSections(
+    val prayer: MenuLine,
+    val calendar: MenuLine,
+    val duas: MenuLine?,
+    val yours: List<MenuLine>,
+    val about: List<MenuLine>,
+)
 
 /** A missing position means a first visit. Both names come directly from the surah metadata. */
 class ReadingPlace(

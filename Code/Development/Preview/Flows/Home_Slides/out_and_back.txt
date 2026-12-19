@@ -12,26 +12,26 @@ wait: 800
 shot: out_1_up_open.png
 swipe: down
 wait: 800
-see: All features
+see: Overview
 shot: out_1_up_home.png
 swipe: right
 wait: 800
 shot: out_2_right_open.png
 swipe: left
 wait: 800
-see: All features
+see: Overview
 shot: out_2_right_home.png
 swipe: left
 wait: 800
 shot: out_3_left_open.png
 swipe: right
 wait: 800
-see: All features
+see: Overview
 shot: out_3_left_home.png
 swipe: down
 wait: 800
 shot: out_4_down_open.png
 swipe: up
 wait: 800
-see: All features
+see: Overview
 shot: out_4_down_home.png

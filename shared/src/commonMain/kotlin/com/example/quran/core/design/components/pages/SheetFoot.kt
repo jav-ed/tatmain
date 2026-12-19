@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
@@ -46,7 +47,14 @@ sealed interface FootAction {
     val label: String
 
     /** Ready to be tapped. [detail] is a small fact beside the word. Use a close icon when the action only dismisses the sheet. */
-    data class Ready(override val label: String, val onClick: () -> Unit, val detail: String? = null, val icon: ImageVector = LucideIcons.ArrowRight) : FootAction
+    data class Ready(
+        override val label: String,
+        val onClick: () -> Unit,
+        val detail: String? = null,
+        val icon: ImageVector = LucideIcons.ArrowRight,
+        /** For a secondary dismissal when the main action is in the content. */
+        val quiet: Boolean = false,
+    ) : FootAction
 
     /** It cannot be done now, and [reason] says why, where the fact stood. */
     data class Blocked(override val label: String, val reason: String) : FootAction
@@ -63,15 +71,19 @@ sealed interface FootAction {
 fun SheetFoot(action: FootAction) {
     val colors = QuranTheme.colors
     when (action) {
-        is FootAction.Ready -> FootRow(
-            action.label, action.detail, colors.onFoot, icon = action.icon,
-            Modifier.background(colors.foot).clickable(
-                interactionSource = null,
-                indication = remember(colors.onFoot) { QuranIndication(colors.onFoot) },
-                role = Role.Button,
-                onClick = action.onClick,
-            ),
-        )
+        is FootAction.Ready -> {
+            val ink = if (action.quiet) colors.text else colors.onFoot
+            if (action.quiet) HairlineDivider(Modifier.padding(horizontal = SHEET_SIDES))
+            FootRow(
+                action.label, action.detail, ink, icon = action.icon,
+                Modifier.background(if (action.quiet) colors.surface else colors.foot).clickable(
+                    interactionSource = null,
+                    indication = remember(ink) { QuranIndication(ink) },
+                    role = Role.Button,
+                    onClick = action.onClick,
+                ),
+            )
+        }
         // Said as a button that is off, so a screen reader and a switch user know the action is there and waiting.
         is FootAction.Blocked -> FootRow(
             action.label, action.reason, colors.onHighlightSecondary, icon = null,

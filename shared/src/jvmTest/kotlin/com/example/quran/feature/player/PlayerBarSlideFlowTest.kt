@@ -38,7 +38,7 @@ class PlayerBarSlideFlowTest : FlowTest() {
     fun fromHomeTheBarOpensThePlayingPlaceThenTheControls() {
         player.playFrom(perAyahVoice, surah = 2, surahName = "Al-Baqara", ayah = 34, ayahCount = 286)
         player.pause()
-        runApp(perAyahStore(), ready = "All features", startRoutes = parseStartRoute("home"), player = player) {
+        runApp(perAyahStore(), ready = "Overview", startRoutes = parseStartRoute("home"), player = player) {
             val bar = onNodeWithText("Ayah 34 of 286 · ", substring = true)
             bar.performTouchInput { click(Offset(36f, centerY)) }
             assertShown("2. Al-Baqara")
@@ -58,14 +58,14 @@ class PlayerBarSlideFlowTest : FlowTest() {
     fun pullingUpFromThePlayButtonOpensControlsWithoutStartingAudio() {
         player.playFrom(perAyahVoice, surah = 2, surahName = "Al-Baqara", ayah = 34, ayahCount = 286)
         player.pause()
-        runApp(perAyahStore(), ready = "All features", startRoutes = parseStartRoute("home"), player = player) {
+        runApp(perAyahStore(), ready = "Overview", startRoutes = parseStartRoute("home"), player = player) {
             onNodeWithContentDescription("Play").performTouchInput { swipe(center, center - Offset(0f, 160f)) }
             assertShown("Go to")
             assertShown("Options")
             assertTrue(engine.paused)
             assertEquals(34, playing().ayah.ayah)
             systemBack()
-            assertDescribed("All features")
+            assertDescribed("Overview")
         }
     }
 

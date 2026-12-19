@@ -34,16 +34,24 @@ class ContactFlowTest : FlowTest() {
         val links = Links()
         runApp(newStore(), ready = "Feedback", startRoutes = com.example.quran.navigation.parseStartRoute("news"), uriHandler = links) {
             assertTrue(links.opened.isEmpty())
-            onNodeWithText("Report a bug on GitHub").performScrollTo().performClick()
+            onNodeWithText("Report a bug").performScrollTo().performClick()
             assertEquals("https://github.com/jav-ed/tatmain/issues/new?template=bug.md", links.opened.single())
-            onNodeWithText("Suggest an improvement on GitHub").performScrollTo().performClick()
+            onNodeWithText("Suggest an idea").performScrollTo().performClick()
             assertEquals("https://github.com/jav-ed/tatmain/issues/new?template=suggestion.md", links.opened.last())
-            onNodeWithText("View known issues").performScrollTo().performClick()
+            onNodeWithText("Known issues").performScrollTo().performClick()
             assertEquals("https://github.com/jav-ed/tatmain/issues", links.opened.last())
-            onNodeWithText("Write to us").performScrollTo().performClick()
-            assertTrue(links.opened.last().startsWith("mailto:${SupportContact.EMAIL}?subject="))
-            onNodeWithText("Releases on GitHub").performScrollTo().performClick()
+            val topics = listOf("Report a problem", "Suggest an improvement", "Credits and removal requests", "Questions about sources", "Something else")
+            topics.forEach { label ->
+                onNodeWithText(label).performScrollTo().performClick()
+                assertTrue(links.opened.last().startsWith("mailto:${SupportContact.EMAIL}?subject="))
+            }
+            assertEquals(topics.size, links.opened.takeLast(topics.size).map { it.substringBefore("&body=") }.distinct().size)
+            onNodeWithText("Releases").performScrollTo().performClick()
             assertEquals("https://github.com/jav-ed/tatmain/releases", links.opened.last())
+            links.refuse = true
+            onNodeWithText("Report a problem").performScrollTo().performClick()
+            assertShown("No email app opened")
+            assertDescribed(SupportContact.EMAIL)
         }
     }
 

@@ -1,62 +1,69 @@
 package com.example.quran.feature.menu
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextAlign
-import com.example.quran.core.design.components.controls.HAIRLINE
-import com.example.quran.core.design.components.pages.RosettePaper
-import com.example.quran.core.design.components.rows.parts.RowChevron
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.FitText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
-import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
+import com.example.quran.core.design.layout.isNarrowScreen
 import com.example.quran.core.design.marks.quran.QuranMark
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.PageNames
 import com.example.quran.core.model.ReadingWords
+import com.example.quran.resources.Res
+import com.example.quran.resources.overview_dusk
+import org.jetbrains.compose.resources.painterResource
 
-/** A single piece of paper with two independent actions. The seam shows progress through this surah. */
 @Composable
-internal fun ReadingBlock(reading: ReadingPlace, onOpenQuran: () -> Unit, modifier: Modifier = Modifier) {
+internal fun ReadingBlock(reading: ReadingPlace, onOpenQuran: () -> Unit) {
     val colors = QuranTheme.colors
-    val shape = ControlStyle.featureCard
-    val paper = Brush.linearGradient(listOf(colors.tintedPaper, colors.surface))
-    Box(modifier.fillMaxWidth().clip(shape).background(paper).border(HAIRLINE, colors.divider, shape)) {
-        RosettePaper(Modifier.matchParentSize(), single = true)
+    val deep = colors.heroDeep
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val shape = if (colors.isDark) Modifier else Modifier.clip(RoundedCornerShape(bottomStart = Spacing.xl, bottomEnd = Spacing.xl))
+    Box(shape.fillMaxWidth().background(deep)) {
+        // Keep the minarets away from the words, including when the page reads from right to left.
+        Box(Modifier.matchParentSize().graphicsLayer { scaleX = if (rtl) -1f else 1f }) {
+            Image(painterResource(Res.drawable.overview_dusk), null, Modifier.matchParentSize(),
+                alignment = BiasAbsoluteAlignment(1f, .35f), contentScale = ContentScale.Crop)
+            Box(Modifier.matchParentSize()
+                .background(Brush.horizontalGradient(0f to deep.copy(alpha = .94f), .45f to deep.copy(alpha = .62f), .8f to deep.copy(alpha = .04f)))
+                .background(Brush.verticalGradient(0f to deep, .23f to deep.copy(alpha = .02f), .59f to deep.copy(alpha = .12f),
+                    1f to if (colors.isDark) colors.background else deep)))
+        }
         Column {
             Resume(reading)
-            Box(Modifier.padding(horizontal = Spacing.l).fillMaxWidth().height(Spacing.xxs).background(colors.divider)) {
-                Spacer(Modifier.fillMaxWidth(reading.progress).height(Spacing.xxs).background(colors.ornament))
-            }
+            ReadingProgress(reading.progress)
             Row(
                 Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpenQuran)
-                    .heightIn(min = Spacing.controlHeight).padding(horizontal = Spacing.l, vertical = Spacing.s),
+                    .heightIn(min = Spacing.controlHeight).padding(horizontal = Spacing.pageSide, vertical = Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
                 QuranMark()
-                QuranText(PageNames.ALL_SURAHS, QuranTheme.typography.compactEntry, Modifier.weight(1f))
-                RowChevron()
+                QuranText(PageNames.ALL_SURAHS, QuranTheme.typography.compactEntry, Modifier.weight(1f), color = colors.onHero)
+                LucideIcon(LucideIcons.ChevronRight, colors.heroOrnament, size = IconSize.inline)
             }
         }
     }
@@ -66,21 +73,44 @@ internal fun ReadingBlock(reading: ReadingPlace, onOpenQuran: () -> Unit, modifi
 private fun Resume(reading: ReadingPlace) {
     val colors = QuranTheme.colors
     val type = QuranTheme.typography
-    // Keep both names intact when large type would squeeze them into narrow columns.
-    val stacked = isLargeText()
-    Row(
+    val stacked = isLargeText() || isNarrowScreen()
+    val name = type.brand.copy(fontSize = 46.sp, lineHeight = 52.sp)
+    Column(
         Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = reading.onOpen)
-            .padding(horizontal = Spacing.l, vertical = Spacing.m),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+            .padding(horizontal = Spacing.pageSide, vertical = Spacing.m),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
-        Column(Modifier.weight(if (stacked) 1f else .56f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            QuranText(if (reading.position == null) ReadingWords.START else ReadingWords.CONTINUE, type.label, color = colors.ornamentText)
-            if (stacked) FitText(reading.arabicName, type.surahTitle, Modifier.fillMaxWidth(), textAlign = TextAlign.End)
-            FitText(reading.name, type.brand, Modifier.fillMaxWidth(), textAlign = TextAlign.Start)
-            reading.position?.let { QuranText(it, type.caption, color = colors.textSecondary) }
+        QuranText(if (reading.position == null) ReadingWords.START else ReadingWords.CONTINUE, type.label, color = colors.heroOrnament)
+        if (stacked) {
+            FitText(reading.name, name, color = colors.onHero)
+            FitText(reading.arabicName, type.surahTitle, Modifier.offset(y = -Spacing.m), color = colors.heroOrnament)
+        } else {
+            Row(Modifier.fillMaxWidth(.83f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
+                FitText(reading.name, name, Modifier.weight(.55f, fill = false), color = colors.onHero)
+                FitText(reading.arabicName, type.surahTitle, Modifier.weight(.45f, fill = false).offset(y = -Spacing.s), color = colors.heroOrnament)
+            }
         }
-        if (!stacked) FitText(reading.arabicName, type.surahTitle, Modifier.weight(.44f), textAlign = TextAlign.Center)
-        LucideIcon(LucideIcons.ArrowRight, colors.text, size = IconSize.action)
+        reading.position?.let {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
+                QuranText(it, type.body, Modifier.weight(1f, fill = false), color = colors.onHero)
+                LucideIcon(LucideIcons.ArrowRight, colors.onHero, size = IconSize.inline)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReadingProgress(progress: Float) {
+    val colors = QuranTheme.colors
+    Canvas(Modifier.padding(horizontal = Spacing.pageSide).fillMaxWidth().height(Spacing.xs)) {
+        val rtl = layoutDirection == LayoutDirection.Rtl
+        val start = Offset(if (rtl) size.width else 0f, center.y)
+        val stop = Offset(size.width - start.x, center.y)
+        drawLine(colors.onHero.copy(alpha = .28f), start, stop, 1.dp.toPx())
+        if (progress > 0f) {
+            val point = start + (stop - start) * progress
+            drawLine(colors.heroOrnament, start, point, 2.dp.toPx())
+            drawCircle(colors.heroOrnament, 3.dp.toPx(), point)
+        }
     }
 }

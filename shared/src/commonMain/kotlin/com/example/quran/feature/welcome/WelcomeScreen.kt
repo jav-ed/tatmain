@@ -36,6 +36,7 @@ fun WelcomeScreen(
     onOpenTranslations: () -> Unit,
     onOpenReciters: () -> Unit,
     onShown: () -> Unit,
+    onFeedback: () -> Unit,
     onStart: () -> Unit,
     onSkip: () -> Unit,
 ) {
@@ -47,7 +48,7 @@ fun WelcomeScreen(
     val quran = (text as? QuranTextState.Available)?.quran
     Crossfade(choosing, animationSpec = motionSpec(), label = "Welcome steps") { preferences ->
         if (preferences) {
-            EarlyReleaseNotice { onRelease ->
+            EarlyReleaseNotice(onFeedback) { onRelease ->
                 ReadingPreferences(quran?.bismillah, settings, translations, onOpenTranslations, onOpenReciters,
                     onRelease, back, onStart, onSkip)
             }

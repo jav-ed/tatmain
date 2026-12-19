@@ -56,7 +56,7 @@ class CallFlowTest : FlowTest() {
     @Test
     fun theOverviewOverTheHomeOffersTheCallUnderTheTimes() {
         val store = storeWith().also { runBlocking { it.home.save(HomeSettings(hintSeen = true)) } }
-        runApp(store, ready = "All features", startRoutes = null, zonedClock = friday, callScheduler = FixedCallScheduler(everything)) {
+        runApp(store, ready = "Overview", startRoutes = null, zonedClock = friday, callScheduler = FixedCallScheduler(everything)) {
             onRoot().performTouchInput { swipeUp() }
             assertShown("Prayer times")
             onNodeWithText("Call to prayer").performScrollTo().performClick()

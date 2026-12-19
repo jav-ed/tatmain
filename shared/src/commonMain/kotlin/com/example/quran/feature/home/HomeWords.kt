@@ -9,7 +9,7 @@ import com.example.quran.core.model.PageNames
 object HomeWords {
     const val CHANGE_BACKGROUND = "Change background"
 
-    const val ALL_FEATURES = "All features"
+    const val ALL_FEATURES = PageNames.OVERVIEW
     const val CLOSE = "Close"
     const val PRAYER_TIMES = "Prayer times"
     const val CALENDAR = "Calendar"

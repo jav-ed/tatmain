@@ -22,12 +22,16 @@ class DateLines(val weekday: String, val leadDay: String, val leadRest: String, 
     val inBoth: String get() = if (other == null) lead else "$lead ($other)"
 
     companion object {
-        /** [gregorianYear] false leaves the year off the Gregorian date, for a line that is short because the year is known ("12 October"). The Hijri date always has its year. */
-        fun of(day: CalendarDay, hijri: HijriDate?, lead: DateLead, gregorianYear: Boolean = true): DateLines {
+        /** [gregorianYear] false leaves the year off the Gregorian date, for a line that is short because the year is known ("12 October"). Overview omits both years to keep the two dates legible beside the prayer time. */
+        fun of(day: CalendarDay, hijri: HijriDate?, lead: DateLead, gregorianYear: Boolean = true, hijriYear: Boolean = true): DateLines {
             val gregorianRest = TimeText.monthName(day.month) + if (gregorianYear) " ${day.year}" else ""
             val weekday = TimeText.weekdayName(day.dayOfWeek)
-            if (lead == DateLead.Hijri && hijri != null) return DateLines(weekday, hijri.day.toString(), "${hijri.monthName} ${hijri.year}", "${day.day} $gregorianRest")
-            return DateLines(weekday, day.day.toString(), gregorianRest, hijri?.toString())
+            if (hijri == null) return DateLines(weekday, day.day.toString(), gregorianRest, null)
+            val hijriRest = hijri.monthName + if (hijriYear) " ${hijri.year}" else ""
+            return when (lead) {
+                DateLead.Hijri -> DateLines(weekday, hijri.day.toString(), hijriRest, "${day.day} $gregorianRest")
+                DateLead.Gregorian -> DateLines(weekday, day.day.toString(), gregorianRest, "${hijri.day} $hijriRest")
+            }
         }
     }
 }
@@ -36,4 +40,4 @@ class DateLines(val weekday: String, val leadDay: String, val leadRest: String, 
 fun CalendarSettings.hijriOf(day: CalendarDay): HijriDay? = if (HijriConverter.canAnswer(day, count, adjustmentDays)) HijriConverter.toHijri(day, count, adjustmentDays) else null
 
 /** [day] told in both calendars with the one the reader put first leading, in the reader's count and adjustment. */
-fun CalendarSettings.dateLines(day: CalendarDay, gregorianYear: Boolean = true): DateLines = DateLines.of(day, hijriOf(day)?.date, lead, gregorianYear)
+fun CalendarSettings.dateLines(day: CalendarDay, gregorianYear: Boolean = true, hijriYear: Boolean = true): DateLines = DateLines.of(day, hijriOf(day)?.date, lead, gregorianYear, hijriYear)

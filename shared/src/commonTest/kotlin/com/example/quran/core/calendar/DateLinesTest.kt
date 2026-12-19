@@ -38,10 +38,23 @@ class DateLinesTest {
     }
 
     @Test
-    fun theGregorianYearCanBeLeftOffForAShortLineAndTheHijriYearNever() {
+    fun omittingTheGregorianYearKeepsTheHijriYearByDefault() {
         assertEquals("12 October", DateLines.of(monday, hijri, DateLead.Hijri, gregorianYear = false).other)
         assertEquals("12 October", DateLines.of(monday, hijri, DateLead.Gregorian, gregorianYear = false).lead)
         assertEquals("1 Jumada al-Ula 1448", DateLines.of(monday, hijri, DateLead.Gregorian, gregorianYear = false).other)
+    }
+
+    @Test
+    fun overviewCanShowBothDatesWithoutYearsInEitherOrder() {
+        val first = DateLines.of(monday, hijri, DateLead.Hijri, gregorianYear = false, hijriYear = false)
+        val second = DateLines.of(monday, hijri, DateLead.Gregorian, gregorianYear = false, hijriYear = false)
+        assertEquals("1 Jumada al-Ula", first.lead)
+        assertEquals("12 October", first.other)
+        assertEquals(first.lead, second.other)
+        assertEquals(first.other, second.lead)
+        val single = DateLines.of(monday, null, DateLead.Hijri, gregorianYear = false, hijriYear = false)
+        assertEquals("12 October", single.lead)
+        assertNull(single.other)
     }
 
     @Test

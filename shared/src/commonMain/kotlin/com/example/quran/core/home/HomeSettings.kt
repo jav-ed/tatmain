@@ -24,7 +24,7 @@ enum class HomeContent(val label: String) {
     Calendar("The calendar"),
     Yours("Yours"),
     Duas("Duas"),
-    AllFeatures("All features"),
+    AllFeatures(PageNames.OVERVIEW),
     Nothing("Nothing"),
 }
 

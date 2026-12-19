@@ -15,6 +15,6 @@ missing: Open in full screen
 shot: full.png
 tap: Back
 wait: 800
-see: All features
+see: Overview
 missing: Open in full screen
 shot: home.png
