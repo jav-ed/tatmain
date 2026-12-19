@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -30,6 +31,7 @@ import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.AtMostTextScale
+import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 
@@ -37,8 +39,6 @@ internal const val CANCEL_HINT = "Release to cancel"
 internal const val CANCEL_TAG = "Cancel ayah selection"
 internal val gold = Color(0xFFFFDA91)
 internal val cream = Color(0xFFFFF3DB)
-internal val pine = Color(0xFF143D34)
-internal val bronze = Color(0xFF906023)
 internal val sea = Color(0xFF0B2023)
 
 /** The preview uses the same face and finger geometry as the bar. Only the player floats over a page. */
@@ -61,14 +61,14 @@ internal fun SelectorFace(seek: SlideSeek, preview: Boolean = false) {
         Box(
             Modifier.fillMaxWidth().height(seek.style.heightDp.dp)
                 .testTag(SCRUB_LENS_TAG).clearAndSetSemantics {}
-                .then(if (horizon) Modifier.horizonShade(preview) else Modifier.bookmarkPaper()),
+                .then(if (horizon) Modifier.horizonShade(preview) else Modifier.clip(ControlStyle.featureCard)),
         ) {
-            if (horizon) HorizonCue(cancel, fine) else Ribbon(cancel)
+            if (horizon) HorizonCue(cancel, fine) else BookmarkDusk(cancel)
             SelectorDial(seek, preview, Modifier.matchParentSize())
             val type = QuranTheme.typography
             FitText(hint, if (cancel && !horizon) type.body else type.caption,
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m),
-                color = if (horizon) cream else pine, textAlign = TextAlign.Center, smallest = 11.dp)
+                color = cream, textAlign = TextAlign.Center, smallest = 11.dp)
         }
     }
 }
