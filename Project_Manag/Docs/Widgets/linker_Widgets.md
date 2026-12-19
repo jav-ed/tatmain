@@ -4,10 +4,11 @@ Open Settings → Appearance → Widgets on Android to browse, add or edit Next 
 
 - [Building a widget](building_Widgets.md) covers the gallery, per-copy settings, shared renderer, refresh and preview commands.
 - [The prayer times widget](prayer_Widget.md): the next prayer with the time left, the date and the six times; its three states, its faces at each size and text size, and its redraw at each prayer.
+- [Live prayer countdown](live_Countdown.md) covers the optional Android notification, styles, timing and visibility.
 - [Recitation](player_Widget.md) covers Halo, Madinah, Folio, playback controls and the first play after an update.
 - [Continue reading](reading_Widget.md): the surah, ayah and page where the reader stopped, the tap into the reader there, and its faces.
 - [The date](date_Widget.md): today in both calendars, the reader's first, and the next day that matters; its faces and its redraw at midnight.
-- **Which widgets, and when (owner, 2026-12-19).** Now: the prayer times, Continue reading (the surah, ayah and page where the reader stopped; a tap opens it there), the Hijri date with the Gregorian beside it, and a small player. Later, each waiting on a decision: [Ayah of the day](ayah_Of_The_Day.md): how the ayah is chosen without harm, shown whole and exactly as imported, four ways to choose it and the open questions; [A dua of ours](dua_Of_Ours.md): which of our checked duas shows when, three ways and the leaning. Also later: a live countdown to the next prayer in the status bar and Samsung's Now Bar (Android 16 Live Updates), and the iOS widgets.
+- **Which widgets, and when (owner, 2026-12-19).** Now: the prayer times, Continue reading (the surah, ayah and page where the reader stopped; a tap opens it there), the Hijri date with the Gregorian beside it, and a small player. Later, each waiting on a decision: [Ayah of the day](ayah_Of_The_Day.md): how the ayah is chosen without harm, shown whole and exactly as imported, four ways to choose it and the open questions; [A dua of ours](dua_Of_Ours.md): which of our checked duas shows when, three ways and the leaning. WidgetKit support is planned for iOS.
 - [Open tasks](open_Tasks.md): the picker preview, the checks still owed on a phone, iOS and the widgets after this one.
 - [Libraries for widgets](../Investigation/Libraries/Widgets/linker_Widget_Libraries.md): why Glance on Android and WidgetKit on iOS, the other libraries compared and what Glance adds to the APK.
 

@@ -22,6 +22,12 @@ class CallReceiver : BroadcastReceiver() {
         store.save(notices - notice)
         if (notice.voiceId == null) CallNotifications(context).show(notice)
         else com.example.quran.adhan.AdhanPlaybackService.begin(context, notice)
+        // A reminder may coincide with a countdown whose own non-waking alarm was deferred.
+        if (android.os.Build.VERSION.SDK_INT >= 36) {
+            val result = goAsync()
+            (context.applicationContext as com.example.quran.QuranApplication).countdown.refresh()
+                .invokeOnCompletion { result.finish() }
+        }
     }
 }
 

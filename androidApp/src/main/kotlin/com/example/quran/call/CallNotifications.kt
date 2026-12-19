@@ -59,7 +59,7 @@ class CallNotifications(context: Context) {
     }
 
     // A tap opens the prayer times with the main menu under them, the stack that the start route "prayer" makes.
-    private fun opensPrayerTimes(): PendingIntent {
+    internal fun opensPrayerTimes(): PendingIntent {
         val intent = Intent(context, MainActivity::class.java).setAction(OPEN_NOTICE_ACTION).putExtra(START_ROUTE_EXTRA, "prayer").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }

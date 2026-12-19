@@ -1,6 +1,8 @@
 package com.example.quran.widget.studio
 
 import android.appwidget.AppWidgetManager
+import android.os.Build
+import com.example.quran.call.countdown.COUNTDOWN_TITLE
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
@@ -23,7 +25,7 @@ import com.example.quran.widget.appearance.*
 import com.example.quran.widget.design.WidgetData
 
 @Composable
-internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection: ScenePicture, choose: (Placement, WidgetSize) -> Unit) {
+internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection: ScenePicture, choose: (Placement, WidgetSize) -> Unit, live: () -> Unit) {
     val context = LocalContext.current
     val owned by produceState<List<Placement>?>(null,tab) { value = if(tab==2) placements(context) else emptyList() }
     fun matches(words: String) = query.trim().split(" ").all { words.contains(it,true) }
@@ -77,7 +79,9 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
     val players = listOf(Treatment.Halo, Treatment.Madinah, Treatment.Folio).filter {
         tab == 0 && matches("Recitation player listen reciter audio play pause " + it.title)
     }
-    if (!prayer && !reading && !date && players.isEmpty()) QuranText("No matching widgets",QuranTheme.typography.body)
+    val countdown = Build.VERSION.SDK_INT >= 36 && tab == 0 &&
+        matches("$COUNTDOWN_TITLE notification timer progress lock screen status bar Now Bar")
+    if (!countdown && !prayer && !reading && !date && players.isEmpty()) QuranText("No matching widgets",QuranTheme.typography.body)
     if (prayer) {
         if (tab==0) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
             QuranText("Prayer",QuranTheme.typography.entry,Modifier.weight(1f))
@@ -97,6 +101,17 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
                 Tile(data, WidgetKind.Prayer, paper.copy(paper = style), WidgetSize.Wide, choose)
             }
             Tile(data,WidgetKind.Prayer,arch,WidgetSize.Tall,choose)
+        }
+    }
+    if (countdown) {
+        Row(Modifier.fillMaxWidth().clickable(onClick = live).heightIn(min = 60.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            LucideIcon(LucideIcons.Timer, QuranTheme.colors.ornamentText)
+            Column(Modifier.weight(1f)) {
+                QuranText(COUNTDOWN_TITLE, QuranTheme.typography.body)
+                QuranText("Status bar and lock screen", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+            }
+            LucideIcon(LucideIcons.ChevronRight, QuranTheme.colors.textSecondary)
         }
     }
     if (players.isNotEmpty()) {

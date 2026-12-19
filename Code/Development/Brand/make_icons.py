@@ -43,9 +43,8 @@ def circle_data(cx: float, cy: float, r: float) -> str:
     return f"M{cx - r:.2f},{cy:.2f} a{r:.2f},{r:.2f} 0 1,0 {2 * r:.2f},0 a{r:.2f},{r:.2f} 0 1,0 {-2 * r:.2f},0 Z"
 
 
-def vector(color: str) -> str:
+def vector(color: str, *, scale: float = 72 * SCALE / 64) -> str:
     """The adaptive icon shows the middle 72 of 108. Keep the 64-unit path unmodified."""
-    scale = 72 * SCALE / 64
     inset = (108 - 64 * scale) / 2
     return f'''<?xml version="1.0" encoding="utf-8"?>
 <!-- Written by Code/Development/Brand/make_icons.py, do not edit by hand. -->
@@ -102,6 +101,7 @@ def files() -> dict[Path, bytes | Image.Image]:
     # Android's splash draws the drop of the launcher icon at the same place and size whichever icon the reader chose, in the ink of the
     # theme it will open in (splash_themes.xml); the loading screen puts its own drop on the same pixels (LoadingScreen.kt).
     out[res / "drawable/splash_drop.xml"] = vector("?attr/splashDrop").encode()
+    out[res / "drawable/ic_countdown.xml"] = vector("#FFFFFFFF", scale=108 / 64).encode()
     # Keep both the chooser and the platform artwork in step with the same two drawings.
     for name, asset, preview, ground, foreground, draw, scale, rounded in (
         ("ic_launcher", "AppIcon", "drop", GROUND, vector, picture, 1.0, 0.88),

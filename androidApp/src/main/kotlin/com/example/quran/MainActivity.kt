@@ -68,7 +68,7 @@ class MainActivity : ComponentActivity() {
         val downloads = (application as QuranApplication).downloads
         // Made once, outside the composition, so the app sees the same object on every recomposition.
         val platform = PlatformServices(
-            widgets = { center, sky, close -> com.example.quran.widget.studio.WidgetStudio(center, sky, close) },
+            widgets = { center, sky, close -> com.example.quran.widget.studio.WidgetStudio(center, sky, close, noticeAccess, callScheduler::openExactAlarmSettings) },
             appIcons = com.example.quran.launcher.AndroidAppIcons(applicationContext),
             onThemeBrightness = ::matchSystemBarsTo,
             onThemeMode = ::matchLaunchThemeTo,
@@ -115,6 +115,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         callScheduler.refresh()
         calendarNotices.refresh()
+        if (Build.VERSION.SDK_INT >= 36) (application as QuranApplication).countdown.refresh()
     }
 
     // A passage of a dua is heard only while the app is on the screen: it has no notification or lock-screen entry to stop it from, so leaving the screen (another app, the lock) ends it, and the recitation that
@@ -124,6 +125,7 @@ class MainActivity : ComponentActivity() {
         if (!isChangingConfigurations) {
             secondPlayer.stop()
             com.example.quran.widget.redraw.WidgetRedraw.request(this)
+            if (Build.VERSION.SDK_INT >= 36) (application as QuranApplication).countdown.refresh()
         }
         super.onStop()
     }

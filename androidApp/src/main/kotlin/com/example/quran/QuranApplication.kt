@@ -35,6 +35,7 @@ import kotlinx.coroutines.SupervisorJob
  */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class QuranApplication : Application(), androidx.work.Configuration.Provider {
+    internal val countdown by lazy { com.example.quran.call.countdown.CountdownDelivery(this) }
     internal val widgetDrawing by lazy { com.example.quran.widget.design.drawing.WidgetDrawing(this) }
     val settingsStore: SettingsStore by lazy { createSettingsStore(File(filesDir, "reading.preferences_pb").absolutePath) }
 

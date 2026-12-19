@@ -20,13 +20,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.*
 
+internal fun Context.widgetPreview(scene: ScenePicture): Bitmap {
+    val pack = checkNotNull(scene.packId) { "No preview pack for $scene" }.substringAfter(':')
+    return assets.open("composeResources/com.example.quran.resources/files/background_previews/$pack.webp").use {
+        checkNotNull(BitmapFactory.decodeStream(it)) { "Unreadable widget preview for $pack" }
+    }
+}
+
 internal class Drawing(val bitmap: Bitmap, val timer: Countdown?, val description: String, val missing: Boolean = false, val controls: List<Control> = emptyList())
 
 /** Gallery and launcher use the same dp coordinates. Bound each host bitmap because Android keeps several orientations. */
 internal class WidgetDrawing(private val app: Context) {
     private val portraits = PlayerPortraits(app)
     private val type by lazy { Lettering(app.assets) }
-    private val paintings by lazy { WidgetPaintings((app.applicationContext as QuranApplication).downloads.store) }
+    val paintings by lazy { WidgetPaintings((app.applicationContext as QuranApplication).downloads.store) }
 
     fun paperSample(canvas: Canvas, style: PaperStyle, colors: QuranColors, width: Float, height: Float) {
         if (style == PaperStyle.Plain) {
@@ -77,10 +84,7 @@ internal class WidgetDrawing(private val app: Context) {
         if (scene != null && scene != ScenePicture.Quiet && scene != ScenePicture.PlainSky) {
             val art = if (thumbnail) {
                 check(!live) { "A placed widget must use the installed scene, never a gallery thumbnail" }
-                val pack = checkNotNull(scene.packId) { "No preview pack for $scene" }.substringAfter(':')
-                app.assets.open("composeResources/com.example.quran.resources/files/background_previews/$pack.webp").use {
-                    checkNotNull(BitmapFactory.decodeStream(it)) { "Unreadable widget preview for $pack" }
-                }
+                app.widgetPreview(scene)
             } else paintings.still(scene,data.sky,bitmap.width,bitmap.height)
             if (art == null) {
                 val words = "Download ${scene.label} in Settings → Widgets"
