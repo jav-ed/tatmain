@@ -21,7 +21,11 @@ The Android gallery, editor and launcher share one renderer. See [Prayer times](
 
 ## The theme and the type
 
-Paper takes the current theme on redraw. Arch draws its own border and ornament. Landscape can follow Home or use a separate scene. The editor uses Home’s background picker and downloads. Gallery thumbnails can illustrate an uninstalled picture. A placed widget uses installed artwork and asks for a missing download explicitly. `WidgetPaintings` reuses Home’s painting code to make a still at redraw time. No shader runs continuously on the launcher.
+Under Layout → Paper, Olive uses a botanical engraving, Bookplate has a gilded frame and Meridian uses a graduated dial. Each follows the app’s light or dark appearance on redraw. Plain uses the reader’s own theme colours. The style is saved with each widget. Version 1 preferences for Paper open as Plain. Version 2 remembers the Paper choice even while a different design is active. New Paper designs start with Olive.
+
+The editor swatches and launcher share the drawing code in `design/drawing/paper/`. Stock holds the palettes and a repeating grain tile. Engravings draws the ornament within the space reserved by the face. Prayer reuses the timetable and countdown. Personal draws Continue reading and Date. The clock stays inside the column reserved for it, including on a split Meridian card.
+
+Arch draws its own border and ornament. Landscape can follow Home or use a separate scene. The editor uses Home’s background picker and downloads. Gallery thumbnails can illustrate an uninstalled picture. A placed widget uses installed artwork and asks for a missing download explicitly. `WidgetPaintings` reuses Home’s painting code to make a still at redraw time. No shader runs continuously on the launcher.
 
 The renderer draws Newsreader or Figtree on a canvas and caps pixels per host size. The native countdown stays live over the image. Preview sizes in `WidgetSize.kt` show proportions. Android chooses the cells when adding or resizing and `SizeMode.Exact` follows the bounds it supplies.
 
@@ -35,6 +39,8 @@ Run [Widget pictures](../../../Code/Development/Widgets/widget_pictures.py) and 
 uv run Code/Development/Widgets/widget_pictures.py
 uv run Code/Development/Widgets/widget_pictures.py --theme Ink InkNight --scale 1 2
 ```
+
+For one Paper style, use `--part olive`, `--part bookplate`, `--part meridian` or `--part plain`. Each includes a 12-hour clock, a compact Next prayer, reading and calendar faces. On an unlocked phone, open the editor’s Layout tab and run [Paper choices](../../../Code/Development/Device_Checks/Widgets/paper_choices.py) with `uv run Code/Development/Device_Checks/Widgets/paper_choices.py --device SERIAL prayer`. It captures the four designs without tapping Add or Save. Back discards the preview. The selected Paper tab can be visible without being clickable (2026-12-19), so check for the swatches before tapping it.
 
 For one picture add `--theme Ink --scale 1 --part date` to the first command. For device rendering use [Widget board on a device](../../../Code/Development/Device_Checks/Widgets/widget_board.py). On a launcher, check pinning, resize, editing one copy, the live countdown, taps and refresh after leaving the app.
 

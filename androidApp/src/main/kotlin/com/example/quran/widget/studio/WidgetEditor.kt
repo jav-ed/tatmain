@@ -51,7 +51,7 @@ internal fun WidgetEditor(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val short = maxHeight < 596.dp || LocalDensity.current.fontScale > 1.5f
         val preview = @Composable {
-            val height = if (short) 138.dp else (maxHeight*.295f).coerceAtMost(338.dp)
+            val height = if (short) 138.dp else (maxHeight*.264f).coerceAtMost(338.dp)
             Box(Modifier.fillMaxWidth().padding(top=10.dp).height(height),contentAlignment=Alignment.Center) {
                 Preview(data,kind,look,size,Modifier.widthIn(max=height*size.ratio).padding(horizontal=4.dp).fillMaxWidth())
             }
@@ -122,6 +122,9 @@ private fun LayoutPanel(data: WidgetData, kind: WidgetKind, look: Appearance, ch
     SegmentedTabs(looks.map { it.title },if(look.treatment==Treatment.Home) 2 else looks.indexOf(look.treatment),{
         change(look.copy(treatment=looks[it]))
     })
+    if (look.treatment == Treatment.Paper) {
+        PaperChoices(look.paper) { change(look.copy(paper = it)) }
+    }
     if(kind==WidgetKind.Prayer) {
         QuranText("Timetable",type.entry)
         TimetableChoices(data.prayer,look.layout) { change(look.copy(layout=it)) }

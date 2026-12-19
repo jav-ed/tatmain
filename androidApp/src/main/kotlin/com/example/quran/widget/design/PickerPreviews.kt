@@ -13,6 +13,7 @@ import com.example.quran.core.design.scene.skyNowOf
 import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
+import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.model.Coordinates
 import com.example.quran.core.prayer.place.PrayerPlace
@@ -31,10 +32,11 @@ import kotlinx.coroutines.withContext
 internal val samplePlace = PrayerPlace("Dresden","Germany",Coordinates(51.05,13.74),"Europe/Berlin")
 
 internal fun sampleData(metadata: QuranMetadata, place: PrayerPlace? = samplePlace, calendar: CalendarSettings = CalendarSettings(),
-                        position: AyahRef? = null, theme: AppTheme = AppTheme.Ink): WidgetData {
+                        position: AyahRef? = null, theme: AppTheme = AppTheme.Ink,
+                        clockStyle: ClockStyle = ClockStyle.Hours24): WidgetData {
     val clock = deviceZonedClock()
     val now = clock.nowUtcSeconds()
-    val prayer = PrayerSettings(place = place)
+    val prayer = PrayerSettings(place = place, clock = clockStyle)
     return WidgetData(prayerWidgetState(prayer, calendar, clock, now),dateWidgetState(calendar,clock,now),
         readingWidgetState(metadata,position),ScenePicture.Quiet,skyNowOf(prayerOutlook(prayer,clock,now,calendar),MoonPhase.of(now)),theme.colors)
 }

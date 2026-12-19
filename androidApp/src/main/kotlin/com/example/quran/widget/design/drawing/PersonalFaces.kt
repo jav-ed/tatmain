@@ -7,8 +7,16 @@ import com.example.quran.feature.calendar.widget.DateWidgetState
 import com.example.quran.feature.reader.widget.ReadingWidgetState
 import com.example.quran.widget.appearance.Treatment
 import kotlin.math.min
+import com.example.quran.widget.design.drawing.paper.*
 
 internal fun Page.day(state: DateWidgetState): String {
+    if (look.printedPaper) {
+        if (h >= 100f) {
+            printedDate(state)
+            return state.spoken
+        }
+        paperAccent()
+    }
     val d = state.date
     val arch = look.treatment == Treatment.Arch
     if (h < 100) {
@@ -35,6 +43,13 @@ internal fun Page.day(state: DateWidgetState): String {
 }
 
 internal fun Page.reading(state: ReadingWidgetState): String {
+    if (look.printedPaper) {
+        if (h >= 100f) {
+            printedReading(state)
+            return state.spoken
+        }
+        paperAccent()
+    }
     val narrow = w<230
     val line = h<90
     val arabic = look.arabic && (!narrow || !line)

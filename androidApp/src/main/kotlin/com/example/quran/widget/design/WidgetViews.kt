@@ -34,7 +34,10 @@ internal fun Drawing.views(context: Context, height: Float): RemoteViews = Remot
         fun px(value: Float) = (value.coerceAtLeast(0f)*density).roundToInt()
         setViewVisibility(id, View.VISIBLE)
         setInt(id,"setGravity", if (slot.center) Gravity.CENTER else Gravity.CENTER_VERTICAL or Gravity.LEFT)
-        setViewPadding(id, if (slot.center) 0 else px(slot.x), px(slot.y-slot.size), 0, px(height-slot.y-slot.size))
+        // A centred dial may occupy only the left column. Keep the live timer in the same box as its preview.
+        val width = height * bitmap.width / bitmap.height
+        val left = if (slot.center) slot.x - slot.width / 2 else slot.x
+        setViewPadding(id, px(left), px(slot.y-slot.size), px(width-left-slot.width), px(height-slot.y-slot.size))
         setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_PX, density * slot.size)
         setTextColor(id,slot.color)
         setChronometer(id,SystemClock.elapsedRealtime() + slot.target * 1000 - now,"in %s",true)

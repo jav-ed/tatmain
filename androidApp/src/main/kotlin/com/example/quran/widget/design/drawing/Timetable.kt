@@ -4,15 +4,18 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import com.example.quran.feature.prayer.widget.WidgetTime
 import com.example.quran.widget.appearance.Treatment
+import com.example.quran.widget.appearance.PaperStyle
 import kotlin.math.min
 
 internal fun Page.timetable(times: List<WidgetTime>, top: Float, height: Float, split: Float = 0f) {
     val full = split == 0f
+    val bound = look.printedPaper && look.paper == PaperStyle.Bookplate
     val step = height/6
     val arabic = full && look.arabic && scale<1.5f
     val inset = if (full) 34f else split+11
     val end = w - when {
         full -> 34f
+        bound -> 23f
         look.treatment == Treatment.Arch -> archInset+14f
         else -> 14f
     }
@@ -37,7 +40,11 @@ internal fun Page.timetable(times: List<WidgetTime>, top: Float, height: Float, 
 internal fun Page.grid(times: List<WidgetTime>, top: Float, height: Float) {
     val rows = if (height>=87) 2 else 1
     val columns = 6 / rows
-    val margin = if (look.treatment == Treatment.Arch) archInset+10f else 10f
+    val margin = when {
+        look.treatment == Treatment.Arch -> archInset+10f
+        look.printedPaper && look.paper == PaperStyle.Bookplate -> 20f
+        else -> 10f
+    }
     val band = height/rows
     val width = (w-2*margin)/columns
     line(margin,top,w-margin,top,gold,alpha=115)

@@ -16,6 +16,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.widget.WidgetKind
+import com.example.quran.widget.design.sizes
 import com.example.quran.widget.design.WidgetSize
 import com.example.quran.widget.title
 import com.example.quran.widget.appearance.*
@@ -28,7 +29,7 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
     fun matches(words: String) = query.trim().split(" ").all { words.contains(it,true) }
     if (tab==2) {
         val list = owned ?: return
-        val filtered = list.filter { matches(it.kind.title+" "+it.look.title+" "+it.kind.name) }
+        val filtered = list.filter { matches(it.kind.title+" "+it.look.title+" "+it.kind.name+" "+it.look.treatment.title) }
         if (filtered.isEmpty()) QuranText(if(list.isEmpty()) "Widgets you add to the home screen appear here." else "No matching widgets",QuranTheme.typography.body)
         filtered.forEach { item ->
             key(item.id) {
@@ -51,6 +52,21 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
 
     val shared = Appearance(Treatment.Picture,collection)
     val paper = Appearance()
+    val searchPaper = tab == 0 && query.isNotBlank() && query.trim().split(" ").any { part ->
+        part.length >= 3 && ("paper".startsWith(part, true) || PaperStyle.entries.any { it.title.startsWith(part, true) })
+    }
+    if (searchPaper) {
+        var found = false
+        for (style in PaperStyle.entries) {
+            val matching = WidgetKind.entries.filter { matches("Paper " + style.title + " " + it.title) }
+            if (matching.isEmpty()) continue
+            found = true
+            QuranText(style.title, QuranTheme.typography.entry)
+            for (kind in matching) Tile(data, kind, paper.copy(paper = style), kind.sizes.first(), choose)
+        }
+        if (!found) QuranText("No matching widgets", QuranTheme.typography.body)
+        return
+    }
     val arch = Appearance(Treatment.Arch)
     val landscape = Appearance(Treatment.Picture)
     val tree = Appearance(Treatment.Picture,ScenePicture.OliveTree)
@@ -74,7 +90,9 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
             Tile(data,WidgetKind.Next,landscape,WidgetSize.Strip,choose)
             Tile(data,WidgetKind.Next,paper,WidgetSize.Short,choose)
             Tile(data,WidgetKind.Prayer,landscape,WidgetSize.Full,choose)
-            Tile(data,WidgetKind.Prayer,paper,WidgetSize.Wide,choose)
+            for (style in PaperStyle.entries.filter { it != PaperStyle.Plain }) {
+                Tile(data, WidgetKind.Prayer, paper.copy(paper = style), WidgetSize.Wide, choose)
+            }
             Tile(data,WidgetKind.Prayer,arch,WidgetSize.Tall,choose)
         }
     }

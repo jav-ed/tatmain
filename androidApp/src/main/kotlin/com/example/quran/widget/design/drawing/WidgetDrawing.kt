@@ -6,7 +6,10 @@ import androidx.compose.ui.graphics.toArgb
 import com.example.quran.QuranApplication
 import com.example.quran.core.design.scene.painted.WidgetPaintings
 import com.example.quran.core.scene.ScenePicture
+import com.example.quran.core.design.theme.QuranColors
+import com.example.quran.widget.appearance.PaperStyle
 import com.example.quran.widget.WidgetKind
+import com.example.quran.widget.design.drawing.paper.*
 import com.example.quran.widget.appearance.Appearance
 import com.example.quran.widget.appearance.Treatment
 import com.example.quran.widget.appearance.TimetableLayout
@@ -22,6 +25,26 @@ internal class WidgetDrawing(private val app: Context) {
     private val type by lazy { Lettering(app.assets) }
     private val paintings by lazy { WidgetPaintings((app.applicationContext as QuranApplication).downloads.store) }
 
+    fun paperSample(canvas: Canvas, style: PaperStyle, colors: QuranColors, width: Float, height: Float) {
+        if (style == PaperStyle.Plain) {
+            canvas.drawColor(colors.background.toArgb())
+            return
+        }
+        canvas.save()
+        val factor = height / 110f
+        canvas.scale(factor, factor)
+        val page = Page(canvas, width / factor, 110f, Appearance(paper = style),
+            paperInks(style, colors.isDark), type, 1f, false)
+        page.paperStock()
+        when (style) {
+            PaperStyle.Bookplate -> page.binding(55f, 90f, true)
+            PaperStyle.Meridian -> page.dial(page.w / 2, 88f, 69f)
+            PaperStyle.Olive -> page.olive(page.w, page.h)
+            PaperStyle.Plain -> Unit
+        }
+        canvas.restore()
+    }
+
     suspend fun render(kind: WidgetKind, data: WidgetData, look: Appearance, width: Float, height: Float,
                        live: Boolean, density: Float, fontScale: Float, maxPixels: Int = 820000, thumbnail: Boolean = false): Drawing = withContext(Dispatchers.Default) {
         require(width > 0 && height > 0) { "Invalid ${kind.name} widget dimensions $width × $height" }
@@ -35,6 +58,7 @@ internal class WidgetDrawing(private val app: Context) {
         val arch = look.treatment == Treatment.Arch
         val colors = data.colors
         val inks = when {
+            look.printedPaper -> paperInks(look.paper, colors.isDark)
             arch -> Inks(0xfffff6e3.toInt(),0xffd5e0dc.toInt(),0xffffda93.toInt(),0xff134340.toInt())
             scene == ScenePicture.OliveTree -> Inks(0xff19251c.toInt(),0xff414235.toInt(),0xff66460e.toInt(),0xfffff4d8.toInt())
             scene != null && scene != ScenePicture.Quiet -> Inks(0xfffff8eb.toInt(),0xffdce2ed.toInt(),0xffffd78d.toInt(),0xff09182c.toInt())
@@ -43,6 +67,7 @@ internal class WidgetDrawing(private val app: Context) {
         val page = Page(canvas,width,height,look,inks,type,fontScale.coerceAtLeast(1f),live)
         canvas.drawColor(inks.ground)
         if (arch) page.arch()
+        if (look.printedPaper) page.paperStock()
         if (scene != null && scene != ScenePicture.Quiet && scene != ScenePicture.PlainSky) {
             val art = if (thumbnail) {
                 check(!live) { "A placed widget must use the installed scene, never a gallery thumbnail" }

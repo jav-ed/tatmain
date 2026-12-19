@@ -17,7 +17,7 @@ Both Android widgets open the prayer page. A reader without a place can choose i
 | Prayer times | 4×3 | Room for two rows or a list |
 | Prayer times | 4×4 | Room for a full list with Arabic names |
 
-Auto considers the design, available space, clock length and text size. Rows, List and Next only let the reader choose a layout. At narrow widths, short heights or very large text the next prayer takes priority over the timetable. The reader can change lettering, background and details for each placed copy.
+On wide Paper cards, Meridian favours the list beside the dial. Olive and Bookplate usually put the six times below the clock. Auto considers the design, available space, clock length and text size. Rows, List and Next only let the reader choose a layout. At narrow widths, short heights or very large text the next prayer takes priority over the timetable. The reader can change lettering, background and details for each placed copy.
 
 ## When it is drawn again
 

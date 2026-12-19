@@ -5,7 +5,7 @@ See [Building a widget](building_Widgets.md) for the gallery, launcher and previ
 ## Android
 
 - Check generated previews in the Android 15+ system picker and supply previews on older versions.
-- Check 12-hour times, tomorrow, long place names, RTL, large text and light mode on physical launchers. Check two placed copies side by side.
+- Check tomorrow, long place names and RTL. Check two placed copies side by side on a launcher. Review the board’s 12-hour, large text and light variants on a physical launcher.
 - Verify clock and zone changes and the date crossing midnight on device.
 - Resolve a possible negative countdown while Android delays the next prayer redraw without exact alarms.
 - Coordinate the small player with the player session for reciter, surah, play and pause.

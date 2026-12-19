@@ -17,6 +17,7 @@ import com.example.quran.core.model.AyahRef
 import com.example.quran.core.calendar.DateLead
 import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.design.theme.AppTheme
+import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.model.Coordinates
 import com.example.quran.core.prayer.place.PrayerPlace
 import com.example.quran.widget.design.drawing.WidgetDrawing
@@ -24,6 +25,7 @@ import com.example.quran.widget.design.sampleData
 import com.example.quran.widget.design.samplePlace
 import com.example.quran.widget.design.views
 import com.example.quran.widget.appearance.Appearance
+import com.example.quran.widget.appearance.PaperStyle
 import com.example.quran.widget.appearance.Treatment
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
@@ -58,7 +60,7 @@ class WidgetBoardActivity : Activity() {
             board.addView(caption("${theme.displayName} · text ${scale}x · $part"))
             val quran = metadata.loadMetadata()
             samples.forEach { sample ->
-                val data = sampleData(quran,sample.place,CalendarSettings(lead = sample.lead),sample.position,theme)
+                val data = sampleData(quran,sample.place,CalendarSettings(lead = sample.lead),sample.position,theme,sample.clockStyle)
                 val width = sample.cells.width.value
                 val height = sample.cells.height.value
                 val face = drawing.render(sample.kind,data,sample.design,width,height,true,resources.displayMetrics.density,scale)
@@ -90,7 +92,8 @@ class WidgetBoardActivity : Activity() {
         ?: error("There is no theme '$name' for the widget board; the themes are ${AppTheme.entries.joinToString { it.name }}")
 
     private class Sample(val name: String, val cells: DpSize, val kind: WidgetKind, val place: PrayerPlace? = samplePlace,
-                         val lead: DateLead = DateLead.Hijri, val position: AyahRef? = null, val design: Appearance = Appearance.initial(kind))
+                         val lead: DateLead = DateLead.Hijri, val position: AyahRef? = null, val design: Appearance = Appearance.initial(kind),
+                         val clockStyle: ClockStyle = ClockStyle.Hours24)
 
     private companion object {
         const val WALLPAPER = 0xFF5B6168.toInt()
@@ -104,7 +107,25 @@ class WidgetBoardActivity : Activity() {
         const val LOG_TAG = "WidgetBoard"
 
         // The parts, each fits one phone screen: the prayer faces with times, the smaller and the quiet prayer faces, Continue reading, the date.
+        fun paper(style: PaperStyle): List<Sample> {
+            val look = Appearance(paper = style)
+            return listOf(
+                Sample("Timetable", DpSize(360.dp,183.dp), WidgetKind.Prayer, design = look),
+                Sample("Next", DpSize(170.dp,180.dp), WidgetKind.Next, design = look),
+                Sample("Reading", DpSize(360.dp,183.dp), WidgetKind.Reading, position = AyahRef(36,8), design = look),
+                Sample("Date", DpSize(360.dp,183.dp), WidgetKind.Date, design = look),
+                Sample("Twelve hours", DpSize(320.dp,164.dp), WidgetKind.Prayer, design = look, clockStyle = ClockStyle.Hours12),
+                Sample("Date square", DpSize(170.dp,180.dp), WidgetKind.Date, design = look),
+                Sample("Reading strip", DpSize(360.dp,58.dp), WidgetKind.Reading, position = AyahRef(2,255), design = look),
+                Sample("Next strip", DpSize(170.dp,58.dp), WidgetKind.Next, design = look),
+            )
+        }
+
         val PARTS = mapOf(
+            "olive" to paper(PaperStyle.Olive),
+            "bookplate" to paper(PaperStyle.Bookplate),
+            "meridian" to paper(PaperStyle.Meridian),
+            "plain" to paper(PaperStyle.Plain),
             "times" to listOf(
                 prayer("Card, 4 x 2", DpSize(360.dp, 183.dp), DRESDEN),
                 prayer("Card, 3 x 2", DpSize(270.dp, 183.dp), DRESDEN),

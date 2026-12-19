@@ -24,7 +24,7 @@ from Build.bounded_gradle import run_gradle  # noqa: E402
 
 OUT = ROOT / "Scratch/Screenshots/Widget/Board"
 TEST = "com.example.quran.widget.WidgetBoardPictures"
-PARTS = ["times", "states", "reading", "date", "large"]
+PARTS = ["times", "states", "reading", "date", "large", "olive", "bookplate", "meridian", "plain"]
 # The board is drawn at xxhdpi (the test's @Config); the page divides by it so a face shows at its size in dp, as on a phone.
 DENSITY = 2.625
 

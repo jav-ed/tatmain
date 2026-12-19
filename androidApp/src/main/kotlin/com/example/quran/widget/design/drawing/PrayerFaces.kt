@@ -9,6 +9,7 @@ import com.example.quran.feature.prayer.widget.PrayerWidgetState
 import com.example.quran.feature.prayer.widget.WidgetNextPrayer
 import com.example.quran.widget.appearance.TimetableLayout
 import com.example.quran.widget.appearance.Treatment
+import com.example.quran.widget.design.drawing.paper.*
 import kotlin.math.min
 
 internal fun Page.prayer(state: PrayerWidgetState, nextOnly: Boolean): String {
@@ -17,6 +18,7 @@ internal fun Page.prayer(state: PrayerWidgetState, nextOnly: Boolean): String {
             is PrayerWidgetState.Ask -> state.title to state.words
             is PrayerWidgetState.Quiet -> state.place to state.words
         }
+        if (look.printedPaper) paperAccent()
         val room = if (look.treatment == Treatment.Arch) w*.66f else w-28
         if (h>84) center(title,h*.42f,14f,room,gold,type.sans)
         center(message,if(h>84) h*.64f else h/2,min(26f,h*.31f),room)
@@ -28,6 +30,7 @@ internal fun Page.prayer(state: PrayerWidgetState, nextOnly: Boolean): String {
     val list = schedule && (look.layout == TimetableLayout.List ||
         (look.layout == TimetableLayout.Adaptive && (h>=357 || look.treatment == Treatment.Paper || w<310 || scale>1.18f || next.clock.length>5)))
     when {
+        look.printedPaper -> printedPrayer(state, schedule)
         h<96 -> strip(next)
         !schedule -> focus(state)
         list && h>=320 -> {
@@ -46,11 +49,11 @@ internal fun Page.prayer(state: PrayerWidgetState, nextOnly: Boolean): String {
         if (schedule) state.times.joinToString { it.name + " " + it.clock } else null).joinToString(". ")
 }
 
-private fun Page.remaining(next: WidgetNextPrayer, x: Float, y: Float, room: Float, centered: Boolean = false) {
+internal fun Page.remaining(next: WidgetNextPrayer, x: Float, y: Float, room: Float, centered: Boolean = false) {
     if (!look.countdown) return
     val size = min(15f, h*.256f)*min(scale,1.15f)
     if (live) {
-        timer = Countdown(x,y,room,min(size,room/6.6f),centered,quiet,next.utcSeconds)
+        timer = Countdown(x,y,room,min(size, room / 7f),centered,quiet,next.utcSeconds)
     } else {
         val left = next.utcSeconds - System.currentTimeMillis()/1000
         if (left>0) word(TimeText.timeLeftText(left),x,y,size,room,quiet,type.sans,
@@ -58,7 +61,7 @@ private fun Page.remaining(next: WidgetNextPrayer, x: Float, y: Float, room: Flo
     }
 }
 
-private fun Page.strip(next: WidgetNextPrayer) {
+internal fun Page.strip(next: WidgetNextPrayer) {
     val wide = w >= 274 && look.countdown
     val end = if (wide) w*.62f else w-14
     val name = end*.45f
@@ -68,7 +71,7 @@ private fun Page.strip(next: WidgetNextPrayer) {
     if (wide) remaining(next,end+10,h/2,w-end-19)
 }
 
-private fun Page.details(state: PrayerWidgetState.Ready) =
+internal fun Page.details(state: PrayerWidgetState.Ready) =
     listOfNotNull(state.place.takeIf { look.place },state.date.lead.takeIf { look.date }).joinToString("  ·  ")
 
 private fun Page.focus(state: PrayerWidgetState.Ready, height: Float = h) {
@@ -94,13 +97,13 @@ private fun Page.focus(state: PrayerWidgetState.Ready, height: Float = h) {
     }
 }
 
-private fun Page.heading(next: WidgetNextPrayer,x: Float,y: Float,room: Float,size: Float) {
+internal fun Page.heading(next: WidgetNextPrayer,x: Float,y: Float,room: Float,size: Float) {
     val both = look.arabic && next.heading==next.name
     val used = word(next.heading,x,y,size,if (both) room*.62f else room,ink,voice)
     if (both) word(next.arabic,x+used+11,y,size*.8f,room-used-12,gold,Typeface.DEFAULT)
 }
 
-private fun Page.meta(state: PrayerWidgetState.Ready, y: Float) {
+internal fun Page.meta(state: PrayerWidgetState.Ready, y: Float) {
     if (look.place) word(state.place,20f,y,13.4f,if (look.date) w*.43f else w-42,quiet)
     if (look.date) word(state.date.lead,w-20,y,13.4f,if (look.place) w*.42f else w-42,quiet,align=Paint.Align.RIGHT)
 }
