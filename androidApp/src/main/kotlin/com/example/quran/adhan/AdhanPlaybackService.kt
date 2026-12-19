@@ -37,6 +37,7 @@ class AdhanPlaybackService : Service() {
     private var focus: AdhanFocus? = null
     private var playingVoice: String? = null
     private var session: AdhanSession? = null
+    private var buttons: AdhanButtons? = null
     // Each media command is a service start. Completion must also retire the most recent command.
     private var latestStart = 0
     private var token = -1L
@@ -127,6 +128,9 @@ class AdhanPlaybackService : Service() {
                         listening.start(scope)
                         if (player !== ready) return
                         AdhanStatus.state.value = AdhanPlayback.Playing(voiceId, notice.prayer, notice.isTest)
+                        buttons = AdhanButtons(this@AdhanPlaybackService, preview, stop = {
+                            if (token == requestedToken && AdhanStatus.generation == requestedToken) stopCurrent(startId)
+                        }, control = { command -> if (token == requestedToken) session?.control(command) }).also { it.open(scope) }
                         if (notice.isTest) scope.launch {
                             delay(PrayerTest.SOUND_SECONDS * 1000L)
                             // A real prayer may have taken over the service during the sample.
@@ -190,6 +194,8 @@ class AdhanPlaybackService : Service() {
         previousWork?.cancel()
         session?.close()
         session = null
+        buttons?.close()
+        buttons = null
         val previousPlayer = player
         player = null
         val voiceId = playingVoice

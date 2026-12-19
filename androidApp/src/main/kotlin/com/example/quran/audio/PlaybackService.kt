@@ -3,13 +3,21 @@ package com.example.quran.audio
 import android.app.PendingIntent
 import android.content.Intent
 import androidx.annotation.OptIn
+import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.example.quran.QuranApplication
 import com.example.quran.R
+import com.example.quran.adhan.AdhanButtons
 import com.example.quran.launcher.openTatmain
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Puts the process's player behind a media session. Android then shows the media notification with play or pause, previous
@@ -22,6 +30,9 @@ import com.example.quran.launcher.openTatmain
 @OptIn(UnstableApi::class)
 class PlaybackService : MediaSessionService() {
     private var session: MediaSession? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var pictureFollower: Player.Listener? = null
+    private var shown: SessionPlayer? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -30,12 +41,36 @@ class PlaybackService : MediaSessionService() {
         // A tap on the notification brings the app back as the launcher does: the task that is there, not a second one.
         val launch = openTatmain(this)
         val openApp = PendingIntent.getActivity(this, 0, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        val mediaSession = MediaSession.Builder(this, SessionPlayer(player, app.player)).setSessionActivity(openApp).build()
+        val shownPlayer = SessionPlayer(player, app.player)
+        shown = shownPlayer
+        val mediaSession = MediaSession.Builder(this, shownPlayer).setSessionActivity(openApp).setCallback(AdhanFirst).build()
+        followPicture(app, player, shownPlayer)
         session = mediaSession
         // Nothing binds to this service, the engine only starts it, so no controller ever asks for the session. Adding it
         // here is what makes the service post the media notification and run in the foreground while the player plays.
         addSession(mediaSession)
         setMediaNotificationProvider(DefaultMediaNotificationProvider.Builder(this).setChannelName(R.string.player_channel_name).build())
+    }
+
+    // While an adhan sounds the headphone buttons are its own: a press here would start the recitation, which takes the sound and ends the
+    // adhan. The adhan has a session of its own, but Android leaves alarm sound out when it picks the session for a press (AdhanButtons).
+    private object AdhanFirst : MediaSession.Callback {
+        override fun onMediaButtonEvent(session: MediaSession, controllerInfo: MediaSession.ControllerInfo, intent: Intent): Boolean =
+            AdhanButtons.takeOver(intent)
+    }
+
+    // The Home's painting is read when the service starts and again whenever the recitation starts, so a picture chosen meanwhile shows too.
+    private fun followPicture(app: QuranApplication, player: Player, shown: SessionPlayer) {
+        val picture = PanelPicture(app)
+        val refresh = { scope.launch { shown.showPicture(withContext(Dispatchers.IO) { picture.load() }) } }
+        refresh()
+        val follower = object : Player.Listener {
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                if (isPlaying) refresh()
+            }
+        }
+        player.addListener(follower)
+        pictureFollower = follower
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
@@ -49,8 +84,13 @@ class PlaybackService : MediaSessionService() {
 
     // The session ends with the service. The player does not: it belongs to the process and the next recitation uses it again.
     override fun onDestroy() {
+        pictureFollower?.let((application as QuranApplication).exoPlayer::removeListener)
+        pictureFollower = null
+        scope.cancel()
         session?.release()
         session = null
+        shown?.stopFollowing()
+        shown = null
         super.onDestroy()
     }
 }

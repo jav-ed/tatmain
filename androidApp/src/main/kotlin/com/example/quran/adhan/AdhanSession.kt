@@ -94,7 +94,10 @@ internal class AdhanSession(
 
     private fun resumeMedia() {
         val rate = AdhanStatus.options.value.rate
-        if (media.playbackParams.speed == rate.speed) media.start() else setRate(rate)
+        // Setting the speed on a paused player starts the sound but never tells Android's audio service, which then kept the adhan listed as
+        // paused and gave the headphone buttons back to the recitation (seen on the phone, 2026-12-19). start() is what reports it.
+        if (media.playbackParams.speed != rate.speed) setRate(rate)
+        media.start()
     }
 
     private fun setRate(rate: PreviewRate) {
