@@ -30,6 +30,8 @@ class DownloadSupport(
     /** Removes what the listening cache holds, or null where the platform keeps none. Reads and writes the disk, so call it off the main thread. */
     val clearListeningCache: (() -> Unit)? = null,
     val timingSource: (() -> com.example.quran.core.prayer.adhan.words.TimingSource)? = null,
+    /** Platforms with background entry points own this for the lifetime of the player. */
+    val recitationSetup: RecitationSetup? = null,
 ) {
     /** One disk owner per platform support instance, shared by the UI queue and background audio validation. */
     val store: com.example.quran.core.download.install.DownloadStore by lazy { com.example.quran.core.download.install.DownloadStore(root) }

@@ -12,6 +12,6 @@ internal enum class WidgetSize(val label: String, val width: Float, val height: 
 internal val WidgetKind.sizes get() = when (this) {
     WidgetKind.Prayer -> listOf(WidgetSize.Wide,WidgetSize.Tall,WidgetSize.Full)
     WidgetKind.Next -> listOf(WidgetSize.Square,WidgetSize.Short,WidgetSize.Strip)
-    WidgetKind.Reading -> listOf(WidgetSize.Strip,WidgetSize.Square,WidgetSize.Wide)
+    WidgetKind.Player, WidgetKind.Reading -> listOf(WidgetSize.Strip,WidgetSize.Square,WidgetSize.Wide)
     WidgetKind.Date -> listOf(WidgetSize.Square,WidgetSize.Strip,WidgetSize.Wide)
 }

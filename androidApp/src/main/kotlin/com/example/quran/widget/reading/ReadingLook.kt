@@ -15,7 +15,7 @@ internal suspend fun loadReadingLook(context: Context): ReadingWidgetState {
 }
 
 // The surah table ships with the app and never changes while it runs: it is read once per process, not on every redraw.
-private object Metadata {
+internal object Metadata {
     private val lock = Mutex()
     private var loaded: QuranMetadata? = null
 

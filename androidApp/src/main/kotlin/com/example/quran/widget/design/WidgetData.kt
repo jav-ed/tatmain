@@ -16,6 +16,7 @@ import com.example.quran.feature.prayer.widget.PrayerWidgetState
 import com.example.quran.feature.prayer.widget.prayerWidgetState
 import com.example.quran.feature.reader.widget.ReadingWidgetState
 import com.example.quran.widget.WidgetKind
+import com.example.quran.widget.player.PlayerCard
 import com.example.quran.widget.reading.loadReadingLook
 
 internal data class WidgetData(
@@ -25,11 +26,12 @@ internal data class WidgetData(
     val home: ScenePicture,
     val sky: SkyNow,
     val colors: QuranColors,
+    val player: PlayerCard? = null,
 ) {
     fun redraw(kind: WidgetKind) = when (kind) {
         WidgetKind.Prayer, WidgetKind.Next -> prayer.redrawAtUtcSeconds
         WidgetKind.Date -> day.redrawAtUtcSeconds
-        WidgetKind.Reading -> null
+        WidgetKind.Reading, WidgetKind.Player -> null
     }
 }
 

@@ -9,6 +9,8 @@ import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.design.theme.QuranColors
 import com.example.quran.widget.appearance.PaperStyle
 import com.example.quran.widget.WidgetKind
+import com.example.quran.widget.design.drawing.player.*
+import com.example.quran.widget.player.Control
 import com.example.quran.widget.design.drawing.paper.*
 import com.example.quran.widget.appearance.Appearance
 import com.example.quran.widget.appearance.Treatment
@@ -18,10 +20,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.*
 
-internal class Drawing(val bitmap: Bitmap, val timer: Countdown?, val description: String, val missing: Boolean = false)
+internal class Drawing(val bitmap: Bitmap, val timer: Countdown?, val description: String, val missing: Boolean = false, val controls: List<Control> = emptyList())
 
 /** Gallery and launcher use the same dp coordinates. Bound each host bitmap because Android keeps several orientations. */
 internal class WidgetDrawing(private val app: Context) {
+    private val portraits = PlayerPortraits(app)
     private val type by lazy { Lettering(app.assets) }
     private val paintings by lazy { WidgetPaintings((app.applicationContext as QuranApplication).downloads.store) }
 
@@ -58,6 +61,7 @@ internal class WidgetDrawing(private val app: Context) {
         val arch = look.treatment == Treatment.Arch
         val colors = data.colors
         val inks = when {
+            kind == WidgetKind.Player -> playerInks(look.treatment)
             look.printedPaper -> paperInks(look.paper, colors.isDark)
             arch -> Inks(0xfffff6e3.toInt(),0xffd5e0dc.toInt(),0xffffda93.toInt(),0xff134340.toInt())
             scene == ScenePicture.OliveTree -> Inks(0xff19251c.toInt(),0xff414235.toInt(),0xff66460e.toInt(),0xfffff4d8.toInt())
@@ -81,10 +85,16 @@ internal class WidgetDrawing(private val app: Context) {
                 page.center(words, height / 2, 16f, width-20, inks.text, type.sans)
                 return@withContext Drawing(bitmap,null,words,missing = true)
             }
-            page.landscape(art,scene,kind)
+            if (kind == WidgetKind.Player) page.madinah(art) else page.landscape(art,scene,kind)
 
         }
         val description = when (kind) {
+            WidgetKind.Player -> {
+                val card = checkNotNull(data.player) { "A player widget needs a recitation snapshot" }
+                val face = portraits.picture(card.reciter)
+                val controls = PlayerFace(page, card, face).draw()
+                return@withContext Drawing(bitmap, null, card.spoken, controls = controls)
+            }
             WidgetKind.Next, WidgetKind.Prayer -> page.prayer(data.prayer, kind == WidgetKind.Next)
             WidgetKind.Date -> page.day(data.day)
             WidgetKind.Reading -> page.reading(checkNotNull(data.reading) { "The reading widget needs the saved reading position" })

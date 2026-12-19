@@ -11,4 +11,5 @@
     <string name="date_widget_description">Today in both calendars, and the next day that matters</string>
     <string name="next_prayer_label">Next prayer</string>
     <string name="next_prayer_description">The next prayer and the time left</string>
+    <string name="player_widget_description">Listen to a recitation, pause or move between ayahs</string>
 </resources>

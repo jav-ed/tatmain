@@ -26,15 +26,16 @@ internal object WidgetRedraw {
 
     /** Draws every placed widget of every kind again with the reader's choices as they are now. Returns at once when no widget is placed. */
     suspend fun all(context: Context) {
+        WidgetKind.entries.forEach { refresh(context, it) }
+    }
+
+    /** Playback changes redraw only recitation widgets. */
+    suspend fun refresh(context: Context, kind: WidgetKind) {
         val manager = GlanceAppWidgetManager(context)
-        WidgetKind.entries.forEach { kind ->
-            val ids = manager.getGlanceIds(kind.widgetClass)
-            if (ids.isEmpty()) return@forEach
-            val widget = kind.make()
-            ids.forEach { id ->
-                updateAppWidgetState(context, id) { it[REDRAW_STAMP] = System.currentTimeMillis() }
-                widget.update(context, id)
-            }
+        val widget = kind.make()
+        for (id in manager.getGlanceIds(kind.widgetClass)) {
+            updateAppWidgetState(context, id) { it[REDRAW_STAMP] = System.nanoTime() }
+            widget.update(context, id)
         }
     }
 

@@ -22,7 +22,7 @@ from adb_tools import pick_serial  # noqa: E402
 from machine import app  # noqa: E402
 
 ACTIVITY = "com.example.quran.widget.WidgetPinActivity"
-KINDS = ["Prayer", "Reading", "Date"]
+KINDS = ["Prayer", "Reading", "Date", "Player"]
 # The launcher's dialog takes a moment to appear after the request (Pixel launcher on the emulator, 2026-12-19).
 DIALOG_WAIT_SECONDS = 10
 # The button of the launcher's dialog: "Add to home screen" on Pixel, "Add" on others.

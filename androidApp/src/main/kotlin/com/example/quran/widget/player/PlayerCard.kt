@@ -1,0 +1,72 @@
+package com.example.quran.widget.player
+
+import com.example.quran.QuranApplication
+import com.example.quran.adhan.AdhanStatus
+import com.example.quran.core.audio.PlayerState
+import com.example.quran.core.audio.Reciter
+import com.example.quran.core.audio.Reciters
+import com.example.quran.core.model.AyahRef
+import com.example.quran.core.model.QuranMetadata
+import com.example.quran.core.model.ReadingWords
+import com.example.quran.core.model.SurahInfo
+import com.example.quran.core.prayer.adhan.AdhanPlayback
+import com.example.quran.core.settings.DEFAULT_RECITER_ID
+import com.example.quran.widget.reading.Metadata
+
+internal enum class Command(val label: String) {
+    Play("Play"), Pause("Pause"), Previous("Previous ayah"), Next("Next ayah"),
+    Retry("Try again"), Cancel("Cancel loading")
+}
+
+internal fun adhanActive() = when (AdhanStatus.state.value) {
+    is AdhanPlayback.Loading, is AdhanPlayback.Playing -> true
+    else -> false
+}
+
+/** One position for the label, ring, available commands and spoken description. */
+internal data class PlayerCard(
+    val reciter: Reciter,
+    val surah: SurahInfo,
+    val ref: AyahRef,
+    val action: Command?,
+    val previous: Boolean,
+    val next: Boolean,
+    val following: Boolean = true,
+    val status: String? = null,
+) {
+    val progress get() = ref.ayah.toFloat() / surah.ayahCount
+    val position get() = status ?: if (following) ReadingWords.ayahOf(ref.ayah, surah) else "Whole surah"
+    val spoken get() = listOf(surah.transliteratedName, reciter.name, position).joinToString(", ")
+
+    companion object {
+        private fun start(reciter: Reciter, metadata: QuranMetadata, ref: AyahRef): PlayerCard {
+            val surah = metadata.surah(ref.surah)
+            return PlayerCard(reciter, surah, ref, Command.Play, ref.ayah > 1, ref.ayah < surah.ayahCount)
+        }
+
+        fun example(metadata: QuranMetadata, position: AyahRef?) =
+            start(Reciters.byId(DEFAULT_RECITER_ID), metadata, position ?: AyahRef(36, 37))
+
+        suspend fun current(app: QuranApplication, state: PlayerState): PlayerCard {
+            val metadata = Metadata.get()
+            val card = when (state) {
+                PlayerState.Idle -> {
+                    val saved = app.settingsStore.load()
+                    start(saved.settings.reciter, metadata, saved.lastPosition ?: AyahRef(1, 1))
+                }
+                is PlayerState.Playing -> PlayerCard(
+                    state.reciter, metadata.surah(state.ayah.surah), state.ayah,
+                    if (state.isPlaying) Command.Pause else Command.Play,
+                    state.hasPrevious, state.hasNext, state.following,
+                    if (state.isBuffering && state.isPlaying) "Buffering…" else null,
+                )
+                is PlayerState.Preparing -> PlayerCard(state.reciter, metadata.surah(state.ayah.surah),
+                    state.ayah, Command.Cancel, false, false, false, "Loading…")
+                is PlayerState.Problem -> PlayerCard(state.reciter, metadata.surah(state.ayah.surah),
+                    state.ayah, if (state.retryable) Command.Retry else null, false, false, false, if (state.retryable) "Couldn’t play" else "Open app for details")
+            }
+            return if (adhanActive()) card.copy(action = null, previous = false, next = false, status = "Adhan")
+            else card
+        }
+    }
+}

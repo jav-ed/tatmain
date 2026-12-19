@@ -1,6 +1,6 @@
 # Building a widget
 
-The Android gallery, editor and launcher share one renderer. See [Prayer times](prayer_Widget.md), [Continue reading](reading_Widget.md) and [The date](date_Widget.md) for what each one shows.
+The Android gallery, editor and launcher share one renderer. See [Prayer times](prayer_Widget.md), [Recitation](player_Widget.md), [Continue reading](reading_Widget.md) and [The date](date_Widget.md) for what each one shows.
 
 ## Where the code lives
 
@@ -16,6 +16,8 @@ The Android gallery, editor and launcher share one renderer. See [Prayer times](
 - **Its own next moment.** Each drawing hands `WidgetRedraw.scheduleNext` the moment its picture stops being true (the next prayer, midnight); one `AlarmManager` alarm per kind (RTC, never wakes the phone), exact when the app may set exact alarms, else a window that Android stretches to about ten minutes. A widget without such a moment (Continue reading) sets none.
 - **When the reader leaves the app** (`MainActivity.onStop` calls `WidgetRedraw.request`), so a new place, reading position, calendar choice or theme shows at once.
 - **After a restart, an app update, a clock change or a time zone change**, through `WidgetRedrawReceiver`, which draws every kind again.
+
+The [recitation widget](player_Widget.md) also follows the player when it changes. It has no scheduled alarm.
 
 **Nothing runs while no widget is placed.** The redraw receiver is disabled in the manifest. A widget's first drawing switches it on; when the last widget of a kind is removed its alarm is cancelled, and when no widget of any kind is left the receiver is switched off. Glance runs on WorkManager, so WorkManager no longer starts with the app: its start-up initializer is removed in the manifest and `QuranApplication` hands it its configuration when Glance first asks.
 

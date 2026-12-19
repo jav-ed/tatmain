@@ -87,7 +87,7 @@ private const val RING_ALPHA = 0.55f
  * Which mark a reciter has: the place in [Reciters.all] decides, so neighbours in a list never share a mark until the marks run out and begin again, and a
  * reciter added at the end of the list changes none of the others. A reciter that is not in the list is broken data, so this stops.
  */
-internal fun markKindOf(reciter: Reciter): MarkKind {
+fun markKindOf(reciter: Reciter): MarkKind {
     val place = Reciters.all.indexOf(reciter)
     require(place >= 0) { "${reciter.name} is not in Reciters.all, so it has no place to take a mark from" }
     return MarkKind.entries[place % MarkKind.entries.size]

@@ -10,6 +10,10 @@ import com.example.quran.audio.streaming.AndroidRecitationStreaming
 import com.example.quran.core.audio.timing.qud.QudTimesStore
 import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 import com.example.quran.core.download.DownloadSupport
+import com.example.quran.core.download.RecitationSetup
+import com.example.quran.core.data.QuranRepository
+import com.example.quran.core.model.QuranMetadata
+import kotlinx.coroutines.launch
 import com.example.quran.core.download.transfer.pace.PacedFileFetcher
 import com.example.quran.core.download.transfer.pace.RequestPace
 import com.example.quran.download.AndroidDownloadNetwork
@@ -64,6 +68,20 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
         val root = checkNotNull(getExternalFilesDir(null)) { "The app's folder on shared storage is not available" }
         AndroidRecitationStreaming(this, File(root, "Audio").absolutePath, downloadFetcher, downloadNetwork, qudTimes, requestPace)
     }
+    private val playbackScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val recitationSetup by lazy {
+        RecitationSetup(settingsStore, playbackScope, downloadNetwork.state, qudTimes, recitationStreaming)
+    }
+
+    // The widget may be the first entry point. Apply the saved network policy before preparing timings.
+    internal fun prepareWidgetPlayback(metadata: QuranMetadata) {
+        playbackScope.launch {
+            recitationSetup.policy()
+            val packs = recitationSetup.packs(QuranRepository(downloads.store), metadata)
+            recitationSetup.register(packs)
+        }
+    }
+
     val exoPlayer: ExoPlayer by lazy { createExoPlayer(this, recitationStreaming.dataSourceFactory) }
 
     // What the downloads need: the same folder on shared storage (Downloads/ beside Audio/), the room left on it and the transfer. The backup rules leave the whole folder out.
@@ -71,6 +89,7 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
         val folder = checkNotNull(getExternalFilesDir(null)) { "The app's folder on shared storage is not available" }
         DownloadSupport(folder.absolutePath, downloadFetcher, freeBytes = { folder.usableSpace }, fontCacheRoot = cacheDir.absolutePath,
             network = downloadNetwork.state, recitationStreaming = recitationStreaming, qudTimes = qudTimes,
+            recitationSetup = recitationSetup,
             // Draft adhan timings are for review only. Never enable other draft content through this switch.
             timingSource = if (BuildConfig.TEST_BUILD) ({
                 com.example.quran.core.prayer.adhan.timing.AdhanTimingUpdates(noBackupFilesDir.absolutePath)
@@ -80,9 +99,12 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
             clearListeningCache = { recitationStreaming.clearListeningCache() })
     }
 
+    internal val widgetPlayback by lazy { com.example.quran.widget.player.WidgetPlayback(this) }
+
     val player: PlaybackController by lazy {
         // The sleep timer runs on the main thread, where ExoPlayer may be called.
-        PlaybackController(ExoPlayerAudioEngine(this, exoPlayer), recitationStreaming.library, CoroutineScope(SupervisorJob() + Dispatchers.Main))
+        PlaybackController(ExoPlayerAudioEngine(this, exoPlayer, keepService = { widgetPlayback.starting }), recitationStreaming.library, playbackScope)
+            .also(widgetPlayback::watchIfPlaced)
     }
 
     // The second player, for a passage of a dua heard beside the recitation (Project_Manag/Docs/Dua/Redesign/listening_To_A_Dua.md): an ExoPlayer of its own over the same files and the same cache, and no

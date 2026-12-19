@@ -46,6 +46,7 @@ internal fun WidgetEditor(
     val color = QuranTheme.colors
     val style = QuranTheme.typography
     val picture = look.scene(data.home)
+    val player = kind == WidgetKind.Player
     val missing = picture != null && !selection.ready.has(picture)
     BackHandler(enabled=expanded) { expanded = false }
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -69,7 +70,9 @@ internal fun WidgetEditor(
             }
         }
         val controls = @Composable {
-            NavigationTabs(listOf("Layout","Background","Details"),tab,{ tab=it },Modifier.fillMaxWidth())
+            if (player) NavigationTabs(listOf("Layout", "Details"), if (tab == 2) 1 else 0,
+                { tab = if (it == 1) 2 else 0 }, Modifier.fillMaxWidth())
+            else NavigationTabs(listOf("Layout","Background","Details"),tab,{ tab=it },Modifier.fillMaxWidth())
         }
         PageScaffold(kind.title,back,actions={
             if (!busy && !missing) TextButton(if(editing) "Save" else "Add",{submit(size)})
@@ -117,7 +120,8 @@ internal fun WidgetEditor(
 @Composable
 private fun LayoutPanel(data: WidgetData, kind: WidgetKind, look: Appearance, change: (Appearance) -> Unit) {
     val type = QuranTheme.typography
-    val looks = listOf(Treatment.Paper,Treatment.Arch,Treatment.Picture)
+    val looks = if (kind == WidgetKind.Player) listOf(Treatment.Halo, Treatment.Madinah, Treatment.Folio)
+        else listOf(Treatment.Paper,Treatment.Arch,Treatment.Picture)
     QuranText("Design",type.entry)
     SegmentedTabs(looks.map { it.title },if(look.treatment==Treatment.Home) 2 else looks.indexOf(look.treatment),{
         change(look.copy(treatment=looks[it]))
@@ -143,6 +147,7 @@ private fun DetailPanel(kind: WidgetKind, look: Appearance, change: (Appearance)
                 SwitchRow("Place",look.place,{change(look.copy(place=it))})
                 SwitchRow("Arabic prayer names",look.arabic,{change(look.copy(arabic=it))})
             }
+            WidgetKind.Player -> SwitchRow("Show progress", look.progress, { change(look.copy(progress = it)) })
             WidgetKind.Date -> SwitchRow("Upcoming occasion",look.date,{change(look.copy(date=it))})
             WidgetKind.Reading -> {
                 SwitchRow("Arabic name",look.arabic,{change(look.copy(arabic=it))})

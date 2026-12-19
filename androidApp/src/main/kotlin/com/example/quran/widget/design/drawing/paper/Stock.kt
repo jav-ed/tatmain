@@ -38,9 +38,9 @@ private val fibres by lazy {
     Bitmap.createBitmap(pixels, 96, 96, Bitmap.Config.ARGB_8888)
 }
 
-internal fun Page.paperStock() {
+internal fun Page.paperStock(style: PaperStyle = look.paper) {
     val night = ink == NIGHT_INK
-    val edge = when (look.paper) {
+    val edge = when (style) {
         PaperStyle.Bookplate -> if (night) 0xff091517 else 0xffeaddbe
         PaperStyle.Meridian -> if (night) 0xff0b1325 else 0xffefd8b7
         PaperStyle.Olive -> if (night) 0xff0c221e else 0xffe2e4cc

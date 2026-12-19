@@ -24,6 +24,7 @@ import com.example.quran.feature.calendar.widget.dateWidgetState
 import com.example.quran.feature.prayer.widget.prayerWidgetState
 import com.example.quran.feature.reader.widget.readingWidgetState
 import com.example.quran.widget.WidgetKind
+import com.example.quran.widget.player.PlayerCard
 import com.example.quran.widget.appearance.Appearance
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -38,7 +39,8 @@ internal fun sampleData(metadata: QuranMetadata, place: PrayerPlace? = samplePla
     val now = clock.nowUtcSeconds()
     val prayer = PrayerSettings(place = place, clock = clockStyle)
     return WidgetData(prayerWidgetState(prayer, calendar, clock, now),dateWidgetState(calendar,clock,now),
-        readingWidgetState(metadata,position),ScenePicture.Quiet,skyNowOf(prayerOutlook(prayer,clock,now,calendar),MoonPhase.of(now)),theme.colors)
+        readingWidgetState(metadata,position),ScenePicture.Quiet,skyNowOf(prayerOutlook(prayer,clock,now,calendar),MoonPhase.of(now)),theme.colors,
+        PlayerCard.example(metadata, position))
 }
 
 internal suspend fun publishPickerPreviews(app: QuranApplication) {

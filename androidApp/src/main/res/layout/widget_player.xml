@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Each padded frame confines its button to the same bounds as the painted control. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/player_face"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitXY" />
+    <FrameLayout android:id="@+id/player_previous_slot"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone">
+        <Button android:id="@+id/player_previous"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless" />
+    </FrameLayout>
+    <FrameLayout android:id="@+id/player_next_slot"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone">
+        <Button android:id="@+id/player_next"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless" />
+    </FrameLayout>
+    <FrameLayout android:id="@+id/player_action_slot"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone">
+        <Button android:id="@+id/player_action"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless" />
+    </FrameLayout>
+</FrameLayout>

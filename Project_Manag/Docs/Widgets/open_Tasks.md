@@ -8,7 +8,7 @@ See [Building a widget](building_Widgets.md) for the gallery, launcher and previ
 - Check tomorrow, long place names and RTL. Check two placed copies side by side on a launcher. Review the board’s 12-hour, large text and light variants on a physical launcher.
 - Verify clock and zone changes and the date crossing midnight on device.
 - Resolve a possible negative countdown while Android delays the next prayer redraw without exact alarms.
-- Coordinate the small player with the player session for reciter, surah, play and pause.
+- Check concurrent adhan playback, range and juz boundaries, loss of a background download and two recitation widgets with different designs.
 
 ## Later
 

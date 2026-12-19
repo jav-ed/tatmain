@@ -9,6 +9,12 @@ import com.example.quran.core.audio.engine.AudioLibrary
 import com.example.quran.core.audio.timing.BadTimesFile
 import com.example.quran.core.model.AyahRef
 
+// The installed-file check and queue must agree on every file, including the lead-in.
+internal fun ayahQueueFiles(surah: Int, range: IntRange): List<AyahRef> = buildList {
+    if (range.first == 1 && surah != 1 && surah != 9) add(AyahRef(1, 1))
+    for (ayah in range) add(AyahRef(surah, ayah))
+}
+
 /** File/timing preflight and queue composition, shared by ordinary playback, selections, spans and reciter changes. */
 internal class PlaybackQueueBuilder(private val library: AudioLibrary) {
     fun build(request: PlaybackRequest, mode: PlayMode): PlaybackQueue = when (request.reciter.shape) {
@@ -18,8 +24,8 @@ internal class PlaybackQueueBuilder(private val library: AudioLibrary) {
 
     // The queue is one round of the files of the range, repeated. The lead-in belongs to ayah 1 in every round.
     private fun ayahFiles(request: PlaybackRequest): PlaybackQueue {
-        val leadIn = if (request.range.first == 1 && request.surah != 1 && request.surah != 9) 1 else 0
-        val refs = List(leadIn) { AyahRef(1, 1) } + request.range.map { AyahRef(request.surah, it) }
+        val refs = ayahQueueFiles(request.surah, request.range)
+        val leadIn = refs.size - request.range.count()
         val items = refs.mapIndexed { index, ref ->
             val file = library.fileOf(request.reciter, ref)
             val stream = if (file == null) library.streamOf(request.reciter, ref) else null

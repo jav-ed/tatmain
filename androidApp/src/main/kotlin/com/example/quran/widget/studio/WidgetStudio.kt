@@ -27,6 +27,10 @@ import com.example.quran.core.time.deviceZonedClock
 import com.example.quran.feature.prayer.widget.PrayerWidgetState
 import com.example.quran.feature.prayer.widget.prayerWidgetState
 import com.example.quran.widget.WidgetKind
+import com.example.quran.widget.player.PlayerCard
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import com.example.quran.adhan.AdhanStatus
 import com.example.quran.widget.design.WidgetSize
 import com.example.quran.widget.appearance.*
 import com.example.quran.widget.design.*
@@ -55,7 +59,12 @@ internal fun WidgetStudio(center: DownloadCenter?, sky: SkyNow, close: () -> Uni
             delay(60000 - System.currentTimeMillis() % 60000)
         }
     }
-    val snapshot = data
+    val card by produceState<PlayerCard?>(null) {
+        combine(app.player.state, AdhanStatus.state) { playing, _ -> playing }.collectLatest {
+            value = PlayerCard.current(app, it)
+        }
+    }
+    val snapshot = if (card == null) null else data?.copy(player = card)
     val back = {
         when {
             draft != null -> { draft = null; error = null }
@@ -104,7 +113,7 @@ internal fun WidgetStudio(center: DownloadCenter?, sky: SkyNow, close: () -> Uni
         } else {
             val change: (Appearance) -> Unit = { draft = it.encode(); error = null }
             val selection = rememberBackgroundSelection(center, look.scene(snapshot.home)) {
-                change(look.copy(treatment = Treatment.Picture, picture = it))
+                if (target != WidgetKind.Player) change(look.copy(treatment = Treatment.Picture, picture = it))
             }
             val editing = id != AppWidgetManager.INVALID_APPWIDGET_ID
             WidgetEditor(displayed,target,initialSize,example,look,selection,sky,change,back,editing,error,submitting) { size ->

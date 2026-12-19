@@ -58,7 +58,7 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
     if (searchPaper) {
         var found = false
         for (style in PaperStyle.entries) {
-            val matching = WidgetKind.entries.filter { matches("Paper " + style.title + " " + it.title) }
+            val matching = WidgetKind.entries.filter { it != WidgetKind.Player && matches("Paper " + style.title + " " + it.title) }
             if (matching.isEmpty()) continue
             found = true
             QuranText(style.title, QuranTheme.typography.entry)
@@ -74,7 +74,10 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
     val prayer = matches("Prayer times next prayer timetable countdown adhan salah arch olive tree Al-Aqsa paper")
     val reading = matches("Continue reading bookmark page ayah")
     val date = matches("Hijri date calendar Gregorian")
-    if (!prayer && !reading && !date) QuranText("No matching widgets",QuranTheme.typography.body)
+    val players = listOf(Treatment.Halo, Treatment.Madinah, Treatment.Folio).filter {
+        tab == 0 && matches("Recitation player listen reciter audio play pause " + it.title)
+    }
+    if (!prayer && !reading && !date && players.isEmpty()) QuranText("No matching widgets",QuranTheme.typography.body)
     if (prayer) {
         if (tab==0) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
             QuranText("Prayer",QuranTheme.typography.entry,Modifier.weight(1f))
@@ -94,6 +97,20 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
                 Tile(data, WidgetKind.Prayer, paper.copy(paper = style), WidgetSize.Wide, choose)
             }
             Tile(data,WidgetKind.Prayer,arch,WidgetSize.Tall,choose)
+        }
+    }
+    if (players.isNotEmpty()) {
+        var expanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            QuranText("Listen", QuranTheme.typography.entry, Modifier.weight(1f))
+            if (players.size > 1 && query.isBlank()) {
+                TextButton(if (expanded) "Show less" else "View all", { expanded = !expanded })
+            }
+        }
+        val visible = if (expanded || query.isNotBlank()) players else players.take(1)
+        for (design in visible) {
+            Tile(data, WidgetKind.Player, Appearance(design),
+                if (design == Treatment.Halo) WidgetSize.Strip else WidgetSize.Wide, choose)
         }
     }
     if (reading) {

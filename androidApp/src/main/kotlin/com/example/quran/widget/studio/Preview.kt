@@ -27,7 +27,9 @@ internal fun Preview(data: WidgetData, kind: WidgetKind, look: Appearance, size:
     val density = LocalDensity.current
     val ready = readyPlaces()
     val thumbnail = look.scene(data.home)?.let { !ready.has(it) } == true
-    val art by produceState<Drawing?>(null,data,kind,look,size,density,thumbnail) {
+    // A changed ayah must not re-render the gallery's landscape, timetable and calendar.
+    val input = if (kind == WidgetKind.Player) data else data.copy(player = null)
+    val art by produceState<Drawing?>(null,input,kind,look,size,density,thumbnail) {
         value = app.widgetDrawing.render(kind,data,look,size.width,size.height,false,density.density,density.fontScale,thumbnail=thumbnail)
     }
     val frame = modifier.aspectRatio(size.ratio).border(.6.dp,QuranTheme.colors.divider,RoundedCornerShape((2800/minOf(size.width,size.height)).toInt().coerceAtMost(49)))

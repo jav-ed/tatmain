@@ -27,7 +27,7 @@ import com.example.quran.audio.streaming.ExplicitPlaybackRetry
  * the headset buttons pause, skip and resume it. This class starts that service when something plays and ends it when
  * nothing is left to play.
  *
- * ExoPlayer wants to be called from one thread, the main thread here, so the first use is in MainActivity.onCreate
+ * ExoPlayer wants to be called from one thread, the main thread here, so the first use is in the app, the widget or the service
  * (through QuranApplication) and every call comes from the screens or the session, which also run there.
  *
  * The second player of the process (a passage of a dua heard beside the recitation, see SecondPlayer) passes a null [serviceIntent]: it has no service, no notification and no lock-screen entry,
@@ -37,6 +37,7 @@ class ExoPlayerAudioEngine(
     private val context: Context,
     private val player: ExoPlayer,
     private val serviceIntent: Intent? = Intent(context, PlaybackService::class.java),
+    private val keepService: () -> Boolean = { false },
 ) : AudioEngine {
     override var listener: AudioEngine.Listener? = null
 
@@ -44,14 +45,14 @@ class ExoPlayerAudioEngine(
         player.addListener(Reports())
     }
 
-    // The app is on screen when a button of ours asks for sound, which is when a service may be started. The service
+    // The app is on screen or the widget has already started the foreground service. The service
     // is already there while it plays, and a paused recitation that was swiped away has none, so every start asks again.
     private fun startService() {
         serviceIntent?.let(context::startService)
     }
 
     private fun stopService() {
-        serviceIntent?.let(context::stopService)
+        if (!keepService()) serviceIntent?.let(context::stopService)
     }
 
     override fun play(items: List<AudioItem>, startIndex: Int, startMillis: Long, playWhenReady: Boolean) {

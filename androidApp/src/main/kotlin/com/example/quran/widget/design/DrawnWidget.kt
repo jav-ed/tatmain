@@ -10,6 +10,10 @@ import androidx.glance.action.clickable
 import androidx.glance.layout.fillMaxSize
 import com.example.quran.QuranApplication
 import com.example.quran.widget.WidgetKind
+import com.example.quran.widget.player.PlayerCard
+import com.example.quran.widget.player.playerViews
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.example.quran.widget.appearance.appearance
 import com.example.quran.widget.design.drawing.Drawing
 import com.example.quran.widget.redraw.WidgetRedraw
@@ -22,9 +26,20 @@ internal abstract class DrawnWidget(private val kind: WidgetKind) : GlanceAppWid
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         WidgetRedraw.listen(context)
         val app = context.applicationContext as QuranApplication
+        // The player only needs the surrounding theme and sky once in a Glance session.
+        val surroundings = if (kind == WidgetKind.Player) widgetData(context, false) else null
         suspend fun load(): Snapshot {
-            val data = widgetData(context, kind == WidgetKind.Reading)
-            WidgetRedraw.scheduleNext(context,kind,data.redraw(kind))
+            val base = surroundings ?: widgetData(context, kind == WidgetKind.Reading)
+            val data = if (kind == WidgetKind.Player) {
+                val state = withContext(Dispatchers.Main.immediate) {
+                    app.widgetPlayback.watchIfPlaced(app.player)
+                    app.player.state.value
+                }
+                base.copy(player = PlayerCard.current(app, state))
+            } else {
+                WidgetRedraw.scheduleNext(context,kind,base.redraw(kind))
+                base
+            }
             val look = appearance(context,id,kind)
             val sizes = GlanceAppWidgetManager(context).getAppWidgetSizes(id)
             val metrics = context.resources.displayMetrics
@@ -32,14 +47,22 @@ internal abstract class DrawnWidget(private val kind: WidgetKind) : GlanceAppWid
             return Snapshot(data) { size -> app.widgetDrawing.render(kind,data,look,size.width.value,size.height.value,true,
                 metrics.density,context.resources.configuration.fontScale,share.coerceAtMost(950000)) }
         }
+        val playerId = if (kind == WidgetKind.Player) GlanceAppWidgetManager(context).getAppWidgetId(id) else null
         val first = load()
         provideContent {
             val snapshot = rememberRedrawn(first) { load() }
             val size = LocalSize.current
-            val drawing by produceState<Drawing?>(null,snapshot,size) { value = snapshot.draw(size) }
-            drawing?.let {
-                AndroidRemoteViews(it.views(context,size.height.value), GlanceModifier.fillMaxSize().appWidgetBackground()
-                    .clickable(actionStartActivity(openWidget(context,kind,snapshot.data))))
+            val drawing by produceState<Pair<Snapshot, Drawing>?>(null, snapshot, size) {
+                value = snapshot to snapshot.draw(size)
+            }
+            drawing?.let { (rendered, art) ->
+                val modifier = GlanceModifier.fillMaxSize().appWidgetBackground()
+                if (playerId != null) {
+                    AndroidRemoteViews(art.playerViews(context, playerId, checkNotNull(rendered.data.player), size), modifier)
+                } else {
+                    AndroidRemoteViews(art.views(context,size.height.value), modifier
+                        .clickable(actionStartActivity(openWidget(context,kind,rendered.data))))
+                }
             }
         }
     }

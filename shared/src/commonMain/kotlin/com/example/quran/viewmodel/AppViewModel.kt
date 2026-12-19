@@ -13,7 +13,7 @@ import com.example.quran.core.download.CatalogueTiming
 import com.example.quran.core.download.ReadingLoad
 import com.example.quran.core.download.ReadingLoader
 import com.example.quran.core.download.model.DownloadPack
-import com.example.quran.core.download.policy.DownloadPolicy
+import com.example.quran.core.download.RecitationSetup
 import com.example.quran.core.download.policy.PolicyFileFetcher
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.install.DownloadStore
@@ -56,6 +56,9 @@ class AppViewModel(
     quranTextStore: DownloadStore? = null,
 ) : ViewModel() {
     private val downloadStore = downloadSupport?.store
+    private val recitationSetup = downloadSupport?.let {
+        it.recitationSetup ?: RecitationSetup(settingsStore, viewModelScope, it.network, it.qudTimes, it.recitationStreaming)
+    }
     private val repository = QuranRepository(downloadStore ?: quranTextStore)
     private var downloadCenter: DownloadCenter? = null
     private val holder = AppStateHolder()
@@ -146,10 +149,11 @@ class AppViewModel(
             if (textLoad == null) readingInstall = ReadingTextInstall(holder, repository, metadata, readingPack, viewModelScope, readingLoad).also { it.start(center) }
             // The recitations are thousands of lines: the app is shown first, they join the center when they are read.
             center?.let { viewModelScope.launch {
-                val (recitations, construction) = measureTimedValue { repository.recitationPacks(metadata) }
+                val setup = checkNotNull(recitationSetup)
+                val (recitations, construction) = measureTimedValue { setup.packs(repository, metadata) }
                 reportCatalogue(CataloguePhase.Packs, construction, recitations)
                 val (_, streaming) = measureTimedValue {
-                    downloadSupport?.recitationStreaming?.configure(recitations, checkNotNull(it.policy) { "Recitation streaming cannot register before the download policy is loaded" })
+                    setup.register(recitations)
                 }
                 reportCatalogue(CataloguePhase.Streams, streaming, recitations)
                 val (_, inventory) = measureTimedValue { it.finishCatalogue(recitations) }
@@ -171,8 +175,7 @@ class AppViewModel(
         store.removeWithdrawnAdhan()
         store.removeWithdrawnDrawings()
         val builtIn = repository.bundledTranslations().map { TranslationPacks.ID_PREFIX + it.id }.toSet()
-        val policy = DownloadPolicy(settingsStore.downloads, support.network, viewModelScope).also { it.load() }
-        support.qudTimes?.configure(policy)
+        val policy = checkNotNull(recitationSetup).policy()
         val transport = PolicyFileFetcher(support.fetcher, policy)
         val backgrounds = com.example.quran.core.scene.web.WebBackgrounds(
             store, transport, settingsStore.adhanLook, viewModelScope,

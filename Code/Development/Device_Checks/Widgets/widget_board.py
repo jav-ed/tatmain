@@ -26,7 +26,7 @@ OUT = ROOT / "Scratch/Screenshots/Widget"
 # The board logs this tag when every face is drawn; Glance composes them one after the other, and a fixed wait was too short on the second run (2026-12-19).
 LOG_TAG = "WidgetBoard"
 WAIT_SECONDS = 30
-PARTS = ["times", "states", "reading", "date", "large", "olive", "bookplate", "meridian", "plain"]
+PARTS = ["times", "states", "reading", "date", "large", "olive", "bookplate", "meridian", "plain", "player"]
 
 
 def adb(serial: str, *args: str, binary: bool = False):

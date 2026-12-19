@@ -1,6 +1,8 @@
 package com.example.quran.widget
 
 import androidx.glance.appwidget.GlanceAppWidget
+import com.example.quran.widget.player.PlayerWidget
+import com.example.quran.widget.player.PlayerWidgetReceiver
 import com.example.quran.widget.date.DateWidget
 import com.example.quran.widget.date.DateWidgetReceiver
 import com.example.quran.widget.prayer.PrayerWidget
@@ -19,11 +21,13 @@ internal enum class WidgetKind(val widgetClass: Class<out GlanceAppWidget>, val 
     Next(NextPrayerWidget::class.java, NextPrayerReceiver::class.java, ::NextPrayerWidget),
     Reading(ReadingWidget::class.java, ReadingWidgetReceiver::class.java, ::ReadingWidget),
     Date(DateWidget::class.java, DateWidgetReceiver::class.java, ::DateWidget),
+    Player(PlayerWidget::class.java, PlayerWidgetReceiver::class.java, ::PlayerWidget),
 }
 
 internal val WidgetKind.title get() = when (this) {
     WidgetKind.Prayer -> "Prayer times"
     WidgetKind.Next -> "Next prayer"
     WidgetKind.Date -> "Hijri date"
+    WidgetKind.Player -> "Recitation"
     WidgetKind.Reading -> "Continue reading"
 }

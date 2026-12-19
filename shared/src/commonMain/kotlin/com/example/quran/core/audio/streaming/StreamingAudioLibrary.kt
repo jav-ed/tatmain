@@ -1,6 +1,10 @@
 package com.example.quran.core.audio.streaming
 
 import com.example.quran.core.audio.Reciter
+import com.example.quran.core.audio.queue.ayahQueueFiles
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
 import com.example.quran.core.audio.TimesSource
 import com.example.quran.core.audio.engine.AudioLibrary
 import com.example.quran.core.audio.timing.AyahTimes
@@ -29,12 +33,23 @@ class StreamingAudioLibrary(
         !catalogue.ready || needsTimes(reciter, surah) && timesOf(reciter, surah, ayahCount) == null
 
     override suspend fun prepare(reciter: Reciter, surah: Int, ayahCount: Int, onRetry: (Retry) -> Unit) {
+        // A widget can start before the stream index is ready. Only a wholly local queue may bypass that wait.
+        if (!catalogue.ready && installed(reciter, surah, ayahCount)) return
         catalogue.awaitReady()
         if (!needsTimes(reciter, surah) || timesOf(reciter, surah, ayahCount) != null) return
         val path = timesPath(reciter, surah)
         prepared[path] = AyahTimesParser.parse(timings.read(catalogue.file(path)), ayahCount)
         // More than the Quran's 114 surahs fit, so a span can preflight all its parts without evicting its own timings.
         while (prepared.size > MAX_PREPARED) prepared.remove(prepared.keys.first())
+    }
+
+    private suspend fun installed(reciter: Reciter, surah: Int, ayahCount: Int): Boolean = withContext(Dispatchers.IO) {
+        when (reciter.timesFrom(surah)) {
+            TimesSource.Files -> ayahQueueFiles(surah, 1..ayahCount).all { local.fileOf(reciter, it) != null }
+            TimesSource.None, TimesSource.Qud -> local.surahFileOf(reciter, surah) != null
+            TimesSource.Published -> local.surahFileOf(reciter, surah) != null &&
+                local.timesOf(reciter, surah, ayahCount) != null
+        }
     }
 
     // A surah without accepted times fetches no table, because there is none we may use: it is never prepared and plays whole (Reciter.startsAtAyah). "Not downloaded" never changes that.

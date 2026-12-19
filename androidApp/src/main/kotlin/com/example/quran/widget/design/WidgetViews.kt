@@ -49,6 +49,7 @@ internal fun Drawing.views(context: Context, height: Float): RemoteViews = Remot
 
 internal fun openWidget(context: Context, kind: WidgetKind, data: WidgetData): Intent =
     when (kind) {
+        WidgetKind.Player -> com.example.quran.launcher.openTatmain(context)
         WidgetKind.Reading -> Intent(Intent.ACTION_VIEW,Uri.parse(readerLink(checkNotNull(data.reading).place)),context,MainActivity::class.java)
         else -> Intent(context,MainActivity::class.java).setAction(OPEN_NOTICE_ACTION)
             .putExtra(START_ROUTE_EXTRA, if (kind == WidgetKind.Date) "calendar" else "prayer")

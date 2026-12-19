@@ -4,7 +4,8 @@ import com.example.quran.core.scene.ScenePicture
 import com.example.quran.widget.WidgetKind
 
 internal enum class Treatment(val title: String) {
-    Paper("Paper"), Arch("Arch"), Picture("Landscape"), Home("Follow Home")
+    Paper("Paper"), Arch("Arch"), Picture("Landscape"), Home("Follow Home"),
+    Halo("Halo"), Madinah("Madinah"), Folio("Folio")
 }
 
 internal enum class PaperStyle(val title: String) {
@@ -37,7 +38,8 @@ internal data class Appearance(
     val printedPaper get() = treatment == Treatment.Paper && paper != PaperStyle.Plain
 
     fun scene(home: ScenePicture): ScenePicture? = when (treatment) {
-        Treatment.Paper, Treatment.Arch -> null
+        Treatment.Paper, Treatment.Arch, Treatment.Halo, Treatment.Folio -> null
+        Treatment.Madinah -> ScenePicture.Madinah
         Treatment.Picture -> picture
         Treatment.Home -> home
     }
@@ -45,7 +47,11 @@ internal data class Appearance(
     fun encode() = listOf("2", treatment.name, picture.name, layout.name, countdown, date, place, arabic, serif, progress, paper.name).joinToString("|")
 
     companion object {
-        fun initial(kind: WidgetKind) = if (kind == WidgetKind.Next) Appearance(Treatment.Arch) else Appearance()
+        fun initial(kind: WidgetKind) = when (kind) {
+            WidgetKind.Next -> Appearance(Treatment.Arch)
+            WidgetKind.Player -> Appearance(Treatment.Halo)
+            else -> Appearance()
+        }
 
         fun decode(encoded: String): Appearance {
             val p = encoded.split('|')

@@ -63,7 +63,7 @@ class WidgetBoardActivity : Activity() {
                 val data = sampleData(quran,sample.place,CalendarSettings(lead = sample.lead),sample.position,theme,sample.clockStyle)
                 val width = sample.cells.width.value
                 val height = sample.cells.height.value
-                val face = drawing.render(sample.kind,data,sample.design,width,height,true,resources.displayMetrics.density,scale)
+                val face = drawing.render(sample.kind,data,sample.design,width,height,sample.design.treatment != Treatment.Madinah,resources.displayMetrics.density,scale,thumbnail = sample.design.treatment == Treatment.Madinah)
                 board.addView(caption("${sample.name}, ${width.toInt()} × ${height.toInt()} dp"))
                 board.addView(face.views(scaled,height).apply(scaled,board),
                     LinearLayout.LayoutParams(px(width),px(height)).apply { bottomMargin = px(12) })
@@ -122,6 +122,11 @@ class WidgetBoardActivity : Activity() {
         }
 
         val PARTS = mapOf(
+            "player" to listOf(Treatment.Halo, Treatment.Madinah, Treatment.Folio).flatMap { style ->
+                listOf(DpSize(360.dp, 64.dp), DpSize(320.dp, 93.dp), DpSize(170.dp, 183.dp), DpSize(360.dp, 183.dp)).map { size ->
+                    Sample(style.title, size, WidgetKind.Player, design = Appearance(style))
+                }
+            },
             "olive" to paper(PaperStyle.Olive),
             "bookplate" to paper(PaperStyle.Bookplate),
             "meridian" to paper(PaperStyle.Meridian),

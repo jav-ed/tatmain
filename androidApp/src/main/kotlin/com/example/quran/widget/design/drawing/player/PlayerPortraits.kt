@@ -1,0 +1,59 @@
+package com.example.quran.widget.design.drawing.player
+
+import android.content.Context
+import android.graphics.Bitmap
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import com.example.quran.QuranApplication
+import com.example.quran.core.audio.Reciter
+import com.example.quran.core.audio.ReciterPictures
+import com.example.quran.core.design.marks.drawMark
+import com.example.quran.core.design.marks.markKindOf
+import com.example.quran.core.design.marks.markOf
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+
+/** Share one decoded portrait across sizes. Installed picture packs can change while the player is open. */
+internal class PlayerPortraits(private val context: Context) {
+    private val lock = Mutex()
+    private var revision: Long? = null
+    private var catalogue: ReciterPictures? = null
+    private var last: Pair<String, Bitmap>? = null
+
+    suspend fun picture(reciter: Reciter): Bitmap = withContext(Dispatchers.IO) {
+        lock.withLock {
+            // The off-device preview board has no download store.
+            val store = (context.applicationContext as? QuranApplication)?.downloads?.store
+            val version = catalogue?.changes?.value
+            if (catalogue == null || revision != version) {
+                catalogue = ReciterPictures.load(store)
+                revision = checkNotNull(catalogue).changes.value
+                last = null
+            }
+            last?.takeIf { it.first == reciter.id }?.let { return@withLock it.second }
+            val pictures = checkNotNull(catalogue)
+            val photo = pictures.credits[reciter.id]?.let { pictures.availableBitmap(it) }
+            val result = photo?.asAndroidBitmap() ?: mark(reciter)
+            last = reciter.id to result
+            result
+        }
+    }
+
+    private fun mark(reciter: Reciter): Bitmap {
+        val image = ImageBitmap(216, 216)
+        CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(216f, 216f)) {
+            val ground = Color(0xff17433d)
+            drawRect(ground)
+            drawMark(markOf(markKindOf(reciter)), ground, Color(0xfff1cc86))
+        }
+        return image.asAndroidBitmap()
+    }
+}
