@@ -1,0 +1,46 @@
+# Building a widget
+
+The Android gallery, editor and launcher share one renderer. See [Prayer times](prayer_Widget.md), [Continue reading](reading_Widget.md) and [The date](date_Widget.md) for what each one shows.
+
+## Where the code lives
+
+- `shared/.../feature/<topic>/widget/` supplies words, values and the next change from the same sources as the app.
+- In `androidApp/.../widget/`, `WidgetKind.kt` joins each provider, receiver and widget class. Register its receiver in the manifest and dimensions in `res/xml/<name>_widget_info.xml`.
+- `studio/` owns Settings → Appearance → Widgets. Gallery groups designs by purpose, Collections compares backgrounds and My widgets edits a placed copy. Search belongs to Tatmain. The launcher controls its own picker.
+- `appearance/` stores the design in Glance preferences per widget ID. The system supplies the new ID only after pinning succeeds. Cancelling leaves existing copies untouched. Saving checks the provider against the ID.
+- `design/WidgetData.kt` takes one snapshot for the gallery. `DrawnWidget` loads a snapshot for the launcher, `design/drawing/` fits each design to its bounds and `WidgetViews` adds the tap, spoken description and live clock.
+- `redraw/` owns alarms, receiver registration and the stamp that asks active Glance sessions to reload.
+
+## How a widget is drawn again
+
+- **Its own next moment.** Each drawing hands `WidgetRedraw.scheduleNext` the moment its picture stops being true (the next prayer, midnight); one `AlarmManager` alarm per kind (RTC, never wakes the phone), exact when the app may set exact alarms, else a window that Android stretches to about ten minutes. A widget without such a moment (Continue reading) sets none.
+- **When the reader leaves the app** (`MainActivity.onStop` calls `WidgetRedraw.request`), so a new place, reading position, calendar choice or theme shows at once.
+- **After a restart, an app update, a clock change or a time zone change**, through `WidgetRedrawReceiver`, which draws every kind again.
+
+**Nothing runs while no widget is placed.** The redraw receiver is disabled in the manifest. A widget's first drawing switches it on; when the last widget of a kind is removed its alarm is cancelled, and when no widget of any kind is left the receiver is switched off. Glance runs on WorkManager, so WorkManager no longer starts with the app: its start-up initializer is removed in the manifest and `QuranApplication` hands it its configuration when Glance first asks.
+
+## The theme and the type
+
+Paper takes the current theme on redraw. Arch draws its own border and ornament. Landscape can follow Home or use a separate scene. The editor uses Home’s background picker and downloads. Gallery thumbnails can illustrate an uninstalled picture. A placed widget uses installed artwork and asks for a missing download explicitly. `WidgetPaintings` reuses Home’s painting code to make a still at redraw time. No shader runs continuously on the launcher.
+
+The renderer draws Newsreader or Figtree on a canvas and caps pixels per host size. The native countdown stays live over the image. Preview sizes in `WidgetSize.kt` show proportions. Android chooses the cells when adding or resizing and `SizeMode.Exact` follows the bounds it supplies.
+
+On Android 15 and later, `PickerPreviews` supplies missing launcher previews at app launch using samples without personal place or reading history. The gallery labels example prayer times when no place is set. The launcher widget itself always uses the reader’s settings.
+
+## Seeing the faces
+
+Run [Widget pictures](../../../Code/Development/Widgets/widget_pictures.py) and open `Scratch/Screenshots/Widget/Board/index.html`. The debug board uses Robolectric and the widget renderer. It covers prayer times, large layouts, setup and unavailable times, reading positions and both calendar orders.
+
+```bash
+uv run Code/Development/Widgets/widget_pictures.py
+uv run Code/Development/Widgets/widget_pictures.py --theme Ink InkNight --scale 1 2
+```
+
+For one picture add `--theme Ink --scale 1 --part date` to the first command. For device rendering use [Widget board on a device](../../../Code/Development/Device_Checks/Widgets/widget_board.py). On a launcher, check pinning, resize, editing one copy, the live countdown, taps and refresh after leaving the app.
+
+## Gotchas of Glance and of the board (verified 2026-12-19)
+
+- **The same grid count can give different bounds.** A Samsung 4×2 gave about 360×183 dp and a Pixel 8a gave 368×223 dp in portrait. Keep the timetable inside its measured inset. Preserve the aspect ratio in the pin dialog with `fitCenter`.
+- **The shell cannot change the emulator's time zone** (`cmd time_zone_detector` lacks a permission), so the time zone redraw is only checked by reading the receiver in the manifest.
+- **Robolectric draws rounded corners only through the hardware renderer** (`robolectric.pixelCopyRenderMode=hardware`, the picture copied from the window with `PixelCopy`); drawing the view on a plain canvas leaves them square. The window is set tall (`h2400dp`) so the longest board fits without scrolling.
+- **Robolectric downloads Android itself** (`android-all-instrumented`, 220 MB) from inside the test unless told otherwise. Gradle fetches it as a dependency instead (`robolectric-android-all` in `libs.versions.toml`) and the test runs with `robolectric.offline`; that version must change together with Robolectric's.

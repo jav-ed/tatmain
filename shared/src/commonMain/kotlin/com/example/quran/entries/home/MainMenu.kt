@@ -11,6 +11,7 @@ import com.example.quran.navigation.SurahList
 import com.example.quran.core.dua.DuaCatalog
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
+import com.example.quran.core.model.ReadingWords
 import com.example.quran.feature.calendar.CalendarControl
 import com.example.quran.feature.menu.MainMenuScreen
 import com.example.quran.feature.menu.ReadingPlace
@@ -52,7 +53,7 @@ internal fun readingPlace(metadata: QuranMetadata, position: AyahRef?, open: (Ro
     return ReadingPlace(
         arabicName = surah.arabicName,
         name = surah.transliteratedName,
-        position = position?.let { "Ayah ${it.ayah} of ${surah.ayahCount}" },
+        position = position?.let { ReadingWords.ayahOf(it.ayah, surah) },
         progress = if (position == null) 0f else place.ayah.toFloat() / surah.ayahCount,
         onOpen = { open(Reader(place.surah, place.ayah)) },
     )

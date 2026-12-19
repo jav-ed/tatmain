@@ -26,6 +26,7 @@ import com.example.quran.core.design.components.rows.places.SurahRow
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.model.PageNames
 import com.example.quran.core.model.QuranMetadata
+import com.example.quran.core.model.ReadingWords
 
 /**
  * The page itself while nothing is searched: its name, the door to the search, the ways to browse (feature N3) and the list. The door and the tabs scroll away with the list, so the
@@ -60,7 +61,7 @@ internal fun BrowseList(
                     // One leading item keeps the quick-scroll indices stable with or without a saved place.
                     if (continueFrom != null) {
                         val chapter = metadata.surah(continueFrom.surah)
-                        MenuRow("Continue reading", "${chapter.transliteratedName} · Ayah ${continueFrom.ayah} of ${chapter.ayahCount}",
+                        MenuRow(ReadingWords.CONTINUE, "${chapter.transliteratedName} · ${ReadingWords.ayahOf(continueFrom.ayah, chapter)}",
                             { onOpen(continueFrom.surah, continueFrom.ayah) },
                             Modifier.padding(horizontal = Spacing.pageSide), icon = LucideIcons.BookOpenText)
                     }

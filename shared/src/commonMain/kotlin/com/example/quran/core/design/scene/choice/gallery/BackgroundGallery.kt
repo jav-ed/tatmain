@@ -32,7 +32,7 @@ import com.example.quran.core.scene.BackgroundGroup
 import com.example.quran.core.scene.ScenePicture
 
 @Composable
-internal fun BackgroundStrip(picture: ScenePicture, selection: BackgroundSelection, sky: SkyNow) {
+fun BackgroundStrip(picture: ScenePicture, selection: BackgroundSelection, sky: SkyNow) {
     val group = BackgroundGroup.of(picture)
     Row(Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
         QuranText(group.title, QuranTheme.typography.entry, modifier = Modifier.weight(1f).semantics { heading() })
@@ -65,7 +65,7 @@ internal fun BackgroundStrip(picture: ScenePicture, selection: BackgroundSelecti
 }
 
 @Composable
-internal fun BoxScope.BackgroundGallery(selection: BackgroundSelection, sky: SkyNow, height: Dp, first: @Composable () -> Unit = {}) {
+fun BoxScope.BackgroundGallery(selection: BackgroundSelection, sky: SkyNow, height: Dp, first: @Composable () -> Unit = {}) {
     val open = selection.expanded.value
     NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = open, onBackCompleted = selection::dismiss)
     SheetHost(open, selection::dismiss) {

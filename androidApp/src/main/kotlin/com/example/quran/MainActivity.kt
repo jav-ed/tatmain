@@ -68,6 +68,7 @@ class MainActivity : ComponentActivity() {
         val downloads = (application as QuranApplication).downloads
         // Made once, outside the composition, so the app sees the same object on every recomposition.
         val platform = PlatformServices(
+            widgets = { center, sky, close -> com.example.quran.widget.studio.WidgetStudio(center, sky, close) },
             appIcons = com.example.quran.launcher.AndroidAppIcons(applicationContext),
             onThemeBrightness = ::matchSystemBarsTo,
             onThemeMode = ::matchLaunchThemeTo,
@@ -103,6 +104,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        lifecycleScope.launch { com.example.quran.widget.design.publishPickerPreviews(application as QuranApplication) }
         setContent {
             App(settingsStore, personalData, player, startRoutes, platform, link = link, onLinkHandled = { link = null })
         }
@@ -117,8 +119,12 @@ class MainActivity : ComponentActivity() {
 
     // A passage of a dua is heard only while the app is on the screen: it has no notification or lock-screen entry to stop it from, so leaving the screen (another app, the lock) ends it, and the recitation that
     // waited for it goes on. A turn of the phone also stops the activity, and must not end the sound.
+    // The widgets are drawn again too: the reader may have read on, or changed the place, the method, the calendar or the theme (nothing happens without a widget).
     override fun onStop() {
-        if (!isChangingConfigurations) secondPlayer.stop()
+        if (!isChangingConfigurations) {
+            secondPlayer.stop()
+            com.example.quran.widget.redraw.WidgetRedraw.request(this)
+        }
         super.onStop()
     }
 

@@ -18,4 +18,5 @@ class SettingsLinks(
     val openTextCheck: () -> Unit,
     val openPrivacy: () -> Unit,
     val openContact: () -> Unit,
+    val openWidgets: (() -> Unit)? = null,
 )

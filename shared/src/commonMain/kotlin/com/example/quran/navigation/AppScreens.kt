@@ -89,7 +89,11 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
                     if (backStack.lastOrNull() != route) backStack.add(route)
                 }
                 // A link from outside the app (N9) opens the reader at the place it names, on top of where the reader was, so Back returns there. A link that names nothing the Quran has is ignored.
-                is NavigationRequest.Link -> parseReaderLink(request.text, wiring.value.state.metadata)?.let { backStack.add(Reader(it.surah, it.ayah, it.lastAyah)) }
+                // A reader that already shows that place stays alone: the Continue reading widget opens the app at the place the app itself opens at after a cold start.
+                is NavigationRequest.Link -> parseReaderLink(request.text, wiring.value.state.metadata)?.let { place ->
+                    val reader = Reader(place.surah, place.ayah, place.lastAyah)
+                    if (backStack.lastOrNull() != reader) backStack.add(reader)
+                }
             }
         }
     }

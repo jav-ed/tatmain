@@ -11,7 +11,7 @@ import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.core.scene.web.RequestBackgrounds
 
-internal class BackgroundSelection(
+class BackgroundSelection internal constructor(
     val selected: ScenePicture?,
     val ready: ReadyPlaces,
     val center: DownloadCenter?,
@@ -74,7 +74,7 @@ internal class BackgroundSelection(
 /** Only an explicit tap in this picker can select an arriving picture. A later choice or
  * dismissal cancels that intent without cancelling the download itself. */
 @Composable
-internal fun rememberBackgroundSelection(
+fun rememberBackgroundSelection(
     center: DownloadCenter?, selected: ScenePicture?, onChoose: (ScenePicture) -> Unit,
 ): BackgroundSelection {
     val ready = readyPlaces()

@@ -8,6 +8,9 @@ import com.example.quran.core.model.SURAH_COUNT
 data class LinkedPlace(val surah: Int, val ayah: Int, val lastAyah: Int)
 
 // quran://read/2:34 for an ayah, quran://read/2:34-40 for a range inside one surah.
+
+/** The link that opens the reader at [ref], in the form [parseReaderLink] reads: the home screen widget opens the reader with it. */
+fun readerLink(ref: AyahRef): String = "quran://read/${ref.surah}:${ref.ayah}"
 private val READER_LINK = Regex("^quran://read/(\\d{1,3}):(\\d{1,3})(?:-(\\d{1,3}))?$")
 
 /**

@@ -30,12 +30,16 @@ import kotlinx.coroutines.SupervisorJob
  * the activity only borrows them.
  */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-class QuranApplication : Application() {
+class QuranApplication : Application(), androidx.work.Configuration.Provider {
+    internal val widgetDrawing by lazy { com.example.quran.widget.design.drawing.WidgetDrawing(this) }
     val settingsStore: SettingsStore by lazy { createSettingsStore(File(filesDir, "reading.preferences_pb").absolutePath) }
 
     val calendarNotices by lazy { com.example.quran.calendar.notices.CalendarNoticeDelivery(this, settingsStore) }
     internal val prayerTest by lazy { com.example.quran.call.AndroidPrayerTest(this) }
     val adhanPlayer by lazy { com.example.quran.adhan.AndroidAdhanPlayer(this) }
+
+    // WorkManager starts when Glance first asks for it (a placed prayer widget), not at every start of the app: its automatic start is removed in the manifest.
+    override val workManagerConfiguration: androidx.work.Configuration get() = androidx.work.Configuration.Builder().build()
 
     override fun onCreate() {
         super.onCreate()

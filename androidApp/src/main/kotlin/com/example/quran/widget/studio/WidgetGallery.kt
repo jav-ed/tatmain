@@ -1,0 +1,105 @@
+package com.example.quran.widget.studio
+
+import android.appwidget.AppWidgetManager
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.LucideIcon
+import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.scene.ScenePicture
+import com.example.quran.core.scene.painted.readyPlaces
+import com.example.quran.widget.WidgetKind
+import com.example.quran.widget.design.WidgetSize
+import com.example.quran.widget.title
+import com.example.quran.widget.appearance.*
+import com.example.quran.widget.design.WidgetData
+
+@Composable
+internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection: ScenePicture, choose: (Placement, WidgetSize) -> Unit) {
+    val context = LocalContext.current
+    val owned by produceState<List<Placement>?>(null,tab) { value = if(tab==2) placements(context) else emptyList() }
+    fun matches(words: String) = query.trim().split(" ").all { words.contains(it,true) }
+    if (tab==2) {
+        val list = owned ?: return
+        val filtered = list.filter { matches(it.kind.title+" "+it.look.title+" "+it.kind.name) }
+        if (filtered.isEmpty()) QuranText(if(list.isEmpty()) "Widgets you add to the home screen appear here." else "No matching widgets",QuranTheme.typography.body)
+        filtered.forEach { item ->
+            key(item.id) {
+                Row(Modifier.fillMaxWidth().clickable { choose(item, item.preview) },verticalAlignment=Alignment.CenterVertically,
+                    horizontalArrangement=Arrangement.spacedBy(14.dp)) {
+                    Box(Modifier.width(116.dp),contentAlignment=Alignment.Center) {
+                        val size = item.preview
+                        Preview(data,item.kind,item.look,size,Modifier.width(if(size==WidgetSize.Square) 78.dp else 116.dp))
+                    }
+                    Column(Modifier.weight(1f)) {
+                        QuranText(item.kind.title,QuranTheme.typography.body)
+                        QuranText("${item.look.title} · ${item.preview.label}",QuranTheme.typography.caption,color=QuranTheme.colors.textSecondary)
+                    }
+                    LucideIcon(LucideIcons.ChevronRight,QuranTheme.colors.textSecondary)
+                }
+            }
+        }
+        return
+    }
+
+    val shared = Appearance(Treatment.Picture,collection)
+    val paper = Appearance()
+    val arch = Appearance(Treatment.Arch)
+    val landscape = Appearance(Treatment.Picture)
+    val tree = Appearance(Treatment.Picture,ScenePicture.OliveTree)
+    var allPrayer by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val prayer = matches("Prayer times next prayer timetable countdown adhan salah arch olive tree Al-Aqsa paper")
+    val reading = matches("Continue reading bookmark page ayah")
+    val date = matches("Hijri date calendar Gregorian")
+    if (!prayer && !reading && !date) QuranText("No matching widgets",QuranTheme.typography.body)
+    if (prayer) {
+        if (tab==0) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+            QuranText("Prayer",QuranTheme.typography.entry,Modifier.weight(1f))
+            TextButton(if (allPrayer) "Show less" else "View all",{ allPrayer = !allPrayer })
+        }
+        Tile(data,WidgetKind.Prayer,if(tab==1) shared else landscape,WidgetSize.Wide,choose)
+        Row(horizontalArrangement=Arrangement.spacedBy(14.dp)) {
+            Tile(data,WidgetKind.Next,if(tab==1) shared else arch,WidgetSize.Square,choose,Modifier.weight(1f))
+            if(tab==0) Tile(data,WidgetKind.Next,tree,WidgetSize.Square,choose,Modifier.weight(1f))
+            else Tile(data,WidgetKind.Date,shared,WidgetSize.Square,choose,Modifier.weight(1f))
+        }
+        if(tab == 0 && (allPrayer || query.isNotBlank())) {
+            Tile(data,WidgetKind.Next,landscape,WidgetSize.Strip,choose)
+            Tile(data,WidgetKind.Next,paper,WidgetSize.Short,choose)
+            Tile(data,WidgetKind.Prayer,landscape,WidgetSize.Full,choose)
+            Tile(data,WidgetKind.Prayer,paper,WidgetSize.Wide,choose)
+            Tile(data,WidgetKind.Prayer,arch,WidgetSize.Tall,choose)
+        }
+    }
+    if (reading) {
+        if (tab==0) QuranText("Reading",QuranTheme.typography.entry)
+        Tile(data,WidgetKind.Reading,if(tab==1) shared else paper,WidgetSize.Strip,choose)
+    }
+    if (date && (tab==0 || !prayer)) {
+        QuranText("Calendar",QuranTheme.typography.entry)
+        Tile(data,WidgetKind.Date,if(tab==1) shared else paper,WidgetSize.Wide,choose)
+    }
+}
+
+@Composable
+private fun Tile(data: WidgetData,kind: WidgetKind,look: Appearance,size: WidgetSize,choose: (Placement, WidgetSize) -> Unit,modifier: Modifier=Modifier) {
+    Column(modifier.fillMaxWidth().clickable { choose(Placement(kind,AppWidgetManager.INVALID_APPWIDGET_ID,look),size) },
+        verticalArrangement=Arrangement.spacedBy(6.dp)) {
+        Preview(data,kind,look,size,Modifier.fillMaxWidth())
+        Row(verticalAlignment=Alignment.CenterVertically) {
+            QuranText(kind.title,QuranTheme.typography.body,Modifier.weight(1f))
+            QuranText(size.label,QuranTheme.typography.caption,color=QuranTheme.colors.textSecondary)
+        }
+        val picture = look.scene(data.home)
+        if (picture != null && !readyPlaces().has(picture)) {
+            QuranText("${picture.label} · Preview",QuranTheme.typography.caption,color=QuranTheme.colors.textSecondary)
+        }
+    }
+}

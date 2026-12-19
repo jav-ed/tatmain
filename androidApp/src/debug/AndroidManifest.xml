@@ -7,5 +7,14 @@
         <activity
             android:name=".EmblemsPreviewActivity"
             android:exported="true" />
+        <!-- The faces of the widgets in one theme and text size, see WidgetBoardActivity. Exported for `adb shell am start -n` like the page above. -->
+        <activity
+            android:name=".widget.WidgetBoardActivity"
+            android:exported="true" />
+        <!-- Asks the launcher to place one widget, see WidgetPinActivity. Exported for `adb shell am start -n` like the pages above; it is see-through. -->
+        <activity
+            android:name=".widget.WidgetPinActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     </application>
 </manifest>

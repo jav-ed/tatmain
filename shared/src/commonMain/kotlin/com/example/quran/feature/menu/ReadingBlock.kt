@@ -33,6 +33,7 @@ import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.marks.quran.QuranMark
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.PageNames
+import com.example.quran.core.model.ReadingWords
 
 /** A single piece of paper with two independent actions. The seam shows progress through this surah. */
 @Composable
@@ -74,7 +75,7 @@ private fun Resume(reading: ReadingPlace) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Column(Modifier.weight(if (stacked) 1f else .56f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            QuranText(if (reading.position == null) "Start reading" else "Continue reading", type.label, color = colors.ornamentText)
+            QuranText(if (reading.position == null) ReadingWords.START else ReadingWords.CONTINUE, type.label, color = colors.ornamentText)
             if (stacked) FitText(reading.arabicName, type.surahTitle, Modifier.fillMaxWidth(), textAlign = TextAlign.End)
             FitText(reading.name, type.brand, Modifier.fillMaxWidth(), textAlign = TextAlign.Start)
             reading.position?.let { QuranText(it, type.caption, color = colors.textSecondary) }

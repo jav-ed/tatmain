@@ -20,6 +20,7 @@ The standing rule that comes out of it is [Prayer and calendar code](../../Decis
 - [Islamic calendar libraries](Calendar/linker_Calendar_Libraries.md): the verdict, with [candidates](Calendar/candidates.md) and [data provenance](Calendar/data_Provenance.md) (three Umm al-Qura tables compared month by month, the trusted range, the letter to KACST).
 - [Place libraries and place data](Places/linker_Places_Libraries.md): location libraries read (Compass, moko-geo, klocation) with why none is added, the GeoNames and Natural Earth files measured, what the data needed to be kept clean, and the tasks.
 - [Movement libraries of the home](home_Movement_Libraries.md): snowfall, weather and particle libraries for Compose read on 2026-11-04 (five found, the best has 5 stars or is Android only) and why the movements of the home picture are drawn by our own code.
+- [Widget libraries](Widgets/linker_Widget_Libraries.md): every library found for home screen widgets (Jetpack Glance, RemoteViews, WARP and WidgetBridge for Kotlin Multiplatform, WidgetKit on iOS), the options for us, what Glance costs in the APK, and Namaz Vakti (2026-12-19).
 - [Other languages](other_Languages.md): JavaScript, Rust and Swift libraries and the bridges (QuickJS, UniFFI with Gobley), why none is included and how they serve as witnesses.
 
 ## How this was done

@@ -20,6 +20,12 @@ dependencies {
     implementation(libs.compose.foundation)
     // The SQLite driver of the reader's own data (the system's SQLite), see core/personal in the shared module.
     implementation(libs.sqldelight.android.driver)
+    // The prayer times on the home screen, see widget/prayer. Glance draws the widget through WorkManager, which QuranApplication starts only when a widget asks for it.
+    implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.work.runtime)
+    // Only for the picture maker of the widget board (src/testDebug): Robolectric draws the board on the JVM, no emulator.
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }
 
 // The version readers see, "major.minor.patch". The version code follows from it, so each release has a higher one.
@@ -102,6 +108,10 @@ android {
             buildConfigField("boolean", "LOCAL_DUAS", "true")
         }
     }
+    // Robolectric needs the app's merged resources and manifest for the widget board pictures.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -167,4 +177,22 @@ tasks.matching { it.name == "preReleaseBuild" }.configureEach {
             "A production release needs our deployed HTTPS font service, not a loopback simulation: $base"
         }
     }
+}
+
+// The widget board pictures (src/testDebug WidgetBoardPictures): widget_pictures.py passes the folder, themes, text sizes and parts as Gradle properties,
+// and they reach the test JVM as system properties. When pictures are asked for, the task always runs, so a picture is never skipped as up to date.
+val widgetBoardProperties = listOf("widgetBoard.out", "widgetBoard.themes", "widgetBoard.scales", "widgetBoard.parts")
+// Robolectric would download Android itself (220 MB) from inside the test JVM; tests never go online, so Gradle fetches it like any library
+// and Robolectric runs offline from that folder. A wrong pair of versions fails at once, naming the jar it looked for.
+val robolectricSdk: Configuration = configurations.create("robolectricSdk") { isCanBeConsumed = false; isTransitive = false }
+dependencies { robolectricSdk(libs.robolectric.android.all) }
+tasks.withType<Test>().configureEach {
+    val sdkJars: FileCollection = robolectricSdk
+    inputs.files(sdkJars).withPropertyName("robolectricSdk")
+    systemProperty("robolectric.offline", "true")
+    jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("-Drobolectric.dependency.dir=${sdkJars.singleFile.parentFile}") })
+    widgetBoardProperties.forEach { name -> providers.gradleProperty(name).orNull?.let { systemProperty(name, it) } }
+    if (providers.gradleProperty("widgetBoard.out").isPresent) outputs.upToDateWhen { false }
+    // Robolectric draws through Android's hardware renderer, which alone clips the widget's rounded corners.
+    systemProperty("robolectric.pixelCopyRenderMode", "hardware")
 }

@@ -22,6 +22,16 @@ interface ZonedClock {
 /** The wall date in [zoneId] at the moment [utcSeconds]. */
 fun ZonedClock.dayAt(zoneId: String, utcSeconds: Long): CalendarDay = CalendarDay.fromUtcSeconds(utcSeconds, offsetSeconds(zoneId, utcSeconds))
 
+/**
+ * The moment the day after [day] begins on the wall of [zoneId], seen from [nowUtcSeconds]: the time when a widget's date stops being true. The offset is asked twice, so a
+ * clock change between now and that midnight (summer time) still lands on the wall's midnight.
+ */
+fun ZonedClock.midnightAfter(day: CalendarDay, zoneId: String, nowUtcSeconds: Long): Long {
+    val wall = day.plusDays(1).startUtcSeconds
+    val guess = wall - offsetSeconds(zoneId, nowUtcSeconds)
+    return wall - offsetSeconds(zoneId, guess)
+}
+
 /** The seconds since midnight on the wall of [zoneId] at the moment [utcSeconds]. */
 fun ZonedClock.secondOfDayAt(zoneId: String, utcSeconds: Long): Int = (utcSeconds + offsetSeconds(zoneId, utcSeconds)).mod(CalendarDay.SECONDS_PER_DAY).toInt()
 

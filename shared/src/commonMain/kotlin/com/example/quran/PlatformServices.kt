@@ -73,6 +73,7 @@ class PlatformServices(
     val oursDrafts: com.example.quran.core.dua.ours.Drafts = com.example.quran.core.dua.ours.Drafts.Refused,
     val secondPlayer: com.example.quran.core.audio.SecondPlayer? = null,
     val appIcons: com.example.quran.core.settings.AppIcons? = null,
+    val widgets: (@Composable (com.example.quran.core.download.install.DownloadCenter?, com.example.quran.core.design.scene.SkyNow, () -> Unit) -> Unit)? = null,
     val quranTextStore: com.example.quran.core.download.install.DownloadStore? = null,
 ) {
     init {

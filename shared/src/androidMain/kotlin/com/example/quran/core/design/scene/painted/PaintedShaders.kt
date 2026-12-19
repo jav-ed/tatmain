@@ -16,7 +16,7 @@ internal class Shaders(val vertex: String, val fragment: String)
 @Composable
 internal fun rememberShaders(landscape: PaintedLandscape): Shaders? {
     val shaders by produceState<Shaders?>(null, landscape) {
-        value = Shaders(Res.readBytes("$SHADERS/plane.vert").decodeToString(), Res.readBytes("$SHADERS/${landscape.fragment}").decodeToString())
+        value = loadShaders(landscape)
     }
     return shaders
 }
@@ -30,3 +30,6 @@ internal fun uploadable(image: ImageBitmap, landscape: PaintedLandscape): Bitmap
     return bitmap.copy(Bitmap.Config.ARGB_8888, false)
         ?: error("An image of '${landscape.id}' (${bitmap.width}×${bitmap.height}, ${bitmap.config}) could not be copied for OpenGL")
 }
+
+internal suspend fun loadShaders(landscape: PaintedLandscape) =
+    Shaders(Res.readBytes("$SHADERS/plane.vert").decodeToString(), Res.readBytes("$SHADERS/${landscape.fragment}").decodeToString())

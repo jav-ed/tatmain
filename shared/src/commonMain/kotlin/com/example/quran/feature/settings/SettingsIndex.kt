@@ -67,6 +67,7 @@ internal fun settingsIndex(
             SettingsItem("All reading settings", "", null, links.openAllReading, "how you read", kind = RowKind.AllReading),
         )),
         SettingsGroup("Appearance", listOfNotNull(
+            links.openWidgets?.let { SettingsItem("Widgets", "Prayer times, reading and date on your home screen", LucideIcons.Columns2, it, "gallery background layout launcher") },
             topic(SettingsTopic.Theme, LucideIcons.Palette, "appearance light dark colours colors night"),
             appIcon?.let {
                 SettingsItem("App icon", it.label, null, onOpenIcon, "appearance launcher logo water drop classic green star", appIcon = it)

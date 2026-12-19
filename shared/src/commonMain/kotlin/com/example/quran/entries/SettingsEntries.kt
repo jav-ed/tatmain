@@ -2,6 +2,8 @@ package com.example.quran.entries
 
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.State
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.collectAsState
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -65,6 +67,12 @@ import com.example.quran.feature.textcheck.TextCheckScreen
 internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiring>) {
     entry<SettingsPage> {
         with(wiring.value) {
+            val gallery = platform.widgets
+            val showingWidgets = rememberSaveable { mutableStateOf(false) }
+            if (showingWidgets.value) {
+                checkNotNull(gallery) { "A restored widget gallery needs a widget provider" }(state.downloads, rememberHomeMoment(prayer, calendar).sky) { showingWidgets.value = false }
+                return@with
+            }
             SettingsScreen(
                 appIcons = platform.appIcons,
                 settings = state.settings,
@@ -76,6 +84,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                 // Only a phone that can make a call has the line, and it says what the page of the call says about itself.
                 callSummary = prayer.call?.let { callRowLine(it) },
                 links = SettingsLinks(
+                    openWidgets = gallery?.let { { showingWidgets.value = true } },
                     // The reciter has a page of its own with every voice on it, the other topics are one choice each.
                     openTopic = { open(if (it == SettingsTopic.Reciter) RecitersPage else SettingsTopicPage(it)) },
                     openAllReading = { open(ReadingSettingsPage) },

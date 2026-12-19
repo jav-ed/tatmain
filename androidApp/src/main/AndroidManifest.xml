@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- The recitation plays on in a foreground service with a media notification. None of these reaches the network. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -114,6 +115,77 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+
+        <receiver android:name=".widget.appearance.WidgetPinned" android:exported="false" />
+        <receiver android:name=".widget.prayer.NextPrayerReceiver" android:label="@string/next_prayer_label" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/next_prayer_widget_info" />
+        </receiver>
+        <!-- The prayer times on the home screen (widget/prayer). Exported, as every widget provider is: the launcher binds it through the system. -->
+        <receiver
+            android:name=".widget.prayer.PrayerWidgetReceiver"
+            android:exported="true"
+            android:label="@string/prayer_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/prayer_widget_info" />
+        </receiver>
+
+        <!-- Continue reading on the home screen (widget/reading). -->
+        <receiver
+            android:name=".widget.reading.ReadingWidgetReceiver"
+            android:exported="true"
+            android:label="@string/reading_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/reading_widget_info" />
+        </receiver>
+
+        <!-- The date on the home screen (widget/date). -->
+        <receiver
+            android:name=".widget.date.DateWidgetReceiver"
+            android:exported="true"
+            android:label="@string/date_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/date_widget_info" />
+        </receiver>
+
+        <!-- Draws every widget again: a widget's own alarm, a change of the clock or the time zone, a restart and an update of the app. Off until the first widget
+             is placed and off again with the last of any kind (WidgetRedraw), so without a widget none of these broadcasts starts the app. -->
+        <receiver
+            android:name=".widget.redraw.WidgetRedrawReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- WorkManager, which Glance draws the widget with, starts on demand (QuranApplication is its Configuration.Provider) instead of at every start of the app,
+             so a phone without the widget pays nothing for it. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
 
         <!-- Gives the app that is chosen to receive the picture of an ayah the right to read that one file, see ShareImage.kt. -->
         <provider

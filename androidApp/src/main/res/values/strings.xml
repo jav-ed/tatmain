@@ -1,4 +1,14 @@
 <resources>
     <string name="app_name">Tatmain</string>
     <string name="player_channel_name">Recitation</string>
+    <!-- The prayer widget's name in the launcher's list, under the app's name. -->
+    <string name="prayer_widget_label">Prayer times</string>
+    <!-- Shown under the widget in the launcher's list of widgets. -->
+    <string name="prayer_widget_description">The next prayer with the time left, and the times of the day</string>
+    <string name="reading_widget_label">Continue reading</string>
+    <string name="reading_widget_description">The surah, ayah and page where you stopped reading</string>
+    <string name="date_widget_label">Hijri date</string>
+    <string name="date_widget_description">Today in both calendars, and the next day that matters</string>
+    <string name="next_prayer_label">Next prayer</string>
+    <string name="next_prayer_description">The next prayer and the time left</string>
 </resources>

@@ -27,6 +27,15 @@ The versions the build uses, with where each was checked. The single source in t
 | `androidx.datastore:datastore-preferences-core` | 1.2.1 | latest stable on Google Maven on 2026-10-08 (1.3.0 is still alpha), Kotlin Multiplatform, keeps the reader's choices and last position ([App structure](../Architecture/app_Structure.md)) |
 | `org.jetbrains.compose.ui:ui-test` | 1.12.1 | same version as Compose Multiplatform, used only by the offscreen tool in `desktopApp` to run the app headless and drive it ([Run the desktop app](../Setup/desktop_Setup.md)) |
 
+## Libraries added later
+
+| Library | Version | Checked how |
+| --- | --- | --- |
+| `androidx.glance:glance-appwidget` | 1.2.0 | latest stable on Google Maven on 2026-12-19 (1.3.0 is alpha); draws the [home screen widget](../Widgets/linker_Widgets.md) |
+| `org.robolectric:robolectric` and `android-all-instrumented` | 4.18.1 and 16-robolectric-13921718-2-i7 | latest stable on Maven Central on 2026-12-19 (4.19 is beta); Android 16 as this Robolectric draws it. Test only: draws the [widget faces](../Widgets/building_Widgets.md#seeing-the-faces) with no emulator |
+| `junit:junit` | 4.13.2 | the last JUnit 4, which Robolectric runs on; test only |
+| `androidx.work:work-runtime` | 2.12.0 | latest stable on Google Maven on 2026-12-19; Glance brings an older one, ours is named so WorkManager starts on demand ([Building a widget](../Widgets/building_Widgets.md)) |
+
 Release notes pairing for Compose Multiplatform 1.12.1 (from the Kotlin Multiplatform docs clone in `Repos/`): Lifecycle 2.11.0, Navigation 2.10.0-beta01, Navigation3 1.1.2, Material3 1.12.0-alpha03 (alpha, not used), Material3 Adaptive 1.3.0-rc01.
 
 ## Seen but not used yet
