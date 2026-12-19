@@ -70,6 +70,43 @@ Find the Qibla and choose which prayers you would like to hear the adhan for.
 
 [Explore scenes](https://tatmain.javedab.com/en/#scenes) · [Hear the adhan](https://tatmain.javedab.com/en/adhan/)
 
+<details>
+<summary>Discover the paintings of Tatmain</summary>
+<br>
+
+<p align="center">
+  <a href=".github/assets/gallery/stillwater.webp">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/gallery/stillwater.webp">
+      <img width="100%" src=".github/assets/gallery/stillwater.svg" alt="Stillwater, a mountain lake reflecting the changing light from sunrise to moonlight">
+    </picture>
+  </a>
+  <br>
+  <em>A day at Stillwater</em>
+</p>
+
+<p align="center">
+  <a href=".github/assets/gallery/dunes.webp"><img width="410" src=".github/assets/gallery/dunes.webp" alt="Dunes glowing orange in the last light of day"></a>
+  &ensp;
+  <a href=".github/assets/gallery/coast.webp"><img width="410" src=".github/assets/gallery/coast.webp" alt="By the sea, a sailboat passing a coastal village at sunset"></a>
+</p>
+
+<p align="center">
+  <a href=".github/assets/gallery/olive.webp"><img width="410" src=".github/assets/gallery/olive.webp" alt="An olive tree above a valley of sunlit fields"></a>
+  &ensp;
+  <a href=".github/assets/gallery/grotto.webp"><img width="410" src=".github/assets/gallery/grotto.webp" alt="Sunbeams reaching the turquoise water of a grotto"></a>
+</p>
+
+<p align="center">
+  <a href=".github/assets/gallery/makkah.webp"><img width="276" src=".github/assets/gallery/makkah.webp" alt="The Kaaba in Makkah under a crescent moon"></a>
+  <a href=".github/assets/gallery/madinah.webp"><img width="276" src=".github/assets/gallery/madinah.webp" alt="The Prophet’s Mosque in Madinah beneath a pink sky"></a>
+  <a href=".github/assets/gallery/al-aqsa.webp"><img width="276" src=".github/assets/gallery/al-aqsa.webp" alt="Al-Aqsa at sunset with the golden Dome of the Rock"></a>
+  <br>
+  <em>Makkah · Madinah · Al-Aqsa</em>
+</p>
+
+</details>
+
 <p align="center"><img width="260" src=".github/assets/opening/divider.svg" alt=""></p>
 
 ## Private by design

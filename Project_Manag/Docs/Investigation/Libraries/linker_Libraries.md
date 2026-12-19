@@ -23,6 +23,8 @@ The standing rule that comes out of it is [Prayer and calendar code](../../Decis
 - [Widget libraries](Widgets/linker_Widget_Libraries.md): every library found for home screen widgets (Jetpack Glance, RemoteViews, WARP and WidgetBridge for Kotlin Multiplatform, WidgetKit on iOS), the options for us, what Glance costs in the APK, and Namaz Vakti (2026-12-19).
 - [Other languages](other_Languages.md): JavaScript, Rust and Swift libraries and the bridges (QuickJS, UniFFI with Gobley), why none is included and how they serve as witnesses.
 
+An app found while looking for a library (Namaz Vakti, Al-Azan) is checked against the bar of Open source (Quran_Resources, `Project_Manag/Docs/External/Open_Source/linker_Open_Source.md`) and listed there if it passes; the libraries themselves stay here.
+
 ## How this was done
 
 `gh search repos` with short keywords in Kotlin, Java, Swift, Rust, Go and C++ (the search treats several words as all required, so single words find more); klibs.io package pages (the skill prefers its MCP server, we do not use MCP, see [the app-skills override map](../../Setup/App_Skills/linker_App_Skills.md)) and Maven Central's `maven-metadata.xml` for versions and dates; the Awesome-Muslims list for what we missed; nine repos cloned shallow into `Repos/` ([list](../../Setup/repos_List.md)) and read, one (a 220 MB app) read through `gh api`. Every number in the evidence pages was produced by a script that is in the repo and runs again: `Code/Development/Prayer_Check` and `Code/Development/Calendar_Check`. The Gradle run used our own wrapper and one extra download (kotlinx-datetime 0.8.0 from Maven Central) for a scratch project that is not part of the app.
