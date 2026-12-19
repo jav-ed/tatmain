@@ -25,6 +25,7 @@ enum class SettingsTopic(val title: String) {
     TextSize("Text size"),
     Fonts("Fonts"),
     Reciter("Reciter"),
+    Selector("Quick ayah selector"),
     Feedback("Touch and feedback");
 
     /** The current choice of this topic in a few words, for the line under the title in the menu. */
@@ -32,6 +33,7 @@ enum class SettingsTopic(val title: String) {
         View -> settings.layout.displayName + " · " + settings.lineSpacing.displayName + " spacing"
         Translation -> settings.readingSummary(translations)
         Reciter -> settings.reciter.name
+        Selector -> settings.quickSelector.title
         // The three faces in the order of the page (Arabic, interface, translation), without their labels, so the line stays on one line.
         Fonts -> "${settings.arabicFont.displayName} · ${settings.interfaceFont.shortName} · ${settings.translationFont.shortName}"
         TextSize -> "Arabic ${settings.arabicSize.roundToInt()} · translation ${settings.translationSize.roundToInt()}"

@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.drag
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.PointerInputScope
 
@@ -26,6 +27,7 @@ internal suspend fun PointerInputScope.detectScrub(
     onChange: (position: Float, lift: Float) -> Unit,
     onEnd: (position: Float?) -> Unit,
     sideways: Boolean = false,
+    cancelAt: ((Offset) -> Boolean)? = null,
 ) = awaitEachGesture {
     val down = awaitFirstDown(requireUnconsumed = false)
     val first = if (sideways) {
@@ -36,9 +38,13 @@ internal suspend fun PointerInputScope.detectScrub(
     val liftFrom = if (sideways) down.position.y else size.height / 2f
     var position = begin(down.position.x)
     var last = down.position
+    var cancelling = false
     fun follow(change: PointerInputChange) {
         val lift = liftFrom - change.position.y
-        position = steer(position, change.position.x - last.x, lift)
+        val overCancel = cancelAt?.invoke(change.position) == true
+        // Resume from the last preview, without adding the distance travelled to and from Cancel.
+        if (!overCancel && !cancelling) position = steer(position, change.position.x - last.x, lift)
+        cancelling = overCancel
         last = change.position
         onChange(position, lift)
     }
@@ -51,6 +57,6 @@ internal suspend fun PointerInputScope.detectScrub(
         }
     } finally {
         // Also when the coroutine is cancelled under the finger: the bar must never stay held.
-        onEnd(if (lifted) position else null)
+        onEnd(if (lifted && !cancelling) position else null)
     }
 }

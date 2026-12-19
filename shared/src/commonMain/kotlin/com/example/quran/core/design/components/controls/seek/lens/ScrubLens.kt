@@ -57,19 +57,24 @@ class SeekRuler(val caption: String, val total: String, val hint: String)
  */
 @Composable
 internal fun BoxScope.ScrubLens(scrub: ScrubState, min: Int, max: Int, coarseDpPerStep: Float, words: SeekRuler) {
+    FloatingLens(scrub.holding) { LensCard(scrub, min, max, coarseDpPerStep, words) }
+}
+
+@Composable
+internal fun BoxScope.FloatingLens(visible: Boolean, content: @Composable () -> Unit) {
     val fade = motionSpec<Float>(Motion.QUICK_MILLIS)
     AnimatedVisibility(
-        visible = scrub.holding,
+        visible = visible,
         modifier = Modifier.align(Alignment.TopStart).aboveTheBar(),
         enter = fadeIn(fade) + slideInVertically(motionSpec(Motion.QUICK_MILLIS)) { it / 8 },
         exit = fadeOut(fade),
-    ) { LensCard(scrub, min, max, coarseDpPerStep, words) }
+    ) { content() }
 }
 
 // The card takes no height in the bar (the bar does not grow when it comes) and stands as wide as the bar, a gap above the top of it, so the finger on the bar does not cover it.
 private fun Modifier.aboveTheBar(): Modifier = layout { measurable, constraints ->
     val card = measurable.measure(Constraints(minWidth = constraints.maxWidth, maxWidth = constraints.maxWidth))
-    layout(card.width, 0) { card.place(0, -(card.height + GAP.roundToPx())) }
+    layout(card.width, 0) { card.place(0, -(card.height + LENS_GAP.roundToPx())) }
 }
 
 @Composable
@@ -148,7 +153,7 @@ private fun Color.fadedAtTheEnds(x: Float, width: Float): Color = copy(alpha = a
 
 private val HEIGHT = 136.dp
 private val CORNER = 20.dp
-private val GAP = 14.dp
+internal val LENS_GAP = 14.dp
 private val SIDE = 24.dp
 private val NUMBER_TOP = 12.dp
 private val NUMBER_HEIGHT = 38.dp

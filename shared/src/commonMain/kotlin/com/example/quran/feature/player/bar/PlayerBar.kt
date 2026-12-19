@@ -1,5 +1,6 @@
 package com.example.quran.feature.player.bar
 
+import com.example.quran.core.design.components.controls.seek.selector.SelectorStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,6 +36,7 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.controls.IconSymbolButton
 import com.example.quran.core.design.components.controls.seek.bar.SlideSeekLens
+import com.example.quran.core.design.components.controls.seek.bar.selectorAnchor
 import com.example.quran.core.design.components.controls.seek.bar.rememberAyahWords
 import com.example.quran.core.design.components.controls.seek.bar.rememberSlideSeek
 import com.example.quran.core.design.components.controls.seek.bar.slideSeek
@@ -73,6 +75,7 @@ fun PlayerBar(
     /** How the bar stands when the screen above has a picture of its own (the home), see [BarStand]; null on every other screen. */
     onStand: () -> BarStand? = { null },
     onGoToAyah: ((Int) -> Unit)? = null,
+    selector: SelectorStyle = SelectorStyle.Horizon,
 ) {
     require(state !is PlayerState.Idle) { "There is no player bar for an idle player" }
     val stand = onStand()
@@ -81,11 +84,11 @@ fun PlayerBar(
     val card = RoundedCornerShape(CORNER)
     // Glass frosts the picture under it; the card of the theme is opaque and needs no frost.
     val picture = stand?.takeIf { it.ink != null }?.behind
-    val seek = if (onGoToAyah != null && state is PlayerState.Playing && state.slidable()) rememberSlideSeek(state.ayah.ayah, 1, state.ayahCount, rememberAyahWords(state.ayahCount), onGoToAyah) else null
+    val seek = if (onGoToAyah != null && state is PlayerState.Playing && state.slidable()) rememberSlideSeek(state.ayah.ayah, 1, state.ayahCount, rememberAyahWords(state.ayahCount), selector, onGoToAyah) else null
     // The area under the bar paints the color of the page too, so no strip of another color shows under it at the system navigation bar (on a picture it is the picture that shows there).
     Box(modifier.fillMaxWidth().background(palette.page).navigationBarsPadding(), contentAlignment = Alignment.Center) {
         // The lens of the slide stands over the bar, outside its clip, so the bar is in a box of its own.
-        Box(Modifier.widthIn(max = Spacing.readingColumn).fillMaxWidth().padding(horizontal = Spacing.m, vertical = Spacing.s)) {
+        Box(Modifier.widthIn(max = Spacing.readingColumn).fillMaxWidth().padding(horizontal = Spacing.m, vertical = Spacing.s).selectorAnchor(seek)) {
             Row(
                 modifier = Modifier.fillMaxWidth().clip(card).frostedBehind(picture).background(palette.fill)
                     .then(if (state is PlayerState.Playing) Modifier.openPlayerOnPull(onOpen) else Modifier)

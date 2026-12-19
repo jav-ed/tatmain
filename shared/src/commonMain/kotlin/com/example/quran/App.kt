@@ -319,6 +319,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
             LaunchedEffect(fullScreen) { if (fullScreen) barPlace.height.intValue = 0 }
             if (!fullScreen) PlayerBarHost(
                 playerState, { surah -> state.metadata.surah(surah).transliteratedName }, { reciter -> ReciterPortrait(reciter, 40.dp, round = true) }, player,
+                selector = state.settings.quickSelector,
                 onOpen = openPlayer,
                 onOpenReader = if (onHome) showPlayingInReader else null,
                 modifier = Modifier.align(Alignment.BottomCenter).onSizeChanged { barPlace.height.intValue = it.height }, onStand = barPlace.standForBar,

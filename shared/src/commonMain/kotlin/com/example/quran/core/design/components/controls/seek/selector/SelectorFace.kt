@@ -1,0 +1,111 @@
+package com.example.quran.core.design.components.controls.seek.selector
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.quran.core.design.components.controls.seek.bar.SlideSeek
+import com.example.quran.core.design.components.controls.seek.lens.LENS_GAP
+import com.example.quran.core.design.components.controls.seek.lens.SCRUB_LENS_TAG
+import com.example.quran.core.design.components.controls.seek.lens.ScrubGear
+import com.example.quran.core.design.components.text.FitText
+import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
+import com.example.quran.core.design.icons.LucideIcon
+import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.design.layout.AtMostTextScale
+import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.theme.QuranTheme
+
+internal const val CANCEL_HINT = "Release to cancel"
+internal const val CANCEL_TAG = "Cancel ayah selection"
+internal val gold = Color(0xFFFFDA91)
+internal val cream = Color(0xFFFFF3DB)
+internal val pine = Color(0xFF143D34)
+internal val bronze = Color(0xFF906023)
+internal val sea = Color(0xFF0B2023)
+
+/** The preview uses the same face and finger geometry as the bar. Only the player floats over a page. */
+@Composable
+internal fun SelectorFace(seek: SlideSeek, preview: Boolean = false) {
+    val horizon = seek.style == SelectorStyle.Horizon
+    val fine by remember(seek) { derivedStateOf { seek.scrub.holding && seek.scrub.liftDp >= ScrubGear.FULL_DP } }
+    val cancel = seek.cancelling && (!preview || seek.scrub.holding)
+    val zoom = ScrubGear.canZoom(seek.coarseDpPerStep)
+    val hint = when {
+        cancel && !horizon -> CANCEL_HINT
+        cancel -> "Slide back to keep choosing"
+        !horizon && zoom && !fine -> "Slide up to fine-tune · Slide to × to cancel"
+        !horizon -> "Slide to the × to cancel"
+        !zoom -> "Slide sideways to choose an ayah"
+        fine -> "One ayah at a time"
+        else -> seek.words.hint
+    }
+    AtMostTextScale(1.15f) {
+        Box(
+            Modifier.fillMaxWidth().height(seek.style.heightDp.dp)
+                .testTag(SCRUB_LENS_TAG).clearAndSetSemantics {}
+                .then(if (horizon) Modifier.horizonShade(preview) else Modifier.bookmarkPaper()),
+        ) {
+            if (horizon) HorizonCue(cancel, fine) else Ribbon(cancel)
+            SelectorDial(seek, preview, Modifier.matchParentSize())
+            val type = QuranTheme.typography
+            FitText(hint, if (cancel && !horizon) type.body else type.caption,
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m),
+                color = if (horizon) cream else pine, textAlign = TextAlign.Center, smallest = 11.dp)
+        }
+    }
+}
+
+private fun Modifier.horizonShade(preview: Boolean) = drawBehind {
+    val bleed = if (preview) 0f else Spacing.m.toPx()
+    val air = if (preview) 0f else 68.dp.toPx()
+    val bottom = size.height + LENS_GAP.toPx()
+    drawRect(
+        Brush.verticalGradient(0f to sea.copy(alpha = 0f), .36f to sea.copy(alpha = .87f), .73f to sea,
+            .95f to sea, 1f to sea.copy(alpha = if (preview) 1f else 0f), startY = -air, endY = bottom),
+        topLeft = Offset(-bleed, -air), size = Size(size.width + 2 * bleed, bottom + air),
+    )
+}
+
+@Composable
+private fun BoxScope.HorizonCue(cancel: Boolean, fine: Boolean) {
+    Column(Modifier.align(Alignment.TopCenter).padding(top = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Canvas(Modifier.width(128.dp).height(18.dp)) {
+            val stroke = Path().apply {
+                moveTo(0f, center.y)
+                lineTo(center.x - 16.dp.toPx(), center.y)
+                quadraticTo(center.x - 10.dp.toPx(), center.y, center.x, 0f)
+                quadraticTo(center.x + 10.dp.toPx(), center.y, center.x + 16.dp.toPx(), center.y)
+                lineTo(size.width, center.y)
+            }
+            val fade = gold.copy(alpha = 0f)
+            drawPath(stroke, Brush.horizontalGradient(listOf(fade, gold, gold, fade)), style = Stroke(1.2.dp.toPx()))
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            if (cancel) LucideIcon(LucideIcons.Undo2, gold, Modifier.testTag(CANCEL_TAG), size = IconSize.inline)
+            val label = when {
+                cancel -> CANCEL_HINT
+                fine -> "Slide higher to cancel"
+                else -> "Slide above this line to cancel"
+            }
+            QuranText(label, QuranTheme.typography.body.copy(fontSize = if (cancel) 16.sp else 14.sp), color = if (cancel) cream else gold)
+        }
+    }
+}

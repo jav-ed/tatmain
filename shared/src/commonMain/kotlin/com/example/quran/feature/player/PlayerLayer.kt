@@ -1,5 +1,6 @@
 package com.example.quran.feature.player
 
+import com.example.quran.core.design.components.controls.seek.selector.SelectorStyle
 import com.example.quran.feature.player.bar.PlayerBar
 import com.example.quran.core.design.scene.window.SceneView
 import androidx.compose.animation.AnimatedVisibility
@@ -49,6 +50,7 @@ fun PlayerBarHost(
     onOpenReader: ((AyahRef) -> Unit)?,
     modifier: Modifier = Modifier,
     onStand: () -> BarStand? = { null },
+    selector: SelectorStyle = SelectorStyle.Horizon,
 ) {
     var lastShown by remember { mutableStateOf<PlayerState>(PlayerState.Idle) }
     if (state !is PlayerState.Idle) lastShown = state
@@ -75,6 +77,7 @@ fun PlayerBarHost(
             onOpenReader = onOpenReader,
             onRetry = player::retry,
             onStand = onStand,
+            selector = selector,
             onGoToAyah = player::goToAyah,
         )
     }

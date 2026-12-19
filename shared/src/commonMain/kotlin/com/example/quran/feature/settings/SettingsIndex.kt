@@ -78,6 +78,7 @@ internal fun settingsIndex(
         )),
         SettingsGroup("Sound and touch", listOf(
             topic(SettingsTopic.Reciter, LucideIcons.AudioLines, "recitation voice audio playback"),
+            topic(SettingsTopic.Selector, LucideIcons.ArrowLeftRight, "audio player swipe slide cancel seek ruler horizon bookmark"),
             SettingsItem("Play button on surah rows", "When this is off, hold a surah to play it.", null, null, "listen playback audio", kind = RowKind.Play),
             topic(SettingsTopic.Feedback, LucideIcons.Vibrate, "haptics vibration celebration"),
         )),

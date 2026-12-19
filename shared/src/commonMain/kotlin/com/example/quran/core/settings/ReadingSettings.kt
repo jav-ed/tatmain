@@ -1,5 +1,6 @@
 package com.example.quran.core.settings
 
+import com.example.quran.core.design.components.controls.seek.selector.SelectorStyle
 import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.audio.AfterSurah
 import com.example.quran.core.audio.PlaybackSpeed
@@ -64,6 +65,7 @@ data class ReadingSettings(
     val speed: PlaybackSpeed = PlaybackSpeed.Normal,
     /** Whether the player shows the scene of the home's picture at this hour behind its head (owner, 2026-12-05: one central scene library). Off gives the player the theme's paper. */
     val playerScene: Boolean = true,
+    val quickSelector: SelectorStyle = SelectorStyle.Horizon,
     /** The marks shown between and under the ayat. The prostration and the juz are the ones a reader most often wants. */
     val marks: Set<ReaderMark> = setOf(ReaderMark.Sajdah, ReaderMark.Juz),
     /** The digits of the number in each ayah's star. */

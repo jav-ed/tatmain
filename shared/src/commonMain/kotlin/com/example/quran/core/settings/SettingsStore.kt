@@ -1,5 +1,6 @@
 package com.example.quran.core.settings
 
+import com.example.quran.core.design.components.controls.seek.selector.SelectorStyle
 import com.example.quran.core.design.signature.WelcomeScene
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -104,6 +105,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             saved[FOCUS_MODE] = settings.focusMode
             saved[TOUCH_FEEDBACK] = settings.touchFeedback
             saved[PLAYER_SCENE] = settings.playerScene
+            saved[QUICK_SELECTOR] = settings.quickSelector.name
             saved[CELEBRATION] = settings.celebration
             saved[WELCOME_SCENE] = settings.welcomeScene.name
             saved[INK_IS_DEFAULT] = true
@@ -184,6 +186,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             touchFeedback = saved[TOUCH_FEEDBACK] ?: ReadingSettings().touchFeedback,
             // The migration for files saved before the scene in the player existed: it shows, as the owner chose it.
             playerScene = saved[PLAYER_SCENE] ?: ReadingSettings().playerScene,
+            quickSelector = saved[QUICK_SELECTOR]?.let(SelectorStyle::valueOf) ?: ReadingSettings().quickSelector,
             // The migration for files saved before the celebration existed: it is off.
             celebration = saved[CELEBRATION] ?: ReadingSettings().celebration,
             // Installations from before the scene picker start with Still water.
@@ -243,6 +246,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         val AUTO_SCROLL = stringPreferencesKey("auto_scroll")
         val FOCUS_MODE = booleanPreferencesKey("focus_mode")
         val TOUCH_FEEDBACK = booleanPreferencesKey("touch_feedback")
+        val QUICK_SELECTOR = stringPreferencesKey("quick_ayah_selector")
         val PLAYER_SCENE = booleanPreferencesKey("player_scene")
         val CELEBRATION = booleanPreferencesKey("celebration")
         val INK_IS_DEFAULT = booleanPreferencesKey("ink_is_default")

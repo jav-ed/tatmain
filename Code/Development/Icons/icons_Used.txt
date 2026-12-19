@@ -86,3 +86,6 @@ arrow-up-right
 bug
 lightbulb
 library
+
+# Quick ayah selector
+undo-2
