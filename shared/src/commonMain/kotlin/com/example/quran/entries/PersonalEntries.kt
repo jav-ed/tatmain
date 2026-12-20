@@ -83,15 +83,20 @@ internal fun EntryProviderScope<NavKey>.personalEntries(wiring: State<ScreenWiri
     }
     entry<BackupPage> {
         with(wiring.value) {
-            BackupScreen(
-                summary = backupSummary(state.favorites.size, personal.highlights.size, personal.notes.size, personal.collections.size, personal.goal != null, personal.savedDuas.size),
-                makeBackup = actions.backupText,
-                shareText = platform.shareText,
-                files = platform.backupFiles,
-                fileName = { backupFileName(platform.today()) },
-                restore = actions.restoreBackup,
-                onBack = { back() },
-            )
+            val portable = platform.backupFiles?.portable
+            val legacy: @androidx.compose.runtime.Composable (() -> Unit) -> Unit = { leave ->
+                BackupScreen(
+                    summary = backupSummary(state.favorites.size, personal.highlights.size, personal.notes.size, personal.collections.size, personal.goal != null, personal.savedDuas.size),
+                    makeBackup = actions.backupText,
+                    shareText = platform.shareText,
+                    files = platform.backupFiles,
+                    fileName = { backupFileName(platform.today()) },
+                    restore = actions.restoreBackup,
+                    onBack = leave,
+                )
+            }
+            if (portable != null) portable.Page(state.metadata, state.downloads, { back() }, legacy)
+            else legacy { back() }
         }
     }
 }

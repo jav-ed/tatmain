@@ -25,7 +25,8 @@ class BackupFileChooser(private val activity: ComponentActivity) {
     private val createDocument = activity.registerForActivityResult(ActivityResultContracts.CreateDocument(BACKUP_TYPE)) { answer?.complete(it) }
     private val openDocument = activity.registerForActivityResult(ActivityResultContracts.OpenDocument()) { answer?.complete(it) }
 
-    val files = BackupFiles(save = ::save, open = ::open)
+    val files = BackupFiles(save = ::save, open = ::open,
+        portable = if (android.os.Build.VERSION.SDK_INT >= 26) com.example.quran.backup.PortablePage else null)
 
     private suspend fun save(fileName: String, text: String): SaveResult {
         val uri = ask { createDocument.launch(fileName) } ?: return SaveResult.Cancelled

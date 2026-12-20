@@ -229,15 +229,7 @@ class SqlPersonalData(
     }
 
     override suspend fun merge(snapshot: PersonalSnapshot): Int {
-        // Everything is checked before the first write, so a snapshot with one broken row changes nothing.
-        snapshot.savedPassages.forEach { passage(it.surah.toLong(), it.firstAyah.toLong(), it.lastAyah.toLong()) }
-        snapshot.highlights.forEach { AyahRef(it.surah, it.ayah); HighlightColor.valueOf(it.color) }
-        snapshot.notes.forEach { passage(it.surah.toLong(), it.firstAyah.toLong(), it.lastAyah.toLong()); require(it.body.isNotBlank()) { "A note needs words" } }
-        snapshot.collectionItems.forEach { passage(it.surah.toLong(), it.firstAyah.toLong(), it.lastAyah.toLong()) }
-        snapshot.collections.forEach { require(it.name.isNotBlank()) { "A collection needs a name" } }
-        snapshot.readingGoals.forEach { ReadingGoal(it.ayahsPerDay, it.startIndex, it.startedOn) }
-        snapshot.readingDays.forEach { require(it.ayahs >= 1) { "A day of reading needs ayat" } }
-        snapshot.savedDuas.forEach { require(it.id.isNotBlank()) { "A saved dua needs its id" } }
+        snapshot.validateRows()
         return withContext(dispatcher) {
             database.transactionWithResult {
                 var changed = 0
@@ -294,8 +286,6 @@ class SqlPersonalData(
         }
     }
 
-    private fun passage(surah: Long, first: Long, last: Long) = SavedPassage(AyahRef(surah.toInt(), first.toInt()), AyahRef(surah.toInt(), last.toInt()))
-
     private fun flag(deleted: Boolean) = if (deleted) TAKEN_AWAY else LIVE
 
     private companion object {
@@ -303,4 +293,20 @@ class SqlPersonalData(
         const val LIVE = 0L
         const val TAKEN_AWAY = 1L
     }
+}
+
+private fun passage(surah: Long, first: Long, last: Long) =
+    SavedPassage(AyahRef(surah.toInt(), first.toInt()), AyahRef(surah.toInt(), last.toInt()))
+
+/** The restore preview and the final transaction enforce the same checks. */
+fun PersonalSnapshot.validateRows() {
+    // Everything is checked before the first write, so a snapshot with one broken row changes nothing.
+    savedPassages.forEach { passage(it.surah.toLong(), it.firstAyah.toLong(), it.lastAyah.toLong()) }
+    highlights.forEach { AyahRef(it.surah, it.ayah); HighlightColor.valueOf(it.color) }
+    notes.forEach { passage(it.surah.toLong(), it.firstAyah.toLong(), it.lastAyah.toLong()); require(it.body.isNotBlank()) { "A note needs words" } }
+    collectionItems.forEach { passage(it.surah.toLong(), it.firstAyah.toLong(), it.lastAyah.toLong()) }
+    collections.forEach { require(it.name.isNotBlank()) { "A collection needs a name" } }
+    readingGoals.forEach { ReadingGoal(it.ayahsPerDay, it.startIndex, it.startedOn) }
+    readingDays.forEach { require(it.ayahs >= 1) { "A day of reading needs ayat" } }
+    savedDuas.forEach { require(it.id.isNotBlank()) { "A saved dua needs its id" } }
 }

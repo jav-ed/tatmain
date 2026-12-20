@@ -89,7 +89,7 @@ private fun ReadingPreferences(
                 )
                 WelcomeChoices(settings, translations, onOpenTranslations, onOpenReciters)
                 if (onRelease != null) {
-                    MenuRow("About this release", "Tatmain’s first public release. Your feedback helps us improve it.",
+                    MenuRow("About this release", "What’s new and how to send feedback.",
                         onRelease, icon = LucideIcons.ScrollText)
                 }
             }

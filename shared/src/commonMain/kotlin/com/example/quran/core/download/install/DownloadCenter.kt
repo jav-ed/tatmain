@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -84,6 +85,19 @@ class DownloadCenter(
     private val catalogueRevision = MutableStateFlow(0L)
     private val _installed = MutableStateFlow<List<DownloadPack>?>(null)
     internal val installed = _installed.asStateFlow()
+
+    /** Wait for the full recitation catalogue before taking a snapshot of verified downloads. */
+    suspend fun downloadedIds(): List<String> {
+        catalogueReady.first { it }
+        while (true) {
+            coroutineContext.ensureActive()
+            val version = catalogueRevision.value
+            val (revision, available) = store.availability(packs, builtInIds)
+            if (revision == store.revision && version == catalogueRevision.value)
+                return available.downloaded.map { it.id }.distinct()
+        }
+    }
+
     internal fun activePacks(): List<DownloadPack> = catalogue.activeIds.map(::pack)
     private val availableByKind = MutableStateFlow<Map<AssetKind, Set<String>>?>(null)
     private val _protections = MutableStateFlow<Map<String, String>>(emptyMap())

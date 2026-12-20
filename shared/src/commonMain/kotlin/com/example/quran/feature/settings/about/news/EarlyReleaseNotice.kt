@@ -48,8 +48,8 @@ internal fun EarlyReleaseNotice(onFeedback: () -> Unit, content: @Composable (on
             SheetSurface(foot = action) {
                 val type = QuranTheme.typography
                 ReleaseDawn()
-                NoWidowText("Tatmain’s first public release", type.title, Modifier.semantics { heading() })
-                NoWidowText("We’re still refining the layout. If anything breaks or feels confusing, please tell us.", type.body)
+                NoWidowText("Back up and restore", type.title, Modifier.semantics { heading() })
+                NoWidowText("On Android 8 and later, open Back up and restore in Settings to save a protected file. You can choose what to bring to another phone.", type.body)
                 NoWidowText("We welcome your ideas for Tatmain, too.", type.body)
                 NoWidowText("JazakAllahu khairan for helping us improve Tatmain.", type.compactEntry, color = QuranTheme.colors.ornamentText)
                 PrimaryButton("Open Feedback", {

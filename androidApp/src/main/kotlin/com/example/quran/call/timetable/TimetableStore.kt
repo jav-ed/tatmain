@@ -9,15 +9,23 @@ internal class TimetableStore(context: Context) {
 
     fun load(): TimetableChoices {
         val saved = file.getString("choices", null) ?: return TimetableChoices()
+        return decode(saved)
+    }
+
+    fun decode(saved: String): TimetableChoices {
         val row = JSONObject(saved)
         return TimetableChoices(row.getBoolean("enabled"), TimetableDesign.valueOf(row.getString("design")),
             Visibility.valueOf(row.getString("visibility")), Highlight.valueOf(row.getString("highlight")))
     }
 
-    fun save(choices: TimetableChoices) {
+    fun encode(choices: TimetableChoices): String {
         val row = JSONObject().put("enabled", choices.enabled).put("design", choices.design.name)
             .put("visibility", choices.visibility.name).put("highlight", choices.highlight.name)
-        check(file.edit().putString("choices", row.toString()).remove("dismissed").commit()) {
+        return row.toString()
+    }
+
+    fun save(choices: TimetableChoices) {
+        check(file.edit().putString("choices", encode(choices)).remove("dismissed").commit()) {
             "Could not save prayer timetable notification choices"
         }
     }

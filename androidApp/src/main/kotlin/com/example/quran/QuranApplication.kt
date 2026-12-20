@@ -35,6 +35,7 @@ import kotlinx.coroutines.SupervisorJob
  */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class QuranApplication : Application(), androidx.work.Configuration.Provider {
+    internal val restoreStore by lazy { com.example.quran.backup.RestoreStore(this) }
     internal val timetable by lazy { com.example.quran.call.timetable.TimetableDelivery(this) }
     internal val countdown by lazy { com.example.quran.call.countdown.CountdownDelivery(this) }
     internal val widgetDrawing by lazy { com.example.quran.widget.design.drawing.WidgetDrawing(this) }
@@ -49,6 +50,14 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        // Replay an already confirmed operation before any scheduler sees partial preferences.
+        if (File(noBackupFilesDir, "restore.pending").exists()) {
+            try {
+                kotlinx.coroutines.runBlocking(Dispatchers.IO) { restoreStore.resume() }
+            } catch (problem: Exception) {
+                android.util.Log.e("TatmainRestore", "Pending restore needs attention: ${problem.javaClass.simpleName}")
+            }
+        }
         // Start only the small preference/notice worker; the player and downloaded resources remain lazy.
         calendarNotices.refresh()
     }

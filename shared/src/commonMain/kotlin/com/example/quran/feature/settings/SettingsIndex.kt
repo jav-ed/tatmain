@@ -84,7 +84,7 @@ internal fun settingsIndex(
         )),
         SettingsGroup("On this phone", buildList {
             links.openDownloads?.let { add(SettingsItem("Downloads", "Translations and recitations on this phone", LucideIcons.Download, it, "storage offline audio")) }
-            add(SettingsItem("Back up and restore", "Saved ayat, notes, collections and reading goals", LucideIcons.Archive, links.openBackup, "backup export import"))
+            add(SettingsItem("Back up and restore", "Saved items, reading progress and settings", LucideIcons.Archive, links.openBackup, "backup export import password restore file"))
         }),
         SettingsGroup("About", listOf(
             SettingsItem("The name Tatmain", "Replay welcome · ${settings.welcomeScene.label}", LucideIcons.PlayFilled, links.openSignature,

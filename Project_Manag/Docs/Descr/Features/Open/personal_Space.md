@@ -8,7 +8,6 @@ Favorites and ranges, collections, searchable notes, highlights, reading goals a
 
 | ID | Unfinished part | State and dependency |
 | --- | --- | --- |
-| P10 | Optional backup of reading settings, last position and local history. | Later; these are explicitly outside the current backup format. Decide the inclusion/privacy policy before expanding it. |
 | P10 | A reader-selected folder updated automatically as personal data changes. | Later; waits for the owner's choice. Manual export/import is built. |
 | P6 | An optional reading-goal reminder. | Later; the first version was deliberately built without one. Requires a notification/scheduling decision. |
 | P11 | Sync between devices. | Deferred by the recorded 2026-10-10 decision. Needs an account/cloud/privacy choice before it becomes active work; manual backups are the present route. |

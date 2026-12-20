@@ -61,14 +61,14 @@ internal suspend fun saveAppearance(context: Context, placed: Placement) {
 }
 
 // Only a successful system pin supplies an id. A cancelled request never alters any other copy.
-internal fun requestPlacement(context: Context, kind: WidgetKind, design: Appearance, preview: RemoteViews): Boolean {
+internal fun requestPlacement(context: Context, kind: WidgetKind, design: Appearance, preview: RemoteViews? = null): Boolean {
     val manager = AppWidgetManager.getInstance(context)
     if (Build.VERSION.SDK_INT < 26 || !manager.isRequestPinAppWidgetSupported) return false
     val intent = Intent(context, WidgetPinned::class.java).setAction(UUID.randomUUID().toString())
         .putExtra(PIN, design.encode()).putExtra("kind", kind.name)
     val flags = PendingIntent.FLAG_ONE_SHOT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
     val success = PendingIntent.getBroadcast(context, 0, intent, flags)
-    val extras = Bundle().apply { putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, preview) }
+    val extras = Bundle().apply { if (preview != null) putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, preview) }
     return manager.requestPinAppWidget(ComponentName(context, kind.receiverClass), extras, success)
 }
 

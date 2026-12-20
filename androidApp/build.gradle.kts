@@ -18,6 +18,7 @@ dependencies {
     // The media session service: the notification, the lock screen and the headset buttons control the player, and it plays on with the app closed.
     implementation(libs.androidx.media3.session)
     implementation(libs.compose.foundation)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     // The SQLite driver of the reader's own data (the system's SQLite), see core/personal in the shared module.
     implementation(libs.sqldelight.android.driver)
     // The prayer times on the home screen, see widget/prayer. Glance draws the widget through WorkManager, which QuranApplication starts only when a widget asks for it.

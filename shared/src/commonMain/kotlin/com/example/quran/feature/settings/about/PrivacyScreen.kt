@@ -93,10 +93,10 @@ fun PrivacyScreen(onBack: () -> Unit) {
         PrivacySection(
             title = "When you back up",
             paragraphs = listOf(
-                "The backup is one text with your saved ayat, highlights, notes, collections and reading goal, and no Quran text.",
-                "When you press Copy it goes to your phone's clipboard, when you press Share it goes to the app you choose in the share sheet, and when you press Save as a file it goes to the place you pick in your phone's file chooser, which can be your phone or an account you chose there.",
-                "When you open a backup file the app reads that file. After that it is yours to keep wherever you want, and anyone who reads it can read your notes.",
-                "The app's backup file leaves your saved prayer places out. Your phone's own backup or transfer can include the app's private data, including places, if you allow it in your phone's settings.",
+                "A protected backup can hold your saved items, notes, reading position and settings. You can include your prayer places and recent activity separately. Both start off. Your phone’s own backup and device transfer have separate settings.",
+                "Choose where to keep your file. If you choose a cloud drive, it receives the protected file. Tatmain cannot recover your password. Keep the password somewhere safe.",
+                "The file can list your downloads and widget designs. It leaves out the recordings themselves. You decide what to download after restoring.",
+                "The older personal backup is plain text. Anyone who can open it can read your notes. Copy sends that text to your clipboard. Share sends it to the app you choose.",
             ),
         )
         PrivacySection(
