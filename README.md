@@ -86,6 +86,13 @@ See when your next prayer begins. Choose a background you love. Some paintings f
 
 Find the Qibla and choose which prayers you would like to hear the adhan for.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/qibla-guide-still-ab31241d98ee.webp">
+    <img width="100%" src="https://assets.tatmain.javedab.com/readme/qibla-guide-8af802a045b2.webp" alt="When the compass pauses, the Qibla page shows what to do: move away from magnets, hold the phone flat, or trace a figure eight to calibrate it">
+  </picture>
+</p>
+
 [Explore scenes](https://tatmain.javedab.com/en/#scenes) · [Hear the adhan](https://tatmain.javedab.com/en/adhan/)
 
 <details>
