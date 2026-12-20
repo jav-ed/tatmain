@@ -1,12 +1,18 @@
 # Qibla
 
-Open **Overview → Qibla**, the compass in the Prayer times header or the Qibla row below the month. The number is the clockwise bearing from true north. The large turn is relative to the **top edge of the screen**. A full dial keeps north and the target visible even when the target is behind you. **North up** stops the sensors. Match its north to a map.
+Open **Overview → Qibla**, the compass in the Prayer times header or the Qibla row below the month. The bearing is clockwise from true north. The large turn is relative to the **top edge of the screen**.
 
-The turn comes first. The line above it names the saved place or the one-time check. Bearing and distance sit below the dial, or beside it in landscape. A place-first design made the action harder to find and a framed dial cost too much space on short screens. A change of mode or source brings the instrument back into view without scrolling on every sensor event.
+- **Live compass** shows the gold needle and the turn. Match the needle to the top marker.
+- **Fixed diagram** keeps north at the top. The dot is the selected place, and the dashed line points to the Kaaba. Match N to true north on a map. The diagram appears automatically during interference, tilt, startup or missing readings. It never gives a turn or confirms alignment. **Fixed view** or **Keep fixed** stops the sensors until **Live compass** is selected. Otherwise the live view returns when readings recover.
+- **Find the Qibla** shows the seal and **Choose location** when there is no place. A failed, expired or unusable location gives a reason instead of a bearing.
+
+The mode and guidance come first. Bearing and distance sit below the dial, or beside it in landscape. Changes of mode or source bring the instrument back into view without scrolling on every sensor event. Open **Compass and location** to see how to recover, what the phone can measure and what the location switches mean.
 
 ## Place and direction
 
-The page starts from the saved prayer place, which can be a different city from the one you are in. **Change prayer place** opens the offline city list, saved places and coordinates. It changes prayer times too. **Check current location** on the finder requests one approximate reading for this page only. It never writes the result to the prayer settings. [Place and privacy](location_And_Privacy.md) covers the platform services.
+The page starts from the saved prayer place, which can be a different city from the one you are in. Tap the place under the dial to open **Choose location**. **Change prayer place** opens the offline city list, saved places and coordinates. It changes prayer times too. **Check current location** on the finder requests one approximate reading for this page only. It never writes the result to the prayer settings. [Place and privacy](location_And_Privacy.md) covers the platform services.
+
+For an unnamed saved device reading, **Near** identifies the closest city in the offline list within 25 km. This label is a reference only. The saved coordinates still determine the bearing. Outside that radius the label is **Saved device location**.
 
 Android checks the [Location switch and GPS provider](https://developer.android.com/reference/android/location/LocationManager#isProviderEnabled(java.lang.String)) when the screen resumes and when the system reports a change. Reading those switches requests neither a location fix nor permission. **GPS enabled** means Android has enabled the satellite provider. A device can have GPS enabled indoors without any satellite fix. **Check current location** asks for approximate location from the fused or network provider. The saved-place compass and north-up diagram work with Location off.
 
@@ -46,5 +52,6 @@ On this Android 14 emulator (2026-12-20), the rotation vector supplies zero in t
 
 Turning Location off should leave the saved city and diagram usable. Turning it back on should restore **Check current location**. A GPS-only emulator fix may leave the approximate fused provider without a result. Test that timeout separately from a fused test location, and confirm returning to the saved city leaves prayer times unchanged.
 
+To check the first-use screen without disturbing a saved place, use an isolated debug application ID and its own data. Select a test city there, open and dismiss both sheets with Back and check that the place stays selected. A disturbed compass should keep the same bearing and show a fixed diagram until the sensors recover.
 
 To check rotation, save New York City, then use an emulator test fix for Berlin. The bearing must remain 137° through portrait and landscape in both modes. Keep the screen open past the five-minute deadline. Only a deliberate return to the saved city should show 58°. Repeat with a large system font, after a permission refusal and after reopening the screen.

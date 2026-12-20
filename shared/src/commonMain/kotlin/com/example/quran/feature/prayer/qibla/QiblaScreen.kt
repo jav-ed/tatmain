@@ -7,6 +7,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.example.quran.core.design.components.controls.PrimaryButton
+import com.example.quran.core.design.components.rows.MenuRow
+import com.example.quran.core.design.icons.LucideIcons
+import com.example.quran.core.prayer.qibla.CompassReading
+import kotlin.math.roundToInt
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
@@ -27,6 +33,8 @@ import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.qibla.QiblaSession.Source
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+private enum class Panel { Location, Status }
 
 @Composable
 fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () -> Unit, onBack: () -> Unit) {
@@ -82,49 +90,84 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
     val colors = QuranTheme.colors
     val density = LocalDensity.current
     var viewport by remember { mutableStateOf(520.dp) }
-    PageScaffold("Qibla", onBack, panelScroll = scroll,
-        panelModifier = Modifier.onSizeChanged { viewport = with(density) { it.height.toDp() } }, actions = {
-        if (ready && compass != null) {
-            TextButton(if (manual) "Live compass" else "North up", { manual = !manual },
-                modifier = Modifier.heightIn(min = Spacing.touchTarget))
+    var panel by rememberSaveable { mutableStateOf<Panel?>(null) }
+    fun close() { panel = null }
+    LaunchedEffect(ready) { if (!ready && panel == Panel.Status) close() }
+    val heading = if (ready && !manual) key(point, compass) {
+        val flow = remember { checkNotNull(compass).readings(checkNotNull(point)) }
+        flow.collectAsState(CompassReading.Issue.Starting)
+    } else null
+    val savedName = if (savedLabel == DevicePlace.NAME && saved?.name == DevicePlace.NAME)
+        devicePlaceLabel(saved.coordinates) else savedLabel
+    val place = if (reading != null) "Current location" else savedName
+    val placeDetail = when {
+        reading == null -> "Saved prayer place"
+        reading.fix.radiusMetres == null -> "One-time check · Qibla only"
+        else -> {
+            val radius = checkNotNull(reading.fix.radiusMetres)
+            val distance = if (radius >= 1000) "${(radius / 1000).roundToInt()} km" else "${radius.roundToInt()} m"
+            "One-time check · ~${distance} radius"
         }
-    }) {
-        if (ready) {
-            val name = when {
-                reading != null -> "Current location"
-                savedLabel == DevicePlace.NAME -> "Saved prayer place"
-                else -> "Saved · ${checkNotNull(savedLabel)}"
-            }
-            key(point, compass) {
-                Finder(name, checkNotNull(point), checkNotNull(bearing), compass, reading?.fix?.radiusMetres, manual, viewport)
-            }
-        } else {
-            Column(Modifier.fillMaxWidth().padding(vertical = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                KaabaSeal()
-                QuranText(action.title, type.title, textAlign = TextAlign.Center)
-                QuranText(action.detail, type.body, color = colors.textSecondary, textAlign = TextAlign.Center)
+    }
+    fun checkLocation() {
+        close()
+        if (locator == null || checking) return
+        checking = true
+        temporary = true
+        session.startCheck()
+        scope.launch {
+            try {
+                val result = locator.locate()
+                blocked = (result as? LocateResult.Failed)?.problem == LocateProblem.PermissionBlocked
+                session.finishCheck(result, control.clock.nowUtcSeconds())
+            } finally {
+                checking = false
             }
         }
-        if (!checking) {
-            HairlineDivider()
-            val returnLabel = if (!ready && savedLabel == saved?.title) saved?.name else savedLabel
-            LocationControls(returnLabel, source, switches, locator, blocked, onOpenPlace, ::useSaved) {
-                if (locator != null && !checking) {
-                    checking = true
-                    temporary = true
-                    session.startCheck()
-                    scope.launch {
-                        try {
-                            val result = locator.locate()
-                            blocked = (result as? LocateResult.Failed)?.problem == LocateProblem.PermissionBlocked
-                            session.finishCheck(result, control.clock.nowUtcSeconds())
-                        } finally {
-                            checking = false
+    }
+    Box(Modifier.fillMaxSize()) {
+        Box(if (panel == null) Modifier else Modifier.clearAndSetSemantics { }) {
+            PageScaffold("Qibla", onBack, panelScroll = scroll,
+                panelModifier = Modifier.onSizeChanged { viewport = with(density) { it.height.toDp() } }, actions = {
+                    if (ready && compass != null && heading?.value != CompassReading.Issue.Unavailable) {
+                        val label = when {
+                            manual -> "Live compass"
+                            heading?.value is CompassReading.Issue -> "Keep fixed"
+                            else -> "Fixed view"
+                        }
+                        TextButton(label, { manual = !manual }, modifier = Modifier.heightIn(min = Spacing.touchTarget))
+                    }
+                }) {
+                if (ready) {
+                    key(point, compass) { Finder(checkNotNull(bearing), heading?.value, viewport) }
+                    HairlineDivider()
+                    Column {
+                        MenuRow(checkNotNull(place), placeDetail, { panel = Panel.Location }, icon = LucideIcons.MapPin)
+                        MenuRow(STATUS, compassSummary(heading?.value), { panel = Panel.Status }, icon = LucideIcons.Compass)
+                    }
+                } else {
+                    Column(Modifier.fillMaxWidth().heightIn(min = viewport * .85f), horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(Spacing.l, Alignment.CenterVertically)) {
+                        LocationSeal()
+                        QuranText(action.title, type.title, textAlign = TextAlign.Center)
+                        QuranText(action.detail, type.body, color = colors.textSecondary, textAlign = TextAlign.Center)
+                        if (!checking) {
+                            PrimaryButton(CHOOSE, { panel = Panel.Location }, Modifier.fillMaxWidth(), icon = LucideIcons.MapPin)
+                            if (source != Source.Saved && savedLabel != null) {
+                                TextButton("Use saved place", ::useSaved, Modifier.heightIn(min = Spacing.touchTarget))
+                            }
                         }
                     }
                 }
             }
+        }
+        FinderSheet(panel == Panel.Location, CHOOSE, ::close) {
+            if (ready) QuranText(checkNotNull(place), type.body, color = colors.textSecondary)
+            LocationControls(savedName, source, switches, locator, blocked, showSettings = !ready,
+                onOpenPlace = { close(); onOpenPlace() }, onUseSaved = { close(); useSaved() }, onCheck = ::checkLocation)
+        }
+        FinderSheet(panel == Panel.Status && ready, STATUS, ::close) {
+            CompassStatus(heading?.value, switches, reading != null)
         }
     }
 }

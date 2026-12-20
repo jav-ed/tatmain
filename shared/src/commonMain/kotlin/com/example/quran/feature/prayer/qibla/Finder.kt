@@ -18,71 +18,46 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.prayer.model.Coordinates
+import com.example.quran.core.design.motion.riseIn
 import com.example.quran.core.prayer.qibla.CompassReading
 import com.example.quran.core.prayer.qibla.CompassReading.Issue
 import com.example.quran.core.prayer.qibla.QiblaBearing
-import com.example.quran.core.prayer.qibla.QiblaCompass
 import com.example.quran.core.prayer.qibla.turnTo
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
 @Composable
-internal fun Finder(
-    name: String, point: Coordinates, bearing: QiblaBearing, compass: QiblaCompass?,
-    radius: Double?, manual: Boolean, viewport: Dp,
-) {
-    val reading = if (manual) null else {
-        val flow = remember(compass, point) { checkNotNull(compass).readings(point) }
-        flow.collectAsState(Issue.Starting).value
-    }
+internal fun Finder(bearing: QiblaBearing, reading: CompassReading?, viewport: Dp) {
     val live = reading as? CompassReading.Heading
     val issue = reading as? Issue
-    val turn = turnTo(live?.northDegrees ?: 0.0, bearing.degrees)
-    val degrees = abs(turn).roundToInt()
+    val turn = live?.let { turnTo(it.northDegrees, bearing.degrees) }
+    val degrees = turn?.let { abs(it).roundToInt() } ?: 0
     val near = live != null && degrees <= 4
     val aligned = rememberAlignment(live, near, degrees)
-    val direction = if (turn < 0) "left" else "right"
     val instruction = when {
-        manual -> "North up"
-        issue == Issue.Starting -> "Finding north…"
-        issue == Issue.Tilted -> "Hold your phone flat"
-        issue == Issue.Interference -> "Move away from metal"
-        issue == Issue.Uncertain -> "Check the compass"
-        issue == Issue.Stale -> "Compass paused"
-        issue == Issue.Unavailable -> "No compass available"
+        live == null -> directionName(bearing.degrees)
         aligned -> "Facing the Qibla"
         near -> "Close to the Qibla"
-        live?.errorDegrees == null -> "Turn $direction about ${((degrees + 2) / 5) * 5}°"
-        else -> "Turn $direction $degrees°"
-    }
-    val detail = when (issue) {
-        Issue.Starting -> "Keep your phone flat, screen facing up."
-        Issue.Tilted -> "Keep the screen facing up."
-        Issue.Interference -> "Keep clear of magnets. The needle returns when the signal settles."
-        Issue.Uncertain -> "Step away from magnets. Slowly move your phone in a figure eight."
-        Issue.Stale -> "Switch to North up and back to retry."
-        Issue.Unavailable -> "Choose North up to use a map instead."
-        null -> when {
-            manual -> "Match the top of the diagram to true north on a map."
-            aligned -> "The top of your phone points to the Kaaba."
-            near -> "The top edge points roughly toward the Kaaba."
-            else -> "Line up the gold needle with the top marker."
+        else -> {
+            val direction = if (checkNotNull(turn) < 0) "left" else "right"
+            if (live.errorDegrees == null) "Turn $direction about ${((degrees + 2) / 5) * 5}°" else "Turn $direction $degrees°"
         }
     }
-
+    val detail = when {
+        issue != null -> issue.advice()
+        live == null -> MAP_GUIDE
+        aligned -> "The top of your phone points to the Kaaba."
+        near -> "The top edge points roughly toward the Kaaba."
+        else -> "Line up the gold needle with the top marker."
+    }
     val type = QuranTheme.typography
     val colors = QuranTheme.colors
-    val source = when {
-        radius == null -> name
-        radius >= 1000 -> "$name · ~${(radius / 1000).roundToInt()} km radius"
-        else -> "$name · ~${radius.roundToInt()} m radius"
-    }
+    val mode = if (live == null) FIXED_LABEL else "Live compass"
     val guidance = @Composable {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            QuranText(source, type.label, color = colors.textSecondary, textAlign = TextAlign.Center)
-            Row(Modifier.semantics { if (aligned || issue != null) liveRegion = LiveRegionMode.Polite },
+            QuranText(mode, type.label, color = colors.accent, textAlign = TextAlign.Center)
+            Row(Modifier.semantics { if (aligned || live == null) liveRegion = LiveRegionMode.Polite },
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 if (aligned) LucideIcon(LucideIcons.Check, colors.accent)
                 QuranText(instruction, type.title, color = if (aligned) colors.accent else colors.text, textAlign = TextAlign.Center)
@@ -93,11 +68,13 @@ internal fun Finder(
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val wide = maxWidth >= 488.dp
         val short = wide && (viewport < 300.dp || isLargeText())
-        val room = if (wide) Spacing.xxl else if (isLargeText()) 256.dp else 191.dp
+        val room = if (wide) Spacing.xxl else if (isLargeText()) 256.dp else 218.dp
         val diameter = (viewport - room).coerceIn(152.dp, 304.dp)
         val dial = @Composable {
             Box(Modifier.widthIn(max = diameter), contentAlignment = Alignment.Center) {
-                QiblaDial(live?.northDegrees, turn.takeIf { issue == null }, aligned)
+                // Drop an unsafe needle immediately. Only the return of a reliable heading fades in.
+                if (live == null) FixedDiagram(bearing.degrees)
+                else Box(Modifier.riseIn(delayMillis = 0, rise = 0.dp)) { QiblaDial(live.northDegrees, checkNotNull(turn), aligned) }
             }
         }
         if (wide) {
@@ -106,16 +83,16 @@ internal fun Finder(
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { dial() }
                     Column(Modifier.weight(1.2f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         guidance()
-                        if (!short) BearingLine(bearing, live)
+                        if (!short) BearingLine(bearing)
                     }
                 }
-                if (short) BearingLine(bearing, live)
+                if (short) BearingLine(bearing)
             }
         } else {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 guidance()
                 dial()
-                BearingLine(bearing, live)
+                BearingLine(bearing)
             }
         }
     }
@@ -144,7 +121,7 @@ private fun rememberAlignment(live: CompassReading.Heading?, near: Boolean, degr
 }
 
 @Composable
-private fun BearingLine(bearing: QiblaBearing, live: CompassReading.Heading?) {
+private fun BearingLine(bearing: QiblaBearing) {
     val colors = QuranTheme.colors
     val type = QuranTheme.typography
     val km = bearing.kilometres.roundToInt()
@@ -164,10 +141,6 @@ private fun BearingLine(bearing: QiblaBearing, live: CompassReading.Heading?) {
             Figure(bearing.label, "From true north")
             Box(Modifier.align(Alignment.CenterVertically).width(1.dp).height(Spacing.xxl).background(colors.divider))
             Figure(distance, "To the Kaaba")
-        }
-        if (live != null) {
-            val accuracy = live.errorDegrees?.let { "Compass accuracy about ±${it.roundToInt().coerceAtLeast(1)}°" } ?: "Approximate direction"
-            QuranText(accuracy, type.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
         }
     }
 }

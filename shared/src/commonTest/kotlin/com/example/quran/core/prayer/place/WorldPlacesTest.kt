@@ -33,6 +33,12 @@ class WorldPlacesTest {
     private fun names(query: String, limit: Int = PlaceIndex.DEFAULT_LIMIT) = index.search(query, limit).map { it.name }
 
     @Test
+    fun aReferenceCityMustBeNearby() {
+        assertEquals("Istanbul", index.nearbyCity(Coordinates(41.0, 29.0))?.name)
+        assertEquals(null, index.nearbyCity(Coordinates(41.5, 29.0)))
+    }
+
+    @Test
     fun theHolyCitiesComeFirstAtTheirOwnPointsAndAreFoundByTheirOtherSpellings() {
         assertEquals(listOf("Makkah", "Madinah"), index.places.take(2).map { it.name })
         val makkah = index.search("mecca").single()

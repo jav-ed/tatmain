@@ -63,7 +63,9 @@ def check(serial, bearing, heading, expected):
         text = screen(serial)
         match = re.search(r"Turn (left|right) (?:about )?(\d+)°", text)
         if expected:
-            if expected in text and not match and "Facing the Qibla" not in text:
+            fixed = expected != "Close to the Qibla"
+            mode = "Fixed diagram · North at the top" if fixed else "Live compass"
+            if mode in text and expected in text and not match and "Facing the Qibla" not in text and f"{round(bearing) % 360}°" in text:
                 print(f"{heading:.1f}°: {expected}", flush=True)
                 return
         elif match:
@@ -87,7 +89,9 @@ def main():
         parser.error("Use a disposable emulator started with --read-only.")
     bearing, distance, field = reference(args.city, args.country)
     page = screen(serial)
-    if f"Saved · {args.city}," not in page or "North up" not in page.splitlines() or "Live compass" in page.splitlines():
+    # The automatic diagram keeps sampling. A deliberately pinned diagram stops the sensors.
+    sampling = {"Fixed view", "Keep fixed"}.intersection(page.splitlines())
+    if not sampling or f"{args.city}," not in page or "Saved prayer place" not in page:
         raise ValueError(f"Open the live Qibla page with {args.city} selected.")
     reference_line = f"{round(bearing) % 360}°\nFrom true north\n{round(distance):,} km"
     if reference_line not in page:
@@ -96,8 +100,8 @@ def main():
     cases = [(bearing, 0, 1, "Close to the Qibla"), (bearing - 45, 0, 1, None), (bearing + 45, 0, 1, None)]
     if args.sweep:
         cases += [
-            (bearing + 45, 0, .71, "Move away from metal"),
-            (bearing + 45, 0, .81, "Move away from metal"),
+            (bearing + 45, 0, .71, "Move away from magnets"),
+            (bearing + 45, 0, .81, "Move away from magnets"),
             (bearing + 45, 0, 1, None),
             (bearing + 45, 55, 1, "Hold your phone flat"),
             (bearing + 45, 0, 1, None),

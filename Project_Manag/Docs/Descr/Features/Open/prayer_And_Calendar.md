@@ -6,11 +6,12 @@ Prayer calculations, saved places, the month table, Imsak/iftar, the Hijri conve
 | ID | Unfinished part | State and dependency |
 | --- | --- | --- |
 | Z7 | Suggest a time zone for typed coordinates from the nearest bundled city. | Later. Owner questioned its value on 2026-10-26; prioritize reciter listening and adhan voices. [Parked scope](../../../Azan/Prayer_Times/coordinate_Time_Zones.md). |
-| Z7 | Name the nearby city after a device location reading. | Later; existing city data can support the lookup when selected. |
+| Z7 | Name the nearby city after a device location reading. | The [Qibla finder](../../../Azan/Prayer_Times/qibla.md) uses the offline city list for an unnamed saved reading. Other prayer screens remain open. |
 | Z7 | Province/state names for cities with the same name. | Waits for the owner's yes to fetch the region data. |
 | Z7 / SD6 | Arabic city names. | Waits for the interface-language choice and an approved, licence-checked alternate-name subset. |
 | Z3 | The reader's custom calculation angles. | Later; the 23 named methods are built. Custom values need explicit validation and provenance distinct from an authority's method. |
 | Z9 | Native iOS heading and physical reference checks. | The [Android compass and shared diagram](../../../Azan/Prayer_Times/qibla.md) are built. Compare headings against known directions on hardware. |
+| Z19 | Bring the [Adhan player](../../../Azan/Adhan/listening_Player.md) to the foreground whenever the Adhan starts. | Later. Check Android and Samsung permissions and limits first. Cover Tatmain, other apps, the home and lock screens, dismissal, stop and return to the previous activity. |
 | Z20 | Approval for public word highlighting. | Android review builds use [signed timing downloads](../../../Azan/Adhan/listening_Player.md#timing-updates). See [word review](../../../Azan/open_Tasks.md#word-by-word) before enabling public use. |
 | C6 | A sourced explanation of what each special day means. | Waits for the owner's trusted source. Existing names, dates and source notes are built. [Special days](../../../Calendar/special_Days.md). |
 | C10 | Recommended fasting days. | Waits for a scholarly source chosen by the owner. Never make the list from memory. |

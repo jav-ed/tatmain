@@ -2,6 +2,12 @@ package com.example.quran.feature.prayer.qibla
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.key
+import com.example.quran.core.prayer.model.Coordinates
+import com.example.quran.core.prayer.place.WorldPlaces
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.rows.MenuRow
@@ -39,14 +45,14 @@ internal fun locationAction(
         problem == LocateProblem.TimedOut || problem == LocateProblem.NoSource ->
             LocationAction("No location found", "Try again or choose a place offline.")
         locator == null -> LocationAction("Find the Qibla", "Choose a city or enter coordinates to see the direction of the Kaaba.")
-        else -> LocationAction("Find the Qibla", "Choose a place offline or check your current location once.")
+        else -> LocationAction("Find the Qibla", "Choose a city offline or check your location once to see the direction of the Kaaba.")
     }
 }
 
 @Composable
 internal fun LocationControls(
     saved: String?, source: Source, switches: LocationSwitches?, locator: PlaceLocator?,
-    blocked: Boolean, onOpenPlace: () -> Unit, onUseSaved: () -> Unit, onCheck: () -> Unit,
+    blocked: Boolean, showSettings: Boolean, onOpenPlace: () -> Unit, onUseSaved: () -> Unit, onCheck: () -> Unit,
 ) {
     val type = QuranTheme.typography
     val colors = QuranTheme.colors
@@ -73,14 +79,15 @@ internal fun LocationControls(
                 }
                 else -> MenuRow(
                     if (source == Source.Saved) "Check current location" else "Check location again",
-                    "One approximate check for Qibla only", onCheck, icon = LucideIcons.Target,
+                    "One approximate check for Qibla. Prayer times stay the same.", onCheck, icon = LucideIcons.Target,
                 )
             }
         }
         if (!offlineFirst) PlaceRow(saved, onOpenPlace)
         val denied = source is Source.Failure && source.problem == LocateProblem.PermissionDenied
-        if (switches != null && !blocked && !(denied && switches.permissionGranted != true)) {
-            QuranText(switches.description(), type.label, Modifier.padding(vertical = Spacing.s), color = colors.textSecondary)
+        if (showSettings && switches != null && !blocked && !(denied && switches.permissionGranted != true)) {
+            QuranText("Phone settings", type.label, Modifier.padding(top = Spacing.s), color = colors.textSecondary)
+            QuranText(switches.description(), type.caption, color = colors.textSecondary)
         }
     }
 }
@@ -88,7 +95,7 @@ internal fun LocationControls(
 @Composable
 private fun PlaceRow(saved: String?, onOpenPlace: () -> Unit) {
     MenuRow(if (saved == null) "Choose a prayer place" else "Change prayer place",
-        "City or coordinates · also sets prayer times", onOpenPlace, icon = LucideIcons.MapPin)
+        "Choose a city or coordinates for Qibla and prayer times.", onOpenPlace, icon = LucideIcons.MapPin)
 }
 
 internal fun LocationSwitches.description(): String {
@@ -99,4 +106,15 @@ internal fun LocationSwitches.description(): String {
         LocationSwitches.Gps.Unavailable -> "No GPS provider"
     }
     return "$location  ·  $provider"
+}
+
+// A nearby city is a label only. Never replace the saved point or send it to a geocoder.
+@Composable
+internal fun devicePlaceLabel(point: Coordinates): String = key(point) {
+    produceState("Saved device location") {
+        val near = withContext(Dispatchers.Default) {
+            WorldPlaces.load().nearbyCity(point)
+        }
+        if (near != null) value = "Near ${near.title}"
+    }.value
 }

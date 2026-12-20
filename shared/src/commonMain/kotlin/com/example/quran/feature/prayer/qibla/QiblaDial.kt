@@ -43,7 +43,7 @@ internal fun KaabaSeal() {
 
 /** The index stays with the top edge of the display. Letters orbit the dial but always read upright. */
 @Composable
-internal fun QiblaDial(heading: Double?, turn: Double?, aligned: Boolean) {
+internal fun QiblaDial(heading: Double, turn: Double, aligned: Boolean) {
     val ink = QuranTheme.colors
     val sea = ink.heroDeep
     val gold = ink.heroOrnament
@@ -54,22 +54,9 @@ internal fun QiblaDial(heading: Double?, turn: Double?, aligned: Boolean) {
     }
     val mark = remember { markOf(MarkKind.Kaaba) }
     Box(Modifier.widthIn(max = 322.dp).fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
-        if (turn == null) {
-            Canvas(Modifier.fillMaxSize()) {
-                val r = size.width / 2
-                for (i in 0 until 72) {
-                    val length = if (i % 6 == 0) .08f else .026f
-                    drawLine(ink.ornament.copy(alpha = .64f), polar(i * 5f, .89f*r), polar(i * 5f, (.89f-length)*r), 1.dp.toPx())
-                }
-                drawCircle(ink.ornament.copy(alpha = .38f), r * .93f, style = Stroke(.8.dp.toPx()))
-                drawCircle(ink.ornament.copy(alpha = .20f), r * .59f, style = Stroke(.8.dp.toPx()))
-            }
-            KaabaSeal()
-            return@Box
-        }
         Canvas(Modifier.fillMaxSize()) {
             val r = size.minDimension / 2f
-            val north = -(heading ?: 0.0).toFloat()
+            val north = -heading.toFloat()
             val fine = .8.dp.toPx()
             drawCircle(ink.ornament.copy(alpha = .7f), r * .967f, style = Stroke(fine))
             drawCircle(Brush.radialGradient(listOf(ink.hero, sea), radius = r), r * .938f)
@@ -92,18 +79,16 @@ internal fun QiblaDial(heading: Double?, turn: Double?, aligned: Boolean) {
                 val at = polar(north + index * 90f, r * .70f)
                 drawText(text, topLeft = at - Offset(text.size.width / 2f, text.size.height / 2f))
             }
-            if (heading != null) {
-                val sweep = turn.toFloat()
-                val track = .965f*r
-                drawArc(ink.accent, -90f, sweep, false, center - Offset(track, track), Size(2*track, 2*track), style = Stroke(2.5.dp.toPx()))
-                if (!aligned) drawCircle(ink.accent, .025f*r, polar(sweep, track))
-                drawPath(Path().apply {
-                    moveTo(r * .954f, 0f)
-                    lineTo(r * 1.046f, 0f)
-                    lineTo(r, r * .084f)
-                    close()
-                }, if (aligned) ink.accent else ink.ornament)
-            }
+            val sweep = turn.toFloat()
+            val track = .965f*r
+            drawArc(ink.accent, -90f, sweep, false, center - Offset(track, track), Size(2*track, 2*track), style = Stroke(2.5.dp.toPx()))
+            if (!aligned) drawCircle(ink.accent, .025f*r, polar(sweep, track))
+            drawPath(Path().apply {
+                moveTo(r * .954f, 0f)
+                lineTo(r * 1.046f, 0f)
+                lineTo(r, r * .084f)
+                close()
+            }, if (aligned) ink.accent else ink.ornament)
             rotate(turn.toFloat()) {
                 needle(r, gold, sea)
             }
@@ -115,7 +100,7 @@ internal fun QiblaDial(heading: Double?, turn: Double?, aligned: Boolean) {
     }
 }
 
-private fun DrawScope.polar(degrees: Float, distance: Float): Offset {
+internal fun DrawScope.polar(degrees: Float, distance: Float): Offset {
     val angle = degrees * PI / 180
     return center + Offset(sin(angle).toFloat(), -cos(angle).toFloat()) * distance
 }

@@ -127,11 +127,13 @@ class PrayerFlowTest : FlowTest() {
     fun aTemporaryQiblaReadingLeavesThePrayerPlaceAlone() {
         val store = storeWith(makkah)
         val locator = FixedPlaceLocator(LocateResult.Found(Coordinates(52.52, 13.405), 1500.0))
-        runApp(store, ready = "Check current location", startRoutes = parseStartRoute("qibla"), zonedClock = friday, placeLocator = locator) {
+        runApp(store, ready = "Choose location", startRoutes = parseStartRoute("qibla"), zonedClock = friday, placeLocator = locator) {
             assertMissing("324°", substring = true)
+            onNodeWithText("Choose location").performScrollTo().performClick()
             onNodeWithText("Check current location").performClick()
             assertShown("137°", substring = true)
-            assertShown("North up")
+            assertShown("Fixed diagram · North at the top")
+            onNodeWithText("Current location").performScrollTo().performClick()
             assertEquals("Makkah", store.saved().place?.name)
             onNodeWithText("Use saved place").performScrollTo().performClick()
             assertMissing("137°", substring = true)
@@ -143,7 +145,9 @@ class PrayerFlowTest : FlowTest() {
         val status = MutableStateFlow(LocationSwitches(false, Gps.Disabled))
         val locator = FixedPlaceLocator(LocateResult.Failed(LocateProblem.PermissionDenied), status)
         val store = storeWith(makkah)
-        runApp(store, ready = "Location off  ·  GPS off", startRoutes = parseStartRoute("qibla"), zonedClock = friday, placeLocator = locator) {
+        runApp(store, ready = "Choose location", startRoutes = parseStartRoute("qibla"), zonedClock = friday, placeLocator = locator) {
+            onNodeWithText("Choose location").performScrollTo().performClick()
+            assertShown("Location off  ·  GPS off")
             assertMissing("Check current location")
             assertShown("Change prayer place")
             status.value = LocationSwitches(true, Gps.Disabled)
@@ -160,9 +164,11 @@ class PrayerFlowTest : FlowTest() {
     @Test
     fun qiblaLocationOffLeavesTheOfflineChoiceAvailable() {
         val locator = FixedPlaceLocator(LocateResult.Failed(LocateProblem.LocationOff))
-        runApp(newStore(), ready = "Check current location", startRoutes = parseStartRoute("qibla"), zonedClock = friday, placeLocator = locator) {
+        runApp(newStore(), ready = "Choose location", startRoutes = parseStartRoute("qibla"), zonedClock = friday, placeLocator = locator) {
+            onNodeWithText("Choose location").performScrollTo().performClick()
             onNodeWithText("Check current location").performClick()
             assertShown("Location is off", substring = true)
+            onNodeWithText("Choose location").performScrollTo().performClick()
             onNodeWithText("Choose a prayer place").performScrollTo().performClick()
             assertShown("Search by city or country")
         }

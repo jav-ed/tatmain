@@ -1,6 +1,10 @@
 package com.example.quran.core.prayer.place
 
 import com.example.quran.core.prayer.model.Coordinates
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.pow
+import kotlin.math.sin
 
 /**
  * A place that is added by hand in front of the list, with the words that find it and are never shown (Mecca for Makkah).
@@ -43,6 +47,18 @@ class PlaceIndex private constructor(private val entries: List<Entry>) {
             if (groups[0].size >= limit) break
         }
         return groups.flatten().take(limit)
+    }
+
+    /** A geographical hint for a saved device point. A distant city would be misleading. */
+    fun nearbyCity(point: Coordinates): PrayerPlace? {
+        val rad = PI / 180
+        val latitude = point.latitude * rad
+        // Haversine increases up to the antipode. Compare directly against a radius of 25 km.
+        val limit = sin(25.0 / (2 * 6371)).pow(2)
+        fun haversine(other: Coordinates): Double =
+            sin((other.latitude * rad - latitude) / 2).pow(2) + cos(latitude) * cos(other.latitude * rad) *
+                sin((other.longitude - point.longitude) * rad / 2).pow(2)
+        return places.minByOrNull { haversine(it.coordinates) }?.takeIf { haversine(it.coordinates) <= limit }
     }
 
     companion object {
