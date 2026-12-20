@@ -77,36 +77,57 @@ In Tatmain, open **Settings → Appearance → Widgets**. Choose a widget and a 
 
 ## From one prayer to the next
 
-See when your next prayer begins. Choose a background you love. Some paintings follow the light of your day, while others keep their own. You can turn motion on or off.
+See when your next prayer begins and choose when to hear the adhan. Pick a background you love. Some paintings follow the light of your day, while others keep their own. You can turn motion on or off.
 
 <p align="center">
   <a href="https://assets.tatmain.javedab.com/readme/home-a3491579fe34.webp"><img width="340" src="https://assets.tatmain.javedab.com/readme/home-preview-62ac2e9601f7.webp" alt="Home shows the Hijri date and the time until Dhuhr over Sunlit courtyard"></a>
   <a href="https://assets.tatmain.javedab.com/readme/adhan-206c49f9584d.webp"><img width="340" src="https://assets.tatmain.javedab.com/readme/adhan-preview-11a20deeb1dd.webp" alt="The adhan player highlights the words of the call over Al-Aqsa at sunset"></a>
 </p>
 
-Find the Qibla and choose which prayers you would like to hear the adhan for.
+### Find the Qibla
+
+Open **Overview → Qibla** and hold your phone flat. Turn until the gold needle lines up with the marker at the top.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://assets.tatmain.javedab.com/readme/qibla-turn-dark-still-5dcc2ff6b779.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/qibla-turn-light-still-51deee162f72.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.tatmain.javedab.com/readme/qibla-turn-dark-6eac944310bc.webp">
+    <img width="310" src="https://assets.tatmain.javedab.com/readme/qibla-turn-light-bd8561f73052.webp" alt="The compass guides a 47-degree turn to the right, then confirms the phone is facing the Qibla">
+  </picture><br>
+  <sub>Example with simulated readings in Berlin</sub>
+</p>
+
+<details>
+<summary>What if the compass pauses?</summary>
+
+Move away from magnets and metal, then hold your phone flat. If Tatmain asks you to calibrate the compass, slowly trace a figure eight in the air with your phone.
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/qibla-guide-still-ab31241d98ee.webp">
-    <img width="100%" src="https://assets.tatmain.javedab.com/readme/qibla-guide-8af802a045b2.webp" alt="When the compass pauses, the Qibla page shows what to do: move away from magnets, hold the phone flat, or trace a figure eight to calibrate it">
+    <img width="100%" src="https://assets.tatmain.javedab.com/readme/qibla-guide-8af802a045b2.webp" alt="Tatmain shows how to move away from magnetic interference, level the phone and calibrate the compass">
   </picture>
 </p>
+
+</details>
+
+### Prayer times at a glance
 
 Keep today’s prayer times in one quiet notification. Highlight the current prayer or the next one, and expand it to see the whole day.
 
 <p align="center">
-  <img width="100%" src="https://assets.tatmain.javedab.com/readme/prayer-notifications-e3293eefc4ad.webp" alt="Tatmain’s three Android notification designs, All six, Now and next, and Horizon, show Maghrib as the current prayer, with Isha next">
+  <a href="https://assets.tatmain.javedab.com/readme/prayer-notifications-still-75136ba70ef2.webp"><img width="100%" src="https://assets.tatmain.javedab.com/readme/prayer-notifications-still-75136ba70ef2.webp" alt="The Horizon design in Tatmain’s settings beside its compact and expanded notifications, with Maghrib highlighted and Isha next"></a>
 </p>
 
 <details>
-<summary>See the three designs on a phone</summary>
+<summary>Compare all three notification designs</summary>
 <br>
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/prayer-notifications-still-75136ba70ef2.webp">
-    <img width="100%" src="https://assets.tatmain.javedab.com/readme/prayer-notifications-facf23f7927c.webp" alt="On the left, the Prayer timetable settings switch between All six, Now and next, and Horizon. On the right, the matching notification, folded and expanded">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/prayer-notifications-e3293eefc4ad.webp">
+    <img width="100%" src="https://assets.tatmain.javedab.com/readme/prayer-notifications-facf23f7927c.webp" alt="The All six, Now and next, and Horizon designs shown in settings and as compact and expanded notifications">
   </picture>
 </p>
 
