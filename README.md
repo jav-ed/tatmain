@@ -112,7 +112,14 @@ See when your next prayer begins and choose when to hear the adhan. Pick a backg
 
 <p align="center">
   <a href="https://assets.tatmain.javedab.com/readme/home-a3491579fe34.webp"><img width="340" src="https://assets.tatmain.javedab.com/readme/home-preview-62ac2e9601f7.webp" alt="Home shows the Hijri date and the time until Dhuhr over Sunlit courtyard"></a>
-  <a href="https://assets.tatmain.javedab.com/readme/adhan-206c49f9584d.webp"><img width="340" src="https://assets.tatmain.javedab.com/readme/adhan-preview-11a20deeb1dd.webp" alt="The adhan player highlights the words of the call over Al-Aqsa at sunset"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/adhan-206c49f9584d.webp"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/adhan-preview-11a20deeb1dd.webp">
+    <img width="340" src="https://assets.tatmain.javedab.com/readme/adhan-at-sunset-2c97c836ce9d.webp" alt="The adhan player highlights each word in Arabic and transliteration as the Palestinian flag waves over Al-Aqsa at sunset">
+  </picture></a>
+</p>
+
+<p align="center">
+  <a href="https://tatmain.javedab.com/en/#scenes">Explore&nbsp;Home&nbsp;backgrounds</a>&emsp;<a href="https://tatmain.javedab.com/en/adhan/">Listen&nbsp;to&nbsp;the&nbsp;adhan</a>
 </p>
 
 <details>
@@ -151,8 +158,6 @@ See when your next prayer begins and choose when to hear the adhan. Pick a backg
 </p>
 
 </details>
-
-[Explore Home backgrounds](https://tatmain.javedab.com/en/#scenes) · [Hear the adhan](https://tatmain.javedab.com/en/adhan/)
 
 ### Find the Qibla
 
