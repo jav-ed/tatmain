@@ -15,6 +15,7 @@ import com.example.quran.core.prayer.qibla.CompassReading
 import com.example.quran.core.prayer.qibla.CompassReading.Issue
 import com.example.quran.core.prayer.qibla.QiblaCompass
 import com.example.quran.core.prayer.qibla.CompassGuard
+import com.example.quran.core.prayer.qibla.headingErrorDegrees
 import com.example.quran.core.prayer.qibla.turnTo
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -115,8 +116,7 @@ private class HeadingListener(
             else -> error("Unknown display rotation $display while finding the Qibla")
         }
         check(SensorManager.remapCoordinateSystem(matrix, x, y, screen)) { "Cannot map compass to screen rotation $display" }
-        // Android reports -1 when the rotation vector has no angular error estimate.
-        val error = values.getOrNull(4)?.takeIf { it.isFinite() && it >= 0f }?.let { Math.toDegrees(it.toDouble()) }
+        val error = headingErrorDegrees(values.getOrNull(4))
         val reliable = fieldReliable && event.accuracy >= SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM
         val fieldRatio = fieldStrength / earth.fieldStrength
         guard.check(now, screen[8].toDouble(), fieldRatio, reliable, error)?.let { return stop(it) }

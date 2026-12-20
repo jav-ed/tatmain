@@ -18,6 +18,10 @@ sealed interface CompassReading {
     data class Heading(val northDegrees: Double, val errorDegrees: Double?) : CompassReading
 }
 
+// Android uses -1 for unavailable. A zero estimate also gives no usable error bound.
+fun headingErrorDegrees(radians: Float?): Double? =
+    radians?.takeIf { it.isFinite() && it > 0f }?.let { it * 180.0 / PI }
+
 /** The shortest clockwise turn, negative for left. Also used for smoothing across north. */
 fun turnTo(from: Double, to: Double): Double = ((to - from) % 360 + 540) % 360 - 180
 

@@ -6,6 +6,13 @@ import com.example.quran.core.prayer.solar.QiblaUtil
 import kotlin.test.*
 
 class QiblaGuideTest {
+    @Test fun aMissingOrZeroEstimateCannotConfirmAlignment() {
+        for (error in listOf(null, -1f, 0f, Float.NaN, Float.POSITIVE_INFINITY)) {
+            assertNull(headingErrorDegrees(error))
+        }
+        assertEquals(5.0, assertNotNull(headingErrorDegrees((kotlin.math.PI / 36).toFloat())), 0.00001)
+    }
+
     @Test fun crossNorthByTheShortArc() {
         assertEquals(2.0, turnTo(359.0, 1.0))
         assertEquals(-2.0, turnTo(1.0, 359.0))

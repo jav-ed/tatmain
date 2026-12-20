@@ -25,3 +25,17 @@ On the Samsung Galaxy S24+ (2026-12-20), the rotation vector can report `-1` for
 Run the focused Gradle tests for `QiblaGuideTest`, `PrayerFlowTest`, `PrayerTimesTest`, `PrayerScheduleTest` and `PrivacyClaimTest`. The start route is `qibla`. On hardware check the Overview and prayer entry points, compare a level phone to an independent true-north reference, turn through north, tilt it, switch to the diagram and return. Use `adb shell dumpsys sensorservice` to check that the sensor subscriptions end in diagram mode and on exit. A working sensor feed alone cannot verify absolute heading.
 
 For an independent check on the Samsung, open the live compass and leave the phone flat in portrait for four seconds. Run `uv run Code/Development/Device_Checks/Prayer/qibla.py --device SERIAL` and enter the selected place’s coordinates at the hidden prompt. It reads recent diagnostic samples, computes a spherical reference and a WGS84 comparison with GeographicLib, and applies the [World Magnetic Model](https://www.ncei.noaa.gov/products/world-magnetic-model) to two heading estimates. It uses Samsung sensor names and rounded values from the system dump. For physical verification, move away from magnetic cases, speakers and metal, then line the top edge up with an independently surveyed direction.
+
+### Controlled Android checks
+
+Use a disposable `Tatmain_A8` emulator started with `--read-only`. Open the live Qibla page, choose Berlin from the offline city list and run the [emulator check](../../../../Code/Development/Device_Checks/Prayer/emulator_qibla.py) from the repository root.
+
+```bash
+uv run Code/Development/Device_Checks/Prayer/emulator_qibla.py --device emulator-5554 Berlin DE --sweep
+```
+
+Substitute the emulator serial. The check changes only the virtual sensors. It looks up the chosen city in the bundled list, compares the displayed bearing and distance to GeographicLib, and feeds the [emulator sensors](https://developer.android.com/studio/run/emulator-console) a gravity vector and modeled magnetic field for known headings. Allow time for Android’s rotation vector to settle after each step. The sweep adds tilt, interference, recovery and a turn across north. For another city, select it first and pass its display name and two-letter country code.
+
+On this Android 14 emulator (2026-12-20), the rotation vector supplies zero in the error field. Tatmain treats zero as unusable for confirming alignment. A rounded turn can differ by up to 2.5° from the unrounded angle before sensor and magnetic-model differences. The check allows 3° and expects an approximate result. This exercise cannot validate the absolute heading of a physical phone.
+
+Turning Location off should leave the saved city and diagram usable. Turning it back on should restore **Use my place**. A GPS-only emulator fix may leave the approximate fused provider without a result. Test that timeout separately from a fused test location, and confirm returning to the saved city leaves prayer times unchanged.
