@@ -49,9 +49,24 @@ Read a few ayat after Fajr. When you return in the evening, Tatmain remembers yo
   <a href="https://assets.tatmain.javedab.com/readme/player-49a44caa4e37.webp"><img width="396" src="https://assets.tatmain.javedab.com/readme/player-preview-3cd12e90339a.webp" alt="Tatmain’s player with Ahmad Al Nufais’s portrait and playback controls"></a>
 </p>
 
-Set the text size you prefer. Show the translation below the Arabic or place the two side by side.
+<details>
+<summary>Experience reading and listening</summary>
+<br>
 
-[Choose a reciter](https://tatmain.javedab.com/en/reciters/), slow the recitation or repeat an ayah. When word timings are available, Tatmain highlights each word as you listen.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/read-and-listen-still-e2f4c9f1b28b.webp">
+    <img width="548" src="https://assets.tatmain.javedab.com/readme/read-and-listen-d429d5eba9b9.webp" alt="Adjusting the Arabic and translation sizes, playing and pausing Ahmad Al Nufais’s recitation, then using Horizon to choose an ayah">
+  </picture>
+</p>
+
+Adjust the Arabic and translation sizes separately. When word timings are available, Tatmain highlights each word as you listen.
+
+Slide along the player bar to choose an ayah. Move your finger up a little for finer control.
+
+</details>
+
+Read with the translation below the Arabic or alongside it. [Choose a reciter](https://tatmain.javedab.com/en/reciters/), listen at your own pace or repeat an ayah.
 
 **Find your place.** Go straight to a surah, page or juz. Add a private note to an ayah or save it to a collection.
 
