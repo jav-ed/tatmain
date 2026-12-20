@@ -31,6 +31,7 @@ A Quran app that reads, sounds and feels as good as we can make it, inshallah. T
 - [Navigation and search](Navigation_And_Search/linker_Navigation_And_Search.md): jumping by typing `2 34`, surah, juz, page and ruku lists, search in Arabic and in translations, deep links, and the way back after a jump. Read it for anything about finding a place.
 - [Audio player](Audio_Player/linker_Audio_Player.md): playing, following along ayah by ayah and word by word, choosing and switching reciters, downloading audio, repeat and range modes, background playback and sleep timer.
 - [Study tools](study_Tools.md): translations, tafsir (later), word meanings, root and grammar, Makkah or Madinah and the order of revelation, surah introductions, transliteration, similar ayat and topics.
+- [Android widgets and Overview](android_Widgets.md) (W1 to W7) covers five home screen widgets, the optional live prayer countdown and the page inside the app.
 - [Personal space](Personal_Space/linker_Personal_Space.md): favorites, notes, highlights, the place where you stopped, reading goals, sharing an ayah, backup. Everything that is the reader's own.
 - [Duas](duas.md): the duas section, how a dua that comes from the Quran opens the Quran at its exact ayah and returns, and what is needed for duas that are not from the Quran.
 - [Settings and downloads](Settings_And_Downloads/linker_Settings_And_Downloads.md): the quick switch panel inside the reader, the settings screen, the downloads manager, first run, interface languages, the sources and credits screen, privacy.
@@ -38,4 +39,4 @@ A Quran app that reads, sounds and feels as good as we can make it, inshallah. T
 - [Prayer times and the adhan](../../Azan/features.md) covers calculations, location, the qibla, reminders, scheduled playback, voice selection and synchronized listening.
 - [Qibla finder for the website](qibla_Features.md) gives Tatmain_Web the page copy, visual sequence, accuracy limits and release checks for Z9.
 - [The Islamic calendar](../../Calendar/linker_Calendar.md): the feature table of its own (C1 to C12): the Hijri date by several countings, the reader's adjustment and the days that matter. The core and the screens are built (2026-10-11): the month page, the days that matter, the choice of the count and the adjustment, and the Hijri date on the prayer page.
-- [Later ideas](later_Ideas.md): memorization mode, widgets, sync across devices, hadith links and other wishes that need a decision before they become features.
+- [Later ideas](later_Ideas.md): memorization mode, more widget ideas, sync across devices, hadith links and other wishes that need a decision before they become features.

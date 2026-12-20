@@ -11,6 +11,7 @@ Tatmain is a Quran app for Android: read, listen and follow along ayah by ayah, 
 - **Listen** ([player](Audio_Player/linker_Audio_Player.md)): follow the recitation ayah by ayah, choose a reciter, repeat a range, and keep listening with the screen off. (A1, A2, A4, A8, A10)
 - **Understand** ([study](study_Tools.md)): Latin letters for those still learning to read, translations side by side, facts about every surah. (S2, S3, S9, S13)
 - **Pray** ([prayer](../../Azan/features.md)): prayer times worked out on your phone, 23 methods, the qibla, and the adhan in the voice you choose. (Z1 to Z4, Z9, Z12, Z13)
+- **From your Android home screen** ([widgets](android_Widgets.md)) you can pick up your reading, play a recitation and see prayer times and both dates. Overview brings your place and your day together inside the app. (W1 to W7)
 - **Keep the days** ([calendar](../../Calendar/linker_Calendar.md)): the Hijri date in the count you follow, the days that matter with a notice before them, and a date converter. (C1, C2, C6, C9)
 - **Make it yours** ([personal space](Personal_Space/linker_Personal_Space.md)): saved ayat, collections, notes, highlights, a daily goal, sharing and a backup file. (P1 to P10)
 - **Take it anywhere** ([downloads](Settings_And_Downloads/linker_Settings_And_Downloads.md)): every download says its size first, and what is on your phone works without a connection. (SD3, SD4)

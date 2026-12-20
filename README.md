@@ -57,6 +57,24 @@ Set the text size you prefer. Show the translation below the Arabic or place the
 
 [Explore all features](https://tatmain.javedab.com/en/features/)
 
+## On your Android home screen
+
+Have a few minutes to read? Tap **Continue reading** to return to the ayah where you stopped. You can keep the next prayer and the Hijri date beside it, or add a player to listen to the recitation.
+
+<p align="center">
+  <a href=".github/assets/widgets.webp"><img width="420" src=".github/assets/widgets.webp" alt="Tatmain widgets showing both dates, the next prayer and the saved reading position"></a><br>
+  <sub>Example prayer time for Dresden</sub>
+</p>
+
+<details>
+<summary>How do I add a widget?</summary>
+
+In Tatmain, open **Settings → Appearance → Widgets**. Choose a widget and a design, tap **Add** and confirm on your home screen. To change it later, open **My widgets**.
+
+[Explore the Android widgets](https://tatmain.javedab.com/en/features/#area-widgets)
+
+</details>
+
 ## From one prayer to the next
 
 See when your next prayer begins. Choose a background you love. Some paintings follow the light of your day, while others keep their own. You can turn motion on or off.
