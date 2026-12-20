@@ -28,15 +28,42 @@ gh auth status >/dev/null 2>&1 || fail "gh is not signed in to GitHub."
 [[ -x "$TATMAIN_BUILD_TOOLS/apksigner" ]] || fail "apksigner is missing in $TATMAIN_BUILD_TOOLS"
 [[ -d "$TATMAIN_ANDROID_SDK" ]] || fail "The Android SDK is missing: $TATMAIN_ANDROID_SDK"
 
-# The release is built from what readers can see: the commit on GitHub, never the working tree with unfinished work.
-git fetch --quiet origin main
-commit="$(git rev-parse origin/main)"
+# A queued run must build the commit that triggered it, even if main has moved.
+if [[ "$mode" == latest ]]; then
+    [[ "${GITHUB_REF:-}" == refs/heads/main ]] || fail "Development APKs require a main workflow run."
+    commit="$(git rev-parse HEAD)"
+    [[ "$commit" == "${GITHUB_SHA:-}" ]] || fail "Workflow commit ${GITHUB_SHA:-missing} differs from checkout $commit."
+else
+    git fetch --quiet origin main
+    commit="$(git rev-parse origin/main)"
+fi
 version="$(git show "$commit:gradle.properties" | sed -n 's/^tatmain.version=//p')"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "gradle.properties at $commit has no tatmain.version=major.minor.patch"
 tag="v$version"
 notes="Project_Manag/Docs/Release/Notes/$version.md"
 has_notes=false; git cat-file -e "$commit:$notes" 2>/dev/null && has_notes=true
-has_release=false; gh release view "$tag" --repo "$TATMAIN_GITHUB_REPO" >/dev/null 2>&1 && has_release=true
+# A failed lookup must stop the build. Missing, private and public versions have different upgrade paths.
+releases="$(gh api "repos/$TATMAIN_GITHUB_REPO/releases?per_page=100" --paginate \
+    --jq '.[] | [.tag_name,.draft,.prerelease,.name] | @tsv')"
+has_release=false
+published=false
+while IFS=$'\t' read -r existing draft prerelease title; do
+    if [[ "$existing" == "$tag" ]]; then
+        has_release=true
+        [[ "$draft" == true ]] || published=true
+    elif [[ "$mode" == latest && "$existing" == "$TATMAIN_LATEST_TAG" ]]; then
+        [[ "$draft" == true || "$prerelease" == true ]] || fail "$existing is a full release. Leaving it alone."
+        if [[ "$title" =~ -dev\.([0-9]+) ]]; then
+            previous_build="${BASH_REMATCH[1]}"
+        fi
+    fi
+done <<<"$releases"
+if [[ "$mode" == latest ]]; then
+    preview_args=(--dev-build "${GITHUB_RUN_NUMBER:?Missing APK workflow run number}")
+    if $published; then preview_args+=(--after-release); fi
+    preview="$(uv run Code/CI_CD/Steps/apk_version.py "$version" "${preview_args[@]}")"
+    (( GITHUB_RUN_NUMBER >= ${previous_build:-0} )) || fail "Run $GITHUB_RUN_NUMBER cannot replace newer build $previous_build."
+fi
 if [[ "$mode" == release ]]; then
     $has_notes || fail "No release notes for $version at $commit: write $notes, commit and push it first."
     ! $has_release || fail "$tag exists already on GitHub. Raise tatmain.version in gradle.properties for a new release."
@@ -62,35 +89,42 @@ lock_wait=600; [[ "$mode" == latest ]] && lock_wait=2700
 echo "Building $tag from $commit (waits up to $((lock_wait / 60)) minutes for the shared build lock)."
 exec 9>/tmp/quran-gradle.lock
 flock -w "$lock_wait" 9 || fail "The shared build lock (/tmp/quran-gradle.lock) stayed taken for $((lock_wait / 60)) minutes: another build is running. Run the job again once it is done."
-(
-    cd "$work"
-    TATMAIN_KEYSTORE_FILE="$keystore" \
-        ./gradlew :androidApp:assembleRelease --console=plain \
-        -Pquran.assets.dir="$TATMAIN_ASSETS_DIR" -Pquran.assets.fontBaseUrl="$TATMAIN_ASSET_ORIGIN" 9>&-
-)
-# Released at once: the checks and the upload need no lock. Gradle got no copy of it (9>&- above), so its daemon cannot keep it.
+build_apk() {
+    local destination="$1"
+    shift
+    local gradle_args=()
+    if (( $# )); then
+        gradle_args=("-Ptatmain.version=${preview%-dev.*}" "-Ptatmain.devBuild=$GITHUB_RUN_NUMBER")
+    fi
+    (
+        cd "$work"
+        TATMAIN_KEYSTORE_FILE="$keystore" \
+            ./gradlew :androidApp:assembleRelease --console=plain "${gradle_args[@]}" \
+            -Pquran.assets.dir="$TATMAIN_ASSETS_DIR" -Pquran.assets.fontBaseUrl="$TATMAIN_ASSET_ORIGIN" 9>&-
+    )
+    local built="$work/androidApp/build/outputs/apk/release/androidApp-release.apk"
+    [[ -f "$built" ]] || fail "The build finished without $built"
+    uv run Code/CI_CD/Steps/check_apk_identity.py "$built" --source "$work" --aapt2 "$TATMAIN_BUILD_TOOLS/aapt2" "$@"
+
+    local signed_with
+    signed_with="$("$TATMAIN_BUILD_TOOLS/apksigner" verify --print-certs "$built" | sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p')"
+    [[ "$signed_with" == "$TATMAIN_CERT_SHA256" ]] || fail "Unexpected signing certificate(s) for $destination: $signed_with"
+    cp "$built" "$out/$destination"
+    (cd "$out" && sha256sum "$destination" >"$destination.sha256")
+}
+
+# Preserve the preview before the numbered build writes to the same Gradle output.
+if [[ "$mode" == latest ]]; then
+    latest="$out/tatmain-$preview-${commit:0:7}.apk"
+    build_apk "${latest##*/}" "${preview_args[@]}"
+fi
+apk="$out/tatmain-$version.apk"
+if ! $has_release && $has_notes; then build_apk "${apk##*/}"; fi
 exec 9>&-
 
-apk_built="$work/androidApp/build/outputs/apk/release/androidApp-release.apk"
-[[ -f "$apk_built" ]] || fail "The build finished without $apk_built"
-
-uv run Code/CI_CD/Steps/check_apk_identity.py "$apk_built" --source "$work" --aapt2 "$TATMAIN_BUILD_TOOLS/aapt2"
-
-# The APK must carry our release key and no other: compare the certificate with the public fingerprint.
-signed_with="$("$TATMAIN_BUILD_TOOLS/apksigner" verify --print-certs "$apk_built" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
-[[ "$signed_with" == "$TATMAIN_CERT_SHA256" ]] || fail "The APK is signed with $signed_with, not with our release key $TATMAIN_CERT_SHA256"
-
-apk="$out/tatmain-$version.apk"
-cp "$apk_built" "$apk"
-(cd "$out" && sha256sum "$(basename "$apk")" >"$(basename "$apk").sha256")
-
 if [[ "$mode" == latest ]]; then
-    # One rolling pre-release keeps the newest development APK at a stable link.
-    latest="$out/tatmain-$version-${commit:0:7}.apk"
-    cp "$apk_built" "$latest"
-    (cd "$out" && sha256sum "$(basename "$latest")" >"$(basename "$latest").sha256")
-    printf 'A test build of Tatmain, made when %s was pushed: %s\n\nThe app is still in development. This build is replaced by the next push; numbered versions follow.\n' \
-        "$commit" "$(git log -1 --format=%s "$commit")" >"$out/notes-latest.md"
+    printf 'Development build %s from %s.\n\n%s\n\nThe next successful development build replaces this download.\n' \
+        "$preview" "$commit" "$(git log -1 --format=%s "$commit")" >"$out/notes-latest.md"
     # Only a pre-release (or the draft of before) is replaced: a full release under this tag would be someone's real version.
     if previous="$(gh release view "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease' 2>/dev/null)"; then
         [[ "$previous" == true ]] || fail "$TATMAIN_LATEST_TAG is a full release; only a pre-release is replaced, so it is left alone."
@@ -102,7 +136,7 @@ if [[ "$mode" == latest ]]; then
         gh api -X DELETE "repos/$TATMAIN_GITHUB_REPO/git/refs/tags/$TATMAIN_LATEST_TAG"
     fi
     gh release create "$TATMAIN_LATEST_TAG" --repo "$TATMAIN_GITHUB_REPO" --prerelease --latest=false --target "$commit" \
-        --title "Tatmain $version, latest build (${commit:0:7})" --notes-file "$out/notes-latest.md" "$latest" "$latest.sha256"
+        --title "Tatmain $preview, latest build (${commit:0:7})" --notes-file "$out/notes-latest.md" "$latest" "$latest.sha256"
     echo "Pre-release $TATMAIN_LATEST_TAG now holds $(basename "$latest")."
     if $has_release; then echo "$tag has its release already; raise tatmain.version for a new numbered draft."; exit 0; fi
     if ! $has_notes; then echo "$tag is new but $notes is missing at $commit: write it for the numbered draft."; exit 0; fi

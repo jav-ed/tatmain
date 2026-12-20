@@ -30,6 +30,22 @@ class UpdateStoreTest {
         assertNull(store.available("1.0.0", 14) { error("Repeated check after install") })
     }
 
+    @Test
+    fun developmentInstallsSeeTheFinishedReleaseButNeverAPreviewTag() = runBlocking {
+        val preview = "0.10.0-dev.18"
+        assertNull(store.available(preview, 10) { "0.9.0" })
+        assertEquals("0.10.0", store.available(preview, 11) { "0.10.0" })
+        assertEquals("0.10.0", store.waiting("0.10.0-dev.19").first())
+        assertNull(store.waiting("0.10.0").first())
+        assertNull(store.waiting("0.10.1-dev.20").first())
+        assertFailsWith<IllegalArgumentException> { store.waiting("0.10.0-dev.0") }
+        assertFailsWith<IllegalArgumentException> { store.waiting("0.10.0-dev.18-extra") }
+        assertFailsWith<IllegalArgumentException> {
+            publishedVersion("""{"tag_name":"v0.10.0-dev.18","draft":false,"prerelease":false}""")
+        }
+        Unit
+    }
+
     // The line in About the app must outlive "Not now" and leave once the app is updated.
     @Test
     fun aShownUpdateStillWaitsUntilItIsInstalled() = runBlocking {

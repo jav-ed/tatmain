@@ -4,7 +4,18 @@ A successful build on `main` replaces the signed Android test APK and checksum i
 
 ## The version
 
-One place: `tatmain.version` in `gradle.properties`, as `major.minor.patch` (0.9.0 now; 0.x while the app is young). The build derives the version code from it (`major * 10000 + minor * 100 + patch`), so a higher version always has a higher code, which Android and the update check compare. Raise it in the commit that prepares a release; the script refuses a version that already has a release on GitHub.
+Choose the public version in `gradle.properties` as `tatmain.version=major.minor.patch`. Raise it and add the matching release notes when preparing a release. The workflow never edits this file or publishes a numbered release.
+
+Since 2026-12-20, each new APK workflow run on `main` appends `-dev.N` using [GitHub's run number](https://docs.github.com/en/actions/reference/workflows-and-actions/variables). Retries keep their number. A failed or superseded run can leave a gap. A preview from an older run cannot replace a newer numbered preview. Local Gradle builds use the base version unless given `-Ptatmain.devBuild=N`.
+
+| APK | Android version code |
+| --- | ---: |
+| 0.9.0 (previous scheme) | 900 |
+| 0.10.0-dev.18 | 9,990,018 |
+| 0.10.0 | 10,000,000 |
+| 0.10.1-dev.19 | 10,000,019 |
+
+A numbered APK uses `(major × 10000 + minor × 100 + patch) × 10000`. Its previews use that code minus 10,000 plus the run number. Gradle and [the APK checker](../../../Code/CI_CD/Steps/apk_version.py) enforce the Android limit and refuse run numbers outside 1–9,999. Extend the scheme before workflow run 10,000. Once the chosen version is public, previews target the next patch until the owner selects another version. This keeps Android upgrades possible in both directions between preview and numbered channels. No draft is created for that automatic patch target.
 
 ## Prepare a numbered draft
 
@@ -30,7 +41,7 @@ Numbered drafts are private. Check the [release requirements](../../Live_Working
 - our asset service has its public path (Quran_Resources, `Project_Manag/Docs/Decisions/object_Access.md`, "Before the public launch"), and `TATMAIN_ASSET_ORIGIN` names it;
 - the application id is `com.javedab.tatmain`.
 
-A successful development build updates `latest-build` and leaves any existing numbered draft untouched. Before publication compare the draft target and assets with the reviewed commit. When a draft is stale, save its files and metadata, then replace the target, notes, APK and checksum together while it is still private. A signed APK from the successful workflow for that exact commit can be reused. Give it the numbered filename and regenerate the checksum line for that filename.
+A successful development build updates `latest-build` and leaves any existing numbered draft untouched. Before publication compare the draft target and assets with the reviewed commit. When a draft is stale, save its files and metadata, then replace the target, notes, APK and checksum together while it is still private. Build the numbered APK separately. Renaming a preview would leave the development name and code inside the signed APK.
 
 Run `Code/CI_CD/Steps/verify_release.sh draft` from the reviewed checkout. This checks the commit, APK checksum, signing certificate, package, version and launcher without installing anything. Reserve a fresh installation for first launch or changes to onboarding, signing, storage or delivery.
 
@@ -50,7 +61,9 @@ Keep the exceptions **after** the exclusions in `push.paths`. Gradle and the APK
 
 A documentation-only push can leave `main` ahead of `latest-build`. To build the current commit on demand, use **Actions → Build the APK → Run workflow** on `main`. Use the same control if a large push hits [GitHub’s path filter limits](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#git-diff-comparisons) and a needed run is missing.
 
-The signed `tatmain-<version>-<commit>.apk` and checksum replace the previous development files. The [latest numbered release](https://github.com/jav-ed/tatmain/releases/latest) keeps its tag, APK and **Latest** label. If the version has notes and no existing release or draft, the workflow creates a private numbered draft.
+The signed `tatmain-<version>-dev.<run>-<commit>.apk` and checksum replace the previous development files. The [latest numbered release](https://github.com/jav-ed/tatmain/releases/latest) keeps its tag, APK and **Latest** label. If the version has notes and no existing release or draft, the workflow builds a separate APK for a private numbered draft.
+
+From the workflow commit, run `Code/CI_CD/Steps/verify_release.sh preview <run-number>` to check the uploaded preview, including its signing certificate, manifest and checksum. Append `--after-release` if the base version was already public when the run started.
 
 ## Runner
 

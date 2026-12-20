@@ -7,6 +7,8 @@ import tomllib
 from pathlib import Path
 from zipfile import ZipFile
 
+from apk_version import apk_version
+
 
 ANDROID = "http://schemas.android.com/apk/res/android:"
 
@@ -66,15 +68,16 @@ def main():
     parser.add_argument("apk", type=Path)
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[3])
     parser.add_argument("--aapt2", type=Path, required=True)
+    parser.add_argument("--dev-build")
+    parser.add_argument("--after-release", action="store_true")
     args = parser.parse_args()
     properties = dict(line.split("=", 1) for line in (args.source / "gradle.properties").read_text().splitlines() if line.startswith("tatmain."))
     android = tomllib.loads((args.source / "Project_Manag/Docs/Setup/App_Skills/app_skills.toml").read_text())["android"]
-    version = properties["tatmain.version"]
-    major, minor, patch = map(int, version.split("."))
+    version, code = apk_version(properties["tatmain.version"], args.dev_build, args.after_release)
     expected = {
         "name": properties["tatmain.applicationId"],
         "versionName": version,
-        "versionCode": str(major * 10000 + minor * 100 + patch),
+        "versionCode": str(code),
     }
     output = subprocess.check_output([args.aapt2, "dump", "badging", args.apk], text=True)
     lines = output.splitlines()

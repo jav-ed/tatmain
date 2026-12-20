@@ -28,12 +28,23 @@ dependencies {
     testImplementation(libs.robolectric)
 }
 
-// The version readers see, "major.minor.patch". The version code follows from it, so each release has a higher one.
-val appVersion: String = providers.gradleProperty("tatmain.version").get()
+// A numbered APK sorts above every preview of that version. A workflow rerun keeps the same number.
+val releaseVersion = providers.gradleProperty("tatmain.version").get()
+val developmentBuild = providers.gradleProperty("tatmain.devBuild").orNull?.let {
+    check(it.matches(Regex("[1-9][0-9]{0,3}"))) { "tatmain.devBuild must be a workflow number from 1 to 9999, got '$it'" }
+    it.toInt()
+}
+val appVersion = if (developmentBuild == null) releaseVersion else "$releaseVersion-dev.$developmentBuild"
 val appVersionCode: Int = run {
-    val parts = appVersion.split(".").map { it.toInt() }
-    check(parts.size == 3 && parts.all { it in 0..99 }) { "tatmain.version must be major.minor.patch with each part 0 to 99, found: $appVersion" }
-    parts[0] * 10_000 + parts[1] * 100 + parts[2]
+    val parts = releaseVersion.split(".")
+    check(parts.size == 3 && parts.all { it.matches(Regex("0|[1-9][0-9]?")) }) {
+        "tatmain.version must be major.minor.patch with each part 0 to 99, got '$releaseVersion'"
+    }
+    val (major, minor, patch) = parts.map(String::toLong)
+    val stable = (major * 10_000 + minor * 100 + patch) * 10_000
+    val code = developmentBuild?.let { stable - 10_000 + it } ?: stable
+    check(code in 1L..2_100_000_000L) { "Android version code $code for $appVersion is outside the Play range" }
+    code.toInt()
 }
 
 // The application id, from the one source: tatmain.applicationId in gradle.properties. The scripts that drive a phone cannot read that file, so app_skills.toml keeps a copy (android.package);
