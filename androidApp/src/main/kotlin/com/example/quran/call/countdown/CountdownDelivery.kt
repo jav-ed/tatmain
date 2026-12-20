@@ -60,61 +60,68 @@ internal class CountdownDelivery(private val app: QuranApplication) {
     suspend fun update(inspect: Boolean = false, dismissed: String? = null,
                        edit: ((CountdownChoices) -> CountdownChoices)? = null): Unit = mutex.withLock {
         withContext(Dispatchers.IO) {
-            val previous = store.load()
-            val choices = edit?.invoke(previous) ?: previous
-            if (choices != previous) {
-                store.save(choices)
-                if (!previous.enabled && choices.enabled) store.dismissed = null
-            }
-            if (!choices.enabled && !inspect && current.subscriptionCount.value == 0 && edit == null) return@withContext
-            val settings = app.settingsStore.prayer.load(app.personalData.prayerPlaces)
-            val clock = deviceZonedClock()
-            val now = clock.nowUtcSeconds()
-            var next = nextWindow(settings, clock, now, choices, store.dismissed)
-            // A delayed tap belonging to the previous prayer must never unpin its successor.
-            if (dismissed != null && dismissed == next?.id && next.active(now)) {
-                store.dismissed = dismissed
-                next = nextWindow(settings, clock, now, choices, dismissed)
-            }
-            val issue = notices.issue(next, choices.style)
-            val place = settings.place
-            current.value = CountdownState(choices, next, place == null, issue, next?.active(now) == true)
-            tick?.cancel()
-            tick = null
-            if (!choices.enabled || issue != null || place == null || choices.prayers.isEmpty()) {
-                cancelCountdown()
-                return@withContext
-            }
-            // The next start must survive even if Power saving defers all intermediate redraws.
-            val active = next?.takeIf { it.active(now) }
-            val upcoming = if (active == null) next else nextWindow(settings, clock, active.end, choices)
-            val renewal = upcoming?.start ?: clock.midnightAfter(clock.dayAt(place.zoneId, now), place.zoneId, now)
-            scheduleStart(maxOf(renewal, active?.end ?: now + 1))
-            if (active == null) {
-                notices.clear()
-                alarms.cancel(alarm(1))
-                return@withContext
-            }
-            val due = active.nextUpdate(now, choices.style)
-            alarms.setExact(AlarmManager.RTC, due * 1000, alarm(1))
-            val millis = System.currentTimeMillis()
-            if (!active.active(millis / 1000)) {
-                notices.clear()
-                return@withContext
-            }
-            if (!notices.show(active, choices.style, millis)) {
-                cancelCountdown()
-                current.value = CountdownState(choices, next, false, CountdownIssue.Unsupported, false)
-                return@withContext
-            }
-            // A sleeping process is never kept alive for artwork. Android owns the clock and expiry.
-            if (checkNotNull(app.getSystemService(PowerManager::class.java)).isPowerSaveMode) {
-                tick = scope.launch {
-                    delay((due * 1000 - millis).coerceAtLeast(1))
-                    refresh()
-                }
+            val visible = deliver(inspect, dismissed, edit)
+            app.timetable.countdownChanged(visible)
+        }
+    }
+
+    private suspend fun deliver(inspect: Boolean, dismissed: String?,
+                                edit: ((CountdownChoices) -> CountdownChoices)?): Boolean {
+        val previous = store.load()
+        val choices = edit?.invoke(previous) ?: previous
+        if (choices != previous) {
+            store.save(choices)
+            if (!previous.enabled && choices.enabled) store.dismissed = null
+        }
+        if (!choices.enabled && !inspect && current.subscriptionCount.value == 0 && edit == null) return false
+        val settings = app.settingsStore.prayer.load(app.personalData.prayerPlaces)
+        val clock = deviceZonedClock()
+        val now = clock.nowUtcSeconds()
+        var next = nextWindow(settings, clock, now, choices, store.dismissed)
+        // A delayed tap belonging to the previous prayer must never unpin its successor.
+        if (dismissed != null && dismissed == next?.id && next.active(now)) {
+            store.dismissed = dismissed
+            next = nextWindow(settings, clock, now, choices, dismissed)
+        }
+        val issue = notices.issue(next, choices.style)
+        val place = settings.place
+        current.value = CountdownState(choices, next, place == null, issue, next?.active(now) == true)
+        tick?.cancel()
+        tick = null
+        if (!choices.enabled || issue != null || place == null || choices.prayers.isEmpty()) {
+            cancelCountdown()
+            return false
+        }
+        // The next start must survive even if Power saving defers all intermediate redraws.
+        val active = next?.takeIf { it.active(now) }
+        val upcoming = if (active == null) next else nextWindow(settings, clock, active.end, choices)
+        val renewal = upcoming?.start ?: clock.midnightAfter(clock.dayAt(place.zoneId, now), place.zoneId, now)
+        scheduleStart(maxOf(renewal, active?.end ?: now + 1))
+        if (active == null) {
+            notices.clear()
+            alarms.cancel(alarm(1))
+            return false
+        }
+        val due = active.nextUpdate(now, choices.style)
+        alarms.setExact(AlarmManager.RTC, due * 1000, alarm(1))
+        val millis = System.currentTimeMillis()
+        if (!active.active(millis / 1000)) {
+            notices.clear()
+            return false
+        }
+        if (!notices.show(active, choices.style, millis)) {
+            cancelCountdown()
+            current.value = CountdownState(choices, next, false, CountdownIssue.Unsupported, false)
+            return false
+        }
+        // A sleeping process is never kept alive for artwork. Android owns the clock and expiry.
+        if (checkNotNull(app.getSystemService(PowerManager::class.java)).isPowerSaveMode) {
+            tick = scope.launch {
+                delay((due * 1000 - millis).coerceAtLeast(1))
+                refresh()
             }
         }
+        return true
     }
 }
 

@@ -144,6 +144,7 @@ class AdhanPlaybackService : Service() {
                         val locked = display?.locked == true && canShowAdhan()
                         startForeground(if (scheduled) ADHAN_ALERT_ID else ADHAN_NOTICE_ID,
                             adhanNotification(this@AdhanPlaybackService, notice, token, detail, scheduled, locked, opened))
+                        (application as QuranApplication).timetable.refresh()
                     } catch (problem: Exception) {
                         fail(notice, "Adhan '$voiceId' could not start playback: ${problem.message ?: problem::class.simpleName}", startId, requestedToken)
                     }
@@ -222,6 +223,7 @@ class AdhanPlaybackService : Service() {
         scope.cancel()
         if (token == AdhanStatus.generation && AdhanStatus.state.value !is AdhanPlayback.Failed) AdhanStatus.state.value = AdhanPlayback.Idle
         stopForeground(STOP_FOREGROUND_REMOVE)
+        (application as QuranApplication).timetable.refresh()
         super.onDestroy()
     }
 

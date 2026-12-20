@@ -1,6 +1,5 @@
 package com.example.quran.widget.redraw
 
-import android.app.AlarmManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -51,15 +50,7 @@ internal object WidgetRedraw {
      * for delivery. Only an exact redraw enables the ticking clock.
      */
     fun scheduleNext(context: Context, kind: WidgetKind, utcSeconds: Long?) {
-        val alarms = checkNotNull(context.getSystemService(AlarmManager::class.java)) { "This phone has no alarm service to draw the ${kind.name} widget again" }
-        val pending = pendingRedraw(context, kind)
-        if (utcSeconds == null) {
-            alarms.cancel(pending)
-            return
-        }
-        val millis = utcSeconds * 1000
-        if (CallAlarms(context).canSetExact()) alarms.setExact(AlarmManager.RTC, millis, pending)
-        else alarms.setWindow(AlarmManager.RTC, millis, INEXACT_WINDOW_MILLIS, pending)
+        CallAlarms(context).scheduleRedraw(pendingRedraw(context, kind), utcSeconds)
     }
 
     /**
@@ -87,5 +78,4 @@ internal object WidgetRedraw {
     }
 
     const val ACTION_REDRAW = "com.example.quran.widget.REDRAW"
-    private const val INEXACT_WINDOW_MILLIS = 60_000L
 }

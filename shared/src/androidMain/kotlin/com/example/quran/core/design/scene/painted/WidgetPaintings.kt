@@ -9,6 +9,7 @@ import com.example.quran.core.scene.painted.PaintedCache
 import com.example.quran.core.scene.painted.PaintedFiles
 import com.example.quran.core.scene.painted.pack
 import com.example.quran.core.scene.web.BackgroundCatalogue
+import com.example.quran.core.scene.web.WebPlace
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okio.FileSystem
@@ -29,6 +30,11 @@ class WidgetPaintings(private val store: DownloadStore) {
                 PaintedLight(sky.moment.paintedHour, 0f, sky.moon), width, height)
         }
         val place = requireNotNull(picture.place) { "A solid widget background has no painting ($picture)" }
+        panorama(place)
+    }
+
+    /** The notification and the widget use the same verified wide frame, independently of Home's sky. */
+    suspend fun panorama(place: WebPlace): Bitmap? = withContext(Dispatchers.IO) {
         val manifest = store.root / BackgroundCatalogue.FOLDER / "manifest.json"
         if (!FileSystem.SYSTEM.exists(manifest)) return@withContext null
         val pack = BackgroundCatalogue.parse(FileSystem.SYSTEM.read(manifest) { readUtf8() })

@@ -4,6 +4,7 @@ Open Settings → Appearance → Widgets on Android to browse, add or edit Next 
 
 - [Building a widget](building_Widgets.md) covers the gallery, per-copy settings, shared renderer, refresh and preview commands.
 - [The prayer times widget](prayer_Widget.md): the next prayer with the time left, the date and the six times; its three states, its faces at each size and text size, and its redraw at each prayer.
+- [Prayer times notification](prayer_Notification.md) covers the daily timetable, its three designs and how it works alongside the countdown.
 - [Live prayer countdown](live_Countdown.md) covers the optional Android notification, styles, timing and visibility.
 - [Recitation](player_Widget.md) covers Halo, Madinah, Folio, playback controls and the first play after an update.
 - [Continue reading](reading_Widget.md): the surah, ayah and page where the reader stopped, the tap into the reader there, and its faces.

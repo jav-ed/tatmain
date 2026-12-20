@@ -123,6 +123,7 @@ class MainActivity : ComponentActivity() {
         AdhanStatus.foreground = true
         callScheduler.refresh()
         calendarNotices.refresh()
+        (application as QuranApplication).timetable.refresh()
         if (Build.VERSION.SDK_INT >= 36) (application as QuranApplication).countdown.refresh()
     }
 
@@ -133,6 +134,7 @@ class MainActivity : ComponentActivity() {
         if (!isChangingConfigurations) {
             secondPlayer.stop()
             com.example.quran.widget.redraw.WidgetRedraw.request(this)
+            (application as QuranApplication).timetable.refresh()
             if (Build.VERSION.SDK_INT >= 36) (application as QuranApplication).countdown.refresh()
         }
         super.onStop()

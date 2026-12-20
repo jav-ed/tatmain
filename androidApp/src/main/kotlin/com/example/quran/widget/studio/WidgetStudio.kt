@@ -46,6 +46,7 @@ internal fun WidgetStudio(center: DownloadCenter?, sky: SkyNow, close: () -> Uni
     val app = context.applicationContext as QuranApplication
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
+    var timetable by rememberSaveable { mutableStateOf(false) }
     var live by rememberSaveable { mutableStateOf(false) }
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -71,6 +72,7 @@ internal fun WidgetStudio(center: DownloadCenter?, sky: SkyNow, close: () -> Uni
     val snapshot = if (card == null) null else data?.copy(player = card)
     val back = {
         when {
+            timetable -> timetable = false
             live -> live = false
             draft != null -> { draft = null; error = null }
             searching -> { searching = false; query = "" }
@@ -78,6 +80,10 @@ internal fun WidgetStudio(center: DownloadCenter?, sky: SkyNow, close: () -> Uni
         }
     }
     BackHandler { back() }
+    if (timetable) {
+        com.example.quran.call.timetable.TimetableScreen(access, back)
+        return
+    }
     if (live && Build.VERSION.SDK_INT >= 36) {
         CountdownScreen(access, exactSettings, sky, back)
         return
@@ -116,7 +122,8 @@ internal fun WidgetStudio(center: DownloadCenter?, sky: SkyNow, close: () -> Uni
             },panelKey=tab) {
                 if (tab == 1) BackgroundStrip(collection,selection,sky)
                 if (example && tab != 2) QuranText("Example prayer times for ${samplePlace.name}",QuranTheme.typography.caption)
-                WidgetGallery(if(tab==2) snapshot else displayed,tab,query,collection,choose) { live = true }
+                WidgetGallery(if(tab==2) snapshot else displayed,tab,query,collection,choose,
+                    timetable = { timetable = true }, live = { live = true })
             }
             if (tab == 1) BackgroundGallery(selection,sky,height)
         } else {

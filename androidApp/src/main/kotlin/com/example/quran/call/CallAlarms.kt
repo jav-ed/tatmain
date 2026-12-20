@@ -20,6 +20,15 @@ class CallAlarms(context: Context) {
     // Android 12 asks for exact alarms in its settings. Before that the permission in the manifest is enough.
     fun canSetExact(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || manager.canScheduleExactAlarms()
 
+    /** A visual refresh can wait for the screen to wake and never uses a call's idle wake-up quota. */
+    internal fun scheduleRedraw(pending: PendingIntent, utcSeconds: Long?) {
+        when {
+            utcSeconds == null -> manager.cancel(pending)
+            canSetExact() -> manager.setExact(AlarmManager.RTC, utcSeconds * MILLIS, pending)
+            else -> manager.setWindow(AlarmManager.RTC, utcSeconds * MILLIS, INEXACT_WINDOW_MILLIS, pending)
+        }
+    }
+
     /** Sets the calls that are still to come. A moment that has passed is not set: a call is never played late, and the app says nothing about it afterwards. */
     fun arm(notices: List<CallNotice>, nowMillis: Long): List<CallNotice> {
         check(canSetExact()) { "The phone does not allow exact alarms, so no call can be set (the page asks the reader to allow them)" }
@@ -48,6 +57,7 @@ class CallAlarms(context: Context) {
 
     companion object {
         const val SCHEME = "quran-call"
+        private const val INEXACT_WINDOW_MILLIS = 60_000L
         private const val MILLIS = 1000L
     }
 }

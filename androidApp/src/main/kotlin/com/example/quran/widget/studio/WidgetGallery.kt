@@ -3,6 +3,8 @@ package com.example.quran.widget.studio
 import android.appwidget.AppWidgetManager
 import android.os.Build
 import com.example.quran.call.countdown.COUNTDOWN_TITLE
+import com.example.quran.call.timetable.TIMETABLE_TITLE
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
@@ -25,7 +27,8 @@ import com.example.quran.widget.appearance.*
 import com.example.quran.widget.design.WidgetData
 
 @Composable
-internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection: ScenePicture, choose: (Placement, WidgetSize) -> Unit, live: () -> Unit) {
+internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection: ScenePicture, choose: (Placement, WidgetSize) -> Unit,
+                           timetable: () -> Unit, live: () -> Unit) {
     val context = LocalContext.current
     val owned by produceState<List<Placement>?>(null,tab) { value = if(tab==2) placements(context) else emptyList() }
     fun matches(words: String) = query.trim().split(" ").all { words.contains(it,true) }
@@ -79,9 +82,10 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
     val players = listOf(Treatment.Halo, Treatment.Madinah, Treatment.Folio).filter {
         tab == 0 && matches("Recitation player listen reciter audio play pause " + it.title)
     }
+    val daily = tab == 0 && matches("$TIMETABLE_TITLE daily timetable shade status bar all six horizon now next")
     val countdown = Build.VERSION.SDK_INT >= 36 && tab == 0 &&
         matches("$COUNTDOWN_TITLE notification timer progress lock screen status bar Now Bar")
-    if (!countdown && !prayer && !reading && !date && players.isEmpty()) QuranText("No matching widgets",QuranTheme.typography.body)
+    if (!daily && !countdown && !prayer && !reading && !date && players.isEmpty()) QuranText("No matching widgets",QuranTheme.typography.body)
     if (prayer) {
         if (tab==0) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
             QuranText("Prayer",QuranTheme.typography.entry,Modifier.weight(1f))
@@ -103,17 +107,8 @@ internal fun WidgetGallery(data: WidgetData, tab: Int, query: String, collection
             Tile(data,WidgetKind.Prayer,arch,WidgetSize.Tall,choose)
         }
     }
-    if (countdown) {
-        Row(Modifier.fillMaxWidth().clickable(onClick = live).heightIn(min = 60.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            LucideIcon(LucideIcons.Timer, QuranTheme.colors.ornamentText)
-            Column(Modifier.weight(1f)) {
-                QuranText(COUNTDOWN_TITLE, QuranTheme.typography.body)
-                QuranText("Status bar and lock screen", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
-            }
-            LucideIcon(LucideIcons.ChevronRight, QuranTheme.colors.textSecondary)
-        }
-    }
+    if (daily) NotificationRow(TIMETABLE_TITLE, "Today’s times in the notification panel", LucideIcons.Bell, timetable)
+    if (countdown) NotificationRow(COUNTDOWN_TITLE, "Status bar and lock screen", LucideIcons.Timer, live)
     if (players.isNotEmpty()) {
         var expanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -151,5 +146,18 @@ private fun Tile(data: WidgetData,kind: WidgetKind,look: Appearance,size: Widget
         if (picture != null && !readyPlaces().has(picture)) {
             QuranText("${picture.label} · Preview",QuranTheme.typography.caption,color=QuranTheme.colors.textSecondary)
         }
+    }
+}
+
+@Composable
+private fun NotificationRow(title: String, subtitle: String, icon: ImageVector, open: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(onClick = open).heightIn(min = 60.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        LucideIcon(icon, QuranTheme.colors.ornamentText)
+        Column(Modifier.weight(1f)) {
+            QuranText(title, QuranTheme.typography.body)
+            QuranText(subtitle, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
+        }
+        LucideIcon(LucideIcons.ChevronRight, QuranTheme.colors.textSecondary)
     }
 }

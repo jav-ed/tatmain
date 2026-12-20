@@ -18,21 +18,32 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", required=True)
     parser.add_argument("expect", choices=["live", "scheduled", "off"])
+    parser.add_argument("--timetable", choices=["visible", "hidden", "off"])
     args = parser.parse_args()
     serial = pick_serial(args.device)
     package = app("android", "package")
     notices = adb(serial, "shell", "dumpsys", "notification")
-    records = [line for line in notices.splitlines() if "NotificationRecord(" in line
-               and f"pkg={package} " in line and "tag=live-prayer " in line]
     alarms = adb(serial, "shell", "dumpsys", "alarm")
-    pending = re.findall(rf"(?m)^\s*tag=\*alarm\*:{re.escape(package)}/[\w.]+\.countdown\.CountdownReceiver\s*\n\s*type=RTC origWhen=([^\n]+)", alarms)
-    if len(records) != int(args.expect == "live") or len(pending) != {"live": 2, "scheduled": 1, "off": 0}[args.expect]:
-        raise SystemExit(f"Expected {args.expect} on {serial}, found {len(records)} notifications and {len(pending)} countdown alarms")
-    if records:
-        if not all(token in records[0] for token in ("PROMOTED_ONGOING", "ONGOING_EVENT", "sound=null", "vibrate=null")):
-            raise SystemExit(f"Expected a silent promoted prayer countdown on {serial}. Check notification access and the channel.")
-        print("One silent promoted prayer countdown")
-    print("Countdown alarms", sorted(pending) if pending else "none")
+
+    def check(tag, receiver, expect, active, alarm_count):
+        records = [line for line in notices.splitlines() if "NotificationRecord(" in line
+                   and f"pkg={package} " in line and f"tag={tag} " in line]
+        pattern = rf"(?m)^\s*tag=\*alarm\*:{re.escape(package)}/[\w.]+\.{receiver}\s*\n\s*type=RTC origWhen=([^\n]+)"
+        pending = re.findall(pattern, alarms)
+        if len(records) != int(active) or len(pending) != alarm_count:
+            raise SystemExit(f"Expected {tag} {expect} on {serial}, found {len(records)} notifications and {len(pending)} alarms")
+        required = ["ONGOING_EVENT", "sound=null", "vibrate=null"]
+        if tag == "live-prayer":
+            required.append("PROMOTED_ONGOING")
+        if records and not all(token in records[0] for token in required):
+            raise SystemExit(f"Expected a silent ongoing {tag} on {serial} with {required}. Check access and the channel.")
+        print(tag, expect, "alarms", sorted(pending) if pending else "none")
+
+    check("live-prayer", "CountdownReceiver", args.expect, args.expect == "live",
+          {"live": 2, "scheduled": 1, "off": 0}[args.expect])
+    if args.timetable:
+        check("prayer-timetable", "TimetableReceiver", args.timetable, args.timetable == "visible",
+              int(args.timetable != "off"))
 
 
 if __name__ == "__main__":
