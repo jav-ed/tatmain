@@ -3,6 +3,7 @@ package com.example.quran.core.prayer.place
 import com.example.quran.core.prayer.model.Coordinates
 import com.example.quran.core.time.ZonedClock
 import kotlin.math.round
+import kotlinx.coroutines.flow.Flow
 
 /** Why one reading of the phone's place did not give a place. Each one has its own words on the page (PlaceWords), because what the reader can do about it differs. */
 enum class LocateProblem {
@@ -29,17 +30,28 @@ sealed interface LocateResult {
     class Failed(val problem: LocateProblem) : LocateResult
 }
 
+/** These switches describe device settings, independent of permission and signal quality. */
+data class LocationSwitches(val locationEnabled: Boolean, val gps: Gps) {
+    enum class Gps { Enabled, Disabled, Unavailable }
+}
+
 /**
  * One reading of where the phone is, made only when the reader taps "Use my place" (never in the background, never repeated, never kept). The phone asks the reader first;
  * the app asks for the approximate place only. The platforms implement it (Android: LocationManager, iOS: CoreLocation, no library and no Google Play Services); a device that
  * cannot, like the desktop, has none, and the page then does not offer the button. Project_Manag/Docs/Azan/Prayer_Times/place_Sources.md.
  */
 interface PlaceLocator {
+    /** Exposed only by platforms that report the provider switches. Observing these never requests a fix. */
+    val switches: Flow<LocationSwitches>? get() = null
+
     suspend fun locate(): LocateResult
 }
 
 /** A locator that always gives the same answer: for the offscreen driver and for tests. The phones have their own. */
-class FixedPlaceLocator(private val answer: LocateResult) : PlaceLocator {
+class FixedPlaceLocator(
+    private val answer: LocateResult,
+    override val switches: Flow<LocationSwitches>? = null,
+) : PlaceLocator {
     override suspend fun locate(): LocateResult = answer
 }
 

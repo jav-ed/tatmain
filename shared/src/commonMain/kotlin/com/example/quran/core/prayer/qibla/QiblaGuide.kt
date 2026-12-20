@@ -43,16 +43,3 @@ fun bearingFrom(place: Coordinates, radiusMetres: Double? = null): QiblaBearing?
     if (baseline < max(0.1, (radiusMetres ?: 0.0) / 1000 / sin(5 * rad)) || abs(place.latitude) == 90.0) return null
     return QiblaBearing(Qibla(place).direction, distance)
 }
-
-/** Sensor quality limits are guidance thresholds, not a guarantee of absolute accuracy. */
-fun compassIssue(
-    upright: Double,
-    fieldDifference: Double,
-    reliable: Boolean,
-    errorDegrees: Double?,
-): CompassReading.Issue? = when {
-    upright < cos(35 * PI / 180) -> CompassReading.Issue.Tilted
-    abs(fieldDifference) > 15.0 -> CompassReading.Issue.Interference
-    !reliable || (errorDegrees != null && errorDegrees > 15) -> CompassReading.Issue.Uncertain
-    else -> null
-}

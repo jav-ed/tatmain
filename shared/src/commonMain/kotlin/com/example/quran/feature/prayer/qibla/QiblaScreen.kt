@@ -13,7 +13,9 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.prayer.place.LocateProblem
 import com.example.quran.core.prayer.place.LocateResult
+import com.example.quran.core.prayer.place.LocationSwitches
 import com.example.quran.core.prayer.qibla.QiblaCompass
 import com.example.quran.core.prayer.qibla.bearingFrom
 import com.example.quran.core.prayer.qibla.qiblaBearing
@@ -27,6 +29,7 @@ import kotlinx.coroutines.launch
 fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () -> Unit, onBack: () -> Unit) {
     val saved = control.settings.place
     val locator = control.locator
+    val switches = locator?.switches?.collectAsState(null)?.value
     val scope = rememberCoroutineScope()
     var reading by remember(saved) { mutableStateOf<LocateResult?>(null) }
     var checking by remember(saved) { mutableStateOf(false) }
@@ -48,6 +51,8 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
         val message = when {
             checking -> "Checking your approximate location…"
             expired -> "This reading is over five minutes old. Check again or use a saved place."
+            problem == LocateProblem.LocationOff && switches?.locationEnabled == true ->
+                "Location is back on. Check your place again."
             problem != null -> PlaceWords.locateProblem(problem)
             point == null && locator == null -> "Choose a prayer place to see the direction of the Kaaba."
             point == null -> "Choose a prayer place or check your location once to find the direction of the Kaaba."
@@ -69,7 +74,13 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
         }
         HairlineDivider()
         Column {
-            if (locator != null && !checking) {
+            if (switches != null) {
+                QuranText(switches.description(), type.label, color = QuranTheme.colors.textSecondary)
+            }
+            if (switches?.locationEnabled == false) {
+                QuranText("Turn on Location in Settings for a fresh reading, or choose a place below.",
+                    type.caption, color = QuranTheme.colors.textSecondary, modifier = Modifier.padding(vertical = Spacing.s))
+            } else if (locator != null && !checking) {
                 MenuRow(
                     if (reading == null) "Use my place" else "Check location again",
                     "One approximate check for Qibla only", {
@@ -91,4 +102,14 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
             }
         }
     }
+}
+
+internal fun LocationSwitches.description(): String {
+    val location = if (locationEnabled) "Location on" else "Location off"
+    val provider = when (gps) {
+        LocationSwitches.Gps.Enabled -> "GPS enabled"
+        LocationSwitches.Gps.Disabled -> "GPS off"
+        LocationSwitches.Gps.Unavailable -> "No GPS provider"
+    }
+    return "$location  ·  $provider"
 }

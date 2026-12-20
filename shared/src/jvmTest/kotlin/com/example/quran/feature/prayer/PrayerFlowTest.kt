@@ -25,6 +25,9 @@ import com.example.quran.core.prayer.model.Shafaq
 import com.example.quran.core.prayer.place.FixedPlaceLocator
 import com.example.quran.core.prayer.place.LocateProblem
 import com.example.quran.core.prayer.place.LocateResult
+import com.example.quran.core.prayer.place.LocationSwitches
+import com.example.quran.core.prayer.place.LocationSwitches.Gps
+import kotlinx.coroutines.flow.MutableStateFlow
 import com.example.quran.core.prayer.place.PrayerPlace
 import com.example.quran.core.prayer.place.WorldPlaces
 import com.example.quran.core.settings.SettingsStore
@@ -132,6 +135,25 @@ class PrayerFlowTest : FlowTest() {
             assertEquals("Makkah", store.saved().place?.name)
             onNodeWithText("Use Makkah").performScrollTo().performClick()
             assertMissing("137°", substring = true)
+        }
+    }
+
+    @Test
+    fun gpsAndLocationSwitchesChangeIndependentlyOfTheSavedPlace() {
+        val status = MutableStateFlow(LocationSwitches(false, Gps.Disabled))
+        val locator = FixedPlaceLocator(LocateResult.Failed(LocateProblem.PermissionDenied), status)
+        val store = storeWith(makkah)
+        runApp(store, ready = "Location off  ·  GPS off", startRoutes = parseStartRoute("qibla"), zonedClock = friday, placeLocator = locator) {
+            assertMissing("Use my place")
+            assertShown("Change prayer place")
+            status.value = LocationSwitches(true, Gps.Disabled)
+            assertShown("Location on  ·  GPS off")
+            assertShown("Use my place")
+            status.value = LocationSwitches(true, Gps.Enabled)
+            assertShown("Location on  ·  GPS enabled")
+            status.value = LocationSwitches(true, Gps.Unavailable)
+            assertShown("Location on  ·  No GPS provider")
+            assertEquals("Makkah", store.saved().place?.name)
         }
     }
 

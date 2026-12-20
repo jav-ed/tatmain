@@ -1,23 +1,34 @@
 package com.example.quran
 
 import android.Manifest
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.location.Location
-import android.os.SystemClock
 import android.location.LocationManager
 import android.os.Build
 import android.os.CancellationSignal
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 import androidx.core.util.Consumer
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.flowWithLifecycle
 import com.example.quran.core.prayer.model.Coordinates
+import com.example.quran.core.prayer.place.LocationSwitches
+import com.example.quran.core.prayer.place.LocationSwitches.Gps
 import com.example.quran.core.prayer.place.LocateProblem
 import com.example.quran.core.prayer.place.LocateResult
 import com.example.quran.core.prayer.place.PlaceLocator
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
@@ -34,7 +45,34 @@ class AndroidPlaceLocator(private val activity: ComponentActivity) : PlaceLocato
 
     private val question = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { answer?.complete(it) }
 
+    private val manager = checkNotNull(activity.getSystemService(LocationManager::class.java)) { "Android location service missing" }
+
+    override val switches = callbackFlow {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                trySend(readSwitches())
+            }
+        }
+        val filter = IntentFilter(LocationManager.MODE_CHANGED_ACTION).apply {
+            addAction(LocationManager.PROVIDERS_CHANGED_ACTION)
+        }
+        ContextCompat.registerReceiver(activity, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        trySend(readSwitches())
+        awaitClose { activity.unregisterReceiver(receiver) }
+    }.flowWithLifecycle(activity.lifecycle, Lifecycle.State.RESUMED).distinctUntilChanged()
+
+    private fun readSwitches(): LocationSwitches {
+        val enabled = LocationManagerCompat.isLocationEnabled(manager)
+        val gps = when {
+            !LocationManagerCompat.hasProvider(manager, LocationManager.GPS_PROVIDER) -> Gps.Unavailable
+            enabled && manager.isProviderEnabled(LocationManager.GPS_PROVIDER) -> Gps.Enabled
+            else -> Gps.Disabled
+        }
+        return LocationSwitches(enabled, gps)
+    }
+
     override suspend fun locate(): LocateResult {
+        if (!LocationManagerCompat.isLocationEnabled(manager)) return LocateResult.Failed(LocateProblem.LocationOff)
         if (!hasPermission()) {
             if (!ask()) {
                 // After a first no the phone still shows the question next time (rationale), after a refusal for good it does not.
@@ -42,11 +80,10 @@ class AndroidPlaceLocator(private val activity: ComponentActivity) : PlaceLocato
                 return LocateResult.Failed(if (blocked) LocateProblem.PermissionBlocked else LocateProblem.PermissionDenied)
             }
         }
-        val manager = checkNotNull(activity.getSystemService(LocationManager::class.java)) { "This phone has no location service at all" }
         if (!LocationManagerCompat.isLocationEnabled(manager)) return LocateResult.Failed(LocateProblem.LocationOff)
         val provider = sources().firstOrNull(manager::isProviderEnabled) ?: return LocateResult.Failed(LocateProblem.NoSource)
         return try {
-            val reading = withTimeoutOrNull(TIMEOUT_MILLIS) { read(manager, provider) }
+            val reading = withTimeoutOrNull(TIMEOUT_MILLIS) { read(provider) }
             if (reading == null || SystemClock.elapsedRealtimeNanos() - reading.elapsedRealtimeNanos !in 0L..60_000_000_000L) {
                 LocateResult.Failed(LocateProblem.TimedOut)
             } else {
@@ -73,7 +110,7 @@ class AndroidPlaceLocator(private val activity: ComponentActivity) : PlaceLocato
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) listOf(LocationManager.FUSED_PROVIDER, LocationManager.NETWORK_PROVIDER) else listOf(LocationManager.NETWORK_PROVIDER)
 
     // One fix from the source, null when it could not give one. Cancelling the coroutine (the time ran out) cancels the request at the phone too.
-    private suspend fun read(manager: LocationManager, provider: String): Location? = suspendCancellableCoroutine { continuation ->
+    private suspend fun read(provider: String): Location? = suspendCancellableCoroutine { continuation ->
         val signal = CancellationSignal()
         continuation.invokeOnCancellation { signal.cancel() }
         LocationManagerCompat.getCurrentLocation(manager, provider, signal, ContextCompat.getMainExecutor(activity), Consumer { location ->

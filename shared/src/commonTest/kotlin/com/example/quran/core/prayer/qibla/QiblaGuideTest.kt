@@ -26,10 +26,29 @@ class QiblaGuideTest {
     }
 
     @Test fun suspectHeadingCannotGiveTurnInstructions() {
-        assertEquals(Issue.Tilted, compassIssue(.4, 0.0, true, 2.0))
-        assertEquals(Issue.Interference, compassIssue(.99, -25.0, true, 1.0))
-        assertEquals(Issue.Uncertain, compassIssue(.99, 1.0, false, null))
-        assertEquals(Issue.Uncertain, compassIssue(.99, 1.0, true, 20.0))
-        assertNull(compassIssue(.99, 1.0, true, 5.0))
+        assertEquals(Issue.Tilted, CompassGuard().check(0, .4, 1.0, true, 2.0))
+        assertEquals(Issue.Interference, CompassGuard().check(0, .99, 1.3, true, 1.0))
+        assertEquals(Issue.Uncertain, CompassGuard().check(0, .99, 1.0, false, null))
+        assertEquals(Issue.Uncertain, CompassGuard().check(0, .99, 1.0, true, 20.0))
+        assertNull(CompassGuard().check(0, .99, 1.0, true, 5.0))
+    }
+
+    @Test fun interferenceDoesNotFlashTheNeedleOnAndOff() {
+        val guard = CompassGuard()
+        fun sample(ms: Long, microtesla: Double) = guard.check(ms * 1_000_000L, .99, microtesla / 49.8, true, null)
+        assertNull(sample(0, 49.8))
+        // Reproduces the Samsung samples around the original 15 µT threshold.
+        repeat(30) { i ->
+            assertEquals(Issue.Interference, sample(60L * (i + 1), if (i % 2 == 0) 34.1 else 36.4))
+        }
+        assertEquals(Issue.Interference, sample(1900, 41.0))
+        assertEquals(Issue.Interference, sample(2000, 49.0))
+        assertEquals(Issue.Interference, sample(2100, 34.0))
+        repeat(12) { assertEquals(Issue.Interference, sample(2200L + 100L * it, 49.0)) }
+        assertNull(sample(3400, 49.0))
+        assertNull(sample(3500, 41.0))
+        assertEquals(Issue.Stale, guard.stale())
+        assertEquals(Issue.Stale, sample(3600, 49.0))
+        assertEquals(Issue.Stale, sample(5000, 49.0))
     }
 }

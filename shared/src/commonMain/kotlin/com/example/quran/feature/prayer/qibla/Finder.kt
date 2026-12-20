@@ -45,7 +45,7 @@ internal fun Finder(name: String, point: Coordinates, bearing: QiblaBearing, com
         manual -> "North up"
         issue == Issue.Starting -> "Finding north…"
         issue == Issue.Tilted -> "Hold your phone flat"
-        issue == Issue.Interference -> "Move away from metal"
+        issue == Issue.Interference -> "Check your surroundings"
         issue == Issue.Uncertain -> "Check the compass"
         issue == Issue.Stale -> "Compass paused"
         issue == Issue.Unavailable -> "No compass available"
@@ -57,12 +57,12 @@ internal fun Finder(name: String, point: Coordinates, bearing: QiblaBearing, com
     val detail = when (issue) {
         Issue.Starting -> "Keep your phone flat, screen facing up."
         Issue.Tilted -> "Keep the screen facing up so the compass can read your direction."
-        Issue.Interference -> "A magnet or metal nearby may be affecting your compass."
+        Issue.Interference -> "Move away from metal and magnets. The needle returns when the signal settles."
         Issue.Uncertain -> "Step away from magnets. Slowly move your phone in a figure eight."
         Issue.Stale -> "No recent sensor reading. Switch to the diagram and back to retry."
         Issue.Unavailable -> "Use the diagram with a map instead."
         null -> if (manual) "Match the top of the diagram to true north on a map." else
-            live?.errorDegrees?.let { "Compass accuracy about ±${it.roundToInt().coerceAtLeast(1)}°" } ?: "Keep the phone flat. Compass accuracy is unknown."
+            live?.errorDegrees?.let { "Compass accuracy about ±${it.roundToInt().coerceAtLeast(1)}°" } ?: "Your phone gives no error range. Keep it flat."
     }
     val dial = @Composable { QiblaDial(live?.northDegrees, turn.takeIf { issue == null }, aligned) }
     val guidance = @Composable {
