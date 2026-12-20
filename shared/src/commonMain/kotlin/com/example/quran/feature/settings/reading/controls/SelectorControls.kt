@@ -74,7 +74,7 @@ private fun SelectorSample(choice: SelectorChoice) {
         )))
         Column(Modifier.fillMaxWidth().padding(bottom = Spacing.m)) {
             Box(Modifier.fillMaxWidth().height(SelectorStyle.Horizon.heightDp.dp), contentAlignment = Alignment.BottomCenter) {
-                val inset = if (style.ribbon) Spacing.m else 0.dp
+                val inset = if (style != SelectorStyle.Horizon) Spacing.m else 0.dp
                 Box(Modifier.padding(horizontal = inset)) { SelectorFace(seek, choice.background, preview = true) }
             }
             Spacer(Modifier.height(LENS_GAP))

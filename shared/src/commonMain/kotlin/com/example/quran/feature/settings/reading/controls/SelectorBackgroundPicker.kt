@@ -42,7 +42,7 @@ internal fun SelectorBackgroundPicker(choice: SelectorChoice, select: (SelectorB
                     .selectable(selected, role = Role.RadioButton) { select(picture) }
                     .semantics { contentDescription = picture.title }
                     .then(ring).padding(Spacing.xs).clip(ControlStyle.inline)) {
-                    SelectorArtwork(picture, Modifier.matchParentSize(), swatch = true)
+                    SelectorArtwork(picture, choice.style, Modifier.matchParentSize(), swatch = true)
                     if (selected) {
                         LucideIcon(LucideIcons.Check, colors.onAccent, Modifier.align(Alignment.BottomEnd)
                             .padding(Spacing.xxs).background(colors.accent, CircleShape).padding(Spacing.xxs),

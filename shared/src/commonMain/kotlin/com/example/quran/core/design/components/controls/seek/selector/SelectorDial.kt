@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.controls.seek.bar.SlideSeek
@@ -43,18 +44,31 @@ internal fun SelectorDial(seek: SlideSeek, preview: Boolean, ink: Color, accent:
         val zoom = if (cancel || resting) 0f else ScrubGear.zoom(scrub.liftDp)
         val marks = Ruler.marks(pos, ScrubGear.dpPerStep(zoom, coarse), seek.min, seek.max, center.x / density)
         val number = numbers[pos.roundToInt()]
-        val cy = (if (arc) 110.dp else 45.dp).toPx()
-        val left = center.x - number.size.width / 2f
-        val right = center.x + number.size.width / 2f
+        val cy = when (seek.style) {
+            SelectorStyle.Horizon -> 110.dp
+            SelectorStyle.Bookmark -> 45.dp
+            SelectorStyle.Dusk -> 73.dp
+        }.toPx()
         val gap = 10.dp.toPx()
-        // Fit the longest number once so crossing 99 never changes the size of the type.
-        val reserve = if (arc) 8.dp.toPx() else minOf(75.dp.toPx(), size.width * .24f)
-        val needed = numbers[seek.max].size.width / 2f + gap + maxOf(caption.size.width, total.size.width)
-        val fit = ((center.x - reserve) / needed).coerceIn(.55f, 1f)
-        scale(fit, Offset(center.x, cy)) {
-            drawText(number, if (cancel) accent else ink, Offset(left, cy - number.size.height / 2f))
-            drawText(caption, ink, Offset(left - gap - caption.size.width, cy - caption.size.height / 2f))
-            drawText(total, ink, Offset(right + gap, cy - total.size.height / 2f))
+        val halfNumber = number.size.width / 2f
+        val maxNumber = numbers[seek.max].size.width
+        val leading = seek.style == SelectorStyle.Dusk
+        val inset = 18.dp.toPx()
+        val reserve = if (seek.style == SelectorStyle.Bookmark) minOf(75.dp.toPx(), size.width * .24f) else 8.dp.toPx()
+        val needed = maxNumber / 2f + gap + maxOf(caption.size.width, total.size.width)
+        val fit = if (leading) {
+            ((size.width - 2 * inset) / (maxNumber + 2 * gap + caption.size.width + total.size.width)).coerceAtMost(1f)
+        } else ((center.x - reserve) / needed).coerceIn(.55f, 1f)
+        // The Dusk heading begins under Keep. The pointer remains centred on every design.
+        val cx = when {
+            !leading -> center.x
+            layoutDirection == LayoutDirection.Rtl -> size.width - inset - fit * (total.size.width + gap + halfNumber)
+            else -> inset + fit * (caption.size.width + gap + halfNumber)
+        }
+        scale(fit, Offset(cx, cy)) {
+            drawText(number, if (cancel) accent else ink, Offset(cx - halfNumber, cy - number.size.height / 2f))
+            drawText(caption, ink, Offset(cx - halfNumber - gap - caption.size.width, cy - caption.size.height / 2f))
+            drawText(total, ink, Offset(cx + halfNumber + gap, cy - total.size.height / 2f))
         }
         val baseline = size.height - (if (arc) 66.dp else 56.dp).toPx()
         val rise = if (arc) 29.dp.toPx() else 0f

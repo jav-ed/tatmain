@@ -30,7 +30,7 @@ def preview(serial, args):
     if len(matches) != 1:
         raise RuntimeError(f"Expected a single sample bar, got {matches}")
     ayah = matches[0]
-    # The two ribbon presets share a gesture. Read the selected tab, independent of its background.
+    # The selected design determines the target, independent of the chosen background.
     selected = [
         label(child) for node in walk(tree, visible=True) if "SELECTED" in node.get("state", [])
         for child in node.get("children", []) if label(child) in {"Horizon", "Bookmark", "Dusk"}
@@ -66,7 +66,11 @@ def main():
 
     start = width * .35
     middle = start + (width - 72 * density) * 16 / 82
-    target = (width - 84 * density, y - 180 * density) if style in {"Bookmark", "Dusk"} else (middle, y - 233 * density)
+    target = {
+        "Horizon": (middle, y - 233 * density),
+        "Bookmark": (width - 84 * density, y - 180 * density),
+        "Dusk": (99 * density, y - 202 * density),
+    }[style]
     touch("DOWN", start, y)
     try:
         touch("MOVE", start + 16 * density, y)

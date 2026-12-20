@@ -26,7 +26,7 @@ private val night = Color(0xFF061C25)
 
 /** Use the same offline artwork for the player, the demonstration and the small choices. */
 @Composable
-internal fun SelectorArtwork(background: SelectorBackground, modifier: Modifier, swatch: Boolean = false) {
+internal fun SelectorArtwork(background: SelectorBackground, style: SelectorStyle, modifier: Modifier, swatch: Boolean = false) {
     val picture = when (background) {
         SelectorBackground.Glass -> {
             val tint = if (swatch) Color(0xFF53726F) else sea.copy(alpha = .86f)
@@ -34,7 +34,7 @@ internal fun SelectorArtwork(background: SelectorBackground, modifier: Modifier,
             return
         }
         SelectorBackground.Olive -> {
-            Box(modifier.olivePaper(swatch))
+            Box(modifier.graphicsLayer { scaleX = if (style == SelectorStyle.Dusk) -1f else 1f }.olivePaper(swatch))
             return
         }
         SelectorBackground.Mosque -> Res.drawable.overview_dusk
@@ -42,9 +42,10 @@ internal fun SelectorArtwork(background: SelectorBackground, modifier: Modifier,
         SelectorBackground.Coast -> Res.drawable.selector_coast
     }
 
-    // Keep the minarets opposite the ribbon, in either layout direction.
+    // Leave the leading side quiet for Keep, or the trailing side for the ribbon.
     val mosque = background == SelectorBackground.Mosque
-    val mirror = mosque && LocalLayoutDirection.current == LayoutDirection.Ltr
+    val leading = style == SelectorStyle.Dusk
+    val mirror = (mosque || leading) && (leading == (LocalLayoutDirection.current == LayoutDirection.Rtl))
     Box(modifier.background(night).graphicsLayer { scaleX = if (mirror) -1f else 1f }) {
         Image(
             painterResource(picture), contentDescription = null,
@@ -55,10 +56,10 @@ internal fun SelectorArtwork(background: SelectorBackground, modifier: Modifier,
                     scaleY = 1.18f
                 }
             },
-            alignment = BiasAbsoluteAlignment(if (mosque) 1f else 0f, .65f), contentScale = ContentScale.Crop,
+            alignment = BiasAbsoluteAlignment(if (mosque || leading) 1f else 0f, .65f), contentScale = ContentScale.Crop,
         )
         if (swatch) return@Box
-        val shade = if (mosque) {
+        val shade = if (mosque || leading) {
             Brush.horizontalGradient(0f to night, .58f to night.copy(alpha = .46f), 1f to Color.Transparent)
         } else {
             Brush.horizontalGradient(listOf(.24f, .62f, .24f).map { night.copy(alpha = it) })

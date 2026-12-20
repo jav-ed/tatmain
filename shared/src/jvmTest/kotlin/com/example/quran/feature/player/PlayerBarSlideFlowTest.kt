@@ -2,6 +2,7 @@ package com.example.quran.feature.player
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasTestTag
@@ -56,6 +57,12 @@ class PlayerBarSlideFlowTest : FlowTest() {
     fun duskPreservesPlayingAudio() = cancelDrag(SelectorStyle.Dusk, paused = false)
 
     private fun cancelDrag(style: SelectorStyle, paused: Boolean) {
+        fun TouchInjectionScope.target() = when (style) {
+            SelectorStyle.Horizon -> Offset(centerX, centerY - 460f)
+            SelectorStyle.Bookmark -> Offset(width.toFloat(), centerY - 348f)
+            SelectorStyle.Dusk -> Offset(110f, centerY - 404f)
+        }
+
         player.playFrom(perAyahVoice, surah = 2, surahName = "Al-Baqara", ayah = 34, ayahCount = 286)
         if (paused) player.pause()
         engine.position = 4721L
@@ -71,10 +78,16 @@ class PlayerBarSlideFlowTest : FlowTest() {
             assertTrue(lensShown())
             val armed = onNode(hasTestTag(CANCEL_TAG), useUnmergedTree = true)
             armed.assertDoesNotExist()
-            bar.performTouchInput {
-                moveTo(if (style == SelectorStyle.Horizon) Offset(centerX, centerY - 460f)
-                    else Offset(width.toFloat(), centerY - 348f))
+            // The same photo can appear in both layouts. The opposite corner must remain a normal selection.
+            if (style != SelectorStyle.Horizon) {
+                bar.performTouchInput {
+                    moveTo(if (style == SelectorStyle.Dusk) Offset(width.toFloat(), centerY - 348f)
+                        else Offset(110f, centerY - 404f))
+                }
+                waitForIdle()
+                armed.assertDoesNotExist()
             }
+            bar.performTouchInput { moveTo(target()) }
             waitForIdle()
             armed.assertExists()
             bar.performTouchInput { up() }
@@ -89,8 +102,7 @@ class PlayerBarSlideFlowTest : FlowTest() {
             bar.performTouchInput {
                 down(center)
                 moveBy(Offset(100f, 0f))
-                moveTo(if (style == SelectorStyle.Horizon) Offset(centerX, centerY - 460f)
-                    else Offset(width.toFloat(), centerY - 348f))
+                moveTo(target())
                 moveTo(center)
                 up()
             }

@@ -44,7 +44,8 @@ internal val sea = Color(0xFF0B2023)
 /** The preview uses the same face and finger geometry as the bar. Only the player floats over a page. */
 @Composable
 internal fun SelectorFace(seek: SlideSeek, background: SelectorBackground, preview: Boolean = false) {
-    val horizon = !seek.style.ribbon
+    val horizon = seek.style == SelectorStyle.Horizon
+    val bookmark = seek.style == SelectorStyle.Bookmark
     val glass = horizon && background == SelectorBackground.Glass
     val ink = if (background == SelectorBackground.Olive) pine else cream
     val accent = if (background == SelectorBackground.Olive) bronze else gold
@@ -52,10 +53,11 @@ internal fun SelectorFace(seek: SlideSeek, background: SelectorBackground, previ
     val cancel = seek.cancelling && (!preview || seek.scrub.holding)
     val zoom = ScrubGear.canZoom(seek.coarseDpPerStep)
     val hint = when {
-        cancel && !horizon -> CANCEL_HINT
+        cancel && bookmark -> CANCEL_HINT
         cancel -> "Slide back to keep choosing"
-        !horizon && zoom && !fine -> "Slide up to fine-tune · Slide to × to cancel"
-        !horizon -> "Slide to the × to cancel"
+        bookmark && zoom && !fine -> "Slide up to fine-tune · Slide to × to cancel"
+        bookmark -> "Slide to the × to cancel"
+        seek.style == SelectorStyle.Dusk && (fine || !zoom) -> "Slide to Keep ${seek.value} to cancel"
         !zoom -> "Slide sideways to choose an ayah"
         fine -> "One ayah at a time"
         else -> seek.words.hint
@@ -66,11 +68,15 @@ internal fun SelectorFace(seek: SlideSeek, background: SelectorBackground, previ
                 .testTag(SCRUB_LENS_TAG).clearAndSetSemantics {}
                 .then(if (glass) Modifier.horizonShade(preview) else Modifier.clip(ControlStyle.featureCard)),
         ) {
-            if (!glass) SelectorArtwork(background, Modifier.matchParentSize())
-            if (horizon) HorizonCue(cancel, fine, ink, accent) else Ribbon(cancel)
+            if (!glass) SelectorArtwork(background, seek.style, Modifier.matchParentSize())
+            when (seek.style) {
+                SelectorStyle.Horizon -> HorizonCue(cancel, fine, ink, accent)
+                SelectorStyle.Bookmark -> Ribbon(cancel)
+                SelectorStyle.Dusk -> KeepPlace(seek.value, cancel, accent)
+            }
             SelectorDial(seek, preview, ink, accent, Modifier.matchParentSize())
             val type = QuranTheme.typography
-            FitText(hint, if (cancel && !horizon) type.body else type.caption,
+            FitText(hint, if (cancel && bookmark) type.body else type.caption,
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m),
                 color = ink, textAlign = TextAlign.Center, smallest = 11.dp)
         }
@@ -111,5 +117,20 @@ private fun BoxScope.HorizonCue(cancel: Boolean, fine: Boolean, ink: Color, acce
             }
             QuranText(label, QuranTheme.typography.body.copy(fontSize = if (cancel) 16.sp else 14.sp), color = if (cancel) ink else accent)
         }
+    }
+}
+
+
+// Keep follows the live recitation. Cancelling never seeks back to a position that has already passed.
+@Composable
+private fun BoxScope.KeepPlace(current: Int, cancel: Boolean, accent: Color) {
+    Row(
+        Modifier.align(Alignment.TopStart).padding(start = Spacing.l, end = Spacing.l)
+            .height(Spacing.touchTarget).then(if (cancel) Modifier.testTag(CANCEL_TAG) else Modifier),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        LucideIcon(LucideIcons.Undo2, accent, size = IconSize.inline)
+        QuranText(if (cancel) CANCEL_HINT else "Keep $current", QuranTheme.typography.body, color = accent)
     }
 }
