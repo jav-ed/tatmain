@@ -53,7 +53,7 @@ fun PrivacyScreen(onBack: () -> Unit) {
                 "You choose a city from a list that is inside the app, or you type the coordinates of your place, or you tap Use my place. The app works the times out on your phone from the position of the sun, with no internet, and does not ask a server for them.",
                 "Use my place asks your phone where it is when you tap it, after your phone has asked you. The app asks for the approximate place, not the exact one, and not in the background.",
                 "The reading stays on your phone: the app keeps the place, to about a kilometre, as the place you chose, and does not send it. If you say no, your place is not read, and you can choose a city or type the coordinates instead.",
-                "On the Qibla page, Use my place checks your approximate location once. It stays on this page and does not change your prayer times. The compass uses your phone’s sensors only while the page is open.",
+                "On the Qibla page, Check current location asks for your approximate location once. It stays on this page and does not change your prayer times. The compass uses your phone’s sensors only while the page is open.",
                 "Your saved places and the minutes for each stay in the app's private storage. You can switch, rename or delete them on the Place page. The way of calculating stays with your other reading choices.",
             ),
         )

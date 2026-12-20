@@ -21,6 +21,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.marks.MarkKind
 import com.example.quran.core.design.marks.drawMark
 import com.example.quran.core.design.marks.markOf
@@ -31,7 +32,7 @@ import kotlin.math.*
 internal fun KaabaSeal() {
     val ink = QuranTheme.colors
     val mark = remember { markOf(MarkKind.Kaaba) }
-    Canvas(Modifier.size(108.dp)) {
+    Canvas(Modifier.size(if (isLargeText()) 72.dp else 108.dp)) {
         drawCircle(ink.ornament.copy(alpha = .55f), style = Stroke(1.dp.toPx()))
         drawCircle(ink.heroDeep, size.minDimension * .46f)
         inset(size.minDimension * .19f) {

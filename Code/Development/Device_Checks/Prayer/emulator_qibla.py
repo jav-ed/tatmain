@@ -68,7 +68,7 @@ def check(serial, bearing, heading, expected):
                 return
         elif match:
             delta = int(match[2]) * (-1 if match[1] == "left" else 1)
-            if abs(delta - turn) <= 3 and "no error range" in text:
+            if abs(delta - turn) <= 3 and "Approximate direction" in text:
                 print(f"{heading:.1f}°: expected {turn:+.2f}°, saw {match[0]}", flush=True)
                 return
         time.sleep(.5)
@@ -87,17 +87,17 @@ def main():
         parser.error("Use a disposable emulator started with --read-only.")
     bearing, distance, field = reference(args.city, args.country)
     page = screen(serial)
-    if f"Saved · {args.city}," not in page or "View north-up diagram" not in page:
+    if f"Saved · {args.city}," not in page or "North up" not in page.splitlines() or "Live compass" in page.splitlines():
         raise ValueError(f"Open the live Qibla page with {args.city} selected.")
-    reference_line = f"{round(bearing) % 360}° from true north  ·  {round(distance)} km"
+    reference_line = f"{round(bearing) % 360}°\nFrom true north\n{round(distance):,} km"
     if reference_line not in page:
         raise AssertionError(f"Expected {reference_line}. Got:\n{page}")
     print(f"{args.city}: verified {reference_line}", flush=True)
     cases = [(bearing, 0, 1, "Close to the Qibla"), (bearing - 45, 0, 1, None), (bearing + 45, 0, 1, None)]
     if args.sweep:
         cases += [
-            (bearing + 45, 0, .71, "Check your surroundings"),
-            (bearing + 45, 0, .81, "Check your surroundings"),
+            (bearing + 45, 0, .71, "Move away from metal"),
+            (bearing + 45, 0, .81, "Move away from metal"),
             (bearing + 45, 0, 1, None),
             (bearing + 45, 55, 1, "Hold your phone flat"),
             (bearing + 45, 0, 1, None),

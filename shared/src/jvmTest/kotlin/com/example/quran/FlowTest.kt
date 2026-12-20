@@ -30,6 +30,7 @@ import com.example.quran.core.model.PageNames
 import com.example.quran.core.personal.PersonalData
 import com.example.quran.core.prayer.call.CallScheduler
 import com.example.quran.core.prayer.place.PlaceLocator
+import com.example.quran.core.prayer.qibla.QiblaCompass
 import com.example.quran.feature.personal.backup.BackupFiles
 import com.example.quran.feature.reader.share.ImageSharer
 import com.example.quran.core.personal.createJvmPersonalData
@@ -106,6 +107,7 @@ open class FlowTest {
         uriHandler: UriHandler? = null,
         zonedClock: ZonedClock = deviceZonedClock(),
         placeLocator: PlaceLocator? = null,
+        qiblaCompass: QiblaCompass? = null,
         callScheduler: CallScheduler? = null,
         duasFile: String? = null,
         // The second player of a dua heard beside the recitation: a test that listens to a dua hands in one made of two fake engines; the others have none and the page offers no Listen.
@@ -131,6 +133,7 @@ open class FlowTest {
             quranTextStore = if (downloads == null) ReadingText.shared else null,
             zonedClock = zonedClock,
             placeLocator = placeLocator,
+            qiblaCompass = qiblaCompass,
             callScheduler = callScheduler,
             duasFile = duasFile,
             secondPlayer = secondPlayer,

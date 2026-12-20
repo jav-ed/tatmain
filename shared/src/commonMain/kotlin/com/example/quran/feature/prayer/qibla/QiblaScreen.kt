@@ -1,115 +1,130 @@
 package com.example.quran.feature.prayer.qibla
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
-import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.prayer.place.DevicePlace
 import com.example.quran.core.prayer.place.LocateProblem
 import com.example.quran.core.prayer.place.LocateResult
-import com.example.quran.core.prayer.place.LocationSwitches
 import com.example.quran.core.prayer.qibla.QiblaCompass
 import com.example.quran.core.prayer.qibla.bearingFrom
 import com.example.quran.core.prayer.qibla.qiblaBearing
 import com.example.quran.feature.prayer.PrayerControl
-import com.example.quran.feature.prayer.place.PlaceWords
+import com.example.quran.feature.prayer.qibla.QiblaSession.Source
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** A one-time reading is local to this page. The saved prayer place changes only in the place picker. */
 @Composable
 fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () -> Unit, onBack: () -> Unit) {
+    val session = viewModel { QiblaSession() }
     val saved = control.settings.place
+    val id = control.settings.savedPlaceId
     val locator = control.locator
     val switches = locator?.switches?.collectAsState(null)?.value
     val scope = rememberCoroutineScope()
-    var reading by remember(saved) { mutableStateOf<LocateResult?>(null) }
-    var checking by remember(saved) { mutableStateOf(false) }
-    var expired by remember(saved) { mutableStateOf(false) }
-    val fix = reading as? LocateResult.Found
-    LaunchedEffect(fix) {
-        if (fix != null) {
-            delay(300_000)
-            expired = true
+    var manual by rememberSaveable { mutableStateOf(compass == null) }
+    var checking by remember { mutableStateOf(false) }
+    var blocked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(switches?.permissionGranted) {
+        if (switches?.permissionGranted == true) blocked = false
+    }
+    // Only the intent to use another place is saveable. After process loss request a new fix.
+    var temporary by rememberSaveable { mutableStateOf(false) }
+    var previousId by rememberSaveable { mutableStateOf(id) }
+    fun useSaved() {
+        session.useSaved()
+        temporary = false
+        previousId = id
+    }
+    val changed = previousId != id
+    LaunchedEffect(id) { if (changed) useSaved() }
+    val source = when {
+        changed -> Source.Saved
+        temporary && session.source == Source.Saved -> Source.Interrupted
+        else -> session.source
+    }
+    val reading = source as? Source.Reading
+    val seconds = reading?.remaining(control.clock.nowUtcSeconds())
+    LaunchedEffect(reading, switches) {
+        if (reading != null) {
+            delay(reading.remaining(control.clock.nowUtcSeconds()) * 1000)
+            session.expire(reading)
         }
     }
-    val point = if (reading == null) saved?.coordinates else fix?.coordinates
-    val bearing = remember(saved, fix) {
-        if (fix == null) saved?.qiblaBearing() else bearingFrom(fix.coordinates, fix.radiusMetres ?: 1000.0)
-    }
-    val type = QuranTheme.typography
-    PageScaffold("Qibla", onBack) {
-        val problem = (reading as? LocateResult.Failed)?.problem
-        val message = when {
-            checking -> "Checking your approximate location…"
-            expired -> "This reading is over five minutes old. Check again or use a saved place."
-            problem == LocateProblem.LocationOff && switches?.locationEnabled == true ->
-                "Location is back on. Check your place again."
-            problem != null -> PlaceWords.locateProblem(problem)
-            point == null && locator == null -> "Choose a prayer place to see the direction of the Kaaba."
-            point == null -> "Choose a prayer place or check your location once to find the direction of the Kaaba."
-            bearing == null -> "We can’t give a reliable direction from this location. Enter more precise coordinates or follow local prayer markings."
+    val savedLabel = control.savedPlaces.items.firstOrNull { it.id == id }?.label ?: saved?.title
+    val point = if (source == Source.Saved) saved?.coordinates else reading?.fix?.coordinates
+    val bearing = remember(source, saved) {
+        when (source) {
+            Source.Saved -> saved?.qiblaBearing()
+            is Source.Reading -> bearingFrom(source.fix.coordinates, source.fix.radiusMetres ?: 1000.0)
             else -> null
         }
-        if (message != null) {
-            Column(Modifier.fillMaxWidth().padding(vertical = Spacing.xl), horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-                KaabaSeal()
-                QuranText(message, type.entry, textAlign = TextAlign.Center)
+    }
+    val action = locationAction(source, switches, locator, checking, seconds == 0L, point != null && bearing == null)
+    val ready = bearing != null && seconds != 0L && !checking
+    // A user action returns the instrument to view. Heading updates never reset scroll position.
+    val scroll = remember(source, manual, checking, saved, ready) { ScrollState(0) }
+    val type = QuranTheme.typography
+    val colors = QuranTheme.colors
+    val density = LocalDensity.current
+    var viewport by remember { mutableStateOf(520.dp) }
+    PageScaffold("Qibla", onBack, panelScroll = scroll,
+        panelModifier = Modifier.onSizeChanged { viewport = with(density) { it.height.toDp() } }, actions = {
+        if (ready && compass != null) {
+            TextButton(if (manual) "Live compass" else "North up", { manual = !manual },
+                modifier = Modifier.heightIn(min = Spacing.touchTarget))
+        }
+    }) {
+        if (ready) {
+            val name = when {
+                reading != null -> "Current location"
+                savedLabel == DevicePlace.NAME -> "Saved prayer place"
+                else -> "Saved · ${checkNotNull(savedLabel)}"
+            }
+            key(point, compass) {
+                Finder(name, checkNotNull(point), checkNotNull(bearing), compass, reading?.fix?.radiusMetres, manual, viewport)
             }
         } else {
-            val name = if (fix != null) "Approximate location" else {
-                val label = control.savedPlaces.items.firstOrNull { it.id == control.settings.savedPlaceId }?.label
-                "Saved · ${label ?: checkNotNull(saved).title}"
+            Column(Modifier.fillMaxWidth().padding(vertical = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                KaabaSeal()
+                QuranText(action.title, type.title, textAlign = TextAlign.Center)
+                QuranText(action.detail, type.body, color = colors.textSecondary, textAlign = TextAlign.Center)
             }
-            key(point, compass) { Finder(name, checkNotNull(point), checkNotNull(bearing), compass, fix?.radiusMetres) }
         }
-        HairlineDivider()
-        Column {
-            if (switches != null) {
-                QuranText(switches.description(), type.label, color = QuranTheme.colors.textSecondary)
-            }
-            if (switches?.locationEnabled == false) {
-                QuranText("Turn on Location in Settings for a fresh reading, or choose a place below.",
-                    type.caption, color = QuranTheme.colors.textSecondary, modifier = Modifier.padding(vertical = Spacing.s))
-            } else if (locator != null && !checking) {
-                MenuRow(
-                    if (reading == null) "Use my place" else "Check location again",
-                    "One approximate check for Qibla only", {
-                        checking = true
-                        reading = null
-                        expired = false
-                        scope.launch {
-                            try { reading = locator.locate() } finally { checking = false }
+        if (!checking) {
+            HairlineDivider()
+            val returnLabel = if (!ready && savedLabel == saved?.title) saved?.name else savedLabel
+            LocationControls(returnLabel, source, switches, locator, blocked, onOpenPlace, ::useSaved) {
+                if (locator != null && !checking) {
+                    checking = true
+                    temporary = true
+                    session.startCheck()
+                    scope.launch {
+                        try {
+                            val result = locator.locate()
+                            blocked = (result as? LocateResult.Failed)?.problem == LocateProblem.PermissionBlocked
+                            session.finishCheck(result, control.clock.nowUtcSeconds())
+                        } finally {
+                            checking = false
                         }
-                    }, icon = LucideIcons.Target,
-                )
-            }
-            if (!checking) {
-                if (reading != null && saved != null) {
-                    TextButton("Use ${saved.name}", { reading = null; expired = false }, atStart = true)
+                    }
                 }
-                MenuRow(if (saved == null) "Choose a prayer place" else "Change prayer place",
-                    "City or coordinates · also sets prayer times", onOpenPlace, icon = LucideIcons.MapPin)
             }
         }
     }
-}
-
-internal fun LocationSwitches.description(): String {
-    val location = if (locationEnabled) "Location on" else "Location off"
-    val provider = when (gps) {
-        LocationSwitches.Gps.Enabled -> "GPS enabled"
-        LocationSwitches.Gps.Disabled -> "GPS off"
-        LocationSwitches.Gps.Unavailable -> "No GPS provider"
-    }
-    return "$location  ·  $provider"
 }

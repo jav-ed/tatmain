@@ -10,6 +10,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.isSpecified
 import androidx.navigation3.runtime.NavKey
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
@@ -107,6 +109,11 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
     val opening = (current as? Reader)?.takeIf { it.ayah == 1 }?.surah
     SurahNumberHost(opening) { fromNumber ->
         NavDisplay(
+            // Screen-local ViewModels survive configuration changes and are cleared on pop.
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+            ),
             // The test follows playback, even when it starts in the background. Stop reveals the same page.
             backStack = if (testingAdhan) backStack + AdhanTestPage else backStack,
             onBack = {

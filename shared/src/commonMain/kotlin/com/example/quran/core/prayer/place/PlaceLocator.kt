@@ -31,7 +31,7 @@ sealed interface LocateResult {
 }
 
 /** These switches describe device settings, independent of permission and signal quality. */
-data class LocationSwitches(val locationEnabled: Boolean, val gps: Gps) {
+data class LocationSwitches(val locationEnabled: Boolean, val gps: Gps, val permissionGranted: Boolean? = null) {
     enum class Gps { Enabled, Disabled, Unavailable }
 }
 
@@ -43,6 +43,9 @@ data class LocationSwitches(val locationEnabled: Boolean, val gps: Gps) {
 interface PlaceLocator {
     /** Exposed only by platforms that report the provider switches. Observing these never requests a fix. */
     val switches: Flow<LocationSwitches>? get() = null
+
+    val openPermissionSettings: (() -> Unit)? get() = null
+    val openLocationSettings: (() -> Unit)? get() = null
 
     suspend fun locate(): LocateResult
 }

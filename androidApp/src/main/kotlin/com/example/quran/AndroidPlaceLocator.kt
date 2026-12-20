@@ -8,6 +8,8 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
+import android.net.Uri
+import android.provider.Settings
 import android.os.Build
 import android.os.CancellationSignal
 import android.os.SystemClock
@@ -68,7 +70,16 @@ class AndroidPlaceLocator(private val activity: ComponentActivity) : PlaceLocato
             enabled && manager.isProviderEnabled(LocationManager.GPS_PROVIDER) -> Gps.Enabled
             else -> Gps.Disabled
         }
-        return LocationSwitches(enabled, gps)
+        return LocationSwitches(enabled, gps, hasPermission())
+    }
+
+    override val openPermissionSettings: () -> Unit = {
+        val uri = Uri.fromParts("package", activity.packageName, null)
+        activity.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri))
+    }
+
+    override val openLocationSettings: () -> Unit = {
+        activity.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
     }
 
     override suspend fun locate(): LocateResult {
