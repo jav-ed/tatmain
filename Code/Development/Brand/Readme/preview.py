@@ -17,6 +17,9 @@ from cmarkgfm.cmark import Options
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 OUTPUT = ROOT / "Scratch/Design/Doc_References/README/Tatmain.html"
+# The README pictures are hosted on g12; Quran_Resources keeps the same bytes it uploaded (`just readme-publish` there).
+PUBLIC = "https://assets.tatmain.javedab.com/readme/"
+HOSTED = ROOT.parent / "02_Quran_Resources/Images/Readme/Hosted/readme"
 
 
 def local_file(name: str) -> Path:
@@ -27,10 +30,14 @@ def local_file(name: str) -> Path:
 
 
 def image_url(name: str) -> str:
-    path = local_file(name)
+    if not name.startswith(PUBLIC):
+        raise ValueError(f"Expected README artwork at {PUBLIC}, got {name}")
+    path = HOSTED / name.removeprefix(PUBLIC)
+    if not path.is_file():
+        raise ValueError(f"{name} is not in {HOSTED}: run `just readme-publish` in Quran_Resources")
     mime, _ = guess_type(path)
-    if not mime or not mime.startswith("image/") or not path.is_relative_to(ROOT / ".github/assets"):
-        raise ValueError(f"Expected README artwork under .github/assets, got {name}")
+    if not mime or not mime.startswith("image/"):
+        raise ValueError(f"README artwork must be an image, got {name}")
     return f"data:{mime};base64,{b64encode(path.read_bytes()).decode('ascii')}"
 
 
@@ -50,7 +57,7 @@ def render_readme() -> str:
 
     for link in page.select("a[href]"):
         target = str(link["href"])
-        if target.startswith(".github/assets/"):
+        if target.startswith(PUBLIC):
             link["data-zoom"] = ""
             link["href"] = image_url(target)
         elif not target.startswith("https://"):

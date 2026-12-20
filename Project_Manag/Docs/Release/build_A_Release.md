@@ -54,7 +54,7 @@ The [APK workflow](../../../.github/workflows/build_apk.yml) checks the files ch
 | Files changed on `main` | Result |
 | --- | --- |
 | [App settings](../Setup/App_Skills/app_skills.toml), anything in `Project_Manag/Docs/Release/Notes/`, or packaged assets and resources, including Markdown | Always build |
-| Other Markdown, README artwork under `.github/assets/`, issue templates, `LICENSE`, `LICENSES/`, `NOTICE`, or other files in `Project_Manag/Docs/` and `Project_Manag/Live_Working/` | Skip if the entire push is in this group |
+| Other Markdown, issue templates, `LICENSE`, `LICENSES/`, `NOTICE`, or other files in `Project_Manag/Docs/` and `Project_Manag/Live_Working/` | Skip if the entire push is in this group |
 | App code, shaders, Gradle files, release scripts, workflow changes or any other path | Build |
 
 Keep the exceptions **after** the exclusions in `push.paths`. Gradle and the APK identity check read the settings file. The release script looks for the version’s notes when creating a numbered draft. If a new build input lives in an excluded folder, include it explicitly.

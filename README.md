@@ -1,10 +1,10 @@
 <h1 align="center">
   <a href="https://tatmain.javedab.com/en/">
     <picture>
-      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/assets/opening/arch-night-still.webp">
-      <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/opening/arch-day-still.webp">
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/opening/arch-night.svg">
-      <img src=".github/assets/opening/arch-day.svg" alt="Tatmain" width="100%">
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://assets.tatmain.javedab.com/readme/arch-night-still-4d701de0dea8.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/arch-day-still-494908ab4e04.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.tatmain.javedab.com/readme/arch-night-ce536ff496df.svg">
+      <img src="https://assets.tatmain.javedab.com/readme/arch-day-b3143a6d141f.svg" alt="Tatmain" width="100%">
     </picture>
   </a>
 </h1>
@@ -21,8 +21,8 @@
 <p align="center"><b>Free. No account. No ads. No&nbsp;tracking.</b></p>
 
 <p align="center">
-  <a href="https://github.com/jav-ed/tatmain/releases/latest"><img alt="Get the Android APK" width="396" src=".github/assets/opening/android.svg"></a>
-  <a href="https://tatmain.javedab.com/en/"><img alt="Visit the Tatmain website" width="396" src=".github/assets/opening/website.svg"></a>
+  <a href="https://github.com/jav-ed/tatmain/releases/latest"><img alt="Get the Android APK" width="396" src="https://assets.tatmain.javedab.com/readme/android-b1cc094110a0.svg"></a>
+  <a href="https://tatmain.javedab.com/en/"><img alt="Visit the Tatmain website" width="396" src="https://assets.tatmain.javedab.com/readme/website-531950bee5c1.svg"></a>
 </p>
 
 **Android only.** Tatmain isn’t available on Google Play or the Apple App Store.
@@ -38,15 +38,15 @@ Having trouble? Please [write to us](https://tatmain.javedab.com/en/contact/). W
 
 </details>
 
-<p align="center"><img width="260" src=".github/assets/opening/divider.svg" alt=""></p>
+<p align="center"><img width="260" src="https://assets.tatmain.javedab.com/readme/divider-44f248a7a144.svg" alt=""></p>
 
 ## A moment to remember Allah
 
 Read a few ayat after Fajr. When you return in the evening, Tatmain remembers your place.
 
 <p align="center">
-  <a href=".github/assets/reader.png"><img width="396" src=".github/assets/read.png" alt="Tatmain’s light reader with Arabic and an English translation"></a>
-  <a href=".github/assets/player.png"><img width="396" src=".github/assets/listen.png" alt="Tatmain’s player with Ahmad Al Nufais’s portrait and playback controls"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/reader-9393d1cde6b2.webp"><img width="396" src="https://assets.tatmain.javedab.com/readme/reader-preview-784007d8880b.webp" alt="Tatmain’s light reader with Arabic and an English translation"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/player-49a44caa4e37.webp"><img width="396" src="https://assets.tatmain.javedab.com/readme/player-preview-3cd12e90339a.webp" alt="Tatmain’s player with Ahmad Al Nufais’s portrait and playback controls"></a>
 </p>
 
 Set the text size you prefer. Show the translation below the Arabic or place the two side by side.
@@ -62,7 +62,7 @@ Set the text size you prefer. Show the translation below the Arabic or place the
 Have a few minutes to read? Tap **Continue reading** to return to the ayah where you stopped. You can keep the next prayer and the Hijri date beside it, or add a player to listen to the recitation.
 
 <p align="center">
-  <a href=".github/assets/widgets.webp"><img width="420" src=".github/assets/widgets.webp" alt="Tatmain widgets showing both dates, the next prayer and the saved reading position"></a><br>
+  <a href="https://assets.tatmain.javedab.com/readme/widgets-2b9c6c001428.webp"><img width="420" src="https://assets.tatmain.javedab.com/readme/widgets-2b9c6c001428.webp" alt="Tatmain widgets showing both dates, the next prayer and the saved reading position"></a><br>
   <sub>Example prayer time for Dresden</sub>
 </p>
 
@@ -80,8 +80,8 @@ In Tatmain, open **Settings → Appearance → Widgets**. Choose a widget and a 
 See when your next prayer begins. Choose a background you love. Some paintings follow the light of your day, while others keep their own. You can turn motion on or off.
 
 <p align="center">
-  <a href=".github/assets/home.webp"><img width="340" src=".github/assets/home-small.webp" alt="Home shows the Hijri date and the time until Dhuhr over Sunlit courtyard"></a>
-  <a href=".github/assets/adhan.webp"><img width="340" src=".github/assets/adhan-small.webp" alt="The adhan player highlights the words of the call over Al-Aqsa at sunset"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/home-a3491579fe34.webp"><img width="340" src="https://assets.tatmain.javedab.com/readme/home-preview-62ac2e9601f7.webp" alt="Home shows the Hijri date and the time until Dhuhr over Sunlit courtyard"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/adhan-206c49f9584d.webp"><img width="340" src="https://assets.tatmain.javedab.com/readme/adhan-preview-11a20deeb1dd.webp" alt="The adhan player highlights the words of the call over Al-Aqsa at sunset"></a>
 </p>
 
 Find the Qibla and choose which prayers you would like to hear the adhan for.
@@ -93,10 +93,10 @@ Find the Qibla and choose which prayers you would like to hear the adhan for.
 <br>
 
 <p align="center">
-  <a href=".github/assets/gallery/stillwater.webp">
+  <a href="https://assets.tatmain.javedab.com/readme/stillwater-1a4cf8868761.webp">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/gallery/stillwater.webp">
-      <img width="100%" src=".github/assets/gallery/stillwater.svg" alt="Stillwater, a mountain lake reflecting the changing light from sunrise to moonlight">
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/stillwater-1a4cf8868761.webp">
+      <img width="100%" src="https://assets.tatmain.javedab.com/readme/stillwater-f5c0c065da4d.svg" alt="Stillwater, a mountain lake reflecting the changing light from sunrise to moonlight">
     </picture>
   </a>
   <br>
@@ -104,28 +104,28 @@ Find the Qibla and choose which prayers you would like to hear the adhan for.
 </p>
 
 <p align="center">
-  <a href=".github/assets/gallery/dunes.webp"><img width="410" src=".github/assets/gallery/dunes.webp" alt="Dunes glowing orange in the last light of day"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/dunes-a29cda569d5d.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/dunes-a29cda569d5d.webp" alt="Dunes glowing orange in the last light of day"></a>
   &ensp;
-  <a href=".github/assets/gallery/coast.webp"><img width="410" src=".github/assets/gallery/coast.webp" alt="By the sea, a sailboat passing a coastal village at sunset"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/coast-1e6d9874b065.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/coast-1e6d9874b065.webp" alt="By the sea, a sailboat passing a coastal village at sunset"></a>
 </p>
 
 <p align="center">
-  <a href=".github/assets/gallery/olive.webp"><img width="410" src=".github/assets/gallery/olive.webp" alt="An olive tree above a valley of sunlit fields"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/olive-42564f895d63.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/olive-42564f895d63.webp" alt="An olive tree above a valley of sunlit fields"></a>
   &ensp;
-  <a href=".github/assets/gallery/grotto.webp"><img width="410" src=".github/assets/gallery/grotto.webp" alt="Sunbeams reaching the turquoise water of a grotto"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/grotto-264179b4368c.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/grotto-264179b4368c.webp" alt="Sunbeams reaching the turquoise water of a grotto"></a>
 </p>
 
 <p align="center">
-  <a href=".github/assets/gallery/makkah.webp"><img width="276" src=".github/assets/gallery/makkah.webp" alt="The Kaaba in Makkah under a crescent moon"></a>
-  <a href=".github/assets/gallery/madinah.webp"><img width="276" src=".github/assets/gallery/madinah.webp" alt="The Prophet’s Mosque in Madinah beneath a pink sky"></a>
-  <a href=".github/assets/gallery/al-aqsa.webp"><img width="276" src=".github/assets/gallery/al-aqsa.webp" alt="Al-Aqsa at sunset with the golden Dome of the Rock"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/makkah-1b8d394b71a5.webp"><img width="276" src="https://assets.tatmain.javedab.com/readme/makkah-1b8d394b71a5.webp" alt="The Kaaba in Makkah under a crescent moon"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/madinah-e21cf8dc615e.webp"><img width="276" src="https://assets.tatmain.javedab.com/readme/madinah-e21cf8dc615e.webp" alt="The Prophet’s Mosque in Madinah beneath a pink sky"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/al-aqsa-94ed4b4d58f9.webp"><img width="276" src="https://assets.tatmain.javedab.com/readme/al-aqsa-94ed4b4d58f9.webp" alt="Al-Aqsa at sunset with the golden Dome of the Rock"></a>
   <br>
   <em>Makkah · Madinah · Al-Aqsa</em>
 </p>
 
 </details>
 
-<p align="center"><img width="260" src=".github/assets/opening/divider.svg" alt=""></p>
+<p align="center"><img width="260" src="https://assets.tatmain.javedab.com/readme/divider-44f248a7a144.svg" alt=""></p>
 
 ## Private by design
 
@@ -167,7 +167,7 @@ May Allah grant them a righteous spouse and put barakah in their marriage.
 
 </details>
 
-## <a href="https://tatmain.javedab.com/en/contact/"><img src=".github/assets/contact.svg" alt="Contact Tatmain" width="90" align="right"></a>Write to us
+## <a href="https://tatmain.javedab.com/en/contact/"><img src="https://assets.tatmain.javedab.com/readme/contact-2d4c59bb8e81.svg" alt="Contact Tatmain" width="90" align="right"></a>Write to us
 
 Have a question or an idea for Tatmain? [Send us an email](https://tatmain.javedab.com/en/contact/) or [open a public issue on GitHub](https://github.com/jav-ed/tatmain/issues). Anyone can read GitHub issues, so please keep personal details in email.
 
@@ -183,4 +183,4 @@ Building from source requires the separate `Quran_Resources` files and catalogue
 
 The code is available under the [Islamic Software License, Copyleft (ISL-C), version 1.2](LICENSE). It is source-available and does not meet the OSI definition of open source. See [NOTICE](NOTICE) for third-party acknowledgements and terms.
 
-<p align="center"><img width="260" src=".github/assets/opening/divider.svg" alt=""></p>
+<p align="center"><img width="260" src="https://assets.tatmain.javedab.com/readme/divider-44f248a7a144.svg" alt=""></p>

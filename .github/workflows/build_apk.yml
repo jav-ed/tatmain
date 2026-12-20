@@ -11,7 +11,6 @@ on:
       # Build by default. A mixed push still builds if any changed file is included.
       - '**'
       - '!**/*.md'
-      - '!.github/assets/**'
       - '!.github/ISSUE_TEMPLATE/**'
       - '!LICENSE'
       - '!LICENSES/**'

@@ -15,15 +15,23 @@ The first impression comes from the painting, the lettering and the few words be
 
 Explore several compositions when the design changes. Combine ideas only when each has a distinct job. The arch gives Tatmain a recognisable shape, while the theme changes the light inside it. The two links echo the arch and keep the same positions. A few quiet dividers carry the design through the page. Leave enough space for the eye to rest.
 
-The finished opening artwork lives in `.github/assets/opening/`. The light SVG frames Sunlit courtyard, drawn with the app's landscape shader. The dark SVG frames a recording of Andalusia from Android. Both use Tatmain's [wordmark](../Brand/app_Name.md#the-wordmark). The two link illustrations use the website's Hedvig Letters Serif and Figtree lettering. Keep their visible labels and accessible names in agreement.
+The finished opening artwork is in `opening/` of the README pictures (below). The light SVG frames Sunlit courtyard, drawn with the app's landscape shader. The dark SVG frames a recording of Andalusia from Android. Both use Tatmain's [wordmark](../Brand/app_Name.md#the-wordmark). The two link illustrations use the website's Hedvig Letters Serif and Figtree lettering. Keep their visible labels and accessible names in agreement.
 
 Keep the SVGs self-contained. Each arch has a matching still WebP for reduced motion. In the README's `picture`, put the combined dark and reduced-motion choice first, then the still light choice, then dark, with light as the default. When an arch changes, render its still again from the SVG with motion reduced. Keep the first frame beautiful and leave the surrounding reading surface still.
 
-Only the selected public README assets belong in `.github/assets/`. Working captures and design studies stay in Scratch. Check the source, permission and credit for everything visible, including a reciter's portrait in a small player. Preserve [third-party notices](../../../NOTICE).
+## Where the pictures live
+
+No README picture is in git (owner, 2026-12-20): the text stays here, and every picture, loop and video is hosted on g12 at `https://assets.tatmain.javedab.com/readme/<name>-<fingerprint>.webp` (or `.svg`). GitHub shows them through its image proxy. A file there is never replaced or removed, because older READMEs in git history still name it. Kept in git instead, the pictures would make every clone heavier with each new version.
+
+The originals are in Quran_Resources, `Images/Readme/Originals/`, sorted by README part: `opening/` (arches, the two links, divider, contact mark), `screens/` (each app capture as `<name>.webp` with its smaller `<name>-preview`) and `gallery/`. To add or change one, put the original there and run `just readme-publish` in Quran_Resources: it turns PNG into lossless WebP, so a capture of an ayah keeps every pixel, names each file by its fingerprint, uploads and checks it. Its `Images/Readme/Hosted/readme/manifest.json` gives the address to write into the README. How that repo hosts: Quran_Resources, `Project_Manag/Docs/Setup/static_Hosting.md`.
+
+GitHub plays an outside video only as a link. A short silent demo is an animated WebP with a still for reduced motion, like the arches; a long video or one with sound is a poster that links to the video on the same host, which needs a route for it first (Web_Runtime, `assets_tatmain.caddy`).
+
+Only the selected public README pictures are hosted. Working captures and design studies stay in Scratch. Check the source, permission and credit for everything visible, including a reciter's portrait in a small player. Preserve [third-party notices](../../../NOTICE).
 
 ## Review before publication
 
-Run `uv run Code/Development/Brand/Readme/preview.py` from the repository root. It renders the current Markdown and embeds the local artwork in `Scratch/Design/Doc_References/README/Tatmain.html`. The controls belong to the preview. GitHub renders the README itself.
+Run `uv run Code/Development/Brand/Readme/preview.py` from the repository root. It renders the current Markdown and embeds the hosted pictures, read from Quran_Resources' local copy, in `Scratch/Design/Doc_References/README/Tatmain.html`. The controls belong to the preview. GitHub renders the README itself.
 
 1. Review the full page in light and dark at desktop width and on narrow phones, including 390 and 320 CSS pixels. Check the lettering, colour contrast, line breaks, margins and stacking. Nothing should require horizontal scrolling.
 2. Try the banner, both main links, the screenshot links and every disclosure. Check the accessible names with images hidden. Keep explanations, contact and installation steps in real text. Give decorative artwork empty alt text.
