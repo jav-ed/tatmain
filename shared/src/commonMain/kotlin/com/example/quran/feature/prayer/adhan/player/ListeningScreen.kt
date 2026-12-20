@@ -162,7 +162,7 @@ internal fun ListeningScreen(
                 controlsState.reveal()
                 options = false
             })
-            if (!panel) PlayerOptions(options, quiet, { options = !options; controlsState.reveal() },
+            if (!panel) PlayerOptions(options, { options = !options; controlsState.reveal() },
                 backgrounds = if (call.changeLook != null) ({ options = false; choosing = true }) else null,
                 phrases = if (cues != null && ready) ({ options = false; browsing = true }) else null,
                 saved = favourite, saveLabel = if (favourite) "Remove ${voice.name} from saved voices" else "Save ${voice.name}",

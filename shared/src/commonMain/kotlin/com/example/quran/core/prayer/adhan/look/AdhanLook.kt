@@ -19,6 +19,7 @@ data class AdhanLook(
     val picture: AdhanPicture? = null,
     val effects: Set<AdhanEffect> = emptySet(),
     val showMeaning: Boolean = true,
+    val display: AdhanDisplay = AdhanDisplay(),
 ) {
     /**
      * The home's choices with the adhan's own scene in them, for the drawing and for the cards of the scenes, which read the home's choices. A painting we serve stands in the scene only

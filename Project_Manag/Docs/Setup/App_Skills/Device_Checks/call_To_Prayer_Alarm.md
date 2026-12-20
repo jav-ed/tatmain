@@ -22,3 +22,11 @@ The [ready](../../../../../Code/Development/Preview/Flows/Prayer_Check/ready.txt
 Test the [permission status](../../../Azan/Adhan/notifications_And_Alarms.md#permission-status) with calls selected. Capture the top of Call to prayer before the owner grants notifications. Return from Android after each permission and check that the next action replaces the previous one. When the card clears, verify the scheduled entries with `app_state.py alarms`. A checked switch alone shows a saved choice.
 
 For an audible check, agree on the time with the owner. Check the scheduled identity, the app’s active audio player, its notification and Stop. Verify that Stop releases playback and leaves the other scheduled calls in place. “Test now” and “Play now” bypass scheduling. A short test alarm cannot prove that a sleeping phone will wake for a prayer, so record the two checks separately.
+
+## Automatic player display
+
+Run `uv run Code/Development/Device_Checks/Adhan/display.py --device SERIAL --seconds 60` just before the scheduled start. The observer prints changes in the playback service, screen power, keyguard and player focus. It never wakes the phone, captures the screen or saves the name of the app underneath.
+
+- For **Open over other apps**, check both the in-app switch and the Android **Appear on top** grant. Leave a neutral app such as Calculator in front. Look for the player gaining focus when playback begins, then the previous app returning on completion. Repeat with each permission or switch missing to check the notification path.
+- For **Show on lock screen**, check the full-screen grant separately. Only the owner locks and unlocks a personal phone. Look for the screen waking, the player gaining focus and the keyguard remaining present underneath it. No notification tap should be needed.
+- The ordinary sound test and a replay intentionally do not request either automatic display. A muted scheduled fixture checks presentation only. Confirm audible playback and device idle behaviour separately.

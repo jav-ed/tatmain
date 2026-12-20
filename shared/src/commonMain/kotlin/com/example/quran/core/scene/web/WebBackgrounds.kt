@@ -123,14 +123,16 @@ class WebBackgrounds internal constructor(
         checked = false
     }
 
-    internal suspend fun bitmap(pack: DownloadPack, portrait: Boolean): ImageBitmap = withContext(Dispatchers.IO) {
-        val file = BackgroundCatalogue.frame(pack, portrait)
-        val bytes = store.readVerified(pack, file)
-        try {
-            bytes.decodeToImageBitmap()
-        } catch (failure: IllegalArgumentException) {
-            store.remove(pack)
-            throw DownloadFailure.ChangedAtSource(file.path, "Cannot decode WebP: ${failure.message}")
-        }
+    internal suspend fun bitmap(pack: DownloadPack, portrait: Boolean) = store.backgroundFrame(pack, portrait)
+}
+
+internal suspend fun DownloadStore.backgroundFrame(pack: DownloadPack, portrait: Boolean): ImageBitmap = withContext(Dispatchers.IO) {
+    val file = BackgroundCatalogue.frame(pack, portrait)
+    val bytes = readVerified(pack, file)
+    try {
+        bytes.decodeToImageBitmap()
+    } catch (failure: IllegalArgumentException) {
+        remove(pack)
+        throw DownloadFailure.ChangedAtSource(file.path, "Cannot decode WebP: ${failure.message}")
     }
 }

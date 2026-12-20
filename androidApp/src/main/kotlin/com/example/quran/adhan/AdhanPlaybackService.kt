@@ -8,7 +8,6 @@ import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import android.util.Log
-import androidx.core.app.NotificationManagerCompat
 import com.example.quran.QuranApplication
 import com.example.quran.call.CallNotifications
 import com.example.quran.call.readCallNotice
@@ -58,6 +57,7 @@ class AdhanPlaybackService : Service() {
         }
         checkNotNull(intent) { "Adhan service must have an explicit request; sticky restarts are not supported" }
         val notice = readCallNotice(JSONObject(checkNotNull(intent.getStringExtra("notice")) { "Adhan playback intent has no notice" }))
+        val scheduled = intent.getBooleanExtra("scheduled", false)
         val preview = intent.getBooleanExtra("preview", false)
         val requestedToken = intent.getLongExtra("token", -1)
         if (requestedToken != AdhanStatus.generation) {
@@ -101,6 +101,8 @@ class AdhanPlaybackService : Service() {
                     store.readVerified(voice.pack, voice.pack.files.single())
                 }
                 if (token != AdhanStatus.generation) { stopSelfResult(startId); return@launch }
+                val display = if (scheduled) (application as QuranApplication).settingsStore.adhanLook.display() else null
+                if (requestedToken != AdhanStatus.generation) return@launch
                 val audioFocus = AdhanFocus(this@AdhanPlaybackService, volume) {
                     if (token == requestedToken && AdhanStatus.generation == requestedToken) stopCurrent(startId)
                 }
@@ -136,8 +138,12 @@ class AdhanPlaybackService : Service() {
                             // A real prayer may have taken over the service during the sample.
                             if (token == requestedToken && player === ready) stopCurrent(startId, completed = notice)
                         }
-                        NotificationManagerCompat.from(this@AdhanPlaybackService).notify(ADHAN_NOTICE_ID,
-                            adhanNotification(this@AdhanPlaybackService, notice, token, "${voice.name} · ${notice.text}"))
+                        // Changing the foreground ID retires the silent preparation notice and allows one fresh alert.
+                        val detail = if (scheduled) null else "${voice.name} · ${notice.text}"
+                        val opened = display != null && openOverApps(token, display)
+                        val locked = display?.locked == true && canShowAdhan()
+                        startForeground(if (scheduled) ADHAN_ALERT_ID else ADHAN_NOTICE_ID,
+                            adhanNotification(this@AdhanPlaybackService, notice, token, detail, scheduled, locked, opened))
                     } catch (problem: Exception) {
                         fail(notice, "Adhan '$voiceId' could not start playback: ${problem.message ?: problem::class.simpleName}", startId, requestedToken)
                     }
@@ -222,14 +228,15 @@ class AdhanPlaybackService : Service() {
     companion object {
         private val PREVIEW_COMMANDS = setOf("pause", "resume", "seek", "options")
 
-        fun begin(context: Context, notice: CallNotice, preview: Boolean = false) {
+        fun begin(context: Context, notice: CallNotice, preview: Boolean = false, scheduled: Boolean = false) {
+            require(!scheduled || notice.prayer != null) { "A test or preview cannot be a scheduled display: ${notice.id}" }
             require(preview == (notice.id == "preview")) { "Adhan preview flag does not match request '${notice.id}'" }
             val voice = checkNotNull(notice.voiceId) { "Cannot start an adhan without a voice: ${notice.id}" }
             val generation = ++AdhanStatus.generation
             require((preview || notice.isTest) == (notice.prayer == null)) { "Only a scheduled adhan may name a prayer: ${notice.id}" }
             AdhanStatus.state.value = AdhanPlayback.Loading(voice, notice.prayer, notice.isTest)
             val intent = Intent(context, AdhanPlaybackService::class.java).putExtra("notice", writeCallNotice(notice).toString())
-                .putExtra("preview", preview).putExtra("token", generation)
+                .putExtra("scheduled", scheduled).putExtra("preview", preview).putExtra("token", generation)
             try {
                 if (Build.VERSION.SDK_INT >= 26) context.startForegroundService(intent) else context.startService(intent)
             } catch (problem: RuntimeException) {

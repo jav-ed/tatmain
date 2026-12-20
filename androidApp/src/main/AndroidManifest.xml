@@ -25,6 +25,8 @@
          and the receiver after a restart sets the alarms again that the system dropped. Nothing here reaches the network: PrivacyClaimTest and the privacy page account for each one. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -39,6 +41,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Tatmain">
+        <activity android:name=".adhan.AdhanLockActivity"
+            android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="${applicationId}.adhan" android:launchMode="singleTask" />
         <!-- Compose observes uiMode. Changing the launch theme should keep the current page and gesture. -->
         <activity
             android:configChanges="uiMode"

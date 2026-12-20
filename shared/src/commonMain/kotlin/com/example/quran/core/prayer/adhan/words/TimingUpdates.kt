@@ -20,6 +20,7 @@ internal data class TimingStatus(
 /** Only review builds supply the draft service. All player surfaces read the same local snapshot. */
 abstract class TimingSource {
     internal abstract suspend fun current(id: String): ListeningTimeline?
+    internal open suspend fun local(id: String): ListeningTimeline? = current(id)
 }
 
 abstract class TimingUpdates : TimingSource() {

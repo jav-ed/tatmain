@@ -16,7 +16,9 @@ internal object AdhanStatus {
     val state = MutableStateFlow<AdhanPlayback>(AdhanPlayback.Idle)
     val progress = MutableStateFlow<AdhanProgress?>(null)
     val options = MutableStateFlow(PreviewOptions())
-    var generation = 0L
+    var generation = android.os.SystemClock.elapsedRealtimeNanos()
+    var foreground = false
+    var hidden: Long? = null
 }
 
 class AndroidAdhanPlayer(context: Context) : AdhanPlayer {

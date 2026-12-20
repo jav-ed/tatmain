@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 class AndroidCallScheduler(private val activity: ComponentActivity, private val access: com.example.quran.notifications.NoticeAccess) : CallScheduler {
     override val test: com.example.quran.core.prayer.call.PrayerTestControl = (activity.application as com.example.quran.QuranApplication).prayerTest
+    override val displayAccess = com.example.quran.adhan.AndroidAdhanDisplay(activity)
     private val alarms = CallAlarms(activity)
     private val store = CallStore(activity)
     private val notifications = CallNotifications(activity)
@@ -31,6 +32,7 @@ class AndroidCallScheduler(private val activity: ComponentActivity, private val 
 
     override fun refresh() {
         state.value = read()
+        displayAccess.refresh()
         test.refresh()
     }
 

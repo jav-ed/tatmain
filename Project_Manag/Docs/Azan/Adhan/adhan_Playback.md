@@ -18,7 +18,9 @@ Each prayer remembers its own Off / quiet notice / explicit voice choice. A prev
 
 [The voice library](../../Design/Navigation/adhan_Voices_Sheet.md) has two entry points. Opening it for a prayer scopes the list and any bulk download to that prayer. Opening it to listen leaves the choice of prayers empty. The heart only saves a favourite. The player shares the existing verified file and download controls.
 
-Android observes the scheduled prayer only while the activity is resumed. Loading and playing the same call share a single destination. A notification returns to the active call, and a call that ends while the UI is loading leaves no stale player to open. Never start an activity over another app on an alarm. The playback notification retains its own Stop action. Viewing or closing a preview cannot stop the scheduled call.
+Tatmain observes the scheduled prayer while its main activity is resumed. Loading and playback share a single destination. Only the alarm receiver marks a call for automatic presentation. Previews, tests, replays and preparation cannot wake the display. See [the lock screen and playback notification](notifications_And_Alarms.md#lock-screen-player).
+
+Both hosts use the same scheduled player. The scene, phrase highlighting and optional meaning follow the choices on the Adhan screen. Controls start hidden. Tap the picture to show or hide them. The down arrow on the temporary player leaves the audio playing. The small square beside the waveform ends playback and closes the player. It keeps the accessible label “Stop and close”. The private activity reads only installed artwork and local timings without opening the download centre, changing the queue or requesting a transfer.
 
 The screen shows only approved phrases in public builds. Without approved text it shows the recording name. Display offers the meaning switch when the preview has imported words. Draft text and draft timings remain available for owner review in debug tools. Use `adhancall: ID | PRAYER` for silent navigation and `adhanplay: ID` for listening previews in the offscreen driver.
 

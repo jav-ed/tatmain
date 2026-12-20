@@ -65,6 +65,8 @@ fun PrivacyScreen(onBack: () -> Unit) {
                 "If you turn on the live prayer countdown, the app asks Android to keep the countdown in view as a live notification.",
                 "An adhan recording plays from the checked file on your phone, with a visible Stop action. The phone stays awake while the recording plays, and the app does not record anything.",
                 "Your phone asks you for the notices, and you allow the exact alarms in its settings, where the page of the call shows you the way. You can take each of them away there at any time, and the app then says plainly that no call is set. It does not set a late call in its place.",
+                "If you turn on the lock screen player, Android may wake the screen and show the prayer while the Adhan plays. You can turn this off in the Adhan screen settings.",
+                "Open over other apps asks for Android’s Appear on top permission. Tatmain uses it only to open the player when a scheduled Adhan starts. It does not read the app underneath.",
                 "The app keeps the calls that are still to come, for the next few days, as a short list in a small file inside the app: the name of the prayer, the time and the name of the place you chose.",
                 "A call is taken out of the list when it has come, the whole list when you turn the calls off, and the list is left out of the phone's backup.",
             ),

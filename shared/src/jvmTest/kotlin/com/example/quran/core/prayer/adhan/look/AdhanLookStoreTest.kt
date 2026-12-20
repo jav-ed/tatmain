@@ -37,6 +37,21 @@ class AdhanLookStoreTest {
     }
 
     @Test
+    fun wakingTheScreenIsIndependentOfThePictureAndOffForExistingReaders() = runBlocking {
+        val data = newDataStore()
+        val store = SettingsStore(data).adhanLook
+        store.save(own.copy(display = AdhanDisplay(locked = true)))
+        assertEquals(own.picture, store.load().picture)
+        store.save(store.load().copy(picture = null))
+        assertEquals(AdhanDisplay(locked = true), store.display())
+        data.edit { it.remove(booleanPreferencesKey("adhan_show_locked")) }
+        assertEquals(AdhanDisplay(), store.load().display)
+        assertEquals(AdhanDisplay(), store.display())
+        store.save(own.copy(display = AdhanDisplay(overApps = true)))
+        assertEquals(AdhanDisplay(overApps = true), store.display())
+    }
+
+    @Test
     fun aFirstLaunchHasTheDefaults() = runBlocking {
         assertEquals(AdhanLook(), SettingsStore(newDataStore()).adhanLook.load())
     }

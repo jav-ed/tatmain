@@ -33,6 +33,16 @@ See [device checks](../../Setup/App_Skills/Device_Checks/call_To_Prayer_Alarm.md
 - **The notification** itself needs `POST_NOTIFICATIONS` on Android 13 and newer: asked when the reader first turns a call on, with the reason said first. A channel for each kind (adhan with sound, a quiet notice, a reminder before the prayer) so the phone's own settings can tune each.
 - **The sound:** the adhan plays from the downloaded file through the media player of the app, with the audio focus set so a recitation that is playing is paused, then offered again. The volume follows the alarm or media stream the reader chooses.
 
+## Lock screen player
+
+**Call to prayer → Adhan screen → Display** offers **Show on lock screen**, initially off. Android 14 and later may require [full-screen access](https://source.android.com/docs/core/permissions/fsi-limits). The explicit settings link appears when access is missing. Returning from settings refreshes the check. This access is separate from permission to play a scheduled call. Check [distribution eligibility](https://support.google.com/googleplay/android-developer/answer/13392821?hl=en) before publishing.
+
+**Open over other apps** is independent and initially off. On an unlocked phone the normal full-screen notification path shows a banner. To request an immediate player instead, the reader must enable this option and allow **Appear on top** in Android settings. The service rechecks [Android’s background activity permission](https://developer.android.com/guide/components/activities/secure-bal) after the recording starts. Only an interactive phone without a visible keyguard can take this path. Tatmain opens its own activity, never creates a floating window, and does not identify the app underneath. Home and other apps follow the same rule. A denied grant leaves the notification and audio available. Recheck both grants on return from Android settings.
+
+The playback service owns the only audio. A silent preparation notice satisfies the foreground deadline. At confirmed playback a scheduled call moves to a fresh foreground notification ID, retiring preparation. Android decides how to present the alert, subject to channel, device and quiet-mode settings. While another app is open the notification offers **Open player** and **Stop**. In Tatmain the existing player handles the call. A full-screen intent is requested only outside the resumed app, with opt-in and system access.
+
+**Open player** opens an unexported activity in a separate task, excluded from Recents. It cannot dismiss the keyguard. The down arrow and Back leave the service playing. Stop ends the call. The activity closes on replacement, playback failure, focus loss or completion. Open and Stop carry the session token so an old action cannot control a later call.
+
 ## iOS
 
 Written when a Mac exists ([Open issues](../../../Live_Working/open_Issues.md)): local notifications with a sound file, a limit on how many can be waiting at once (to be read in Apple's documentation then, so the app sets the next days only and sets more whenever it is opened), and no exact-alarm permission as such. Nothing here is verified yet.

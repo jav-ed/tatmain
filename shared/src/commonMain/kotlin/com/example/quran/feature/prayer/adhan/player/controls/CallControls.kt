@@ -13,7 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.border
+import com.example.quran.core.design.components.controls.SymbolButton
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
@@ -49,26 +50,24 @@ internal fun CallControls(
                     }
                     QuranText("Replay", type.label, color = Dusk.ink)
                 }
-            } else Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                if (voice != null && !compact) {
-                    val length = if (test) minOf(voice.lengthMs, PrayerTest.SOUND_SECONDS * 1000) else voice.lengthMs
-                    val at = position.coerceIn(0, length)
-                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                        Row(Modifier.fillMaxWidth().heightIn(min = Spacing.touchTarget),
-                            horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
-                            QuranText(adhanClock(at), type.caption, color = Dusk.ink)
-                            Box(Modifier.weight(1f)) {
-                                Waveform(voice, Dusk.gold, Dusk.quiet, length) { at.toFloat() / length }
-                            }
-                            QuranText(adhanClock(length), type.caption, color = Dusk.ink)
+            } else CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterHorizontally)) {
+                    if (voice != null && !compact) {
+                        val length = if (test) minOf(voice.lengthMs, PrayerTest.SOUND_SECONDS * 1000) else voice.lengthMs
+                        val at = position.coerceIn(0, length)
+                        QuranText(adhanClock(at), type.caption, color = Dusk.ink)
+                        Box(Modifier.weight(1f)) {
+                            Waveform(voice, Dusk.gold, Dusk.quiet, length) { at.toFloat() / length }
+                        }
+                        QuranText(adhanClock(length), type.caption, color = Dusk.ink)
+                    }
+                    SymbolButton(AdhanWords.STOP, onStop, Modifier.size(Spacing.touchTarget)) {
+                        Box(Modifier.size(32.dp).border(1.dp, Dusk.gold.copy(alpha = .58f), CircleShape),
+                            contentAlignment = Alignment.Center) {
+                            Spacer(Modifier.size(11.dp).background(Dusk.gold, androidx.compose.foundation.shape.RoundedCornerShape(2.dp)))
                         }
                     }
-                }
-                Row(Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onStop)
-                    .heightIn(min = Spacing.touchTarget).padding(horizontal = Spacing.l, vertical = Spacing.s),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    Spacer(Modifier.size(Spacing.m).background(Dusk.gold, androidx.compose.foundation.shape.RoundedCornerShape(Spacing.xxs)))
-                    QuranText(AdhanWords.STOP, type.body, color = Dusk.ink, textAlign = TextAlign.Center)
                 }
             }
         }

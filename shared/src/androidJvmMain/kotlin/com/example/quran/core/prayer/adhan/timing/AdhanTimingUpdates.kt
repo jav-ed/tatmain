@@ -34,6 +34,13 @@ class AdhanTimingUpdates(privateRoot: String) : TimingUpdates() {
 
     internal override val status = MutableStateFlow(TimingStatus())
     @Volatile private var loaded = emptyMap<String, ListeningTimeline>()
+    // A cold alarm has no download center. Read its immutable receipt without starting transfers or repairing it.
+    internal override suspend fun local(id: String): ListeningTimeline? {
+        val store = TimingStore(directory, AdhanVoices.load(), ListeningTimeline.decoder())
+        store.restore(readOnly = true)
+        return store.timelines[id]
+    }
+
     internal override suspend fun current(id: String): ListeningTimeline? {
         // Wait for the first local read only, never for a connection.
         status.first { it.voices.isNotEmpty() }

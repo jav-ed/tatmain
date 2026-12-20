@@ -42,6 +42,23 @@ internal fun AdhanTabBody(
 ) {
     when (tab) {
         AdhanTab.Display -> {
+            call?.scheduler?.displayAccess?.let { access ->
+                val allowed by access.allowed.collectAsState()
+                val display = control.look.display
+                Column(Modifier.padding(horizontal = Spacing.l)) {
+                    SwitchRow("Show on lock screen", display.locked, { on ->
+                        control.change { it.copy(display = it.display.copy(locked = on)) }
+                    }, description = "Wake the screen when the Adhan starts.")
+                    if (display.locked && !allowed.locked) MenuRow("Allow full-screen alerts",
+                        "Until you allow this, the player stays in the notification.", access::openLockSettings)
+                    SwitchRow("Open over other apps", display.overApps, { on ->
+                        control.change { it.copy(display = it.display.copy(overApps = on)) }
+                    }, description = "Open the player automatically while the phone is unlocked.")
+                    if (display.overApps && !allowed.overApps) MenuRow("Allow Appear on top",
+                        "Choose Tatmain in Android settings. Until then, tap the notification to open the player.",
+                        access::openOverAppsSettings)
+                }
+            }
             if (hasWords) WordsBody(control)
             EffectsBody(control)
         }

@@ -34,8 +34,8 @@ internal class TimingStore(
     var timelines: Map<String, ListeningTimeline> = emptyMap()
         private set
 
-    fun restore() {
-        files.createDirectories(directory)
+    fun restore(readOnly: Boolean = false) {
+        if (!readOnly) files.createDirectories(directory)
         if (!files.exists(path)) return
         val saved = files.read(path) { Json.decodeFromString<TimingReceipt>(readUtf8()) }
         receipt = saved
@@ -54,7 +54,7 @@ internal class TimingStore(
                 else put(id, entry.decode(bytes, voice, decoder))
             }
         }
-        if (invalid.isNotEmpty()) commit(saved.copy(installed = saved.installed - invalid.toSet()))
+        if (!readOnly && invalid.isNotEmpty()) commit(saved.copy(installed = saved.installed - invalid.toSet()))
     }
 
     fun commit(next: TimingReceipt) {

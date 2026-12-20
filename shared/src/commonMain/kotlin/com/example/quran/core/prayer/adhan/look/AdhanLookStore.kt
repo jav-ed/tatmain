@@ -25,14 +25,18 @@ class AdhanLookStore(private val dataStore: DataStore<Preferences>) {
      */
     internal suspend fun chosenBefore(): Boolean = dataStore.data.first().let { PLAYER in it || PICTURE in it }
 
+    suspend fun display(): AdhanDisplay = dataStore.data.first().display()
+
+    private fun Preferences.display() = AdhanDisplay(this[LOCKED] ?: false, this[OVER_APPS] ?: false)
+
     suspend fun load(): AdhanLook {
         val saved = dataStore.data.first()
         val words = WORDS_BLOCK.count { it in saved }
         val picture = picture(saved)
-        if (words == 0) return AdhanLook(picture)
+        if (words == 0) return AdhanLook(picture, display = saved.display())
         check(words == WORDS_BLOCK.size) { "The saved look of the adhan is incomplete ($words of ${WORDS_BLOCK.size} values of its effects and words)" }
         val effects = saved[EFFECTS]!!.split(SEPARATOR).filter { it.isNotEmpty() }.mapNotNull(AdhanEffect::savedOrNull).toSet()
-        return AdhanLook(picture, effects, saved[MEANING]!!)
+        return AdhanLook(picture, effects, saved[MEANING]!!, saved.display())
     }
 
     /**
@@ -59,6 +63,8 @@ class AdhanLookStore(private val dataStore: DataStore<Preferences>) {
         dataStore.edit { saved ->
             saved[EFFECTS] = look.effects.sortedBy { it.ordinal }.joinToString(SEPARATOR) { it.name }
             saved[MEANING] = look.showMeaning
+            saved[LOCKED] = look.display.locked
+            saved[OVER_APPS] = look.display.overApps
             saved[PLAYER] = CHOSEN
             saved.remove(ANIMATE)
             val picture = look.picture
@@ -81,6 +87,8 @@ class AdhanLookStore(private val dataStore: DataStore<Preferences>) {
         const val SEPARATOR = ","
         // The old presets' switch and selection (until 2026-12-18), read once by [picture]; a save removes the switch and marks the selection as [CHOSEN].
         val ANIMATE = booleanPreferencesKey("adhan_animate_presets")
+        val LOCKED = booleanPreferencesKey("adhan_show_locked")
+        val OVER_APPS = booleanPreferencesKey("adhan_show_over_apps")
         val PLAYER = stringPreferencesKey("adhan_player_background")
         const val CHOSEN = "scene"
         const val OLD_CUSTOM = "custom"

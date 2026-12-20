@@ -9,6 +9,7 @@ import kotlinx.coroutines.launch
 import com.example.quran.core.notifications.NoticeDestination
 import android.app.UiModeManager
 import android.os.Build
+import com.example.quran.adhan.AdhanStatus
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -97,12 +98,11 @@ class MainActivity : ComponentActivity() {
             oursDrafts = if (BuildConfig.DEBUG) com.example.quran.core.dua.ours.Drafts.Allowed else com.example.quran.core.dua.ours.Drafts.Refused,
             duasFile = if (BuildConfig.LOCAL_DUAS) assets.open("duas.json").bufferedReader().use { it.readText() } else null,
         )
-        // Observe only while visible. A notification can bring us back to a live call, but an alarm
-        // never launches an activity over another app. Loading and playing are one navigation event.
+        // Loading and playback share one route. Returning after Hide must leave the call in the background.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 (application as QuranApplication).adhanPlayer.state.map { it.activePrayer }.distinctUntilChanged().collect {
-                    if (it != null) noticeNavigation.open(NoticeDestination.ActiveAdhan)
+                    if (it != null && AdhanStatus.hidden != AdhanStatus.generation) noticeNavigation.open(NoticeDestination.ActiveAdhan)
                 }
             }
         }
@@ -112,9 +112,15 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // The reader may have come back from the phone's settings, where notices or exact alarms were allowed or taken away: the page of the call follows.
+    override fun onPause() {
+        AdhanStatus.foreground = false
+        super.onPause()
+    }
+
+    // Refresh permissions after a visit to Android settings.
     override fun onResume() {
         super.onResume()
+        AdhanStatus.foreground = true
         callScheduler.refresh()
         calendarNotices.refresh()
         if (Build.VERSION.SDK_INT >= 36) (application as QuranApplication).countdown.refresh()

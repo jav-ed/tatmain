@@ -31,6 +31,8 @@ class PrivacyClaimTest {
             // privacy page says what each is for (When you use the call to prayer).
             "android.permission.POST_NOTIFICATIONS",
             "android.permission.POST_PROMOTED_NOTIFICATIONS",
+            "android.permission.USE_FULL_SCREEN_INTENT",
+            "android.permission.SYSTEM_ALERT_WINDOW",
             "android.permission.SCHEDULE_EXACT_ALARM",
             "android.permission.RECEIVE_BOOT_COMPLETED",
         )

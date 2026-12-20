@@ -13,6 +13,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runSkikoComposeUiTest
 import androidx.compose.ui.text.font.FontFamily
@@ -54,7 +55,7 @@ class AdhanScreenTest {
         show(calling = true, shown = null)
         onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Maghrib, 17:44")).assertIsDisplayed()
         assertEquals(0, onAllNodesOfText("Maghrib"))
-        onNodeWithText(AdhanWords.STOP).performClick()
+        onNodeWithContentDescription(AdhanWords.STOP).performClick()
         assertEquals(1, stops)
     }
 
@@ -65,7 +66,7 @@ class AdhanScreenTest {
         onNodeWithText(LINE.transliteration).assertIsDisplayed()
         assertEquals(0, onAllNodesOfText("Maghrib"))
         assertEquals(0, onAllNodesOfText("17:44"))
-        onNodeWithText(AdhanWords.STOP).performClick()
+        onNodeWithContentDescription(AdhanWords.STOP).performClick()
         assertEquals(1, stops)
     }
 
@@ -73,7 +74,7 @@ class AdhanScreenTest {
     fun whileListeningOnlyThePhraseStaysVisible() = runSkikoComposeUiTest {
         show(calling = true, shown = timed(), quiet = true)
         onNodeWithText(LINE.transliteration).assertIsDisplayed()
-        assertEquals(0, onAllNodesOfText(AdhanWords.STOP))
+        onNodeWithContentDescription(AdhanWords.STOP).assertDoesNotExist()
         assertEquals(0, onAllNodesOfText("Replay"))
     }
 
@@ -82,7 +83,7 @@ class AdhanScreenTest {
         var requests = 0
         show(calling = false, shown = timed(), replay = { requests++ })
         onNodeWithText(LINE.transliteration).assertIsDisplayed()
-        assertEquals(0, onAllNodesOfText(AdhanWords.STOP))
+        onNodeWithContentDescription(AdhanWords.STOP).assertDoesNotExist()
         onNodeWithText("Replay").performClick()
         assertEquals(1, requests)
         onNodeWithText(AdhanWords.CLOSE).performClick()

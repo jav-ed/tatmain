@@ -41,6 +41,7 @@ data class CallPermissions(
  * It never sets an inexact alarm instead of an exact one, and never shows less than it was asked to: what the phone does not allow is said on the page, in words.
  */
 interface CallScheduler {
+    val displayAccess: com.example.quran.core.prayer.adhan.look.AdhanDisplayAccess? get() = null
     val test: PrayerTestControl
 
     /** What the phone allows now. It changes when the reader comes back from the phone's settings, which is why the page follows the flow and does not ask once. */

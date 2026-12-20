@@ -78,8 +78,7 @@ fun rememberPainted(center: DownloadCenter?, store: DownloadStore?): PaintedShel
     val cache = remember(center, store) {
         PaintedCache { landscape ->
             try {
-                val pack = checkNotNull(landscape.pack) { "'${landscape.id}' has no files to read" }
-                PaintedFiles(store.readVerified(pack, checkNotNull(landscape.painting)), landscape.guide?.let { store.readVerified(pack, it) })
+                store.paintingFiles(landscape)
             } catch (changed: DownloadFailure.ChangedAtSource) {
                 center.recheck(landscape.packId)
                 throw changed
@@ -92,3 +91,8 @@ fun rememberPainted(center: DownloadCenter?, store: DownloadStore?): PaintedShel
 /** The paintings and the website backgrounds on the phone, as every page that offers or draws a picture needs them. */
 @Composable
 fun readyPlaces(): ReadyPlaces = ReadyPlaces(LocalPainted.current.ready, LocalPlaces.current.ready)
+
+internal suspend fun DownloadStore.paintingFiles(landscape: PaintedLandscape): PaintedFiles {
+    val pack = checkNotNull(landscape.pack) { "'${landscape.id}' has no files to read" }
+    return PaintedFiles(readVerified(pack, checkNotNull(landscape.painting)), landscape.guide?.let { readVerified(pack, it) })
+}
