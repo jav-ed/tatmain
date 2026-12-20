@@ -115,6 +115,45 @@ See when your next prayer begins and choose when to hear the adhan. Pick a backg
   <a href="https://assets.tatmain.javedab.com/readme/adhan-206c49f9584d.webp"><img width="340" src="https://assets.tatmain.javedab.com/readme/adhan-preview-11a20deeb1dd.webp" alt="The adhan player highlights the words of the call over Al-Aqsa at sunset"></a>
 </p>
 
+<details>
+<summary>Discover the paintings of Tatmain</summary>
+<br>
+
+<p align="center">
+  <a href="https://assets.tatmain.javedab.com/readme/stillwater-1a4cf8868761.webp">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/stillwater-1a4cf8868761.webp">
+      <img width="100%" src="https://assets.tatmain.javedab.com/readme/lake-and-coast-0fa28a35e5cb.webp" alt="Sunrise over Mountain Lake, a sailboat off the coast at sunset, then moonlight reflected in the lake">
+    </picture>
+  </a>
+  <br>
+  <em>From the mountains to the sea</em>
+</p>
+
+<p align="center">
+  <a href="https://assets.tatmain.javedab.com/readme/dunes-a29cda569d5d.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/dunes-a29cda569d5d.webp" alt="Dunes glowing orange in the last light of day"></a>
+  &ensp;
+  <a href="https://assets.tatmain.javedab.com/readme/coast-1e6d9874b065.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/coast-1e6d9874b065.webp" alt="By the sea, a sailboat passing a coastal village at sunset"></a>
+</p>
+
+<p align="center">
+  <a href="https://assets.tatmain.javedab.com/readme/olive-42564f895d63.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/olive-42564f895d63.webp" alt="An olive tree above a valley of sunlit fields"></a>
+  &ensp;
+  <a href="https://assets.tatmain.javedab.com/readme/grotto-264179b4368c.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/grotto-264179b4368c.webp" alt="Sunbeams reaching the turquoise water of a grotto"></a>
+</p>
+
+<p align="center">
+  <a href="https://assets.tatmain.javedab.com/readme/makkah-1b8d394b71a5.webp"><img width="276" src="https://assets.tatmain.javedab.com/readme/makkah-1b8d394b71a5.webp" alt="The Kaaba in Makkah under a crescent moon"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/madinah-e21cf8dc615e.webp"><img width="276" src="https://assets.tatmain.javedab.com/readme/madinah-e21cf8dc615e.webp" alt="The Prophet’s Mosque in Madinah beneath a pink sky"></a>
+  <a href="https://assets.tatmain.javedab.com/readme/al-aqsa-94ed4b4d58f9.webp"><img width="276" src="https://assets.tatmain.javedab.com/readme/al-aqsa-94ed4b4d58f9.webp" alt="Al-Aqsa at sunset with the golden Dome of the Rock"></a>
+  <br>
+  <em>Makkah · Madinah · Al-Aqsa</em>
+</p>
+
+</details>
+
+[Explore Home backgrounds](https://tatmain.javedab.com/en/#scenes) · [Hear the adhan](https://tatmain.javedab.com/en/adhan/)
+
 ### Find the Qibla
 
 Open **Overview → Qibla** and hold your phone flat. Turn until the gold needle lines up with the marker at the top.
@@ -160,45 +199,6 @@ Keep today’s prayer times in one quiet notification. Highlight the current pra
     <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/prayer-notifications-e3293eefc4ad.webp">
     <img width="100%" src="https://assets.tatmain.javedab.com/readme/prayer-notifications-facf23f7927c.webp" alt="The All six, Now and next, and Horizon designs shown in settings and as compact and expanded notifications">
   </picture>
-</p>
-
-</details>
-
-[Explore scenes](https://tatmain.javedab.com/en/#scenes) · [Hear the adhan](https://tatmain.javedab.com/en/adhan/)
-
-<details>
-<summary>Discover the paintings of Tatmain</summary>
-<br>
-
-<p align="center">
-  <a href="https://assets.tatmain.javedab.com/readme/stillwater-1a4cf8868761.webp">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/stillwater-1a4cf8868761.webp">
-      <img width="100%" src="https://assets.tatmain.javedab.com/readme/stillwater-f5c0c065da4d.svg" alt="Stillwater, a mountain lake reflecting the changing light from sunrise to moonlight">
-    </picture>
-  </a>
-  <br>
-  <em>A day at Stillwater</em>
-</p>
-
-<p align="center">
-  <a href="https://assets.tatmain.javedab.com/readme/dunes-a29cda569d5d.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/dunes-a29cda569d5d.webp" alt="Dunes glowing orange in the last light of day"></a>
-  &ensp;
-  <a href="https://assets.tatmain.javedab.com/readme/coast-1e6d9874b065.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/coast-1e6d9874b065.webp" alt="By the sea, a sailboat passing a coastal village at sunset"></a>
-</p>
-
-<p align="center">
-  <a href="https://assets.tatmain.javedab.com/readme/olive-42564f895d63.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/olive-42564f895d63.webp" alt="An olive tree above a valley of sunlit fields"></a>
-  &ensp;
-  <a href="https://assets.tatmain.javedab.com/readme/grotto-264179b4368c.webp"><img width="410" src="https://assets.tatmain.javedab.com/readme/grotto-264179b4368c.webp" alt="Sunbeams reaching the turquoise water of a grotto"></a>
-</p>
-
-<p align="center">
-  <a href="https://assets.tatmain.javedab.com/readme/makkah-1b8d394b71a5.webp"><img width="276" src="https://assets.tatmain.javedab.com/readme/makkah-1b8d394b71a5.webp" alt="The Kaaba in Makkah under a crescent moon"></a>
-  <a href="https://assets.tatmain.javedab.com/readme/madinah-e21cf8dc615e.webp"><img width="276" src="https://assets.tatmain.javedab.com/readme/madinah-e21cf8dc615e.webp" alt="The Prophet’s Mosque in Madinah beneath a pink sky"></a>
-  <a href="https://assets.tatmain.javedab.com/readme/al-aqsa-94ed4b4d58f9.webp"><img width="276" src="https://assets.tatmain.javedab.com/readme/al-aqsa-94ed4b4d58f9.webp" alt="Al-Aqsa at sunset with the golden Dome of the Rock"></a>
-  <br>
-  <em>Makkah · Madinah · Al-Aqsa</em>
 </p>
 
 </details>
