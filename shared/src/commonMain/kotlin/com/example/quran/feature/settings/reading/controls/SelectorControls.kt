@@ -19,6 +19,7 @@ import com.example.quran.core.design.components.controls.seek.bar.rememberSlideS
 import com.example.quran.core.design.components.controls.seek.bar.selectorAnchor
 import com.example.quran.core.design.components.controls.seek.bar.slideSeek
 import com.example.quran.core.design.components.controls.seek.lens.LENS_GAP
+import com.example.quran.core.design.components.controls.seek.selector.SelectorChoice
 import com.example.quran.core.design.components.controls.seek.selector.SelectorFace
 import com.example.quran.core.design.components.controls.seek.selector.SelectorStyle
 import com.example.quran.core.design.components.controls.seek.selector.cream
@@ -39,13 +40,15 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.decodeToImageBitmap
 
 @Composable
-internal fun SelectorControls(style: SelectorStyle, alone: Boolean, choose: (SelectorStyle) -> Unit) {
+internal fun SelectorControls(choice: SelectorChoice, alone: Boolean, change: ((SelectorChoice) -> SelectorChoice) -> Unit) {
+    val style = choice.style
     val type = QuranTheme.typography
     val colors = QuranTheme.colors
     if (!alone) QuranText(SettingsTopic.Selector.title, type.label, color = colors.ornamentText)
-    SegmentedTabs(SelectorStyle.entries.map { it.title }, style.ordinal, { choose(SelectorStyle.entries[it]) })
+    SegmentedTabs(SelectorStyle.entries.map { it.title }, style.ordinal, { index -> change { it.copy(style = SelectorStyle.entries[index]) } })
     if (alone) {
-        SelectorSample(style)
+        SelectorSample(choice)
+        SelectorBackgroundPicker(choice) { picture -> change { it.withBackground(picture) } }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             QuranText("Try it here", type.entry)
             NoWidowText("Slide across the player bar to choose an ayah. Move up a little for finer control.", type.body)
@@ -57,7 +60,8 @@ internal fun SelectorControls(style: SelectorStyle, alone: Boolean, choose: (Sel
 
 // A local number is the only thing the demonstration can change.
 @Composable
-private fun SelectorSample(style: SelectorStyle) {
+private fun SelectorSample(choice: SelectorChoice) {
+    val style = choice.style
     var ayah by remember { mutableIntStateOf(37) }
     val seek = rememberSlideSeek(ayah, 1, 83, rememberAyahWords(83), style) { ayah = it }
     val image by produceState<ImageBitmap?>(null) {
@@ -70,8 +74,8 @@ private fun SelectorSample(style: SelectorStyle) {
         )))
         Column(Modifier.fillMaxWidth().padding(bottom = Spacing.m)) {
             Box(Modifier.fillMaxWidth().height(SelectorStyle.Horizon.heightDp.dp), contentAlignment = Alignment.BottomCenter) {
-                val inset = if (style == SelectorStyle.Bookmark) Spacing.m else 0.dp
-                Box(Modifier.padding(horizontal = inset)) { SelectorFace(seek, preview = true) }
+                val inset = if (style.ribbon) Spacing.m else 0.dp
+                Box(Modifier.padding(horizontal = inset)) { SelectorFace(seek, choice.background, preview = true) }
             }
             Spacer(Modifier.height(LENS_GAP))
             Row(Modifier.padding(horizontal = Spacing.m).fillMaxWidth().selectorAnchor(seek)

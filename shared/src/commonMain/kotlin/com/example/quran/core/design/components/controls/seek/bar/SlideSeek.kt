@@ -23,6 +23,7 @@ import com.example.quran.core.design.components.controls.seek.lens.Ruler
 import com.example.quran.core.design.components.controls.seek.lens.ScrubGear
 import com.example.quran.core.design.components.controls.seek.lens.ScrubState
 import com.example.quran.core.design.components.controls.seek.lens.SeekRuler
+import com.example.quran.core.design.components.controls.seek.selector.SelectorBackground
 import com.example.quran.core.design.components.controls.seek.selector.SelectorFace
 import com.example.quran.core.design.components.controls.seek.selector.SelectorStyle
 import com.example.quran.core.design.feedback.Ticks
@@ -133,6 +134,6 @@ fun Modifier.slideSeek(seek: SlideSeek): Modifier = onPlaced { seek.input = it }
 }
 
 @Composable
-fun BoxScope.SlideSeekLens(seek: SlideSeek) {
-    FloatingLens(seek.scrub.holding) { SelectorFace(seek) }
+fun BoxScope.SlideSeekLens(seek: SlideSeek, background: SelectorBackground) {
+    FloatingLens(seek.scrub.holding) { SelectorFace(seek, background) }
 }

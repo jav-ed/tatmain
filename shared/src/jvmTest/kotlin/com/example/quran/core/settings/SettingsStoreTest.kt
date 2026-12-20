@@ -7,6 +7,9 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.example.quran.core.design.components.controls.seek.selector.SelectorStyle
+import com.example.quran.core.design.components.controls.seek.selector.SelectorBackground
+import com.example.quran.core.design.components.controls.seek.selector.SelectorChoice
 import com.example.quran.core.audio.AfterSurah
 import com.example.quran.core.audio.PlaybackSpeed
 import com.example.quran.core.design.typography.LatinFont
@@ -34,6 +37,32 @@ class SettingsStoreTest {
     private fun newDataStore(): DataStore<Preferences> {
         val file = File.createTempFile("reading", ".preferences_pb").apply { delete(); deleteOnExit() }
         return PreferenceDataStoreFactory.create(produceFile = { file })
+    }
+
+    @Test
+    fun anExistingBookmarkKeepsTheMosqueAndTheThreeBackgroundChoicesAreIndependent() = runBlocking {
+        val data = newDataStore()
+        val store = SettingsStore(data)
+        store.saveSettings(ReadingSettings())
+        data.edit {
+            it.remove(stringPreferencesKey("quick_ayah_preset"))
+            it[stringPreferencesKey("quick_ayah_selector")] = "Bookmark"
+        }
+        val old = store.load().settings
+        assertEquals(SelectorChoice(SelectorStyle.Dusk), old.quickSelector)
+        assertEquals(SelectorBackground.Mosque, old.quickSelector.background)
+        val custom = old.quickSelector.withBackground(SelectorBackground.Dunes)
+            .copy(style = SelectorStyle.Horizon).withBackground(SelectorBackground.Olive)
+            .copy(style = SelectorStyle.Bookmark).withBackground(SelectorBackground.Coast)
+        store.saveSettings(old.copy(quickSelector = custom))
+        val saved = SettingsStore(data).load().settings
+        assertEquals(custom, saved.quickSelector)
+        store.saveSettings(saved.copy(quickSelector = custom.withBackground(SelectorBackground.Olive)))
+        val restored = SettingsStore(data).load().settings.quickSelector
+        assertEquals(SelectorStyle.Bookmark, restored.style)
+        assertEquals(SelectorBackground.Olive, restored.background)
+        assertEquals(SelectorBackground.Dunes, restored.copy(style = SelectorStyle.Dusk).background)
+        assertEquals(SelectorBackground.Olive, restored.copy(style = SelectorStyle.Horizon).background)
     }
 
     @Test

@@ -30,12 +30,14 @@ def preview(serial, args):
     if len(matches) != 1:
         raise RuntimeError(f"Expected a single sample bar, got {matches}")
     ayah = matches[0]
-    if any("ribbon" in key for key in nodes):
-        style = "Bookmark"
-    elif any("above the dial" in key for key in nodes):
-        style = "Horizon"
-    else:
-        raise RuntimeError("The chosen cancellation gesture is missing from the preview.")
+    # The two ribbon presets share a gesture. Read the selected tab, independent of its background.
+    selected = [
+        label(child) for node in walk(tree, visible=True) if "SELECTED" in node.get("state", [])
+        for child in node.get("children", []) if label(child) in {"Horizon", "Bookmark", "Dusk"}
+    ]
+    if len(selected) != 1:
+        raise RuntimeError(f"Expected one selected quick ayah preset, found {selected}")
+    style = selected[0]
     return window, style, ayah, center(nodes[ayah])[1]
 
 
@@ -64,7 +66,7 @@ def main():
 
     start = width * .35
     middle = start + (width - 72 * density) * 16 / 82
-    target = (width - 84 * density, y - 180 * density) if style == "Bookmark" else (middle, y - 233 * density)
+    target = (width - 84 * density, y - 180 * density) if style in {"Bookmark", "Dusk"} else (middle, y - 233 * density)
     touch("DOWN", start, y)
     try:
         touch("MOVE", start + 16 * density, y)

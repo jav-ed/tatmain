@@ -17,6 +17,7 @@ import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.design.components.controls.seek.lens.SCRUB_LENS_TAG
 import com.example.quran.core.design.components.controls.seek.selector.CANCEL_TAG
+import com.example.quran.core.design.components.controls.seek.selector.SelectorChoice
 import com.example.quran.core.design.components.controls.seek.selector.SelectorStyle
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.navigation.parseStartRoute
@@ -48,12 +49,18 @@ class PlayerBarSlideFlowTest : FlowTest() {
     @Test
     fun bookmarkPreservesPlayingAudio() = cancelDrag(SelectorStyle.Bookmark, paused = false)
 
+    @Test
+    fun duskPreservesPausedAudio() = cancelDrag(SelectorStyle.Dusk, paused = true)
+
+    @Test
+    fun duskPreservesPlayingAudio() = cancelDrag(SelectorStyle.Dusk, paused = false)
+
     private fun cancelDrag(style: SelectorStyle, paused: Boolean) {
         player.playFrom(perAyahVoice, surah = 2, surahName = "Al-Baqara", ayah = 34, ayahCount = 286)
         if (paused) player.pause()
         engine.position = 4721L
         val index = engine.index
-        runApp(perAyahStore(ReadingSettings(quickSelector = style)), ready = "Overview", startRoutes = parseStartRoute("home"), player = player) {
+        runApp(perAyahStore(ReadingSettings(quickSelector = SelectorChoice(style))), ready = "Overview", startRoutes = parseStartRoute("home"), player = player) {
             val bar = onNodeWithText("Ayah 34 of 286 · ", substring = true)
             bar.performTouchInput {
                 down(center)

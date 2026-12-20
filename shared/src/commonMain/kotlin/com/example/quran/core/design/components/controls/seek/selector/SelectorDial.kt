@@ -25,7 +25,7 @@ import kotlin.math.roundToInt
 
 /** Position and zoom are read only while drawing. The player sheet and the quick selector share tick spacing and precision. */
 @Composable
-internal fun SelectorDial(seek: SlideSeek, preview: Boolean, modifier: Modifier) {
+internal fun SelectorDial(seek: SlideSeek, preview: Boolean, ink: Color, accent: Color, modifier: Modifier) {
     val arc = seek.style == SelectorStyle.Horizon
     val type = QuranTheme.typography
     val font = if (arc) 60.sp else 48.sp
@@ -52,9 +52,9 @@ internal fun SelectorDial(seek: SlideSeek, preview: Boolean, modifier: Modifier)
         val needed = numbers[seek.max].size.width / 2f + gap + maxOf(caption.size.width, total.size.width)
         val fit = ((center.x - reserve) / needed).coerceIn(.55f, 1f)
         scale(fit, Offset(center.x, cy)) {
-            drawText(number, if (cancel) gold else cream, Offset(left, cy - number.size.height / 2f))
-            drawText(caption, cream, Offset(left - gap - caption.size.width, cy - caption.size.height / 2f))
-            drawText(total, cream, Offset(right + gap, cy - total.size.height / 2f))
+            drawText(number, if (cancel) accent else ink, Offset(left, cy - number.size.height / 2f))
+            drawText(caption, ink, Offset(left - gap - caption.size.width, cy - caption.size.height / 2f))
+            drawText(total, ink, Offset(right + gap, cy - total.size.height / 2f))
         }
         val baseline = size.height - (if (arc) 66.dp else 56.dp).toPx()
         val rise = if (arc) 29.dp.toPx() else 0f
@@ -64,13 +64,13 @@ internal fun SelectorDial(seek: SlideSeek, preview: Boolean, modifier: Modifier)
         }
         fun faded(x: Float): Color {
             val edge = (minOf(x, size.width - x) / (size.width * .16f)).coerceIn(0f, 1f)
-            return cream.copy(alpha = edge * if (cancel) .36f else 1f)
+            return ink.copy(alpha = edge * if (cancel) .36f else 1f)
         }
         val rail = Path().apply {
             moveTo(0f, baseline + rise)
             quadraticTo(center.x, baseline - rise, size.width, baseline + rise)
         }
-        drawPath(rail, gold.copy(alpha = .5f), style = Stroke(.8.dp.toPx()))
+        drawPath(rail, accent.copy(alpha = .5f), style = Stroke(.8.dp.toPx()))
         for (tick in marks.ticks) {
             val x = center.x + tick.offsetDp.dp.toPx()
             val base = Offset(x, level(x))
@@ -88,7 +88,7 @@ internal fun SelectorDial(seek: SlideSeek, preview: Boolean, modifier: Modifier)
             drawText(text, faded(x), Offset(x - text.size.width / 2f, level(x) + 3.dp.toPx()))
         }
         val tip = Offset(center.x, baseline - 32.dp.toPx())
-        drawLine(gold, tip, Offset(center.x, baseline), 2.5.dp.toPx(), StrokeCap.Round)
-        rotate(45f, tip) { drawRect(gold, tip - Offset(2.5.dp.toPx(), 2.5.dp.toPx()), Size(5.dp.toPx(), 5.dp.toPx())) }
+        drawLine(accent, tip, Offset(center.x, baseline), 2.5.dp.toPx(), StrokeCap.Round)
+        rotate(45f, tip) { drawRect(accent, tip - Offset(2.5.dp.toPx(), 2.5.dp.toPx()), Size(5.dp.toPx(), 5.dp.toPx())) }
     }
 }

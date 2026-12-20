@@ -89,7 +89,7 @@ fun TopicControls(
             SettingsTopic.Background -> BackgroundControls(settings, onChange, alone)
             SettingsTopic.Marks -> MarkControls(settings, onChange)
             SettingsTopic.ReadingAids -> AidControls(settings, onChange)
-            SettingsTopic.Selector -> SelectorControls(settings.quickSelector, alone) { style -> onChange { it.copy(quickSelector = style) } }
+            SettingsTopic.Selector -> SelectorControls(settings.quickSelector, alone) { edit -> onChange { it.copy(quickSelector = edit(it.quickSelector)) } }
             SettingsTopic.Feedback -> FeedbackControls(settings, onChange)
         }
     }

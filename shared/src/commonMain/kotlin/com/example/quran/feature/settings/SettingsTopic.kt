@@ -33,7 +33,7 @@ enum class SettingsTopic(val title: String) {
         View -> settings.layout.displayName + " · " + settings.lineSpacing.displayName + " spacing"
         Translation -> settings.readingSummary(translations)
         Reciter -> settings.reciter.name
-        Selector -> settings.quickSelector.title
+        Selector -> settings.quickSelector.run { if (background == style.original) style.title else "${style.title} · ${background.title}" }
         // The three faces in the order of the page (Arabic, interface, translation), without their labels, so the line stays on one line.
         Fonts -> "${settings.arabicFont.displayName} · ${settings.interfaceFont.shortName} · ${settings.translationFont.shortName}"
         TextSize -> "Arabic ${settings.arabicSize.roundToInt()} · translation ${settings.translationSize.roundToInt()}"
