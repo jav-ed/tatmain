@@ -114,9 +114,36 @@ class PrayerFlowTest : FlowTest() {
         assertShown("in 2 h 31 min")
         // Friday: the midday prayer is Jumu'ah, and the other five are there with their times.
         listOf("Fajr", "Sunrise", "Jumu'ah", "Asr", "Isha", "04:58", "18:01", "19:31").forEach { assertShown(it) }
-        assertShown("Qibla is 324° from true north, clockwise.")
+        assertShown("Choose a more precise place")
+        assertMissing("324°", substring = true)
         assertShown("The night is counted from Maghrib to sunrise.")
         assertDescribed("Method and place")
+    }
+
+    @Test
+    fun aTemporaryQiblaReadingLeavesThePrayerPlaceAlone() {
+        val store = storeWith(makkah)
+        val locator = FixedPlaceLocator(LocateResult.Found(Coordinates(52.52, 13.405), 1500.0))
+        runApp(store, ready = "Use my place", startRoutes = parseStartRoute("qibla"), zonedClock = friday, placeLocator = locator) {
+            assertMissing("324°", substring = true)
+            onNodeWithText("Use my place").performClick()
+            assertShown("137° from true north", substring = true)
+            assertShown("North up")
+            assertEquals("Makkah", store.saved().place?.name)
+            onNodeWithText("Use Makkah").performScrollTo().performClick()
+            assertMissing("137°", substring = true)
+        }
+    }
+
+    @Test
+    fun qiblaLocationOffLeavesTheOfflineChoiceAvailable() {
+        val locator = FixedPlaceLocator(LocateResult.Failed(LocateProblem.LocationOff))
+        runApp(newStore(), ready = "Use my place", startRoutes = parseStartRoute("qibla"), zonedClock = friday, placeLocator = locator) {
+            onNodeWithText("Use my place").performClick()
+            assertShown("Location is off.", substring = true)
+            onNodeWithText("Choose a prayer place").performScrollTo().performClick()
+            assertShown("Search by city or country")
+        }
     }
 
     @Test

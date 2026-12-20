@@ -7,6 +7,7 @@ import com.example.quran.core.download.DownloadSupport
 import com.example.quran.core.model.EpochDay
 import com.example.quran.core.prayer.call.CallScheduler
 import com.example.quran.core.prayer.place.PlaceLocator
+import com.example.quran.core.prayer.qibla.QiblaCompass
 import com.example.quran.core.settings.ThemeMode
 import com.example.quran.core.settings.LaunchTheme
 import com.example.quran.core.time.ZonedClock
@@ -64,6 +65,7 @@ class PlatformServices(
     val downloads: DownloadSupport? = null,
     val zonedClock: ZonedClock = deviceZonedClock(),
     val placeLocator: PlaceLocator? = null,
+    val qiblaCompass: QiblaCompass? = null,
     val callScheduler: CallScheduler? = null,
     val calendarNotices: com.example.quran.core.calendar.notices.CalendarNoticeScheduler? = null,
     val noticeNavigation: com.example.quran.core.notifications.NoticeNavigation? = null,

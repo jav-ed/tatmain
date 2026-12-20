@@ -36,6 +36,7 @@ internal fun MenuBody(
         Column(inset) {
             SectionRule("Today", heading)
             Today(sections.prayer, sections.calendar, stacked)
+            MenuLineRow(sections.qibla)
             sections.duas?.let { MenuLineRow(it) }
             SectionRule("Yours", heading)
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {

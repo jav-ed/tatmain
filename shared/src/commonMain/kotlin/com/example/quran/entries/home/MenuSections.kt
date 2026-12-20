@@ -10,6 +10,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.dua.DuaCatalog
 import com.example.quran.core.model.Glance
 import com.example.quran.core.release.releasePage
+import com.example.quran.core.prayer.qibla.qiblaBearing
 import com.example.quran.core.time.rememberNowSeconds
 import com.example.quran.feature.calendar.CalendarControl
 import com.example.quran.feature.calendar.calendarGlance
@@ -28,6 +29,7 @@ import com.example.quran.navigation.CollectionsPage
 import com.example.quran.navigation.DuaPage
 import com.example.quran.navigation.NotesPage
 import com.example.quran.navigation.PrayerTimesPage
+import com.example.quran.navigation.QiblaPage
 import com.example.quran.navigation.ReadingGoalPage
 import com.example.quran.navigation.Route
 import com.example.quran.navigation.SavedAyahs
@@ -53,7 +55,9 @@ internal fun menuSections(
     val now by rememberNowSeconds(calendar.clock)
     val prayerNow = remember(prayer.settings, prayer.calendar, now) { prayerGlance(prayer, now) }
     val calendarNow = remember(calendar.settings, now) { calendarGlance(calendar, now) }
+    val bearing = remember(prayer.settings.place) { prayer.settings.place?.qiblaBearing() }
     return MenuSections(
+        qibla = MenuLine(LucideIcons.Compass, "Qibla", Glance(figure = bearing?.label)) { open(QiblaPage) },
         prayer = MenuLine(MenuMark.Picture(Res.drawable.prayer_figure), "Prayer times", prayerNow) { open(PrayerTimesPage) },
         calendar = MenuLine(LucideIcons.CalendarDays, "Calendar", calendarNow) { open(CalendarPage) },
         duas = duas?.let {

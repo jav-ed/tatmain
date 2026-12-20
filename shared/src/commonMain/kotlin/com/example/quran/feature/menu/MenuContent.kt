@@ -22,6 +22,7 @@ class MenuLine(
 class MenuSections(
     val prayer: MenuLine,
     val calendar: MenuLine,
+    val qibla: MenuLine,
     val duas: MenuLine?,
     val yours: List<MenuLine>,
     val about: List<MenuLine>,

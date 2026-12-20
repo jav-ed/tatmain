@@ -53,6 +53,7 @@ fun PrivacyScreen(onBack: () -> Unit) {
                 "You choose a city from a list that is inside the app, or you type the coordinates of your place, or you tap Use my place. The app works the times out on your phone from the position of the sun, with no internet, and does not ask a server for them.",
                 "Use my place asks your phone where it is when you tap it, after your phone has asked you. The app asks for the approximate place, not the exact one, and not in the background.",
                 "The reading stays on your phone: the app keeps the place, to about a kilometre, as the place you chose, and does not send it. If you say no, your place is not read, and you can choose a city or type the coordinates instead.",
+                "On the Qibla page, Use my place checks your approximate location once. It stays on this page and does not change your prayer times. The compass uses your phone’s sensors only while the page is open.",
                 "Your saved places and the minutes for each stay in the app's private storage. You can switch, rename or delete them on the Place page. The way of calculating stays with your other reading choices.",
             ),
         )
@@ -61,6 +62,7 @@ fun PrivacyScreen(onBack: () -> Unit) {
             paragraphs = listOf(
                 "The call is a notice on your phone at the time of each prayer you turned on, and a reminder before it if you chose one. The times are the ones the prayer times page works out on your phone, so the app does not ask a server for them or send them.",
                 "For the call the app asks to show notices, to set an alarm at the exact minute, and to set the alarms again after your phone restarts.",
+                "If you turn on the live prayer countdown, the app asks Android to keep the countdown in view as a live notification.",
                 "An adhan recording plays from the checked file on your phone, with a visible Stop action. The phone stays awake while the recording plays, and the app does not record anything.",
                 "Your phone asks you for the notices, and you allow the exact alarms in its settings, where the page of the call shows you the way. You can take each of them away there at any time, and the app then says plainly that no call is set. It does not set a late call in its place.",
                 "The app keeps the calls that are still to come, for the next few days, as a short list in a small file inside the app: the name of the prayer, the time and the name of the place you chose.",

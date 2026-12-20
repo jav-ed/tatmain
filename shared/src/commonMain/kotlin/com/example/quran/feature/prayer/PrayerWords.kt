@@ -37,8 +37,6 @@ object PrayerWords {
         is RuleNote.RamadanIsha -> "It is Ramadan: with this method Isha is ${note.minutes} minutes after Maghrib, and 90 on the other days."
     }
 
-    fun qibla(degrees: Double): String = "Qibla is ${degrees.toInt()}° from true north, clockwise."
-
     /** The title and the sentences of a day without times. */
     class NoTimes(val title: String, val body: String, val offersParallel: Boolean)
 

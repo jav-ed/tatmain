@@ -70,6 +70,7 @@ import com.example.quran.navigation.PrayerMonthPage
 import com.example.quran.navigation.PrayerPlacePage
 import com.example.quran.navigation.PrayerSettingsPage
 import com.example.quran.navigation.PrayerTimesPage
+import com.example.quran.navigation.QiblaPage
 import com.example.quran.navigation.Reader
 import com.example.quran.navigation.Welcome
 import kotlinx.coroutines.flow.map
@@ -288,7 +289,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         // Place search and prayer times work offline. A reading download error here looks like the place failed to save.
         // Leave the download running and show its status again when the reader leaves this flow.
         val hideReadingBar = fullScreen || (slide?.fullSize == true && slide.content == HomeContent.Prayer) || when (backStack.lastOrNull()) {
-            Welcome, PrayerTimesPage, PrayerPlacePage, PrayerSettingsPage, PrayerMethodPage, PrayerMonthPage -> true
+            Welcome, QiblaPage, PrayerTimesPage, PrayerPlacePage, PrayerSettingsPage, PrayerMethodPage, PrayerMonthPage -> true
             else -> false
         }
         LaunchedEffect(viewModel) {

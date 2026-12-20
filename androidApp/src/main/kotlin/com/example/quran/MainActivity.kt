@@ -86,6 +86,7 @@ class MainActivity : ComponentActivity() {
             feedbackVersion = "Tatmain ${BuildConfig.VERSION_NAME} · Android ${Build.VERSION.RELEASE}",
             downloads = downloads,
             placeLocator = placeLocator,
+            qiblaCompass = AndroidQiblaCompass(this),
             callScheduler = callScheduler,
             calendarNotices = calendarNotices,
             noticeNavigation = noticeNavigation,

@@ -20,6 +20,7 @@ import com.example.quran.navigation.PrayerMethodPage
 import com.example.quran.navigation.PrayerPlacePage
 import com.example.quran.navigation.PrayerSettingsPage
 import com.example.quran.navigation.PrayerTimesPage
+import com.example.quran.navigation.QiblaPage
 import com.example.quran.navigation.SpecialDaysPage
 import com.example.quran.feature.calendar.month.CalendarScreen
 import com.example.quran.feature.calendar.CalendarSettingsScreen
@@ -31,6 +32,7 @@ import com.example.quran.feature.prayer.month.PrayerMonthScreen
 import com.example.quran.feature.prayer.place.PrayerPlaceScreen
 import com.example.quran.feature.prayer.settings.PrayerSettingsScreen
 import com.example.quran.feature.prayer.times.PrayerTimesScreen
+import com.example.quran.feature.prayer.qibla.QiblaScreen
 import com.example.quran.core.design.scene.window.SceneView
 import com.example.quran.core.scene.STARTING_SCENE
 import com.example.quran.core.scene.painted.readyPlaces
@@ -39,6 +41,11 @@ import com.example.quran.entries.home.rememberHomeMoment
 /** The prayer times and the calendar with the pages of their choices. */
 internal fun EntryProviderScope<NavKey>.prayerAndCalendarEntries(wiring: State<ScreenWiring>) {
     entry<PrayerTimesPage> { wiring.value.PrayerTimesContent { wiring.value.back() } }
+    entry<QiblaPage> {
+        with(wiring.value) {
+            QiblaScreen(prayer, platform.qiblaCompass, onOpenPlace = { open(PrayerPlacePage) }, onBack = { back() })
+        }
+    }
     entry<PrayerSettingsPage> {
         with(wiring.value) {
             PrayerSettingsScreen(prayer, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onBack = { back() })
@@ -118,5 +125,5 @@ internal fun ScreenWiring.CalendarContent(onReturn: () -> Unit) {
 
 @Composable
 internal fun ScreenWiring.PrayerTimesContent(onReturn: () -> Unit) {
-    PrayerTimesScreen(prayer, prayerWindow(), onOpenSettings = { open(PrayerSettingsPage) }, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onOpenCalendar = { open(CalendarPage) }, onOpenMonth = { open(PrayerMonthPage) }, onOpenCall = { open(PrayerCallPage) }, onBack = onReturn)
+    PrayerTimesScreen(prayer, prayerWindow(), onOpenQibla = { open(QiblaPage) }, onOpenSettings = { open(PrayerSettingsPage) }, onOpenPlace = { open(PrayerPlacePage) }, onOpenMethod = { open(PrayerMethodPage) }, onOpenCalendar = { open(CalendarPage) }, onOpenMonth = { open(PrayerMonthPage) }, onOpenCall = { open(PrayerCallPage) }, onBack = onReturn)
 }

@@ -10,7 +10,7 @@ Prayer calculations, saved places, the month table, Imsak/iftar, the Hijri conve
 | Z7 | Province/state names for cities with the same name. | Waits for the owner's yes to fetch the region data. |
 | Z7 / SD6 | Arabic city names. | Waits for the interface-language choice and an approved, licence-checked alternate-name subset. |
 | Z3 | The reader's custom calculation angles. | Later; the 23 named methods are built. Custom values need explicit validation and provenance distinct from an authority's method. |
-| Z9 | A qibla compass driven by phone sensors. | Later; needs sensor, heading and device verification. The numerical bearing is built. |
+| Z9 | Native iOS heading and physical reference checks. | The [Android compass and shared diagram](../../../Azan/Prayer_Times/qibla.md) are built. Compare headings against known directions on hardware. |
 | Z20 | Approval for public word highlighting. | Android review builds use [signed timing downloads](../../../Azan/Adhan/listening_Player.md#timing-updates). See [word review](../../../Azan/open_Tasks.md#word-by-word) before enabling public use. |
 | C6 | A sourced explanation of what each special day means. | Waits for the owner's trusted source. Existing names, dates and source notes are built. [Special days](../../../Calendar/special_Days.md). |
 | C10 | Recommended fasting days. | Waits for a scholarly source chosen by the owner. Never make the list from memory. |

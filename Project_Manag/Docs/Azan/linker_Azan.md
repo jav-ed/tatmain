@@ -11,6 +11,7 @@ The [feature table](features.md) distinguishes working features from review buil
 **Prayer times** (`Prayer_Times/`): how the times are computed and where the place comes from.
 
 - [Calculation methods](Prayer_Times/calculation_Methods.md): the methods we offer with the angles and where each number was read (two sources where they exist), the Asr choice, the high latitude rules, the adjustments, how the times are computed and how they are checked against an independent source.
+- [Qibla](Prayer_Times/qibla.md) covers the Android compass, the offline diagram and when a direction is unreliable.
 - [Place and privacy](Prayer_Times/location_And_Privacy.md): how the reader gives the place (a city from a list, coordinates, the device), the permission wording and what the Privacy page says.
 - [Where the places come from](Prayer_Times/place_Sources.md): the answer to "GPS, a list or both, and is the world too big": 34,145 places inside the app (0.58 MB), why no per-country download and no service of ours, the numbers measured, the options compared and the open tasks. The naming rule for places is in [How places are named](../Decisions/place_Names.md).
 - [Coordinate time zones](Prayer_Times/coordinate_Time_Zones.md): the offline nearest-city suggestion, explicit acceptance, geographic limits, code ownership and verification.

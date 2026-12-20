@@ -14,7 +14,7 @@
     <!-- The Wi-Fi-only download choice observes the default connection; no SSID, nearby network or location is read. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- Only the approximate place, only when the reader taps "Use my place" on the place page of the prayer times, and the reading stays on the phone. Never the exact place and never
+    <!-- Only the approximate place, only when the reader taps "Use my place" on the prayer place or Qibla page, and the reading stays on the phone. Never the exact place and never
          the background: PrivacyClaimTest fails the day another location permission is added. The two features below are not required, so the app also installs on a device without them. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-feature android:name="android.hardware.location" android:required="false" />

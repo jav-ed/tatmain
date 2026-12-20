@@ -24,7 +24,7 @@ enum class LocateProblem {
 
 /** The answer of one reading: a point, or the reason there is none. */
 sealed interface LocateResult {
-    class Found(val coordinates: Coordinates) : LocateResult
+    class Found(val coordinates: Coordinates, val radiusMetres: Double? = null) : LocateResult
 
     class Failed(val problem: LocateProblem) : LocateResult
 }

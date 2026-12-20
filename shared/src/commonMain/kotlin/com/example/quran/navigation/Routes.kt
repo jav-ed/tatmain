@@ -155,6 +155,9 @@ data class ContactAboutCheck(val found: String) : Route
 @Serializable
 data object PrayerTimesPage : Route
 
+@Serializable
+data object QiblaPage : Route
+
 /** The choices behind the prayer times: place, method, Asr, the rule for far north places, minutes added, the clock. */
 @Serializable
 data object PrayerSettingsPage : Route

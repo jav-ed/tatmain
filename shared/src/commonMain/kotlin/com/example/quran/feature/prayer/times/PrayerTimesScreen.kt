@@ -33,6 +33,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.prayer.ClockStyle
+import com.example.quran.core.prayer.qibla.qiblaBearing
 import com.example.quran.core.prayer.PolarChoice
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.PrayerSettings
@@ -62,7 +63,7 @@ fun PrayerTimesScreen(
     control: PrayerControl,
     /** The sky and land of this hour, the window the next prayer stands on. Made where the features are wired together, as it is the home's picture. */
     window: SceneView,
-    onOpenSettings: () -> Unit, onOpenPlace: () -> Unit, onOpenMethod: () -> Unit, onOpenCalendar: () -> Unit, onOpenMonth: () -> Unit, onOpenCall: () -> Unit, onBack: () -> Unit,
+    onOpenQibla: () -> Unit, onOpenSettings: () -> Unit, onOpenPlace: () -> Unit, onOpenMethod: () -> Unit, onOpenCalendar: () -> Unit, onOpenMonth: () -> Unit, onOpenCall: () -> Unit, onBack: () -> Unit,
 ) {
     val now by rememberNowSeconds(control.clock)
     val outlook = remember(control.settings, control.calendar, now) { prayerOutlook(control.settings, control.clock, now, control.calendar) }
@@ -76,7 +77,10 @@ fun PrayerTimesScreen(
             panelKey = outlook is PrayerOutlook.NotSet,
             onBack = onBack,
             // The choices of the times are one touch away at the top, where a reader looks for them, and not a row at the end of a long page.
-            actions = { if (outlook !is PrayerOutlook.NotSet) IconSymbolButton(LucideIcons.SlidersHorizontal, "Method and place", onOpenSettings, tint = QuranTheme.colors.text) },
+            actions = {
+                IconSymbolButton(LucideIcons.Compass, "Open Qibla", onOpenQibla, tint = QuranTheme.colors.accent)
+                if (outlook !is PrayerOutlook.NotSet) IconSymbolButton(LucideIcons.SlidersHorizontal, "Method and place", onOpenSettings, tint = QuranTheme.colors.text)
+            },
         ) {
             when (outlook) {
                 is PrayerOutlook.NotSet -> {
@@ -84,7 +88,7 @@ fun PrayerTimesScreen(
                     if (soundCall != null) DefaultVoiceRow(soundCall, sheets::chooseDefault)
                 }
                 is PrayerOutlook.Unavailable -> NoTimesBlock(outlook, control, onOpenPlace)
-                is PrayerOutlook.Ready -> ReadyBlock(outlook, window, control.settings, control.calendar, control.call, soundCall, sheets, onOpenMethod, onOpenCalendar, onOpenMonth, onOpenCall)
+                is PrayerOutlook.Ready -> ReadyBlock(outlook, window, control.settings, control.calendar, control.call, soundCall, sheets, onOpenQibla, onOpenMethod, onOpenCalendar, onOpenMonth, onOpenCall)
             }
         }
         if (soundCall != null) SoundSheetLayers(soundCall, sheets, window)
@@ -94,7 +98,7 @@ fun PrayerTimesScreen(
 @Composable
 private fun ColumnScope.ReadyBlock(
     outlook: PrayerOutlook.Ready, window: SceneView, settings: PrayerSettings, calendar: CalendarSettings, call: CallControl?, soundCall: CallControl?, sheets: SoundSheets,
-    onOpenMethod: () -> Unit, onOpenCalendar: () -> Unit, onOpenMonth: () -> Unit, onOpenCall: () -> Unit,
+    onOpenQibla: () -> Unit, onOpenMethod: () -> Unit, onOpenCalendar: () -> Unit, onOpenMonth: () -> Unit, onOpenCall: () -> Unit,
 ) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
@@ -131,10 +135,8 @@ private fun ColumnScope.ReadyBlock(
     HairlineDivider()
     MenuRow("The month", PrayerMonthWords.rowLine(outlook.day, outlook.hijri?.date, calendar.lead), onOpenMonth, icon = LucideIcons.CalendarDays)
     HairlineDivider()
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        LucideIcon(LucideIcons.Compass, colors.accent, size = IconSize.action)
-        QuranText(PrayerWords.qibla(outlook.qiblaDegrees), typography.body)
-    }
+    val direction = remember(outlook.place) { outlook.place.qiblaBearing() }
+    MenuRow("Qibla", direction?.let { "${it.label} clockwise from true north" } ?: "Choose a more precise place", onOpenQibla, icon = LucideIcons.Compass)
     HairlineDivider()
     QuranText(PrayerWords.methodLine(outlook.place.name, outlook.method.displayName), typography.caption, color = colors.textSecondary)
 }

@@ -2,6 +2,8 @@ package com.example.quran
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.location.Location
+import android.os.SystemClock
 import android.location.LocationManager
 import android.os.Build
 import android.os.CancellationSignal
@@ -45,7 +47,11 @@ class AndroidPlaceLocator(private val activity: ComponentActivity) : PlaceLocato
         val provider = sources().firstOrNull(manager::isProviderEnabled) ?: return LocateResult.Failed(LocateProblem.NoSource)
         return try {
             val reading = withTimeoutOrNull(TIMEOUT_MILLIS) { read(manager, provider) }
-            if (reading == null) LocateResult.Failed(LocateProblem.TimedOut) else LocateResult.Found(reading)
+            if (reading == null || SystemClock.elapsedRealtimeNanos() - reading.elapsedRealtimeNanos !in 0L..60_000_000_000L) {
+                LocateResult.Failed(LocateProblem.TimedOut)
+            } else {
+                LocateResult.Found(Coordinates(reading.latitude, reading.longitude), reading.accuracy.toDouble().takeIf { reading.hasAccuracy() })
+            }
         } catch (revoked: SecurityException) {
             // The reader took the permission away between the question and the reading.
             LocateResult.Failed(LocateProblem.PermissionDenied)
@@ -67,11 +73,11 @@ class AndroidPlaceLocator(private val activity: ComponentActivity) : PlaceLocato
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) listOf(LocationManager.FUSED_PROVIDER, LocationManager.NETWORK_PROVIDER) else listOf(LocationManager.NETWORK_PROVIDER)
 
     // One fix from the source, null when it could not give one. Cancelling the coroutine (the time ran out) cancels the request at the phone too.
-    private suspend fun read(manager: LocationManager, provider: String): Coordinates? = suspendCancellableCoroutine { continuation ->
+    private suspend fun read(manager: LocationManager, provider: String): Location? = suspendCancellableCoroutine { continuation ->
         val signal = CancellationSignal()
         continuation.invokeOnCancellation { signal.cancel() }
         LocationManagerCompat.getCurrentLocation(manager, provider, signal, ContextCompat.getMainExecutor(activity), Consumer { location ->
-            continuation.resume(location?.let { Coordinates(it.latitude, it.longitude) })
+            continuation.resume(location)
         })
     }
 

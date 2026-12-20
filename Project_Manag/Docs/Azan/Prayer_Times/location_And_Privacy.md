@@ -4,6 +4,8 @@ The times depend on where the reader is: the latitude, the longitude and the tim
 
 The reader chooses the place. The [starting calculation method](calculation_Methods.md#first-use) is independent of it. Search works without permission and only tapping a result selects a city.
 
+The [Qibla finder](qibla.md) can check a place once without changing the saved place or the prayer times. Closing the page discards that check.
+
 ## How the reader gives the place
 
 | Way | What it needs | Status |

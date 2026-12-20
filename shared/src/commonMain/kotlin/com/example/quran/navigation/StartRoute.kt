@@ -63,6 +63,7 @@ private fun parseAboveHome(text: String): List<Route> {
     if (text == "notes") return listOf(MainMenu, NotesPage)
     if (text == "collections") return listOf(MainMenu, CollectionsPage)
     if (text == "goal") return listOf(MainMenu, ReadingGoalPage)
+    if (text == "qibla") return listOf(MainMenu, QiblaPage)
     if (text == "prayer") return listOf(MainMenu, PrayerTimesPage)
     if (text == "prayer:settings") return listOf(MainMenu, PrayerTimesPage, PrayerSettingsPage)
     if (text == "prayer:month") return listOf(MainMenu, PrayerTimesPage, PrayerMonthPage)

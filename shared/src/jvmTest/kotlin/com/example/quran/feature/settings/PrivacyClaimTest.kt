@@ -30,6 +30,7 @@ class PrivacyClaimTest {
             // The call to prayer: a notice at the minute (notices, an alarm at the exact minute, and setting the alarms again after a restart). None of them reaches the network, and the
             // privacy page says what each is for (When you use the call to prayer).
             "android.permission.POST_NOTIFICATIONS",
+            "android.permission.POST_PROMOTED_NOTIFICATIONS",
             "android.permission.SCHEDULE_EXACT_ALARM",
             "android.permission.RECEIVE_BOOT_COMPLETED",
         )
@@ -68,6 +69,7 @@ class PrivacyClaimTest {
     fun thePrivacyPageSaysWhatTheAppDoesWithThePlaceOfThePrayerTimes() {
         val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
         assertTrue("When you use the prayer times" in page, "the prayer times read a place, so the privacy page has to say what happens to it")
+        assertTrue("On the Qibla page" in page && "does not change your prayer times" in page)
         assertTrue("Use my place asks your phone where it is when you tap it" in page, "the app asks for the place of the phone, so the privacy page has to say when and what is kept")
         assertTrue("approximate place, not the exact one" in page && "not in the background" in page, "the privacy page says which place the app asks for")
     }
@@ -75,6 +77,7 @@ class PrivacyClaimTest {
     @Test
     fun thePrivacyPageSaysWhatTheCallToPrayerAsksForAndKeeps() {
         val page = File("src/commonMain/kotlin/com/example/quran/feature/settings/about/PrivacyScreen.kt").readText()
+        assertTrue("live prayer countdown" in page && "live notification" in page)
         assertTrue("When you use the call to prayer" in page, "the call to prayer asks for notices and alarms and keeps a list, so the privacy page has to say so")
         assertTrue("to show notices, to set an alarm at the exact minute, and to set the alarms again after your phone restarts" in page, "the privacy page names the three permissions of the call")
         assertTrue("the name of the prayer, the time and the name of the place you chose" in page && "left out of the phone's backup" in page, "the privacy page says what the list of calls holds and that it is not backed up")
