@@ -8,16 +8,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.rows.MenuRow
-import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.prayer.qibla.CompassReading
 import kotlin.math.roundToInt
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.text.QuranText
@@ -93,7 +89,8 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
     var panel by rememberSaveable { mutableStateOf<Panel?>(null) }
     fun close() { panel = null }
     LaunchedEffect(ready) { if (!ready && panel == Panel.Status) close() }
-    val heading = if (ready && !manual) key(point, compass) {
+    var retry by remember { mutableIntStateOf(0) }
+    val heading = if (ready && !manual) key(point, compass, retry) {
         val flow = remember { checkNotNull(compass).readings(checkNotNull(point)) }
         flow.collectAsState(CompassReading.Issue.Starting)
     } else null
@@ -129,41 +126,39 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
         Box(if (panel == null) Modifier else Modifier.clearAndSetSemantics { }) {
             PageScaffold("Qibla", onBack, panelScroll = scroll,
                 panelModifier = Modifier.onSizeChanged { viewport = with(density) { it.height.toDp() } }, actions = {
-                    if (ready && compass != null && heading?.value != CompassReading.Issue.Unavailable) {
-                        val label = when {
-                            manual -> "Live compass"
-                            heading?.value is CompassReading.Issue -> "Keep fixed"
-                            else -> "Fixed view"
-                        }
-                        TextButton(label, { manual = !manual }, modifier = Modifier.heightIn(min = Spacing.touchTarget))
-                    }
+                    if (ready) TextButton("Details", { panel = Panel.Status }, Modifier.heightIn(min = Spacing.touchTarget))
                 }) {
                 if (ready) {
-                    key(point, compass) { Finder(checkNotNull(bearing), heading?.value, viewport) }
-                    HairlineDivider()
-                    Column {
-                        MenuRow(checkNotNull(place), placeDetail, { panel = Panel.Location }, icon = LucideIcons.MapPin)
-                        MenuRow(STATUS, compassSummary(heading?.value), { panel = Panel.Status }, icon = LucideIcons.Compass)
+                    key(point, compass) {
+                        Finder(checkNotNull(bearing), heading?.value, viewport, checkNotNull(place),
+                            canSwitch = compass != null,
+                            onLocation = { panel = Panel.Location },
+                            onSwitch = { manual = !manual },
+                            onRetry = { retry++ })
                     }
                 } else {
-                    Column(Modifier.fillMaxWidth().heightIn(min = viewport * .85f), horizontalAlignment = Alignment.CenterHorizontally,
+                    val first = source == Source.Saved && saved == null && !checking
+                    Column(Modifier.fillMaxWidth().heightIn(min = viewport * .88f), horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(Spacing.l, Alignment.CenterVertically)) {
-                        LocationSeal()
+                        if (first && switches?.locationEnabled != false) LocationSeal() else KaabaSeal()
                         QuranText(action.title, type.title, textAlign = TextAlign.Center)
-                        QuranText(action.detail, type.body, color = colors.textSecondary, textAlign = TextAlign.Center)
+                        if (!first || switches?.locationEnabled == false || locator == null) {
+                            QuranText(action.detail, type.body, color = colors.textSecondary, textAlign = TextAlign.Center)
+                        }
                         if (!checking) {
-                            PrimaryButton(CHOOSE, { panel = Panel.Location }, Modifier.fillMaxWidth(), icon = LucideIcons.MapPin)
-                            if (source != Source.Saved && savedLabel != null) {
-                                TextButton("Use saved place", ::useSaved, Modifier.heightIn(min = Spacing.touchTarget))
-                            }
+                            LocationControls(savedName, source, switches, locator, blocked, inline = true,
+                                onOpenPlace, ::useSaved, ::checkLocation)
                         }
                     }
                 }
             }
         }
         FinderSheet(panel == Panel.Location, CHOOSE, ::close) {
-            if (ready) QuranText(checkNotNull(place), type.body, color = colors.textSecondary)
-            LocationControls(savedName, source, switches, locator, blocked, showSettings = !ready,
+            if (ready) {
+                QuranText(checkNotNull(place), type.body)
+                QuranText(placeDetail, type.caption, color = colors.textSecondary)
+            }
+            LocationControls(savedName, source, switches, locator, blocked, inline = false,
                 onOpenPlace = { close(); onOpenPlace() }, onUseSaved = { close(); useSaved() }, onCheck = ::checkLocation)
         }
         FinderSheet(panel == Panel.Status && ready, STATUS, ::close) {

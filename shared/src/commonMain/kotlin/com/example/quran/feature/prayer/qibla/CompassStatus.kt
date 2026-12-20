@@ -24,24 +24,15 @@ import com.example.quran.core.prayer.qibla.CompassReading.Issue
 import kotlin.math.roundToInt
 
 internal const val FIXED_LABEL = "Fixed diagram · North at the top"
-internal const val MAP_GUIDE = "Match N to true north on a map."
+internal const val MAP_GUIDE = "Line up N with north on a map. The gold line points from your selected place to the Kaaba."
 internal const val STATUS = "Compass and location"
 internal const val CHOOSE = "Choose location"
-
-internal fun Issue.advice(): String = when (this) {
-    Issue.Starting -> "Finding north… Keep your phone flat."
-    Issue.Tilted -> "Hold your phone flat, screen facing up."
-    Issue.Interference -> "Compass paused. Move away from magnets."
-    Issue.Uncertain -> "Slowly move your phone in a figure eight."
-    Issue.Stale -> "Compass paused. Check compass and location below."
-    Issue.Unavailable -> "No compass available. $MAP_GUIDE"
-}
 
 internal fun compassSummary(reading: CompassReading?): String = when (reading) {
     is CompassReading.Heading -> reading.errorDegrees?.let { "Compass accuracy about ±${it.roundToInt().coerceAtLeast(1)}°" }
         ?: "Approximate direction"
-    is Issue -> if (reading == Issue.Unavailable) "No compass available" else MAP_GUIDE
-    null -> "The diagram stays still as you turn."
+    is Issue -> if (reading == Issue.Unavailable) "No compass available" else "Compass paused"
+    null -> "Fixed diagram"
 }
 
 @Composable
@@ -56,15 +47,14 @@ internal fun CompassStatus(reading: CompassReading?, switches: LocationSwitches?
         Issue.Tilted -> "The phone is tilted too far to tell which way the top edge points."
         Issue.Uncertain -> "The compass reading is uncertain. Move away from magnets and slowly trace a figure eight with the phone."
         Issue.Starting -> "Waiting for the first compass reading."
-        Issue.Stale -> "The compass stopped sending readings. To retry, tap Keep fixed and then Live compass."
+        Issue.Stale -> "The compass stopped sending readings. Close Details and tap Retry compass."
         Issue.Unavailable -> "Your phone can’t provide a live compass."
-        null -> "The dashed line runs from your selected place to the Kaaba. $MAP_GUIDE"
+        null -> "The diagram stays still as you turn your phone. $MAP_GUIDE"
     }
-    val title = if (reading is Issue && reading != Issue.Unavailable) "Compass paused" else compassSummary(reading)
-    QuranText(title, type.body)
+    QuranText(compassSummary(reading), type.body)
     QuranText(explanation, type.caption, color = colors.textSecondary)
     if (reading is Issue && reading != Issue.Unavailable) {
-        QuranText("The live compass returns when readings are steady. $MAP_GUIDE", type.caption, color = colors.textSecondary)
+        QuranText("The live compass returns when readings are steady. Tap View diagram to use a map instead.", type.caption, color = colors.textSecondary)
     }
     HairlineDivider()
     QuranText(if (temporary) "One-time location" else "Saved prayer place", type.body)

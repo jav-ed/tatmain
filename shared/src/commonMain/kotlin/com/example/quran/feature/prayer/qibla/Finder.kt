@@ -12,6 +12,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.feedback.rememberTicks
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
@@ -28,7 +29,25 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 @Composable
-internal fun Finder(bearing: QiblaBearing, reading: CompassReading?, viewport: Dp) {
+internal fun Finder(
+    bearing: QiblaBearing, reading: CompassReading?, viewport: Dp, place: String,
+    canSwitch: Boolean, onLocation: () -> Unit, onSwitch: () -> Unit, onRetry: () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        LocationPicker(place, onLocation)
+        if (reading is Issue && reading != Issue.Unavailable) {
+            Recovery(reading, bearing, viewport, onSwitch, onRetry)
+        } else {
+            Instrument(bearing, reading, viewport)
+            if (canSwitch && reading != Issue.Unavailable) {
+                TextButton(if (reading == null) RETURN else DIAGRAM, onSwitch, Modifier.heightIn(min = Spacing.touchTarget))
+            }
+        }
+    }
+}
+
+@Composable
+private fun Instrument(bearing: QiblaBearing, reading: CompassReading?, viewport: Dp) {
     val live = reading as? CompassReading.Heading
     val issue = reading as? Issue
     val turn = live?.let { turnTo(it.northDegrees, bearing.degrees) }
@@ -45,7 +64,7 @@ internal fun Finder(bearing: QiblaBearing, reading: CompassReading?, viewport: D
         }
     }
     val detail = when {
-        issue != null -> issue.advice()
+        issue != null -> "${issue.advice()} $MAP_GUIDE"
         live == null -> MAP_GUIDE
         aligned -> "The top of your phone points to the Kaaba."
         near -> "The top edge points roughly toward the Kaaba."
@@ -53,7 +72,11 @@ internal fun Finder(bearing: QiblaBearing, reading: CompassReading?, viewport: D
     }
     val type = QuranTheme.typography
     val colors = QuranTheme.colors
-    val mode = if (live == null) FIXED_LABEL else "Live compass"
+    val mode = when {
+        live == null -> FIXED_LABEL
+        live.errorDegrees == null -> "Live compass · Approximate direction"
+        else -> "Live compass"
+    }
     val guidance = @Composable {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             QuranText(mode, type.label, color = colors.accent, textAlign = TextAlign.Center)
@@ -68,8 +91,8 @@ internal fun Finder(bearing: QiblaBearing, reading: CompassReading?, viewport: D
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val wide = maxWidth >= 488.dp
         val short = wide && (viewport < 300.dp || isLargeText())
-        val room = if (wide) Spacing.xxl else if (isLargeText()) 256.dp else 218.dp
-        val diameter = (viewport - room).coerceIn(152.dp, 304.dp)
+        val room = if (wide) 102.dp else if (isLargeText()) 398.dp else 326.dp
+        val diameter = (viewport - room).coerceIn(152.dp, 322.dp)
         val dial = @Composable {
             Box(Modifier.widthIn(max = diameter), contentAlignment = Alignment.Center) {
                 // Drop an unsafe needle immediately. Only the return of a reliable heading fades in.

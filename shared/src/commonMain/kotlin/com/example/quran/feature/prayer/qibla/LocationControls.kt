@@ -8,7 +8,14 @@ import com.example.quran.core.prayer.model.Coordinates
 import com.example.quran.core.prayer.place.WorldPlaces
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
+import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.icons.IconSize
+import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.components.controls.PrimaryButton
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.text.QuranText
@@ -52,40 +59,45 @@ internal fun locationAction(
 @Composable
 internal fun LocationControls(
     saved: String?, source: Source, switches: LocationSwitches?, locator: PlaceLocator?,
-    blocked: Boolean, showSettings: Boolean, onOpenPlace: () -> Unit, onUseSaved: () -> Unit, onCheck: () -> Unit,
+    blocked: Boolean, inline: Boolean, onOpenPlace: () -> Unit, onUseSaved: () -> Unit, onCheck: () -> Unit,
 ) {
     val type = QuranTheme.typography
     val colors = QuranTheme.colors
-    val needsPlace = saved == null && source !is Source.Reading
-    val offlineFirst = needsPlace || source is Source.Failure || source == Source.Interrupted || source == Source.Expired
+    val initial = inline && saved == null && source == Source.Saved
+    val offline = switches?.locationEnabled == false
+    val city = if (saved == null) "Choose a city" else "Change prayer place"
+    val check = if (source == Source.Saved) "Use my location" else "Check location again"
+    val cityNote = "Choose a city or coordinates for Qibla and prayer times."
+    val deviceNote = "One approximate check. Your prayer times stay the same."
+    if (initial && !offline && locator != null) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            PrimaryButton(check, onCheck, Modifier.fillMaxWidth(), icon = LucideIcons.Target)
+            QuranText(deviceNote, type.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(Spacing.xs))
+            TextButton(city, onOpenPlace, Modifier.heightIn(min = Spacing.touchTarget))
+            QuranText("Works offline and sets your prayer times.", type.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
+        }
+        return
+    }
     Column(Modifier.fillMaxWidth()) {
         if (source != Source.Saved && saved != null) {
-            if (source is Source.Reading) {
-                MenuRow("Use saved place", saved, onUseSaved, icon = LucideIcons.MapPin)
-            } else {
-                PrimaryButton("Use $saved", onUseSaved, modifier = Modifier.fillMaxWidth(), icon = LucideIcons.MapPin)
-            }
+            MenuRow("Use saved place", saved, onUseSaved, icon = LucideIcons.MapPin)
         }
-        if (offlineFirst) PlaceRow(saved, onOpenPlace)
+        if (inline) MenuRow(city, cityNote, onOpenPlace, icon = LucideIcons.MapPin)
         if (locator != null) {
             when {
                 blocked -> locator.openPermissionSettings?.let { open ->
                     MenuRow("Open app settings", "Permissions · Location", open, icon = LucideIcons.Settings)
                 }
-                switches?.locationEnabled == false -> {
-                    locator.openLocationSettings?.let { open ->
-                        MenuRow("Open location settings", "Turn on Location to check this device", open, icon = LucideIcons.Settings)
-                    }
+                offline -> locator.openLocationSettings?.let { open ->
+                    MenuRow("Open location settings", "Turn on Location to check this device", open, icon = LucideIcons.Settings)
                 }
-                else -> MenuRow(
-                    if (source == Source.Saved) "Check current location" else "Check location again",
-                    "One approximate check for Qibla. Prayer times stay the same.", onCheck, icon = LucideIcons.Target,
-                )
+                else -> MenuRow(check, deviceNote, onCheck, icon = LucideIcons.Target)
             }
         }
-        if (!offlineFirst) PlaceRow(saved, onOpenPlace)
+        if (!inline) MenuRow(city, cityNote, onOpenPlace, icon = LucideIcons.MapPin)
         val denied = source is Source.Failure && source.problem == LocateProblem.PermissionDenied
-        if (showSettings && switches != null && !blocked && !(denied && switches.permissionGranted != true)) {
+        if (inline && switches != null && !blocked && !(denied && switches.permissionGranted != true)) {
             QuranText("Phone settings", type.label, Modifier.padding(top = Spacing.s), color = colors.textSecondary)
             QuranText(switches.description(), type.caption, color = colors.textSecondary)
         }
@@ -93,9 +105,15 @@ internal fun LocationControls(
 }
 
 @Composable
-private fun PlaceRow(saved: String?, onOpenPlace: () -> Unit) {
-    MenuRow(if (saved == null) "Choose a prayer place" else "Change prayer place",
-        "Choose a city or coordinates for Qibla and prayer times.", onOpenPlace, icon = LucideIcons.MapPin)
+internal fun LocationPicker(place: String, onClick: () -> Unit) {
+    val ink = QuranTheme.colors
+    Row(Modifier.heightIn(min = Spacing.touchTarget).clickable(onClickLabel = CHOOSE, role = Role.Button, onClick = onClick)
+        .padding(horizontal = Spacing.m, vertical = Spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
+        LucideIcon(LucideIcons.MapPin, ink.accent, size = IconSize.small)
+        QuranText(place, QuranTheme.typography.caption, Modifier.weight(1f, fill = false), textAlign = TextAlign.Center)
+        LucideIcon(LucideIcons.ChevronDown, ink.accent, size = IconSize.small)
+    }
 }
 
 internal fun LocationSwitches.description(): String {

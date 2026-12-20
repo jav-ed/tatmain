@@ -53,8 +53,17 @@ internal fun FixedDiagram(degrees: Double) {
             }
         }
         drawCircle(gold.copy(alpha = .4f), r * .53f, style = Stroke(fine))
+        // Keep the north cue separate from the Kaaba marker, including for a bearing of zero.
+        drawPath(Path().apply {
+            moveTo(r, r * .014f)
+            lineTo(r * 1.045f, r * .106f)
+            lineTo(r, r * .084f)
+            lineTo(r * .955f, r * .106f)
+            close()
+        }, gold)
         letters.forEachIndexed { index, text ->
             val at = polar(index * 90f, r * .79f)
+            if (index == 0) drawCircle(ink.heroDeep, r * .091f, at)
             val scale = minOf(1f, r * .18f / maxOf(text.size.width, text.size.height))
             scale(scale, scale, at) { drawText(text, topLeft = at - Offset(text.size.width / 2f, text.size.height / 2f)) }
         }

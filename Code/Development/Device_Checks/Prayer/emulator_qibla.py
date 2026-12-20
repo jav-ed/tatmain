@@ -64,7 +64,7 @@ def check(serial, bearing, heading, expected):
         match = re.search(r"Turn (left|right) (?:about )?(\d+)°", text)
         if expected:
             fixed = expected != "Close to the Qibla"
-            mode = "Fixed diagram · North at the top" if fixed else "Live compass"
+            mode = "Fixed diagram" if fixed else "Live compass"
             if mode in text and expected in text and not match and "Facing the Qibla" not in text and f"{round(bearing) % 360}°" in text:
                 print(f"{heading:.1f}°: {expected}", flush=True)
                 return
@@ -89,11 +89,15 @@ def main():
         parser.error("Use a disposable emulator started with --read-only.")
     bearing, distance, field = reference(args.city, args.country)
     page = screen(serial)
-    # The automatic diagram keeps sampling. A deliberately pinned diagram stops the sensors.
-    sampling = {"Fixed view", "Keep fixed"}.intersection(page.splitlines())
-    if not sampling or f"{args.city}," not in page or "Saved prayer place" not in page:
+    # The preview keeps sampling. Opening the full diagram stops the sensors.
+    sampling = "View diagram" in page
+    if not sampling or not any(line.startswith(f"{args.city},") for line in page.splitlines()):
         raise ValueError(f"Open the live Qibla page with {args.city} selected.")
     reference_line = f"{round(bearing) % 360}°\nFrom true north\n{round(distance):,} km"
+    if "Live compass" not in page:
+        pose(serial, field, bearing - 45)
+        check(serial, bearing, bearing - 45, None)
+        page = screen(serial)
     if reference_line not in page:
         raise AssertionError(f"Expected {reference_line}. Got:\n{page}")
     print(f"{args.city}: verified {reference_line}", flush=True)

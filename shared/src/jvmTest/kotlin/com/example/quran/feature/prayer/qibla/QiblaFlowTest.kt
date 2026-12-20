@@ -50,12 +50,10 @@ class QiblaFlowTest : FlowTest() {
                 return LocateResult.Failed(LocateProblem.PermissionBlocked)
             }
         }
-        runApp(newStore(), ready = "Choose location", startRoutes = parseStartRoute("qibla"), placeLocator = locator) {
-            onNodeWithText("Choose location").performScrollTo().performClick()
-            onNodeWithText("Check current location").performScrollTo().performClick()
+        runApp(newStore(), ready = "Use my location", startRoutes = parseStartRoute("qibla"), placeLocator = locator) {
+            onNodeWithText("Use my location").performScrollTo().performClick()
             assertShown("Location access is blocked")
-            onNodeWithText("Choose location").performScrollTo().performClick()
-            assertShown("Choose a prayer place")
+            assertShown("Choose a city")
             assertMissing("Check location again")
             onNodeWithText("Open app settings").performScrollTo().performClick()
             assertTrue(opened)
@@ -68,30 +66,35 @@ class QiblaFlowTest : FlowTest() {
     @Test fun interruptedHeadingKeepsTheBearingAndOnlyLiveReadingsCanGiveTurns() {
         val state = MutableStateFlow<CompassReading>(CompassReading.Heading(90.0, null))
         val locator = com.example.quran.core.prayer.place.FixedPlaceLocator(berlin)
-        runApp(newStore(), ready = CHOOSE, startRoutes = parseStartRoute("qibla"),
+        runApp(newStore(), ready = "Use my location", startRoutes = parseStartRoute("qibla"),
             placeLocator = locator, qiblaCompass = QiblaCompass { state }) {
             assertMissing("137°")
-            onNodeWithText(CHOOSE).performScrollTo().performClick()
-            onNodeWithText("Check current location").performScrollTo().performClick()
+            assertShown("Choose a city")
+            onNodeWithText("Use my location").performScrollTo().performClick()
             assertShown("Turn right about 45°")
             for (issue in CompassReading.Issue.entries) {
                 state.value = issue
-                assertShown(issue.advice())
-                assertShown(FIXED_LABEL)
-                assertShown("Southeast")
-                assertShown("137°")
+                assertShown(issue.advice(), substring = true)
+                assertShown("Fixed diagram", substring = true)
+                assertShown("Southeast", substring = true)
+                assertShown("137°", substring = true)
                 assertMissing("Turn right about 45°")
                 assertMissing("Facing the Qibla")
             }
+            state.value = CompassReading.Issue.Interference
+            assertShown("Show calibration")
+            onNodeWithText("Show calibration").performScrollTo().performClick()
+            state.value = CompassReading.Issue.Tilted
+            assertShown("Calibrate the compass")
             state.value = CompassReading.Heading(90.0, null)
             assertShown("Turn right about 45°")
-            onNodeWithText("Fixed view").performClick()
+            onNodeWithText("View diagram").performScrollTo().performClick()
             assertShown(FIXED_LABEL)
             state.value = CompassReading.Heading(180.0, null)
             assertShown(MAP_GUIDE)
-            onNodeWithText("Live compass").performClick()
+            onNodeWithText("Live compass").performScrollTo().performClick()
             assertShown("Turn left about 45°")
-            onNodeWithText(STATUS).performScrollTo().performClick()
+            onNodeWithText("Details").performClick()
             assertShown("One-time location")
         }
     }
@@ -100,10 +103,9 @@ class QiblaFlowTest : FlowTest() {
         val feedback = RecordingHaptics()
         val state = MutableStateFlow<CompassReading>(CompassReading.Heading(90.0, null))
         val locator = com.example.quran.core.prayer.place.FixedPlaceLocator(berlin)
-        runApp(newStore(), ready = "Choose location", startRoutes = parseStartRoute("qibla"),
+        runApp(newStore(), ready = "Use my location", startRoutes = parseStartRoute("qibla"),
             placeLocator = locator, qiblaCompass = QiblaCompass { state }, haptic = feedback) {
-            onNodeWithText("Choose location").performScrollTo().performClick()
-            onNodeWithText("Check current location").performScrollTo().performClick()
+            onNodeWithText("Use my location").performScrollTo().performClick()
             assertShown("Turn right about 45°")
             state.value = CompassReading.Heading(137.0, null)
             assertShown("Close to the Qibla")

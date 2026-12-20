@@ -4,11 +4,11 @@ For the Tatmain_Web features page, give Qibla its own section beside Prayer time
 
 ## What readers can download
 
-As of 20 December 2026, [the public Android release](https://github.com/jav-ed/tatmain/releases/latest) is **0.9.0**. Its Prayer times page gives a bearing in degrees. The original finder is in app source at `dbe3d3ab`. The automatic fixed diagram and combined location selector described here are newer. The original 0.10.0 draft predates it.
+As of 20 December 2026, [the public Android release](https://github.com/jav-ed/tatmain/releases/latest) is **0.9.0**. Its Prayer times page gives a bearing in degrees. The original finder is in app source at `dbe3d3ab`. The recovery illustrations, diagram preview and direct location choices described here are newer. Check for these controls on the build being promoted. The original 0.10.0 draft predates it.
 
 - **For 0.9.0**, use “Open Prayer times to see the direction of the Kaaba in degrees clockwise from true north.”
 - **For a preview**, label the section “Android development preview” and link to [Latest build](https://github.com/jav-ed/tatmain/releases/tag/latest-build) only after verifying that APK includes the finder.
-- **For the public launch**, check the numbered APK itself. Open **Overview → Qibla** and verify the **Fixed view** action and the location selector below the dial. Only then use the full copy with the normal Android download link. Keep live compass claims specific to Android.
+- **For the public launch**, check the numbered APK itself. Open **Overview → Qibla** and verify the **View diagram** action and the location selector below the title. Only then use the full copy with the normal Android download link. Keep live compass claims specific to Android.
 
 ## Suggested page copy
 
@@ -16,11 +16,13 @@ As of 20 December 2026, [the public Android release](https://github.com/jav-ed/t
 
 Away from home? Open **Overview → Qibla** in Tatmain. Hold your phone flat and turn until the gold needle meets the marker at the top. The top edge of your phone points toward the Kaaba.
 
-**Keep your prayer times as they are.** Tap the place below the dial or **Choose location**, then **Check current location** for a single approximate reading. It stays on your phone and expires after five minutes. Your saved prayer place stays the same.
+**Keep your prayer times as they are.** Tap **Use my location** for one approximate reading. If you already have a saved place, tap its name below the title first. It stays on your phone and expires after five minutes. Your saved prayer place stays the same.
 
-**Choose a place offline.** Search for a city or enter coordinates without giving Tatmain location access. Choosing **Change prayer place** sets the place for prayer times too.
+**Choose a place offline.** Tap **Choose a city** to search offline or enter coordinates without giving Tatmain location access. Choosing **Change prayer place** sets the place for prayer times too.
 
-**Use a map when you need one.** Choose **Fixed view** and match N to true north on your map. Follow the dashed line from the central dot toward the Kaaba. The diagram stays still as you turn the phone.
+**Use a map when you need one.** Choose **View diagram** and match N to true north on your map. Follow the dashed line from the central dot toward the Kaaba. The diagram stays still as you turn the phone.
+
+**If the compass pauses**, Tatmain shows how to hold the phone flat or move away from magnets. Tap **Show calibration** to see how to move the phone in a figure eight. The live compass resumes when readings settle.
 
 ## What to show
 
@@ -31,7 +33,8 @@ Use one large phone on a wide screen, alongside the copy. On a narrow screen, pu
 | 1 · Find your direction | Use **Turn first**, the implemented layout. Show the location source, large turn instruction, gold needle, central Kaaba and fixed top marker. Keep the true-north bearing and distance beneath the dial. |
 | 2 · Turn | Example from Berlin with the top edge pointing east. The bearing is **137°** and the instruction is **Turn right 47°**. As the phone turns right, the needle moves toward the top. The bearing stays at 137°. |
 | 3 · Arrive | With a reliable, steady reading, show **Facing the Qibla** and the check mark. A brief vibration depends on touch feedback. Without a usable error estimate, show **Close to the Qibla** and **Approximate direction**. |
-| 4 · Need another way? | Show **Fixed diagram** beside the live example. Keep north at the top and the Kaaba at 137° for Berlin. Show the dashed line without a needle. |
+| 4 · Recover | Pair the magnet illustration with the figure-eight demonstration. The small diagram keeps the selected place’s bearing visible. The moving phone teaches a gesture. Its angle does not show the Qibla. |
+| 5 · Need another way? | Show **Fixed diagram** beside the live example. Keep north at the top and the Kaaba at 137° for Berlin. Show the dashed line without a needle. |
 
 If the page uses motion, let the reader replay a single turn. Provide a still version for reduced motion. Label simulated readings as examples. Suggested alt text for the first frame is “Tatmain’s Qibla compass in Berlin showing a 47-degree turn to the right.” Keep all instructions available as page text.
 
@@ -39,7 +42,7 @@ If the page uses motion, let the reader replay a single turn. Provide a still ve
 
 **Does GPS have to be on?** A saved place works offline with Location off. GPS enabled means the phone’s provider is on. A fresh reading also depends on permission and a usable location signal.
 
-**Why did the needle disappear?** Hold the phone flat, screen up, and move away from metal or magnetic accessories. Tatmain pauses guidance when it detects interference, excessive tilt or unreliable readings. The fixed diagram appears automatically for a usable place. The live compass resumes when readings settle unless you select **Keep fixed**.
+**Why did the needle disappear?** Hold the phone flat, screen up, and move away from metal or magnetic accessories. Tatmain pauses guidance when it detects interference, excessive tilt or unreliable readings. For a usable place, the bearing remains visible beside the diagram preview. Opening the full diagram pauses the sensors until you tap **Live compass**.
 
 **How accurate is it?** The bearing is calculated from the selected place. The live turn also depends on the phone’s compass. Some phones give no angular error estimate. Avoid promises of exact alignment, a fixed accuracy in degrees or a guaranteed result indoors.
 
