@@ -52,7 +52,7 @@ internal fun Password(s: BackupSession, save: (String) -> Unit) {
     if (creating) {
         Secret("Repeat password", repeat) { repeat = it }
         if (repeat.isNotEmpty() && first != repeat) Copy("The passwords don’t match.")
-        Copy("Keep your password somewhere safe. Tatmain can’t reset it.")
+        Copy("Keep your password safe. Tatmain can’t reset it.")
         PrimaryButton("Choose where to save", { s.create(first, save) }, Modifier.fillMaxWidth(),
             first.isNotBlank() && first.length >= 12 && first == repeat, Icons.Folder)
     } else {

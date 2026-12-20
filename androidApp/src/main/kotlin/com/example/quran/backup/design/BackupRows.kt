@@ -25,6 +25,8 @@ import java.util.Date
 internal fun stamp(time: Long) = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(time))
 internal fun clock(time: Long) = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(time))
 
+internal fun packCount(size: Int) = if (size == 1) "1 pack" else "$size packs"
+internal fun widgetCount(size: Int) = if (size == 1) "1 widget design" else "$size widget designs"
 
 @Composable
 internal fun Copy(text: String, center: Boolean = false) {
@@ -92,7 +94,7 @@ internal fun Selection(session: BackupSession, file: PortableFile, importing: Bo
                     ?: "Keep this phone’s position" else session.label(checkNotNull(file.position))
                 Group.Settings -> if (importing && !chosen) "Keep this phone’s choices" else "Reading, appearance, prayer and Adhan"
                 Group.Widgets -> "${file.widgets?.size} to set up on the home screen"
-                Group.Library -> "${file.library?.size} packs · Files downloaded separately"
+                Group.Library -> "${packCount(checkNotNull(file.library).size)} · Files downloaded separately"
                 Group.Places -> "Includes locations and adjustments"
                 Group.History -> "Searches and recent reading"
             }

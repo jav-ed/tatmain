@@ -114,7 +114,7 @@ private fun LibrarySetup(center: DownloadCenter, ids: List<String>, manage: () -
         else -> {
             if (required.unavailable.isNotEmpty()) Copy("Unavailable in this catalogue: ${required.unavailable.size}.")
             if (missing.isNotEmpty()) {
-                Copy("${missing.size} packs still needed. Review the list before starting a transfer.")
+                Copy("${packCount(missing.size)} still needed. Review the list before starting a transfer.")
                 if (!review) TextButton("Review downloads", { review = true })
                 else {
                     center.policy?.let { policy ->

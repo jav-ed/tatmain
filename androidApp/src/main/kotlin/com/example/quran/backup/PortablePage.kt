@@ -149,13 +149,13 @@ private fun ColumnScope.Overview(s: BackupSession) {
         ).joinToString(" · ").ifEmpty { "Excluded" }, onClick = edit)
         HairlineDivider()
         Choice(Icons.SlidersHorizontal, "Settings & widgets", listOfNotNull(
-            saved.settings?.let { "Preferences" }, saved.widgets?.let { "${it.size} widget designs" }
+            saved.settings?.let { "Preferences" }, saved.widgets?.let { widgetCount(it.size) }
         ).joinToString(" · ").ifEmpty { "Excluded" }, onClick = edit)
         HairlineDivider()
         Choice(Icons.AudioLines, "Offline library", when {
             f.library == null -> s.libraryStatus()
             f.library.isNullOrEmpty() -> "No downloaded packs"
-            else -> saved.library?.let { "List of ${it.size} packs · Files stay here" } ?: "Excluded"
+            else -> saved.library?.let { "${packCount(it.size)} · List only" } ?: "Excluded"
         }, onClick = edit)
         if (saved.history != null || saved.places != null) {
             HairlineDivider()
