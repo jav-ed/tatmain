@@ -93,6 +93,25 @@ Find the Qibla and choose which prayers you would like to hear the adhan for.
   </picture>
 </p>
 
+Keep today’s prayer times in one quiet notification. Highlight the current prayer or the next one, and expand it to see the whole day.
+
+<p align="center">
+  <img width="100%" src="https://assets.tatmain.javedab.com/readme/prayer-notifications-e3293eefc4ad.webp" alt="Tatmain’s three Android notification designs, All six, Now and next, and Horizon, show Maghrib as the current prayer, with Isha next">
+</p>
+
+<details>
+<summary>See the three designs on a phone</summary>
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/prayer-notifications-still-75136ba70ef2.webp">
+    <img width="100%" src="https://assets.tatmain.javedab.com/readme/prayer-notifications-facf23f7927c.webp" alt="On the left, the Prayer timetable settings switch between All six, Now and next, and Horizon. On the right, the matching notification, folded and expanded">
+  </picture>
+</p>
+
+</details>
+
 [Explore scenes](https://tatmain.javedab.com/en/#scenes) · [Hear the adhan](https://tatmain.javedab.com/en/adhan/)
 
 <details>
@@ -155,7 +174,7 @@ You can find the individual credits for translations, recitations, fonts and pho
 <details>
 <summary>Artwork and photograph credits</summary>
 
-The paintings were made for Tatmain. The arch shows Sunlit courtyard in light mode and Andalusia in dark mode. We recorded Andalusia in the Android app. The paper plane is adapted from Tatmain’s [contact page](https://tatmain.javedab.com/en/contact/).
+The paintings were made for Tatmain. The arch shows Sunlit courtyard in light mode and Andalusia in dark mode. We recorded Andalusia in the Android app. The Horizon notification shows Dusk. The paper plane is adapted from Tatmain’s [contact page](https://tatmain.javedab.com/en/contact/).
 
 The reader shows the English translation by Saheeh International. The portrait of Ahmad Al Nufais on Home and in the player comes from the [Bayaan app](https://github.com/thebayaan/Bayaan/blob/991a17992a9073827df043ce1e53278db005322e/assets/reciter-images/Ahmad-Al-Nufais.webp).
 
