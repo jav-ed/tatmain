@@ -16,7 +16,7 @@ As of 20 December 2026, [the public Android release](https://github.com/jav-ed/t
 
 Away from home? Open **Overview → Qibla** in Tatmain. Hold your phone flat and turn until the gold needle meets the marker at the top. The top edge of your phone points toward the Kaaba.
 
-**Keep your prayer times as they are.** Tap **Use my location** for one approximate reading. If you already have a saved place, tap its name below the title first. It stays on your phone and expires after five minutes. Your saved prayer place stays the same.
+**Travelling?** If the place under the title says **Saved**, tap it and choose **Use my location**. The label changes to **Current location · Checked once**. This approximate reading stays on your device for up to five minutes. Your prayer place and prayer times stay the same.
 
 **Choose a place offline.** Tap **Choose a city** to search offline or enter coordinates without giving Tatmain location access. Choosing **Change prayer place** sets the place for prayer times too.
 
@@ -39,6 +39,8 @@ Use one large phone on a wide screen, alongside the copy. On a narrow screen, pu
 If the page uses motion, let the reader replay a single turn. Provide a still version for reduced motion. Label simulated readings as examples. Suggested alt text for the first frame is “Tatmain’s Qibla compass in Berlin showing a 47-degree turn to the right.” Keep all instructions available as page text.
 
 ## Questions worth answering
+
+**What if the compass won’t start?** If Android can’t start a sensor, choose **Retry compass**. On a device without the required sensors, use the fixed diagram with a map. The finder doesn’t need a camera.
 
 **Does GPS have to be on?** A saved place works offline with Location off. GPS enabled means the phone’s provider is on. A fresh reading also depends on permission and a usable location signal.
 

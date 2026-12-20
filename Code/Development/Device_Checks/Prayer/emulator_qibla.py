@@ -91,7 +91,7 @@ def main():
     page = screen(serial)
     # The preview keeps sampling. Opening the full diagram stops the sensors.
     sampling = "View diagram" in page
-    if not sampling or not any(line.startswith(f"{args.city},") for line in page.splitlines()):
+    if not sampling or not any(line.startswith(f"Saved · {args.city},") for line in page.splitlines()):
         raise ValueError(f"Open the live Qibla page with {args.city} selected.")
     reference_line = f"{round(bearing) % 360}°\nFrom true north\n{round(distance):,} km"
     if "Live compass" not in page:

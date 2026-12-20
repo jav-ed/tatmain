@@ -13,6 +13,8 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.quran.core.design.components.controls.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
@@ -63,6 +65,10 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
     }
     val reading = source as? Source.Reading
     val seconds = reading?.remaining(control.clock.nowUtcSeconds())
+    // Sleep may suspend the delay. Recheck the original deadline before showing a travelling fix again.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        session.checkExpiry(control.clock.nowUtcSeconds())
+    }
     LaunchedEffect(reading, switches) {
         if (reading != null) {
             delay(reading.remaining(control.clock.nowUtcSeconds()) * 1000)
@@ -97,6 +103,7 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
     val savedName = if (savedLabel == DevicePlace.NAME && saved?.name == DevicePlace.NAME)
         devicePlaceLabel(saved.coordinates) else savedLabel
     val place = if (reading != null) "Current location" else savedName
+    val locationLabel = if (reading == null) savedName?.let { "Saved · $it" } else "Current location · Checked once"
     val placeDetail = when {
         reading == null -> "Saved prayer place"
         reading.fix.radiusMetres == null -> "One-time check · Qibla only"
@@ -130,7 +137,7 @@ fun QiblaScreen(control: PrayerControl, compass: QiblaCompass?, onOpenPlace: () 
                 }) {
                 if (ready) {
                     key(point, compass) {
-                        Finder(checkNotNull(bearing), heading?.value, viewport, checkNotNull(place),
+                        Finder(checkNotNull(bearing), heading?.value, viewport, checkNotNull(locationLabel),
                             canSwitch = compass != null,
                             onLocation = { panel = Panel.Location },
                             onSwitch = { manual = !manual },

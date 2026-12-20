@@ -132,7 +132,7 @@ class PrayerFlowTest : FlowTest() {
             onNodeWithText("Use my location").performScrollTo().performClick()
             assertShown("137°", substring = true)
             assertShown("Fixed diagram · North at the top")
-            onNodeWithText("Current location").performScrollTo().performClick()
+            onNodeWithText("Current location · Checked once").performScrollTo().performClick()
             assertEquals("Makkah", store.saved().place?.name)
             onNodeWithText("Use saved place").performScrollTo().performClick()
             assertMissing("137°", substring = true)

@@ -31,7 +31,10 @@ internal const val CHOOSE = "Choose location"
 internal fun compassSummary(reading: CompassReading?): String = when (reading) {
     is CompassReading.Heading -> reading.errorDegrees?.let { "Compass accuracy about ±${it.roundToInt().coerceAtLeast(1)}°" }
         ?: "Approximate direction"
-    is Issue -> if (reading == Issue.Unavailable) "No compass available" else "Compass paused"
+    Issue.Unavailable -> "No compass available"
+    Issue.StartFailed -> "Compass couldn’t start"
+    Issue.Starting -> "Finding north…"
+    is Issue -> "Compass paused"
     null -> "Fixed diagram"
 }
 
@@ -47,13 +50,14 @@ internal fun CompassStatus(reading: CompassReading?, switches: LocationSwitches?
         Issue.Tilted -> "The phone is tilted too far to tell which way the top edge points."
         Issue.Uncertain -> "The compass reading is uncertain. Move away from magnets and slowly trace a figure eight with the phone."
         Issue.Starting -> "Waiting for the first compass reading."
+        Issue.StartFailed -> "The compass didn’t start. Close Details and tap Retry compass, or choose View diagram."
         Issue.Stale -> "The compass stopped sending readings. Close Details and tap Retry compass."
-        Issue.Unavailable -> "Your phone can’t provide a live compass."
+        Issue.Unavailable -> "This device lacks a required sensor. $MAP_GUIDE"
         null -> "The diagram stays still as you turn your phone. $MAP_GUIDE"
     }
     QuranText(compassSummary(reading), type.body)
     QuranText(explanation, type.caption, color = colors.textSecondary)
-    if (reading is Issue && reading != Issue.Unavailable) {
+    if (reading == Issue.Interference || reading == Issue.Tilted || reading == Issue.Uncertain) {
         QuranText("The live compass returns when readings are steady. Tap View diagram to use a map instead.", type.caption, color = colors.textSecondary)
     }
     HairlineDivider()

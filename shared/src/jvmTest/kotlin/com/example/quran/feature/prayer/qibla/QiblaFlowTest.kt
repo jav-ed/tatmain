@@ -7,7 +7,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.example.quran.FlowTest
 import com.example.quran.core.design.feedback.RecordingHaptics
+import com.example.quran.core.prayer.PrayerSettings
+import com.example.quran.core.prayer.model.CalculationMethod
 import com.example.quran.core.prayer.model.Coordinates
+import com.example.quran.core.prayer.place.FixedPlaceLocator
+import com.example.quran.core.prayer.place.PrayerPlace
 import com.example.quran.core.prayer.place.LocateProblem
 import com.example.quran.core.prayer.place.LocateResult
 import com.example.quran.core.prayer.place.LocationSwitches
@@ -16,6 +20,8 @@ import com.example.quran.core.prayer.qibla.CompassReading
 import com.example.quran.core.prayer.qibla.QiblaCompass
 import com.example.quran.navigation.parseStartRoute
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -35,7 +41,9 @@ class QiblaFlowTest : FlowTest() {
         session.finishCheck(berlin, 1300)
         session.expire(first)
         val second = assertIs<QiblaSession.Source.Reading>(session.source)
-        session.expire(second)
+        session.checkExpiry(1599)
+        assertEquals(second, session.source)
+        session.checkExpiry(1600)
         assertEquals(QiblaSession.Source.Expired, session.source)
     }
 
@@ -63,9 +71,71 @@ class QiblaFlowTest : FlowTest() {
         }
     }
 
+    @Test
+    fun travellingUsesTheCheckedPointForBothCompassAndBearingWithoutSavingIt() {
+        val home = PrayerPlace("New York", "United States", Coordinates(40.7128, -74.006), "America/New_York")
+        val store = newStore()
+        runBlocking { store.prayer.save(PrayerSettings(place = home, method = CalculationMethod.MuslimWorldLeague)) }
+        val away = Coordinates(52.52, 13.405)
+        var requests = 0
+        val locator = object : PlaceLocator {
+            override suspend fun locate(): LocateResult {
+                requests++
+                return LocateResult.Found(away, 1500.0)
+            }
+        }
+        val compass = QiblaCompass { point ->
+            val heading = when (point) {
+                home.coordinates -> 90.0
+                away -> 0.0
+                else -> error("Unexpected compass reference point: $point")
+            }
+            flowOf(CompassReading.Heading(heading, 5.0))
+        }
+        val label = "Saved · New York, United States"
+        runApp(store, ready = label, startRoutes = parseStartRoute("qibla"),
+            placeLocator = locator, qiblaCompass = compass) {
+            assertShown("Turn left 32°")
+            assertEquals(0, requests)
+            onNodeWithText(label).performScrollTo().performClick()
+            assertShown("Travelling?", substring = true)
+            onNodeWithText("Use my location").performScrollTo().performClick()
+            assertShown("Turn right 137°")
+            assertEquals(home.coordinates, runBlocking { store.prayer.load(personalData.prayerPlaces) }.place?.coordinates)
+            onNodeWithText("Current location · Checked once").performScrollTo().performClick()
+            onNodeWithText("Use saved place").performScrollTo().performClick()
+            assertShown(label)
+            assertShown("Turn left 32°")
+            assertEquals(1, requests)
+        }
+    }
+
+    @Test fun aFailedStartOffersRetryButMissingHardwareUsesTheDiagram() {
+        var attempts = 0
+        val locator = FixedPlaceLocator(berlin)
+        val compass = QiblaCompass {
+            attempts++
+            flowOf(if (attempts == 1) CompassReading.Issue.StartFailed else CompassReading.Issue.Unavailable)
+        }
+        runApp(newStore(), ready = "Use my location", startRoutes = parseStartRoute("qibla"),
+            placeLocator = locator, qiblaCompass = compass) {
+            onNodeWithText("Use my location").performScrollTo().performClick()
+            assertShown("Compass couldn’t start")
+            assertShown("137°", substring = true)
+            assertMissing("Show calibration")
+            assertMissing("The compass resumes when readings settle.")
+            onNodeWithText("Retry compass").performScrollTo().performClick()
+            assertShown(FIXED_LABEL)
+            assertShown(CompassReading.Issue.Unavailable.advice(), substring = true)
+            assertMissing("Retry compass")
+            assertMissing("Live compass")
+            assertEquals(2, attempts)
+        }
+    }
+
     @Test fun interruptedHeadingKeepsTheBearingAndOnlyLiveReadingsCanGiveTurns() {
         val state = MutableStateFlow<CompassReading>(CompassReading.Heading(90.0, null))
-        val locator = com.example.quran.core.prayer.place.FixedPlaceLocator(berlin)
+        val locator = FixedPlaceLocator(berlin)
         runApp(newStore(), ready = "Use my location", startRoutes = parseStartRoute("qibla"),
             placeLocator = locator, qiblaCompass = QiblaCompass { state }) {
             assertMissing("137°")
@@ -102,7 +172,7 @@ class QiblaFlowTest : FlowTest() {
     @Test fun onlyASteadyReliableTurnTriggersOneConfirmation() {
         val feedback = RecordingHaptics()
         val state = MutableStateFlow<CompassReading>(CompassReading.Heading(90.0, null))
-        val locator = com.example.quran.core.prayer.place.FixedPlaceLocator(berlin)
+        val locator = FixedPlaceLocator(berlin)
         runApp(newStore(), ready = "Use my location", startRoutes = parseStartRoute("qibla"),
             placeLocator = locator, qiblaCompass = QiblaCompass { state }, haptic = feedback) {
             onNodeWithText("Use my location").performScrollTo().performClick()

@@ -26,8 +26,9 @@ internal fun Issue.advice(): String = when (this) {
     Issue.Tilted -> "Hold your phone flat, screen facing up."
     Issue.Interference -> "Move away from magnets and metal, then lay your phone flat."
     Issue.Uncertain -> "Slowly trace a figure eight in the air. Turn your wrist gently, then lay the phone flat."
-    Issue.Stale -> "Your phone stopped sending compass readings."
-    Issue.Unavailable -> "This phone can’t provide a live compass."
+    Issue.StartFailed -> "Try again, or use the diagram with a map."
+    Issue.Stale -> "Your device stopped sending compass readings."
+    Issue.Unavailable -> "This device lacks a sensor needed for live guidance."
 }
 
 @Composable
@@ -38,8 +39,9 @@ internal fun Recovery(issue: Issue, bearing: QiblaBearing, viewport: Dp, onDiagr
     // Calibration itself changes the tilt. Do not lose an explicit request to see the motion midway.
     var calibrating by remember { mutableStateOf(false) }
     var replay by remember { mutableIntStateOf(0) }
+    val retryable = issue == Issue.StartFailed || issue == Issue.Stale
     val lesson = when {
-        issue == Issue.Stale || issue == Issue.Starting -> null
+        retryable || issue == Issue.Starting -> null
         calibrating || issue == Issue.Uncertain -> Lesson.Eight
         issue == Issue.Interference -> Lesson.Away
         else -> Lesson.Flat
@@ -47,6 +49,7 @@ internal fun Recovery(issue: Issue, bearing: QiblaBearing, viewport: Dp, onDiagr
     val instruction = if (lesson == Lesson.Eight) Issue.Uncertain.advice() else issue.advice()
     val title = when {
         issue == Issue.Starting -> "Finding north…"
+        issue == Issue.StartFailed -> "Compass couldn’t start"
         lesson == Lesson.Eight -> "Calibrate the compass"
         lesson == Lesson.Flat -> "Phone tilted"
         else -> "Compass paused"
@@ -55,11 +58,11 @@ internal fun Recovery(issue: Issue, bearing: QiblaBearing, viewport: Dp, onDiagr
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             QuranText(title, type.title, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, textAlign = TextAlign.Center)
             QuranText(instruction, type.body, textAlign = TextAlign.Center)
-            if (issue != Issue.Starting) {
+            if (lesson != null) {
                 QuranText("The compass resumes when readings settle.", type.caption, color = colors.textSecondary, textAlign = TextAlign.Center)
             }
             when {
-                issue == Issue.Stale -> TextButton("Retry compass", onRetry, Modifier.heightIn(min = Spacing.touchTarget))
+                retryable -> TextButton("Retry compass", onRetry, Modifier.heightIn(min = Spacing.touchTarget))
                 lesson == Lesson.Away -> TextButton("Show calibration", { calibrating = true }, Modifier.heightIn(min = Spacing.touchTarget))
                 lesson != null && !reduced -> TextButton("Replay", { replay++ }, Modifier.heightIn(min = Spacing.touchTarget))
             }

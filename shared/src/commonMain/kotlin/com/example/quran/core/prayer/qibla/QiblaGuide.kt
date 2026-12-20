@@ -14,7 +14,7 @@ fun interface QiblaCompass {
 }
 
 sealed interface CompassReading {
-    enum class Issue : CompassReading { Starting, Unavailable, Stale, Tilted, Interference, Uncertain }
+    enum class Issue : CompassReading { Starting, Unavailable, StartFailed, Stale, Tilted, Interference, Uncertain }
     data class Heading(val northDegrees: Double, val errorDegrees: Double?) : CompassReading
 }
 

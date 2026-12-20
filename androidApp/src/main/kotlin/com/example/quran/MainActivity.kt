@@ -25,6 +25,7 @@ import com.example.quran.core.audio.SecondPlayer
 import com.example.quran.core.model.EpochDay
 import com.example.quran.core.settings.ThemeMode
 import com.example.quran.navigation.parseStartRoute
+import com.example.quran.qibla.AndroidQiblaCompass
 import java.util.TimeZone
 
 // `adb shell am start -n <activity> --es start_route reader:2:34` opens that screen, see parseStartRoute. A tap on a notice of the call to prayer opens the prayer times the same way.

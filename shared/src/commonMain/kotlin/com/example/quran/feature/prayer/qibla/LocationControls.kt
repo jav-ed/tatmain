@@ -68,7 +68,9 @@ internal fun LocationControls(
     val city = if (saved == null) "Choose a city" else "Change prayer place"
     val check = if (source == Source.Saved) "Use my location" else "Check location again"
     val cityNote = "Choose a city or coordinates for Qibla and prayer times."
-    val deviceNote = "One approximate check. Your prayer times stay the same."
+    val deviceNote = if (saved != null && source == Source.Saved)
+        "Travelling? Check once for Qibla without changing your prayer times."
+    else "One approximate check. Your prayer times stay the same."
     if (initial && !offline && locator != null) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             PrimaryButton(check, onCheck, Modifier.fillMaxWidth(), icon = LucideIcons.Target)

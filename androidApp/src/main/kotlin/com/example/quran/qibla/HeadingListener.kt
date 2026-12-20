@@ -1,69 +1,29 @@
-package com.example.quran
+package com.example.quran.qibla
 
 import android.hardware.GeomagneticField
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.hardware.display.DisplayManager
 import android.os.SystemClock
 import android.view.Surface
 import androidx.activity.ComponentActivity
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.repeatOnLifecycle
-import com.example.quran.core.prayer.model.Coordinates
 import com.example.quran.core.prayer.qibla.CompassReading
 import com.example.quran.core.prayer.qibla.CompassReading.Issue
-import com.example.quran.core.prayer.qibla.QiblaCompass
 import com.example.quran.core.prayer.qibla.CompassGuard
 import com.example.quran.core.prayer.qibla.headingErrorDegrees
 import com.example.quran.core.prayer.qibla.turnTo
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.channelFlow
-import kotlinx.coroutines.flow.conflate
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.isActive
 import kotlin.math.abs
 import kotlin.math.sqrt
 
-/** Screen-relative azimuth. The game rotation vector has no north reference and cannot be used. */
-class AndroidQiblaCompass(private val activity: ComponentActivity) : QiblaCompass {
-    override fun readings(place: Coordinates): Flow<CompassReading> = channelFlow {
-        val manager = activity.getSystemService(SensorManager::class.java)
-        val rotation = manager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
-        val magnet = manager?.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD)
-        if (manager == null || rotation == null || magnet == null) {
-            send(Issue.Unavailable)
-            return@channelFlow
-        }
-        activity.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            val earth = GeomagneticField(place.latitude.toFloat(), place.longitude.toFloat(), 0f, System.currentTimeMillis())
-            val listener = HeadingListener(activity, earth) { trySend(it) }
-            try {
-                if (!manager.registerListener(listener, magnet, SensorManager.SENSOR_DELAY_UI) ||
-                    !manager.registerListener(listener, rotation, SensorManager.SENSOR_DELAY_UI)) {
-                    send(Issue.Unavailable)
-                    return@repeatOnLifecycle
-                }
-                while (isActive) {
-                    delay(500)
-                    listener.checkFreshness()
-                }
-            } finally {
-                manager.unregisterListener(listener)
-                trySend(Issue.Starting)
-            }
-        }
-    }.conflate().distinctUntilChanged()
-}
-
 private const val FRESH_NANOS = 2_000_000_000L
 
-private class HeadingListener(
+internal class HeadingListener(
     private val activity: ComponentActivity,
     private val earth: GeomagneticField,
     private val emit: (CompassReading) -> Unit,
-) : SensorEventListener {
+) : SensorEventListener, DisplayManager.DisplayListener {
     private val matrix = FloatArray(9)
     private val screen = FloatArray(9)
     private val orientation = FloatArray(3)
@@ -73,13 +33,39 @@ private class HeadingListener(
     private var fieldReliable = false
     private var fieldTime = 0L
     private var rotationTime = 0L
-    private val started = SystemClock.elapsedRealtimeNanos()
+    private var started = SystemClock.elapsedRealtimeNanos()
+    private var closed = false
     private var filtered: Double? = null
-    private var previousRotation = -1
+    private var rotation = activity.window.decorView.display?.rotation
+
+    // A half-turn can change the screen axes without recreating the Activity.
+    override fun onDisplayAdded(displayId: Int) = Unit
+    override fun onDisplayRemoved(displayId: Int) = onDisplayChanged(displayId)
+    override fun onDisplayChanged(displayId: Int) {
+        if (!closed) refreshAxes()
+    }
+
+    private fun refreshAxes(): Int? {
+        val current = activity.window.decorView.display?.rotation
+        if (rotation != current) {
+            rotation = current
+            started = SystemClock.elapsedRealtimeNanos()
+            rotationTime = 0L
+            fieldTime = 0L
+            stop(Issue.Starting)
+        }
+        return current
+    }
+
+    fun close() {
+        // Ignore callbacks already queued when the activity paused or the user switched to the diagram.
+        closed = true
+    }
 
     override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) = Unit
 
     fun checkFreshness() {
+        if (closed) return
         val now = SystemClock.elapsedRealtimeNanos()
         if (now - started > FRESH_NANOS && now - minOf(fieldTime, rotationTime) > FRESH_NANOS) {
             stop(guard.stale())
@@ -93,10 +79,14 @@ private class HeadingListener(
     }
 
     override fun onSensorChanged(event: SensorEvent) {
+        if (closed) return
+        val display = refreshAxes() ?: return stop(guard.stale())
         val now = SystemClock.elapsedRealtimeNanos()
-        if (now - event.timestamp > FRESH_NANOS) return
+        // Only a new pair from this subscription and screen orientation can restore a turn.
+        if (event.timestamp < started || now - event.timestamp > FRESH_NANOS) return
         val values = event.values
         if (event.sensor.type == Sensor.TYPE_MAGNETIC_FIELD) {
+            if (event.timestamp <= fieldTime) return
             fieldTime = event.timestamp
             val (x, y, z) = values
             // Sensor readings are microtesla. Android's field model reports nanotesla.
@@ -104,10 +94,10 @@ private class HeadingListener(
             fieldReliable = event.accuracy >= SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM
             return
         }
+        if (event.timestamp <= rotationTime) return
         rotationTime = event.timestamp
         if (fieldTime == 0L || now - fieldTime > FRESH_NANOS) return
         SensorManager.getRotationMatrixFromVector(matrix, values)
-        val display = activity.window.decorView.display?.rotation ?: return stop(guard.stale())
         val (x, y) = when (display) {
             Surface.ROTATION_0 -> SensorManager.AXIS_X to SensorManager.AXIS_Y
             Surface.ROTATION_90 -> SensorManager.AXIS_Y to SensorManager.AXIS_MINUS_X
@@ -123,10 +113,9 @@ private class HeadingListener(
         val azimuth = SensorManager.getOrientation(screen, orientation)[0]
         val heading = Math.toDegrees(azimuth.toDouble()) + earth.declination
         if (!heading.isFinite()) return stop(Issue.Uncertain)
-        val previous = filtered?.takeIf { display == previousRotation }
+        val previous = filtered
         val angle = if (previous == null) heading else previous + turnTo(previous, heading) * 0.38
         filtered = angle.mod(360.0)
-        previousRotation = display
         val next = CompassReading.Heading(angle.mod(360.0), error)
         val last = displayed
         // Ignore sub-degree noise when the phone is resting. Always deliver changes in accuracy.

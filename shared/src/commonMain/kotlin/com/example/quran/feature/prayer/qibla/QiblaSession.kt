@@ -37,6 +37,11 @@ internal class QiblaSession : ViewModel() {
         }
     }
 
+    fun checkExpiry(now: Long) {
+        val reading = source as? Source.Reading ?: return
+        if (reading.remaining(now) == 0L) expire(reading)
+    }
+
     fun expire(reading: Source.Reading) {
         if (reading === source) source = Source.Expired
     }
