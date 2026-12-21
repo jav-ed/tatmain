@@ -91,8 +91,20 @@ enum class CalculationMethod(
     /** Ministry of Awqaf, Jordan: Fajr and Isha at 18 and Maghrib 5 minutes after sunset. */
     Jordan("Ministry of Awqaf, Jordan", fajrAngle = 18.0, ishaAngle = 18.0, methodAdjustments = PrayerAdjustments(maghrib = 5)),
 
+    // In neither Adhan nor Aladhan: read from the calendar's own published criteria and checked against Diyanet's tables.
+
+    /**
+     * Diyanet, Europe: the joint calendar of Diyanet, DITIB, IGMG and other communities in Europe, in use since 2023. Fajr at 18, Isha at 16, Diyanet's minutes, and its own
+     * summer rule from 44.5 degrees north (EuropeanJointCalendar.kt). Checked against Diyanet's 2026 tables (Project_Manag/Docs/Azan/Prayer_Times/calculation_Methods.md).
+     */
+    DiyanetEurope("Diyanet, Europe", fajrAngle = 18.0, ishaAngle = 16.0, methodAdjustments = PrayerAdjustments(sunrise = -7, dhuhr = 5, asr = 4, maghrib = 7)),
+
     /** The reader's own angles: the method of a [CalculationParameters] that was not made from the table. */
     Other("Custom", fajrAngle = 0.0);
+
+    /** True for a method whose own rule sets Fajr and Isha where the twilight lasts long, so the reader's rule for far north places is not used. */
+    val bringsItsOwnSummerRule: Boolean
+        get() = this == MoonsightingCommittee || this == DiyanetEurope
 
     /** The parameters of this method as the calculation takes them. */
     val parameters: CalculationParameters

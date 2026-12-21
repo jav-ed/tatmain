@@ -41,6 +41,7 @@ object MethodWords {
             val built = with(p.methodAdjustments) { listOf("Fajr" to fajr, "sunrise" to sunrise, "Dhuhr" to dhuhr, "Asr" to asr, "Maghrib" to maghrib, "Isha" to isha) }.filter { it.second != 0 }
             built.forEach { (name, minutes) -> add(if (minutes > 0) "It adds $minutes min to $name." else "It takes ${-minutes} min from $name.") }
             if (method == CalculationMethod.UmmAlQura) add("Isha is 120 minutes after Maghrib in Ramadan.")
+            if (method == CalculationMethod.DiyanetEurope) add("In summer, from 44.5° north, Fajr and Isha follow the calendar's own share of the night, as its tables do. It is worked out up to 60° north.")
             if (method == CalculationMethod.Singapore) add("Every time is rounded up to the next minute, as the Singapore timetable does.")
         }
     }

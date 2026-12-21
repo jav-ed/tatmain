@@ -44,6 +44,7 @@ class CalculationMethodTableTest {
         Row(CalculationMethod.Morocco, 19.0, 17.0),
         Row(CalculationMethod.Portugal, 18.0, interval = 77, adjustments = PrayerAdjustments(maghrib = 3, isha = 3)),
         Row(CalculationMethod.Jordan, 18.0, 18.0, adjustments = PrayerAdjustments(maghrib = 5)),
+        Row(CalculationMethod.DiyanetEurope, 18.0, 16.0, adjustments = PrayerAdjustments(sunrise = -7, dhuhr = 5, asr = 4, maghrib = 7)),
         Row(CalculationMethod.Other, 0.0),
     )
 

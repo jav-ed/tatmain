@@ -92,20 +92,23 @@ fun PrayerSettingsScreen(control: PrayerControl, onOpenPlace: () -> Unit, onOpen
                 )
                 QuranText("If your community observes Imsak, choose how many minutes before Fajr to show on the Ramadan card.", typography.caption, color = colors.textSecondary)
             }
-            HairlineDivider()
-            ExpandableRow("When the night is short", PrayerWords.rule(settings.highLatitudeRule).replaceFirstChar { it.uppercase() }, LucideIcons.Moon) {
-                ChoiceRows(HighLatitudeRule.entries, hasGroupNote = true) { rule ->
-                    val title = PrayerWords.rule(rule).replaceFirstChar { it.uppercase() }
-                    ChoiceRow(title, settings.highLatitudeRule == rule, { control.change { it.copy(highLatitudeRule = rule) } })
+            // A method with its own summer rule ignores this choice, so it is not offered then.
+            if (!settings.method.bringsItsOwnSummerRule) {
+                HairlineDivider()
+                ExpandableRow("When the night is short", PrayerWords.rule(settings.highLatitudeRule).replaceFirstChar { it.uppercase() }, LucideIcons.Moon) {
+                    ChoiceRows(HighLatitudeRule.entries, hasGroupNote = true) { rule ->
+                        val title = PrayerWords.rule(rule).replaceFirstChar { it.uppercase() }
+                        ChoiceRow(title, settings.highLatitudeRule == rule, { control.change { it.copy(highLatitudeRule = rule) } })
+                    }
+                    ExplainedText(
+                        short = "Far from the equator the sky may not get dark enough for Fajr or Isha. Then the night is shared by a rule, and the page tells you when it did.",
+                        long = "By the angle shares the night in proportion to the angle of the method: Fajr comes that part of the night before sunrise, and Isha that part after sunset. " +
+                            "One seventh of the night puts them a seventh of the night from the sunrise and the sunset, and the middle of the night never lets Fajr be earlier than the middle of the night or Isha later. " +
+                            "The three give nearly the same times in most places, and differ by up to an hour in the far north in summer. By the angle is the default of the app.",
+                        textStyle = typography.caption,
+                        shortColor = colors.textSecondary,
+                    )
                 }
-                ExplainedText(
-                    short = "Far from the equator the sky may not get dark enough for Fajr or Isha. Then the night is shared by a rule, and the page tells you when it did.",
-                    long = "By the angle shares the night in proportion to the angle of the method: Fajr comes that part of the night before sunrise, and Isha that part after sunset. " +
-                        "One seventh of the night puts them a seventh of the night from the sunrise and the sunset, and the middle of the night never lets Fajr be earlier than the middle of the night or Isha later. " +
-                        "The three give nearly the same times in most places, and differ by up to an hour in the far north in summer. By the angle is the default of the app.",
-                    textStyle = typography.caption,
-                    shortColor = colors.textSecondary,
-                )
             }
             HairlineDivider()
             ExpandableRow("Where the sun does not rise or set", settings.polar.label, LucideIcons.SunMoon) {

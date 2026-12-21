@@ -2,7 +2,7 @@
 // MIT License, Copyright (c) 2016 Batoul Apps. The full notice is AdhanLicense.MIT, shown on the credits page, and the decision is Project_Manag/Docs/Decisions/prayer_And_Calendar_Code.md.
 // Changed by us: our CalendarDay and whole seconds since 1970 in UTC instead of kotlinx-datetime; a Maghrib angle (Tehran, Jafari); a message that names the day, the place,
 // the method and what failed instead of an empty IllegalStateException; the seasonal twilight lives in SeasonalTwilight.kt; the times say whether Fajr or Isha were held back by the rule
-// for far north places (fajrLimitedByRule), so the screen can tell the reader. The order of the steps and the numbers are Adhan's.
+// for far north places (fajrLimitedByRule), so the screen can tell the reader; the joint calendar of Europe (EuropeanJointCalendar.kt). The order of the steps and the numbers are Adhan's.
 package com.example.quran.core.prayer.times
 
 import com.example.quran.core.prayer.model.CalculationMethod
@@ -30,7 +30,7 @@ data class PrayerTimes(
     val maghrib: Long
     val isha: Long
 
-    /** True when the angle gave no Fajr (or one too early) and the rule for far north places set it instead: the screen says so. Never true for the Moonsighting Committee, whose formula has its own seasonal bound. */
+    /** True when the angle gave no Fajr (or one too early) and the rule for far north places set it instead: the screen says so. Never true for the Moonsighting Committee and Diyanet, Europe, which bring their own seasonal rule. */
     val fajrLimitedByRule: Boolean
 
     /** The same for Isha. An Isha that is a set number of minutes after Maghrib is never limited. */
@@ -112,6 +112,8 @@ internal class RawTimes(
         internal const val MIN_PRAYER_GAP_SECONDS = 5 * SECONDS_PER_MINUTE
 
         fun of(coordinates: Coordinates, day: CalendarDay, parameters: CalculationParameters): RawTimes {
+            // The joint calendar of Europe counts the sun its own way and brings its own summer rule, so the reader's rule for far north places does not apply and nothing is marked as limited.
+            if (parameters.method == CalculationMethod.DiyanetEurope) return EuropeanJointCalendar.rawTimes(coordinates, day, parameters)
             val dayStart = day.startUtcSeconds
             val tomorrow = day.plusDays(1)
             val solarTime = SolarTime(day, coordinates)

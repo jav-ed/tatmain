@@ -44,3 +44,7 @@ See the [shared adhan player](Adhan/listening_Player.md) for what is available.
 - **The settings page with TalkBack on a phone.** The labels and the order read well on the emulator (the preview is one line, then Back, the grip and the tabs, each choice named), and the sound tab works there with the real voices; the emulator has no TalkBack, so hearing it once on a phone is left.
 - **The drawn places on a phone.** Built and public ([screens](screens.md#drawn-places)); check a fresh scene download and offline reuse on a phone.
 - **Large text and a wide window.** The settings page holds at the largest text (the phrase called stands alone, the tabs and the sheet scroll). On its side, a sheet that was open in portrait stays open and covers the screen it shows (the home's picture page shares it): in a short, wide window the choices could stand beside the screen instead of over it (`ChoicesSheet`).
+
+## Prayer times
+
+- **Diyanet, Europe above 60° north.** The method gives no times there, because the joint calendar keeps day and night at least 5 hours long by a rule we have not matched (Trondheim and Tromsø tables). The same short-night rule probably moves Oslo's sunrise and Fajr by up to 7 minutes around midsummer. Work it out from Diyanet's tables of Trondheim, Tromsø and Oslo ([calculation methods](Prayer_Times/calculation_Methods.md)).
