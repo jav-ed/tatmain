@@ -11,7 +11,9 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.setValue
 import com.example.quran.core.design.gestures.FingerDirection
 import com.example.quran.core.design.gestures.SlideDecision
+import com.example.quran.core.design.motion.fingerGlide
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.math.abs
 
 /** A view that is shown over a screen and the side of the finger that brought it (which is where the view comes in from, opposite to the finger). [content] is the screen's own name for the view. */
 data class OpenSlide<K : Any>(val direction: FingerDirection, val content: K, val fullSize: Boolean = false)
@@ -72,6 +74,9 @@ class OverviewSlides<K : Any>(
     // The reach the last finger that took the view back worked with: the pull is measured against it.
     private var pullReach = 0f
 
+    // How many pixels deep the view was for the last finger that moved it, so the glide after it knows how far it still has to go (fingerGlide).
+    private var fingerExtent = 0f
+
     /** How deep the frame says the open view is, for the scrolling content of a sheet that shares the finger ([OverviewPull]); the frame reports it each time it is laid out. */
     internal val reportedExtent: Float get() = checkNotNull(measuredExtent) { "A sheet's content shares the finger only once its frame has said how deep the view is" }
 
@@ -129,18 +134,20 @@ class OverviewSlides<K : Any>(
         val page = fillsScreen(content)
         slide = OpenSlide(direction, content, page)
         val extent = if (page) pageExtent(direction, width, height) else measuredExtent ?: extentOf(direction, width, height)
+        fingerExtent = extent
         progress = (direction.along(travelX, travelY) / extent).coerceIn(0f, 1f)
     }
 
     /**
      * The finger was lifted at [velocityX] and [velocityY] pixels a second (down and right are positive): the view opens or goes back, or, for a finger that took an open view back,
-     * its page opens. A finger that was quick decides by its direction, a slow one by how far the view has come.
+     * its page opens. A finger that was quick decides by its direction, a slow one by how far the view has come. With [followFinger] the view glides on at the finger's speed when it goes the way
+     * the finger went ([fingerGlide]); without it, and always when it turns back, it takes [spec].
      */
-    suspend fun release(spec: FiniteAnimationSpec<Float>, velocityX: Float = 0f, velocityY: Float = 0f) {
+    suspend fun release(spec: FiniteAnimationSpec<Float>, velocityX: Float = 0f, velocityY: Float = 0f, followFinger: Boolean = false) {
         if (closing) {
             closing = false
             val open = slide ?: return
-            releaseClose(spec, open.direction.along(velocityX, velocityY))
+            releaseClose(spec, open.direction.along(velocityX, velocityY), followFinger)
             return
         }
         val lifted = direction ?: return
@@ -148,7 +155,7 @@ class OverviewSlides<K : Any>(
         direction = null
         brings = null
         if (content == null) return
-        settleBy(spec, lifted.along(velocityX, velocityY), staysOpen = progress >= SlideDecision.SHARE)
+        settleBy(spec, lifted.along(velocityX, velocityY), staysOpen = progress >= SlideDecision.SHARE, followFinger)
     }
 
     /** Opens [content] from the side of [direction] without a finger (a hint, a screen reader's action, a line of the screen). */
@@ -171,6 +178,7 @@ class OverviewSlides<K : Any>(
     fun closeDrag(delta: Float, extent: Float, reach: Float): Float {
         takeOver()
         pullReach = reach
+        fingerExtent = extent
         val unwound = if (delta > 0f) minOf(pulled, delta) else 0f
         pulled -= unwound
         val next = progress - (delta - unwound) / extent
@@ -189,7 +197,7 @@ class OverviewSlides<K : Any>(
      * The finger that was taking the overview back was lifted, moving [openingSpeed] pixels a second along the way the overview came in (negative: back out). A pull on towards the page
      * of the view opens that page. Otherwise the overview stays open from a third of the way back; a quick finger decides by its direction.
      */
-    suspend fun releaseClose(spec: FiniteAnimationSpec<Float>, openingSpeed: Float = 0f) {
+    suspend fun releaseClose(spec: FiniteAnimationSpec<Float>, openingSpeed: Float = 0f, followFinger: Boolean = false) {
         val open = slide ?: return
         if (!open.fullSize && fillsScreen(open.content) && opensFullPage(openingSpeed)) {
             growToFull(spec)
@@ -203,7 +211,7 @@ class OverviewSlides<K : Any>(
             growToFull(spec)
             return
         }
-        settleBy(spec, openingSpeed, staysOpen = progress > 1f - SlideDecision.SHARE)
+        settleBy(spec, openingSpeed, staysOpen = progress > 1f - SlideDecision.SHARE, followFinger)
     }
 
     /** Expand the compact view in place so Back needs only one step to reach Home. */
@@ -228,13 +236,18 @@ class OverviewSlides<K : Any>(
     }
 
     // A quick finger decides by its direction (towards open or towards closed), a slow one by [staysOpen], which is the position's answer.
-    private suspend fun settleBy(spec: FiniteAnimationSpec<Float>, openingSpeed: Float, staysOpen: Boolean) {
+    // A finger that was still moving the way the view goes hands it its speed (fingerGlide), so a flick is not caught and started again from rest.
+    private suspend fun settleBy(spec: FiniteAnimationSpec<Float>, openingSpeed: Float, staysOpen: Boolean, followFinger: Boolean) {
         val opens = when {
             openingSpeed >= SlideDecision.FLING_VELOCITY -> true
             openingSpeed <= -SlideDecision.FLING_VELOCITY -> false
             else -> staysOpen
         }
-        if (opens) settleAt(1f, spec) else close(spec)
+        val target = if (opens) 1f else 0f
+        val towards = if (opens) openingSpeed else -openingSpeed
+        val left = abs(target - progress) * fingerExtent
+        val glide = if (followFinger && towards > 0f && left >= 1f) fingerGlide(left, towards) else spec
+        if (opens) settleAt(1f, glide) else close(glide)
     }
 
     // The view glides to [target] and whatever was pulled on relaxes to nothing in the same time.

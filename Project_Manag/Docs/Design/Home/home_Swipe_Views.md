@@ -19,7 +19,7 @@ A stationary hold opens the [background controls](background_Upgrades.md#where-a
 
 ## Where a gesture goes
 
-- A direction locks on the first drag past touch slop, away from system edges. The page follows the finger. `SlideDecision` owns the distance and speed thresholds. The arrows and screen-reader actions open the same destination.
+- A direction locks on the first drag past touch slop, away from system edges. The page follows the finger. `SlideDecision` owns the distance and speed thresholds. A quick flick opens at once (owner, 2026-12-21): the speed counts the touch-down and the lift too, since a flick has only a few moves after the slop, and the page glides on at the finger's speed (`fingerGlide`) instead of starting again from rest. The arrows and screen-reader actions open the same destination.
 - A reverse swipe can take an open page Home. A swipe that moves the list stays with the list, even if it reaches the end. For example, in Overview, scroll to the bottom, then swipe up again to go Home. A swipe over the fixed header can return directly. Back always gives a direct way out of the page.
 - A full page uses the actual screen dimensions. Only compact views use the smaller panel or sheet measurements, grip, scrim and outside tap. When a full page settles, the landscape leaves composition. It returns as the page is dismissed.
 

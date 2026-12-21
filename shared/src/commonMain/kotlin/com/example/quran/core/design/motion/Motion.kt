@@ -1,5 +1,6 @@
 package com.example.quran.core.design.motion
 
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.snap
@@ -56,3 +57,18 @@ object Motion {
 @Composable
 fun <T> motionSpec(millis: Int = Motion.STANDARD_MILLIS): FiniteAnimationSpec<T> =
     if (LocalSystemReducesMotion.current) snap() else tween(millis, easing = FastOutSlowInEasing)
+
+/**
+ * The glide of a view that a finger let go of while moving it towards where it goes: [distance] pixels are left and the finger moved [speed] pixels a second that way. The glide starts at the
+ * finger's own speed and settles like every other movement, so a quick flick carries on instead of stopping and starting again from rest (owner, 2026-12-21: a quick swipe on the home has to
+ * work at once). Only for a movement the reader asked for, so the caller leaves it out when the device asks for less motion ([LocalSystemReducesMotion]).
+ */
+fun fingerGlide(distance: Float, speed: Float): FiniteAnimationSpec<Float> {
+    require(distance > 0f && speed > 0f) { "A finger glide needs pixels left to go and a speed towards them, both above 0: got $distance px at $speed px a second" }
+    val millis = Motion.STANDARD_MILLIS
+    // The slope the glide has to start with to move with the finger, in parts of the way per part of the time. A Bezier easing starts with the slope of its first control point (y1 / x1);
+    // the second point is FastOutSlowIn's, so the end settles as every other movement of the app does. y1 stops at 1, which still starts faster than any glide of this length needs.
+    val slope = speed * millis / 1000f / distance
+    val x1 = 0.3f
+    return tween(millis, easing = CubicBezierEasing(x1, (slope * x1).coerceAtMost(1f), 0.2f, 1f))
+}
