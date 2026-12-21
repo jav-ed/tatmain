@@ -15,9 +15,9 @@ import com.example.quran.core.calendar.notices.CalendarNoticeSettings
 import com.example.quran.core.calendar.notices.calendarNoticePlan
 import com.example.quran.core.design.components.text.ExplainedText
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.SwitchRow

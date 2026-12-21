@@ -16,9 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.IconSymbolButton
-import com.example.quran.core.design.components.downloads.PickBar
-import com.example.quran.core.design.components.rows.PickRow
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
+import com.example.quran.core.design.components.downloads.pick.PickBar
+import com.example.quran.core.design.components.downloads.pick.PickRow
 import com.example.quran.core.design.components.text.NameText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons

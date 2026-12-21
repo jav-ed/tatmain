@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.design.components.controls.FullScreenButton
+import com.example.quran.core.design.components.controls.buttons.FullScreenButton
 import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.theme.QuranTheme

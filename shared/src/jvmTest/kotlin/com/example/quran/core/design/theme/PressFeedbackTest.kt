@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.typography.TranslationFace
-import com.example.quran.core.design.components.controls.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.typography.quranTypography
 import kotlin.test.Test

@@ -9,7 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme

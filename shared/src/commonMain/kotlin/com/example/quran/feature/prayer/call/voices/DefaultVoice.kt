@@ -11,7 +11,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.text.QuranText

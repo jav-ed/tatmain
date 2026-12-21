@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.PlayPauseIcon
 import com.example.quran.core.design.components.RingNumeral
-import com.example.quran.core.design.components.controls.SymbolButton
+import com.example.quran.core.design.components.controls.buttons.SymbolButton
 import com.example.quran.core.design.components.rows.parts.RowLabels
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.IconSize

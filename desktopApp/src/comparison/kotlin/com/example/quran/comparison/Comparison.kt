@@ -17,8 +17,8 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
 import com.example.quran.core.design.components.controls.seek.bar.ValueRuler
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
@@ -32,7 +32,7 @@ import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.settings.reading.TextSample
-import com.example.quran.typography
+import com.example.quran.core.design.typography.typography
 
 fun main(args: Array<String>) {
     val sample = when (args.toList()) {

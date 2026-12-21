@@ -25,6 +25,7 @@ import com.example.quran.core.design.marks.markOf
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.settings.ReadingSettings
+import com.example.quran.core.design.typography.typography
 
 /**
  * The nine emblems of the duas on their own, at the sizes the pages use them, so that the offscreen driver can look at them (`emblems: on`, see desktop_Setup.md): plain on the page at 24 dp, in their medallion

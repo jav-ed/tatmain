@@ -6,7 +6,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.pages.PageSectionHead
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.rowMotion

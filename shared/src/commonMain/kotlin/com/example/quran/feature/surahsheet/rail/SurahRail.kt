@@ -38,8 +38,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.controls.HAIRLINE
-import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.controls.seek.lens.ScrubState
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon

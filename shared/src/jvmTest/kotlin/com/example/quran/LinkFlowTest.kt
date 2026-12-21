@@ -3,7 +3,7 @@ package com.example.quran
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
-import com.example.quran.core.design.components.controls.CHANGE_VIEW
+import com.example.quran.core.design.components.controls.buttons.CHANGE_VIEW
 import com.example.quran.navigation.parseStartRoute
 import kotlin.test.Test
 

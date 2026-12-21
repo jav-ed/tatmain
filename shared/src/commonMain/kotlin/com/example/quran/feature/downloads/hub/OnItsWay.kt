@@ -3,9 +3,9 @@ package com.example.quran.feature.downloads.hub
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.downloads.fraction
-import com.example.quran.core.design.components.downloads.mark
-import com.example.quran.core.design.components.rows.PackRow
+import com.example.quran.core.design.components.downloads.pack.fraction
+import com.example.quran.core.design.components.downloads.pack.mark
+import com.example.quran.core.design.components.downloads.pack.PackRow
 import com.example.quran.core.download.actionWord
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.DownloadPack

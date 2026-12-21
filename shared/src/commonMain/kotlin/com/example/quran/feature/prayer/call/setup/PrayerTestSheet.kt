@@ -14,11 +14,11 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.ActionPair
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.IconSymbolButton
-import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.controls.TextButton
-import com.example.quran.core.design.components.pages.SheetHost
-import com.example.quran.core.design.components.pages.SheetSurface
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
+import com.example.quran.core.design.components.sheets.SheetHost
+import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon

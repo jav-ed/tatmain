@@ -23,7 +23,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.Reciter
-import com.example.quran.core.design.components.pages.SheetSurface
+import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.scene.window.SceneView

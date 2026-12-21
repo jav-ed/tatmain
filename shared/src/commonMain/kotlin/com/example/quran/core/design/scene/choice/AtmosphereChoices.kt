@@ -12,7 +12,7 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
 import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.controls.selection.ChoiceChips

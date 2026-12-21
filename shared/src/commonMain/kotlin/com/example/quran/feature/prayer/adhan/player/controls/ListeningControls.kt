@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.design.components.controls.SymbolButton
+import com.example.quran.core.design.components.controls.buttons.SymbolButton
 import com.example.quran.core.design.components.text.FitText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcon

@@ -12,7 +12,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.fields.NameEditor
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.rows.MenuRow

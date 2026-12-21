@@ -7,9 +7,9 @@ import androidx.compose.ui.Alignment
 import com.example.quran.core.design.components.downloads.AskBody
 import com.example.quran.core.design.components.downloads.FROM_THEIR_SOURCE
 import com.example.quran.core.design.components.downloads.DownloadSheetHeader
-import com.example.quran.core.design.components.pages.FootAction
-import com.example.quran.core.design.components.pages.SheetHost
-import com.example.quran.core.design.components.pages.SheetSurface
+import com.example.quran.core.design.components.sheets.FootAction
+import com.example.quran.core.design.components.sheets.SheetHost
+import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.model.DownloadPack

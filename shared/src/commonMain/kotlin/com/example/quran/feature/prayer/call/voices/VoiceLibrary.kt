@@ -14,7 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.design.components.controls.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.controls.selection.ChoiceChip
 import com.example.quran.core.design.components.controls.selection.ChoiceChips
 import com.example.quran.core.design.components.fields.SearchField

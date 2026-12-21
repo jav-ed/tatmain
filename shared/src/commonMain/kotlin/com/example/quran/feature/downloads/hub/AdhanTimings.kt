@@ -13,7 +13,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.cards.NoticeCard
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme

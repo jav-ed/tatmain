@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.example.quran.core.design.components.controls.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
@@ -25,7 +25,12 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.model.QuranTextState
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.ReadingSettings
-import com.example.quran.feature.settings.about.news.EarlyReleaseNotice
+
+/**
+ * The notice of an early release around the reading preferences. It belongs to About the app, so the entry hands it in (a feature never imports another):
+ * it draws `content` and gives it the way to open the notice, or null when there is none.
+ */
+typealias ReleaseNotice = @Composable (content: @Composable (onOpenRelease: (() -> Unit)?) -> Unit) -> Unit
 
 /** Both steps share one first-run entry so Skip and Start reading leave Home underneath. */
 @Composable
@@ -36,7 +41,7 @@ fun WelcomeScreen(
     onOpenTranslations: () -> Unit,
     onOpenReciters: () -> Unit,
     onShown: () -> Unit,
-    onFeedback: () -> Unit,
+    releaseNotice: ReleaseNotice,
     onStart: () -> Unit,
     onSkip: () -> Unit,
 ) {
@@ -48,7 +53,7 @@ fun WelcomeScreen(
     val quran = (text as? QuranTextState.Available)?.quran
     Crossfade(choosing, animationSpec = motionSpec(), label = "Welcome steps") { preferences ->
         if (preferences) {
-            EarlyReleaseNotice(onFeedback) { onRelease ->
+            releaseNotice { onRelease ->
                 ReadingPreferences(quran?.bismillah, settings, translations, onOpenTranslations, onOpenReciters,
                     onRelease, back, onStart, onSkip)
             }

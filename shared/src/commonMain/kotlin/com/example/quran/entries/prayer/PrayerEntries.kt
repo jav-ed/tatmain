@@ -25,7 +25,7 @@ import com.example.quran.navigation.SpecialDaysPage
 import com.example.quran.feature.calendar.month.CalendarScreen
 import com.example.quran.feature.calendar.CalendarSettingsScreen
 import com.example.quran.feature.calendar.convert.ConvertScreen
-import com.example.quran.feature.calendar.SpecialDaysScreen
+import com.example.quran.feature.calendar.days.SpecialDaysScreen
 import com.example.quran.feature.prayer.call.CallScreen
 import com.example.quran.feature.prayer.settings.PrayerMethodScreen
 import com.example.quran.feature.prayer.month.PrayerMonthScreen

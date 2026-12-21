@@ -11,7 +11,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons

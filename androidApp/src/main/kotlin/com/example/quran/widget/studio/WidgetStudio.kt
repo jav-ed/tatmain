@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.example.quran.QuranApplication
-import com.example.quran.core.design.components.controls.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.controls.selection.NavigationTabs
 import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.components.pages.PageScaffold

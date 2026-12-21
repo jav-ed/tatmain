@@ -51,7 +51,7 @@ shared/src/commonMain/kotlin/com/example/quran/
     SecondPlayer.kt        the second player beside the recitation: pauses it, plays a passage on a controller of its own, gives the recitation back
   core/design/components/
     cards/Paper.kt         Modifier.paper: the surface with a hairline edge
-    controls/PillButton.kt the finger-high capsule of paper that floats over a page
+    controls/buttons/PillButton.kt the finger-high capsule of paper that floats over a page
   feature/reader/share/
     PassageSharingState.kt the state of the two sheets that send a passage out (saved with the reader's, or alone for a dua)
     PassageSharingSheets.kt the two sheets, hosted by the reader and by the page of a dua alike

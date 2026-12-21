@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import com.example.quran.core.contact.SupportContact
 import com.example.quran.core.design.components.cards.NoticeCard
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.controls.rememberCopyFeedback
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.IconSize

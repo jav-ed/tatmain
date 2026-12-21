@@ -10,7 +10,7 @@ import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.downloads.NeedBanner
-import com.example.quran.core.design.components.downloads.PickSheetLayer
+import com.example.quran.core.design.components.downloads.pick.PickSheetLayer
 import com.example.quran.core.design.components.downloads.isOffline
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing

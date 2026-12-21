@@ -12,7 +12,7 @@ import androidx.compose.ui.semantics.*
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.example.quran.core.design.components.controls.SymbolButton
+import com.example.quran.core.design.components.controls.buttons.SymbolButton
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons

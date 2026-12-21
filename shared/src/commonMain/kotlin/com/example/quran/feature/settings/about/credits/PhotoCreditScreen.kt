@@ -9,7 +9,7 @@ import androidx.compose.ui.layout.ContentScale
 import com.example.quran.core.audio.LocalReciterPictures
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.design.components.text.NameText
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.marks.rememberPortraitBitmap
 import com.example.quran.core.design.theme.QuranTheme

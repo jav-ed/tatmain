@@ -33,7 +33,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.example.quran.core.design.components.cards.paper
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.DrawOnIcon
 import com.example.quran.core.design.icons.LucideIcon

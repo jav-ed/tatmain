@@ -1,7 +1,7 @@
 package com.example.quran.feature.personal.goals
 
-import com.example.quran.core.design.components.controls.TextButton
-import com.example.quran.core.design.components.controls.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
 import com.example.quran.core.design.components.cards.PageCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

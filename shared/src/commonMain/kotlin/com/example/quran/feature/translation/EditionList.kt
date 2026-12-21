@@ -5,8 +5,9 @@ import androidx.compose.foundation.lazy.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.downloads.fraction
-import com.example.quran.core.design.components.downloads.mark
+import com.example.quran.core.design.components.downloads.pack.PackRow
+import com.example.quran.core.design.components.downloads.pack.fraction
+import com.example.quran.core.design.components.downloads.pack.mark
 import com.example.quran.core.design.components.rows.*
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.theme.QuranTheme

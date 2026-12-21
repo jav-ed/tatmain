@@ -5,7 +5,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.PackState
-import com.example.quran.core.design.components.downloads.fraction
+import com.example.quran.core.design.components.downloads.pack.fraction
 import com.example.quran.core.scene.ReadyPlaces
 import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.scene.painted.readyPlaces

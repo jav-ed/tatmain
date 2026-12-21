@@ -13,9 +13,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextDirection
-import com.example.quran.core.design.components.controls.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
 import com.example.quran.core.design.components.controls.RemoveWithConfirm
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.fields.ValueField
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.ChoiceRow

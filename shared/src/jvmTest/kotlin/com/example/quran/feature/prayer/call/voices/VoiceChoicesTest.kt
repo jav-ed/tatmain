@@ -3,7 +3,7 @@ package com.example.quran.feature.prayer.call.voices
 import kotlinx.coroutines.runBlocking
 import kotlin.test.assertFalse
 import com.example.quran.feature.prayer.call.CallPageWords
-import com.example.quran.core.design.components.controls.PlayRingState
+import com.example.quran.core.design.components.controls.buttons.PlayRingState
 import com.example.quran.core.download.model.PackState
 import com.example.quran.core.prayer.adhan.AdhanPlayback
 import com.example.quran.core.prayer.adhan.AdhanVoice

@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.FAULT_REPORTED
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.Reciter
-import com.example.quran.core.design.components.pages.SHEET_SIDES
+import com.example.quran.core.design.components.sheets.SHEET_SIDES
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon

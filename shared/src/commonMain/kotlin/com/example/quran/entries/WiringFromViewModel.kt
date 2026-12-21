@@ -67,5 +67,5 @@ internal fun rememberScreenWiring(
     // The home and every page that draws it get the scene the drawings on the phone can draw; a change still goes to the saved choices.
     val home = remember(homeSettings, drawn, slides) { HomeControl(homeSettings.drawableWith(drawn), slides, viewModel.home::update) }
     val adhanLook = remember(adhanLookSettings) { com.example.quran.feature.prayer.adhan.AdhanLookControl(adhanLookSettings, viewModel.adhanLook::update) }
-    return rememberUpdatedState(ScreenWiring(state, position, recentPlaces, personal, player, playerState, actions, platform, prayer, calendar, home, adhanLook, needs, { need, missing -> viewModel.needs.update { it.declining(need, missing) } }, waitingUpdate(platform, viewModel.updates), backStack))
+    return rememberUpdatedState(ScreenWiring(state, position, recentPlaces, personal, player, playerState, actions, platform, prayer, calendar, home, adhanLook, needs, { need, missing -> viewModel.needs.update { it.declining(need, missing) } }, waitingUpdate(platform.updatePreview, platform.githubVersion, viewModel.updates), backStack))
 }

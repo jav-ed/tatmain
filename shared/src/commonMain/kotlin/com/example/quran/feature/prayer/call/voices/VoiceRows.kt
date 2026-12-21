@@ -10,12 +10,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import com.example.quran.core.design.components.controls.PlayRing
-import com.example.quran.core.design.components.controls.PlayRingState
-import com.example.quran.core.design.components.controls.pullRingEnd
-import com.example.quran.core.design.components.downloads.fraction
+import com.example.quran.core.design.components.controls.buttons.PlayRing
+import com.example.quran.core.design.components.controls.buttons.PlayRingState
+import com.example.quran.core.design.components.controls.buttons.pullRingEnd
+import com.example.quran.core.design.components.downloads.pack.fraction
 import com.example.quran.core.design.components.loading.MarkKind
-import com.example.quran.core.design.components.rows.PackRow
+import com.example.quran.core.design.components.downloads.pack.PackRow
 import com.example.quran.core.download.actionWord
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.model.PackState

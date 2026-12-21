@@ -10,8 +10,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.components.cards.NoticeCard
-import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 

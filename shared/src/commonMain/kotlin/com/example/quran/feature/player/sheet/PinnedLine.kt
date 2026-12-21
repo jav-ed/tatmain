@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.design.components.PlayPauseIcon
-import com.example.quran.core.design.components.pages.SHEET_SIDES
+import com.example.quran.core.design.components.sheets.SHEET_SIDES
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme

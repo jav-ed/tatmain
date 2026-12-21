@@ -11,11 +11,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
-import com.example.quran.core.design.components.controls.PillButton
+import com.example.quran.core.design.components.controls.buttons.PillButton
 import com.example.quran.core.design.components.controls.selection.UnderlineTabs
-import com.example.quran.core.design.components.pages.FootAction
-import com.example.quran.core.design.components.pages.SheetHost
-import com.example.quran.core.design.components.pages.SheetSurface
+import com.example.quran.core.design.components.sheets.FootAction
+import com.example.quran.core.design.components.sheets.SheetHost
+import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
@@ -26,7 +26,7 @@ import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.settings.ReadingSettings
-import com.example.quran.typography
+import com.example.quran.core.design.typography.typography
 
 private enum class Section { Controls, Fields, Surfaces, Colors, Type, Spacing }
 

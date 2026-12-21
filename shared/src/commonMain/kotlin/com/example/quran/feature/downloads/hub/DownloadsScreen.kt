@@ -14,7 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.downloads.PackSheetLayer
+import com.example.quran.core.design.components.downloads.pack.PackSheetLayer
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.download.DownloadSupport

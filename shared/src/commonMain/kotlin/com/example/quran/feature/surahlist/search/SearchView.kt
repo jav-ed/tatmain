@@ -22,7 +22,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.example.quran.core.design.components.controls.BackButton
+import com.example.quran.core.design.components.controls.buttons.BackButton
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.fields.SearchField
 import com.example.quran.core.design.layout.Spacing

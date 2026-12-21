@@ -15,7 +15,7 @@ import com.example.quran.core.calendar.count.HijriConverter
 import com.example.quran.core.calendar.count.HijriCount
 import com.example.quran.core.calendar.dateLines
 import com.example.quran.core.design.components.controls.Stepper
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection

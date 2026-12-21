@@ -6,8 +6,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import com.example.quran.core.design.components.controls.PlayRing
-import com.example.quran.core.design.components.controls.PlayRingState
+import com.example.quran.core.design.components.controls.buttons.PlayRing
+import com.example.quran.core.design.components.controls.buttons.PlayRingState
 
 /**
  * The round button that lets the reader hear a short recitation of a reciter before choosing the voice (feature A5): the shared [PlayRing], with the few files of the sample on their way

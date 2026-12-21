@@ -23,10 +23,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.calendar.DateLead
-import com.example.quran.core.design.components.controls.IconSymbolButton
-import com.example.quran.core.design.components.controls.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.icons.LucideIcons

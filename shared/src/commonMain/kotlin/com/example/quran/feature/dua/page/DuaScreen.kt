@@ -23,9 +23,9 @@ import androidx.compose.ui.unit.dp
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.example.quran.core.design.components.controls.AaButton
+import com.example.quran.core.design.components.controls.buttons.AaButton
 import com.example.quran.core.design.components.pages.LazyPageScaffold
-import com.example.quran.core.design.components.pages.SheetHost
+import com.example.quran.core.design.components.sheets.SheetHost
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.emblems.emblemMark

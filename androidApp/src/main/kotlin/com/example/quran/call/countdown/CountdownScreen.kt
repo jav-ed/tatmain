@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.example.quran.QuranApplication
 import com.example.quran.call.CallNotifications
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
 import com.example.quran.core.design.components.controls.selection.SegmentedTabs
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.rows.SwitchRow

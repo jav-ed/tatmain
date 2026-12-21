@@ -24,7 +24,7 @@ import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.SettingsStore
 import com.example.quran.core.time.deviceZonedClock
 import com.example.quran.feature.prayer.adhan.player.AdhanScene
-import com.example.quran.typography
+import com.example.quran.core.design.typography.typography
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext

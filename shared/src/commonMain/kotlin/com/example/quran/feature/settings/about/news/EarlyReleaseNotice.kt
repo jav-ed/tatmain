@@ -15,10 +15,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.pages.FootAction
-import com.example.quran.core.design.components.pages.SheetHost
-import com.example.quran.core.design.components.pages.SheetSurface
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
+import com.example.quran.core.design.components.sheets.FootAction
+import com.example.quran.core.design.components.sheets.SheetHost
+import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme

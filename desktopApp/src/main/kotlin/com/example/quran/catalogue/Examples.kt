@@ -11,10 +11,10 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.cards.NoticeCard
 import com.example.quran.core.design.components.cards.PageCard
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.controls.StepArrow
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.StepArrow
 import com.example.quran.core.design.components.controls.StepperRow
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
 import com.example.quran.core.design.components.controls.seek.bar.ValueRuler
 import com.example.quran.core.design.components.controls.selection.ActionChip

@@ -11,13 +11,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.downloads.fraction
-import com.example.quran.core.design.components.downloads.mark
+import com.example.quran.core.design.components.downloads.pack.fraction
+import com.example.quran.core.design.components.downloads.pack.mark
 import com.example.quran.core.design.components.fonts.LocalFontDownloads
 import com.example.quran.core.design.components.pickers.TabsSection
 import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.rows.ChoiceRows
-import com.example.quran.core.design.components.rows.PackRow
+import com.example.quran.core.design.components.downloads.pack.PackRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme

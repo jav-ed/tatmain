@@ -22,7 +22,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.example.quran.core.design.components.controls.HAIRLINE
-import com.example.quran.core.design.components.controls.SymbolButton
+import com.example.quran.core.design.components.controls.buttons.SymbolButton
 import com.example.quran.core.design.components.text.FitText
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon

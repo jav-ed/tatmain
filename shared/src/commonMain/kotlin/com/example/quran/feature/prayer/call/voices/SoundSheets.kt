@@ -18,10 +18,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.example.quran.core.design.components.downloads.PackSheetLayer
-import com.example.quran.core.design.components.downloads.PickSheetLayer
+import com.example.quran.core.design.components.downloads.pack.PackSheetLayer
+import com.example.quran.core.design.components.downloads.pick.PickSheetLayer
 import com.example.quran.core.design.components.downloads.isOffline
-import com.example.quran.core.design.components.pages.SheetHost
+import com.example.quran.core.design.components.sheets.SheetHost
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.prayer.adhan.isCall

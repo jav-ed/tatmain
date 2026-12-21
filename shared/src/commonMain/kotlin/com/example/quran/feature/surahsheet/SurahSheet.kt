@@ -10,7 +10,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.pages.SheetSurface
+import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.rows.JumpRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons

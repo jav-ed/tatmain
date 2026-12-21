@@ -18,9 +18,9 @@ import com.example.quran.core.design.components.controls.rememberCopyFeedback
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.design.components.controls.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.pages.SheetSurface
+import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.rows.RowGroup
 import com.example.quran.core.design.feedback.rememberTicks
 import com.example.quran.core.design.icons.DrawOnIcon

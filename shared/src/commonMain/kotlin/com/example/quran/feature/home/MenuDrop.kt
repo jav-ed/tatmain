@@ -11,7 +11,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.design.components.controls.SymbolButton
+import com.example.quran.core.design.components.controls.buttons.SymbolButton
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.tatmain.DROP_ANCHOR_FRACTION
 import com.example.quran.core.design.marks.tatmain.TatmainDrop

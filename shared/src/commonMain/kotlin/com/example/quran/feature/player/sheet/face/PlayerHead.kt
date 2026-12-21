@@ -27,8 +27,8 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.controls.HairlineDivider
-import com.example.quran.core.design.components.pages.SHEET_SIDES
-import com.example.quran.core.design.components.pages.SHEET_TOP
+import com.example.quran.core.design.components.sheets.SHEET_SIDES
+import com.example.quran.core.design.components.sheets.SHEET_TOP
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.icons.LucideIcon

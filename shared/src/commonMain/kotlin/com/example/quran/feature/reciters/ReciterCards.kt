@@ -1,6 +1,6 @@
 package com.example.quran.feature.reciters
 
-import com.example.quran.core.design.components.controls.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
 import com.example.quran.core.design.components.cards.PageCard
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -35,11 +35,11 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.marks.ReciterPortrait
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.core.design.components.controls.PLAY_RING_ROOM
+import com.example.quran.core.design.components.controls.buttons.PLAY_RING_ROOM
 import com.example.quran.feature.reciters.sample.SampleButton
 import com.example.quran.feature.reciters.sample.SampleMark
 import com.example.quran.feature.reciters.sample.SampleState
-import com.example.quran.core.design.components.controls.PLAY_RING_TARGET
+import com.example.quran.core.design.components.controls.buttons.PLAY_RING_TARGET
 import com.example.quran.feature.reciters.sample.sampleDescription
 
 /*

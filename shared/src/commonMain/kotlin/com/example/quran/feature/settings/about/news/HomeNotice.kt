@@ -14,10 +14,10 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.release.releasePage
 import com.example.quran.feature.settings.about.credits.source.LinkText
-import com.example.quran.core.design.components.controls.PrimaryButton
-import com.example.quran.core.design.components.controls.TextButton
-import com.example.quran.core.design.components.pages.SheetHost
-import com.example.quran.core.design.components.pages.SheetSurface
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
+import com.example.quran.core.design.components.sheets.SheetHost
+import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.theme.QuranTheme
 

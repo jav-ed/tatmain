@@ -18,6 +18,8 @@ import com.example.quran.QuranApplication
 import com.example.quran.START_ROUTE_EXTRA
 import com.example.quran.backup.design.*
 import com.example.quran.core.design.components.controls.*
+import com.example.quran.core.design.components.controls.buttons.PrimaryButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons as Icons

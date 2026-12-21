@@ -13,7 +13,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.TextFieldValue
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.fields.WritingField
-import com.example.quran.core.design.components.pages.FootAction
+import com.example.quran.core.design.components.sheets.FootAction
 import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.model.SurahInfo
 import com.example.quran.core.model.SavedPassage

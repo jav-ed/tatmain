@@ -1,5 +1,9 @@
 package com.example.quran.core.download.install
 
+import com.example.quran.core.download.install.center.DownloadProtections
+import com.example.quran.core.download.install.center.DownloadStates
+import com.example.quran.core.download.install.center.KnownPacks
+import com.example.quran.core.download.install.center.ProgressUpdates
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.InstallProgress
@@ -29,9 +33,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import kotlin.coroutines.coroutineContext
 
 /**
@@ -56,15 +57,12 @@ class DownloadCenter(
 ) {
     internal val timings = timingSource as? com.example.quran.core.prayer.adhan.words.TimingUpdates
 
+    private val known = KnownPacks(packs)
+
     /** Every pack the center knows. It grows with [add], and a screen that reads it again after [states] changed sees the new ones. */
-    var packs: List<DownloadPack> = packs
-        private set
-    // Catalogue membership changes only at registration. Screens must not filter all packs on a queue or byte update.
-    internal var packsByKind by mutableStateOf(packs.groupBy { it.kind })
-        private set
-    internal var recitations by mutableStateOf(RecitationIndex().adding(packs))
-        private set
-    private val byId = packs.associateBy { it.id }.toMutableMap()
+    val packs: List<DownloadPack> get() = known.all
+    internal val packsByKind get() = known.byKind
+    internal val recitations get() = known.recitations
     val builtInIds: Set<String> = builtIn
     private val catalogue = DownloadStates(store.initialStates(packs, builtIn))
     /** Catalogue membership and phases. A working pack publishes its counters separately, on that attempt. */
@@ -80,7 +78,7 @@ class DownloadCenter(
     private var worker: Job? = null
     private val discardAfterStop = mutableSetOf<String>()
     private val cleanup = mutableMapOf<String, Job>()
-    private val unregistered = store.savedQueue().filter { it !in byId }.toMutableSet()
+    private val unregistered = store.savedQueue().filter { it !in known }.toMutableSet()
     val inventoryRevision: StateFlow<Long> = store.changes
     private val catalogueRevision = MutableStateFlow(0L)
     private val _installed = MutableStateFlow<List<DownloadPack>?>(null)
@@ -100,8 +98,8 @@ class DownloadCenter(
 
     internal fun activePacks(): List<DownloadPack> = catalogue.activeIds.map(::pack)
     private val availableByKind = MutableStateFlow<Map<AssetKind, Set<String>>?>(null)
-    private val _protections = MutableStateFlow<Map<String, String>>(emptyMap())
-    val protections: StateFlow<Map<String, String>> = _protections.asStateFlow()
+    private val protection = DownloadProtections { it in known }
+    val protections: StateFlow<Map<String, String>> = protection.reasons
     private val _catalogueComplete = MutableStateFlow(catalogueComplete)
     val catalogueReady = _catalogueComplete.asStateFlow()
     private val removals = DownloadRemovals(store, scope, ::stopForRemoval, ::finishRemoval)
@@ -111,13 +109,8 @@ class DownloadCenter(
     private fun canRun(pack: DownloadPack): Boolean = allowed || store.hasCompleteInput(pack)
     private fun queuedState(pack: DownloadPack): PackState = if (canRun(pack)) PackState.Waiting else PackState.WaitingForWifi
 
-    /** A selected optional resource must be replaced explicitly before any screen can remove its request. */
-    private val protectionOwners = mutableMapOf<String, Map<String, String>>()
-    fun protect(reasons: Map<String, String>, owner: String = "fonts") {
-        check(reasons.keys.all { it in byId }) { "Cannot protect unknown download IDs: ${reasons.keys - byId.keys}" }
-        protectionOwners[owner] = reasons
-        _protections.value = protectionOwners.values.flatMap { it.entries }.associate { it.toPair() }
-    }
+    /** A selected optional resource must be replaced explicitly before any screen can remove its request ([DownloadProtections]). */
+    fun protect(reasons: Map<String, String>, owner: String = "fonts") = protection.protect(reasons, owner)
 
     init {
         if (policy != null) scope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -136,31 +129,27 @@ class DownloadCenter(
         }
     }
 
-    fun pack(id: String): DownloadPack = byId[id] ?: error("There is no pack with the id $id")
+    fun pack(id: String): DownloadPack = known.pack(id)
 
     /**
      * Makes more packs known, for a kind whose list is too big to hold from the start (the recitations: a hundred and fourteen packs of many files for each
      * reciter). A pack that is already known stays as it is, so asking twice is harmless. The disk says where each new pack is: ready, kept in part, or not yet.
      */
     fun add(more: List<DownloadPack>) {
-        val fresh = more.filter { it.id !in byId }
+        val fresh = known.fresh(more)
         if (fresh.isEmpty()) return
         register(fresh, store.initialStates(fresh, emptySet()))
     }
 
     private fun register(fresh: List<DownloadPack>, initial: Map<String, PackState>, index: RecitationIndex = recitations.adding(fresh)) {
-        recitations = index
-        val added = fresh.groupBy { it.kind }
-        packsByKind = packsByKind + added.mapValues { (kind, group) -> packsByKind[kind].orEmpty() + group }
-        fresh.forEach { byId[it.id] = it }
-        packs = packs + fresh
+        known.add(fresh, index)
         catalogue.applyChanges(initial)
         unregistered.removeAll(fresh.map { it.id }.toSet())
         catalogueRevision.value++
     }
 
     suspend fun finishCatalogue(more: List<DownloadPack>) {
-        val fresh = more.filter { it.id !in byId }
+        val fresh = known.fresh(more)
         if (fresh.isNotEmpty()) {
             val previous = recitations
             val index = withContext(Dispatchers.Default) { previous.adding(fresh) }
@@ -274,7 +263,7 @@ class DownloadCenter(
     /** Stops the pack and throws away what arrived. */
     fun discard(id: String) {
         val pack = pack(id)
-        check(stateOf(id) != PackState.Ready || id !in _protections.value) { "Cannot discard $id: ${_protections.value[id]}" }
+        protection.checkMayLetGo(id, stateOf(id) == PackState.Ready, "discard")
         pause(id)
         // A running install may still be closing its files. The worker owns cleanup after joining it, including a publication that just completed.
         if (running?.first == pack) discardAfterStop.add(id) else removeFiles(pack)
@@ -285,7 +274,7 @@ class DownloadCenter(
     /** Takes an installed pack off the phone. One that is part of the app itself stays. */
     fun remove(id: String) {
         val pack = pack(id)
-        check(stateOf(id) != PackState.Ready || id !in _protections.value) { "Cannot remove $id: ${_protections.value[id]}" }
+        protection.checkMayLetGo(id, stateOf(id) == PackState.Ready, "remove")
         check(id !in builtInIds) { "${pack.title} is part of the app and cannot be removed" }
         if (id in cleanup) return
         if (running?.first == pack || stateOf(id) == PackState.Waiting || stateOf(id) == PackState.WaitingForWifi || stateOf(id) is PackState.Working) {

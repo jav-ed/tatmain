@@ -18,7 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.components.cards.paper
-import com.example.quran.core.design.components.controls.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.controls.rememberCopyFeedback
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.DrawOnIcon

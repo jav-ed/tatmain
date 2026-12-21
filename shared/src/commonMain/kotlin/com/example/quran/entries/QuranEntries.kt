@@ -28,6 +28,7 @@ import com.example.quran.feature.surahlist.search.match.SearchSource
 import com.example.quran.feature.surahlist.SurahListScreen
 import com.example.quran.feature.surahsheet.SurahDoor
 import com.example.quran.feature.surahsheet.SurahSheet
+import com.example.quran.feature.settings.about.news.EarlyReleaseNotice
 import com.example.quran.feature.welcome.WelcomeScreen
 
 /** The Quran: the list of surahs and its search, the facts of a surah, the first-run page and the reader, with what the reader needs from the other features (the player, the quick sheet, the personal data) handed in here. */
@@ -51,7 +52,7 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                     onOpenTranslations = openTranslations,
                     onOpenReciters = { open(RecitersPage) },
                     onShown = actions.markWelcomed,
-                    onFeedback = { open(AppNews) },
+                    releaseNotice = { content -> EarlyReleaseNotice(onFeedback = { open(AppNews) }, content) },
                     // "Start reading" does what it says: the Quran opens at its first ayah with the home under it. "Skip" goes to the home.
                     onStart = { replaceTop(Reader(surah = 1, ayah = 1)) },
                     onSkip = { back() },

@@ -16,11 +16,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.audio.CANNOT_START_AT_AYAH
-import com.example.quran.core.design.components.controls.PLAY_RING_TARGET
-import com.example.quran.core.design.components.controls.PlayRing
-import com.example.quran.core.design.components.controls.PlayRingState
-import com.example.quran.core.design.components.controls.TextButton
-import com.example.quran.core.design.components.controls.pullRingStart
+import com.example.quran.core.design.components.controls.buttons.PLAY_RING_TARGET
+import com.example.quran.core.design.components.controls.buttons.PlayRing
+import com.example.quran.core.design.components.controls.buttons.PlayRingState
+import com.example.quran.core.design.components.controls.buttons.TextButton
+import com.example.quran.core.design.components.controls.buttons.pullRingStart
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.ControlStyle

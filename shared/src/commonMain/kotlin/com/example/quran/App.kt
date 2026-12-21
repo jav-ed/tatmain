@@ -3,12 +3,7 @@ package com.example.quran
 import com.example.quran.feature.home.rememberHomeSlides
 import com.example.quran.core.home.HomeContent
 import com.example.quran.navigation.AdhanPage
-import com.example.quran.feature.surahsheet.SurahSheet
-import com.example.quran.feature.surahsheet.SurahDoor
 import com.example.quran.core.design.glass.LocalBackdropBlur
-import com.example.quran.core.model.SurahInfo
-import com.example.quran.core.design.scene.window.SceneView
-import com.example.quran.entries.home.rememberHomeMoment
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -40,13 +35,9 @@ import com.example.quran.core.audio.ReciterPictures
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.navigationevent.NavigationEventInfo
 import com.example.quran.feature.settings.about.news.HomeNotice
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.layout.InterfaceLayoutDirection
 import com.example.quran.core.scene.painted.LocalPainted
-import com.example.quran.core.scene.painted.readyPlaces
 import com.example.quran.core.scene.painted.rememberPainted
 import com.example.quran.core.scene.web.LocalPlaces
 import com.example.quran.core.scene.web.rememberPlaces
@@ -77,30 +68,20 @@ import kotlinx.coroutines.flow.map
 import com.example.quran.core.design.typography.LocalArabicSamples
 import com.example.quran.core.design.typography.rememberArabicSamples
 import com.example.quran.core.design.typography.LatinFont
-import com.example.quran.core.design.typography.family
-import com.example.quran.core.design.typography.wordsFamily
-import com.example.quran.core.design.typography.quranTypography
-import com.example.quran.core.design.typography.translationFace
-import com.example.quran.core.model.AyahRef
+import com.example.quran.core.design.typography.typography
 import com.example.quran.core.model.QuranTextState
 import com.example.quran.core.personal.PersonalData
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.themeMode
 import com.example.quran.core.settings.translation.LocalTranslationSizeChoices
 import com.example.quran.core.settings.SettingsStore
-import com.example.quran.core.design.components.pages.SheetHost
 import com.example.quran.entries.dua.SecondPlayerStaysOnTheDuaPage
 import com.example.quran.entries.rememberScreenWiring
 import com.example.quran.feature.player.FollowPosition
 import com.example.quran.feature.player.PlayerBarHost
 import com.example.quran.core.design.marks.ReciterPortrait
-import com.example.quran.entries.player.PlayerAyahLens
 import com.example.quran.feature.player.PlayerFollowsReciter
 import com.example.quran.feature.player.PlayerFollowsSettings
-import com.example.quran.feature.player.PlayerSheetContent
-import com.example.quran.feature.player.readerPlace
-import com.example.quran.feature.player.sheet.OPEN_IN_READER
-import com.example.quran.feature.prayer.call.KeepCallsSet
 import com.example.quran.navigation.NavigationRequest
 import com.example.quran.navigation.NavigationRequests
 import com.example.quran.navigation.Route
@@ -110,7 +91,6 @@ import com.example.quran.navigation.routesAfterLaunch
 import com.example.quran.viewmodel.AppViewModel
 import com.example.quran.core.app.AppState
 import com.example.quran.core.fonts.LocalDownloadedFonts
-import com.example.quran.core.fonts.FontSnapshot
 import com.example.quran.core.design.components.fonts.FontDownloadsHost
 import com.example.quran.core.design.components.fonts.FontRecoveryScreen
 
@@ -175,47 +155,6 @@ fun App(
     }
 }
 
-// The app and desktop previews share the same serif for titles and figures, whatever face the reader chose for the interface.
-@Composable
-fun ReadingSettings.typography() =
-    quranTypography(
-        arabicFont.family(), arabicSize, translationSize, translationFace(translationId, translationFont), lineSpacing, interfaceFont.family(), voiceFont = LatinFont.Newsreader.family(),
-        wordsFont = arabicFont.wordsFamily(), madaniFont = arabicFont.madani.family(), arabicEndsAyah = arabicFont.script.endsAyah,
-    )
-
-/**
- * The splash on its own, dressed with the saved choices of [settings] as the app dresses it once they are read. The offscreen driver cannot hold the app in its loading state, so it shows this to photograph
- * what every reader sees first (`splash: on`, see desktop_Setup.md).
- */
-@Composable
-fun SplashPreview(settings: ReadingSettings, platform: PlatformServices) {
-    val fonts = LocalDownloadedFonts.current
-    val missing = fonts.missing(settings).isNotEmpty()
-    QuranTheme(settings.themeFor(platform.systemIsDark()), typography = (if (missing) settings.copy(interfaceFont = LatinFont.Figtree, translationFont = LatinFont.System) else settings).typography()) {
-        CompositionLocalProvider(LocalSystemReducesMotion provides platform.systemReducesMotion()) {
-            if (missing) FontRecoveryScreen(settings, FontSnapshot(checked = true, problems = fonts.missing(settings).associateWith { "This splash preview has no installed copy of the selected font." }), null) else LoadingScreen()
-        }
-    }
-}
-
-/**
- * The bar of the first-run loader on its own, over the page, in moments of the first start that the driver cannot hold (`loader: checking`, or every moment one under the other with
- * `loader: all`, see desktop_Setup.md): the steps pass in milliseconds on a fast line. It is the same bar the app shows, with a loader that stands still.
- */
-@Composable
-fun LoaderPreview(loads: List<com.example.quran.core.download.ReadingLoad>, settings: ReadingSettings, platform: PlatformServices) {
-    QuranTheme(settings.themeFor(platform.systemIsDark()), settings.typography()) {
-        CompositionLocalProvider(LocalSystemReducesMotion provides platform.systemReducesMotion()) {
-            Column(Modifier.fillMaxSize().background(QuranTheme.colors.background)) {
-                Box(Modifier.weight(1f))
-                loads.forEachIndexed { index, load ->
-                    ReadingLoaderBar(com.example.quran.core.download.ReadingLoader(kotlinx.coroutines.flow.MutableStateFlow(load)) { }, onOpenDownloads = { }, hidden = false, aboveSystemBar = index == loads.lastIndex)
-                }
-            }
-        }
-    }
-}
-
 // The splash while the Quran loads, then the app: the splash gives way with a fade (at once when less motion is asked for).
 @Composable
 private fun AppContent(state: AppState, viewModel: AppViewModel, platform: PlatformServices, player: PlaybackController, startRoutes: List<Route>?, link: String?, onLinkHandled: () -> Unit) {
@@ -250,16 +189,11 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         val adhanChoices by viewModel.call.state.collectAsState()
         val savedAdhanChoices by viewModel.call.saved.collectAsState()
         com.example.quran.feature.prayer.call.voices.ProtectAdhan(adhanChoices, savedAdhanChoices, state.downloads, platform.adhanPlayer)
-        var playerSheetOpen by remember { mutableStateOf(false) }
-        // The player's "Go to a surah" changes the sheet over to the one for moving between surahs; every opening of the sheet starts at the player again.
-        var choosingSurah by remember { mutableStateOf(false) }
         // The player sheet and a link from outside cannot open a page themselves, the back stack is in the screens: they ask and the screens do it.
         val requests = remember { NavigationRequests() }
+        val sheet = remember(requests) { PlayerSheetState(requests) }
         LaunchedEffect(platform.noticeNavigation, requests) {
-            platform.noticeNavigation?.incoming?.collect {
-                playerSheetOpen = false
-                requests.ask(NavigationRequest.Notice(it))
-            }
+            platform.noticeNavigation?.incoming?.collect { sheet.ask(NavigationRequest.Notice(it)) }
         }
         LaunchedEffect(link) {
             val text = link ?: return@LaunchedEffect
@@ -307,34 +241,16 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
                 ReadingLoaderBar(viewModel.readingLoader, onOpenDownloads = { wiring.value.open(DownloadsPage) }, hidden = hideReadingBar, aboveSystemBar = !playerShown)
                 barPlace.Reserve()
             }
-            val showPlayingInReader = { place: AyahRef ->
-                playerSheetOpen = false
-                requests.ask(NavigationRequest.ReaderAtAyah(place))
-            }
-            val openPlayer = {
-                choosingSurah = false
-                playerSheetOpen = true
-            }
             val inReader = backStack.lastOrNull() is Reader
             // A bar that is not drawn leaves no room behind it either.
             LaunchedEffect(fullScreen) { if (fullScreen) barPlace.height.intValue = 0 }
             if (!fullScreen) PlayerBarHost(
                 playerState, { surah -> state.metadata.surah(surah).transliteratedName }, { reciter -> ReciterPortrait(reciter, 40.dp, round = true) }, player,
                 selector = state.settings.quickSelector,
-                onOpen = openPlayer,
-                onOpenReader = if (onHome) showPlayingInReader else null,
+                onOpen = sheet::openPlayer,
+                onOpenReader = if (onHome) sheet::showInReader else null,
                 modifier = Modifier.align(Alignment.BottomCenter).onSizeChanged { barPlace.height.intValue = it.height }, onStand = barPlace.standForBar,
             )
-            val pullUp = (playerState as? PlayerState.Playing)?.takeUnless { choosingSurah || inReader }?.let { playing -> OPEN_IN_READER to { showPlayingInReader(playing.readerPlace()) } }
-            val showAllSurahs = {
-                playerSheetOpen = false
-                requests.ask(NavigationRequest.AllSurahs)
-            }
-            // Going on to another surah starts it in the chosen voice and shows it in the reader.
-            val playSurah = { surah: SurahInfo ->
-                player.playFrom(state.settings.reciter, surah.number, surah.transliteratedName, 1, surah.ayahCount)
-                requests.ask(NavigationRequest.ReaderAt(surah.number))
-            }
             if (platform.feedbackVersion != null) {
                 HomeNotice(
                     eligible = onHome && slide == null && !playerShown && !loaderShown && link == null,
@@ -344,64 +260,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
                     onOpen = { wiring.value.open(com.example.quran.navigation.AppNews) },
                 )
             }
-            SheetHost(visible = playerSheetOpen && playerState is PlayerState.Playing, onDismiss = { playerSheetOpen = false }, onPullUp = pullUp) {
-                val playing = playerState as? PlayerState.Playing
-                if (choosingSurah && playing != null) {
-                    // Back leaves the list of surahs for the player, as it leaves a page of a door; without this it would go to the screen under the sheet and leave the sheet open.
-                    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = true, onBackCompleted = { choosingSurah = false })
-                    SurahSheet(
-                        metadata = state.metadata,
-                        current = playing.ayah.surah,
-                        door = SurahDoor.Player,
-                        // Back to the player, which now plays the chosen surah.
-                        onChoose = { surah ->
-                            playSurah(surah)
-                            choosingSurah = false
-                        },
-                        onAllSurahs = showAllSurahs,
-                    )
-                } else {
-                    // The head of the player stands on the home's own picture at this hour (owner, 2026-12-05): one library of scenes for every screen that shows one. Made only while the sheet is open.
-                    val homeMoment = rememberHomeMoment(wiring.value.prayer, wiring.value.calendar)
-                    // A chosen picture that is not on the phone yet shows the starting scene, as on the home.
-                    val homeScene = SceneView.of(wiring.value.home.settings.drawableWith(readyPlaces()).scene, homeMoment.sky)
-                    PlayerSheetContent(
-                        state = playerState,
-                        metadata = state.metadata,
-                        player = player,
-                        settings = state.settings,
-                        onChangeSettings = actions.changeSettings,
-                        reciterMark = { reciter, side -> ReciterPortrait(reciter, side) },
-                        // The ayat around the one that is recited are drawn here, where the player and the reader meet: the features never import each other.
-                        ayahLens = if (inReader) null else { ayah, onNow -> PlayerAyahLens(state, ayah, onNow) },
-                        onShowInReader = showPlayingInReader,
-                        onGoToSurah = playSurah,
-                        onGoToASurah = { choosingSurah = true },
-                        onOpenReciters = {
-                            playerSheetOpen = false
-                            requests.ask(NavigationRequest.Reciters)
-                        },
-                        onClose = { playerSheetOpen = false },
-                        homeScene = homeScene,
-                    )
-                }
-            }
+            AppPlayerSheet(sheet, playerState, state, player, wiring, actions, inReader)
         }
     }
-}
-
-// The notices on the phone follow the choices. Only once they are read (the Ready branch of the app): before that the defaults have no place, and the notices that are set would be taken away for nothing.
-@Composable
-private fun NoticesFollowChoices(viewModel: AppViewModel, platform: PlatformServices, downloads: com.example.quran.core.download.install.DownloadCenter?) {
-    val scheduler = platform.callScheduler ?: return
-    val prayerSettings by viewModel.prayer.state.collectAsState()
-    val callSettings by viewModel.call.state.collectAsState()
-    val available = downloads?.states?.collectAsState()
-    val selected = callSettings.voiceIds
-    val voices by remember(available, selected) {
-        androidx.compose.runtime.derivedStateOf {
-            selected.values.filter { available?.value?.get("adhan:$it") == com.example.quran.core.download.model.PackState.Ready }.toSet()
-        }
-    }
-    KeepCallsSet(prayerSettings, callSettings, scheduler, platform.zonedClock, voices)
 }

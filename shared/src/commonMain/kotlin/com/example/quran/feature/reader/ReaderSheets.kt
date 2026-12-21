@@ -6,7 +6,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import com.example.quran.core.app.AppState
-import com.example.quran.core.design.components.pages.SheetHost
+import com.example.quran.core.design.components.sheets.SheetHost
 import com.example.quran.core.design.components.rows.places.placeWords
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.Quran

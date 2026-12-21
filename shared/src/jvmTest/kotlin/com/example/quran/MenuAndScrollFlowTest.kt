@@ -19,7 +19,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.design.theme.AppTheme
-import com.example.quran.core.design.components.controls.CHANGE_VIEW
+import com.example.quran.core.design.components.controls.buttons.CHANGE_VIEW
 import com.example.quran.core.design.components.controls.seek.edge.EDGE_SLIDER_TAG
 import com.example.quran.core.design.components.controls.seek.edge.EDGE_LENS_TAG
 import com.example.quran.core.design.typography.LineSpacing

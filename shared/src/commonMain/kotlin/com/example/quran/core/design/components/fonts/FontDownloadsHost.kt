@@ -12,7 +12,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import com.example.quran.core.design.components.downloads.PackSheetLayer
+import com.example.quran.core.design.components.downloads.pack.PackSheetLayer
 import com.example.quran.core.design.typography.LatinFont
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.model.PackState

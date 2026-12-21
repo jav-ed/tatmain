@@ -30,12 +30,12 @@ import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.cards.paper
-import com.example.quran.core.design.components.controls.BackButton
+import com.example.quran.core.design.components.controls.buttons.BackButton
 import com.example.quran.core.design.components.text.NameText
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.AaButton
-import com.example.quran.core.design.components.controls.IconSymbolButton
-import com.example.quran.core.design.components.controls.SYMBOL_BUTTON_SIZE
+import com.example.quran.core.design.components.controls.buttons.AaButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.SYMBOL_BUTTON_SIZE
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.layout.AtMostTextScale

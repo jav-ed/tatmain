@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.example.quran.core.app.AppState
-import com.example.quran.core.design.components.pages.SheetHost
+import com.example.quran.core.design.components.sheets.SheetHost
 import com.example.quran.core.design.components.rows.places.placeWords
 import com.example.quran.core.model.Quran
 import com.example.quran.feature.reader.actions.passageText

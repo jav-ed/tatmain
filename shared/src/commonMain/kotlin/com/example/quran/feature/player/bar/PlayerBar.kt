@@ -34,7 +34,7 @@ import com.example.quran.core.design.glass.frostedBehind
 import com.example.quran.core.design.theme.BarStand
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.design.components.controls.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.controls.seek.bar.SlideSeekLens
 import com.example.quran.core.design.components.controls.seek.bar.selectorAnchor
 import com.example.quran.core.design.components.controls.seek.bar.rememberAyahWords
@@ -45,8 +45,8 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.example.quran.core.design.components.text.QuranText
-import com.example.quran.core.design.components.controls.SymbolButton
-import com.example.quran.core.design.components.controls.TextButton
+import com.example.quran.core.design.components.controls.buttons.SymbolButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.isLargeText
 

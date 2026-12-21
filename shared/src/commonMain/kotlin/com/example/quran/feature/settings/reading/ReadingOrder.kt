@@ -17,7 +17,7 @@ import androidx.compose.ui.layout.LookaheadScope
 import androidx.compose.ui.zIndex
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.RingButton
-import com.example.quran.core.design.components.controls.SYMBOL_BUTTON_SIZE
+import com.example.quran.core.design.components.controls.buttons.SYMBOL_BUTTON_SIZE
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing

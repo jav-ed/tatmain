@@ -38,7 +38,7 @@ import com.example.quran.feature.reciters.portraits.PhotographAskSheet
 import com.example.quran.feature.reciters.sample.SampleButton
 import com.example.quran.feature.reciters.sample.SampleState
 import com.example.quran.feature.reciters.portraits.photographAskItem
-import com.example.quran.core.design.components.controls.pullRingEnd
+import com.example.quran.core.design.components.controls.buttons.pullRingEnd
 import com.example.quran.feature.reciters.portraits.rememberPhotographAsk
 import com.example.quran.feature.reciters.sample.rememberReciterSamples
 
