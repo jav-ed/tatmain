@@ -234,6 +234,8 @@ Keep today’s prayer times in one quiet notification. Highlight the current pra
 
 Your notes, bookmarks and settings stay on your device. Tatmain is free and will inshallah stay that way. [How privacy works](https://tatmain.javedab.com/en/privacy/)
 
+**Changing phones?** On Android 8 or later, open **Settings → Back up and restore** to save your reading place, notes and settings in one file. Only your password opens it, so keep it safe.
+
 ## Offline reading and listening
 
 Save your preferred translations and recitations on your device. Tatmain checks the downloaded files before using them.
