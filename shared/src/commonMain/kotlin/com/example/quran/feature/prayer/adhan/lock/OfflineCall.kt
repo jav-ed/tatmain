@@ -11,7 +11,7 @@ import com.example.quran.core.personal.PersonalData
 import com.example.quran.core.prayer.adhan.*
 import com.example.quran.feature.prayer.adhan.player.ScheduledPlayer
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
-import com.example.quran.core.prayer.adhan.words.AdhanText
+import com.example.quran.core.prayer.adhan.words.ours.AdhanText
 import com.example.quran.feature.prayer.adhan.AdhanShown
 import com.example.quran.core.dua.ours.Drafts
 import com.example.quran.core.prayer.model.Prayer

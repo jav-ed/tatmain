@@ -210,9 +210,9 @@ data object CalendarSettingsPage : Route
 @Serializable
 data object CalendarNoticesPage : Route
 
-/** The reader, opened at a surah and an ayah. A link to a range ([lastAyah] after [ayah]) marks the whole range until something is recited. */
+/** The reader, opened at a surah and an ayah. A link to a range ([lastAyah] after [ayah]) marks the whole range until something is recited. [visit] tells two openings of the same place apart, see ReaderVisits.kt. */
 @Serializable
-data class Reader(val surah: Int, val ayah: Int, val lastAyah: Int = ayah) : Route
+data class Reader(val surah: Int, val ayah: Int, val lastAyah: Int = ayah, val visit: Int = 0) : Route
 
 /** What is known about one surah at a glance: place, order, length, juz, pages and prostrations. */
 @Serializable

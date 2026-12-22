@@ -1,6 +1,6 @@
 // ORIGIN: ours. The transliteration and the meaning are the app maker's own; the Arabic of each phrase is cut by script from the published text of the hadith the row names, never typed or changed by an agent.
 // Rules: Project_Manag/Docs/Azan/Adhan/Words/linker_Words.md
-package com.example.quran.core.prayer.adhan.words
+package com.example.quran.core.prayer.adhan.words.ours
 
 /** One phrase of the adhan: its id (allahu-akbar, hayya-salah, ...), the Arabic as cut from the hadith, our transliteration and our plain meaning. [draft] is a row the owner has not checked yet. */
 class AdhanPhrase(val id: String, val arabic: String, val transliteration: String, val meaning: String, val draft: Boolean)

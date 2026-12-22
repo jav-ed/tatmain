@@ -101,10 +101,8 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
         DownloadSupport(folder.absolutePath, downloadFetcher, freeBytes = { folder.usableSpace }, fontCacheRoot = cacheDir.absolutePath,
             network = downloadNetwork.state, recitationStreaming = recitationStreaming, qudTimes = qudTimes,
             recitationSetup = recitationSetup,
-            // Draft adhan timings are for review only. Never enable other draft content through this switch.
-            timingSource = if (BuildConfig.TEST_BUILD) ({
-                com.example.quran.core.prayer.adhan.timing.AdhanTimingUpdates(noBackupFilesDir.absolutePath)
-            }) else null,
+            // The words of the adhan light up in time in every build (owner, 2026-12-22: every approved voice has its timed words, and the times are checked).
+            timingSource = { com.example.quran.core.prayer.adhan.timing.AdhanTimingUpdates(noBackupFilesDir.absolutePath) },
             onCatalogueTiming = com.example.quran.download.catalogueDiagnostics(),
             listeningCacheBytes = { com.example.quran.audio.streaming.listeningCacheBytes(this) },
             clearListeningCache = { recitationStreaming.clearListeningCache() })

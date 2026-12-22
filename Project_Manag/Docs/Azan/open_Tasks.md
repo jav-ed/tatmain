@@ -21,20 +21,15 @@ Start with [Adding an adhan voice](Adhan/add_A_Voice.md) when reviewing a new re
 
 ## Words and phrase times
 
-Public use of the draft wording and timings still needs owner review. The [listening player](Adhan/listening_Player.md) supports reviewing the word starts offline.
+The seven phrases are checked (owner, 2026-12-22). So are the timed words of all eight voices; they show in every build. The [listening player](Adhan/listening_Player.md) supports reviewing the word starts offline.
 
-- **The seven phrases:** the owner reads them once, then each row is approved ([to decide](../../Live_Working/Owner_Checks/to_Decide.md), [words of the adhan](Adhan/Words/linker_Words.md)).
-- **The phrase times of six voices:** the owner hears them ([to hear](../../Live_Working/Owner_Checks/to_Hear.md)); each voice heard right is approved with `phrase_file.py --approve`.
-- **Malmö and aladhan-a2.** Their automatic phrase cuts were doubtful. Check the word-level drafts before deriving phrase boundaries for the scheduled call.
 - **Islamweb's voices:** timed with `phrase_times.py --islamweb` once chosen and allowed.
 
 ### Word by word
 
 The [wording and approval rules](Adhan/Words/linker_Words.md) apply separately to wording and timing.
 
-1. **Check phrase boundaries.** Resolve the discrepancy with the automatic phrase draft before approval. The source list and alignment rules are in Quran_Resources, `Project_Manag/Docs/Internal/Categories/Adhan/timings.md`.
-2. **Use approved timings in public playback.** Check approval, recording identity, caption alignment and speech exclusions before enabling a revision. Keep audio usable without timings and report mismatched files explicitly.
-3. **List the public drafts.** Quran_Resources’s `Project_Manag/Docs/Setup/static_Hosting.md` links the public index and explains versioned corrections. The owner chose the app’s ISL-C 1.2 for our timings only. In Tatmain_Web's Resources section, explain coverage, source, format, licence and corrections, link the files and consider a listening demo once audio use is settled. Keep the provider's audio out of the timing download.
+- **List the public files.** Quran_Resources’s `Project_Manag/Docs/Setup/static_Hosting.md` links the public index and explains versioned corrections. The owner chose the app’s ISL-C 1.2 for our timings only. In Tatmain_Web's Resources section, explain coverage, source, format, licence and corrections, link the files and consider a listening demo once audio use is settled. Keep the provider's audio out of the timing download.
 
 ## The adhan screen
 

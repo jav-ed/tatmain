@@ -108,6 +108,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
             saved[CELEBRATION] = settings.celebration
             saved[WELCOME_SCENE] = settings.welcomeScene.name
             saved[INK_IS_DEFAULT] = true
+            saved[GOING_ON_IS_DEFAULT] = true
         }
     }
 
@@ -168,7 +169,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
             // The migration for files saved before audio existed, see the class comment.
             reciterId = saved[RECITER]?.let(Reciters::currentId) ?: ReadingSettings().reciterId,
             // The migration for files saved before the player had a mode, see the class comment.
-            afterSurah = saved[AFTER_SURAH]?.let(AfterSurah::valueOf) ?: ReadingSettings().afterSurah,
+            afterSurah = readAfterSurah(saved),
             repeatEach = saved[REPEAT_EACH]?.let(RepeatTimes::valueOf) ?: ReadingSettings().repeatEach,
             repeatRange = saved[REPEAT_RANGE]?.let(RepeatTimes::valueOf) ?: ReadingSettings().repeatRange,
             speed = saved[SPEED]?.let(PlaybackSpeed::valueOf) ?: ReadingSettings().speed,
@@ -197,6 +198,13 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
         if (!onOldDefault) return read
         val now = ReadingSettings()
         return read.copy(theme = now.theme, followSystem = now.followSystem, lightTheme = now.lightTheme, darkTheme = now.darkTheme)
+    }
+
+    // Going on became the default (owner, 2026-12-22). "Stop" was saved with every other choice before that, so a file without the mark says nothing about what the listener
+    // wants and goes on once. A Stop picked afterwards stays. A listener who had picked Stop on purpose looks the same and moves too.
+    private fun readAfterSurah(saved: Preferences): AfterSurah {
+        val read = saved[AFTER_SURAH]?.let(AfterSurah::valueOf) ?: return ReadingSettings().afterSurah
+        return if (read == AfterSurah.Stop && saved[GOING_ON_IS_DEFAULT] != true) ReadingSettings().afterSurah else read
     }
 
     // Saved places that older versions kept here, stored as "surah:ayah" or "surah:first-last" words in a set. None is the normal state.
@@ -248,6 +256,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
         val PLAYER_SCENE = booleanPreferencesKey("player_scene")
         val CELEBRATION = booleanPreferencesKey("celebration")
         val INK_IS_DEFAULT = booleanPreferencesKey("ink_is_default")
+        val GOING_ON_IS_DEFAULT = booleanPreferencesKey("going_on_is_default")
         val FAVORITES = stringSetPreferencesKey("favorites")
         val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
         val WELCOME_SCENE = stringPreferencesKey("welcome_scene")

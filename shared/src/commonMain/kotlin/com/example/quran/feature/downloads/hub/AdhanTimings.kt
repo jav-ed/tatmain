@@ -43,7 +43,7 @@ internal fun AdhanTimings(updates: TimingUpdates) {
         KindRow(LucideIcons.AudioLines, "Adhan word timings", state.summary(now),
             KindEnd.Word(if (expanded) "Hide" else "Manage"), { expanded = !expanded })
         if (expanded) {
-            QuranText("Draft timings follow your downloaded voices. You can also get timings without the audio.",
+            QuranText("The times of the words come with your downloaded voices. You can also get them without the audio.",
                 QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
             if (!state.busy) {
                 TextButton("Check for updates", { updates.check() }, atStart = true)

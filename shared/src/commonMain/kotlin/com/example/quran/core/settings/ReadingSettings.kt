@@ -55,8 +55,8 @@ data class ReadingSettings(
     val playOnSurahRows: Boolean = false,
     /** The id of the voice the Quran is played in, one of [Reciters.all]. Ahmad Al Nufais until a reader chooses another (owner, 2026-12-11). */
     val reciterId: String = DEFAULT_RECITER_ID,
-    /** What the player does when the surah that plays has ended. */
-    val afterSurah: AfterSurah = AfterSurah.Stop,
+    /** What the player does when the surah that plays has ended. It goes on to the next one until a listener chooses otherwise (owner, 2026-12-22). */
+    val afterSurah: AfterSurah = AfterSurah.Continue,
     /** How many times each ayah is played, for the recitations that have one file per ayah. */
     val repeatEach: RepeatTimes = RepeatTimes.Once,
     /** How many times a chosen range of ayat is played, for the recitations that have one file per ayah. */

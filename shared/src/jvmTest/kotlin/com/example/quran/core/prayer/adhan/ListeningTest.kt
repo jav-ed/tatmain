@@ -75,7 +75,7 @@ class ListeningTest {
     }
 
     @Test
-    fun publishedDraftsCoverTheCatalogueAndStayOutOfPublicPlayback() = runBlocking {
+    fun thePublishedTimesCoverEveryVoiceOfTheCatalogue() = runBlocking {
         val voices = AdhanVoices.load()
         val studies = voices.map { voice ->
             assertNull(ListeningTimeline.load(voice, null))

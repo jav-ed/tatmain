@@ -79,6 +79,7 @@ class PlaybackController(
         _mode.value = mode
         engine.repeatEach(mode.repeatEach.times)
         engine.setSpeed(mode.speed.factor)
+        prepareWhatFollows()
         val current = _state.value as? PlayerState.Playing ?: return
         if (current.reciter.shape !is AudioShape.PerSurah || current.sample || !current.following) return
         if ((before.repeatEach.times == 1) == (mode.repeatEach.times == 1)) return
@@ -224,8 +225,14 @@ class PlaybackController(
                 _state.value = prepared.state.copy(isPlaying = playWhenReady)
                 _word.value = null
                 engine.play(prepared.items, prepared.startIndex, prepared.startMillis, playWhenReady)
+                prepareWhatFollows()
             }
         }
+    }
+
+    private fun prepareWhatFollows() {
+        val playing = _state.value as? PlayerState.Playing ?: return
+        requestAfter(playing)?.let(preparation::ahead)
     }
 
     private fun fail(prepared: PlaybackQueue.Failed) {
@@ -353,18 +360,22 @@ class PlaybackController(
     private fun playAfter(ended: PlayerState.Playing): Boolean {
         if (_sleepTimer.value == SleepTimer.AtEndOfSurah) return false
         ended.span?.let { return playNextPart(ended.reciter, it) }
-        // What happens after a surah belongs to a surah played whole: a range that has played its rounds is over, and so is a sample.
-        if (ended.isRange || ended.sample) return false
-        val lookup = surahLookup ?: return false
-        val surah = ended.ayah.surah
+        start(requestAfter(ended) ?: return false)
+        return true
+    }
+
+    // What happens after a surah belongs to a surah played whole: a range that has played its rounds is over, and so is a sample. Null ends the recitation.
+    private fun requestAfter(playing: PlayerState.Playing): PlaybackRequest? {
+        if (playing.span != null || playing.isRange || playing.sample) return null
+        val lookup = surahLookup ?: return null
+        val surah = playing.ayah.surah
         val target = when (_mode.value.afterSurah) {
-            AfterSurah.Stop -> return false
+            AfterSurah.Stop -> return null
             AfterSurah.Repeat -> surah
-            AfterSurah.Continue -> if (surah < SURAH_COUNT) surah + 1 else return false
+            AfterSurah.Continue -> if (surah < SURAH_COUNT) surah + 1 else return null
         }
         val summary = lookup.of(target)
-        playFrom(ended.reciter, target, summary.name, 1, summary.ayahCount)
-        return true
+        return PlaybackRequest(playing.reciter, target, summary.name, 1, summary.ayahCount)
     }
 
     // A part of a page or a juz has ended: the next part plays, after the last one the span starts again while rounds are left, and then it is over.

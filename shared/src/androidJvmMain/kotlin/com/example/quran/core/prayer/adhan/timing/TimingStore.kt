@@ -104,12 +104,12 @@ internal class TimingStore(
             if (entry != receipt.installed[id]) updates += id
         }
         currentCoroutineContext().ensureActive()
-        val first = updates.none { it in receipt.installed }
-        val action = if (first) "ready" else "updated"
-        val message = when {
-            updates.isEmpty() -> receipt.notice
-            updates.size == 1 -> "Word timings $action for ${catalog.getValue(updates.single()).name}."
-            else -> "Word timings $action for ${updates.size} adhan voices."
+        // Times that arrive with a new voice are part of it and no news. Only a correction is told.
+        val corrected = updates.filter { it in receipt.installed }
+        val message = when (corrected.size) {
+            0 -> receipt.notice
+            1 -> "Word timings updated for ${catalog.getValue(corrected.single()).name}."
+            else -> "Word timings updated for ${corrected.size} adhan voices."
         }
         commit(receipt.copy(installed = receipt.latest.filterKeys { it in wanted }, checkedAt = now(), notice = message))
         timelines = next

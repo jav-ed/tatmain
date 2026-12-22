@@ -1,6 +1,7 @@
 package com.example.quran.core.prayer.adhan.words
 
 import com.example.quran.core.dua.ours.Drafts
+import com.example.quran.core.prayer.adhan.words.ours.AdhanWordsParser
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

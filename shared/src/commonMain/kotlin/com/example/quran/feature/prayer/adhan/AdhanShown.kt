@@ -1,7 +1,7 @@
 package com.example.quran.feature.prayer.adhan
 
-import com.example.quran.core.prayer.adhan.words.AdhanPhrase
-import com.example.quran.core.prayer.adhan.words.AdhanText
+import com.example.quran.core.prayer.adhan.words.ours.AdhanPhrase
+import com.example.quran.core.prayer.adhan.words.ours.AdhanText
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
 import com.example.quran.core.prayer.model.Prayer
 

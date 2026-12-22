@@ -6,6 +6,8 @@ import com.example.quran.AppActions
 import com.example.quran.PlatformServices
 import com.example.quran.core.app.AppState
 import com.example.quran.core.app.PersonalState
+import com.example.quran.navigation.goOnTo
+import com.example.quran.navigation.replaceTopWith
 import com.example.quran.navigation.showAllSurahs
 import com.example.quran.navigation.Route
 import com.example.quran.navigation.SettingsTopicPage
@@ -61,7 +63,7 @@ internal class ScreenWiring(
     private val backStack: MutableList<NavKey>,
 ) {
     fun open(route: Route) {
-        backStack.add(route)
+        backStack.goOnTo(route)
     }
 
     fun back() {
@@ -81,8 +83,7 @@ internal class ScreenWiring(
 
     /** The screen on top gives its place to [route] in one step, so back from it does not return to the screen that left (the welcome page that begins the reading). */
     fun replaceTop(route: Route) {
-        backStack.removeLastOrNull()
-        backStack.add(route)
+        backStack.replaceTopWith(route)
     }
 
     /** What a reader does with a pack that has arrived: a translation becomes the one that is read, a recitation is the voice that is heard. */

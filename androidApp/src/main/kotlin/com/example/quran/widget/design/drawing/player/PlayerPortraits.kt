@@ -21,14 +21,21 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-/** Share one decoded portrait across sizes. Installed picture packs can change while the player is open. */
+/** Share one decoded portrait across the sizes of the widget and the media panel. Installed picture packs can change while the player is open. */
 internal class PlayerPortraits(private val context: Context) {
     private val lock = Mutex()
     private var revision: Long? = null
     private var catalogue: ReciterPictures? = null
-    private var last: Pair<String, Bitmap>? = null
+    private var last: Pair<String, Bitmap?>? = null
+    private var mark: Pair<String, Bitmap>? = null
 
-    suspend fun picture(reciter: Reciter): Bitmap = withContext(Dispatchers.IO) {
+    /** The photograph, or the mark of a reciter without one. */
+    suspend fun picture(reciter: Reciter): Bitmap = photo(reciter) ?: withContext(Dispatchers.IO) {
+        lock.withLock { mark?.takeIf { it.first == reciter.id }?.second ?: mark(reciter).also { mark = reciter.id to it } }
+    }
+
+    /** Null for a reciter whose photograph is not on the phone. */
+    suspend fun photo(reciter: Reciter): Bitmap? = withContext(Dispatchers.IO) {
         lock.withLock {
             // The off-device preview board has no download store.
             val store = (context.applicationContext as? QuranApplication)?.downloads?.store
@@ -41,9 +48,7 @@ internal class PlayerPortraits(private val context: Context) {
             last?.takeIf { it.first == reciter.id }?.let { return@withLock it.second }
             val pictures = checkNotNull(catalogue)
             val photo = pictures.credits[reciter.id]?.let { pictures.availableBitmap(it) }
-            val result = photo?.asAndroidBitmap() ?: mark(reciter)
-            last = reciter.id to result
-            result
+            photo?.asAndroidBitmap().also { last = reciter.id to it }
         }
     }
 

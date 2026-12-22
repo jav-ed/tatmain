@@ -27,8 +27,19 @@ class AfterSurahTest {
     private fun playAlFatiha(reciter: Reciter = Reciters.Alafasy) = controller.playFrom(reciter, 1, "Al-Faatiha", 1, 7)
 
     @Test
-    fun theDefaultIsToStopWhenTheSurahEnds() {
+    fun theDefaultIsToGoOn() {
         controller.surahLookup = lookup
+        playAlFatiha()
+
+        engine.finish()
+
+        assertEquals(AyahRef(2, 1), playing().ayah)
+    }
+
+    @Test
+    fun aListenerWhoChoseStopHearsTheSurahEnd() {
+        controller.surahLookup = lookup
+        controller.setMode(PlayMode(AfterSurah.Stop))
         playAlFatiha()
 
         engine.finish()

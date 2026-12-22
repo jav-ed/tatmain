@@ -9,7 +9,7 @@
   "duas": [
     {
       "id": "allahu-akbar",
-      "status": "draft",
+      "status": "checked",
       "ours": {
         "title": "Allahu Akbar",
         "meaning": "Allah is the Greatest."
@@ -23,12 +23,14 @@
           "text": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784/editions/ara-abudawud/499.json",
           "words": "94-95"
         },
-        "supplied_by": "source"
+        "supplied_by": "source",
+        "checked_on": "2026-12-22",
+        "checked_sha256": "0f55d2e0475912f34c3a5198ed454c3525e63b40cbc2dddd9ca3d6eda3f69b68"
       }
     },
     {
       "id": "shahada-tawhid",
-      "status": "draft",
+      "status": "checked",
       "ours": {
         "title": "Ash-hadu an la ilaha illallah",
         "meaning": "I bear witness that there is no god but Allah."
@@ -42,12 +44,14 @@
           "text": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784/editions/ara-abudawud/499.json",
           "words": "102-107"
         },
-        "supplied_by": "source"
+        "supplied_by": "source",
+        "checked_on": "2026-12-22",
+        "checked_sha256": "1c843e106bf1590d4384f0b22d8c963299c4c991a30870155d65bdf6e49f334f"
       }
     },
     {
       "id": "shahada-risalah",
-      "status": "draft",
+      "status": "checked",
       "ours": {
         "title": "Ash-hadu anna Muhammadan rasulullah",
         "meaning": "I bear witness that Muhammad is the Messenger of Allah."
@@ -61,12 +65,14 @@
           "text": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784/editions/ara-abudawud/499.json",
           "words": "114-118"
         },
-        "supplied_by": "source"
+        "supplied_by": "source",
+        "checked_on": "2026-12-22",
+        "checked_sha256": "494f506eb5ac4eb1992f9c430adf3022b1ce2f55e8741a19886a04487d683f2e"
       }
     },
     {
       "id": "hayya-salah",
-      "status": "draft",
+      "status": "checked",
       "ours": {
         "title": "Hayya 'ala-s-salah",
         "meaning": "Come to the prayer."
@@ -80,12 +86,14 @@
           "text": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784/editions/ara-abudawud/499.json",
           "words": "124-126"
         },
-        "supplied_by": "source"
+        "supplied_by": "source",
+        "checked_on": "2026-12-22",
+        "checked_sha256": "cf1f931ed9238f966acde35bb8335be1c6c66dbe8c2930d7193c073f2bb86405"
       }
     },
     {
       "id": "hayya-falah",
-      "status": "draft",
+      "status": "checked",
       "ours": {
         "title": "Hayya 'ala-l-falah",
         "meaning": "Come to success."
@@ -99,12 +107,14 @@
           "text": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784/editions/ara-abudawud/499.json",
           "words": "130-132"
         },
-        "supplied_by": "source"
+        "supplied_by": "source",
+        "checked_on": "2026-12-22",
+        "checked_sha256": "28f5a3de0ef6e19d661b8d4f4c7415a600b2684c089cd62c50e809bc22a0ae5f"
       }
     },
     {
       "id": "salatu-khayr",
-      "status": "draft",
+      "status": "checked",
       "ours": {
         "title": "As-salatu khayrun mina-n-nawm",
         "meaning": "Prayer is better than sleep. (Said at Fajr only.)"
@@ -118,12 +128,14 @@
           "text": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784/editions/ara-abudawud/501.json",
           "words": "39-42"
         },
-        "supplied_by": "source"
+        "supplied_by": "source",
+        "checked_on": "2026-12-22",
+        "checked_sha256": "2070029ab162d6df13d075a456f18ba81470bf8d6066f55fbd11384c22886e39"
       }
     },
     {
       "id": "la-ilaha",
-      "status": "draft",
+      "status": "checked",
       "ours": {
         "title": "La ilaha illallah",
         "meaning": "There is no god but Allah."
@@ -137,7 +149,9 @@
           "text": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784/editions/ara-abudawud/499.json",
           "words": "140-143"
         },
-        "supplied_by": "source"
+        "supplied_by": "source",
+        "checked_on": "2026-12-22",
+        "checked_sha256": "aa59a15baeee44547daf5bb3a0c1052eaaa3beda6752fdc72e44bf20ecd1c498"
       }
     }
   ]

@@ -7,6 +7,7 @@ import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import com.example.quran.audio.panel.PanelPicture
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.PlayerState
 import java.util.concurrent.CopyOnWriteArraySet
@@ -19,7 +20,7 @@ import java.util.concurrent.CopyOnWriteArraySet
  *   a whole recording, a continuous range or one repeated ayah slice, so a file step is not necessarily an ayah step.
  * - Stop pauses through the controller, so the place is kept.
  * - The cover picture inside a file is not shown. Some sources put their own logo into every mp3, and the notification
- *   would show it as if it were ours. The painting of the Home is shown instead, when there is one ([PanelPicture]).
+ *   would show it as if it were ours. The scene of the Home and the reciter are shown instead ([PanelPicture]).
  * - A recording of a whole surah names the ayah that sounds in its title, as the files of one ayah each already do.
  */
 // ForwardingPlayer and its command methods are still marked unstable in Media3. The class is the one place that overrides them.

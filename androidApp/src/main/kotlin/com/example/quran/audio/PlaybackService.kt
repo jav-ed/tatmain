@@ -5,16 +5,19 @@ import android.app.NotificationManager
 import android.app.NotificationChannel
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import android.content.Intent
 import androidx.annotation.OptIn
-import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.example.quran.QuranApplication
 import com.example.quran.R
+import com.example.quran.audio.panel.PanelPicture
 import com.example.quran.widget.player.PLAYER_COMMAND
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.adhan.AdhanButtons
@@ -38,7 +41,6 @@ import kotlinx.coroutines.withContext
 class PlaybackService : MediaSessionService() {
     private var session: MediaSession? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    private var pictureFollower: Player.Listener? = null
     private var shown: SessionPlayer? = null
 
     override fun onCreate() {
@@ -51,7 +53,7 @@ class PlaybackService : MediaSessionService() {
         val shownPlayer = SessionPlayer(player, app.player)
         shown = shownPlayer
         val mediaSession = MediaSession.Builder(this, shownPlayer).setSessionActivity(openApp).setCallback(AdhanFirst).build()
-        followPicture(app, player, shownPlayer)
+        followPicture(app, shownPlayer)
         session = mediaSession
         // Nothing binds to this service, the engine only starts it, so no controller ever asks for the session. Adding it
         // here is what makes the service post the media notification and run in the foreground while the player plays.
@@ -99,18 +101,14 @@ class PlaybackService : MediaSessionService() {
             AdhanButtons.takeOver(intent)
     }
 
-    // The Home's painting is read when the service starts and again whenever the recitation starts, so a picture chosen meanwhile shows too.
-    private fun followPicture(app: QuranApplication, player: Player, shown: SessionPlayer) {
+    // Another voice brings another photograph. Each surah and each start of the recitation asks too, so the light of the hour and a scene chosen meanwhile show; the picture is made again only when it changed.
+    private fun followPicture(app: QuranApplication, shown: SessionPlayer) {
         val picture = PanelPicture(app)
-        val refresh = { scope.launch { shown.showPicture(withContext(Dispatchers.IO) { picture.load() }) } }
-        refresh()
-        val follower = object : Player.Listener {
-            override fun onIsPlayingChanged(isPlaying: Boolean) {
-                if (isPlaying) refresh()
-            }
+        scope.launch {
+            app.player.state.filterIsInstance<PlayerState.Playing>()
+                .distinctUntilChanged { old, new -> old.reciter == new.reciter && old.ayah.surah == new.ayah.surah && old.isPlaying == new.isPlaying }
+                .collectLatest { shown.showPicture(withContext(Dispatchers.IO) { picture.load(it.reciter) }) }
         }
-        player.addListener(follower)
-        pictureFollower = follower
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
@@ -124,8 +122,6 @@ class PlaybackService : MediaSessionService() {
 
     // The session ends with the service. The player does not: it belongs to the process and the next recitation uses it again.
     override fun onDestroy() {
-        pictureFollower?.let((application as QuranApplication).exoPlayer::removeListener)
-        pictureFollower = null
         scope.cancel()
         session?.release()
         session = null

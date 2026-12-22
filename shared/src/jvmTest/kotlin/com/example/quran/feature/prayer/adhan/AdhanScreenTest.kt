@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import com.example.quran.core.prayer.adhan.words.AdhanPhrase
+import com.example.quran.core.prayer.adhan.words.ours.AdhanPhrase
 import com.example.quran.core.prayer.adhan.words.ListeningCue
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -23,6 +23,8 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.TranslationFace
 import com.example.quran.core.design.typography.quranTypography
 import com.example.quran.core.prayer.adhan.look.AdhanEffect
+import com.example.quran.core.prayer.adhan.words.ours.AdhanPhrases
+import com.example.quran.core.prayer.adhan.words.ours.AdhanText
 import com.example.quran.core.prayer.model.Prayer
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -130,8 +132,8 @@ class AdhanScreenTest {
     @Test
     fun aStandardRecordingAtFajrNeverAddsTheExtraPhrase() {
         val extra = AdhanPhrase("salatu-khayr", "sample", "extra", "meaning", false)
-        val text = com.example.quran.core.prayer.adhan.words.AdhanText(
-            com.example.quran.core.prayer.adhan.words.AdhanPhrases(listOf(LINE, extra)), emptyMap())
+        val text = AdhanText(
+            AdhanPhrases(listOf(LINE, extra)), emptyMap())
         assertEquals(listOf(LINE), AdhanShown.untimed(text, Prayer.FAJR, includesFajr = false)?.lines)
         assertEquals(listOf(LINE, extra), AdhanShown.untimed(text, Prayer.FAJR, includesFajr = true)?.lines)
         assertEquals(listOf(LINE), AdhanShown.untimed(text, Prayer.MAGHRIB, includesFajr = true)?.lines)

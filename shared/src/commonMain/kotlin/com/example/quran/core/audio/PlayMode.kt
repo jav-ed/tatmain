@@ -31,7 +31,8 @@ enum class PlaybackSpeed(val factor: Float, val label: String) {
 
 /** How the player behaves beyond what is playing now: the listener's choices, kept in the settings and handed to the [PlaybackController]. */
 data class PlayMode(
-    val afterSurah: AfterSurah = AfterSurah.Stop,
+    /** Going on is what a listener expects (owner, 2026-12-22). */
+    val afterSurah: AfterSurah = AfterSurah.Continue,
     val repeatEach: RepeatTimes = RepeatTimes.Once,
     /** How many times a chosen range of ayat is played, from the next range the listener starts. */
     val repeatRange: RepeatTimes = RepeatTimes.Once,

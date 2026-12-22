@@ -51,6 +51,22 @@ class StreamingPreparationTest {
         assertEquals(AyahRef(2, 1), assertIs<PlayerState.Playing>(controller.state.value).ayah)
     }
 
+    // With the screen off nothing holds the phone awake once a surah has ended, so what the next one needs must be there by then.
+    @Test
+    fun theNextSurahIsPreparedWhileThisOnePlaysAndStartsAtOnce() = runTest {
+        val engine = FakeAudioEngine()
+        val controller = PlaybackController(engine, DelayedLibrary(mapOf(1 to CompletableDeferred(Unit), 2 to CompletableDeferred(Unit))), this)
+        controller.surahLookup = SurahLookup { SurahSummary("Surah $it", 7) }
+        controller.playFrom(Reciters.Alafasy, 1, "Surah 1", 1, 7)
+        runCurrent()
+
+        engine.finish()
+
+        assertEquals(AyahRef(2, 1), assertIs<PlayerState.Playing>(controller.state.value).ayah)
+        assertEquals(false, engine.stopped)
+        controller.stop()
+    }
+
     @Test
     fun anExplicitRetryRetainsTheRangeAndFailedAyah() {
         val engine = FakeAudioEngine()

@@ -47,7 +47,7 @@ import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.prayer.adhan.look.AdhanEffect
 import com.example.quran.core.prayer.adhan.look.AdhanPicture
-import com.example.quran.core.prayer.adhan.words.AdhanText
+import com.example.quran.core.prayer.adhan.words.ours.AdhanText
 import com.example.quran.core.prayer.adhan.words.ListeningCue
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
 import com.example.quran.core.prayer.call.CallKind

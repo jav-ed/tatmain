@@ -2,6 +2,7 @@ package com.example.quran.core.prayer.adhan.timing
 
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
+import com.example.quran.core.prayer.adhan.words.PUBLISHED
 import com.example.quran.core.prayer.adhan.words.TimingDecoder
 import com.example.quran.core.prayer.model.Prayer
 import kotlinx.serialization.SerialName
@@ -19,7 +20,7 @@ internal data class TimingIndex(
     companion object {
         fun read(data: ByteString, voices: List<AdhanVoice>, previous: TimingReceipt): TimingIndex {
             val index = Json.decodeFromString<TimingIndex>(data.toByteArray().decodeToString(throwOnInvalidSequence = true))
-            require(index.schema == 1 && index.status == "draft" && index.timeBase == "original_file_ms" &&
+            require(index.schema == 1 && index.status in PUBLISHED && index.timeBase == "original_file_ms" &&
                 index.granularity == "word" && index.license["id"]?.jsonPrimitive?.content == "LicenseRef-ISL-C-1.2") {
                 "Unexpected timing format, approval status or licence for release ${index.release}"
             }

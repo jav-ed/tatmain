@@ -22,7 +22,7 @@ Tatmain observes the scheduled prayer while its main activity is resumed. Loadin
 
 Both hosts use the same scheduled player. The scene, phrase highlighting and optional meaning follow the choices on the Adhan screen. Controls start hidden. Tap the picture to show or hide them. The down arrow on the temporary player leaves the audio playing. The small square beside the waveform ends playback and closes the player. It keeps the accessible label “Stop and close”. The private activity reads only installed artwork and local timings without opening the download centre, changing the queue or requesting a transfer.
 
-The screen shows only approved phrases in public builds. Without approved text it shows the recording name. Display offers the meaning switch when the preview has imported words. Draft text and draft timings remain available for owner review in debug tools. Use `adhancall: ID | PRAYER` for silent navigation and `adhanplay: ID` for listening previews in the offscreen driver.
+The screen shows only approved phrases in public builds. Without approved text it shows the recording name. Display offers the meaning switch when the preview has imported words. Draft text remains available for owner review in debug tools. Use `adhancall: ID | PRAYER` for silent navigation and `adhanplay: ID` for listening previews in the offscreen driver.
 
 ## Platform behavior
 

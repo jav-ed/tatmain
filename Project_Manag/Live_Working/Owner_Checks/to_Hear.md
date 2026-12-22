@@ -2,8 +2,6 @@
 
 For recitation checks, hold the ayah, then "Listen to this ayah only". Adhan recordings can be heard in Call to prayer after their optional download; original source players remain linked for comparison.
 
-- [ ] **After early release** · **Phrases of the adhan voices, 8 voices to review (2026-12-15, about 15 minutes, a few buttons per voice are enough).** Open `Scratch/Audit/Adhan_Phrases/phrases.html` (sent to you in the chat too). Under each voice, every button should play exactly the phrase written on it, from its first sound to its last. Tell me the numbers of the voices where a button is wrong. Skip Shalqar and both Makkah recordings. Malmö and Hafiz Mustafa Özcan are marked doubtful. The other six in this review are in the app as drafts; the screen shows a voice's phrases in time only after your yes for it ([words of the adhan](../../Docs/Azan/Adhan/Words/linker_Words.md)).
-
 - [ ] **Adhans of Islamweb, 38 cards (2026-12-03, about 25 minutes).** Open `Scratch/Audit/Adhan_Islamweb/listen.html` (sent to you in the chat too): the first 40 seconds of each. 1 to 27 have good sound and clean pauses, 28 to 38 are the Haram, Madinah, Al-Aqsa and the reciters of Egypt, mostly in poor 16 kbps copies. Tell me the numbers you like; only those are taken further ([adhan voices](../../Docs/Azan/Adhan/adhan_Voices.md#the-search-of-2026-12-03)).
 
 - [ ] **Hafiz Mustafa Özcan on AlAdhan.** The owner accepted the sound quality. The separate completeness check includes the long pauses. See [adhan voices](../../Docs/Azan/Adhan/adhan_Voices.md#voices-from-aladhan-2026-12-02).

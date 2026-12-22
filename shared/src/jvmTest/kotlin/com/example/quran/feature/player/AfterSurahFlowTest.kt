@@ -40,10 +40,10 @@ class AfterSurahFlowTest : FlowTest() {
             onNodeWithText("Options").performClick()
             assertShown("When the surah ends")
 
-            onNodeWithText("Go on").performScrollTo().performClick()
+            onNodeWithText("Play again").performScrollTo().performClick()
 
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.afterSurah == AfterSurah.Continue }
-            assertEquals(AfterSurah.Continue, player.mode.value.afterSurah)
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.afterSurah == AfterSurah.Repeat }
+            assertEquals(AfterSurah.Repeat, player.mode.value.afterSurah)
         }
     }
 
@@ -60,6 +60,22 @@ class AfterSurahFlowTest : FlowTest() {
             assertShown("2. Al-Baqara")
             assertShown("Ayah 1 of 286 · ", substring = true)
         }
+    }
+
+    // The page keeps the route it was opened with while it goes along, so the surah it began at was taken for the one already shown (ReaderVisits.kt).
+    @Test
+    fun afterGoingAlongTheSurahItBeganAtCanBeOpenedAgain() = runReader {
+        onNodeWithContentDescription("Listen to this surah").performClick()
+        assertShown("Ayah 1 of 7 · ", substring = true)
+        engine.finish()
+        assertShown("2. Al-Baqara")
+        player.stop()
+
+        onNodeWithText("2. Al-Baqara").performClick()
+        onNodeWithContentDescription("Show the surah before").performClick()
+        onNodeWithText("Open Al-Faatiha").performClick()
+
+        assertShown("1. Al-Faatiha")
     }
 
     @Test

@@ -67,13 +67,13 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
             when (request) {
                 // The reader that shows the old surah gives way to the one that shows the new surah, so Back does not walk back through every surah skipped to.
                 is NavigationRequest.ReaderAt -> {
-                    if (backStack.lastOrNull() is Reader) backStack.removeLastOrNull()
-                    backStack.add(Reader(request.surah, 1))
+                    val reader = Reader(request.surah, 1)
+                    if (backStack.lastOrNull() is Reader) backStack.replaceTopWith(reader) else backStack.goOnTo(reader)
                 }
                 // The reader on top gives way to the one at the playing ayah, so Back returns to the screen the reader was opened over; from any other screen the reader opens over it.
                 is NavigationRequest.ReaderAtAyah -> {
-                    if (backStack.lastOrNull() is Reader) backStack.removeLastOrNull()
-                    backStack.add(Reader(request.ref.surah, request.ref.ayah))
+                    val reader = Reader(request.ref.surah, request.ref.ayah)
+                    if (backStack.lastOrNull() is Reader) backStack.replaceTopWith(reader) else backStack.goOnTo(reader)
                 }
                 NavigationRequest.Reciters -> backStack.add(RecitersPage)
                 NavigationRequest.AllSurahs -> wiring.value.showAllSurahs()
@@ -93,8 +93,7 @@ internal fun Screens(wiring: State<ScreenWiring>, backStack: MutableList<NavKey>
                 // A link from outside the app (N9) opens the reader at the place it names, on top of where the reader was, so Back returns there. A link that names nothing the Quran has is ignored.
                 // A reader that already shows that place stays alone: the Continue reading widget opens the app at the place the app itself opens at after a cold start.
                 is NavigationRequest.Link -> parseReaderLink(request.text, wiring.value.state.metadata)?.let { place ->
-                    val reader = Reader(place.surah, place.ayah, place.lastAyah)
-                    if (backStack.lastOrNull() != reader) backStack.add(reader)
+                    if (!backStack.readerIsAt(place, wiring.value.position)) backStack.goOnTo(Reader(place.surah, place.ayah, place.lastAyah))
                 }
             }
         }

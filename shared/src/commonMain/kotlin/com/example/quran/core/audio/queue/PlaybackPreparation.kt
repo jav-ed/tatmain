@@ -16,6 +16,7 @@ internal class PlaybackPreparation(private val library: AudioLibrary, private va
     var current: PlaybackRequest? = null
         private set
     private var job: Job? = null
+    private var early: Job? = null
     private var generation = 0L
 
     fun cancel() {
@@ -23,6 +24,8 @@ internal class PlaybackPreparation(private val library: AudioLibrary, private va
         current = null
         job?.cancel()
         job = null
+        early?.cancel()
+        early = null
     }
 
     fun run(primary: PlaybackRequest, requests: List<PlaybackRequest>, waiting: () -> Unit, retrying: (Retry) -> Unit, failed: (String) -> Unit, ready: () -> Unit) {
@@ -59,6 +62,24 @@ internal class PlaybackPreparation(private val library: AudioLibrary, private va
         }
         job = work
         work.start()
+    }
+
+    /**
+     * Fetches what [next] needs while the recitation before it still plays. Fetched only after it had ended, the next surah would wait with the player's service and wake
+     * lock gone, and with the screen off it might never start. A failure is no news yet: when its turn comes, [run] asks again and reports it.
+     */
+    fun ahead(next: PlaybackRequest) {
+        early?.cancel()
+        early = null
+        if (!library.needsPreparation(next.reciter, next.surah, next.ayahCount)) return
+        early = scope.launch {
+            try {
+                library.prepare(next.reciter, next.surah, next.ayahCount) {}
+            } catch (_: WifiRequired) {
+            } catch (_: TimeoutCancellationException) {
+            } catch (_: DownloadFailure) {
+            }
+        }
     }
 
     private fun finish(reason: String, failed: (String) -> Unit) {

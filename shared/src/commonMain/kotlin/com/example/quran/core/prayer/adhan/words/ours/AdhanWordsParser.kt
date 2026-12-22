@@ -1,5 +1,5 @@
 // ORIGIN: ours. Reads our files of the words of the adhan and of the phrase times of each voice. Rules: Project_Manag/Docs/Azan/Adhan/Words/linker_Words.md
-package com.example.quran.core.prayer.adhan.words
+package com.example.quran.core.prayer.adhan.words.ours
 
 import com.example.quran.core.dua.ours.Drafts
 import kotlinx.serialization.SerialName

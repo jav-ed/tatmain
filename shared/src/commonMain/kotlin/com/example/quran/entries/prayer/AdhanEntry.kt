@@ -7,7 +7,7 @@ import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
 import com.example.quran.core.prayer.adhan.recordingId
-import com.example.quran.core.prayer.adhan.words.AdhanText
+import com.example.quran.core.prayer.adhan.words.ours.AdhanText
 import com.example.quran.core.prayer.adhan.words.ListeningTimeline
 import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.core.prayer.schedule.PrayerOutlook

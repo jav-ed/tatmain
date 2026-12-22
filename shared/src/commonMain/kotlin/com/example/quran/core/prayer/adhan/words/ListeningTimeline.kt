@@ -4,6 +4,9 @@ import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.dua.ours.Drafts
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.PreviewLoop
+import com.example.quran.core.prayer.adhan.words.ours.AdhanPhrase
+import com.example.quran.core.prayer.adhan.words.ours.AdhanPhrases
+import com.example.quran.core.prayer.adhan.words.ours.AdhanText
 import com.example.quran.resources.Res
 import com.example.quran.core.prayer.model.Prayer
 import kotlinx.serialization.SerialName
@@ -59,7 +62,7 @@ internal class ListeningTimeline(val cues: List<ListeningCue>, private val exclu
 
         internal suspend fun decoder(): TimingDecoder {
             val latin = Res.readBytes("files/adhan/latin_spans.json").decodeToString(throwOnInvalidSequence = true)
-            return TimingDecoder(AdhanText.load(Drafts.Allowed).words, Json.decodeFromString(latin))
+            return TimingDecoder(AdhanText.load(Drafts.Refused).words, Json.decodeFromString(latin))
         }
     }
 }
@@ -67,7 +70,7 @@ internal class ListeningTimeline(val cues: List<ListeningCue>, private val exclu
 internal class TimingDecoder(private val words: AdhanPhrases, private val latin: Map<String, List<Int>>) {
     fun decode(voice: AdhanVoice, data: String): ListeningTimeline {
         val row = Json.decodeFromString<RecordingCues>(data)
-        require(row.schema == 1 && row.version == 1 && row.origin == "ours" && row.status == "draft" &&
+        require(row.schema == 1 && row.version == 1 && row.origin == "ours" && row.status in PUBLISHED &&
             row.granularity == "word" && row.timeBase == "original_file_ms") { "Unsupported timing document for ${voice.id}" }
         val order = buildList {
             repeat(4) { add("allahu-akbar") }

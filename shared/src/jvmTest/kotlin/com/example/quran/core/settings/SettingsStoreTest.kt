@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -186,6 +187,22 @@ class SettingsStoreTest {
     }
 
     @Test
+    fun aStopSavedAsTheOldDefaultGoesOnOnceAndAStopPickedAfterwardsStays() {
+        val dataStore = newDataStore()
+        val store = SettingsStore(dataStore)
+        runBlocking {
+            store.saveSettings(ReadingSettings(afterSurah = AfterSurah.Stop))
+            // As an app before 2026-12-22 left it: Stop on file and no mark.
+            dataStore.edit { it.remove(booleanPreferencesKey("going_on_is_default")) }
+        }
+        val moved = runBlocking { store.load() }.settings
+        assertEquals(AfterSurah.Continue, moved.afterSurah)
+
+        runBlocking { store.saveSettings(moved.copy(afterSurah = AfterSurah.Stop)) }
+        assertEquals(AfterSurah.Stop, runBlocking { store.load() }.settings.afterSurah)
+    }
+
+    @Test
     fun aFileSavedBeforeBackgroundsExistedGivesTheDefaultBackground() {
         val dataStore = newDataStore()
         // The six settings of the first version of the file, and nothing about backgrounds.
@@ -211,7 +228,7 @@ class SettingsStoreTest {
         // And not about audio either: the default voice is chosen.
         assertEquals(ReadingSettings().reciterId, loaded.reciterId)
         // Nor about how the player plays.
-        assertEquals(AfterSurah.Stop, loaded.afterSurah)
+        assertEquals(AfterSurah.Continue, loaded.afterSurah)
         assertEquals(RepeatTimes.Once, loaded.repeatEach)
         assertEquals(RepeatTimes.Once, loaded.repeatRange)
         assertEquals(PlaybackSpeed.Normal, loaded.speed)

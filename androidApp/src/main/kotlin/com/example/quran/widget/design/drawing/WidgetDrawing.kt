@@ -55,7 +55,7 @@ internal class Drawing(val bitmap: Bitmap, val timer: Countdown?, val descriptio
 
 /** Gallery and launcher use the same dp coordinates. Bound each host bitmap because Android keeps several orientations. */
 internal class WidgetDrawing(private val app: Context) {
-    private val portraits = PlayerPortraits(app)
+    val portraits = PlayerPortraits(app)
     private val type by lazy { Lettering(app.assets) }
     val paintings by lazy { WidgetPaintings((app.applicationContext as QuranApplication).downloads.store) }
 
