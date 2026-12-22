@@ -267,3 +267,5 @@ Building from source requires the separate `Quran_Resources` files and catalogue
 The code is available under the [Islamic Software License, Copyleft (ISL-C), version 1.2](LICENSE). It is source-available and does not meet the OSI definition of open source. See [NOTICE](NOTICE) for third-party acknowledgements and terms.
 
 <p align="center"><img width="260" src="https://assets.tatmain.javedab.com/readme/divider-44f248a7a144.svg" alt=""></p>
+
+<p align="center">Responsibility · <a href="https://tatmain.javedab.com/en/inshallah/">Inshallah</a><br>Created by <a href="https://zetunweb.com/en/">Zetun Web</a></p>

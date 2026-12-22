@@ -1,23 +1,5 @@
 # Skillmirror installs the mandatory skills automatically. All installed copies are ignored.
 profiles = []
 groups = []
-skills = [
-  "android-cli",
-  "app-skills",
-  "blender",
-  "ci-cd",
-  "codex-audio",
-  "compose-motion",
-  "design-md",
-  "email-management",
-  "hosting",
-  "impeccable",
-  "kotlin-multiplatform-libraries-expert",
-  "mobile-app-quality",
-  "playwright-cli",
-  "web-app-quality",
-  "web-comp-tools",
-  "web-dev",
-  "web-media",
-]
+skills = ["android-cli", "app-skills", "blender", "ci-cd", "codex-audio", "compose-motion", "design-md", "email-management", "hosting", "impeccable", "kotlin-multiplatform-libraries-expert", "mobile-app-quality", "playwright-cli", "web-app-quality", "web-comp-tools", "web-dev", "web-media", "open-source"]
 local = []
