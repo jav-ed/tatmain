@@ -1,6 +1,5 @@
 package com.example.quran.widget.redraw
 
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
@@ -46,11 +45,12 @@ internal object WidgetRedraw {
 
     /**
      * Sets the one alarm of [kind] to [utcSeconds], or takes it away for null. It does not wake the phone: on a dark screen nobody sees the widget, and the alarm comes
-     * when the screen is on again. Where the reader allowed exact alarms (asked for the call to prayer) it comes at the minute; without that Android gives it a window
-     * for delivery. Only an exact redraw enables the ticking clock.
+     * when the screen is on again. It also comes in Battery saver ([CallAlarms.scheduleRedraw]). Where the reader allowed exact alarms (asked for the call to prayer) it comes at
+     * the minute; without that within about ten minutes, in Battery saver within an hour. Only an exact redraw enables the ticking clock.
      */
     fun scheduleNext(context: Context, kind: WidgetKind, utcSeconds: Long?) {
-        CallAlarms(context).scheduleRedraw(pendingRedraw(context, kind), utcSeconds)
+        // One alarm per kind: the slot keeps them apart. Every alarm reaches the same receiver, which draws all widgets again.
+        CallAlarms(context).scheduleRedraw(Intent(context, WidgetRedrawReceiver::class.java).setAction(ACTION_REDRAW), kind.ordinal, utcSeconds)
     }
 
     /**
@@ -69,12 +69,6 @@ internal object WidgetRedraw {
         val manager = AppWidgetManager.getInstance(context)
         if (WidgetKind.entries.any { manager.getAppWidgetIds(ComponentName(context, it.receiverClass)).isNotEmpty() }) return
         context.packageManager.setComponentEnabledSetting(ComponentName(context, WidgetRedrawReceiver::class.java), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
-    }
-
-    // One alarm per kind: the request code keeps them apart. Every alarm reaches the same receiver, which draws all widgets again.
-    private fun pendingRedraw(context: Context, kind: WidgetKind): PendingIntent {
-        val intent = Intent(context, WidgetRedrawReceiver::class.java).setAction(ACTION_REDRAW)
-        return PendingIntent.getBroadcast(context, kind.ordinal, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
     const val ACTION_REDRAW = "com.example.quran.widget.REDRAW"

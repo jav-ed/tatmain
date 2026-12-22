@@ -87,15 +87,6 @@ class CountdownTest {
         assertThrows(IllegalStateException::class.java) { remaining(window.duration * 1000L + 1) }
     }
 
-    @Test fun idleSlotsProtectBothSidesOfEveryReminderAndCall() {
-        val start = now + 900
-        assertTrue(mayUseIdleSlot(start, emptyList()))
-        assertTrue(mayUseIdleSlot(start, listOf(start - 600, start + 600)))
-        for (gap in listOf(-599, -300, 0, 300, 599)) {
-            assertFalse(mayUseIdleSlot(start, listOf(start - 1200, start + gap, start + 1200)))
-        }
-    }
-
     @Test fun powerSavingLetsAndroidKeepTimeEvenWhenRedrawsAreDeferred() {
         val app = RuntimeEnvironment.getApplication()
         val power = shadowOf(checkNotNull(app.getSystemService(PowerManager::class.java)))

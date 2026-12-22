@@ -19,6 +19,8 @@ import time
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / ".agents/skills/app-skills/Code/Device"))
 from adb_tools import pick_serial  # noqa: E402
+from device import layout  # noqa: E402
+from targets import label, walk  # noqa: E402
 from machine import app  # noqa: E402
 
 ACTIVITY = "com.example.quran.widget.WidgetPinActivity"
@@ -26,7 +28,7 @@ KINDS = ["Prayer", "Reading", "Date", "Player"]
 # The launcher's dialog takes a moment to appear after the request (Pixel launcher on the emulator, 2026-12-19).
 DIALOG_WAIT_SECONDS = 10
 # The button of the launcher's dialog: "Add to home screen" on Pixel, "Add" on others.
-ADD_TEXTS = re.compile(r'text="(Add to home screen|Add|ADD|Add automatically)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"')
+ADD_TEXTS = {"Add to home screen", "Add", "ADD", "Add automatically"}
 
 
 def adb(serial: str, *args: str) -> str:
@@ -37,12 +39,13 @@ def adb(serial: str, *args: str) -> str:
 
 
 def add_button(serial: str) -> tuple[int, int] | None:
-    adb(serial, "shell", "uiautomator", "dump", "/sdcard/place_widget.xml")
-    found = ADD_TEXTS.search(adb(serial, "shell", "cat", "/sdcard/place_widget.xml"))
-    if not found:
-        return None
-    left, top, right, bottom = (int(found.group(i)) for i in range(2, 6))
-    return (left + right) // 2, (top + bottom) // 2
+    # Not `uiautomator dump`: a rooted Android 14 image kills it (exit 137, 2026-12-22), and it waits for a ticking countdown to stand still.
+    for window in layout(serial):
+        for node in walk(window):
+            if label(node) in ADD_TEXTS and node.get("center"):
+                x, y = re.findall(r"\d+", str(node["center"]))
+                return int(x), int(y)
+    return None
 
 
 def placed_ids(serial: str, package: str, kind: str) -> list[str]:

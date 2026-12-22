@@ -23,7 +23,7 @@ On wide Paper cards, Meridian favours the list beside the dial. Olive and Bookpl
 
 The widget is not redrawn every minute: the time left is an Android `Chronometer` that counts down by itself. It is drawn again:
 
-- **At the next moment that changes it**: the next prayer time (sunrise included) or midnight at the reader's place, whichever comes first. One `AlarmManager` alarm (RTC, never wakes the phone) is set for it; exact when the app may set exact alarms, else a window that Android stretches to about ten minutes.
+- **At the next moment that changes it**: the next prayer time (sunrise included) or midnight at the reader's place, whichever comes first. One `AlarmManager` alarm (RTC, never wakes the phone) is set for it; exact when the app may set exact alarms, else within about ten minutes, and [also in Battery saver](building_Widgets.md#how-a-widget-is-drawn-again).
 - **When the reader leaves the app** (`MainActivity.onStop`), so a new place, method or theme shows at once.
 - **After a restart, an app update, a clock change or a time zone change.**
 

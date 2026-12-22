@@ -3,6 +3,12 @@ package com.example.quran.call
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import com.example.quran.QuranApplication
+import com.example.quran.widget.redraw.WidgetRedraw
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
  * An alarm has come: consumes its saved request, then shows a quiet notice or starts the explicit adhan foreground service. The intent carries the id and nothing else,
@@ -13,7 +19,7 @@ class CallReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val id = checkNotNull(intent.data?.takeIf { it.scheme == CallAlarms.SCHEME }?.schemeSpecificPart) { "A call alarm came without the address of its notice: ${intent.data}" }
         if (id.startsWith(com.example.quran.core.prayer.call.PrayerTest.PREFIX)) {
-            (context.applicationContext as com.example.quran.QuranApplication).prayerTest.receive(id)
+            (context.applicationContext as QuranApplication).prayerTest.receive(id)
             return
         }
         val store = CallStore(context)
@@ -22,11 +28,20 @@ class CallReceiver : BroadcastReceiver() {
         store.save(notices - notice)
         if (notice.voiceId == null) CallNotifications(context).show(notice)
         else com.example.quran.adhan.AdhanPlaybackService.begin(context, notice, scheduled = true)
-        // A reminder may coincide with a countdown whose own non-waking alarm was deferred.
-        if (android.os.Build.VERSION.SDK_INT >= 36) {
-            val result = goAsync()
-            (context.applicationContext as com.example.quran.QuranApplication).countdown.refresh()
-                .invokeOnCompletion { result.finish() }
+        val app = context.applicationContext as QuranApplication
+        val result = goAsync()
+        CoroutineScope(Dispatchers.Default).launch {
+            try {
+                // Android 11 and older: the redraw beside a call left it the idle slot (redrawMayUseIdleSlot), so the call brings the redraw along.
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+                    WidgetRedraw.all(app)
+                    app.timetable.refresh().join()
+                }
+                // A reminder may coincide with a countdown whose own non-waking alarm was deferred.
+                if (Build.VERSION.SDK_INT >= 36) app.countdown.refresh().join()
+            } finally {
+                result.finish()
+            }
         }
     }
 }

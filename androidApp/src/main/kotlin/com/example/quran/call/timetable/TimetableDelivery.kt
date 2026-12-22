@@ -1,6 +1,5 @@
 package com.example.quran.call.timetable
 
-import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -28,7 +27,7 @@ internal data class TimetableState(
     val panorama: Bitmap?,
 )
 
-/** One quiet notice and one non-waking redraw alarm. The prayer scheduler owns the wake-up quota. */
+/** One quiet notice and one non-waking redraw alarm, set like the widgets' own ([CallAlarms.scheduleRedraw]). */
 internal class TimetableDelivery(private val app: QuranApplication) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val mutex = Mutex()
@@ -38,9 +37,7 @@ internal class TimetableDelivery(private val app: QuranApplication) {
     private val current = MutableStateFlow<TimetableState?>(null)
     val state = current.asStateFlow()
     private val alarms = CallAlarms(app)
-    private val redraw by lazy {
-        PendingIntent.getBroadcast(app, 0, Intent(app, TimetableReceiver::class.java), PendingIntent.FLAG_IMMUTABLE)
-    }
+    private val redraw get() = Intent(app, TimetableReceiver::class.java)
 
     fun change(edit: (TimetableChoices) -> TimetableChoices) = scope.launch(start = CoroutineStart.UNDISPATCHED) {
         update(edit = edit)
@@ -91,10 +88,10 @@ internal class TimetableDelivery(private val app: QuranApplication) {
         current.value = TimetableState(choices, result, issue, hidden, waiting, panorama)
         if (!choices.enabled || issue != null || due == null) {
             notice.clear()
-            alarms.scheduleRedraw(redraw, null)
+            alarms.scheduleRedraw(redraw, 0, null)
             return
         }
-        alarms.scheduleRedraw(redraw, due)
+        alarms.scheduleRedraw(redraw, 0, due)
         if (hidden || waiting || result !is PrayerWidgetState.Ready) notice.clear()
         else notice.show(TimetablePlan(result, choices), panorama)
     }

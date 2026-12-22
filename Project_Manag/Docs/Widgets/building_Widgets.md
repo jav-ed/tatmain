@@ -13,11 +13,22 @@ The Android gallery, editor and launcher share one renderer. See [Prayer times](
 
 ## How a widget is drawn again
 
-- **Its own next moment.** Each drawing hands `WidgetRedraw.scheduleNext` the moment its picture stops being true (the next prayer, midnight); one `AlarmManager` alarm per kind (RTC, never wakes the phone), exact when the app may set exact alarms, else a window that Android stretches to about ten minutes. A widget without such a moment (Continue reading) sets none.
+- **Its own next moment.** Each drawing hands `WidgetRedraw.scheduleNext` the moment its picture stops being true (the next prayer, midnight); one `AlarmManager` alarm per kind (RTC, never wakes the phone), exact when the app may set exact alarms, else within about ten minutes. It also comes in Battery saver, see below. A widget without such a moment (Continue reading) sets none.
 - **When the reader leaves the app** (`MainActivity.onStop` calls `WidgetRedraw.request`), so a new place, reading position, calendar choice or theme shows at once.
 - **After a restart, an app update, a clock change or a time zone change**, through `WidgetRedrawReceiver`, which draws every kind again.
 
 The [recitation widget](player_Widget.md) also follows the player when it changes. It has no scheduled alarm.
+
+**Battery saver (2026-12-22).** Android holds plain `setExact` and `setWindow` alarms of an app that is not in use until Battery saver ends or the app is opened. The home screen then keeps yesterday's date and a prayer that has passed. `CallAlarms.scheduleRedraw`, shared with the [prayer times notification](prayer_Notification.md), therefore sets alarms that are allowed while idle:
+
+- **With Alarms & reminders:** one exact alarm. Android 12 and later allow 72 of these an hour, so a redraw cannot delay a call. Android 11 and older allow about one in nine minutes: within ten minutes of a call or reminder the call keeps the slot, and `CallReceiver` redraws when it comes.
+- **Without it:** two alarms for the same moment. The window alarm comes within about ten minutes but is held in Battery saver. The one allowed while idle comes there too, up to an hour late, because Android delivers it at the end of its leeway. The first to come draws and replaces both.
+
+In `dumpsys alarm`, `battery_saver=+364d` marks a held alarm. To check a change, place the widgets on a rooted emulator (a `google_apis` image, `adb root`) and run [Battery saver redraw](../../../Code/Development/Device_Checks/Widgets/saver_redraw.py) over midnight and over a prayer time, with and without `--inexact`. It moves the clock, so it refuses phones. It waits until Android no longer counts the app as active, about ten seconds after the last drawing: before that no alarm is held, and a faulty build passes.
+
+```bash
+uv run Code/Development/Device_Checks/Widgets/saver_redraw.py --serial emulator-5554 --at "2026-12-24 00:00"
+```
 
 **Nothing runs while no widget is placed.** The redraw receiver is disabled in the manifest. A widget's first drawing switches it on; when the last widget of a kind is removed its alarm is cancelled, and when no widget of any kind is left the receiver is switched off. Glance runs on WorkManager, so WorkManager no longer starts with the app: its start-up initializer is removed in the manifest and `QuranApplication` hands it its configuration when Glance first asks.
 

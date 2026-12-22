@@ -75,7 +75,3 @@ internal fun nextWindow(settings: PrayerSettings, clock: ZonedClock, now: Long, 
     val startTime = TimeText.clockText(clock.secondOfDayAt(zone, start), settings.clock == ClockStyle.Hours24)
     return PrayerWindow(next.id, next.name(), next.time(), following, next.utcSeconds, duration, "${prefix}at $startTime")
 }
-
-// Android can restrict idle alarms to one every nine minutes. Preserve the same margin as CallSettings.
-internal fun mayUseIdleSlot(start: Long, calls: List<Long>): Boolean =
-    calls.none { kotlin.math.abs(it - start) < 10 * 60L }

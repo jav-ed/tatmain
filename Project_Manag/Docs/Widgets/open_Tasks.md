@@ -5,7 +5,7 @@ See [Building a widget](building_Widgets.md) for the gallery, launcher and previ
 ## Android
 
 - Check the packaged picker previews on a pre-Android 15 launcher. Compare light, large-text and 12-hour faces with the on-device board on a launcher already configured for them.
-- Verify the launcher redraw at midnight and after real clock, time-zone and exact alarm permission changes. The timing tests cover the calculations and timer visibility.
+- Verify the launcher redraw after real clock, time-zone and exact alarm permission changes. Midnight and prayer times are covered by the [Battery saver check](building_Widgets.md#how-a-widget-is-drawn-again) on an emulator; confirm them once on the Samsung.
 - Review Recitation on a second physical launcher. Check that the controls remain easy to reach at compact widths.
 - Verify the [live countdown](live_Countdown.md) on the Samsung lock screen and check the final minute and expiry after idle. Compare the status chip on another supported Android phone.
 

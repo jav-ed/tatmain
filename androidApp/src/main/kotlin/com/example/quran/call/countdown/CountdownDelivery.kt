@@ -8,6 +8,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.PowerManager
 import com.example.quran.call.CallStore
+import com.example.quran.call.mayUseIdleSlot
 import androidx.annotation.RequiresApi
 import com.example.quran.QuranApplication
 import com.example.quran.core.time.deviceZonedClock
