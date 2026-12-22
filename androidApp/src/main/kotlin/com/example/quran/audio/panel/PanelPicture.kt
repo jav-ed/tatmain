@@ -15,14 +15,16 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /**
- * The picture of the media panel and the lock screen: the scene of the Home in the light of the hour, and the reciter in a gold ring where the phone leaves room (owner, 2026-12-22). The drawing itself is
- * [panelArt]. The cover inside a sound file is never shown instead (SessionPlayer).
+ * The picture of the media panel and the lock screen: the scene of the Home in the light of the hour, and the reciter in a gold ring where the phone leaves room ([PanelDesign]; owner, 2026-12-22). The
+ * drawing itself is [panelArt]. The cover inside a sound file is never shown instead (SessionPlayer).
  *
  * A scene that is not on the phone gives way to the starting scene, which is inside the app, as on the Home. A reciter without a photograph leaves the scene alone.
  */
 class PanelPicture(private val app: QuranApplication) {
     // Everything the picture is made from. The light of a painting moves on in quarters of an hour; between them the same bytes are handed out again.
     private data class Made(val scene: ScenePicture, val quarter: Long?, val photo: Bitmap?)
+
+    private val design = PanelDesign.here()
 
     // A start of the service and a start of the recitation can ask at once.
     private val lock = Mutex()
@@ -33,9 +35,9 @@ class PanelPicture(private val app: QuranApplication) {
     suspend fun load(reciter: Reciter): ByteArray = lock.withLock {
         val scene = app.settingsStore.home.load().picture
         val now = deviceZonedClock().nowUtcSeconds()
-        val wanted = Made(scene, if (scene.followsLight) now / QUARTER_SECONDS else null, app.widgetDrawing.portraits.photo(reciter))
+        val wanted = Made(scene, if (scene.followsLight) now / QUARTER_SECONDS else null, if (design == PanelDesign.Google) app.widgetDrawing.portraits.photo(reciter) else null)
         bytes?.takeIf { made == wanted }?.let { return@withLock it }
-        val art = panelArt(landscape(scene, sky(now)), scene.place?.focus(portrait = false), wanted.photo)
+        val art = panelArt(landscape(scene, sky(now)), scene.place?.focus(portrait = false), wanted.photo, design)
         val out = ByteArrayOutputStream()
         check(art.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, out)) { "The picture of $scene could not be encoded for the media panel" }
         art.recycle()

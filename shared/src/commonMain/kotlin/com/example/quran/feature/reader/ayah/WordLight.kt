@@ -1,5 +1,8 @@
 package com.example.quran.feature.reader.ayah
 
+import com.example.quran.core.model.ArabicScript
+import com.example.quran.core.model.AyahRef
+import com.example.quran.core.model.Quran
 import com.example.quran.core.audio.LitWord
 
 /**
@@ -8,6 +11,13 @@ import com.example.quran.core.audio.LitWord
  * which the source times on its own.
  */
 class WordLight(val skip: Int, val lit: () -> LitWord?)
+
+/** How many words of the first ayah of a surah are the Bismillah that the Madani text carries there: the word times count it apart, so [WordLight.skip] leaves them out. Zero for the other scripts. */
+internal fun bismillahWords(quran: Quran, script: ArabicScript): Int =
+    if (script.bismillahInFirstAyah) wordRanges(quran.arabicIn(script).ayah(AyahRef(1, 1))).size else 0
+
+/** Whether the text of this ayah may begin with the Bismillah: the first ayah of every surah but 1, where it is the ayah itself, and 9, which has none. */
+internal val AyahRef.mayCarryBismillah: Boolean get() = ayah == 1 && surah != 1 && surah != 9
 
 /**
  * Where each word of [text] is, as ranges of characters, the first [skip] words left out. A word is what stands between two spaces and holds a letter; a pause sign or an

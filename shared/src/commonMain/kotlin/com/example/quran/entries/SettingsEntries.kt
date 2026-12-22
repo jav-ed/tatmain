@@ -38,6 +38,7 @@ import com.example.quran.core.model.BrandName
 import com.example.quran.core.app.AppState
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranTextState
+import com.example.quran.entries.home.WithPageScene
 import com.example.quran.feature.downloads.kind.DownloadKindScreen
 import com.example.quran.feature.home.HomeWords
 import com.example.quran.feature.prayer.call.callRowLine
@@ -110,24 +111,30 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     entry<SettingsTopicPage> { route ->
         with(wiring.value) {
             WithTranslationPicker { openTranslations ->
-                SettingsTopicScreen(route.topic, state.settings, state.translationChoices, actions.changeSettings, sample = textSample(state), onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onOpenTranslations = openTranslations)
+                WithPageScene {
+                    SettingsTopicScreen(route.topic, state.settings, state.translationChoices, actions.changeSettings, sample = textSample(state), onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onOpenTranslations = openTranslations)
+                }
             }
         }
     }
     entry<ReadingAppearance> {
         with(wiring.value) {
             WithTranslationPicker { openTranslations ->
-                ReadingAppearanceScreen(
-                    state.settings, state.translationChoices, textSample(state), actions.changeSettings,
-                    onOpenSettings = { open(SettingsPage) }, onOpenTranslations = openTranslations, onBack = { back() },
-                )
+                WithPageScene {
+                    ReadingAppearanceScreen(
+                        state.settings, state.translationChoices, textSample(state), actions.changeSettings,
+                        onOpenSettings = { open(SettingsPage) }, onOpenTranslations = openTranslations, onBack = { back() },
+                    )
+                }
             }
         }
     }
     entry<ReadingSettingsPage> {
         with(wiring.value) {
             WithTranslationPicker { openTranslations ->
-                ReadingSettingsScreen(state.settings, state.translationChoices, actions.changeSettings, onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onOpenTranslations = openTranslations)
+                WithPageScene {
+                    ReadingSettingsScreen(state.settings, state.translationChoices, actions.changeSettings, onBack = { back() }, onOpenReciters = { open(RecitersPage) }, onOpenTranslations = openTranslations)
+                }
             }
         }
     }
@@ -152,6 +159,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                 player = player,
                 playerState = playerState,
                 metadata = state.metadata,
+                onChoose = { voice -> actions.changeSettings { it.copy(reciterId = voice.id) } },
                 onOpen = { open(ReciterPage(it.id)) },
                 onBack = { back() },
                 needs = needs,

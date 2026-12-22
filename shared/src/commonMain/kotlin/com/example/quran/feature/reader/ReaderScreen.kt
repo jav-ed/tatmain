@@ -5,6 +5,10 @@ import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,15 +23,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.dp
 import com.example.quran.core.app.AppState
 import com.example.quran.core.design.feedback.rememberTicks
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.backdrop.Backdrop
+import com.example.quran.core.design.glass.rememberPictureBehind
+import com.example.quran.core.design.theme.BarOverPicture
+import com.example.quran.core.design.theme.LocalBarLift
+import com.example.quran.core.design.theme.LocalFullScreenClaims
 import com.example.quran.core.design.layout.isWideScreen
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.Quran
@@ -157,8 +167,16 @@ fun ReaderScreen(
         // What the reader chose to have behind the text. The top bar and the reading column below lay a veil of the
         // page color over it, so the text is always read on a calm surface.
         // A device that asks for less motion keeps the background still, whatever the reader chose.
-        Backdrop(state.settings.background, state.settings.animateBackground && !LocalSystemReducesMotion.current)
-        Column(Modifier.fillMaxSize()) {
+        // What lies behind comes alive with the recitation and rests while the reader only reads: each picture of it draws the page of words again, which costs battery (owner, 2026-12-22).
+        // Under a player that takes the whole window it rests too: that one shows a scene of its own.
+        val alive = audio.isPlaying && LocalFullScreenClaims.current.intValue == 0
+        Backdrop(state.settings.background, alive && state.settings.animateBackground && !LocalSystemReducesMotion.current)
+        // It reaches to the foot of the screen, under the player bar; the words end above the bar, so none of them ever stands behind it.
+        if (state.settings.background.fillsTheScreen) BarOverPicture(ink = null, rememberPictureBehind { Color.Transparent })
+        val barLift by LocalBarLift.current
+        val foot = if (barLift > 0.dp) Modifier.navigationBarsPadding().padding(bottom = barLift) else Modifier
+        if (barLift > 0.dp) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(colors.veil).navigationBarsPadding().height(barLift))
+        Column(Modifier.fillMaxSize().then(foot)) {
             val focus = rememberTopBarFocus(listState, state.settings.focusMode, tapped)
             FocusableBar(shown = focus.shown) {
                 ReaderTopBar(
@@ -181,6 +199,7 @@ fun ReaderScreen(
                     quran = quran,
                     layout = layout,
                     columnWidth = columnWidth,
+                    endsInTheOpen = barLift > 0.dp,
                     // The scrolling of a finger decides whether the capsules at the top stay (the recitation moving the list does not).
                     modifier = Modifier.nestedScroll(focus.connection),
                     // The start ayah of a jump (or the whole range of a link) is marked until something is recited, then the recited one is.

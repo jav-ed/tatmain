@@ -71,6 +71,8 @@ fun ArabicAyahText(
     endsAyah: Boolean = QuranTheme.typography.arabicEndsAyah,
     /** The word recited now, for the ayah that plays where the source times words; null everywhere else. */
     light: WordLight? = null,
+    /** In the middle only where one ayah stands alone (the full view of the player). */
+    align: TextAlign = TextAlign.Start,
 ) {
     val typography = QuranTheme.typography
     val ranges = remember(text, light?.skip) { light?.let { wordRanges(text, it.skip) } }
@@ -120,17 +122,17 @@ fun ArabicAyahText(
         },
     )
     if (split != null && orphanWidth != null) {
-        Column(modifier.onSizeChanged { if (it.width != orphanWidth) orphanWidth = null }) {
+        Column(modifier.onSizeChanged { if (it.width != orphanWidth) orphanWidth = null }, horizontalAlignment = if (align == TextAlign.Center) Alignment.CenterHorizontally else Alignment.Start) {
             val headSpans = inPiece(split.head, ranges, spans)
             val tailSpans = inPiece(split.tail, ranges, spans, offset = split.head.length)
-            QuranText(text = remember(split, headSpans) { coloured(split.head, headSpans) }, style = style, color = color, textAlign = TextAlign.Start)
+            QuranText(text = remember(split, headSpans) { coloured(split.head, headSpans) }, style = style, color = color, textAlign = align)
             val lastWord = remember(split, number, marked, tailSpans) {
                 buildAnnotatedString {
                     append(coloured(split.tail, tailSpans))
                     if (marked) appendInlineContent(MARKER_ID, "($number)")
                 }
             }
-            QuranText(text = lastWord, style = style, color = color, textAlign = TextAlign.Start, inlineContent = if (marked) inline else emptyMap())
+            QuranText(text = lastWord, style = style, color = color, textAlign = align, inlineContent = if (marked) inline else emptyMap())
         }
     } else {
         val litHere = inPiece(text, ranges, spans)
@@ -145,7 +147,7 @@ fun ArabicAyahText(
             style = style,
             color = color,
             modifier = modifier,
-            textAlign = TextAlign.Start,
+            textAlign = align,
             inlineContent = if (marked) inline else emptyMap(),
             onTextLayout = { layout ->
                 // The marker is the last character of the string, the text's own end sign the characters after its last space. If one begins the last line, it stands alone.

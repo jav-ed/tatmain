@@ -6,11 +6,11 @@ The pages of Z-D2 are honest rows of text on paper. They say nothing of what the
 
 **The chosen mix**
 
-- **The first page:** a search of the names, "Today's dua" on the page's card, and nine tiles, each with an emblem drawn by us. With a large text size the tiles become rows.
-- **A topic:** a header with its emblem and size, rows with a second line that says how long each dua is, a search above eight duas, and the emblem resting where a short list ends.
-- **One dua:** one card for each passage with its own actions (listen, share, open in the reader), a position pill with a sheet to jump when there are more than three passages, the title moving into the bar as the page scrolls, "Next dua" at the foot, and a heart to save. The same page for one passage and for twenty-two.
-- **The home slide:** compact: today's dua and a strip of the nine emblems.
-- **Movement (built):** emblems draw themselves on, wake once when they stand alone (the header of a topic, the hero of a dua) and wake when their tile is pressed; pages and cards arrive one after the other; the heart pops when a dua is saved; every press answers at once. All of it uses the durations the app already has, and none of it moves when the phone is set to remove animations.
+- **The first page:** a search of the names, "Today's dua" on the stage of the page, and the nine topics in circles, each with an emblem drawn by us in gold on glass. With a large text size the circles become rows.
+- **A topic:** its emblem and name on the stage, rows with a second line that says how long each dua is, and a search above eight duas.
+- **One dua:** the same stage, then the passages free on the page, each with its own actions (listen, share, open in the reader), a position pill with a sheet to jump when there are more than three passages, the title moving into the bar as the page scrolls, "Next dua" at the foot, and a heart to save. The same page for one passage and for twenty-two.
+- **The home slide:** the first page itself, over the Home.
+- **Movement (built):** emblems draw themselves on, wake once when they stand alone (on a stage) and wake when their topic is pressed; the parts of a page arrive one after the other; the heart pops when a dua is saved; every press answers at once. All of it uses the durations the app already has, and none of it moves when the phone is set to remove animations.
 - **Kept as it is:** the model and the file, the way the Arabic and the translations reach the page (the reader's own, through a slot of the entry), the line on the page of all features, and the hard stop of a build that holds no duas file.
 
 ## Pages of this folder

@@ -18,7 +18,7 @@
 
 ## Why our own code is small
 
-A movement is a handful of things whose place is a pure function of the time (`position = (seconds * speed + start) % height`), so there is no state to keep and nothing to integrate. The numbers come from a fixed seed ([`Lcg`](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/scene/Lcg.kt)), so the picture is the same on every device. The clock is the one the reader's moving backgrounds already use (`SceneClock.kt`: at most 30 updates a second, read only in drawing code, no frames while the app is not visible).
+A movement is a handful of things whose place is a pure function of the time (`position = (seconds * speed + start) % height`), so there is no state to keep and nothing to integrate. The numbers come from a fixed seed ([`Lcg`](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/scene/Lcg.kt)), so the picture is the same on every device. The clock is the one the reader's moving backgrounds already use (`CanvasClock.kt`: at most 30 updates a second, read only in drawing code, no frames while the app is not visible).
 
 ## Tasks
 

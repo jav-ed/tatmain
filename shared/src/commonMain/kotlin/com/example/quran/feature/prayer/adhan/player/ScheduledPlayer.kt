@@ -25,7 +25,7 @@ import com.example.quran.feature.prayer.adhan.AdhanScreen
 import com.example.quran.feature.prayer.adhan.AdhanShown
 import com.example.quran.feature.prayer.adhan.AdhanWords
 import com.example.quran.feature.prayer.adhan.player.controls.PlayerDock
-import com.example.quran.feature.prayer.adhan.player.controls.rememberPlayerVisibility
+import com.example.quran.core.design.motion.rememberPlayerVisibility
 
 /** The same scheduled player inside Tatmain and over the keyguard. Only the in-app host offers replay. */
 @Composable

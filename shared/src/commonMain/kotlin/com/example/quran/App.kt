@@ -46,7 +46,7 @@ import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.LocalBarLift
 import com.example.quran.core.design.theme.LocalFullScreenClaims
-import com.example.quran.core.design.theme.LocalBarStandSink
+import com.example.quran.core.design.theme.LocalBarStands
 import com.example.quran.core.design.theme.LocalSystemBarsOverride
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.components.loading.LoadingScreen
@@ -197,7 +197,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         }
         LaunchedEffect(link) {
             val text = link ?: return@LaunchedEffect
-            requests.ask(NavigationRequest.Link(text))
+            sheet.ask(NavigationRequest.Link(text))
             onLinkHandled()
         }
         val backStack = rememberAppBackStack(startRoutes ?: routesAfterLaunch(state.lastPosition, state.firstRun))
@@ -231,17 +231,17 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
         }
         val loaderActive by remember(viewModel) { viewModel.readingLoader.load.map { it !is ReadingLoad.Quiet } }.collectAsState(false)
         val loaderShown = loaderActive && !hideReadingBar
-        // On the home the bar floats over its picture (PlayerBarPlace); everywhere else it takes its own room under the screens.
-        val barPlace = rememberPlayerBarPlace(onHome = onHome, barShown = playerShown && !loaderShown, behindPage = slide?.fullSize == true)
+        val inReader = backStack.lastOrNull() is Reader
+        // On the home and in the reader over a scene the bar floats over the picture (PlayerBarPlace); everywhere else it takes its own room under the screens.
+        val barPlace = rememberPlayerBarPlace(mayFloat = onHome || inReader, barShown = playerShown && !loaderShown, behindPage = slide?.fullSize == true)
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f).then(if ((playerShown && !barPlace.floating) || loaderShown) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
-                    CompositionLocalProvider(LocalBarStandSink provides barPlace.sink, LocalBarLift provides barPlace.lift, LocalFullScreenClaims provides fullScreenClaims) { Screens(wiring, backStack, requests, testingAdhan) }
+                    CompositionLocalProvider(LocalBarStands provides barPlace.stands, LocalBarLift provides barPlace.lift, LocalFullScreenClaims provides fullScreenClaims) { Screens(wiring, backStack, requests, testingAdhan) }
                 }
                 ReadingLoaderBar(viewModel.readingLoader, onOpenDownloads = { wiring.value.open(DownloadsPage) }, hidden = hideReadingBar, aboveSystemBar = !playerShown)
                 barPlace.Reserve()
             }
-            val inReader = backStack.lastOrNull() is Reader
             // A bar that is not drawn leaves no room behind it either.
             LaunchedEffect(fullScreen) { if (fullScreen) barPlace.height.intValue = 0 }
             if (!fullScreen) PlayerBarHost(
@@ -261,6 +261,7 @@ private fun ReadyApp(state: AppState.Ready, viewModel: AppViewModel, platform: P
                 )
             }
             AppPlayerSheet(sheet, playerState, state, player, wiring, actions, inReader)
+            CompositionLocalProvider(LocalFullScreenClaims provides fullScreenClaims) { AppFullPlayer(sheet, playerState, state, player, wiring.value, callShown = onCall, inReader = inReader) }
         }
     }
 }

@@ -20,13 +20,13 @@ import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.design.components.controls.seek.bar.SeekBar
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.feature.player.sheet.PlayerActions
+import com.example.quran.feature.player.sheet.TransportActions
 import com.example.quran.feature.player.sheet.timeLabel
 import kotlinx.coroutines.delay
 
 /** Only this open sheet needs a clock. A duration can arrive after playback starts, including while paused. */
 @Composable
-internal fun RecordingControls(state: PlayerState.Playing, actions: PlayerActions, pause: @Composable () -> Unit) {
+internal fun RecordingControls(state: PlayerState.Playing, actions: TransportActions, pause: @Composable () -> Unit) {
     var clock by remember { mutableStateOf(actions.recordingTime()) }
     LaunchedEffect(state.isPlaying, state.isBuffering) {
         while (true) {

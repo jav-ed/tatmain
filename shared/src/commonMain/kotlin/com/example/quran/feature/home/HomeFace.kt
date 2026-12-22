@@ -1,5 +1,6 @@
 package com.example.quran.feature.home
 
+import com.example.quran.core.design.theme.LocalFullScreenClaims
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -113,7 +114,8 @@ internal fun HomeFace(
     val pictureSky = shownSky(scene, sky.moment)
     val look = sceneLook(settings.picture, pictureSky, wordsBottom, atOnce)
     Box(modifier.fillMaxSize().background(look.background).onSizeChanged { faceHeight = it.height; faceWidth = with(density) { it.width.toDp() } }) {
-        SceneBackdrop(scene, pictureSky, sky.moon, modifier = if (behind == null) Modifier else Modifier.recordedAsBehind(behind))
+        // Covered by a player that takes the whole window, the picture rests: that one shows a scene of its own.
+        SceneBackdrop(scene, pictureSky, sky.moon, animate = LocalFullScreenClaims.current.intValue == 0, modifier = if (behind == null) Modifier else Modifier.recordedAsBehind(behind))
         // What stands on the scene fades as a view comes over it, so the edge of the view never cuts a line of it in half.
         Box(Modifier.fillMaxSize().windowInsetsPadding(insets).padding(bottom = lift).graphicsLayer { alpha = wordsAlpha() }) {
             if (showMenu) MenuDrop(touch, look.ink)

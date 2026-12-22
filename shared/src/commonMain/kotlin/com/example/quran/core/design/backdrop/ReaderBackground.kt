@@ -9,12 +9,18 @@ enum class ReaderBackground(val displayName: String, val moves: Boolean) {
     /** The plain page color. */
     Plain("Plain", moves = false),
 
+    /** The scene of the Home with its light and its movement, behind a veil made for it ([com.example.quran.core.design.backdrop.scene.over]; owner, 2026-12-22). */
+    HomeScene("Home scene", moves = true),
+
     /** A quiet lattice of eight-pointed stars, drawn in the ornament color. */
     Pattern("Pattern", moves = false),
 
-    /** Olive branches that sway slowly in a breeze, drawn with vector code. */
+    /** Olive branches on the theme's paper, bending in one breeze: an animation of our own. */
     OliveGrove("Olive grove", moves = true),
 
-    /** A low shoreline on the theme's paper, with small glints at the margins. */
-    Stillwater("Stillwater", moves = true),
+    /** The painted mountain lake with its water shader, in the light of the hour, whatever scene the Home has (owner, 2026-12-22). A small download, fetched when it is chosen. */
+    Stillwater("Stillwater", moves = true);
+
+    /** Whether it is a picture that goes on to the foot of the screen, under the player bar that floats there. */
+    val fillsTheScreen: Boolean get() = this == HomeScene || this == OliveGrove || this == Stillwater
 }

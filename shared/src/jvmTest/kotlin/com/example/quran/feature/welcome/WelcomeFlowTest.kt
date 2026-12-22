@@ -79,7 +79,7 @@ class WelcomeFlowTest : FlowTest() {
     fun theChoicesAreKeptAndTheQuranOpensAtItsBeginning() {
         val store = newStore(firstRun = true)
         firstLaunch(store) {
-            // The voices are on the page of the reciters: the row opens it, a voice has a page of its own, and Back twice returns to the welcome.
+            // The voices are on the page of the reciters: the row opens it, a tap on a face takes the voice, and Back returns to the welcome.
             onNodeWithText("Continue").performClick()
             assertShown("Reading preferences")
             systemBack()
@@ -88,8 +88,6 @@ class WelcomeFlowTest : FlowTest() {
             assertShown(Reciters.byId(DEFAULT_RECITER_ID).name)
             onNodeWithText("Reciter").performScrollTo().performClick()
             onNodeWithText(Reciters.Husary.name).performClick()
-            onNodeWithText("Use this reciter").performClick()
-            onNodeWithContentDescription("Back").performClick()
             onNodeWithContentDescription("Back").performClick()
             assertShown("Start reading")
             onNodeWithText("Translation language").performScrollTo().performClick()

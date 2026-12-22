@@ -6,7 +6,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.example.quran.core.app.AppState
+import com.example.quran.core.design.backdrop.scene.OnBackground
 import com.example.quran.core.design.components.loading.QuranTextPage
+import com.example.quran.entries.home.WithPageScene
 import com.example.quran.navigation.AppNews
 import com.example.quran.navigation.Reader
 import com.example.quran.navigation.RecitersPage
@@ -66,65 +68,69 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
             val litWord = player.word.collectAsState()
             // The reader is drawn from the text: until it is here the page keeps the surah's name and the way back, and opens by itself when the text arrives.
             QuranTextPage(state.text, state.metadata.surah(route.surah).transliteratedName, onBack = { back() }) { quran ->
-                ReaderScreen(
-                    state = state,
-                    quran = quran,
-                    surah = route.surah,
-                    startAyah = route.ayah,
-                    lastStartAyah = route.lastAyah,
-                    onBack = { back() },
-                    onPositionChange = actions.savePosition,
-                    onZoomText = actions::zoomText,
-                    onOpenFacts = { open(SurahFactsPage(it)) },
-                    device = ReaderDevice(platform.shareText, platform.shareImage, platform.keepScreenOn),
-                    loadTranslation = actions.loadTranslation,
-                    // The reader follows the player into the next surah by itself (R12), so the app only says what the player holds.
-                    audio = ReaderAudio(
-                        held = (playerState as? PlayerState.Playing)?.ayah,
-                        following = (playerState as? PlayerState.Playing)?.following == true,
-                        isPlaying = (playerState as? PlayerState.Playing)?.isPlaying == true,
-                        onPlayFrom = { place ->
-                            val surah = state.metadata.surah(place.surah)
-                            player.playFrom(state.settings.reciter, place.surah, surah.transliteratedName, place.ayah, surah.ayahCount)
-                        },
-                        startsAtAyah = state.settings.reciter::startsAtAyah,
-                        onChooseReciter = { open(RecitersPage) },
-                        onPlayRange = { first, last ->
-                            val surah = state.metadata.surah(first.surah)
-                            player.playRange(state.settings.reciter, first.surah, surah.transliteratedName, first.ayah, last.ayah, surah.ayahCount)
-                        },
-                        onPlayPage = { place -> player.playSpan(state.settings.reciter, state.metadata.pageSpanOf(place)) },
-                        onPlayJuz = { place -> player.playSpan(state.settings.reciter, state.metadata.juzSpanOf(place)) },
-                        onGoToAyah = player::goToAyah,
-                        onToggle = player::toggle,
-                        onShowHeld = {
-                            val held = checkNotNull((playerState as? PlayerState.Playing)?.ayah) { "The way to the playing ayah was asked for with nothing playing" }
-                            replaceTop(Reader(held.surah, held.ayah))
-                        },
-                        word = { litWord.value },
-                    ),
-                    personal = ReaderPersonal(
-                        personal.highlights, actions.setHighlight, personal.notes, actions.addNote, actions.editNote, actions.deleteNote, personal.collections, actions.addCollection, actions.addToCollection, actions.removeFromCollection,
-                        favorites = state.favorites, onToggleFavorite = actions.toggleFavorite, onSavePassage = actions.savePassage,
-                    ),
-                    onOpenReading = { open(ReadingAppearance) },
-                    // "Go to a surah" from the name on the top bar: it opens a surah to read and plays nothing. The reader gives way to the new one, so Back does not walk back through every surah.
-                    surahSheet = { current, onClose ->
-                        SurahSheet(
-                            metadata = state.metadata,
-                            current = current,
-                            door = SurahDoor.Reader,
-                            onChoose = { chosen ->
-                                onClose()
-                                replaceTop(Reader(chosen.number, 1))
-                            },
-                            onAllSurahs = {
-                                onClose()
-                                showAllSurahs()
+                WithPageScene {
+                    OnBackground(state.settings.background) {
+                        ReaderScreen(
+                            state = state,
+                            quran = quran,
+                            surah = route.surah,
+                            startAyah = route.ayah,
+                            lastStartAyah = route.lastAyah,
+                            onBack = { back() },
+                            onPositionChange = actions.savePosition,
+                            onZoomText = actions::zoomText,
+                            onOpenFacts = { open(SurahFactsPage(it)) },
+                            device = ReaderDevice(platform.shareText, platform.shareImage, platform.keepScreenOn),
+                            loadTranslation = actions.loadTranslation,
+                            // The reader follows the player into the next surah by itself (R12), so the app only says what the player holds.
+                            audio = ReaderAudio(
+                                held = (playerState as? PlayerState.Playing)?.ayah,
+                                following = (playerState as? PlayerState.Playing)?.following == true,
+                                isPlaying = (playerState as? PlayerState.Playing)?.isPlaying == true,
+                                onPlayFrom = { place ->
+                                    val surah = state.metadata.surah(place.surah)
+                                    player.playFrom(state.settings.reciter, place.surah, surah.transliteratedName, place.ayah, surah.ayahCount)
+                                },
+                                startsAtAyah = state.settings.reciter::startsAtAyah,
+                                onChooseReciter = { open(RecitersPage) },
+                                onPlayRange = { first, last ->
+                                    val surah = state.metadata.surah(first.surah)
+                                    player.playRange(state.settings.reciter, first.surah, surah.transliteratedName, first.ayah, last.ayah, surah.ayahCount)
+                                },
+                                onPlayPage = { place -> player.playSpan(state.settings.reciter, state.metadata.pageSpanOf(place)) },
+                                onPlayJuz = { place -> player.playSpan(state.settings.reciter, state.metadata.juzSpanOf(place)) },
+                                onGoToAyah = player::goToAyah,
+                                onToggle = player::toggle,
+                                onShowHeld = {
+                                    val held = checkNotNull((playerState as? PlayerState.Playing)?.ayah) { "The way to the playing ayah was asked for with nothing playing" }
+                                    replaceTop(Reader(held.surah, held.ayah))
+                                },
+                                word = { litWord.value },
+                            ),
+                            personal = ReaderPersonal(
+                                personal.highlights, actions.setHighlight, personal.notes, actions.addNote, actions.editNote, actions.deleteNote, personal.collections, actions.addCollection, actions.addToCollection, actions.removeFromCollection,
+                                favorites = state.favorites, onToggleFavorite = actions.toggleFavorite, onSavePassage = actions.savePassage,
+                            ),
+                            onOpenReading = { open(ReadingAppearance) },
+                            // "Go to a surah" from the name on the top bar: it opens a surah to read and plays nothing. The reader gives way to the new one, so Back does not walk back through every surah.
+                            surahSheet = { current, onClose ->
+                                SurahSheet(
+                                    metadata = state.metadata,
+                                    current = current,
+                                    door = SurahDoor.Reader,
+                                    onChoose = { chosen ->
+                                        onClose()
+                                        replaceTop(Reader(chosen.number, 1))
+                                    },
+                                    onAllSurahs = {
+                                        onClose()
+                                        showAllSurahs()
+                                    },
+                                )
                             },
                         )
-                    },
-                )
+                    }
+                }
             }
         }
     }

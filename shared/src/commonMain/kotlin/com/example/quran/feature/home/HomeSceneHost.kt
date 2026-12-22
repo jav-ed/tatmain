@@ -1,5 +1,7 @@
 package com.example.quran.feature.home
 
+import com.example.quran.core.model.ReadingWords
+import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -43,6 +45,7 @@ internal fun HomeSceneHost(
     use24Hours: Boolean,
     available: Boolean,
     onChangeBackground: () -> Unit,
+    onContinueReading: () -> Unit,
     modifier: Modifier,
     home: @Composable (surface: Modifier, backgroundActions: List<CustomAccessibilityAction>, revealing: Boolean) -> Unit,
 ) {
@@ -62,13 +65,15 @@ internal fun HomeSceneHost(
             // A painting opens in the viewer, at full size and in any hour (since 2026-12-18 every picture with a sky is one). The quiet page has nothing to show there, so a hold goes
             // straight to the picker.
             val canExplore = settings.picture.painted != null
-            val surface = if (enabled) Modifier.sceneHold { point ->
+            val surface = if (enabled) Modifier.sceneTouch(onDoubleTap = onContinueReading.takeIf { settings.doubleTapReads }) { point ->
                 if (canExplore) {
                     origin = point
                     open = true
                 } else onChangeBackground()
             } else Modifier
             val actions = if (enabled) buildList {
+                // Offered whatever the switch says: a screen reader takes double taps for itself, so it costs nobody a gesture.
+                add(CustomAccessibilityAction(ReadingWords.CONTINUE) { onContinueReading(); true })
                 add(CustomAccessibilityAction(HomeWords.CHANGE_BACKGROUND) { onChangeBackground(); true })
                 if (canExplore) add(CustomAccessibilityAction("Explore background") {
                     origin = null
@@ -99,8 +104,9 @@ internal fun HomeSceneHost(
 
 // HomeFace receives the press after its children. The parent overview drag keeps priority on movement.
 @Composable
-private fun Modifier.sceneHold(open: (Offset) -> Unit): Modifier {
-    val openCurrent by rememberUpdatedState(open)
+private fun Modifier.sceneTouch(onDoubleTap: (() -> Unit)?, onHold: (Offset) -> Unit): Modifier {
+    val hold by rememberUpdatedState(onHold)
+    val doubleTap by rememberUpdatedState(onDoubleTap)
     val edges by rememberUpdatedState(WindowInsets.systemGestures)
     val direction = LocalLayoutDirection.current
     val timeout = LocalViewConfiguration.current.longPressTimeoutMillis
@@ -115,23 +121,32 @@ private fun Modifier.sceneHold(open: (Offset) -> Unit): Modifier {
         }
     }
     return pointerInput(direction, timeout) {
+        // The release of the last tap, while a second one may still follow it. A single tap does nothing here, so nothing has to wait for the second.
+        var tapped: PointerInputChange? = null
         awaitEachGesture {
             val down = awaitFirstDown()
+            val first = tapped?.takeIf {
+                down.uptimeMillis - it.uptimeMillis <= viewConfiguration.doubleTapTimeoutMillis && (down.position - it.position).getDistance() <= DOUBLE_TAP_REACH.toPx()
+            }
+            tapped = null
             val start = down.position
             if (start.x <= edges.getLeft(this, direction) || start.x >= size.width - edges.getRight(this, direction) ||
                 start.y <= edges.getTop(this) || start.y >= size.height - edges.getBottom(this)) return@awaitEachGesture
             point = start
             try {
-                val cancelled = withTimeoutOrNull(timeout) {
+                val ended = withTimeoutOrNull(timeout) {
                     while (true) {
                         val change = awaitPointerEvent(PointerEventPass.Main).changes.singleOrNull() ?: break
-                        if (!change.pressed || change.isConsumed || change.id != down.id ||
-                            (change.position - start).getDistance() > viewConfiguration.touchSlop) break
+                        if (change.isConsumed || change.id != down.id || (change.position - start).getDistance() > viewConfiguration.touchSlop) break
+                        if (!change.pressed) {
+                            if (first == null) tapped = change else doubleTap?.invoke()
+                            break
+                        }
                         if (awaitPointerEvent(PointerEventPass.Final).changes.any { it.isConsumed }) break
                     }
                     true
                 }
-                if (cancelled == null) openCurrent(start)
+                if (ended == null) hold(start)
             } finally {
                 point = null
             }
@@ -149,3 +164,6 @@ private fun Modifier.sceneHold(open: (Offset) -> Unit): Modifier {
         }
     }
 }
+
+/** Two taps this near to each other are one double tap: about the width of a fingertip. */
+private val DOUBLE_TAP_REACH = 56.dp

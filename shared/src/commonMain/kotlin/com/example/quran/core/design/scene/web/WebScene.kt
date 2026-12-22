@@ -11,4 +11,4 @@ import androidx.compose.ui.graphics.ImageBitmap
  * screen in the background still it on every platform.
  */
 @Composable
-internal expect fun WebScene(pack: String, image: ImageBitmap, moving: Boolean, flag: FlagLayout)
+internal expect fun WebScene(pack: String, image: ImageBitmap, moving: Boolean, flag: FlagLayout, halfPace: Boolean = false)

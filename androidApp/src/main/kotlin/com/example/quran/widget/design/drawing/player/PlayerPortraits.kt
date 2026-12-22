@@ -16,6 +16,7 @@ import com.example.quran.core.audio.ReciterPictures
 import com.example.quran.core.design.marks.drawMark
 import com.example.quran.core.design.marks.markKindOf
 import com.example.quran.core.design.marks.markOf
+import com.example.quran.core.design.marks.shadeOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -57,7 +58,8 @@ internal class PlayerPortraits(private val context: Context) {
         CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(216f, 216f)) {
             val ground = Color(0xff17433d)
             drawRect(ground)
-            drawMark(markOf(markKindOf(reciter)), ground, Color(0xfff1cc86))
+            val gold = Color(0xfff1cc86)
+            drawMark(markOf(markKindOf(reciter)), shadeOf(gold), gold)
         }
         return image.asAndroidBitmap()
     }

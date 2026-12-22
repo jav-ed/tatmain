@@ -14,6 +14,7 @@ Listening is as central as reading. The owner's picture: you play an ayah, its p
   - A2 Follow along: Built
   - A3 Word by word highlight: Built
   - A20 Back to the playing ayah: Built
+  - A21 Full view for listening: Built
 - [Reciters](reciters.md): Choosing a reciter, hearing one before deciding, and what the app says about each.
   - A4 Reciter picker: Built
   - A5 Reciter preview: Built

@@ -1,5 +1,7 @@
 package com.example.quran.feature.settings.reading.controls
 
+import com.example.quran.core.design.scene.choice.gallery.PackPreview
+import com.example.quran.core.scene.ScenePicture
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -18,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.pickers.PictureGrid
 import com.example.quran.core.design.backdrop.Backdrop
 import com.example.quran.core.design.backdrop.ReaderBackground
+import com.example.quran.core.design.backdrop.scene.OnBackground
 import com.example.quran.core.design.components.pickers.PreviewFrame
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
@@ -34,10 +37,12 @@ fun BackgroundPicker(selected: ReaderBackground, onSelect: (ReaderBackground) ->
 }
 
 @Composable
-private fun BackgroundCard(kind: ReaderBackground, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+private fun BackgroundCard(kind: ReaderBackground, selected: Boolean, onClick: () -> Unit, modifier: Modifier) = OnBackground(kind) {
     val colors = QuranTheme.colors
     PreviewFrame(kind.displayName, selected, onClick, PREVIEW_HEIGHT, colors.background, colors.divider, modifier) {
-        Backdrop(kind, animate = false, modifier = Modifier.fillMaxSize())
+        // The lake is shown before it is on the phone, from the small picture in the app.
+        if (kind == ReaderBackground.Stillwater) PackPreview(checkNotNull(ScenePicture.MountainLake.packId) { "The painted lake has no download" })
+        else Backdrop(kind, animate = false, modifier = Modifier.fillMaxSize(), card = true)
         Box(Modifier.fillMaxSize().background(colors.veil))
         val ink = colors.text.copy(alpha = LINE_ALPHA)
         Canvas(Modifier.fillMaxSize().padding(horizontal = Spacing.m)) { drawLines(ink) }

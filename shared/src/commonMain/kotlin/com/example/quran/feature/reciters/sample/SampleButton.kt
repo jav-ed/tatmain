@@ -14,18 +14,18 @@ import com.example.quran.core.design.components.controls.buttons.PlayRingState
  * as its filling ring. A reciter that cannot be heard here has no button at all.
  */
 @Composable
-fun SampleButton(state: SampleState, reciterName: String, onPress: () -> Unit, modifier: Modifier = Modifier) {
+fun SampleButton(state: SampleState, reciterName: String, onPress: () -> Unit, modifier: Modifier = Modifier, onStage: Boolean = false) {
     if (state == SampleState.Unavailable) return
     SampleMark(
         state,
         modifier.semantics { contentDescription = sampleDescription(state, reciterName) }
             .clickable(enabled = state !is SampleState.Getting, role = Role.Button, onClick = onPress),
+        onStage,
     )
 }
 
-/** The same ring without an action, for a complete labelled action that owns its one click target. */
 @Composable
-internal fun SampleMark(state: SampleState, modifier: Modifier = Modifier) {
+private fun SampleMark(state: SampleState, modifier: Modifier, onStage: Boolean) {
     val ring = when (state) {
         SampleState.Unavailable -> return
         SampleState.Ready -> PlayRingState.Ready
@@ -33,7 +33,7 @@ internal fun SampleMark(state: SampleState, modifier: Modifier = Modifier) {
         is SampleState.Getting -> PlayRingState.Getting(state.fraction)
         is SampleState.Problem -> PlayRingState.Problem
     }
-    PlayRing(ring, modifier)
+    PlayRing(ring, modifier, onStage)
 }
 
 internal fun sampleDescription(state: SampleState, reciterName: String): String = when (state) {

@@ -1,6 +1,9 @@
 package com.example.quran.core.design.marks
 
 import androidx.compose.ui.geometry.Offset
+import com.example.quran.core.design.marks.drawings.bar
+import com.example.quran.core.design.marks.drawings.leaf
+import com.example.quran.core.design.marks.drawings.polygon
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -43,7 +46,7 @@ class MarksTest {
     @Test
     fun theMarksAreTheEightOfTheOwnersFamiliesAndNoneIsABuildingOtherThanTheKaaba() {
         assertEquals(
-            listOf("QuranOnItsStand", "Kaaba", "Moon", "Rosette", "Honeycomb", "OliveBranch", "DatePalm", "Sprout"),
+            listOf("QuranOnItsStand", "Kaaba", "Moon", "Rosette", "Honeycomb", "OliveBranch", "DatePalm", "EarOfGrain"),
             MarkKind.entries.map { it.name },
         )
     }

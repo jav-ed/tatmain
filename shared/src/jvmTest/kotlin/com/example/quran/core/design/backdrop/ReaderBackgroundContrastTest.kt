@@ -2,6 +2,10 @@
 
 package com.example.quran.core.design.backdrop
 
+import androidx.compose.runtime.CompositionLocalProvider
+import com.example.quran.core.design.backdrop.scene.LocalPageScenes
+import com.example.quran.core.design.backdrop.scene.OnBackground
+import com.example.quran.core.design.backdrop.scene.PageScenes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,13 +28,18 @@ import kotlin.test.assertTrue
 class ReaderBackgroundContrastTest {
     @Test
     fun primaryInkStaysReadableOnEveryVeiledPage() {
-        for (theme in AppTheme.entries) for (picture in ReaderBackground.entries) {
+        for (theme in AppTheme.entries) for (picture in ReaderBackground.entries - setOf(ReaderBackground.HomeScene, ReaderBackground.Stillwater)) {
             val colors = theme.colors
             val window = ImageComposeScene(WIDTH, HEIGHT, Density(1f), LayoutDirection.Ltr) {
                 QuranTheme(theme, quranTypography(FontFamily.Default, 32f, 17f, TranslationFace.Default)) {
-                    Box(Modifier.fillMaxSize().background(colors.background)) {
-                        Backdrop(picture, animate = false)
-                        Box(Modifier.fillMaxSize().background(colors.veil))
+                    // The two scenes are measured in SceneVeilTest.
+                    CompositionLocalProvider(LocalPageScenes provides PageScenes(home = null, lake = null)) {
+                        OnBackground(picture) {
+                            Box(Modifier.fillMaxSize().background(QuranTheme.colors.background)) {
+                                Backdrop(picture, animate = false)
+                                Box(Modifier.fillMaxSize().background(QuranTheme.colors.veil))
+                            }
+                        }
                     }
                 }
             }

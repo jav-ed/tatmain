@@ -29,6 +29,7 @@ fun HomeSettingsScreen(control: HomeControl, sky: SkyNow, day: DateLines, prayer
         }
         RowGroup("On the home") {
             row { SwitchRow("The next prayer", settings.showPrayerLine, { on -> control.change { it.copy(showPrayerLine = on) } }, description = "The prayer to come and the time left, at the bottom") }
+            row { SwitchRow("Double tap to read", settings.doubleTapReads, { on -> control.change { it.copy(doubleTapReads = on) } }, description = "Two quick taps on the home open the Quran where you stopped") }
             row { SwitchRow("Always show the arrows", settings.showArrows, { on -> control.change { it.copy(showArrows = on) } }, description = "Keep the arrows at the edges after you have learned to slide") }
             // One flag with "the reader has slid once": on until a finger slides the home, off after it, and switching it on shows the teaching again.
             row { SwitchRow("Show how to slide", !settings.hintSeen, { on -> control.change { it.copy(hintSeen = !on) } }, description = "When the home opens, a hand shows each slide in turn. It stops once you have slid") }

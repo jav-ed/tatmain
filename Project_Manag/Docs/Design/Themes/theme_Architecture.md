@@ -37,13 +37,14 @@ The Islamic touch is part of a theme's own drawing (Gold Thread), so it is never
 
 ## What the reader picks
 
-The picker shows looks, not the entries of the list: Ink, Gold Thread, Still Water and Classic with its palettes. Beside the looks stands one switch: **Always light**, **Always dark** or **Follow the phone** (the words differ from the palette names Light and Night on the same page).
+The reader takes a paper, light or dark, and it stays. There are no modes to choose first (owner, 2026-12-22): "always light" is simply a light paper. One switch, **Change with the phone**, makes a pair of a light and a dark paper, and then one is chosen in each of the two rows. The stage above shows the outcome as pages under a sky: one page by day or by night, or both side by side.
 
-| The switch | A look with two faces | Classic |
+Dropped: three modes as boxes, as phones or as a sky with names (a step nobody thinks in), swiping through whole pages (one paper at a time, and a pair cannot be seen), and one grid of all papers (no room to show a pair).
+
+| **Change with the phone** | Ink | A classic paper |
 | --- | --- | --- |
-| Always light | its light face | one light palette: Light, Sepia, Olive, Sand or Contrast |
-| Always dark | its night face | one night palette: Dark, Night, Black or Contrast dark |
-| Follow the phone | both, as the phone says | one palette of each, as today |
+| off | the chosen face | the chosen paper, light or dark |
+| on | both faces, as the phone says | one light and one dark paper |
 
 - A classic palette is one face and is never drawn in the other. Turning the switch under Classic changes to the reader's palette of that face (Light and Dark until they pick others).
 - The switch writes the settings the app already has (`theme`, `followSystem`, `lightTheme`, `darkTheme`), so the format of the saved file stays.

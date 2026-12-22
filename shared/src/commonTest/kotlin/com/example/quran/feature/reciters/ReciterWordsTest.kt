@@ -46,10 +46,10 @@ class ReciterWordsTest {
 
     @Test
     fun theLineOfARecitationOnThePhoneSaysWhatIsHereAndWhatItCosts() {
-        assertEquals("Not on this phone · 860.0 MB", onPhoneLine(0, 114, 860_000_000, offered = true))
-        assertEquals("12 of 114 surahs on this phone", onPhoneLine(12, 114, 860_000_000, offered = true))
-        assertEquals("The whole recitation is on this phone", onPhoneLine(114, 114, 860_000_000, offered = true))
-        assertEquals("Not offered for download yet", onPhoneLine(0, 0, 0, offered = false))
+        assertEquals("Not on this phone", onPhoneLine(0, 114, offered = true))
+        assertEquals("12 of 114 surahs on this phone", onPhoneLine(12, 114, offered = true))
+        assertEquals("The whole recitation is on this phone", onPhoneLine(114, 114, offered = true))
+        assertEquals("Not offered for download yet", onPhoneLine(0, 0, offered = false))
     }
 
     @Test

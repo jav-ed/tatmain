@@ -27,7 +27,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
+import com.example.quran.core.design.gl.FULL_PACE
 import com.example.quran.core.design.gl.GlThread
+import com.example.quran.core.design.gl.HALF_PACE
 import com.example.quran.core.design.scene.LocalAtmosphere
 import com.example.quran.core.design.scene.web.gl.SceneRenderer
 import com.example.quran.core.design.scene.web.SceneFile
@@ -40,7 +42,7 @@ import kotlinx.coroutines.flow.combine
  * The painting shows as a plain Image until the scene's first frame is on screen, so opening never flashes empty.
  */
 @Composable
-internal actual fun WebScene(pack: String, image: ImageBitmap, moving: Boolean, flag: FlagLayout) {
+internal actual fun WebScene(pack: String, image: ImageBitmap, moving: Boolean, flag: FlagLayout, halfPace: Boolean) {
     val place = WebPlace.of(pack)
         ?: error("The background $pack has no scene of Tatmain_Web in the app; run Code/Development/Design/Web_Scenes/import_into_app.py")
     val scene by produceState<SceneFile?>(null, place) { value = loadSceneFile(place.file) }
@@ -58,7 +60,7 @@ internal actual fun WebScene(pack: String, image: ImageBitmap, moving: Boolean, 
         AndroidEmbeddedExternalSurface(Modifier.fillMaxSize(), isOpaque = true) {
             onSurface { surface, width, height ->
                 val main = Handler(Looper.getMainLooper())
-                val thread = GlThread("Adhan scene ${place.file}", surface, onFirstFrame = { main.post { drawn = true } }) {
+                val thread = GlThread("Adhan scene ${place.file}", surface, if (halfPace) HALF_PACE else FULL_PACE, onFirstFrame = { main.post { drawn = true } }) {
                     SceneRenderer(place, data, painting, density.density)
                 }
                 thread.resize(width, height)

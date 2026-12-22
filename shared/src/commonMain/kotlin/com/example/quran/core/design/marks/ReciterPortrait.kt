@@ -28,7 +28,7 @@ import com.example.quran.core.design.theme.QuranTheme
 
 /**
  * The face of a reciter in the lists and on the reciter's page, a square [side] wide. A reviewed photograph is shown in a rounded square.
- * Every other reciter has a mark. Portrait sources and grants are recorded in Quran_Resources: Project_Manag/Docs/Internal/Categories/Reciter_Pictures/rules_And_Pipeline.md.
+ * Every other reciter has a mark in the same shape. Portrait sources and grants are recorded in Quran_Resources: Project_Manag/Docs/Internal/Categories/Reciter_Pictures/rules_And_Pipeline.md.
  * A reciter is a person, so the mark is never a building or a face but something from the world of the Quran: the Quran on its stand, the Kaaba, the moon,
  * Islamic geometry or a plant (see [MarkKind]), and none of them claims anything about who the reciter is or how a person looks.
  * [round] is for the player bar: the same in a circle.
@@ -38,12 +38,10 @@ fun ReciterPortrait(reciter: Reciter, side: Dp, modifier: Modifier = Modifier, r
     val credit = LocalReciterPictures.current.credits[reciter.id]
     val bitmap = credit?.let { rememberPortraitBitmap(it) }
     val photograph = credit != null && (!credit.optional || bitmap != null)
-    when {
-        photograph -> PictureOf(bitmap, side, modifier, if (round) CircleShape else RoundedCornerShape(side * PICTURE_CORNER_OF_SIDE))
-        // In a circle a mark is a medallion: it stands on a disc of the card's color, a little smaller than the disc.
-        round -> Box(modifier.size(side).clip(CircleShape).background(QuranTheme.colors.surface), contentAlignment = Alignment.Center) { MarkOf(reciter, side * MARK_IN_DISC, Modifier) }
-        else -> MarkOf(reciter, side, modifier)
-    }
+    val shape = if (round) CircleShape else RoundedCornerShape(side * PICTURE_CORNER_OF_SIDE)
+    if (photograph) PictureOf(bitmap, side, modifier, shape)
+    // Gold on dark glass, as strong beside the photographs as they are: a pale mark on paper looked like a picture that is missing.
+    else MarkMedallion(remember(reciter) { markOf(markKindOf(reciter)) }, side, modifier, shape = shape)
 }
 
 /**
@@ -69,18 +67,9 @@ private fun PictureOf(bitmap: ImageBitmap?, side: Dp, modifier: Modifier, shape:
     }
 }
 
-@Composable
-private fun MarkOf(reciter: Reciter, side: Dp, modifier: Modifier) {
-    val colors = QuranTheme.colors
-    val mark = remember(reciter) { markOf(markKindOf(reciter)) }
-    // The parts are mixed into what is behind them, the paper.
-    MarkCanvas(mark, side, colors.background, colors.ornament, modifier)
-}
-
 private const val PICTURE_CORNER_OF_SIDE = 0.2f
 private const val ABSENT_ICON_OF_SIDE = 0.45f
 private val RING_WIDTH = 1.dp
-private const val MARK_IN_DISC = 0.8f
 private const val RING_ALPHA = 0.55f
 
 /**

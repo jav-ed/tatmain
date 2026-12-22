@@ -3,6 +3,8 @@ package com.example.quran.feature.reciters
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
@@ -29,6 +31,7 @@ import com.example.quran.core.design.components.downloads.pack.mark
 import com.example.quran.core.design.components.downloads.isOffline
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.downloads.pack.PackRow
+import com.example.quran.core.design.components.rows.ExpandableRow
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
@@ -41,9 +44,10 @@ import com.example.quran.core.download.model.PackState
 import com.example.quran.core.download.model.source
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.feature.reciters.sample.rememberReciterSamples
+import com.example.quran.feature.reciters.stage.PageStage
 
 /**
- * The page of one reciter: the voice on the card at the top (its face, its name, what the recording is, a hearing of the voice and the choice of it), whose recording it is, and the
+ * The page of one reciter: the voice on its stage (its face, its name, what the recording is, a hearing of the voice and the choice of it), whose recording it is, and the
  * recitation surah by surah with the whole of it in one go. The surahs are the packs of the downloads, so the page says nothing the sheet of a pack does not say as well.
  */
 @Composable
@@ -74,7 +78,7 @@ fun ReciterScreen(
 
     Box {
         LazyPageScaffold(title = "Reciter", onBack = onBack) {
-            item(key = "hero") { ReciterHero(reciter, chosen, samples.stateOf(reciter, playerState, states), { samples.press(reciter, playerState) }, onChoose, Modifier.padding(top = Spacing.s)) }
+            item(key = "hero") { PageStage(reciter, chosen, samples.stateOf(reciter, playerState, states), { samples.press(reciter, playerState) }, onChoose) }
             item(key = "facts") { Facts(reciter, sourceLine = packs.firstOrNull { it.alsoFrom != null }?.source() ?: reciter.source.provider.source(reciter.name)) }
             item(key = "photographs") {
                 val images = LocalReciterPictures.current.galleries[reciter.id]
@@ -138,18 +142,19 @@ private fun Facts(reciter: Reciter, sourceLine: String) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     val picture = LocalReciterPictures.current.credits[reciter.id]
-    Column(Modifier.fillMaxWidth().padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+    Column(Modifier.fillMaxWidth().padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         // Whose voice it is comes first, where the reader looks, not after the 114 surahs (Project_Manag/Docs/Thanks/target_Spec.md). A photograph is credited next to the face it shows.
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            NameText(sourceLine, typography.caption, color = colors.textSecondary)
-            if (picture != null) QuranText("Photograph by ${picture.author}, ${picture.licence}.", typography.caption, color = colors.textSecondary)
-        }
-        // Then what the recording is, a group of its own so the credit above is not read as one more line of it.
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            ReciterLine("Recitation and style: ${reciter.details.recitation ?: "its source does not say"}", colors.textSecondary)
-            QuranText("Audio: ${reciter.details.bitrate}", typography.caption, color = colors.textSecondary)
-            QuranText(reciter.followsAlongLine(), typography.caption, color = colors.textSecondary)
-            reciter.timesLine()?.let { QuranText(it, typography.caption, color = colors.textSecondary) }
+        NameText(sourceLine, typography.caption, color = colors.textSecondary)
+        if (picture != null) QuranText("Photograph by ${picture.author}, ${picture.licence}.", typography.caption, color = colors.textSecondary)
+        Spacer(Modifier.height(Spacing.s))
+        // What the recording is stands one tap away: four lines of small print pushed the surahs down, and most readers never ask for them.
+        ExpandableRow("About this recording", "Style, audio quality and following along", LucideIcons.AudioLines) {
+            Column(Modifier.fillMaxWidth().padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                ReciterLine("Recitation and style: ${reciter.details.recitation ?: "its source does not say"}", colors.textSecondary)
+                QuranText("Audio: ${reciter.details.bitrate}", typography.caption, color = colors.textSecondary)
+                QuranText(reciter.followsAlongLine(), typography.caption, color = colors.textSecondary)
+                reciter.timesLine()?.let { QuranText(it, typography.caption, color = colors.textSecondary) }
+            }
         }
     }
 }

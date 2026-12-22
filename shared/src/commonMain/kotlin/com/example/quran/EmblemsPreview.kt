@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
-import com.example.quran.core.design.marks.MarkCanvas
+import com.example.quran.core.design.marks.MarkMedallion
 import com.example.quran.core.design.marks.MarkKind
 import com.example.quran.core.design.marks.emblems.EmblemKind
 import com.example.quran.core.design.marks.emblems.EmblemMark
@@ -61,10 +61,10 @@ fun EmblemsPreview(settings: ReadingSettings, platform: PlatformServices) {
                     }
                 }
                 // The marks of the reciters go through the same drawing, so they stand here to be seen next to the emblems.
-                Caption("The eight marks of the reciters, 40 dp, the same drawing")
+                Caption("The eight marks of the reciters, 56 dp, in the medallion")
                 MarkKind.entries.chunked(4).forEach { line ->
                     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                        line.forEach { MarkCanvas(markOf(it), 40.dp, behind = colors.background, ornament = colors.ornament, drawOn = true) }
+                        line.forEach { MarkMedallion(markOf(it), 56.dp, drawOn = true) }
                     }
                 }
             }

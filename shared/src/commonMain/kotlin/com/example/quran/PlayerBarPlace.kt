@@ -22,17 +22,18 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.BarStand
+import com.example.quran.core.design.theme.BarStands
 import kotlin.math.roundToInt
 
 /**
- * Where the player bar stands. Under the screens it takes its own room, and the screens are as tall as what is left. On the home, whose own picture runs to the foot of the screen, it
- * floats over the screen instead ([floating]): the screen is the whole height, the bar stands on it as the home says ([standForBar]) and the home keeps its lines [lift] above it.
+ * Where the player bar stands. Under the screens it takes its own room, and the screens are as tall as what is left. On the home and in the reader over a scene, whose picture runs to the foot of the screen, it
+ * floats over the screen instead ([floating]): the screen is the whole height, the bar stands on it as the screen says ([standForBar]) and the screen keeps its words [lift] above it.
  * The bar is laid out over the screens in every case; [Reserve] is the room it leaves under them when it does not float, and that room grows and shrinks at the pace of the screens.
  */
 internal class PlayerBarPlace(
     val floating: Boolean,
-    /** What the home tells the app (how the bar stands on it): [com.example.quran.core.design.theme.BarOverPicture]. */
-    val sink: (BarStand?) -> Unit,
+    /** What the screens say about how the bar stands on them: [com.example.quran.core.design.theme.BarOverPicture]. */
+    val stands: BarStands,
     /** How the bar stands, while it floats; otherwise none. */
     val standForBar: () -> BarStand?,
     /** How far the home keeps its content above the foot of its safe area for the bar to float there. */
@@ -49,17 +50,16 @@ internal class PlayerBarPlace(
 }
 
 /**
- * The place of the bar while the screen on top is the home ([onHome]) and the bar shows ([barShown]). The bar floats only when the home has said how it stands: a home on the theme's paper
+ * The place of the bar while the screen on top is one that can carry it (the home, the reader: [mayFloat]) and the bar shows ([barShown]). The bar floats only when that screen has said how it stands: one on the theme's paper
  * says nothing, and the bar is the card of the theme under it. [behindPage] is true while a page that followed a swipe on the home covers it or is about to: the room under the screens then
  * changes in one step, hidden under that page, instead of at the pace of the screens.
  */
 @Composable
-internal fun rememberPlayerBarPlace(onHome: Boolean, barShown: Boolean, behindPage: Boolean): PlayerBarPlace {
-    val stand = remember { mutableStateOf<BarStand?>(null) }
+internal fun rememberPlayerBarPlace(mayFloat: Boolean, barShown: Boolean, behindPage: Boolean): PlayerBarPlace {
+    val stands = remember { BarStands() }
     val height = remember { mutableIntStateOf(0) }
-    val sink = remember { { said: BarStand? -> stand.value = said } }
-    val said by remember { derivedStateOf { stand.value != null } }
-    val floating = barShown && onHome && said
+    val said by remember { derivedStateOf { stands.current != null } }
+    val floating = barShown && mayFloat && said
     val floatingNow = rememberUpdatedState(floating)
     val navigationBottom = rememberUpdatedState(WindowInsets.navigationBars.getBottom(LocalDensity.current))
     val density = LocalDensity.current
@@ -73,6 +73,6 @@ internal fun rememberPlayerBarPlace(onHome: Boolean, barShown: Boolean, behindPa
         val target = if (floating) 0f else 1f
         if (snap.value) reserve.snapTo(target) else reserve.animateTo(target, spec)
     }
-    val standForBar = remember { { if (floatingNow.value) stand.value else null } }
-    return PlayerBarPlace(floating, sink, standForBar, lift, height, reserve.asState())
+    val standForBar = remember { { if (floatingNow.value) stands.current else null } }
+    return PlayerBarPlace(floating, stands, standForBar, lift, height, reserve.asState())
 }

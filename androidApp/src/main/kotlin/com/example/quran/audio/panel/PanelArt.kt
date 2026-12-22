@@ -11,7 +11,7 @@ import android.os.Build
 import kotlin.math.max
 import kotlin.math.pow
 
-/** Every byte travels to the system's process with each new title, so the square is no larger than Android keeps it (320 dp, three times as dense). Smaller, the photograph turned soft. */
+/** Every byte travels to the system's process with each new title, so the square is no larger than Android keeps it (320 dp, three times as dense). Smaller, the picture turned soft. */
 internal const val PANEL_SIDE = 960
 
 private const val GOLD = 0xffd9b45a.toInt()
@@ -21,36 +21,35 @@ private const val GROUND_FOOT = 0xff091412.toInt()
 // Against the shadow of a Samsung, tried on its measured values with Andalusia by night.
 private const val LIFT_TOP = 3f
 private const val LIFT_FOOT = 5f
-private const val LIFT_PHOTO = 1.35f
 private const val BAND_TOP = .29f
 private const val OPAQUE = 0xff000000.toInt()
 
 /**
- * Where the photograph stands in the square, as shares of its side. The phone puts its words and buttons over the picture and cuts the square to a band through its middle, so the free place is
- * another one on each design. Seen on a Galaxy S24+ (Android 17) and on Google's own Android 14, 2026-12-22.
+ * How the phone draws its media panel over our square: it puts its words and buttons on it and cuts it to a band through its middle. Seen on a Galaxy S24+ (Android 17) and on Google's own
+ * Android 14, 2026-12-22.
  */
-internal enum class PhotoPlace(val x: Float, val y: Float, val radius: Float, val shadow: Boolean = false) {
+internal enum class PanelDesign {
     /**
-     * Samsung centres its title and its three buttons: above the title, on the same axis. It lays a shadow over every picture that leaves a third of the light at the top of the card and an eighth
-     * at its foot, so the free corner beside the buttons, where the photograph stood first, made a white garment nearly black. [shadow] has the picture lifted beforehand ([lifted]).
+     * Shows the scene alone. Its centred title and buttons leave no free place, and its shadow keeps only a third of the light at the top of the card and an eighth at its foot: the photograph turned
+     * nearly black beside the buttons and looked squeezed in above the title. The scene is lifted beforehand against that shadow.
      */
-    AboveTheTitle(.5f, .344f, .038f, shadow = true),
+    Samsung,
 
-    /** Google's card, which most other makers keep: left of the pause button, right of the title. */
-    BeforePause(.735f, .51f, .066f);
+    /** Google's card, which most other makers keep. The photograph stands left of the pause button. */
+    Google;
 
     companion object {
-        fun here(): PhotoPlace = if (Build.MANUFACTURER.equals("samsung", ignoreCase = true)) AboveTheTitle else BeforePause
+        fun here(): PanelDesign = if (Build.MANUFACTURER.equals("samsung", ignoreCase = true)) Samsung else Google
     }
 }
 
 /**
- * The square behind the words and buttons of the media panel: the scene, and the photograph in a gold ring at its [place] (owner, 2026-12-22, option C). The photograph is only 300 pixels wide:
- * filling the card it turned soft, and the title ran across the face.
+ * The square behind the words and buttons of the media panel: the scene and, where the [design] leaves room, the photograph in a gold ring (owner, 2026-12-22). The photograph is only 300
+ * pixels wide: filling the card it turned soft, and the title ran across the face.
  *
  * [focus] is the part of a wide [landscape] that must stay in the square, null for its middle. No landscape gives the app's own dark green.
  */
-internal fun panelArt(landscape: Bitmap?, focus: Pair<Float, Float>?, photo: Bitmap?, place: PhotoPlace = PhotoPlace.here()): Bitmap {
+internal fun panelArt(landscape: Bitmap?, focus: Pair<Float, Float>?, photo: Bitmap?, design: PanelDesign): Bitmap {
     val side = PANEL_SIDE.toFloat()
     val art = Bitmap.createBitmap(PANEL_SIDE, PANEL_SIDE, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(art)
@@ -62,11 +61,9 @@ internal fun panelArt(landscape: Bitmap?, focus: Pair<Float, Float>?, photo: Bit
         val y = (side - landscape.height * zoom) * (focus?.second ?: .5f)
         canvas.drawBitmap(landscape, null, RectF(x, y, x + landscape.width * zoom, y + landscape.height * zoom), smooth())
     }
-    if (place.shadow) art.lift(LIFT_TOP, LIFT_FOOT)
-    if (photo != null) {
-        val shown = if (place.shadow) photo.copy(Bitmap.Config.ARGB_8888, true).apply { lift(LIFT_PHOTO, LIFT_PHOTO) } else photo
-        canvas.ringed(shown, side * place.x, side * place.y, side * place.radius)
-        if (shown !== photo) shown.recycle()
+    when (design) {
+        PanelDesign.Samsung -> art.liftAgainstShadow()
+        PanelDesign.Google -> if (photo != null) canvas.ringed(photo, side * .735f, side * .51f, side * .066f)
     }
     return art
 }
@@ -80,16 +77,13 @@ private fun Canvas.ringed(photo: Bitmap, x: Float, y: Float, radius: Float) {
     restore()
 }
 
-/**
- * Brightens the picture by the light it will lose: dark parts rise most, white stays white and every colour keeps its tone. [top] and [foot] are the strengths at the upper and lower edge of the band the
- * phone shows; 1 changes nothing.
- */
-private fun Bitmap.lift(top: Float, foot: Float) {
+/** Brightens the picture by the light it will lose, stronger towards the foot of the band the phone shows: dark parts rise most, white stays white and every colour keeps its tone. */
+private fun Bitmap.liftAgainstShadow() {
     val row = IntArray(width)
     val gains = FloatArray(256)
     for (y in 0 until height) {
         val share = ((y / height.toFloat() - BAND_TOP) / (1 - 2 * BAND_TOP)).coerceIn(0f, 1f)
-        val power = top + (foot - top) * share
+        val power = LIFT_TOP + (LIFT_FOOT - LIFT_TOP) * share
         for (level in 1..255) gains[level] = (1 - (1 - level / 255f).pow(power)) * 255f / level
         getPixels(row, 0, width, 0, y, width, 1)
         for (x in row.indices) {

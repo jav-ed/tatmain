@@ -1,5 +1,6 @@
 package com.example.quran.feature.reader.ayah
 
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -33,9 +34,10 @@ internal fun ArabicBlock(
     style: TextStyle = QuranTheme.typography.arabic,
     color: Color = QuranTheme.colors.text,
     light: WordLight? = null,
+    align: TextAlign = TextAlign.Start,
 ) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        ArabicAyahText(text = arabic, number = ayah, saved = saved, digits = digits, modifier = modifier.fillMaxWidth(), style = style, color = color, light = light)
+        ArabicAyahText(text = arabic, number = ayah, saved = saved, digits = digits, modifier = modifier.fillMaxWidth(), style = style, color = color, light = light, align = align)
     }
 }
 

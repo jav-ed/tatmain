@@ -9,11 +9,20 @@
 - **Previewing.** The expand icon on Starting picture opens [the current scene](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/home/settings/picture/ScenePreview.kt) edge to edge, with its movement. Tap it to hide or show the controls. Close or Back returns to the same tab. Pause affects the preview alone.
 - **Time.** The slider under Light → Follow the day and the full-screen slider share one temporary minute. A place with known times uses its own day, with Now to return to live light. Otherwise [a sample day](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/scene/time/PreviewTime.kt) lets the reader explore the light without inventing prayer times. Reset clears that minute. Leaving the picker discards it. Fixed light and the quiet page have no slider.
 - **Player and prayer times.** The head of the player, the window of a recording played whole and the prayer times card show the home's painting as a still frame in the light of the hour ([layers](backdrop_Layers.md)).
-- **Reading.** The [shoreline](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/backdrop/StillwaterBackdrop.kt) is a separate print on the theme's paper. Firs and a low reflection frame the page. Only the small edge highlights move. The existing veil and motion choice apply.
+- **Reading: shader or animation (owner, 2026-12-22).** The first Olive grove and Stillwater were flat line prints and looked poor. What lives from light belongs to a shader, what has a shape that bends belongs to an animation:
+  - Stillwater is the painted mountain lake with its water shader, in the light of the hour and independent of the Home. A lake drawn by formulas alone stays behind a real painting.
+  - [Olive grove](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/backdrop/grove/OliveGroveBackdrop.kt) is drawn on the theme's paper, so one quiet choice without a picture remains: near branches with olives, soft ones behind them, and one wind that arrives on the left and reaches the tips last. Each leaf is drawn once and then only placed.
+  - Pattern stays still on purpose.
+- **The Home scene behind the page (owner, 2026-12-22).** The still prints felt flat while listening, so the page can stand over the scene of the Home. Three things keep it a page to read:
+  - [SceneVeil](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/backdrop/scene/SceneVeil.kt) takes the lightest veil under which the translation still reads on the brightest place of that scene, for every theme. A website background that is painted again is measured again there.
+  - The scene moves only while a surah plays, at 15 pictures a second. Each picture draws the page of words again: at 30 a second the S24+ spent 57 % of one core on a page nobody touched, against 0 % on the plain page. Scrolling stays as smooth as on the plain page.
+  - It reaches to the foot of the screen under the player bar, and the words end above the bar.
+- **The full view for listening (owner, 2026-12-22).** The same scene over the whole window with one ayah on it, light ink on a dark veil at every hour as in the adhan player. The veil lies only behind the words ([FullScene](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/backdrop/scene/FullScene.kt)), so the scene is clear around them.
 
 ## Where a gesture goes
 
 - In [full-screen preview](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/home/settings/picture/PreviewGestures.kt) a tap shows or hides the controls and a drag does nothing, so letting go after one leaves them as they were. The time slider and buttons keep their own touch targets.
+- On Home, a double tap opens the reader where the reading stopped (owner, 2026-12-22), the first ayah before the first reading. The switch **Double tap to read** turns it off, and screen readers have **Continue reading**. Dropped: choosing any view for it as for the slides (those already bring every view, and none brought the reader itself), and a button for it on the quiet home. A single tap does nothing, so no tap has to wait for a second one.
 - On Home, [swiping](home_Swipe_Views.md) still opens the assigned view; the painting stays where it is. [Hold the picture](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/home/HomeSceneHost.kt) to open it in the viewer. **Change background** opens the same picker as Settings, starting on **Background**. A hold on the quiet page opens Scene directly. A trial time belongs only to the viewer. Changing the picture returns the reader to Home on Back. Settings still opens **Presets**, and its full-screen preview returns to the same choices. Screen readers can open **Change background** directly or use **Explore background** on a painting. The reader and adhan receive no preview gestures.
 
 ## Inventory for the visual review
@@ -27,7 +36,7 @@
 | Sky | Plain sky | Check the still gradient. |
 | On the theme's paper | Quiet page | It should still feel empty. |
 
-[ReaderBackground](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/backdrop/ReaderBackground.kt) offers Plain, Pattern, Olive grove and Stillwater. Plain draws nothing. The pattern uses cached geometry and the grove keeps its branches near the edges. Compare reading focus and scrolling against Plain before adding more detail.
+[ReaderBackground](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/backdrop/ReaderBackground.kt) offers Plain, Home scene, Pattern, Olive grove and Stillwater. Plain draws nothing. The pattern uses cached geometry and the grove keeps its branches near the edges. Compare reading focus and scrolling against Plain before adding more detail.
 
 ## Animation checks
 

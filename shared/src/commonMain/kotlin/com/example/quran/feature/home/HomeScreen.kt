@@ -63,6 +63,8 @@ fun HomeScreen(
     /** The button in the corner: the page of all features, whatever the slides bring. */
     onOpenAllFeatures: (Offset) -> Unit,
     onChangeBackground: () -> Unit,
+    /** A double tap on the bare home: the reader, where the reading stopped. */
+    onContinueReading: () -> Unit,
     /** The line at the bottom opens this when no direction brings the prayer times. */
     onOpenPrayerTimes: () -> Unit,
     slides: OverviewSlides<HomeContent>,
@@ -111,7 +113,7 @@ fun HomeScreen(
     val dimmed by remember { derivedStateOf { slides.slide != null && slides.progress > HALF_DIMMED } }
 
     HomeSceneHost(settings, sky, use24Hours, available = slides.slide == null,
-        onChangeBackground = onChangeBackground, modifier = modifier) { surface, backgroundActions, revealing ->
+        onChangeBackground = onChangeBackground, onContinueReading = onContinueReading, modifier = modifier) { surface, backgroundActions, revealing ->
         // Cancel the original finger as soon as the viewer takes over, even during the circular reveal.
         val interactions = if (revealing) Modifier.clearAndSetSemantics {} else {
             Modifier

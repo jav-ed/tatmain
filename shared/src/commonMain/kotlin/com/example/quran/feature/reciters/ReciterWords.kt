@@ -50,11 +50,11 @@ fun Reciter.timesLine(): String? = (shape as? AudioShape.PerSurah)?.qud?.let { "
 
 private const val SURAHS = 114 // the surahs of the Quran
 
-/** Where a reciter stands on this phone, from the surahs that are here. [offered] is false for a recitation that is not offered for download. */
-fun onPhoneLine(here: Int, total: Int, bytes: Long, offered: Boolean): String = when {
+/** Where a reciter stands on this phone, from the surahs that are here. The size is on the page of the voice, where it is got. [offered] is false for a recitation that is not offered for download. */
+fun onPhoneLine(here: Int, total: Int, offered: Boolean): String = when {
     !offered -> "Not offered for download yet"
     here == total -> "The whole recitation is on this phone"
-    here == 0 -> "Not on this phone · ${formatBytes(bytes)}"
+    here == 0 -> "Not on this phone"
     else -> "$here of $total surahs on this phone"
 }
 

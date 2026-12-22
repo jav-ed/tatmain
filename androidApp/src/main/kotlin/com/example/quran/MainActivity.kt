@@ -11,6 +11,7 @@ import android.app.UiModeManager
 import android.os.Build
 import com.example.quran.adhan.AdhanStatus
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
 import android.view.WindowManager
@@ -201,9 +202,20 @@ class MainActivity : ComponentActivity() {
         if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
+    // What the app last said about the bars; null until the saved theme is known.
+    private var barsAreDark: Boolean? = null
+
+    // The first enableEdgeToEdge() of onCreate leaves a hidden view in the window that repeats that first call after every configuration change (androidx.activity 1.13), and a new theme is one
+    // (matchLaunchThemeTo). It would bring back the white scrim under the three buttons on a light page, so ours is set again right after it.
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        window.decorView.post { barsAreDark?.let(::matchSystemBarsTo) }
+    }
+
     // Edge to edge with transparent bars, and icons that are light on a dark theme and dark on a light one.
     // The theme decides, not the system setting, because the reader can pick a dark theme in a light system.
     private fun matchSystemBarsTo(isDark: Boolean) {
+        barsAreDark = isDark
         val style = if (isDark) {
             SystemBarStyle.dark(Color.TRANSPARENT)
         } else {

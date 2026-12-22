@@ -30,6 +30,7 @@ import com.example.quran.core.model.SurahInfo
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.player.sheet.face.AyahLens
 import com.example.quran.feature.player.sheet.PlayerActions
+import com.example.quran.feature.player.sheet.TransportActions
 import com.example.quran.feature.player.sheet.pages.PlayerOptions
 import com.example.quran.feature.player.sheet.PlayerSheet
 import com.example.quran.feature.player.sheet.pages.SurahSteps
@@ -83,6 +84,15 @@ fun PlayerBarHost(
     }
 }
 
+/** The seek bar and the buttons of the recitation that [playing] shows, for the sheet and for the full view. */
+internal fun PlaybackController.transport(playing: PlayerState.Playing) = TransportActions(
+    onToggle = ::toggle,
+    recordingTime = { recordingClock.read(playing) },
+    seekRecording = { recordingClock.seek(playing, it) },
+    onSkipBy = ::skipBy,
+    onGoToAyah = ::goToAyah,
+)
+
 /** Where the reader shows what plays: the ayah that is recited, or the first of its surah for a recitation that cannot say which ayah it is at. */
 fun PlayerState.Playing.readerPlace(): AyahRef = if (following) ayah else AyahRef(ayah.surah, 1)
 
@@ -106,6 +116,7 @@ fun PlayerSheetContent(
     onGoToASurah: () -> Unit,
     onOpenReciters: () -> Unit,
     onClose: () -> Unit,
+    onFullScreen: () -> Unit,
     /** The home's picture at this hour, or null when it is paper; the head stands on it while [ReadingSettings.playerScene] is on. */
     homeScene: SceneView?,
 ) {
@@ -118,11 +129,7 @@ fun PlayerSheetContent(
         ayahLens = ayahLens,
         steps = SurahSteps.of(metadata, surah.number),
         actions = PlayerActions(
-            onToggle = player::toggle,
-            recordingTime = { player.recordingClock.read(playing) },
-            seekRecording = { player.recordingClock.seek(playing, it) },
-            onSkipBy = player::skipBy,
-            onGoToAyah = player::goToAyah,
+            transport = player.transport(playing),
             onShowInReader = { onShowInReader(playing.readerPlace()) },
             onGoToSurah = onGoToSurah,
             onGoToASurah = onGoToASurah,
@@ -132,6 +139,7 @@ fun PlayerSheetContent(
                 onClose()
             },
             onClose = onClose,
+            onFullScreen = onFullScreen,
         ),
         options = PlayerOptions(
             afterSurah = settings.afterSurah,

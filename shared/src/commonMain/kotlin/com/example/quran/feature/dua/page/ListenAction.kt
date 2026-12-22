@@ -16,6 +16,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.audio.CANNOT_START_AT_AYAH
+import com.example.quran.core.design.components.PlayPauseIcon
+import com.example.quran.core.design.components.cards.stage.StagePill
 import com.example.quran.core.design.components.controls.buttons.PLAY_RING_TARGET
 import com.example.quran.core.design.components.controls.buttons.PlayRing
 import com.example.quran.core.design.components.controls.buttons.PlayRingState
@@ -23,6 +25,7 @@ import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.controls.buttons.pullRingStart
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.icons.IconSize
 import com.example.quran.core.design.layout.ControlStyle
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.motion.Motion
@@ -64,7 +67,7 @@ internal fun listenStateOf(hearing: DuaHearing, passage: Int, ayat: Int, canStar
 }
 
 /**
- * The Listen of the whole dua, on its hero: it follows whatever of the dua is heard (Pause and Go on control the same sound as the passage's own button), and is Ready again after a problem, which the
+ * The Listen of the whole dua, on its stage: it follows whatever of the dua is heard (Pause and Go on control the same sound as the passage's own button), and is Ready again after a problem, which the
  * card of the passage that failed carries.
  */
 internal fun listenStateOfDua(hearing: DuaHearing): ListenState = when (hearing) {
@@ -79,6 +82,15 @@ internal class PassageListening(val state: ListenState, val onListen: () -> Unit
 // What the button shows and does in one state: the ring, the word, and the press (none while the sound is only being got ready).
 private class Face(val ring: PlayRingState, val word: String, val onClick: (() -> Unit)?)
 
+private fun faceOf(state: ListenState, readyLabel: String, onListen: () -> Unit, onPause: () -> Unit, onResume: () -> Unit): Face = when (state) {
+    ListenState.Ready -> Face(PlayRingState.Ready, readyLabel, onListen)
+    is ListenState.Starting -> Face(PlayRingState.Getting(null), state.retry ?: DuaWords.STARTING, null)
+    is ListenState.Playing -> Face(PlayRingState.Playing, DuaWords.PAUSE, onPause)
+    is ListenState.Paused -> Face(PlayRingState.Paused, DuaWords.GO_ON, onResume)
+    is ListenState.Failed -> Face(PlayRingState.Problem, DuaWords.TRY_AGAIN, onListen)
+    ListenState.Unavailable -> error("A passage the voice cannot start has no button to press: the page draws the sentence of CannotListen instead")
+}
+
 /**
  * The play button of a passage: the one ring of the app ([PlayRing]) with its word beside it, both one target. The word is [readyLabel] while nothing of this plays, and Pause, Go on or Try again after.
  * A dua of several passages says which passage a button belongs to ([passageNumber], from 1) to a screen reader, because each of them would otherwise be "Listen".
@@ -87,14 +99,7 @@ private class Face(val ring: PlayRingState, val word: String, val onClick: (() -
 internal fun ListenButton(state: ListenState, readyLabel: String, passageNumber: Int?, onListen: () -> Unit, onPause: () -> Unit, onResume: () -> Unit, modifier: Modifier = Modifier) {
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
-    val face = when (state) {
-        ListenState.Ready -> Face(PlayRingState.Ready, readyLabel, onListen)
-        is ListenState.Starting -> Face(PlayRingState.Getting(null), state.retry ?: DuaWords.STARTING, null)
-        is ListenState.Playing -> Face(PlayRingState.Playing, DuaWords.PAUSE, onPause)
-        is ListenState.Paused -> Face(PlayRingState.Paused, DuaWords.GO_ON, onResume)
-        is ListenState.Failed -> Face(PlayRingState.Problem, DuaWords.TRY_AGAIN, onListen)
-        ListenState.Unavailable -> error("A passage the voice cannot start has no button to press: the page draws the sentence of CannotListen instead")
-    }
+    val face = faceOf(state, readyLabel, onListen, onPause, onResume)
     // The word says it all for a dua of one passage; with several the description names the passage.
     val description = passageNumber?.let { DuaWords.forPassage(face.word, it) }
     Row(
@@ -117,6 +122,17 @@ internal fun ListenButton(state: ListenState, readyLabel: String, passageNumber:
             else -> null
         }
         line?.let { DuaLine(it, typography.caption, Modifier.padding(start = Spacing.xs)) }
+    }
+}
+
+/** The Listen of the whole dua as the button of its stage, with the same states and words as the button of a passage. */
+@Composable
+internal fun ListenPill(state: ListenState, readyLabel: String, onListen: () -> Unit, onPause: () -> Unit, onResume: () -> Unit) {
+    val colors = QuranTheme.colors
+    val face = faceOf(state, readyLabel, onListen, onPause, onResume)
+    StagePill({ face.onClick?.invoke() }, filled = true, enabled = face.onClick != null) {
+        if (face.onClick != null) PlayPauseIcon(face.ring == PlayRingState.Playing, colors.heroDeep, size = IconSize.small)
+        Crossfade(face.word, animationSpec = motionSpec(Motion.QUICK_MILLIS), label = "listen word") { word -> QuranText(word, QuranTheme.typography.label, color = colors.heroDeep) }
     }
 }
 

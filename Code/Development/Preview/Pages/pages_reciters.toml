@@ -4,12 +4,12 @@ common = ["now: 2026-10-21T13:10:00Z"]
 
 [[page]]
 name = "list"
-height = 1500
+height = 915
 lines = ["route: reciters"]
 
 [[page]]
 name = "listdl"
-height = 1500
+height = 915
 lines = ["downloads: instant", "route: reciters"]
 
 [[page]]

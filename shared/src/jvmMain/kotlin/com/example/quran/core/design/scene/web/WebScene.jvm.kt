@@ -11,7 +11,7 @@ import com.example.quran.core.design.scene.web.LandscapeLight
 
 // No OpenGL scene here yet: the painting and the Compose studies of the website's light.
 @Composable
-internal actual fun WebScene(pack: String, image: ImageBitmap, moving: Boolean, flag: FlagLayout) {
+internal actual fun WebScene(pack: String, image: ImageBitmap, moving: Boolean, flag: FlagLayout, halfPace: Boolean) {
     Image(image, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
     LandscapeLight(pack, moving, flag)
 }

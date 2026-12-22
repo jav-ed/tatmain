@@ -72,6 +72,10 @@ class DuaFlowTest : FlowTest() {
     private fun importedArabic(surah: Int, ayah: Int): String =
         File(System.getProperty("quran.assets.dir"), "Text/Tanzil/quran-uthmani.txt").readLines(Charsets.UTF_8).first { it.startsWith("$surah|$ayah|") }.substringAfter("$surah|$ayah|")
 
+    // The foot ends the page under the stage and the passages, below the window of a test. The page may still be changing its dua, so the scroll is tried until the foot of the right dua is there.
+    private fun SkikoComposeUiTest.footSays(place: String) =
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runCatching { onNode(hasScrollAction()).performScrollToNode(hasText(place)) }.isSuccess }
+
     // The recitation that the reader was listening to before the dua was opened.
     private fun startRecitation() = recitation.playFrom(perAyahVoice, surah = 2, surahName = "Al-Baqara", ayah = 1, ayahCount = 286)
 
@@ -101,8 +105,8 @@ class DuaFlowTest : FlowTest() {
 
     // A short topic: the header says how many duas it holds and how much of the Quran they hold, each row says what its dua is, there is no search field, and a row opens its dua.
     @Test
-    fun aTopicShowsWhatItHoldsAndItsRowsAndOpensADua() = runDuas("duas:essentials", ready = "2 duas") {
-        assertShown("2 passages · 3 ayat")
+    fun aTopicShowsWhatItHoldsAndItsRowsAndOpensADua() = runDuas("duas:essentials", ready = "2 duas · 2 passages · 3 ayat") {
+        assertShown("2 duas · 2 passages · 3 ayat")
         assertShown("Al-Baqara · ayat 5 to 6")
         assertShown("Al-Baqara · ayah 8")
         assertNotDescribed("Search in Made up topic")
@@ -111,27 +115,27 @@ class DuaFlowTest : FlowTest() {
         assertShown("Open in the reader")
 
         onNodeWithContentDescription("Back").performClick()
-        assertShown("2 duas")
+        assertShown("2 duas · 2 passages · 3 ayat")
     }
 
     // A topic of more than eight duas has a field of its own: a word shows the duas whose names hold it and hides the header, a word nothing holds shows the empty state, and the cross brings the topic back.
     @Test
     fun aLongTopicHasASearchOfItsOwn() = runDuas("duas:essentials", ready = "Search in Made up topic", duas = nineDuas) {
-        assertShown("9 duas")
+        assertShown("9 duas", substring = true)
         assertShown("Made up 4")
 
         onNodeWithContentDescription("Search in Made up topic").performTextInput("up 7")
         assertShown("Made up 7")
         // The rows that do not hold the word fade away before they leave.
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Made up 4").isEmpty() }
-        assertMissing("9 duas")
+        assertMissing("9 duas", substring = true)
 
         onNodeWithContentDescription("Search in Made up topic").performTextClearance()
         onNodeWithContentDescription("Search in Made up topic").performTextInput("zzz")
         assertShown("No dua has that word in its name")
 
         onNodeWithContentDescription("Clear what you typed").performClick()
-        assertShown("9 duas")
+        assertShown("9 duas", substring = true)
         assertShown("Made up 4")
     }
 
@@ -151,9 +155,10 @@ class DuaFlowTest : FlowTest() {
     // before it presses: the card may stand below the edge of the window.
     @Test
     fun theFootMovesWithinTheTopicAndBackLeavesForTheList() = runDuas("duas:essentials:one", ready = "Made up one") {
+        footSays("1 of 2")
         onNodeWithText("Next dua").performScrollTo().performClick()
         // The foot of the first dua names the second, so its name alone proves nothing: the place "2 of 2" is the proof that the page changed its dua.
-        assertShown("2 of 2")
+        footSays("2 of 2")
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Made up one").isEmpty() }
 
         onNodeWithContentDescription("Back").performClick()
@@ -167,18 +172,18 @@ class DuaFlowTest : FlowTest() {
     // The first dua of a topic has no way to the one before; the last dua's card leads back to the topic, and does not pile the topic up twice: Back from the topic goes on to the first page.
     @Test
     fun theFootHasNoWayBeforeTheFirstDuaAndTheLastCardLeadsBackToTheTopic() = runDuas("duas:essentials:one", ready = "Made up one") {
-        assertShown("1 of 2")
+        footSays("1 of 2")
         assertMissing("Previous dua")
 
         onNodeWithText("Next dua").performScrollTo().performClick()
-        assertShown("2 of 2")
+        footSays("2 of 2")
         onNodeWithText("Previous dua").performScrollTo().performClick()
-        assertShown("1 of 2")
+        footSays("1 of 2")
 
         onNodeWithText("Next dua").performScrollTo().performClick()
-        assertShown("2 of 2")
+        footSays("2 of 2")
         onNodeWithText("Back to").performScrollTo().performClick()
-        assertShown("2 duas")
+        assertShown("2 duas · 2 passages · 3 ayat")
 
         onNodeWithContentDescription("Back").performClick()
         assertShown("Today's dua")

@@ -1,5 +1,14 @@
 package com.example.quran.feature.reciters.portraits
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.Alignment
+import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
+import com.example.quran.core.design.components.controls.buttons.TextButton
+import com.example.quran.core.design.components.text.QuranText
+import com.example.quran.core.design.theme.QuranTheme
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
@@ -9,11 +18,11 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import com.example.quran.core.design.components.downloads.NeedBanner
 import com.example.quran.core.design.components.downloads.pick.PickSheetLayer
 import com.example.quran.core.design.components.downloads.isOffline
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
+import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.download.countWords
 import com.example.quran.core.download.formatBytes
 import com.example.quran.core.download.install.DownloadCenter
@@ -25,13 +34,13 @@ import com.example.quran.core.download.policy.DownloadNetwork
 import com.example.quran.core.model.plural
 
 /**
- * What the reciters page notices about its faces: the photographs of reciters that are not on this phone yet and were not declined. The page asks once, in a card at its top, and the ask that
+ * What the reciters page notices about its faces: the photographs of reciters that are not on this phone yet and were not declined. The page asks once, in a line above the faces, and the ask that
  * follows names the size, the source and the terms (smart capture, Project_Manag/Docs/Design/Navigation/downloads_Center.md). Nothing here starts a download by itself.
  */
 internal class PhotographAsk(val need: ResourceNeed, val missing: List<DownloadPack>) {
     val photographs: Int get() = missing.sumOf { it.files.size }
     val detail: String
-        get() = "${missing.countWords()} of ${plural(missing.size, "reciter", "reciters")} ·\u00A0${formatBytes(missing.sumOf { it.bytes })}"
+        get() = "${plural(missing.size, "reciter", "reciters")} ·\u00A0${formatBytes(missing.sumOf { it.bytes })}"
     val actionWords: String get() = "Get them"
 }
 
@@ -53,13 +62,32 @@ internal fun rememberPhotographAsk(center: DownloadCenter?, memory: NeedMemory):
     return PhotographAsk(need, missing)
 }
 
+/** The ask as one quiet line between the search and the faces: the page is about the voices, and most of them have their photograph already. */
 internal fun LazyListScope.photographAskItem(ask: PhotographAsk, onAction: () -> Unit, onNotNow: () -> Unit) {
     item(key = "photograph-ask") {
-        NeedBanner(LucideIcons.Image, "Get the missing photographs?", ask.detail, ask.actionWords, onAction, onNotNow, Modifier.padding(bottom = Spacing.l))
+        val colors = QuranTheme.colors
+        val words: @Composable (Modifier) -> Unit = { modifier ->
+            Column(modifier) {
+                QuranText("Missing photographs", QuranTheme.typography.label)
+                QuranText(ask.detail, QuranTheme.typography.caption, color = colors.textSecondary)
+            }
+        }
+        if (isLargeText()) Column(Modifier.fillMaxWidth().padding(top = Spacing.s)) {
+            words(Modifier)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(ask.actionWords, onAction, atStart = true)
+                TextButton("Not now", onNotNow)
+            }
+        } else Row(Modifier.fillMaxWidth().padding(top = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
+            words(Modifier.weight(1f))
+            TextButton(ask.actionWords, onAction)
+            // The room around the cross goes into the margin, so the cross itself stands on it.
+            IconSymbolButton(LucideIcons.X, "Not now", onNotNow, Modifier.offset(x = Spacing.m), tint = colors.textSecondary)
+        }
     }
 }
 
-/** The ask that follows the card. It belongs to the page's own box, outside the list. Only after the reader says yes does [center] get the packs. */
+/** The ask that follows the line. It belongs to the page's own box, outside the list. Only after the reader says yes does [center] get the packs. */
 @Composable
 internal fun BoxScope.PhotographAskSheet(ask: PhotographAsk?, visible: Boolean, center: DownloadCenter?, onClose: () -> Unit) {
     PickSheetLayer(

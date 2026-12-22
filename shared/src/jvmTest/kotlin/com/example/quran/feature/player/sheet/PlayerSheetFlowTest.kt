@@ -3,6 +3,7 @@ package com.example.quran.feature.player.sheet
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -14,7 +15,9 @@ import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.settings.SettingsStore
 import com.example.quran.feature.player.sheet.face.CHANGE_RECITER
+import com.example.quran.feature.player.full.CLOSE_FULL_SCREEN
 import com.example.quran.feature.player.sheet.face.CLOSE_PLAYER
+import com.example.quran.feature.player.sheet.face.FULL_SCREEN
 import com.example.quran.feature.player.sheet.pages.BACK_TO_PLAYER
 import com.example.quran.feature.surahlist.SURAH_SEARCH_HINT
 import com.example.quran.navigation.parseStartRoute
@@ -42,11 +45,10 @@ class PlayerSheetFlowTest : FlowTest() {
     // The sheet is one face with two doors: "Go to" holds the ways out and the skips by five and ten, "Options" holds the reciter, the choices and stopping. A door opens a page with the way back in its corner.
     private fun SkikoComposeUiTest.openPage(door: String) = onNodeWithText(door).performClick()
 
-    // The voices are on the page of the reciters: the reciter's face and name on the face of the sheet open it (one tap), a voice has a page of its own, and the choice is made there. The reciter is the first row of the page, in view as it opens.
+    // The voices are on the page of the reciters: the reciter's face and name on the face of the sheet open it (one tap), and a tap on a face takes the voice.
     private fun SkikoComposeUiTest.chooseHusaryFromThePlayer() {
         onNodeWithContentDescription(CHANGE_RECITER).performClick()
         onNodeWithText("Mahmoud Khalil Al-Husary").performClick()
-        onNodeWithText("Use this reciter").performClick()
     }
 
     @Test
@@ -86,6 +88,22 @@ class PlayerSheetFlowTest : FlowTest() {
 
         waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription(CLOSE_PLAYER).isEmpty() }
         // The recitation goes on in the bar.
+        assertEquals(false, engine.stopped)
+    }
+
+    // The door in the head opens one ayah alone over the whole window; it goes on with the recitation, and Back leaves it for the page under it while the recitation goes on.
+    @Test
+    fun theFullViewShowsTheRecitedAyahAloneAndBackLeavesIt() = runReader {
+        openThePlayer()
+        onNodeWithContentDescription(FULL_SCREEN).performClick()
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodes(hasTestTag("full-ayah-2:34")).fetchSemanticsNodes().isNotEmpty() }
+        onNodeWithContentDescription("Next ayah").performClick()
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodes(hasTestTag("full-ayah-2:35")).fetchSemanticsNodes().isNotEmpty() }
+
+        systemBack()
+
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription(CLOSE_FULL_SCREEN).isEmpty() }
+        assertShown("Ayah 35 of 286 · ", substring = true)
         assertEquals(false, engine.stopped)
     }
 

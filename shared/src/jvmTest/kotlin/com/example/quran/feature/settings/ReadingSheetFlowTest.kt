@@ -62,11 +62,11 @@ class ReadingSheetFlowTest : FlowTest() {
         runAppearance(store) {
             onNodeWithText("Theme").performClick()
 
-            assertShown("Always light")
-            assertShown("Follow the phone")
+            assertShown("Light papers")
+            assertShown("Change with the phone")
             assertShown("Background")
             assertMissing("Arabic size")
-            onNodeWithText("Night").performScrollTo().performClick()
+            onNodeWithContentDescription("Night").performScrollTo().performClick()
             // The app follows the phone from the start, so a palette for a dark phone is its dark face, and the light face stays one of the same look.
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.darkTheme == AppTheme.Night }
             assertEquals(AppTheme.Light, runBlocking { store.load() }.settings.lightTheme)

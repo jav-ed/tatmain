@@ -52,6 +52,6 @@ class DuasSlideFlowTest : FlowTest() {
         onNodeWithText("Another topic").performClick()
 
         // The list of the topic says how many duas it holds; the slide's own head says two.
-        assertShown("1 dua")
+        assertShown("1 dua · ", substring = true)
     }
 }

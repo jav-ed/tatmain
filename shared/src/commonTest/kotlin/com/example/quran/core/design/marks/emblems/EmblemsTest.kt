@@ -3,9 +3,9 @@ package com.example.quran.core.design.marks.emblems
 import androidx.compose.ui.geometry.Offset
 import com.example.quran.core.design.marks.MARK_FRAME
 import com.example.quran.core.design.marks.MarkTone
-import com.example.quran.core.design.marks.arc
-import com.example.quran.core.design.marks.ellipse
-import com.example.quran.core.design.marks.line
+import com.example.quran.core.design.marks.drawings.arc
+import com.example.quran.core.design.marks.drawings.ellipse
+import com.example.quran.core.design.marks.drawings.line
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -15,7 +15,7 @@ class EmblemsTest {
     @Test
     fun theNineEmblemsAreTheOnesOfTheDuasInTheOrderOfTheirPage() {
         assertEquals(
-            listOf("OpenHands", "OliveBranch", "Moon", "Honeycomb", "Rain", "Lantern", "DatePalm", "Sprout", "Horizon"),
+            listOf("OpenHands", "OliveBranch", "Moon", "Honeycomb", "Rain", "Lantern", "DatePalm", "EarOfGrain", "Horizon"),
             EmblemKind.entries.map { it.name },
         )
     }

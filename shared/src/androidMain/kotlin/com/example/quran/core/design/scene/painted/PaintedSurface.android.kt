@@ -24,7 +24,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import com.example.quran.core.design.gl.FULL_PACE
 import com.example.quran.core.design.gl.GlThread
+import com.example.quran.core.design.gl.HALF_PACE
 import com.example.quran.core.design.scene.LocalAtmosphere
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.scene.painted.PaintedImages
@@ -37,7 +39,7 @@ import kotlin.math.roundToInt
  * core/design/gl). The painting shows as a plain Image until the shader's first frame is on screen, so opening never flashes empty.
  */
 @Composable
-internal actual fun PaintedSurface(landscape: PaintedLandscape, images: PaintedImages, light: PaintedLight, moving: Boolean) {
+internal actual fun PaintedSurface(landscape: PaintedLandscape, images: PaintedImages, light: PaintedLight, moving: Boolean, halfPace: Boolean) {
     val shaders = rememberShaders(landscape)
     var drawn by remember(landscape, images) { mutableStateOf(false) }
     if (!drawn) images.painting?.let { Image(it, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
@@ -53,7 +55,7 @@ internal actual fun PaintedSurface(landscape: PaintedLandscape, images: PaintedI
         AndroidEmbeddedExternalSurface(Modifier.fillMaxSize(), isOpaque = true) {
             onSurface { surface, width, height ->
                 val main = Handler(Looper.getMainLooper())
-                val thread = GlThread("Home landscape ${landscape.id}", surface, onFirstFrame = { main.post { drawn = true } }) {
+                val thread = GlThread("Home landscape ${landscape.id}", surface, if (halfPace) HALF_PACE else FULL_PACE, onFirstFrame = { main.post { drawn = true } }) {
                     PaintedRenderer(landscape, vertex, fragment, painting, guide)
                 }
                 thread.resize(width, height)

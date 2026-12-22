@@ -84,11 +84,12 @@ Use [StepperRow](../../../shared/src/commonMain/kotlin/com/example/quran/core/de
 
 ## Backgrounds (R16, R17)
 
-`core/design/backdrop/`. The reader chooses what lies behind the text: `ReaderBackground` has Plain, Pattern and OliveGrove, saved with the other settings (a file saved before backgrounds existed gets Plain, the one migration the store allows, see `SettingsStore`). A screen that supports backgrounds draws `Backdrop(kind, animate)` behind its content and lays the theme's `veil` (the paper color at partial opacity, one step of the theme) over it, so text is always read on a calm surface and no row paints an opaque page color of its own. Today only the reader does.
+`core/design/backdrop/`. The reader chooses what lies behind the text (`ReaderBackground`), saved with the other settings. A screen that supports backgrounds draws `Backdrop(kind, animate)` behind its content and lays the `veil` (the paper color at partial opacity) over it, so text is always read on a calm surface and no row paints an opaque page color of its own. Which motif is a shader and which an animation, and why: [Backgrounds](../Design/Home/background_Upgrades.md).
 
-- **Pattern:** a lattice of the same eight-pointed star as the ayah markers, in the ornament color, faint.
-- **Olive grove:** `OliveBranch.kt` holds eight branches placed by hand (so the picture is designed, not random) coming in from all four sides, each with its anchor, direction, curve, size and its own sway. The motion is pure math (`windAt`, `breezeStrengthAt`, `swayAt`, `flutterAt`), one slow breeze that every branch leans with, plus a sway of its own and a small flutter of each leaf, so it is tested without drawing (`OliveGroveTest`). `OliveGroveBackdrop.kt` draws it with the Compose canvas in the theme's colors (accent leaves, a few gold, ink stems), nothing is an image, so no license to clear.
-- **Motion budget (Q13):** `SceneClock.kt` gives drawing code the time. It changes about 30 times a second at most, reads only in drawing code (a new time redraws the scene and recomposes nothing), does not run when the reader chose Still, and stops by itself when the app is not visible, because it is driven by the frame clock.
+- **Pattern:** a lattice of the same eight-pointed star as the ayah markers, in the ornament color, faint and still.
+- **Olive grove** (`backdrop/grove/`): `OliveBranch.kt` holds seven branches placed by hand, so the picture is designed and not random. `GroveWind.kt` is the one wind, pure math and tested without drawing (`GroveWindTest`). `LeafSprites.kt` draws each kind of leaf once, `OliveGroveBackdrop.kt` walks along the branches, bends them and places the leaves, in colors made from the theme (`GroveColors.kt`). No image file, so no license to clear.
+- **Home scene and Stillwater** (`backdrop/scene/`): a scene of the Home's kind behind the page. An entry that shows a reading background is wrapped in `WithPageScene`, which provides both scenes, and in `OnBackground`, which gives the page the lightest veil its words allow (`SceneVeil.kt`).
+- **Motion budget (Q13):** what moves is alive only while a surah plays, because every picture of it draws the page of words again. Drawing code reads the time from `rememberFrameSeconds` (about 30 times a second at most, recomposes nothing), a scene runs at 15 (`GlThread`). Nothing moves when the reader chose Still, when the phone asks for less motion, or while the app is not visible.
 - **Looking at motion:** `offscreen.py` with `background: OliveGrove` and `animate: on` drives the app clock by hand, so `wait: 4000` then `shot:` shows the scene exactly four seconds in, repeatable to the pixel. `clock: hand` does the same for any run, and `filmstrip.py` joins moments of an animation into one contact sheet ([desktop setup](../Setup/desktop_Setup.md)).
 
 ## The scenes (2026-10-21, shared since 2026-12-04)
@@ -105,12 +106,14 @@ The shapes that stand for something live in `core/design/marks` and are plain pa
 | --- | --- |
 | `QuranOnItsStand` | The Quran open on its rehal, the crossed boards, with lines of text on the pages |
 | `Kaaba` | The cube seen from a corner in three tones, the belt of the kiswa across it and the door |
-| `Moon` | A crescent in the full colour inside the faint circle of the whole moon |
-| `Rosette` | The six-petal rosette Islamic geometry grows from: seven circles of one size inside a ring |
-| `Honeycomb` | Seven hexagons, the middle one in the full colour |
-| `OliveBranch` | A curved stem with leaves in pairs and two olives |
-| `DatePalm` | A trunk, a crown of six fronds and a bunch of dates |
-| `Sprout` | A young plant on a little ground |
+| `Moon` | A crescent with a ridge from horn to horn, one edge lit and one in shade |
+| `Rosette` | The six-petal rosette Islamic geometry grows from, its petals cut along the middle, inside a ring |
+| `Honeycomb` | Seven cells cut like stones, the middle one the brightest |
+| `OliveBranch` | A curved stem with leaves to both sides and two olives that hang free |
+| `DatePalm` | A trunk of rings and a crown of nine fronds |
+| `EarOfGrain` | An ear of grain with its awns and two long leaves |
+
+They are drawn as cut gold, every form with a lit and a shaded side, in one hand with the emblems of the duas ([the reasons and the drawings](../Dua/Redesign/emblems_And_Motion.md#cut-gold-the-hand-they-are-drawn-in)).
 
 - **Which reciter gets which:** the place in `Reciters.all` decides (`markKindOf`), so neighbours in a list never share a mark until the eight run out and begin again. A reciter added at the end of the list changes none of the others, and one added in the middle would, so voices go at the end. A reciter that is not in the list stops with an error.
 - **Drawing:** `ReciterPortrait` scales the frame to the square it is given and draws every part in an opaque colour, the ornament mixed into the page by the share of its tone (`MarkTone`). Parts overlap, so they never use transparency (a transparent overlap would show as a seam). Marks are built fresh at every draw, because scaling changes a path in place.

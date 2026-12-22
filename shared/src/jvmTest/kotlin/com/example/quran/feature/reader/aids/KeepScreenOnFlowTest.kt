@@ -42,7 +42,8 @@ class KeepScreenOnFlowTest : FlowTest() {
     fun theChoiceIsMadeInTheReadingAidsPageOfTheSettingsAndSaved() {
         val store = newStore()
         runApp(store, startRoutes = parseStartRoute("settings:topics")) {
-            assertShown("None set")
+            // The focus mode is on from the start, the screen is not kept on.
+            assertShown("Focus mode")
             onNodeWithText("Reading aids").performScrollTo().performClick()
             // A switch row for keeping the screen on, one for the focus mode.
             onNodeWithText("Keep the screen on while reading").performClick()

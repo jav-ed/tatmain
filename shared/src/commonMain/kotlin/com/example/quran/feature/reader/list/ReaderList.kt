@@ -1,8 +1,15 @@
 package com.example.quran.feature.reader.list
 
+import com.example.quran.core.design.layout.SCROLL_FADE_LENGTH
+import com.example.quran.core.design.layout.footFade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.onConsumedWindowInsetsChanged
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -19,12 +26,14 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.example.quran.core.app.AppState
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.audio.LitWord
 import com.example.quran.core.model.AyahRef
 import com.example.quran.feature.reader.ayah.WordLight
-import com.example.quran.feature.reader.ayah.wordRanges
+import com.example.quran.feature.reader.ayah.bismillahWords
+import com.example.quran.feature.reader.ayah.mayCarryBismillah
 import com.example.quran.core.model.Quran
 import com.example.quran.core.model.Sajdah
 import com.example.quran.core.settings.ReaderLayout
@@ -91,6 +100,8 @@ internal fun ReaderList(
     marked: ListMarks,
     touches: ListTouches,
     modifier: Modifier = Modifier,
+    /** Whether a picture goes on under the foot of the list (the floating player bar): its last line then fades instead of being cut. */
+    endsInTheOpen: Boolean = false,
 ) {
     val sections = window.sections
     val marks = state.settings.marks
@@ -106,7 +117,7 @@ internal fun ReaderList(
     val type = preview?.let { typography.resized(it.arabic, it.translation, translationFace(settings.translationId, settings.translationFont), settings.lineSpacing) } ?: typography
     // The Madani text carries the Bismillah in the first ayah of a surah; the word times count it apart, so its words are left out there.
     val script = settings.arabicFont.script
-    val bismillahWords = remember(quran, script) { if (script.bismillahInFirstAyah) wordRanges(quran.arabicIn(script).ayah(AyahRef(1, 1))).size else 0 }
+    val bismillahWords = remember(quran, script) { bismillahWords(quran, script) }
     val translations = shownTranslations(state, preview)
     val choices = translations.sizeChoices
     val gestures = modifier.widthIn(max = columnWidth).fillMaxSize().background(QuranTheme.colors.veil)
@@ -122,10 +133,16 @@ internal fun ReaderList(
             val sizes = preview ?: ReadingSizes(settings.arabicSize, settings.translationSize, choices?.state?.value ?: AdditionalTranslationSizes())
             preview = sizes.zoomed(settings.extraTranslationIds, factor)
         }
+    // With no player bar the list reaches the foot of the screen, and the words fade out behind the buttons of the phone. A bar that stands below the screen has taken that room already.
+    var taken by remember { mutableStateOf(WindowInsets(0, 0, 0, 0)) }
+    val buttons = WindowInsets.navigationBars.exclude(taken).asPaddingValues().calculateBottomPadding()
+    // The words are gone where the marks of the buttons begin, a quarter into their bar.
+    val clear = if (endsInTheOpen) 0.dp else buttons * 0.75f
+    val fade = if (endsInTheOpen) SCROLL_FADE_LENGTH else if (buttons > 0.dp) clear + SCROLL_FADE_LENGTH else 0.dp
     // Keep the touch surface outside the changing type preview so both fingers stay tracked across reflow.
-    Box(gestures) {
+    Box(gestures.onConsumedWindowInsetsChanged { taken = it }) {
         TypographyPreview(type) {
-            LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+            LazyColumn(state = listState, modifier = if (fade > 0.dp) Modifier.fillMaxSize().footFade(listState, fade, clear) else Modifier.fillMaxSize()) {
                 for (surah in sections.firstSurah..sections.lastSurah) {
                     val info = quran.metadata.surah(surah)
                     val arabicAyahs = quran.arabicIn(settings.arabicFont.script).surah(surah)
@@ -147,7 +164,7 @@ internal fun ReaderList(
                             highlighted = if (marked.selection != null) ref in marked.selection else if (marked.current != null) marked.current == ref else marked.startRange?.contains(ref) == true,
                             playing = marked.current == ref,
                             following = marked.current != null,
-                            light = if (marked.current == ref) WordLight(if (ayah == 1 && surah != 1 && surah != 9) bismillahWords else 0) { marked.word()?.takeIf { it.ayah == ref } } else null,
+                            light = if (marked.current == ref) WordLight(if (ref.mayCarryBismillah) bismillahWords else 0) { marked.word()?.takeIf { it.ayah == ref } } else null,
                             saved = ref in marked.savedAyahs,
                             mark = marked.highlights[ref],
                             notes = marked.notes[ref] ?: emptyList(),

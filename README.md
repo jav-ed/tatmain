@@ -70,14 +70,34 @@ Read with the translation below the Arabic or alongside it. [Choose a reciter](h
 
 **Find your place.** Go straight to a surah, page or juz. Add a private note to an ayah or save it to a collection.
 
+### One ayah at a time
+
+Open the player and let the ayah that is being recited have the whole screen, with its translation under it. When word timings are available, each word lights up as you hear it. The controls fade away after a few seconds, and a touch brings them back.
+
+<p align="center">
+  <a href="https://assets.tatmain.javedab.com/readme/full-view-9fcf365e55dc.webp"><img width="372" src="https://assets.tatmain.javedab.com/readme/full-view-9fcf365e55dc.webp" alt="An ayah of Ash-Sharh with its translation over a lit garden and pool at night, the recited word in gold"></a>
+</p>
+
+<details>
+<summary>See the backgrounds behind the ayat</summary>
+<br>
+
+<p align="center">
+  <a href="https://assets.tatmain.javedab.com/readme/ayah-backgrounds-f99947c70edf.webp"><img width="100%" src="https://assets.tatmain.javedab.com/readme/ayah-backgrounds-f99947c70edf.webp" alt="The reader over Stillwater, the Olive grove and the Home scene"></a>
+</p>
+
+A mountain lake, an olive grove, a quiet pattern or the picture of your Home. They move gently while a surah plays and rest while you read. Plain paper is always there too.
+
+</details>
+
 [Explore all features](https://tatmain.javedab.com/en/features/)
 
 ## On your Android home screen
 
-Have a few minutes to read? Tap **Continue reading** to return to the ayah where you stopped. You can keep the next prayer and the Hijri date beside it, or add a player to listen to the recitation.
+Have a few minutes to read? Tap **Continue reading** to return to the ayah where you stopped. Inside Tatmain, a double tap on Home does the same. You can keep the next prayer and the Hijri date beside it, or add a player to listen to the recitation.
 
 <p align="center">
-  <a href="https://assets.tatmain.javedab.com/readme/widgets-1d3189eee7c0.webp"><img width="420" src="https://assets.tatmain.javedab.com/readme/widgets-1d3189eee7c0.webp" alt="Prayer times over Al-Aqsa at dawn, the Hijri and Gregorian dates, Continue reading and a recitation player with Ahmad Al Nufais"></a><br>
+  <a href="https://assets.tatmain.javedab.com/readme/widgets-912965ef47cb.webp"><img width="420" src="https://assets.tatmain.javedab.com/readme/widgets-912965ef47cb.webp" alt="Prayer times over Al-Aqsa at dawn, the Hijri and Gregorian dates, Continue reading and a recitation player with Ahmad Al Nufais"></a><br>
   <sub>Example prayer times for Dresden</sub>
 </p>
 
@@ -86,10 +106,10 @@ Have a few minutes to read? Tap **Continue reading** to return to the ayah where
 <br>
 
 <p align="center">
-  <a href="https://assets.tatmain.javedab.com/readme/widget-comparison-b79a3dfb730c.webp">
+  <a href="https://assets.tatmain.javedab.com/readme/widget-comparison-2c23befde770.webp">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/widget-comparison-b79a3dfb730c.webp">
-      <img width="420" src="https://assets.tatmain.javedab.com/readme/widget-designs-85669f491688.webp" alt="Three home screen layouts with the Al-Aqsa, Olive and Meridian prayer timetables, each paired with a date, reading and player widget">
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://assets.tatmain.javedab.com/readme/widget-comparison-2c23befde770.webp">
+      <img width="420" src="https://assets.tatmain.javedab.com/readme/widget-designs-9ed590c15543.webp" alt="Three home screen layouts with the Al-Aqsa, Olive and Meridian prayer timetables, each paired with a date, reading and player widget">
     </picture><br>
     Compare all three side by side
   </a>
@@ -264,7 +284,7 @@ Building from source requires the separate `Quran_Resources` files and catalogue
 
 ## Licence
 
-The code is available under the [Islamic Software License, Copyleft (ISL-C), version 1.2](LICENSE). It is source-available and does not meet the OSI definition of open source. See [NOTICE](NOTICE) for third-party acknowledgements and terms.
+Tatmain is open source under the [Islamic Software License, Copyleft (ISL-C), version 1.2](LICENSE). You may use, change and share it, and changed versions stay open too. The licence does not allow harmful uses, so it is not on the list of the Open Source Initiative (OSI). See [NOTICE](NOTICE) for third-party acknowledgements and terms.
 
 <p align="center"><img width="260" src="https://assets.tatmain.javedab.com/readme/divider-44f248a7a144.svg" alt=""></p>
 

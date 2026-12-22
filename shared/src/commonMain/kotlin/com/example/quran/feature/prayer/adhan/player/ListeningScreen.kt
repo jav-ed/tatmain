@@ -41,7 +41,7 @@ import com.example.quran.core.prayer.model.Prayer
 import com.example.quran.feature.prayer.adhan.player.controls.ListeningControls
 import com.example.quran.feature.prayer.adhan.player.controls.ListeningTrack
 import com.example.quran.feature.prayer.adhan.player.controls.PlayerOptions
-import com.example.quran.feature.prayer.adhan.player.controls.rememberPlayerVisibility
+import com.example.quran.core.design.motion.rememberPlayerVisibility
 import com.example.quran.core.design.scene.web.flag.FlagLayout
 import com.example.quran.feature.prayer.call.CallControl
 import com.example.quran.feature.prayer.call.voices.fitWords

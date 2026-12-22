@@ -36,6 +36,9 @@ import com.example.quran.navigation.NavigationRequests
 internal class PlayerSheetState(val requests: NavigationRequests) {
     var open by mutableStateOf(false)
 
+    /** Whether the full view for listening stands over everything ([AppFullPlayer]). */
+    var fullScreen by mutableStateOf(false)
+
     // The player's "Go to a surah" changes the sheet over to the one for moving between surahs; every opening of the sheet starts at the player again.
     var choosingSurah by mutableStateOf(false)
 
@@ -44,8 +47,14 @@ internal class PlayerSheetState(val requests: NavigationRequests) {
         open = true
     }
 
+    fun openFullScreen() {
+        open = false
+        fullScreen = true
+    }
+
     fun ask(request: NavigationRequest) {
         open = false
+        fullScreen = false
         requests.ask(request)
     }
 
@@ -96,6 +105,7 @@ internal fun BoxScope.AppPlayerSheet(sheet: PlayerSheetState, playerState: Playe
                 onGoToASurah = { sheet.choosingSurah = true },
                 onOpenReciters = { sheet.ask(NavigationRequest.Reciters) },
                 onClose = { sheet.open = false },
+                onFullScreen = sheet::openFullScreen,
                 homeScene = homeScene,
             )
         }

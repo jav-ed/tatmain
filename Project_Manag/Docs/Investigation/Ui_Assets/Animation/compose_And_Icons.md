@@ -37,7 +37,7 @@ The [animated Lucide project](https://github.com/pqoqubbw/icons) uses React and 
 
 | Component | How to use it |
 |---|---|
-| `rememberCanvasSeconds` | Read `floatValue` during drawing. A paused scene retains its phase. The reduced motion setting stops the ambient clock. The previous [background clock](../../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/backdrop/SceneClock.kt) shares the timing loop while retaining its restart behavior. |
+| `rememberCanvasSeconds` | Read `floatValue` during drawing. A paused scene retains its phase. The reduced motion setting stops the ambient clock. |
 | `Atmosphere` | Keep one field per seed and particle count. Draw a star field or a shower with rain rings. The caller supplies colors and the height of the sky or water. |
 | `WaterRipples` and `drawRipple` | Record touches in fractions of the water area and use the same scene time for drawing. The field keeps the last eight by default. Keep reader gestures and content clearance in the host. |
 | [RipplePlayback](../../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/motion/canvas/RipplePlayback.kt) | Use for taps on a surface with no continuous clock. It advances overlapping rings only until the last finishes, preserves a paused ripple and provides a stationary response for reduced motion. |

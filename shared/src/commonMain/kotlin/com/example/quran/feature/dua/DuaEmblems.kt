@@ -23,7 +23,7 @@ internal fun emblemOfTopic(topicId: String): EmblemKind = when (topicId) {
     "forgiveness-mercy" -> EmblemKind.Rain
     "guidance-knowledge" -> EmblemKind.Lantern
     "protection-hardship" -> EmblemKind.DatePalm
-    "provision-gratitude" -> EmblemKind.Sprout
+    "provision-gratitude" -> EmblemKind.EarOfGrain
     "hereafter-duas" -> EmblemKind.Horizon
     else -> error("The duas topic '$topicId' has no emblem. Draw one and add it to emblemOfTopic in DuaEmblems.kt (Project_Manag/Docs/Dua/Redesign/emblems_And_Motion.md)")
 }

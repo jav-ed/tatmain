@@ -75,7 +75,7 @@ def main():
 
     start(args.device, f"reciter:{args.recitation}")
     # The catalogue takes about 20 s to prepare on a software-rendered emulator.
-    if wait_for(args.device, ["Use this reciter", "Your reciter"], 240) == "Use this reciter":
+    if wait_for(args.device, ["Use this reciter", "This is your reciter"], 240) == "Use this reciter":
         device(args.device, "tap", "Use this reciter")
         time.sleep(2)
     start(args.device, f"reader:{args.surah}:1")

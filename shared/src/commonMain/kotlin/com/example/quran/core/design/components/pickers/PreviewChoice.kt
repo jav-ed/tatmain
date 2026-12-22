@@ -51,17 +51,24 @@ fun PreviewChoice(label: String, selected: Boolean, onClick: () -> Unit, height:
 @Composable
 fun PreviewFrame(label: String, selected: Boolean, onClick: () -> Unit, height: Dp, background: Color, edge: Color, modifier: Modifier = Modifier, page: @Composable BoxScope.() -> Unit) {
     val colors = QuranTheme.colors
-    val ring by animateColorAsState(if (selected) colors.accent else colors.accent.copy(alpha = 0f), motionSpec(Motion.QUICK_MILLIS))
-    val shape = RoundedCornerShape(PAGE_RADIUS)
     Column(
         modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        Box(Modifier.fillMaxWidth().border(RING_WIDTH, ring, RoundedCornerShape(PAGE_RADIUS + RING_GAP)).padding(RING_GAP)) {
-            Box(Modifier.fillMaxWidth().height(height).clip(shape).background(background).border(HAIRLINE, edge, shape), content = page)
-        }
+        RingedPage(selected, height, background, edge, content = page)
         QuranText(label, QuranTheme.typography.label.copy(fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal), color = if (selected) colors.accent else colors.text, textAlign = TextAlign.Center)
+    }
+}
+
+/** The page of a [PreviewFrame] with the ring of the chosen one round it, for a row of pages too small to carry their names. The caller makes it a choice and gives it its name. */
+@Composable
+fun RingedPage(selected: Boolean, height: Dp, background: Color, edge: Color, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+    val accent = QuranTheme.colors.accent
+    val ring by animateColorAsState(if (selected) accent else accent.copy(alpha = 0f), motionSpec(Motion.QUICK_MILLIS))
+    val shape = RoundedCornerShape(PAGE_RADIUS)
+    Box(modifier.fillMaxWidth().border(RING_WIDTH, ring, RoundedCornerShape(PAGE_RADIUS + RING_GAP)).padding(RING_GAP)) {
+        Box(Modifier.fillMaxWidth().height(height).clip(shape).background(background).border(HAIRLINE, edge, shape), content = content)
     }
 }
 

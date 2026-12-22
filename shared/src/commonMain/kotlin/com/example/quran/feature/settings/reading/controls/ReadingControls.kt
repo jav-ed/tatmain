@@ -14,10 +14,12 @@ import com.example.quran.core.design.components.pickers.ReciterPicker
 import com.example.quran.core.design.components.pickers.TranslationPicker
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.ReaderLayout
+import com.example.quran.core.design.backdrop.ReaderBackground
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.settings.SettingsTopic
 import com.example.quran.feature.settings.reading.MoreTranslations
 import com.example.quran.feature.settings.reading.TextSample
+import com.example.quran.feature.settings.reading.controls.theme.ThemeControls
 import com.example.quran.feature.settings.reading.controls.typography.FontControls
 import com.example.quran.feature.settings.reading.controls.typography.LineSpacingPicker
 import com.example.quran.feature.settings.reading.controls.typography.TextSizeControls
@@ -111,6 +113,9 @@ private fun BackgroundControls(settings: ReadingSettings, onChange: ((ReadingSet
                 QuranText("Your phone asks for less motion, so the background stays still for now.", typography.caption, color = QuranTheme.colors.textSecondary)
             }
             TabsSection("Movement", listOf("Moving", "Still"), if (settings.animateBackground) 0 else 1, onSelect = { index -> onChange { it.copy(animateBackground = index == 0) } })
+            if (settings.background.moves && settings.animateBackground) {
+                QuranText("The background moves while a surah plays. While you read, it rests and saves your battery.", typography.caption, color = QuranTheme.colors.textSecondary)
+            }
         }
     }
 }

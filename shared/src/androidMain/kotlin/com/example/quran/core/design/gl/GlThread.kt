@@ -25,16 +25,17 @@ internal interface GlDrawing {
 
 /**
  * One OpenGL ES 3 context on its own thread, drawing one [GlDrawing] into one Surface (the adhan player's website scenes and the painted Home
- * landscapes). Frames follow the display's vsync (Choreographer of this thread) at 30 a second: a frame once at least the interval less a
+ * landscapes). Frames follow the display's vsync (Choreographer of this thread) at [framesPerSecond]: a frame once at least the interval less a
  * millisecond has passed. The clock advances by the real time between drawn frames, at most 140 ms, only while [moving]; a still scene draws once
  * after every change. Every call returns at once.
  */
 internal class GlThread<D : GlDrawing>(
-    name: String, surface: Surface,
+    name: String, surface: Surface, framesPerSecond: Int,
     /** Called once on this thread after the first frame reached the surface. */
     private val onFirstFrame: () -> Unit,
     make: () -> D,
 ) {
+    private val interval = 1000L / framesPerSecond
     private val thread = HandlerThread(name).apply { start() }
     private val handler = Handler(thread.looper)
     private lateinit var egl: Egl
@@ -98,7 +99,7 @@ internal class GlThread<D : GlDrawing>(
         scheduled = false
         if (stopped) return@FrameCallback
         val now = nanos / 1_000_000
-        val due = last == 0L || now - last >= INTERVAL_MILLIS - 1
+        val due = last == 0L || now - last >= interval - 1
         if (!due) return@FrameCallback schedule()
         val frame = weather
         val delta = if (moving && last != 0L) min(now - last, 140L) * .001f else 0f
@@ -135,7 +136,11 @@ internal class GlThread<D : GlDrawing>(
     }
 }
 
-private const val INTERVAL_MILLIS = 1000L / 30
+/** The pace of a scene that is looked at. */
+internal const val FULL_PACE = 30
+
+/** The pace behind a page of words: each frame draws the whole page again, and under a veil slow water loses nothing. On the S24+ it is the difference in battery (2026-12-22). */
+internal const val HALF_PACE = 15
 
 /**
  * An EGL display, an OpenGL ES 3 context and a window surface, as GLSurfaceView would make them; with no [surface], a 1×1 pbuffer for drawing

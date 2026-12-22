@@ -73,19 +73,17 @@ class MenuAndScrollFlowTest : FlowTest() {
         }
 
     @Test
-    fun theReciterRowOpensThePageOfTheRecitersWhereAVoiceIsChosenOnItsOwnPage() {
+    fun theReciterRowOpensThePageOfTheRecitersWhereOneTapTakesAVoice() {
         val store = newStore()
         runApp(store) {
             openSettingsFromAllSurahs()
             onNodeWithText("Reciter").performScrollTo().performClick()
 
-            // The page of the reciters shows every voice, a tap on one opens its page and the choice is made there.
+            // The page of the reciters shows every voice, and a tap on a face takes it.
             onNodeWithText("Mahmoud Khalil Al-Husary").performClick()
-            onNodeWithText("Use this reciter").performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.reciterId == Reciters.Husary.id }
-            // The settings page shows the new choice when the reader comes back to it, one page back for the reciter and one more for the reciters.
-            onNodeWithContentDescription("Back").performClick()
+            // The settings page shows the new choice when the reader comes back to it.
             onNodeWithContentDescription("Back").performClick()
             assertShown("Mahmoud Khalil Al-Husary")
         }
@@ -98,7 +96,7 @@ class MenuAndScrollFlowTest : FlowTest() {
             openSettingsFromAllSurahs()
             onNodeWithText("Theme").performScrollTo().performClick()
 
-            onNodeWithText("Night").performScrollTo().performClick()
+            onNodeWithContentDescription("Night").performScrollTo().performClick()
 
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.darkTheme == AppTheme.Night }
         }

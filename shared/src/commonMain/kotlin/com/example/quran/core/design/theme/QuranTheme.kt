@@ -31,6 +31,12 @@ internal fun TypographyPreview(typography: QuranTypography, content: @Composable
     CompositionLocalProvider(LocalTypography provides typography, content = content)
 }
 
+/** The [colors] of one page, where its ground asks for another veil than the theme's. */
+@Composable
+internal fun PageColors(colors: QuranColors, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalColors provides colors, content = content)
+}
+
 /** Provides the colors of [theme], the type styles, the drawn parts of its look and the way a tappable thing answers a touch to everything inside it. */
 @Composable
 fun QuranTheme(theme: AppTheme, typography: QuranTypography, content: @Composable () -> Unit) {

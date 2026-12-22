@@ -3,8 +3,8 @@ package com.example.quran.core.settings
 import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.design.theme.themes.Look
 
-/** The switch beside the looks: which face is drawn. The words are the reader's; they differ from the names of the palettes on the same page. */
-enum class ThemeMode(val label: String) { Light("Always light"), Dark("Always dark"), Follow("Follow the phone") }
+/** Which face is drawn: a light one, a dark one, or the one the phone asks for. The reader never sees these as modes: a chosen paper is light or dark, and one switch lets the phone decide. */
+enum class ThemeMode { Light, Dark, Follow }
 
 val ReadingSettings.themeMode: ThemeMode
     get() = when {

@@ -17,7 +17,7 @@ import com.example.quran.core.scene.ScenePicture
  * The choices of the home (the starting picture and its light, what each slide brings, the line and the arrows, the hint seen) in the same small file as the other choices, under keys
  * of their own. Nothing saved is the first launch and gives the defaults of [HomeSettings]. Once anything is saved the whole first block is there: a part of it, a name that no longer
  * exists or two slides that bring the same overview is broken data and stops the load, like the other settings. Two things are allowed, both named here and nowhere else (the upgrades
- * of a store that has no version): the choices that came after the first block ([LIGHT], [MOVEMENT], [MOVING], [ARROWS_ALWAYS]) may be missing from a block saved before them and then keep their defaults, and a
+ * of a store that has no version): the choices that came after the first block ([LIGHT], [MOVEMENT], [MOVING], [ARROWS_ALWAYS], [DOUBLE_TAP]) may be missing from a block saved before them and then keep their defaults, and a
  * picture, light or movement that was taken out of the app is replaced by the one named in [ScenePicture.fromSavedName], [ScenePicture.savedLight] and [ScenePicture.savedMovement].
  */
 class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
@@ -38,6 +38,7 @@ class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
             showPrayerLine = saved[PRAYER_LINE]!!,
             showArrows = saved[ARROWS_ALWAYS] ?: standard.showArrows,
             hintSeen = saved[HINT_SEEN]!!,
+            doubleTapReads = saved[DOUBLE_TAP] ?: standard.doubleTapReads,
             light = saved[LIGHT]?.let(ScenePicture::savedLight) ?: standard.light,
             movement = saved[MOVEMENT]?.let { picture.loaded(ScenePicture.savedMovement(it)) } ?: SceneMovement.None,
             effects = Atmosphere.saved(saved[ATMOSPHERE], saved[MOVEMENT]),
@@ -57,6 +58,7 @@ class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
             saved[ARROWS_ALWAYS] = settings.showArrows
             saved.remove(RETIRED_ARROWS)
             saved[HINT_SEEN] = settings.hintSeen
+            saved[DOUBLE_TAP] = settings.doubleTapReads
             saved[LIGHT] = settings.light.name
             saved.remove(RETIRED_PLACE)
             saved[MOVEMENT] = settings.movement.name
@@ -73,6 +75,7 @@ class HomeSettingsStore(private val dataStore: DataStore<Preferences>) {
         val LEFT = stringPreferencesKey("home_left")
         val DOWN = stringPreferencesKey("home_down")
         val PRAYER_LINE = booleanPreferencesKey("home_prayer_line")
+        val DOUBLE_TAP = booleanPreferencesKey("home_double_tap_reads")
         // The arrows stood at the edges all the time and the switch was on for everyone who had saved anything. Since 2026-12-11 they show only while the home is learned unless the reader keeps
         // them, so the old value says nothing about that wish: it is not read, and every reader starts from the new default once.
         val RETIRED_ARROWS = booleanPreferencesKey("home_arrows")

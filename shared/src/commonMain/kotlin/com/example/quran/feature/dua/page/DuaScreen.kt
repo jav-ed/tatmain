@@ -40,16 +40,19 @@ import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.settings.ReaderLayout
 import com.example.quran.feature.dua.DuaListening
+import com.example.quran.feature.dua.DuaBarTitle
 import com.example.quran.feature.dua.DuaSharing
+import com.example.quran.feature.dua.DuaStage
 import com.example.quran.feature.dua.DuaWords
 import com.example.quran.feature.dua.SavedDuas
 import com.example.quran.feature.dua.emblemOfTopic
+import com.example.quran.feature.dua.stageTitleIsGone
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * One dua (Project_Manag/Docs/Dua/Redesign/pages.md): a list that builds only the cards in view, so a dua of twenty-two passages does not compose them all. It begins with the hero (the topic, the name
- * and what the dua is), has a card for each passage, and ends with the foot that leads to the dua before and after it in its topic. The bar says "Duas" until the dua's name has scrolled away and then
+ * One dua (Project_Manag/Docs/Dua/Redesign/pages.md): a list that builds only the cards in view, so a dua of twenty-two passages does not compose them all. It begins with the stage (the topic, the name
+ * and what the dua is), then come the passages, and ends with the foot that leads to the dua before and after it in its topic. The bar says "Duas" until the dua's name has scrolled away and then
  * says the name. A dua of more than [PILL_FROM] passages shows a pill that says which passage the reader is at and opens a sheet to jump to another. A dua of the Sunnah is one card with its wording.
  *
  * It opens on [startId]; the foot changes the dua on this page, so Back leaves for where the reader came from and does not walk back through every dua looked at. A passage of the Quran is drawn by
@@ -89,21 +92,21 @@ fun DuaScreen(
     val index = siblings.indexOf(dua)
     val passages = (dua as? Dua.FromQuran)?.passages.orEmpty()
     val emblem = remember(topic.id) { emblemOfTopic(topic.id) }
-    val emblemParts = remember(emblem) { emblemMark(emblem).parts.size }
-    // A new dua starts at its top, with a list state of its own and its own measure of the hero.
+    val emblemPieces = remember(emblem) { emblemMark(emblem).pieces }
+    // A new dua starts at its top, with a list state of its own and its own measure of the stage.
     val state = key(currentId) { rememberLazyListState() }
-    var titleHeight by remember(currentId) { mutableIntStateOf(0) }
-    val nameShown by remember(state) { derivedStateOf { heroTitleIsGone(state.layoutInfo, titleHeight) } }
+    var titleBottom by remember(currentId) { mutableIntStateOf(0) }
+    val nameShown by remember(state) { derivedStateOf { stageTitleIsGone(state.layoutInfo, titleBottom) } }
     val current by remember(state, passages.size) {
         derivedStateOf { if (passages.size > PILL_FROM) currentPassage(visibleCards(state.layoutInfo, passages.size), passages.size, atEnd = !state.canScrollForward) else null }
     }
-    val arriving = pageIsArriving(DuaDelays.settledAfter(maxOf(passages.size, 1), emblemParts))
+    val arriving = pageIsArriving(DuaDelays.settledAfter(maxOf(passages.size, 1), emblemPieces))
 
     var jumpOpen by rememberSaveable { mutableStateOf(false) }
     var jumped by remember(currentId) { mutableIntStateOf(NO_CARD) }
     val scope = rememberCoroutineScope()
     val reduced = LocalSystemReducesMotion.current
-    // The gold edge of the card jumped to stays for about a second, then goes.
+    // The wash on the passage jumped to stays for about a second, then goes.
     LaunchedEffect(jumped) {
         if (jumped == NO_CARD) return@LaunchedEffect
         delay(JUMP_GOLD_MILLIS)
@@ -128,8 +131,8 @@ fun DuaScreen(
     }
     val wholeDua: (@Composable () -> Unit)? = if (listening != null && passages.size > 1 && passages.all { listening.startsAtAyah(it.surah) }) {
         {
-            ListenButton(
-                listenStateOfDua(listening.hearing), DuaWords.LISTEN_TO_DUA, passageNumber = null,
+            ListenPill(
+                listenStateOfDua(listening.hearing), DuaWords.LISTEN_TO_DUA,
                 onListen = { wholeRun = true; listening.onListen(passages, 0, true) }, onPause = listening.onPause, onResume = listening.onResume,
             )
         }
@@ -146,10 +149,10 @@ fun DuaScreen(
                 AaButton(onOpenReading)
             },
         ) {
-            item(key = "${dua.id}:hero") { DuaHero(emblem, topic.title, dua.title, DuaWords.sizeLine(dua, metadata), arriving, { titleHeight = it }, Modifier.riseIn(0, arriving), action = wholeDua) }
+            item(key = "${dua.id}:stage") { DuaStage(emblem, topic.title, dua.title, DuaWords.sizeLine(dua, metadata), arriving, { titleBottom = it }, Modifier.padding(bottom = Spacing.m).riseIn(0, arriving), action = wholeDua) }
             when (dua) {
                 is Dua.FromQuran -> itemsIndexed(passages, key = { number, _ -> "${dua.id}:$number" }) { number, passage ->
-                    PassageCard(
+                    PassageBlock(
                         number = if (passages.size > 1) number + 1 else null,
                         place = DuaWords.passagePlace(passage, metadata),
                         jumped = jumped == number + 1,
@@ -163,10 +166,10 @@ fun DuaScreen(
                         },
                         onShare = sharing?.let { send -> { send.share(passage) } },
                         onOpenInReader = { onOpenInReader(passage) },
-                        modifier = Modifier.padding(bottom = Spacing.l).riseIn(DuaDelays.card(number), arriving),
+                        modifier = Modifier.riseIn(DuaDelays.card(number), arriving),
                     ) { passageText(passage) }
                 }
-                is Dua.FromSunnah -> item(key = "${dua.id}:wording") { SunnahCard(dua, layout, Modifier.padding(bottom = Spacing.l).riseIn(DuaDelays.card(0), arriving)) }
+                is Dua.FromSunnah -> item(key = "${dua.id}:wording") { SunnahBlock(dua, layout, Modifier.riseIn(DuaDelays.card(0), arriving)) }
             }
             item(key = "${dua.id}:foot") {
                 val next = siblings.getOrNull(index + 1)
@@ -228,6 +231,6 @@ internal object DuaDelays {
     /** When the foot comes in, after the last of the [cards] that wait their turn. */
     fun foot(cards: Int) = CARDS_START + CARD_STEP * cards.coerceAtMost(STAGGERED_CARDS)
 
-    /** The moment everything has arrived, when the page stops counting as arriving: the foot has come in and the emblem of the hero (of [emblemParts] parts) has finished drawing itself. */
-    fun settledAfter(cards: Int, emblemParts: Int) = maxOf(foot(cards) + Motion.STANDARD_MILLIS, markDrawOnMillis(emblemParts)) + SETTLE_MARGIN
+    /** The moment everything has arrived, when the page stops counting as arriving: the foot has come in and the emblem of the hero (of [emblemPieces] pieces) has finished drawing itself. */
+    fun settledAfter(cards: Int, emblemPieces: Int) = maxOf(foot(cards) + Motion.STANDARD_MILLIS, markDrawOnMillis(emblemPieces)) + SETTLE_MARGIN
 }

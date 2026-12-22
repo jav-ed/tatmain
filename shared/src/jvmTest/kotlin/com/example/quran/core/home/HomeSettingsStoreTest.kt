@@ -28,6 +28,7 @@ class HomeSettingsStoreTest {
     private val chosen = HomeSettings(
         picture = ScenePicture.Moon, up = HomeContent.Yours, right = HomeContent.Nothing, left = HomeContent.Prayer, down = HomeContent.AllFeatures,
         showPrayerLine = false, showArrows = true, hintSeen = true, light = SceneLight.Fixed, movement = SceneMovement.Rain, moving = false,
+        doubleTapReads = false,
     )
 
     @Test

@@ -11,7 +11,7 @@ import com.example.quran.core.scene.painted.PaintedLandscape
 // No OpenGL ES host here yet: the painting alone, without its shader's light and weather (the phone draws them); a landscape drawn by its shader
 // alone (Ebru) shows the background under it.
 @Composable
-internal actual fun PaintedSurface(landscape: PaintedLandscape, images: PaintedImages, light: PaintedLight, moving: Boolean) {
+internal actual fun PaintedSurface(landscape: PaintedLandscape, images: PaintedImages, light: PaintedLight, moving: Boolean, halfPace: Boolean) {
     val painting = images.painting ?: return
     Image(painting, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
 }
@@ -19,4 +19,4 @@ internal actual fun PaintedSurface(landscape: PaintedLandscape, images: PaintedI
 // The card shows the painting alone here too.
 @Composable
 internal actual fun PaintedCard(landscape: PaintedLandscape, images: PaintedImages, light: PaintedLight) =
-    PaintedSurface(landscape, images, light, moving = false)
+    PaintedSurface(landscape, images, light, moving = false, halfPace = false)

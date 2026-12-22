@@ -84,13 +84,16 @@ internal object DuaWords {
     }
 
     /**
-     * What the duas of a topic hold together, under their count ("34 passages · 52 ayat"), or null where there is no passage of the Quran to count (duas of the Sunnah alone). A passage that two duas share is
+     * What the duas of a topic hold together, after their count ("34 passages · 52 ayat"), or null where there is no passage of the Quran to count (duas of the Sunnah alone). A passage that two duas share is
      * counted in both: the line says what the duas hold, as they hold it.
      */
     fun topicSize(duas: List<Dua>): String? {
         val held = duas.filterIsInstance<Dua.FromQuran>().flatMap { it.passages }
         return if (held.isEmpty()) null else sizeOf(held)
     }
+
+    /** The line under the name of a topic: how many duas it holds and what they hold together ("4 duas · 36 passages · 52 ayat"). */
+    fun topicLine(duas: List<Dua>): String = listOfNotNull(count(duas.size), topicSize(duas)).joinToString(DOT_BETWEEN)
 
     private fun sizeOf(passages: List<SavedPassage>): String = passageCount(passages.size) + DOT_BETWEEN + ayatCount(passages.sumOf { it.ayahCount })
 

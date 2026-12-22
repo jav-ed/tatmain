@@ -1,5 +1,6 @@
 package com.example.quran.core.design.layout
 
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.ScrollState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -45,6 +46,22 @@ fun Modifier.scrollFade(state: ScrollState, length: Dp = SCROLL_FADE_LENGTH): Mo
         }
     }
 
+/** The lower edge of [scrollFade] for a lazy list that ends in the open: the reader above the floating player bar, where a line cut straight through would show, and above the buttons of the phone. The last [clear] of
+ * [length] holds nothing at all: that is where the buttons stand. */
+internal fun Modifier.footFade(state: LazyListState, length: Dp = SCROLL_FADE_LENGTH, clear: Dp = 0.dp): Modifier = this
+    .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+    .drawWithContent {
+        drawContent()
+        if (!state.canScrollForward) return@drawWithContent
+        val fade = length.toPx()
+        drawRect(
+            brush = Brush.verticalGradient(0f to Color.Black, 1f to Color.Transparent, startY = size.height - fade, endY = size.height - clear.toPx()),
+            topLeft = Offset(0f, size.height - fade),
+            size = Size(size.width, fade),
+            blendMode = BlendMode.DstIn,
+        )
+    }
+
 /**
  * [scrollFade] for a row that scrolls sideways (names that no longer fit at large text): the side with more beyond it fades, so a name the edge cuts reads as "scroll on". Mirrored with the layout,
  * where the row begins on the right. Put it before `horizontalScroll` in the chain.
@@ -76,7 +93,7 @@ fun Modifier.sidewaysScrollFade(state: ScrollState, length: Dp = SIDEWAYS_FADE_L
         }
     }
 
-private val SCROLL_FADE_LENGTH = 24.dp
+internal val SCROLL_FADE_LENGTH = 24.dp
 
 // Longer than the upright fade: a word cut sideways needs more of it faded to read as running on.
 internal val SIDEWAYS_FADE_LENGTH = 40.dp

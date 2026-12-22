@@ -17,7 +17,7 @@ import com.example.quran.core.scene.painted.PaintedImages
  * the download center takes it off the phone and offers it again.
  */
 @Composable
-internal fun PaintedPicture(landscape: PaintedLandscape, hour: Float, moon: MoonShape, movement: SceneMovement, moving: Boolean, card: Boolean) {
+internal fun PaintedPicture(landscape: PaintedLandscape, hour: Float, moon: MoonShape, movement: SceneMovement, moving: Boolean, card: Boolean, behindText: Boolean) {
     val shelf = LocalPainted.current
     val images by produceState<PaintedImages?>(null, landscape, shelf) {
         value = try {
@@ -34,7 +34,7 @@ internal fun PaintedPicture(landscape: PaintedLandscape, hour: Float, moon: Moon
     }
     val light = PaintedLight(hour, weather, moon)
     if (card) return PaintedCard(landscape, shown, light)
-    PaintedSurface(landscape, shown, light, moving)
+    PaintedSurface(landscape, shown, light, moving, halfPace = behindText)
 }
 
 /**
@@ -45,7 +45,7 @@ internal data class PaintedLight(val hour: Float, val weather: Float, val moon: 
 
 /** The painting with its shader where the platform has OpenGL ES (Android), else the painting alone. */
 @Composable
-internal expect fun PaintedSurface(landscape: PaintedLandscape, images: PaintedImages, light: PaintedLight, moving: Boolean)
+internal expect fun PaintedSurface(landscape: PaintedLandscape, images: PaintedImages, light: PaintedLight, moving: Boolean, halfPace: Boolean = false)
 
 /** One still frame of the shader for a card of the choices, where the platform has OpenGL ES; else the painting alone. */
 @Composable

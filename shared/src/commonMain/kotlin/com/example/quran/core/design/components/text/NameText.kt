@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import com.example.quran.core.design.layout.isLargeText
 import com.example.quran.core.design.theme.QuranTheme
 
@@ -19,9 +20,9 @@ import com.example.quran.core.design.theme.QuranTheme
  * ("Internationa" over "l"), where a break after the hyphen or between words is the better one. Never for the Quran.
  */
 @Composable
-fun NameText(name: String, style: TextStyle, modifier: Modifier = Modifier, color: Color = QuranTheme.colors.text, noWidow: Boolean = false) {
+fun NameText(name: String, style: TextStyle, modifier: Modifier = Modifier, color: Color = QuranTheme.colors.text, noWidow: Boolean = false, textAlign: TextAlign = TextAlign.Unspecified) {
     Box(modifier.clearAndSetSemantics { text = AnnotatedString(name) }) {
-        QuranText(if (isLargeText()) name else drawn(name, noWidow), style, color = color)
+        QuranText(if (isLargeText()) name else drawn(name, noWidow), style, color = color, textAlign = textAlign)
     }
 }
 

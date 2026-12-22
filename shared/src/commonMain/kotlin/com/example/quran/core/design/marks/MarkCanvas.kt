@@ -31,10 +31,10 @@ const val MARK_PART_MILLIS = Motion.SLOW_MILLIS
 /** How long after the part before it a part begins, so a mark is drawn one part after another and not all at once. */
 const val MARK_PART_STAGGER_MILLIS = 24
 
-/** How long a mark of [partCount] parts takes to draw itself on, from its first part beginning to its last one ending. */
-fun markDrawOnMillis(partCount: Int): Int {
-    require(partCount > 0) { "A mark has parts, got $partCount" }
-    return MARK_PART_MILLIS + (partCount - 1) * MARK_PART_STAGGER_MILLIS
+/** How long a mark of so many [Mark.pieces] takes to draw itself on, from its first part beginning to its last one ending. */
+fun markDrawOnMillis(pieces: Int): Int {
+    require(pieces > 0) { "A mark has pieces, got $pieces" }
+    return MARK_PART_MILLIS + (pieces - 1) * MARK_PART_STAGGER_MILLIS
 }
 
 // A filled part comes in from this share of its size, and with the small overshoot of this curve it settles into its place.
@@ -46,7 +46,7 @@ private val GROW_EASING = CubicBezierEasing(0.2f, 0.9f, 0.3f, 1.15f)
  * overlap, and a transparent overlap would show as a seam. The frame of the mark is scaled to the size of the scope by the canvas, so no path is changed and a mark can be kept and drawn again.
  *
  * [drawingMillis] is how long the mark has been drawing itself on, or null for a mark that is there. Each part begins [MARK_PART_STAGGER_MILLIS] after the one before and takes [MARK_PART_MILLIS]: a stroke is
- * drawn along its length as if by a pen, a filled part grows from the middle of its lower edge and comes in.
+ * drawn along its length as if by a pen, a filled part grows from its pivot (or the middle of its lower edge) and comes in.
  *
  * [wakeMillis] is how long the mark has been awake, or null for a mark at rest: the parts that carry a [Wake] move as `wakeFrame` says over [MARK_WAKE_MILLIS] and the others stand still.
  */
@@ -55,10 +55,16 @@ fun DrawScope.drawMark(mark: Mark, behind: Color, ornament: Color, drawingMillis
     withTransform({ scale(factor, factor, pivot = Offset.Zero) }) {
         // How many parts of each movement came before this one: the parts that move the same way follow each other, see wakeFrame.
         val seen = IntArray(Wake.entries.size)
-        mark.parts.forEachIndexed { index, part ->
-            val order = seen[part.wake.ordinal]++
-            val shown = if (drawingMillis == null) 1f else ((drawingMillis - index * MARK_PART_STAGGER_MILLIS) / MARK_PART_MILLIS).coerceIn(0f, 1f)
-            if (shown <= 0f) return@forEachIndexed
+        var piece = -1
+        mark.parts.forEach { part ->
+            // A joined part is drawn on and wakes in step with the part it belongs to.
+            if (!part.joined) {
+                piece++
+                seen[part.wake.ordinal]++
+            }
+            val order = (seen[part.wake.ordinal] - 1).coerceAtLeast(0)
+            val shown = if (drawingMillis == null) 1f else ((drawingMillis - piece * MARK_PART_STAGGER_MILLIS) / MARK_PART_MILLIS).coerceIn(0f, 1f)
+            if (shown <= 0f) return@forEach
             val color = lerp(behind, ornament, part.tone.share)
             if (wakeMillis == null || part.wake == Wake.None) drawPart(part, color, shown)
             else withWake(part, wakeFrame(part.wake, wakeMillis / MARK_WAKE_MILLIS, order)) { drawPart(part, color, shown) }
@@ -90,7 +96,7 @@ private fun DrawScope.drawPart(part: MarkPart, color: Color, shown: Float) {
     }
     if (shown >= 1f) return drawPath(part.path, color)
     val grown = GROW_FROM + (1f - GROW_FROM) * GROW_EASING.transform(shown)
-    val base = Offset(part.bounds.center.x, part.bounds.bottom)
+    val base = part.pivot ?: Offset(part.bounds.center.x, part.bounds.bottom)
     // Transparent only while it comes in: a part at rest is as opaque as every part of a mark.
     withTransform({ scale(grown, grown, pivot = base) }) { drawPath(part.path, color, alpha = (shown * 2f).coerceAtMost(1f)) }
 }
@@ -104,7 +110,7 @@ private fun DrawScope.drawPart(part: MarkPart, color: Color, shown: Float) {
  */
 @Composable
 fun MarkCanvas(mark: Mark, side: Dp, behind: Color, ornament: Color, modifier: Modifier = Modifier, drawOn: Boolean = false, wakeAfterDrawOn: Boolean = false, wake: Int = 0) {
-    val total = markDrawOnMillis(mark.parts.size).toFloat()
+    val total = markDrawOnMillis(mark.pieces).toFloat()
     val reduced = LocalSystemReducesMotion.current
     val drawing = drawOn && !reduced
     val clock = remember(mark, drawing) { Animatable(if (drawing) 0f else total) }

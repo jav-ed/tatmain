@@ -21,15 +21,16 @@ How a block is done: read `coding`, `file-tree-optimization` and `mobile-app-qua
 
 ### The file tree these blocks suggest
 
-Each folder stays under nine direct files and each file under 300 lines of code. The marks of the reciters are not touched. The emblem part is as built; the rest is what the blocks suggest.
+Each folder stays under nine direct files and each file under 300 lines of code. The emblem part is as built; the rest is what the blocks suggest.
 
 ```
 shared/src/commonMain/kotlin/com/example/quran/
   core/design/marks/
     MarkCanvas.kt          draws a Mark (shared with ReciterPortrait) and draws one on
+    MarkMedallion.kt       a mark in its circle of dark glass (emblems and reciters)
+    drawings/              the marks themselves and the shapes they are cut from
     emblems/
       EmblemKind.kt        the nine emblems (an enum of its own) and emblemMark(kind)
-      EmblemMarks.kt       the four new marks, from the shapes of the marks
       EmblemMedallion.kt   EmblemMark, and the circle that holds an emblem
   core/dua/
     DuaOfTheDay.kt         the rotation by the day number
@@ -41,7 +42,7 @@ shared/src/commonMain/kotlin/com/example/quran/
     DuaLine.kt             the line under a name, set so it breaks well
     DuaHits.kt             the duas whose names hold a word, or the open hands
     categories/            DuaCategoriesScreen, TopicTiles, TodaysDuaCard
-    list/                  DuaListScreen, TopicHeader, RestingEmblem
+    list/                  DuaListScreen
     DuaListening.kt       what the page knows of hearing a dua (plain values: the page never imports the player)
     DuaSharing.kt         what the page knows of sending a passage out: a slot (the sheets are the reader's, the entry hands them in)
     page/                  DuaScreen, DuaHero, DuaCards (the card, a passage, a Sunnah wording), PassageActions, ListenAction (the play ring with its word, the states), PositionPill, JumpSheet, DuaFoot
@@ -69,12 +70,12 @@ Each with the agent's recommendation. The pages stay as they are until the owner
 3. **Save a dua** (Z-D14), answered yes: the owner chose the whole sequence Z-D8 to Z-D15 on 2026-11-06 ("just keep going"), and it is built. It needed one new table in the personal store with its migration and a change of the backup format; "Your duas" appears on the first page once there is one.
 4. **The words of the dua inside a long ayah, in a tint** (333 of the 467 places carry word ranges in the held list). It touches the [Quran text boundary](../../Decisions/quran_Text_Boundary.md): no letter changes, but a colour would lie on some words of the reader's Arabic (Quran), and only the owner may allow that. Gap: the word numbers are Quran.com's own division of the words and have not been compared with the words of the reader's script. Recommendation: not now; compare the two divisions on the held files first, and ask with a picture if they agree.
 5. **Emblems drawn by us instead of Lucide glyphs** (decided by the agent after the owner invited new drawings; tell me only if you disagree). The medallion is a slot, so a glyph in its place is one line.
-6. **No new ornament:** the deep card keeps the lattice and the gold frame that the app has; the Islamic touch as ornament stays open (tell me only if you disagree).
+6. **No new ornament:** the stage has only the fine golden rings the reciters pages have; the Islamic touch as ornament stays open (tell me only if you disagree).
 7. **Today's dua is a plain rotation** by the day number and claims nothing more; we do not write a curated list (tell me only if you disagree).
 8. **Two words of the pages.** "Passages" (the parts of a dua that stand in different places of the Quran) and "each with the places it comes from" are the language of a book for a reader who glances. Candidates: say "ayat" alone (the word of the reader's own screen), or "N places in the Quran". Not "parts": a reader knows that word as the thirty parts (juz') of the Quran. The sentences are the owner's to read word by word, and the pages keep the present words until the owner chooses.
 9. **The topic name "Prophetic Duas"** (28 duas, Quran.com's own name for the duas of the earlier prophets that the Quran gives). On the real phone it reads as the duas of the Prophet, peace be upon him, from the Sunnah, which is what the word means in everyday talk, and it will collide with the duas of the Sunnah (Z-D6, [the plan](../plan.md)) the day they arrive. The 28 titles inside already name the prophet (Adam, Ayyub, Ibrahim, Musa, Nuh and the others, and one that is the duas of the Prophet Muhammad, peace be upon him, in the Quran), so the candidate is "Duas of the Prophets". The topic's id (`prophet-duas`) and its emblem do not change. The owner's to choose.
 
-10. **The header: the emblem, the title, or both** (asked by the owner on 2026-11-06, "since each dua now has an icon, the header title could also only show that icon, or maybe both"). Decided by the agent: both. The emblem stands in a medallion beside the topic's name, and the bar keeps its words, because our own bar says an icon always has a word and the nine drawn marks are learnt by the word first. Tell me only if you disagree.
+10. **The header: the emblem, the title, or both** (asked by the owner on 2026-11-06, "since each dua now has an icon, the header title could also only show that icon, or maybe both"). Decided by the agent: both. The emblem stands over the topic's name, and the bar keeps its words, because our own bar says an icon always has a word and the nine drawn marks are learnt by the word first. Tell me only if you disagree.
 11. **Hearing a dua** (asked by the owner on 2026-11-06). Decided by the agent after weighing six options in [listening to a dua](listening_To_A_Dua.md): a second player that lives with the page, the recitation paused and taken up again. One choice inside it is the owner's to overturn: the recitation takes itself up again after the dua when it was playing before.
 12. **What the cards show** (the owner's third point of 2026-11-06). The cards follow the reader's own layout and the reader's "Aa" sheet, one set of choices for the reader, the player sheet and the duas. Decided: yes, built.
 

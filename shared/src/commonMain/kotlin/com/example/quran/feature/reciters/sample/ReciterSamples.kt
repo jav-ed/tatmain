@@ -95,6 +95,19 @@ class ReciterSamples internal constructor(
         downloads.get(packIdOf(reciter))
     }
 
+    /**
+     * Another voice was taken: while the reader is hearing one, or waits for it, the new one is heard in its place, so the voices are compared with one tap each. The old hearing ends first, or the
+     * player would carry it on in the new voice (what a change of the reciter does to a surah that plays).
+     */
+    fun follow(reciter: Reciter, playerState: PlayerState) {
+        val playing = playerState as? PlayerState.Playing
+        val heard = playing != null && playing.sample && playing.isPlaying
+        if (!heard && wanted == null) return
+        if (heard) player.stop()
+        wanted = null
+        if (stateOf(reciter, PlayerState.Idle, center?.states?.value.orEmpty()) != SampleState.Unavailable) press(reciter, PlayerState.Idle)
+    }
+
     /** Called when the downloads change: the sample that was asked for plays once its files are in, and is forgotten if the download did not work. */
     internal fun arrived(packStates: Map<String, PackState>) {
         val reciter = wanted ?: return

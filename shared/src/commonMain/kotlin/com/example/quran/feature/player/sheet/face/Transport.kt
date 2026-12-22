@@ -25,7 +25,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.components.controls.seek.bar.AyahSlider
-import com.example.quran.feature.player.sheet.PlayerActions
+import com.example.quran.feature.player.sheet.TransportActions
 
 /**
  * The controls of the face of the full player: the seek bar over the ayat, and under it the ayah before, the pause or play and the ayah after, all bare solid glyphs of one weight (the craft pass of 2026-12-11;
@@ -33,7 +33,7 @@ import com.example.quran.feature.player.sheet.PlayerActions
  * "Go to", because they are rarer. [onScrub] says which ayah the finger is at while it drags the bar, so the face can show it before the recitation goes there.
  */
 @Composable
-internal fun Transport(state: PlayerState.Playing, onScrub: (Int?) -> Unit, actions: PlayerActions, modifier: Modifier = Modifier) {
+internal fun Transport(state: PlayerState.Playing, onScrub: (Int?) -> Unit, actions: TransportActions, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         if (state.isBuffering && state.isPlaying) QuranText("Loading audio", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
 

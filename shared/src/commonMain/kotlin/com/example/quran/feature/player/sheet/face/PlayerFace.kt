@@ -83,7 +83,7 @@ internal fun PlayerFace(
         Box(Modifier.weight(1f, fill = !compact).fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().scrollFade(scroll).verticalScroll(scroll)) {
                 Column(Modifier.onSizeChanged { controlsEnd = it.height }) {
-                    PlayerHead(state.reciter, surahName, headline(state, scrubbed), reciterMark, actions.onClose, actions.onOpenReciters, scene)
+                    PlayerHead(state.reciter, surahName, headline(state, scrubbed), reciterMark, actions.onClose, actions.onFullScreen, actions.onOpenReciters, scene)
                     val note = state.note ?: FAULT_REPORTED.takeIf { state.reciter.faultReported(state.ayah.surah) }
                     if (note != null) NoteLine(note)
                     Transport(state, { scrubbed = it }, actions, Modifier.padding(horizontal = SHEET_SIDES))

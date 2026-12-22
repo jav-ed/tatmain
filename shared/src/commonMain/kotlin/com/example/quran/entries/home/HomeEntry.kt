@@ -39,6 +39,8 @@ internal fun ScreenWiring.HomeEntry(onOpenMenu: (Offset) -> Unit) {
         prayerLine = moment.prayerLine,
         onOpenAllFeatures = onOpenMenu,
         onChangeBackground = { open(HomePicturePage(startOnScene = true)) },
+        // The same place as the Continue reading card: the first ayah before the first reading.
+        onContinueReading = readingPlace(state.metadata, position) { open(it) }.onOpen,
         onOpenPrayerTimes = { open(PrayerTimesPage) },
         onSlid = { home.change { it.copy(hintSeen = true) } },
         page = { content, close ->

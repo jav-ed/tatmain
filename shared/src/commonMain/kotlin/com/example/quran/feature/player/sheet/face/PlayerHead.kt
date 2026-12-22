@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -41,6 +42,9 @@ import com.example.quran.core.design.theme.QuranTheme
 /** What a screen reader says for the way down from the face of the player to the player bar. */
 const val CLOSE_PLAYER = "Close the player"
 
+/** What a screen reader says for the door to the full view: one ayah at a time over the whole scene. */
+const val FULL_SCREEN = "Full screen"
+
 /** What a screen reader says for the reciter's face and name, which open the page of the reciters (one tap from the player; "Options" offers the same row). */
 const val CHANGE_RECITER = "Change the reciter"
 
@@ -51,10 +55,10 @@ const val CHANGE_RECITER = "Change the reciter"
  * same head on the paper of the sheet, the face beside the name with nothing to stand on.
  */
 @Composable
-internal fun PlayerHead(reciter: Reciter, surahName: String, line: String, reciterMark: @Composable (Reciter, Dp) -> Unit, onClose: () -> Unit, onOpenReciters: () -> Unit, scene: SceneView?) {
+internal fun PlayerHead(reciter: Reciter, surahName: String, line: String, reciterMark: @Composable (Reciter, Dp) -> Unit, onClose: () -> Unit, onFullScreen: () -> Unit, onOpenReciters: () -> Unit, scene: SceneView?) {
     val colors = QuranTheme.colors
     if (scene == null) {
-        Words(surahName, line, colors.text, colors.textSecondary, onClose, onScene = false)
+        Words(surahName, line, colors.text, colors.textSecondary, onClose, onFullScreen, onScene = false)
         ReciterLine(reciter, reciterMark, onOpenReciters, straddles = false)
         return
     }
@@ -62,7 +66,7 @@ internal fun PlayerHead(reciter: Reciter, surahName: String, line: String, recit
     // Overlap the two rows in layout so the entire portrait stays inside its touch target.
     Column(verticalArrangement = Arrangement.spacedBy(-PORTRAIT / 2)) {
         Column {
-            SceneBand(scene, sides = 0.dp, top = 0.dp, land = LAND, intoPaper = false) { ink -> Words(surahName, line, ink.ink, ink.inkQuiet, onClose, onScene = true) }
+            SceneBand(scene, sides = 0.dp, top = 0.dp, land = LAND, intoPaper = false) { ink -> Words(surahName, line, ink.ink, ink.inkQuiet, onClose, onFullScreen, onScene = true) }
             HairlineDivider()
         }
         ReciterLine(reciter, reciterMark, onOpenReciters, straddles = true)
@@ -70,31 +74,34 @@ internal fun PlayerHead(reciter: Reciter, surahName: String, line: String, recit
 }
 
 @Composable
-private fun Words(surahName: String, line: String, ink: Color, inkQuiet: Color, onClose: () -> Unit, onScene: Boolean) {
+private fun Words(surahName: String, line: String, ink: Color, inkQuiet: Color, onClose: () -> Unit, onFullScreen: () -> Unit, onScene: Boolean) {
     val typography = QuranTheme.typography
     Box(Modifier.fillMaxWidth()) {
-        // The name does not run under the badge: it keeps the room of its target at the end, which is the right side in a left to right layout and the left in a mirrored one.
-        Column(Modifier.padding(start = SHEET_SIDES, top = SHEET_TOP, end = SHEET_SIDES + BADGE_ROOM)) {
+        // The name does not run under the badges: it keeps the room of their targets at the end, which is the right side in a left to right layout and the left in a mirrored one.
+        Column(Modifier.padding(start = SHEET_SIDES, top = SHEET_TOP, end = SHEET_SIDES + BADGE_ROOM * 2)) {
             QuranText(surahName, typography.title, color = ink)
             QuranText(line, typography.caption, color = inkQuiet)
         }
-        CloseBadge(onClose, onScene, Modifier.align(Alignment.TopEnd).padding(top = BADGE_TOP, end = SHEET_SIDES - BADGE_MARGIN))
+        Row(Modifier.align(Alignment.TopEnd).padding(top = BADGE_TOP, end = SHEET_SIDES - BADGE_MARGIN)) {
+            Badge(FULL_SCREEN, LucideIcons.Maximize2, FULL_GLYPH, onScene, onFullScreen)
+            Badge(CLOSE_PLAYER, LucideIcons.ChevronDown, BADGE_GLYPH, onScene, onClose)
+        }
     }
 }
 
-// The way down: a chevron in a circle of the sheet's paper with a fine ring, so it reads on any sky and on paper alike. The touch target is 48 dp, the circle 40 dp inside it. The sheet is also closed by
+// The full view and the way down: a glyph in a circle of the sheet's paper with a fine ring, so it reads on any sky and on paper alike. The touch target is 48 dp, the circle 40 dp inside it. The sheet is also closed by
 // pulling it down and by Back, so this is the visible way out, not the only one (manager, 2026-12-11).
 @Composable
-private fun CloseBadge(onClose: () -> Unit, onScene: Boolean, modifier: Modifier) {
+private fun Badge(label: String, icon: ImageVector, glyph: Dp, onScene: Boolean, onClick: () -> Unit) {
     val colors = QuranTheme.colors
     Box(
-        modifier.size(Spacing.touchTarget).semantics(mergeDescendants = true) { contentDescription = CLOSE_PLAYER }.clickable(role = Role.Button, onClick = onClose),
+        Modifier.size(Spacing.touchTarget).semantics(mergeDescendants = true) { contentDescription = label }.clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Box(
             Modifier.size(BADGE_DISC).then(if (onScene) Modifier.shadow(DISC_SHADOW, CircleShape) else Modifier).clip(CircleShape).background(colors.surface).border(HAIRLINE, colors.divider, CircleShape),
             contentAlignment = Alignment.Center,
-        ) { LucideIcon(LucideIcons.ChevronDown, colors.text, size = BADGE_GLYPH) }
+        ) { LucideIcon(icon, colors.text, size = glyph) }
     }
 }
 
@@ -132,6 +139,7 @@ private val LAND = PORTRAIT / 2 + 28.dp
 private const val NAME_LINES = 3
 private val BADGE_DISC = 40.dp
 private val BADGE_GLYPH = 22.dp
+private val FULL_GLYPH = 18.dp
 private val BADGE_MARGIN = (Spacing.touchTarget - BADGE_DISC) / 2
 private val BADGE_ROOM = Spacing.touchTarget - BADGE_MARGIN
 // The disc stands where the old mark did: its centre 39 dp under the top of the sheet.

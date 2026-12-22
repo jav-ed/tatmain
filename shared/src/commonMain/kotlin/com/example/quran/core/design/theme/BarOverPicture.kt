@@ -4,6 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -31,9 +34,30 @@ internal fun Color.pictureVeil(onLightInk: Float = 1f, onDarkInk: Float = 1f): C
 data class BarStand(val ink: PictureInk?, val behind: PictureBehind)
 
 /**
- * Where [BarOverPicture] tells the app how the bar stands. With a stand the bar floats over the screen, with none it is the card of the theme under the screen. The default does nothing.
+ * What the screens say about how the bar stands on them ([BarOverPicture]). Two screens are there while one gives way to the other, so each says it for itself and the one that came last counts:
+ * the screen that leaves takes back only its own word.
  */
-val LocalBarStandSink = staticCompositionLocalOf<(BarStand?) -> Unit> { {} }
+@Stable
+class BarStands {
+    private class Said(val by: Any, val stand: BarStand)
+
+    private val said = mutableStateListOf<Said>()
+
+    /** Null while no screen has a picture of its own: the bar is then the card of the theme under the screen. */
+    val current: BarStand? get() = said.lastOrNull()?.stand
+
+    fun say(by: Any, stand: BarStand) {
+        val at = said.indexOfFirst { it.by === by }
+        if (at < 0) said += Said(by, stand) else if (said[at].stand != stand) said[at] = Said(by, stand)
+    }
+
+    fun takeBack(by: Any) {
+        said.removeAll { it.by === by }
+    }
+}
+
+/** Null where nothing holds a player bar (a preview, a screen alone in a test). */
+val LocalBarStands = staticCompositionLocalOf<BarStands?> { null }
 
 /**
  * How far the content of a screen with a picture of its own has to stay up from the safe foot of the screen, so that the player bar that floats over the picture does not cover it. Zero
@@ -46,12 +70,13 @@ private val NoLift = object : State<Dp> {
 }
 
 /**
- * While this is in the composition the player bar floats over this screen instead of taking its own room under it (the home), so nothing on the screen moves when something is opened over it
+ * While this is in the composition the player bar floats over this screen instead of taking its own room under it (the home, and the reader over a scene), so nothing on the screen moves when something is opened over it
  * (owner, 2026-12-11): see [BarStand] for [ink] and [behind].
  */
 @Composable
 fun BarOverPicture(ink: PictureInk?, behind: PictureBehind) {
-    val publish = LocalBarStandSink.current
-    SideEffect { publish(BarStand(ink, behind)) }
-    DisposableEffect(publish) { onDispose { publish(null) } }
+    val stands = LocalBarStands.current ?: return
+    val me = remember { Any() }
+    SideEffect { stands.say(me, BarStand(ink, behind)) }
+    DisposableEffect(stands) { onDispose { stands.takeBack(me) } }
 }

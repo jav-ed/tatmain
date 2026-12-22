@@ -95,6 +95,12 @@ private fun Thumbnail(picture: ScenePicture, sky: SkyNow) {
         PicturePreview(Scene(picture, SceneLight.SunAndMoon, SceneMovement.None), sky, Modifier.fillMaxSize(), CORNER)
         return
     }
+    PackPreview(pack)
+}
+
+/** The small picture of a background that comes as a download, from the app itself, so a card shows it before it is on the phone. */
+@Composable
+internal fun PackPreview(pack: String) {
     val image by key(pack) {
         produceState<ImageBitmap?>(null) {
             val path = "files/background_previews/${pack.substringAfter(':')}.webp"

@@ -140,3 +140,16 @@ name = "heart_saved"
 width = 375
 height = 812
 lines = ["route: duas:prophet-duas:adam-hawwa", "wait: 1500", "tap: Save this dua", "sleep: 300", "wait: 900"]
+
+# The first page and a short topic with the real names, because the made-up ones of pages_duas.toml are longer than any real name.
+[[page]]
+name = "first"
+width = 384
+height = 832
+lines = ["route: duas", "wait: 1500"]
+
+[[page]]
+name = "topic"
+width = 384
+height = 832
+lines = ["route: duas:forgiveness-mercy", "wait: 1500"]

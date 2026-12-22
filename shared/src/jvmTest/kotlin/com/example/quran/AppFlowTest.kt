@@ -100,7 +100,7 @@ class AppFlowTest : FlowTest() {
             openSettingsFromAllSurahs()
             onNodeWithText("All reading settings").performScrollTo().performClick()
             // A new install follows the phone, so Night is the pick for a dark phone and Light stands beside it.
-            onNodeWithText("Night").performScrollTo().performClick()
+            onNodeWithContentDescription("Night").performScrollTo().performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.darkTheme == AppTheme.Night }
         }
         assertEquals(AppTheme.Light, runBlocking { store.load() }.settings.lightTheme)
@@ -202,12 +202,12 @@ class AppFlowTest : FlowTest() {
         val store = newStore()
         runBlocking { store.saveSettings(ReadingSettings(followSystem = false, theme = AppTheme.Night)) }
         val modes = mutableListOf<ThemeMode>()
-        runApp(store, ready = "Always light", startRoutes = parseStartRoute("settings:theme"), onThemeMode = { modes.add(it) }) {
+        runApp(store, ready = "Light papers", startRoutes = parseStartRoute("settings:theme"), onThemeMode = { modes.add(it) }) {
             waitForIdle()
             assertEquals(listOf(ThemeMode.Dark), modes)
-            onNodeWithText("Always light").performClick()
+            onNodeWithContentDescription("Sepia").performClick()
             waitForIdle()
-            onNodeWithText("Follow the phone").performClick()
+            onNodeWithText("Change with the phone").performClick()
             waitForIdle()
             assertEquals(listOf(ThemeMode.Dark, ThemeMode.Light, ThemeMode.Follow), modes)
         }

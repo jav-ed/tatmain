@@ -27,7 +27,7 @@ import kotlinx.coroutines.CancellationException
  * themselves, under their own shades (ListeningStage).
  */
 @Composable
-internal fun PlacePicture(place: WebPlace, moving: Boolean, card: Boolean) {
+internal fun PlacePicture(place: WebPlace, moving: Boolean, card: Boolean, behindText: Boolean) {
     val shelf = LocalPlaces.current
     check(place in shelf.ready) { "The background ${place.pack} is drawn before it is on the phone; a page draws a choice through HomeSettings.drawableWith" }
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -50,8 +50,8 @@ internal fun PlacePicture(place: WebPlace, moving: Boolean, card: Boolean) {
             Image(shown, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = BiasAlignment(x * 2f - 1f, y * 2f - 1f))
             return@BoxWithConstraints
         }
-        key(place, portrait) { WebScene(place.pack, shown, moving, FlagLayout.Full) }
-        Spacer(Modifier.fillMaxSize().drawWithCache {
+        key(place, portrait) { WebScene(place.pack, shown, moving, FlagLayout.Full, behindText) }
+        if (!behindText) Spacer(Modifier.fillMaxSize().drawWithCache {
             val shade = Brush.verticalGradient(.60f to Color.Transparent, .80f to Dusk.lake.copy(alpha = HOME_SHADE_AT_LINE), 1f to Dusk.lake.copy(alpha = .85f))
             onDrawBehind { drawRect(shade) }
         })

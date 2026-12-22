@@ -46,6 +46,8 @@ data class HomeSettings(
     /** The arrows stay at the edges also after the reader has slid. Off, they are there only while the home is being learned ([arrowsShown]; owner, 2026-12-11: shown all the time they were ugly). */
     val showArrows: Boolean = false,
     val hintSeen: Boolean = false,
+    /** Two quick taps on the bare home open the reader where the reading stopped (owner, 2026-12-22). A switch and no list of views as for the slides: those already bring every view. */
+    val doubleTapReads: Boolean = true,
     val light: SceneLight = SceneLight.SunAndMoon,
     val movement: SceneMovement = if (picture == STARTING_SCENE.picture) STARTING_SCENE.movement else SceneMovement.None,
     val moving: Boolean = true,
