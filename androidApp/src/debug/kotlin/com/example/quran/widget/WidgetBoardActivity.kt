@@ -1,7 +1,6 @@
 package com.example.quran.widget
 
 import android.app.Activity
-import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
 import android.util.Log
@@ -20,16 +19,22 @@ import com.example.quran.core.design.theme.AppTheme
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.model.Coordinates
 import com.example.quran.core.prayer.place.PrayerPlace
+import com.example.quran.core.scene.ScenePicture
 import com.example.quran.widget.design.drawing.WidgetDrawing
 import com.example.quran.widget.design.sampleData
 import com.example.quran.widget.design.samplePlace
 import com.example.quran.widget.design.views
 import com.example.quran.widget.appearance.Appearance
 import com.example.quran.widget.appearance.PaperStyle
+import com.example.quran.widget.appearance.TimetableLayout
 import com.example.quran.widget.appearance.Treatment
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
 
 // Debug builds only: every face of a widget on one page, in one theme and one text size, drawn into the same RemoteViews the launcher gets
 // and laid out at the sizes of real launcher cells. It saves placing the widget on a phone by hand for each look.
@@ -66,10 +71,12 @@ class WidgetBoardActivity : Activity() {
                     // After Isha in Dresden. Suppress ticking on this fixed date.
                     sampleData(quran, sample.place, position = sample.position, theme = theme,
                         clockStyle = ClockStyle.Hours12, now = 1797706800L).copy(exactRedraw = false)
-                } else sampleData(quran,sample.place,CalendarSettings(lead = sample.lead),sample.position,theme,sample.clockStyle)
+                } else sampleData(quran,sample.place,CalendarSettings(lead = sample.lead),sample.position,theme,sample.clockStyle, now = sample.at?.let(::tomorrowAt) ?: Instant.now().epochSecond)
                 val width = sample.cells.width.value
                 val height = sample.cells.height.value
-                val face = drawing.render(sample.kind,data,sample.design,width,height,sample.design.treatment != Treatment.Madinah,resources.displayMetrics.density,scale,thumbnail = sample.design.treatment == Treatment.Madinah)
+                // The painted places are downloads, so the board draws them from the gallery's small pictures.
+                val painted = sample.design.treatment == Treatment.Madinah || sample.design.treatment == Treatment.Picture
+                val face = drawing.render(sample.kind,data,sample.design,width,height,!painted,resources.displayMetrics.density,scale,thumbnail = painted)
                 board.addView(caption("${sample.name}, ${width.toInt()} × ${height.toInt()} dp"))
                 val rendered = face.views(scaled,height).apply(scaled,board)
                 if (sample.rtl) rendered.layoutDirection = android.view.View.LAYOUT_DIRECTION_RTL
@@ -101,7 +108,7 @@ class WidgetBoardActivity : Activity() {
 
     private class Sample(val name: String, val cells: DpSize, val kind: WidgetKind, val place: PrayerPlace? = samplePlace,
                          val lead: DateLead = DateLead.Hijri, val position: AyahRef? = null, val design: Appearance = Appearance.initial(kind),
-                         val clockStyle: ClockStyle = ClockStyle.Hours24, val rtl: Boolean = false)
+                         val clockStyle: ClockStyle = ClockStyle.Hours24, val rtl: Boolean = false, val at: String? = null)
 
     private companion object {
         const val WALLPAPER = 0xFF5B6168.toInt()
@@ -114,11 +121,20 @@ class WidgetBoardActivity : Activity() {
 
         const val LOG_TAG = "WidgetBoard"
 
+        // Tomorrow, so the time left never runs out while the board is drawn. It counts from now and is a day too long.
+        fun tomorrowAt(time: String): Long = LocalDate.now().plusDays(1).atTime(LocalTime.parse(time)).atZone(ZoneId.of(DRESDEN.zoneId)).toEpochSecond()
+
+        fun moment(time: String, look: Appearance = Appearance(paper = PaperStyle.Plain), size: DpSize = DpSize(406.dp, 93.dp)) =
+            Sample(time, size, WidgetKind.Prayer, design = look, at = time)
+
         // The parts, each fits one phone screen: the prayer faces with times, the smaller and the quiet prayer faces, Continue reading, the date.
         fun paper(style: PaperStyle): List<Sample> {
             val look = Appearance(paper = style)
             return listOf(
                 Sample("Timetable", DpSize(360.dp,183.dp), WidgetKind.Prayer, design = look),
+                Sample("Thread", DpSize(406.dp,93.dp), WidgetKind.Prayer, design = look),
+                Sample("Thread, twelve hours", DpSize(330.dp,93.dp), WidgetKind.Prayer, design = look, clockStyle = ClockStyle.Hours12),
+                Sample("Table", DpSize(170.dp,180.dp), WidgetKind.Prayer, design = look),
                 Sample("Next", DpSize(170.dp,180.dp), WidgetKind.Next, design = look),
                 Sample("Reading", DpSize(360.dp,183.dp), WidgetKind.Reading, position = AyahRef(36,8), design = look),
                 Sample("Date", DpSize(360.dp,183.dp), WidgetKind.Date, design = look),
@@ -130,6 +146,26 @@ class WidgetBoardActivity : Activity() {
         }
 
         val PARTS = mapOf(
+            // The day from morning to night. Then the choices a reader can make, and Arch.
+            "day" to listOf("05:32", "07:00", "10:00", "13:46", "14:55", "15:58", "17:00", "20:00", "23:30").map { moment(it) } + listOf("05:32", "14:55").map { moment(it, size = DpSize(406.dp, 207.dp)) },
+            "designs" to listOf(
+                moment("14:55", Appearance(), DpSize(406.dp, 207.dp)),
+                moment("14:55", Appearance(Treatment.Arch)),
+                moment("14:55", Appearance(Treatment.Arch), DpSize(406.dp, 207.dp)),
+                moment("14:55", Appearance(Treatment.Arch), DpSize(170.dp, 183.dp)),
+                moment("14:55", Appearance(countdown = false), DpSize(406.dp, 207.dp)),
+                moment("14:55", Appearance(countdown = false)),
+                moment("14:55", Appearance(place = true), DpSize(406.dp, 207.dp)),
+                moment("14:55", Appearance(paper = PaperStyle.Meridian, layout = TimetableLayout.Grid), DpSize(406.dp, 207.dp)),
+            ),
+            "next" to listOf(PaperStyle.Olive, PaperStyle.Bookplate, PaperStyle.Meridian, PaperStyle.Plain).map { Appearance(paper = it) }.plus(Appearance(Treatment.Arch)).flatMap { look ->
+                listOf(DpSize(406.dp, 93.dp), DpSize(170.dp, 183.dp), DpSize(170.dp, 64.dp)).map { Sample(look.title, it, WidgetKind.Next, design = look) }
+            },
+            "landscape" to listOf(ScenePicture.AqsaSunset, ScenePicture.OliveTree).map { Appearance(Treatment.Picture, it) }.flatMap { look ->
+                listOf(DpSize(406.dp, 207.dp), DpSize(406.dp, 93.dp), DpSize(360.dp, 64.dp), DpSize(170.dp, 183.dp)).map { moment("14:55", look, it) } +
+                    listOf(DpSize(406.dp, 93.dp), DpSize(170.dp, 183.dp)).map { Sample("Next", it, WidgetKind.Next, design = look) } +
+                    Sample("Date", DpSize(406.dp, 93.dp), WidgetKind.Date, design = look)
+            },
             "bounds" to listOf(
                 Sample("Tomorrow", DpSize(132.dp,58.dp), WidgetKind.Next),
                 Sample("Square", DpSize(146.dp,159.dp), WidgetKind.Next, design = Appearance()),
@@ -150,6 +186,8 @@ class WidgetBoardActivity : Activity() {
             "meridian" to paper(PaperStyle.Meridian),
             "plain" to paper(PaperStyle.Plain),
             "times" to listOf(
+                prayer("Galaxy S24+, 4 x 2", DpSize(406.dp, 207.dp), DRESDEN),
+                prayer("Galaxy S24+, 4 x 1", DpSize(406.dp, 93.dp), DRESDEN),
                 prayer("Card, 4 x 2", DpSize(360.dp, 183.dp), DRESDEN),
                 prayer("Card, 3 x 2", DpSize(270.dp, 183.dp), DRESDEN),
                 prayer("Square, 2 x 2", DpSize(170.dp, 183.dp), DRESDEN),
@@ -175,6 +213,8 @@ class WidgetBoardActivity : Activity() {
             "date" to listOf(
                 date("Date, 4 x 2", DpSize(360.dp, 183.dp), DateLead.Hijri),
                 date("Date, 4 x 1", DpSize(360.dp, 64.dp), DateLead.Hijri),
+                date("Galaxy S24+, 4 x 1", DpSize(406.dp, 93.dp), DateLead.Hijri),
+                date("Date, 2 x 1", DpSize(170.dp, 64.dp), DateLead.Hijri),
                 date("Date, 2 x 2", DpSize(170.dp, 183.dp), DateLead.Hijri),
                 date("Date, Gregorian first, 4 x 2", DpSize(360.dp, 183.dp), DateLead.Gregorian),
                 date("Date, a short 4 x 2", DpSize(330.dp, 130.dp), DateLead.Hijri),

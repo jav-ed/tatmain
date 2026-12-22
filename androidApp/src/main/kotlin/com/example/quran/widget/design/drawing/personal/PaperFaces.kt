@@ -1,4 +1,4 @@
-package com.example.quran.widget.design.drawing.paper
+package com.example.quran.widget.design.drawing.personal
 
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -6,6 +6,10 @@ import com.example.quran.feature.calendar.widget.DateWidgetState
 import com.example.quran.feature.reader.widget.ReadingWidgetState
 import com.example.quran.widget.appearance.PaperStyle
 import com.example.quran.widget.design.drawing.Page
+import com.example.quran.widget.design.drawing.paper.binding
+import com.example.quran.widget.design.drawing.paper.dial
+import com.example.quran.widget.design.drawing.paper.olive
+import com.example.quran.widget.design.drawing.paper.paperAccent
 import kotlin.math.min
 
 private val middle = Paint.Align.CENTER
@@ -86,7 +90,7 @@ internal fun Page.printedDate(state: DateWidgetState) {
         val y = h*.595f
         dial(w/2, y, radius)
         center(d.weekday, y-radius*.456f, radius*.19f, radius*1.04f, quiet, type.sans)
-        center(d.leadDay, y-radius*.055f, radius*.57f, radius*1.31f)
+        word(d.leadDay, w/2, y-radius*.055f, radius*.57f, radius*1.31f, ink, voice, middle, grow = 1f)
         center(d.leadRest, y+radius*.316f, radius*.214f, radius*1.30f)
         d.other?.let { center(it, h*.9f, min(16f, h*.108f), w-26f, gold, type.sans) }
         return
@@ -99,30 +103,32 @@ internal fun Page.printedDate(state: DateWidgetState) {
         line(20f,h*.18f,w-20,h*.18f,gold,alpha=135)
         line(2*x,h*.25f,2*x,h*.91f,gold,alpha=135)
         dial(x,h*.705f,radius)
-        word(d.leadDay,x,h*.59f,radius*.73f,radius*1.26f,ink,voice,middle)
+        word(d.leadDay,x,h*.59f,radius*.73f,radius*1.26f,ink,voice,middle,grow = 1f)
         word(d.leadRest,x,h*.83f,radius*.24f,radius*1.38f,ink,voice,middle)
         eventTitle(event.name, w*.775f, w*.38f)
-        word(event.timing,w*.775f,h*.68f,15f,w*.38f,gold,type.sans,middle)
+        word(event.timing,w*.775f,h*.70f,15f,w*.38f,gold,type.sans,middle)
         return
     }
     val top = if (bound) 13f else 5f
     val bottom = h-top-(if (event != null) 46f else 0f)
     val band = bottom-top
-    val left = olive && wide
+    val left = olive && w >= 250f
     val x = if (left) 21f else w/2
     val align = if (left) Paint.Align.LEFT else middle
     val room = when { left -> w*.52f-x; bound -> w*.68f; else -> w-25 }
     if (bound) binding(h*.43f, band, true)
-    if (olive) olive(if (wide) w*.475f else w*.31f, if (wide) bottom else h*.21f, corner = !wide)
-    val weekdayRoom = if (olive && !wide) w*.56f else room
+    if (olive) olive(if (left) w*.475f else w*.31f, if (left) bottom else h*.21f, corner = !left)
+    val weekdayRoom = if (olive && !left) w*.56f else room
     word(d.weekday,x,top+band*.105f,min(16f,band*.13f),weekdayRoom,quiet,type.sans,align)
-    word(d.leadDay,x,top+band*.394f,min(79f,band*.41f),room,ink,voice,align)
+    word(d.leadDay,x,top+band*.394f,min(79f,band*.41f),room,ink,voice,align,grow = 1f)
     word(d.leadRest,x,top+band*.676f,min(24f,band*.144f),room,ink,voice,align)
     d.other?.let { word(it,x,top+band*.88f,min(18f,band*.12f),room,gold,type.sans,align) }
     if (event != null) {
         line(22f,bottom+1,w-22,bottom+1,gold,alpha=126)
-        center(event.name,bottom+15,14f,w-42,gold,type.sans)
-        center(event.timing,bottom+33,13f,w-42,quiet,type.sans)
+        // It stands where the date above it stands.
+        val eventX = if (left) 22f else x
+        word(event.name,eventX,bottom+15,14f,w-44,gold,type.sans,align)
+        word(event.timing,eventX,bottom+33,13f,w-44,quiet,type.sans,align)
     }
 }
 
@@ -134,12 +140,12 @@ private fun Page.eventTitle(name: String, x: Float, room: Float) {
     }
     val space = name.indices.filter { name[it] == ' ' }
     if (measure.measureText(name) <= room || space.isEmpty()) {
-        word(name, x, h*.48f, 20f, room, ink, voice, middle)
+        word(name, x, h*.50f, 20f, room, ink, voice, middle)
         return
     }
     val cut = name.indexOf(" (").takeIf { it > 0 } ?: space.minBy { index ->
         maxOf(measure.measureText(name, 0, index), measure.measureText(name, index+1, name.length))
     }
-    word(name.substring(0, cut), x, h*.406f, 20f, room, ink, voice, middle)
-    word(name.substring(cut+1), x, h*.54f, 16f, room, quiet, type.sans, middle)
+    word(name.substring(0, cut), x, h*.44f, 20f, room, ink, voice, middle)
+    word(name.substring(cut+1), x, h*.57f, 16f, room, quiet, type.sans, middle)
 }

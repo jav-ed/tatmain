@@ -25,7 +25,7 @@ from Build.bounded_gradle import run_gradle  # noqa: E402
 
 OUT = ROOT / "Scratch/Screenshots/Widget/Board"
 TEST = "com.example.quran.widget.WidgetBoardPictures"
-PARTS = ["times", "states", "reading", "date", "large", "olive", "bookplate", "meridian", "plain", "player", "bounds"]
+PARTS = ["times", "day", "designs", "landscape", "next", "states", "reading", "date", "large", "olive", "bookplate", "meridian", "plain", "player", "bounds"]
 # The board is drawn at xxhdpi (the test's @Config); the page divides by it so a face shows at its size in dp, as on a phone.
 DENSITY = 2.625
 
@@ -34,7 +34,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--theme", nargs="+", default=["Ink", "InkNight"], help="AppTheme names, as in the app's theme setting")
     parser.add_argument("--scale", nargs="+", default=["1", "1.3", "2"], help="the reader's text sizes (font scale)")
-    parser.add_argument("--part", nargs="+", default=PARTS, choices=PARTS, help="times: the prayer faces with times; states: the short prayer sizes and the Ask and Quiet faces; reading: Continue reading; date: the date")
+    parser.add_argument("--part", nargs="+", default=PARTS, choices=PARTS, help="times: the prayer faces with times; day: from morning to night; designs: Arch and the choices in Details; next: Next prayer; states: the short prayer sizes and the Ask and Quiet faces; reading: Continue reading; date: the date")
     parser.add_argument("--wait-lock", type=float, default=300, help="seconds to wait for the shared build lock, 0-600")
     parser.add_argument("--write-picker", action="store_true", help="Refresh the five packaged picker previews from the same renderer")
     args = parser.parse_args()

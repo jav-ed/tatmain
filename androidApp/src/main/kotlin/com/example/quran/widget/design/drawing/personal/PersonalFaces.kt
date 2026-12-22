@@ -1,4 +1,4 @@
-package com.example.quran.widget.design.drawing
+package com.example.quran.widget.design.drawing.personal
 
 import android.graphics.Paint
 import android.graphics.Path
@@ -6,8 +6,11 @@ import android.graphics.Typeface
 import com.example.quran.feature.calendar.widget.DateWidgetState
 import com.example.quran.feature.reader.widget.ReadingWidgetState
 import com.example.quran.widget.appearance.Treatment
+import com.example.quran.widget.design.drawing.CAPITAL
+import com.example.quran.widget.design.drawing.Page
+import com.example.quran.widget.design.drawing.arch
+import com.example.quran.widget.design.drawing.paper.paperAccent
 import kotlin.math.min
-import com.example.quran.widget.design.drawing.paper.*
 
 internal fun Page.day(state: DateWidgetState): String {
     if (look.printedPaper) {
@@ -24,9 +27,21 @@ internal fun Page.day(state: DateWidgetState): String {
         center(d.lead, if (twoLines) h*.36f else h/2, 19f, w-30)
         if (twoLines) center(d.other ?: d.weekday, h*.71f, 13f, w-28, quiet, type.sans)
     } else if (h < 100) {
-        word(d.leadDay,16f,h*.49f,30f,38f,ink,voice)
-        word(d.leadRest,60f,if (h<47) h/2 else h*.33f,16f,w-75,ink,voice)
-        if (h>=47) word(d.other ?: d.weekday,60f,h*.7f,12f,w-75,quiet)
+        // The day of today at one end, what comes next at the other.
+        val edge = 25f
+        val low = h < 47f
+        val coming = state.coming?.takeIf { w >= 300f && !low && look.date }
+        val end = if (coming != null || low) w*.6f else w-edge
+        val size = min(h*.58f, 48f)
+        val x = edge + word(d.leadDay,edge,h/2,size,w*.2f,ink,voice) + 13
+        word(d.leadRest,x,if (low) h/2 else h*.35f,min(19f, h*.27f),end-x,ink,voice,like = CAPITAL)
+        if (!low) word(d.other ?: d.weekday,x,h*.69f,13f,end-x,quiet,like = CAPITAL)
+        val right = w-edge
+        if (coming != null) {
+            // The short name fits a strip. The spoken text has the whole one.
+            word(coming.name.substringBefore(" ("),right,h*.35f,13.5f,right-w*.6f-8,gold,align = Paint.Align.RIGHT,like = CAPITAL)
+            word(coming.timing,right,h*.69f,13f,right-w*.6f-8,quiet,align = Paint.Align.RIGHT,like = CAPITAL)
+        } else if (low) word(d.weekday,right,h/2,13f,right-w*.6f-8,quiet,align = Paint.Align.RIGHT,like = CAPITAL)
     } else {
         val next = state.coming?.takeIf { w >= 250 && h >= 163 && look.date }
         val bottom = if (next != null) h-54 else h
@@ -34,7 +49,8 @@ internal fun Page.day(state: DateWidgetState): String {
         val room = bottom-top
         val band = if (arch) w*.69f else w-28
         center(d.weekday,top+room*.1f,min(14f,room*.128f),band,gold,type.sans)
-        center(d.leadDay,top+room*.39f,min(79f,room*.418f),band)
+        // Large enough at every text size. Growing, it would touch the month.
+        word(d.leadDay,w/2,top+room*.39f,min(79f,room*.418f),band,ink,voice,Paint.Align.CENTER,grow = 1f)
         center(d.leadRest,top+room*.697f,min(23f,room*.144f),band)
         d.other?.let { center(it,top+room*.863f,min(14f,room*.123f),band,quiet,type.sans) }
         if (next!=null) {
@@ -77,10 +93,10 @@ internal fun Page.reading(state: ReadingWidgetState): String {
     } else {
         val left = if (narrow) margin else 43f
         val column = (if (arabic) w*.64f else w-margin)-left
-        if (!line) word(state.label,left,h*.2f,13f,column,gold,bold=true)
-        word(state.name,left,h*(if(line) .33f else .487f),if (line) 19f else 27f,column,ink,voice)
-        word(detail,left,h*(if(line) .72f else .714f),13f,w-left-margin-(if(line && arabic) w*.31f else 0f),quiet)
-        if (arabic) word(state.arabicName,w-margin,h*.48f,if(line) 24f else 35f,w*.29f,ink,Typeface.DEFAULT,Paint.Align.RIGHT)
+        if (!line) word(state.label,left,h*.17f,14f,column,gold)
+        word(state.name,left,h*(if(line) .33f else .47f),if (line) min(23f,h*.33f) else min(38f,h*.21f),column,ink,voice)
+        word(detail,left,h*(if(line) .72f else .72f),if (line) 13f else 14.5f,w-left-margin-(if(line && arabic) w*.31f else 0f),quiet)
+        if (arabic) word(state.arabicName,w-margin,h*.48f,if(line) min(30f,h*.42f) else min(46f,h*.25f),w*.29f,ink,Typeface.DEFAULT,Paint.Align.RIGHT)
     }
     if (seam) {
         line(margin,h-13,w-margin,h-13,ink,2f,42)

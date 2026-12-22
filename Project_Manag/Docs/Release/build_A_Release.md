@@ -17,6 +17,16 @@ Since 2026-12-20, each new APK workflow run on `main` appends `-dev.N` using [Gi
 
 A numbered APK uses `(major × 10000 + minor × 100 + patch) × 10000`. Its previews use that code minus 10,000 plus the run number. Gradle and [the APK checker](../../../Code/CI_CD/Steps/apk_version.py) enforce the Android limit and refuse run numbers outside 1–9,999. Extend the scheme before workflow run 10,000. Once the chosen version is public, previews target the next patch until the owner selects another version. This keeps Android upgrades possible in both directions between preview and numbered channels. No draft is created for that automatic patch target.
 
+## See it on the phone first
+
+Before anything is committed or pushed, the owner sees it on their own phone (owner, 2026-12-22). A debug build cannot replace the release there, so build the working tree with the release key. Give it the number of the last APK workflow run, then the next build of `main` still installs over it.
+
+```bash
+fnox exec -c Code/Secrets/app_signing.toml -- Code/CI_CD/Steps/phone_build.sh 28
+```
+
+The APK goes to `Scratch/Release/Phone/` and is published nowhere. Install it with `build_and_run.py --no-build --no-launch --apk`, which keeps the reader's data.
+
 ## Prepare a numbered draft
 
 ```bash

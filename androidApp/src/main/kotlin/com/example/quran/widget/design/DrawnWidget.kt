@@ -1,10 +1,18 @@
 package com.example.quran.widget.design
 
 import android.content.Context
-import androidx.compose.runtime.*
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.unit.DpSize
-import androidx.glance.*
-import androidx.glance.appwidget.*
+import androidx.glance.GlanceId
+import androidx.glance.GlanceModifier
+import androidx.glance.LocalSize
+import androidx.glance.appwidget.AndroidRemoteViews
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.appWidgetBackground
+import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.layout.fillMaxSize
@@ -53,7 +61,10 @@ internal abstract class DrawnWidget(private val kind: WidgetKind) : GlanceAppWid
             val snapshot = rememberRedrawn(first) { load() }
             val size = LocalSize.current
             val drawing by produceState<Pair<Snapshot, Drawing>?>(null, snapshot, size) {
-                value = snapshot to snapshot.draw(size)
+                val drawn = snapshot.draw(size)
+                // Only a face that moves asks for steps. When it is resized to another face, the last step still comes and nothing sets a new one.
+                drawn.stepAt?.let { WidgetRedraw.scheduleStep(context, kind, it) }
+                value = snapshot to drawn
             }
             drawing?.let { (rendered, art) ->
                 val modifier = GlanceModifier.fillMaxSize().appWidgetBackground()

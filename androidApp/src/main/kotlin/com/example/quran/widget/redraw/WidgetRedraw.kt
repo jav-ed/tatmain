@@ -54,6 +54,14 @@ internal object WidgetRedraw {
     }
 
     /**
+     * A picture of [kind] moves on at [utcSeconds] although it is still right. It has an alarm of its own: the one of [scheduleNext] stays set beside it, so a step that is
+     * late or lost never delays a new prayer or a new day.
+     */
+    fun scheduleStep(context: Context, kind: WidgetKind, utcSeconds: Long?) {
+        CallAlarms(context).scheduleStep(Intent(context, WidgetRedrawReceiver::class.java).setAction(ACTION_STEP).putExtra(EXTRA_KIND, kind.name), kind.ordinal, utcSeconds)
+    }
+
+    /**
      * A widget was drawn, so one is placed: the receiver of the clock, restart and update broadcasts listens. Asked on every drawing, not only when the first widget
      * is placed, so an update of the app that renamed the receiver cannot leave it silent while widgets stand on the home screen.
      */
@@ -66,10 +74,13 @@ internal object WidgetRedraw {
     /** The last widget of [kind] was taken away: its alarm goes, and when no widget of any kind is left, nothing of the widgets is left running. */
     fun removed(context: Context, kind: WidgetKind) {
         scheduleNext(context, kind, null)
+        scheduleStep(context, kind, null)
         val manager = AppWidgetManager.getInstance(context)
         if (WidgetKind.entries.any { manager.getAppWidgetIds(ComponentName(context, it.receiverClass)).isNotEmpty() }) return
         context.packageManager.setComponentEnabledSetting(ComponentName(context, WidgetRedrawReceiver::class.java), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
     }
 
     const val ACTION_REDRAW = "com.example.quran.widget.REDRAW"
+    const val ACTION_STEP = "com.example.quran.widget.STEP"
+    const val EXTRA_KIND = "kind"
 }

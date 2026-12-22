@@ -6,6 +6,8 @@ import com.example.quran.core.calendar.dateLines
 import com.example.quran.core.prayer.ClockStyle
 import com.example.quran.core.prayer.PrayerSettings
 import com.example.quran.core.prayer.model.Prayer
+import com.example.quran.core.prayer.place.DevicePlace
+import com.example.quran.core.prayer.place.PrayerPlace
 import com.example.quran.core.prayer.schedule.PrayerOutlook
 import com.example.quran.core.prayer.schedule.prayerOutlook
 import com.example.quran.core.time.TimeText
@@ -36,30 +38,48 @@ sealed interface PrayerWidgetState {
         override val redrawAtUtcSeconds: Long? get() = null
     }
 
-    /** The sun and the rules give no times today at [place], or the next prayer is not known: [words] says so, and the widget shows no time it cannot calculate. */
-    data class Quiet(val words: String, val place: String, val date: DateLines, override val redrawAtUtcSeconds: Long) : PrayerWidgetState
+    /** The sun and the rules give no times today, or the next prayer is not known: [words] says so under [title], and the widget shows no time it cannot calculate. */
+    data class Quiet(val words: String, val title: String, val date: DateLines, override val redrawAtUtcSeconds: Long) : PrayerWidgetState
 
     data class Ready(
         val next: WidgetNextPrayer,
         val times: List<WidgetTime>,
         /** The date at the place, the calendar the reader put first leading. */
         val date: DateLines,
-        val place: String,
+        /** The leading date without its year ("13 Rajab"), to stand beside another text. */
+        val shortDate: String,
+        /** The name of the place, or null for the one the phone found by itself: its name ("My place") tells the reader nothing. */
+        val place: String?,
+        val progress: DayProgress,
+        /** The moment [progress] was read. */
+        val nowUtcSeconds: Long,
         override val redrawAtUtcSeconds: Long,
-    ) : PrayerWidgetState
+    ) : PrayerWidgetState {
+        /**
+         * The six times with one of them always marked as next. After Isha that is the Fajr of tomorrow: it stands in Fajr's row with tomorrow's time, so the table agrees with
+         * the large line beside it. The prayer times notification keeps [times], the day as it was.
+         */
+        val comingTimes: List<WidgetTime> get() =
+            if (progress.reached >= 0 || times.any { it.next }) times
+            else listOf(times.first().copy(clock = next.clock, passed = false, next = true)) + times.drop(1)
+    }
 }
 
 /** The widget at the moment [nowUtcSeconds], from the reader's prayer and calendar choices. Pure, like [prayerOutlook] it builds on. */
 fun prayerWidgetState(settings: PrayerSettings, calendar: CalendarSettings, clock: ZonedClock, nowUtcSeconds: Long): PrayerWidgetState =
     when (val outlook = prayerOutlook(settings, clock, nowUtcSeconds, calendar)) {
-        is PrayerOutlook.NotSet -> PrayerWidgetState.Ask("Prayer times", PrayerWords.CHOOSE_PLACE)
+        is PrayerOutlook.NotSet -> PrayerWidgetState.Ask(TITLE, PrayerWords.CHOOSE_PLACE)
         is PrayerOutlook.Unavailable -> PrayerWidgetState.Quiet(
             // The outlook of a day without times carries no Hijri date, so it is made here, once, as the calendar pages make it.
-            "No times at this place today", outlook.place.name, calendar.dateLines(outlook.day, gregorianYear = false),
+            "No times at this place today", outlook.place.shownName() ?: TITLE, calendar.dateLines(outlook.day, gregorianYear = false),
             clock.midnightAfter(outlook.day, outlook.place.zoneId, nowUtcSeconds),
         )
         is PrayerOutlook.Ready -> readyState(outlook, settings, calendar, clock)
     }
+
+private const val TITLE = "Prayer times"
+
+private fun PrayerPlace.shownName(): String? = name.takeIf { it != DevicePlace.NAME }
 
 private fun readyState(outlook: PrayerOutlook.Ready, settings: PrayerSettings, calendar: CalendarSettings, clock: ZonedClock): PrayerWidgetState {
     val now = outlook.nowUtcSeconds
@@ -68,7 +88,7 @@ private fun readyState(outlook: PrayerOutlook.Ready, settings: PrayerSettings, c
     // Every one of the six times changes the picture (a time is passed, the next one moves on), and so does the new day at the place.
     val midnight = clock.midnightAfter(outlook.day, outlook.place.zoneId, now)
     val redraw = (outlook.times.map { it.utcSeconds }.filter { it > now } + midnight).min()
-    val next = outlook.next ?: return PrayerWidgetState.Quiet("The next prayer is not known", outlook.place.name, date, redraw)
+    val next = outlook.next ?: return PrayerWidgetState.Quiet("The next prayer is not known", outlook.place.shownName() ?: TITLE, date, redraw)
     val use24Hours = settings.clock == ClockStyle.Hours24
     val heading = PrayerWords.nextHeading(next.prayer, next.tomorrow, outlook.friday)
     val clockText = TimeText.clockText(next.secondOfDay, use24Hours)
@@ -92,9 +112,10 @@ private fun readyState(outlook: PrayerOutlook.Ready, settings: PrayerSettings, c
             )
         },
         date = date,
-        place = outlook.place.name,
+        shortDate = DateLines.of(outlook.day, outlook.hijri?.date, calendar.lead, gregorianYear = false, hijriYear = false).lead,
+        place = outlook.place.shownName(),
+        progress = dayProgress(outlook.times.map { it.utcSeconds }, now, next.utcSeconds.takeIf { next.tomorrow }),
+        nowUtcSeconds = now,
         redrawAtUtcSeconds = redraw,
     )
 }
-
-// The first moment of the day after [day] on the wall of [zoneId]. The offset is read at the guess, so a change of daylight saving that night is counted.

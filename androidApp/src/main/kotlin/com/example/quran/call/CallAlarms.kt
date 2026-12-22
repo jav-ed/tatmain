@@ -47,6 +47,18 @@ class CallAlarms(context: Context) {
         }
     }
 
+    /**
+     * One small step of a picture that is still right, like the line of the day in the prayer times widget. It never wakes the phone and gives way to everything else: where an
+     * idle alarm could cost a call its place (Android 11 and older, or no exact alarms) it is a plain one, which waits while Battery saver is on.
+     */
+    internal fun scheduleStep(step: Intent, slot: Int, utcSeconds: Long?) {
+        val pending = broadcast(step, slot)
+        manager.cancel(pending)
+        if (utcSeconds == null) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && canSetExact()) manager.setExactAndAllowWhileIdle(AlarmManager.RTC, utcSeconds * MILLIS, pending)
+        else manager.set(AlarmManager.RTC, utcSeconds * MILLIS, pending)
+    }
+
     private fun broadcast(intent: Intent, slot: Int): PendingIntent =
         PendingIntent.getBroadcast(context, slot, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 

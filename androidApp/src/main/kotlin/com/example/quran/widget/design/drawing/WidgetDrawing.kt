@@ -1,7 +1,14 @@
 package com.example.quran.widget.design.drawing
 
 import android.content.Context
-import android.graphics.*
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.graphics.Shader
 import androidx.compose.ui.graphics.toArgb
 import com.example.quran.QuranApplication
 import com.example.quran.core.design.scene.painted.WidgetPaintings
@@ -9,16 +16,31 @@ import com.example.quran.core.scene.ScenePicture
 import com.example.quran.core.design.theme.QuranColors
 import com.example.quran.widget.appearance.PaperStyle
 import com.example.quran.widget.WidgetKind
-import com.example.quran.widget.design.drawing.player.*
+import com.example.quran.widget.design.drawing.player.PlayerFace
+import com.example.quran.widget.design.drawing.player.PlayerPortraits
+import com.example.quran.widget.design.drawing.player.madinah
+import com.example.quran.widget.design.drawing.player.playerInks
+import com.example.quran.widget.design.drawing.prayer.prayer
+import com.example.quran.widget.design.drawing.prayer.prayerLayout
+import com.example.quran.feature.prayer.widget.PrayerWidgetState
 import com.example.quran.widget.player.Control
-import com.example.quran.widget.design.drawing.paper.*
+import com.example.quran.widget.design.drawing.paper.binding
+import com.example.quran.widget.design.drawing.paper.dial
+import com.example.quran.widget.design.drawing.paper.olive
+import com.example.quran.widget.design.drawing.paper.paperInks
+import com.example.quran.widget.design.drawing.paper.paperStock
 import com.example.quran.widget.appearance.Appearance
 import com.example.quran.widget.appearance.Treatment
 import com.example.quran.widget.appearance.TimetableLayout
 import com.example.quran.widget.design.WidgetData
+import com.example.quran.widget.design.drawing.personal.day
+import com.example.quran.widget.design.drawing.personal.reading
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlin.math.*
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 internal fun Context.widgetPreview(scene: ScenePicture): Bitmap {
     val pack = checkNotNull(scene.packId) { "No preview pack for $scene" }.substringAfter(':')
@@ -27,7 +49,9 @@ internal fun Context.widgetPreview(scene: ScenePicture): Bitmap {
     }
 }
 
-internal class Drawing(val bitmap: Bitmap, val timer: Countdown?, val description: String, val missing: Boolean = false, val controls: List<Control> = emptyList())
+/** [stepAt] is set by a picture that moves on slowly, see [Page.stepAt]. */
+internal class Drawing(val bitmap: Bitmap, val timer: Countdown?, val description: String, val missing: Boolean = false, val controls: List<Control> = emptyList(),
+                       val stepAt: Long? = null)
 
 /** Gallery and launcher use the same dp coordinates. Bound each host bitmap because Android keeps several orientations. */
 internal class WidgetDrawing(private val app: Context) {
@@ -76,10 +100,13 @@ internal class WidgetDrawing(private val app: Context) {
             else -> Inks(colors.text.toArgb(),colors.textSecondary.toArgb(),colors.ornamentText.toArgb(),colors.background.toArgb())
         }
         // A launcher Chronometer keeps counting below zero until the host receives the next view.
-        val layout = if (data.exactRedraw) look else look.copy(countdown = false)
-        val page = Page(canvas,width,height,layout,inks,type,fontScale.coerceAtLeast(1f),live)
+        val shown = if (data.exactRedraw) look else look.copy(countdown = false)
+        val page = Page(canvas,width,height,shown,inks,type,fontScale.coerceAtLeast(1f),live)
+        val times = (data.prayer as? PrayerWidgetState.Ready)?.takeIf { kind == WidgetKind.Prayer || kind == WidgetKind.Next }
+        val layout = times?.let { prayerLayout(width,height,page.scale,shown,it.next.clock,alone = kind == WidgetKind.Next) }
+        val onlyTimes = layout?.onlyTimes == true
         canvas.drawColor(inks.ground)
-        if (arch) page.arch()
+        if (arch) page.arch(flat = onlyTimes)
         if (look.printedPaper) page.paperStock()
         if (scene != null && scene != ScenePicture.Quiet && scene != ScenePicture.PlainSky) {
             val art = if (thumbnail) {
@@ -91,8 +118,7 @@ internal class WidgetDrawing(private val app: Context) {
                 page.center(words, height / 2, 16f, width-20, inks.text, type.sans)
                 return@withContext Drawing(bitmap,null,words,missing = true)
             }
-            if (kind == WidgetKind.Player) page.madinah(art) else page.landscape(art,scene,kind)
-
+            if (kind == WidgetKind.Player) page.madinah(art) else page.landscape(art,scene,kind,onlyTimes)
         }
         val description = when (kind) {
             WidgetKind.Player -> {
@@ -101,15 +127,15 @@ internal class WidgetDrawing(private val app: Context) {
                 val controls = PlayerFace(page, card, face).draw()
                 return@withContext Drawing(bitmap, null, card.spoken, controls = controls)
             }
-            WidgetKind.Next, WidgetKind.Prayer -> page.prayer(data.prayer, kind == WidgetKind.Next)
+            WidgetKind.Next, WidgetKind.Prayer -> page.prayer(data.prayer, layout)
             WidgetKind.Date -> page.day(data.day)
             WidgetKind.Reading -> page.reading(checkNotNull(data.reading) { "The reading widget needs the saved reading position" })
         }
-        Drawing(bitmap,page.timer,description)
+        Drawing(bitmap,page.timer,description,stepAt = page.stepAt)
     }
 }
 
-private fun Page.landscape(art: Bitmap, scene: ScenePicture, kind: WidgetKind) {
+private fun Page.landscape(art: Bitmap, scene: ScenePicture, kind: WidgetKind, onlyTimes: Boolean) {
     val light = scene == ScenePicture.OliveTree
     val height = if (h > 249 && w > 248 && !light && kind == WidgetKind.Prayer && look.layout != TimetableLayout.Focus) min(h,w*.71f) else h
     val size = max(w/art.width,height/art.height)
@@ -118,11 +144,11 @@ private fun Page.landscape(art: Bitmap, scene: ScenePicture, kind: WidgetKind) {
     val y = (height-art.height*size) * (if (height < 100) .6f else .45f)
     canvas.drawBitmap(art,null,RectF(x,y,x+art.width*size,y+art.height*size),paint)
     val personal = kind == WidgetKind.Date || kind == WidgetKind.Reading
-    val narrow = w < 246 || personal || kind == WidgetKind.Next || look.layout == TimetableLayout.Focus
+    val narrow = w < 246 || personal || onlyTimes || kind == WidgetKind.Next || look.layout == TimetableLayout.Focus
     val c = inks.ground
     fun tint(alpha: Int) = (c and 0xffffff) or (alpha shl 24)
     paint.shader = if (narrow) LinearGradient(0f,0f,0f,h,
-        intArrayOf(tint(212),tint(191),tint(172),tint(if (personal || h<96 || w>=246) 185 else 34)),floatArrayOf(0f,.45f,.69f,1f),Shader.TileMode.CLAMP)
+        intArrayOf(tint(212),tint(191),tint(172),tint(if (personal || onlyTimes || h<96 || w>=246) 185 else 34)),floatArrayOf(0f,.45f,.69f,1f),Shader.TileMode.CLAMP)
         else LinearGradient(0f,0f,w,0f,intArrayOf(tint(237),tint(if(light) 197 else 158),tint(12)),floatArrayOf(0f,.38f,.84f),Shader.TileMode.CLAMP)
     canvas.drawRect(0f,0f,w,h,paint)
     if (!narrow) {

@@ -55,7 +55,7 @@ val mirroredAppId: String? = Regex("""(?m)^package\s*=\s*"([^"]+)"""")
     .find(providers.fileContents(rootProject.layout.projectDirectory.file("Project_Manag/Docs/Setup/App_Skills/app_skills.toml")).asText.get())?.groupValues?.get(1)
 check(mirroredAppId == appId) { "app_skills.toml says android.package = $mirroredAppId but gradle.properties says tatmain.applicationId = $appId: make them the same (gradle.properties is the source)" }
 
-// The release key: a decoded keystore file and its password and alias, set only by release_apk.sh.
+// The release key: a decoded keystore file and its password and alias, set only by release_apk.sh and phone_build.sh.
 val releaseKeystore = providers.environmentVariable("TATMAIN_KEYSTORE_FILE")
 val releaseKeystorePassword = providers.environmentVariable("TATMAIN_KEYSTORE_PASSWORD")
 val releaseKeyAlias = providers.environmentVariable("TATMAIN_KEY_ALIAS")

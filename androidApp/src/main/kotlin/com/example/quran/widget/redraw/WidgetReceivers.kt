@@ -28,14 +28,19 @@ internal abstract class KindReceiver(private val kind: WidgetKind) : GlanceAppWi
 /**
  * Draws every widget again: a widget's own alarm, a change of the clock or the time zone, a restart (the system drops the alarms) and an update of the app.
  * Turned off in the manifest and turned on only while a widget is placed, so none of these broadcasts starts the app without a widget. Every intent that reaches it
- * means the same, so the action is not read.
+ * means the same, except a step ([WidgetRedraw.scheduleStep]), which draws its own kind alone.
  */
 class WidgetRedrawReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val done = goAsync()
         val app = context.applicationContext
         CoroutineScope(Dispatchers.Default).launch {
-            try { WidgetRedraw.all(app) } finally { done.finish() }
+            try {
+                if (intent.action == WidgetRedraw.ACTION_STEP) {
+                    val kind = requireNotNull(intent.getStringExtra(WidgetRedraw.EXTRA_KIND)) { "A step names the kind of widget it draws" }
+                    WidgetRedraw.refresh(app, WidgetKind.valueOf(kind))
+                } else WidgetRedraw.all(app)
+            } finally { done.finish() }
         }
     }
 }

@@ -64,14 +64,15 @@ internal fun Page.binding(midY: Float, room: Float, flowers: Boolean) {
     }
 }
 
-internal fun Page.dial(cx: Float, cy: Float, radius: Float) {
+/** [way] is where the sun stands on the arc, from 0 to 1. Without a time to show it stays at noon, as an ornament. */
+internal fun Page.dial(cx: Float, cy: Float, radius: Float, way: Float = .5f) {
     canvas.save()
     canvas.translate(cx, cy)
     canvas.scale(radius / 98f, radius / 98f)
     val tick=pen(.75f,180)
-    for (k in -40..40) {
+    for (k in -TICKS..TICKS) {
         canvas.save()
-        canvas.rotate(2.82f*k)
+        canvas.rotate(TICK*k)
         val len=when {k%10==0->13f; k%5==0->8f; else->4f}
         line(0f,-94f,0f,-94f+len,gold,if (len>9) 1.15f else .68f,210)
         if(k%10==0) dot(0f,-77f,1f,gold)
@@ -80,7 +81,7 @@ internal fun Page.dial(cx: Float, cy: Float, radius: Float) {
     for (r in listOf(97f,97.9f,86f)) {
         canvas.drawArc(-r,-r,r,r,155f,230f,false,tick)
     }
-    // Central ornament stays fixed at noon.
+    canvas.rotate(TICK*TICKS*(2*way-1))
     dot(0f,-86f,10f,inks.ground)
     canvas.drawCircle(0f,-86f,8.5f,tick)
     dot(0f,-86f,5.6f,gold)
@@ -186,9 +187,16 @@ private fun Page.contours(green: Int) {
 }
 
 // Strips and empty states leave the centre clear for the full text.
+/** The edge of a card that holds only the six times. A sprig or a scale would run through them, so only the binding of Bookplate stays. */
+internal fun Page.paperFrame() {
+    if (look.paper == PaperStyle.Bookplate) binding(h/2, h, false)
+}
+
+/** The picture of a card that holds only a few words. A strip has no room for one: cut down to its height, a sprig or a scale looks like a smudge. */
 internal fun Page.paperAccent() {
+    if (h < 100f) return paperFrame()
     when (look.paper) {
-        PaperStyle.Olive -> olive(min(w*.24f, 70f), min(h*.21f, 14f), corner = true)
+        PaperStyle.Olive -> olive(min(w*.42f, 120f), h*.34f, corner = true)
         PaperStyle.Bookplate -> binding(h/2, h, false)
         PaperStyle.Meridian -> {
             val length = min(w*.35f, 96f)
@@ -200,3 +208,6 @@ internal fun Page.paperAccent() {
         PaperStyle.Plain -> Unit
     }
 }
+
+private const val TICKS = 40
+private const val TICK = 2.82f

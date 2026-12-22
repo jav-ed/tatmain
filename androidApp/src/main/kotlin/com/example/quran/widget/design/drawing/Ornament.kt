@@ -6,7 +6,8 @@ import kotlin.math.*
 // Both the border and the timetable measure from the same inner edge.
 internal val Page.archInset get() = if (w >= 248) w*.048f else w*.134f
 
-internal fun Page.arch() {
+/** [flat] leaves the arch out where six times need the full width: the rosettes stay, dimmed. */
+internal fun Page.arch(flat: Boolean = false) {
     val top = min(h, w * .61f)
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = gold; alpha = 88; style = Paint.Style.STROKE; strokeWidth = .55f }
     // A repeating twelve-petal rosette, mirrored about the centre seam.
@@ -26,7 +27,7 @@ internal fun Page.arch() {
             canvas.restore()
         }
     }
-    if (h < 98) {
+    if (flat || h < 98) {
         paint.apply { style = Paint.Style.FILL; color = inks.ground; alpha = 209 }
         canvas.drawPaint(paint)
         return

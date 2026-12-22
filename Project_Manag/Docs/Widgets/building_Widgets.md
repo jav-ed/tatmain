@@ -40,7 +40,7 @@ The editor swatches and launcher share the drawing code in `design/drawing/paper
 
 Arch draws its own border and ornament. Landscape can follow Home or use a separate scene. The editor uses Home’s background picker and downloads. Gallery thumbnails can illustrate an uninstalled picture. A placed widget uses installed artwork and asks for a missing download explicitly. `WidgetPaintings` reuses Home’s painting code to make a still at redraw time. No shader runs continuously on the launcher.
 
-The renderer draws Newsreader or Figtree on a canvas and caps pixels per host size. With exact alarms enabled, the launcher runs the [countdown](prayer_Widget.md) over the image. Preview sizes in `WidgetSize.kt` show proportions. Android chooses the cells when adding or resizing and `SizeMode.Exact` follows the bounds it supplies.
+The renderer draws Newsreader or Figtree on a canvas and caps pixels per host size. Both fonts are variable, and a canvas draws them in their first cut unless told otherwise, which for Figtree is Light. `Lettering.cut` sets the weight and, for Newsreader, the optical size (2026-12-22). Words that stand in one row are levelled by the same letter (`like`), otherwise “Fajr” sits higher than “Asr”. With exact alarms enabled, the launcher runs the [countdown](prayer_Widget.md) over the image. Preview sizes in `WidgetSize.kt` show proportions. Android chooses the cells when adding or resizing and `SizeMode.Exact` follows the bounds it supplies.
 
 On Android 15 and later, `PickerPreviews` supplies missing launcher previews at app launch using samples without personal place or reading history. The five providers also supply packaged `previewImage` resources for launchers without generated previews. Neither picker image includes a frozen countdown. The gallery labels example prayer times when no place is set. The launcher widget itself always uses the reader’s settings.
 
@@ -62,6 +62,8 @@ For one Paper style, use `--part olive`, `--part bookplate`, `--part meridian` o
 For one picture add `--theme Ink --scale 1 --part date` to the first command. For device rendering use [Widget board on a device](../../../Code/Development/Device_Checks/Widgets/widget_board.py). On a launcher, check pinning, resize, editing one copy, the live countdown, taps and refresh after leaving the app.
 
 ## Gotchas of Glance and of the board (verified 2026-12-19)
+
+Use `--part day` for the prayer times from morning to night, `--part designs` for Arch and the choices in Details, `--part landscape` for the painted places and `--part next` for Next prayer in every design.
 
 - **The same grid count can give different bounds.** A Samsung 4×2 gave about 360×183 dp and a Pixel 8a gave 368×223 dp in portrait. Keep the timetable inside its measured inset. Preserve the aspect ratio in the pin dialog with `fitCenter`.
 - **The shell cannot change the emulator's time zone** (`cmd time_zone_detector` lacks a permission), so the time zone redraw is only checked by reading the receiver in the manifest.

@@ -31,12 +31,13 @@ internal class PlayerFace(private val page: Page, private val card: PlayerCard, 
         val middle = h/2
         // A Samsung four-cell strip is only 320 dp wide on a five-column launcher.
         val measure = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = type.sans; textSize = 11.5f }
-        val hasRoom = measure.measureText(reciter) <= w - 209f
+        val hasRoom = measure.measureText(reciter) <= w - 215f
         val skip = halo && w >= 306 && scale < 1.4f && hasRoom && (card.previous || card.next)
         val side = min(if (skip) 21f else 25f,h*.31f)
         val button = min(if (skip) 22.5f else 24f,h*.325f)
         val showFace = w >= 213f
-        val start = if (showFace) side*2+24 else 13f
+        // The ring of Halo stands further out than the picture.
+        val start = if (showFace) side*2 + (if (halo) 30 else 24) else 13f
         val x = w - if (skip) 76f else min(48f,button+17)
         val end = when {
             folio && w >= 315 -> w*.60f
@@ -111,20 +112,21 @@ internal class PlayerFace(private val page: Page, private val card: PlayerCard, 
 
     private fun city() = with(page) {
         val r = min(24f,h*.108f)
-        val x = w*.743f
-        val y = h*.254f
         val left = w*.057f
+        val button = min(29f,h*.133f)
+        // The corner under the green dome: the button never covers it.
+        val x = w-left-button-4
+        val y = h*.79f
         portrait(portrait,left+r,h*.199f,r)
-        word(reciter,left+2*r+10,h*.201f,min(19f,h*.087f),x-left-2*r-58,ink)
+        word(reciter,left+2*r+10,h*.201f,min(19f,h*.087f),w*.62f-left-2*r-10,ink)
         word(name,left,h*.473f,min(60f,h*.253f),w*.54f,ink,voice)
         word(card.position,left,h*.7f,min(18f,h*.092f),w*.58f,gold)
-        val button = min(29f,h*.133f)
         if (card.action != null) {
             dot(x,y,button+7,gold)
             dot(x,y,button+6,inks.ground)
         }
         controls.play(x,y,button)
-        controls.lineOfProgress(left,w-left,h*.864f)
+        controls.lineOfProgress(left,if (card.action != null) x-button-24 else w-left,h*.864f)
     }
 
     private fun folio() = with(page) {

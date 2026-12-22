@@ -27,8 +27,10 @@ import com.example.quran.core.design.scene.SkyNow
 import com.example.quran.core.design.scene.choice.gallery.BackgroundSelection
 import com.example.quran.core.design.scene.choice.gallery.BackgroundStrip
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.feature.prayer.widget.PrayerWidgetState
 import com.example.quran.widget.WidgetKind
 import com.example.quran.widget.design.WidgetSize
+import com.example.quran.widget.design.drawing.prayer.prayerLayout
 import com.example.quran.widget.design.sizes
 import com.example.quran.widget.appearance.*
 import com.example.quran.widget.design.WidgetData
@@ -58,7 +60,7 @@ internal fun WidgetEditor(
             }
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
                 QuranText("Preview size",style.caption,Modifier.weight(1f),color.textSecondary)
-                for (choice in kind.sizes) {
+                for (choice in kind.sizes.sortedBy { it.height }) {
                     val selected = size == choice
                     Box(Modifier.sizeIn(minWidth=54.dp,minHeight=48.dp).clip(CircleShape)
                         .selectable(selected,role=Role.RadioButton) { size = choice }, contentAlignment=Alignment.Center) {
@@ -101,7 +103,7 @@ internal fun WidgetEditor(
                     })
                     BackgroundStrip(picture ?: look.picture,selection,sky)
                 }
-                2 -> DetailPanel(kind,look,data.exactRedraw,change)
+                2 -> DetailPanel(kind,look,data,size,change)
             }
         }
         if(expanded) {
@@ -138,18 +140,25 @@ private fun LayoutPanel(data: WidgetData, kind: WidgetKind, look: Appearance, ch
 }
 
 @Composable
-private fun DetailPanel(kind: WidgetKind, look: Appearance, exactRedraw: Boolean, change: (Appearance) -> Unit) {
+private fun DetailPanel(kind: WidgetKind, look: Appearance, data: WidgetData, size: WidgetSize, change: (Appearance) -> Unit) {
+    val ready = data.prayer as? PrayerWidgetState.Ready
+    // A face with only the times has no room for the date, the place or the Arabic name, so a switch for them would do nothing at this size.
+    val layout = ready?.let { prayerLayout(size.width, size.height, LocalDensity.current.fontScale, look, it.next.clock, alone = kind == WidgetKind.Next) }
+    val onlyTimes = layout?.onlyTimes == true
     Column {
         when (kind) {
             WidgetKind.Next,WidgetKind.Prayer -> {
                 SwitchRow("Time left",look.countdown,{change(look.copy(countdown=it))})
-                if (look.countdown && !exactRedraw) {
+                if (look.countdown && !data.exactRedraw) {
                     QuranText("To show time left, allow Alarms & reminders for Tatmain in Android settings.",
                         QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary)
                 }
-                SwitchRow("Date",look.date,{change(look.copy(date=it))})
-                SwitchRow("Place",look.place,{change(look.copy(place=it))})
-                SwitchRow("Arabic prayer names",look.arabic,{change(look.copy(arabic=it))})
+                if (!onlyTimes) {
+                    SwitchRow("Date",look.date,{change(look.copy(date=it))})
+                    // A place the phone found by itself has no name to show, so there is nothing to switch.
+                    if (ready?.place != null) SwitchRow("Place",look.place,{change(look.copy(place=it))})
+                    SwitchRow("Arabic prayer names",look.arabic,{change(look.copy(arabic=it))})
+                }
             }
             WidgetKind.Player -> SwitchRow("Show progress", look.progress, { change(look.copy(progress = it)) })
             WidgetKind.Date -> SwitchRow("Upcoming occasion",look.date,{change(look.copy(date=it))})

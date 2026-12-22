@@ -53,4 +53,21 @@ class CallAlarmsTest {
         CallAlarms(app).scheduleRedraw(redraw, 7, null)
         assertTrue(shadowOf(manager).scheduledAlarms.isEmpty())
     }
+
+    // The line of the prayer times widget moves by steps. Losing one costs nothing, taking the redraw's or a call's place would.
+    @Test fun aStepStandsBesideTheRedrawAndNeverSpendsAnIdleSlotItCannotSpare() {
+        val app = RuntimeEnvironment.getApplication()
+        val manager = checkNotNull(app.getSystemService(AlarmManager::class.java))
+        for (exact in listOf(true, false)) {
+            ShadowAlarmManager.setCanScheduleExactAlarms(exact)
+            CallAlarms(app).scheduleRedraw(Intent("redraw"), 7, due)
+            val redraws = shadowOf(manager).scheduledAlarms.size
+            CallAlarms(app).scheduleStep(Intent("step"), 7, due - 600)
+            val alarms = shadowOf(manager).scheduledAlarms
+            assertEquals(redraws + 1, alarms.size)
+            assertEquals("exact=$exact", exact, alarms.single { it.triggerAtMs == (due - 600) * 1000 }.isAllowWhileIdle)
+            CallAlarms(app).scheduleStep(Intent("step"), 7, null)
+            assertEquals(redraws, shadowOf(manager).scheduledAlarms.size)
+        }
+    }
 }

@@ -23,7 +23,8 @@ internal data class Appearance(
     val layout: TimetableLayout = TimetableLayout.Adaptive,
     val countdown: Boolean = true,
     val date: Boolean = true,
-    val place: Boolean = true,
+    // The reader knows where they are. Copies placed before 2026-12-22 have it saved as on and keep it.
+    val place: Boolean = false,
     val arabic: Boolean = true,
     val serif: Boolean = true,
     val progress: Boolean = true,

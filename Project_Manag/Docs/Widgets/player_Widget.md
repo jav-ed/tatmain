@@ -9,6 +9,7 @@ In Settings → Appearance → Widgets, open **Listen**. Halo is the default. Ch
 - Square Halo shows the current ayah below the reciter. On shorter squares the position takes priority over the reciter name. Halo has previous and next controls when they fit. Wide Folio has them too. A short strip can omit them to keep a long reciter name readable. A whole recording without ayah timing has no ayah controls or progress ring.
 - The ring and line indicate the current ayah within the surah. A wide Halo adds a mark per ayah up to 140 marks. The line is a position indicator. Tapping it opens the app.
 - A square stop button cancels loading. A retryable failure offers retry. The adhan takes precedence over a request to start a recitation.
+- On a wide Madinah card the play button stands in the lower corner, so it never covers the green dome (2026-12-22).
 - Madinah uses the existing background download. The editor offers the download if it is missing. A voice without an installed photo uses the same mark as its reciter page.
 
 ## Where to change it
