@@ -34,7 +34,7 @@ class VoiceChoicesTest {
         val catalogue = AdhanVoices.load()
         val ahmad = AdhanVoices.defaultVoice(CallSettings().defaultVoiceId, catalogue)
         val settings = CallSettings(defaultVoiceId = "aladhan-a2")
-        assertEquals("Ahmad al-Nafees", ahmad.name)
+        assertEquals("Ahmad Al Nufais", ahmad.name)
         assertFalse(ahmad.supports(Prayer.FAJR))
         assertEquals(emptySet(), startingTicks(ahmad, null))
         assertTrue(fitWords(ahmad, Prayer.FAJR).contains(CallPageWords.FAJR_NOTE))

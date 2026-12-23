@@ -2,7 +2,7 @@
 
 ## Default and per-prayer choices
 
-**Owner decision, 2026-12-15.** Prayer setup and Call to prayer share one **Default adhan** choice. Ahmad al-Nafees starts selected for Dhuhr, Asr, Maghrib and Isha. Changing the default affects future choices only. It never requests permission, downloads audio or turns a prayer on. The first switch for a regular prayer uses the selected recording if installed. Otherwise the picker offers Get, other recordings and Quiet notice before enabling the call. A saved voice or quiet notice survives switching a prayer off and back on. Schema 3 stores the default and remembers disabled quiet notices. Older settings keep their assignments.
+**Owner decision, 2026-12-15.** Prayer setup and Call to prayer share one **Default adhan** choice. Ahmad Al Nufais starts selected for Dhuhr, Asr, Maghrib and Isha. Changing the default affects future choices only. It never requests permission, downloads audio or turns a prayer on. The first switch for a regular prayer uses the selected recording if installed. Otherwise the picker offers Get, other recordings and Quiet notice before enabling the call. A saved voice or quiet notice survives switching a prayer off and back on. Schema 3 stores the default and remembers disabled quiet notices. Older settings keep their assignments.
 
 The first Fajr switch opens the sound choices directly. Malmö is the dedicated Fajr recording. Ahmad’s standard recording is a separate, explicit Fajr option labelled “Standard adhan · No extra Fajr phrase”. The four-prayer shortcut leaves Fajr unchanged. Keep reviewed content in `AdhanVoice.supports` and use `canChooseFor` for the picker, saved assignments and playback. The exception belongs to that recording, independently of the default.
 

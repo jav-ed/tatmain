@@ -66,7 +66,7 @@ internal suspend fun QuranApplication.handlePlayerCommand(intent: Intent) {
             controller.surahLookup = SurahLookup { number ->
                 metadata.surah(number).let { SurahSummary(it.transliteratedName, it.ayahCount) }
             }
-            controller.setMode(PlayMode(settings.afterSurah, settings.repeatEach, settings.repeatRange, settings.speed))
+            controller.setMode(settings.playMode)
             controller.playFrom(shown.reciter, shown.ref.surah, shown.surah.transliteratedName,
                 shown.ref.ayah + step, shown.surah.ayahCount)
         }

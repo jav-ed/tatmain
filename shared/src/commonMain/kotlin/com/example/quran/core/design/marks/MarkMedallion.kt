@@ -3,6 +3,7 @@ package com.example.quran.core.design.marks
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -40,11 +41,15 @@ fun MarkMedallion(
     wake: Int = 0,
     shape: Shape = CircleShape,
 ) {
+    GlassMedallion(size, modifier, shape) { MarkOnGlass(mark, size * MARK_OF_MEDALLION, drawOn = drawOn, wakeAfterDrawOn = wakeAfterDrawOn, wake = wake) }
+}
+
+/** The dark glass of the theme with its fine golden edge, for a mark or the letters of a language in the middle of it. */
+@Composable
+internal fun GlassMedallion(size: Dp, modifier: Modifier, shape: Shape, content: @Composable BoxScope.() -> Unit) {
     val colors = QuranTheme.colors
     val glass = Brush.verticalGradient(listOf(colors.hero, colors.heroDeep))
-    Box(modifier.size(size).background(glass, shape).border(EDGE, colors.heroOrnament.copy(alpha = EDGE_ALPHA), shape), contentAlignment = Alignment.Center) {
-        MarkOnGlass(mark, size * MARK_OF_MEDALLION, drawOn = drawOn, wakeAfterDrawOn = wakeAfterDrawOn, wake = wake)
-    }
+    Box(modifier.size(size).background(glass, shape).border(EDGE, colors.heroOrnament.copy(alpha = EDGE_ALPHA), shape), contentAlignment = Alignment.Center, content = content)
 }
 
 private val BRONZE = Color(0xFF4A2800)

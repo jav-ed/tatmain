@@ -8,9 +8,9 @@ downloads: instant
 downloaded: adhan:aladhan-a1,adhan:atcovi,adhan:malmo-2012
 tap: Adhan voices
 shot: library.png
-tap: Play Ahmad al-Nafees
+tap: Play Ahmad Al Nufais
 shot: preview.png
-tap: Save Ahmad al-Nafees
+tap: Save Ahmad Al Nufais
 tap: Open player
 shot: player.png
 tap: Use this voice
@@ -25,7 +25,7 @@ tap: All
 tap: Search voices
 type: mal
 see: Play Malmö Fajr
-missing: Play Ahmad al-Nafees
+missing: Play Ahmad Al Nufais
 shot: search.png
 tap: Close search
 tap: On device

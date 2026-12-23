@@ -3,6 +3,10 @@ package com.example.quran.offscreen
 import com.example.quran.core.audio.engine.AudioEngine
 import com.example.quran.core.audio.engine.AudioItem
 import com.example.quran.core.audio.engine.AudioLibrary
+import com.example.quran.core.audio.spoken.SpokenLibrary
+import com.example.quran.core.audio.spoken.SpokenPlace
+import com.example.quran.core.audio.spoken.TranslationVoice
+import com.example.quran.core.audio.streaming.StreamSource
 import com.example.quran.core.audio.timing.AyahTimes
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.model.AyahRef
@@ -82,4 +86,12 @@ class SilentAudioLibrary(private val present: Boolean, private val mode: String 
     // Evenly spaced made-up times, so the follow-along can be looked at without a recording.
     override fun timesOf(reciter: Reciter, surah: Int, ayahCount: Int): AyahTimes? =
         if (present) AyahTimes(List(ayahCount) { it * 10_000L }, List(ayahCount) { it * 10_000L + 9_000L }) else null
+}
+
+/** Every ayah of every reading, under addresses that are never asked, to see the choice of a language and what it changes. */
+class SilentSpokenLibrary : SpokenLibrary {
+    override fun isReady(voice: TranslationVoice): Boolean = true
+    override suspend fun prepare(voice: TranslationVoice) = Unit
+    override fun placeOf(voice: TranslationVoice, ref: AyahRef) =
+        SpokenPlace(StreamSource("https://cdn.islamic.network/silent/${voice.id}/${ref.surah}-${ref.ayah}.mp3", null, 1), null)
 }

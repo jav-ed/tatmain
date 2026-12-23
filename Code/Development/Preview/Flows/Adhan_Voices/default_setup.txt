@@ -3,7 +3,7 @@ call: all
 clock: settled
 downloads: instant
 see: Default adhan
-see: Ahmad al-Nafees
+see: Ahmad Al Nufais
 shot: setup.png
 tap: Default adhan
 shot: choices.png

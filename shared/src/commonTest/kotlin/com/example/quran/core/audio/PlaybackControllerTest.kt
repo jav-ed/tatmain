@@ -34,7 +34,8 @@ class PlaybackControllerTest {
         // The lock screen and the notification show a title and the reciter for each file.
         assertEquals(AudioItem("/audio/ar.alafasy-64kbps/002034.mp3", "Al-Baqara · ayah 34", "Mishary Alafasy"), engine.items[34])
         assertEquals("Al-Baqara · Bismillah", engine.items[0].title)
-        assertEquals(PlayerState.Playing(reciter, AyahRef(2, 34), 286, isPlaying = true, leadIn = 1, surahName = "Al-Baqara"), controller.state.value)
+        val turns = listOf(QueueTurn(1)) + (1..286).map { QueueTurn(it) } // The Bismillah belongs to ayah 1.
+        assertEquals(PlayerState.Playing(reciter, AyahRef(2, 34), 286, isPlaying = true, turns = turns, surahName = "Al-Baqara"), controller.state.value)
     }
 
     @Test
@@ -65,7 +66,7 @@ class PlaybackControllerTest {
 
         assertEquals(129, engine.files.size)
         assertEquals("/audio/ar.alafasy-64kbps/009001.mp3", engine.files[0])
-        assertEquals(0, playing().leadIn)
+        assertEquals(playing().ayahCount, playing().turns.size)
     }
 
     @Test

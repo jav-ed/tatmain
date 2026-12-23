@@ -10,9 +10,9 @@ tap: Adhan voices
 tap: Search voices
 type: Fajr
 see: Play Malmö Fajr
-see: Play Ahmad al-Nafees
+see: Play Ahmad Al Nufais
 shot: search.png
-tap: Play Ahmad al-Nafees
+tap: Play Ahmad Al Nufais
 see: Standard adhan · No extra Fajr phrase
 see: Use this voice
 missing: Use for Fajr

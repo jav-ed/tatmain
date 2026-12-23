@@ -16,10 +16,11 @@ import kotlin.test.assertTrue
 /** 9/10: permission boundaries and pinned originals must survive the new online route without another source lookup. */
 class StreamingSourcesTest {
     @Test
-    fun onlyTheTwoApprovedProviderRoutesAreEligible() {
+    fun onlyTheApprovedRoutesAreEligible() {
         assertTrue(StreamSource.permitted("https://cdn.islamic.network/quran/audio/64/example/1.mp3"))
         assertTrue(StreamSource.permitted("https://cdn.mp3quran.net/audio/example/001.mp3"))
-        listOf("http://cdn.mp3quran.net/001.mp3", "https://everyayah.com/001.mp3", "https://tatmain.javedab.com/001.mp3",
+        assertTrue(StreamSource.permitted("https://assets.tatmain.javedab.com/recitation/translation/de/example/002-283-286-0123456789ab.webm"))
+        listOf("https://assets.tatmain.javedab.com/adhan/example.webm", "http://cdn.mp3quran.net/001.mp3", "https://everyayah.com/001.mp3", "https://tatmain.javedab.com/001.mp3",
             "https://cdn.mp3quran.net.example.com/001.mp3", "https://user@cdn.mp3quran.net/001.mp3").forEach { assertFalse(StreamSource.permitted(it), it) }
     }
 

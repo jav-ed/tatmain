@@ -3,6 +3,7 @@ package com.example.quran.core.credits.tree
 import com.example.quran.core.credits.AYAH_TIMES_CREDIT
 import com.example.quran.core.credits.CreditInventory
 import com.example.quran.core.credits.CreditSection
+import com.example.quran.core.credits.TRANSLATIONS_READ_ALOUD
 import com.example.quran.core.download.model.joinedWithAnd
 import com.example.quran.core.model.plural
 
@@ -18,12 +19,13 @@ internal fun creditCategories(inventory: CreditInventory, reciters: List<Reciter
     // The recitations are credited on the page of each reciter (their voice comes from the same AudioSource facts the inventory reads), so this section is placed without being shown.
     // Only the source of the ayah times has a block of its own above the list, because it gave the times and no recording.
     val times = sections.take("recitations").entries.filter { it.id == AYAH_TIMES_CREDIT }.map { CreditBlock(it, inventory.thanks(it)) }
+    val readings = sections.blocks("translation-readings", TRANSLATIONS_READ_ALOUD)
     val categories = listOf(
         CreditCategory("text", "Quran text", "The Arabic text and the translations", null, listOf(sections.blocks("text"))),
         CreditCategory(
             "recitations", "Recitations", "${plural(reciters.size, "reciter", "reciters")}, and where the recordings come from",
             "Thank you to the reciters, and to the sources that share the recordings: ${reciters.flatMap { it.sources }.distinct().map { it.displayName }.joinedWithAnd()}.",
-            (if (times.isEmpty()) emptyList() else listOf(CreditPart.Blocks("Ayah times", times))) + CreditPart.ReciterList(if (times.isEmpty()) null else "Reciters", reciters),
+            (if (times.isEmpty()) emptyList() else listOf(CreditPart.Blocks("Ayah times", times))) + readings + CreditPart.ReciterList("Reciters", reciters),
         ),
         CreditCategory(
             "photographs", "Photographs", plural(withPhotographs.size, "reciter", "reciters"), photographSection.intro,

@@ -29,6 +29,7 @@ import com.example.quran.feature.player.readerPlace
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.quran.core.audio.PlayerState
+import com.example.quran.core.design.marks.LanguageMark
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.design.glass.frostedBehind
 import com.example.quran.core.design.theme.BarStand
@@ -106,14 +107,14 @@ fun PlayerBar(
                     }
                 } else Modifier
                 Row(Modifier.weight(1f).then(open), verticalAlignment = Alignment.CenterVertically) {
-                    if (state is PlayerState.Playing) reciterMark(state.reciter)
+                    if (state is PlayerState.Playing) state.heard.aloneVoice?.let { LanguageMark(it.sign, READER_MARK, round = true) } ?: reciterMark(state.reciter)
                     Column(Modifier.weight(1f).then(if (seek != null) Modifier.slideSeek(seek) else Modifier).padding(horizontal = Spacing.s, vertical = Spacing.xs)) {
                         when (state) {
                             is PlayerState.Playing -> {
                                 // A recitation that cannot say which ayah it is at plays the whole surah.
                                 QuranText(surahName, typography.compactEntry.copy(textDirection = TextDirection.ContentOrLtr), color = palette.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 val place = if (state.following) "Ayah ${state.ayah.ayah} of ${state.ayahCount}" else "Whole surah"
-                                val parts = listOfNotNull(place, "Loading audio".takeIf { state.isBuffering && state.isPlaying }, state.span?.span?.title, state.reciter.name)
+                                val parts = listOfNotNull(place, "Loading audio".takeIf { state.isBuffering && state.isPlaying }, state.span?.span?.title, state.voiceName)
                                 // At large text each part takes its own line: one wrapped line would end on the dot between two parts.
                                 val large = isLargeText()
                                 val line = parts.joinToString(if (large) "\n" else " · ")
@@ -160,3 +161,6 @@ private fun PlayerState.Playing.slidable(): Boolean = following && !isRange && s
 private val CORNER = 29.dp
 
 private const val OPEN_MENU = "Open player controls"
+
+// As wide as the face of a reciter in the bar (App.kt).
+private val READER_MARK = 40.dp

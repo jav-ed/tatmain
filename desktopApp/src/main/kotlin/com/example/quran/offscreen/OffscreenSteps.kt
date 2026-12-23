@@ -251,7 +251,8 @@ private fun ComposeUiTest.scrollIntoView(target: SemanticsNodeInteraction) {
 // "Al-Baqara #1" means the second match. Without a number there must be exactly one match.
 @OptIn(ExperimentalTestApi::class)
 internal fun ComposeUiTest.tapTarget(value: String) = value.substringAfterLast(" #", "").let { number ->
-    val label = if (number.isEmpty()) value else value.removeSuffix(" #$number")
+    // A label of several lines (the player bar at large text) is written with \n, because a step is one line.
+    val label = (if (number.isEmpty()) value else value.removeSuffix(" #$number")).replace("\\n", "\n")
     val found = onAllNodes(textOrDescription(label))
     val count = found.fetchSemanticsNodes().size
     if (number.isEmpty()) {

@@ -39,7 +39,7 @@ private fun origin(provider: DataProvider): String = when (provider) {
     DataProvider.OurDrawings -> "These drawings are our own, made for Tatmain and sent from our own server."
     // Each face is cut to a square on our server, so "unchanged" would not be true here.
     DataProvider.ReciterFaces -> "These pictures are not ours: our own server sends each one cut around the face, with the page it was taken from named in its credit."
-    DataProvider.Tanzil, DataProvider.IslamicNetwork, DataProvider.MP3Quran, DataProvider.AlAdhan,
+    DataProvider.Tanzil, DataProvider.IslamicNetwork, DataProvider.MP3Quran, DataProvider.IslamHouse, DataProvider.AlAdhan,
     DataProvider.GoogleFonts, DataProvider.Commons, DataProvider.TwoHolyMosques -> THEIRS
 }
 

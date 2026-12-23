@@ -6,7 +6,7 @@ clock: settled
 downloads: instant
 downloaded: adhan:aladhan-a1,adhan:malmo-2012
 tap: Adhan voices
-tap: Play Ahmad al-Nafees
+tap: Play Ahmad Al Nufais
 tap: Use this voice
 tap: All except Fajr
 shot: four.png

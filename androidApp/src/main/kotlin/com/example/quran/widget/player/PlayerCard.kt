@@ -5,6 +5,7 @@ import com.example.quran.adhan.AdhanStatus
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.audio.Reciters
+import com.example.quran.core.audio.spoken.TranslationVoice
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.model.ReadingWords
@@ -33,10 +34,13 @@ internal data class PlayerCard(
     val next: Boolean,
     val following: Boolean = true,
     val status: String? = null,
+    /** The voice of a translation that is heard alone; its reader is named then, and no reciter is shown. */
+    val reading: TranslationVoice? = null,
 ) {
+    val voiceName get() = reading?.reader ?: reciter.name
     val progress get() = ref.ayah.toFloat() / surah.ayahCount
     val position get() = status ?: if (following) ReadingWords.ayahOf(ref.ayah, surah) else "Whole surah"
-    val spoken get() = listOf(surah.transliteratedName, reciter.name, position).joinToString(", ")
+    val spoken get() = listOf(surah.transliteratedName, voiceName, position).joinToString(", ")
 
     companion object {
         private fun start(reciter: Reciter, metadata: QuranMetadata, ref: AyahRef): PlayerCard {
@@ -52,18 +56,19 @@ internal data class PlayerCard(
             val card = when (state) {
                 PlayerState.Idle -> {
                     val saved = app.settingsStore.load()
-                    start(saved.settings.reciter, metadata, saved.lastPosition ?: AyahRef(1, 1))
+                    start(saved.settings.reciter, metadata, saved.lastPosition ?: AyahRef(1, 1)).copy(reading = saved.settings.playMode.heard.aloneVoice)
                 }
                 is PlayerState.Playing -> PlayerCard(
                     state.reciter, metadata.surah(state.ayah.surah), state.ayah,
                     if (state.isPlaying) Command.Pause else Command.Play,
                     state.hasPrevious, state.hasNext, state.following,
-                    if (state.isBuffering && state.isPlaying) "Buffering…" else null,
+                    if (state.isBuffering && state.isPlaying) "Buffering…" else null, state.heard.aloneVoice,
                 )
                 is PlayerState.Preparing -> PlayerCard(state.reciter, metadata.surah(state.ayah.surah),
-                    state.ayah, Command.Cancel, false, false, false, "Loading…")
+                    state.ayah, Command.Cancel, false, false, false, "Loading…", app.player.mode.value.heard.aloneVoice)
                 is PlayerState.Problem -> PlayerCard(state.reciter, metadata.surah(state.ayah.surah),
-                    state.ayah, if (state.retryable) Command.Retry else null, false, false, false, if (state.retryable) "Couldn’t play" else "Open app for details")
+                    state.ayah, if (state.retryable) Command.Retry else null, false, false, false, if (state.retryable) "Couldn’t play" else "Open app for details",
+                    app.player.mode.value.heard.aloneVoice)
             }
             return if (adhanActive()) card.copy(action = null, previous = false, next = false, status = "Adhan")
             else card

@@ -109,7 +109,7 @@ fun main(args: Array<String>) {
         val support = checkNotNull(downloads) { "audio: downloaded requires a downloads mode and its isolated folder" }
         com.example.quran.core.audio.engine.FolderAudioLibrary("${support.root}/Audio")
     } else SilentAudioLibrary(setup.audioPresent, setup.audioMode)
-    val player = PlaybackController(SilentAudioEngine(buffering = setup.audioMode == "buffering"), library)
+    val player = PlaybackController(SilentAudioEngine(buffering = setup.audioMode == "buffering"), library, spoken = SilentSpokenLibrary())
     // The second player makes no sound either; Unconfined so that what it reports reaches the screen in the step that caused it, as the driver's clock only moves through `wait:`.
     val secondPlayer = com.example.quran.core.audio.SecondPlayer(player, PlaybackController(SilentAudioEngine(buffering = setup.audioMode == "buffering"), library), kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined))
     val noticeNavigation = com.example.quran.core.notifications.NoticeNavigation()

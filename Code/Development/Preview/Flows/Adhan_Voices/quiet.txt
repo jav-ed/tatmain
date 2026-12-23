@@ -10,7 +10,7 @@ downloads: instant
 downloaded: adhan:aladhan-a1
 tap: Adhan voices
 wait: 850
-tap: Play Ahmad al-Nafees
+tap: Play Ahmad Al Nufais
 wait: 600
 tap: Open player
 wait: 700
@@ -24,7 +24,7 @@ shot: quiet.png
 missing: Use this voice
 tap: Show controls
 wait: 500
-see: Pause Ahmad al-Nafees
+see: Pause Ahmad Al Nufais
 see: 1:01
 tap: Player options
 wait: 500
@@ -33,8 +33,8 @@ wait: 3200
 see: Backgrounds
 tap: Player options
 wait: 500
-tap: Pause Ahmad al-Nafees
+tap: Pause Ahmad Al Nufais
 wait: 3600
-see: Play Ahmad al-Nafees
+see: Play Ahmad Al Nufais
 shot: paused.png
 callvoices: none

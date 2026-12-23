@@ -12,7 +12,7 @@ callvoices: ASR=aladhan-a1
 tap: Fajr
 callvoices: ASR=aladhan-a1
 shot: fajr.png
-tap: Play Ahmad al-Nafees
+tap: Play Ahmad Al Nufais
 shot: preview.png
 tap: Use this voice
 see: Use it for which prayers?
@@ -25,6 +25,6 @@ tap: Isha
 callvoices: FAJR=aladhan-a1,ASR=aladhan-a1,ISHA=aladhan-a2
 restart: saved
 tap: Call to prayer
-see: Fajr sound: Ahmad al-Nafees
+see: Fajr sound: Ahmad Al Nufais
 see: Hafiz Mustafa Özcan
 callvoices: FAJR=aladhan-a1,ASR=aladhan-a1,ISHA=aladhan-a2

@@ -1,6 +1,7 @@
 package com.example.quran.core.audio
 
 import com.example.quran.core.download.transfer.Retry
+import com.example.quran.core.audio.spoken.Heard
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.SavedPassage
 import kotlinx.coroutines.CoroutineScope
@@ -74,7 +75,7 @@ class SecondPlayer(private val recitation: PlaybackController, private val own: 
         // Only the first passage of a run decides what the recitation was doing: a second tap finds it paused by this player and must not take that for the reader's pause.
         if (!running) holdRecitation()
         running = true
-        own.setMode(recitation.mode.value)
+        own.setMode(recitation.mode.value.copy(heard = Heard())) // A dua is heard in Arabic, whatever is heard while listening to a surah.
         startItem()
     }
 

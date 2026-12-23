@@ -24,6 +24,6 @@ wait: 1400
 shot: fetched.png
 tap: Hear it
 wait: 900
-see: Pause Ahmad al-Nafees
+see: Pause Ahmad Al Nufais
 shot: playing.png
 callvoices: none

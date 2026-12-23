@@ -106,8 +106,8 @@ class PlaybackService : MediaSessionService() {
         val picture = PanelPicture(app)
         scope.launch {
             app.player.state.filterIsInstance<PlayerState.Playing>()
-                .distinctUntilChanged { old, new -> old.reciter == new.reciter && old.ayah.surah == new.ayah.surah && old.isPlaying == new.isPlaying }
-                .collectLatest { shown.showPicture(withContext(Dispatchers.IO) { picture.load(it.reciter) }) }
+                .distinctUntilChanged { old, new -> old.reciter == new.reciter && old.heard.aloneVoice == new.heard.aloneVoice && old.ayah.surah == new.ayah.surah && old.isPlaying == new.isPlaying }
+                .collectLatest { shown.showPicture(withContext(Dispatchers.IO) { picture.load(it.reciter.takeIf { _ -> it.heard.aloneVoice == null }) }) }
         }
     }
 

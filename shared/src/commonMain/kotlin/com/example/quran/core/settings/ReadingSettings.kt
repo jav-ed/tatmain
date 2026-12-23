@@ -3,7 +3,12 @@ package com.example.quran.core.settings
 import com.example.quran.core.design.components.controls.seek.selector.SelectorChoice
 import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.audio.AfterSurah
+import com.example.quran.core.audio.PlayMode
 import com.example.quran.core.audio.PlaybackSpeed
+import com.example.quran.core.audio.spoken.Heard
+import com.example.quran.core.audio.spoken.ListenTo
+import com.example.quran.core.audio.spoken.TranslationVoice
+import com.example.quran.core.audio.spoken.TranslationVoices
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.audio.RepeatTimes
 import com.example.quran.core.audio.Reciters
@@ -63,6 +68,10 @@ data class ReadingSettings(
     val repeatRange: RepeatTimes = RepeatTimes.Once,
     /** How fast the recitation is played. */
     val speed: PlaybackSpeed = PlaybackSpeed.Normal,
+    /** What is heard: the recitation, a translation read aloud, or both in turns (feature A14). */
+    val listenTo: ListenTo = ListenTo.Arabic,
+    /** The id of the voice that reads the translation, or null while none was picked: then it is the one in the language of the translation that is read ([translationVoice]). */
+    val translationVoiceId: String? = null,
     /** Whether the player shows the scene of the home's picture at this hour behind its head (owner, 2026-12-05: one central scene library). Off gives the player the theme's paper. */
     val playerScene: Boolean = true,
     val quickSelector: SelectorChoice = SelectorChoice(),
@@ -90,9 +99,16 @@ data class ReadingSettings(
         require(1 + extraTranslationIds.size <= MAX_SHOWN_TRANSLATIONS) { "More than $MAX_SHOWN_TRANSLATIONS translations are set" }
         require((listOfNotNull(translationId) + extraTranslationIds).let { it.size == it.toSet().size }) { "A translation is set twice" }
         require(Reciters.all.any { it.id == reciterId }) { "There is no reciter with the id $reciterId" }
+        require(translationVoiceId == null || TranslationVoices.all.any { it.id == translationVoiceId }) { "There is no translation voice with the id $translationVoiceId" }
         require(!lightTheme.colors.isDark) { "The light mode theme $lightTheme is a dark theme" }
         require(darkTheme.colors.isDark) { "The dark mode theme $darkTheme is a light theme" }
     }
+
+    /** The voice that reads the translation, when one is heard. */
+    val translationVoice: TranslationVoice get() = translationVoiceId?.let(TranslationVoices::byId) ?: TranslationVoices.forReaderOf(translationId)
+
+    /** How the player behaves, as the listener chose it. */
+    val playMode: PlayMode get() = PlayMode(afterSurah, repeatEach, repeatRange, speed, Heard.of(listenTo, translationVoice))
 
     val reciter: Reciter get() = Reciters.byId(reciterId)
 

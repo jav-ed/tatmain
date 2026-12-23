@@ -16,7 +16,7 @@ Start with [Adding an adhan voice](Adhan/add_A_Voice.md) when reviewing a new re
   - **My recordings:** the reader adds their own file; it stays on their phone, so no permission is needed. Not started.
   - **Recordings made for Tatmain:** a muezzin records a regular and a Fajr adhan for us. Not started.
 - **Drop the poor Commons voices** once better ones are in; the owner's ear decides which.
-- **Recording quality.** Review Ahmad al-Nafees's proposed grade with the owner. Assess each further copy before timing it and look for a better source where needed. Quran_Resources, `Project_Manag/Docs/Internal/Categories/Adhan/linker_Adhan.md`, holds the grading guide and recording reviews.
+- **Recording quality.** Review Ahmad Al Nufais's proposed grade with the owner. Assess each further copy before timing it and look for a better source where needed. Quran_Resources, `Project_Manag/Docs/Internal/Categories/Adhan/linker_Adhan.md`, holds the grading guide and recording reviews.
 - **Audio processing:** one workflow for the recitations and the adhan (owner, 2026-12-03), owned by Quran_Resources (`Project_Manag/Docs/Internal/Audio_Processing/linker_Audio_Processing.md`). The owner allows any processing that makes the sound high end (2026-12-03); parked until the owner starts it.
 
 ## Words and phrase times

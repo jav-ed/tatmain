@@ -6,7 +6,7 @@ clock: settled
 downloads: instant
 tap: Call to prayer
 tap: Asr
-see: Get Ahmad al-Nafees
+see: Get Ahmad Al Nufais
 callvoices: none
 shot: missing.png
 tap: Quiet notice

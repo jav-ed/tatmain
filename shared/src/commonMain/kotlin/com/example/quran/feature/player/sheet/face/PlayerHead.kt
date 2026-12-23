@@ -25,7 +25,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.example.quran.core.audio.Reciter
 import com.example.quran.core.design.components.controls.HAIRLINE
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.sheets.SHEET_SIDES
@@ -38,6 +37,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.scene.window.SceneBand
 import com.example.quran.core.design.scene.window.SceneView
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.feature.player.sheet.pages.WHAT_YOU_HEAR
 
 /** What a screen reader says for the way down from the face of the player to the player bar. */
 const val CLOSE_PLAYER = "Close the player"
@@ -53,13 +53,15 @@ const val CHANGE_RECITER = "Change the reciter"
  * With a [scene] the words stand on the land of the home's picture at this hour (owner, 2026-12-05) in the ink of the sky behind them; the band ends at one fine rule and the face of the reciter stands on that
  * rule, half over the band and half over the paper, so a person's face or a mark sits between the hour and the name. Without one (the reader turned it off in Options, or the home's picture is paper) it is the
  * same head on the paper of the sheet, the face beside the name with nothing to stand on.
+ *
+ * Under the name one quiet line says what is heard and leads to the other languages (feature A14, option C of four drawn, 2026-12-22): seen at once, without a second row of controls.
  */
 @Composable
-internal fun PlayerHead(reciter: Reciter, surahName: String, line: String, reciterMark: @Composable (Reciter, Dp) -> Unit, onClose: () -> Unit, onFullScreen: () -> Unit, onOpenReciters: () -> Unit, scene: SceneView?) {
+internal fun PlayerHead(voice: HeadVoice, surahName: String, line: String, onClose: () -> Unit, onFullScreen: () -> Unit, scene: SceneView?) {
     val colors = QuranTheme.colors
     if (scene == null) {
         Words(surahName, line, colors.text, colors.textSecondary, onClose, onFullScreen, onScene = false)
-        ReciterLine(reciter, reciterMark, onOpenReciters, straddles = false)
+        VoiceLine(voice, straddles = false)
         return
     }
     // The band reaches to the edges of the sheet (the sheet is not padded, SheetSurface `padded` false), so it asks for no room beyond itself, and ends hard at its rule.
@@ -69,7 +71,7 @@ internal fun PlayerHead(reciter: Reciter, surahName: String, line: String, recit
             SceneBand(scene, sides = 0.dp, top = 0.dp, land = LAND, intoPaper = false) { ink -> Words(surahName, line, ink.ink, ink.inkQuiet, onClose, onFullScreen, onScene = true) }
             HairlineDivider()
         }
-        ReciterLine(reciter, reciterMark, onOpenReciters, straddles = true)
+        VoiceLine(voice, straddles = true)
     }
 }
 
@@ -105,37 +107,54 @@ private fun Badge(label: String, icon: ImageVector, glyph: Dp, onScene: Boolean,
     }
 }
 
-// The reciter: the face (or the mark) and the name beside it, one door to the page of the reciters, a target of 48 dp or more (manager, 2026-12-11: changing the reciter was too far from the player). A name that
+/** Whose voice the head shows: the name with the face or the mark beside it, what a touch on them opens, and the line under the name that says what is heard ([heard], null where no translation can be played). */
+internal class HeadVoice(val name: String, val opens: String, val onOpen: () -> Unit, val heard: String?, val onHeard: () -> Unit, val mark: @Composable (Dp) -> Unit)
+
+// The voice: the face (or the mark) and the name beside it, one door to the page of the reciters, a target of 48 dp or more (manager, 2026-12-11: changing the reciter was too far from the player). A name that
 // needs more than three lines is cut with an ellipsis, and a screen reader still hears all of it (the text keeps its full string) after the label of the door. The small arrow says it opens something.
 @Composable
-private fun ReciterLine(reciter: Reciter, reciterMark: @Composable (Reciter, Dp) -> Unit, onOpenReciters: () -> Unit, straddles: Boolean) {
+private fun VoiceLine(voice: HeadVoice, straddles: Boolean) {
     Row(
-        Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = CHANGE_RECITER }
-            .clickable(role = Role.Button, onClick = onOpenReciters)
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = voice.opens }
+            .clickable(role = Role.Button, onClick = voice.onOpen)
             .padding(horizontal = SHEET_SIDES, vertical = if (straddles) 0.dp else Spacing.s),
         verticalAlignment = if (straddles) Alignment.Top else Alignment.CenterVertically,
     ) {
-        reciterMark(reciter, PORTRAIT)
-        ReciterName(
-            reciter,
-            Modifier.weight(1f).padding(start = Spacing.m, top = if (straddles) PORTRAIT / 2 else 0.dp)
-                .heightIn(min = Spacing.touchTarget).padding(vertical = Spacing.xs),
-        )
+        voice.mark(PORTRAIT)
+        Column(Modifier.weight(1f).padding(start = Spacing.m, top = if (straddles) PORTRAIT / 2 else 0.dp)) {
+            VoiceName(voice.name, Modifier.heightIn(min = NAME_HEIGHT).padding(top = Spacing.xs))
+            if (voice.heard != null) HeardLine(voice.heard, voice.onHeard)
+        }
     }
 }
 
 @Composable
-private fun ReciterName(reciter: Reciter, modifier: Modifier) {
+private fun VoiceName(name: String, modifier: Modifier) {
     val colors = QuranTheme.colors
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        QuranText(reciter.name, QuranTheme.typography.entry, Modifier.weight(1f, fill = false), maxLines = NAME_LINES, overflow = TextOverflow.Ellipsis)
+        QuranText(name, QuranTheme.typography.entry, Modifier.weight(1f, fill = false), maxLines = NAME_LINES, overflow = TextOverflow.Ellipsis)
         LucideIcon(LucideIcons.ChevronRight, colors.textSecondary, size = IconSize.regular)
+    }
+}
+
+// What is heard. It stands inside the line of the voice and is a door of its own, to the page where the language is chosen.
+@Composable
+private fun HeardLine(words: String, onClick: () -> Unit) {
+    val colors = QuranTheme.colors
+    Row(
+        Modifier.semantics(mergeDescendants = true) {}.clickable(role = Role.Button, onClickLabel = WHAT_YOU_HEAR, onClick = onClick).heightIn(min = Spacing.touchTarget),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        LucideIcon(LucideIcons.Languages, colors.ornamentText, size = IconSize.inline)
+        QuranText(words, QuranTheme.typography.caption, Modifier.weight(1f, fill = false), color = colors.textSecondary)
+        LucideIcon(LucideIcons.ChevronRight, colors.textSecondary, size = IconSize.inline)
     }
 }
 
 // The room under the words where the face stands over the band: half the face and a breath above it, so the band is a little taller than its words.
 private val PORTRAIT = 88.dp
 private val LAND = PORTRAIT / 2 + 28.dp
+private val NAME_HEIGHT = 40.dp
 private const val NAME_LINES = 3
 private val BADGE_DISC = 40.dp
 private val BADGE_GLYPH = 22.dp

@@ -91,7 +91,8 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                                     val surah = state.metadata.surah(place.surah)
                                     player.playFrom(state.settings.reciter, place.surah, surah.transliteratedName, place.ayah, surah.ayahCount)
                                 },
-                                startsAtAyah = state.settings.reciter::startsAtAyah,
+                                // A translation heard alone needs no ayah times of the reciter.
+                                startsAtAyah = { surah -> state.settings.playMode.heard.aloneVoice != null || state.settings.reciter.startsAtAyah(surah) },
                                 onChooseReciter = { open(RecitersPage) },
                                 onPlayRange = { first, last ->
                                     val surah = state.metadata.surah(first.surah)

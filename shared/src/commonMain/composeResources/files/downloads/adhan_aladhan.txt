@@ -2,6 +2,6 @@
 # No hash: we neither host nor make these files (Quran_Resources, Project_Manag/Docs/Decisions/hash_Policy.md), so each is held by its exact size.
 # The Adhan from Karl Jenkins' Mass for Peace (a3) is left out: it is a composer's work, not a muezzin's call (Project_Manag/Docs/Azan/Adhan/adhan_Voices.md).
 # Format: id|name in the app|muezzin|title on AlAdhan's page|address|bytes|whole length in ms|start in ms|prayers
-aladhan-a1|Ahmad al-Nafees|Ahmad al-Nafees|Adhan by Ahmad al-Nafees|https://cdn.aladhan.com/audio/adhans/a1.mp3|3418938|213682|7900|DHUHR,ASR,MAGHRIB,ISHA
+aladhan-a1|Ahmad Al Nufais|Ahmad Al Nufais|Adhan by Ahmad al-Nafees|https://cdn.aladhan.com/audio/adhans/a1.mp3|3418938|213682|7900|DHUHR,ASR,MAGHRIB,ISHA
 aladhan-a2|Hafiz Mustafa Özcan|Hafiz Mustafa Özcan|Adhan by Hafiz Mustafa Özcan from Turkey|https://cdn.aladhan.com/audio/adhans/a2.mp3|3805132|237819|0|DHUHR,ASR,MAGHRIB,ISHA
 aladhan-a11|Mansour Al-Zahrani|Mansour Al-Zahrani|Adhan by Mansour Al-Zahrani|https://cdn.aladhan.com/audio/adhans/a11-mansour-al-zahrani.mp3|3358625|131516|0|DHUHR,ASR,MAGHRIB,ISHA

@@ -98,7 +98,7 @@ internal fun FullPlayer(state: PlayerState.Playing, surahName: String, actions: 
                 val fade = motionSpec<Float>(Motion.SLOW_MILLIS)
                 val place = AyahRef(state.ayah.surah, scrubbed ?: state.ayah.ayah).takeIf { state.following }
                 AnimatedContent(place, Modifier.weight(1f).fillMaxWidth(), transitionSpec = { (fadeIn(fade) togetherWith fadeOut(fade)).using(null) }, contentAlignment = Alignment.Center, label = "full view ayah") { at ->
-                    if (at == null) SurahAlone(surahName, state.reciter.name, veil) else WordsStage(at, word, veil, ayah)
+                    if (at == null) SurahAlone(surahName, state.voiceName, veil) else WordsStage(at, word, veil, ayah)
                 }
                 Resting(quiet, { shown }, visibility::reveal, Modifier.fillMaxWidth()) {
                     Box(Modifier.fillMaxWidth().softVeil(veil, below = 0.dp), contentAlignment = Alignment.TopCenter) {

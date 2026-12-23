@@ -1,5 +1,6 @@
 package com.example.quran.core.audio
 
+import com.example.quran.core.audio.spoken.Heard
 import com.example.quran.core.audio.timing.AyahTimes
 import com.example.quran.core.download.transfer.Retry
 import com.example.quran.core.model.AyahRef
@@ -13,6 +14,9 @@ data class SpanProgress(val span: PlaySpan, val part: Int, val round: Int, val r
     val isLastPart: Boolean get() = part == span.parts.lastIndex
 }
 
+/** One item of the queue: the ayah it belongs to, and whether it is the reading of its translation and not the recitation. */
+data class QueueTurn(val ayah: Int, val translation: Boolean = false)
+
 /** What the player shows: nothing, an ayah being heard, or why nothing can be heard. */
 sealed interface PlayerState {
     data object Idle : PlayerState
@@ -22,9 +26,10 @@ sealed interface PlayerState {
 
     /**
      * [ayah] is the one that is playing or, while [isPlaying] is false, the one that is paused. The queue is the
-     * whole surah, so [hasPrevious] and [hasNext] follow from the ayah number. [leadIn] is the number of files that
-     * come before the first ayah in the queue (the Bismillah of 1:1, see [PlaybackController]), so that the position
-     * in the queue and the ayah can be told apart.
+     * whole surah, so [hasPrevious] and [hasNext] follow from the ayah number. [turns] are the items of one round of the
+     * queue, each with its ayah, so the position in the queue tells the ayah: an ayah may have several (the Bismillah of 1:1
+     * before the first ayah, see [PlaybackController], or the translation read after it). Empty for a recording that is
+     * played on without cuts.
      *
      * A recitation in one file per surah has [times] and the ayah is read off the playing position. A surah of such a
      * recitation without times plays from the start of its file and has [following] false: no ayah is marked, [ayah]
@@ -44,7 +49,7 @@ sealed interface PlayerState {
         val ayah: AyahRef,
         val ayahCount: Int,
         val isPlaying: Boolean,
-        val leadIn: Int = 0,
+        val turns: List<QueueTurn> = emptyList(),
         val times: AyahTimes? = null,
         val following: Boolean = true,
         val range: IntRange = 1..ayahCount,
@@ -52,7 +57,7 @@ sealed interface PlayerState {
         val rounds: Int = 1,
         val sample: Boolean = false,
         val span: SpanProgress? = null,
-        /** Timed files become one queue item per ayah only while repeating each ayah; otherwise they remain continuous. */
+        /** Timed files become one queue item per ayah only while repeating each ayah or taking turns with a translation; otherwise they remain continuous. */
         val sliced: Boolean = false,
         /** A requested selection has explicit timing bounds even when its range covers the whole surah. */
         val bounded: Boolean = false,
@@ -61,6 +66,10 @@ sealed interface PlayerState {
         val isBuffering: Boolean = false,
         /** Why a surah that should follow along plays whole, in our own words with the reason after them (times that could not be read), shown in the player sheet; null otherwise. */
         val note: String? = null,
+        /** What the listener hears: the recitation, a translation read aloud, or both in turns (feature A14). */
+        val heard: Heard = Heard(),
+        /** True while the translation of [ayah] sounds, not its recitation. */
+        val translating: Boolean = false,
     ) : PlayerState {
         val hasPrevious: Boolean get() = following && (ayah.ayah > range.first || span?.isFirstPart == false)
         val hasNext: Boolean get() = following && (ayah.ayah < range.last || span?.isLastPart == false)
@@ -73,21 +82,26 @@ sealed interface PlayerState {
                 return (before + ayah.ayah - range.first + 1).toFloat() / inSpan.span.ayahCount
             }
 
+        /** Who is named as the voice: the reciter, or the reader of the translation where only that is heard. */
+        val voiceName: String get() = heard.aloneVoice?.reader ?: reciter.name
+
         /** True while a run of ayat smaller than the surah is played. */
         val isRange: Boolean get() = range != 1..ayahCount
 
-        // The files of one round in the queue: the lead-in, if the range starts at the first ayah and the surah has one, and then the ayat.
-        private val roundSize: Int get() = leadIn + range.last - range.first + 1
+        /**
+         * Where [ayah] begins in the queue, in the round that plays now: at its first item, so the first ayah begins with the lead-in, if there is one. An ayah the reading of a translation does not
+         * have is passed over to the next one that is there, or at the end to the last.
+         */
+        fun queueIndexOf(ayah: Int): Int = (round - 1) * turns.size + (turns.indexOfFirst { it.ayah >= ayah }.takeIf { it >= 0 } ?: turns.lastIndex)
 
-        /** Where [ayah] sits in the queue, in the round that plays now. The first ayah of the range sits at the lead-in, if there is one. */
-        fun queueIndexOf(ayah: Int): Int = (round - 1) * roundSize + if (ayah == range.first) 0 else leadIn + ayah - range.first
+        /** This state for the file the engine says plays at [index] of the queue: its ayah and its round. */
+        fun atQueueIndex(index: Int): Playing {
+            val turn = turns[index % turns.size]
+            return copy(ayah = AyahRef(ayah.surah, turn.ayah), round = index / turns.size + 1, translating = turn.translation)
+        }
 
-        /** This state for the file the engine says plays at [index] of the queue: its ayah and its round. The first two files of a surah with a lead-in both belong to the first ayah. */
-        fun atQueueIndex(index: Int): Playing =
-            copy(ayah = AyahRef(ayah.surah, maxOf(range.first, index % roundSize - leadIn + range.first)), round = index / roundSize + 1)
-
-        /** True when the queue holds one file per ayah, so the engine's position in the queue tells the ayah. */
-        val queuedPerAyah: Boolean get() = following && (times == null || sliced)
+        /** True when the queue holds items of one ayah each, so the engine's position in the queue tells the ayah. */
+        val queuedPerAyah: Boolean get() = turns.isNotEmpty()
     }
 
     /** Playback could not start or stopped at [ayah]. [message] is in our own words and is shown as it is. */

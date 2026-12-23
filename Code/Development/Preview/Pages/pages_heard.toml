@@ -1,0 +1,28 @@
+# What is heard (feature A14, 2026-12-22), for pages.py: the quiet line under the reciter, the page behind it, and the player while a translation is heard after each ayah or alone.
+
+common = ["now: 2026-10-21T13:10:00Z"]
+
+[[page]]
+name = "heard_arabic"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais"]
+
+[[page]]
+name = "heard_page"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation"]
+
+[[page]]
+name = "heard_both_page"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: Deutsch"]
+
+[[page]]
+name = "heard_both"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: Deutsch", "tap: Back to the player"]
+
+[[page]]
+name = "heard_alone"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: اردو", "tap: Only Urdu", "tap: Back to the player"]

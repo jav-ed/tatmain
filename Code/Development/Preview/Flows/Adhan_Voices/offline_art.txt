@@ -26,5 +26,5 @@ see: Plain sky
 shot: menu.png
 tap: Plain sky
 wait: 600
-see: Pause Ahmad al-Nafees
+see: Pause Ahmad Al Nufais
 callvoices: none

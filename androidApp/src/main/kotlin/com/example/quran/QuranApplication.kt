@@ -112,7 +112,7 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
 
     val player: PlaybackController by lazy {
         // The sleep timer runs on the main thread, where ExoPlayer may be called.
-        PlaybackController(ExoPlayerAudioEngine(this, exoPlayer, keepService = { widgetPlayback.starting }), recitationStreaming.library, playbackScope)
+        PlaybackController(ExoPlayerAudioEngine(this, exoPlayer, keepService = { widgetPlayback.starting }), recitationStreaming.library, playbackScope, recitationStreaming.spoken)
             .also(widgetPlayback::watchIfPlaced)
     }
 

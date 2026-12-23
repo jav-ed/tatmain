@@ -40,12 +40,16 @@ import com.example.quran.core.design.icons.LucideIcon
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.layout.scrollFade
+import com.example.quran.core.design.marks.LanguageMark
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.scene.window.SceneView
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.feature.player.sheet.PinnedLine
 import com.example.quran.feature.player.sheet.PlayerActions
 import com.example.quran.feature.player.sheet.PlayerPage
+import com.example.quran.feature.player.sheet.pages.HeardChoice
+import com.example.quran.feature.player.sheet.pages.WHAT_YOU_HEAR
+import com.example.quran.feature.player.sheet.pages.inWords
 import kotlin.math.roundToInt
 
 /**
@@ -63,6 +67,8 @@ internal fun PlayerFace(
     ayahLens: AyahLens?,
     actions: PlayerActions,
     scene: SceneView?,
+    /** What the listener chose to hear, or null where the platform cannot play a translation. */
+    heard: HeardChoice?,
     scroll: ScrollState,
     onOpenPage: (PlayerPage) -> Unit,
 ) {
@@ -83,7 +89,7 @@ internal fun PlayerFace(
         Box(Modifier.weight(1f, fill = !compact).fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().scrollFade(scroll).verticalScroll(scroll)) {
                 Column(Modifier.onSizeChanged { controlsEnd = it.height }) {
-                    PlayerHead(state.reciter, surahName, headline(state, scrubbed), reciterMark, actions.onClose, actions.onFullScreen, actions.onOpenReciters, scene)
+                    PlayerHead(headVoice(state, heard, reciterMark, actions, onOpenPage), surahName, headline(state, scrubbed), actions.onClose, actions.onFullScreen, scene)
                     val note = state.note ?: FAULT_REPORTED.takeIf { state.reciter.faultReported(state.ayah.surah) }
                     if (note != null) NoteLine(note)
                     Transport(state, { scrubbed = it }, actions, Modifier.padding(horizontal = SHEET_SIDES))
@@ -101,6 +107,14 @@ internal fun PlayerFace(
         val rise = motionSpec<Float>()
         AnimatedVisibility(pinned, enter = fadeIn(rise) + expandVertically(motionSpec<IntSize>()), exit = fadeOut(rise) + shrinkVertically(motionSpec<IntSize>())) { PinnedLine(state, surahName, actions) }
     }
+}
+
+// Whose voice the head shows. Where only a translation is heard nobody recites, so its reader stands there with the letters of the language, and a touch leads to the languages.
+private fun headVoice(state: PlayerState.Playing, heard: HeardChoice?, reciterMark: @Composable (Reciter, Dp) -> Unit, actions: PlayerActions, open: (PlayerPage) -> Unit): HeadVoice {
+    val openHeard = { open(PlayerPage.Heard) }
+    val reader = state.heard.aloneVoice
+    return if (reader == null) HeadVoice(state.reciter.name, CHANGE_RECITER, actions.onOpenReciters, heard?.inWords(), openHeard) { reciterMark(state.reciter, it) }
+    else HeadVoice(reader.reader, WHAT_YOU_HEAR, openHeard, heard?.inWords(), openHeard) { LanguageMark(reader.sign, it) }
 }
 
 // A note at playback on its own line, so the name above it stays as calm as on every other surah: the one QUD's yes asks for (a reported fault), or why a surah plays whole although it should follow along.

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
 import com.example.quran.core.audio.engine.FolderAudioLibrary
+import com.example.quran.core.audio.spoken.StreamedSpokenLibrary
 import com.example.quran.core.audio.streaming.RecitationStreaming
 import com.example.quran.core.audio.timing.qud.QudAudioLibrary
 import com.example.quran.core.audio.timing.qud.QudTimesStore
@@ -28,6 +29,9 @@ class AndroidRecitationStreaming(context: Context, audioRoot: String, fetcher: F
     private val cache = RecitationCache(context, DataSource.Factory { ProviderDataSource(catalogue, connections) })
     val dataSourceFactory = DataSource.Factory { StreamDataSource(catalogue, cache) }
     override val library = QudAudioLibrary(StreamingAudioLibrary(FolderAudioLibrary(audioRoot), catalogue, timings), qudTimes)
+
+    /** The readings of the translations, through the same cache and the same network rules. */
+    val spoken = StreamedSpokenLibrary(catalogue)
 
     /** The reader asked to clear the temporary listening cache in the downloads center. */
     fun clearListeningCache() = cache.clear()

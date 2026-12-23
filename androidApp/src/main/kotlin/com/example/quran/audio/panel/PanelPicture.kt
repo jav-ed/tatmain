@@ -31,11 +31,11 @@ class PanelPicture(private val app: QuranApplication) {
     private var made: Made? = null
     private var bytes: ByteArray? = null
 
-    /** A JPEG for [reciter] now. Call it away from the main thread. */
-    suspend fun load(reciter: Reciter): ByteArray = lock.withLock {
+    /** A JPEG for [reciter] now, or for a voice that reads a translation alone: then [reciter] is null and the scene stands alone. Call it away from the main thread. */
+    suspend fun load(reciter: Reciter?): ByteArray = lock.withLock {
         val scene = app.settingsStore.home.load().picture
         val now = deviceZonedClock().nowUtcSeconds()
-        val wanted = Made(scene, if (scene.followsLight) now / QUARTER_SECONDS else null, if (design == PanelDesign.Google) app.widgetDrawing.portraits.photo(reciter) else null)
+        val wanted = Made(scene, if (scene.followsLight) now / QUARTER_SECONDS else null, if (design == PanelDesign.Google) reciter?.let { app.widgetDrawing.portraits.photo(it) } else null)
         bytes?.takeIf { made == wanted }?.let { return@withLock it }
         val art = panelArt(landscape(scene, sky(now)), scene.place?.focus(portrait = false), wanted.photo, design)
         val out = ByteArrayOutputStream()

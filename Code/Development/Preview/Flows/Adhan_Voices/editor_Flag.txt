@@ -15,7 +15,7 @@ tap: Asr
 tap: Maghrib
 tap: Isha
 tap: Fajr
-tap: Play Ahmad al-Nafees
+tap: Play Ahmad Al Nufais
 tap: Use this voice
 tap: Use
 wait: 450

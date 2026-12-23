@@ -136,7 +136,7 @@ class ExoPlayerAudioEngine(
         val stream = item.stream
         val uri = if (stream == null) Uri.fromFile(File(item.file)) else Uri.parse(stream.url)
         val builder = MediaItem.Builder().setMediaId(item.file).setUri(uri).setMediaMetadata(metadata.build()).setTag(item)
-        item.stream?.let { builder.setCustomCacheKey(it.cacheKey).setMimeType("audio/mpeg") }
+        item.stream?.let { builder.setCustomCacheKey(it.cacheKey).setMimeType(it.mimeType) }
         item.clip?.let { clip -> builder.setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(clip.startMillis).setEndPositionMs(clip.endMillis ?: C.TIME_END_OF_SOURCE).build()) }
         return builder.build()
     }

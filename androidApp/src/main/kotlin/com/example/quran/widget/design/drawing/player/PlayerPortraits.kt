@@ -2,12 +2,15 @@ package com.example.quran.widget.design.drawing.player
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Paint
+import android.graphics.Typeface
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.example.quran.QuranApplication
@@ -53,14 +56,26 @@ internal class PlayerPortraits(private val context: Context) {
         }
     }
 
+    /** The two letters of a language in the place of a face, as in the player of the app (LanguageMark): a translation is heard alone and nobody recites. */
+    fun letters(sign: String, face: Typeface): Bitmap = Bitmap.createBitmap(MARK_SIDE, MARK_SIDE, Bitmap.Config.ARGB_8888).also {
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face; textSize = MARK_SIDE * .42f; textAlign = Paint.Align.CENTER; color = MARK_GOLD.toArgb() }
+        val canvas = android.graphics.Canvas(it)
+        canvas.drawColor(MARK_GROUND.toArgb())
+        canvas.drawText(sign, MARK_SIDE / 2f, (MARK_SIDE - paint.descent() - paint.ascent()) / 2f, paint)
+    }
+
     private fun mark(reciter: Reciter): Bitmap {
-        val image = ImageBitmap(216, 216)
-        CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(216f, 216f)) {
-            val ground = Color(0xff17433d)
-            drawRect(ground)
-            val gold = Color(0xfff1cc86)
-            drawMark(markOf(markKindOf(reciter)), shadeOf(gold), gold)
+        val image = ImageBitmap(MARK_SIDE, MARK_SIDE)
+        CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(MARK_SIDE.toFloat(), MARK_SIDE.toFloat())) {
+            drawRect(MARK_GROUND)
+            drawMark(markOf(markKindOf(reciter)), shadeOf(MARK_GOLD), MARK_GOLD)
         }
         return image.asAndroidBitmap()
+    }
+
+    private companion object {
+        const val MARK_SIDE = 216
+        val MARK_GROUND = Color(0xff17433d)
+        val MARK_GOLD = Color(0xfff1cc86)
     }
 }

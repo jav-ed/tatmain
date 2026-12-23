@@ -13,6 +13,7 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.example.quran.core.audio.AfterSurah
 import com.example.quran.core.audio.PlaybackSpeed
 import com.example.quran.core.audio.RepeatTimes
+import com.example.quran.core.audio.spoken.ListenTo
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.calendar.CalendarSettingsStore
 import com.example.quran.core.design.theme.AppTheme
@@ -95,6 +96,9 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
             saved[REPEAT_EACH] = settings.repeatEach.name
             saved[REPEAT_RANGE] = settings.repeatRange.name
             saved[SPEED] = settings.speed.name
+            saved[LISTEN_TO] = settings.listenTo.name
+            // Nothing is kept while the listener has not picked a voice: it then follows the translation they read.
+            settings.translationVoiceId?.let { saved[TRANSLATION_VOICE] = it } ?: saved.remove(TRANSLATION_VOICE)
             // An empty set is a chosen state (no marks), and stays different from nothing saved yet.
             saved[MARKS] = settings.marks.map { it.name }.toSet()
             saved[DIGITS] = settings.digits.name
@@ -173,6 +177,9 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
             repeatEach = saved[REPEAT_EACH]?.let(RepeatTimes::valueOf) ?: ReadingSettings().repeatEach,
             repeatRange = saved[REPEAT_RANGE]?.let(RepeatTimes::valueOf) ?: ReadingSettings().repeatRange,
             speed = saved[SPEED]?.let(PlaybackSpeed::valueOf) ?: ReadingSettings().speed,
+            // The migration for files saved before a translation could be heard: the recitation alone, as it always was.
+            listenTo = saved[LISTEN_TO]?.let(ListenTo::valueOf) ?: ReadingSettings().listenTo,
+            translationVoiceId = saved[TRANSLATION_VOICE],
             // The migration for files saved before the marks and the digits existed, see the class comment.
             marks = saved[MARKS]?.map(ReaderMark::valueOf)?.toSet() ?: ReadingSettings().marks,
             digits = saved[DIGITS]?.let(NumberDigits::valueOf) ?: ReadingSettings().digits,
@@ -246,6 +253,8 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
         val REPEAT_EACH = stringPreferencesKey("repeat_each")
         val REPEAT_RANGE = stringPreferencesKey("repeat_range")
         val SPEED = stringPreferencesKey("speed")
+        val LISTEN_TO = stringPreferencesKey("listen_to")
+        val TRANSLATION_VOICE = stringPreferencesKey("translation_voice")
         val MARKS = stringSetPreferencesKey("marks")
         val DIGITS = stringPreferencesKey("digits")
         val LINE_SPACING = stringPreferencesKey("line_spacing")

@@ -1,5 +1,7 @@
 package com.example.quran.core.audio
 
+import com.example.quran.core.audio.spoken.Heard
+
 /** What happens when the last ayah of the surah that plays has been played (feature A8). */
 enum class AfterSurah(val label: String) {
     /** The player closes. */
@@ -37,6 +39,8 @@ data class PlayMode(
     /** How many times a chosen range of ayat is played, from the next range the listener starts. */
     val repeatRange: RepeatTimes = RepeatTimes.Once,
     val speed: PlaybackSpeed = PlaybackSpeed.Normal,
+    /** The recitation, a translation read aloud, or both in turns (feature A14). */
+    val heard: Heard = Heard(),
 )
 
 /** A surah as the player needs it to go on to it: the name the lock screen shows and the number of its ayat. */

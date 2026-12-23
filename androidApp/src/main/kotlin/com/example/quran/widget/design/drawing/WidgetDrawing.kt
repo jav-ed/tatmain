@@ -123,7 +123,7 @@ internal class WidgetDrawing(private val app: Context) {
         val description = when (kind) {
             WidgetKind.Player -> {
                 val card = checkNotNull(data.player) { "A player widget needs a recitation snapshot" }
-                val face = portraits.picture(card.reciter)
+                val face = card.reading?.let { portraits.letters(it.sign, type.serif) } ?: portraits.picture(card.reciter)
                 val controls = PlayerFace(page, card, face).draw()
                 return@withContext Drawing(bitmap, null, card.spoken, controls = controls)
             }

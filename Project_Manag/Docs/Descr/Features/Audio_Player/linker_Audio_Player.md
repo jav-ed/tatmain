@@ -28,7 +28,8 @@ Listening is as central as reading. The owner's picture: you play an ayah, its p
 - [Downloads, streaming and spoken translations](audio_Sources.md): Where the sound comes from: files on the phone, a stream, and a translation read aloud.
   - A6 Downloads: Built
   - A7 Streaming and cache: Built
-  - A14 Spoken translation: Later
+- [Translations read aloud](../../../Spoken_Translations/linker_Spoken_Translations.md): a topic of its own: the choice in the player, the voices, the ayah times and the open tasks.
+  - A14 Spoken translation: Built
 - [Background, gapless play and other devices](background_And_Devices.md): Listening with the screen off, without gaps, and on a car, speaker or watch.
   - A10 Background playback: Built
   - A12 Gapless between ayat: Built
@@ -42,7 +43,7 @@ Each feature's record stands under this heading in its topic page.
 
 | ID | State |
 | --- | --- |
-| A3, A14, A15 | Not started. |
+| A3, A15 | Not started. |
 
 ## Notes for the design
 

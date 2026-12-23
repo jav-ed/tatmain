@@ -9,7 +9,7 @@ clock: settled
 downloads: instant
 downloaded: adhan:aladhan-a1
 tap: Adhan voices
-tap: Play Ahmad al-Nafees
+tap: Play Ahmad Al Nufais
 wait: 600
 tap: Open player
 adhanat: 61

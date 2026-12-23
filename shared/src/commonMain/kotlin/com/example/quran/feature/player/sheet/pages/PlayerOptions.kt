@@ -41,6 +41,8 @@ class PlayerOptions(
     val onCancelSleep: () -> Unit,
     /** Whether the head stands on the home's picture, or null when that picture is paper and there is nothing to choose. */
     val sceneShown: Boolean? = null,
+    /** What is heard, or null where the platform cannot play a translation. */
+    val heard: HeardChoice? = null,
     val onSceneShown: (Boolean) -> Unit = {},
 )
 
@@ -84,9 +86,12 @@ fun PlayerOptionsSection(state: PlayerState.Playing, options: PlayerOptions) {
  * every voice), then the choices of [PlayerOptionsSection], the switch for the home's picture behind the head, and at the end the way to stop and close the player.
  */
 @Composable
-internal fun OptionsPage(state: PlayerState.Playing, options: PlayerOptions, actions: PlayerActions) {
+internal fun OptionsPage(state: PlayerState.Playing, options: PlayerOptions, actions: PlayerActions, onOpenHeard: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        RowGroup(null) { row { JumpRow("Reciter", state.reciter.name, LucideIcons.MicVocal, actions.onOpenReciters, chevron = true) } }
+        RowGroup(null) {
+            row { JumpRow("Reciter", state.reciter.name, LucideIcons.MicVocal, actions.onOpenReciters, chevron = true) }
+            if (options.heard != null) row { JumpRow(WHAT_YOU_HEAR, options.heard.inWords(), LucideIcons.Languages, onOpenHeard, chevron = true) }
+        }
         PlayerOptionsSection(state, options)
         // The home's picture behind the head is on by default (owner, 2026-12-05); a reader who wants the plain paper turns it off here, where the player is.
         if (options.sceneShown != null) {

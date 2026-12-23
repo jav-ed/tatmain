@@ -9,17 +9,17 @@ clock: settled
 downloads: instant
 downloaded: adhan:aladhan-a1,adhan:aladhan-a2
 tap: Adhan voices
-tap: Play Ahmad al-Nafees
+tap: Play Ahmad Al Nufais
 wait: 600
 tap: Open player
 wait: 600
 adhanat: 61
 wait: 350
 see: 1:01
-tap: Pause Ahmad al-Nafees
+tap: Pause Ahmad Al Nufais
 tap: Playback speed 1×
 see: Playback speed 0.85×
-see: Play Ahmad al-Nafees
+see: Play Ahmad Al Nufais
 tap: Repeat phrase
 tap: Next phrase
 tap: Previous phrase
@@ -29,7 +29,7 @@ tap: Phrases
 wait: 400
 shot: phrases.png
 tap: Close phrases
-see: Play Ahmad al-Nafees
+see: Play Ahmad Al Nufais
 tap: Back to voices
 wait: 500
 tap: Play Hafiz Mustafa Özcan

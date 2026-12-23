@@ -32,6 +32,8 @@ import com.example.quran.feature.player.sheet.face.GO_TO
 import com.example.quran.feature.player.sheet.face.OPTIONS
 import com.example.quran.feature.player.sheet.face.PlayerFace
 import com.example.quran.feature.player.sheet.pages.GoToPage
+import com.example.quran.feature.player.sheet.pages.HeardPage
+import com.example.quran.feature.player.sheet.pages.WHAT_YOU_HEAR
 import com.example.quran.feature.player.sheet.pages.OptionsPage
 import com.example.quran.feature.player.sheet.pages.PlayerOptions
 import com.example.quran.feature.player.sheet.pages.SubPage
@@ -40,8 +42,8 @@ import com.example.quran.feature.player.sheet.pages.SurahSteps
 /** What a screen reader offers for pulling the sheet up: the full reader at the ayah that plays. */
 const val OPEN_IN_READER = "Open in the reader"
 
-/** The pages of the sheet: its face, and the two a door of the face opens. */
-internal enum class PlayerPage(val title: String) { Face(""), GoTo(GO_TO), Options(OPTIONS) }
+/** The pages of the sheet: its face, the two a door of the face opens, and the one behind the line under the reciter. */
+internal enum class PlayerPage(val title: String) { Face(""), GoTo(GO_TO), Options(OPTIONS), Heard(WHAT_YOU_HEAR) }
 
 // The sheet stands at this share of the height that is free, at most this high, so it is as tall under every page.
 private const val SHEET_SHARE = 0.86f
@@ -79,9 +81,10 @@ fun PlayerSheet(
             val fade = motionSpec<Float>(Motion.QUICK_MILLIS)
             AnimatedContent(page, transitionSpec = { (fadeIn(fade) togetherWith fadeOut(fade)).using(null) }, label = "player page") { shown ->
                 when (shown) {
-                    PlayerPage.Face -> PlayerFace(state, surahName, reciterMark, ayahLens, actions, scene, faceScroll) { page = it }
+                    PlayerPage.Face -> PlayerFace(state, surahName, reciterMark, ayahLens, actions, scene, options.heard, faceScroll) { page = it }
                     PlayerPage.GoTo -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions) { GoToPage(state, surahName, steps, actions) }
-                    PlayerPage.Options -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions) { OptionsPage(state, options, actions) }
+                    PlayerPage.Options -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions) { OptionsPage(state, options, actions) { page = PlayerPage.Heard } }
+                    PlayerPage.Heard -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions) { options.heard?.let { HeardPage(state, it) } }
                 }
             }
         }

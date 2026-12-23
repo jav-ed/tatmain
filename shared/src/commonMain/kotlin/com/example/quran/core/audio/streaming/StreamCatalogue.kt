@@ -21,7 +21,12 @@ data class StreamSource(val url: String, val sha256: String?, val bytes: Long) {
     /** Address and size are always part of the key, so a recording that changed its size at the source is a new cache entry; a dash stands for a missing hash. */
     val cacheKey: String get() = "recitation:${sha256 ?: "-"}:$bytes:${url.encodeUtf8().sha256().hex()}"
 
+    /** Providers hand out MP3. What we host ourselves is Opus in WebM. */
+    val mimeType: String get() = if (url.endsWith(".webm")) "audio/webm" else "audio/mpeg"
+
     companion object {
+        /** The few recordings we host ourselves, because no provider has them. Nothing else of our own host may be streamed. */
+        private const val OURS = "https://assets.tatmain.javedab.com/recitation/"
         private val SHA256 = Regex("[a-f0-9]{64}")
         private val HOST = Regex("[a-z0-9.-]+")
 
@@ -29,7 +34,7 @@ data class StreamSource(val url: String, val sha256: String?, val bytes: Long) {
             if (!url.startsWith("https://")) return false
             val host = url.removePrefix("https://").substringBefore('/').lowercase()
             if (!HOST.matches(host)) return false
-            return host == "cdn.islamic.network" || host == "mp3quran.net" || host.endsWith(".mp3quran.net")
+            return host == "cdn.islamic.network" || host == "mp3quran.net" || host.endsWith(".mp3quran.net") || host == "d1.islamhouse.com" || url.startsWith(OURS)
         }
     }
 }
@@ -40,6 +45,10 @@ class StreamCatalogue {
     @Volatile private var files: Map<String, PackFile>? = null
     @Volatile private var addresses: Map<String, StreamSource> = emptyMap()
     @Volatile private var keys: Map<String, StreamSource> = emptyMap()
+
+    // The readings of the translations stand apart, so registering the recitations again keeps them.
+    @Volatile private var readings: Map<String, StreamSource> = emptyMap()
+    @Volatile private var readingKeys: Map<String, StreamSource> = emptyMap()
 
     val ready: Boolean get() = files != null
 
@@ -66,6 +75,14 @@ class StreamCatalogue {
         registered.complete(Unit)
     }
 
+    /** The files of a reading of a translation, once its list is read (core/audio/spoken). They are no recitation, so no list of recitations or downloads holds them. */
+    fun add(sources: List<StreamSource>) {
+        val added = sources.associateBy { it.url }
+        for ((url, source) in added) require(addresses[url].let { it == null || it == source }) { "Provider URL has conflicting pinned stream identities: $url" }
+        readings = readings + added
+        readingKeys = readingKeys + sources.associateBy { it.cacheKey }
+    }
+
     suspend fun awaitReady() = withTimeout(30_000) { registered.await() }
 
     fun file(path: String): PackFile = checkNotNull(files) { "The recitation streaming catalogue is not ready" }[path]
@@ -77,8 +94,8 @@ class StreamCatalogue {
         return if (StreamSource.permitted(file.url)) StreamSource(file.url, file.sha256, file.bytes) else null
     }
 
-    fun sourceAt(url: String): StreamSource = addresses[url] ?: error("Playback requested an unregistered provider address: $url")
-    fun sourceForKey(key: String?): StreamSource = keys[key] ?: error("Playback requested an unregistered recording cache identity: $key")
+    fun sourceAt(url: String): StreamSource = addresses[url] ?: readings[url] ?: error("Playback requested an unregistered provider address: $url")
+    fun sourceForKey(key: String?): StreamSource = keys[key] ?: readingKeys[key] ?: error("Playback requested an unregistered recording cache identity: $key")
 
     private fun same(a: PackFile, b: PackFile) = a.url == b.url && a.bytes == b.bytes && a.sha256 == b.sha256
 }

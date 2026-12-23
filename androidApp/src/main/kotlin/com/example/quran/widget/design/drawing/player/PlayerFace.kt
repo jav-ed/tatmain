@@ -11,7 +11,7 @@ import kotlin.math.min
 internal class PlayerFace(private val page: Page, private val card: PlayerCard, private val portrait: Bitmap) {
     private val controls = Transport(page, card)
     private val name = card.surah.transliteratedName
-    private val reciter = card.reciter.name
+    private val reciter = card.voiceName
 
     fun draw(): List<Control> = with(page) {
         playerGround()

@@ -67,7 +67,7 @@ private fun PictureOf(bitmap: ImageBitmap?, side: Dp, modifier: Modifier, shape:
     }
 }
 
-private const val PICTURE_CORNER_OF_SIDE = 0.2f
+internal const val PICTURE_CORNER_OF_SIDE = 0.2f
 private const val ABSENT_ICON_OF_SIDE = 0.45f
 private val RING_WIDTH = 1.dp
 private const val RING_ALPHA = 0.55f

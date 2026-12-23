@@ -16,7 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import com.example.quran.core.audio.PlayMode
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.Reciter
@@ -31,6 +30,7 @@ import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.player.sheet.face.AyahLens
 import com.example.quran.feature.player.sheet.PlayerActions
 import com.example.quran.feature.player.sheet.TransportActions
+import com.example.quran.feature.player.sheet.pages.HeardChoice
 import com.example.quran.feature.player.sheet.pages.PlayerOptions
 import com.example.quran.feature.player.sheet.PlayerSheet
 import com.example.quran.feature.player.sheet.pages.SurahSteps
@@ -154,6 +154,9 @@ fun PlayerSheetContent(
             onSleepAfter = player::sleepAfter,
             onSleepAtEnd = player::sleepAtEndOfSurah,
             onCancelSleep = player::cancelSleepTimer,
+            heard = if (player.readsTranslations) HeardChoice(settings.listenTo, settings.translationVoice) { listenTo, voice ->
+                onChangeSettings { it.copy(listenTo = listenTo, translationVoiceId = voice.id) }
+            } else null,
             sceneShown = settings.playerScene.takeIf { homeScene != null },
             onSceneShown = { shown -> onChangeSettings { it.copy(playerScene = shown) } },
         ),
@@ -187,7 +190,7 @@ fun PlayerFollowsReciter(reciter: Reciter, metadata: QuranMetadata, player: Play
 }
 
 /**
- * Keeps the player's mode the one chosen in the settings (what happens after a surah, how often each ayah and a chosen range are played and how fast, features A8 and A9) and gives it the names and
+ * Keeps the player's mode the one chosen in the settings (what is heard, what happens after a surah, how often each ayah and a chosen range are played and how fast, features A8, A9 and A14) and gives it the names and
  * sizes of the surahs, so it can go on to the next one by itself, also while the screen is off.
  */
 @Composable
@@ -195,7 +198,7 @@ fun PlayerFollowsSettings(settings: ReadingSettings, metadata: QuranMetadata, pl
     LaunchedEffect(metadata) {
         player.surahLookup = SurahLookup { number -> metadata.surah(number).let { SurahSummary(it.transliteratedName, it.ayahCount) } }
     }
-    LaunchedEffect(settings.afterSurah, settings.repeatEach, settings.repeatRange, settings.speed) {
-        player.setMode(PlayMode(settings.afterSurah, settings.repeatEach, settings.repeatRange, settings.speed))
+    LaunchedEffect(settings.playMode) {
+        player.setMode(settings.playMode)
     }
 }

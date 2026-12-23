@@ -9,9 +9,9 @@ clock: settled
 downloads: instant
 downloaded: adhan:aladhan-a1,adhan:malmo-2012
 tap: Sound for Asr
-tap: Play Ahmad al-Nafees
+tap: Play Ahmad Al Nufais
 adhanat: 61
-tap: Save Ahmad al-Nafees
+tap: Save Ahmad Al Nufais
 see: Use this voice
 missing: Use for Asr
 missing: Other prayers

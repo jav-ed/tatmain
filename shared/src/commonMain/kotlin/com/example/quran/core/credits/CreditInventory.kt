@@ -48,7 +48,7 @@ class CreditInventory private constructor(val providers: List<CreditProvider>, v
     companion object {
         fun create(translations: List<TranslationChoice>, pictures: Collection<PictureCredit>, voices: List<com.example.quran.core.prayer.adhan.AdhanVoice> = emptyList()): CreditInventory {
             val sections = listOfNotNull(
-                textCredits(translations), recitationCredits(), adhanCredits(voices), pictureCredits(pictures), faceCredits(pictures), fontCredits(), prayerCredits(), softwareCredits(),
+                textCredits(translations), recitationCredits(), translationReadingCredits(), adhanCredits(voices), pictureCredits(pictures), faceCredits(pictures), fontCredits(), prayerCredits(), softwareCredits(),
             )
             // A provider that gives only adhan voices is listed when one of its voices is (the credits refuse a provider with no entry).
             val adhanProviders = voices.map { it.pack.provider.creditId }.toSet()
