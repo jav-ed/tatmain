@@ -71,6 +71,7 @@ import com.example.quran.feature.reader.list.travelToTop
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import com.example.quran.core.model.ExplanationPlace
 
 /**
  * The reader: the surah it was opened at as a list of ayat under its decorated header, and, as the reader comes to the end
@@ -88,6 +89,8 @@ fun ReaderScreen(
     startAyah: Int,
     /** The last ayah of a range the reader was sent to by a link, or [startAyah] when it is one ayah. */
     lastStartAyah: Int,
+    /** The explanation the reader was sent to, shown open from the start, or null. */
+    openExplanation: ExplanationPlace?,
     onBack: () -> Unit,
     /** Told the ayah at the top after the list settles: it may be in an earlier or later surah than [surah]. */
     onPositionChange: (AyahRef) -> Unit,
@@ -205,6 +208,7 @@ fun ReaderScreen(
                     // The start ayah of a jump (or the whole range of a link) is marked until something is recited, then the recited one is.
                     marked = ListMarks(
                         startRange = if (startAyah > 1 || lastStartAyah > startAyah) AyahRef(surah, startAyah)..AyahRef(surah, lastStartAyah) else null,
+                        openExplanation = openExplanation,
                         current = audio.current,
                         word = audio.word,
                         savedAyahs = savedAyahs,

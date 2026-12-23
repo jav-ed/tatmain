@@ -23,7 +23,7 @@ class CardContent(
             require(ayah.ref == AyahRef(passage.surah, passage.first.ayah + index)) { "Image card $passage has an out-of-order ayah at index $index: ${ayah.ref}" }
             require(ayah.arabic.isNotBlank()) { "Image card $passage has empty imported Arabic at ${ayah.ref}" }
             require(ayah.translation?.text?.isNotBlank() != false) { "Image card $passage has an empty translation at ${ayah.ref}" }
-            require(ayah.translation?.id == ayahs.first().translation?.id && ayah.translation?.name == ayahs.first().translation?.name) {
+            require(ayah.translation?.id == ayahs.first().translation?.id && ayah.translation?.credit == ayahs.first().translation?.credit) {
                 "Image card $passage must use one credited translation for every ayah"
             }
         }
@@ -43,7 +43,7 @@ fun passageCardContent(state: AppState.Ready, quran: Quran, passage: SavedPassag
     val arabic = quran.arabicIn(script)
     return CardContent("${surah.transliteratedName} $passage", passage, script.source, (passage.first.ayah..passage.last.ayah).map { number ->
         val ref = AyahRef(passage.surah, number)
-        CardAyah(ref, arabic.ayah(ref), state.translation?.let { CardTranslation(it.info.id, it.info.name, it.passages.ayah(ref)) })
+        CardAyah(ref, arabic.ayah(ref), state.translation?.let { CardTranslation(it.info.id, it.info.credit, it.lines.ayah(ref)) })
     })
 }
 
@@ -51,8 +51,8 @@ fun passageCardContent(state: AppState.Ready, quran: Quran, passage: SavedPassag
 const val MAX_CARD_AYAHS = 20
 const val MAX_CARD_HEIGHT_PX = 8192
 
-/** One translation line for the card: [id] picks its type face, [name] is what the credit line names, [text] is the imported line. */
-class CardTranslation(val id: String, val name: String, val text: String)
+/** One translation line for the card: [id] picks its type face, [credit] is how the credit line names it (TranslationInfo.credit), [text] is the imported line. */
+class CardTranslation(val id: String, val credit: String, val text: String)
 
 /** The name of the picture file of an ayah: "tatmain-2-34.png". */
 fun cardFileName(surah: Int, ayah: Int, last: Int = ayah): String {
@@ -71,5 +71,5 @@ fun cardArabicSize(letters: Int): Float = when {
 /** The credit lines under the card, the same as the ones of a copied text. */
 fun cardCredits(arabicSource: String, translation: CardTranslation?): List<String> = buildList {
     add("Arabic text: $arabicSource")
-    if (translation != null) add("Translation: ${translation.name}, tanzil.net/trans")
+    if (translation != null) add("Translation: ${translation.credit}")
 }

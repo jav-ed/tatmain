@@ -17,13 +17,13 @@ class AyahCopyTextTest {
 
     @Test
     fun theArabicComesFirstThenThePlaceAndTheCredit() {
-        val text = ayahCopyText(surah, 5, "ARABIC LINE ", arabicSource, translation = null, translationName = null)
+        val text = ayahCopyText(surah, 5, "ARABIC LINE ", arabicSource, translation = null, translationCredit = null)
         assertEquals("ARABIC LINE \n\nTest-Surah 7:5\nArabic text: Tanzil Project, tanzil.net", text)
     }
 
     @Test
     fun aShownTranslationFollowsTheArabicAndGetsItsOwnCredit() {
-        val text = ayahCopyText(surah, 5, "ARABIC", arabicSource, translation = " translated, with spaces ", translationName = "Some Translation")
+        val text = ayahCopyText(surah, 5, "ARABIC", arabicSource, translation = " translated, with spaces ", translationCredit = "Some Translation, tanzil.net/trans")
         assertEquals(
             "ARABIC\n translated, with spaces \n\nTest-Surah 7:5\nArabic text: Tanzil Project, tanzil.net\nTranslation: Some Translation, tanzil.net/trans",
             text,
@@ -32,7 +32,7 @@ class AyahCopyTextTest {
 
     @Test
     fun aRunGivesEachAyahItsArabicAndItsTranslationAndNamesTheWholeRun() {
-        val text = passageCopyText(surah, 5, listOf("ARABIC 5", "ARABIC 6", "ARABIC 7"), arabicSource, listOf("TRANSLATED 5", "TRANSLATED 6", "TRANSLATED 7"), "Some Translation")
+        val text = passageCopyText(surah, 5, listOf("ARABIC 5", "ARABIC 6", "ARABIC 7"), arabicSource, listOf("TRANSLATED 5", "TRANSLATED 6", "TRANSLATED 7"), "Some Translation, tanzil.net/trans")
         assertEquals(
             "ARABIC 5\nTRANSLATED 5\n\nARABIC 6\nTRANSLATED 6\n\nARABIC 7\nTRANSLATED 7\n\nTest-Surah 7:5-7\n" +
                 "Arabic text: Tanzil Project, tanzil.net\nTranslation: Some Translation, tanzil.net/trans",
@@ -44,27 +44,27 @@ class AyahCopyTextTest {
     fun aRunWithoutATranslationIsTheArabicAyahsOneAfterTheOther() {
         assertEquals(
             "ARABIC 5\n\nARABIC 6\n\nTest-Surah 7:5-6\nArabic text: Tanzil Project, tanzil.net",
-            passageCopyText(surah, 5, listOf("ARABIC 5", "ARABIC 6"), arabicSource, translation = null, translationName = null),
+            passageCopyText(surah, 5, listOf("ARABIC 5", "ARABIC 6"), arabicSource, translation = null, translationCredit = null),
         )
     }
 
     @Test
     fun oneAyahThroughTheRunFunctionIsTheTextOfTheAyahFunction() {
         assertEquals(
-            ayahCopyText(surah, 5, "ARABIC", arabicSource, "TRANSLATED", "Some Translation"),
-            passageCopyText(surah, 5, listOf("ARABIC"), arabicSource, listOf("TRANSLATED"), "Some Translation"),
+            ayahCopyText(surah, 5, "ARABIC", arabicSource, "TRANSLATED", "Some Translation, tanzil.net/trans"),
+            passageCopyText(surah, 5, listOf("ARABIC"), arabicSource, listOf("TRANSLATED"), "Some Translation, tanzil.net/trans"),
         )
     }
 
     @Test
     fun aRunNeedsAnAyahAndAsManyTranslationsAsAyahs() {
         assertFailsWith<IllegalArgumentException> { passageCopyText(surah, 5, emptyList(), arabicSource, null, null) }
-        assertFailsWith<IllegalArgumentException> { passageCopyText(surah, 5, listOf("A", "B"), arabicSource, listOf("T"), "Some Translation") }
+        assertFailsWith<IllegalArgumentException> { passageCopyText(surah, 5, listOf("A", "B"), arabicSource, listOf("T"), "Some Translation, tanzil.net/trans") }
     }
 
     @Test
     fun aTranslationWithoutItsNameStopsTheCopy() {
-        assertFailsWith<IllegalArgumentException> { ayahCopyText(surah, 5, "ARABIC", arabicSource, translation = "t", translationName = null) }
-        assertFailsWith<IllegalArgumentException> { ayahCopyText(surah, 5, "ARABIC", arabicSource, translation = null, translationName = "n") }
+        assertFailsWith<IllegalArgumentException> { ayahCopyText(surah, 5, "ARABIC", arabicSource, translation = "t", translationCredit = null) }
+        assertFailsWith<IllegalArgumentException> { ayahCopyText(surah, 5, "ARABIC", arabicSource, translation = null, translationCredit = "n") }
     }
 }

@@ -69,7 +69,7 @@ fun CompareTranslationsSheet(
                     QuranText("Loading the translation…", typography.caption, color = colors.textSecondary)
                 } else {
                     TranslationLineText(
-                        translation.passages.ayah(AyahRef(surah.number, ayah)),
+                        translation.lines.ayah(AyahRef(surah.number, ayah)),
                         translationStyle(translationFace(choice.id, settings.translationFont), settings.translationSize, settings.lineSpacing).copy(textDirection = TextDirection.Content),
                         modifier = Modifier.fillMaxWidth(),
                     )

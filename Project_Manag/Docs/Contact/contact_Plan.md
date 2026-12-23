@@ -122,7 +122,7 @@ What I would like (a correction, or to have it taken out):
 Who I am and how this is connected to me:
 ```
 
-The draft holds nothing else. The address, the three reasons and their words are one catalogue in code (`core/contact` and `feature/settings/about/contact`), so a change is one place.
+The draft of this page holds nothing else (a letter that starts at an ayah does: [report a mistake](report_A_Mistake.md)). The address, the three reasons and their words are one catalogue in code (`core/contact` and `feature/settings/about/contact`), so a change is one place.
 
 ## The words of the page (natural voice)
 
@@ -136,7 +136,7 @@ The draft holds nothing else. The address, the three reasons and their words are
 
 ## Where it lives
 
-- **Code:** `core/contact` (`SupportContact.EMAIL`, `MailDraft`, `ContactReason`) and `feature/settings/about/contact` (`ContactScreen`, `MailOpener`); the route `Contact` (start route `contact`) and the row in Settings, About. Lucide icons: `mail`, `circle-alert`, `message-circle`.
+- **Code:** `core/contact` (`SupportContact.EMAIL`, `MailDraft`, `MailOpener`, the address with its copy button) and `feature/settings/about/contact` (`ContactScreen`, `ContactReason`); the route `Contact` (start route `contact`) and the row in Settings, About. Lucide icons: `mail`, `circle-alert`, `message-circle`.
 - **The `mailto:` link is percent-encoded as RFC 6068 says** (UTF-8, spaces as `%20`, line breaks as `%0D%0A`, never `+`). A broken link would lose a letter without any sign, which is why `MailDraftTest` covers it.
 - **`MailOpener` uses the platform's own link opener** and catches only the two documented refusals (`IllegalArgumentException` on Android, `UnsupportedOperationException` in the desktop tool), which show the "No email app opened" state. Anything else stops.
 - **The address may break after the `@`** at a large text size and never inside a name. The break is a zero-width space in what is drawn only, so the screen reader and the Copy button have the plain address.

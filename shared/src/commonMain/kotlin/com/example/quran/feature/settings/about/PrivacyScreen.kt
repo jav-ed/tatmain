@@ -106,6 +106,7 @@ fun PrivacyScreen(onBack: () -> Unit) {
                 "The feedback email draft includes the app and Android versions on Android. You can remove them before sending.",
                 "On the Contact us page you choose what your letter is about, and your own email app opens with a letter already started. The app does not send the letter: it goes from your email app when you press send.",
                 "The started letter holds our address, a subject and a few lines for you to fill in. If you come from a check of the text that failed, it also holds what the check found. It does not include what you read or saved.",
+                "If you write to us from an ayah, the letter also holds which ayah it is, the reciter and the translations chosen in the app, and the version of the app. You see all of it before you send it.",
                 "What you write, and the address you write from, reach us and your email provider, as with any email.",
             ),
         )

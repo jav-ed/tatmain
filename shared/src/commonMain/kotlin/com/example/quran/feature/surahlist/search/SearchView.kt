@@ -128,6 +128,7 @@ internal fun SearchView(
         val place = targets.firstOrNull()
         val arabic = results?.hits?.firstOrNull()
         val translation = found?.hits?.firstOrNull()
+        val explained = found?.explained?.firstOrNull()
         when {
             place != null -> openFound(place.surah.number, place.ayah)
             arabicPending -> return@LaunchedEffect
@@ -135,6 +136,10 @@ internal fun SearchView(
             translation != null -> {
                 search.onSearched(typed)
                 search.onOpenTranslation(translation)
+            }
+            explained != null -> {
+                search.onSearched(typed)
+                search.onOpenExplanation(explained)
             }
             translationIds.isNotEmpty() && isTranslationQuery(typed) && found == null -> return@LaunchedEffect
         }
@@ -177,6 +182,9 @@ internal fun SearchView(
                 typedResults(typed, targets, search.source, found, arabicFound, arabicPending, metadata, textComing = text is QuranTextState.Coming, onOpenTranslation = { hit ->
                     search.onSearched(typed)
                     search.onOpenTranslation(hit)
+                }, onOpenExplanation = { hit ->
+                    search.onSearched(typed)
+                    search.onOpenExplanation(hit)
                 }, onOpen = ::openFound)
             }
         }

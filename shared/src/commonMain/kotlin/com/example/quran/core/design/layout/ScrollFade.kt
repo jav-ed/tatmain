@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Dp
@@ -29,22 +30,27 @@ fun Modifier.scrollFade(state: ScrollState, length: Dp = SCROLL_FADE_LENGTH): Mo
         // Each edge fades in as the content moves away from it, so it does not jump on with the first pixel of a scroll.
         val above = (state.value / fade).coerceIn(0f, 1f)
         val below = ((state.maxValue - state.value) / fade).coerceIn(0f, 1f)
-        if (above > 0f) {
-            drawRect(
-                brush = Brush.verticalGradient(0f to Color.Black.copy(alpha = 1f - above), 1f to Color.Black, startY = 0f, endY = fade),
-                size = Size(size.width, fade),
-                blendMode = BlendMode.DstIn,
-            )
-        }
-        if (below > 0f) {
-            drawRect(
-                brush = Brush.verticalGradient(0f to Color.Black, 1f to Color.Black.copy(alpha = 1f - below), startY = size.height - fade, endY = size.height),
-                topLeft = Offset(0f, size.height - fade),
-                size = Size(size.width, fade),
-                blendMode = BlendMode.DstIn,
-            )
-        }
+        fadeEdges(above, below, fade)
     }
+
+/** Fades the upper and the lower edge of what was drawn, from 0 for not at all to 1 for wholly, over [fade] pixels. The content has to be in a layer of its own. */
+internal fun DrawScope.fadeEdges(above: Float, below: Float, fade: Float) {
+    if (above > 0f) {
+        drawRect(
+            brush = Brush.verticalGradient(0f to Color.Black.copy(alpha = 1f - above), 1f to Color.Black, startY = 0f, endY = fade),
+            size = Size(size.width, fade),
+            blendMode = BlendMode.DstIn,
+        )
+    }
+    if (below > 0f) {
+        drawRect(
+            brush = Brush.verticalGradient(0f to Color.Black, 1f to Color.Black.copy(alpha = 1f - below), startY = size.height - fade, endY = size.height),
+            topLeft = Offset(0f, size.height - fade),
+            size = Size(size.width, fade),
+            blendMode = BlendMode.DstIn,
+        )
+    }
+}
 
 /** The lower edge of [scrollFade] for a lazy list that ends in the open: the reader above the floating player bar, where a line cut straight through would show, and above the buttons of the phone. The last [clear] of
  * [length] holds nothing at all: that is where the buttons stand. */

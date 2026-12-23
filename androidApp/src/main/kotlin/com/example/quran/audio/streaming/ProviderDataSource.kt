@@ -78,8 +78,12 @@ internal class ProviderDataSource(private val catalogue: StreamCatalogue, privat
         if (encoding != null && !encoding.equals("identity", ignoreCase = true)) throw IOException("Recording response changed its byte encoding: $encoding")
         val length = response.body.contentLength()
         if (response.code == 200 && position == 0L && length == total) return
+        if (response.code == 404 || response.code == 410) throw NotAtSource("Recording is gone: HTTP=${response.code}, ${response.request.url}")
         val range = response.header("Content-Range")
         val match = range?.let { RANGE.matchEntire(it) }
+        // Another length is another recording. Which words it holds is not known, so it is not played in the place of the one that was checked.
+        val now = match?.groupValues?.get(3)?.toLongOrNull() ?: length.takeIf { response.code == 200 && it > 0 }
+        if (now != null && now != total) throw NotAtSource("Recording was changed at its source: $now bytes, pinned $total, ${response.request.url}")
         if (response.code != 206 || match == null || match.groupValues[1].toLongOrNull() != position ||
             match.groupValues[2].toLongOrNull() != position + count - 1 || match.groupValues[3].toLongOrNull() != total || length != count) {
             throw IOException("Recording response differs from the pinned range: HTTP=${response.code}, range=$range, length=$length, expected=$position+${count}/$total")

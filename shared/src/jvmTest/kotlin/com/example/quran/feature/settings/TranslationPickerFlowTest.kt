@@ -15,7 +15,7 @@ class TranslationPickerFlowTest : FlowTest() {
     fun searchAndBackKeepTheChoiceUntilAnEditionIsPicked() {
         val store = newStore()
         runApp(store, ready = "How you read", startRoutes = parseStartRoute("settings")) {
-            assertShown("English · Saheeh International")
+            assertShown("English · Rowwad Translation Center")
             onNodeWithText("Translation language").performClick()
             onNodeWithContentDescription("Language or translator").performTextInput("abu")
             assertMissing("Urdu")
@@ -24,7 +24,7 @@ class TranslationPickerFlowTest : FlowTest() {
             systemBack()
             assertShown("German")
             assertMissing("Urdu")
-            assertEquals("en.sahih", runBlocking { store.load() }.settings.translationId)
+            assertEquals("en.rwwad", runBlocking { store.load() }.settings.translationId)
             onNodeWithText("German").performClick()
             onNodeWithText("Abu Rida").performClick()
             assertShown("German · Abu Rida")

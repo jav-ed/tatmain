@@ -76,11 +76,12 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                             surah = route.surah,
                             startAyah = route.ayah,
                             lastStartAyah = route.lastAyah,
+                            openExplanation = route.explanation,
                             onBack = { back() },
                             onPositionChange = actions.savePosition,
                             onZoomText = actions::zoomText,
                             onOpenFacts = { open(SurahFactsPage(it)) },
-                            device = ReaderDevice(platform.shareText, platform.shareImage, platform.keepScreenOn),
+                            device = ReaderDevice(platform.shareText, platform.shareImage, platform.keepScreenOn, platform.appVersion),
                             loadTranslation = actions.loadTranslation,
                             // The reader follows the player into the next surah by itself (R12), so the app only says what the player holds.
                             audio = ReaderAudio(
@@ -157,6 +158,10 @@ internal fun ScreenWiring.AllSurahsContent(onReturn: () -> Unit) {
             onOpenTranslation = { hit ->
                 actions.changeSettings { it.withChosenTranslation(hit.source.id) }
                 open(Reader(hit.ref.surah, hit.ref.ayah))
+            },
+            onOpenExplanation = { hit ->
+                actions.changeSettings { it.withChosenTranslation(hit.source.id) }
+                open(Reader(hit.place.ref.surah, hit.place.ref.ayah, explanation = hit.place))
             },
             recent = state.recentSearches,
             onSearched = actions.rememberSearch,

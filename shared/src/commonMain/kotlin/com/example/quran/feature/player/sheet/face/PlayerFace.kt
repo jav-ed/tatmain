@@ -90,7 +90,7 @@ internal fun PlayerFace(
             Column(Modifier.fillMaxWidth().scrollFade(scroll).verticalScroll(scroll)) {
                 Column(Modifier.onSizeChanged { controlsEnd = it.height }) {
                     PlayerHead(headVoice(state, heard, reciterMark, actions, onOpenPage), surahName, headline(state, scrubbed), actions.onClose, actions.onFullScreen, scene)
-                    val note = state.note ?: FAULT_REPORTED.takeIf { state.reciter.faultReported(state.ayah.surah) }
+                    val note = state.said ?: FAULT_REPORTED.takeIf { state.reciter.faultReported(state.ayah.surah) }
                     if (note != null) NoteLine(note)
                     Transport(state, { scrubbed = it }, actions, Modifier.padding(horizontal = SHEET_SIDES))
                 }
@@ -114,7 +114,7 @@ private fun headVoice(state: PlayerState.Playing, heard: HeardChoice?, reciterMa
     val openHeard = { open(PlayerPage.Heard) }
     val reader = state.heard.aloneVoice
     return if (reader == null) HeadVoice(state.reciter.name, CHANGE_RECITER, actions.onOpenReciters, heard?.inWords(), openHeard) { reciterMark(state.reciter, it) }
-    else HeadVoice(reader.reader, WHAT_YOU_HEAR, openHeard, heard?.inWords(), openHeard) { LanguageMark(reader.sign, it) }
+    else HeadVoice(reader.title, WHAT_YOU_HEAR, openHeard, heard?.inWords(), openHeard) { LanguageMark(reader.sign, it) }
 }
 
 // A note at playback on its own line, so the name above it stays as calm as on every other surah: the one QUD's yes asks for (a reported fault), or why a surah plays whole although it should follow along.

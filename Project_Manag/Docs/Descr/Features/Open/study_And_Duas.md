@@ -10,13 +10,12 @@ These features need approved published material or a curated reference list befo
 | S8 | Tafsir by ayah/group, chosen by author and language, available offline. | Later; waits for approved commentary and licences. Asset delivery also uses the download kinds tracked in [Downloads and settings](downloads_And_Settings.md). |
 | S4 | Main themes in each surah's introduction. | Waits for an approved dataset. The metadata facts are built. |
 | S13 | Letter counts on the surah facts page. | Waits for the owner's rule for what counts as a letter. Word counts and the other facts are built. [Word count decision](../../../Decisions/word_Count.md). |
-| S10 | A translator's footnotes as linked notes. | Later; waits for licensed footnote data. |
 | S11 | Reasons of revelation with citations. | Later; waits for a licensed source and scholarly review. |
 | S12 / N7 | Similar ayat and browsing or searching reviewed topics. | Later. Needs approved similarity and topic datasets. [Direct semantic search is shelved](../../../Decisions/translation_Search.md#direct-semantic-search-is-shelved). |
 | D1 / D2 / D4 | The first duas section: Quranic references, categories, opening the exact place in the reader. | Built for our own test builds with the list of Quran.com; a public build waits for our own list (owner, 2026-11-28, deferred), not for a provider ([the plan](../../../Dua/plan.md)). |
 | Z-D8 to Z-D15 | The owner's look at the redesigned pages of the section. | The blocks are built (2026-11-06 and 2026-11-07): [the redesign](../../../Dua/Redesign/linker_Redesign.md). |
 | D3 | A link from an ayah back to its dua category. | Later; follows the same approved reference list. |
-| D5 | Duas from hadith with source, number and grading where available. | Waits for the owner-approved cited source and wording licence. They are wanted, not excluded from scope forever. |
+| D5 | Duas from hadith with source, number and grading where available. | Waits for the owner-approved cited source and wording licence. They are wanted, not excluded from scope forever. A lead with Arabic, grade and collection but no number: Quran_Resources, `Project_Manag/Docs/External/Providers/Collections/islamic_Content_Association.md` (The hadith file). |
 | D7 | Dua audio. | Later; waits for licensed recordings. |
 | D8 | An optional dua-of-the-day notice. | Later; follows the curated list and notification policy. |
 | Short duas of ours (Z-S1 to Z-S6) | A small section of the shortest words of remembrance and asking (Subhanallah, Alhamdulillah, Astaghfirullah and their like), our own choice and plain words, each with the hadith that names its worth and a counter; the Arabic wording is pasted by the owner. | Z-S1 and Z-S2 built on 2026-11-06 (the model, the reader, the marking and the check scripts); the paste sheet waits for the owner's Arabic; the screens Z-S3 to Z-S6 are open: [short duas](../../../Dua/Short_Duas/linker_Short_Duas.md). |

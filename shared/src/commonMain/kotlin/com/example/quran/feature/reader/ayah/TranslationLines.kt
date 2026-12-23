@@ -11,6 +11,7 @@ import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.feature.reader.ayah.explanations.ExplainedTranslation
 
 /** The translations of an ayah one under the other, each with its name above it when there are several. The reader and the player sheet draw them alike. */
 @Composable
@@ -35,7 +36,9 @@ private fun TranslationText(line: TranslationLine, align: TextAlign, modifier: M
     val colors = QuranTheme.colors
     val typography = QuranTheme.typography
     when (val translation = line.slot) {
-        is TranslationSlot.Text -> TranslationLineText(
+        is TranslationSlot.Text -> if (translation.explanations.isNotEmpty()) ExplainedTranslation(
+            translation.text, translation.explanations, line.explanationsOpen, line.openAtFirst, line.style.copy(textDirection = TextDirection.Content), colors.textSecondary, modifier,
+        ) else TranslationLineText(
             raw = translation.text,
             // Alone in the middle, the lines are made about equal, so no single word is left on the last one.
             style = line.style.copy(textDirection = TextDirection.Content, lineBreak = if (align == TextAlign.Center) LineBreak.Heading else line.style.lineBreak),

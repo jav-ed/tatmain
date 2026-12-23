@@ -49,10 +49,12 @@ data class ReadingSettings(
     val followSystem: Boolean = true,
     val lightTheme: AppTheme = AppTheme.Ink,
     val darkTheme: AppTheme = AppTheme.InkNight,
-    /** The id of the chosen translation (such as en.sahih), or null for none. */
-    val translationId: String? = "en.sahih",
+    /** The id of the chosen translation, or null for none. A new reader starts with the Rowwad Center's: easy English with explanations (owner, 2026-12-23). A saved choice stays. */
+    val translationId: String? = "en.rwwad",
     /** The ids of the translations shown under the chosen one, in the order they are shown (feature R7). Empty when only one is shown. */
     val extraTranslationIds: List<String> = emptyList(),
+    /** Whether the translators' explanations always stand under their ayah. Off, they open one by one with a tap on their number, which keeps the page calm (owner, 2026-12-23). */
+    val explanationsOpen: Boolean = false,
     val background: ReaderBackground = ReaderBackground.Plain,
     /** Whether a background that moves may move. Off keeps it still (the reduce-motion choice). */
     val animateBackground: Boolean = true,

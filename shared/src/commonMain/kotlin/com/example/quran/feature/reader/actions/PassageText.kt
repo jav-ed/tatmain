@@ -15,5 +15,5 @@ fun passageText(state: AppState.Ready, quran: Quran, passage: SavedPassage): Str
     val indexes = (passage.first.ayah - 1) until passage.last.ayah
     val arabic = quran.arabic.surah(passage.surah).slice(indexes)
     val translation = state.translation?.plain?.surah(passage.surah)?.slice(indexes)
-    return passageCopyText(surah, passage.first.ayah, arabic, ArabicScript.Madani.source, translation, translation?.let { state.translation.info.name })
+    return passageCopyText(surah, passage.first.ayah, arabic, ArabicScript.Madani.source, translation, translation?.let { state.translation.info.credit })
 }

@@ -57,6 +57,7 @@ class Step(val name: String, val value: String)
  *   fingerdown: Go to an ayah | 8   puts a finger down on that element, that many dp from its left edge and at its middle in height, and leaves it down; `fingerby: 126 -64` then moves that finger
  *                      by that many dp across and down (up is negative) in small steps, as often as it is said, and `lift:` takes it up. For a control that shows something only under a finger (the lens of a seek bar)
  *   scrubbench: Go to an ayah | 8 | 64 | 14 | 20 | 6   times a finger that drags a seek bar and prints what a move costs and where the time goes (OffscreenBench.kt): not a picture, a measurement
+ *   explain: 2:3 | 2   touches the small number 2 in the translation of 2:3, `| 12` that many dp beside it (OffscreenExplanations.kt)
  *   see: Text          stops the run if no element has this text or description
  *   missing: Text      stops the run if one has
  *   wait: 500          lets the app run for that many milliseconds (with a hand-driven clock, see Offscreen.kt, it moves the app clock only)
@@ -74,6 +75,7 @@ fun ComposeUiTest.perform(step: Step) {
         "checktabs" -> checkTabs(step.value)
         "checkcontrol" -> checkControl(step.value)
         "network" -> OffscreenNetwork.move(step.value)
+        "explain" -> touchExplanation(step.value)
         "tap" -> tapTarget(step.value).let { target ->
             // A finger can only touch what is on screen. Without this a tap on an element outside the visible
             // part of a scrolling area would land on whatever is drawn there (it closed a sheet by mistake).

@@ -25,6 +25,8 @@ class ReaderSheetState(start: AyahRef) {
         private set
     var actionsOpen by mutableStateOf(false)
     var compareOpen by mutableStateOf(false)
+    /** The reasons to write to us about the ayah of [actionsRef]. */
+    var reportOpen by mutableStateOf(false)
     var notesOpen by mutableStateOf(false)
     var notesPassage by mutableStateOf(SavedPassage(start))
         private set
@@ -60,19 +62,20 @@ class ReaderSheetState(start: AyahRef) {
         // Only primitives/metadata enter saved state. The repository and its Quran files remain outside it.
         val Saver = mapSaver(
             save = { state: ReaderSheetState -> mapOf(
-                "version" to 4, "actionsSurah" to state.actionsRef.surah, "actionsAyah" to state.actionsRef.ayah,
-                "surahsOpen" to state.surahsOpen, "actionsOpen" to state.actionsOpen, "compareOpen" to state.compareOpen,
+                "version" to 5, "actionsSurah" to state.actionsRef.surah, "actionsAyah" to state.actionsRef.ayah,
+                "surahsOpen" to state.surahsOpen, "actionsOpen" to state.actionsOpen, "compareOpen" to state.compareOpen, "reportOpen" to state.reportOpen,
                 "notesOpen" to state.notesOpen, "notesPassage" to state.notesPassage.toString(),
                 "collectOpen" to state.collectOpen, "collectPassage" to state.collectPassage.toString(),
             ) + state.sharing.toSaved() },
             restore = { saved ->
                 val version = saved.required<Int>("version")
-                check(version in 1..4) { "Unsupported reader-sheet saved-state version: $version" }
+                check(version in 1..5) { "Unsupported reader-sheet saved-state version: $version" }
                 ReaderSheetState(AyahRef(saved.required("actionsSurah"), saved.required("actionsAyah"))).apply {
                     // Versions 1 and 2 are from before "Go to a surah": it was never open.
                     surahsOpen = if (version < 3) false else saved.required("surahsOpen")
                     actionsOpen = saved.required("actionsOpen")
                     compareOpen = saved.required("compareOpen")
+                    reportOpen = if (version < 5) false else saved.required("reportOpen")
                     notesPassage = SavedPassage.parse(saved.required("notesPassage"))
                     notesOpen = saved.required("notesOpen")
                     // Version 1 only had single-ayah cards, tied to actionsRef. This is an explicit saved-state migration.

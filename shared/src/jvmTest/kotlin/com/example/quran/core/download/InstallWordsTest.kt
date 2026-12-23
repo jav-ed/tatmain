@@ -60,7 +60,7 @@ class InstallWordsTest {
     fun theDuaFollowsTheProviderOfThePackAndTheListOfIslamicProvidersIsOnPurpose() {
         assertEquals("JazakAllahu khairan, Tanzil. May Ar-Rahman accept from them and reward them in this life and the next.", pack.thanks())
         // Adding a provider or changing a flag must be a decision of the owner: this list is the one in Project_Manag/Docs/Brand/thanks_And_Dua.md.
-        assertEquals(setOf(DataProvider.Tanzil, DataProvider.IslamicNetwork, DataProvider.MP3Quran, DataProvider.AlAdhan, DataProvider.TwoHolyMosques), DataProvider.entries.filter { it.islamicInstitution }.toSet())
+        assertEquals(setOf(DataProvider.Tanzil, DataProvider.IslamicNetwork, DataProvider.MP3Quran, DataProvider.AlAdhan, DataProvider.IslamHouse, DataProvider.QuranEnc, DataProvider.TwoHolyMosques), DataProvider.entries.filter { it.islamicInstitution }.toSet())
     }
 
     @Test

@@ -255,7 +255,7 @@ You can find the individual credits for translations, recitations, fonts and pho
 
 The paintings were made for Tatmain. The arch shows Sunlit courtyard in light mode and Andalusia in dark mode. We recorded Andalusia in the Android app. The Horizon notification shows Dusk. The paper plane is adapted from Tatmain’s [contact page](https://tatmain.javedab.com/en/contact/).
 
-The reader shows the English translation by Saheeh International. The portrait of Ahmad Al Nufais on Home, in the player and in the widgets comes from the [Bayaan app](https://github.com/thebayaan/Bayaan/blob/991a17992a9073827df043ce1e53278db005322e/assets/reciter-images/Ahmad-Al-Nufais.webp).
+The reader in the pictures shows the English translation by Saheeh International. A new reader starts with the English of the [Rowwad Translation Center](https://quranenc.com/en/browse/english_rwwad) from QuranEnc.com. The portrait of Ahmad Al Nufais on Home, in the player and in the widgets comes from the [Bayaan app](https://github.com/thebayaan/Bayaan/blob/991a17992a9073827df043ce1e53278db005322e/assets/reciter-images/Ahmad-Al-Nufais.webp).
 
 </details>
 

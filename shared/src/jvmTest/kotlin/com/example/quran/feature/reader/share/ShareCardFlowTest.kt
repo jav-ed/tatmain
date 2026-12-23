@@ -6,6 +6,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SkikoComposeUiTest
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -67,7 +68,7 @@ class ShareCardFlowTest : FlowTest() {
 
             assertShown("Al-Baqara 2:34")
             assertShown("Arabic text: Tanzil Project, tanzil.net")
-            assertShown("Translation: Saheeh International, tanzil.net/trans")
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodes(hasText("Translation: Rowwad Translation Center, QuranEnc.com", substring = true)).fetchSemanticsNodes().isNotEmpty() }
             assertEquals(before + 1, onAllNodesWithText(arabic).size, "the card does not show the Arabic as imported")
         }
     }
@@ -114,11 +115,11 @@ class ShareCardFlowTest : FlowTest() {
         val pictures = Pictures()
         runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34"), shareImage = pictures.sharer) {
             openTheCard()
-            assertShown("Translation: Saheeh International, tanzil.net/trans")
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodes(hasText("Translation: Rowwad Translation Center, QuranEnc.com", substring = true)).fetchSemanticsNodes().isNotEmpty() }
 
             onNodeWithText("With the translation").performClick()
 
-            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Translation: Saheeh International, tanzil.net/trans").isEmpty() }
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodes(hasText("Translation: Rowwad Translation Center, QuranEnc.com", substring = true)).fetchSemanticsNodes().isEmpty() }
             assertShown("Arabic text: Tanzil Project, tanzil.net")
         }
     }

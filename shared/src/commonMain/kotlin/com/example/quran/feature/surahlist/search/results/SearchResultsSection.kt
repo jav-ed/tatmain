@@ -25,13 +25,14 @@ import com.example.quran.core.search.translation.TranslationResults
 import com.example.quran.feature.surahlist.search.match.JumpTarget
 import com.example.quran.feature.surahlist.search.match.SearchSource
 import com.example.quran.feature.surahlist.search.match.isTranslationQuery
+import com.example.quran.core.search.translation.ExplanationHit
 
 /** How many ayat of a text search are listed. The count of all of them is told, and one more word narrows it down. */
 const val SEARCH_RESULT_LIMIT = 50
 
 /**
  * Everything the home list shows while something is typed: the places it can mean, then the ayat of the installed
- * translation that contain the words, then one line saying what is missing when nothing was found. The places come from the tables and open without the text; while the text is on
+ * translation that contain the words, then the ayat where only an explanation of the translators does, then one line saying what is missing when nothing was found. The places come from the tables and open without the text; while the text is on
  * its way ([textComing]) a search for words says so instead of looking.
  */
 fun LazyListScope.typedResults(
@@ -45,6 +46,7 @@ fun LazyListScope.typedResults(
     metadata: QuranMetadata,
     textComing: Boolean,
     onOpenTranslation: (TranslationHit) -> Unit,
+    onOpenExplanation: (ExplanationHit) -> Unit,
     onOpen: (surah: Int, ayah: Int) -> Unit,
 ) {
     items(targets, key = { "place:${it.unit?.kind}:${it.unit?.number}:${it.surah.number}:${it.ayah}" }) { target ->
@@ -76,10 +78,11 @@ fun LazyListScope.typedResults(
     }
     if (arabicFound != null) arabicHits(arabicFound, metadata, onOpen)
     if (found != null && found.total > 0) translationHits(typed, source, found, metadata, onOpenTranslation)
+    if (found != null && found.explainedTotal > 0) explanationHits(found, metadata, namesSource = (source as? SearchSource.Ready)?.choices?.size != 1, onOpenExplanation)
     // The wait is one quiet line, also while Arabic hits are already listed.
     if (isTranslationQuery(typed) && source is SearchSource.Ready && found == null) {
         item(key = "loading") { Note("Looking in installed translations", Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
-    } else if (targets.isEmpty() && (found == null || found.total == 0) && (arabicFound == null || arabicFound.results.total == 0)) {
+    } else if (targets.isEmpty() && (found == null || found.total + found.explainedTotal == 0) && (arabicFound == null || arabicFound.results.total == 0)) {
         item(key = "nothing") { NothingFound(typed, nothingFoundAdvice(typed, source, arabic = arabicFound != null)) }
     }
 }
@@ -118,7 +121,7 @@ private fun NothingFound(typed: String, advice: String) {
 }
 
 @Composable
-private fun Note(text: String, modifier: Modifier = Modifier) {
+internal fun Note(text: String, modifier: Modifier = Modifier) {
     QuranText(text, QuranTheme.typography.caption, modifier.fillMaxWidth().padding(horizontal = Spacing.pageSide, vertical = Spacing.s), color = QuranTheme.colors.textSecondary)
 }
 

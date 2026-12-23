@@ -9,14 +9,14 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 /** One lazily indexed source. Offset maps are allocated for retained hits only, not for every character of every translation. */
-internal class TranslationIndex private constructor(private val translation: Translation, private val keys: List<List<String>>) {
+internal class TranslationIndex private constructor(private val translation: Translation, private val keys: List<List<String>>, private val explanations: ExplanationIndex?) {
     val id: String get() = translation.info.id
     val characters: Long = (1..SURAH_COUNT).sumOf { surah ->
         val imported = translation.passages.surah(surah).sumOf { it.length.toLong() }
         // Marked sources retain both imported markup and the reader's plain representation.
         val plain = if (translation.plain === translation.passages) 0L else translation.plain.surah(surah).sumOf { it.length.toLong() }
         imported + plain + keys[surah - 1].sumOf { it.length.toLong() }
-    }
+    } + (explanations?.characters ?: 0L)
 
     suspend fun search(words: List<String>, limit: Int): TranslationResults = withContext(Dispatchers.Default) {
         var total = 0
@@ -41,7 +41,8 @@ internal class TranslationIndex private constructor(private val translation: Tra
             }
         }
         context.ensureActive()
-        TranslationResults(total, hits)
+        val (explainedTotal, explained) = explanations?.search(words, limit) { ref -> words.all(keys[ref.surah - 1][ref.ayah - 1]::contains) } ?: (0 to emptyList())
+        TranslationResults(total, hits, explainedTotal, explained)
     }
 
     companion object {
@@ -54,7 +55,7 @@ internal class TranslationIndex private constructor(private val translation: Tra
                 }
             }
             context.ensureActive()
-            TranslationIndex(translation, keys)
+            TranslationIndex(translation, keys, ExplanationIndex.create(translation))
         }
     }
 }

@@ -266,7 +266,7 @@ class SettingsStoreTest {
     fun aMoreTranslationSavedTwiceStopsTheLoad() {
         val dataStore = newDataStore()
         runBlocking {
-            SettingsStore(dataStore).saveSettings(ReadingSettings())
+            SettingsStore(dataStore).saveSettings(ReadingSettings(translationId = "en.sahih"))
             dataStore.edit { it[stringPreferencesKey("extra_translation_ids")] = "en.sahih" }
         }
         assertFailsWith<IllegalArgumentException> { runBlocking { SettingsStore(dataStore).load() } }

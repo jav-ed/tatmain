@@ -34,7 +34,7 @@ internal fun FullAyah(app: AppState.Ready, ayah: AyahRef, word: () -> LitWord?, 
     val settings = app.settings
     val script = settings.arabicFont.script
     val arabic = quran.arabicIn(script).ayah(ayah)
-    val translations = shownTranslations(app)
+    val translations = shownTranslations(app, explained = false)
     val skip = remember(quran, script, ayah) { if (ayah.mayCarryBismillah) bismillahWords(quran, script) else 0 }
     val size = AloneSize.of(arabic)
     val align = if (size == AloneSize.Long) TextAlign.Start else TextAlign.Center

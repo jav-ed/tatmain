@@ -1,6 +1,8 @@
 package com.example.quran.core.search.translation
 
 import com.example.quran.core.model.AyahRef
+import com.example.quran.core.model.ExplanationPlace
+import com.example.quran.core.model.Explanations
 import com.example.quran.core.model.Passages
 import com.example.quran.core.model.Translation
 import com.example.quran.core.model.TranslationInfo
@@ -30,6 +32,24 @@ class TranslationSearchTest {
         val all = engine.search(listOf("a", "b"), "alpha", 10)
         assertEquals(listOf("b", "a", "b"), all.hits.map { it.source.id })
         assertEquals("Café alpha", all.hits[1].text)
+    }
+
+    // An explanation must never look like the words of the ayah, nor take the place of a match in the translation.
+    @Test
+    fun wordsOnlyInAnExplanationAreFoundApartAndAnAyahFoundByItsTextIsNotRepeated() = runTest {
+        val plain = fixture("a", listOf("alpha[1]", "beta[1] gamma[2]"))
+        val notes = Explanations(List(114) { if (it == 0) listOf(listOf("more on alpha"), listOf("about delta", "alpha, again")) else listOf(emptyList()) })
+        val engine = TranslationSearch(load = { Translation(plain.info, plain.passages, notes) })
+        val result = engine.search(listOf("a"), "Alpha", 5)
+        assertEquals(listOf(AyahRef(1, 1)), result.hits.map { it.ref })
+        assertEquals(1, result.explainedTotal)
+        val found = result.explained.single()
+        assertEquals(ExplanationPlace(AyahRef(1, 2), "a", 2), found.place)
+        assertEquals("alpha, again", found.text)
+        assertEquals(listOf(0..4), found.ranges)
+        // Words spread over a text and its explanation, or over two explanations, are no match.
+        assertEquals(0, engine.search(listOf("a"), "beta delta", 5).run { total + explainedTotal })
+        assertEquals(0, engine.search(listOf("a"), "delta alpha", 5).run { total + explainedTotal })
     }
 
     @Test

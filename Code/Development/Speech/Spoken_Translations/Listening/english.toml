@@ -1,0 +1,52 @@
+# The English readers for the owner's ear (listening_page.py). {a} is surah and ayah in three digits each, {s} the surah.
+title = "English readers"
+
+[[group]]
+title = "One file per ayah, ready for the app"
+note = "The same four passages from both."
+
+[[group.voice]]
+id = "rowwad"
+name = "The reader of QuranEnc, not named"
+reads = "Rowwad Translation Center"
+address = "https://d.quranenc.com/data/audio/english_rwwad/{a}.mp3"
+passages = ["93:1-11", "67:1-5", "2:255-255", "112:1-4"]
+
+[[group.voice]]
+id = "walk"
+name = "Ibrahim Walk"
+reads = "Saheeh International. This is the voice in the app today."
+address = "https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/{a}.mp3"
+passages = ["93:1-11", "67:1-5", "2:255-255", "112:1-4"]
+
+[[group]]
+title = "Only with the Arabic between, from QuranicAudio"
+note = "Listen to the English voice only. QuranicAudio allows personal listening, not use in an app. If you like one of them, we first look for its maker."
+
+[[group.voice]]
+id = "athar"
+name = "Aslam Athar"
+reads = "Pickthall"
+address = "https://download.quranicaudio.com/quran/sudais_shuraim_and_english/{s}.mp3"
+passages = ["93", "112"]
+
+[[group.voice]]
+id = "sultan"
+name = "Naeem Sultan"
+reads = "Pickthall"
+address = "https://download.quranicaudio.com/quran/sudais_shuraim_with_naeem_sultan_pickthall/{s}.mp3"
+passages = ["93", "112"]
+
+[[group.voice]]
+id = "waters"
+name = "Mikaal Waters"
+reads = "Muhsin Khan"
+address = "https://download.quranicaudio.com/quran/muhammad_ayub_and_mikaal_waters/{s}.mp3"
+passages = ["93", "112"]
+
+[[group.voice]]
+id = "saabir"
+name = "Saabir"
+reads = "Muhsin Khan"
+address = "https://download.quranicaudio.com/quran/mishaari_with_saabir_mkhan/{s}.mp3"
+passages = ["93", "112"]

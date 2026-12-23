@@ -11,7 +11,7 @@
 - **Next and Previous** go from ayah to ayah, never to the translation of the same one.
 - **The language offered first** is the one of the translation the reader reads, else English.
 - **Where a translation is heard alone,** its reader is named and the two letters of the language stand in the place of a face, because nobody recites. The same holds in the player widget. The lock screen names the reader and shows the scene of the Home without a face. The reader page then offers "Listen from here" for every ayah, also with a reciter whose recording cannot start at one.
-- **What cannot be done is said.** A surah whose recording does not say where its ayat end (458 of 10,488 recordings) plays on in Arabic with a note. Ayat a reading lacks are only recited, or left out when it is heard alone, and the note names them.
+- **What cannot be done is said.** A surah whose recording does not say where its ayat end (458 of 10,488 recordings) plays on in Arabic with a note. Ayat a reading lacks, or whose file is gone from its source, are only recited, or left out when it is heard alone, and the note names them ([every case](voices.md#ayat-a-reading-lacks)).
 - **A reading may follow another text than the one on the page:** Shaykh Neil Bin Radhan reads Bubenheim & Elyas, while the German text in the app is Abu Rida. The page names what is read.
 
 ## In the code
@@ -19,3 +19,4 @@
 - `core/audio/spoken`: `TranslationVoice` (a kind of its own beside `Reciter`, never one of them), `Heard` (what sounds), `SpokenList` (the file list of a voice, read when it is first heard), `SpokenLibrary`.
 - `core/audio/queue/TranslationTurns.kt` puts the readings into the queue. `PlayerState.Playing.turns` says for every item which ayah it belongs to and whether it is a translation.
 - The lists are `composeResources/files/spoken/<voice>.txt`: numbers only. A platform without streaming hands the player no `SpokenLibrary`, and then the choice is not shown (iOS and desktop today).
+- **A file that is gone** is found while the ayah before it still plays, because the player fetches ahead. The engine then puts a moment of silence in its place (`SilentTurn.kt`): the queue keeps its order, and the recitation is heard to its end. Skipping after the error was dropped, because the error stops the player and cuts off what still sounds.

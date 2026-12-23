@@ -24,9 +24,9 @@ import com.example.quran.core.release.ISSUES_PAGE
 import com.example.quran.core.release.RELEASE_PAGE
 import com.example.quran.core.release.REPORT_BUG
 import com.example.quran.core.release.SUGGEST_CHANGE
-import com.example.quran.feature.settings.about.contact.AddressCopy
-import com.example.quran.feature.settings.about.contact.NoMailNotice
-import com.example.quran.feature.settings.about.contact.rememberMailOpener
+import com.example.quran.core.contact.AddressCopy
+import com.example.quran.core.contact.NoMailNotice
+import com.example.quran.core.contact.rememberMailOpener
 import com.example.quran.feature.settings.about.credits.source.LinkText
 import kotlinx.coroutines.launch
 

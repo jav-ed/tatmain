@@ -5,8 +5,8 @@ package com.example.quran.feature.reader.ayah
  * wanted. The two status cases are our own words, never text that looks like a translation.
  */
 sealed interface TranslationSlot {
-    /** The translation of this ayah, exactly as published. */
-    data class Text(val text: String) : TranslationSlot
+    /** The translation of this ayah, exactly as published, with what its translators explain about it ([explanations], empty for most ayat; their numbers stand in [text]). */
+    data class Text(val text: String, val explanations: List<String> = emptyList()) : TranslationSlot
 
     /** The chosen translation is still being read. */
     data object Loading : TranslationSlot

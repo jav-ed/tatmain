@@ -33,7 +33,9 @@ class MoreTranslationsFlowTest : FlowTest() {
 
     @Test
     fun oneTranslationHasNoNameAboveIt() {
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
+        val store = newStore()
+        runBlocking { store.saveSettings(ReadingSettings(translationId = "en.sahih")) }
+        runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText(imported("en.sahih")).isNotEmpty() }
             assertMissing("English · Saheeh International")
         }
@@ -42,6 +44,7 @@ class MoreTranslationsFlowTest : FlowTest() {
     @Test
     fun translationsAreAddedMovedAndRemovedOnTheTranslationPage() {
         val store = newStore()
+        runBlocking { store.saveSettings(ReadingSettings(translationId = "en.sahih")) }
         runApp(store, ready = "How you read", startRoutes = parseStartRoute("settings")) {
             assertShown("Also show under the Arabic")
             onNodeWithText("German · Abu Rida").performClick()
@@ -65,7 +68,7 @@ class MoreTranslationsFlowTest : FlowTest() {
     @Test
     fun aSecondTapCanReverseTheMoveWhileTheNamesAreCrossing() {
         val store = newStore()
-        runBlocking { store.saveSettings(ReadingSettings(extraTranslationIds = listOf("de.aburida", "ur.jalandhry"))) }
+        runBlocking { store.saveSettings(ReadingSettings(translationId = "en.sahih", extraTranslationIds = listOf("de.aburida", "ur.jalandhry"))) }
         runApp(store, ready = "How you read", startRoutes = parseStartRoute("settings")) {
             mainClock.autoAdvance = false
             try {

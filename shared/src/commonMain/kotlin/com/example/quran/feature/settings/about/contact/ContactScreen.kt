@@ -1,6 +1,9 @@
 package com.example.quran.feature.settings.about.contact
 
 import androidx.compose.runtime.Composable
+import com.example.quran.core.contact.AddressCopy
+import com.example.quran.core.contact.NoMailNotice
+import com.example.quran.core.contact.rememberMailOpener
 import com.example.quran.core.design.components.text.NoWidowText
 import com.example.quran.core.design.components.pages.PageScaffold
 import com.example.quran.core.design.components.pages.PageSection

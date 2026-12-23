@@ -73,5 +73,11 @@ interface AudioEngine {
 
         /** The file at [index] could not be played. [reason] is the platform's own wording, for the developer. */
         fun onFailure(index: Int, reason: String)
+
+        /**
+         * The file at [index] is not at its source as the app knows it. This can be reported before the file is due, while an earlier one still plays. True lets the engine leave a moment of silence in its
+         * place and play on; false makes it a failure once it is due.
+         */
+        fun onNotAtSource(index: Int): Boolean = false
     }
 }

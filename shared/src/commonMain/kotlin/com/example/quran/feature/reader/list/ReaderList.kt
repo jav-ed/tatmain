@@ -47,6 +47,7 @@ import com.example.quran.feature.reader.ayah.AyahRow
 import com.example.quran.feature.reader.ayah.shownTranslations
 import com.example.quran.feature.reader.marks.boundaryLabels
 import com.example.quran.feature.reader.marks.sajdahsOf
+import com.example.quran.core.model.ExplanationPlace
 
 // The strips and the prostration notes of one surah (R10), made once per surah and not once per ayah.
 private class SurahMarks(val boundaries: Map<Int, String>, val sajdahs: Map<Int, Sajdah>)
@@ -65,6 +66,8 @@ internal class ListMarks(
     val selection: ClosedRange<AyahRef>?,
     /** The ayah whose actions stand open in its card (feature R14), or null. */
     val tapped: AyahRef? = null,
+    /** The explanation the reader was sent to: it stands open at first. */
+    val openExplanation: ExplanationPlace? = null,
     /** The word recited now, read only by the ayah of [current]. */
     val word: () -> LitWord? = { null },
 )
@@ -159,7 +162,7 @@ internal fun ReaderList(
                             modifier = Modifier.testTag("reader-ayah-$ref"),
                             ayah = ayah,
                             arabic = arabicAyahs[index],
-                            translations = translations.linesOf(translationTexts, index),
+                            translations = translations.linesOf(translationTexts, index, marked.openExplanation?.takeIf { it.ref == ref }),
                             layout = layout,
                             highlighted = if (marked.selection != null) ref in marked.selection else if (marked.current != null) marked.current == ref else marked.startRange?.contains(ref) == true,
                             playing = marked.current == ref,

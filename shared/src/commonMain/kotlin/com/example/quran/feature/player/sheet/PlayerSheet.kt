@@ -38,12 +38,24 @@ import com.example.quran.feature.player.sheet.pages.OptionsPage
 import com.example.quran.feature.player.sheet.pages.PlayerOptions
 import com.example.quran.feature.player.sheet.pages.SubPage
 import com.example.quran.feature.player.sheet.pages.SurahSteps
+import com.example.quran.core.contact.report.WHAT_IS_WRONG
+import com.example.quran.core.contact.report.ReportFacts
+import com.example.quran.core.contact.report.ReportHeard
+import com.example.quran.core.contact.report.ReportPlace
 
 /** What a screen reader offers for pulling the sheet up: the full reader at the ayah that plays. */
 const val OPEN_IN_READER = "Open in the reader"
 
-/** The pages of the sheet: its face, the two a door of the face opens, and the one behind the line under the reciter. */
-internal enum class PlayerPage(val title: String) { Face(""), GoTo(GO_TO), Options(OPTIONS), Heard(WHAT_YOU_HEAR) }
+/** The pages of the sheet: its face, the two a door of the face opens, the one behind the line under the reciter, and from there the one to tell us what is wrong. */
+internal enum class PlayerPage(val title: String) { Face(""), GoTo(GO_TO), Options(OPTIONS), Heard(WHAT_YOU_HEAR), Report(WHAT_IS_WRONG) }
+
+// Where Back leads. The report is reached from what is heard and returns there; from the face Back closes the sheet.
+private val PlayerPage.before: PlayerPage?
+    get() = when (this) {
+        PlayerPage.Face -> null
+        PlayerPage.Report -> PlayerPage.Heard
+        else -> PlayerPage.Face
+    }
 
 // The sheet stands at this share of the height that is free, at most this high. The menu over the reader and the voices are only as tall as they need, the other pages are equally tall.
 private const val SHEET_SHARE = 0.86f
@@ -71,12 +83,12 @@ fun PlayerSheet(
     // The sheet opens on its face, every time; the face keeps its place in the scroll while a page of a door is open.
     var page by remember { mutableStateOf(PlayerPage.Face) }
     val faceScroll = rememberScrollState()
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = true, onBackCompleted = { if (page == PlayerPage.Face) actions.onClose() else page = PlayerPage.Face })
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = true, onBackCompleted = { page.before?.let { page = it } ?: actions.onClose() })
     BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
         val height = minOf(maxHeight * SHEET_SHARE, SHEET_MAX)
         // The face's band reaches to the edges of the sheet, so the sheet pads nothing: the face and the pages place their own sides, top and foot.
         // The reader already shows the ayat. Its menu ends at Go to and Options.
-        val compact = page == PlayerPage.Heard || ayahLens == null && state.following && page == PlayerPage.Face
+        val compact = page == PlayerPage.Heard || page == PlayerPage.Report || ayahLens == null && state.following && page == PlayerPage.Face
         SheetSurface(if (compact) Modifier.heightIn(max = height) else Modifier.height(height), scrolls = false, padded = false) {
             val fade = motionSpec<Float>(Motion.QUICK_MILLIS)
             AnimatedContent(page, transitionSpec = { (fadeIn(fade) togetherWith fadeOut(fade)).using(null) }, label = "player page") { shown ->
@@ -84,9 +96,17 @@ fun PlayerSheet(
                     PlayerPage.Face -> PlayerFace(state, surahName, reciterMark, ayahLens, actions, scene, options.heard, faceScroll) { page = it }
                     PlayerPage.GoTo -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions) { GoToPage(state, surahName, steps, actions) }
                     PlayerPage.Options -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions) { OptionsPage(state, options, actions) { page = PlayerPage.Heard } }
-                    PlayerPage.Heard -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions, low = true) { options.heard?.let { HeardPage(state, it, reciterMark) } }
+                    PlayerPage.Heard -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions, low = true) { options.heard?.let { HeardPage(state, it, reciterMark) { page = PlayerPage.Report } } }
+                    PlayerPage.Report -> SubPage(shown.title, { page = PlayerPage.Heard }, state, surahName, actions, low = true) { ReportPage(state, surahName, options.report) }
                 }
             }
         }
     }
+}
+
+// A translation that is not in the queue although one is heard is an ayah the reading lacks.
+@Composable
+private fun ReportPage(state: PlayerState.Playing, surahName: String, facts: ReportFacts) {
+    val lacking = { ayah: Int -> state.heard.translation != null && state.following && (ayah in state.notFound || state.turns.none { it.translation && it.ayah == ayah }) }
+    ReportHeard(ReportPlace(state.ayah.surah, surahName, state.ayah.ayah.takeIf { state.following }), state.range, facts, lacking)
 }

@@ -55,6 +55,8 @@ class PlatformServices(
     val today: () -> Long = ::utcToday,
     /** Version shown in the editable feedback draft on Android. No device identifier. */
     val feedbackVersion: String? = null,
+    /** The app and its version alone, for a letter about a mistake in an ayah: what the phone runs has nothing to do with it. */
+    val appVersion: String? = null,
     /** Set only by the public GitHub build. A local preview never checks for releases. */
     val githubVersion: String? = null,
     /**

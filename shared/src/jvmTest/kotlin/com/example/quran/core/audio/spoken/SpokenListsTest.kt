@@ -15,6 +15,9 @@ class SpokenListsTest {
         TranslationVoices.German.id to
             listOf(AyahRef(15, 40), AyahRef(18, 20), AyahRef(18, 26), AyahRef(21, 18), AyahRef(23, 45), AyahRef(30, 11), AyahRef(59, 3)),
         TranslationVoices.Urdu.id to listOf(AyahRef(60, 10)),
+        TranslationVoices.English.id to listOf(AyahRef(4, 92), AyahRef(72, 16), AyahRef(95, 7)),
+        TranslationVoices.French.id to listOf(AyahRef(3, 145), AyahRef(19, 31), AyahRef(26, 189)),
+        TranslationVoices.Filipino.id to listOf(AyahRef(55, 66)),
     )
 
     @Test

@@ -11,4 +11,6 @@ class ReaderDevice(
     val shareText: ((text: String) -> Unit)?,
     val shareImage: ImageSharer?,
     val keepScreenOn: (Boolean) -> Unit,
+    /** The app and its version, for a letter about a mistake; null where the platform does not say it. */
+    val appVersion: String?,
 )

@@ -9,7 +9,7 @@ import com.example.quran.core.download.model.License
 import com.example.quran.core.download.model.joinedWithAnd
 import com.example.quran.core.model.TranslationChoice
 
-internal fun textCredits(translations: List<TranslationChoice>) = CreditSection("text", "The Quran text", listOf(
+internal fun textCredits(translations: List<TranslationChoice>) = CreditSection("text", "The Quran text", listOfNotNull(
     CreditEntry(
         id = "text:arabic", name = "The Arabic text and the surah details", providerId = DataProvider.Tanzil.creditId,
         facts = listOf("The Uthmani text of the Quran, the names of the surahs and the number of their ayat come from the Tanzil Project. The text is shown exactly as Tanzil publishes it."),
@@ -20,9 +20,22 @@ internal fun textCredits(translations: List<TranslationChoice>) = CreditSection(
         id = "text:translations", name = "Translations", providerId = null,
         facts = listOf("The translations in this app come from the Tanzil Project. They are provided for non-commercial use, and each one belongs to its translator and publisher."),
         notice = CreditNotice("Terms: ${License.TanzilTranslation.short}.", License.TanzilTranslation.long, moreLabel = "Read the terms", lessLabel = "Hide the terms"),
-        address = "${DataProvider.Tanzil.address}/trans", translations = translations,
+        address = "${DataProvider.Tanzil.address}/trans", translations = translations.filterNot { it.fromQuranEnc },
     ),
+    quranEncCredit(translations.filter { it.fromQuranEnc }),
 ))
+
+/** QuranEnc asks for its name, the translators and the version of each text (Quran_Resources, External/Written_Translations/requirements.md). Null in a build without one of its texts. */
+private fun quranEncCredit(translations: List<TranslationChoice>): CreditEntry? {
+    if (translations.isEmpty()) return null
+    val versions = translations.joinToString(", ") { "${it.language} ${it.version}" }
+    return CreditEntry(
+        id = "text:quranenc", name = "Translations with explanations", providerId = DataProvider.QuranEnc.creditId,
+        facts = listOf("QuranEnc.com shares these translations together with what the translators explain. Both are shown exactly as published.", "Version: $versions."),
+        notice = CreditNotice("QuranEnc.com lets everyone use its translations free of charge, as long as nothing is changed."),
+        address = DataProvider.QuranEnc.address, translations = translations,
+    )
+}
 
 internal fun recitationCredits() = CreditSection("recitations", "The recitations", AudioSource.entries.map { source ->
     val reciters = Reciters.all.filter { it.source == source }.map { it.name }

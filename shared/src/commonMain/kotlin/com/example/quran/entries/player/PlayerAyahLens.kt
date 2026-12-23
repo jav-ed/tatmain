@@ -47,7 +47,7 @@ private enum class LensRole(val description: String) {
 internal fun PlayerAyahLens(app: AppState.Ready, ayah: AyahRef, onNow: (top: Int, height: Int) -> Unit) = QuranTextPart(app.text) { quran ->
     val savedAyahs = rememberSavedAyahs(app.favorites, app.metadata)
     val settings = app.settings
-    val translations = shownTranslations(app)
+    val translations = shownTranslations(app, explained = false)
     val arabic = quran.arabicIn(settings.arabicFont.script).surah(ayah.surah)
     val texts = translations.textsOf(app, ayah.surah)
     Column(Modifier.fillMaxWidth()) {

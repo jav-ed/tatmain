@@ -79,6 +79,7 @@ fun TopicControls(
             }
             SettingsTopic.Translation -> {
                 TranslationPicker(translations, settings, checkNotNull(onOpenTranslations) { "The Translation topic needs a language sheet" })
+                ExplanationControls(settings, translations, onChange)
                 MoreTranslations(settings, translations, onChange)
             }
             SettingsTopic.Reciter -> ReciterPicker(settings.reciterId, checkNotNull(onOpenReciters) { "The reciter row needs the way to the reciters, none was given" })

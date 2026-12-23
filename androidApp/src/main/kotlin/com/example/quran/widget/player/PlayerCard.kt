@@ -37,7 +37,7 @@ internal data class PlayerCard(
     /** The voice of a translation that is heard alone; its reader is named then, and no reciter is shown. */
     val reading: TranslationVoice? = null,
 ) {
-    val voiceName get() = reading?.reader ?: reciter.name
+    val voiceName get() = reading?.title ?: reciter.name
     val progress get() = ref.ayah.toFloat() / surah.ayahCount
     val position get() = status ?: if (following) ReadingWords.ayahOf(ref.ayah, surah) else "Whole surah"
     val spoken get() = listOf(surah.transliteratedName, voiceName, position).joinToString(", ")

@@ -1,4 +1,4 @@
-package com.example.quran.feature.settings.about.contact
+package com.example.quran.core.contact
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +15,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import com.example.quran.core.contact.SupportContact
 import com.example.quran.core.design.components.cards.NoticeCard
 import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.controls.rememberCopyFeedback

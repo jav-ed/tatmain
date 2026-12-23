@@ -55,7 +55,7 @@ class ShareFlowTest : FlowTest() {
 
         // The chosen translation is part of it once it is loaded, and the line after it names the translation and where it comes from.
         assertTrue(shared.single().contains("\nTranslation: "), "the translation credit is missing")
-        assertTrue(shared.single().contains(", tanzil.net/trans"), "the source of the translation is missing")
+        assertTrue(shared.single().contains(", QuranEnc.com, version "), "the source of the translation is missing")
     }
 
     @Test

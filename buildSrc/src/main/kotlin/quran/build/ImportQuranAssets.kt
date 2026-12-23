@@ -130,8 +130,9 @@ abstract class ImportQuranAssets : DefaultTask() {
             destination.parentFile.mkdirs()
             file.copyTo(destination)
         }
-        writeTranslationIndex(out)
-        copyDownloadCatalog(out, readRecordedBytes(manifest.get().asFile))
+        val catalog = copyDownloadCatalog(out, readRecordedBytes(manifest.get().asFile))
+        val translators = catalog.filter { it[0] == QURAN_ENC }.associate { it[1] to it[4] }
+        TranslationIndexFile.write(File(out, TRANSLATIONS_DIR), imports.get().values.filter { it.startsWith(TRANSLATIONS_DIR) }.map { it.removePrefix(TRANSLATIONS_DIR) }, translators)
         File(out, "files/downloads/fonts.txt").apply { parentFile.mkdirs() }.writeBytes(fonts)
         File(out, "files/reciters/origin.txt").writeText(fontBaseUrl.get().trimEnd('/') + "\n")
         File(out, "files/downloads/adhan.txt").writeBytes(AdhanCatalogCheck.verified(
@@ -163,21 +164,28 @@ abstract class ImportQuranAssets : DefaultTask() {
      * Ships the download catalog next to the other files. It is copied as it is, after each line is shown to name the size the manifest
      * records for that translation and a secure address: a list that could let the app accept another file than the one we hold is refused.
      * There is no hash in the list; the translations are not ours, so they are held by size.
+     * A text of QuranEnc is listed only when the app ships it, because a downloaded one cannot be read yet. Returns the lines, cut into their fields.
      */
-    private fun copyDownloadCatalog(out: File, recordedBytes: Map<String, String>) {
+    private fun copyDownloadCatalog(out: File, recordedBytes: Map<String, String>): List<List<String>> {
         val file = downloadCatalog.get().asFile
         val lines = file.readText().lines().filter { it.isNotEmpty() }
         if (lines.isEmpty()) throw GradleException("$file lists nothing. Write it with download_catalog.py.")
-        for (line in lines) {
-            val fields = line.split('|')
-            if (fields.size != 8 || fields[0] != "translation") throw GradleException("$file: this line is not a translation entry: $line")
-            val recorded = recordedBytes["Translations/Tanzil/${fields[1]}.txt"]
+        val entries = lines.map { it.split('|') }
+        for (fields in entries) {
+            if (fields.size != 8 || fields[0] !in setOf("translation", QURAN_ENC)) throw GradleException("$file: this line is not a translation entry: ${fields.joinToString("|")}")
+            val held = if (fields[0] == QURAN_ENC) shippedAs("$TRANSLATIONS_DIR${fields[1]}.csv") else "Translations/Tanzil/${fields[1]}.txt"
+            val recorded = recordedBytes[held]
                 ?: throw GradleException("$file lists ${fields[1]}, which the manifest does not record. Run verify_assets.py and download_catalog.py.")
             if (fields[6] != recorded) throw GradleException("$file names another size for ${fields[1]} than the manifest. Run download_catalog.py, and tell the owner if the manifest changed.")
             if (!fields[7].startsWith("https://")) throw GradleException("$file: the address of ${fields[1]} is not https")
         }
         File(out, DOWNLOAD_CATALOG_FILE).apply { parentFile.mkdirs() }.writeBytes(file.readBytes())
+        return entries
     }
+
+    /** The file of the assets that ships as [target]. */
+    private fun shippedAs(target: String): String = imports.get().entries.singleOrNull { it.value == target }?.key
+        ?: throw GradleException("The download catalog lists a text of QuranEnc that the app does not ship as $target. Add it to QuranAssetImports or take it out of fetch_quran_enc.py.")
 
     /**
      * The fingerprint of every text file that ships, `path|sha256` per line with the path under `files/quran/`. The app reads its own
@@ -190,25 +198,6 @@ abstract class ImportQuranAssets : DefaultTask() {
             .sortedBy { (target, _) -> target }
             .map { (target, hash) -> "${target.removePrefix(QURAN_DIR)}|$hash" }
         File(out, CHECKSUMS_FILE).writeText(lines.joinToString("\n", postfix = "\n"))
-    }
-
-    /**
-     * The app cannot list a resource folder, so the build writes index.txt next to the translations: one line
-     * per bundled translation, `id|Language|Name`, with Language and Name read from the file's own footer
-     * (`#  Language: English`). The list of imports is the only place that decides which translations ship.
-     */
-    private fun writeTranslationIndex(out: File) {
-        val lines = imports.get().values
-            .filter { it.startsWith(TRANSLATIONS_DIR) && it.endsWith(".txt") }
-            .sorted()
-            .map { target ->
-                val id = target.removePrefix(TRANSLATIONS_DIR).removeSuffix(".txt")
-                val footer = File(out, target).readLines()
-                fun detail(key: String) = footer.firstNotNullOfOrNull { line -> Regex("#\\s+$key:\\s*(.*)").matchEntire(line)?.groupValues?.get(1) }
-                    ?: throw GradleException("Translation $id has no '$key' in its footer")
-                "$id|${detail("Language")}|${detail("Name")}"
-            }
-        File(out, "${TRANSLATIONS_DIR}index.txt").writeText(lines.joinToString("\n", postfix = "\n"))
     }
 
     /**
@@ -257,6 +246,7 @@ abstract class ImportQuranAssets : DefaultTask() {
         const val QURAN_DIR = "files/quran/"
         const val TRANSLATIONS_DIR = "files/quran/translations/"
         const val CHECKSUMS_FILE = "files/quran/checksums.txt"
+        const val QURAN_ENC = "quranenc"
         const val DOWNLOAD_CATALOG_FILE = "files/downloads/catalog.txt"
         const val RECITATION_CATALOG_FILE = "files/downloads/recitations.txt"
         const val READING_CATALOG_FILE = "files/downloads/reading.txt"

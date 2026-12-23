@@ -5,13 +5,21 @@
 """Looks for files that are too short or too long for the ayah they should hold: the seconds of each file (its size at the bitrate) against the letters of the text that is read. Finds candidates to hear, proves nothing.
 
     lengths.py SIZES KBPS TEXT     SIZES from sizes.py, TEXT the translation (surah|ayah|text)
+    lengths.py FILES CSV           FILES from quranenc_files.py (it knows the seconds), CSV the text of QuranEnc
 """
-import statistics, sys
+import csv, re, statistics, sys
 
-rows = {int(n): int(size) for n, _, size, _ in (l.split("|", 3) for l in open(sys.argv[1]))}
-kbps = float(sys.argv[2])
-text = [l.rstrip("\n").split("|", 2) for l in open(sys.argv[3]) if l[:1].isdigit()]
-seconds = [rows[i] / kbps / 125 for i in range(1, 6237)]
+if len(sys.argv) == 3:
+    known = {int(row[0]): float(row[5]) for row in (l.rstrip("\n").split("|") for l in open(sys.argv[1]))}
+    lines = open(sys.argv[2], encoding="utf-8-sig").read().splitlines(True)
+    head = next(i for i, l in enumerate(lines) if l.startswith("id,sura"))
+    # The numbers of the explanations stand in the text and are not read aloud.
+    text = [(r["sura"], r["aya"], re.sub(r"\[\d+\]", "", r["translation"])) for r in csv.DictReader(lines[head:])]
+    seconds = [known[i] for i in range(1, 6237)]
+else:
+    rows = {int(n): int(size) for n, _, size, _ in (l.split("|", 3) for l in open(sys.argv[1]))}
+    text = [l.rstrip("\n").split("|", 2) for l in open(sys.argv[3]) if l[:1].isdigit()]
+    seconds = [rows[i] / float(sys.argv[2]) / 125 for i in range(1, 6237)]
 letters = [len(t[2]) for t in text]
 # A reading has a fixed part (silence at the ends) and a part that grows with the text.
 fit = statistics.linear_regression(letters, seconds)

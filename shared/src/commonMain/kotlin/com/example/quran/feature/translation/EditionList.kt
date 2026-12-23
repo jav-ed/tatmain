@@ -44,7 +44,9 @@ internal fun EditionList(
                 if (full && id !in shown) QuranText(choice.language, QuranTheme.typography.body, color = QuranTheme.colors.textSecondary)
                 else SwitchRow(choice.language, id in shown, { onToggle(id) })
             } else {
-                ChoiceRow(choice.name, id == settings.primaryTranslation, { onPick(id) })
+                ChoiceRow(choice.name, id == settings.primaryTranslation, { onPick(id) }) {
+                    choice.version?.let { QuranText("With explanations by the translators · Version $it", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
+                }
             }
             HairlineDivider()
         }

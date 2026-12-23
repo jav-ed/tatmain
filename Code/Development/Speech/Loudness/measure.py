@@ -28,7 +28,7 @@ PER_SURAH = 20  # ayat, for a voice with a file per ayah
 def sources():
     """Every voice of the app, read from the code and the verified catalogue, so this list is never kept by hand."""
     code, spoken = (CORE / "Reciter.kt").read_text(), (CORE / "spoken/TranslationVoice.kt").read_text()
-    ayat = lambda address: {s: [address.replace("{n}", str(AYAT[s] + a)) for a in range(1, PER_SURAH + 1)] for s in SURAHS}
+    ayat = lambda address: {s: [address.replace("{n}", str(AYAT[s] + a)).replace("{surah}", f"{s:03}").replace("{ayah}", f"{a:03}") for a in range(1, PER_SURAH + 1)] for s in SURAHS}
     whole = lambda address: {s: [address.replace("{surah}", f"{s:03}")] for s in SURAHS}
     found = []
     for file in sorted((ROOT / "Code/Development/Assets/Reciters/Verified").glob("mp3quran.*.json")):
@@ -39,8 +39,8 @@ def sources():
             found.append(Voice(voice, name, "Recitations/Islamic_Network", ayat(f"https://cdn.islamic.network/quran/audio/{re.search(r'-([0-9]+)kbps$', folder)[1]}/{voice}/{{n}}.mp3")))
         else:
             found.append(Voice(voice, name, "Recitations/MP3Quran", whole(f"https://cdn.mp3quran.net/audio/{folder.replace('-r1', '/r1')}/{{surah}}.mp3")))
-    for voice, name, shape, address in re.findall(r'TranslationVoice\(\s*"([^"]+)", "([^"]+)".*?SpokenShape\.(PerAyah|PerSurah)\("([^"]+)"', spoken, re.S):
-        found.append(Voice(voice, name, "Translations", whole(address) if shape == "PerSurah" else ayat(address)))
+    for voice, name, shape, address in re.findall(r'TranslationVoice\(\s*"([^"]+)", (?:"([^"]+)"|null),.*?SpokenShape\.(PerAyah|PerSurah)\("([^"]+)"', spoken, re.S):
+        found.append(Voice(voice, name or f"not named ({voice})", "Translations", whole(address) if shape == "PerSurah" else ayat(address)))
     return found
 
 

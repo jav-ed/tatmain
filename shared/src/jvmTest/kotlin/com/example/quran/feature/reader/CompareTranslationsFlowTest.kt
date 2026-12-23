@@ -9,10 +9,12 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
+import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.navigation.parseStartRoute
 import com.example.quran.testing.AssetFiles
 import kotlin.test.Test
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
 
 /** One ayah in every bundled translation (S2): each translation is shown exactly as imported, under its own language and translator. */
 @OptIn(ExperimentalTestApi::class)
@@ -26,10 +28,13 @@ class CompareTranslationsFlowTest : FlowTest() {
 
     @Test
     fun theHeldAyahIsShownInEveryTranslationAsImported() {
-        runApp(newStore(), ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
+        val store = newStore()
+        runBlocking { store.saveSettings(ReadingSettings(translationId = "en.sahih")) }
+        runApp(store, ready = "2. Al-Baqara", startRoutes = parseStartRoute("reader:2:34")) {
             holdTheFirstAyah()
             onNodeWithText("Compare translations").performClick()
             assertShown("Translations of ayah 34")
+            assertShown("English · Rowwad Translation Center")
             assertShown("English · Saheeh International")
             assertShown("German · Abu Rida")
             // The English one is also under the Arabic in the reader, so the sheet makes it appear twice.

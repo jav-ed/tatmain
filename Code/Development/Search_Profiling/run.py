@@ -68,9 +68,10 @@ def prepare(output, roots, bundled=False, baseline=False, reuse_from=None):
     ids = IDS
     if bundled:
         index = REPO / "shared/build/generated/appResources/files/quran/translations/index.txt"
-        ids = [line.split('|')[0] for line in index.read_text().splitlines() if line]
+        # The sources of Tanzil only: this profile reads their one format, and the CSV of QuranEnc is another.
+        ids = [line.split('|')[0].removesuffix('.txt') for line in index.read_text().splitlines() if line.split('|')[0].endswith('.txt')]
         if len(ids) != 4 or len(set(ids)) != 4:
-            raise RuntimeError("Bundled-source profile expects the inspected four-source build; recheck scope if the bundle changes")
+            raise RuntimeError("Bundled-source profile expects the four bundled sources of Tanzil; recheck scope if the bundle changes")
     inputs = [(name, f"Translations/Tanzil/{name}.txt") for name in ids]
     inputs += [("arabic-shown", "Text/Tanzil/quran-uthmani.txt"), ("arabic-search", "Text/Tanzil/quran-simple-clean.txt")]
     corpus = output / "corpus"
@@ -212,7 +213,7 @@ def main():
     parser.add_argument("--provider-copies", type=Path, default=REPO.parent / "04_Quran_Provider_Copies")
     parser.add_argument("--samples", type=int, default=12)
     parser.add_argument("--jfr", action="store_true")
-    parser.add_argument("--bundled", action="store_true", help="prepare the current four bundled translation sources, not the eight-source expansion")
+    parser.add_argument("--bundled", action="store_true", help="prepare the four bundled translation sources of Tanzil, not the eight-source expansion")
     parser.add_argument("--baseline", action="store_true", help="prepare original production bytes only if the pinned revision matches archived profile fingerprints")
     parser.add_argument("--reuse-from", type=Path, help="reuse a fingerprint-checked profiler jar for a different corpus instead of recompiling")
     parser.add_argument("--device")

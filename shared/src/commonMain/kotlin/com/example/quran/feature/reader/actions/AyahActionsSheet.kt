@@ -29,6 +29,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.model.SurahInfo
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.core.personal.HighlightColor
+import com.example.quran.core.contact.report.SOMETHING_WRONG
 
 /** What the sheet says about the ayah it is for. */
 class AyahSheetFacts(
@@ -76,13 +77,15 @@ class AyahSheetActions(
     val onShare: (() -> Unit)?,
     /** Opens the card of this ayah to send as a picture (feature P9), or null where the platform cannot share a picture: the row is then not offered. */
     val onShareImage: (() -> Unit)?,
+    /** Opens the reasons to write to us about this ayah. */
+    val onReport: () -> Unit,
 )
 
 /**
  * What can be done with one ayah, opened by holding it (feature R14). One sheet, the same everywhere. For now
  * the four ways to listen stand together in a strip at the top ([ListenStrip], feature A8), the ayah can be saved or taken out of the saved ayat, a run of ayat can be chosen from here
  * (feature P1), it can be marked with a soft colour (feature P5), the reader can write notes on it (feature P4), it can be put in collections (feature P2), it can be seen in every translation at once (feature S2), or the ayah can be copied with its reference and credit, or shared with the same text through the system's share sheet
- * (feature P8) or as a picture card (feature P9). Notes and the rest get
+ * (feature P8) or as a picture card (feature P9). The last row is the way to tell us that something is wrong (feature SD9). Notes and the rest get
  * their rows here when their features exist. After a copy the row says so for a moment and the sheet closes, because the
  * clipboard gives no sign of its own on every platform.
  */
@@ -131,6 +134,7 @@ fun AyahActionsSheet(facts: AyahSheetFacts, actions: AyahSheetActions, onClose: 
             }
             actions.onShare?.let { share -> row { ActionRow(label = "Share", onClick = share) { LucideIcon(LucideIcons.Share2, colors.accent, size = IconSize.action) } } }
             actions.onShareImage?.let { share -> row { ActionRow(label = "Share as an image", onClick = share) { LucideIcon(LucideIcons.Image, colors.accent, size = IconSize.action) } } }
+            row { ActionRow(label = SOMETHING_WRONG, onClick = actions.onReport) { LucideIcon(LucideIcons.MessageCircle, colors.accent, size = IconSize.action) } }
         }
     }
 }

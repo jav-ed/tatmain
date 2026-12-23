@@ -12,9 +12,12 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.source.LoadEventInfo
+import androidx.media3.exoplayer.source.MediaLoadData
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultDataSource
 import com.example.quran.core.audio.engine.AudioEngine
@@ -22,6 +25,9 @@ import com.example.quran.core.audio.engine.AudioItem
 import com.example.quran.core.audio.loudness.VoiceLoudness
 import com.example.quran.audio.loudness.LevelingProcessor
 import java.io.File
+import java.io.IOException
+import com.example.quran.audio.streaming.isNotAtSource
+import com.example.quran.audio.streaming.silentTurn
 import com.example.quran.audio.streaming.streamWords
 import com.example.quran.audio.streaming.ExplicitPlaybackRetry
 
@@ -38,6 +44,7 @@ import com.example.quran.audio.streaming.ExplicitPlaybackRetry
  * The second player of the process (a passage of a dua heard beside the recitation, see SecondPlayer) passes a null [serviceIntent]: it has no service, no notification and no lock-screen entry,
  * its sound lives with the page that asked for it, and the recitation keeps the one media session.
  */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class ExoPlayerAudioEngine(
     private val context: Context,
     private val player: ExoPlayer,
@@ -49,6 +56,7 @@ class ExoPlayerAudioEngine(
 
     init {
         player.addListener(Reports())
+        player.addAnalyticsListener(MissingAhead())
     }
 
     // The app is on screen or the widget has already started the foreground service. The service
@@ -70,6 +78,7 @@ class ExoPlayerAudioEngine(
         // Local recordings do not need a Wi-Fi lock; only a queue that may use provider transport requests one.
         player.setWakeMode(if (items.any { it.stream != null }) C.WAKE_MODE_NETWORK else C.WAKE_MODE_LOCAL)
         pass = 1
+        silenced.clear()
         player.playWhenReady = playWhenReady
         player.setMediaItems(items.map(::mediaItemOf), startIndex, startMillis - items[startIndex].startMillis)
         player.prepare()
@@ -179,9 +188,28 @@ class ExoPlayerAudioEngine(
 
         override fun onPlayerError(error: PlaybackException) {
             Log.e(TRACE_TAG, "Native recitation playback failed", error)
+            if (error.isNotAtSource() && (silence(player.currentMediaItemIndex) || player.currentMediaItemIndex + 1 in silenced)) return player.prepare()
             listener?.onFailure(player.currentMediaItemIndex, error.streamWords())
             stop()
         }
+    }
+
+    // The next file is fetched while the current one plays, so a file that is gone is known in time and is replaced before it is due.
+    private inner class MissingAhead : AnalyticsListener {
+        override fun onLoadError(eventTime: AnalyticsListener.EventTime, loadEventInfo: LoadEventInfo, mediaLoadData: MediaLoadData, error: IOException, wasCanceled: Boolean) {
+            if (error.isNotAtSource() && eventTime.windowIndex > player.currentMediaItemIndex) silence(eventTime.windowIndex)
+        }
+    }
+
+    private val silenced = mutableSetOf<Int>()
+
+    /** Puts silence in the place of the item at [index] when the controller can go on without it. */
+    private fun silence(index: Int): Boolean {
+        if (index in silenced || listener?.onNotAtSource(index) != true) return false
+        silenced += index
+        player.replaceMediaItem(index, silentTurn(checkNotNull(player.getMediaItemAt(index).localConfiguration?.tag as? AudioItem) { "The missing item $index has lost its source contract" }))
+        trace { "not at its source index=$index" }
+        return true
     }
 
     private companion object {

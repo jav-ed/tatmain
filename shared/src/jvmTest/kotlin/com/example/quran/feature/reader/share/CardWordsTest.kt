@@ -28,7 +28,7 @@ class CardWordsTest {
         assertEquals(listOf("Arabic text: Tanzil Project, tanzil.net"), cardCredits("Tanzil Project, tanzil.net", null))
         assertEquals(
             listOf("Arabic text: Tanzil Project, tanzil.net", "Translation: Saheeh International, tanzil.net/trans"),
-            cardCredits("Tanzil Project, tanzil.net", CardTranslation("en.sahih", "Saheeh International", "any text")),
+            cardCredits("Tanzil Project, tanzil.net", CardTranslation("en.sahih", "Saheeh International, tanzil.net/trans", "any text")),
         )
     }
 }

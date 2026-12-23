@@ -19,6 +19,8 @@ object QuranAssetImports {
         // The Indo-Pak text of QuranWBW.com and the font made for it: allowed only together, unchanged and for the Quran only (Quran_Assets: Permissions/Granted/quran_Wbw.md).
         "Text/QuranWBW/IP-M-ABA-WA.txt" to "files/quran/indopak-quranwbw.txt",
         "Fonts/QuranWBW/AlQuranNeo5x3-Arabic.ttf" to "font/alquran_neo_indopak.ttf",
+        // The English a new reader sees first (owner, 2026-12-23), with the translators' explanations and its version inside. Why this one: Quran_Resources, External/Written_Translations/english.md.
+        "Translations/QuranEnc/english_rwwad.csv" to "files/quran/translations/en.rwwad.csv",
         "Translations/Tanzil/en.sahih.txt" to "files/quran/translations/en.sahih.txt",
         "Translations/Tanzil/de.aburida.txt" to "files/quran/translations/de.aburida.txt",
         "Translations/Tanzil/ur.jalandhry.txt" to "files/quran/translations/ur.jalandhry.txt",

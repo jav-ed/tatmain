@@ -34,7 +34,7 @@ data class StreamSource(val url: String, val sha256: String?, val bytes: Long) {
             if (!url.startsWith("https://")) return false
             val host = url.removePrefix("https://").substringBefore('/').lowercase()
             if (!HOST.matches(host)) return false
-            return host == "cdn.islamic.network" || host == "mp3quran.net" || host.endsWith(".mp3quran.net") || host == "d1.islamhouse.com" || url.startsWith(OURS)
+            return host == "cdn.islamic.network" || host == "mp3quran.net" || host.endsWith(".mp3quran.net") || host == "d1.islamhouse.com" || host == "d.quranenc.com" || url.startsWith(OURS)
         }
     }
 }

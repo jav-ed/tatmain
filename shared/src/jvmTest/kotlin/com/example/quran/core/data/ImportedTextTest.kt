@@ -1,10 +1,13 @@
 package com.example.quran.core.data
 
 import com.example.quran.core.model.ArabicFold
+import com.example.quran.core.model.AyahRef
+import com.example.quran.core.model.Explanations
 import com.example.quran.core.model.Markup
 import com.example.quran.core.model.Passages
 import com.example.quran.core.model.Quran
 import com.example.quran.core.model.RevelationPlace
+import com.example.quran.core.model.TranslationChoice
 import com.example.quran.testing.AssetFiles
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -64,6 +67,37 @@ class ImportedTextTest {
             assertSameLines(dataLines(content), rebuild(translation.passages), id)
             assertEquals(6236, translation.passages.ayahCount, id)
         }
+    }
+
+    // The text of QuranEnc with its explanations. Every ayah and every explanation is looked for in the published file, in its order and letter by letter, so nothing can be lost, joined or changed on the way.
+    @Test
+    fun theQuranEncTextAndItsExplanationsAreKeptExactlyAsPublished() {
+        val content = read("Translations/QuranEnc/english_rwwad.csv")
+        val translation = QuranEncParser.parse(TranslationChoice("en.rwwad", "English", "Rowwad Translation Center", "1.0.22"), content)
+        val explanations = checkNotNull(translation.explanations)
+        fun inFile(text: String) = text.replace("\"", "\"\"")
+        var at = 0
+        var found = 0
+        for (surah in 1..114) {
+            translation.passages.surah(surah).forEachIndexed { index, text ->
+                val key = "\n${found + 1},$surah,${index + 1},"
+                at = content.indexOf(key, at)
+                assertTrue(at >= 0, "no record for $key")
+                at += key.length
+                val published = inFile(text)
+                assertTrue(content.startsWith(published, at) || content.startsWith("\"$published\"", at), "$surah:${index + 1} is not the published text")
+                val line = Explanations.read(text)
+                assertEquals(text.replace(Regex("""\[\d+]"""), ""), line.text, "$surah:${index + 1}: the letters without the numbers")
+                assertEquals(explanations.of(AyahRef(surah, index + 1)).size, line.marks.size, "$surah:${index + 1}: numbers and explanations")
+                explanations.of(AyahRef(surah, index + 1)).forEachIndexed { number, note ->
+                    at = content.indexOf("[${number + 1}] ${inFile(note)}", at)
+                    assertTrue(at >= 0, "$surah:${index + 1}: explanation ${number + 1} is not in the file as it is")
+                }
+                found++
+            }
+        }
+        assertEquals(6236, found)
+        assertEquals(2641, (1..114).sumOf { surah -> explanations.surah(surah).sumOf { it.size } })
     }
 
     // The transliteration marks letters inside its lines (feature S9). Every line must read as markup this app draws, and the letters left

@@ -86,6 +86,7 @@ class MainActivity : ComponentActivity() {
             githubVersion = BuildConfig.VERSION_NAME.takeUnless { BuildConfig.TEST_BUILD },
             // Another app may start ours with any extra, so a published build never reads this one.
             updatePreview = intent.getStringExtra(UPDATE_PREVIEW_EXTRA).takeIf { BuildConfig.TEST_BUILD },
+            appVersion = "Tatmain ${BuildConfig.VERSION_NAME}",
             feedbackVersion = "Tatmain ${BuildConfig.VERSION_NAME} · Android ${Build.VERSION.RELEASE}",
             downloads = downloads,
             placeLocator = placeLocator,

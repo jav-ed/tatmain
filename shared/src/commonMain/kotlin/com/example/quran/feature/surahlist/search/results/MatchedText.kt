@@ -23,7 +23,7 @@ import com.example.quran.core.design.theme.QuranTheme
  * the match runs over. Arabic results keep a wash instead: a rule under an Arabic line would run through its marks below the letters.
  */
 @Composable
-internal fun MatchedText(text: String, ranges: List<IntRange>, style: TextStyle, modifier: Modifier = Modifier) {
+internal fun MatchedText(text: String, ranges: List<IntRange>, style: TextStyle, modifier: Modifier = Modifier, onLaidOut: (TextLayoutResult) -> Unit = {}) {
     val gold = QuranTheme.colors.ornament
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val marked = remember(text, ranges) {
@@ -44,7 +44,7 @@ internal fun MatchedText(text: String, ranges: List<IntRange>, style: TextStyle,
                 drawRect(gold, Offset(left, laid.getLineBaseline(line) + RULE_BELOW.toPx()), Size(onLine.maxOf { it.right } - left, RULE.toPx()))
             }
         },
-        onTextLayout = { layout = it },
+        onTextLayout = { layout = it; onLaidOut(it) },
     )
 }
 

@@ -24,6 +24,7 @@ import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.feature.player.sheet.PlayerActions
 import kotlinx.coroutines.flow.StateFlow
+import com.example.quran.core.contact.report.ReportFacts
 
 /** What the options of the player sheet show and what they do (features A8, A9 and A11), handed in so the sheet itself stays small. */
 class PlayerOptions(
@@ -43,6 +44,8 @@ class PlayerOptions(
     val sceneShown: Boolean? = null,
     /** What is heard, or null where the platform cannot play a translation. */
     val heard: HeardChoice? = null,
+    /** What a letter about a mistake says by itself. */
+    val report: ReportFacts,
     val onSceneShown: (Boolean) -> Unit = {},
 )
 

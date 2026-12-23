@@ -46,11 +46,12 @@ abstract class DownloadTestInputs : ValueSource<DownloadTestInputs.State, Downlo
         translations.useLines { lines ->
             lines.filter { it.isNotEmpty() }.forEachIndexed { index, line ->
                 val fields = line.split('|')
-                if (fields.size != 8 || fields[0] != "translation" || !fields[1].matches(Regex("[a-zA-Z0-9_.-]+"))) {
+                if (fields.size != 8 || fields[0] !in setOf("translation", "quranenc") || !fields[1].matches(Regex("[a-zA-Z0-9_.-]+"))) {
                     throw GradleException("$translations:${index + 1}: expected an eight-field translation catalogue entry.")
                 }
                 // Tests also install translations outside the bundled subset, so the manifest alone is insufficient.
-                observe("Translations/Tanzil/${fields[1]}.txt", content = true)
+                // A text of QuranEnc is always bundled, so the import already watches it.
+                if (fields[0] == "translation") observe("Translations/Tanzil/${fields[1]}.txt", content = true)
             }
         }
 

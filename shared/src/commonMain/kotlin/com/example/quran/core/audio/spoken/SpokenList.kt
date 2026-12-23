@@ -40,7 +40,8 @@ class SpokenList private constructor(private val places: Map<AyahRef, SpokenPlac
                 require(fields.size == 2 && fields[0] == "${index + 1}") { "Line ${index + 1} of the list of ${voice.id} is not surah ${index + 1}: ${line.take(LINE_SHOWN)}" }
                 fields[1].split(' ').forEachIndexed { at, bytes ->
                     number++
-                    if (bytes != ABSENT) put(AyahRef(index + 1, at + 1), SpokenPlace(StreamSource(shape.address.replace("{n}", "$number"), null, bytes.toLong()), null))
+                    val ref = AyahRef(index + 1, at + 1)
+                    if (bytes != ABSENT) put(ref, SpokenPlace(StreamSource(shape.of(ref, number), null, bytes.toLong()), null))
                 }
             }
             require(number == AYAHS_IN_THE_QURAN) { "The list of ${voice.id} has $number ayat, the Quran $AYAHS_IN_THE_QURAN" }

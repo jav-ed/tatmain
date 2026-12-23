@@ -28,6 +28,7 @@ import com.example.quran.feature.surahsheet.SurahDoor
 import com.example.quran.feature.surahsheet.SurahSheet
 import com.example.quran.navigation.NavigationRequest
 import com.example.quran.navigation.NavigationRequests
+import com.example.quran.core.contact.report.ReportFacts
 
 /**
  * Whether the full player is open over the screens, and whether it shows the list of surahs in its place. The sheet cannot open a page itself, the back stack is in the
@@ -107,6 +108,7 @@ internal fun BoxScope.AppPlayerSheet(sheet: PlayerSheetState, playerState: Playe
                 onClose = { sheet.open = false },
                 onFullScreen = sheet::openFullScreen,
                 homeScene = homeScene,
+                report = ReportFacts.of(state.settings, state.translationChoices, wiring.value.platform.appVersion),
             )
         }
     }

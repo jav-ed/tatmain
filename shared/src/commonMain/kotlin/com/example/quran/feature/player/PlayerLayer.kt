@@ -34,6 +34,7 @@ import com.example.quran.feature.player.sheet.pages.HeardChoice
 import com.example.quran.feature.player.sheet.pages.PlayerOptions
 import com.example.quran.feature.player.sheet.PlayerSheet
 import com.example.quran.feature.player.sheet.pages.SurahSteps
+import com.example.quran.core.contact.report.ReportFacts
 
 /**
  * The player bar under the screens. It slides in while something is loaded and keeps showing the last thing while it
@@ -119,6 +120,8 @@ fun PlayerSheetContent(
     onFullScreen: () -> Unit,
     /** The home's picture at this hour, or null when it is paper; the head stands on it while [ReadingSettings.playerScene] is on. */
     homeScene: SceneView?,
+    /** What a letter about a mistake says by itself. */
+    report: ReportFacts,
 ) {
     val playing = state as? PlayerState.Playing ?: return
     val surah = metadata.surah(playing.ayah.surah)
@@ -157,6 +160,7 @@ fun PlayerSheetContent(
             heard = if (player.readsTranslations) HeardChoice(settings.listenTo, settings.translationVoice) { listenTo, voice ->
                 onChangeSettings { it.copy(listenTo = listenTo, translationVoiceId = voice.id) }
             } else null,
+            report = report,
             sceneShown = settings.playerScene.takeIf { homeScene != null },
             onSceneShown = { shown -> onChangeSettings { it.copy(playerScene = shown) } },
         ),

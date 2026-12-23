@@ -5,6 +5,7 @@ import com.example.quran.core.audio.PictureCredit
 import com.example.quran.core.audio.ReciterPictures
 import com.example.quran.core.audio.Reciters
 import com.example.quran.core.credits.CreditInventory
+import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.prayer.adhan.AdhanVoice
 import com.example.quran.core.prayer.adhan.AdhanVoices
@@ -21,7 +22,7 @@ import kotlin.test.assertTrue
 class CreditTreeTest {
     private val pictures: List<PictureCredit> = runBlocking { ReciterPictures.load().allCredits }
     private val voices: List<AdhanVoice> = runBlocking { AdhanVoices.load() }
-    private val inventory = CreditInventory.create(emptyList(), pictures, voices)
+    private val inventory = CreditInventory.create(runBlocking { QuranRepository().bundledTranslations() }, pictures, voices)
 
     @Test
     fun theRealCatalogueMakesAWholeTreeWithEveryReciterAndEveryPhotograph() {

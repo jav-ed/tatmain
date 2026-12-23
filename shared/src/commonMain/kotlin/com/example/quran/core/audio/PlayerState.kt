@@ -1,6 +1,7 @@
 package com.example.quran.core.audio
 
 import com.example.quran.core.audio.spoken.Heard
+import com.example.quran.core.audio.spoken.notFoundNote
 import com.example.quran.core.audio.timing.AyahTimes
 import com.example.quran.core.download.transfer.Retry
 import com.example.quran.core.model.AyahRef
@@ -70,7 +71,12 @@ sealed interface PlayerState {
         val heard: Heard = Heard(),
         /** True while the translation of [ayah] sounds, not its recitation. */
         val translating: Boolean = false,
+        /** The ayat whose translation was not at its source when it was to be fetched. They were found out while listening, so they are not in [note]. */
+        val notFound: List<Int> = emptyList(),
     ) : PlayerState {
+        /** All that is to be said about what is heard, or null. */
+        val said: String? get() = listOfNotNull(note, notFoundNote(notFound, alone = !heard.recitation)).joinToString(" ").ifEmpty { null }
+
         val hasPrevious: Boolean get() = following && (ayah.ayah > range.first || span?.isFirstPart == false)
         val hasNext: Boolean get() = following && (ayah.ayah < range.last || span?.isLastPart == false)
 
@@ -83,7 +89,7 @@ sealed interface PlayerState {
             }
 
         /** Who is named as the voice: the reciter, or the reader of the translation where only that is heard. */
-        val voiceName: String get() = heard.aloneVoice?.reader ?: reciter.name
+        val voiceName: String get() = heard.aloneVoice?.title ?: reciter.name
 
         /** True while a run of ayat smaller than the surah is played. */
         val isRange: Boolean get() = range != 1..ayahCount

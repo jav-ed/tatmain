@@ -83,7 +83,7 @@ class TranslationTurnsTest {
         player.setMode(PlayMode(heard = Heard(recitation = false, translation = german)))
         assertEquals(listOf("de 1", "de 2", "de 3", "de 4", "de 5", "de 6", "de 7"), heardNow)
         assertEquals(4, engine.index)
-        assertEquals(german.reader, player.playing().voiceName)
+        assertEquals(german.title, player.playing().voiceName)
         player.setMode(PlayMode())
         assertEquals(1, engine.items.size)
         assertEquals(40_000, engine.position)
@@ -115,6 +115,20 @@ class TranslationTurnsTest {
         player.goToAyah(4)
         assertEquals(1, engine.index)
         assertEquals(5, player.playing().ayah.ayah)
+    }
+
+    // The engine reports a file that is gone while the recitation before it still plays; nothing may stop for it, and the note names it.
+    @Test
+    fun aTranslationGoneFromItsSourceIsSaidAndTheListeningGoesOnUntilNothingIsThere() {
+        val player = controller(absent = setOf(3)).apply { setMode(both()) }
+        player.playRange(Reciters.Husary, 1, "Al-Faatiha", 2, 5, 7)
+        assertTrue(engine.listener!!.onNotAtSource(1))
+        assertFalse(engine.listener!!.onNotAtSource(0), "A missing recitation is a failure as before")
+        assertEquals("This reading does not have ayah 3, so it is only recited. The translation of ayah 2 could not be found at its source, so it is only recited.", player.playing().said)
+
+        player.setMode(PlayMode(heard = Heard(recitation = false, translation = german)))
+        assertEquals(listOf(true, true, false), (0..2).map { engine.listener!!.onNotAtSource(it) })
+        assertEquals("This reading does not have ayah 3, so it is left out. The translation of ayat 2, 4 could not be found at its source, so they are left out.", player.playing().said)
     }
 
     // On the phone the first choice of a language stopped the sound and closed the sheet while the list was read (2026-12-22).

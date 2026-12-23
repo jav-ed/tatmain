@@ -21,6 +21,9 @@ enum class DataProvider(val displayName: String, val address: String, val gave: 
     // The reading of the German translation (core/audio/spoken/TranslationVoice.kt).
     IslamHouse("IslamHouse", "islamhouse.com", "readings of translations of the Quran", islamicInstitution = true),
 
+    // Text with explanations (core/data/QuranEncParser.kt). It asks to be named with the version of each text, which TranslationInfo.credit and the credits page do.
+    QuranEnc("QuranEnc.com", "quranenc.com", "translations of the Quran with explanations", islamicInstitution = true),
+
     GoogleFonts("Google Fonts", "github.com/google/fonts", "the original font files and their OFL notices", islamicInstitution = false, creditInApp = false),
     Commons("Wikimedia Commons", "commons.wikimedia.org", "openly licensed recordings and photographs", islamicInstitution = false),
 

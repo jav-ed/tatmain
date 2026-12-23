@@ -13,6 +13,7 @@ import com.example.quran.core.settings.shownTranslationIds
 import com.example.quran.core.settings.translation.AdditionalTranslationSizes
 import com.example.quran.core.settings.translation.LocalTranslationSizeChoices
 import com.example.quran.core.settings.translation.TranslationSizeChoices
+import com.example.quran.core.model.ExplanationPlace
 
 /**
  * Which translations stand under the Arabic and in what type, made once for a list of ayat (the reader) or for the few ayat of a view (the player sheet): one line per shown translation with the
@@ -26,23 +27,32 @@ class ShownTranslations internal constructor(
     private val noneChosenStyle: TextStyle,
     /** Only while more than one translation is shown: the sizes of the additional ones, which a pinch on the reader's list changes. */
     val sizeChoices: TranslationSizeChoices?,
+    /** False where an ayah is listened to and not studied: then not even the numbers of the explanations show. */
+    private val explained: Boolean,
+    private val explanationsOpen: Boolean,
 ) {
-    /** The text of each shown translation for [surah], in the order shown, or null for one that is still loading. */
-    fun textsOf(state: AppState.Ready, surah: Int): List<List<String>?> = ids.map { id -> state.shownTranslation(id)?.passages?.surah(surah) }
+    /** One translation of one surah: its ayat, and the explanations of each ayah where its translators wrote some. */
+    class SurahTexts(val lines: List<String>, val explanations: List<List<String>>?)
 
-    /** The lines under the ayah at [index] (counted from 0) of the surah whose texts are [texts], from [textsOf]. */
-    fun linesOf(texts: List<List<String>?>, index: Int): List<TranslationLine> {
+    /** The text of each shown translation for [surah], in the order shown, or null for one that is still loading. */
+    fun textsOf(state: AppState.Ready, surah: Int): List<SurahTexts?> = ids.map { id ->
+        state.shownTranslation(id)?.let { if (explained) SurahTexts(it.passages.surah(surah), it.explanations?.surah(surah)) else SurahTexts(it.lines.surah(surah), null) }
+    }
+
+    /** The lines under the ayah at [index] (counted from 0) of the surah whose texts are [texts], from [textsOf]. [open] is the explanation of this ayah that stands open at first. */
+    fun linesOf(texts: List<SurahTexts?>, index: Int, open: ExplanationPlace? = null): List<TranslationLine> {
         if (ids.isEmpty()) return listOf(TranslationLine(TranslationSlot.NoneChosen, null, noneChosenStyle))
-        return ids.indices.map { i -> TranslationLine(slotOf(texts[i], index), names.getOrNull(i), styles[i]) }
+        return ids.mapIndexed { i, id -> TranslationLine(slotOf(texts[i], index), names.getOrNull(i), styles[i], explanationsOpen, open?.takeIf { it.translationId == id }?.number) }
     }
 
     // The text of the ayah if the translation is loaded, otherwise that it is still loading.
-    private fun slotOf(texts: List<String>?, index: Int): TranslationSlot = if (texts == null) TranslationSlot.Loading else TranslationSlot.Text(texts[index])
+    private fun slotOf(texts: SurahTexts?, index: Int): TranslationSlot =
+        if (texts == null) TranslationSlot.Loading else TranslationSlot.Text(texts.lines[index], texts.explanations?.get(index).orEmpty())
 }
 
 /** The translations the reader has chosen to see, with their types, for [state]. */
 @Composable
-fun shownTranslations(state: AppState.Ready, preview: ReadingSizes? = null): ShownTranslations {
+fun shownTranslations(state: AppState.Ready, preview: ReadingSizes? = null, explained: Boolean = true): ShownTranslations {
     val settings = state.settings
     // One line per shown translation, with its type: a translation in Urdu is set in Nastaliq at the size the reader chose, whatever the others are.
     val shown = settings.shownTranslationIds
@@ -58,5 +68,5 @@ fun shownTranslations(state: AppState.Ready, preview: ReadingSizes? = null): Sho
         translationStyle(translationFace(id, settings.translationFont), size, settings.lineSpacing)
     }
     val names = if (shown.size > 1) shown.map { id -> state.translationChoices.first { it.id == id }.label } else emptyList()
-    return ShownTranslations(shown, styles, names, QuranTheme.typography.translation, sizeChoices)
+    return ShownTranslations(shown, styles, names, QuranTheme.typography.translation, sizeChoices, explained, settings.explanationsOpen)
 }

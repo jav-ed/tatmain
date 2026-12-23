@@ -122,7 +122,7 @@ class Setup(
 class SeededGoal(val ayahsPerDay: Int, val startIndex: Int, val marks: Map<Int, Int>)
 
 /** The names that set up the run, as written on a line of the script (`theme: Dark`). */
-val SETUP_NAMES = setOf("text", "loader", "size", "density", "fontScale", "direction", "reduceMotion", "blur", "statusBar", "splash", "emblems", "savedDuas", "route", "position", "theme", "layout", "font", "arabicSize", "translationSize", "translation", "background", "animate", "follow", "lightTheme", "darkTheme", "systemDark", "reciter", "audio", "autoScroll", "focus", "places", "searches", "moreTranslations", "highlights", "saved", "notes", "collections", "goal", "goalStart", "goalMarks", "downloads", "downloaded", "downloadNetwork", "wifiOnly", "clock", "celebration", "touchFeedback", "interfaceFont", "translationFont", "prayer", "now", "locate", "calendar", "calendarNotices", "call", "callAsk", "callOn", "callReminder", "home", "duas")
+val SETUP_NAMES = setOf("text", "loader", "size", "density", "fontScale", "direction", "reduceMotion", "blur", "statusBar", "splash", "emblems", "savedDuas", "route", "position", "theme", "layout", "font", "arabicSize", "translationSize", "translation", "background", "animate", "follow", "lightTheme", "darkTheme", "systemDark", "reciter", "audio", "autoScroll", "explanations", "focus", "places", "searches", "moreTranslations", "highlights", "saved", "notes", "collections", "goal", "goalStart", "goalMarks", "downloads", "downloaded", "downloadNetwork", "wifiOnly", "clock", "celebration", "touchFeedback", "interfaceFont", "translationFont", "prayer", "now", "locate", "calendar", "calendarNotices", "call", "callAsk", "callOn", "callReminder", "home", "duas")
 
 /** Builds the setup from the lines whose name is a setup name. Anything that does not fit stops the run. */
 fun parseSetup(values: Map<String, String>): Setup {
@@ -150,6 +150,7 @@ fun parseSetup(values: Map<String, String>): Setup {
         reciterId = values["reciter"] ?: defaults.reciterId,
         autoScroll = values["autoScroll"]?.let(AutoScrollSpeed::valueOf) ?: defaults.autoScroll,
         focusMode = values["focus"]?.let { it == "on" } ?: defaults.focusMode,
+        explanationsOpen = values["explanations"]?.let { it == "on" } ?: defaults.explanationsOpen,
         celebration = values["celebration"]?.let { it == "on" } ?: defaults.celebration,
         touchFeedback = values["touchFeedback"]?.let { it == "on" } ?: defaults.touchFeedback,
     )

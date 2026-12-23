@@ -55,12 +55,12 @@ class QuranRepository(
         Quran(metadata, arabic.await(), searchText.await(), indoPakSigns.await())
     }
 
-    /** The translations bundled in this build, from the index the build writes (`id|Language|Name` per line). */
+    /** The translations bundled in this build, from the index the build writes (`file|Language|Name|version` per line). */
     suspend fun bundledTranslations(): List<TranslationChoice> =
         readText("$TRANSLATIONS_DIR/index.txt").lines().filter { it.isNotEmpty() }.map { line ->
             val parts = line.split('|')
-            require(parts.size == 3) { "Translation index line is not id|Language|Name: $line" }
-            TranslationChoice(id = parts[0], language = parts[1], name = parts[2])
+            require(parts.size == 4) { "Translation index line is not file|Language|Name|version: $line" }
+            TranslationChoice(id = parts[0].substringBeforeLast('.'), language = parts[1], name = parts[2], version = parts[3].ifEmpty { null })
         }
 
     /** The bundled translations and the ones the reader downloaded, which are on the phone and checked. */
@@ -79,9 +79,12 @@ class QuranRepository(
      */
     suspend fun loadTranslation(id: String): Translation = withContext(Dispatchers.Default) {
         val store = downloads
+        val bundled = bundledTranslations().firstOrNull { it.id == id }
         val pack = if (store == null) null else downloadCatalog().firstOrNull { it.id == TranslationPacks.ID_PREFIX + id }
-        if (pack != null && store != null && store.isReady(pack) && id !in bundledTranslations().map { it.id }) {
+        if (pack != null && store != null && store.isReady(pack) && bundled == null) {
             TranslationParser.parse(id, store.readVerified(pack, pack.files.single()).decodeToString(throwOnInvalidSequence = true))
+        } else if (bundled != null && bundled.fromQuranEnc) {
+            QuranEncParser.parse(bundled, readText("$TRANSLATIONS_DIR/$id.csv"))
         } else {
             TranslationParser.parse(id, readText("$TRANSLATIONS_DIR/$id.txt"))
         }

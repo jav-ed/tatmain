@@ -18,6 +18,8 @@ import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.LanguageMark
 import com.example.quran.core.design.theme.QuranTheme
+import com.example.quran.core.contact.report.SOMETHING_WRONG
+import com.example.quran.core.design.components.controls.buttons.TextButton
 
 /** What the listener chose to hear (feature A14) and how it is changed. The player is given none where the platform cannot play a translation. */
 class HeardChoice(val listenTo: ListenTo, val voice: TranslationVoice, val onChange: (ListenTo, TranslationVoice) -> Unit)
@@ -41,7 +43,7 @@ internal fun HeardChoice.inWords(): String = when (listenTo) {
  * translation on, because nobody picks a language not to hear it.
  */
 @Composable
-internal fun HeardPage(state: PlayerState.Playing, choice: HeardChoice, reciterMark: @Composable (Reciter, Dp) -> Unit) {
+internal fun HeardPage(state: PlayerState.Playing, choice: HeardChoice, reciterMark: @Composable (Reciter, Dp) -> Unit, onReport: () -> Unit) {
     val voice = choice.voice
     val recited = choice.listenTo != ListenTo.Translation
     val translated = choice.listenTo != ListenTo.Arabic
@@ -54,10 +56,10 @@ internal fun HeardPage(state: PlayerState.Playing, choice: HeardChoice, reciterM
             // A surah that cannot be read in turns is only recited. The switch stays on, because the choice holds for the next one, and the note says why.
             val silent = translated && state.turns.none { it.translation }
             val change = { choice.onChange(if (!translated) ListenTo.Both else ListenTo.Arabic, voice) }
-            if (translated) VoiceRow(voice.reader, "${voice.ownName} · ${voice.translation}", true, speaks = state.translating, quiet = silent, change) { side -> LanguageMark(voice.sign, side) }
-            else VoiceRow(INVITATION, "${voice.ownName} · ${voice.reader}", false, speaks = false, quiet = false, change) { side -> EmptyPlace(voice.sign, side) }
+            if (translated) VoiceRow(voice.title, voice.detail, true, speaks = state.translating, quiet = silent, change) { side -> LanguageMark(voice.sign, side) }
+            else VoiceRow(INVITATION, "${voice.ownName} · ${voice.title}", false, speaks = false, quiet = false, change) { side -> EmptyPlace(voice.sign, side) }
         }
-        state.note?.let { QuranText(it, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
+        state.said?.let { QuranText(it, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             QuranText("Language", QuranTheme.typography.label, Modifier.semantics { heading() }, color = QuranTheme.colors.ornamentText)
             ChoiceChips {
@@ -68,5 +70,6 @@ internal fun HeardPage(state: PlayerState.Playing, choice: HeardChoice, reciterM
                 }
             }
         }
+        TextButton(SOMETHING_WRONG, onReport, atStart = true)
     }
 }

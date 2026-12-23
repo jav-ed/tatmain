@@ -10,7 +10,7 @@ The central backlog of work still wanted in Tatmain, grouped by what the reader 
 
 - [Reading and search](reading_And_Search.md): word selection/copy options, script choices and the Mushaf page reader; names the source and text-integrity boundaries. N5 search, R7 translation sizes and R12 backwards reading are built; their remaining device proof is under Platform and verification.
 - [Listening](listening.md): streaming/cache, word timings and conditional catalogue performance work. Further media expansion is paused. Bounded playback and exact shared-file juz downloads are built; device evidence is under Platform and verification.
-- [Study and duas](study_And_Duas.md): word meanings, tafsir, surah explanations, footnotes, topics and the dua section; makes the missing curated sources explicit.
+- [Study and duas](study_And_Duas.md): word meanings, tafsir, surah explanations, topics and the dua section; makes the missing curated sources explicit.
 - [Personal space](personal_Space.md): remaining backup choices and the deferred sync decision. Range notes and passage image sharing are built; native proof stays under Platform and verification.
 - [Prayer and calendar](prayer_And_Calendar.md): approval of adhan word timings, time-zone suggestions, custom angles, the compass, fasting and Ramadan. Saved places, per-place adjustments, downloadable adhan voices and Android calendar notices have implementations; their device proof is under Platform and verification.
 - [Downloads and settings](downloads_And_Settings.md): remaining resource delivery/release choices, additional asset kinds, first-run downloads, interface languages, and installed-content indicators. Wi-Fi policy, bulk removal and the credits inventory are built.

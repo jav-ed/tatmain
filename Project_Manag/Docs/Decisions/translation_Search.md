@@ -21,11 +21,22 @@ Reconsider this if a substantially different retrieval method or better training
 
 Android and desktop use Java's [Normalizer](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/Normalizer.html). The iOS adapter uses Foundation's [compatibility decomposition](https://developer.apple.com/documentation/foundation/nsstring/decomposedstringwithcompatibilitymapping); its category property has an explicit import, following Kotlin's [Objective-C category mapping](https://kotlinlang.org/docs/native-objc-interop.html#extensions-and-category-members). iOS compilation remains unverified on this Linux host.
 
+## Words in the explanations
+
+Owner, 2026-12-23: the search also looks into what the translators explain (the texts of QuranEnc have such explanations), so an ayah can be found by a word that stands only there. The idea is from IslamHouse's advice for search (Quran_Resources, `Project_Manag/Docs/External/Providers/Collections/islamic_Content_Association.md`).
+
+- **Kept apart.** These ayat stand after every match in a translation, under "Found in the explanations of the translators", each with "Explanation" and its number. They are counted and limited on their own, so they never push out a match in a translation and are never taken for the words of the ayah.
+- **One explanation must hold all the words.** Words spread over the ayah and its explanation are no match, because nothing on the row could show why it was found. An ayah that its own words already found is not listed again.
+- **A long explanation is seen through a window** of five lines around the word that was found (`MatchWindow.kt`), because one of a page's length pushed every other result away. The text behind it is whole; it is never cut or given dots.
+- **A tap** opens the ayah with exactly that explanation open.
+
+It is still a search for words. Search by meaning stays shelved.
+
 ## Work and memory bounds
 
 The existing field searches after a 150 ms pause, at three folded characters with a letter, or two Arabic-script letters. New text or a changed installed-source set cancels the old request and resets its results immediately. A loading line stays visible until the current request returns. Download changes publish the source set before awaiting cache invalidation, allowing the running query to release its lock.
 
-Indexing and scanning run on `Dispatchers.Default`, check cancellation every 32 rows and load sources sequentially. The search cache is separate from the reader's loaded translations. Since the [2026-10-26 measured fix](../Research/translation_Search_Optimization.md), it retains at most 8,000,000 UTF-16 code units across imported strings, a separate plain representation when markup exists, and derived keys. This fits the four bundled sources (7,293,043 units). It caps accounted UTF-16 payload at 16 MB, not total RAM: object overhead, the currently searched source, bounded hits and the reader's own cache are additional.
+Indexing and scanning run on `Dispatchers.Default`, check cancellation every 32 rows and load sources sequentially. The search cache is separate from the reader's loaded translations. Since the [2026-10-26 measured fix](../Research/translation_Search_Optimization.md), it retains a bounded number of UTF-16 code units across imported strings, a separate plain representation when markup exists, and derived keys. The limit is 11,000,000 since 2026-12-23, so that all five bundled sources fit (about 10,250,000 with the Rowwad text and its explanations); with 8,000,000 every search would have loaded one of them again. **A new bundled source means checking this limit.** It caps accounted UTF-16 payload at 22 MB, not total RAM: object overhead, the currently searched source, bounded hits and the reader's own cache are additional.
 
 A scan protects already cached requested sources, so a catalogue larger than the budget reuses a warm subset instead of evicting every entry before its next use. Admission can evict unprotected entries; an oversized source still participates without being retained. Removed sources leave both caches and decrement retention accounting. An unknown source, wrong returned source ID or invalid request raises a hard error. The original 2,000,000-unit budget and its cyclic eviction are preserved in the baseline profile, not the current implementation.
 

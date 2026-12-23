@@ -147,6 +147,17 @@ class PlaybackController(
 
             override fun onEnded() = onQueueEnded()
 
+            // One reading that is gone does not end the listening: the recitation goes on and the player says so. Heard alone, three in a row mean that the whole reading is gone, so it stops instead of asking for file after file.
+            override fun onNotAtSource(index: Int): Boolean {
+                val playing = _state.value as? PlayerState.Playing ?: return false
+                val turn = playing.turns.getOrNull(index % playing.turns.size.coerceAtLeast(1)) ?: return false
+                if (!turn.translation) return false
+                val before = playing.turns.filter { it.ayah < turn.ayah }.takeLast(MOST_NOT_FOUND - 1).map { it.ayah }
+                if (!playing.heard.recitation && before.size == MOST_NOT_FOUND - 1 && playing.notFound.containsAll(before)) return false
+                _state.update { if (it is PlayerState.Playing) it.copy(notFound = (it.notFound + turn.ayah).distinct().sorted()) else it }
+                return true
+            }
+
             override fun onFailure(index: Int, reason: String) {
                 followPosition() // The native source clock may have advanced while the screen was off.
                 _state.update { current ->
@@ -430,3 +441,6 @@ class PlaybackController(
         if (target != current.ayah.ayah) moveTo(current, target, play = current.isPlaying)
     }
 }
+
+// Heard alone, this many translations in a row that are not at their source mean that the reading is gone.
+private const val MOST_NOT_FOUND = 3

@@ -1,4 +1,4 @@
-package com.example.quran.feature.settings.about.contact
+package com.example.quran.core.contact
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -7,7 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalUriHandler
-import com.example.quran.core.contact.MailDraft
 
 /**
  * Opens a draft in the reader's own email app through the platform's link opener, and remembers whether the last try found no app to open it. "No email app" is a state the page says in words

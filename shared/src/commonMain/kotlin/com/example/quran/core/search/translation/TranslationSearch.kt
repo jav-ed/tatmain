@@ -31,6 +31,8 @@ class TranslationSearch(
             val protected = cached.keys.intersect(ids.toSet())
             val hits = mutableListOf<TranslationHit>()
             var total = 0
+            val explained = mutableListOf<ExplanationHit>()
+            var explainedTotal = 0
             for (id in ids.sorted()) {
                 currentCoroutineContext().ensureActive()
                 val index = removeCached(id) ?: TranslationIndex.create(load(id)).also {
@@ -42,9 +44,13 @@ class TranslationSearch(
                 hits.addAll(found.hits)
                 hits.sortWith(translationHitOrder)
                 while (hits.size > limit) hits.removeAt(hits.lastIndex)
+                explainedTotal += found.explainedTotal
+                explained.addAll(found.explained)
+                explained.sortWith(explanationHitOrder)
+                while (explained.size > limit) explained.removeAt(explained.lastIndex)
             }
             currentCoroutineContext().ensureActive()
-            TranslationResults(total, hits)
+            TranslationResults(total, hits, explainedTotal, explained)
         }
     }
 
@@ -69,7 +75,7 @@ class TranslationSearch(
     }
 
     companion object {
-        // Fits the four bundled sources, including markup; at most 16 MB of UTF-16 payload plus object overhead.
-        const val DEFAULT_MAX_CACHED_CHARACTERS: Long = 8_000_000
+        // Must fit all bundled sources with their markup, or every search loads one of them again. Five need about 10,250,000 with the explanations of Rowwad; at most 22 MB of UTF-16 payload plus object overhead.
+        const val DEFAULT_MAX_CACHED_CHARACTERS: Long = 11_000_000
     }
 }

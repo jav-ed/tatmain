@@ -116,7 +116,7 @@ private fun labelOf(path: String, translations: List<TranslationChoice>): String
     path == "indopak-quranwbw.txt" -> "Arabic text in the Indo-Pak script, with its signs"
     path == "quran-data.xml" -> "Surah and page tables"
     path.startsWith("translations/") -> {
-        val id = path.removePrefix("translations/").removeSuffix(".txt")
+        val id = path.removePrefix("translations/").substringBeforeLast('.')
         translations.firstOrNull { it.id == id }?.let { "Translation: ${it.label}" } ?: path
     }
     else -> path

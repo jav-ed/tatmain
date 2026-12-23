@@ -88,10 +88,10 @@ class SilentAudioLibrary(private val present: Boolean, private val mode: String 
         if (present) AyahTimes(List(ayahCount) { it * 10_000L }, List(ayahCount) { it * 10_000L + 9_000L }) else null
 }
 
-/** Every ayah of every reading, under addresses that are never asked, to see the choice of a language and what it changes. */
+/** Every ayah of every reading but 4:92, under addresses that are never asked, to see the choice of a language, what it changes, and what is said about an ayah that a reading lacks. */
 class SilentSpokenLibrary : SpokenLibrary {
     override fun isReady(voice: TranslationVoice): Boolean = true
     override suspend fun prepare(voice: TranslationVoice) = Unit
     override fun placeOf(voice: TranslationVoice, ref: AyahRef) =
-        SpokenPlace(StreamSource("https://cdn.islamic.network/silent/${voice.id}/${ref.surah}-${ref.ayah}.mp3", null, 1), null)
+        if (ref == AyahRef(4, 92)) null else SpokenPlace(StreamSource("https://cdn.islamic.network/silent/${voice.id}/${ref.surah}-${ref.ayah}.mp3", null, 1), null)
 }

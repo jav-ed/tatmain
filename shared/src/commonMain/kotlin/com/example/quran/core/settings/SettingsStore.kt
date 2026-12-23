@@ -107,6 +107,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
             saved[KEEP_SCREEN_ON] = settings.keepScreenOn
             saved[AUTO_SCROLL] = settings.autoScroll.name
             saved[FOCUS_MODE] = settings.focusMode
+            saved[EXPLANATIONS_OPEN] = settings.explanationsOpen
             saved[TOUCH_FEEDBACK] = settings.touchFeedback
             saved[PLAYER_SCENE] = settings.playerScene
             saved.saveSelector(settings.quickSelector)
@@ -180,7 +181,8 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
             speed = saved[SPEED]?.let(PlaybackSpeed::valueOf) ?: ReadingSettings().speed,
             // The migration for files saved before a translation could be heard: the recitation alone, as it always was.
             listenTo = saved[LISTEN_TO]?.let(ListenTo::valueOf) ?: ReadingSettings().listenTo,
-            translationVoiceId = saved[TRANSLATION_VOICE],
+            // en.walk was the English voice of the test builds before 2026-12-23; a saved choice of it must not stop the app.
+            translationVoiceId = saved[TRANSLATION_VOICE]?.let { if (it == "en.walk") "en.rwwad" else it },
             // The migration for files saved before the marks and the digits existed, see the class comment.
             marks = saved[MARKS]?.map(ReaderMark::valueOf)?.toSet() ?: ReadingSettings().marks,
             digits = saved[DIGITS]?.let(NumberDigits::valueOf) ?: ReadingSettings().digits,
@@ -190,6 +192,8 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
             keepScreenOn = saved[KEEP_SCREEN_ON] ?: ReadingSettings().keepScreenOn,
             autoScroll = saved[AUTO_SCROLL]?.let(AutoScrollSpeed::valueOf) ?: ReadingSettings().autoScroll,
             focusMode = saved[FOCUS_MODE] ?: ReadingSettings().focusMode,
+            // The migration for files saved before a translation came with explanations: they open one by one.
+            explanationsOpen = saved[EXPLANATIONS_OPEN] ?: ReadingSettings().explanationsOpen,
             // The migration for files saved before the touch feedback existed: it is on, like a phone's own keys.
             touchFeedback = saved[TOUCH_FEEDBACK] ?: ReadingSettings().touchFeedback,
             // The migration for files saved before the scene in the player existed: it shows, as the owner chose it.
@@ -262,6 +266,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
         val KEEP_SCREEN_ON = booleanPreferencesKey("keep_screen_on")
         val AUTO_SCROLL = stringPreferencesKey("auto_scroll")
         val FOCUS_MODE = booleanPreferencesKey("focus_mode")
+        val EXPLANATIONS_OPEN = booleanPreferencesKey("explanations_open")
         val TOUCH_FEEDBACK = booleanPreferencesKey("touch_feedback")
         val PLAYER_SCENE = booleanPreferencesKey("player_scene")
         val CELEBRATION = booleanPreferencesKey("celebration")

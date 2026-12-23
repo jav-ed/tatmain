@@ -1,0 +1,107 @@
+# Al-Faatiha in the thirteen readings of QuranEnc, for the owner's ear (listening_page.py). {a} is surah and ayah in three digits each. "pick" is an answer the owner has already given.
+title = "Al-Faatiha in thirteen languages"
+
+[[group]]
+title = "Not heard yet"
+note = "Seven languages from QuranEnc."
+
+[[group.voice]]
+id = "chinese_suliman"
+name = "Chinese"
+reads = "Muhammad Suleiman, read by 马靖"
+address = "https://d.quranenc.com/data/audio/chinese_suliman/{a}.mp3"
+passages = ["1:1-7"]
+
+[[group.voice]]
+id = "vietnamese_rwwad"
+name = "Vietnamese"
+reads = "Rowwad Translation Center, read by Mách Zên"
+address = "https://d.quranenc.com/data/audio/vietnamese_rwwad/{a}.mp3"
+passages = ["1:1-7"]
+
+[[group.voice]]
+id = "persian_ih"
+name = "Persian"
+reads = "Rowwad Translation Center, reader not named"
+address = "https://d.quranenc.com/data/audio/persian_ih/{a}.mp3"
+passages = ["1:1-7"]
+
+[[group.voice]]
+id = "assamese_rafeeq"
+name = "Assamese"
+reads = "Rafiqul Islam Habibur-Rahman, read by himself"
+address = "https://d.quranenc.com/data/audio/assamese_rafeeq/{a}.mp3"
+passages = ["1:1-7"]
+
+[[group.voice]]
+id = "tamil_omar_brief"
+name = "Tamil"
+reads = "Omar Sharif, an abridged translation, reader not named"
+address = "https://d.quranenc.com/data/audio/tamil_omar_brief/{a}.mp3"
+passages = ["1:1-7"]
+
+[[group.voice]]
+id = "sinhalese_mahir"
+name = "Sinhala"
+reads = "Rowwad Translation Center, read by තුවාන් දර්වෙයිෂ් රම්ඩීන්"
+address = "https://d.quranenc.com/data/audio/sinhalese_mahir/{a}.mp3"
+passages = ["1:1-7"]
+
+[[group.voice]]
+id = "somali_yacob"
+name = "Somali"
+reads = "Abdullah Hasan Yaqoub, read by Xasan Yacquub"
+address = "https://d.quranenc.com/data/audio/somali_yacob/{a}.mp3"
+passages = ["1:1-7"]
+
+[[group]]
+title = "Heard already"
+note = "Your answers from today are filled in. Change them if Al-Faatiha sounds different to you."
+
+[[group.voice]]
+id = "azeri_musayev"
+name = "Azerbaijani"
+reads = "Ali Khan Musayev, reader not named"
+address = "https://d.quranenc.com/data/audio/azeri_musayev/{a}.mp3"
+passages = ["1:1-7"]
+pick = "Yes"
+
+[[group.voice]]
+id = "tagalog_rwwad"
+name = "Filipino"
+reads = "Rowwad Translation Center, reader not named"
+address = "https://d.quranenc.com/data/audio/tagalog_rwwad/{a}.mp3"
+passages = ["1:1-7"]
+pick = "Yes"
+
+[[group.voice]]
+id = "french_rashid"
+name = "French"
+reads = "Rachid Maach, read by Ali Ezzairy"
+address = "https://d.quranenc.com/data/audio/french_rashid/{a}.mp3"
+passages = ["1:1-7"]
+pick = "Yes"
+
+[[group.voice]]
+id = "portuguese_nasr"
+name = "Portuguese"
+reads = "Helmi Nasr, reader not named"
+address = "https://d.quranenc.com/data/audio/portuguese_nasr/{a}.mp3"
+passages = ["1:1-7"]
+pick = "Yes"
+
+[[group.voice]]
+id = "dutch_center"
+name = "Dutch"
+reads = "Rowwad Translation Center, reader not named"
+address = "https://d.quranenc.com/data/audio/dutch_center/{a}.mp3"
+passages = ["1:1-7"]
+pick = "Yes"
+
+[[group.voice]]
+id = "english_rwwad"
+name = "English"
+reads = "Rowwad Translation Center, reader not named"
+address = "https://d.quranenc.com/data/audio/english_rwwad/{a}.mp3"
+passages = ["1:1-7"]
+pick = "Yes"

@@ -2,6 +2,10 @@
 
 For recitation checks, hold the ayah, then "Listen to this ayah only". Adhan recordings can be heard in Call to prayer after their optional download; original source players remain linked for comparison.
 
+- [ ] **Call the audio colleague (2026-12-23, one minute of yours).** Give them the path `Scratch/Handoff/Translation_Voices/brief.md` and tell the agent when `answer.md` lies beside it. It cannot be done today. What waits for it: which ayat are left out of the readings aloud, and whether Persian, Chinese and the other new languages may enter the app.
+
+- [ ] **Voices that read a translation (2026-12-22, about 5 minutes).** Open `Scratch/Spoken_Translations/listen.html`: three short ayat from each set. Most important are the two English voices, Urdu and the two German ones: is it a person or a machine, and is it pleasant to hear for long? Why: [Spoken translations](../../Docs/Spoken_Translations/linker_Spoken_Translations.md).
+
 - [ ] **Adhans of Islamweb, 38 cards (2026-12-03, about 25 minutes).** Open `Scratch/Audit/Adhan_Islamweb/listen.html` (sent to you in the chat too): the first 40 seconds of each. 1 to 27 have good sound and clean pauses, 28 to 38 are the Haram, Madinah, Al-Aqsa and the reciters of Egypt, mostly in poor 16 kbps copies. Tell me the numbers you like; only those are taken further ([adhan voices](../../Docs/Azan/Adhan/adhan_Voices.md#the-search-of-2026-12-03)).
 
 - [ ] **Hafiz Mustafa Özcan on AlAdhan.** The owner accepted the sound quality. The separate completeness check includes the long pauses. See [adhan voices](../../Docs/Azan/Adhan/adhan_Voices.md#voices-from-aladhan-2026-12-02).

@@ -1,6 +1,7 @@
 package com.example.quran.core.download.kinds
 
 import com.example.quran.core.data.TanzilTextParser
+import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.download.FakeFetcher
 import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.install.PackInstaller
@@ -23,7 +24,7 @@ import kotlin.test.assertTrue
  */
 class TranslationPacksTest {
     private val catalog = File(System.getProperty("quran.assets.dir"), "Code/download_catalog.txt").readText()
-    private val packs = TranslationPacks.parse(catalog)
+    private val packs = TranslationPacks.parse(catalog).filter { it.provider == DataProvider.Tanzil }
     private val files = FileSystem.SYSTEM
     private val root = newTestRoot()
 
@@ -41,12 +42,18 @@ class TranslationPacksTest {
             assertEquals("https://tanzil.net/trans/${TranslationPacks.translationId(pack.id)}", file.url)
             assertTrue(file.bytes > 100_000, pack.id)
             assertNull(file.sha256, pack.id)
-            assertEquals(DataProvider.Tanzil, pack.provider)
         }
         val sahih = packs.single { it.id == "translation:en.sahih" }
         assertEquals("Saheeh International", sahih.title)
         assertEquals("English", sahih.detail)
         assertEquals("Saheeh International", sahih.by)
+    }
+
+    @Test
+    fun everyTranslationThatShipsIsListedSoDownloadsShowsItAsAPartOfTheApp() {
+        val listed = TranslationPacks.parse(catalog).map { TranslationPacks.translationId(it.id) }
+        val shipped = runBlocking { QuranRepository().bundledTranslations() }.map { it.id }
+        assertEquals(emptyList(), shipped - listed.toSet())
     }
 
     @Test

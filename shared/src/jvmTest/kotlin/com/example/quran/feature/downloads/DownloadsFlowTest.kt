@@ -48,7 +48,7 @@ class DownloadsFlowTest : FlowTest() {
             onNodeWithText("Sherif Ahmeti").performClick()
             onNodeWithText("Get it").performClick()
             assertShown("Use this translation")
-            assertEquals("en.sahih", runBlocking { store.load() }.settings.translationId)
+            assertEquals("en.rwwad", runBlocking { store.load() }.settings.translationId)
             onNodeWithText("Use this translation").performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { runBlocking { store.load() }.settings.translationId == id }
             assertShown("Albanian · Sherif Ahmeti")

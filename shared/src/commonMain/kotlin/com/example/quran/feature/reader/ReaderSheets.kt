@@ -22,6 +22,9 @@ import com.example.quran.feature.reader.collections.CollectionSheet
 import com.example.quran.feature.reader.collections.holding
 import com.example.quran.feature.reader.notes.NoteSheet
 import com.example.quran.feature.reader.share.PassageSharingSheets
+import com.example.quran.core.contact.report.ReportFacts
+import com.example.quran.core.contact.report.ReportPlace
+import com.example.quran.core.contact.report.ReportSheet
 
 /**
  * The sheets that slide up over the reader: "Go to a surah" ([surahSheet]), the actions of a held ayah,
@@ -126,6 +129,10 @@ fun BoxScope.ReaderSheets(
                         sheets.actionsOpen = false
                     }
                 },
+                onReport = {
+                    sheets.reportOpen = true
+                    sheets.actionsOpen = false
+                },
             ),
             onClose = { sheets.actionsOpen = false },
         )
@@ -168,6 +175,13 @@ fun BoxScope.ReaderSheets(
             settings = state.settings,
             load = loadTranslation,
             onClose = { sheets.compareOpen = false },
+        )
+    }
+    SheetHost(visible = sheets.reportOpen, onDismiss = { sheets.reportOpen = false }) {
+        ReportSheet(
+            ReportPlace(actionsRef.surah, quran.metadata.surah(actionsRef.surah).transliteratedName, actionsRef.ayah),
+            ReportFacts.of(state.settings, state.translationChoices, device.appVersion),
+            onClose = { sheets.reportOpen = false },
         )
     }
     // The choice of text or picture and the card of the picture are the sheets the page of a dua hosts too, see PassageSharingSheets.
