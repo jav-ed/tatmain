@@ -74,6 +74,8 @@ data class ReadingSettings(
     val listenTo: ListenTo = ListenTo.Arabic,
     /** The id of the voice that reads the translation, or null while none was picked: then it is the one in the language of the translation that is read ([translationVoice]). */
     val translationVoiceId: String? = null,
+    /** The ids of the voices that were heard last, the latest first, so they stay at hand ([TranslationVoices.atHand]). */
+    val usedVoiceIds: List<String> = emptyList(),
     /** Whether the player shows the scene of the home's picture at this hour behind its head (owner, 2026-12-05: one central scene library). Off gives the player the theme's paper. */
     val playerScene: Boolean = true,
     val quickSelector: SelectorChoice = SelectorChoice(),
@@ -101,6 +103,7 @@ data class ReadingSettings(
         require(1 + extraTranslationIds.size <= MAX_SHOWN_TRANSLATIONS) { "More than $MAX_SHOWN_TRANSLATIONS translations are set" }
         require((listOfNotNull(translationId) + extraTranslationIds).let { it.size == it.toSet().size }) { "A translation is set twice" }
         require(Reciters.all.any { it.id == reciterId }) { "There is no reciter with the id $reciterId" }
+        require(usedVoiceIds.all { id -> TranslationVoices.all.any { it.id == id } }) { "There is no translation voice for one of the ids used last: $usedVoiceIds" }
         require(translationVoiceId == null || TranslationVoices.all.any { it.id == translationVoiceId }) { "There is no translation voice with the id $translationVoiceId" }
         require(!lightTheme.colors.isDark) { "The light mode theme $lightTheme is a dark theme" }
         require(darkTheme.colors.isDark) { "The dark mode theme $darkTheme is a light theme" }
@@ -108,6 +111,12 @@ data class ReadingSettings(
 
     /** The voice that reads the translation, when one is heard. */
     val translationVoice: TranslationVoice get() = translationVoiceId?.let(TranslationVoices::byId) ?: TranslationVoices.forReaderOf(translationId)
+
+    /** These settings after the listener chose what is heard. A voice that is heard now, or was until now, counts as used. */
+    fun withHeard(listenTo: ListenTo, voice: TranslationVoice): ReadingSettings {
+        val heard = listOfNotNull(voice.takeIf { listenTo != ListenTo.Arabic }, translationVoice.takeIf { this.listenTo != ListenTo.Arabic }).map { it.id }
+        return copy(listenTo = listenTo, translationVoiceId = voice.id, usedVoiceIds = (heard + usedVoiceIds).distinct().take(TranslationVoices.AT_HAND))
+    }
 
     /** How the player behaves, as the listener chose it. */
     val playMode: PlayMode get() = PlayMode(afterSurah, repeatEach, repeatRange, speed, Heard.of(listenTo, translationVoice))

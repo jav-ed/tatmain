@@ -24,7 +24,10 @@ TEXT = ROOT / "shared/build/generated/appResources/files/quran/translations/en.s
 AYAT = 6236
 SMALLEST = 2_000  # bytes; a smaller file holds no spoken sentence
 # The readings of QuranEnc in the app: its key there and the id of the voice here.
-QURAN_ENC = {"english_rwwad": "en.rwwad", "azeri_musayev": "az.musayev", "dutch_center": "nl.center", "tagalog_rwwad": "tl.rwwad", "french_rashid": "fr.rashid", "portuguese_nasr": "pt.nasr"}
+QURAN_ENC = {
+    "english_rwwad": "en.rwwad", "azeri_musayev": "az.musayev", "dutch_center": "nl.center", "tagalog_rwwad": "tl.rwwad", "french_rashid": "fr.rashid", "portuguese_nasr": "pt.nasr",
+    "persian_ih": "fa.ih", "chinese_suliman": "zh.suliman", "vietnamese_rwwad": "vi.rwwad", "somali_yacob": "so.yacob", "sinhalese_mahir": "si.mahir", "assamese_rafeeq": "as.rafeeq", "tamil_omar_brief": "ta.omar",
+}
 # Where the files of --ours are served, and the folder of this reader (Quran_Resources, Code/Static_Hosting/recitation.py).
 OURS, READER = "https://assets.tatmain.javedab.com", "recitation/translation/de/neil-bin-radhan"
 # A cut leaves the natural pause after an ayah and never clips the first sound of the next one.

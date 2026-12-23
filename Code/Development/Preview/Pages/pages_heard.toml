@@ -1,4 +1,4 @@
-# What is heard (feature A14, 2026-12-22), for pages.py: the quiet line under the reciter, the page behind it, and the player while a translation is heard after each ayah or alone.
+# What is heard (feature A14, 2026-12-22), for pages.py: the quiet line under the reciter, the page behind it with the languages at hand, the list of all of them (2026-12-23), and the player while a translation is heard after each ayah or alone.
 
 common = ["now: 2026-10-21T13:10:00Z"]
 
@@ -15,14 +15,34 @@ lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: A
 [[page]]
 name = "heard_both_page"
 height = 780
-lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: Deutsch"]
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: All 15 languages", "tap: German"]
 
 [[page]]
 name = "heard_both"
 height = 780
-lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: Deutsch", "tap: Back to the player"]
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: All 15 languages", "tap: German", "tap: Back to the player"]
 
 [[page]]
 name = "heard_alone"
 height = 780
-lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: اردو", "tap: Arabic", "tap: Back to the player"]
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: All 15 languages", "tap: Urdu", "tap: Arabic", "tap: Back to the player"]
+
+[[page]]
+name = "heard_languages"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: All 15 languages"]
+
+[[page]]
+name = "heard_languages_chosen"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: All 15 languages", "tap: German", "tap: All 15 languages"]
+
+[[page]]
+name = "heard_languages_none"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: All 15 languages", "type: zzz"]
+
+[[page]]
+name = "heard_four_at_hand"
+height = 780
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: All 15 languages", "tap: Vietnamese", "tap: All 15 languages", "tap: Azerbaijani", "tap: All 15 languages", "tap: Portuguese"]

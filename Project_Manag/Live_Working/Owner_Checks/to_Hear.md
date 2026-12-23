@@ -2,7 +2,7 @@
 
 For recitation checks, hold the ayah, then "Listen to this ayah only". Adhan recordings can be heard in Call to prayer after their optional download; original source players remain linked for comparison.
 
-- [ ] **Call the audio colleague (2026-12-23, one minute of yours).** Give them the path `Scratch/Handoff/Translation_Voices/brief.md` and tell the agent when `answer.md` lies beside it. It cannot be done today. What waits for it: which ayat are left out of the readings aloud, and whether Persian, Chinese and the other new languages may enter the app.
+- [ ] **What the audio colleague leaves to your ear (2026-12-23, about 10 minutes).** Open `Scratch/Handoff/Translation_Voices/answer.md`, "Owner's listening queue": the seven German ayat and Urdu 60:10 that lack words, and six short English ones. Two more questions from there: does the Portuguese reading sound like a person (they doubt it), and does another voice read Dutch 112:2 and 112:3? Everything else they found is worked in.
 
 - [ ] **Voices that read a translation (2026-12-22, about 5 minutes).** Open `Scratch/Spoken_Translations/listen.html`: three short ayat from each set. Most important are the two English voices, Urdu and the two German ones: is it a person or a machine, and is it pleasant to hear for long? Why: [Spoken translations](../../Docs/Spoken_Translations/linker_Spoken_Translations.md).
 

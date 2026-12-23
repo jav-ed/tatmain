@@ -32,8 +32,10 @@ import com.example.quran.feature.player.sheet.face.GO_TO
 import com.example.quran.feature.player.sheet.face.OPTIONS
 import com.example.quran.feature.player.sheet.face.PlayerFace
 import com.example.quran.feature.player.sheet.pages.GoToPage
-import com.example.quran.feature.player.sheet.pages.HeardPage
-import com.example.quran.feature.player.sheet.pages.WHAT_YOU_HEAR
+import com.example.quran.feature.player.sheet.pages.heard.HeardPage
+import com.example.quran.feature.player.sheet.pages.heard.LANGUAGE
+import com.example.quran.feature.player.sheet.pages.heard.LanguagesPage
+import com.example.quran.feature.player.sheet.pages.heard.WHAT_YOU_HEAR
 import com.example.quran.feature.player.sheet.pages.OptionsPage
 import com.example.quran.feature.player.sheet.pages.PlayerOptions
 import com.example.quran.feature.player.sheet.pages.SubPage
@@ -46,14 +48,14 @@ import com.example.quran.core.contact.report.ReportPlace
 /** What a screen reader offers for pulling the sheet up: the full reader at the ayah that plays. */
 const val OPEN_IN_READER = "Open in the reader"
 
-/** The pages of the sheet: its face, the two a door of the face opens, the one behind the line under the reciter, and from there the one to tell us what is wrong. */
-internal enum class PlayerPage(val title: String) { Face(""), GoTo(GO_TO), Options(OPTIONS), Heard(WHAT_YOU_HEAR), Report(WHAT_IS_WRONG) }
+/** The pages of the sheet: its face, the two a door of the face opens, the one behind the line under the reciter, and from there every language and the one to tell us what is wrong. */
+internal enum class PlayerPage(val title: String) { Face(""), GoTo(GO_TO), Options(OPTIONS), Heard(WHAT_YOU_HEAR), Languages(LANGUAGE), Report(WHAT_IS_WRONG) }
 
-// Where Back leads. The report is reached from what is heard and returns there; from the face Back closes the sheet.
+// Where Back leads. The languages and the report are reached from what is heard and return there; from the face Back closes the sheet.
 private val PlayerPage.before: PlayerPage?
     get() = when (this) {
         PlayerPage.Face -> null
-        PlayerPage.Report -> PlayerPage.Heard
+        PlayerPage.Languages, PlayerPage.Report -> PlayerPage.Heard
         else -> PlayerPage.Face
     }
 
@@ -96,7 +98,8 @@ fun PlayerSheet(
                     PlayerPage.Face -> PlayerFace(state, surahName, reciterMark, ayahLens, actions, scene, options.heard, faceScroll) { page = it }
                     PlayerPage.GoTo -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions) { GoToPage(state, surahName, steps, actions) }
                     PlayerPage.Options -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions) { OptionsPage(state, options, actions) { page = PlayerPage.Heard } }
-                    PlayerPage.Heard -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions, low = true) { options.heard?.let { HeardPage(state, it, reciterMark) { page = PlayerPage.Report } } }
+                    PlayerPage.Heard -> SubPage(shown.title, { page = PlayerPage.Face }, state, surahName, actions, low = true) { options.heard?.let { HeardPage(state, it, reciterMark, { page = PlayerPage.Languages }) { page = PlayerPage.Report } } }
+                    PlayerPage.Languages -> SubPage(shown.title, { page = PlayerPage.Heard }, state, surahName, actions) { options.heard?.let { LanguagesPage(it) { page = PlayerPage.Heard } } }
                     PlayerPage.Report -> SubPage(shown.title, { page = PlayerPage.Heard }, state, surahName, actions, low = true) { ReportPage(state, surahName, options.report) }
                 }
             }

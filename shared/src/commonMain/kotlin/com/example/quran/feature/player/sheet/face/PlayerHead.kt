@@ -37,7 +37,7 @@ import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.scene.window.SceneBand
 import com.example.quran.core.design.scene.window.SceneView
 import com.example.quran.core.design.theme.QuranTheme
-import com.example.quran.feature.player.sheet.pages.WHAT_YOU_HEAR
+import com.example.quran.feature.player.sheet.pages.heard.WHAT_YOU_HEAR
 
 /** What a screen reader says for the way down from the face of the player to the player bar. */
 const val CLOSE_PLAYER = "Close the player"

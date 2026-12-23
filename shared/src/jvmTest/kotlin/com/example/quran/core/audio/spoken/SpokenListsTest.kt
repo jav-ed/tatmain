@@ -18,6 +18,13 @@ class SpokenListsTest {
         TranslationVoices.English.id to listOf(AyahRef(4, 92), AyahRef(72, 16), AyahRef(95, 7)),
         TranslationVoices.French.id to listOf(AyahRef(3, 145), AyahRef(19, 31), AyahRef(26, 189)),
         TranslationVoices.Filipino.id to listOf(AyahRef(55, 66)),
+        TranslationVoices.Persian.id to listOf(AyahRef(6, 72), AyahRef(38, 76)),
+        // Files that carry the ayah beside theirs, a run of them in Al 'Imran.
+        TranslationVoices.Chinese.id to (166..176).map { AyahRef(3, it) } + AyahRef(20, 104),
+        TranslationVoices.Sinhala.id to (102..107).map { AyahRef(5, it) } + listOf(AyahRef(7, 161), AyahRef(16, 84)),
+        TranslationVoices.Somali.id to listOf(AyahRef(9, 28), AyahRef(14, 43), AyahRef(22, 25), AyahRef(28, 85)),
+        TranslationVoices.Tamil.id to listOf(AyahRef(26, 69)),
+        TranslationVoices.Vietnamese.id to listOf(AyahRef(75, 27)),
     )
 
     @Test

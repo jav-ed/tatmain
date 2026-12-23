@@ -30,7 +30,7 @@ import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.feature.player.sheet.face.AyahLens
 import com.example.quran.feature.player.sheet.PlayerActions
 import com.example.quran.feature.player.sheet.TransportActions
-import com.example.quran.feature.player.sheet.pages.HeardChoice
+import com.example.quran.feature.player.sheet.pages.heard.HeardChoice
 import com.example.quran.feature.player.sheet.pages.PlayerOptions
 import com.example.quran.feature.player.sheet.PlayerSheet
 import com.example.quran.feature.player.sheet.pages.SurahSteps
@@ -157,8 +157,8 @@ fun PlayerSheetContent(
             onSleepAfter = player::sleepAfter,
             onSleepAtEnd = player::sleepAtEndOfSurah,
             onCancelSleep = player::cancelSleepTimer,
-            heard = if (player.readsTranslations) HeardChoice(settings.listenTo, settings.translationVoice) { listenTo, voice ->
-                onChangeSettings { it.copy(listenTo = listenTo, translationVoiceId = voice.id) }
+            heard = if (player.readsTranslations) HeardChoice(settings.listenTo, settings.translationVoice, settings.usedVoiceIds) { listenTo, voice ->
+                onChangeSettings { it.withHeard(listenTo, voice) }
             } else null,
             report = report,
             sceneShown = settings.playerScene.takeIf { homeScene != null },

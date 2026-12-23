@@ -18,7 +18,7 @@ enum class DataProvider(val displayName: String, val address: String, val gave: 
     // The prayer times site of the Islamic Network, credited by its own name because the files come from it (Project_Manag/Docs/Azan/Adhan/adhan_Voices.md).
     AlAdhan("AlAdhan", "aladhan.com", "the adhan recordings of its prayer times player", islamicInstitution = true),
 
-    // The reading of the German translation (core/audio/spoken/TranslationVoice.kt).
+    // The reading of the German translation (core/audio/spoken/TranslationVoices.kt).
     IslamHouse("IslamHouse", "islamhouse.com", "readings of translations of the Quran", islamicInstitution = true),
 
     // Text with explanations (core/data/QuranEncParser.kt). It asks to be named with the version of each text, which TranslationInfo.credit and the credits page do.

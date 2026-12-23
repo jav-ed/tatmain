@@ -12,12 +12,19 @@
 | Filipino | not named | Rowwad Translation Center | QuranEnc, `tagalog_rwwad` | a file per ayah |
 | French | Ali Ezzairy | Rachid Maach | QuranEnc, `french_rashid` | a file per ayah |
 | Portuguese | not named | Helmi Nasr | QuranEnc, `portuguese_nasr` | a file per ayah |
+| Assamese | not named | Rafiqul Islam Habibur-Rahman | QuranEnc, `assamese_rafeeq` | a file per ayah |
+| Chinese | 马靖 | Muhammad Makeen, reviewed by Muhammad Suleiman | QuranEnc, `chinese_suliman` | a file per ayah |
+| Persian | not named | Rowwad Translation Center | QuranEnc, `persian_ih` | a file per ayah |
+| Sinhala | not named | Rowwad Translation Center | QuranEnc, `sinhalese_mahir` | a file per ayah |
+| Somali | not named | Abdullah Hasan Yaqoub | QuranEnc, `somali_yacob` | a file per ayah |
+| Tamil | not named | Omar Sharif, the abridged edition: only this one is read | QuranEnc, `tamil_omar_brief` | a file per ayah |
+| Vietnamese | Mách Zên | Rowwad Translation Center | QuranEnc, `vietnamese_rwwad` | a file per ayah |
 | German | Shaykh Neil Bin Radhan (owner's choice, 2026-12-22) | Bubenheim & Elyas (`de.bubenheim`) | IslamHouse, 114 files; 2:283-286 from us | a file per surah, our ayah times |
 | Urdu | Shamshad Ali Khan | Jalandhry (`ur.jalandhry`) | Al Quran Cloud, `ur.khan`, 64 kbps | a file per ayah |
 
-**A reader who is not named.** QuranEnc names hardly any of its readers. The app then goes by the maker of the translation, writes "read for QuranEnc.com" under it and says in the credits that the reader is not named. A name is never made up.
+**A reader who is not named.** QuranEnc names hardly any of its readers. The app then goes by the maker of the translation, writes "read for QuranEnc.com" under it and says in the credits that the reader is not named. A name is never made up. The files of the Chinese and the Vietnamese reading name their reader, so the app does too, written as it stands there. In the Assamese, Sinhala and Somali files the name may be the translator's, so there nobody is named as the reader.
 
-**In the app before every ayah was heard by a person (owner, 2026-12-23):** "It's okay, even if there are some mistakes, because most of the work is already very good." An audio colleague is asked to listen ([to hear](../../Live_Working/Owner_Checks/to_Hear.md)); what they find corrects the records of missing ayat (below). Ayat already known to lack words stay out.
+**In the app before every ayah was heard by a person (owner, 2026-12-23):** "It's okay, even if there are some mistakes, because most of the work is already very good." An audio colleague has heard the doubtful ayat of all 15 languages; what they found stands in the records of missing ayat (below). Their long samples of Persian, Assamese, Tamil, Sinhala and Somali are still to be heard. Ayat already known to lack words stay out.
 
 They are streamed from the source through the same cache, pace and Wi-Fi rule as the recitations. Downloading them for listening without the internet is not built yet. The recordings are never changed. In the player every voice is brought to [one loudness](../Descr/Features/Audio_Player/loudness.md); as recorded, the readings differ a lot from each other and from the recitations. archive.org is never a source for the app: its terms allow access for scholarship and research only.
 
@@ -41,7 +48,7 @@ A notification of the phone was dropped: a missing translation is no reason to d
 ## Before another language is added
 
 1. **Maker and terms** are read (Quran_Resources, the page of makers and licences there), and somebody who speaks the language has listened.
-2. **All ayat are looked at:** that each file is there (`sizes.py`), that none is cut short (`lengths.py`), that no words are missing inside (`missing_words.py`, for QuranEnc `quranenc_files.py` and `short_ayat.py`), and that the reading fits the translation that is named. A recording may read another translation than the one on the page; the app then names it.
+2. **All ayat are looked at:** that each file is there (`sizes.py`), that none is cut short (`lengths.py`), that no words are missing inside (`missing_words.py`, for QuranEnc `quranenc_files.py` and `short_ayat.py`), that no file carries the ayah beside its own (`shifted_files.py`; in Chinese eleven in a row did), and that the reading fits the translation that is named. A recording may read another translation than the one on the page; the app then names it.
 3. **What was found** is written as the record of the voice in Voice_Gaps, also when nothing was: without a record `lists.py` stops.
 4. **A file per surah** needs ayah times first ([how](german_Ayah_Times.md)).
 5. **In the code:** the voice in `TranslationVoices`, its host in `StreamSource.permitted` (of our own host only `/recitation/`), its provider in `DataProvider`, its list by `lists.py`. `SpokenListsTest` holds the list against the ayat of the Quran.

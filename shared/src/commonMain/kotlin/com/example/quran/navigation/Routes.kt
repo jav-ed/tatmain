@@ -5,7 +5,7 @@ import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.design.gestures.FingerDirection
 import com.example.quran.feature.settings.SettingsTopic
 import kotlinx.serialization.Serializable
-import com.example.quran.core.model.ExplanationPlace
+import com.example.quran.core.model.FoundText
 
 /**
  * The places the reader can be, kept on the navigation back stack. Each is serializable so the stack
@@ -211,9 +211,9 @@ data object CalendarSettingsPage : Route
 @Serializable
 data object CalendarNoticesPage : Route
 
-/** The reader, opened at a surah and an ayah. A link to a range ([lastAyah] after [ayah]) marks the whole range until something is recited. [explanation] is one to show open, when the reader was sent to it. [visit] tells two openings of the same place apart, see ReaderVisits.kt. */
+/** The reader, opened at a surah and an ayah. A link to a range ([lastAyah] after [ayah]) marks the whole range until something is recited. [found] is what a search found there. [visit] tells two openings of the same place apart, see ReaderVisits.kt. */
 @Serializable
-data class Reader(val surah: Int, val ayah: Int, val lastAyah: Int = ayah, val visit: Int = 0, val explanation: ExplanationPlace? = null) : Route
+data class Reader(val surah: Int, val ayah: Int, val lastAyah: Int = ayah, val visit: Int = 0, val found: FoundText? = null) : Route
 
 /** What is known about one surah at a glance: place, order, length, juz, pages and prostrations. */
 @Serializable

@@ -2,6 +2,7 @@ package com.example.quran
 
 import com.example.quran.feature.surahlist.SURAH_SEARCH_HINT
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.longClick
@@ -239,12 +240,16 @@ class AppFlowTest : FlowTest() {
 
     // The search reads every installed translation, so not having chosen one to read with does not stop it.
     @Test
-    fun aWordIsSearchedEvenWhenNoTranslationIsChosenToReadWith() {
+    fun aWordIsSearchedEvenWhenNoTranslationIsChosenAndItsResultChangesNoChoice() {
         val store = newStore()
         runBlocking { store.saveSettings(ReadingSettings(translationId = null)) }
         runApp(store) {
             searchSurahs("iblees")
             assertShown("2:34", substring = true)
+            onAllNodes(hasText("2:34 · Saheeh International", substring = true))[0].performClick()
+            // The translation of the result stands under its ayah with its name, and the ayat around it stay as the reader wants them.
+            assertShown("English · Saheeh International")
+            assertShown("No translation chosen")
         }
     }
 

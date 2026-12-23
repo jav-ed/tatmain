@@ -27,7 +27,7 @@ PER_SURAH = 20  # ayat, for a voice with a file per ayah
 
 def sources():
     """Every voice of the app, read from the code and the verified catalogue, so this list is never kept by hand."""
-    code, spoken = (CORE / "Reciter.kt").read_text(), (CORE / "spoken/TranslationVoice.kt").read_text()
+    code, spoken = (CORE / "Reciter.kt").read_text(), (CORE / "spoken/TranslationVoices.kt").read_text()
     ayat = lambda address: {s: [address.replace("{n}", str(AYAT[s] + a)).replace("{surah}", f"{s:03}").replace("{ayah}", f"{a:03}") for a in range(1, PER_SURAH + 1)] for s in SURAHS}
     whole = lambda address: {s: [address.replace("{surah}", f"{s:03}")] for s in SURAHS}
     found = []

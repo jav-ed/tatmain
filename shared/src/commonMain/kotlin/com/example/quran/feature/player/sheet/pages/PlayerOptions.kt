@@ -1,5 +1,8 @@
 package com.example.quran.feature.player.sheet.pages
 
+import com.example.quran.feature.player.sheet.pages.heard.HeardChoice
+import com.example.quran.feature.player.sheet.pages.heard.WHAT_YOU_HEAR
+import com.example.quran.feature.player.sheet.pages.heard.inWords
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable

@@ -19,7 +19,7 @@ import com.example.quran.navigation.Welcome
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.juzSpanOf
 import com.example.quran.core.audio.pageSpanOf
-import com.example.quran.core.settings.withChosenTranslation
+import com.example.quran.core.model.FoundText
 import com.example.quran.feature.reader.ReaderAudio
 import com.example.quran.feature.reader.ReaderDevice
 import com.example.quran.feature.reader.ReaderPersonal
@@ -76,7 +76,7 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                             surah = route.surah,
                             startAyah = route.ayah,
                             lastStartAyah = route.lastAyah,
-                            openExplanation = route.explanation,
+                            found = route.found,
                             onBack = { back() },
                             onPositionChange = actions.savePosition,
                             onZoomText = actions::zoomText,
@@ -155,14 +155,9 @@ internal fun ScreenWiring.AllSurahsContent(onReturn: () -> Unit) {
         search = SearchControl(
             source = searchSourceOf(state),
             translations = actions.searchTranslations,
-            onOpenTranslation = { hit ->
-                actions.changeSettings { it.withChosenTranslation(hit.source.id) }
-                open(Reader(hit.ref.surah, hit.ref.ayah))
-            },
-            onOpenExplanation = { hit ->
-                actions.changeSettings { it.withChosenTranslation(hit.source.id) }
-                open(Reader(hit.place.ref.surah, hit.place.ref.ayah, explanation = hit.place))
-            },
+            // The translation of a result is shown at its ayah only. What the reader chose to read with never changes by a search (owner, 2026-12-23).
+            onOpenTranslation = { hit -> open(Reader(hit.ref.surah, hit.ref.ayah, found = FoundText(hit.ref, hit.source.id))) },
+            onOpenExplanation = { hit -> open(Reader(hit.place.ref.surah, hit.place.ref.ayah, found = FoundText(hit.place.ref, hit.place.translationId, hit.place.number))) },
             recent = state.recentSearches,
             onSearched = actions.rememberSearch,
             onClearRecent = actions.clearRecentSearches,

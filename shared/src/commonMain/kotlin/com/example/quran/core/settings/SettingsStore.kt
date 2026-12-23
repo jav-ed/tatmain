@@ -100,6 +100,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
             saved[LISTEN_TO] = settings.listenTo.name
             // Nothing is kept while the listener has not picked a voice: it then follows the translation they read.
             settings.translationVoiceId?.let { saved[TRANSLATION_VOICE] = it } ?: saved.remove(TRANSLATION_VOICE)
+            saved[USED_VOICES] = settings.usedVoiceIds.joinToString("\n")
             // An empty set is a chosen state (no marks), and stays different from nothing saved yet.
             saved[MARKS] = settings.marks.map { it.name }.toSet()
             saved[DIGITS] = settings.digits.name
@@ -183,6 +184,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
             listenTo = saved[LISTEN_TO]?.let(ListenTo::valueOf) ?: ReadingSettings().listenTo,
             // en.walk was the English voice of the test builds before 2026-12-23; a saved choice of it must not stop the app.
             translationVoiceId = saved[TRANSLATION_VOICE]?.let { if (it == "en.walk") "en.rwwad" else it },
+            usedVoiceIds = saved[USED_VOICES]?.lines()?.filter { it.isNotBlank() } ?: ReadingSettings().usedVoiceIds,
             // The migration for files saved before the marks and the digits existed, see the class comment.
             marks = saved[MARKS]?.map(ReaderMark::valueOf)?.toSet() ?: ReadingSettings().marks,
             digits = saved[DIGITS]?.let(NumberDigits::valueOf) ?: ReadingSettings().digits,
@@ -259,6 +261,7 @@ class SettingsStore(internal val dataStore: DataStore<Preferences>) {
         val REPEAT_RANGE = stringPreferencesKey("repeat_range")
         val SPEED = stringPreferencesKey("speed")
         val LISTEN_TO = stringPreferencesKey("listen_to")
+        val USED_VOICES = stringPreferencesKey("used_voices")
         val TRANSLATION_VOICE = stringPreferencesKey("translation_voice")
         val MARKS = stringSetPreferencesKey("marks")
         val DIGITS = stringPreferencesKey("digits")

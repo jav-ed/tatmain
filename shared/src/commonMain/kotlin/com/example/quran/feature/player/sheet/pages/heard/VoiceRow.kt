@@ -1,4 +1,4 @@
-package com.example.quran.feature.player.sheet.pages
+package com.example.quran.feature.player.sheet.pages.heard
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement

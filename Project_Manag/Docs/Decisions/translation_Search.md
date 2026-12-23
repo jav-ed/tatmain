@@ -17,7 +17,7 @@ Reconsider this if a substantially different retrieval method or better training
 - A disposable key uses compatibility decomposition (NFKD), lowercasing, selected accent/vowel-mark removal, punctuation/whitespace boundaries and apostrophe joining. Every distinct query word must occur within the same ayah, in any order, including inside a longer word. German sharp s and Greek final sigma have matching equivalents. Arabic/Persian keyboard forms of yeh, kaf and heh match; Urdu bari yeh and do-chashmi heh remain distinct. Essential vowel signs in scripts such as Devanagari stay significant. This is lexical matching, without edit-distance, meaning or cross-language matching.
 - Imported passages are never overwritten. Search and result rows use the existing `Translation.plain` representation that copying already uses; the existing markup parser remains unchanged. No published wording is generated or rewritten.
 - Only retained hits receive an offset projection. Each key character maps to a whole original scalar/combining cluster, so decomposed accents, expanded letters and surrogate pairs cannot split a highlight. The projection must equal the indexed key; disagreement raises a descriptive error containing the source ID and reference, never the source text.
-- Each row names its source language, title and translator. Results sort by surah and ayah, then source ID, with at most 50 rows across all sources. The total counts source/ayah matches, so two translations of one ayah count twice. Tapping a row selects that source before opening the reader; Back retains the query. Enter opens the first available place, Arabic hit or translation hit in that order.
+- Each row names its source language, title and translator. Results sort by surah and ayah, then source ID, with at most 50 rows across all sources. The total counts source/ayah matches, so two translations of one ayah count twice. A tap opens the reader at that ayah ([what it shows](#what-a-tap-opens)); Back retains the query. Enter opens the first available place, Arabic hit or translation hit in that order.
 
 Android and desktop use Java's [Normalizer](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/Normalizer.html). The iOS adapter uses Foundation's [compatibility decomposition](https://developer.apple.com/documentation/foundation/nsstring/decomposedstringwithcompatibilitymapping); its category property has an explicit import, following Kotlin's [Objective-C category mapping](https://kotlinlang.org/docs/native-objc-interop.html#extensions-and-category-members). iOS compilation remains unverified on this Linux host.
 
@@ -28,9 +28,17 @@ Owner, 2026-12-23: the search also looks into what the translators explain (the 
 - **Kept apart.** These ayat stand after every match in a translation, under "Found in the explanations of the translators", each with "Explanation" and its number. They are counted and limited on their own, so they never push out a match in a translation and are never taken for the words of the ayah.
 - **One explanation must hold all the words.** Words spread over the ayah and its explanation are no match, because nothing on the row could show why it was found. An ayah that its own words already found is not listed again.
 - **A long explanation is seen through a window** of five lines around the word that was found (`MatchWindow.kt`), because one of a page's length pushed every other result away. The text behind it is whole; it is never cut or given dots.
-- **A tap** opens the ayah with exactly that explanation open.
+- **A tap** opens the ayah with exactly that explanation open ([below](#what-a-tap-opens)).
 
 It is still a search for words. Search by meaning stays shelved.
+
+## What a tap opens
+
+Owner, 2026-12-23: **a search never changes what the reader chose to read.** The reader opens with their own translation, and only at the found ayah the translation it was found in stands under it, with its name and, for a match in an explanation, that explanation open. With Arabic alone, or no translation chosen, the found one stands at that ayah too. It is gone the next time the reader is opened from somewhere else.
+
+Dropped: choosing the found translation for good, as it was since 2026-10-25 (one tap on a result silently replaced the translation somebody had chosen), and showing the found translation for the whole surah (the reader looks changed, and nothing says why).
+
+In the code: `FoundText` travels with the route, `feature/reader/ayah/FoundTranslation.kt` loads and shows it.
 
 ## Work and memory bounds
 

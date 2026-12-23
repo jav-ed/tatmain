@@ -13,7 +13,7 @@ import com.example.quran.core.settings.shownTranslationIds
 import com.example.quran.core.settings.translation.AdditionalTranslationSizes
 import com.example.quran.core.settings.translation.LocalTranslationSizeChoices
 import com.example.quran.core.settings.translation.TranslationSizeChoices
-import com.example.quran.core.model.ExplanationPlace
+import com.example.quran.core.model.FoundText
 
 /**
  * Which translations stand under the Arabic and in what type, made once for a list of ayat (the reader) or for the few ayat of a view (the player sheet): one line per shown translation with the
@@ -23,7 +23,7 @@ import com.example.quran.core.model.ExplanationPlace
 class ShownTranslations internal constructor(
     private val ids: List<String>,
     private val styles: List<TextStyle>,
-    private val names: List<String>,
+    private val nameOf: (id: String) -> String,
     private val noneChosenStyle: TextStyle,
     /** Only while more than one translation is shown: the sizes of the additional ones, which a pinch on the reader's list changes. */
     val sizeChoices: TranslationSizeChoices?,
@@ -39,10 +39,14 @@ class ShownTranslations internal constructor(
         state.shownTranslation(id)?.let { if (explained) SurahTexts(it.passages.surah(surah), it.explanations?.surah(surah)) else SurahTexts(it.lines.surah(surah), null) }
     }
 
-    /** The lines under the ayah at [index] (counted from 0) of the surah whose texts are [texts], from [textsOf]. [open] is the explanation of this ayah that stands open at first. */
-    fun linesOf(texts: List<SurahTexts?>, index: Int, open: ExplanationPlace? = null): List<TranslationLine> {
-        if (ids.isEmpty()) return listOf(TranslationLine(TranslationSlot.NoneChosen, null, noneChosenStyle))
-        return ids.mapIndexed { i, id -> TranslationLine(slotOf(texts[i], index), names.getOrNull(i), styles[i], explanationsOpen, open?.takeIf { it.translationId == id }?.number) }
+    /**
+     * The lines under the ayah at [index] (counted from 0) of the surah whose texts are [texts], from [textsOf].
+     * [found] is what a search found at this ayah: its explanation stands open at first. [beside] is the line for it when its translation is not among these ([foundTranslation]).
+     */
+    fun linesOf(texts: List<SurahTexts?>, index: Int, found: FoundText? = null, beside: TranslationLine? = null): List<TranslationLine> {
+        if (ids.isEmpty()) return listOf(beside ?: TranslationLine(TranslationSlot.NoneChosen, null, noneChosenStyle))
+        val named = ids.size > 1 || beside != null
+        return ids.mapIndexed { i, id -> TranslationLine(slotOf(texts[i], index), if (named) nameOf(id) else null, styles[i], explanationsOpen, found?.takeIf { it.translationId == id }?.explanation) } + listOfNotNull(beside)
     }
 
     // The text of the ayah if the translation is loaded, otherwise that it is still loading.
@@ -67,6 +71,5 @@ fun shownTranslations(state: AppState.Ready, preview: ReadingSizes? = null, expl
         val size = if (index == 0) sharedSize else additionalSizes.sizeFor(id, sharedSize)
         translationStyle(translationFace(id, settings.translationFont), size, settings.lineSpacing)
     }
-    val names = if (shown.size > 1) shown.map { id -> state.translationChoices.first { it.id == id }.label } else emptyList()
-    return ShownTranslations(shown, styles, names, QuranTheme.typography.translation, sizeChoices, explained, settings.explanationsOpen)
+    return ShownTranslations(shown, styles, { id -> state.translationChoices.first { it.id == id }.label }, QuranTheme.typography.translation, sizeChoices, explained, settings.explanationsOpen)
 }

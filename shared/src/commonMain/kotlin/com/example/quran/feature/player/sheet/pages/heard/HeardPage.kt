@@ -1,19 +1,13 @@
-package com.example.quran.feature.player.sheet.pages
+package com.example.quran.feature.player.sheet.pages.heard
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.Reciter
 import com.example.quran.core.audio.spoken.ListenTo
 import com.example.quran.core.audio.spoken.TranslationVoice
-import com.example.quran.core.audio.spoken.TranslationVoices
-import com.example.quran.core.design.components.controls.selection.ChoiceChip
-import com.example.quran.core.design.components.controls.selection.ChoiceChips
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.marks.LanguageMark
@@ -22,7 +16,12 @@ import com.example.quran.core.contact.report.SOMETHING_WRONG
 import com.example.quran.core.design.components.controls.buttons.TextButton
 
 /** What the listener chose to hear (feature A14) and how it is changed. The player is given none where the platform cannot play a translation. */
-class HeardChoice(val listenTo: ListenTo, val voice: TranslationVoice, val onChange: (ListenTo, TranslationVoice) -> Unit)
+class HeardChoice(val listenTo: ListenTo, val voice: TranslationVoice, val used: List<String>, val onChange: (ListenTo, TranslationVoice) -> Unit) {
+    val translated: Boolean get() = listenTo != ListenTo.Arabic
+
+    /** Choosing a language turns the translation on, because nobody picks a language not to hear it. */
+    fun hear(other: TranslationVoice) = onChange(if (translated) listenTo else ListenTo.Both, other)
+}
 
 /** The name of the page where it is chosen, and of the row that opens it. */
 const val WHAT_YOU_HEAR = "What you hear"
@@ -38,15 +37,14 @@ internal fun HeardChoice.inWords(): String = when (listenTo) {
 }
 
 /**
- * Who is heard: the reciter and under him the reader of the translation, in the order they are heard, each on or off, and the languages. The ring is round the one who speaks now, which shows "one after the
- * other" without a sentence. A choice is heard at once, from the ayah that plays, so no sample is needed. At least one is always on: turning off the last one turns on the other. Choosing a language turns the
- * translation on, because nobody picks a language not to hear it.
+ * Who is heard: the reciter and under him the reader of the translation, in the order they are heard, each on or off, and the languages at hand ([LanguagesAtHand]). The ring is round the one who speaks now, which shows "one after the
+ * other" without a sentence. A choice is heard at once, from the ayah that plays, so no sample is needed. At least one is always on: turning off the last one turns on the other.
  */
 @Composable
-internal fun HeardPage(state: PlayerState.Playing, choice: HeardChoice, reciterMark: @Composable (Reciter, Dp) -> Unit, onReport: () -> Unit) {
+internal fun HeardPage(state: PlayerState.Playing, choice: HeardChoice, reciterMark: @Composable (Reciter, Dp) -> Unit, onLanguages: () -> Unit, onReport: () -> Unit) {
     val voice = choice.voice
     val recited = choice.listenTo != ListenTo.Translation
-    val translated = choice.listenTo != ListenTo.Arabic
+    val translated = choice.translated
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Column {
             VoiceRow(state.reciter.name, "Arabic", recited, speaks = recited && !state.translating, quiet = !recited, { choice.onChange(if (recited) ListenTo.Translation else ListenTo.Both, voice) }) { side ->
@@ -60,16 +58,7 @@ internal fun HeardPage(state: PlayerState.Playing, choice: HeardChoice, reciterM
             else VoiceRow(INVITATION, "${voice.ownName} · ${voice.title}", false, speaks = false, quiet = false, change) { side -> EmptyPlace(voice.sign, side) }
         }
         state.said?.let { QuranText(it, QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            QuranText("Language", QuranTheme.typography.label, Modifier.semantics { heading() }, color = QuranTheme.colors.ornamentText)
-            ChoiceChips {
-                TranslationVoices.all.forEach { other ->
-                    ChoiceChip(other.ownName, selected = translated && other == voice, waiting = !translated && other == voice, onClick = {
-                        choice.onChange(if (translated) choice.listenTo else ListenTo.Both, other)
-                    })
-                }
-            }
-        }
+        LanguagesAtHand(choice, onLanguages)
         TextButton(SOMETHING_WRONG, onReport, atStart = true)
     }
 }

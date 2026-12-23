@@ -1,9 +1,6 @@
 package com.example.quran.core.model
 
-import kotlinx.serialization.Serializable
-
 /** One explanation of one translation: the ayah, the translation it belongs to, and its number in that ayah, counted from 1. */
-@Serializable
 data class ExplanationPlace(val ref: AyahRef, val translationId: String, val number: Int)
 
 /** The place of the number of an explanation inside a line: [number] stands where the line without its numbers has its letter [at]. */

@@ -47,7 +47,9 @@ import com.example.quran.feature.reader.ayah.AyahRow
 import com.example.quran.feature.reader.ayah.shownTranslations
 import com.example.quran.feature.reader.marks.boundaryLabels
 import com.example.quran.feature.reader.marks.sajdahsOf
-import com.example.quran.core.model.ExplanationPlace
+import com.example.quran.core.model.FoundText
+import com.example.quran.core.model.Translation
+import com.example.quran.feature.reader.ayah.foundTranslation
 
 // The strips and the prostration notes of one surah (R10), made once per surah and not once per ayah.
 private class SurahMarks(val boundaries: Map<Int, String>, val sajdahs: Map<Int, Sajdah>)
@@ -66,8 +68,8 @@ internal class ListMarks(
     val selection: ClosedRange<AyahRef>?,
     /** The ayah whose actions stand open in its card (feature R14), or null. */
     val tapped: AyahRef? = null,
-    /** The explanation the reader was sent to: it stands open at first. */
-    val openExplanation: ExplanationPlace? = null,
+    /** What the search found that sent the reader here. */
+    val found: FoundText? = null,
     /** The word recited now, read only by the ayah of [current]. */
     val word: () -> LitWord? = { null },
 )
@@ -102,6 +104,7 @@ internal fun ReaderList(
     columnWidth: Dp,
     marked: ListMarks,
     touches: ListTouches,
+    loadTranslation: suspend (id: String) -> Translation,
     modifier: Modifier = Modifier,
     /** Whether a picture goes on under the foot of the list (the floating player bar): its last line then fades instead of being cut. */
     endsInTheOpen: Boolean = false,
@@ -122,6 +125,7 @@ internal fun ReaderList(
     val script = settings.arabicFont.script
     val bismillahWords = remember(quran, script) { bismillahWords(quran, script) }
     val translations = shownTranslations(state, preview)
+    val beside = foundTranslation(state, marked.found, layout, preview?.translation ?: settings.translationSize, loadTranslation)
     val choices = translations.sizeChoices
     val gestures = modifier.widthIn(max = columnWidth).fillMaxSize().background(QuranTheme.colors.veil)
         .closeOnTapOutsideCard(marked.tapped, listState, touches.onTapOutsideCard)
@@ -157,13 +161,16 @@ internal fun ReaderList(
                         val ref = AyahRef(surah, ayah)
                         // The strip belongs to the item of the ayah, so an ayah is still one item.
                         surahMarks.boundaries[ayah]?.let { BoundaryStrip(it) }
+                        val found = marked.found?.takeIf { it.ref == ref }
+                        // Somebody who reads the Arabic alone sees a translation only at the ayah where the search found it.
+                        val foundAlone = beside.takeIf { found != null && !layout.showsTranslation }
                         AyahRow(
                             // Stable metadata identity for headless/device automation; lazy-list neighbours are not fixed numeric indexes.
                             modifier = Modifier.testTag("reader-ayah-$ref"),
                             ayah = ayah,
                             arabic = arabicAyahs[index],
-                            translations = translations.linesOf(translationTexts, index, marked.openExplanation?.takeIf { it.ref == ref }),
-                            layout = layout,
+                            translations = if (foundAlone != null) listOf(foundAlone) else translations.linesOf(translationTexts, index, found, beside.takeIf { found != null }),
+                            layout = if (foundAlone != null) ReaderLayout.Stacked else layout,
                             highlighted = if (marked.selection != null) ref in marked.selection else if (marked.current != null) marked.current == ref else marked.startRange?.contains(ref) == true,
                             playing = marked.current == ref,
                             following = marked.current != null,

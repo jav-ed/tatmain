@@ -47,9 +47,9 @@ import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.feature.player.sheet.PinnedLine
 import com.example.quran.feature.player.sheet.PlayerActions
 import com.example.quran.feature.player.sheet.PlayerPage
-import com.example.quran.feature.player.sheet.pages.HeardChoice
-import com.example.quran.feature.player.sheet.pages.WHAT_YOU_HEAR
-import com.example.quran.feature.player.sheet.pages.inWords
+import com.example.quran.feature.player.sheet.pages.heard.HeardChoice
+import com.example.quran.feature.player.sheet.pages.heard.WHAT_YOU_HEAR
+import com.example.quran.feature.player.sheet.pages.heard.inWords
 import kotlin.math.roundToInt
 
 /**
