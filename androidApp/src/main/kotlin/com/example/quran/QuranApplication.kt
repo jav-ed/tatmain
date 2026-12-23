@@ -6,6 +6,7 @@ import com.example.quran.audio.ExoPlayerAudioEngine
 import com.example.quran.audio.createExoPlayer
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.SecondPlayer
+import com.example.quran.core.audio.loudness.VoiceLoudness
 import com.example.quran.audio.streaming.AndroidRecitationStreaming
 import com.example.quran.core.audio.timing.qud.QudTimesStore
 import app.cash.sqldelight.driver.android.AndroidSqliteDriver
@@ -93,7 +94,11 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
         }
     }
 
-    val exoPlayer: ExoPlayer by lazy { createExoPlayer(this, recitationStreaming.dataSourceFactory) }
+    // One for both players: what one learns about a voice counts for the other.
+    private val voiceLoudness by lazy {
+        VoiceLoudness { learned -> playbackScope.launch { settingsStore.loudness.save(learned) } }.also { playbackScope.launch { it.recall(settingsStore.loudness.load()) } }
+    }
+    val exoPlayer: ExoPlayer by lazy { createExoPlayer(this, recitationStreaming.dataSourceFactory, voiceLoudness) }
 
     // What the downloads need: the same folder on shared storage (Downloads/ beside Audio/), the room left on it and the transfer. The backup rules leave the whole folder out.
     val downloads: DownloadSupport by lazy {
@@ -112,7 +117,7 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
 
     val player: PlaybackController by lazy {
         // The sleep timer runs on the main thread, where ExoPlayer may be called.
-        PlaybackController(ExoPlayerAudioEngine(this, exoPlayer, keepService = { widgetPlayback.starting }), recitationStreaming.library, playbackScope, recitationStreaming.spoken)
+        PlaybackController(ExoPlayerAudioEngine(this, exoPlayer, voiceLoudness, keepService = { widgetPlayback.starting }), recitationStreaming.library, playbackScope, recitationStreaming.spoken)
             .also(widgetPlayback::watchIfPlaced)
     }
 
@@ -120,7 +125,7 @@ class QuranApplication : Application(), androidx.work.Configuration.Provider {
     // service, so the notification, the lock screen and the headset buttons stay with the recitation. It plays while the page of the dua is open; MainActivity stops it when the app leaves the screen.
     val secondPlayer: SecondPlayer by lazy {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-        val engine = ExoPlayerAudioEngine(this, createExoPlayer(this, recitationStreaming.dataSourceFactory), serviceIntent = null)
+        val engine = ExoPlayerAudioEngine(this, createExoPlayer(this, recitationStreaming.dataSourceFactory, voiceLoudness), voiceLoudness, serviceIntent = null)
         SecondPlayer(player, PlaybackController(engine, recitationStreaming.library, scope), scope)
     }
 }

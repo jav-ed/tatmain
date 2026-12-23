@@ -51,7 +51,7 @@ internal class TranslationTurns(private val library: SpokenLibrary?) {
     private fun itemOf(request: PlaybackRequest, voice: TranslationVoice, ayah: Int, repeatable: Boolean): AudioItem? {
         val places = checkNotNull(library) { "The translation of ${voice.id} was chosen where no translation can be played" }
         val place = places.placeOf(voice, AyahRef(request.surah, ayah)) ?: return null
-        return AudioItem(place.source.url, "${request.surahName} · ayah $ayah", "${voice.reader} · ${voice.language}", clip = place.clip, repeatableAyah = repeatable, stream = place.source)
+        return AudioItem(place.source.url, "${request.surahName} · ayah $ayah", "${voice.reader} · ${voice.language}", voice.id, clip = place.clip, repeatableAyah = repeatable, stream = place.source)
     }
 
     private fun absentNote(ayat: List<Int>, instead: String): String? = when {

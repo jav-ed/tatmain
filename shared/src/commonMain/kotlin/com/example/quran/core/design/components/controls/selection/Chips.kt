@@ -61,10 +61,10 @@ private fun ChipFlow(modifier: Modifier, content: @Composable () -> Unit) {
     ) { content() }
 }
 
-/** A choice has persistent selection. An action such as reopening a search has only a click. */
+/** A [waiting] choice is the one that would be taken, shown by a firmer edge while nothing is chosen. A choice has persistent selection. An action such as reopening a search has only a click. */
 @Composable
-fun ChoiceChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, fontFamily: FontFamily? = null) {
-    Chip(label, selected, modifier, fontFamily, Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick))
+fun ChoiceChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, fontFamily: FontFamily? = null, waiting: Boolean = false) {
+    Chip(label, selected, modifier, fontFamily, Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick), waiting = waiting)
 }
 
 /** Reserve the tick's width so selecting multiple effects cannot move the next target. */
@@ -79,12 +79,12 @@ fun ActionChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifier
 }
 
 @Composable
-private fun Chip(label: String, selected: Boolean, modifier: Modifier, fontFamily: FontFamily?, interaction: Modifier, tick: Boolean = false) {
+private fun Chip(label: String, selected: Boolean, modifier: Modifier, fontFamily: FontFamily?, interaction: Modifier, tick: Boolean = false, waiting: Boolean = false) {
     val colors = QuranTheme.colors
     val shape = ControlStyle.compact
     // The ring and the name glide to the new choice instead of jumping, which also shows the reader which chip took over. The ring grows from the hairline, so it is the only thing that changes.
     val active = if (tick) colors.ornamentText else colors.accent
-    val outline by animateColorAsState(if (selected) active else colors.divider, motionSpec<Color>(Motion.QUICK_MILLIS))
+    val outline by animateColorAsState(if (selected) active else if (waiting) colors.edge else colors.divider, motionSpec<Color>(Motion.QUICK_MILLIS))
     val ink by animateColorAsState(if (selected) active else colors.text, motionSpec<Color>(Motion.QUICK_MILLIS))
     val ringWidth by animateDpAsState(if (selected && !tick) ControlStyle.emphasisWidth else HAIRLINE, motionSpec<Dp>(Motion.QUICK_MILLIS))
     Box(

@@ -27,7 +27,7 @@ class PerSurahPlaybackTest {
         perSurah.playFrom(raad, surah = 2, surahName = "Al-Baqara", ayah = 3, ayahCount = 286)
 
         // The item also says where every ayah starts, for the next and previous buttons of a notification.
-        assertEquals(listOf(AudioItem("/audio/raad-kurdi-r1/002.mp3", "Al-Baqara", "Raad Al-Kurdi", ayahStarts = List(286) { it * 10_000L })), engine.items)
+        assertEquals(listOf(AudioItem("/audio/raad-kurdi-r1/002.mp3", "Al-Baqara", "Raad Al-Kurdi", raad.id, ayahStarts = List(286) { it * 10_000L })), engine.items)
         assertEquals(20_000L, engine.position)
         assertEquals(AyahRef(2, 3), perSurahPlaying().ayah)
         assertTrue(perSurahPlaying().following)
@@ -164,7 +164,7 @@ class PerSurahPlaybackTest {
         assertFalse(playing.following)
         assertEquals(AyahRef(2, 1), playing.ayah)
         assertEquals("The ayah times of Raad Al-Kurdi for Al-Baqara could not be read, so it plays whole. What went wrong: The times of surah 2 are damaged", playing.note)
-        assertEquals(listOf(AudioItem("/audio/raad-kurdi-r1/002.mp3", "Al-Baqara", "Raad Al-Kurdi", repeatableAyah = false)), engine.items)
+        assertEquals(listOf(AudioItem("/audio/raad-kurdi-r1/002.mp3", "Al-Baqara", "Raad Al-Kurdi", raad.id, repeatableAyah = false)), engine.items)
 
         controller.playRange(raad, surah = 2, surahName = "Al-Baqara", first = 3, last = 5, ayahCount = 286)
         val problem = assertIs<PlayerState.Problem>(controller.state.value)

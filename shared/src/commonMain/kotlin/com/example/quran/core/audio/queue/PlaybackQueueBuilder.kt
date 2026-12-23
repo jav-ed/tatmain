@@ -39,7 +39,7 @@ internal class PlaybackQueueBuilder(private val library: AudioLibrary, spoken: S
             val file = library.fileOf(request.reciter, ref)
             val stream = if (file == null) library.streamOf(request.reciter, ref) else null
             val address = file ?: stream?.url ?: return missing(request, ref)
-            AudioItem(address, "${request.surahName} · ${if (index < leadIn) "Bismillah" else "ayah ${ref.ayah}"}", request.reciter.name, repeatableAyah = !request.sample, stream = stream)
+            AudioItem(address, "${request.surahName} · ${if (index < leadIn) "Bismillah" else "ayah ${ref.ayah}"}", request.reciter.name, request.reciter.id, repeatableAyah = !request.sample, stream = stream)
         }
         val state = stateOf(request).copy(turns = refs.mapIndexed { index, ref -> QueueTurn(if (index < leadIn) request.range.first else ref.ayah) })
         return PlaybackQueue.Ready(state, List(request.rounds) { items }.flatten(), state.queueIndexOf(request.ayah), 0L)
@@ -49,7 +49,7 @@ internal class PlaybackQueueBuilder(private val library: AudioLibrary, spoken: S
         val file = library.surahFileOf(request.reciter, request.surah)
         val stream = if (file == null) library.surahStreamOf(request.reciter, request.surah) else null
         val address = file ?: stream?.url ?: return missing(request, AyahRef(request.surah, request.ayah))
-        val item = AudioItem(address, request.surahName, request.reciter.name, repeatableAyah = false, stream = stream)
+        val item = AudioItem(address, request.surahName, request.reciter.name, request.reciter.id, repeatableAyah = false, stream = stream)
         if (!request.reciter.startsAtAyah(request.surah)) {
             if (request.bounded) return failed(request,
                 "${request.reciter.name} has no usable ayah timings for ${request.surahName}. It can play whole, but cannot play a selection or repeat each ayah.")

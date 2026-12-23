@@ -10,7 +10,7 @@
 | German | Shaykh Neil Bin Radhan (owner's choice, 2026-12-22) | Bubenheim & Elyas (`de.bubenheim`) | IslamHouse, 114 files; 2:283-286 from us | a file per surah, our ayah times |
 | Urdu | Shamshad Ali Khan | Jalandhry (`ur.jalandhry`) | Al Quran Cloud, `ur.khan`, 64 kbps | a file per ayah |
 
-They are streamed from the source through the same cache, pace and Wi-Fi rule as the recitations. Downloading them for listening without the internet is not built yet. The recordings are never changed. No levelling is done yet: over five surahs the three readings are about 7 dB quieter than Ahmad Al Nufais (integrated loudness -18.3 to -18.9 against -11.7 LUFS, a mono file counted as it plays on two speakers), and the four ayat we host 9 dB. Their peaks already touch full scale, so raising them needs a limiter ([open tasks](open_Tasks.md)). archive.org is never a source for the app: its terms allow access for scholarship and research only.
+They are streamed from the source through the same cache, pace and Wi-Fi rule as the recitations. Downloading them for listening without the internet is not built yet. The recordings are never changed. In the player every voice is brought to [one loudness](../Descr/Features/Audio_Player/loudness.md); as recorded, the three readings are about 7 dB quieter than Ahmad Al Nufais. archive.org is never a source for the app: its terms allow access for scholarship and research only.
 
 ## What they lack
 

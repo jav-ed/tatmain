@@ -1,4 +1,4 @@
-package com.example.quran.core.audio
+package com.example.quran.core.audio.sleep
 
 import com.example.quran.core.audio.engine.AudioEngine
 import kotlinx.coroutines.CoroutineScope

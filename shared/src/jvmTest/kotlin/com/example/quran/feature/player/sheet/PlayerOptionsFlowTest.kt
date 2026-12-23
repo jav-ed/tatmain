@@ -20,7 +20,7 @@ import androidx.compose.ui.test.performTouchInput
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.PlaybackController
 import com.example.quran.core.audio.PlaybackSpeed
-import com.example.quran.core.audio.SleepTimer
+import com.example.quran.core.audio.sleep.SleepTimer
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
 import com.example.quran.core.design.components.controls.seek.bar.AYAH_SLIDER_DESCRIPTION

@@ -12,7 +12,7 @@ import com.example.quran.core.audio.AfterSurah
 import com.example.quran.core.audio.PlayerState
 import com.example.quran.core.audio.PlaybackSpeed
 import com.example.quran.core.audio.RepeatTimes
-import com.example.quran.core.audio.SleepTimer
+import com.example.quran.core.audio.sleep.SleepTimer
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.text.QuranText

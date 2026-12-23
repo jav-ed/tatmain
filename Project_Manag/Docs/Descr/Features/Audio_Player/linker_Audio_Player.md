@@ -25,6 +25,7 @@ Listening is as central as reading. The owner's picture: you play an ayah, its p
   - A17 Skip a surah: Built
   - A18 Next surah of Makkah or Madinah: Built
   - A19 Change over to another surah: Built
+- [One loudness for every voice](loudness.md): why all voices are heard equally loud, the level and its reason, and the one command that measures a new voice. Open it when a voice is added or sounds too loud or too quiet.
 - [Downloads, streaming and spoken translations](audio_Sources.md): Where the sound comes from: files on the phone, a stream, and a translation read aloud.
   - A6 Downloads: Built
   - A7 Streaming and cache: Built

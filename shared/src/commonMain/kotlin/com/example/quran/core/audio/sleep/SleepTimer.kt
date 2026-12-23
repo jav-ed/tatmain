@@ -1,4 +1,4 @@
-package com.example.quran.core.audio
+package com.example.quran.core.audio.sleep
 
 /** The sleep timer of the player (feature A11): off, counting down to a pause, or waiting for the end of the surah. */
 sealed interface SleepTimer {

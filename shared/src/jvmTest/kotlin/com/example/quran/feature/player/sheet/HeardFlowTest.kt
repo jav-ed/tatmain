@@ -3,6 +3,7 @@ package com.example.quran.feature.player.sheet
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.performClick
 import com.example.quran.FlowTest
 import com.example.quran.core.audio.PlaybackController
@@ -45,12 +46,17 @@ class HeardFlowTest : FlowTest() {
             assertShown("Deutsch")
             onNodeWithText("Deutsch").performClick()
 
-            assertShown("Each ayah in Arabic, then its translation.")
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { engine.items.size == 14 }
             assertEquals("Shaykh Neil Bin Radhan · German", engine.items[1].subtitle)
 
-            onNodeWithText("Only German").performClick()
+            onNodeWithText("Shaykh Neil Bin Radhan").assertIsOn()
+            onNodeWithText("Arabic").performClick()
             waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { engine.items.size == 7 }
+            // The last voice that is on hands over to the other, so there is never silence and never a dead switch.
+            onNodeWithText("Shaykh Neil Bin Radhan").performClick()
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { engine.items.none { "German" in it.subtitle } }
+            onNodeWithText("Arabic").performClick()
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { engine.items.size == 7 && engine.items.all { "German" in it.subtitle } }
             onNodeWithContentDescription(BACK_TO_PLAYER).performClick()
             assertShown("Shaykh Neil Bin Radhan")
             assertEquals(TranslationVoices.German, (player.state.value as PlayerState.Playing).heard.translation)

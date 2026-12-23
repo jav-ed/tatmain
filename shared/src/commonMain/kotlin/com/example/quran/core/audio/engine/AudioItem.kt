@@ -2,12 +2,14 @@ package com.example.quran.core.audio.engine
 
 /**
  * One unchanged source file, optionally limited to [clip], with the words shown by a lock screen or notification.
+ * [voice] is the id of the reciter or of the translation voice, which decides how loud it is played (`VoiceLoudness`).
  * [ayahStarts] retains source timing metadata for continuous recordings; ayah/span navigation belongs to the controller.
  */
 data class AudioItem(
     val file: String,
     val title: String,
     val subtitle: String,
+    val voice: String,
     val ayahStarts: List<Long> = emptyList(),
     val clip: AudioClip? = null,
     /** True only for one ayah, whether a file or an explicitly bounded slice. Never loop a whole recording as one ayah. */

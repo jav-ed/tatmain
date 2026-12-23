@@ -25,4 +25,4 @@ lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: A
 [[page]]
 name = "heard_alone"
 height = 780
-lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: اردو", "tap: Only Urdu", "tap: Back to the player"]
+lines = ["audio: on", "route: reader:2:34", "tap: Listen to this surah", "tap: Ayah 34 of 286 · Ahmad Al Nufais", "tap: Hear a translation", "tap: اردو", "tap: Arabic", "tap: Back to the player"]

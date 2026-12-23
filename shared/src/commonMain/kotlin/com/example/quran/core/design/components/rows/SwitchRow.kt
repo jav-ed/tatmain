@@ -85,7 +85,7 @@ internal fun SwitchActionRow(
 // The switch: off it is an outline with a small quiet knob at the start, on it is the accent with a larger knob at the end, so an answer of no is quieter than an answer of yes and a page of
 // switches does not shout where they are off. The knob grows and slides at the pace of the app (at once when less motion is asked for).
 @Composable
-private fun SwitchTrack(checked: Boolean) {
+internal fun SwitchTrack(checked: Boolean) {
     val colors = QuranTheme.colors
     val position by animateFloatAsState(if (checked) 1f else 0f, motionSpec())
     // The fills start from the accent without opacity, so they do not pass through a grey on their way in.

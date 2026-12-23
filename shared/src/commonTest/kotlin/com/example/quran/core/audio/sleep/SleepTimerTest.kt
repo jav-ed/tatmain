@@ -1,5 +1,12 @@
-package com.example.quran.core.audio
+package com.example.quran.core.audio.sleep
 
+import com.example.quran.core.audio.AfterSurah
+import com.example.quran.core.audio.PlayMode
+import com.example.quran.core.audio.PlaybackController
+import com.example.quran.core.audio.PlayerState
+import com.example.quran.core.audio.Reciters
+import com.example.quran.core.audio.SurahLookup
+import com.example.quran.core.audio.SurahSummary
 import com.example.quran.core.audio.engine.FakeAudioEngine
 import com.example.quran.core.audio.engine.FakeAudioLibrary
 import kotlinx.coroutines.ExperimentalCoroutinesApi

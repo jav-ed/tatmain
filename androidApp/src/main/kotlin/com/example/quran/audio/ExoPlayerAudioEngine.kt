@@ -10,12 +10,17 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultDataSource
 import com.example.quran.core.audio.engine.AudioEngine
 import com.example.quran.core.audio.engine.AudioItem
+import com.example.quran.core.audio.loudness.VoiceLoudness
+import com.example.quran.audio.loudness.LevelingProcessor
 import java.io.File
 import com.example.quran.audio.streaming.streamWords
 import com.example.quran.audio.streaming.ExplicitPlaybackRetry
@@ -36,6 +41,7 @@ import com.example.quran.audio.streaming.ExplicitPlaybackRetry
 class ExoPlayerAudioEngine(
     private val context: Context,
     private val player: ExoPlayer,
+    private val loudness: VoiceLoudness,
     private val serviceIntent: Intent? = Intent(context, PlaybackService::class.java),
     private val keepService: () -> Boolean = { false },
 ) : AudioEngine {
@@ -60,6 +66,7 @@ class ExoPlayerAudioEngine(
         items[startIndex].requirePosition(startMillis)
         trace { "queue items=${items.size} index=$startIndex sourceStart=$startMillis autoPlay=$playWhenReady" }
         startService()
+        loudness.renew()
         // Local recordings do not need a Wi-Fi lock; only a queue that may use provider transport requests one.
         player.setWakeMode(if (items.any { it.stream != null }) C.WAKE_MODE_NETWORK else C.WAKE_MODE_LOCAL)
         pass = 1
@@ -184,10 +191,11 @@ class ExoPlayerAudioEngine(
 
 /**
  * The one player of the process. Recitation is speech: another app's notification pauses it instead of talking over it.
+ * Every voice is brought to the same [loudness] on the way to the speaker.
  * Network wake mode also keeps Wi-Fi available during background streaming, using the existing WAKE_LOCK permission.
  */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-fun createExoPlayer(context: Context, streaming: DataSource.Factory): ExoPlayer = ExoPlayer.Builder(context)
+fun createExoPlayer(context: Context, streaming: DataSource.Factory, loudness: VoiceLoudness): ExoPlayer = ExoPlayer.Builder(context, LeveledSound(context, loudness))
     // A rejected cache/source must remain visible; only the reader's explicit retry may fetch it again.
     .setMediaSourceFactory(DefaultMediaSourceFactory(DefaultDataSource.Factory(context, streaming))
         .setLoadErrorHandlingPolicy(ExplicitPlaybackRetry))
@@ -195,3 +203,10 @@ fun createExoPlayer(context: Context, streaming: DataSource.Factory): ExoPlayer 
     .setHandleAudioBecomingNoisy(true)
     .setWakeMode(C.WAKE_MODE_LOCAL)
     .build()
+
+/** The usual parts of the player, with the sound path that levels each voice. */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+private class LeveledSound(context: Context, private val loudness: VoiceLoudness) : DefaultRenderersFactory(context) {
+    override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParams: Boolean): AudioSink =
+        DefaultAudioSink.Builder(context).setAudioProcessors(arrayOf(LevelingProcessor(loudness))).build()
+}
