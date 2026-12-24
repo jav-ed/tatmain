@@ -58,6 +58,11 @@ abstract class ImportQuranAssets : DefaultTask() {
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val recitationCatalog: RegularFileProperty
 
+    /** The list the app reads about its translations: the lines of [downloadCatalog] with a release before them and the known mistakes after them (`Code/Translations/app_list.txt`). */
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val translationList: RegularFileProperty
+
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val audioManifest: RegularFileProperty
@@ -161,7 +166,7 @@ abstract class ImportQuranAssets : DefaultTask() {
     }
 
     /**
-     * Ships the download catalog next to the other files. It is copied as it is, after each line is shown to name the size the manifest
+     * Ships the list of the translations next to the other files. It is copied as it is, after it is shown to hold every line of the download catalog and after each line is shown to name the size the manifest
      * records for that translation and a secure address: a list that could let the app accept another file than the one we hold is refused.
      * There is no hash in the list; the translations are not ours, so they are held by size.
      * A text of QuranEnc is listed only when the app ships it, because a downloaded one cannot be read yet. Returns the lines, cut into their fields.
@@ -179,7 +184,11 @@ abstract class ImportQuranAssets : DefaultTask() {
             if (fields[6] != recorded) throw GradleException("$file names another size for ${fields[1]} than the manifest. Run download_catalog.py, and tell the owner if the manifest changed.")
             if (!fields[7].startsWith("https://")) throw GradleException("$file: the address of ${fields[1]} is not https")
         }
-        File(out, DOWNLOAD_CATALOG_FILE).apply { parentFile.mkdirs() }.writeBytes(file.readBytes())
+        val list = translationList.get().asFile
+        if (list.readText().lines().filter { it.isNotEmpty() && !it.startsWith("release|") && !it.startsWith("mistake|") } != lines) {
+            throw GradleException("$list does not hold the lines of $file. Write it again with Code/Translations/app_list.py.")
+        }
+        File(out, TRANSLATION_LIST_FILE).apply { parentFile.mkdirs() }.writeBytes(list.readBytes())
         return entries
     }
 
@@ -247,7 +256,7 @@ abstract class ImportQuranAssets : DefaultTask() {
         const val TRANSLATIONS_DIR = "files/quran/translations/"
         const val CHECKSUMS_FILE = "files/quran/checksums.txt"
         const val QURAN_ENC = "quranenc"
-        const val DOWNLOAD_CATALOG_FILE = "files/downloads/catalog.txt"
+        const val TRANSLATION_LIST_FILE = "files/downloads/translations.txt"
         const val RECITATION_CATALOG_FILE = "files/downloads/recitations.txt"
         const val READING_CATALOG_FILE = "files/downloads/reading.txt"
     }

@@ -101,6 +101,8 @@ fun ReaderScreen(
     personal: ReaderPersonal,
     /** What the device gives: sharing and keeping the screen on. */
     device: ReaderDevice,
+    /** Where the notice at a wrong ayah leads. */
+    mistakes: ReaderMistakes,
     /** Opens the facts of a surah, from its header. */
     onOpenFacts: (surah: Int) -> Unit,
     /** Reads a bundled translation by its id, for comparing an ayah in all of them (feature S2). */
@@ -228,6 +230,7 @@ fun ReaderScreen(
                         onNotesClick = { closeCard(); sheets.openNotes(it) },
                         // A tap moves the end of the run while one is being chosen, otherwise it chooses the ayah (a second tap on it lets it go).
                         onAyahClick = selection?.let { current -> { ref -> selection = current.extendedTo(ref) ?: current } } ?: { ref -> tapped = if (tapped == ref) null else ref },
+                        onWhy = { closeCard(); sheets.openMistake(it) },
                         onZoomText = onZoomText,
                         onTapOutsideCard = closeCard,
                         // The card of the tapped ayah offers to listen from it, to save it and to open the whole sheet.
@@ -329,6 +332,7 @@ fun ReaderScreen(
             },
             onRangeShared = { selection = null },
             device = device,
+            mistakes = mistakes,
             loadTranslation = loadTranslation,
             surah = topSurah.number,
             surahSheet = surahSheet,

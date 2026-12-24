@@ -3,6 +3,8 @@ package com.example.quran.core.download.install
 import com.example.quran.core.download.install.center.DownloadProtections
 import com.example.quran.core.download.install.center.DownloadStates
 import com.example.quran.core.download.install.center.KnownPacks
+import com.example.quran.core.download.install.center.PackAvailability
+import com.example.quran.core.download.install.center.PackCleanup
 import com.example.quran.core.download.install.center.ProgressUpdates
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.AssetKind
@@ -25,12 +27,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.coroutineContext
@@ -77,27 +74,22 @@ class DownloadCenter(
     private var running: Pair<DownloadPack, Job>? = null
     private var worker: Job? = null
     private val discardAfterStop = mutableSetOf<String>()
-    private val cleanup = mutableMapOf<String, Job>()
+
+    // Requests for a newer version of a held pack. Until it is in place the held version is what the reader has, so stopping such a request never takes that away.
+    private val updating = mutableSetOf<String>()
+    private val cleanup = PackCleanup(store, scope)
     private val unregistered = store.savedQueue().filter { it !in known }.toMutableSet()
     val inventoryRevision: StateFlow<Long> = store.changes
-    private val catalogueRevision = MutableStateFlow(0L)
-    private val _installed = MutableStateFlow<List<DownloadPack>?>(null)
-    internal val installed = _installed.asStateFlow()
+    private val availability = PackAvailability(store, catalogue, builtIn) { this.packs }
+    internal val installed = availability.installed
 
     /** Wait for the full recitation catalogue before taking a snapshot of verified downloads. */
     suspend fun downloadedIds(): List<String> {
         catalogueReady.first { it }
-        while (true) {
-            coroutineContext.ensureActive()
-            val version = catalogueRevision.value
-            val (revision, available) = store.availability(packs, builtInIds)
-            if (revision == store.revision && version == catalogueRevision.value)
-                return available.downloaded.map { it.id }.distinct()
-        }
+        return availability.downloadedIds()
     }
 
     internal fun activePacks(): List<DownloadPack> = catalogue.activeIds.map(::pack)
-    private val availableByKind = MutableStateFlow<Map<AssetKind, Set<String>>?>(null)
     private val protection = DownloadProtections { it in known }
     val protections: StateFlow<Map<String, String>> = protection.reasons
     private val _catalogueComplete = MutableStateFlow(catalogueComplete)
@@ -116,17 +108,7 @@ class DownloadCenter(
         if (policy != null) scope.launch(start = CoroutineStart.UNDISPATCHED) {
             policy.state.collect { refreshPolicy() }
         }
-        // A corrupted shared file can invalidate several receipts, including packs sharing other paths in those receipts.
-        // Observe every availability mutation; collectLatest cancels stale disk checks without introducing another transfer queue.
-        scope.launch(start = CoroutineStart.UNDISPATCHED) {
-            combine(store.availabilityChanges, catalogueRevision) { _, version -> version }.collectLatest { version ->
-                val (revision, available) = store.availability(this@DownloadCenter.packs, builtInIds)
-                if (revision != store.revision || version != catalogueRevision.value) return@collectLatest
-                catalogue.refresh(available.byKind.values.flatten().toSet())
-                _installed.value = available.downloaded
-                availableByKind.value = available.byKind
-            }
-        }
+        availability.watch(scope)
     }
 
     fun pack(id: String): DownloadPack = known.pack(id)
@@ -145,7 +127,7 @@ class DownloadCenter(
         known.add(fresh, index)
         catalogue.applyChanges(initial)
         unregistered.removeAll(fresh.map { it.id }.toSet())
-        catalogueRevision.value++
+        availability.catalogueChanged()
     }
 
     suspend fun finishCatalogue(more: List<DownloadPack>) {
@@ -188,10 +170,11 @@ class DownloadCenter(
             if (pack.id !in ids && stateOf(pack.id) is PackState.Working) { waiting.addFirst(pack); set(pack.id, queuedState(pack)) }
             job.cancel()
         }
+        updating.removeAll(ids)
         catalogue.applyChanges(ids.associateWith { PackState.NotYet })
         saveQueue()
         worker?.join()
-        cleanup.values.toList().forEach { it.join() }
+        cleanup.awaitAll()
         // A publication that won the cancellation race is removed too, after its installer has fully closed.
         catalogue.applyChanges(ids.filter { stateOf(it) == PackState.Ready }.associateWith { PackState.NotYet })
     }
@@ -224,7 +207,7 @@ class DownloadCenter(
     fun sharesFiles(id: String): Boolean = store.sharedWithOthers(pack(id))
 
     /** Queue phases are not availability: a bulk removal or a fresh ownership request can change them before files change. */
-    fun availableIds(kind: AssetKind) = availableByKind.filterNotNull().map { it[kind].orEmpty() }.distinctUntilChanged()
+    fun availableIds(kind: AssetKind) = availability.ids(kind)
 
     /** Asks for the pack: it joins the queue, or continues from what a stopped try kept. A ready pack stays as it is. */
     fun get(id: String) = getAll(listOf(id))
@@ -234,7 +217,7 @@ class DownloadCenter(
         val added = ids.distinct().map(::pack).filter { pack ->
             when (stateOf(pack.id)) {
                 PackState.Waiting, PackState.WaitingForWifi, is PackState.Working -> false
-                PackState.Ready -> cleanup[pack.id]?.isActive == true || pack.id in removalState.value?.ids.orEmpty() || !owns(pack.id)
+                PackState.Ready -> cleanup.isRunning(pack.id) || pack.id in removalState.value?.ids.orEmpty() || !owns(pack.id)
                 else -> true
             }
         }
@@ -244,6 +227,21 @@ class DownloadCenter(
         catalogue.applyChanges(changes)
         saveQueue()
         if (PackState.Waiting in changes.values) startWorker()
+    }
+
+    /** Gets the version the catalogue names for a pack of which an older one is held. The older one stays in use until the new one has arrived and is checked. */
+    fun update(id: String) {
+        val pack = pack(id)
+        check(id !in builtInIds && pack.files.all { it.olderStays }) { "${pack.title} is not a download that has versions" }
+        when (stateOf(id)) {
+            PackState.Waiting, PackState.WaitingForWifi, is PackState.Working -> return
+            else -> check(store.owns(pack)) { "${pack.title} is not on the phone, so there is nothing to update" }
+        }
+        updating.add(id)
+        waiting.add(pack)
+        set(id, queuedState(pack))
+        saveQueue()
+        if (stateOf(id) == PackState.Waiting) startWorker()
     }
 
     /** Stops the pack where it is, keeping what arrived. The reader continues it with [get]. */
@@ -256,7 +254,8 @@ class DownloadCenter(
         val selected = ids.toSet()
         waiting.removeAll { it.id in selected }
         running?.takeIf { it.first.id in selected }?.second?.cancel()
-        catalogue.applyChanges(paused.associate { it.id to PackState.Paused(store.keptBytes(it)) })
+        // A stopped update leaves what was there before it; what arrived of the new version is kept for the next try.
+        catalogue.applyChanges(paused.associate { it.id to if (updating.remove(it.id)) PackState.Ready else PackState.Paused(store.keptBytes(it)) })
         saveQueue()
     }
 
@@ -264,9 +263,15 @@ class DownloadCenter(
     fun discard(id: String) {
         val pack = pack(id)
         protection.checkMayLetGo(id, stateOf(id) == PackState.Ready, "discard")
+        if (id in updating) {
+            pause(id)
+            // The worker closes its files first; what is left of the new version is then written over by the next try.
+            if (running?.first != pack) scope.launch { store.abandonUpdate(pack) }
+            return
+        }
         pause(id)
         // A running install may still be closing its files. The worker owns cleanup after joining it, including a publication that just completed.
-        if (running?.first == pack) discardAfterStop.add(id) else removeFiles(pack)
+        if (running?.first == pack) discardAfterStop.add(id) else cleanup.remove(pack)
         set(id, PackState.NotYet)
         saveQueue()
     }
@@ -277,21 +282,14 @@ class DownloadCenter(
         protection.checkMayLetGo(id, stateOf(id) == PackState.Ready, "remove")
         check(id !in builtInIds) { "${pack.title} is part of the app and cannot be removed" }
         if (id in cleanup) return
+        // Removing takes the held version and its update.
+        updating.remove(id)
         if (running?.first == pack || stateOf(id) == PackState.Waiting || stateOf(id) == PackState.WaitingForWifi || stateOf(id) is PackState.Working) {
             discard(id)
             return
         }
         check(store.owns(pack) || store.hasClaim(pack)) { "${pack.title} is kept by other downloads; there is no separate request to remove" }
-        removeFiles(pack)
-    }
-
-    private fun removeFiles(pack: DownloadPack) {
-        if (cleanup[pack.id]?.isActive == true) return
-        val job = scope.launch(start = CoroutineStart.LAZY) {
-            store.remove(pack)
-        }
-        cleanup[pack.id] = job
-        job.start()
+        cleanup.remove(pack)
     }
 
     /** Looks at the disk again for a pack shown as ready: one whose files were taken away or changed from outside is no longer ready. */
@@ -300,7 +298,7 @@ class DownloadCenter(
         if (id !in builtInIds && stateOf(id) == PackState.Ready && !store.isReady(pack)) {
             set(id, PackState.NotYet)
             // An external deletion changes no receipt revision. Refresh all packs that may share the missing file.
-            catalogueRevision.value++
+            availability.catalogueChanged()
         }
     }
 
@@ -320,8 +318,9 @@ class DownloadCenter(
 
     private suspend fun runOne(pack: DownloadPack) = coroutineScope {
         // A new Get after Remove/Discard cannot race the previous request's background file cleanup.
-        cleanup.remove(pack.id)?.join()
+        cleanup.await(pack.id)
         if (stateOf(pack.id) != PackState.Waiting && stateOf(pack.id) != PackState.WaitingForWifi) return@coroutineScope
+        val isUpdate = pack.id in updating
         if (!canRun(pack) || removalState.value != null) {
             waiting.addFirst(pack)
             set(pack.id, queuedState(pack))
@@ -362,8 +361,11 @@ class DownloadCenter(
                 running = null
                 if (discardAfterStop.remove(pack.id)) store.remove(pack)
                 // A pause can meet publication just before the installer returns. The completed on-disk record decides availability.
-                else if (pack.id !in removalState.value?.ids.orEmpty() && store.owns(pack) && store.isReady(pack)) {
+                // An update that failed says so, although the version before it is still there and ready.
+                else if (pack.id !in removalState.value?.ids.orEmpty() && !(isUpdate && stateOf(pack.id) is PackState.Failed) && !(isUpdate && !installed && pack in waiting) &&
+                    store.owns(pack) && store.isReady(pack)) {
                     // Publish after clearing running: an immediate Remove must await disk cleanup, not discard an active transfer.
+                    updating.remove(pack.id)
                     set(pack.id, PackState.Ready)
                     if (installed) _arrived.tryEmit(pack)
                 }

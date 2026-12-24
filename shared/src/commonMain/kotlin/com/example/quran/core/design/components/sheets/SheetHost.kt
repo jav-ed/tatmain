@@ -38,6 +38,9 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.dismiss
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.motion.LocalSystemReducesMotion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.QuranTheme
@@ -48,9 +51,13 @@ import com.example.quran.core.design.theme.QuranTheme
  * its content down once that is at the top), the dim layer fades as it goes, and it lets go of the screen when pulled far enough or flicked
  * (see [SheetPull]). With [onPullUp] (what a screen reader calls it, and what it opens) the sheet can also be pulled up into a larger place: it rises with the finger, its paper
  * reaching on under it, and opens that place when let go high enough. The reader's sheets, the player sheet and the sheets of the downloads are hosted by this and draw their paper with [SheetSurface], so they all open, look, follow the finger and close alike.
+ *
+ * Back closes an open sheet and never the page under it. [onBack] is for a sheet with a second level inside, which goes one step back first.
  */
 @Composable
-fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<String, () -> Unit>? = null, showGrip: Boolean = true, content: @Composable () -> Unit) {
+fun BoxScope.SheetHost(visible: Boolean, onDismiss: () -> Unit, onPullUp: Pair<String, () -> Unit>? = null, showGrip: Boolean = true, onBack: () -> Unit = onDismiss, content: @Composable () -> Unit) {
+    // Asked for only while the sheet is open, so it is the newest handler then: it comes before those of the page, and those inside the sheet come before it.
+    if (visible) NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = true, onBackCompleted = onBack)
     // With less motion asked for the sheet appears and goes at once: no slide, no fade. Following the finger is not an animation, it stays.
     val reduced = LocalSystemReducesMotion.current
     val latestDismiss = rememberUpdatedState(onDismiss)

@@ -1,5 +1,6 @@
 package com.example.quran.feature.reader.list
 
+import com.example.quran.core.translations.mistakes.MistakeHere
 import com.example.quran.core.design.layout.SCROLL_FADE_LENGTH
 import com.example.quran.core.design.layout.footFade
 import androidx.compose.foundation.background
@@ -85,6 +86,8 @@ internal class ListTouches(
     val onZoomText: (sizes: ReadingSizes) -> Unit,
     /** A tap on the page outside the open card of the tapped ayah. */
     val onTapOutsideCard: () -> Unit,
+    /** "Why?" at a mistake we know of. */
+    val onWhy: (MistakeHere) -> Unit,
     /** What the open card of the tapped ayah holds (feature R14). */
     val actions: @Composable (AyahRef) -> Unit,
 )
@@ -185,6 +188,7 @@ internal fun ReaderList(
                             onClick = touches.onAyahClick?.let { click -> { click(ref) } },
                             actions = { touches.actions(ref) },
                             actionsShown = marked.tapped == ref,
+                            onWhy = touches.onWhy,
                         )
                     }
                 }

@@ -24,6 +24,8 @@
 
 **A reader who is not named.** QuranEnc names hardly any of its readers. The app then goes by the maker of the translation, writes "read for QuranEnc.com" under it and says in the credits that the reader is not named. A name is never made up. The files of the Chinese and the Vietnamese reading name their reader, so the app does too, written as it stands there. In the Assamese, Sinhala and Somali files the name may be the translator's, so there nobody is named as the reader.
 
+**A person or a computer (owner, 2026-12-23):** for a translation read aloud it makes no difference, the quality decides. So a reading is not left out, nor asked about first, only because a computer may have made it. This was said about the translations, not about the recitation of the Arabic.
+
 **In the app before every ayah was heard by a person (owner, 2026-12-23):** "It's okay, even if there are some mistakes, because most of the work is already very good." An audio colleague has heard the doubtful ayat of all 15 languages; what they found stands in the records of missing ayat (below). Their long samples of Persian, Assamese, Tamil, Sinhala and Somali are still to be heard. Ayat already known to lack words stay out.
 
 They are streamed from the source through the same cache, pace and Wi-Fi rule as the recitations. Downloading them for listening without the internet is not built yet. The recordings are never changed. In the player every voice is brought to [one loudness](../Descr/Features/Audio_Player/loudness.md); as recorded, the readings differ a lot from each other and from the recitations. archive.org is never a source for the app: its terms allow access for scholarship and research only.

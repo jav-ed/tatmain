@@ -8,9 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.buttons.PrimaryButton
 import com.example.quran.core.design.components.controls.buttons.TextButton
@@ -41,7 +38,6 @@ internal fun BoxScope.PlaceSheet(
 ) {
     val last = remember { arrayOfNulls<HeldPlace>(1) }
     if (held != null) last[0] = held
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = held != null, onBackCompleted = onClose)
     SheetHost(visible = held != null, onDismiss = onClose) {
         SheetSurface(verticalArrangement = Arrangement.Top, horizontalAlignment = Alignment.CenterHorizontally) {
             val (browseBy, index) = last[0] ?: return@SheetSurface

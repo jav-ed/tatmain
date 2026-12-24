@@ -32,6 +32,7 @@ val importQuranAssets = tasks.register<ImportQuranAssets>("importQuranAssets") {
     assetsDir.set(assetsDirectory)
     manifest.set(assetsList("Manifest/assets_manifest.json"))
     downloadCatalog.set(assetsList("Code/download_catalog.txt"))
+    translationList.set(assetsList("Code/Translations/app_list.txt"))
     recitationCatalog.set(assetsList("Code/download_catalog_recitations.txt"))
     audioManifest.set(assetsList("Manifest/audio_manifest.json"))
     readingCatalog.set(assetsList("Code/download_catalog_reading.txt"))
@@ -267,6 +268,7 @@ tasks.withType<Test>().configureEach {
     inputs.property("downloadFixtureSizes", downloadInputs.map { it.sizeInventory })
     inputs.files(
         File(assetsDirectory.get(), "Code/download_catalog.txt"),
+        File(assetsDirectory.get(), "Code/Translations/app_list.txt"),
         File(assetsDirectory.get(), "Code/download_catalog_reading.txt"),
         File(assetsDirectory.get(), "Code/download_catalog_recitations.txt"),
         rootProject.file("androidApp/src/main/AndroidManifest.xml"),

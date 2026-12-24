@@ -1,0 +1,114 @@
+# The known mistakes of the translations and the place for updates, for pages.py: the notice at an ayah, what opens behind "Why?", the page of all of them, and Downloads with newer versions waiting.
+# en.sarwar has the words one ayah late from 26:50 to 26:75, fa.bahrampour is cut at 56 ayat of surah 2 (the densest page there is), ur.najafi has 21 places of two kinds.
+# `newerVersions:` lays down a later release of our list in which these texts have a newer version; no text is made up.
+common = ["downloads: instant", "downloaded: en.sarwar,ur.najafi,fa.bahrampour"]
+
+[[page]]
+name = "notice"
+height = 844
+lines = ["translation: en.sarwar", "route: reader:26:50"]
+
+[[page]]
+name = "noticedark"
+height = 844
+lines = ["translation: en.sarwar", "theme: Dark", "route: reader:26:50"]
+
+[[page]]
+name = "noticemany"
+height = 844
+lines = ["translation: fa.bahrampour", "route: reader:2:285"]
+
+[[page]]
+name = "noticelarge"
+height = 844
+lines = ["translation: en.sarwar", "fontScale: 1.6", "route: reader:26:50"]
+
+[[page]]
+name = "why"
+height = 844
+lines = ["translation: en.sarwar", "route: reader:26:50", "tap: These words belong to 26:49. Why?", "wait: 900"]
+
+[[page]]
+name = "whydark"
+height = 844
+lines = ["translation: en.sarwar", "theme: Dark", "route: reader:26:50", "tap: These words belong to 26:49. Why?", "wait: 900"]
+
+[[page]]
+name = "whycorrected"
+height = 844
+lines = ["translation: en.sarwar", "newerVersions: en.sarwar", "route: reader:26:50", "sleep: 800", "wait: 400", "tap: These words belong to 26:49. Why?", "wait: 900"]
+
+[[page]]
+name = "all"
+height = 1300
+lines = ["translation: en.sarwar", "route: mistakes", "sleep: 800", "wait: 400"]
+
+[[page]]
+name = "alldark"
+height = 1300
+lines = ["translation: en.sarwar", "theme: Dark", "route: mistakes", "sleep: 800", "wait: 400"]
+
+[[page]]
+name = "allopen"
+height = 1300
+lines = ["translation: en.sarwar", "route: mistakes", "sleep: 800", "wait: 400", "tap: Why a translation with a mistake is still here", "wait: 900"]
+
+[[page]]
+name = "updates"
+height = 1000
+lines = ["newerVersions: en.sarwar,ur.najafi", "route: downloads", "sleep: 800", "wait: 400"]
+
+[[page]]
+name = "updatesdark"
+height = 1000
+lines = ["newerVersions: en.sarwar,ur.najafi", "theme: Dark", "route: downloads", "sleep: 800", "wait: 400"]
+
+[[page]]
+name = "updateone"
+height = 1000
+lines = ["newerVersions: en.sarwar", "route: downloads", "sleep: 800", "wait: 400"]
+
+[[page]]
+name = "updatefailed"
+height = 1000
+lines = ["newerVersions: en.sarwar", "route: downloads", "sleep: 800", "wait: 400", "tap: Update", "sleep: 1500", "wait: 900"]
+
+[[page]]
+name = "updatesnone"
+height = 1000
+lines = ["route: downloads", "sleep: 800", "wait: 400"]
+
+[[page]]
+name = "whysheetcompare"
+height = 844
+lines = ["translation: en.sarwar", "route: reader:26:50", "tap: These words belong to 26:49. Why?", "wait: 900", "tap: Read this ayah in other translations", "wait: 1200", "sleep: 800", "wait: 400"]
+
+[[page]]
+name = "allopenlong"
+height = 1300
+lines = ["translation: en.sarwar", "route: mistakes", "sleep: 800", "wait: 400", "tap: 391 ayat in 47 surahs", "wait: 900"]
+
+[[page]]
+name = "settings"
+height = 2700
+lines = ["newerVersions: en.sarwar", "route: settings:topics", "sleep: 800", "wait: 400"]
+
+[[page]]
+name = "search"
+height = 844
+lines = ["translation: en.sarwar", "route: list", "tap: Search, or go to 2:34", "wait: 600", "type: crucify you all", "wait: 1500", "sleep: 2500", "wait: 800"]
+
+[[page]]
+name = "comparelong"
+height = 844
+lines = ["translation: en.sarwar", "route: reader:26:50", "tap: These words belong to 26:49. Why?", "wait: 900", "tap: Read this ayah in other translations", "wait: 1200", "sleep: 800", "wait: 400", "scroll: down #1", "wait: 600", "scroll: down #1", "wait: 600"]
+
+[[page]]
+name = "searchlong"
+height = 3400
+lines = ["translation: en.sarwar", "route: list", "tap: Search, or go to 2:34", "wait: 600", "type: crucify you all", "wait: 1500", "sleep: 2500", "wait: 800"]
+
+[[page]]
+name = "card"
+height = 1500
+lines = ["translation: en.sarwar", "route: reader:26:50", "hold: 0", "tap: Share as an image", "wait: 1200"]

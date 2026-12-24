@@ -9,9 +9,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.ActionPair
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
@@ -44,7 +41,6 @@ internal fun BoxScope.PrayerTestSheet(
     open: Boolean, call: CallControl, voices: List<AdhanVoice>?, answer: NoticeAnswer?,
     resolve: (SetupAction) -> Unit, onClose: () -> Unit, onVoices: () -> Unit,
 ) {
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = open, onBackCompleted = onClose)
     SheetHost(open, onDismiss = onClose) {
         val test = call.scheduler.test
         val status by test.state.collectAsState()

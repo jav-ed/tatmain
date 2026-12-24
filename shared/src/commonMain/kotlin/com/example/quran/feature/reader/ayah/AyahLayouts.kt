@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.translations.mistakes.MistakeHere
 import com.example.quran.core.design.components.StarBadge
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
@@ -43,7 +44,7 @@ internal fun ArabicBlock(
 
 /** A translation on its own, with a small number in front so the reader keeps their place. */
 @Composable
-internal fun TranslationBlock(ayah: Int, saved: Boolean, translations: List<TranslationLine>, modifier: Modifier = Modifier) {
+internal fun TranslationBlock(ayah: Int, saved: Boolean, translations: List<TranslationLine>, modifier: Modifier = Modifier, onWhy: ((MistakeHere) -> Unit)? = null) {
     Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.m), verticalAlignment = Alignment.Top) {
         StarBadge(
             number = ayah.toString(),
@@ -51,7 +52,7 @@ internal fun TranslationBlock(ayah: Int, saved: Boolean, translations: List<Tran
             textStyle = QuranTheme.typography.caption,
             fill = if (saved) QuranTheme.colors.ornament.copy(alpha = SAVED_FILL_ALPHA) else Color.Unspecified,
         )
-        TranslationLines(translations, Modifier.weight(1f))
+        TranslationLines(translations, Modifier.weight(1f), onWhy = onWhy)
     }
 }
 

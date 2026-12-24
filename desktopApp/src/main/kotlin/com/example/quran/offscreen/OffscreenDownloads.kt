@@ -16,6 +16,7 @@ import com.example.quran.core.data.TanzilMetadataParser
 import com.example.quran.core.download.kinds.RecitationPacks
 import com.example.quran.core.download.kinds.JuzPacks
 import com.example.quran.core.fonts.FontCatalog
+import com.example.quran.core.translations.list.TranslationListFiles
 import com.example.quran.core.download.transfer.KtorFileFetcher
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
@@ -102,6 +103,8 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
                     .single { it[5] == request.url || request.url.endsWith("/${it[6]}") }
                 File(assets, fields[2]).readBytes()
             }
+            // The list our address would give is the one the build ships, so a run has nothing newer unless `newerVersions:` laid one down.
+            request.url == TranslationListFiles.URL -> File(System.getProperty("quran.translations.list") ?: error("The offscreen task needs the quran.translations.list property")).readBytes()
             request.url.startsWith(TANZIL_TRANSLATIONS) -> translationFile("Translations/Tanzil/${request.url.substringAfterLast('/')}.txt").readBytes()
             // No fallback: an address nobody taught the fixture stops the run and names itself, instead of looking like a missing translation file.
             else -> error("The offscreen fixture serves nothing for ${request.url}: give ScriptedFetcher.fetch a branch for it")
@@ -121,7 +124,7 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
 }
 
 /** The downloads of an offscreen run: a disposable folder, scripted transport, and translation IDs or full audio pack IDs seeded through the installer. */
-fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.coroutines.flow.StateFlow<com.example.quran.core.download.policy.DownloadNetwork>? = null, readingText: Boolean = true): DownloadSupport {
+fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.coroutines.flow.StateFlow<com.example.quran.core.download.policy.DownloadNetwork>? = null, readingText: Boolean = true, newerVersions: List<String> = emptyList()): DownloadSupport {
     val assets = File(System.getProperty("quran.assets.dir") ?: error("The offscreen task needs the quran.assets.dir property"))
     val providerCopies = File(System.getProperty("quran.providerCopies.dir") ?: error("The offscreen task needs the quran.providerCopies.dir property"))
     val catalog = File(System.getProperty("quran.catalog") ?: error("The offscreen task needs the quran.catalog property")).readText()
@@ -146,6 +149,7 @@ fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.
             }
         }
     }
+    if (newerVersions.isNotEmpty()) layDownNewerList(store, newerVersions)
     // The pictures of the downloads center show the room facts: a phone with 18.3 GB free and a listening cache of 96 MB that "Clear" empties.
     var cacheBytes = 96_000_000L
     return DownloadSupport(
@@ -153,6 +157,24 @@ fun offscreenDownloads(mode: String, downloaded: List<String>, network: kotlinx.
         timingSource = { com.example.quran.core.prayer.adhan.words.ReviewTimings(assets) },
         listeningCacheBytes = { cacheBytes }, clearListeningCache = { cacheBytes = 0L },
     )
+}
+
+/** A later release of our list, in which the translations [ids] have a newer version without a known mistake: how a corrected text looks to the app. Only the list is made up, no text, so the update itself does not arrive whole: the file is not as long as the list says. */
+private fun layDownNewerList(store: DownloadStore, ids: List<String>) {
+    val shipped = File(System.getProperty("quran.translations.list") ?: error("The offscreen task needs the quran.translations.list property")).readText()
+    val listed = TranslationPacks.parse(shipped.lines().filter { it.startsWith("translation|") }.joinToString("\n")).map { TranslationPacks.translationId(it.id) }
+    require(listed.containsAll(ids)) { "newerVersions names a translation the list does not have: $ids" }
+    val newer = shipped.lines().joinToString("\n") { line ->
+        val fields = line.split('|')
+        when {
+            fields[0] == "release" -> "release|999999"
+            fields[0] == "translation" && fields[1] in ids -> fields.toMutableList().also { it[5] = "December 1, 2026"; it[6] = "${it[6].toLong() + 1}" }.joinToString("|")
+            else -> line
+        }
+    }
+    val target = store.root / DownloadStore.DOWNLOADS_DIR / "lists" / "translations_v1.txt"
+    FileSystem.SYSTEM.createDirectories(checkNotNull(target.parent))
+    FileSystem.SYSTEM.write(target) { writeUtf8(newer) }
 }
 
 /** The reading pack as the app builds it from the list we hold, for the preview of the loader. */

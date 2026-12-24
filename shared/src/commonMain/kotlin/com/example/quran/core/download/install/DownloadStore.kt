@@ -113,8 +113,8 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
     fun isReady(pack: DownloadPack): Boolean = pack.files.all { file -> pathOf(file).let { files.exists(it) && files.metadata(it).size == installedBytes(pack, file) } } &&
         (owns(pack) || pack.files.all { shared.borrowed(pack, it) })
 
-    /** The size a file must have on the disk: the catalogue's, or for a file of unknown size the one its receipt recorded (null when there is no receipt). */
-    private fun installedBytes(pack: DownloadPack, file: PackFile): Long? = if (file.sizeIsHint) shared.installedBytes(pack, file) else file.bytes
+    /** The size a file must have on the disk: the catalogue's, or the one its receipt recorded where that may differ (null when there is no receipt). */
+    private fun installedBytes(pack: DownloadPack, file: PackFile): Long? = if (file.sizeFromReceipt) shared.installedBytes(pack, file) else file.bytes
 
     private fun placedBytes(file: PackFile): Long = checkNotNull(files.metadata(pathOf(file)).size) { "A placed file has no size: ${file.path}" }
 
@@ -124,7 +124,8 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
         return pack.files.withIndex().all { (index, file) ->
             // A file of unknown size is complete only once its transfer ended well and it got its finished name.
             if (file.sizeIsHint) return@all files.exists(staging / "$index$FILE_END")
-            files.metadataOrNull(pathOf(file))?.size == file.bytes ||
+            // What stands in its place may be the older version, even when it is as long.
+            !file.olderStays && files.metadataOrNull(pathOf(file))?.size == file.bytes ||
                 files.metadataOrNull(staging / "$index$FILE_END")?.size == file.bytes ||
                 files.metadataOrNull(staging / "$index$PART_END")?.size == file.bytes
         }
@@ -168,6 +169,20 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
         discardStaging(pack)
         shared.refresh()
         changed(availability = true)
+    }
+
+    /** Lets go of an unfinished update: the version that is held stays as it is, with its receipt. */
+    suspend fun abandonUpdate(pack: DownloadPack) = changeFiles {
+        discardStaging(pack)
+        shared.refresh()
+        changed(availability = false)
+    }
+
+    /** The end of a held text file, where Tanzil says which version it is, without reading the whole of it. */
+    fun tailOf(file: PackFile, bytes: Int): String {
+        val path = pathOf(file)
+        val size = checkNotNull(files.metadata(path).size) { "A held file has no size: $path" }
+        return files.source(path).buffer().use { source -> source.skip((size - bytes).coerceAtLeast(0)); source.readUtf8() }
     }
 
     /** Release this request; another installed or unfinished pack retains the files it still needs. */

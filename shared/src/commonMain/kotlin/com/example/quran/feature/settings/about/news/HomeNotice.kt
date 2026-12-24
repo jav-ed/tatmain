@@ -9,9 +9,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.release.releasePage
 import com.example.quran.feature.settings.about.credits.source.LinkText
 import com.example.quran.core.design.components.controls.buttons.PrimaryButton
@@ -43,7 +40,6 @@ fun BoxScope.HomeNotice(
         if (shown) version?.let { markShown(it) }
     }
     val close = { visible = false }
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = shown, onBackCompleted = close)
     SheetHost(visible = shown, onDismiss = close) {
         SheetSurface {
             val update = version

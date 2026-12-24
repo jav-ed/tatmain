@@ -1,6 +1,7 @@
 package com.example.quran.feature.reader.share
 
 import androidx.compose.ui.graphics.ImageBitmap
+import com.example.quran.core.translations.mistakes.lineAt
 import com.example.quran.core.app.AppState
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.Quran
@@ -22,7 +23,7 @@ class CardContent(
         ayahs.forEachIndexed { index, ayah ->
             require(ayah.ref == AyahRef(passage.surah, passage.first.ayah + index)) { "Image card $passage has an out-of-order ayah at index $index: ${ayah.ref}" }
             require(ayah.arabic.isNotBlank()) { "Image card $passage has empty imported Arabic at ${ayah.ref}" }
-            require(ayah.translation?.text?.isNotBlank() != false) { "Image card $passage has an empty translation at ${ayah.ref}" }
+            require(ayah.translation?.text?.isNotBlank() != false || ayah.notice != null) { "Image card $passage has an empty translation at ${ayah.ref}" }
             require(ayah.translation?.id == ayahs.first().translation?.id && ayah.translation?.credit == ayahs.first().translation?.credit) {
                 "Image card $passage must use one credited translation for every ayah"
             }
@@ -30,10 +31,11 @@ class CardContent(
     }
 
     val translation: CardTranslation? get() = ayahs.first().translation
-    fun withoutTranslation(): CardContent = CardContent(place, passage, arabicSource, ayahs.map { it.copy(translation = null) })
+    fun withoutTranslation(): CardContent = CardContent(place, passage, arabicSource, ayahs.map { it.copy(translation = null, notice = null) })
 }
 
-data class CardAyah(val ref: AyahRef, val arabic: String, val translation: CardTranslation?)
+/** [notice] says a mistake we know of in the translation of this ayah. It stands above those words, as in the reader: whoever receives the picture has no other way to learn of it. */
+data class CardAyah(val ref: AyahRef, val arabic: String, val translation: CardTranslation?, val notice: String? = null)
 
 /** Read only from the chosen, verified sources, including the translation's display markup. */
 fun passageCardContent(state: AppState.Ready, quran: Quran, passage: SavedPassage): CardContent {
@@ -43,7 +45,7 @@ fun passageCardContent(state: AppState.Ready, quran: Quran, passage: SavedPassag
     val arabic = quran.arabicIn(script)
     return CardContent("${surah.transliteratedName} $passage", passage, script.source, (passage.first.ayah..passage.last.ayah).map { number ->
         val ref = AyahRef(passage.surah, number)
-        CardAyah(ref, arabic.ayah(ref), state.translation?.let { CardTranslation(it.info.id, it.info.credit, it.lines.ayah(ref)) })
+        CardAyah(ref, arabic.ayah(ref), state.translation?.let { CardTranslation(it.info.id, it.info.credit, it.lines.ayah(ref)) }, state.translation?.mistakes?.at(ref)?.lineAt(ref))
     })
 }
 

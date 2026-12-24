@@ -8,9 +8,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.*
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.downloads.pack.PackSheetLayer
 import com.example.quran.core.design.components.sheets.SheetHost
@@ -56,15 +53,8 @@ internal fun BoxScope.TranslationSheet(
         }
         close()
     }
-    // Preserve the filtered list while browsing editions and while the download confirmation is on top.
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = visible) {
-        when {
-            packId != null -> packId = null
-            detail != null -> detail = null
-            else -> close()
-        }
-    }
-    SheetHost(visible && packId == null, onDismiss = close) {
+    // Back leaves the editions of a language for the list, which keeps its search. The confirmation of a download is a sheet of its own.
+    SheetHost(visible && packId == null, onDismiss = close, onBack = { if (detail != null) detail = null else close() }) {
         DisposableEffect(Unit) {
             onDispose {
                 if (packId == null) {

@@ -17,6 +17,9 @@ class SettingsLinks(
     val openCredits: () -> Unit,
     val openTextCheck: () -> Unit,
     val openPrivacy: () -> Unit,
+    val openMistakes: () -> Unit,
     val openContact: () -> Unit,
     val openWidgets: (() -> Unit)? = null,
+    /** Something on the phone has a newer version, which the row of the downloads says. */
+    val updatesWait: Boolean = false,
 )

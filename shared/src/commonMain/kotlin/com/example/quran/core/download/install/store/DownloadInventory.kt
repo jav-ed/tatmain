@@ -33,7 +33,7 @@ internal class DownloadInventory(
         return pack.files.all { file ->
             val path = store.pathOf(file)
             if (path !in metadata) metadata[path] = files.metadataOrNull(path)
-            metadata[path]?.size == (if (file.sizeIsHint) ready.installedBytes(pack, file) else file.bytes)
+            metadata[path]?.size == (if (file.sizeFromReceipt) ready.installedBytes(pack, file) else file.bytes)
         }
     }
 

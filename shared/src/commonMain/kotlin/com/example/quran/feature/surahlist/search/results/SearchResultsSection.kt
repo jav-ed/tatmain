@@ -14,6 +14,7 @@ import androidx.compose.ui.text.style.TextDirection
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.components.rows.places.PlaceRow
+import com.example.quran.core.design.components.text.MistakeNotice
 import com.example.quran.core.design.components.text.QuranText
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -132,6 +133,7 @@ private fun SearchHitRow(hit: TranslationHit, namesSource: Boolean, onClick: () 
     val place = "${hit.ref.surah}:${hit.ref.ayah}"
     val reference = if (namesSource) "$place · ${hit.source.name}" else place
     SearchResultRow(reference, onClick) {
+        hit.mistake?.let { MistakeNotice(it, onWhy = null) }
         MatchedText(hit.text, hit.ranges, typography.translation.copy(textDirection = TextDirection.Content))
     }
 }

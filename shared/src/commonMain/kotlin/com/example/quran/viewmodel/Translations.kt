@@ -34,6 +34,9 @@ class Translations(private val repository: QuranRepository, private val download
         throw changed
     }
 
+    /** A newer version of [id] took the place of the one read before. */
+    suspend fun forget(id: String) = keepOnly(mutex.withLock { loaded.keys.toSet() } + search.held() - id)
+
     /** Forgets the translations that are not among [ids] any more. */
     suspend fun keepOnly(ids: Set<String>) {
         mutex.withLock { loaded.keys.retainAll(ids) }

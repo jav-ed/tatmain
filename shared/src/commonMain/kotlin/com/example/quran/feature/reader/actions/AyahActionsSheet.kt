@@ -152,8 +152,9 @@ private fun saveLabel(holding: List<SavedPassage>): String = when {
     else -> "Remove from saved ayat"
 }
 
+/** One thing to do with an ayah: its icon and its name. */
 @Composable
-private fun ActionRow(label: String, onClick: () -> Unit, icon: @Composable () -> Unit) {
+internal fun ActionRow(label: String, onClick: () -> Unit, icon: @Composable () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(vertical = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,

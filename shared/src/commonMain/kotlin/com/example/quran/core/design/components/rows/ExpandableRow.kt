@@ -46,7 +46,7 @@ import com.example.quran.core.design.theme.QuranTheme
 
 /** The header stays one button. Each control revealed below it keeps its own focus and role. */
 @Composable
-fun ExpandableRow(title: String, summary: String, icon: ImageVector, content: @Composable ColumnScope.() -> Unit) {
+fun ExpandableRow(title: String, summary: String?, icon: ImageVector?, content: @Composable ColumnScope.() -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     val visible = remember { MutableTransitionState(open) }
     visible.targetState = open
@@ -79,10 +79,10 @@ fun ExpandableRow(title: String, summary: String, icon: ImageVector, content: @C
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
-            LucideIcon(icon, colors.accent, size = IconSize.action)
+            if (icon != null) LucideIcon(icon, colors.accent, size = IconSize.action)
             RowLabels(Modifier.weight(1f)) {
                 QuranText(title, type.body)
-                QuranText(summary, type.caption, color = colors.textSecondary)
+                if (summary != null) QuranText(summary, type.caption, color = colors.textSecondary)
             }
             LucideIcon(LucideIcons.ChevronDown, colors.textSecondary, Modifier.graphicsLayer { rotationZ = turn }, size = IconSize.small)
         }

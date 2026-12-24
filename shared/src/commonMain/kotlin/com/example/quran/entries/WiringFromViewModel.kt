@@ -22,6 +22,7 @@ import com.example.quran.feature.prayer.PrayerControl
 import com.example.quran.feature.prayer.call.CallControl
 import com.example.quran.feature.prayer.place.SavedPlacesControl
 import com.example.quran.viewmodel.AppViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
  * The wiring of the screens, made from what the view model keeps now: the subjects that change by themselves (the place the reader is at, what the reader owns, the prayer times, the
@@ -50,6 +51,8 @@ internal fun rememberScreenWiring(
     val homeSettings by viewModel.home.state.collectAsState()
     val adhanLookSettings by viewModel.adhanLook.state.collectAsState()
     val needs by viewModel.needs.state.collectAsState()
+    val contentUpdates by viewModel.contentUpdates.collectAsState()
+    val waitingUpdates by remember(contentUpdates) { contentUpdates?.waiting ?: MutableStateFlow(emptyList()) }.collectAsState()
     val clock = platform.zonedClock
     val drawn = readyPlaces()
     val call = remember(callSettings, platform.callScheduler, state.downloads, platform.adhanPlayer, platform.oursDrafts, adhanLookSettings, homeSettings, drawn) {
@@ -67,5 +70,5 @@ internal fun rememberScreenWiring(
     // The home and every page that draws it get the scene the drawings on the phone can draw; a change still goes to the saved choices.
     val home = remember(homeSettings, drawn, slides) { HomeControl(homeSettings.drawableWith(drawn), slides, viewModel.home::update) }
     val adhanLook = remember(adhanLookSettings) { com.example.quran.feature.prayer.adhan.AdhanLookControl(adhanLookSettings, viewModel.adhanLook::update) }
-    return rememberUpdatedState(ScreenWiring(state, position, recentPlaces, personal, player, playerState, actions, platform, prayer, calendar, home, adhanLook, needs, { need, missing -> viewModel.needs.update { it.declining(need, missing) } }, waitingUpdate(platform.updatePreview, platform.githubVersion, viewModel.updates), backStack))
+    return rememberUpdatedState(ScreenWiring(state, position, recentPlaces, personal, player, playerState, actions, platform, prayer, calendar, home, adhanLook, needs, { need, missing -> viewModel.needs.update { it.declining(need, missing) } }, waitingUpdate(platform.updatePreview, platform.githubVersion, viewModel.updates), contentUpdates, waitingUpdates, backStack))
 }

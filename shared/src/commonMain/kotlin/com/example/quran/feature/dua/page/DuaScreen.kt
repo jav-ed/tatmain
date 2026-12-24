@@ -20,9 +20,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.buttons.AaButton
 import com.example.quran.core.design.components.pages.LazyPageScaffold
 import com.example.quran.core.design.components.sheets.SheetHost
@@ -188,12 +185,6 @@ fun DuaScreen(
             if (passages.size > PILL_FROM) item(key = "${dua.id}:pill-room") { Spacer(Modifier.height(PILL_ROOM)) }
         }
         PositionPill(current, passages.size) { jumpOpen = true }
-        // Back closes the sheet that is open before it leaves the page. Only one of them can be open: the dim layer of the one covers the buttons that open the others.
-        NavigationBackHandler(
-            rememberNavigationEventState(NavigationEventInfo.None),
-            isBackEnabled = jumpOpen || sharing?.isOpen == true,
-            onBackCompleted = { jumpOpen = false; sharing?.close?.invoke() },
-        )
         SheetHost(visible = jumpOpen, onDismiss = { jumpOpen = false }) {
             JumpSheet(passages, metadata, current ?: 1, minOf(SHEET_HEIGHT, maxHeight * SHEET_SHARE), onJump = jump, onClose = { jumpOpen = false })
         }

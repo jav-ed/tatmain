@@ -16,9 +16,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.sheets.SheetHost
 import com.example.quran.core.design.components.sheets.SheetSurface
 import com.example.quran.core.design.components.rows.places.RowAudio
@@ -118,7 +115,6 @@ fun SurahListScreen(
             }
         }
         val recentOpen = showRecent && earlier.isNotEmpty()
-        NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = recentOpen, onBackCompleted = { showRecent = false })
         SheetHost(visible = recentOpen, onDismiss = { showRecent = false }) {
             SheetSurface(verticalArrangement = Arrangement.Top) {
                 RecentPlacesSection(

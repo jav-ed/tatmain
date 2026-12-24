@@ -26,8 +26,6 @@ internal fun duaSharingOf(wiring: ScreenWiring): DuaSharing? {
     val quran = (state.text as? QuranTextState.Available)?.quran ?: return null
     return DuaSharing(
         share = { passage -> if (shareImage != null) sharing.openShare(passage) else checkNotNull(shareText)(passageText(state, quran, passage)) },
-        isOpen = sharing.shareOpen || sharing.cardOpen,
-        close = sharing::close,
         sheets = { PassageSharingSheets(sharing, state, quran, shareText, shareImage, onShared = {}) },
     )
 }

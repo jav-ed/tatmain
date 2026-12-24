@@ -29,7 +29,7 @@ import com.example.quran.feature.settings.SettingsTopic
  *   settings:topics   the settings page with every choice in groups, over the main menu
  *   settings:home | settings:home:picture | settings:home:up (right, left, down)   the settings of the home, its starting picture, the choice of one slide, over the settings page
  *   settings          the page that holds all the reading choices, over the settings page
- *   textcheck | credits | privacy | contact | backup | downloads | reciters   those pages, over the settings page, where the reader finds them
+ *   textcheck | credits | privacy | mistakes | contact | backup | downloads | reciters   those pages, over the settings page, where the reader finds them
  *   credits:sources | credits:giver:<provider id>   every source by kind, what one giver gave (credits:giver:download:Tanzil), over the thanks page
  *   credits:<kind> | credits:reciter:<id> | credits:photo:<id>:<file>   one kind of the credits (text, recitations, readings, photographs, adhan, fonts, prayer, software), the credits of one reciter, the credit of one photograph, each over the page above it in the credit tree
  *   downloads:translations   the list of one kind of download, with the downloads page underneath (the kinds are the labels of AssetKind in lower case)
@@ -89,6 +89,7 @@ private fun parseAboveHome(text: String): List<Route> {
     if (text == "credits") return listOf(MainMenu, SettingsPage, Credits)
     if (text == "news") return listOf(MainMenu, AppNews)
     if (text == "privacy") return listOf(MainMenu, SettingsPage, Privacy)
+    if (text == "mistakes") return listOf(MainMenu, SettingsPage, KnownMistakesPage)
     if (text == "contact") return listOf(MainMenu, SettingsPage, Contact)
     if (text == "backup") return listOf(MainMenu, SettingsPage, BackupPage)
     if (text == "downloads") return listOf(MainMenu, SettingsPage, DownloadsPage)
@@ -130,7 +131,7 @@ private fun parseAboveHome(text: String): List<Route> {
         val surah = requireNotNull(parts[1].toIntOrNull()) { "Surah in start route '$text' is not a number" }
         return listOf(MainMenu, SurahList, SurahFactsPage(surah))
     }
-    require(parts.size == 3 && parts[0] == "reader") { "Start route must be home, menu, list, welcome, news, saved, notes, collections, goal, prayer, prayer:settings, prayer:place, prayer:method, prayer:month, prayer:call, calendar, calendar:days, calendar:settings, calendar:convert, calendar:notices, settings, settings:topics, settings:home, settings:home:picture, settings:home:<direction>, textcheck, credits, privacy, contact, backup, downloads, downloads:<kind>, reciters, reciter:<id>, facts:<surah> or reader:<surah>:<ayah>, got '$text'" }
+    require(parts.size == 3 && parts[0] == "reader") { "Start route must be home, menu, list, welcome, news, saved, notes, collections, goal, prayer, prayer:settings, prayer:place, prayer:method, prayer:month, prayer:call, calendar, calendar:days, calendar:settings, calendar:convert, calendar:notices, settings, settings:topics, settings:home, settings:home:picture, settings:home:<direction>, textcheck, credits, privacy, mistakes, contact, backup, downloads, downloads:<kind>, reciters, reciter:<id>, facts:<surah> or reader:<surah>:<ayah>, got '$text'" }
     val surah = requireNotNull(parts[1].toIntOrNull()) { "Surah in start route '$text' is not a number" }
     val ayahs = parts[2].split("-")
     require(ayahs.size in 1..2) { "Ayah in start route '$text' is not a number or a range like 34-40" }

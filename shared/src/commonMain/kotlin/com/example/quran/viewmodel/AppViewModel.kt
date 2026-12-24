@@ -3,6 +3,11 @@ package com.example.quran.viewmodel
 import okio.Path.Companion.toPath
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.quran.core.time.dayAt
+import com.example.quran.core.time.deviceZonedClock
+import com.example.quran.core.translations.list.TranslationListFiles
+import com.example.quran.core.translations.updates.TranslationUpdates
+import com.example.quran.core.updates.Updates
 import com.example.quran.core.app.AppState
 import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.data.QuranRepository
@@ -82,6 +87,10 @@ class AppViewModel(
     // Counts up when the first list of the reciters' faces arrived, so the app reads its pictures again and the faces show without a restart.
     private val _facesRevision = MutableStateFlow(0)
     val facesRevision: StateFlow<Int> = _facesRevision.asStateFlow()
+
+    /** What on the phone has a newer version, for every page that says so. Null where the platform cannot download, and before the center of the downloads stands. */
+    private val _contentUpdates = MutableStateFlow<Updates?>(null)
+    val contentUpdates: StateFlow<Updates?> = _contentUpdates.asStateFlow()
     private var readingInstall: ReadingTextInstall? = null
     val readingLoader = ReadingLoader(readingLoad) { action ->
         checkNotNull(readingInstall) { "The loader has nothing to do while the Quran text is not being installed" }.perform(action)
@@ -193,8 +202,14 @@ class AppViewModel(
         downloadCenter = center
         // The faces of the reciters arrive by themselves, once (owner, 2026-12-02); the reader sees them in Downloads.
         ReciterFacesUpdate(ReciterFaceFiles(store), transport, center, viewModelScope) { _facesRevision.value += 1 }.start()
+        val list = repository.translationList()
+        TranslationListUpdate(TranslationListFiles(store), transport, viewModelScope) { deviceZonedClock().run { dayAt(deviceZoneId, nowUtcSeconds()).epochDay } }.start(list)
+        _contentUpdates.value = Updates(listOf(TranslationUpdates(list, center, store, viewModelScope)), viewModelScope, center::update)
         return center
     }
+
+    /** Our list of the translations, for the page of the known mistakes. */
+    suspend fun translationList() = repository.translationList()
 
     /** Reads the text files of the app again and measures them against the build's fingerprints (feature SD8). */
     suspend fun checkText(): TextCheck = repository.checkText()

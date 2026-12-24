@@ -4,6 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.text.TextStyle
+import com.example.quran.core.translations.mistakes.MistakeHere
+import com.example.quran.core.translations.mistakes.TranslationMistakes
+import com.example.quran.core.model.AyahRef
 import com.example.quran.core.app.AppState
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.translationFace
@@ -31,12 +34,17 @@ class ShownTranslations internal constructor(
     private val explained: Boolean,
     private val explanationsOpen: Boolean,
 ) {
-    /** One translation of one surah: its ayat, and the explanations of each ayah where its translators wrote some. */
-    class SurahTexts(val lines: List<String>, val explanations: List<List<String>>?)
+    /** One translation of one surah: its ayat, the explanations of each ayah where its translators wrote some, and the mistakes we know of. */
+    class SurahTexts internal constructor(private val surah: Int, private val id: String, private val lines: List<String>, private val explanations: List<List<String>>?, private val mistakes: TranslationMistakes) {
+        internal fun slotOf(index: Int): TranslationSlot {
+            val ref = AyahRef(surah, index + 1)
+            return TranslationSlot.Text(lines[index], explanations?.get(index).orEmpty(), mistakes.at(ref)?.let { MistakeHere(id, ref, it) })
+        }
+    }
 
     /** The text of each shown translation for [surah], in the order shown, or null for one that is still loading. */
     fun textsOf(state: AppState.Ready, surah: Int): List<SurahTexts?> = ids.map { id ->
-        state.shownTranslation(id)?.let { if (explained) SurahTexts(it.passages.surah(surah), it.explanations?.surah(surah)) else SurahTexts(it.lines.surah(surah), null) }
+        state.shownTranslation(id)?.let { SurahTexts(surah, id, if (explained) it.passages.surah(surah) else it.lines.surah(surah), if (explained) it.explanations?.surah(surah) else null, it.mistakes) }
     }
 
     /**
@@ -51,7 +59,7 @@ class ShownTranslations internal constructor(
 
     // The text of the ayah if the translation is loaded, otherwise that it is still loading.
     private fun slotOf(texts: SurahTexts?, index: Int): TranslationSlot =
-        if (texts == null) TranslationSlot.Loading else TranslationSlot.Text(texts.lines[index], texts.explanations?.get(index).orEmpty())
+        texts?.slotOf(index) ?: TranslationSlot.Loading
 }
 
 /** The translations the reader has chosen to see, with their types, for [state]. */

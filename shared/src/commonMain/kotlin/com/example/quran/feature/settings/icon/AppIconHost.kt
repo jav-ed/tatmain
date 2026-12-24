@@ -21,9 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.sheets.FootAction
 import com.example.quran.core.design.components.sheets.SheetHost
@@ -63,7 +60,6 @@ internal fun AppIconHost(icons: AppIcons?, content: @Composable (AppIcon?, () ->
     var busy by remember { mutableStateOf(false) }
     var reason by remember { mutableStateOf<String?>(null) }
     val dismiss = { if (!busy) showing = false }
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = showing, onBackCompleted = dismiss)
     Box(Modifier.fillMaxSize()) {
         val behind = if (showing) Modifier.clearAndSetSemantics { } else Modifier
         Box(behind) {

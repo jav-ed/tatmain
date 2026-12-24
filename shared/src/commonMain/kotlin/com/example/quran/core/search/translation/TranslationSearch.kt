@@ -54,6 +54,9 @@ class TranslationSearch(
         }
     }
 
+    /** The sources whose index is kept now. */
+    suspend fun held(): Set<String> = mutex.withLock { cached.keys.toSet() }
+
     /** Removing a pack invalidates both its imported text and its disposable search index. */
     suspend fun keepOnly(ids: Set<String>) = mutex.withLock {
         val removed = cached.keys.filter { it !in ids }

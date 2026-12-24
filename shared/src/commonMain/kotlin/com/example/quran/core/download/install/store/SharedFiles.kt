@@ -146,13 +146,13 @@ private fun record(pack: DownloadPack, placedBytes: (PackFile) -> Long = { it.by
     return pack.files.joinToString("") { "${it.path}|${it.sha256 ?: NO_HASH}|${if (it.sizeIsHint) placedBytes(it) else it.bytes}\n" }
 }
 
-/** The receipt on the disk says what the catalogue says. A file of unknown size matches with any size above zero: its receipt keeps the size that was installed. */
+/** The receipt on the disk says what the catalogue says. A file of unknown size, and one of which an older version stays, match with any size above zero: the receipt keeps the size that was installed. */
 private fun recordMatches(pack: DownloadPack, text: String): Boolean {
-    if (pack.files.none { it.sizeIsHint }) return text == record(pack)
+    if (pack.files.none { it.sizeFromReceipt }) return text == record(pack)
     val lines = text.removeSuffix("\n").split('\n')
     return text.endsWith('\n') && lines.size == pack.files.size && pack.files.zip(lines).all { (file, line) ->
         val fields = line.split('|')
         fields.size == 3 && fields[0] == file.path && fields[1] == (file.sha256 ?: NO_HASH) &&
-            if (file.sizeIsHint) (fields[2].toLongOrNull() ?: 0L) > 0L else fields[2] == file.bytes.toString()
+            if (file.sizeFromReceipt) (fields[2].toLongOrNull() ?: 0L) > 0L else fields[2] == file.bytes.toString()
     }
 }

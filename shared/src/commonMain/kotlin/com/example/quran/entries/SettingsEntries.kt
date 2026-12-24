@@ -59,6 +59,8 @@ import com.example.quran.feature.settings.SettingsTopic
 import com.example.quran.feature.settings.SettingsTopicScreen
 import com.example.quran.feature.settings.about.PrivacyScreen
 import com.example.quran.feature.settings.about.contact.ContactScreen
+import com.example.quran.feature.settings.about.mistakes.KnownMistakesScreen
+import com.example.quran.navigation.KnownMistakesPage
 import com.example.quran.feature.settings.reading.ReadingSettingsScreen
 import com.example.quran.feature.settings.reading.TextSample
 import com.example.quran.feature.textcheck.TextCheckScreen
@@ -88,6 +90,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                     // The reciter has a page of its own with every voice on it, the other topics are one choice each.
                     openTopic = { open(if (it == SettingsTopic.Reciter) RecitersPage else SettingsTopicPage(it)) },
                     openAllReading = { open(ReadingSettingsPage) },
+                    updatesWait = waitingUpdates.isNotEmpty(),
                     openDownloads = state.downloads?.let { { open(DownloadsPage) } },
                     openCall = prayer.call?.let { { open(PrayerCallPage) } },
                     openBackup = { open(BackupPage) },
@@ -99,6 +102,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
                     openCredits = { open(Credits) },
                     openTextCheck = { open(TextCheckPage) },
                     openPrivacy = { open(Privacy) },
+                    openMistakes = { open(KnownMistakesPage) },
                     openContact = { open(Contact) },
                 ),
                 onBack = { back() },
@@ -141,7 +145,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
         with(wiring.value) {
             val center = state.downloads ?: error("The downloads page was opened on a platform that cannot download")
             // The recitations are listed by reciter on the page of the reciters, the other kinds as a list of packs.
-            DownloadsScreen(center, platform.downloads, onOpenKind = { open(if (it == AssetKind.Recitation) RecitersPage else DownloadKindPage(it)) }, onUse = useDownloaded, onBack = { back() }, onBeforeAudioRemoval = player::stop)
+            DownloadsScreen(center, platform.downloads, onOpenKind = { open(if (it == AssetKind.Recitation) RecitersPage else DownloadKindPage(it)) }, onUse = useDownloaded, onBack = { back() }, onBeforeAudioRemoval = player::stop, updates = contentUpdates)
         }
     }
     entry<DownloadKindPage> { route ->
@@ -206,6 +210,11 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(wiring: State<ScreenWiri
     entry<Privacy> {
         with(wiring.value) {
             PrivacyScreen(onBack = { back() })
+        }
+    }
+    entry<KnownMistakesPage> {
+        with(wiring.value) {
+            KnownMistakesScreen(state.translationChoices, surahName = { state.metadata.surah(it).transliteratedName }, load = actions.loadTranslationList, loadTranslation = actions.loadTranslation, onContact = { open(Contact) }, onBack = { back() })
         }
     }
     entry<Contact> {

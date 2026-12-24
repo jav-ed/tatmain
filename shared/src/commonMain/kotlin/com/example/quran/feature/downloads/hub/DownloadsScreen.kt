@@ -28,10 +28,16 @@ import com.example.quran.core.download.policy.DownloadNetwork
 import com.example.quran.core.download.storage.DiskRoom
 import com.example.quran.core.download.storage.readDiskRoom
 import com.example.quran.core.download.storage.storageByKind
+import com.example.quran.core.updates.Updates
 import com.example.quran.feature.downloads.controls.DownloadControls
 import com.example.quran.feature.downloads.controls.DownloadRemovalSheet
+import com.example.quran.feature.downloads.updates.KeptCurrent
+import com.example.quran.feature.downloads.updates.UpdatesHeading
+import com.example.quran.feature.downloads.updates.WaitingUpdates
+import com.example.quran.feature.downloads.updates.asksForUpdate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -49,6 +55,8 @@ fun DownloadsScreen(
     onUse: ((DownloadPack) -> Unit)?,
     onBack: () -> Unit,
     onBeforeAudioRemoval: () -> Unit = {},
+    /** What has a newer version, or null where nothing says so. */
+    updates: Updates? = null,
 ) {
     val states by center.states.collectAsState()
     val installed by center.installed.collectAsState()
@@ -74,6 +82,12 @@ fun DownloadsScreen(
             HubTotals(storageByKind(owned), kindSummaries(catalogue, owned, included, complete), complete)
         }
     }
+    val waiting by remember(updates) { updates?.waiting ?: MutableStateFlow(emptyList()) }.collectAsState()
+    // What waits for the reader comes first on the page. With nothing waiting the part is only a quiet choice lower down.
+    val asking = waiting.filter { states.getValue(it.packId).asksForUpdate() }
+    val waits = asking.isNotEmpty()
+    // An update that did not arrive is said once, where it can be asked for again.
+    val onItsWay = active.filter { pack -> asking.none { it.packId == pack.id } }
     val byKind = totals?.bytes ?: emptyMap()
     val offline = center.policy?.state?.collectAsState()?.value?.network == DownloadNetwork.Offline
 
@@ -85,8 +99,13 @@ fun DownloadsScreen(
     Box {
         PageScaffold(title = "Downloads", onBack = onBack) {
             if (offline) OfflineNotice()
+            if (waits) {
+                UpdatesHeading()
+                WaitingUpdates(checkNotNull(updates), asking, center, states)
+                KeptCurrent(center)
+            }
             StorageCard(byKind, room?.free, checking = totals?.complete != true)
-            if (active.isNotEmpty()) OnItsWay(center, active, states) { openId = it }
+            if (onItsWay.isNotEmpty()) OnItsWay(center, onItsWay, states) { openId = it }
             SectionLabel("What you can add")
             // The page spaces its children; rows and their dividers sit together in one child, so the list keeps the rhythm of one list.
             Column {
@@ -106,10 +125,9 @@ fun DownloadsScreen(
                     )
                 }
             }
-            center.timings?.let { updates ->
-                SectionLabel("Updates")
-                TimingNotice(updates)
-                AdhanTimings(updates)
+            if (!waits && center.timings != null) {
+                UpdatesHeading()
+                KeptCurrent(center)
             }
             val cache = room?.listeningCache
             val clear = support?.clearListeningCache

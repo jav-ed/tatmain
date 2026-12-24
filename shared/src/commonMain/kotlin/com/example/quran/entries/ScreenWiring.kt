@@ -23,6 +23,8 @@ import com.example.quran.core.download.need.NeedMemory
 import com.example.quran.core.download.need.ResourceNeed
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.settings.withChosenTranslation
+import com.example.quran.core.updates.Update
+import com.example.quran.core.updates.Updates
 import com.example.quran.feature.calendar.CalendarControl
 import com.example.quran.feature.home.HomeControl
 import com.example.quran.feature.prayer.PrayerControl
@@ -60,6 +62,10 @@ internal class ScreenWiring(
     val declineNeed: (ResourceNeed, List<DownloadPack>) -> Unit,
     /** A newer published version of the app, for its line in About the app, or null ([com.example.quran.feature.settings.about.news.waitingUpdate]). */
     val update: String?,
+    /** What on the phone has a newer version, or null where the app cannot download. */
+    val contentUpdates: Updates?,
+    /** Those that wait now, so a page can say so without following them itself. */
+    val waitingUpdates: List<Update>,
     private val backStack: MutableList<NavKey>,
 ) {
     fun open(route: Route) {

@@ -144,6 +144,10 @@ data object CreditSourcesPage : Route
 @Serializable
 data object Credits : Route
 
+/** The mistakes we know of in the translations, and why such a text is still offered. */
+@Serializable
+data object KnownMistakesPage : Route
+
 /** What the app keeps and what leaves the phone. */
 @Serializable
 data object Privacy : Route

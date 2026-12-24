@@ -40,6 +40,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.translations.mistakes.MistakeHere
 import com.example.quran.core.design.motion.Motion
 import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.typography.NumberDigits
@@ -90,6 +91,8 @@ fun AyahRow(
     /** What a tap offers, standing in the card under the text while [actionsShown] (feature R14); it slides open and shut, with no slide when less motion is asked for. */
     actions: (@Composable () -> Unit)? = null,
     actionsShown: Boolean = false,
+    /** Opens the explanation of a mistake we know of in a translation of this ayah. */
+    onWhy: ((MistakeHere) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val colors = QuranTheme.colors
@@ -132,10 +135,10 @@ fun AyahRow(
     ) {
         when (layout) {
             ReaderLayout.ArabicOnly -> ArabicBlock(arabic, ayah, saved, digits, Modifier.padding(Spacing.l), light = light)
-            ReaderLayout.TranslationOnly -> TranslationBlock(ayah, saved, translations, Modifier.padding(Spacing.l))
+            ReaderLayout.TranslationOnly -> TranslationBlock(ayah, saved, translations, Modifier.padding(Spacing.l), onWhy)
             ReaderLayout.Stacked -> Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 ArabicBlock(arabic, ayah, saved, digits, Modifier, light = light)
-                TranslationLines(translations)
+                TranslationLines(translations, onWhy = onWhy)
             }
             ReaderLayout.SideBySide -> Row(
                 modifier = Modifier.padding(Spacing.l).height(IntrinsicSize.Min),
@@ -143,7 +146,7 @@ fun AyahRow(
             ) {
                 ArabicBlock(arabic, ayah, saved, digits, Modifier.weight(1f), light = light)
                 Box(Modifier.width(HAIRLINE).fillMaxHeight().background(colors.divider))
-                TranslationLines(translations, Modifier.weight(1f))
+                TranslationLines(translations, Modifier.weight(1f), onWhy = onWhy)
             }
         }
         if (sajdah != null) SajdahNote(sajdah)

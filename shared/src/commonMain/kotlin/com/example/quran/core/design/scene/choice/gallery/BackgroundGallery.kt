@@ -13,9 +13,6 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.controls.buttons.TextButton
 import com.example.quran.core.design.components.sheets.SheetHost
@@ -67,7 +64,6 @@ fun BackgroundStrip(picture: ScenePicture, selection: BackgroundSelection, sky: 
 @Composable
 fun BoxScope.BackgroundGallery(selection: BackgroundSelection, sky: SkyNow, height: Dp, first: @Composable () -> Unit = {}) {
     val open = selection.expanded.value
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = open, onBackCompleted = selection::dismiss)
     SheetHost(open, selection::dismiss) {
         SheetSurface(modifier = Modifier.semantics { paneTitle = "All backgrounds" }, maxHeight = height * .88f, scrolls = false) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

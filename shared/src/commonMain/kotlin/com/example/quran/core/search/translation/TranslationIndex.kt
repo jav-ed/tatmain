@@ -3,6 +3,7 @@ package com.example.quran.core.search.translation
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.SURAH_COUNT
 import com.example.quran.core.model.Translation
+import com.example.quran.core.translations.mistakes.MistakeHere
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -35,7 +36,7 @@ internal class TranslationIndex private constructor(private val translation: Tra
                         val original = translation.plain.ayah(ref)
                         val projection = SearchText.from(original)
                         check(projection.key == key) { "Translation search projection differs from its index: source=$id, ref=$ref" }
-                        hits.add(TranslationHit(ref, original, translation.info, projection.ranges(words)))
+                        hits.add(TranslationHit(ref, original, translation.info, projection.ranges(words), translation.mistakes.at(ref)?.let { MistakeHere(id, ref, it) }))
                     }
                 }
             }

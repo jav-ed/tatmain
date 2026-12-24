@@ -16,6 +16,8 @@ import com.example.quran.core.model.ArabicFold
 import com.example.quran.core.model.Quran
 import com.example.quran.core.model.Translation
 import com.example.quran.core.model.TranslationChoice
+import com.example.quran.core.translations.list.TranslationList
+import com.example.quran.core.translations.list.TranslationListFiles
 import com.example.quran.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -31,6 +33,7 @@ class QuranRepository(
     private val downloads: DownloadStore? = null,
 ) {
     private var catalog: List<DownloadPack>? = null
+    private var translationList: TranslationList? = null
 
     /** The surah, juz and page tables: the part of the Quran data that ships with the app and holds no Quran text. */
     suspend fun loadMetadata(): QuranMetadata = withContext(Dispatchers.Default) {
@@ -81,17 +84,23 @@ class QuranRepository(
         val store = downloads
         val bundled = bundledTranslations().firstOrNull { it.id == id }
         val pack = if (store == null) null else downloadCatalog().firstOrNull { it.id == TranslationPacks.ID_PREFIX + id }
-        if (pack != null && store != null && store.isReady(pack) && bundled == null) {
+        val translation = if (pack != null && store != null && store.isReady(pack) && bundled == null) {
             TranslationParser.parse(id, store.readVerified(pack, pack.files.single()).decodeToString(throwOnInvalidSequence = true))
         } else if (bundled != null && bundled.fromQuranEnc) {
             QuranEncParser.parse(bundled, readText("$TRANSLATIONS_DIR/$id.csv"))
         } else {
             TranslationParser.parse(id, readText("$TRANSLATIONS_DIR/$id.txt"))
         }
+        // By the version the text itself names, so a corrected one has none of the old notices.
+        translation.withMistakes(translationList().mistakesIn(id, translation.info.edition))
     }
 
-    /** What can be downloaded: the catalog the build shipped, one pack per line, read once. */
-    suspend fun downloadCatalog(): List<DownloadPack> = catalog ?: (TranslationPacks.parse(readText(DOWNLOAD_CATALOG)) +
+    /** Our list of the translations: what is current and which mistakes are known. The one the build shipped, or a newer one that has come since, read once. */
+    suspend fun translationList(): TranslationList = translationList ?: readText(TRANSLATION_LIST).let { shipped -> downloads?.let { TranslationListFiles(it).newest(shipped) } ?: TranslationList.parse(shipped) }
+        .also { translationList = it }
+
+    /** What can be downloaded: the translations of our list and the catalogs the build shipped, one pack per line, read once. */
+    suspend fun downloadCatalog(): List<DownloadPack> = catalog ?: (translationList().packs +
         com.example.quran.core.prayer.adhan.AdhanVoices.load().map { it.pack } +
         com.example.quran.core.audio.ReciterPictures.load(downloads).packs).also { catalog = it }
 
@@ -144,7 +153,7 @@ class QuranRepository(
     private companion object {
         const val QURAN_DIR = "files/quran"
         const val TRANSLATIONS_DIR = "$QURAN_DIR/translations"
-        const val DOWNLOAD_CATALOG = "files/downloads/catalog.txt"
+        const val TRANSLATION_LIST = "files/downloads/translations.txt"
         const val RECITATION_CATALOG = "files/downloads/recitations.txt"
         const val READING_CATALOG = "files/downloads/reading.txt"
     }

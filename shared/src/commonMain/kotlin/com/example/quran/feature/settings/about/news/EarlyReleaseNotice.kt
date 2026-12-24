@@ -12,9 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.buttons.PrimaryButton
 import com.example.quran.core.design.components.sheets.FootAction
 import com.example.quran.core.design.components.sheets.SheetHost
@@ -42,7 +39,6 @@ internal fun EarlyReleaseNotice(onFeedback: () -> Unit, content: @Composable (on
         Box(if (open) Modifier.clearAndSetSemantics { } else Modifier) {
             content { open = true }
         }
-        NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = open, onBackCompleted = dismiss)
         SheetHost(visible = open, onDismiss = dismiss) {
             val action = FootAction.Ready("Close", dismiss, icon = LucideIcons.X, quiet = true)
             SheetSurface(foot = action) {

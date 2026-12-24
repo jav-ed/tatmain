@@ -5,6 +5,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
+import com.example.quran.feature.reader.ayah.notice.MistakeSheet
+import com.example.quran.feature.reader.ayah.notice.rememberMistake
 import com.example.quran.core.app.AppState
 import com.example.quran.core.design.components.sheets.SheetHost
 import com.example.quran.core.design.components.rows.places.placeWords
@@ -42,6 +44,7 @@ fun BoxScope.ReaderSheets(
     onChooseRange: (AyahRef) -> Unit,
     onRangeShared: () -> Unit,
     device: ReaderDevice,
+    mistakes: ReaderMistakes,
     loadTranslation: suspend (id: String) -> Translation,
     /** The surah the top bar names, which "Go to a surah" is about. */
     surah: Int,
@@ -182,6 +185,18 @@ fun BoxScope.ReaderSheets(
             ReportPlace(actionsRef.surah, quran.metadata.surah(actionsRef.surah).transliteratedName, actionsRef.ayah),
             ReportFacts.of(state.settings, state.translationChoices, device.appVersion),
             onClose = { sheets.reportOpen = false },
+        )
+    }
+    SheetHost(visible = sheets.mistakeOpen, onDismiss = { sheets.mistakeOpen = false }) {
+        // The sheet slides away over an ayah whose translation was changed or corrected meanwhile: then there is nothing left to explain.
+        val here = rememberMistake(sheets.mistakeIn, actionsRef, state.shownTranslation(sheets.mistakeIn), loadTranslation)
+        if (here != null) MistakeSheet(
+            here = here,
+            translation = state.translationChoices.first { it.id == here.translationId }.label,
+            onUpdate = if (mistakes.isCorrected(here.translationId)) ({ sheets.mistakeOpen = false; mistakes.onOpenUpdates() }) else null,
+            onCompare = { sheets.mistakeOpen = false; sheets.compareOpen = true },
+            onAllMistakes = { sheets.mistakeOpen = false; mistakes.onOpenAll() },
+            onClose = { sheets.mistakeOpen = false },
         )
     }
     // The choice of text or picture and the card of the picture are the sheets the page of a dua hosts too, see PassageSharingSheets.

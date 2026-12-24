@@ -7,9 +7,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.sheets.SheetHost
@@ -73,7 +70,6 @@ internal fun CompassStatus(reading: CompassReading?, switches: LocationSwitches?
 
 @Composable
 internal fun BoxScope.FinderSheet(visible: Boolean, title: String, close: () -> Unit, content: @Composable () -> Unit) {
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = visible, onBackCompleted = close)
     SheetHost(visible, onDismiss = close) {
         BoxWithConstraints {
             val top = with(LocalDensity.current) { WindowInsets.safeDrawing.getTop(this).toDp() }

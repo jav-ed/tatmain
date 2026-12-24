@@ -6,6 +6,7 @@ import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.signature.WelcomeScene
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.settings.AppIcon
+import com.example.quran.core.translations.mistakes.KNOWN_MISTAKES_TITLE
 import com.example.quran.core.settings.ReadingSettings
 
 internal enum class RowKind { Home, Link, Play, AllReading }
@@ -84,7 +85,7 @@ internal fun settingsIndex(
             topic(SettingsTopic.Feedback, LucideIcons.Vibrate, "haptics vibration celebration"),
         )),
         SettingsGroup("On this phone", buildList {
-            links.openDownloads?.let { add(SettingsItem("Downloads", "Translations and recitations on this phone", LucideIcons.Download, it, "storage offline audio")) }
+            links.openDownloads?.let { add(SettingsItem("Downloads", if (links.updatesWait) "A newer version waits for you" else "Translations and recitations on this phone", LucideIcons.Download, it, "storage offline audio")) }
             add(SettingsItem("Back up and restore", "Saved items, reading progress and settings", LucideIcons.Archive, links.openBackup, "backup export import password restore file"))
         }),
         SettingsGroup("About", listOf(
@@ -92,6 +93,7 @@ internal fun settingsIndex(
                 "animation meaning introduction " + WelcomeScene.entries.joinToString(" ") { it.label }),
             SettingsItem(CREDITS_TITLE, "The people behind the work, and every source", LucideIcons.ScrollText, links.openCredits, "sources credits licences licenses"),
             SettingsItem("Check Arabic (Quran)", "Checks that every surah and ayah is there and in its place. It does not compare the letters.", LucideIcons.FileCheck, links.openTextCheck, "verify text"),
+            SettingsItem(KNOWN_MISTAKES_TITLE, "In the translations, and why these are still here", LucideIcons.CircleAlert, links.openMistakes, "wrong error translation correction missing"),
             SettingsItem("Privacy", "What stays on your phone and what leaves it", LucideIcons.ShieldCheck, links.openPrivacy, "data"),
             SettingsItem("Contact us", "Questions, mistakes and anything about a source", LucideIcons.Mail, links.openContact, "email help"),
         )),

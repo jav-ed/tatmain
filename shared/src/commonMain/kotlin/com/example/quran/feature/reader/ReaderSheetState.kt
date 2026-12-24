@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.mapSaver
+import com.example.quran.core.translations.mistakes.MistakeHere
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.SavedPassage
 import com.example.quran.feature.reader.share.CardLook
@@ -27,6 +28,10 @@ class ReaderSheetState(start: AyahRef) {
     var compareOpen by mutableStateOf(false)
     /** The reasons to write to us about the ayah of [actionsRef]. */
     var reportOpen by mutableStateOf(false)
+    /** Why there is a notice at the ayah of [actionsRef] in the translation [mistakeIn]. */
+    var mistakeOpen by mutableStateOf(false)
+    var mistakeIn by mutableStateOf("")
+        private set
     var notesOpen by mutableStateOf(false)
     var notesPassage by mutableStateOf(SavedPassage(start))
         private set
@@ -42,6 +47,12 @@ class ReaderSheetState(start: AyahRef) {
     fun openActions(ref: AyahRef) {
         actionsRef = ref
         actionsOpen = true
+    }
+
+    fun openMistake(here: MistakeHere) {
+        actionsRef = here.ref
+        mistakeIn = here.translationId
+        mistakeOpen = true
     }
 
     fun openNotes(ref: AyahRef) {
@@ -62,20 +73,23 @@ class ReaderSheetState(start: AyahRef) {
         // Only primitives/metadata enter saved state. The repository and its Quran files remain outside it.
         val Saver = mapSaver(
             save = { state: ReaderSheetState -> mapOf(
-                "version" to 5, "actionsSurah" to state.actionsRef.surah, "actionsAyah" to state.actionsRef.ayah,
+                "version" to 6, "actionsSurah" to state.actionsRef.surah, "actionsAyah" to state.actionsRef.ayah,
                 "surahsOpen" to state.surahsOpen, "actionsOpen" to state.actionsOpen, "compareOpen" to state.compareOpen, "reportOpen" to state.reportOpen,
+                "mistakeOpen" to state.mistakeOpen, "mistakeIn" to state.mistakeIn,
                 "notesOpen" to state.notesOpen, "notesPassage" to state.notesPassage.toString(),
                 "collectOpen" to state.collectOpen, "collectPassage" to state.collectPassage.toString(),
             ) + state.sharing.toSaved() },
             restore = { saved ->
                 val version = saved.required<Int>("version")
-                check(version in 1..5) { "Unsupported reader-sheet saved-state version: $version" }
+                check(version in 1..6) { "Unsupported reader-sheet saved-state version: $version" }
                 ReaderSheetState(AyahRef(saved.required("actionsSurah"), saved.required("actionsAyah"))).apply {
                     // Versions 1 and 2 are from before "Go to a surah": it was never open.
                     surahsOpen = if (version < 3) false else saved.required("surahsOpen")
                     actionsOpen = saved.required("actionsOpen")
                     compareOpen = saved.required("compareOpen")
                     reportOpen = if (version < 5) false else saved.required("reportOpen")
+                    mistakeIn = if (version < 6) "" else saved.required("mistakeIn")
+                    mistakeOpen = if (version < 6) false else saved.required("mistakeOpen")
                     notesPassage = SavedPassage.parse(saved.required("notesPassage"))
                     notesOpen = saved.required("notesOpen")
                     // Version 1 only had single-ayah cards, tied to actionsRef. This is an explicit saved-state migration.

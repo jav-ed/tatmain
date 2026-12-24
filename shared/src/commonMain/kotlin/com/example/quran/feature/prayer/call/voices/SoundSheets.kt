@@ -15,9 +15,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.downloads.pack.PackSheetLayer
 import com.example.quran.core.design.components.downloads.pick.PickSheetLayer
 import com.example.quran.core.design.components.downloads.isOffline
@@ -103,12 +100,10 @@ class SoundSheets internal constructor(private val state: MutableState<SheetStat
     internal fun askAll() { state.value = state.value.copy(open = false, asking = true) }
     internal fun stopAsking() { state.value = state.value.copy(asking = false, open = true) }
 
-    /** The system Back: out of an ask or a download into the voices, out of the second step into the list, and out of the list. */
+    /** The system Back in the sheet of the voices: out of the second step into the list, and out of the list. An ask and a download are sheets of their own. */
     internal fun back() {
         val now = state.value
         when {
-            now.pack != null -> closePack()
-            now.asking -> stopAsking()
             now.choosing -> unchoose()
             now.expanded -> expand(false)
             now.searching -> search("", false)
@@ -132,7 +127,6 @@ fun BoxScope.SoundSheetLayers(call: CallControl, sheets: SoundSheets, window: Sc
     val voices by produceState<List<AdhanVoice>?>(null) { value = AdhanVoices.load() }
     val states by center.states.collectAsState()
     val removing by center.removalState.collectAsState()
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = sheets.open || sheets.pack != null || sheets.asking, onBackCompleted = sheets::back)
     // Reset only for an intentional search or filter change. Pack details leave this effect mounted.
     val browsing = sheets.open || sheets.asking || sheets.pack != null
     LaunchedEffect(browsing) { if (!browsing) sheets.scroll.scrollTo(0) }
@@ -141,7 +135,7 @@ fun BoxScope.SoundSheetLayers(call: CallControl, sheets: SoundSheets, window: Sc
     val playback by player.state.collectAsState()
     val listening = sheets.library.expanded && !sheets.choosing && !playback.isCall && sheets.heard != null && voices != null
     // Keep one host alive across both sizes. Removing the host would stop the preview.
-    SheetHost(sheets.open, onDismiss = { if (listening) sheets.expand(false) else sheets.close() }, showGrip = !listening) {
+    SheetHost(sheets.open, onDismiss = { if (listening) sheets.expand(false) else sheets.close() }, showGrip = !listening, onBack = sheets::back) {
         VoicesSheet(call, sheets, voices, visible, window, listening, previewSky)
     }
     // A voice that has just come is heard next: back in the list with it in hand and playing, where the bar under it offers its prayers. A call that sounds at its time is not interrupted.

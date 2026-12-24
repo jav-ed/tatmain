@@ -9,6 +9,7 @@ import com.example.quran.core.personal.RestoreResult
 import com.example.quran.core.settings.ReadingSizes
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.model.SavedPassage
+import com.example.quran.core.translations.list.TranslationList
 import com.example.quran.viewmodel.AppViewModel
 
 /** What the screens can ask the app to do, in one object, so the wiring in App.kt does not grow with every feature. */
@@ -23,6 +24,7 @@ class AppActions(
     val markWelcomed: () -> Unit,
     val checkText: suspend () -> TextCheck,
     val loadTranslation: suspend (String) -> Translation,
+    val loadTranslationList: suspend () -> TranslationList,
     val searchTranslations: suspend (ids: List<String>, query: String, limit: Int) -> TranslationResults,
     val clearRecentPlaces: () -> Unit,
     val setHighlight: (AyahRef, HighlightColor?) -> Unit,
@@ -58,6 +60,7 @@ fun AppViewModel.actions() = AppActions(
     markWelcomed = ::markWelcomed,
     checkText = ::checkText,
     loadTranslation = translations::get,
+    loadTranslationList = ::translationList,
     searchTranslations = translations::search,
     clearRecentPlaces = places::clearRecent,
     setHighlight = personal::setHighlight,

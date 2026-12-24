@@ -35,12 +35,6 @@ class PassageSharingState(start: SavedPassage) {
         cardOpen = true
     }
 
-    /** Closes whichever of the two is open (the sheets keep their passages while they slide away). */
-    fun close() {
-        shareOpen = false
-        cardOpen = false
-    }
-
     /** Only primitives enter saved state. The keys are the ones the reader's saved state has always used for these sheets. */
     fun toSaved(): Map<String, Any> = mapOf(
         "cardOpen" to cardOpen, "cardLook" to cardLook.name,

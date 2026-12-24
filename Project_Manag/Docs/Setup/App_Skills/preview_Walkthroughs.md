@@ -8,6 +8,8 @@ uv run "$P/offscreen.py" --script Code/Development/Preview/Flows/continuous_Read
 uv run "$P/pages.py" Code/Development/Preview/Pages/pages_home.toml Scratch/Screenshots/Home review
 ```
 
+**A whole page list in about a minute (2026-12-24):** `uv run Code/Development/Preview/pages_parallel.py LIST.toml OUT_FOLDER PREFIX [--only a,b]` builds once and then draws four pages at a time. `pages.py` asks Gradle again for every page. `pages_mistakes.toml` has the notice at an ayah, "Why?", the page "Known mistakes" and the updates in Downloads; its setup line `newerVersions: en.sarwar` lays down a later release of our list, so an update waits and, taken, does not arrive.
+
 The [home contact sheet](../../../../Code/Development/Preview/home_sheet.py), [palette measurements](../../../../Code/Development/Preview/theme_contrast.py) and [native design references](../../../../Code/Development/Preview/native_sketch.py) depend on Tatmain’s artwork or source. Shared tools stay in `app-skills`.
 
 ## Home and gestures

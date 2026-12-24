@@ -1,5 +1,6 @@
 package com.example.quran.feature.reader.actions
 
+import com.example.quran.core.translations.mistakes.noticesFor
 import com.example.quran.core.app.AppState
 import com.example.quran.core.model.ArabicScript
 import com.example.quran.core.model.Quran
@@ -15,5 +16,5 @@ fun passageText(state: AppState.Ready, quran: Quran, passage: SavedPassage): Str
     val indexes = (passage.first.ayah - 1) until passage.last.ayah
     val arabic = quran.arabic.surah(passage.surah).slice(indexes)
     val translation = state.translation?.plain?.surah(passage.surah)?.slice(indexes)
-    return passageCopyText(surah, passage.first.ayah, arabic, ArabicScript.Madani.source, translation, translation?.let { state.translation.info.credit })
+    return passageCopyText(surah, passage.first.ayah, arabic, ArabicScript.Madani.source, translation, translation?.let { state.translation.info.credit }, state.translation?.mistakes?.noticesFor(passage).orEmpty())
 }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,6 +32,8 @@ import androidx.compose.ui.unit.sp
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.feature.reader.ayah.TranslationLineText
 import com.example.quran.core.design.components.loading.rosettePath
+import com.example.quran.core.design.icons.LucideIcon
+import com.example.quran.core.design.icons.LucideIcons
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.typography.translationFace
 import com.example.quran.core.design.typography.translationStyle
@@ -92,7 +95,12 @@ fun ShareCard(content: CardContent, look: CardLook, layer: GraphicsLayer, modifi
                     Spacer(Modifier.height(18.dp))
                     Box(Modifier.width(48.dp).height(1.dp).background(look.ornament.copy(alpha = 0.6f)))
                     Spacer(Modifier.height(18.dp))
-                    TranslationLineText(
+                    ayah.notice?.let {
+                        CardNotice(it, look)
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    // A translation that has no words for this ayah is said by the notice alone.
+                    if (translation.text.isNotBlank()) TranslationLineText(
                         translation.text,
                         translationStyle(translationFace(translation.id), 15f).copy(textDirection = TextDirection.Content),
                         modifier = Modifier.fillMaxWidth(),
@@ -113,5 +121,13 @@ fun ShareCard(content: CardContent, look: CardLook, layer: GraphicsLayer, modifi
             Spacer(Modifier.height(10.dp))
             TatmainWordmark(look.ornament, SHARE_WORDMARK_WIDTH)
         }
+    }
+}
+
+@Composable
+private fun CardNotice(line: String, look: CardLook) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        LucideIcon(LucideIcons.CircleAlert, look.ornament, size = 13.dp)
+        QuranText(line, QuranTheme.typography.caption.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold, textDirection = TextDirection.ContentOrLtr), color = look.ornament)
     }
 }

@@ -3,9 +3,10 @@ package com.example.quran.core.search.translation
 import com.example.quran.core.model.AyahRef
 import com.example.quran.core.model.TranslationInfo
 import com.example.quran.core.model.ExplanationPlace
+import com.example.quran.core.translations.mistakes.MistakeHere
 
-/** One source/ayah match. [text] is the original display string, never the matching key. */
-class TranslationHit(val ref: AyahRef, val text: String, val source: TranslationInfo, val ranges: List<IntRange>)
+/** One source/ayah match. [text] is the original display string, never the matching key. [mistake] is what we know to be wrong there: the words can belong to another ayah. */
+class TranslationHit(val ref: AyahRef, val text: String, val source: TranslationInfo, val ranges: List<IntRange>, val mistake: MistakeHere? = null)
 
 /** An ayah whose translation does not hold the words, but one of its explanations does. [text] is that explanation exactly as published, never the words of the ayah. */
 class ExplanationHit(val place: ExplanationPlace, val text: String, val source: TranslationInfo, val ranges: List<IntRange>)

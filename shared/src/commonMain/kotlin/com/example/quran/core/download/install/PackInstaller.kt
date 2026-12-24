@@ -44,8 +44,8 @@ class PackInstaller(
             alongside(pack) { onProgress(InstallProgress.TryingAgain(it)) }
             installClaimed(pack, onProgress)
         } catch (changed: DownloadFailure.ChangedAtSource) {
-            // This also covers a fetcher/processor that detects changed input itself: failed integrity must release the unfinished claim.
-            store.remove(pack)
+            // This also covers a fetcher/processor that detects changed input itself: failed integrity must release the unfinished claim. The version an update was to replace stays.
+            if (pack.files.all { it.olderStays } && store.owns(pack) && store.isReady(pack)) store.abandonUpdate(pack) else store.remove(pack)
             throw changed
         }
     }
@@ -73,8 +73,8 @@ class PackInstaller(
         val reused = mutableSetOf<Int>()
         for ((index, file) in pack.files.withIndex()) {
             coroutineContext.ensureActive()
-            // A file of unknown size is fetched and judged again every time: a leftover cannot be told from the right file by its length.
-            if (file.sizeIsHint) continue
+            // A file of unknown size, or one that may be the older version, is fetched and judged again every time: a leftover cannot be told from the right file by its length.
+            if (file.sizeFromReceipt) continue
             val target = store.pathOf(file)
             if (!files.exists(target)) continue
             if (files.metadata(target).size != file.bytes || (file.sha256 != null && store.sha256Of(target) != file.sha256)) {

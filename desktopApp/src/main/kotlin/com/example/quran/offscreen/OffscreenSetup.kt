@@ -77,6 +77,8 @@ class Setup(
     val downloads: String?,
     /** Translation IDs (de.aburida) or full recording group IDs (juz:ar.husary:30) seeded through the installer before startup. */
     val downloaded: List<String>,
+    /** Translation IDs of which our list names a newer version, so the place for updates has something to say (`newerVersions: en.sarwar`). */
+    val newerVersions: List<String>,
     val downloadNetwork: com.example.quran.core.download.policy.DownloadNetwork?,
     val wifiOnly: Boolean,
     /** Whether the clock of the app is driven by hand (`clock: hand`): time passes only through `wait:`, so a shot shows an exact moment of an animation. */
@@ -124,7 +126,7 @@ class Setup(
 class SeededGoal(val ayahsPerDay: Int, val startIndex: Int, val marks: Map<Int, Int>)
 
 /** The names that set up the run, as written on a line of the script (`theme: Dark`). */
-val SETUP_NAMES = setOf("text", "loader", "size", "density", "fontScale", "direction", "reduceMotion", "blur", "statusBar", "splash", "emblems", "savedDuas", "route", "position", "listening", "theme", "layout", "font", "arabicSize", "translationSize", "translation", "background", "animate", "follow", "lightTheme", "darkTheme", "systemDark", "reciter", "audio", "autoScroll", "explanations", "focus", "places", "searches", "moreTranslations", "highlights", "saved", "notes", "collections", "goal", "goalStart", "goalMarks", "downloads", "downloaded", "downloadNetwork", "wifiOnly", "clock", "celebration", "touchFeedback", "interfaceFont", "translationFont", "prayer", "now", "locate", "calendar", "calendarNotices", "call", "callAsk", "callOn", "callReminder", "home", "duas")
+val SETUP_NAMES = setOf("text", "loader", "size", "density", "fontScale", "direction", "reduceMotion", "blur", "statusBar", "splash", "emblems", "savedDuas", "route", "position", "listening", "theme", "layout", "font", "arabicSize", "translationSize", "translation", "background", "animate", "follow", "lightTheme", "darkTheme", "systemDark", "reciter", "audio", "autoScroll", "explanations", "focus", "places", "searches", "moreTranslations", "highlights", "saved", "notes", "collections", "goal", "goalStart", "goalMarks", "downloads", "downloaded", "newerVersions", "downloadNetwork", "wifiOnly", "clock", "celebration", "touchFeedback", "interfaceFont", "translationFont", "prayer", "now", "locate", "calendar", "calendarNotices", "call", "callAsk", "callOn", "callReminder", "home", "duas")
 
 /** Builds the setup from the lines whose name is a setup name. Anything that does not fit stops the run. */
 fun parseSetup(values: Map<String, String>): Setup {
@@ -195,6 +197,7 @@ fun parseSetup(values: Map<String, String>): Setup {
         audioFromDownloads = values["audio"] == "downloaded",
         downloads = values["downloads"]?.also { require(it in setOf("instant", "halfway", "offline", "changed", "interrupted", "hosted")) { "downloads is instant, halfway, offline, changed, interrupted or hosted, not '$it'" } },
         downloaded = values["downloaded"]?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList(),
+        newerVersions = values["newerVersions"]?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList(),
         downloadNetwork = values["downloadNetwork"]?.let(com.example.quran.core.download.policy.DownloadNetwork::valueOf),
         wifiOnly = values["wifiOnly"]?.let { parseOnOff("wifiOnly", it) } ?: false,
         handClock = values["clock"]?.also { require(it in setOf("hand", "settled")) { "clock is hand or settled, not '$it'" } } == "hand",

@@ -10,7 +10,7 @@ class LanguageIndexTest {
         val packs = TranslationPacks.parse(listOf(
             "en.one|English|A", "en.two|English|B", "fr.three|French|C",
             "en.transliteration|English|D", "tr.transliteration|Turkish|E",
-        ).joinToString("\n") { "translation|$it|Some Name|date|123|https://example.test/pack" })
+        ).joinToString("\n") { "translation|$it|Some Name|date|123|https://tanzil.net/trans/${it.substringBefore('|')}" })
         val index = LanguageIndex(listOf(TranslationChoice("en.one", "English", "A")), packs)
         val english = index.languages.first { it.matchesDevice("en") }
         assertEquals(2, english.editions.size)

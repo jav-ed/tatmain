@@ -35,12 +35,18 @@ enum class AssetKind(val label: String, val plural: String, val useWords: String
  * without telling us: such a file is held by its size, and its pack checks the content in its own way.
  * A provider that makes the file on request (Tanzil's Quran text) gives no length that stays the same: with [sizeIsHint] the [bytes] are only a guess
  * for the progress bar and the room check, and the pack's [DownloadPack.check] is the only judge of what arrives.
+ * With [olderStays] an earlier version on the phone stays in use when the catalog names a newer one, until the reader takes that one (owner, 2026-12-24): [bytes] then holds only for what arrives,
+ * and the receipt says how big the held one is.
  */
-class PackFile(val url: String, val path: String, val sha256: String?, val bytes: Long, val sizeIsHint: Boolean = false) {
+class PackFile(val url: String, val path: String, val sha256: String?, val bytes: Long, val sizeIsHint: Boolean = false, val olderStays: Boolean = false) {
+    /** The size on the phone may differ from the catalog's; then only the receipt knows it. */
+    val sizeFromReceipt: Boolean get() = sizeIsHint || olderStays
+
     init {
         require(url.startsWith("https://")) { "A download address must be https: $url" }
         require(sha256 == null || sha256.length == SHA256_HEX_LENGTH) { "A SHA-256 has 64 hex characters: $sha256" }
         require(!path.startsWith("/") && ".." !in path) { "A path inside the app's files must be relative and stay inside: $path" }
+        require(!olderStays || sha256 == null) { "A file with a hash is held against it, so an older one cannot stay: $path" }
         require(!sizeIsHint || sha256 == null) { "A file whose size is only a hint cannot carry a hash: $path" }
     }
 }
@@ -62,6 +68,8 @@ class DownloadPack(
     val by: String? = null,
     val thanked: List<String> = listOf(provider.displayName),
     val alsoFrom: DataProvider? = null,
+    /** Which version the catalog names, in the words of its publisher, for a kind that has versions. */
+    val version: String? = null,
     /** What the installer reads in the fetched files before it places anything (see [ContentCheck]). */
     val check: ContentCheck? = null,
 ) {

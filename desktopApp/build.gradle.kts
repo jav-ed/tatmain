@@ -41,6 +41,7 @@ tasks.register<JavaExec>("offscreen") {
     systemProperty("quran.assets.dir", assetsDir)
     systemProperty("quran.providerCopies.dir", previewCopies.get())
     systemProperty("quran.catalog", File(assetsDir, "Code/download_catalog.txt").path)
+    systemProperty("quran.translations.list", File(assetsDir, "Code/Translations/app_list.txt").path)
     systemProperty("quran.recitation.catalog", File(assetsDir, "Code/download_catalog_recitations.txt").path)
     systemProperty("quran.font.catalog", File(assetsDir, "Code/Fonts/catalog.txt").path)
     providers.gradleProperty("quran.preview.fontTrustStore").orNull?.let { trust ->

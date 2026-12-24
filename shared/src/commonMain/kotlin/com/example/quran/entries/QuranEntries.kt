@@ -5,6 +5,10 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.example.quran.core.download.kinds.TranslationPacks
+import com.example.quran.feature.reader.ReaderMistakes
+import com.example.quran.navigation.KnownMistakesPage
+import com.example.quran.navigation.DownloadsPage
 import com.example.quran.core.app.AppState
 import com.example.quran.core.design.backdrop.scene.OnBackground
 import com.example.quran.core.design.components.loading.QuranTextPage
@@ -82,6 +86,11 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                             onZoomText = actions::zoomText,
                             onOpenFacts = { open(SurahFactsPage(it)) },
                             device = ReaderDevice(platform.shareText, platform.shareImage, platform.keepScreenOn, platform.appVersion),
+                            mistakes = ReaderMistakes(
+                                onOpenAll = { open(KnownMistakesPage) },
+                                isCorrected = { id -> waitingUpdates.any { it.packId == TranslationPacks.ID_PREFIX + id } },
+                                onOpenUpdates = { open(DownloadsPage) },
+                            ),
                             loadTranslation = actions.loadTranslation,
                             // The reader follows the player into the next surah by itself (R12), so the app only says what the player holds.
                             audio = ReaderAudio(

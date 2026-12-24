@@ -3,6 +3,7 @@ package com.example.quran.feature.reader.ayah
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import com.example.quran.core.translations.mistakes.MistakeHere
 import com.example.quran.core.app.AppState
 import com.example.quran.core.design.typography.translationFace
 import com.example.quran.core.design.typography.translationStyle
@@ -22,6 +23,6 @@ internal fun foundTranslation(state: AppState.Ready, found: FoundText?, layout: 
     // The page can lie under others while its translation is removed from the phone in Downloads. Then nothing is left to show.
     val choice = state.translationChoices.firstOrNull { it.id == found.translationId } ?: return null
     val translation by produceState<Translation?>(null, found.translationId) { value = load(found.translationId) }
-    val slot = translation?.let { TranslationSlot.Text(it.passages.ayah(found.ref), it.explanations?.of(found.ref).orEmpty()) } ?: TranslationSlot.Loading
+    val slot = translation?.let { TranslationSlot.Text(it.passages.ayah(found.ref), it.explanations?.of(found.ref).orEmpty(), it.mistakes.at(found.ref)?.let { mistake -> MistakeHere(choice.id, found.ref, mistake) }) } ?: TranslationSlot.Loading
     return TranslationLine(slot, choice.label, translationStyle(translationFace(choice.id, settings.translationFont), size, settings.lineSpacing), settings.explanationsOpen, found.explanation)
 }

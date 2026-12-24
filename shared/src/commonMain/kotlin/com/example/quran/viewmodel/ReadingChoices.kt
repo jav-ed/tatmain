@@ -2,6 +2,7 @@ package com.example.quran.viewmodel
 
 import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.download.install.DownloadCenter
+import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.settings.ReadingSettings
 import com.example.quran.core.settings.SettingsStore
@@ -10,6 +11,7 @@ import com.example.quran.core.settings.withoutMissing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 
 /** The reader's choices of how to read (layout, text, theme, translations): changing them, saving them, and keeping the translations that are shown loaded. */
@@ -73,6 +75,14 @@ class ReadingChoices(
     fun followDownloads(center: DownloadCenter) {
         scope.launch {
             center.availableIds(AssetKind.Translation).collect { refreshChoices() }
+        }
+        // An update changes the text of a translation and not the list of them: the one on the page is read again, so the corrected words show at once.
+        scope.launch {
+            center.arrived.filter { it.kind == AssetKind.Translation }.collect { pack ->
+                val id = TranslationPacks.translationId(pack.id)
+                translations.forget(id)
+                holder.readyOrNull()?.settings?.takeIf { id in it.shownTranslationIds }?.let { loadShown(it) }
+            }
         }
     }
 

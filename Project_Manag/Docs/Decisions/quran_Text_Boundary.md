@@ -13,6 +13,8 @@
 
 A translation is someone's published work. It is shown exactly as published, and we never edit it either.
 
+**A translation in which we know of mistakes (owner, 2026-12-24).** In some published translations an ayah shows the words of another one, or a part is missing. A wrong translation of the words of Ar-Rahman is a serious matter. We offer such a text all the same when far more in it is sound and beneficial, and we hope that Ar-Rahman accepts this from us. We do not correct it ourselves: the words belong to the translator, and in a language we do not speak we could make new mistakes. Instead, the app shows a notice at the ayah and lists the known mistakes, the reader can tell us of more, and what we find is inshallah reported to the publisher. The dropped options: leaving the whole text out, which also takes away what is sound in it, and correcting it ourselves. The list and how a mistake is reported: Quran_Resources (`Project_Manag/Docs/External/Written_Translations/reporting.md`).
+
 **What is allowed:** importing the text unchanged from the verified source chosen for it, displaying it exactly as imported, referring to it by surah and ayah number, and our own words around it (titles, labels, notices) in the [natural voice](../Brand/natural_Voice.md).
 
 **For agents and contributors:** never type Quran text from memory into code, tests, fixtures, docs, commit messages, screenshots or examples. Use a surah and ayah reference or the import instead. If a task seems to require changing the text, stop and ask the owner.

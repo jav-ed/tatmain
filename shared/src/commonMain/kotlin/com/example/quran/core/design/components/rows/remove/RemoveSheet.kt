@@ -8,9 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.buttons.PrimaryButton
 import com.example.quran.core.design.components.controls.buttons.TextButton
@@ -38,7 +35,6 @@ fun BoxScope.RemoveSheet(asked: RemoveAsk?, onClose: () -> Unit) {
     val last = remember { arrayOfNulls<RemoveAsk>(1) }
     if (asked != null) last[0] = asked
     val ticks = rememberTicks()
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = asked != null, onBackCompleted = onClose)
     SheetHost(visible = asked != null, onDismiss = onClose) {
         SheetSurface(verticalArrangement = Arrangement.Top, horizontalAlignment = Alignment.Start) {
             val ask = last[0] ?: return@SheetSurface

@@ -14,6 +14,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import com.example.quran.core.translations.mistakes.MistakeHere
+import com.example.quran.core.design.components.text.MistakeNotice
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.text.QuranText
@@ -68,8 +70,10 @@ fun CompareTranslationsSheet(
                 if (translation == null) {
                     QuranText("Loading the translation…", typography.caption, color = colors.textSecondary)
                 } else {
+                    val ref = AyahRef(surah.number, ayah)
+                    translation.mistakes.at(ref)?.let { MistakeNotice(MistakeHere(choice.id, ref, it), onWhy = null) }
                     TranslationLineText(
-                        translation.lines.ayah(AyahRef(surah.number, ayah)),
+                        translation.lines.ayah(ref),
                         translationStyle(translationFace(choice.id, settings.translationFont), settings.translationSize, settings.lineSpacing).copy(textDirection = TextDirection.Content),
                         modifier = Modifier.fillMaxWidth(),
                     )

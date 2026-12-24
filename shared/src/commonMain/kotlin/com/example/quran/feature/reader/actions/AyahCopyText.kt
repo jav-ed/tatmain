@@ -17,8 +17,9 @@ fun ayahCopyText(surah: SurahInfo, ayah: Int, arabic: String, arabicSource: Stri
  * The same for a run of ayat (feature P1): [arabic] holds the ayat of one surah from ayah [first] on, and [translation], when given, the
  * translations of the same ayat. Each ayah is its Arabic and then its translation, a blank line apart from the next ayah. The place
  * names the run ("Al-Baqara 2:5-9"). One ayah gives exactly the text of [ayahCopyText].
+ * [notices] are the mistakes we know of in this translation at these ayat, in our own words (`noticesFor`): whoever gets the text sees them too.
  */
-fun passageCopyText(surah: SurahInfo, first: Int, arabic: List<String>, arabicSource: String, translation: List<String>?, translationCredit: String?): String {
+fun passageCopyText(surah: SurahInfo, first: Int, arabic: List<String>, arabicSource: String, translation: List<String>?, translationCredit: String?, notices: List<String> = emptyList()): String {
     require(arabic.isNotEmpty()) { "A copied passage needs at least one ayah" }
     require((translation == null) == (translationCredit == null)) { "A copied translation needs its name, and a name needs its translation" }
     require(translation == null || translation.size == arabic.size) { "The translation has ${translation?.size} ayat, the Arabic ${arabic.size}" }
@@ -33,5 +34,6 @@ fun passageCopyText(surah: SurahInfo, first: Int, arabic: List<String>, arabicSo
         if (last > first) append('-').append(last)
         append("\nArabic text: ").append(arabicSource)
         if (translationCredit != null) append("\nTranslation: ").append(translationCredit)
+        notices.forEach { append('\n').append(it) }
     }
 }
