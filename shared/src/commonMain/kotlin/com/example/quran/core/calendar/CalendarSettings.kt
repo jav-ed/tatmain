@@ -25,13 +25,14 @@ enum class DateLead(val label: String) {
  * What the reader chose for the Islamic calendar: the way of counting, the adjustment of the Hijri date in days (the sign is [HijriConverter]'s: +1 puts the date a day ahead, so
  * a reader whose country begins a month a day after the count needs -1), the day the weeks of the month grid begin on, and which calendar a date is written in first ([DateLead]).
  * The defaults are the way the app counted before the reader could choose: Umm al-Qura, no adjustment (Project_Manag/Docs/Calendar/calculations.md), with the Hijri date leading.
- * The adjustment moves the Hijri date only, never the Gregorian one.
+ * The adjustment moves the Hijri date only, never the Gregorian one. [dayMoons] shows the moon of its night on every day of the month grid; off by default, so the figures stay calm.
  */
 data class CalendarSettings(
     val count: HijriCount = HijriCount.UmmAlQura,
     val adjustmentDays: Int = 0,
     val weekStart: WeekStart = WeekStart.Monday,
     val lead: DateLead = DateLead.Hijri,
+    val dayMoons: Boolean = false,
 ) {
     init {
         require(adjustmentDays in -HijriConverter.MAX_ADJUSTMENT_DAYS..HijriConverter.MAX_ADJUSTMENT_DAYS) {

@@ -1,0 +1,18 @@
+# The calendar page at a large text size (add "fontScale: 2.0"): both views of the sky, a month with a long name, and the month with moons further down.
+route: calendar
+now: 2026-12-24T09:30:00Z
+clock: settled
+shot: 1_night.png
+tap: Ramadan inshallah in 46 days
+wait: 900
+shot: 2_days_left.png
+tap: Show the selected day
+wait: 900
+tap: Previous month, Jumada al-Akhirah
+wait: 900
+shot: 3_long_name.png
+tap: Today
+wait: 900
+swipe: up
+wait: 900
+shot: 4_month.png

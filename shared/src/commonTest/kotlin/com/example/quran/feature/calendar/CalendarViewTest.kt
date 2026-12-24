@@ -11,6 +11,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /** What the pages are given: the month of the selected day, the move to the next month, the days that are coming, the year of days, and the count's own message where it cannot answer. */
@@ -46,15 +47,15 @@ class CalendarViewTest {
     }
 
     @Test
-    fun movingToANeighbouringMonthSelectsTodayIfItIsThereAndTheFirstDayIfNot() {
-        val thisMonth = shown()
-        val next = CalendarView.dayAfterMoving(thisMonth, 1, today, defaults)
-        assertEquals(CalendarDay(2026, 10, 12), next, "Jumada al-Ula begins the next day and today is not in it")
-        val back = CalendarView.dayAfterMoving(shown(next), -1, today, defaults)
-        assertEquals(today, back, "today is in Rabi' al-Thani")
-        val earlier = CalendarView.dayAfterMoving(thisMonth, -1, today, defaults)
-        assertEquals(CalendarDay(2026, 8, 14), earlier)
-        assertFailsWith<IllegalArgumentException> { CalendarView.dayAfterMoving(thisMonth, 2, today, defaults) }
+    fun turningToAnotherMonthKeepsTheNumberOfTheDayAndGoesToTodayWhereItIs() {
+        val month = shown().grid.month
+        val seventh = shown().grid.days[6].gregorian
+        val next = CalendarView.dayIn(month.next(), seventh, today, defaults)
+        assertEquals(7, assertNotNull(shown(next).grid.cellOf(next)).hijri.day)
+        assertEquals(today, CalendarView.dayIn(month, next, today, defaults), "today is in Rabi' al-Thani")
+        // A month of 29 days has no 30th: the last day stands for it.
+        val short = generateSequence(month.next()) { it.next() }.first { CalendarView.show(it, defaults).grid.days.size == 29 }
+        assertEquals(CalendarView.show(short, defaults).grid.last, CalendarView.dayIn(short, today, today, defaults), "today is the 30th")
     }
 
     @Test

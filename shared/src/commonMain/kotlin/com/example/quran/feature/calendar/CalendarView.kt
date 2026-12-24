@@ -53,12 +53,15 @@ object CalendarView {
         )
     }
 
-    /** The selected day after moving to the month [delta] months away (-1 or 1): today if it is in that month, else the first day of it. */
-    fun dayAfterMoving(view: MonthView.Shown, delta: Int, today: CalendarDay, settings: CalendarSettings): CalendarDay {
-        require(delta == -1 || delta == 1) { "The calendar moves one month at a time, $delta was asked for" }
-        val target = if (delta < 0) view.grid.month.previous() else view.grid.month.next()
-        val grid = MonthGrid.of(target, settings.count, settings.adjustmentDays, settings.weekStart)
-        return if (grid.cellOf(today) != null) today else grid.first
+    /**
+     * The day that is selected when the reader turns to [month] from [selected]: today if it is in it, else the day with the same number, or the last one of a shorter month. Keeping the number
+     * keeps the moon over the grid nearly still while the months pass; with the first day it jumped back to a new moon at every step.
+     */
+    fun dayIn(month: HijriMonth, selected: CalendarDay, today: CalendarDay, settings: CalendarSettings): CalendarDay {
+        val grid = MonthGrid.of(month, settings.count, settings.adjustmentDays, settings.weekStart)
+        if (grid.cellOf(today) != null) return today
+        val number = HijriConverter.toHijri(selected, settings.count, settings.adjustmentDays).date.day
+        return grid.days[minOf(number, grid.days.size) - 1].gregorian
     }
 
     /**

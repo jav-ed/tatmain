@@ -22,6 +22,7 @@ import com.example.quran.core.design.components.pages.PageSection
 import com.example.quran.core.design.components.rows.ChoiceRow
 import com.example.quran.core.design.components.rows.ChoiceRows
 import com.example.quran.core.design.components.text.ExplainedText
+import com.example.quran.core.design.components.rows.SwitchRow
 import com.example.quran.core.design.components.text.QuranText
 import com.example.quran.core.design.layout.Spacing
 import com.example.quran.core.design.theme.QuranTheme
@@ -100,6 +101,9 @@ fun CalendarSettingsScreen(control: CalendarControl, onBack: () -> Unit, onOpenN
 
         PageSection("The week begins on") {
             SegmentedTabs(WeekStart.entries.map { it.label }, selected = settings.weekStart.ordinal, onSelect = { control.change { s -> s.copy(weekStart = WeekStart.entries[it]) } })
+        }
+        PageSection("The moon") {
+            SwitchRow("A moon over every day", settings.dayMoons, { on -> control.change { it.copy(dayMoons = on) } }, description = "The month on the calendar page shows how the moon looks each night. It is calculated and does not say whether the new moon was sighted.")
         }
         if (onOpenNotices != null) PageSection("Calendar notices") {
             TextButton("Choose days for a notice", onOpenNotices, atStart = true)

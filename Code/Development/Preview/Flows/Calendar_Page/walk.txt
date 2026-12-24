@@ -1,0 +1,37 @@
+# The calendar page in one run: the two views of the sky, a month turned by the finger and by its name, a day that matters, the bar over the scrolled page and the moon over every day.
+# Run with --output-dir; add "theme: Dark", "fontScale: 2.0", "direction: rtl" or another size on the command line for the other looks.
+route: calendar
+now: 2026-12-24T09:30:00Z
+clock: settled
+shot: 1_night.png
+tap: Ramadan inshallah in 46 days
+wait: 900
+see: Ramadan inshallah in 46 days, Monday 8 February 2027
+shot: 2_days_left.png
+tap: Eid al-Adha
+wait: 900
+shot: 3_adha.png
+tap: Previous month, Jumada al-Akhirah
+wait: 900
+shot: 4_previous.png
+tap: Today
+wait: 900
+tap: Tuesday 5 January 2027, 27 Rajab 1448, Laylat al-Mi'raj (Isra and Mi'raj)
+wait: 900
+# A selected day turns the sky back to its first view.
+see: Tuesday, 27 Rajab 1448, 5 January 2027 · Umm al-Qura
+shot: 5_day_that_matters.png
+reveal: Convert a date
+wait: 600
+shot: 6_scrolled.png
+tap: Calendar settings
+wait: 600
+tap: A moon over every day
+wait: 600
+shot: 7_setting.png
+tap: Back
+wait: 600
+swipe: down
+swipe: down
+wait: 600
+shot: 8_day_moons.png

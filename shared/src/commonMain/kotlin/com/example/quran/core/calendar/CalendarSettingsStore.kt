@@ -2,6 +2,7 @@ package com.example.quran.core.calendar
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -13,8 +14,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 /**
  * The choices of the Islamic calendar (the way of counting, the adjustment in days, the first day of the week) in the same small file as the reading choices, under keys of their own.
  * Nothing saved is the first launch and gives the defaults of [CalendarSettings]. Once anything is saved the whole block is there: a part of it or a name that no longer exists is
- * broken data and stops the load, like the other settings. The one exception is the calendar that leads, which came later: a file saved before it has the three older values and reads
- * as the default, the Hijri date first.
+ * broken data and stops the load, like the other settings. The exceptions are the choices that came later, the calendar that leads and the moon of every day: a file saved before them has
+ * the three older values and reads as their defaults.
  */
 class CalendarSettingsStore(private val dataStore: DataStore<Preferences>) {
 
@@ -31,6 +32,7 @@ class CalendarSettingsStore(private val dataStore: DataStore<Preferences>) {
             weekStart = WeekStart.valueOf(saved[WEEK_START]!!),
             // Migration for files saved before the lead was a choice: they read as the default.
             lead = saved[LEAD]?.let(DateLead::valueOf) ?: CalendarSettings().lead,
+            dayMoons = saved[DAY_MOONS] ?: CalendarSettings().dayMoons,
         )
     }
 
@@ -40,6 +42,7 @@ class CalendarSettingsStore(private val dataStore: DataStore<Preferences>) {
             saved[ADJUSTMENT] = settings.adjustmentDays
             saved[WEEK_START] = settings.weekStart.name
             saved[LEAD] = settings.lead.name
+            saved[DAY_MOONS] = settings.dayMoons
         }
     }
 
@@ -48,8 +51,9 @@ class CalendarSettingsStore(private val dataStore: DataStore<Preferences>) {
         val ADJUSTMENT = intPreferencesKey("calendar_adjustment_days")
         val WEEK_START = stringPreferencesKey("calendar_week_start")
         val LEAD = stringPreferencesKey("calendar_lead")
+        val DAY_MOONS = booleanPreferencesKey("calendar_day_moons")
 
-        // The lead is not in this list on purpose: see the migration in load.
+        // The lead and the moons are not in this list on purpose: see the migration in read.
         val ALL = listOf(COUNT, ADJUSTMENT, WEEK_START)
     }
 }

@@ -1,0 +1,23 @@
+# The calendar as a page of the Home: a swipe on its first view of the sky takes it back, on the second view it only turns to the first.
+size: 360x780
+density: 1
+route: home
+home: picture=Dunes;movement=None;hint=seen
+now: 2026-12-24T09:30:00Z
+clock: settled
+swipe: left
+wait: 900
+see: Rajab 1448
+swipein: Today, Thursday, 15 Rajab 1448, 24 December 2026 · Umm al-Qura | right 0.6
+wait: 900
+missing: Rajab 1448
+see: Overview
+shot: home_again.png
+swipe: left
+wait: 900
+tap: Ramadan inshallah in 46 days
+wait: 900
+swipein: Ramadan inshallah in 46 days, Monday 8 February 2027 | right 0.6
+wait: 900
+see: Today, Thursday, 15 Rajab 1448, 24 December 2026 · Umm al-Qura
+shot: first_view_again.png

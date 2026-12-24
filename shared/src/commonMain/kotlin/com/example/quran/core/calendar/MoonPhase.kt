@@ -29,8 +29,12 @@ object MoonPhase {
         return if (age < 0) age + SYNODIC_DAYS else age
     }
 
-    fun of(utcSeconds: Long): MoonShape {
-        val age = ageDays(utcSeconds)
+    fun of(utcSeconds: Long): MoonShape = atAge(ageDays(utcSeconds))
+
+    /** The moon [age] days after the new moon. Any number of days is fine, so a drawing can pass through a new moon on its way from one night to another. */
+    fun atAge(age: Double): MoonShape = shape(age.mod(SYNODIC_DAYS))
+
+    private fun shape(age: Double): MoonShape {
         // The lit share is half of one minus the cosine of the angle the moon has travelled since the new moon.
         val lit = ((1 - cos(2 * PI * age / SYNODIC_DAYS)) / 2).toFloat().coerceIn(0f, 1f)
         return MoonShape(lit, waxing = age < SYNODIC_DAYS / 2)

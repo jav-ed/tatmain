@@ -47,7 +47,8 @@ import com.example.quran.core.design.motion.motionSpec
 import com.example.quran.core.design.theme.LocalBarLift
 import com.example.quran.core.design.theme.LocalFullScreenClaims
 import com.example.quran.core.design.theme.LocalBarStands
-import com.example.quran.core.design.theme.LocalSystemBarsOverride
+import com.example.quran.core.design.theme.LocalSystemBarsClaims
+import com.example.quran.core.design.theme.SystemBarsClaims
 import com.example.quran.core.design.theme.QuranTheme
 import com.example.quran.core.design.components.loading.LoadingScreen
 import com.example.quran.core.design.components.loading.LocalBismillah
@@ -140,12 +141,12 @@ fun App(
         val theme = settings.themeFor(platform.systemIsDark())
         val colors = theme.colors
         // A screen that is drawn over a background of its own (the home's sky) can say its brightness instead of the theme's, for as long as it is shown.
-        var screenIsDark by remember { mutableStateOf<Boolean?>(null) }
-        val barsAreOverDark = screenIsDark ?: colors.isDark
+        val barsClaims = remember { SystemBarsClaims() }
+        val barsAreOverDark = barsClaims.isDark ?: colors.isDark
         LaunchedEffect(barsAreOverDark) { platform.onThemeBrightness(barsAreOverDark) }
 
         QuranTheme(theme, typography) {
-            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection, LocalSystemReducesMotion provides platform.systemReducesMotion(), LocalHapticFeedback provides rememberGatedHaptics(settings.touchFeedback), LocalSystemBarsOverride provides { screenIsDark = it }, LocalBackdropBlur provides platform.blursBackdrop) {
+            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection, LocalSystemReducesMotion provides platform.systemReducesMotion(), LocalHapticFeedback provides rememberGatedHaptics(settings.touchFeedback), LocalSystemBarsClaims provides barsClaims, LocalBackdropBlur provides platform.blursBackdrop) {
                 FontDownloadsHost((state as? AppState.Ready)?.downloads, viewModel.reading::update) {
                     if (needsRecovery) FontRecoveryScreen(settings, fonts, (state as? AppState.Ready)?.let { viewModel.reading::update }, opening = state !is AppState.Ready)
                     else AppContent(state, viewModel, platform, player, startRoutes, link, onLinkHandled)

@@ -1,5 +1,6 @@
 package com.example.quran.feature.calendar
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.assertIsNotSelected
@@ -8,6 +9,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.swipeLeft
 import com.example.quran.FlowTest
 import com.example.quran.core.calendar.CalendarSettings
 import com.example.quran.core.calendar.DateLead
@@ -55,11 +59,10 @@ class CalendarFlowTest : FlowTest() {
         onNodeWithText("Calendar").performClick()
 
         assertShown("Rabi' al-Thani 1448")
-        assertShown("September to October 2026")
-        // The day is a gold label (the weekday, and "Today") over its date as an entry.
-        assertShown("Today, Sunday")
-        assertShown("30 Rabi' al-Thani 1448")
-        assertShown("11 October 2026 · Umm al-Qura")
+        // The day stands in the sky as one large number, so its whole date is said to a screen reader in one piece.
+        assertDescribed("Today, Sunday, 30 Rabi' al-Thani 1448, 11 October 2026 · Umm al-Qura")
+        // How long it is until Ramadan is there without a swipe (owner, 2026-12-24).
+        assertDescribed("Ramadan inshallah in 120 days")
         assertShown("Coming days")
         assertShown("Laylat al-Raghaib")
         assertDescribed("in 61 days", substring = true)
@@ -68,32 +71,26 @@ class CalendarFlowTest : FlowTest() {
     }
 
     @Test
-    fun theArrowsMoveOneMonthAndTodayBringsTheReaderBack() = runApp(newStore(), ready = "Rabi' al-Thani 1448", startRoutes = parseStartRoute("calendar"), zonedClock = sunday) {
-        onNodeWithContentDescription("Next month").performClick()
+    fun theNamesBesideTheMonthLeadThereWithTheSameDayAndTodayBringsTheReaderBack() = runApp(newStore(), ready = "Rabi' al-Thani 1448", startRoutes = parseStartRoute("calendar"), zonedClock = sunday) {
+        onNodeWithContentDescription("Next month, Jumada al-Ula").performScrollTo().performClick()
         assertShown("Jumada al-Ula 1448")
-        assertShown("Monday")
-        assertShown("1 Jumada al-Ula 1448")
-        assertShown("12 October 2026 · Umm al-Qura")
+        // The 30th stays the 30th, or the last day of a month of 29 days.
+        assertDescribed("30 Jumada al-Ula 1448", substring = true)
 
-        onNodeWithContentDescription("Previous month").performClick()
-        onNodeWithContentDescription("Previous month").performClick()
+        onNodeWithContentDescription("Previous month, Rabi' al-Thani").performClick()
+        assertDescribed("Today, Sunday, 30 Rabi' al-Thani 1448", substring = true)
+        onNodeWithContentDescription("Previous month, Rabi' al-Awwal").performClick()
         assertShown("Rabi' al-Awwal 1448")
-        assertShown("Friday")
-        assertShown("1 Rabi' al-Awwal 1448")
 
         onNodeWithText("Today").performClick()
-        assertShown("Rabi' al-Thani 1448")
-        assertShown("Today, Sunday")
-        assertShown("30 Rabi' al-Thani 1448")
+        assertDescribed("Today, Sunday, 30 Rabi' al-Thani 1448", substring = true)
         assertMissing("Today", substring = false)
     }
 
     @Test
     fun aDayThatIsTappedIsSelectedAndSaysItsDatesInBothCalendars() = runApp(newStore(), ready = "Rabi' al-Thani 1448", startRoutes = parseStartRoute("calendar"), zonedClock = sunday) {
-        onNodeWithContentDescription("Sunday 4 October 2026, 23 Rabi' al-Thani 1448").performClick()
-        assertShown("Sunday")
-        assertShown("23 Rabi' al-Thani 1448")
-        assertShown("4 October 2026 · Umm al-Qura")
+        onNodeWithContentDescription("Sunday 4 October 2026, 23 Rabi' al-Thani 1448").performScrollTo().performClick()
+        assertDescribed("Sunday, 23 Rabi' al-Thani 1448, 4 October 2026 · Umm al-Qura")
         assertShown("Today")
     }
 
@@ -101,7 +98,7 @@ class CalendarFlowTest : FlowTest() {
     fun aDayThatMattersIsNamedWithTheSourcesNoteAndALongerTextBehindReadMore() {
         // Thursday 5 March 2026 is in Ramadan 1447; the 1st of the month is Wednesday 18 February and the 21st, the first of the nights Laylat al-Qadr may be, is Tuesday 10 March.
         runApp(newStore(), ready = "Ramadan 1447", startRoutes = parseStartRoute("calendar"), zonedClock = clockAt("2026-03-05T12:30:00Z")) {
-            onNodeWithContentDescription("Tuesday 10 March 2026, 21 Ramadan 1447, Laylat al-Qadr").performClick()
+            onNodeWithContentDescription("Tuesday 10 March 2026, 21 Ramadan 1447, Laylat al-Qadr").performScrollTo().performClick()
             assertShown("Laylat al-Qadr")
             assertShown("21, 23, 25, 27 or 29 Ramadan")
             assertShown("Most often 23 for Shia and 27 for Sunni")
@@ -135,9 +132,7 @@ class CalendarFlowTest : FlowTest() {
 
             onNodeWithContentDescription("Back").performClick()
             // The panel of the selected day says the Hijri date as the title (it is the calendar that comes first) and the Gregorian date with the count and the adjustment under it.
-            assertShown("Today, Sunday")
-            assertShown(expected.toString())
-            assertShown("11 October 2026 · Tabular, civil · 1 day later")
+            assertDescribed("Today, Sunday, $expected, 11 October 2026 · Tabular, civil · 1 day later")
         }
     }
 
@@ -179,9 +174,7 @@ class CalendarFlowTest : FlowTest() {
             assertShown("9 October 2026 · Umm al-Qura · 1 day later")
             onNodeWithText("Friday, 27 Rabi' al-Thani 1448").performClick()
             assertShown("Calendar")
-            assertShown("Rabi' al-Thani 1448")
-            assertShown("Today, Friday")
-            assertShown("27 Rabi' al-Thani 1448")
+            assertDescribed("Today, Friday, 27 Rabi' al-Thani 1448", substring = true)
         }
     }
 
@@ -193,23 +186,42 @@ class CalendarFlowTest : FlowTest() {
             assertTrue(onAllNodesWithText("1300 to 1600", substring = true).isNotEmpty(), "the message names the range of the table")
             assertShown("Back to today")
             assertEquals(1, onAllNodesWithText("1300 to 1600", substring = true).size, "the coming days do not say it a second time")
-            assertEquals(0, onAllNodesWithContentDescription("Next month").size, "there is no month to move to")
+            assertEquals(0, onAllNodesWithContentDescription("Next month", substring = true).size, "there is no month to move to")
             onNodeWithText("Change the way of counting").performClick()
             onNodeWithText("Tabular, civil").performScrollTo().performClick()
             waitForSaved(store, "the tabular count is saved") { it.count == HijriCount.TabularCivil }
             onNodeWithContentDescription("Back").performClick()
             val lines = DateLines.of(CalendarDay(1800, 1, 1), HijriConverter.toHijri(CalendarDay(1800, 1, 1), HijriCount.TabularCivil).date, DateLead.Hijri)
-            assertShown("Today, ${lines.weekday}")
-            assertShown(lines.lead)
-            assertShown("${lines.other} · Tabular, civil")
+            assertDescribed("Today, ${lines.weekday}, ${lines.lead}, ${lines.other} · Tabular, civil")
         }
     }
 
     @Test
-    fun withTheGregorianDateFirstTheDayPanelLeadsWithItAndTheHijriDateFollows() = runApp(storeWith(CalendarSettings(lead = DateLead.Gregorian)), ready = "Rabi' al-Thani 1448", startRoutes = parseStartRoute("calendar"), zonedClock = sunday) {
-        assertShown("Today, Sunday")
-        assertShown("11 October 2026")
-        assertShown("30 Rabi' al-Thani 1448 · Umm al-Qura")
+    fun withTheGregorianDateFirstTheDayPanelLeadsWithItAndTheHijriDateFollows() = runApp(storeWith(CalendarSettings(lead = DateLead.Gregorian)), ready = "October 2026", startRoutes = parseStartRoute("calendar"), zonedClock = sunday) {
+        assertDescribed("Today, Sunday, 11 October 2026, 30 Rabi' al-Thani 1448 · Umm al-Qura")
+    }
+
+    @Test
+    fun aSwipeOnTheSkyShowsTheDaysLeftAndTheNamesSwitchTheDay() = runApp(newStore(), ready = "Rabi' al-Thani 1448", startRoutes = parseStartRoute("calendar"), zonedClock = sunday) {
+        onNodeWithContentDescription("Ramadan inshallah in 120 days").performTouchInput { swipeLeft() }
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithContentDescription("Ramadan inshallah in 120 days, Monday 8 February 2027").isNotEmpty() }
+        onNodeWithText("Eid al-Fitr").performClick()
+        assertDescribed("Eid al-Fitr inshallah in 149 days", substring = true)
+    }
+
+    @Test
+    fun aSwipeOnTheDaysTurnsTheMonth() = runApp(newStore(), ready = "Rabi' al-Thani 1448", startRoutes = parseStartRoute("calendar"), zonedClock = sunday) {
+        onNodeWithContentDescription("Sunday 4 October 2026, 23 Rabi' al-Thani 1448").performScrollTo().performTouchInput { swipe(center, center - Offset(width * 5f, 0f), 200) }
+        waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Jumada al-Ula 1448").isNotEmpty() }
+    }
+
+    @Test
+    fun theMoonOverEveryDayIsAChoiceThatIsSaved() {
+        val store = newStore()
+        runApp(store, ready = "Calendar settings", startRoutes = parseStartRoute("calendar:settings"), zonedClock = sunday) {
+            onNodeWithText("A moon over every day").performScrollTo().performClick()
+            waitForSaved(store, "the moons are on") { it.dayMoons }
+        }
     }
 
     @Test
