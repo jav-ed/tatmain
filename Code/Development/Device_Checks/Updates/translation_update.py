@@ -213,7 +213,7 @@ def walk(args, check):
     adb("shell", "am", "force-stop", APP)
     folder = f"/sdcard/Android/data/{APP}/files/Downloads/lists"
     adb("push", newer_list(args.out), "/data/local/tmp/newer_list.txt")
-    adb("shell", f"mkdir -p {folder} && cp /data/local/tmp/newer_list.txt {folder}/translations_v1.txt")
+    adb("shell", f"mkdir -p {folder} && cp /data/local/tmp/newer_list.txt {folder}/translations_v2.txt")
     check.open("reader:26:50")
     check.sees(WRONG_WORDS, "the held Sarwar stays", seconds=60)
     check.sees("Your translation was corrected", "the card offers the new version while reading")

@@ -108,6 +108,7 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
             // The list our address would give is the one the build ships, so a run has nothing newer unless `newerVersions:` laid one down.
             request.url == TranslationListFiles.URL -> File(System.getProperty("quran.translations.list") ?: error("The offscreen task needs the quran.translations.list property")).readBytes()
             request.url.startsWith(TANZIL_TRANSLATIONS) -> translationFile("Translations/Tanzil/${request.url.substringAfterLast('/')}.txt").readBytes()
+            request.url.startsWith(QURAN_ENC_TRANSLATIONS) -> translationFile("Translations/QuranEnc/${request.url.substringAfterLast('/').substringBefore("_v")}.csv").readBytes()
             // No fallback: an address nobody taught the fixture stops the run and names itself, instead of looking like a missing translation file.
             else -> error("The offscreen fixture serves nothing for ${request.url}: give ScriptedFetcher.fetch a branch for it")
         }
@@ -122,6 +123,7 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
     private companion object {
         const val HALF_PERCENT = 45
         const val TANZIL_TRANSLATIONS = "https://tanzil.net/trans/"
+        const val QURAN_ENC_TRANSLATIONS = "https://quranenc.com/downloads/csv/"
     }
 }
 
@@ -174,7 +176,7 @@ private fun layDownNewerList(store: DownloadStore, ids: List<String>) {
             else -> line
         }
     }
-    val target = store.root / DownloadStore.DOWNLOADS_DIR / "lists" / "translations_v1.txt"
+    val target = store.root / DownloadStore.DOWNLOADS_DIR / "lists" / "translations_v2.txt"
     FileSystem.SYSTEM.createDirectories(checkNotNull(target.parent))
     FileSystem.SYSTEM.write(target) { writeUtf8(newer) }
 }

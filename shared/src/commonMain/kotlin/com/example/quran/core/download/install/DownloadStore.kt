@@ -178,6 +178,10 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
         changed(availability = false)
     }
 
+    /** The beginning of a held text file, where QuranEnc says which version it is. The cut can fall inside a letter, which only garbles the last one. */
+    fun headOf(file: PackFile, bytes: Int): String =
+        files.source(pathOf(file)).buffer().use { source -> source.request(bytes.toLong()); source.readUtf8(minOf(bytes.toLong(), source.buffer.size)) }
+
     /** The end of a held text file, where Tanzil says which version it is, without reading the whole of it. */
     fun tailOf(file: PackFile, bytes: Int): String {
         val path = pathOf(file)

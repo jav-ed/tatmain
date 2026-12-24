@@ -1,5 +1,6 @@
 package com.example.quran.core.download
 
+import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.AssetKind
 import com.example.quran.core.download.model.addresses
@@ -150,7 +151,7 @@ private fun DownloadFailure.fontWords(): String = when (this) {
  * The group says the language, so the line does not say it again, and the maker is left out when the title is already the maker's name ("Sherif Ahmeti" under "Sherif Ahmeti").
  */
 fun DownloadPack.rowWords(state: PackState, builtIn: Boolean): String = when (state) {
-    PackState.NotYet -> listOfNotNull(formatBytes(bytes), by?.takeIf { it != title }).joinToString(" · ")
+    PackState.NotYet -> listOfNotNull(formatBytes(bytes), by?.takeIf { it != title }, quranEncVersion()).joinToString(" · ")
     PackState.Waiting -> "Waiting for its turn"
     PackState.WaitingForWifi -> "Waiting for Wi-Fi"
     is PackState.Working -> state.progress.shortWords()
@@ -158,6 +159,9 @@ fun DownloadPack.rowWords(state: PackState, builtIn: Boolean): String = when (st
     PackState.Ready -> if (builtIn) "Part of the app" else "On this phone · ${formatBytes(bytes)}"
     is PackState.Failed -> "Did not work, nothing was changed"
 }
+
+// QuranEnc asks for its name and the version, and they tell a newer copy from an older one of the same work.
+private fun DownloadPack.quranEncVersion(): String? = if (kind == AssetKind.Translation && provider == DataProvider.QuranEnc) "${provider.displayName}, version $version" else null
 
 /** The one word of the action on the right of a row, or null when a tap on the row is the way on (a pack that is here is looked at, not acted on). */
 fun PackState.actionWord(): String? = when (this) {

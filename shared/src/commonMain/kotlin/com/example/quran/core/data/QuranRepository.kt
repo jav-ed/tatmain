@@ -1,6 +1,7 @@
 package com.example.quran.core.data
 
 import com.example.quran.core.download.model.AssetKind
+import com.example.quran.core.download.model.DataProvider
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.model.QuranMetadata
 import com.example.quran.core.download.install.DownloadStore
@@ -18,6 +19,7 @@ import com.example.quran.core.model.Translation
 import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.translations.list.TranslationList
 import com.example.quran.core.translations.list.TranslationListFiles
+import com.example.quran.core.translations.updates.TranslationVersion
 import com.example.quran.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -68,11 +70,17 @@ class QuranRepository(
 
     /** The bundled translations and the ones the reader downloaded, which are on the phone and checked. */
     suspend fun translationChoices(): List<TranslationChoice> {
-        val bundled = bundledTranslations()
+        val list = translationList()
+        val bundled = bundledTranslations().map { it.copy(explanations = list.explanationsIn(it.id)) }
         val store = downloads ?: return bundled
         val own = downloadCatalog()
             .filter { pack -> pack.kind == AssetKind.Translation && TranslationPacks.translationId(pack.id) !in bundled.map { it.id } && store.isReady(pack) }
-            .map { pack -> TranslationChoice(id = TranslationPacks.translationId(pack.id), language = pack.detail, name = pack.title) }
+            .map { pack ->
+                val id = TranslationPacks.translationId(pack.id)
+                // QuranEnc wants the version named, and it is the one of the file on the phone, not the one of our list.
+                val version = if (pack.provider == DataProvider.QuranEnc) TranslationVersion.held(store, pack) else null
+                TranslationChoice(id, language = pack.detail, name = pack.title, version = version, explanations = list.explanationsIn(id))
+            }
         return bundled + own
     }
 
@@ -85,9 +93,14 @@ class QuranRepository(
         val bundled = bundledTranslations().firstOrNull { it.id == id }
         val pack = if (store == null) null else downloadCatalog().firstOrNull { it.id == TranslationPacks.ID_PREFIX + id }
         val translation = if (pack != null && store != null && store.isReady(pack) && bundled == null) {
-            TranslationParser.parse(id, store.readVerified(pack, pack.files.single()).decodeToString(throwOnInvalidSequence = true))
+            val text = store.readVerified(pack, pack.files.single()).decodeToString(throwOnInvalidSequence = true)
+            when (pack.provider) {
+                DataProvider.QuranEnc -> QuranEncParser.parse(id, pack.title, text)
+                DataProvider.Tanzil -> TranslationParser.parse(id, text)
+                else -> error("No parser is known for the translation $id of ${pack.provider}")
+            }
         } else if (bundled != null && bundled.fromQuranEnc) {
-            QuranEncParser.parse(bundled, readText("$TRANSLATIONS_DIR/$id.csv"))
+            QuranEncParser.parse(id, bundled.name, readText("$TRANSLATIONS_DIR/$id.csv"))
         } else {
             TranslationParser.parse(id, readText("$TRANSLATIONS_DIR/$id.txt"))
         }

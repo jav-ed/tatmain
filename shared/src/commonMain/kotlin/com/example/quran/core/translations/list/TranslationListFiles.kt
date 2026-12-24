@@ -57,8 +57,9 @@ class TranslationListFiles(private val store: DownloadStore, private val files: 
     private fun read(path: Path): String = files.read(path) { readUtf8() }
 
     companion object {
-        /** The shape of the lines. A new shape gets a new number and a new address, so an app never meets a list it cannot read. */
-        private const val FORMAT = 1
+        /** The shape of the lines. A new shape gets a new number and a new address, so an app never meets a list it cannot read.
+         * 2 since 0.17.0: it offers texts of QuranEnc for download, which an app before that takes for a file of Tanzil. */
+        private const val FORMAT = 2
         const val URL = "https://assets.tatmain.javedab.com/translations/v$FORMAT/list.txt"
         const val SIZE_GUESS = 30_000L
     }

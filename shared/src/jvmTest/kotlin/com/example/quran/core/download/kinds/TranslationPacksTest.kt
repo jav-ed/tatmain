@@ -1,5 +1,7 @@
 package com.example.quran.core.download.kinds
 
+import kotlin.test.assertFalse
+import com.example.quran.core.translations.updates.TranslationVersion
 import com.example.quran.core.data.TanzilTextParser
 import com.example.quran.core.data.QuranRepository
 import com.example.quran.core.download.FakeFetcher
@@ -82,5 +84,30 @@ class TranslationPacksTest {
             assertEquals(6236, TanzilTextParser.parse(bytes.decodeToString(throwOnInvalidSequence = true)).passages.ayahCount)
         }
         assertEquals("$root/Downloads/translations/en.sahih.txt".toPath(), store.pathOf(chosen[0].files.single()))
+    }
+
+    // Filipino counts its explanations on through the surah and is read aloud too: from the download to what the reader sees.
+    @Test
+    fun aTextOfQuranEncIsDownloadedAndReadWithItsVersionAndExplanations() = runBlocking {
+        val pack = TranslationPacks.parse(catalog).single { it.id == "translation:tl.rwwad" }
+        val bytes = AssetFiles.file("Translations/QuranEnc/tagalog_rwwad.csv").readBytes()
+        assertEquals(bytes.size.toLong(), pack.files.single().bytes)
+        val store = DownloadStore(root)
+        PackInstaller(FakeFetcher(files, mutableMapOf(pack.files.single().url to bytes)), store, files).install(pack) {}
+        assertEquals("1.1.4", TranslationVersion.held(store, pack))
+        val repository = QuranRepository(store)
+        val choice = repository.translationChoices().single { it.id == "tl.rwwad" }
+        assertEquals("Filipino" to "1.1.4", choice.language to choice.version)
+        val translation = repository.loadTranslation("tl.rwwad")
+        assertEquals("Rowwad Translation Center, QuranEnc.com, version 1.1.4", translation.info.credit)
+        assertEquals(choice.explanations, (1..114).sumOf { surah -> checkNotNull(translation.explanations).surah(surah).sumOf { it.size } })
+    }
+
+    @Test
+    fun aVersionOfQuranEncIsComparedByItsNumbersAndNotByItsLetters() {
+        assertTrue(TranslationVersion.isNewer("1.0.10", "1.0.9"))
+        assertTrue(TranslationVersion.isNewer("1.1", "1.0.9"))
+        assertFalse(TranslationVersion.isNewer("1.0.9", "1.0.9"))
+        assertFalse(TranslationVersion.isNewer("1.0.9", "1.0.10"))
     }
 }

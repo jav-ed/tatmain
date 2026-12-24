@@ -5,12 +5,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
@@ -68,6 +70,9 @@ fun DownloadKindScreen(kind: AssetKind, center: DownloadCenter, onUse: ((Downloa
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     val pick = rememberPickSelection()
     var asking by rememberSaveable { mutableStateOf(false) }
+    val focus = LocalFocusManager.current
+    // After a search the keyboard would stay over the sheet and hide its buttons.
+    LaunchedEffect(openId, asking) { if (openId != null || asking) focus.clearFocus() }
     val ofKind = center.packsByKind[kind].orEmpty()
     val here = ofKind.count { states[it.id] == PackState.Ready }
     val shown = ofKind.filter { pack ->

@@ -19,6 +19,8 @@ Quran_Resources, `Code/Translations/app_list.txt`, written by `app_list.py` ther
 - **A mended entry stays in the list** as long as phones may hold that version. It also tells "26:50 to 26:75 are corrected."
 - **A list never drops a text.** A phone can hold every translation the app ever listed. One that lacks a text is refused on the phone.
 - **A new kind of mistake needs the app first**, because an older app refuses a kind it does not know and keeps the list it has.
+- **The version of a text is read from the file on the phone**, never from our list, because a reader may hold an older one: Tanzil writes a date at the end, QuranEnc a number at the beginning (`TranslationVersion`).
+- **The shape of the list has a number, which is part of its address** (`TranslationListFiles`). It is 2 since 0.17.0: an app before that would take a text of QuranEnc for a file of Tanzil. No list of shape 1 was ever published.
 - **A newer list** is looked for at most once a day (`TranslationListUpdate`) and used from the next start, because the center cannot swap a pack it holds.
 
 ## In the app

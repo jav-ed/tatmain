@@ -11,12 +11,15 @@ import com.example.quran.core.translations.mistakes.TranslationMistakes
  * What we know about the translations: which one can be downloaded in which version, and which mistakes are known in which version. It is written by a script (Quran_Resources,
  * `Code/Translations/app_list.py`, where every line is explained), ships with the app, and a newer one can come from our address ([TranslationListFiles]). [release] says which of two is newer.
  */
-class TranslationList(val release: Int, val packs: List<DownloadPack>, private val mistakes: Map<Edition, TranslationMistakes>) {
+class TranslationList(val release: Int, val packs: List<DownloadPack>, private val mistakes: Map<Edition, TranslationMistakes>, private val explanations: Map<String, Int> = emptyMap()) {
     /** One version of one text: Tanzil names it by a date, QuranEnc by a number. */
     data class Edition(val id: String, val version: String)
 
     /** The mistakes known in [version] of the translation [id]. None is known in most, and none in a version our list does not name: that one is newer, or older than our look at it. */
     fun mistakesIn(id: String, version: String): TranslationMistakes = mistakes[Edition(id, version)] ?: TranslationMistakes.None
+
+    /** How many explanations of its translators the current version of the text [id] has. */
+    fun explanationsIn(id: String): Int = explanations[id] ?: 0
 
     /** Every version with known mistakes that is the current one, in the order of the list. */
     val currentMistakes: Map<Edition, TranslationMistakes> by lazy {
@@ -34,7 +37,7 @@ class TranslationList(val release: Int, val packs: List<DownloadPack>, private v
             val release = lines.first().split('|').takeIf { it.size == 2 && it[0] == "release" }?.get(1)?.toIntOrNull()
             require(release != null && release > 0) { "The list of translations begins with its release, not with: ${lines.first()}" }
             val (named, packs) = lines.drop(1).partition { it.startsWith("$MISTAKE|") }
-            return TranslationList(release, TranslationPacks.parse(packs.joinToString("\n")), mistakes(named))
+            return TranslationList(release, TranslationPacks.parse(packs.joinToString("\n")), mistakes(named), TranslationPacks.explanations(packs))
         }
 
         private fun mistakes(lines: List<String>): Map<Edition, TranslationMistakes> =

@@ -169,7 +169,7 @@ abstract class ImportQuranAssets : DefaultTask() {
      * Ships the list of the translations next to the other files. It is copied as it is, after it is shown to hold every line of the download catalog and after each line is shown to name the size the manifest
      * records for that translation and a secure address: a list that could let the app accept another file than the one we hold is refused.
      * There is no hash in the list; the translations are not ours, so they are held by size.
-     * A text of QuranEnc is listed only when the app ships it, because a downloaded one cannot be read yet. Returns the lines, cut into their fields.
+     * Returns the lines, cut into their fields.
      */
     private fun copyDownloadCatalog(out: File, recordedBytes: Map<String, String>): List<List<String>> {
         val file = downloadCatalog.get().asFile
@@ -177,8 +177,8 @@ abstract class ImportQuranAssets : DefaultTask() {
         if (lines.isEmpty()) throw GradleException("$file lists nothing. Write it with download_catalog.py.")
         val entries = lines.map { it.split('|') }
         for (fields in entries) {
-            if (fields.size != 8 || fields[0] !in setOf("translation", QURAN_ENC)) throw GradleException("$file: this line is not a translation entry: ${fields.joinToString("|")}")
-            val held = if (fields[0] == QURAN_ENC) shippedAs("$TRANSLATIONS_DIR${fields[1]}.csv") else "Translations/Tanzil/${fields[1]}.txt"
+            if (fields.size != CATALOG_FIELDS[fields[0]]) throw GradleException("$file: this line is not a translation entry: ${fields.joinToString("|")}")
+            val held = if (fields[0] == QURAN_ENC) QuranEncFile.of(fields[7]) else "Translations/Tanzil/${fields[1]}.txt"
             val recorded = recordedBytes[held]
                 ?: throw GradleException("$file lists ${fields[1]}, which the manifest does not record. Run verify_assets.py and download_catalog.py.")
             if (fields[6] != recorded) throw GradleException("$file names another size for ${fields[1]} than the manifest. Run download_catalog.py, and tell the owner if the manifest changed.")
@@ -191,10 +191,6 @@ abstract class ImportQuranAssets : DefaultTask() {
         File(out, TRANSLATION_LIST_FILE).apply { parentFile.mkdirs() }.writeBytes(list.readBytes())
         return entries
     }
-
-    /** The file of the assets that ships as [target]. */
-    private fun shippedAs(target: String): String = imports.get().entries.singleOrNull { it.value == target }?.key
-        ?: throw GradleException("The download catalog lists a text of QuranEnc that the app does not ship as $target. Add it to QuranAssetImports or take it out of fetch_quran_enc.py.")
 
     /**
      * The fingerprint of every text file that ships, `path|sha256` per line with the path under `files/quran/`. The app reads its own
@@ -256,6 +252,7 @@ abstract class ImportQuranAssets : DefaultTask() {
         const val TRANSLATIONS_DIR = "files/quran/translations/"
         const val CHECKSUMS_FILE = "files/quran/checksums.txt"
         const val QURAN_ENC = "quranenc"
+        val CATALOG_FIELDS = mapOf("translation" to 8, QURAN_ENC to 9)
         const val TRANSLATION_LIST_FILE = "files/downloads/translations.txt"
         const val RECITATION_CATALOG_FILE = "files/downloads/recitations.txt"
         const val READING_CATALOG_FILE = "files/downloads/reading.txt"

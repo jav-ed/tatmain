@@ -1,5 +1,6 @@
 package quran.build.testing
 
+import quran.build.QuranEncFile
 import org.gradle.api.GradleException
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
@@ -46,12 +47,11 @@ abstract class DownloadTestInputs : ValueSource<DownloadTestInputs.State, Downlo
         translations.useLines { lines ->
             lines.filter { it.isNotEmpty() }.forEachIndexed { index, line ->
                 val fields = line.split('|')
-                if (fields.size != 8 || fields[0] !in setOf("translation", "quranenc") || !fields[1].matches(Regex("[a-zA-Z0-9_.-]+"))) {
-                    throw GradleException("$translations:${index + 1}: expected an eight-field translation catalogue entry.")
+                if (fields.size != mapOf("translation" to 8, "quranenc" to 9)[fields[0]] || !fields[1].matches(Regex("[a-zA-Z0-9_.-]+"))) {
+                    throw GradleException("$translations:${index + 1}: expected a translation catalogue entry with eight fields, or nine for QuranEnc.")
                 }
                 // Tests also install translations outside the bundled subset, so the manifest alone is insufficient.
-                // A text of QuranEnc is always bundled, so the import already watches it.
-                if (fields[0] == "translation") observe("Translations/Tanzil/${fields[1]}.txt", content = true)
+                observe(if (fields[0] == "quranenc") QuranEncFile.of(fields[7]) else "Translations/Tanzil/${fields[1]}.txt", content = true)
             }
         }
 

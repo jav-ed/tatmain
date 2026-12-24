@@ -81,8 +81,8 @@ class PowerLossTest {
         translations.setLookedOn(20_000)
         assertEquals(20_000L, translations.lookedOn())
         val lists = root / "Downloads/lists"
-        files.write(lists / "translations_v1.txt") { writeUtf8("") }
-        lose(lists / "translations_v1.day")
+        files.write(lists / "translations_v2.txt") { writeUtf8("") }
+        lose(lists / "translations_v2.day")
         assertEquals(1, translations.newest(shipped).release)
         assertNull(translations.lookedOn())
 

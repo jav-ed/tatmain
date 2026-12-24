@@ -12,7 +12,7 @@ object TranslationVoices {
 
     // The owner has heard and liked each of these (2026-12-23).
     val Azerbaijani = TranslationVoice(
-        "az.musayev", null, "Azerbaijani", "Azərbaycanca", "Az", "Ali Khan Musayev", "az.musayev",
+        "az.musayev", null, "Azerbaijani", "Azərbaycanca", "Az", "Ali Khan Musayev", "az.musayev_quranenc",
         SpokenShape.PerAyah("https://d.quranenc.com/data/audio/azeri_musayev/{surah}{ayah}.mp3"), DataProvider.QuranEnc, version = "1.0.4",
     )
     val Dutch = TranslationVoice(

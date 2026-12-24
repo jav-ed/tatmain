@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.example.quran.core.model.TranslationChoice
 import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.downloads.pack.PackRow
 import com.example.quran.core.design.components.downloads.pack.fraction
@@ -45,7 +46,7 @@ internal fun EditionList(
                 else SwitchRow(choice.language, id in shown, { onToggle(id) })
             } else {
                 ChoiceRow(choice.name, id == settings.primaryTranslation, { onPick(id) }) {
-                    choice.version?.let { QuranText("With explanations by the translators · Version $it", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
+                    choice.version?.let { QuranText(choice.explained() + "Version $it", QuranTheme.typography.caption, color = QuranTheme.colors.textSecondary) }
                 }
             }
             HairlineDivider()
@@ -67,3 +68,12 @@ internal fun EditionList(
         }
     }
 }
+
+// Some texts explain a thousand ayat and more, others only a few places such as the letters that begin a surah, so the words do not promise more than there is.
+private fun TranslationChoice.explained(): String = when {
+    explanations == 0 -> ""
+    explanations < MANY_EXPLANATIONS -> "With a few explanations · "
+    else -> "With explanations by the translators · "
+}
+
+private const val MANY_EXPLANATIONS = 100
