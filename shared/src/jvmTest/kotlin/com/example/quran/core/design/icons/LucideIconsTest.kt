@@ -61,11 +61,14 @@ class LucideIconsTest {
 
     @Test
     fun everyListedIconIsUsedByAScreen() {
-        val sources = File("src/commonMain/kotlin").walkTopDown()
+        // The backup pages live in the Android app and draw the same icons, imported there as Icons.
+        val sources = listOf("src/commonMain/kotlin", "../androidApp/src/main/kotlin").asSequence()
+            .onEach { check(File(it).isDirectory) { "No sources at $it, the test must run from the shared module folder" } }
+            .flatMap { File(it).walkTopDown() }
             .filter { it.isFile && it.extension == "kt" && it.parentFile.name != "icons" }
             .joinToString("\n") { it.readText() }
         assertTrue(sources.contains("LucideIcons."), "The test did not find the sources, it must run from the shared module folder")
-        val unused = icons.keys.filter { !Regex("""LucideIcons\.$it\b""").containsMatchIn(sources) }
+        val unused = icons.keys.filter { !Regex("""Icons\.$it\b""").containsMatchIn(sources) }
         assertEquals(emptyList(), unused, "These icons are listed in icons_Used.txt but no screen uses them: remove them and run lucide_to_imagevector.py")
     }
 

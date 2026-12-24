@@ -95,6 +95,8 @@ class ScriptedFetcher(private val assets: File, private val providerCopies: File
             // The reciter faces and their list, which the app asks for at every start, from the tree Quran_Resources makes for our server (Code/Reciters/Pictures/Faces/faces.py).
             request.url.startsWith("${ReciterFaces.ORIGIN}/adhan/backgrounds/") ->
                 File(assets, "Images/Adhan/Hosted" + URI(request.url).path).readBytes()
+            // The paintings of the home, from the tree Quran_Resources makes for our server: a first start brings one by itself.
+            request.url.startsWith("${ReciterFaces.ORIGIN}/landscapes/") -> File(assets, "Images/Landscapes/Hosted" + URI(request.url).path).readBytes()
             request.url.startsWith("${ReciterFaces.ORIGIN}/reciters/faces/") -> File(assets, "Images/Reciters/Faces/Hosted" + URI(request.url).path).readBytes()
             parent.startsWith("recitation_") || parent.startsWith("juz_") -> audio.bytes(request)
             parent.startsWith("reading_") -> readingFile(request.url).readBytes()

@@ -4,7 +4,7 @@
 
 ## Where the picture lives
 
-- **Home and adhan.** Home starts with Ebru, the moving marbling, which is part of the app. The adhan keeps its own choice from the same list or follows Home (View all → Follow Home); on its first use it takes Al-Aqsa at sunset. A chosen painting that is not on the phone yet is drawn as Ebru until it is.
+- **Home and adhan.** Home starts with Ebru, the moving marbling, which is part of the app, and a new reader gets [the first background](#the-first-background) in its place. The adhan keeps its own choice from the same list or follows Home (View all → Follow Home); on its first use it takes Al-Aqsa at sunset. A chosen painting that is not on the phone yet is drawn as Ebru until it is.
 - **Choosing.** One Background tab holds every picture (the [layers](backdrop_Layers.md)); a picture comes with its own movement and keeps the light it can show. The compact row shows the current group. View all opens the gallery. The still thumbnails show a download size while a picture is missing. Light and Motion appear where the picture offers them.
 - **Previewing.** The expand icon on Starting picture opens [the current scene](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/home/settings/picture/ScenePreview.kt) edge to edge, with its movement. Tap it to hide or show the controls. Close or Back returns to the same tab. Pause affects the preview alone.
 - **Time.** The slider under Light → Follow the day and the full-screen slider share one temporary minute. A place with known times uses its own day, with Now to return to live light. Otherwise [a sample day](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/scene/time/PreviewTime.kt) lets the reader explore the light without inventing prayer times. Reset clears that minute. Leaving the picker discards it. Fixed light and the quiet page have no slider.
@@ -18,6 +18,15 @@
   - The scene moves only while a surah plays, at 15 pictures a second. Each picture draws the page of words again: at 30 a second the S24+ spent 57 % of one core on a page nobody touched, against 0 % on the plain page. Scrolling stays as smooth as on the plain page.
   - It reaches to the foot of the screen under the player bar, and the words end above the bar.
 - **The full view for listening (owner, 2026-12-22).** The same scene over the whole window with one ayah on it, light ink on a dark veil at every hour as in the adhan player. The veil lies only behind the words ([FullScene](../../../../shared/src/commonMain/kotlin/com/example/quran/core/design/backdrop/scene/FullScene.kt)), so the scene is clear around them.
+
+## The first background
+
+A new reader gets Mountain lake without asking (owner, 2026-12-24). It becomes the choice of the home at the first start and its download (about 200 KB) runs right after the Quran text, so Home shows Ebru first and the painting as soon as it is here. On an iPhone this matters most: Ebru needs a shader the iOS app does not have yet, so the home is plain until a painting arrives.
+
+- **It is said, not silent.** The [welcome page](../Navigation/welcome_Page.md#reading-preferences) names it with its progress and offers three other paintings. A reader who skips that page sees it in Downloads.
+- **Only a new reader.** Someone who had the app before keeps the home as it is, and a choice from a restored backup stays.
+- **"Wi-Fi only" holds it** like every other download. Without a connection the page says it is not here and a tap asks again; the app does not ask again by itself at the next start.
+- **To change it:** `FIRST_PICTURE` and `WELCOME_PICTURES` in [Scene.kt](../../../../shared/src/commonMain/kotlin/com/example/quran/core/scene/Scene.kt). Paintings only: the website's backgrounds need their list from the server first.
 
 ## Where a gesture goes
 

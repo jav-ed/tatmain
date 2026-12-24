@@ -109,6 +109,9 @@ class KtorFileFetcher(
         } catch (io: IOException) {
             // Opening/checking/writing the target is the phone's disk; reading the response body is the connection.
             throw if (writing) DownloadFailure.Other(io) else DownloadFailure.NoConnection(io)
+        } catch (lost: kotlinx.io.IOException) {
+            // The same class as Okio's on Android and desktop. On iOS it is Ktor's own, so there it is always the connection and never the disk.
+            throw DownloadFailure.NoConnection(lost)
         } catch (other: Throwable) {
             throw DownloadFailure.Other(other)
         }

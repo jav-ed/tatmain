@@ -13,7 +13,9 @@ import com.example.quran.core.app.AppState
 import com.example.quran.core.design.backdrop.scene.OnBackground
 import com.example.quran.core.design.components.loading.QuranTextPage
 import com.example.quran.entries.home.WithPageScene
+import com.example.quran.entries.home.rememberHomeMoment
 import com.example.quran.navigation.AppNews
+import com.example.quran.navigation.HomePicturePage
 import com.example.quran.navigation.Reader
 import com.example.quran.navigation.RecitersPage
 import com.example.quran.navigation.ReadingAppearance
@@ -35,6 +37,7 @@ import com.example.quran.feature.surahlist.SurahListScreen
 import com.example.quran.feature.surahsheet.SurahDoor
 import com.example.quran.feature.surahsheet.SurahSheet
 import com.example.quran.feature.settings.about.news.EarlyReleaseNotice
+import com.example.quran.feature.welcome.WelcomeBackground
 import com.example.quran.feature.welcome.WelcomeScreen
 
 /** The Quran: the list of surahs and its search, the facts of a surah, the first-run page and the reader, with what the reader needs from the other features (the player, the quick sheet, the personal data) handed in here. */
@@ -59,6 +62,12 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                     onOpenReciters = { open(RecitersPage) },
                     onShown = actions.markWelcomed,
                     releaseNotice = { content -> EarlyReleaseNotice(onFeedback = { open(AppNews) }, content) },
+                    background = state.downloads?.let { center ->
+                        {
+                            WelcomeBackground(home.chosen, center, rememberHomeMoment(prayer, calendar).sky,
+                                onChoose = { picture -> home.change { it.withPicture(picture) } }, onOpenAll = { open(HomePicturePage()) })
+                        }
+                    },
                     // "Start reading" does what it says: the Quran opens at its first ayah with the home under it. "Skip" goes to the home.
                     onStart = { replaceTop(Reader(surah = 1, ayah = 1)) },
                     onSkip = { back() },

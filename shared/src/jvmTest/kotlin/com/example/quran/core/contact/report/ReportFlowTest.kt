@@ -18,11 +18,11 @@ import com.example.quran.core.audio.spoken.SpokenLibrary
 import com.example.quran.core.audio.spoken.SpokenPlace
 import com.example.quran.core.audio.spoken.TranslationVoice
 import com.example.quran.core.audio.streaming.StreamSource
+import com.example.quran.core.audio.spoken.TranslationVoices
 import com.example.quran.core.contact.SupportContact
 import com.example.quran.core.model.AyahRef
 import com.example.quran.navigation.parseStartRoute
 import java.net.URLDecoder
-import com.example.quran.core.audio.spoken.TranslationVoices
 import androidx.compose.ui.test.performTextInput
 import kotlin.test.Test
 import kotlin.test.assertTrue

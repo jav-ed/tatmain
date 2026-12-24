@@ -44,8 +44,9 @@ fun <K : Any> Modifier.overviewFinger(slides: OverviewSlides<K>, spec: FiniteAni
         detectDragGestures(
             onDragStart = { down, _, _ ->
                 val start = down.position
-                ours = start.x > gestures.getLeft(density, layoutDirection) && start.x < size.width - gestures.getRight(density, layoutDirection) &&
-                    start.y > gestures.getTop(density) && start.y < size.height - gestures.getBottom(density)
+                // The strip ends before its width, so its first pixel outside is ours: without a strip that is the edge itself.
+                ours = start.x >= gestures.getLeft(density, layoutDirection) && start.x < size.width - gestures.getRight(density, layoutDirection) &&
+                    start.y >= gestures.getTop(density) && start.y < size.height - gestures.getBottom(density)
                 told = false
                 speed.resetTracking()
                 speed.addPointerInputChange(down)

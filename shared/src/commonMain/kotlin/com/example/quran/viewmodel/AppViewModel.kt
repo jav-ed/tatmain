@@ -153,9 +153,11 @@ class AppViewModel(
             // A downloaded translation the reader took away from outside the app (a file manager, the system's storage page) cannot be shown any more: it goes from what is shown, and that is saved.
             val settings = stored.settings.withoutMissing(choices)
             if (settings != stored.settings) settingsStore.saveSettings(settings)
-            holder.show(AppState.Ready(metadata, textLoad?.let { QuranTextState.Available(it.await()) } ?: QuranTextState.Coming, settings, choices, translation = null, extraTranslations = emptyMap(), stored.lastPosition, favorites, stored.recentSearches, firstRun = !stored.welcomed && stored.lastPosition == null, downloads = center))
+            val firstRun = !stored.welcomed && stored.lastPosition == null
+            holder.show(AppState.Ready(metadata, textLoad?.let { QuranTextState.Available(it.await()) } ?: QuranTextState.Coming, settings, choices, translation = null, extraTranslations = emptyMap(), stored.lastPosition, favorites, stored.recentSearches, firstRun = firstRun, downloads = center))
             center?.let(reading::followDownloads)
             if (textLoad == null) readingInstall = ReadingTextInstall(holder, repository, metadata, readingPack, viewModelScope, readingLoad).also { it.start(center) }
+            if (firstRun) center?.let { viewModelScope.bringFirstBackground(it, home) }
             // The recitations are thousands of lines: the app is shown first, they join the center when they are read.
             center?.let { viewModelScope.launch {
                 val setup = checkNotNull(recitationSetup)

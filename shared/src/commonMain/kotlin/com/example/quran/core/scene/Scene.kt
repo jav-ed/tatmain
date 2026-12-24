@@ -20,3 +20,15 @@ data class Scene(val picture: ScenePicture, val light: SceneLight, val movement:
  * hand-drawn lake left). It was the first of the finished looks, which were folded into the pictures the same day: a picture is chosen with its own movement ([ScenePicture.ownMovement]).
  */
 val STARTING_SCENE = Scene(ScenePicture.Ebru, SceneLight.SunAndMoon, ScenePicture.Ebru.ownMovement)
+
+/**
+ * The background a new reader gets without asking (owner, 2026-12-24): the app downloads it at the first start, after the Quran text, and the welcome page says so. It follows the light of the
+ * day and is about 200 KB. Until it is here the home shows [STARTING_SCENE]. A reader who had the app before keeps what the home shows.
+ */
+val FIRST_PICTURE = ScenePicture.MountainLake
+
+/**
+ * The backgrounds the welcome page offers, [FIRST_PICTURE] first. Only paintings: their packs are pinned in the app, while the website's backgrounds need their list from the server first,
+ * and asking for that list also brings the first picture of the adhan.
+ */
+val WELCOME_PICTURES = listOf(FIRST_PICTURE, ScenePicture.OliveTree, ScenePicture.Oasis, ScenePicture.SunlitCourtyard)

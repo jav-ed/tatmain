@@ -22,4 +22,4 @@ Open `iosApp/iosApp.xcodeproj` in Xcode, set the team under Signing, pick a simu
 ## Checking on a device
 
 - **The app icon** ([app icon choice](../../Investigation/Ui_Assets/app_Icon_Choice.md)) uses the AppIcon and Classic asset sets. Check that the app declares both icons, that the picker shows the active choice after returning to the app, and that restoring Water drop selects the primary icon. The Linux `actool` skips the empty `AccentColor` colour set with a warning.
-- **Code written without a compiler:** the iOS adapters (audio engine, share sheet, place, screen-on, reduce motion) compiled first on 2026-12-17 and have never run. Their comments still say "Unbuilt": treat each as unproven until it was used on the phone.
+- **Code written without a compiler:** the iOS adapters (audio engine, share sheet, place, screen-on, reduce motion) compiled first on 2026-12-17. The app itself runs on an iPhone since 2026-12-24, but these adapters have not been checked there. Their comments still say "Unbuilt": treat each as unproven until it was used on the phone.

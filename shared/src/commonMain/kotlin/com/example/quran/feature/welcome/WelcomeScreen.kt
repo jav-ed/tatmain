@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import com.example.quran.core.design.components.controls.HairlineDivider
 import com.example.quran.core.design.components.controls.buttons.IconSymbolButton
 import com.example.quran.core.design.components.rows.MenuRow
 import com.example.quran.core.design.components.text.QuranText
@@ -42,6 +43,8 @@ fun WelcomeScreen(
     onOpenReciters: () -> Unit,
     onShown: () -> Unit,
     releaseNotice: ReleaseNotice,
+    /** The choice of the home background ([WelcomeBackground]), or null on a device that downloads nothing. */
+    background: (@Composable () -> Unit)?,
     onStart: () -> Unit,
     onSkip: () -> Unit,
 ) {
@@ -55,7 +58,7 @@ fun WelcomeScreen(
         if (preferences) {
             releaseNotice { onRelease ->
                 ReadingPreferences(quran?.bismillah, settings, translations, onOpenTranslations, onOpenReciters,
-                    onRelease, back, onStart, onSkip)
+                    onRelease, background, back, onStart, onSkip)
             }
         } else {
             WelcomeIntroduction(settings.welcomeScene, quran, onContinue = { choosing = true }, onSkip = onSkip)
@@ -71,6 +74,7 @@ private fun ReadingPreferences(
     onOpenTranslations: () -> Unit,
     onOpenReciters: () -> Unit,
     onRelease: (() -> Unit)?,
+    background: (@Composable () -> Unit)?,
     onBack: () -> Unit,
     onStart: () -> Unit,
     onSkip: () -> Unit,
@@ -93,6 +97,10 @@ private fun ReadingPreferences(
                     startDelaySeconds = QURAN_BOOK_WAIT_SECONDS,
                 )
                 WelcomeChoices(settings, translations, onOpenTranslations, onOpenReciters)
+                if (background != null) {
+                    HairlineDivider()
+                    background()
+                }
                 if (onRelease != null) {
                     MenuRow("About this release", "What’s new and how to send feedback.",
                         onRelease, icon = LucideIcons.ScrollText)

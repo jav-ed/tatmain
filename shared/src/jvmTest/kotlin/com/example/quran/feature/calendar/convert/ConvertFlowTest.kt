@@ -36,7 +36,7 @@ class ConvertFlowTest : FlowTest() {
         assertShown("Gregorian date")
         assertShown("11 October 2026")
         assertShown("Sunday · Umm al-Qura")
-        assertShown("Year (AH)", substring = true)
+        assertDescribed("Year (AH)")
         // The calendar that comes first comes first among the choices, and the other one is one touch away.
         val chips = onAllNodes(hasText("Hijri") or hasText("Gregorian")).fetchSemanticsNodes().map { it.config[SemanticsProperties.Text].first().text }
         assertEquals(listOf("Hijri", "Gregorian"), chips.filter { it == "Hijri" || it == "Gregorian" })

@@ -16,6 +16,8 @@ The Bismillah, greeting and wish lead the second step. On a narrow phone the Bis
 
 The [translation picker](settings_Pages.md#choosing-a-translation) and reciter choice save each explicit selection. Returning from the reciter page keeps the reader on this step. [About this release](../../Release/updates.md#feedback-and-releases) opens the optional note.
 
+**Home background** (owner, 2026-12-24) names the painting the app is bringing, how far it is, and three others ([WelcomeBackground](../../../../shared/src/commonMain/kotlin/com/example/quran/feature/welcome/WelcomeBackground.kt)). A tap is the choice at once, even before the picture is here, because the reader may leave the page in the next moment. **View all** opens the full list. How the first one arrives: [the first background](../Home/background_Upgrades.md#the-first-background).
+
 **Back** returns to the illustration. **Skip** opens Home. **Start reading** stays at the foot of the screen and opens the first ayah. No preference or release notice needs to be opened first.
 
 ## Loading

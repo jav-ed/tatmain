@@ -5,6 +5,15 @@ import com.example.quran.core.audio.engine.AudioItem
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionCategoryPlayback
+import platform.AVFAudio.AVAudioSessionInterruptionNotification
+import platform.AVFAudio.AVAudioSessionInterruptionOptionKey
+import platform.AVFAudio.AVAudioSessionInterruptionOptionShouldResume
+import platform.AVFAudio.AVAudioSessionInterruptionTypeBegan
+import platform.AVFAudio.AVAudioSessionInterruptionTypeEnded
+import platform.AVFAudio.AVAudioSessionInterruptionTypeKey
+import platform.AVFAudio.AVAudioSessionRouteChangeNotification
+import platform.AVFAudio.AVAudioSessionRouteChangeReasonKey
+import platform.AVFAudio.AVAudioSessionRouteChangeReasonOldDeviceUnavailable
 import platform.AVFAudio.setActive
 import platform.AVFoundation.AVPlayerItem
 import platform.AVFoundation.AVPlayerItemDidPlayToEndTimeNotification
@@ -21,12 +30,13 @@ import platform.AVFoundation.volume
 import platform.CoreMedia.CMTimeGetSeconds
 import platform.CoreMedia.CMTimeMakeWithSeconds
 import platform.Foundation.NSNotificationCenter
+import platform.Foundation.NSNumber
 import platform.Foundation.NSOperationQueue
 import platform.Foundation.NSURL
 
 /**
- * Plays unchanged mp3 files with AVQueuePlayer. NOT BUILT YET: Linux cannot compile the Apple targets; the first Mac
- * must check this adapter, its native end notifications and seeks (Project_Manag/Live_Working/open_Issues.md).
+ * Plays unchanged mp3 files with AVQueuePlayer. It builds, but has not played on an iPhone yet: its native end notifications and seeks are still to be checked there
+ * (Project_Manag/Live_Working/open_Issues.md).
  *
  * AVQueuePlayer cannot jump inside its queue. One current item is prepared at a time, and native item-end notifications
  * advance or repeat it. A clipped item ends through forwardPlaybackEndTime, including with the screen off; the periodic
@@ -44,6 +54,7 @@ class AvQueueAudioEngine : AudioEngine {
     private var endObserver: Any? = null
     private var generation = 0
     private var wanted = false
+    private var interrupted = false
     private var seeking = false
     private var seekGeneration = 0
     private var seekPosition = 0L
@@ -55,7 +66,22 @@ class AvQueueAudioEngine : AudioEngine {
     init {
         // Recitation goes on with the silent switch on and uses a playback session for the system.
         AVAudioSession.sharedInstance().setCategory(AVAudioSessionCategoryPlayback, error = null)
-        AVAudioSession.sharedInstance().setActive(true, error = null)
+        // iOS pauses the player by itself for a call or when the headphones are pulled out. The app has to say the same, or it would show a recitation that nobody hears.
+        whenever(AVAudioSessionInterruptionNotification) { about ->
+            when ((about[AVAudioSessionInterruptionTypeKey] as NSNumber).unsignedIntegerValue) {
+                AVAudioSessionInterruptionTypeBegan -> if (wanted) { interrupted = true; pause() }
+                AVAudioSessionInterruptionTypeEnded -> {
+                    val options = (about[AVAudioSessionInterruptionOptionKey] as? NSNumber)?.unsignedIntegerValue ?: 0uL
+                    val goesOn = interrupted && options and AVAudioSessionInterruptionOptionShouldResume != 0uL
+                    interrupted = false
+                    if (goesOn && items.isNotEmpty()) resume()
+                }
+            }
+        }
+        whenever(AVAudioSessionRouteChangeNotification) { about ->
+            val reason = (about[AVAudioSessionRouteChangeReasonKey] as NSNumber).unsignedIntegerValue
+            if (reason == AVAudioSessionRouteChangeReasonOldDeviceUnavailable && wanted) pause()
+        }
         player.addPeriodicTimeObserverForInterval(CMTimeMakeWithSeconds(POLL_SECONDS, TIMESCALE), queue = null) { _ -> report() }
     }
 
@@ -108,7 +134,15 @@ class AvQueueAudioEngine : AudioEngine {
         player.volume = volume
     }
 
+    private fun whenever(name: String?, then: (about: Map<Any?, *>) -> Unit) {
+        notifications.addObserverForName(name, `object` = null, queue = NSOperationQueue.mainQueue) { note ->
+            then(checkNotNull(note?.userInfo) { "iOS sent $name without saying what happened" })
+        }
+    }
+
     private fun playAtSpeed() {
+        // Asked for only when something is heard: it silences the music of other apps.
+        AVAudioSession.sharedInstance().setActive(true, error = null)
         player.play()
         player.rate = speed
     }

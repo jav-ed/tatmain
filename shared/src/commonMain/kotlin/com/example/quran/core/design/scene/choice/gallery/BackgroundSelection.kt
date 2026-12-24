@@ -18,6 +18,7 @@ class BackgroundSelection internal constructor(
     val states: Map<String, PackState>,
     val expanded: MutableState<Boolean>,
     private val pending: MutableState<String?>,
+    private val chooseAtOnce: Boolean,
     private val onChoose: (ScenePicture) -> Unit,
 ) {
     fun dismiss() {
@@ -33,7 +34,14 @@ class BackgroundSelection internal constructor(
         }
         val store = checkNotNull(center) { "Downloading $picture requires a download center" }
         val id = checkNotNull(picture.packId) { "Built-in picture $picture cannot need a download" }
-        when (states[id]) {
+        val state = states[id]
+        if (chooseAtOnce && state != null && selected != picture) {
+            onChoose(picture)
+            // One that is already on its way stays so: this tap chooses it and does not pause it.
+            if (state == PackState.NotYet || state is PackState.Paused || state is PackState.Failed) store.get(id)
+            return
+        }
+        when (state) {
             null -> checkNotNull(store.backgrounds) { "Missing catalogue for $id" }.open(store)
             PackState.NotYet, is PackState.Paused, is PackState.Failed -> {
                 pending.value = picture.name
@@ -72,16 +80,17 @@ class BackgroundSelection internal constructor(
 }
 
 /** Only an explicit tap in this picker can select an arriving picture. A later choice or
- * dismissal cancels that intent without cancelling the download itself. */
+ * dismissal cancels that intent without cancelling the download itself.
+ * With [chooseAtOnce] a tap is the choice even before the picture is here, for a page the reader leaves right away (the welcome page). */
 @Composable
 fun rememberBackgroundSelection(
-    center: DownloadCenter?, selected: ScenePicture?, onChoose: (ScenePicture) -> Unit,
+    center: DownloadCenter?, selected: ScenePicture?, chooseAtOnce: Boolean = false, onChoose: (ScenePicture) -> Unit,
 ): BackgroundSelection {
     val ready = readyPlaces()
     val states = center?.states?.collectAsState()?.value.orEmpty()
     val expanded = rememberSaveable { mutableStateOf(false) }
     val pending = rememberSaveable { mutableStateOf<String?>(null) }
-    val selection = BackgroundSelection(selected, ready, center, states, expanded, pending, onChoose)
+    val selection = BackgroundSelection(selected, ready, center, states, expanded, pending, chooseAtOnce, onChoose)
     val wanted = pending.value?.let(ScenePicture::valueOf)
     if (wanted != null && ready.has(wanted)) {
         LaunchedEffect(wanted) {
