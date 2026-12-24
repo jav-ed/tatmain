@@ -10,8 +10,9 @@ An RSA 4096 key in a PKCS12 keystore, alias `tatmain`, certificate `CN=Tatmain, 
 
 ## Where it lives
 
-- `Code/Secrets/app_signing.toml` on javPc: fnox, age-encrypted to javPc and g12, with three keys: the keystore in base64, its password and the alias. Outside git, because the repository is public (`.gitignore`).
-- Backups of the same encrypted file: `/home/jav/Backups/Tatmain_app_signing_2026-12-11.toml` on javPc and `~/Backups/Tatmain/app_signing_2026-12-11.toml` on g12. Either machine's age key opens it.
+- `Code/Secrets/app_signing.toml` on the [building machine](build_A_Release.md#the-building-machine) (the laptop `cachyos-x8664` since 2026-12-24) and on javPc: fnox, age-encrypted to javPc, g12 and that laptop, with three keys: the keystore in base64, its password and the alias. Outside git, because the repository is public (`.gitignore`).
+- Backups of the same encrypted file: `/home/jav/Backups/Tatmain_app_signing_2026-12-11.toml` on javPc and `~/Backups/Tatmain/app_signing_2026-12-11.toml` on g12. They are older: only javPc and g12 open them.
+- **Another machine** gets the key by adding its age recipient on a machine that can already open the file, encrypting again and copying the encrypted file over. No value is ever shown.
 
 Nothing else holds it. The release script and the [phone build](build_A_Release.md#see-it-on-the-phone-first) decode the keystore into a temporary file for one build and delete it afterwards. Never print a value, never copy the decoded keystore anywhere, never commit the file, encrypted or not (the `secrets` skill).
 

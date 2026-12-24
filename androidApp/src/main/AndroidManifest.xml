@@ -41,7 +41,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Tatmain">
+        <!-- Both screens stay upright on phones (owner, 2026-12-24): Project_Manag/Docs/Decisions/upright_Only.md -->
         <activity android:name=".adhan.AdhanLockActivity"
+            android:screenOrientation="portrait"
             android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="${applicationId}.adhan" android:launchMode="singleTask" />
         <!-- Compose observes uiMode. Changing the launch theme should keep the current page and gesture. -->
@@ -49,6 +51,7 @@
             android:configChanges="uiMode"
             android:exported="true"
             android:launchMode="singleTask"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize"
             android:name=".MainActivity">
             <!-- A link like quran://read/2:34 (or quran://read/2:34-40) opens the reader there, see ReaderLink.kt. -->

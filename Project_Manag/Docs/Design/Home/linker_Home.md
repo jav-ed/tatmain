@@ -18,7 +18,7 @@ The app opens on a quiet home: a picture that follows the day by the prayer time
 - **Right to left.** What the finger does is physical (the sides of the panels, "Slide right"), so the directions are not mirrored; the open question is which side holds all surahs for Arabic and Urdu, decided with the second interface language.
 - **Nothing is lost.** The open view survives a page and a turn of the phone. Back from a view returns to the home, and Back at the home leaves the app.
 - **Composition and motion.** The home has a clear focal point and breathing room ([Navigation](../Navigation/linker_Navigation.md)); with reduced motion a slide is a plain change, and ongoing scenes respect the budget (Q13).
-- **Wide windows.** A tablet or a phone on its side needs its own answer, not a stretched phone.
+- **Wide windows.** A tablet needs its own answer, not a stretched phone. Phones [stay upright](../../Decisions/upright_Only.md).
 - **The Quran is never composed by us.** If an ayah ever shows on the home, it is an ayah of the imported text, byte for byte ([Quran text boundary](../../Decisions/quran_Text_Boundary.md)). None is planned.
 
 ## The pages

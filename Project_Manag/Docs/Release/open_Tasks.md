@@ -18,4 +18,4 @@ Use the [release checklist](build_A_Release.md#publishing-a-draft) for each numb
 - **Play.** Recruit the 12 testers for the closed test and prepare the AAB. GitHub does not depend on filling those places.
 - **First update.** Check the notice with the first published version, add the short account of changes (E) and keep the minimum version gate (D) for an actual incompatibility. See [updates](updates.md).
 - **App Store.** After the app has run on the iPhone: the owner chooses individual or organisation and joins the Apple program, then the app record, the key in fnox, a first TestFlight upload. See [App Store](app_Store.md).
-- **Outreach and automation.** Use the [numbered release](https://github.com/jav-ed/tatmain/releases/latest) for [outreach](../Outreach/linker_Outreach.md). Use the [development build](build_A_Release.md#when-github-builds-the-apk) for testing.
+- **Outreach and automation.** Use the [numbered release](https://github.com/jav-ed/tatmain/releases/latest) for [outreach](../Outreach/linker_Outreach.md). Use the [test version](build_A_Release.md#update-the-test-version) for testing.

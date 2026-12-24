@@ -12,7 +12,7 @@ def apk_version(release: str, build: str | None = None, published: bool = False)
     name = release
     if build is not None:
         if not re.fullmatch("[1-9][0-9]{0,3}", build):
-            raise ValueError(f"Expected an APK workflow number from 1 to 9999, got {build!r}")
+            raise ValueError(f"Expected a build number from 1 to 9999, got {build!r}")
         # After publication, keep building above the installed release until a new target is chosen.
         if published:
             ordinal += 1

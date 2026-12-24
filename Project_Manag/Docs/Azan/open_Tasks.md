@@ -38,7 +38,7 @@ See the [shared adhan player](Adhan/listening_Player.md) for what is available.
 - **Du’a after the adhan.** Explore an optional “Listen to the du’a” action after a complete scheduled adhan. Keep it silent until chosen. Exclude stopped or interrupted calls, tests and voice previews. Check the [short du’a register](../Dua/Short_Duas/linker_Short_Duas.md) for approved wording and confirm recording permission before offering audio.
 - **The settings page with TalkBack on a phone.** The labels and the order read well on the emulator (the preview is one line, then Back, the grip and the tabs, each choice named), and the sound tab works there with the real voices; the emulator has no TalkBack, so hearing it once on a phone is left.
 - **The drawn places on a phone.** Built and public ([screens](screens.md#drawn-places)); check a fresh scene download and offline reuse on a phone.
-- **Large text and a wide window.** The settings page holds at the largest text (the phrase called stands alone, the tabs and the sheet scroll). On its side, a sheet that was open in portrait stays open and covers the screen it shows (the home's picture page shares it): in a short, wide window the choices could stand beside the screen instead of over it (`ChoicesSheet`).
+- **Large text and a wide window.** The settings page holds at the largest text (the phrase called stands alone, the tabs and the sheet scroll). On a wide window (a tablet; phones [stay upright](../Decisions/upright_Only.md)), a sheet that was open in portrait stays open and covers the screen it shows (the home's picture page shares it): in a short, wide window the choices could stand beside the screen instead of over it (`ChoicesSheet`).
 
 ## Prayer times
 
