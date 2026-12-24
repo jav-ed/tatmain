@@ -1,5 +1,6 @@
 package com.example.quran.core.download.install.store
 
+import com.example.quran.core.download.install.readUnlessLost
 import com.example.quran.core.download.install.writeAtomically
 import com.example.quran.core.download.model.DownloadPack
 import com.example.quran.core.download.model.PackFile
@@ -105,20 +106,20 @@ internal class SharedFiles(private val files: FileSystem, private val ready: Pat
     private fun readClaims(): Map<String, Set<com.example.quran.core.download.install.store.FileIdentity>> = if (!files.exists(staging)) emptyMap() else
         files.list(staging).mapNotNull { folder ->
             val claim = folder / CLAIM
-            if (files.exists(claim)) folder.name to readRecord(claim) else null
+            files.readUnlessLost(claim, lines = true)?.let { folder.name to readRecord(claim, it) }
         }.toMap()
 
     private fun readReady(): com.example.quran.core.download.install.store.ReadyReferences {
-        val records = if (!files.exists(ready)) emptyMap() else files.list(ready).filter { it.name.endsWith(".ok") }.associate { path ->
-            path.name.removeSuffix(".ok") to files.read(path) { readUtf8() }
-        }
+        val records = if (!files.exists(ready)) emptyMap() else files.list(ready).filter { it.name.endsWith(".ok") }.mapNotNull { path ->
+            files.readUnlessLost(path, lines = true)?.let { path.name.removeSuffix(".ok") to it }
+        }.toMap()
         val owners = records.mapValues { (owner, text) -> readRecord(ready / "$owner.ok", text) }
         val byFile = mutableMapOf<com.example.quran.core.download.install.store.FileIdentity, MutableSet<String>>()
         owners.forEach { (owner, entries) -> entries.forEach { file -> byFile.getOrPut(file) { mutableSetOf() }.add(owner) } }
         return com.example.quran.core.download.install.store.ReadyReferences(owners, byFile, records)
     }
 
-    private fun readRecord(path: Path, text: String = files.read(path) { readUtf8() }): Set<com.example.quran.core.download.install.store.FileIdentity> {
+    private fun readRecord(path: Path, text: String): Set<com.example.quran.core.download.install.store.FileIdentity> {
         check(text.isNotEmpty() && text.endsWith('\n')) { "Incomplete download identity record: $path" }
         val entries = text.dropLast(1).split('\n').mapIndexed { index, line ->
             val fields = line.split('|')

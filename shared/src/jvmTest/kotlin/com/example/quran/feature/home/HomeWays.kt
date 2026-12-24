@@ -1,5 +1,7 @@
 package com.example.quran.feature.home
 
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
@@ -13,6 +15,7 @@ internal class Way(val marker: String, val out: TouchInjectionScope.() -> Unit, 
 internal fun homeWays(): List<Way> = listOf(
     Way("Prayer times", { swipeUp() }, { swipeDown() }),
     Way("All surahs", { swipeRight() }, { swipeLeft() }),
-    Way("Calendar", { swipeLeft() }, { swipeRight() }),
+    // Over the days a sideways finger turns the month, so the way back starts on the night sky above them.
+    Way("Calendar", { swipeLeft() }, { swipe(Offset(left, height * 0.15f), Offset(right, height * 0.15f)) }),
     Way("Overview", { swipeDown() }, { swipeUp() }),
 )

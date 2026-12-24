@@ -38,7 +38,7 @@ Everything that ships inside the app waits for an app release. That is why the p
 ## Decided by the owner (2026-10-30, "i like your recommendations")
 
 1. **Take out first on a credible request:** yes, for what we host or bundle and can put back. This is step 3 above.
-2. **Finish and send the provider letters before the public launch:** yes, or drop a letter on purpose. Which are sent: [letters](../../Live_Working/Emails/letters.md).
+2. **Finish and send the provider letters before the public launch:** yes, or drop a letter on purpose. Which are sent: letters (Quran_Resources, `Project_Manag/Docs/External/Communication/linker_Communication.md`).
 3. **Say how we choose, in two sentences on the credits hub:** yes, in the owner's words, with a test that the claim holds.
 4. **A promised answer time:** no.
 5. **The address in the store listing, the website and the README** when each exists: yes, the same one, from the same place.

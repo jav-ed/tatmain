@@ -12,7 +12,7 @@ The work on recitations, their sources, their times and the reciters' pictures t
 - **Translations read aloud, ayah by ayah,** at the Islamic Network (English, Urdu, French, Russian, Kazakh, Uzbek, Chinese): later, with the translation audio, which is paused.
 - **AlAdhan's API** (the same network): only to check our own prayer times today; looked at again when a feature needs it.
 - **The Islamic Network's permission:** no letter (our stance); one is written only if we ever host their files ourselves or grow large, as their terms ask.
-- **Answers to watch:** QUD's issue 359 and QUD itself ([letters](../../../Live_Working/Emails/letters.md)).
+- **QUD answered issue 359 on 2026-12-03:** it does not time a second copy of a recording ([what it means](../../Investigation/Recitation_Sources/same_Recording.md#why-qud-took-another-file)). So the 93 surahs of Abdullah Kamel wait for the owner's decision about a measured shift. (Letters (Quran_Resources, `Project_Manag/Docs/External/Communication/linker_Communication.md`)).
 - **iOS does not read QUD's times** ([open issues](../../../Live_Working/open_Issues.md)).
 
 ## On a phone
@@ -24,5 +24,5 @@ The work on recitations, their sources, their times and the reciters' pictures t
 
 - **Handed to the session "dua feature" by the owner's word (2026-12-02):** download every reciter picture we may use now into Quran_Resources' held pictures, with source and photographer; pictures only on social media are fetched with the web-dev skill, and a message to the person goes from the Rishta Yaqeen account only after the owner's yes to its text.
 - **The rule for those pictures:** our stance covers the reciter, but a photograph belongs to its photographer. Pictures from the reciter's own, his mosque's or his family's pages fit; news agency photographs do not (Quran_Resources, `Project_Manag/Docs/Internal/Categories/Reciter_Pictures/linker_Reciter_Pictures.md`).
-- **Way2Quran's pictures:** the letter waits for a route that works, its form refused it ([letters](../../../Live_Working/Emails/letters.md)).
+- **Way2Quran's pictures:** the letter waits for a route that works, its form refused it (letters (Quran_Resources, `Project_Manag/Docs/External/Communication/linker_Communication.md`)).
 - **The open choices about pictures** were deferred by the owner ([open issues](../../../Live_Working/open_Issues.md)).

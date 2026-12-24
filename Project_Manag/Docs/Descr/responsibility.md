@@ -21,6 +21,8 @@ It owns source permissions, Tatmain’s [resource selections](../Assets/linker_A
 
 - **What the app may show and fetch.** The register there says what is allowed; the app's catalogues of addresses here follow it. Check the register before adding a source to a catalogue.
 
+- **The letters.** Every message to a provider, reciter or maker, its answer and what we said we would inshallah do are kept there: Quran_Resources (`Project_Manag/Docs/External/Communication/linker_Communication.md`). When an answer allows, limits or takes back something, the code and the credits here follow the same day. Before the public launch, check its `our_Word.md`: these people wait for the link of the app. What readers write to us stays here ([Contact](../Contact/linker_Contact.md)).
+
 ## Auxiliary_Tools
 
 The local CLI reads the adhan drafts through Quran_Resources. The validator uses this app's catalogue and imported wording. The app owns playback and highlighting. Its build does not depend on the CLI.

@@ -238,10 +238,9 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
 
     /** The ids the reader asked for that are not finished, kept so a restart can offer to continue them. */
     fun savedQueue(): List<String> {
-        if (!files.exists(queueFile)) return emptyList()
-        val text = files.read(queueFile) { readUtf8() }
-        if (text.isEmpty()) return emptyList()
-        check(text.endsWith('\n')) { "The saved download queue is incomplete: $queueFile" }
+        // An empty queue is saved as an empty file.
+        if (files.metadataOrNull(queueFile)?.size == 0L) return emptyList()
+        val text = files.readUnlessLost(queueFile, lines = true) ?: return emptyList()
         val ids = text.dropLast(1).split('\n')
         check(ids.all { it.isNotBlank() && '\r' !in it } && ids.distinct().size == ids.size) { "The saved download queue has blank, duplicate or malformed pack IDs: $queueFile" }
         // Old queued requests must not resurrect retired recordings or withdrawn drawings. Reject all other unknown IDs as usual.
@@ -253,7 +252,8 @@ class DownloadStore(val root: Path, private val files: FileSystem = FileSystem.S
 
     fun saveQueue(ids: List<String>) {
         require(ids.all { it.isNotBlank() && '\n' !in it && '\r' !in it } && ids.distinct().size == ids.size) { "A download queue needs unique, nonblank, one-line pack IDs: $ids" }
-        files.writeAtomically(queueFile, ids.joinToString("") { "$it\n" })
+        // Saved with every tap on the thread that draws, so it does not wait for the disk. A power loss may cost the queue; the claims still show what was begun.
+        files.writeAtomically(queueFile, ids.joinToString("") { "$it\n" }, onDisk = false)
     }
 
     companion object {

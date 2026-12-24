@@ -42,7 +42,7 @@ Whatever the way, the app shows a time only after our own checks against the rec
 | quran-word-align | An issue in `github.com/voltarostudio/quran-word-align`; none were read there yet |
 | MP3Quran | Its contact page (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`) |
 
-**An issue is made by the agent with `gh`** (owner, 2026-11-30), a fault or a request for a recitation alike. It goes out as `jav-ed`. Before writing, read the `muslim-voice` and `inshallah` skills; look through the open and closed issues first, so nothing is asked twice. Show the whole text in the chat; an issue is public, so **each one leaves only on the owner's yes** to that text. Then its line goes into [letters](../../../Live_Working/Emails/letters.md).
+**An issue is made by the agent with `gh`** (owner, 2026-11-30), a fault or a request for a recitation alike. It goes out as `jav-ed`. Before writing, read the `muslim-voice` and `inshallah` skills; look through the open and closed issues first, so nothing is asked twice. Show the whole text in the chat; an issue is public, so **each one leaves only on the owner's yes** to that text. Then its line goes into letters (Quran_Resources, `Project_Manag/Docs/External/Communication/linker_Communication.md`).
 
 An issue says what was heard in the recording (recitation, surah, ayah, the second), not what another list says. A correction given to QUD becomes part of its data, and its license lets it keep it (section 13). Until a fix is published, that surah plays whole.
 
@@ -60,7 +60,7 @@ An issue says what was heard in the recording (recitation, surah, ayah, the seco
 - **Keep the name of the source and its version with every list**, so that one source can be taken out or replaced without touching the others.
 - **The app's own times format stays independent of any source**, and a source is never the only way for a feature.
 - **Do not host QUD's times or put any of its data into git**, its license forbids it; CC BY times may be hosted.
-- Letters, requests and issues are kept with their state ([letters](../../../Live_Working/Emails/letters.md)).
+- Letters, requests and issues are kept with their state (letters (Quran_Resources, `Project_Manag/Docs/External/Communication/linker_Communication.md`)).
 
 ## To continue from here
 

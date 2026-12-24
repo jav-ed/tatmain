@@ -70,7 +70,7 @@ One block at a time, each shown and tested before the next. "Needs" is what must
 
 ## Letters
 
-Both were sent on 2026-11-28. Their status is in [letters](../../Live_Working/Emails/letters.md), what they allow in the register (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`):
+Both were sent on 2026-11-28. Their status is in letters (Quran_Resources, `Project_Manag/Docs/External/Communication/linker_Communication.md`), what they allow in the register (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`):
 
 - Quran Foundation, the list of duas from the Quran: asked 2026-11-28, and not asked again (owner, 2026-12-03: we do not ask Quran.com). Our own list is the public way.
 - IslamHouse approved the Arabic and the IslamHouse English edition of Hisn al-Muslim on 2026-12-13. For Z-D4 and Z-D6 follow Quran_Resources, `Project_Manag/Docs/External/Permissions/Granted/islam_House.md`.

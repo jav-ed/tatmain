@@ -25,7 +25,7 @@ The owner's rule for complex tasks: weigh the options per part, and the directio
 | b | Ask every provider first, even where the licence permits | Everyone is asked | Hundreds of letters (every photographer on Commons), most never answered, and nothing in the app changes |
 | c | Ask the institutions behind the main material first (a recitation library, a text, a font), and send a short courtesy letter before the public launch to the ones whose licence already permits | A name and a person at the other end where it matters, for a handful of letters | The owner writes and sends them; a letter stays unsent until he says yes |
 
-**Chosen: a for everything, c for the institutions.** What is new is the timing: the provider [letters](../../Live_Working/Emails/letters.md) are sent, or consciously dropped, before the public launch, and not after someone has written to us. Decided by the owner on 2026-10-30 (a launch gate, noted in [open issues](../../Live_Working/open_Issues.md#before-the-public-launch)).
+**Chosen: a for everything, c for the institutions.** What is new is the timing: the provider letters (Quran_Resources, `Project_Manag/Docs/External/Communication/linker_Communication.md`) are sent, or consciously dropped, before the public launch, and not after someone has written to us. Decided by the owner on 2026-10-30 (a launch gate, noted in [open issues](../../Live_Working/open_Issues.md#before-the-public-launch)).
 
 **2. Showing the care in the app**
 

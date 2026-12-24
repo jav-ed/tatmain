@@ -1,6 +1,7 @@
 package com.example.quran.core.translations.list
 
 import com.example.quran.core.download.install.DownloadStore
+import com.example.quran.core.download.install.readUnlessLost
 import com.example.quran.core.download.install.writeAtomically
 import okio.FileSystem
 import okio.Path
@@ -20,8 +21,7 @@ class TranslationListFiles(private val store: DownloadStore, private val files: 
     /** The newer of the [shipped] list and the kept one. After an update of the app the shipped one may be newer again; then the kept one has done its work. */
     fun newest(shipped: String): TranslationList {
         val own = TranslationList.parse(shipped)
-        if (!files.exists(kept)) return own
-        val other = TranslationList.parse(read(kept))
+        val other = TranslationList.parse(files.readUnlessLost(kept, lines = true) ?: return own)
         if (other.release > own.release && other.holdsAllOf(own)) return other
         files.delete(kept)
         return own
@@ -47,7 +47,7 @@ class TranslationListFiles(private val store: DownloadStore, private val files: 
     }
 
     /** The day of the last answered look at our address, or null before the first. */
-    fun lookedOn(): Long? = if (files.exists(lastLook)) read(lastLook).trim().toLong() else null
+    fun lookedOn(): Long? = files.readUnlessLost(lastLook, lines = true)?.trim()?.toLong()
 
     fun setLookedOn(day: Long) = files.writeAtomically(lastLook, "$day\n")
 

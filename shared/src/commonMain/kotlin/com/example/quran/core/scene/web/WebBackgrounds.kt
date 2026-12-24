@@ -1,6 +1,8 @@
 package com.example.quran.core.scene.web
 
 import androidx.compose.ui.graphics.ImageBitmap
+import com.example.quran.core.download.install.moveOnDisk
+import com.example.quran.core.download.install.readUnlessLost
 import com.example.quran.core.download.install.DownloadCenter
 import com.example.quran.core.download.install.DownloadStore
 import com.example.quran.core.download.model.DownloadPack
@@ -43,8 +45,8 @@ class WebBackgrounds internal constructor(
 
     /** Register cached packs before restoring the queue. A running center never changes a pack's identity. */
     internal suspend fun restore(): List<DownloadPack> = withContext(Dispatchers.IO) {
-        val previous = if (files.exists(current)) read(current) else emptyList()
-        if (!files.exists(next)) return@withContext previous
+        val previous = if (files.readUnlessLost(current) != null) read(current) else emptyList()
+        if (files.readUnlessLost(next) == null) return@withContext previous
         val updated = read(next)
         val byId = updated.associateBy { it.id }
         val removed = previous.filter { old -> byId[old.id]?.files?.map { it.sha256 } != old.files.map { it.sha256 } }
@@ -107,9 +109,9 @@ class WebBackgrounds internal constructor(
                 expectedBytes = 8192L, allowRedirects = false, sizeIsHint = true))
             val packs = read(arriving)
             val first = !files.exists(current)
-            if (first) files.atomicMove(arriving, current)
+            if (first) files.moveOnDisk(arriving, current)
             else if (files.read(current) { readByteString() } != files.read(arriving) { readByteString() }) {
-                files.atomicMove(arriving, next)
+                files.moveOnDisk(arriving, next)
             }
             return if (first) packs else null
         } finally {

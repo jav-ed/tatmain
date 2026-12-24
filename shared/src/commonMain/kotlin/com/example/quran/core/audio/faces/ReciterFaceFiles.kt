@@ -1,6 +1,8 @@
 package com.example.quran.core.audio.faces
 
 import com.example.quran.core.download.install.DownloadStore
+import com.example.quran.core.download.install.moveOnDisk
+import com.example.quran.core.download.install.readUnlessLost
 import com.example.quran.core.download.model.PackFile
 import okio.FileSystem
 import okio.Path
@@ -19,20 +21,19 @@ class ReciterFaceFiles(private val store: DownloadStore, private val files: File
     val arriving: Path = store.root / ReciterFaces.FOLDER / ARRIVING
 
     /** The list the app shows, or null before the first one arrived. A saved list that cannot be read is broken data, so this stops. */
-    fun current(): ReciterFaces.FaceList? = if (files.exists(current)) ReciterFaces.parse(read(current)) else null
+    fun current(): ReciterFaces.FaceList? = currentText()?.let(ReciterFaces::parse)
 
-    fun currentText(): String? = if (files.exists(current)) read(current) else null
+    fun currentText(): String? = files.readUnlessLost(current)
 
     /** Takes the list that just arrived: as [CURRENT] when there was none (nothing is installed yet), else as [NEXT] for the next start. */
     fun keepArrived(firstList: Boolean) {
         ReciterFaces.parse(read(arriving))
-        files.atomicMove(arriving, if (firstList) current else next)
+        files.moveOnDisk(arriving, if (firstList) current else next)
     }
 
     /** At the start, before the center is built: a waiting list becomes the current one, and the faces it no longer names leave the phone. */
     suspend fun applyNext() {
-        if (!files.exists(next)) return
-        val newer = ReciterFaces.parse(read(next))
+        val newer = ReciterFaces.parse(files.readUnlessLost(next) ?: return)
         val kept = newer.faces.map { it.file }.toSet()
         current()?.faces?.filter { it.file !in kept }?.forEach { gone ->
             // Through the store, so its receipts know the file is gone and the pack is no longer ready.

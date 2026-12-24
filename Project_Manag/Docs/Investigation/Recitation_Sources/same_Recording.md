@@ -55,7 +55,7 @@ So a voice of one site cannot stand in for the other's: each is its own recordin
 
 ## Why QUD took another file
 
-QUD writes no reason; it is asked in issue 359 (below). What can be seen:
+**QUD answered on 2026-12-03** ([issue 359](https://github.com/QUD-Technologies/quranic-universal-audio/issues/359)): a second copy of the same recording is usually not timed again, because its times can be mapped from the first. Another recording of the same reciter, or one at another pace, may be requested, if it is complete and without major faults. What can be seen besides:
 
 - **It is the same recording, and QUD timed one copy of it** (the 11 voices). Its own notes say that copies of one recording at several sites belong together, and that it knows far more recordings than it has timed. So MP3Quran was not refused, another copy was timed.
 - **The other copy is sometimes better:** Abdulbasit has 32 kbps at MP3Quran and 128 kbps at Tarteel. Sometimes it is worse: Ahmed Amer has up to 320 at MP3Quran and 64 at TvQuran.
@@ -80,7 +80,7 @@ QUD writes no reason; it is asked in issue 359 (below). What can be seen:
 
 ## Still to be checked
 
-- **A shifted voice is not used with QUD's times as they are.** Our own rule for times is that nothing is moved or stretched; whether a shift that is the same for a whole surah and measured on its sound may be allowed is the owner's decision. Each surah may have its own. Or QUD times the MP3Quran files (asked in [issue 359](https://github.com/QUD-Technologies/quranic-universal-audio/issues/359) on 2026-12-01).
+- **A shifted voice is not used with QUD's times as they are.** Our own rule for times is that nothing is moved or stretched; whether a shift that is the same for a whole surah and measured on its sound may be allowed is the owner's decision. Each surah may have its own. QUD will probably not time the MP3Quran files; it calls mapping the way for a second copy (above).
 - **Only Kamel needs it** (93 surahs): Abdulbasit, Ahmed Amer, Soufi and Al-Dosari have MP3Quran's own times, 112 (after the extra first row), 113, 112 and 95 of 114. Al-Dosari's missing ones that fit are 9.
 - **A hearing** of one ayah each of Alsouasi, Alalaqmi and Nauina: [to hear](../../../Live_Working/Owner_Checks/to_Hear.md).
 - Whether the same holds for a later release of QUD: run the script again.

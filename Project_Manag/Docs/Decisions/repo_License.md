@@ -12,12 +12,12 @@ Review intended **public distribution**, not merely development use. The permiss
 
 The code licence and third-party content licences remain separate. Open source permits code redistribution and modification, including business use ([Open Source Definition](https://opensource.org/osd)); we cannot grant those rights for another maker's content. A non-commercial translation or an unchanged-only font keeps its own restrictions and notice. Do not describe the entire asset collection as open source merely because our code becomes open source. The Quran text boundary remains absolute.
 
-**Ads and price (owner, 2026-11-28):** no ads, and the app should inshallah be completely free. No paid add-on is planned. If a feature ever needs a paid service (an API), its users may be asked to cover that cost; check each provider's terms again before that, and what we told those who asked ([Letters](../../Live_Working/Emails/letters.md)).
+**Ads and price (owner, 2026-11-28):** no ads, and the app should inshallah be completely free. No paid add-on is planned. If a feature ever needs a paid service (an API), its users may be asked to cover that cost; check each provider's terms again before that, and what we told those who asked (Letters (Quran_Resources, `Project_Manag/Docs/External/Communication/linker_Communication.md`)).
 
 Public installation does not settle the release's bundled translations or the final code licence. Those choices are still open where they affect a restricted asset. A personal-use permission alone does not establish public bundling rights. This clarification guides ongoing implementation and source research; publication readiness is recorded separately from feature completion.
 
 **Checklist before the first public release:**
 
-- Inshallah send the link to those we told so: [Emails, tasks](../../Live_Working/Emails/tasks.md).
+- Inshallah send the link to those we told so (Quran_Resources, `Project_Manag/Docs/External/Communication/our_Word.md`).
 - Check each dependency and resource against the distribution scopes above. Current originals live in the sibling assets folder and enter through the verified build import; the Quran text rule governs any later decision to track source text here. Keep content licences and notices distinct from the code licence, and do not publish unresolved development-only assets. The register (Quran_Resources, `Project_Manag/Docs/External/Permissions/register.md`) owns current terms; [Assets](../Assets/linker_Assets.md) owns per-resource evidence.
 - The application id is `com.javedab.tatmain`, not the `com.example.*` of the scaffold, which Google Play rejects ([app name](../Brand/app_Name.md)).

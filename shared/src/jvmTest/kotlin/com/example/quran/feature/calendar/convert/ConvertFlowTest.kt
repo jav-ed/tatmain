@@ -46,7 +46,7 @@ class ConvertFlowTest : FlowTest() {
     }
 
     @Test
-    fun theCalendarPageLeadsToTheConverterAndItOpensOnToday() = runApp(gregorianFirst(), ready = "Rabi' al-Thani 1448", startRoutes = parseStartRoute("calendar"), zonedClock = sunday) {
+    fun theCalendarPageLeadsToTheConverterAndItOpensOnToday() = runApp(gregorianFirst(), ready = "October 2026", startRoutes = parseStartRoute("calendar"), zonedClock = sunday) {
         onNodeWithText("Convert a date").performScrollTo().performClick()
 
         assertShown("Hijri date")

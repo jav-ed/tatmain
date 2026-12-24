@@ -1,6 +1,6 @@
 # Open tasks: translations read aloud
 
-- **Letters:** IslamHouse is asked about the last four ayat of Al-Baqarah, and Shaykh Neil Bin Radhan about the seven German ayat that lack words ([voices](voices.md)). What was sent and answered: Letters (Quran_Resources, `Project_Manag/Docs/External/Permissions/Letters/status.md`).
+- **Letters:** IslamHouse is asked about the last four ayat of Al-Baqarah, and Shaykh Neil Bin Radhan about the seven German ayat that lack words ([voices](voices.md)). What was sent and answered: Letters (Quran_Resources, `Project_Manag/Docs/External/Communication/linker_Communication.md`).
 - **Listening without the internet:** the readings are streamed and kept in the cache, and cannot be downloaded yet.
 - **QuranEnc is taken up** (owner, 2026-12-23): all 13 languages it has with a file per ayah are in the app. The owner has heard English, French, Portuguese, Dutch, Azerbaijani and Filipino and liked them; the other seven only an audio colleague and partly. Whether the words are right, somebody who speaks the language has to say. QuranEnc is told about the ayat that lack words or carry a neighbour's, when the owner says yes.
 - **What the audio colleague asks to look at** (2026-12-23): the voice that changes in Dutch 112:2 and 112:3. Chinese 1:1 begins with about ten seconds that name the surah, Vietnamese and Filipino 1:1 with about three.

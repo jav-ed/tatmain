@@ -77,6 +77,8 @@ class PackInstaller(
             if (file.sizeFromReceipt) continue
             val target = store.pathOf(file)
             if (!files.exists(target)) continue
+            // A power loss can leave a placed file with its name and no bytes. That is not a changed source: fetch it again.
+            if (files.metadata(target).size == 0L) { store.invalidate(file); continue }
             if (files.metadata(target).size != file.bytes || (file.sha256 != null && store.sha256Of(target) != file.sha256)) {
                 store.invalidate(file)
                 reject(file)
@@ -96,9 +98,10 @@ class PackInstaller(
                 continue
             }
             val done = staging / "$index${DownloadStore.FILE_END}"
-            // A finished file of unknown size is whole: it got its finished name only after its transfer ended well.
-            if (files.exists(done) && (file.sizeIsHint || files.metadata(done).size == file.bytes)) {
-                finished += if (file.sizeIsHint) files.metadata(done).size ?: 0L else file.bytes
+            // A finished file of unknown size is whole: it got its finished name only after its transfer ended well. With no bytes it was lost with the power.
+            val held = files.metadataOrNull(done)?.size
+            if (held != null && (if (file.sizeIsHint) held > 0 else held == file.bytes)) {
+                finished += held
                 onProgress(fetching(finished, pack, index))
                 continue
             }
