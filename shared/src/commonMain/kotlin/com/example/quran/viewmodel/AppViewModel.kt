@@ -204,7 +204,7 @@ class AppViewModel(
         ReciterFacesUpdate(ReciterFaceFiles(store), transport, center, viewModelScope) { _facesRevision.value += 1 }.start()
         val list = repository.translationList()
         TranslationListUpdate(TranslationListFiles(store), transport, viewModelScope) { deviceZonedClock().run { dayAt(deviceZoneId, nowUtcSeconds()).epochDay } }.start(list)
-        _contentUpdates.value = Updates(listOf(TranslationUpdates(list, center, store, viewModelScope)), viewModelScope, center::update)
+        _contentUpdates.value = Updates(listOf(TranslationUpdates(list, center, store, viewModelScope)), viewModelScope, settingsStore.closedUpdates, center::update)
         return center
     }
 

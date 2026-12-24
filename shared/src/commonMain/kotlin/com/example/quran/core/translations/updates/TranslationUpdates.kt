@@ -41,7 +41,7 @@ class TranslationUpdates(private val list: TranslationList, private val center: 
         if (!TranslationVersion.isNewer(current, held)) return null
         val id = TranslationPacks.translationId(pack.id)
         val still = list.mistakesIn(id, current).all.toSet()
-        return Update(pack.id, "${pack.detail} · ${pack.title}", pack.provider.displayName, correctedWords(list.mistakesIn(id, held).all.filter { it !in still }))
+        return Update(pack.id, "${pack.detail} · ${pack.title}", pack.provider.displayName, correctedWords(list.mistakesIn(id, held).all.filter { it !in still }), current)
     }
 }
 

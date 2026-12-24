@@ -20,6 +20,10 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.delay
+import com.example.quran.core.updates.Updates
+import com.example.quran.core.settings.createSettingsStore
 import kotlinx.coroutines.withTimeout
 import okio.FileSystem
 import java.io.File
@@ -103,7 +107,8 @@ class TranslationUpdatesTest {
         runBlocking(main) { center.update(id) }
         updates.await { it.isEmpty() }
         assertTrue(new.contentEquals(held()))
-        assertEquals(PackState.Ready, center.stateOf(id))
+        // The text is in place a moment before the download says that it is done.
+        runBlocking { withTimeout(10_000) { center.states.first { it.getValue(id) == PackState.Ready } } }
     }
 
     @Test
@@ -116,6 +121,26 @@ class TranslationUpdatesTest {
         assertTrue(old.contentEquals(held()))
         assertTrue(store.isReady(after.packs.single()))
         assertTrue(id in runBlocking { withTimeout(10_000) { center.availableIds(AssetKind.Translation).first() } })
+    }
+
+    @Test
+    fun aClosedOfferStaysClosedAfterAStartStillWaitsInDownloadsAndTheNextVersionIsOfferedAnew() {
+        val center = started(after)
+        val closed = createSettingsStore((root / "settings.preferences_pb").toString()).closedUpdates
+        fun start(list: TranslationList) = Updates(listOf(TranslationUpdates(list, center, store, scope)), scope, closed) {}
+        fun Updates.await(what: Updates.() -> StateFlow<List<Update>>) = runBlocking { withTimeout(10_000) { what().first { it.isNotEmpty() }.single() } }
+        val first = start(after)
+        // Waited for here and closed there: the answer comes on that same one thread.
+        val offer = first.await { offered }
+        runBlocking(main) { first.close(offer) }
+        runBlocking { withTimeout(10_000) { while (closed.load().isEmpty()) delay(20) } }
+
+        val again = start(after)
+        assertEquals("December 1, 2026", again.await { waiting }.version)
+        runBlocking { delay(300) }
+        assertEquals(emptyList(), again.offered.value)
+        // The same thing in its next version is another key, so what was closed says nothing about it.
+        assertTrue(again.waiting.value.single().copy(version = "January 1, 2027").key !in runBlocking { closed.load() })
     }
 
     @Test

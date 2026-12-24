@@ -71,7 +71,7 @@ fun CompareTranslationsSheet(
                     QuranText("Loading the translation…", typography.caption, color = colors.textSecondary)
                 } else {
                     val ref = AyahRef(surah.number, ayah)
-                    translation.mistakes.at(ref)?.let { MistakeNotice(MistakeHere(choice.id, ref, it), onWhy = null) }
+                    translation.mistakes.at(ref)?.let { MistakeNotice(MistakeHere(choice.id, ref, it), link = null) }
                     TranslationLineText(
                         translation.lines.ayah(ref),
                         translationStyle(translationFace(choice.id, settings.translationFont), settings.translationSize, settings.lineSpacing).copy(textDirection = TextDirection.Content),

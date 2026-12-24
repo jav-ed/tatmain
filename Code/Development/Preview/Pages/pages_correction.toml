@@ -1,0 +1,45 @@
+# The card in the reader for a translation with a newer version, in every step. Draw with pages_parallel.py.
+
+common = ["downloads: instant", "downloaded: en.sarwar,ur.najafi,fa.bahrampour"]
+
+[[page]]
+name = "offer"
+height = 844
+lines = ["translation: en.sarwar", "newerVersions: en.sarwar", "route: reader:26:50", "sleep: 800", "wait: 900"]
+
+[[page]]
+name = "offerdark"
+height = 844
+lines = ["translation: en.sarwar", "newerVersions: en.sarwar", "theme: Dark", "route: reader:26:50", "sleep: 800", "wait: 900"]
+
+[[page]]
+name = "offerlarge"
+height = 844
+lines = ["translation: en.sarwar", "newerVersions: en.sarwar", "fontScale: 1.6", "route: reader:26:50", "sleep: 800", "wait: 900"]
+
+[[page]]
+name = "offerelsewhere"
+height = 844
+lines = ["translation: en.sarwar", "newerVersions: en.sarwar", "theme: Dark", "route: reader:36:1", "sleep: 800", "wait: 900"]
+
+[[page]]
+name = "coming"
+height = 844
+lines = ["translation: en.sarwar", "newerVersions: en.sarwar", "downloads: halfway", "theme: Dark", "route: reader:26:50", "sleep: 800", "wait: 900", "tap: These words belong to 26:49. Get the corrected text", "sleep: 4000", "wait: 900"]
+
+[[page]]
+name = "failed"
+height = 844
+lines = ["translation: en.sarwar", "newerVersions: en.sarwar", "downloads: offline", "theme: Dark", "route: reader:26:50", "sleep: 800", "wait: 900", "tap: These words belong to 26:49. Get the corrected text", "sleep: 500", "wait: 900"]
+
+[[page]]
+name = "closed"
+height = 844
+lines = ["translation: en.sarwar", "newerVersions: en.sarwar", "route: reader:26:50", "sleep: 800", "wait: 900", "tap: Not now", "wait: 900"]
+
+[[page]]
+name = "current"
+height = 844
+lines = ["translation: en.sarwar", "route: reader:26:50", "sleep: 800", "wait: 900"]
+
+# No page for the end ("You have the latest version"): it needs the bytes of a version no publisher has yet. CorrectionCardFlowTest walks it with made-up files.

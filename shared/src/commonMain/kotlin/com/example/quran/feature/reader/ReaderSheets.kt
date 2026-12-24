@@ -6,6 +6,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import com.example.quran.feature.reader.ayah.notice.MistakeSheet
+import com.example.quran.feature.reader.correction.ReaderCorrection
 import com.example.quran.feature.reader.ayah.notice.rememberMistake
 import com.example.quran.core.app.AppState
 import com.example.quran.core.design.components.sheets.SheetHost
@@ -34,7 +35,7 @@ import com.example.quran.core.contact.report.ReportSheet
  * box of the reader, over the text and its dim layer.
  */
 @Composable
-fun BoxScope.ReaderSheets(
+internal fun BoxScope.ReaderSheets(
     sheets: ReaderSheetState,
     state: AppState.Ready,
     quran: Quran,
@@ -45,6 +46,7 @@ fun BoxScope.ReaderSheets(
     onRangeShared: () -> Unit,
     device: ReaderDevice,
     mistakes: ReaderMistakes,
+    correction: ReaderCorrection,
     loadTranslation: suspend (id: String) -> Translation,
     /** The surah the top bar names, which "Go to a surah" is about. */
     surah: Int,
@@ -193,7 +195,7 @@ fun BoxScope.ReaderSheets(
         if (here != null) MistakeSheet(
             here = here,
             translation = state.translationChoices.first { it.id == here.translationId }.label,
-            onUpdate = if (mistakes.isCorrected(here.translationId)) ({ sheets.mistakeOpen = false; mistakes.onOpenUpdates() }) else null,
+            onUpdate = if (correction.canTake(here.translationId)) ({ sheets.mistakeOpen = false; correction.take(here.translationId) }) else null,
             onCompare = { sheets.mistakeOpen = false; sheets.compareOpen = true },
             onAllMistakes = { sheets.mistakeOpen = false; mistakes.onOpenAll() },
             onClose = { sheets.mistakeOpen = false },

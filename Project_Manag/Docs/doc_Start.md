@@ -47,6 +47,7 @@ Auxiliary_Tools provides read-only queries across the adhan timing drafts. Run `
 - [Emails](../Live_Working/Emails/linker_Emails.md): the letters we write to providers with their answers, and, very important, the tasks we gave our word on in a mail and have to start ourselves (sending the link of the app).
 - [Open issues](../Live_Working/open_Issues.md): decisions waiting for the owner, work in progress, and what waits for hardware (a Mac) or access.
 - [File tree plan](../Live_Working/file_Tree_Plan.md): the stance that the tree is a first good shot, changed as we learn (and how to change it), that a new feature first looks at the tree it touches and refactors it in the same change without asking, where files belong (feature that uses it, shared core when several do), why the layers look as they do and how long parameter lists are cured (one object per role), which folders stay flat on purpose and which are crowded now, and how Kotlin files are moved here (the `Code/Tree` scripts around `refac`, or by hand while its Kotlin server is expired). Read it before adding or moving a file.
+- [Regular tasks](../Live_Working/regular_Tasks.md): what we do again and again by hand, such as looking for newer versions of the translations.
 
 ## Repo References
 

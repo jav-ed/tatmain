@@ -8,10 +8,10 @@
 
 1. The released app gets Sarwar from Tanzil and reads with it (needs the internet).
 2. The new app is installed over it: Sarwar is still chosen, the notice stands at 26:50, and no update is offered.
-3. A later release of our list is laid down that names another size for Sarwar: the held text stays, and the update waits in Downloads.
+3. A later release of our list is laid down that names another size for Sarwar: the held text stays, the card in the reader offers the new one, and the update waits in Downloads.
 4. The update is taken and cannot arrive whole, because the publisher still has the old text: the held files are the same bytes as before.
 
-Takes about three minutes with the start of the emulator, which it refuses to share: a running one belongs to somebody else. --keep leaves it up for a look.
+Takes about four minutes once the machine has room for it (it waits for that, up to an hour), with the start of the emulator, which it refuses to share: a running one belongs to somebody else. --keep leaves it up for a look.
 """
 import argparse
 import re
@@ -24,6 +24,8 @@ REPO = Path(__file__).resolve().parents[4]
 DEVICE = REPO / ".agents/skills/app-skills/Code/Device"
 LIST = REPO.parent / "02_Quran_Resources/Code/Translations/app_list.txt"
 SERIAL, APP, AVD = "emulator-5554", "com.javedab.tatmain", "Tatmain_Milli_Packs"
+SILENT_AT_MOST = 4
+ROOM_NEEDED, ROOM_WAIT_MINUTES = 0.45, 60
 WRONG_WORDS, NOTICE = "I shall certainly cut off your hands", "These words belong to 26:49."
 
 
@@ -59,25 +61,59 @@ class Check:
     def open(self, route):
         adb("shell", "am", "start", "-f", "0x10008000", "-n", f"{APP}/com.example.quran.MainActivity", "--es", "start_route", route)
 
+    def ask(self, answered, seconds, *command):
+        """Asks the screen until the answer fits or the time is over. A busy machine sometimes leaves a question without any answer: that says nothing about the app, so its time does not count, a few times at most."""
+        until, silent = time.monotonic() + seconds, 0
+        while time.monotonic() < until:
+            asked = time.monotonic()
+            try:
+                if answered(screen(*command)):
+                    return True
+            except subprocess.TimeoutExpired:
+                silent += 1
+                if silent > SILENT_AT_MOST:
+                    sys.exit(f"The emulator left {silent} questions in a row unanswered. The machine is too busy (see uptime) or the emulator hangs; this says nothing about the app.")
+                say(f"no answer from the emulator, asked again ({silent})")
+                until += time.monotonic() - asked
+                continue
+            silent = 0
+            time.sleep(1)
+        return False
+
     def sees(self, words, meaning, seconds=25):
         """Waits for the words, so a slow machine is no failure."""
-        until = time.monotonic() + seconds
-        while time.monotonic() < until:
-            if words in screen("texts"):
-                return say(f"ok  {meaning}")
-            time.sleep(1)
+        if self.ask(lambda answer: words in answer, seconds, "texts"):
+            return say(f"ok  {meaning}")
         self.fail(f"{meaning}: '{words}' is not there")
 
     def tap(self, words, seconds=25):
-        until = time.monotonic() + seconds
-        while time.monotonic() < until:
-            if any(line.startswith("tap") for line in screen("tap", words).splitlines()):
-                return time.sleep(1.5)
-            time.sleep(1)
+        if self.ask(lambda answer: any(line.startswith("tap") for line in answer.splitlines()), seconds, "tap", words):
+            return time.sleep(1.5)
         self.fail(f"nothing to tap says '{words}'")
 
 
+def idle_share(seconds):
+    """The share of the processors nobody used in these seconds."""
+    def now():
+        fields = [int(part) for part in Path("/proc/stat").read_text().splitlines()[0].split()[1:9]]
+        return fields[3] + fields[4], sum(fields)
+    (idle, total), _ = now(), time.sleep(seconds)
+    later_idle, later_total = now()
+    return (later_idle - idle) / (later_total - total)
+
+
+def wait_for_room():
+    """The emulator draws with the processor. Beside a big build of somebody else its screen stayed black for minutes and the check ended in the released app, four times on 2026-12-24."""
+    until = time.monotonic() + ROOM_WAIT_MINUTES * 60
+    while (idle := idle_share(20)) < ROOM_NEEDED:
+        if time.monotonic() > until:
+            sys.exit(f"NOT RUN: only {idle:.0%} of the processors are free after {ROOM_WAIT_MINUTES} minutes. Run it again when the other work is done; this says nothing about the app.")
+        time.sleep(20)
+    say(f"{idle:.0%} of the processors are free")
+
+
 def start():
+    wait_for_room()
     if "emulator-" in run("adb", "devices"):
         sys.exit("An emulator is already up and may be somebody else's. Wait until its owner is done, or name your own with --session.")
     started = run("uv", "run", DEVICE / "emulator.py", "start", AVD, "--read-only", "--wait-lock", "600", seconds=900)
@@ -147,7 +183,8 @@ def walk(args, check):
     check.open("downloads:translations")
     # Typed letters go nowhere while the field has no focus yet, so it is asked again until it holds them.
     for _ in range(4):
-        check.tap("Name, translator or language", seconds=60)
+        # The first start after the boot: on a busy machine the screen was still black after a minute (2026-12-24).
+        check.tap("Name, translator or language", seconds=180)
         adb("shell", "input", "text", "sarwar")
         if "Clear what you typed" in screen("texts"):
             break
@@ -179,6 +216,9 @@ def walk(args, check):
     adb("shell", f"mkdir -p {folder} && cp /data/local/tmp/newer_list.txt {folder}/translations_v1.txt")
     check.open("reader:26:50")
     check.sees(WRONG_WORDS, "the held Sarwar stays", seconds=60)
+    check.sees("Your translation was corrected", "the card offers the new version while reading")
+    check.sees(f"{NOTICE} Get the corrected text", "the line at the ayah leads to the corrected text")
+    check.shot("card_offers")
     check.open("downloads")
     check.sees("'Update'", "the update waits in Downloads")
     check.shot("update_waits")
@@ -189,6 +229,17 @@ def walk(args, check):
     check.shot("update_failed")
     check.open("reader:26:50")
     check.sees(WRONG_WORDS, "Sarwar is still there")
+    # A fresh start offers it again; from here it is taken in the reader.
+    check.tap("Get the latest version")
+    check.sees("The latest version did not arrive", "the card in the reader says the failure", seconds=60)
+    check.shot("card_failed")
+    check.tap("Not now")
+    check.open("reader:26:50")
+    check.sees(f"{NOTICE} Get the corrected text", "the line at the ayah stays after a start")
+    time.sleep(3)
+    if "Your translation was corrected" in screen("texts"):
+        check.fail("the card is back, though the reader closed it")
+    say("ok  the closed card stays closed after a start")
     if held() != before:
         check.fail("the held files changed")
     if APP in adb("logcat", "-d", "-b", "crash"):

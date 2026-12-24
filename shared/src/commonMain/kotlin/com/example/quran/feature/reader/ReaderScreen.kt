@@ -53,6 +53,10 @@ import com.example.quran.feature.reader.actions.bars.RangeBar
 import com.example.quran.feature.reader.aids.AutoScrollControl
 import com.example.quran.feature.reader.aids.ReaderEdgeSlider
 import com.example.quran.feature.reader.aids.BackToPlaying
+import com.example.quran.feature.reader.correction.CorrectionCard
+import com.example.quran.feature.reader.correction.rememberReaderCorrection
+import com.example.quran.core.design.components.text.NoticeLink
+import com.example.quran.core.settings.shownTranslationIds
 import com.example.quran.feature.reader.aids.FocusableBar
 import com.example.quran.feature.reader.aids.KeepScreenOnWhile
 import com.example.quran.feature.reader.aids.rememberTopBarFocus
@@ -160,6 +164,14 @@ fun ReaderScreen(
     val currentAudio by rememberUpdatedState(audio)
     val playingSide by remember { derivedStateOf { currentAudio.current?.let { currentSections.indexOf(it) }?.let { listState.sideOf(it) } } }
     val scope = rememberCoroutineScope()
+    // A newer version of a translation on the page, offered here and at every ayah it corrects.
+    val correction = rememberReaderCorrection(mistakes.corrections, state.settings.shownTranslationIds)
+    val noticeLink = remember(correction, sheets) {
+        NoticeLink(words = { if (correction.canTake(it.translationId)) "Get the corrected text" else "Why?" }) {
+            tapped = null
+            if (correction.canTake(it.translationId)) correction.take(it.translationId) else sheets.openMistake(it)
+        }
+    }
     // Once the reader stops moving for a moment, the first ayah in view is the place to open at next time.
     LaunchedEffect(listState) {
         snapshotFlow { currentSections.visibleRef(listState) }.collectLatest { ref ->
@@ -230,7 +242,7 @@ fun ReaderScreen(
                         onNotesClick = { closeCard(); sheets.openNotes(it) },
                         // A tap moves the end of the run while one is being chosen, otherwise it chooses the ayah (a second tap on it lets it go).
                         onAyahClick = selection?.let { current -> { ref -> selection = current.extendedTo(ref) ?: current } } ?: { ref -> tapped = if (tapped == ref) null else ref },
-                        onWhy = { closeCard(); sheets.openMistake(it) },
+                        notice = noticeLink,
                         onZoomText = onZoomText,
                         onTapOutsideCard = closeCard,
                         // The card of the tapped ayah offers to listen from it, to save it and to open the whole sheet.
@@ -272,7 +284,10 @@ fun ReaderScreen(
                 )
                 // Another surah is being recited, one that is not in the list: say so, and offer to change over to the one on screen.
                 val held = audio.held
-                if (held != null && held.surah !in sections.firstSurah..sections.lastSurah) {
+                val recitesElsewhere = held != null && held.surah !in sections.firstSurah..sections.lastSurah
+                // One thing at a time over the foot of the page, and none while somebody listens or reads on.
+                CorrectionCard(correction, visible = focus.shown && !audio.isPlaying && !recitesElsewhere && selection == null && tapped == null, Modifier.align(Alignment.BottomCenter))
+                if (held != null && recitesElsewhere) {
                     SwitchSurahBanner(
                         playingName = metadata.surah(held.surah).transliteratedName,
                         thisName = topSurah.transliteratedName,
@@ -333,6 +348,7 @@ fun ReaderScreen(
             onRangeShared = { selection = null },
             device = device,
             mistakes = mistakes,
+            correction = correction,
             loadTranslation = loadTranslation,
             surah = topSurah.number,
             surahSheet = surahSheet,

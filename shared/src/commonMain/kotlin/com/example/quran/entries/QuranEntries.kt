@@ -1,14 +1,14 @@
 package com.example.quran.entries
 
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.example.quran.core.download.kinds.TranslationPacks
 import com.example.quran.feature.reader.ReaderMistakes
+import com.example.quran.feature.reader.correction.CorrectionSource
 import com.example.quran.navigation.KnownMistakesPage
-import com.example.quran.navigation.DownloadsPage
 import com.example.quran.core.app.AppState
 import com.example.quran.core.design.backdrop.scene.OnBackground
 import com.example.quran.core.design.components.loading.QuranTextPage
@@ -70,6 +70,10 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
         with(wiring.value) {
             // The word recited now changes several times a second; only the ayah that plays reads it (ReaderAudio.word).
             val litWord = player.word.collectAsState()
+            // Kept while the reader is open, because it follows an update on its way.
+            val corrections = remember(contentUpdates, state.downloads) {
+                contentUpdates?.let { updates -> state.downloads?.let { center -> CorrectionSource(updates, center.states) { center.pack(it).bytes } } }
+            }
             // The reader is drawn from the text: until it is here the page keeps the surah's name and the way back, and opens by itself when the text arrives.
             QuranTextPage(state.text, state.metadata.surah(route.surah).transliteratedName, onBack = { back() }) { quran ->
                 WithPageScene {
@@ -88,8 +92,7 @@ internal fun EntryProviderScope<NavKey>.quranEntries(wiring: State<ScreenWiring>
                             device = ReaderDevice(platform.shareText, platform.shareImage, platform.keepScreenOn, platform.appVersion),
                             mistakes = ReaderMistakes(
                                 onOpenAll = { open(KnownMistakesPage) },
-                                isCorrected = { id -> waitingUpdates.any { it.packId == TranslationPacks.ID_PREFIX + id } },
-                                onOpenUpdates = { open(DownloadsPage) },
+                                corrections = corrections,
                             ),
                             loadTranslation = actions.loadTranslation,
                             // The reader follows the player into the next surah by itself (R12), so the app only says what the player holds.

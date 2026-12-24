@@ -22,6 +22,8 @@ import com.example.quran.core.contact.SupportContact
 import com.example.quran.core.model.AyahRef
 import com.example.quran.navigation.parseStartRoute
 import java.net.URLDecoder
+import com.example.quran.core.audio.spoken.TranslationVoices
+import androidx.compose.ui.test.performTextInput
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -72,7 +74,12 @@ class ReportFlowTest : FlowTest() {
             assertShown("Ayah 1 of 7 · ", substring = true)
             onNodeWithText("Ayah 1 of 7 · ", substring = true).performClick()
             onNodeWithText("Hear a translation").performClick()
-            onNodeWithText("Nederlands").performScrollTo().performClick()
+            // Dutch is not among the few at hand, so it is chosen from the list of all languages.
+            onNodeWithText("All ${TranslationVoices.all.size} languages").performScrollTo().performClick()
+            onNodeWithContentDescription("Language or reader").performTextInput("dutch")
+            waitUntil(timeoutMillis = FLOW_TIMEOUT_MILLIS) { onAllNodesWithText("Vietnamese").isEmpty() }
+            onNodeWithText("Dutch").performClick()
+            assertShown(SOMETHING_WRONG)
             onNodeWithText(SOMETHING_WRONG).performScrollTo().performClick()
             assertShown("We know that this reading does not have this ayah.")
             onNodeWithContentDescription("The next ayah").performClick()

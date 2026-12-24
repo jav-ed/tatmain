@@ -133,7 +133,7 @@ private fun SearchHitRow(hit: TranslationHit, namesSource: Boolean, onClick: () 
     val place = "${hit.ref.surah}:${hit.ref.ayah}"
     val reference = if (namesSource) "$place · ${hit.source.name}" else place
     SearchResultRow(reference, onClick) {
-        hit.mistake?.let { MistakeNotice(it, onWhy = null) }
+        hit.mistake?.let { MistakeNotice(it, link = null) }
         MatchedText(hit.text, hit.ranges, typography.translation.copy(textDirection = TextDirection.Content))
     }
 }
