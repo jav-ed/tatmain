@@ -8,6 +8,9 @@ import com.example.quran.core.design.scene.behindWords
 import com.example.quran.core.scene.SceneLight
 import com.example.quran.core.design.scene.shownSky
 import com.example.quran.core.design.scene.painted.paintedBehindWords
+import com.example.quran.core.design.scene.web.bandShade
+import com.example.quran.core.design.scene.web.behindDate
+import com.example.quran.core.scene.web.WebPlace
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -98,6 +101,18 @@ class SceneInkTest {
                 assertTrue(seen >= 4.5, "minute $minute: the head at $share has contrast $seen (veil ${ink.topVeil}, ink light: ${ink.isLight})")
             }
         }
+    }
+
+    // The words of a band begin at the side, where Andalusia has its lit column: the picture is shaded there (bandShade). The marble is the brightest half percent measured behind the words (2026-12-24).
+    @Test
+    fun theWordsOfABandReadOnTheColumnOfAndalusia() {
+        val marble = Color(0xFFE0A981)
+        val sky = WebPlace.Andalusia.behindDate()
+        val ink = SceneInk.chooseOver({ sky }, listOf(0.20f, 0.265f))
+        fun contrastOn(behind: Color) = contrastRatio(mixed(behind, ink.ink, 0.9f), behind)
+        assertTrue(contrastOn(marble) < 3.0, "the marble alone is too bright for the light ink, so this test checks something")
+        val shaded = contrastOn(mixed(marble, sky, WebPlace.Andalusia.bandShade()))
+        assertTrue(shaded >= 4.5, "the quiet ink has a contrast of $shaded on the shaded column, it needs 4.5")
     }
 
     @Test

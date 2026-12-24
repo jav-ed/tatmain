@@ -38,3 +38,13 @@ internal fun WebPlace.behindPrayerLine(): Color = mixed(
 
 /** How strong the home's shade is where the prayer line stands; [PlacePicture] lays it from three fifths of the height down. */
 internal const val HOME_SHADE_AT_LINE = .72f
+
+/**
+ * How strong the shade is that a band of the picture (SceneBand) lays over the side where its words begin, in the color of [behindDate]. Only the garden of Andalusia needs one: its lit column stands at
+ * the left edge, beside the home's centred date and right under the first letters of a band. Measured on the upright frame (2026-12-24): the quiet ink had a contrast of 2.3 on the marble, now 4.5.
+ */
+internal fun WebPlace.bandShade(): Float = if (this == WebPlace.Andalusia) .60f else 0f
+
+/** Up to this share of the width the shade of [bandShade] is whole (the column ends at .13), and at [BAND_SHADE_END] it is gone. */
+internal const val BAND_SHADE_WHOLE = .16f
+internal const val BAND_SHADE_END = .40f

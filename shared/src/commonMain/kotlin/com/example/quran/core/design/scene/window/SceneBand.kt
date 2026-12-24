@@ -29,6 +29,9 @@ import com.example.quran.core.design.scene.choice.PicturePreview
 import com.example.quran.core.design.scene.behindWords
 import com.example.quran.core.design.scene.shownSky
 import com.example.quran.core.design.scene.time.SceneInk
+import com.example.quran.core.design.scene.web.BAND_SHADE_END
+import com.example.quran.core.design.scene.web.BAND_SHADE_WHOLE
+import com.example.quran.core.design.scene.web.bandShade
 import com.example.quran.core.design.theme.QuranTheme
 import kotlin.math.roundToInt
 
@@ -52,14 +55,13 @@ fun SceneBand(view: SceneView, sides: Dp, top: Dp, land: Dp, modifier: Modifier 
         val bandHeight = topPx + words + landPx
         // The band is the top of the home's picture, where the home's date stands: the painting calms itself there behind words (its shader's `home`) and a website background has its
         // dark sky there, so the band's words read as the home's do, in the same ink.
-        val foot = BAND_FOOT
+        // A band taller than the picture above that line (the prayer card with its day line) goes down with its foot, so the picture still reaches the top edge (2026-12-24).
+        val foot = maxOf(BAND_FOOT, bandHeight / pictureHeight)
         val bandTop = foot - bandHeight / pictureHeight
         // The lines are checked from the top of the words to their foot, as shares of the whole picture.
         val shares = List(SPOTS) { bandTop + (topPx + words * it / (SPOTS - 1)) / pictureHeight }
-        val ink = remember(view.scene.picture, tone, shares) {
-            val behind = behindWords(view.scene.picture, tone).first
-            SceneInk.chooseOver({ behind }, shares)
-        }
+        val behind = behindWords(view.scene.picture, tone).first
+        val ink = remember(behind, shares) { SceneInk.chooseOver({ behind }, shares) }
         val paper = QuranTheme.colors.surface
         Box(
             Modifier.matchParentSize().layout { measurable, constraints ->
@@ -75,7 +77,11 @@ fun SceneBand(view: SceneView, sides: Dp, top: Dp, land: Dp, modifier: Modifier 
                     layout(constraints.maxWidth, constraints.maxHeight) { picture.place(0, (constraints.maxHeight - foot * pictureHeight).roundToInt()) }
                 },
                 corner = 0.dp,
+                // The words are there before the picture is read. On the paper of a light theme their light ink could not be seen (2026-12-24).
+                ground = behind,
             )
+            val shade = view.scene.picture.place?.bandShade() ?: 0f
+            if (shade > 0f) Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(BAND_SHADE_WHOLE to behind.copy(alpha = shade), BAND_SHADE_END to behind.copy(alpha = 0f))))
             if (ink.topVeil > 0f) Box(Modifier.fillMaxSize().background(ink.veil.copy(alpha = ink.topVeil)))
             // The land ends in a short step into the paper of the sheet: short enough that the picture has an edge and no haze lies over it. A band that is a card of its own ends at its edge.
             if (intoPaper) Box(Modifier.fillMaxSize().drawBehind {
